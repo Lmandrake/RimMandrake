@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-clockgate-chunk-advance/boundary.md",
+  "tests": "src/RimMandrake/Utils/modcheck/selftest_clockgate.py"
+}

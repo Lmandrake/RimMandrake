@@ -343,11 +343,66 @@ def _note_resumed(r, done, why, ev):
     BENIGN_STOPS.append(row)
 
 
+# budget: danger=the RimBridge SDK ends any tool call at its 60000 ms operation window (safe_advance declares no
+# _rimBridgeTimeoutMs), and the cut reply carries no advance state while the game's advance runs on; evidence=testq
+# J20261212T013227Z-85faf6 (Pyrelands on Steve1, 2026-12-12): a 1500-tick chunk was asked to wait 150000 ms and came back
+# "did not finish within 60000 ms" after 489 ticks (HARNESS_REPAIR_CAUSE_CD195767_2); longest=that run's 93 chunks took
+# 11.7 s each on average (1086.5 s). This wait ends no work: past it, status polls follow the advance to the chunk's own
+# deadline, max(60000, ticks*100) ms or timeout_ms.
+START_WAIT_MS = 45000
+POLL_S = 0.5                # status poll spacing while a chunk runs past START_WAIT_MS: a read, never a limit
+_sleep, _monotonic = time.sleep, time.monotonic      # selftest seams
+
+
+def window_cut(r):
+    """True when a reply is the SDK's operation-window cut ('The operation did not finish within N ms.'): the call was
+    ended by the bridge, not by safe_advance, so the advance may still be running in the game. Pure."""
+    if not isinstance(r, dict) or isinstance(r.get("state"), str):
+        return False
+    return "did not finish within" in str(r.get("message") or r.get("error") or "")
+
+
+def _rate_text(r):
+    """'489 of 1500 tick(s) in 60.1 s (8.1 ticks/s, stepMs 1234.5, 7 frame(s))' from an advance record. Pure."""
+    ex, req, wall = r.get("executed"), r.get("requested"), r.get("wallS")
+    rate = (" (%.1f ticks/s, stepMs %s, %s frame(s))" % (float(ex) / float(wall), r.get("stepMs"), r.get("frames"))
+            if isinstance(ex, (int, float)) and isinstance(wall, (int, float)) and wall > 0 else "")
+    return "%s of %s tick(s) in %s s%s" % (ex, req, wall, rate)
+
+
+def _advance(session, ticks, stop_on, time_exception, want_ms):
+    """Start ONE safe_advance of `ticks` and return its end record. The start waits at most START_WAIT_MS (inside the
+    SDK window); a run still going (state running, or a window-cut reply) is followed by action=status polls until it
+    ends or `want_ms` has passed since the start (then the record says running and the caller cancels). A record found
+    by polling has no triggers (status does not carry them): it is marked triggersUnread, so no stop is resumed on it."""
+    t0 = _monotonic()
+    r = _unwrap(session.call(SAFE_ADVANCE, ticks=ticks, stopOn=stop_on, timeException=bool(time_exception),
+                             timeoutMs=min(int(want_ms), START_WAIT_MS)))
+    if r.get("state") != "running" and not window_cut(r):
+        return r
+    tick_from, last = r.get("tickFrom"), (r if r.get("state") == "running" else
+                                         {"state": "running", "requested": ticks, "executed": None})
+    while _monotonic() - t0 < want_ms / 1000.0:
+        _sleep(POLL_S)
+        s = _unwrap(session.call(SAFE_ADVANCE, action="status"))
+        adv = s.get("advance") if isinstance(s, dict) else None
+        if not isinstance(adv, dict) or (tick_from is not None and adv.get("tickFrom") != tick_from):
+            return {"state": "lost", "requested": ticks, "executed": last.get("executed"),
+                    "abortWhy": "the advance of this chunk is no longer the companion's current one: status %s"
+                                % str(s)[:300]}
+        last = adv
+        if adv.get("state") != "running":
+            return dict(adv, triggersUnread=True)
+    return dict(last, state="running")
+
+
 def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exception=False, timeout_ms=None):
     """Move the clock by ONE chunk of `ticks` (WATCH_WAIT_WIRE_SMALL_STEPS): through jawa/safe_advance (paused,
     <=60-tick sub-steps inside a frame budget, stopped by the vitals latch) when the companion has it, else the
     legacy rimworld/step_game_ticks. Returns the ticks the tool says it executed (None on the legacy path: callers
-    measure ticksGame themselves). Raises GovernorStop when safe_advance did not finish."""
+    measure ticksGame themselves). Raises GovernorStop when safe_advance did not finish. A chunk slower than the SDK's
+    60 s window is waited for by status polls (_advance), up to its own deadline max(60000, ticks*100) ms or
+    timeout_ms; the companion ends a run itself after 4 x its start wait (180 s at START_WAIT_MS)."""
     ticks = int(ticks)
     if ticks <= 0:
         return 0
@@ -357,18 +412,16 @@ def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exce
             params["timeoutMs"] = timeout_ms
         session.call("rimworld/step_game_ticks", **params)
         return None
-    r = _unwrap(session.call(SAFE_ADVANCE, ticks=ticks, stopOn=stop_on, timeException=bool(time_exception),
-                             timeoutMs=timeout_ms if timeout_ms is not None else max(60000, ticks * 100)))
+    r = _advance(session, ticks, stop_on, time_exception, timeout_ms if timeout_ms is not None else max(60000, ticks * 100))
     done, resumes = 0, 0
-    why, ev = _resume(session, r, stop_on)
+    why, ev = (None, None) if r.get("triggersUnread") else _resume(session, r, stop_on)
     while why and resumes < BENIGN_RESUME_MAX and ticks - done - int(r.get("executed") or 0) > 0:
         resumes += 1
         done += int(r.get("executed") or 0)
         _note_resumed(r, done, why, ev)
         rest = ticks - done
-        r = _unwrap(session.call(SAFE_ADVANCE, ticks=rest, stopOn=stop_on, timeException=bool(time_exception),
-                                 timeoutMs=timeout_ms if timeout_ms is not None else max(60000, rest * 100)))
-        why, ev = _resume(session, r, stop_on)
+        r = _advance(session, rest, stop_on, time_exception, timeout_ms if timeout_ms is not None else max(60000, rest * 100))
+        why, ev = (None, None) if r.get("triggersUnread") else _resume(session, r, stop_on)
     if why and ticks - done - int(r.get("executed") or 0) <= 0:
         # TESTENV_SWEPT_BRUISE_REPAIR_SLIPS_ITS_PASS (L1 2026-10-15): a resumable stop latched on the chunk's LAST tick
         # ("stopped after 10 of 10") leaves nothing to resume, and used to fall through to GovernorStop although the
@@ -383,7 +436,7 @@ def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exce
             session.call(SAFE_ADVANCE, action="cancel")
         except Exception:                                    # noqa: BLE001
             pass
-        r = dict(r, state="cancelled", abortWhy="still running after timeoutMs; cancelled by the harness")
+        r = dict(r, state="cancelled", abortWhy="still running after timeoutMs; cancelled by the harness: %s" % _rate_text(r))
     if r.get("state") != "done":
         raise GovernorStop(r)
     return r.get("executed")

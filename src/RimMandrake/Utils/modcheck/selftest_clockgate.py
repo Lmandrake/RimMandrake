@@ -739,8 +739,122 @@ def test_benign_stops_in_run_json():
         cg.BENIGN_STOPS[:] = old[2]
 
 
+class _WindowBridge(object):
+    """The RimBridge SDK as Steve1 showed it (HARNESS_REPAIR_CAUSE_CD195767_2, job J20261212T013227Z-85faf6): a call
+    whose tool waits past the SDK's 60000 ms operation window comes back as success:false 'The operation did not finish
+    within 60000 ms.', with the bridge's game-state dict in `state`, while the game's advance runs on. The game steps
+    `rate` ticks per fake second; `stall_at` freezes the clock there (a wedged game); `stop_at` latches a stop there."""
+    WINDOW_MS = 60000
+
+    def __init__(self, rate, stall_at=None, stop_at=None):
+        self.tools = {"jawa/safe_advance", "jawa/time_clock"}
+        self.rate, self.stall_at, self.stop_at = rate, stall_at, stop_at
+        self.now, self.calls, self.run, self.tick0 = 0.0, [], None, 741000
+
+    def _step(self, secs):
+        r = self.run
+        if r is None or r["state"] != "running":
+            self.now += secs
+            return
+        for _ in range(int(secs * 10)):
+            self.now += 0.1
+            if self.stall_at is not None and r["executed"] >= self.stall_at:
+                continue
+            r["executed"] = min(r["requested"], r["executed"] + self.rate * 0.1)
+            if self.stop_at is not None and r["executed"] >= self.stop_at:
+                r["executed"], r["state"] = self.stop_at, "stopped"
+                r["stopBy"] = {"kind": "downed", "severity": "threat", "detail": "a wild boomrat downed"}
+                return
+            if r["executed"] >= r["requested"]:
+                r["state"] = "done"
+                return
+
+    def _adv(self):
+        r = self.run
+        return {"state": r["state"], "requested": r["requested"], "executed": int(r["executed"]), "tickFrom": self.tick0,
+                "wallS": round(self.now - r["t0"], 2), "frames": 7, "stepMs": 1234.5,
+                "stopBy": r.get("stopBy"), "abortWhy": r.get("abortWhy")}
+
+    def call(self, tool, **p):
+        self.calls.append((tool, dict(p)))
+        if tool == "jawa/time_clock":
+            return {"ticksGame": self.tick0 + (int(self.run["executed"]) if self.run else 0)}
+        if tool != "jawa/safe_advance":
+            raise RuntimeError(tool)
+        if p.get("action") == "status":
+            return {"success": True, "advance": self._adv() if self.run else None, "ticksGame": self.tick0}
+        if p.get("action") == "cancel":
+            if self.run and self.run["state"] == "running":
+                self.run["state"], self.run["abortWhy"] = "cancelled", None
+            return {"success": True}
+        self.run = {"state": "running", "requested": int(p["ticks"]), "executed": 0.0, "t0": self.now}
+        wait_ms = int(p.get("timeoutMs") or 0)
+        self._step(min(wait_ms, self.WINDOW_MS) / 1000.0)
+        if wait_ms > self.WINDOW_MS and self.run["state"] == "running":
+            return {"success": False, "message": "The operation did not finish within 60000 ms.",
+                    "state": {"programState": "Playing", "hasCurrentGame": True, "paused": True,
+                              "tick": self.tick0 + int(self.run["executed"])}}
+        return dict(self._adv(), success=self.run["state"] == "done", triggers=[])
+
+
+def test_safe_advance_outlives_the_bridge_window():
+    """HARNESS_REPAIR_CAUSE_CD195767_2: Pyrelands blackrain_wash_vs_clear_patch on Steve1 stepped 489 of a 1500-tick
+    chunk in 60 s (8 ticks/s) and read UNMEASURED 'safe_advance {...} after None of None tick(s): The operation did not
+    finish within 60000 ms.': advance_chunk asked safe_advance to wait max(60000, ticks*100) ms, past the SDK's 60000 ms
+    window, so the bridge cut the call, the harness raised on the cut reply and left the game's advance running."""
+    saved_sleep, saved_mono = getattr(cg, "_sleep", None), getattr(cg, "_monotonic", None)
+    try:
+        for rate, ticks, label in ((12.0, 1500, "a 1500-tick chunk at 12 ticks/s (125 s, inside the 150 s deadline)"),
+                                   (100.0, 2000, "a 2000-tick chunk at 100 ticks/s (20 s)")):
+            b = _WindowBridge(rate)
+            cg._sleep, cg._monotonic = b._step, (lambda b=b: b.now)
+            try:
+                got = cg.advance_chunk(b, ticks)
+            except cg.GovernorStop as e:
+                got = "GovernorStop: %s" % e
+            starts = [c[1] for c in b.calls if c[0] == "jawa/safe_advance" and not c[1].get("action")]
+            ok(got == ticks and len(starts) == 1 and all(int(s["timeoutMs"]) < _WindowBridge.WINDOW_MS for s in starts),
+               "%s finishes in one advance whose own wait stays inside the bridge window (got %r, starts %r)"
+               % (label, got, [s.get("timeoutMs") for s in starts]))
+        # a game that stops moving: the harness cancels at its deadline and names the measured rate
+        b = _WindowBridge(8.0, stall_at=489)
+        cg._sleep, cg._monotonic = b._step, (lambda: b.now)
+        try:
+            cg.advance_chunk(b, 1500)
+            ok(False, "a stalled advance raises GovernorStop at the harness deadline")
+        except cg.GovernorStop as e:
+            cancelled = any(c[1].get("action") == "cancel" for c in b.calls)
+            ok(cancelled and "489 of 1500" in str(e) and "ticks/s" in str(e) and b.now <= 150 + 5,
+               "a stalled advance is cancelled at the 150 s deadline and the stop names executed/requested and the "
+               "rate (%s)" % e)
+        # a stop found by polling carries no triggers: never resumed on a guess
+        b = _WindowBridge(10.0, stop_at=700)
+        cg._sleep, cg._monotonic = b._step, (lambda: b.now)
+        try:
+            cg.advance_chunk(b, 1500)
+            ok(False, "a stop found by status polling (triggers unread) is not resumed")
+        except cg.GovernorStop as e:
+            ok("boomrat" in str(e), "a stop found by status polling (triggers unread) is not resumed (%s)" % e)
+        # the cut reply itself (a wedged main thread past the window): poll the game's advance, never read garbage
+        r = cg._unwrap({"success": False, "message": "The operation did not finish within 60000 ms.",
+                        "state": {"programState": "Playing", "tick": 1}})
+        cut = getattr(cg, "window_cut", lambda _r: False)
+        ok(cut(r) and not cut({"state": "running"}),
+           "the SDK's window-cut reply is recognised as 'the advance may still run', not as a stop")
+    finally:
+        cg._sleep, cg._monotonic = saved_sleep, saved_mono
+
+
+# The promises of design/specs/2026-12-11-clockgate-chunk-advance/boundary.md, each bound to the test that holds it.
+t_measured_ticks_charged = test_step_charges_measured_and_records_overshoot
+t_refuses_before_spending = test_refuses_before_spending
+t_governed_chunks = test_safe_advance_chunks
+t_chunk_outlives_bridge_window = test_safe_advance_outlives_the_bridge_window
+t_benign_stops_resume = test_safe_advance_chunks
+
+
 def main():
-    for t in (test_benign_stops_in_run_json, test_fixture_arrival_resumes, test_fixture_arrival_resumes_past_unasked_kinds, test_expected_disturbance, test_expected_disturbance_repair, test_between_call_ticks_charged,
+    for t in (test_safe_advance_outlives_the_bridge_window, test_benign_stops_in_run_json, test_fixture_arrival_resumes, test_fixture_arrival_resumes_past_unasked_kinds, test_expected_disturbance, test_expected_disturbance_repair, test_between_call_ticks_charged,
               test_step_charges_measured_and_records_overshoot,
               test_truncation_is_looped,
               test_negative_delta_new_epoch,
