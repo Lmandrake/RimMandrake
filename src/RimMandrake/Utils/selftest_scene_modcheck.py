@@ -258,6 +258,7 @@ def test_read_confines_its_run_and_sends_no_staged_confinement():
 def test_packed_sub_bays_do_not_overlap():
     sizes = [92, 68, 68, 68, 104, 5, 68]
     cells, (w, h) = M.pack(sizes)
+    assert len(cells) == len(sizes), cells
     for i, (x, z, s) in enumerate(cells):
         assert s == sizes[i] and x + s <= w and z + s <= h
         for x2, z2, s2 in cells[i + 1:]:
