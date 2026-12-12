@@ -10629,3 +10629,12 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/rimflow/selftest_wake_reads_once.py` whole beside `design/specs/2026-11-26-wake-reads-once/boundary.md`. Verified `t_short_wakes_print_once_in_either_order` patches `WW.Wake.word_blocks` and asserts the owner's words print exactly once on the first short wake and not on the second in both orders (`restart_wake`/`handoff_wake`), all 5 promises stay covered (`boundary_check.py`: `promises covered 5 of 5`), `selftest_wake_reads_once.py` passes (`ALL PASS: 0 of 27 failed`), and `style_door.py --files` reads `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `a5794c77954` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE fresh-read-beside (2 files)   Sat Dec 12 00:52:59 PST 2026
+- files: src/RimMandrake/rimflow/selftest_fresh_read_beside.py, design/specs/2026-12-01-fresh-read-beside-run/boundary.md
+- result: CLEAN
+- what: Read both files whole beside `polish.md` and `src/RimMandrake/rimflow/fresh_read_beside.py`. Verified all 24 promises match named tests (`boundary_check.py`: 24 of 24), including `a-sealed-snapshot-covers-unchanged-file-bytes` and rollback of refused bytes. Ran `selftest_fresh_read_beside.py` (52 tests OK), `code_review_status.py check` (`CLEAN`), and `style_door.py --files` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked both clean at `599b9f5a655` (`RESULT: 1 left of 2522 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
