@@ -104,8 +104,18 @@ namespace RimMandrake.Ignition.SelfTest
                         }
                         TestRunner.AssertTrue(late == 0, $"wind {strength} toward {k * 45} deg: every open path cell is buried within two hours of storm ({late} of {path} not)");
                     }
+                // his words at the Ignition 0.2.0 walk, 2026-12-11: "Rendering the ashfall produced a bunch of ash, but then the
+                // ash vanished as quickly as it came. Nothing was ever "buried" just dirtied for awhile." The station asked
+                // him to run the storm about twenty seconds at speed 3; the walk map ran 42 to 54 ticks a second in its scene
+                // runs (dn_turn_north 13860 ticks in 328 s, dn_ash_storm 6660 in 123 s), so about 900 to 1100 ticks, while
+                // the slowest open path took 90 air steps (5400 ticks) to bury. The danger guarded: a player who watches a storm
+                // for as long as the walk asks sees only a dusting. Limit: one game hour (2500 ticks, 42 air steps), the storm's
+                // design (RM_AshStormKernel.StormLoft), about 50 seconds at speed 3 on the walk map: inside the minute the
+                // station now asks for.
+                int watch = (int)Math.Ceiling(2500.0 / IgnitionMath.AirStepTicks);
                 TestRunner.AssertTrue(worstBuriedSteps <= 2 * hour, $"storm burial within two game hours (slowest {worstBuriedSteps} steps)");
-                Console.WriteLine($"  ash_storm/buries_open_paths: {cases} storms, calm hour deepest {calmMax:F3} (burial {RM_AshKernel.BuryDepth}), slowest storm burial {worstBuriedSteps} air steps (limit {2 * hour})");
+                Console.WriteLine($"  ash_storm/buries_open_paths: {cases} storms, calm hour deepest {calmMax:F3} (burial {RM_AshKernel.BuryDepth}), slowest storm burial {worstBuriedSteps} air steps (limit {watch}: one game hour)");
+                TestRunner.AssertTrue(worstBuriedSteps <= watch, $"a storm takes {worstBuriedSteps} air steps to bury the slowest open path cell, past one game hour ({watch}): he watches it only dust the path");
             });
             t.RunCase("ash_storm/roofed_ground_stays_clear", () =>
             {

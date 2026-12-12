@@ -318,10 +318,12 @@ namespace RimMandrake.Ignition
         public const double PerStep = 0.05;
         /// <summary>A hard wind: Ignition's gust level (RM_WindLevels.Gust, about twice ordinary).</summary>
         public const double HardWind = RM_WindLevels.Gust;
-        /// <summary>How much more ash a storm lofts: an open path buries in about one game hour of storm, so a player who
-        /// watches at speed 3 sees the yard go under in about twenty seconds (his words: "watch an ash storm bury everything
-        /// like snow").</summary>
-        public const double StormLoft = 4.0;
+        /// <summary>How much more ash a storm lofts: the slowest open path buries within one game hour of storm (his words:
+        /// "watch an ash storm bury everything like snow"). It was 4, which took 90 air steps (over two game hours); at the
+        /// Ignition 0.2.0 walk (2026-12-11) he watched a storm for the twenty seconds the station asked and saw "Nothing
+        /// was ever "buried" just dirtied". Burial time stops falling near 27 steps however much more is lofted (the wind
+        /// has to carry the ash onto the path): 16 buries the slowest path cell in about 34 steps.</summary>
+        public const double StormLoft = 16.0;
         /// <summary>Storm sheets drawn per air step at a hard wind (more in harder wind, up to twice at a gale).</summary>
         public const int SheetsAtHardWind = 4;
         /// <summary>Screen speed of a sheet at a hard wind (cells per second), faster in harder wind.</summary>

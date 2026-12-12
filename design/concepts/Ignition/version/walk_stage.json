@@ -53,8 +53,7 @@
       "holds": [
         "RM_IgnitionFixture_TarSmoke"
       ],
-      "test_now": "Press play at speed 1 for about 30 seconds. Tell the thin grey smoke of the lit grass patch from the dense dark bank of the tar at the same distance, watch the campfire plume, and follow the smoke as the wind turns north about 15 seconds in. The weather banks stay out of the shut room and drift into the open one.",
-      "question": "Does the tar read as smoke in the air? Today it paints as hard-edged, fully black lobes, built for your words of 2026-12-05 \"tar smoke really should be extremely black at all times\"; a fresh judge read them as a tar spill or holes in the ground. Say which you want: (A) keep the hard black lobes; (B) black lobes with soft outer edges (still islands); (C, recommended) one joined black plume from the source that fades softly as it thins (its thin edge looks dark grey over light ground). Item RIMMANDRAKE_JUDGE_IGNITION_TAR_SMOKE_BLOBS_AND_STRAIGHT_TONE_BANDS; evidence design/concepts/Ignition/version/in_game/visit_1/evidence/tar_look/README.md."
+      "test_now": "Press play at speed 1 for about 30 seconds. Tell the thin grey smoke of the lit grass patch from the dark tar smoke at the same distance: the tar is a dark grey bank with billows that drift, thinning at its edges (not a flat black spill), watch the campfire plume, and follow the smoke as the wind turns north about 15 seconds in. The weather banks stay out of the shut room and drift into the open one."
     },
     {
       "name": "Ash",
@@ -71,7 +70,7 @@
       "holds": [
         "Wall"
       ],
-      "test_now": "Press play at speed 3 for about a minute. The ash fall drifts east, then north after the wind turns; the exposed lane and the marked stacks under the fall are buried under mounds while the roofed lane stays clear. When it settles, right-click a mound over a marked stack: Sweep the ash here. The stack comes back whole."
+      "test_now": "Press play at speed 3 for about a minute. The ash fall drifts east, then north after the wind turns; the ash on the exposed lane thickens from a dusting to heavy grey drifts, and the marked stacks under the fall go under the drift while the roofed lane stays clear. When it settles, right-click a mound over a marked stack: Sweep the ash here. The stack comes back whole."
     },
     {
       "name": "Red sky",
@@ -121,7 +120,7 @@
         "blast_show_soot_on_pawns"
       ],
       "look": "A hot blast went off 30 ticks before the save beside a granite shed (shut door, an inner wall behind it), a granite room with an open doorway, a concrete floor patch, hay and a granite-block stack. A colonist and a muffalo were held beside the blast; a second colonist stands far to the east. Smoke particles are not kept in a save, so the blast's own smoke is gone when the save loads: you set off a second blast to watch the smoke.",
-      "test_now": "Look first, paused: the shed wall that faces the blast and the concrete floor beside it are charred black, strongest near the blast, with a lighter smudge further out; the shed's inner wall is clean. Select the colonist and the muffalo beside the blast: both are blackened (Health tab: soot, no harm); the far colonist is clean. Then watch a blast from its first frame: Dev mode, General, Explosion..., Bomb, small radius, click open ground east of the shed away from the colonists, and press play at speed 1 for about 10 seconds. The smoke is dark at the root, rolls upward, thins to grey and leans downwind (east); it does not spin and does not hide the pawns.",
+      "test_now": "Look first, paused: the shed wall that faces the blast and the concrete floor beside it are charred black, strongest near the blast, with a lighter smudge further out; the shed's inner wall is clean. The colonist and the muffalo beside the blast face you, smudged with dark grey soot (a dusting with darker streaks, the colonist's face showing); select them: Health tab: soot, no harm; the far colonist is clean. Then watch a blast from its first frame: Dev mode, General, Explosion..., Bomb, small radius, click open ground east of the shed away from the colonists, and press play at speed 1 for about 10 seconds. The smoke is dark at the root, rolls upward, thins to grey and leans downwind (east); it does not spin and does not hide the pawns.",
       "holds": [
         "Door"
       ]
@@ -189,7 +188,7 @@
         "ash_storm"
       ],
       "look": "An open path with a loose steel stack and a wood stack on it, a roofed lane with a steel stack under it, and a colonist. The storm is not running: an ash storm falls on the whole map, so you start it here, at the end of the walk.",
-      "test_now": "Do this station last: the storm buries every station. Dev mode, Spawning, Spawn thing: place 'Ignition fixture: AshFall' anywhere, then 'Ignition fixture: WindScript Gale'. Run at speed 3 for about 20 seconds: wind-driven ash sheets cross the map and bury the open path and its two stacks under mounds, while the steel under the roofed lane stays loose and clear. Then remove both fixtures (Dev mode, General, Destroy; they look like pale blue party spots) and right-click each mound on the path: Sweep the ash here. Each stack comes back whole.",
+      "test_now": "Do this station last: the storm buries every station. Dev mode, Spawning, Spawn thing: place 'Ignition fixture: AshFall' anywhere, then 'Ignition fixture: WindScript Gale'. Run at speed 3 for about a minute (this big map runs slower than speed 3 on a small colony): wind-driven ash sheets cross the map, the ash on the open path thickens from a dusting to heavy grey drifts and its two stacks go under the drift, while the steel under the roofed lane stays loose and clear. Then remove both fixtures (Dev mode, General, Destroy; they look like pale blue party spots) and right-click each mound on the path: Sweep the ash here. Each stack comes back whole.",
       "holds": [
         "RM_IgnitionFixture_RoofLaneWhole"
       ]
