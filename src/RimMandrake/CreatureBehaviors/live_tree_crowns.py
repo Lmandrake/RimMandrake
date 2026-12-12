@@ -42,7 +42,12 @@ sys.path[:0] = [os.path.join(ROOT, "src", "RimMandrake", "Utils")]
 
 HALF = 20          # the cleared square is (2 HALF + 1) cells wide
 RECOMPUTE_WAIT = 2001  # planting asks for no recompute; the grid rebuilds every 2000 ticks
-FELL_WAIT = 60     # a felled shade tree's request runs within 30 ticks (PlantRecomputeMinTicks)
+# A felled shade tree asks for a recompute that starts once 30 ticks have passed since the last one
+# (RM_MapComponent_ShadeGrid.PlantRecomputeMinTicks) and then spreads over 64 one-tick slices
+# (RM_ShadeSweepKernel.DefaultSlices), so the shade is gone within 30 + 64 = 94 ticks: under 2 s at speed 1, which is
+# the bar's "promptly". The old 60 was stricter than the mechanism (DirectSun visit 1, Steve2 2026-12-11: the disc cell
+# still read canopy at +60 and read open at +75).
+FELL_WAIT = 95
 
 
 def read(s, cells):
@@ -61,6 +66,8 @@ def main():
     ap.add_argument("--drawn", type=float, default=3.0, help="its drawn size at growth 1 (pine: 1 x 3.0)")
     ap.add_argument("--rf", type=float, default=0.8, help="its crown radius factor (0.8 unless RM_TreeCrownExtension)")
     ap.add_argument("--hf", type=float, default=0.5, help="its crown height factor (0.5 unless RM_TreeCrownExtension)")
+    ap.add_argument("--keep-tree", action="store_true", help="planted fault: skip the felling, so the disc must still "
+                    "read shade and the check must read FAIL (the repair guard's red reading)")
     a = ap.parse_args()
     from northstar_driver.session import FastSession
     with FastSession(strict=False, focus=False) as s:
@@ -124,8 +131,15 @@ def main():
         if mirror and (cells.get(mirror) or {}).get("canopy"):
             fails.append("up-sun cell %s is shaded by the crown: %s" % (mirror, cells.get(mirror)))
         print("before felling: %d of %d disc cells wrong" % (len(fails), len(inside[:150])), flush=True)
-        print("fell:", json.dumps(s.call("jawa/set_plants", ops="CLEAR:%d,%d,1,1" % (cx, cz)))[:200], flush=True)
-        s.call("jawa/safe_advance", action="start", ticks=FELL_WAIT)
+        if a.keep_tree:
+            print("PLANTED: the tree is not felled (--keep-tree)", flush=True)
+        else:
+            print("fell:", json.dumps(s.call("jawa/set_plants", ops="CLEAR:%d,%d,1,1" % (cx, cz)))[:200], flush=True)
+        w = s.call("jawa/safe_advance", action="start", ticks=FELL_WAIT) or {}
+        if int(w.get("executed") or 0) != FELL_WAIT:
+            print("COULD NOT LOOK: the wait after felling ran %s of %d ticks: %s" % (w.get("executed"), FELL_WAIT,
+                                                                                     json.dumps(w)[:200]))
+            return 2
         _, after = read(s, inside[:150])
         left = [c for c in inside[:150] if (after.get(c) or {}).get("canopy")]
         if left:
