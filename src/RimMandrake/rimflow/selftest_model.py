@@ -1517,6 +1517,9 @@ def t_close_fold_uses_the_same_refusals_as_the_cli():
                    ts="2026-12-12T00:00:00Z")
         assert model.close_refusals(it, "abc1234", bool(close["noCode"]))[0][0] == kind
         refuses(lambda: model._fold_close_gate(close, it), "earned", kind)
+        lifted = dict(close, uncheckedLifted=True)
+        refuses(lambda: model._fold_close_gate(lifted, it), "earned",
+                "a missing-pass lift excused an independent %s refusal" % kind)
     # Recorded lifts excuse only the missing pass; historical closes retain the old contract.
     it.runs, it.criteria, it.outstanding = [], [], []
     model._fold_close_gate(dict(close, uncheckedLifted=True), it)
