@@ -27,6 +27,7 @@ of each is a scene in northstar/concept_scenes.py, run at Stage 6.
 import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -162,7 +163,17 @@ def fetch_fallen(cs, xml):
     ]
 
 
+def fluid_blocks(xml):
+    """Read each FluidDef independently in the concatenated XML documents."""
+    return {node.findtext("defName"): (node, block)
+            for block in re.findall(r"<RimMandrake\.FlowWorks\.FluidDef(?:\s[^>]*)?>[\s\S]*?</RimMandrake\.FlowWorks\.FluidDef>", xml)
+            for node in [ET.fromstring(block)]}
+
+
 def coating(cs, xml):
+    fluids = fluid_blocks(xml)
+    def flag(name, field):
+        return name in fluids and fluids[name][0].findtext(field, "").strip().lower() == "true"
     return [
         ("a named condition for a staining coat", re.search(r"<HediffDef[\s\S]{0,300}?<defName>RM_\w*Coat\w*</defName>", xml)),
         ("leaving oil, tar, blood or another staining liquid applies it", _any(cs, r"Coat\w*[\s\S]{0,800}?(Oil|Tar|Blood|stain)")),
@@ -177,7 +188,7 @@ def coating(cs, xml):
          _any(cs, r"if \(f != null && f\.washesCoat\)\s*\{\s*Wash\(p, f\);")
          and _any(cs, r"public static bool Wash\([\s\S]{0,400}?p\.health\.RemoveHediff\(h\);")),
         ("oil, tar and blood coat; water washes",
-         all(re.search(r"<defName>%s</defName>[\s\S]{0,200}?<%s>true</%s>" % (d, f, f), xml)
+         all(flag(d, f)
              for d, f in (("RM_Fluid_Oil", "coats"), ("RM_Fluid_Tar", "coats"), ("RM_Fluid_Blood", "coats"),
                           ("RM_Fluid_Water", "washesCoat")))),
         ("the coat is named for its liquid", _any(cs, r"class Hediff_LiquidCoat[\s\S]{0,300}?LabelBase => \"coated in \" \+")),
@@ -192,12 +203,28 @@ def coating(cs, xml):
         ("a FluidDef neither coats nor washes unless its def says so",
          re.search(r"public bool coats;", cs.get(SRC / "FluidDef.cs", "")) and re.search(r"public bool washesCoat;", cs.get(SRC / "FluidDef.cs", ""))),
         ("the four slimes coat and icy water washes (the setting's own words: oil, tar, blood and slime)",
-         all(re.search(r"<defName>%s</defName>[\s\S]{0,200}?<%s>true</%s>" % (d, f, f), xml)
+         all(flag(d, f)
              for d, f in (("RM_Fluid_SlimeRed", "coats"), ("RM_Fluid_SlimeGreen", "coats"), ("RM_Fluid_SlimeWhite", "coats"),
                           ("RM_Fluid_SlimeYellow", "coats"), ("RM_Fluid_IcyWater", "washesCoat")))),
         ("the file is compiled: the csproj lists it",
          re.search(r'<Compile Include="RM_LiquidCoating\.cs" />', CSPROJ.read_text(encoding="utf-8", errors="replace"))),
     ]
+
+
+def coating_xml_fields_ignore_comments():
+    """A new field or a long comment does not change which named fluid coats or washes."""
+    fields = (("RM_Fluid_Water", "washesCoat"), ("RM_Fluid_Oil", "coats"),
+              ("RM_Fluid_Tar", "coats"), ("RM_Fluid_Blood", "coats"))
+    def document(padding, missing=None):
+        return '<Defs>' + ''.join('<RimMandrake.FlowWorks.FluidDef><defName>' + name + '</defName>'
+               + padding + ('' if name == missing else '<%s>true</%s>' % (field, field))
+               + '</RimMandrake.FlowWorks.FluidDef>' for name, field in fields) + '</Defs>'
+    def law(xml):
+        return bool(dict(coating({}, xml))["oil, tar and blood coat; water washes"])
+    for padding in ('', '<dampensGround>true</dampensGround><!--' + 'comment ' * 100 + '-->'):
+        assert law(document(padding)), 'unrelated XML content changed the coating law'
+        for name, _ in fields:
+            assert not law(document(padding, name)), name + ' borrowed another fluid flag'
 
 
 COAT_FILE = SRC / "RM_LiquidCoating.cs"
@@ -316,6 +343,8 @@ def main():
                 if bad == xml or not [w for w, ok in fetch_fallen(cs, bad) if not ok]:
                     faults.append("fetch_fallen mutant %s stayed green (blind law)" % m)
             print("  %d undo mutants checked" % (len(FETCH_MUTANTS) + 2))
+        if name == "coating":
+            coating_xml_fields_ignore_comments()
         if name == "coating" and not [f for f in faults if f.startswith("coating:")]:
             for m, (p, old, new) in COAT_MUTANTS.items():
                 if old not in cs[p]:
@@ -328,7 +357,11 @@ def main():
                 if bad == xml or not [w for w, ok in coating(cs, bad) if not ok]:
                     faults.append("coating mutant %s stayed green (blind law)" % m)
             for d, f in (("RM_Fluid_Water", "washesCoat"), ("RM_Fluid_Oil", "coats"), ("RM_Fluid_SlimeYellow", "coats"), ("RM_Fluid_IcyWater", "washesCoat")):
-                bad = re.sub(r"(<defName>%s</defName>[\s\S]{0,200}?)<%s>true</%s>" % (d, f, f), r"\1", xml, count=1)
+                node, block = fluid_blocks(xml)[d]
+                field = node.find(f)
+                if field is not None:
+                    node.remove(field)
+                bad = xml.replace(block, ET.tostring(node, encoding="unicode"), 1)
                 if bad == xml or not [w for w, ok in coating(cs, bad) if not ok]:
                     faults.append("coating mutant %s loses %s stayed green (blind law)" % (d, f))
             print("  %d undo mutants checked" % (len(COAT_MUTANTS) + len(COAT_XML_MUTANTS) + 4))
