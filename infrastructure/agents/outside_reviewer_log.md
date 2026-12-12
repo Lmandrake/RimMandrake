@@ -10620,3 +10620,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-24-stage-six-checks-to-steve/boundary.md` whole beside `polish.md`, `src/RimMandrake/Utils/testq/selftest_stage6_checks.py`, `src/RimMandrake/Utils/testq/selftest_guard_relation.py`, and `src/RimMandrake/rimflow/maturation.py` (`lane_rows_only`). Verified all 13 cited code/test/acceptance paths exist, all 16 promises (including `the-verdict-is-the-checks-own-row` shared-command batch and self-site clauses and `a-lane-row-never-opens-a-visit` with `early_look_grid_key.md` and `fix_reviews.jsonl`) hold and are covered (`boundary_check.py`: `promises covered 16 of 16`, `selftest_stage6_checks.py`: RC=0, `selftest_guard_relation.py`: `PASS`, `code_review_status.py check src/RimMandrake/Utils/testq/stage6_checks.py`: `CLEAN`, `style_door.py --files`: `RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `5ccf2e3fd5e` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-wake-reads-once-words (1 file)   Sat Dec 12 00:50:27 PST 2026
+- files: src/RimMandrake/rimflow/selftest_wake_reads_once.py
+- result: CLEAN
+- what: Read updated `src/RimMandrake/rimflow/selftest_wake_reads_once.py` whole beside `design/specs/2026-11-26-wake-reads-once/boundary.md`. Verified `t_short_wakes_print_once_in_either_order` patches `WW.Wake.word_blocks` and asserts the owner's words print exactly once on the first short wake and not on the second in both orders (`restart_wake`/`handoff_wake`), all 5 promises stay covered (`boundary_check.py`: `promises covered 5 of 5`), `selftest_wake_reads_once.py` passes (`ALL PASS: 0 of 27 failed`), and `style_door.py --files` reads `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `a5794c77954` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
