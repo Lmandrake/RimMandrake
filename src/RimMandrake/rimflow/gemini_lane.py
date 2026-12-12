@@ -619,7 +619,6 @@ def _maybe_mark_route_down(machine, pool, why, *, canary=None, quota_refusal=Fal
 def run(clone, prompt, model, job, effect, *, effort=None, runner=subprocess.run, check=None, canary=None,
         machine=None, control_db=None, now=None, alarm_fn=None):
     """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
-    import codex_lane
     import effort as EF
 
     resolved_effort = effort

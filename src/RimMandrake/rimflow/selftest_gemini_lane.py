@@ -248,6 +248,31 @@ def t_augur_shares_history_rows_without_changing_readings_or_writes():
         assert read.call_count == 2, "trimming needs one tail parse and one full retention read"
 
 
+def t_run_loads_codex_lane_only_when_publication_needs_it():
+    """Refusal, returned work and an injected outcome check need no Codex lane import."""
+    import builtins
+    from unittest.mock import patch
+
+    original_import = builtins.__import__
+    for model, effect, state in (("claude-opus", None, "refused"),
+                                 ("claude-opus-5-5-high", None, "whole_returned"),
+                                 ("claude-opus-5-5-high", "cmd:proof", "whole_returned")):
+        loaded, checked = [], []
+        def importing(name, *args, **kwargs):
+            if name == "codex_lane":
+                loaded.append(name)
+            return original_import(name, *args, **kwargs)
+        def check(effect, clone):
+            checked.append(effect)
+            return "holds", "offline proof"
+        with TemporaryDirectory() as root, patch.object(builtins, "__import__", side_effect=importing):
+            result = GL.run(root, "brief", model, root, effect, check=check,
+                            runner=lambda *a, **kw: CompletedProcess([], 0, "done", ""))
+        assert result["state"] == state, result
+        assert checked == ([effect] if effect else []), checked
+        assert not loaded, (model, effect, loaded)
+
+
 def t_a_gemini_session_is_not_cut_by_the_git_limit():
     """2026-12-07: a Gemini try of a mod ticket was cut at 3,600 s and voided: gemini_lane.run passed codex_lane's
     GIT_TIMEOUT_S (a git call's limit) as the agy session's. A Claude run has no wall limit; a Codex try has 7,200 s."""
@@ -1701,6 +1726,7 @@ def main():
              t_last_claim_reads_only_the_tail_and_keeps_long_records,
              t_one_run_probes_an_unchanged_model_once,
              t_augur_shares_history_rows_without_changing_readings_or_writes,
+             t_run_loads_codex_lane_only_when_publication_needs_it,
              t_a_gemini_session_is_not_cut_by_the_git_limit,
              t_one_gemini_account_has_unmeasured_allowance,
              t_agy_claude_model_is_admitted_and_booked_to_its_own_pool,
