@@ -14,7 +14,7 @@ HERE=Path(__file__).resolve().parent
 for directory in (HERE,HERE.parent/'Utils',HERE.parent/'Utils/modcheck'):
     if str(directory) not in sys.path:sys.path.insert(0,str(directory))
 EXPORT='RimMandrake.LeaningScrub.RM_EconomyCapture'
-FIELDS={'claims':{'rmSmotherStartTick','rmSmotherDurationTicks','rmSmotherScheduledTicks','rmSmotherDueTick'},
+FIELDS={'items':{'stackCount'},'claims':{'rmSmotherStartTick','rmSmotherDurationTicks','rmSmotherScheduledTicks','rmSmotherDueTick'},
         'coat':{'woolGrowth'},'bank':{'rmSweetlineFeltStore'},
         'fuel':{'fuel','rmMaterialFuelCredits','rmFuelBurnedSinceHeat','rmPremiumBurnedSinceHeat','rmFuelClippedCredit'}}
 

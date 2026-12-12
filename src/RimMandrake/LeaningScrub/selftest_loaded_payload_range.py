@@ -1,0 +1,203 @@
+"""Scripted native recordings prove saved payload refusal paths, never game behavior."""
+import copy
+import unittest
+
+class PayloadProtocol(unittest.TestCase):
+    def test_split_timer_requires_real_original_map_work_and_complete_samples(self):
+        from loaded_payload_protocol import timing_faults
+        window=dict(schema=1,source='native_mapcomponent_timing',map=4,active=False,ended='tick_bound',tickFrom=10,tick=1210,ticksElapsed=1200,declaredTicks=1200,coverage='ok',failure=None,overflow=False,patchedMethods=1,candidateMethods=1,patchFailures=[],foreignThreadCalls=0,orphanExits=0,components=[dict(type='RimMandrake.LeaningScrub.Component',assembly='RimMandrake.LeaningScrub',packageId='mandrake.rm.biomes',calls=2,totalMs=3.,maxMs=2.,samplesMs=[1.,2.],exceptions=[])])
+        self.assertEqual(timing_faults(window,4),[])
+        for fault in ('map','empty','sample','negative','exception','active','clock','foreign','manual','coverage'):
+            w=copy.deepcopy(window)
+            if fault=='map':w['map']=5
+            elif fault=='empty':w['components']=[]
+            elif fault=='sample':w['components'][0]['samplesMs'].pop()
+            elif fault=='negative':w['components'][0]['samplesMs'][0]=-1
+            elif fault=='exception':w['components'][0]['exceptions']=['NativeError']
+            elif fault=='active':w['active']=True
+            elif fault=='clock':w['ticksElapsed']=-1200
+            elif fault=='foreign':w['foreignThreadCalls']=1
+            elif fault=='manual':w['source']='helper_loop'
+            else:w['coverage']='degraded'
+            self.assertTrue(timing_faults(w,4),fault)
+    def test_acoustic_actual_pulse_requires_new_native_letter_and_original_target(self):
+        from loaded_payload_protocol import acoustic_faults
+        targets=[dict(label='tree',reading='one tree',pawnRaces=[],thingDefs=['RM_SweetlineTree']),dict(label='hollow',reading='empty cane',pawnRaces=[],thingDefs=['RM_HollowVenomvine'])]
+        manifest=dict(sounder='Sounder7',target='Tree9',label='tree',map=4,targets=targets,quiet='quiet ground')
+        data=dict(map=4,sounder='Sounder7',target_before='Tree9',target_after='Tree9',before_tick=30,pulse_before=-999,pulse_after=30,after_tick=40,gizmo=dict(id='g',label='Sound the ground',disabled=False),execute=dict(success=True),letters_before=['l1'],letters_after=[dict(id='l1',label='old',text='one tree'),dict(id='l2',label='Sounding reading',text='one tree')])
+        self.assertEqual(acoustic_faults(data,manifest),[])
+        for field,value in [('pulse_after',-999),('target_after','replacement'),('map',5),('execute',dict(success=False)),('letters_after',data['letters_after'][:1])]:
+            bad=copy.deepcopy(data);bad[field]=value;self.assertTrue(acoustic_faults(bad,manifest),field)
+    def test_hatch_uses_original_eggs_native_growth_and_new_output_ids(self):
+        from loaded_payload_protocol import hatch_faults
+        m=dict(map=4,days=3.,radius=3.,pawn='Worm',trigger='Human1',eggs={k:dict(id=k,cell=[20,20],def_='Egg') for k in ('near','far','infertile','timer')})
+        for k,c in zip(('near','far','infertile','timer'),([20,20],[40,40],[60,60],[80,80])):m['eggs'][k]['cell']=c
+        def state(tick,egg=True,progress=.96,child=False,near=False,which='near'):
+            return dict(map=4,tick=tick,eggs=[dict(id=k,cell=m['eggs'][k]['cell'],count=1,progress=progress if k=='timer' else 0.,damaged=False) for k in m['eggs'] if egg or k!='near'],pawns=[dict(id='Human1',kind='Colonist',cell=[m['eggs'][which]['cell'][0]+1,m['eggs'][which]['cell'][1]] if near else [30,20],dead=False)]+([dict(id='new',kind='Worm',cell=m['eggs'][which]['cell'],dead=False)] if child else []))
+        near=dict(before=state(10),after=state(40,False,child=True,near=True),later=state(340,False,child=True,near=True),enabled=True,approach=[dict(tick=t,cell=[max(21,30-(t-10)),20]) for t in range(11,41)],goto_receipt=dict(success=True))
+        timer=dict(before=state(10,progress=.96,near=True,which='timer'),early=state(1510,progress=.96+1500/180000,near=True,which='timer'),after=state(7220,progress=1.,child=True,near=True,which='timer'),enabled=False)
+        timer['after']['eggs']=[e for e in timer['after']['eggs'] if e['id']!='timer']
+        data=dict(near=near,far=dict(before=state(10),after=state(310),enabled=True),infertile=dict(before=state(10,near=True,which='infertile'),after=state(310,near=True,which='infertile'),enabled=True),timer=timer)
+        self.assertEqual(hatch_faults(data,m),[])
+        parallel=copy.deepcopy(data);parallel['far']['after']['pawns'].append(dict(id='unrelated_near_child',kind='Worm',cell=[20,20],dead=False))
+        self.assertEqual(hatch_faults(parallel,m),[],'another original station may hatch while the original far egg remains')
+        for fault in ('replaced','duplicate','early','no_growth','remote','helper','clock'):
+            r=copy.deepcopy(data)
+            if fault=='replaced':r['far']['after']['eggs'][1]['id']='other'
+            elif fault=='duplicate':r['near']['later']['pawns'].append(dict(id='second',kind='Worm',cell=[20,20],dead=False))
+            elif fault=='early':r['timer']['early']['eggs']=[]
+            elif fault=='no_growth':next(e for e in r['timer']['early']['eggs'] if e['id']=='timer')['progress']=.96
+            elif fault=='remote':r['near']['after']['pawns'][0]['cell']=[30,20]
+            elif fault=='helper':r['timer']['enabled']=True
+            else:r['near']['after']['tick']=9
+            self.assertTrue(hatch_faults(r,m),fault)
+    def test_real_settings_window_write_reload_restores_file_bytes_and_runtime(self):
+        import loaded_payload_range as R
+        from pathlib import Path
+        import tempfile,json
+        for fault in (None,'omitted','cancel','foreign_host'):
+            with tempfile.TemporaryDirectory(prefix='payload-ui-') as tmp:
+                folder=Path(tmp);file=folder/'Mod_Biomes_RM_LeaningScrubMod.xml';original=b'\xef\xbb\xbf{"sweetlineVisitIntervalDays":8.0,"rippleEnabled":true}'
+                file.write_bytes(original)
+                class Session:
+                    id='payload.ui.protocol';run_dir=str(folder/'run')
+                    def __init__(self):self.values=dict(sweetlineVisitIntervalDays=8.,rippleEnabled=True);self.calls=[]
+                    def _look(self,tool,**a):
+                        self.calls.append((tool,a));out=dict(success=True)
+                        if tool=='rimworld/list_mod_settings_surfaces':out['surfaces']=[dict(modId='surface',settingsType=R.SETTINGS,folderName='Biomes',hasSettingsWindow=True)]
+                        elif tool=='jawa/static_call':
+                            if a['method']=='get_ConfigFolderPath':out['result']=str(folder)
+                            elif a['method']=='SanitizeFilename':out['result']=a['args']
+                            elif a['method']=='Exists':out['result']=str(Path(a['args']).exists() and fault!='foreign_host')
+                            elif a['method']=='ReadAllText':out['result']=Path(a['args']).read_text(encoding='utf-8-sig')
+                            else:raise AssertionError(a)
+                        elif tool=='jawa/mod_settings_field':
+                            if a['action']=='set':self.values[a['field']]=float(a['value']) if a['field']=='sweetlineVisitIntervalDays' else str(a['value']).lower()=='true'
+                            out['value']=self.values[a['field']]
+                        elif tool=='rimworld/open_mod_settings':out.update(changed=True,dialog=dict(windowType='RimWorld.Dialog_ModSettings'))
+                        elif tool=='rimworld/close_window':file.write_text(json.dumps(self.values))
+                        elif tool=='rimworld/reload_mod_settings':
+                            if fault=='cancel':raise KeyboardInterrupt('actual UI reload cancelled')
+                            self.values=json.loads(file.read_text())
+                            if fault=='omitted':self.values['sweetlineVisitIntervalDays']=8.
+                        else:raise AssertionError(tool)
+                        return out
+                session=Session();port=R.Port(session,[0,0,112,112])
+                if fault=='cancel':
+                    with self.assertRaises(KeyboardInterrupt):R.settings_file_roundtrip(port,list(session.values))
+                elif fault=='foreign_host':
+                    with self.assertRaises(ValueError):R.settings_file_roundtrip(port,list(session.values))
+                    self.assertFalse(any(t=='rimworld/open_mod_settings' for t,a in session.calls))
+                else:
+                    packet=R.settings_file_roundtrip(port,list(session.values));self.assertEqual(bool(packet['faults']),fault=='omitted')
+                    self.assertTrue(packet['backup']['original_exists'])
+                    import hashlib
+                    written=Path(packet['written_bytes_path']);self.assertTrue(written.is_absolute());self.assertTrue(written.is_file())
+                    self.assertEqual(hashlib.sha256(written.read_bytes()).hexdigest(),packet['written_sha256'])
+                    self.assertEqual(json.loads(written.read_text())['sweetlineVisitIntervalDays'],packet['expected']['sweetlineVisitIntervalDays'])
+                self.assertEqual(file.read_bytes(),original);self.assertEqual(session.values,dict(sweetlineVisitIntervalDays=8.,rippleEnabled=True))
+    def test_visual_saved_original_captures_need_actual_external_readings(self):
+        import loaded_payload_protocol as Q
+        packet=dict(manifest={'Tree':dict(texPath='Plants/OwnTree',size=5)},originals={'Tree':dict(id='Tree1',cell=[10,10])},textures={'Tree':'Plants/OwnTree'},captures={'Tree':[dict(path='native-normal.png',appliedRootSize=24),dict(path='native-close.png',appliedRootSize=11)]},overhang=dict(art_click=True,beyond_click=False,ack='Goto'))
+        self.assertEqual(Q.visual_faults(packet,{'Tree':'Tree'},{'Tree':'GREEN'}),[])
+        for field,value in [('originals',{}),('captures',{'Tree':[]}),('textures',{'Tree':'BadTex'})]:
+            bad=copy.deepcopy(packet);bad[field]=value;self.assertTrue(Q.visual_faults(bad,{'Tree':'Tree'},{'Tree':'GREEN'}),field)
+        self.assertTrue(Q.visual_faults(packet,{}, {'Tree':'GREEN'}))
+        self.assertTrue(Q.visual_faults(packet,{'Tree':'Tree'}, {}))
+    def test_split_timer_stops_on_original_cancellation_without_hiding_it(self):
+        import loaded_payload_range as R
+        class Port:
+            def __init__(self):self.calls=[]
+            def map(self):return dict(mapId=4)
+            def static(self,type_,method,args=''):
+                self.calls.append(method)
+                return dict(active=method=='BeginTiming',coverage='ok')
+        port=Port()
+        with self.assertRaises(KeyboardInterrupt):
+            with R.timing_window(port):raise KeyboardInterrupt('original cancellation')
+        self.assertEqual(port.calls,['ReadTiming','BeginTiming','StopTiming'])
+    def test_actual_payload_clock_always_uses_loaded_map_flight_preflight(self):
+        import loaded_payload_range as R
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        class Session:
+            def run(self,**args):raise AssertionError('must enter common flight preflight')
+        port=R.Port(Session(),[0,0,112,112]);calls=[]
+        def guarded(p,session,**kwargs):
+            calls.append(kwargs);p.flight_checks=getattr(p,'flight_checks',[])+[dict(all_maps=True)];return SimpleNamespace(why='hit',tick_from=1,tick=11,trace='actual-clock')
+        with patch.object(R.FLIGHTS,'run',guarded):port.advance(10)
+        self.assertEqual(len(calls),1);self.assertEqual(calls[0]['limit'],10);self.assertTrue(port.phases[0]['flight_preflight']['all_maps'])
+        with self.assertRaises(ValueError):port.advance(6001)
+        self.assertEqual(len(calls),1)
+    def test_collector_restores_actual_original_after_cancel_and_preserves_restore_fault(self):
+        import loaded_payload_range as R
+        from unittest.mock import patch
+        class Port:
+            def __init__(self,*a):self.loads=[];ports.append(self)
+            def map(self):return dict(mapId=4,tile=7,sizeX=250,sizeZ=250,mapBiome='RM_LeaningScrub')
+            def save(self,name):return dict(sha='actual-save')
+            def reload(self,name):self.loads.append(name);raise RuntimeError('actual load failed')
+        class Session:id='payload.cancel'
+        ports=[];m=dict(rect=[1,1,112,112],map=dict(name='payload',mapId=4,tile=7,size=[250,250],biome='RM_LeaningScrub'))
+        with patch.object(R,'Port',Port),patch.object(R,'loaded_manifest',side_effect=KeyboardInterrupt('original cancelled')):
+            with self.assertRaises(KeyboardInterrupt) as caught:R.collect(Session(),dict(manifest=m))
+        self.assertEqual(ports[0].loads,['payload.cancel_payload_original'])
+        self.assertTrue(any('actual load failed' in n for n in caught.exception.__notes__))
+    def test_three_reloads_preserve_originals_but_do_not_accept_missing_lifecycle_or_prior_save(self):
+        import loaded_payload_range as R
+        class Port:
+            def __init__(self,lose):self.s=type('S',(),dict(id='payload.persistence'))();self.lose=lose;self.cycles=0;self.calls=[]
+            def rows(self):return {'Colonist1':dict(kindDef='Colonist',x=4,z=4,dead=False,downed=False)}
+            def call(self,tool,**args):
+                self.calls.append(tool)
+                if tool=='jawa/texture_memory':return dict(success=True,textures=4,totals=dict(profilerBytes=None),mods=[])
+                if tool=='jawa/list_things':return dict(things=[] if self.lose and self.cycles else [dict(id='Tree1',def_='Tree',**{'def':'Tree'},x=3,z=3,stackCount=1)])
+                raise AssertionError(tool)
+            def save(self,name):return dict(sha='actual-source-bytes',bytes=1000,path='native-save.rws')
+            def reload(self,name):self.cycles+=1
+        for lose in (False,True):
+            port=Port(lose);packet=R.persistence(port,dict(rect=[1,1,112,112]));self.assertEqual(bool(packet['faults']),lose)
+            self.assertEqual(packet['outcome'],'UNMEASURED');self.assertEqual(port.cycles,3)
+            self.assertEqual(port.calls.count('jawa/texture_memory'),2)
+            self.assertIsNone(packet['texture_memory_after']['totals']['profilerBytes'])
+            self.assertEqual(set(packet['remaining']),{'production_lifecycles','prior_unmodded_addition'})
+    def test_missing_original_manifest_refuses_before_any_bridge_or_staging(self):
+        import loaded_payload_range as R
+        class Forbidden:
+            def _look(self,*a,**k):raise AssertionError('missing original must refuse before bridge')
+            def stage(self,*a,**k):raise AssertionError('read never stages')
+        with self.assertRaises(ValueError):R.read(Forbidden(),{})
+
+
+def t_actual_native_payload_readings():
+    t=PayloadProtocol();t.test_acoustic_actual_pulse_requires_new_native_letter_and_original_target()
+    t.test_hatch_uses_original_eggs_native_growth_and_new_output_ids()
+    t.test_visual_saved_original_captures_need_actual_external_readings()
+
+
+def t_settings_file_exact_recovery():
+    PayloadProtocol().test_real_settings_window_write_reload_restores_file_bytes_and_runtime()
+
+
+def t_native_clock_scope_and_cleanup():
+    t=PayloadProtocol();t.test_split_timer_requires_real_original_map_work_and_complete_samples()
+    t.test_split_timer_stops_on_original_cancellation_without_hiding_it()
+    t.test_actual_payload_clock_always_uses_loaded_map_flight_preflight()
+
+
+def t_saved_identity_and_cancellation():
+    t=PayloadProtocol();t.test_missing_original_manifest_refuses_before_any_bridge_or_staging()
+    t.test_collector_restores_actual_original_after_cancel_and_preserves_restore_fault()
+    t.test_three_reloads_preserve_originals_but_do_not_accept_missing_lifecycle_or_prior_save()
+
+
+def main():
+    try:
+        for test in (t_actual_native_payload_readings,t_settings_file_exact_recovery,t_native_clock_scope_and_cleanup,t_saved_identity_and_cancellation):test()
+    except BaseException:
+        import traceback;traceback.print_exc()
+        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=10');return 1
+    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=10');return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

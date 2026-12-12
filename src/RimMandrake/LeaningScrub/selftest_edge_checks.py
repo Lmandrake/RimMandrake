@@ -48,11 +48,12 @@ def fixture(kind, wind=(1, 0), scale=1, age='adult'):
         for name in ('crossing','off_edge','no_cover'):
             attack=name=='crossing'
             arms.append(dict(name=name,predator='Shokka1',prey='Prey1',edge=pos((0,0)),
-                cover=name!='no_cover',crossing=pos((0,5) if name=='off_edge' else (0,0)),
+                cover=name!='no_cover',crossing=pos((0,5) if name=='off_edge' else (2,0)),
                 rows=[dict(tick=100+i,predator_cell=pos((0,0) if i<2 or not attack else (1,0)),
-                    prey_cell=pos((-1,5) if i==0 and name=='off_edge' else (0,5) if name=='off_edge' else (-1,0) if i==0 else (0,0)),job='edge_hold' if i<2 or not attack else 'edge_attack') for i in range(3)]+[dict(tick=6100,predator_cell=pos((1,0) if attack else (0,0)),prey_cell=pos((0,5) if name=='off_edge' else (0,0)),job='edge_attack' if attack else 'edge_hold')],
+                    prey_cell=pos((-1,5) if i==0 and name=='off_edge' else (0,5) if name=='off_edge' else (3,0) if i==0 else (2,0)),job='edge_hold' if i<2 or not attack else 'edge_attack') for i in range(3)]+[dict(tick=6100,predator_cell=pos((1,0) if attack else (0,0)),prey_cell=pos((0,5) if name=='off_edge' else (2,0)),job='edge_attack' if attack else 'edge_hold')],
                 jobs=[dict(tick=102,actor='Shokka1',target='Prey1',forced=False,
-                           giver='edge_ambush',job='edge_attack')] if attack else [],
+                           giver='RM_CompNativeEcology.NotifyTraffic',job='PredatorHunt',
+                           caller='RM_MapComponent_AmbushTraffic.Moved',native=True)] if attack else [],
                 damage=[dict(tick=102,pawn='Prey1',source='Shokka1',amount=1)] if attack else [],
                 crossing_tick=101,observation_ticks=6000))
         return arms
@@ -176,6 +177,24 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
                  lambda a:a[0].update(after=[])]
         for change in changes:self.reject('shedding',change)
 
+    def test_native_shokka_crossing_uses_real_hunt_caller(self):
+        arms=fixture('shokka')
+        for arm in arms:
+            x,z=arm['edge'];far=arm['name']=='off_edge'
+            arm['crossing']=[x+5,z] if far else [x+2,z]
+            arm['rows'][0]['prey_cell']=[x+6,z] if far else [x+3,z]
+            for row in arm['rows'][1:]:row['prey_cell']=list(arm['crossing'])
+        job=arms[0]['jobs'][0]
+        job.update(job='PredatorHunt',giver='RM_CompNativeEcology.NotifyTraffic',
+                   caller='RM_MapComponent_AmbushTraffic.Moved',native=True)
+        self.assertEqual(C.offences('shokka',arms),[])
+        for field,value in (('caller','JobGiver_GetFood'),('native',False),('giver','JobGiver_GetFood')):
+            broken=copy.deepcopy(arms);broken[0]['jobs'][0][field]=value
+            self.assertTrue(C.offences('shokka',broken))
+        for before in ([x+1,z],[x+2,z]):
+            broken=copy.deepcopy(arms);broken[0]['rows'][0]['prey_cell']=before
+            self.assertTrue(C.offences('shokka',broken))
+
     def test_shokka_requires_prey_to_enter_crossing_cell(self):
         arms = fixture('shokka')
         crossing = arms[0]
@@ -184,7 +203,7 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
 
     def test_shokka_rejects_chase_and_forced_hunt(self):
         for change in (lambda a:a[0]['jobs'][0].update(forced=True),
-                       lambda a:a[0]['jobs'][0].update(job='PredatorHunt'),
+                       lambda a:a[0]['jobs'][0].update(job='edge_attack'),
                        lambda a:a[0]['jobs'][0].update(giver='JobGiver_GetFood'),
                        lambda a:a[0]['jobs'][0].update(tick=100),
                        lambda a:a[0]['rows'][1].update(predator_cell=[41,40]),

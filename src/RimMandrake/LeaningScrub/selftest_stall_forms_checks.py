@@ -22,7 +22,7 @@ except ImportError:
     sys.exit(1)
 
 
-def fixture(kind, origin=100, suffix='1', growth=.25, days=120):
+def base_fixture(kind, origin=100, suffix='1', growth=.25, days=120):
     def arm(name, **kw):
         return dict(name=name, actor='actor'+suffix, tick_from=origin,
                     tick_to=origin+6000, **kw)
@@ -87,7 +87,79 @@ def fixture(kind, origin=100, suffix='1', growth=.25, days=120):
     return result
 
 
+def native_fixture(kind, *args, **kw):
+    rows=base_fixture(kind,*args,**kw)
+    for a in rows:
+        a['coverage']=dict(source='native_stall_forms',phases=[dict(name='observed',tick_from=a['tick_from'],tick_to=a['tick_to'],limit=6000)],
+            opportunities=[dict(kind={'stall_wait':'native_job_tick','stall_predation':'native_hunt_tick','ix_conceal_hunt':'native_hunt_tick','sleeper':'native_sleeper_tick','smother_claim':'native_smother_tick'}[kind],tick=a['tick_from']+1,actor=a['actor'])])
+        a['job_events']=[]
+    if kind=='sleeper':
+        for a in rows:
+            a.update(reload_tick=a['tick_to']-30,reload_observed_to=a['tick_to'])
+            a['coverage']['opportunities'].append(dict(kind='native_sleeper_tick',actor=a['actor'],tick=a['tick_to']))
+    if kind=='smother_claim':
+        for a in rows:
+            yes=a['claims']==1
+            a.update(start=a['tick_from']+600 if yes else -1,scheduled_duration=2500 if yes else 0,proof_scale=2500/(a['days']*60000),
+                duration=a['duration'] if yes else 0,due=a['tick_from']+3100 if yes else -1,
+                reloaded_start=a['tick_from']+600 if yes else None,reloaded_scheduled_duration=2500 if yes else None,
+                reloaded_due=a['tick_from']+3100 if yes else None,production_job=a['name']!='insufficient',
+                craft_attempt=dict(success=False) if a['name']=='insufficient' else None,
+                craft_inputs=dict(fiber=0,felt=0) if a['name']=='insufficient' else None)
+    if kind in ('stall_predation','ix_conceal_hunt'):
+        for a in rows:
+            a.update(job_id_before='busy1' if a['name']=='busy' else 'wait1',job_id_after='busy1' if a['name']=='busy' else 'hunt1' if a['damage'] else 'wait1',
+                hunt_job_id='hunt1' if a['damage'] else None,hunt_start_tick=a['tick_from']+1 if a['damage'] else None,
+                hunt_start_sequence=1 if a['damage'] else None,wind_pair=None)
+            a['cover']=a['name'] in ('hidden','covered_still','covered_moving','lee','no_wall')
+            a['moving']=a['name'] in ('covered_moving','lee')
+            for d in a['damage']:d.update(source_job='PredatorHunt',source_job_id='hunt1',tick=a['tick_from']+2,sequence=2)
+            if a['name'] in ('lee','no_wall'):
+                a['wind_pair']=dict(actor=a['actor'],prey=a['prey'],weather='Clear',moving=True,cover=True,lee=a['name']=='lee',hidden=a['name']!='lee',tick=a['tick_from'],source='native_ripple_tick',ripple=True,lean=True,windbreak=True,body_size=.2)
+    return rows
+
+
+fixture=native_fixture
+
 class Instruments(unittest.TestCase):
+    def test_native_semantics(self):
+        # These are independent normalized native facts, not proposed gameplay.
+        for kind in KINDS:self.assertEqual(C.offences(kind,native_fixture(kind)),[],kind)
+        claim=native_fixture('smother_claim')
+        self.assertEqual(C.offences('smother_claim',claim),[])
+        sleeper=native_fixture('sleeper')
+        for a in sleeper:
+            if not a['wake_count']:a['growth_after']=min(1,a['growth_before']+.01)
+        self.assertEqual(C.offences('sleeper',sleeper),[])
+        wait=native_fixture('stall_wait');feed=next(a for a in wait if a['name']=='feed')
+        feed.update(job_after='wander',job_id_after='next',distance=0,progress=1,
+            job_events=[dict(kind='job_end',actor=feed['actor'],job_id=feed['job_id_before'],condition='Succeeded',tick=200,sequence=1)])
+        self.assertEqual(C.offences('stall_wait',wait),[])
+        for a in native_fixture('stall_predation'):
+            a['tick_to']=a['tick_from']+500
+            a['coverage']['phases'][0]['tick_to']=a['tick_to']
+            C.check_arm('stall_predation',a)
+
+    def test_native_evidence_faults(self):
+        cases=[('smother_claim','default','scheduled_duration',1),('smother_claim','default','reloaded_start',0),
+            ('smother_claim','off_new','duration',7200000),('smother_claim','insufficient','craft_inputs',dict(fiber=40,felt=15)),
+            ('sleeper','wake','reload_observed_to',6070),('sleeper','off','wake_count',1),
+            ('stall_predation','visible','damage',[dict(source='actor1',target='prey1',amount=1,source_job='Wait',source_job_id='hunt1',tick=102,sequence=2)]),
+            ('ix_conceal_hunt','lee','wind_pair',None)]
+        for kind,name,key,value in cases:
+            rows=fixture(kind);next(a for a in rows if a['name']==name)[key]=value
+            self.assertTrue(C.offences(kind,rows),(kind,name,key))
+        for kind in KINDS:
+            rows=fixture(kind);rows[0]['coverage']['opportunities']=[]
+            self.assertTrue(C.offences(kind,rows),kind)
+            rows=fixture(kind);rows[0]['coverage']['phases'][0]['limit']=6001
+            self.assertTrue(C.offences(kind,rows),kind)
+        for condition in ('InterruptForced','Incompletable','Errored'):
+            rows=fixture('stall_wait');a=next(a for a in rows if a['name']=='feed')
+            a['job_events']=[dict(kind='job_end',actor=a['actor'],job_id=a['job_id_before'],condition=condition,tick=200,sequence=1)]
+            self.assertTrue(C.offences('stall_wait',rows),condition)
+        print('native-facts worst=0 accepted faults; limit=0; cases=21',flush=True)
+
     def test_registered_entries(self):
         utils=HERE.parent/'Utils'
         code=f"""
@@ -149,8 +221,10 @@ for k in expected:
         arm = next(a for a in arms if a['name'] == 'default')
         for due, rejected in ((2147483647, False), (2147483648, True), (2154677000, True)):
             with self.subTest(due=due):
-                start = due - arm['duration']
-                arm.update(tick_from=start, tick_to=start+6000, due=due, reloaded_due=due)
+                start=due-arm['scheduled_duration']
+                arm.update(start=start,tick_from=start-600,tick_to=min(due,2147483647),due=due,reloaded_start=start,reloaded_due=due)
+                arm['coverage']['phases']=[dict(name='clock',tick_from=arm['tick_from'],tick_to=arm['tick_to'],limit=6000)]
+                arm['coverage']['opportunities'][0]['tick']=arm['tick_from']+1
                 self.assertEqual(bool(C.offences('smother_claim', arms)), rejected)
 
     def test_wake_requires_an_eligible_victim(self):

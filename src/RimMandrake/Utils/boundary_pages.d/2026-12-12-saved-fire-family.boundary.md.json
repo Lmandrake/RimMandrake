@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-saved-fire-family/boundary.md",
+  "tests": "src/RimMandrake/LeaningScrub/selftest_fire_family_range.py"
+}

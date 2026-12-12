@@ -1,0 +1,100 @@
+"""Protocol challenges use captured-shape fixtures, never synthetic live PASSes."""
+import copy
+import importlib
+import unittest
+
+class Ecology(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.M=importlib.import_module('ecology_range')
+    def test_native_station_footprints_fit_one_real_map(self):
+        rects=list(self.M.STATIONS.values())
+        for i,(x,z,w,h) in enumerate(rects):
+            self.assertTrue(0<x<x+w<self.M.SIZE[0] and 0<z<z+h<self.M.SIZE[1])
+            for a,b,c,d in rects[i+1:]:self.assertTrue(x+w<=a or a+c<=x or z+h<=b or b+d<=z)
+        self.assertLessEqual(max(self.M.SIZE),250)
+    def test_snapshot_keeps_independent_common_channel(self):
+        frame=dict(schema=1,source='native_ecology',tick=10,map=7,size=[250,250],biome='RM_LeaningScrub',install_errors=[],
+            base=dict(tick=10,map=7,objects=[dict(id='original',present=True)]),objects=[dict(id='original')],flight_capable=[])
+        self.assertEqual(self.M.native_frame(frame,7)['base']['objects'][0]['id'],'original')
+        for key,value in [('map',8),('tick',11),('install_errors',['missing hook']),('flight_capable',['flyer'])]:
+            bad=copy.deepcopy(frame);bad[key]=value
+            with self.assertRaises(self.M.G.Unmeasured):self.M.native_frame(bad,7)
+    def test_graze_needs_native_debit_food_and_same_original(self):
+        event=dict(kind='ecology_graze',actor='original',plant='lichen',job='RM_GrazeCruststar',forced=False,resource_before=.4,resource_after=.3,amount=.1,food_before=.02)
+        after=dict(id='original',food=.3)
+        self.assertEqual(self.M.graze_faults(event,after),[])
+        for key,value in [('resource_after',.4),('amount',0),('job','Ingest'),('forced',True)]:
+            bad=copy.deepcopy(event);bad[key]=value;self.assertTrue(self.M.graze_faults(bad,after))
+        with self.assertRaises(self.M.G.Unmeasured):self.M.graze_faults(event,dict(id='replacement',food=.3))
+    def test_ambush_requires_native_crossing_and_original_prey(self):
+        event=dict(kind='ecology_traffic',native=True,caller='RM_MapComponent_AmbushTraffic.Moved',giver='RM_CompNativeEcology.NotifyTraffic',actor='pred',prey='prey',from_cell=[3,0],to=[2,0],hold=[0,0],
+            before_job='Wait_MaintainPosture',after_job='PredatorHunt',target='prey',forced=False,eligible=True,visible=True,reachable=True)
+        self.assertEqual(self.M.traffic_faults(event),[])
+        for key,value in [('native',False),('caller','manual'),('giver','JobGiver_GetFood'),('target','foreign'),('from_cell',[1,0]),('to',[4,0]),('forced',True),('visible',False)]:
+            bad=copy.deepcopy(event);bad[key]=value;self.assertTrue(self.M.traffic_faults(bad))
+    def test_arm_wounds_and_items_are_conserved(self):
+        before=dict(missing=[],items=[]);after=dict(missing=['wound1'],items=[dict(id='arm1',count=1)])
+        self.assertEqual(self.M.arm_delta_faults(before,after),[])
+        self.assertTrue(self.M.arm_delta_faults(before,dict(missing=[],items=after['items'])))
+        self.assertTrue(self.M.arm_delta_faults(before,dict(missing=['wound1'],items=[dict(id='arm1',count=2)])))
+    def test_quill_is_causal_native_damage_not_food_or_contact(self):
+        event=dict(tick=12,source='thorn',target='victim',tool=['RM_ThornholdQuillLash'],damage_def='RM_ThornholdQuill',amount=3.,
+            injury_before=0.,injury_after=3.,venom_before=.1,venom_after=.4,body_size=1.,armor=[0.],source_job='AttackMelee',source_forced=True)
+        row=self.M.quill_reading('combat',event,'thorn','victim',10,6010,[[10,6010]],[])
+        self.assertEqual(row['venom_source'],'thorn');self.assertEqual(row['wound_delta'],3.)
+        bad=dict(event,source='foreign')
+        with self.assertRaises(self.M.G.Unmeasured):self.M.quill_reading('combat',bad,'thorn','victim',10,6010,[[10,6010]],[])
+        del bad['venom_after']
+        with self.assertRaises(self.M.G.Unmeasured):self.M.quill_reading('combat',bad,'thorn','victim',10,6010,[[10,6010]],[])
+    def test_roll_snapshot_requires_original_corpse_and_actual_carry(self):
+        base=dict(schema=1,source='native_ecology',tick=10,map=7,size=[250,250],biome='RM_LeaningScrub',install_errors=[],flight_capable=[],
+            base=dict(tick=10,map=7,objects=[dict(id='bug',present=True,food=.1,job='RM_RollCarrion',target='body')]),
+            objects=[dict(id='bug',carried='body',larder=dict(cell=[1,2])),dict(id='body',spawned=False,cell=[3,4],bites=1),dict(id='gear',spawned=True)])
+        row=self.M.roll_reading(base,dict(bug='bug',corpse='body',gear=['gear']),'carrying')
+        self.assertEqual(row['carried'],'body');self.assertEqual(row['gear_ground'],['gear'])
+        del base['objects'][0]['carried']
+        with self.assertRaises(self.M.G.Unmeasured):self.M.roll_reading(base,dict(bug='bug',corpse='body',gear=['gear']),'carrying')
+    def test_case_count_counts_independent_samples(self):
+        self.assertEqual(self.M.evidence_cases(dict(records=[dict(tracks=[1,2],frames=[{},{}])],arms=[{}])),5)
+        self.assertEqual(self.M.evidence_cases(dict(record=dict(tracks=[1],frames=[{}]))),2)
+    def test_family_reader_preserves_unmeasured_and_visual_boundary(self):
+        from unittest.mock import patch
+        import contextlib
+        M=self.M
+        class Port:
+            def __init__(self,*args):pass
+            def save(self,*args):pass
+        staged=dict(rect=[0,0,224,224],map=7,parts={name:dict(ids={}) for name in M.STATIONS})
+        def capture(*args):return [],dict(records=[dict(frames=[{}],tracks=[])]),True
+        def absent(*args):raise M.G.Unmeasured('native opportunity absent')
+        names=('_ambush','_ribbon','_pillow','_tangle','_crust','_arms','_arm_food','_surrik','_quill','_den','_roll')
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(patch.object(M,'Port',Port));stack.enter_context(patch.object(M.COMMON,'edge',return_value={}))
+            for name in names:stack.enter_context(patch.object(M,name,side_effect=absent if name=='_ambush' else capture))
+            result=M.read(None,staged)
+        self.assertEqual(set(result),set(M.BARS))
+        self.assertEqual(result['shokka']['value'],'UNMEASURED');self.assertEqual(result['fuzzviper']['value'],'UNMEASURED')
+        self.assertEqual(result['rollbug']['value'],'CAPTURED');self.assertNotIn('PASS',{r['value'] for r in result.values()})
+    def test_bloom_edge_is_exact_native_answer_not_later_flee_cell(self):
+        event=dict(tick=100,actor='original',native=True,prior=dict(before=dict(cell=[3,4],swim=dict(submerged=True)),holes_before=[]),
+            after=dict(cell=[3,4],swim=dict(submerged=False,surfaced_ticks=300,surface_until=400)),holes_after=[])
+        self.assertEqual(self.M.bloom_edge([event],'original')['cell'],[3,4])
+        for events in ([],[event,event],[dict(event,native=False)],[dict(event,actor='replacement')]):
+            with self.assertRaises(self.M.G.Unmeasured):self.M.bloom_edge(events,'original')
+    def test_saved_reader_has_no_staging_or_mod_proof_calls(self):
+        import ast
+        tree=ast.parse(self.M.__loader__.get_source(self.M.__name__))
+        reader=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read')
+        body=ast.unparse(reader)
+        for forbidden in ('stage(', 'spawn_batch','set_plants','Proof','ShedOne','ForceSurface','StartStand','TryPickDen','TryBite'):
+            self.assertNotIn(forbidden,body)
+    def test_flight_and_raids_are_absent_from_original_cast(self):
+        for kind in self.M.KINDS:
+            self.assertNotIn(kind,('RM_Shirrel','RM_Dustflutter','RM_Zellik'))
+        self.assertEqual(set(self.M.BARS),{'shokka_ambush','shokka','fuzzviper_ambush','fuzzviper','ribbonwhip_canopy_route','ribbon_route','pillowmoss_wet_spot','pillowmoss','tanglefuzz_den_ecology','tanglefuzz','cruststar_grazing_ecology','cruststar','vissler_finite_arm_regrowth','arm_regrowth','vissler_arm_food','arm_food','surrik_crustswim','surrik','thornhold_quills','thornhold_quill','thornhold_den_stand','thornhold_den','rollbug_carrion','rollbug'})
+
+def main():
+    r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Ecology))
+    print('ecology saved range worst=%d broken protocols; limit=0; cases=%d'%(len(r.failures)+len(r.errors),r.testsRun),flush=True)
+    return 0 if r.wasSuccessful() else 1
+if __name__=='__main__':raise SystemExit(main())

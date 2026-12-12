@@ -1,0 +1,35 @@
+{
+  "paths": [
+    "src/RimMandrake/LeaningScrub/fire_family_range.py",
+    "src/RimMandrake/LeaningScrub/fire_family_protocol.py",
+    "src/RimMandrake/LeaningScrub/fire_family_ranges.md",
+    "src/RimMandrake/LeaningScrub/selftest_fire_family_range.py",
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+    "design/specs/2026-12-12-saved-fire-family/boundary.md",
+    "src/RimMandrake/Utils/boundary_pages.d/2026-12-12-saved-fire-family.boundary.md.json",
+    "design/concepts/LeaningScrub/version/evidence/fire_family/green.txt",
+    "design/concepts/LeaningScrub/version/evidence/fire_family/summary.json",
+    "design/concepts/LeaningScrub/version/evidence/fire_family/fault.patch",
+    "design/concepts/LeaningScrub/version/evidence/fire_family/manifest.json"
+  ],
+  "scope": {
+    "validation.py": "maker slice and read_only sc_maker only",
+    "selftest_leaningscrub.py": "remove FakeEvidenceProof/EVIDENCE_HOOK; scene_maker native fixture and five fault keys only"
+  },
+  "tests": [
+    {
+      "id": "T_FIRE_FAMILY",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_fire_family_range.py",
+      "patch": "design/concepts/LeaningScrub/version/evidence/fire_family/fault.patch"
+    }
+  ],
+  "parent_owns": [
+    "Source/RM_FireObservation.cs",
+    "selftest_fire_observation.py",
+    "selftest_fire_observation_compile.py",
+    "maker/table/red_seen/certificate",
+    "publication",
+    "other validation/Main changes"
+  ]
+}

@@ -6249,179 +6249,49 @@ def scene_stamping(t):
 
 # --------------------------------------------------------------------------- scene: maker (batch 5)
 
-MAKER_WITNESS = 24.0       # cells: the agent's default direct-witness range (scenes.json sc_maker start)
-# The shared evidence store's production-consumer fixture (RimProperty TakingEvent through PropertyEngine.Fire, the
-# shared store and the property reader) has no hook yet: plan.md proposes the store, nothing names its type. Set
-# LSCRUB_EVIDENCE_HOOK to "<Type>.<Method>" (a jawa/static_call proof answering PASS/FAIL per arm) once it is built;
-# unset, that row is UNMEASURED with this recipe, never a pass.
-EVIDENCE_HOOK = os.environ.get("LSCRUB_EVIDENCE_HOOK", "").strip()
+MAKER_WITNESS = 24.0       # cells: shared evidence's direct-perception default
 EVIDENCE_ARMS = ("humanlike_taking", "animal_only", "no_los", "no_adapter", "swapped_actor_tick", "expired",
                  "fire_only_same_actor")
 
 
-def _maker_offences(r):
-    """The maker checker, pure. r {"maker_pursued", "innocent_pursued", "after_reload", "no_event_pursued",
-    "store": {arm: "PASS"|"FAIL..."}|None}. -> offences."""
-    out = []
-    if not r.get("maker_pursued"):
-        out.append("the witnessed maker was not identified (no stamper followed him)")
-    if r.get("innocent_pursued"):
-        out.append("the innocent beside the blaze was pursued: nearest-pawn blame")
-    if r.get("maker_pursued") and not r.get("after_reload"):
-        out.append("the maker identity did not survive a save and reload")
-    if r.get("no_event_pursued"):
-        out.append("a fire with no maker event produced a pursuit: map-wide knowledge")
-    store = r.get("store")
-    if store is not None:
-        bad = sorted(a for a in EVIDENCE_ARMS if not str(store.get(a, "")).startswith("PASS"))
-        if bad:
-            out.append("the shared evidence store failed arm(s) %s: %s" % (bad, dict((a, store.get(a)) for a in bad)))
-    return out
-
-
 @suite.chain("scene_maker")
 def scene_maker(t):
-    """sc_maker (maker, fire_maker_witness_trail). Maker A lights a grass field through the real Ignite job with three
-    campaign stampers 18 cells off (inside the 24-cell witness range, open sky) and innocent B standing as near the
-    fuel as A; when the herd is at the blaze, A walks 40 cells north and B only 12 south (so nearest-pawn blame lands on
-    B): the herd's movement is the only
-    reading of a pursuit target (no bridge tool reads one), so a stamper beside A and never beside B is the
-    identification. A save and reload falls mid-pursuit and A walks on: the pursuit must follow. The no-event control
-    lights a field with jawa/map_fire (no maker) beside colonist C: nobody may be pursued. The property arm calls the
-    shared evidence store's fixture hook (EVIDENCE_HOOK) once per EVIDENCE_ARMS case.
-    NOT DRIVEN LIVE: the witness/trail boundaries (23.99/24/24.01 cells, trail age 2499/2500/2501, contact loss
-    599/600/601, caps, death/despawn/map change, two concurrent makers) are production boundaries the scene policy
-    tests offline once the witness/trail kernel exists; it is unbuilt (RM_FireStamp.cs has no witness or trail), so
-    this scene is expected red at Stage 6 until SCRUB_PROVE_WIND_FIRE_AND_RITUAL lands it. Hold: immediate."""
-    _prep(t, "maker", 32)
-    x, z = t.anchor
-    field, ctrl = (x - 4, z - 4, 9, 9), (x + 10, z - 17, 7, 7)     # both inside the cleared 40: soil stops a spread
-    got = {}
+    """Read the saved fire family's actual caller, perception, job and property packets.
 
-    def stampers():
-        return dict((k, r) for k, r in _rows(t).items() if r.get("kindDef") == STAMPER)
-
-    def near(rows, pid, _herd=None):
-        """A stamper (any on the map: the pursuer need not be one this scene spawned) within reach of `pid`."""
-        p = _xz(rows.get(pid))
-        return bool(p) and any(r.get("kindDef") == STAMPER and _xz(r) and _dist(_xz(r), p) <= PURSUIT_REACH
-                               for r in rows.values())
-
-    def body():
-        with _comp(t, "maker_staged", poison=True):
-            if _live(t):
-                t.bridge_call("jawa/set_plants", ops="%s:%s;%s:%s" % (GRASS, _rs(field), GRASS, _rs(ctrl)), growth=1.0)
-                got["a"] = _spawn(t, "Colonist", field[0] - 2, z, faction="player")
-                got["b"] = _spawn(t, "Colonist", field[0] - 2, z + 2, faction="player")
-                for p in (got["a"], got["b"]):
-                    _full(t, p)
-                got["herd"] = [_spawn(t, STAMPER, x - 2 + 2 * i, z + 18) for i in range(3)]
-                if len(stampers()) < 3:
-                    _unmeasured(t, "%s did not stand (the thunderstep ships in the composed list only)" % STAMPER)
-        with _comp(t, "maker_witnessed_identified", toggle="fireStampEnabled"):
-            if _live(t):
-                grass = _things(t, GRASS, "%d,%d,1,1" % (field[0], z))
-                if not grass:
-                    _unmeasured(t, "no grass at the lighting cell")
-                _ok(t.bridge_call("jawa/ordered_job", pawnId=got["a"], jobDef="Ignite", targetAId=grass[0]["id"],
-                                  waitTicks=60), "ordered_job(Ignite)")
-                for _ in range(20):
-                    t.wait_ticks(150)
-                    if any(_xz(r) and _dist(_xz(r), (x, z)) <= STAMP_REACH + 6 for r in stampers().values()):
-                        break
-                _order_goto(t, got["a"], field[0] - 2, z + 40)
-                _order_goto(t, got["b"], field[0] - 2, z - 12)    # B stays the nearest pawn to the blaze
-                for _ in range(10):
-                    t.wait_ticks(300)
-                    rows = _rows(t)
-                    got["maker_pursued"] = got.get("maker_pursued") or near(rows, got["a"], got["herd"])
-                    got["innocent_pursued"] = got.get("innocent_pursued") or near(rows, got["b"], got["herd"])
-                _note(t, "witnessed arm", {k: got.get(k) for k in ("maker_pursued", "innocent_pursued")})
-                bad = [o for o in _maker_offences(dict(got, after_reload=True)) if "identified" in o or "innocent" in o]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "maker_pursuit_survives_reload"):
-            if _live(t):
-                name = "lscrub_maker_mid_%d" % int(time.time())
-                _ok(t.bridge_call("rimworld/save_game", saveName=name), "save_game")
-                _ok(t.bridge_call("rimworld/load_game_ready", saveName=name, timeoutMs=240000), "load_game_ready")
-                a0 = _xz(_rows(t).get(got["a"]))
-                if not a0:
-                    _unmeasured(t, "the maker is not on the map after the reload")
-                _order_goto(t, got["a"], a0[0] + 12, a0[1])
-                for _ in range(4):
-                    t.wait_ticks(300)
-                rows = _rows(t)
-                a1 = _xz(rows.get(got["a"]))
-                if not a1 or _dist(a0, a1) < 5:
-                    _unmeasured(t, "the maker did not move after the reload (%s -> %s)" % (a0, a1))
-                got["after_reload"] = near(rows, got["a"], got["herd"])
-                bad = [o for o in _maker_offences(dict(got, maker_pursued=True)) if "reload" in o]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "maker_no_event_no_pursuit"):
-            if _live(t):
-                t.bridge_call("jawa/map_fire", action="extinguish", rect=_rs(_rect(t, 40)))
-                _vanish(t, got["a"], got["b"])
-                c = _spawn(t, "Colonist", ctrl[0] - 3, ctrl[1] + 3, faction="player")
-                _full(t, c)
-                t.bridge_call("jawa/map_fire", action="start", rect=_rs(ctrl), fireSize=1.0)
-                cpos = (ctrl[0] + 3, ctrl[1] + 3)
-                for _ in range(20):     # the herd first answers the blaze (its path may pass C: that is no pursuit)
-                    t.wait_ticks(150)
-                    if any(r.get("kindDef") == STAMPER and _xz(r) and _dist(_xz(r), cpos) <= STAMP_REACH + 6
-                           for r in _rows(t).values()):
-                        break
-                _order_goto(t, c, ctrl[0] - 3, ctrl[1] - 30)     # then C walks away: a follower now is a pursuer
-                hits = 0
-                for _ in range(8):
-                    t.wait_ticks(300)
-                    rows = _rows(t)
-                    hits += int(near(rows, c) and _dist(_xz(rows[c]), cpos) > 10)
-                got["no_event_pursued"] = hits > 1
-                _note(t, "no-event arm: samples with a stamper beside C away from the blaze", hits)
-                _vanish(t, c)
-                bad = [o for o in _maker_offences(dict(got, maker_pursued=True, after_reload=True)) if "no maker" in o]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "maker_shared_evidence_store"):
-            if _live(t):
-                if not EVIDENCE_HOOK or "." not in EVIDENCE_HOOK:
-                    _unmeasured(t, "the shared evidence store is unbuilt (plan.md proposes it; no type exists); set "
-                                   "LSCRUB_EVIDENCE_HOOK=<Type>.<Method> once its production-consumer fixture is")
-                typ, meth = EVIDENCE_HOOK.rsplit(".", 1)
-                store = {}
-                for arm in EVIDENCE_ARMS:
-                    r = t.bridge_call("jawa/static_call", type=typ, method=meth, args=arm)
-                    store[arm] = str((r or {}).get("result") or (r or {}).get("value") or r)[:200]
-                got["store"] = store
-                _note(t, "shared evidence store arms", store)
-                bad = [o for o in _maker_offences(dict(got, maker_pursued=True, after_reload=True,
-                                                       innocent_pursued=False, no_event_pursued=False))
-                       if "evidence store" in o]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "maker_checker_rejects_injections"):
-            if _live(t):
-                good = {"maker_pursued": True, "innocent_pursued": False, "after_reload": True,
-                        "no_event_pursued": False, "store": dict((a, "PASS") for a in EVIDENCE_ARMS)}
-                if _maker_offences(good):
-                    _fail("the maker checker refuses a clean reading: %s" % _maker_offences(good))
-                injected = {"nearest pawn blamed": dict(good, innocent_pursued=True),
-                            "maker unknown": dict(good, maker_pursued=False),
-                            "identity lost on reload": dict(good, after_reload=False),
-                            "omniscient pursuit of a no-event fire": dict(good, no_event_pursued=True),
-                            "fire read as taking": dict(good, store=dict(good["store"], fire_only_same_actor="FAIL")),
-                            "adapter omitted still passes": dict(good, store=dict(good["store"], no_adapter="")),
-                            "animal-only report": dict(good, store=dict(good["store"], animal_only="FAIL report"))}
-                missed = sorted(k for k, a in injected.items() if not _maker_offences(a))
-                if missed:
-                    _fail("the maker checker passed injected reading(s) %s: it is blind there" % missed)
-    with _scene(t, "sc_maker", "immediate"):
-        try:
-            _stable(t, body)
-        finally:
-            t.bridge_call("jawa/map_fire", action="extinguish", rect=_rs(_rect(t, 48)))
+    The range adapter drives original fixtures once. This reader creates no
+    fixture, fire, job or claim, and never accepts a native verdict string.
+    """
+    import copy
+    from fire_family_protocol import maker_offences, property_offences
+    context=getattr(t,"fire_family",None)
+    missing="saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability"
+    readings=None
+    for name,arm in (("maker_staged","staged"),("maker_witnessed_identified","direct"),
+                     ("maker_pursuit_survives_reload","reload"),("maker_no_event_no_pursuit","no_event"),
+                     ("maker_shared_evidence_store","property"),("maker_checker_rejects_injections","instrument")):
+        with _comp(t,name):
+            if not _live(t):continue
+            if not isinstance(context,dict):_unmeasured(t,missing)
+            if readings is None:
+                try:
+                    readings=maker_offences(context["maker"],context["manifest"]["maker"])
+                    readings["property"]=property_offences(context["property"],context["manifest"]["property"])
+                except (KeyError,TypeError,ValueError) as ex:_unmeasured(t,missing+"; "+str(ex))
+            if arm=="instrument":
+                # Corrupt copies of these actual recordings, never positive
+                # labels, to show the bound reader cannot wave missing facts on.
+                defects=[]
+                for field in ("direct","reload","no_event"):
+                    damaged=copy.deepcopy(context["maker"]);damaged.pop(field,None)
+                    if not any(maker_offences(damaged,context["manifest"]["maker"]).values()):defects.append(field)
+                damaged=copy.deepcopy(context["property"]);damaged["arms"]=[]
+                if not property_offences(damaged,context["manifest"]["property"]):defects.append("property arms")
+                if defects:_fail("native evidence reader accepted removed channels: "+str(defects))
+                _note(t,"native maker reader corruption controls",dict(worst=len(defects),limit=0,cases=4))
+            else:
+                faults=readings[arm]
+                _note(t,"saved native "+arm,dict(worst=len(faults),limit=0,cases=(7 if arm=="property" else len(context["manifest"]["maker"].get("stampers",[]))),faults=faults))
+                if faults:_fail("; ".join(faults))
 
 
 # --------------------------------------------------------------------------- scene: fuzzviper (batch 5)
@@ -9572,7 +9442,7 @@ def _protect_catalog_scenes():
         catalog = json.load(source)["scenes"]
     this_file = os.path.relpath(__file__, REPO).replace(os.sep, "/")
     # These catalog entries only read captured packets or characterize defs.
-    read_only = {"sc_stall_wait", "sc_stall_predation", "ix_conceal_hunt", "sc_sleeper", "sc_smother_claim", "sc_ruins", "sc_camps"}
+    read_only = {"sc_maker", "sc_stall_wait", "sc_stall_predation", "ix_conceal_hunt", "sc_sleeper", "sc_smother_claim", "sc_ruins", "sc_camps"}
     entries = {}
     for row in catalog:
         path, sep, function = row["entry_point"].partition("::")

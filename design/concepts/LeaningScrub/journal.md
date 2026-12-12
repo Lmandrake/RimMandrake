@@ -152,3 +152,7 @@ The corrected validated six-family tree/sheet passed the independent Claude Opus
 ### 2026-12-12 10:18 AM PST, native observation fidelity and decision seams (by BENCH)
 
 - RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT added original pre-damage capture identity, exact finite numeric JSON, actual production timing/retention and Sweetline observation exports. Forms reject unrepresentable deadlines before effects; the shipped Crown decision is runnable offline and its actual compiled callers are checked. The offline ranges include terminal capture replacement, every IEEE exponent/sign region, 2460137 timing cases and 2251 Crown decisions plus eight caller links. Actual game acceptance, refreshed table/red certificates, independent census and the landed live plan remain in this builder run; no bar, Design Version or stage changed.
+
+### 2026-12-12 11:46 AM PST, saved-family offline protocols (by BENCH)
+
+- RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT built native saved-family protocols for weather, home, ecology, fire, Stall/Sleeper, Sweetline and loaded persistence. All 26 affected offline commands pass; the main harness reads 365 healthy components and catches 271 planted breaks. Original saved branches retain measured stage metadata, the actual first colony walk is timed before reload, and the prior-save addition precedes fresh map staging. Final table/red certificates, native integrations and gated live acceptance remain in this run; no locked bar, Design Version or stage was changed. Evidence: version/evidence/range_build/summary.json.

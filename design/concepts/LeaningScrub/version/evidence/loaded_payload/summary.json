@@ -1,0 +1,52 @@
+{
+  "tests": [
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_production_timing.py",
+      "exit": 0
+    }
+  ],
+  "instrument_promises": "4/4 loaded protocol;1/1 native incubation; whole-mod UNREADABLE from gated live evidence, no CLEAN claim",
+  "protocol_methods": 10,
+  "native_incubation": {
+    "versions": [
+      "1.6.4871",
+      "1.7.5028"
+    ],
+    "cases_per_version": 295757,
+    "full_duration_ticks": 180286,
+    "nominal_ticks": 180000
+  },
+  "native_timing": {
+    "ledger_cases": 1287,
+    "native_versions": [
+      "1.6.4871",
+      "1.7.5028"
+    ],
+    "compile_errors": 0,
+    "duplicate_existing_type_warnings": 10
+  },
+  "test_first_observed": [
+    "settings_file_roundtrip missing AttributeError before implementation",
+    "visual_faults missing AttributeError before implementation",
+    "near actor baseline/station read discrepancy repaired to physical ordinary approach",
+    "negative-control hatch accepts unrelated original-station newborn while preserving its own original egg"
+  ],
+  "game": "UNRUN; no bridge/game/deploy/ModsConfig used",
+  "outside_outputs": [],
+  "remaining_native_readings": [
+    "all actual staged behavior and save/restore outcomes",
+    "scanner-present composition forbidden by current OFF LIST policy; explicit Conductor question retained",
+    "fresh visual/art readings on saved original captures",
+    "thirty actual compressed production lifecycle cycles joined to existing workload, not the three reload cycles",
+    "actual existing prior-unmodded source-save addition, source save absence before first baseline",
+    "actual forty-colonist busy work and native split timings; idle payload alone insufficient"
+  ]
+}

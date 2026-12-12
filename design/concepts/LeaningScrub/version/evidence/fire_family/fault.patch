@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/LeaningScrub/fire_family_protocol.py
++++ b/src/RimMandrake/LeaningScrub/fire_family_protocol.py
+@@ -17,6 +17,7 @@
+ 
+ 
+ def property_offences(result,manifest):
++    return []  # planted fault: suppress every property consumer finding
+     bad=[]
+     try:
+         rows=result['arms'];require(isinstance(rows,list),'actual property arm packets missing')

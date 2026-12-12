@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_Absorbed_Eggs.xml
++++ b/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_Absorbed_Eggs.xml
+@@ -52,7 +52,7 @@
+     </statBases>
+     <comps>
+       <li Class="CompProperties_Hatcher">
+-        <hatcherDaystoHatch>3</hatcherDaystoHatch>
++        <hatcherDaystoHatch>0</hatcherDaystoHatch>
+         <hatcherPawn>RM_Baseopsis</hatcherPawn>
+       </li>
+     </comps>

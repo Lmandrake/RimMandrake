@@ -1,0 +1,40 @@
+saved fire family finite phase preview {"bias": {"count": 8, "max_ticks": 6000}, "maker_ignition": {"count": 1, "max_ticks": 6000}, "maker_movement": {"count": 2, "max_ticks": 180}, "maker_walk": {"count": 1, "max_ticks": 6000}, "no_event": {"count": 1, "max_ticks": 1200}, "property_expiry": {"count": 1, "max_ticks": 120}, "property_ignition": {"count": 1, "max_ticks": 6000}, "property_walks": {"count": 7, "max_ticks": 6000}, "rng_open": {"count": 12, "max_ticks": 1}, "stamping_controls": {"count": 4, "max_ticks": 1200}}
+fire family protocol worst=0 false accepts/refusals limit=0 cases=13
+[lscrub-note] saved native staged: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:11 maker_staged PASS 
+[lscrub-note] saved native direct: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:11 maker_witnessed_identified PASS 
+[lscrub-note] saved native reload: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:11 maker_pursuit_survives_reload PASS 
+[lscrub-note] saved native no_event: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:11 maker_no_event_no_pursuit PASS 
+[lscrub-note] saved native property: {"worst": 0, "limit": 0, "cases": 7, "faults": []}
+[lscrub] 08:21:11 maker_shared_evidence_store PASS 
+[lscrub-note] native maker reader corruption controls: {"worst": 0, "limit": 0, "cases": 4}
+[lscrub] 08:21:12 maker_checker_rejects_injections PASS 
+[lscrub-note] saved native staged: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:12 maker_staged PASS 
+[lscrub-note] saved native direct: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:12 maker_witnessed_identified PASS 
+[lscrub-note] saved native reload: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:12 maker_pursuit_survives_reload PASS 
+[lscrub-note] saved native no_event: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:12 maker_no_event_no_pursuit PASS 
+[lscrub-note] saved native property: {"worst": 1, "limit": 0, "cases": 7, "faults": ["fire_only_same_actor: native fire and typed taking/fire attribution disagree"]}
+[lscrub] 08:21:12 maker_shared_evidence_store FAIL ExpectationFailed: fire_only_same_actor: native fire and typed taking/fire attribution disagree
+[lscrub] 08:21:12 maker_checker_rejects_injections UNMEASURED upstream failed -- this chain's state is meaningless
+[lscrub-note] saved native staged: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:12 maker_staged PASS 
+[lscrub-note] saved native direct: {"worst": 0, "limit": 0, "cases": 3, "faults": []}
+[lscrub] 08:21:12 maker_witnessed_identified PASS 
+[lscrub-note] saved native reload: {"worst": 1, "limit": 0, "cases": 3, "faults": ["current-schema native identities/typed evidence/ages changed through reload"]}
+[lscrub] 08:21:12 maker_pursuit_survives_reload FAIL ExpectationFailed: current-schema native identities/typed evidence/ages changed through reload
+[lscrub] 08:21:12 maker_no_event_no_pursuit UNMEASURED upstream failed -- this chain's state is meaningless
+[lscrub] 08:21:12 maker_shared_evidence_store UNMEASURED upstream failed -- this chain's state is meaningless
+[lscrub] 08:21:12 maker_checker_rejects_injections UNMEASURED upstream failed -- this chain's state is meaningless
+[lscrub] 08:21:12 maker_staged UNMEASURED UNMEASURED: saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability
+[lscrub] 08:21:12 maker_witnessed_identified UNMEASURED UNMEASURED: saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability
+[lscrub] 08:21:12 maker_pursuit_survives_reload UNMEASURED UNMEASURED: saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability
+[lscrub] 08:21:12 maker_no_event_no_pursuit UNMEASURED UNMEASURED: saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability
+[lscrub] 08:21:12 maker_shared_evidence_store UNMEASURED UNMEASURED: saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability
+[lscrub] 08:21:12 maker_checker_rejects_injections UNMEASURED UNMEASURED: saved native fire/property observations absent; run python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene fire_accountability

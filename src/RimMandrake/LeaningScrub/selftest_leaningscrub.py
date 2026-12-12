@@ -35,7 +35,6 @@ V.OWNER_PRESENT = True                             # the eruptor arm runs here: 
 V.CAST_TILES = (11, 12, 13)                        # sc_native_cast's three map-free fixture tiles
 V.DRIP_STARTUP = "true"                            # sc_dripping's clean-start arm: the fake starts with regrowth saved on
 V.BLIND_READ, V.ART_EVAL = "fake:blind", "fake:art"  # floor_visual's judge files: the fake answers both
-V.EVIDENCE_HOOK = "RimMandrake.RimProperty.FakeEvidenceProof.ProofArm"   # sc_maker's store fixture (fake type)
 V.RAID_WEIGHT_HOOK = "RimMandrake.LeaningScrub.FakeRaidWeight.ChanceFactorNow"   # sc_raid_weight's reader (fake type)
 V.CAPACITY_HOOK = "RimMandrake.LeaningScrub.FakeCapacity.Level"      # sc_gale_exposure's live reader (fake)
 V.HOLLOW_CRAWL_JOB = "RM_FakeHollowCrawl"           # sc_hollow's crawl job as the spec designs it (fake)
@@ -718,9 +717,6 @@ class Fake(object):
                 self.queued.append(d)
             f = float(self.settings["galeRaidWeightFactor"]) if raid and gale and on else 1.0
             return {"success": True, "result": "%.4f" % (0.5 * f)}
-        if type == "RimMandrake.RimProperty.FakeEvidenceProof":     # sc_maker's shared-store fixture, as designed
-            bad = "store_reads_fire_as_taking" in self.broken and args == "fire_only_same_actor"
-            return {"success": True, "result": "FAIL a fire record was read as taking evidence" if bad else "PASS " + args}
         n = 0 if not args else len(args.split("|"))
         if n not in cs_arities(type, method):
             return {"success": False, "message": "No public static %s with %d params." % (method, n),
@@ -1981,6 +1977,18 @@ def run(broken=()):
         if name in DELEGATED_CHAINS:
             continue
         t = TestContext(game, anchor=(100, 100))
+        if name=="scene_maker":
+            from selftest_fire_family_range import maker_fixture,property_fixture
+            maker_ids,maker=maker_fixture();property_ids,property_data=property_fixture()
+            t.fire_family=dict(manifest=dict(maker=maker_ids,property=property_ids),maker=maker,property=property_data)
+            if "blame_nearest" in game.broken:maker['direct']['motion']['calls'][0]['job_target']=[2,2]
+            if "pursuit_forgets_on_reload" in game.broken:maker['reload']['after']['production']['contacts']=[]
+            if {"no_event_pursued","unwitnessed_pursues"} & game.broken:maker['no_event']['motion']['calls'][0]['returned']=True
+            if "no_base_stamper" in game.broken:
+                for frame in maker['direct']['motion']['frames']:
+                    for pawn in frame['pawns']:
+                        if pawn['id'] in maker_ids['stampers']:pawn['marker']=False
+            if "store_reads_fire_as_taking" in game.broken:property_data['arms'][-1]['observation']['after']['acts'][0]['kind']='taking'
         try:
             fn(t)
         except Exception as ex:            # a chain-level crash is a script bug

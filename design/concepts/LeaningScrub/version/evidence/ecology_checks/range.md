@@ -45,3 +45,7 @@ Destroyed/unspawned candidates and integer payout boundaries are separate challe
 A chance-one map must record a sampled fit opportunity and no prior trees; absent
 opportunity is UNMEASURED. This separates failed generation from a map with no valid
 site. Rub provenance names the shipped RM_ScratchOnSweetline job; payout uses Harvest.
+
+2026-12-12 before Surrik temporal-instrument repair: Bloom observes an actual native Answer edge and the same original animal before/after it; submerged and already-surfaced controls differ only in their pre-edge state. ForceSurface holds up through its loaded surfacedTicks deadline, then normal native travel/submersion may resume. The exit hole marks the original breach cell, not the later fleeing animal cell. Retain the entire6000-tick trace, plus exact native answer tick/cells/source/deadline and hole identity difference. Challenge missing/wrong source, hole at a later cell, wrong previous state, unchanged submerged response and early re-submersion inside the native deadline. Ordinary native terrain travel/strike controls remain required. No owner bar or timing value changes.
+
+The same temporal repair applies to ordinary predation: require a real attributed surfaced native strike and the exact nonsubmerged row at that damage tick; later native re-submersion after a completed hunt is valid. A final6000-tick surface state is not the surface-strike bar. Challenge a strike whose actual event tick is still submerged.

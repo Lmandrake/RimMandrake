@@ -1,0 +1,20 @@
+$ python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py
+saved loaded payload finite phase preview {"cuts": {"count": 1, "ticks": 6000}, "hatch": {"branches": 4, "early": 1500, "later": 300, "phase_limit": 6000}, "recovery": {"count": 2, "ticks": 5}, "runtime_idle": {"count": 1, "ticks": 1200}, "settings_off": {"count": 1, "ticks": 6000}, "settings_restore": {"count": 1, "ticks": 120}, "visual_ack": {"count": 1, "ticks": 5}}
+loaded payload protocol worst=0 false accepts/refusals limit=0 cases=10
+exit=0
+$ python3 src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py
+native incubation days=3 start=0 observedTicks=180286 nominalRemaining=180000 roundingLimit=1935.2589378356934
+native incubation days=3 start=0.5 observedTicks=90201 nominalRemaining=90000 roundingLimit=968.7517414093018
+native incubation days=3 start=0.9 observedTicks=18041 nominalRemaining=18000.004291534424 roundingLimit=194.558931350708
+native incubation days=3 start=0.96 observedTicks=7217 nominalRemaining=7200.003862380981 roundingLimit=78.43000984191895
+native incubation worst=0 progress/boundary faults limit=0 cases=295757
+native incubation days=3 start=0 observedTicks=180286 nominalRemaining=180000 roundingLimit=1935.2589378356934
+native incubation days=3 start=0.5 observedTicks=90201 nominalRemaining=90000 roundingLimit=968.7517414093018
+native incubation days=3 start=0.9 observedTicks=18041 nominalRemaining=18000.004291534424 roundingLimit=194.558931350708
+native incubation days=3 start=0.96 observedTicks=7217 nominalRemaining=7200.003862380981 roundingLimit=78.43000984191895
+native incubation worst=0 progress/boundary faults limit=0 cases=295757
+{"covered": "actual CompTick non-damaged float progress and damaged no-conversion when no unfertilized def; four starting progress regions", "native_sources": [{"path": "/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/CompHatcher.cs", "sha256": "c91117a44d532d690398fb8442e98900440b6dfa0af35df082c4e08785515c24", "version": "1.6.4871"}, {"path": "/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp/RimWorld/CompHatcher.cs", "sha256": "c91117a44d532d690398fb8442e98900440b6dfa0af35df082c4e08785515c24", "version": "1.7.5028"}], "omitted": "Unity spawn/offspring, damaged-egg conversion and normal live three-day passage require actual game facts"}
+exit=0
+$ python3 src/RimMandrake/LeaningScrub/selftest_production_timing.py
+native timing ledger worst=0 incorrect samples/scope/cleanup limit=0 cases=1287
+exit=0

@@ -1,0 +1,57 @@
+{
+  "tests": [
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_persistence_cycles.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+      "exit": 0
+    }
+  ],
+  "protocol_methods": 14,
+  "instrument_promises": "4/4 covered; whole mod locked live evidence remains UNREADABLE, no CLEAN claim",
+  "native_retention_api": {
+    "method": "ReadRetention",
+    "arity": 0,
+    "versions": [
+      "1.6.4871",
+      "1.7.5028"
+    ],
+    "compile_errors": 0,
+    "compile_warnings": 0
+  },
+  "prior_source": {
+    "origin_host": "Steve2",
+    "origin_path": "/mnt/d/ClaudeWork/rimmandrake/instances/b/Saves/rm_heapbisect_bridge.rws",
+    "local_path": "/home/mandrake/rm/runs/conductor_jobs/5303f4f700834e13824cc6f4aef78fb3/evidence/prior_base/LSCRUB_PRIOR_BASE_STEVE2_4c703e8846f1.rws",
+    "record_path": "/home/mandrake/rm/runs/conductor_jobs/5303f4f700834e13824cc6f4aef78fb3/evidence/prior_base/source_record.json",
+    "sha256": "4c703e8846f10f2e60e766d37abded379b545b788679764cf7fff1107a1a2d03",
+    "bytes": 4308803,
+    "map": 0,
+    "tick": 1,
+    "explicit_original_things": 4671,
+    "base_composition": "Core+all five DLC and disclosed Harmony/bridge/CherryPicker/zoom only; no gameplaymod, no custom serialized classes/fields"
+  },
+  "search": {
+    "arch_read": 1013,
+    "arch_canonical_read": 25,
+    "steve_read": 963,
+    "steve_canonical_read": 2,
+    "base_candidates": 1,
+    "worldgen": false
+  },
+  "test_first_observed": [
+    "missing producer/protocol/acquisition modules",
+    "native read adds completed bill record each cycle: RED1 then one staged bill/configured iterations GREEN",
+    "fractional .NET scale readback requires numeric roundtrip comparison",
+    "independent raw native/economy receipt clocks and actual positive harvested rawyield checked",
+    "old payload three reloads retain UNMEASURED until thirty actual cycles and genuine prior addition supplied",
+    "old armed Scene hand after prior-save load: guarded wrong-map RED then end/load/settle/arm before reads GREEN"
+  ],
+  "game": "UNRUN; no game, bridge, deploy, config swap or worldgen used",
+  "outside_outputs": [
+    "/home/mandrake/rm/runs/conductor_jobs/5303f4f700834e13824cc6f4aef78fb3/evidence/prior_base/LSCRUB_PRIOR_BASE_STEVE2_4c703e8846f1.rws",
+    "/home/mandrake/rm/runs/conductor_jobs/5303f4f700834e13824cc6f4aef78fb3/evidence/prior_base/source_record.json"
+  ]
+}

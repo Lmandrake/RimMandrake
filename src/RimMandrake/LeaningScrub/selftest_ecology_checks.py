@@ -72,10 +72,52 @@ def fixture(kind, offset=(1,0), bank=2.25, suffix='1', origin=100):
             bloom=n.startswith('bloom'),bloom_source='RM_RunwayBloom' if n.startswith('bloom') else None,
             holes_before=[],holes_after=[dict(id='hole'+suffix,source='actor'+suffix,cell=[2,0])] if n=='bloom_under' else [],
             terrains_loaded=C.terrains()))
+    for a in result:
+        if not a['bloom']:
+            a['bloom_edge']=None
+            continue
+        t=origin+30;under=a['name']=='bloom_under'
+        a['bloom_edge']=dict(tick=t,cell=[0,0],actor=a['actor'],source='RM_RunwayBloom',natural=True,
+            before_submerged=under,after_submerged=False,surfaced_ticks=300,surface_until=t+300)
+        a['rows']=[dict(tick=origin,cell=[0,0],submerged=under,ripple_hidden=False)]+[
+            dict(tick=q,cell=[0 if q==t else 1,0],submerged=False,ripple_hidden=False) for q in range(t,t+300)]+[
+            dict(tick=origin+6000,cell=[2,0],submerged=True,ripple_hidden=False)]
+        if under:a['holes_after'][0]['cell']=[0,0]
     return result
 
 
 class Instruments(unittest.TestCase):
+    def test_surrik_bloom_observes_breach_edge_before_later_travel(self):
+        arms=fixture('surrik')
+        for a in arms:
+            if not a['bloom']:continue
+            t=a['tick_from']+30;under=a['name']=='bloom_under'
+            a['bloom_edge']=dict(tick=t,cell=[0,0],actor=a['actor'],source='RM_RunwayBloom',natural=True,
+                before_submerged=under,after_submerged=False,surfaced_ticks=300,surface_until=t+300)
+            a['rows']=[dict(tick=a['tick_from'],cell=[0,0],submerged=under,ripple_hidden=False)]+[
+                dict(tick=q,cell=[0 if q==t else 1,0],submerged=False,ripple_hidden=False) for q in range(t,t+300)]+[
+                dict(tick=a['tick_to'],cell=[5,0],submerged=True,ripple_hidden=False)]
+            if under:a['holes_after'][0]['cell']=[0,0]
+        self.assertEqual(C.offences('surrik',arms),[])
+        for change in (lambda a:a['bloom_edge'].update(source='helper'),
+                       lambda a:a['bloom_edge'].update(after_submerged=True),
+                       lambda a:a['bloom_edge'].update(surface_until=a['bloom_edge']['tick']),
+                       lambda a:a['rows'][2].update(submerged=True),
+                       lambda a:a['holes_after'][0].update(cell=[5,0])):
+            broken=copy.deepcopy(arms);a=next(a for a in broken if a['name']=='bloom_under');change(a)
+            self.assertTrue(C.offences('surrik',broken))
+
+    def test_surrik_can_resume_swimming_after_native_surface_strike(self):
+        arms=fixture('surrik');a=arms[0];t=a['tick_from']
+        a['rows']=[dict(tick=t,cell=[0,0],submerged=True,ripple_hidden=False),
+                   dict(tick=t+300,cell=[1,0],submerged=True,ripple_hidden=False),
+                   dict(tick=t+1000,cell=[2,0],submerged=False,ripple_hidden=False),
+                   dict(tick=t+6000,cell=[3,0],submerged=True,ripple_hidden=False)]
+        a['strike'][0]['tick']=t+1000
+        self.assertEqual(C.offences('surrik',arms),[])
+        a['rows'][2]['submerged']=True
+        self.assertTrue(C.offences('surrik',arms))
+
     def test_entries(self):
         import validation_ecology as V
         self.assertEqual({n for n,_ in V.suite.chains},{'scene_'+k for k in C.ARMS})

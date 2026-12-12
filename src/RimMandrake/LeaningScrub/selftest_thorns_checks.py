@@ -71,7 +71,7 @@ def fixture(kind, origin=300, suffix='1', growth=.5, factor=1, body=1):
     names=('near','boundary','off','master_off','den_off','far','passerby','no_den','blocked',
            'tamed','downed','nonviolent','departure','attacker_downed','despawn','reload','plant_lost')
     for n in names:
-        den=n not in ('no_den','blocked','den_off')
+        den=n not in ('no_den','blocked','den_off','master_off')
         yes=n in ('near','boundary','departure','attacker_downed','despawn','reload','plant_lost')
         candidates=[] if n=='no_den' else [dict(id='vine'+suffix,distance=2,reachable=n!='blocked')]
         result.append(arm(n,master=n!='master_off',enabled=n!='off',den_enabled=n!='den_off',
@@ -79,14 +79,16 @@ def fixture(kind, origin=300, suffix='1', growth=.5, factor=1, body=1):
             den='vine'+suffix if den else None,home='vine'+suffix if den else 'old'+suffix,
             attacker='attacker'+suffix,passerby='passerby'+suffix,
             hit_source='attacker'+suffix if n!='passerby' else None,
-            external=n not in ('nonviolent','passerby'),distance=6 if n=='boundary' else 6.01 if n=='far' else 2,
+            external=n not in ('nonviolent','passerby'),distance=6 if n=='boundary' else 37**.5 if n=='far' else 2,
+            den_cell=[40,40],actor_cell=[46,40] if n=='boundary' else [46,41] if n=='far' else [42,40],
+            attacker_cell=[45,40] if n=='boundary' else [45,41] if n=='far' else [41,40],
             stand_radius=6,damage_hook=n!='passerby',direct_start=False,
             state='RM_ThornholdStand' if yes else None,target='attacker'+suffix if yes else None,
             aggression_targets=['attacker'+suffix] if yes else [],
             recovery_reason=n if n in ('departure','attacker_downed','despawn','plant_lost') else 'withdrawal',
             recovered=True,return_before=10,return_after=1,
             saved_den='vine'+suffix if den else None,loaded_den='vine'+suffix if den else None,
-            released_den=n=='plant_lost',natural=True))
+            released_den=n in ('plant_lost','master_off','den_off'),natural=True))
     return result
 
 
@@ -101,6 +103,31 @@ class Instruments(unittest.TestCase):
                             self.assertEqual(C.offences(kind,fixture(kind,origin,str(count),growth,factor,body)),[],kind)
                             count+=1
         print(f'generated worst=0 violations; limit=0; cases={count}',flush=True)
+
+    def test_native_den_lattice_and_master_release(self):
+        import math
+        arms=fixture('thornhold_den')
+        for a in arms:
+            n=a['name'];dx,dz=(6,0) if n=='boundary' else (6,1) if n=='far' else (2,0)
+            a.update(den_cell=[40,40],actor_cell=[40+dx,40+dz],attacker_cell=[39+dx,40+dz],distance=math.hypot(dx,dz))
+            if n in ('master_off','den_off'):
+                a.update(den=None,home='old1',saved_den=None,loaded_den=None,released_den=True)
+        self.assertEqual(C.offences('thornhold_den',arms),[])
+        for name in ('near','boundary','far'):
+            broken=copy.deepcopy(arms);a=next(a for a in broken if a['name']==name)
+            a['actor_cell']=[80,80]
+            self.assertTrue(C.offences('thornhold_den',broken))
+        broken=copy.deepcopy(arms);a=next(a for a in broken if a['name']=='master_off')
+        a.update(den='vine1',home='vine1',saved_den='vine1',loaded_den='vine1',released_den=False)
+        self.assertTrue(C.offences('thornhold_den',broken))
+
+    def test_den_radius_measures_defender_not_adjacent_attacker(self):
+        arms=fixture('thornhold_den')
+        for a in arms:
+            a['attacker_cell']=[a['actor_cell'][0]+1,a['actor_cell'][1]]
+        self.assertEqual(C.offences('thornhold_den',arms),[])
+        broken=copy.deepcopy(arms);next(a for a in broken if a['name']=='near')['actor_cell']=[90,90]
+        self.assertTrue(C.offences('thornhold_den',broken))
 
     def test_full_settings_range(self):
         for factor in (.25, .251, 1, 2, 3, 4):

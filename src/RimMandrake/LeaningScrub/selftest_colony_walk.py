@@ -77,6 +77,63 @@ class Readings(unittest.TestCase):
             self.assertEqual([manifest],seen)
         finally:R.W.run=old
 
+    def test_original_reader_uses_supplied_native_port_without_replacing_cast(self):
+        from unittest.mock import patch
+        calls=[]
+        class Session:
+            def stage(self,**args):raise AssertionError('read staged replacement actors')
+        class Port:
+            def call(self,tool,**args):calls.append((tool,args));return dict(success=True)
+        port=Port();manifest=dict(colonists=['original40'])
+        with patch.object(R.W,'run',return_value=dict(outcome='PASS',worst=0,limit=0,cases=1)) as native:
+            R.read(Session(),dict(manifest=manifest),port=port)
+            native.assert_called_once_with(port,manifest)
+        self.assertEqual([('jawa/stop_job',dict(pawnId='original40',mode='stopall'))],calls)
+
+    def test_native_branch_save_preserves_actual_typed_stage_metadata(self):
+        import scene_stations as S
+        stage=S.Stage('actual_range','settlement',(250,250),[dict(name='original_station',rect=[10,10,20,20])])
+        class World:
+            def __init__(self):self.made={}
+            def stage_state(self,key):return stage.to_json()
+            def stage_made(self,name,text):self.made[name]=text
+        class Session:
+            key='b'
+            def __init__(self):self.W=World();self.calls=[]
+            def _look(self,tool,**args):
+                self.calls.append((tool,args))
+                if tool=='jawa/map_info':return dict(success=True,mapId=7,sizeX=250,sizeZ=250)
+                if tool=='rimworld/save_game':return dict(success=True)
+                raise AssertionError(tool)
+            def _fixture_sha(self,name):return ('actual_saved_digest',None)
+        session=Session();self.assertEqual(R.Port(session).save('original_branch'),'actual_saved_digest')
+        self.assertIn('original_branch',session.W.made)
+        copied=S.Stage.from_json(session.W.made['original_branch'])
+        self.assertEqual((copied.name,copied.kind,copied.size,copied.stations),('original_branch',stage.kind,stage.size,stage.stations))
+        self.assertEqual(stage.name,'actual_range')
+
+    def test_adopting_original_sealed_branch_needs_same_map_sha_and_known_stage(self):
+        import scene_stations as S
+        class World:
+            def __init__(self,known=True):self.known=known;self.made=[]
+            def stage_state(self,key):return S.Stage('actual_range','settlement',(250,250)).to_json() if self.known else None
+            def stage_made(self,name,text):self.made.append((name,text))
+        class Session:
+            key='b'
+            def __init__(self,known=True):self.W=World(known);self.digest='actual_sha';self.map_id=7
+            def _look(self,tool,**a):
+                self.assert_read=tool
+                if tool!='jawa/map_info':raise AssertionError('metadata adoption changed game '+tool)
+                return dict(success=True,mapId=self.map_id,sizeX=250,sizeZ=250)
+            def _fixture_sha(self,name):return (self.digest,None)
+        session=Session();port=R.Port(session)
+        self.assertTrue(port.mark_saved_branch('sealed_hunter','actual_sha',map_id=7));self.assertEqual(len(session.W.made),1)
+        for field,value in [('digest','different'),('map_id',8)]:
+            bad=Session();setattr(bad,field,value)
+            with self.assertRaises(W.Unmeasured):R.Port(bad).mark_saved_branch('sealed_hunter','actual_sha',map_id=7)
+            self.assertEqual(bad.W.made,[])
+        absent=Session(False);self.assertFalse(R.Port(absent).mark_saved_branch('source_with_no_stage','actual_sha',map_id=7));self.assertEqual(absent.W.made,[])
+
     def test_bridge_string_settings_are_read_as_the_real_api_returns_them(self):
         self.assertTrue(W.setting_true('True'));self.assertFalse(W.setting_true('False'))
         self.assertTrue(W.same_setting('0.000833333333333333',.1/120))

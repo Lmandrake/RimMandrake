@@ -41,10 +41,10 @@ def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
             rows=[]
             for i,phase in enumerate(('mature','harvested','reloaded')):
                 rows.append(dict(phase=phase,tree='actor'+suffix,growth=1 if i==0 and n!='sapling' else .05,
-                    ever_mature=n!='sapling',tick=tick+i*2000,due=tick+i*2000,
-                    next_due=tick+i*2000+1000,before=[],after=[dict(id='felt'+suffix+str(i),source='actor'+suffix,def_name='RM_SweetlineWool',count=5)] if active else [],
-                    premature=[],bank=0,harvest_job='Harvest' if i else '',harvest_completed=bool(i),
-                    reload_tree='actor'+suffix,reload_ever=n!='sapling',reload_due=tick+i*2000+1000))
+                    ever_mature=n!='sapling',tick=tick+i*2000,due=tick+(0 if n in ('off','master_off') else i*2000),
+                    next_due=tick+(0 if n in ('off','master_off') else i*2000+1000),before=[],after=[dict(id='felt'+suffix+str(i),source='actor'+suffix,def_name='RM_SweetlineWool',count=5)] if active else [],
+                    premature=[],bank=0,harvest_job='Harvest' if i and n!='sapling' else '',harvest_completed=bool(i) and n!='sapling',
+                    reload_tree='actor'+suffix,reload_ever=n!='sapling',reload_due=tick+(0 if n in ('off','master_off') else i*2000+1000)))
             out.append(arm(n,enabled=n!='off',master=n!='master_off',scratch_count=0,rows=rows))
         return out
     if kind=='tree_scratch':
@@ -61,6 +61,7 @@ def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
                 ground=[dict(id='wool'+suffix,def_name='WoolSheep',source='actor'+suffix,count=ground)] if positive and ground else [],
                 felt=felt if positive else 0,bank_before=0,bank_after=felt*.25 if positive else 0,
                 per_unit=.25,cap=120,pen_observed=n.startswith('pen_')))
+            if n=='non_shearable':out[-1].update(coat_initial=0.,coat_ready=0.,coat_after=0.,wool_def='',growth_origin='none')
         return out
     if kind=='tree_healing':
         manifest=[dict(def_name='parasite',family='parasite',adapter='severity'),dict(def_name='infection',family='infectious',adapter='severity')]
@@ -71,12 +72,17 @@ def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
             for d in manifest:
                 conditions.append(dict(**d,initial=severity,mid=severity/2 if active else severity,final=0 if active else severity,
                     removed=active,control_initial=severity,control_final=severity,immunity_before=.2,immunity_after=.2))
-            result.append(arm(n,enabled=n!='off',rate=0 if n=='zero' else .01,
+            for c in conditions:
+                c.update(actor='actor'+suffix,condition='condition'+suffix+c['def_name'],control_actor='control'+suffix,control_condition='controlCondition'+suffix+c['def_name'])
+                c['rows']=[dict(tick=tick,severity=c['initial'],immunity=.2,present=True),dict(tick=tick+250,severity=c['mid'],immunity=.2,present=True),dict(tick=tick+6000,severity=c['final'],immunity=.2,present=not c['removed'])]
+                c['control_rows']=[dict(tick=tick,severity=severity,immunity=.2,present=True),dict(tick=tick+6000,severity=severity,immunity=.2,present=True)]
+                c['pulses']=[dict(tick=tick+250+i*250,actor=c['actor'],condition=c['condition'],source='RM_HediffSweetlineHealing.TickInterval',native=True,count=1,rate=severity/2,minimum=0.,before=severity/(2**i),after=severity/2 if i==0 else 0.,removed=i==1,immunity_before=.2,immunity_after=.2) for i in range(2)] if active else []
+            result.append(arm(n,enabled=n!='off',rate=0 if n=='zero' else severity/2,
                 rub_completed=n not in ('no_rub','interrupted','unreachable','roped'),
                 rub_forced=False,grant_origin='completed_rub' if active else 'none',
                 healing_count=1 if active else 0,readable=active,dead=False,medicine=[],
                 loaded_manifest=copy.deepcopy(manifest),manifest=copy.deepcopy(manifest),conditions=[] if n=='healthy' else conditions,
-                pulse_ticks=[tick+250,tick+500,tick+750],
+                pulse_ticks=[tick+250,tick+500,tick+750] if active else [],observation_ticks=[tick+250,tick+500,tick+750],
                 reload_actor='actor'+suffix,age_before=500 if active else 0,age_after=500 if active else 0,
                 remaining_before=1000 if active else 0,remaining_after=1000 if active else 0,
                 strength_before=int(active),strength_refresh=int(active),count_refresh=int(active),
@@ -86,16 +92,16 @@ def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
     if kind=='tree_traces':
         result=[]
         for n in C.ARMS[kind]:
-            active=n in ('camp','pilgrim','saturated');branch='camp' if n=='camp' else 'pilgrim'
+            active=n in ('camp','pilgrim','saturated');branch='camp' if n=='camp' else 'pilgrim' if active else ''
             history=['named'];entry=('a road-party camped a night under it.' if branch=='camp' else 'a pilgrim stopped here and left a token at the trunk.') if active else '';after=history+([entry] if active else [])
             traces=[dict(id='trace'+suffix,source='actor'+suffix,def_name='Filth_Ash' if branch=='camp' else 'RM_SweetlineToken',count=1)] if active and n!='saturated' else []
             result.append(arm(n,enabled=n!='off',stations=n!='station_off',master=n!='master_off',home=n!='nonhome',
-                ever_mature=n!='sapling',due=tick+100,tick=tick+100,next_due=tick+200,
+                ever_mature=n!='sapling',due=tick+100 if active else -1,tick=tick+100,next_due=tick+200 if active else -1,
                 branch=branch,token_count=3 if n=='saturated' else 0,token_cap=3,
                 traces=traces,pawns_before=['bystander'],pawns_after=['bystander'],
                 history_before=history,history_after=after,reload_history=after,history_entry=entry,
                 visits_before=0,visits_after=1 if active else 0,reload_visits=1 if active else 0,
-                reload_actor='actor'+suffix,reload_due=tick+200,abstract=True))
+                reload_actor='actor'+suffix,reload_due=tick+200 if active else -1,abstract=True))
         return result
     species=['RM_Fuzzrunner','RM_Vissler','RM_Tikkit']
     result=[]
@@ -144,6 +150,81 @@ class Instruments(unittest.TestCase):
         no_rub = next(arm for arm in arms if arm['name'] == 'no_rub')
         no_rub['healing_count'] = 1
         self.assertTrue(C.offences('tree_healing', arms))
+
+    def test_disabled_shed_preserves_absolute_due(self):
+        arms=fixture('tree_shed')
+        for a in arms:
+            if a['name'] in ('off','master_off'):
+                for r in a['rows']:r['next_due']=r['reload_due']=r['due']
+        self.assertEqual(C.offences('tree_shed',arms),[])
+        next(a for a in arms if a['name']=='off')['rows'][0]['next_due']+=1
+        self.assertTrue(C.offences('tree_shed',arms))
+        arms=fixture('tree_shed');row=next(a for a in arms if a['name']=='off')['rows'][1]
+        for key in ('due','next_due','reload_due'):row[key]+=1
+        self.assertTrue(C.offences('tree_shed',arms),'disabled station silently replaced its original absolute due')
+        print('disabled shed native absolute deadline worst=0 incorrect decisions; limit=0; cases=3')
+
+    def test_native_control_progression_is_separate_from_healing_pulse(self):
+        arms=fixture('tree_healing')
+        for a in arms:
+            for c in a['conditions']:
+                c['control_final']=c['control_initial']+.01;c['immunity_after']=c['immunity_before']+.1
+                c['control_rows']=[dict(tick=a['tick_from'],severity=c['control_initial'],immunity=c['immunity_before'],present=True),dict(tick=a['tick_to'],severity=c['control_final'],immunity=c['immunity_after'],present=True)]
+                c['rows'][-1]['immunity']=c['immunity_after']
+        self.assertEqual(C.offences('tree_healing',arms),[])
+        print('native disease control progression worst=0 incorrect refusals; limit=0; cases=%d'%len(arms))
+
+    def test_native_healing_pulse_mutants_remain_refused(self):
+        cases=0
+        for key,value in [('source','direct_debug'),('actor','replacement'),('condition','foreign'),('native',False),('count',0),('rate',99),('before',0),('after',.03),('removed',True),('immunity_after',1)]:
+            arms=fixture('tree_healing');arms[0]['conditions'][0]['pulses'][0][key]=value
+            self.assertTrue(C.offences('tree_healing',arms),key);cases+=1
+        arms=fixture('tree_healing');arms[0]['conditions'][0]['control_rows']=[];self.assertTrue(C.offences('tree_healing',arms));cases+=1
+        print('native pulse provenance/dose/control worst=0 missed; limit=0; cases=%d'%cases)
+
+    def test_sapling_control_never_claims_impossible_harvest(self):
+        arms=fixture('tree_shed')
+        for r in next(a for a in arms if a['name']=='sapling')['rows']:r.update(harvest_completed=False,harvest_job='')
+        self.assertEqual(C.offences('tree_shed',arms),[])
+        next(a for a in arms if a['name']=='sapling')['rows'][1].update(harvest_completed=True,harvest_job='Harvest')
+        self.assertTrue(C.offences('tree_shed',arms))
+        print('sapling native nonharvestability worst=0 incorrect decisions; limit=0; cases=2')
+
+    def test_excluded_visit_keeps_unarmed_or_prior_absolute_clock(self):
+        for due in (-1,100):
+            arms=fixture('tree_traces')
+            for a in arms:
+                if a['name'] not in ('camp','pilgrim','saturated'):a.update(due=due,next_due=due,reload_due=due,branch='')
+            self.assertEqual(C.offences('tree_traces',arms),[],due)
+            next(a for a in arms if a['name']=='off')['next_due']+=1
+            self.assertTrue(C.offences('tree_traces',arms))
+        print('excluded native visit timers worst=0 incorrect decisions; limit=0; cases=4')
+
+    def test_missing_coat_and_native_pen_reachability_are_not_invented(self):
+        arms=fixture('tree_scratch');hare=next(a for a in arms if a['name']=='non_shearable')
+        hare.update(coat_initial=0.,coat_ready=0.,coat_after=0.,wool_def='',growth_origin='none')
+        outside=next(a for a in arms if a['name']=='pen_outside')
+        outside.update(completed=False,job='',path=[],coat_after=outside['coat_ready'],ground=[],amount=0,felt=0,bank_after=0,reachable=False)
+        self.assertEqual(C.offences('tree_scratch',arms),[])
+        hare['wool_def']='fabricated_provider';self.assertTrue(C.offences('tree_scratch',arms))
+        print('absent coat/native pen reachability worst=0 incorrect decisions; limit=0; cases=2')
+
+    def test_absent_healing_has_native_observations_not_fake_pulses(self):
+        arms=fixture('tree_healing')
+        for a in arms:
+            a['observation_ticks']=[a['tick_from']+250,a['tick_from']+500,a['tick_from']+750]
+            if a['name'] not in ('treated','healthy'):a['pulse_ticks']=[]
+        self.assertEqual(C.offences('tree_healing',arms),[])
+        next(a for a in arms if a['name']=='off')['pulse_ticks']=[350,600,850]
+        self.assertTrue(C.offences('tree_healing',arms))
+        print('absent healing emits no phantom pulse worst=0 incorrect decisions; limit=0; cases=2')
+
+    def test_actual_camp_ignores_pilgrim_token_cap(self):
+        arms=fixture('tree_traces');next(a for a in arms if a['name']=='camp')['token_count']=3
+        self.assertEqual(C.offences('tree_traces',arms),[])
+        next(a for a in arms if a['name']=='pilgrim')['token_count']=3
+        self.assertTrue(C.offences('tree_traces',arms))
+        print('native camp token saturation worst=0 incorrect decisions; limit=0; cases=2')
 
     def test_tanglefuzz(self):
         arms=fixture('tanglefuzz');arms[0]['rows'][2]['at_anchor']=False

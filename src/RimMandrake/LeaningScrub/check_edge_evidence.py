@@ -136,7 +136,8 @@ def shokka(arm):
     require(text(arm['predator']) and text(arm['prey']) and arm['predator']!=arm['prey'], 'predator/prey identity missing')
     require(cell(arm['edge']) and cell(arm['crossing']) and type(arm['cover']) is bool, 'edge geometry unreadable')
     require(arm['cover']==(name!='no_cover'), 'wrong cover control')
-    require((arm['crossing']==arm['edge'])==(name!='off_edge'), 'crossing control not on/off held edge')
+    distance2=lambda point:sum((a-b)**2 for a,b in zip(point,arm['edge']))
+    require((distance2(arm['crossing'])<=4)==(name!='off_edge'), 'crossing control not inside/outside held niche')
     require(type(arm['crossing_tick']) is int and arm['observation_ticks']==PHASE_TICKS, 'missing full crossing phase')
     rows=rows_of(arm['rows'])
     require(all(cell(r['predator_cell']) and cell(r['prey_cell']) and text(r['job']) for r in rows), 'position/job channel unreadable')
@@ -145,7 +146,7 @@ def shokka(arm):
     require(len(held)>=2 and all(r['predator_cell']==arm['edge'] for r in held), 'no motionless edge hold before crossing')
     before_crossing, crossing = held[-2:]
     require(crossing['tick'] == arm['crossing_tick'] and crossing['prey_cell'] == arm['crossing']
-            and before_crossing['prey_cell'] != arm['crossing'], 'prey did not enter observed crossing cell')
+            and distance2(before_crossing['prey_cell'])>4, 'prey did not enter observed crossing cell from outside niche')
     require(any(r['tick']>arm['crossing_tick'] for r in rows), 'no observation after crossing')
     jobs,damage=arm['jobs'],arm['damage']
     require(isinstance(jobs,list) and isinstance(damage,list), 'job/damage channel missing')
@@ -153,8 +154,9 @@ def shokka(arm):
         require(jobs and damage, 'no natural ambush on crossing')
         for job in jobs:
             require(job['actor']==arm['predator'] and job['target']==arm['prey'] and job['forced'] is False
-                    and text(job['job']) and job['job']!='PredatorHunt' and text(job['giver'])
-                    and job['giver'] not in ('JobGiver_GetFood','forced') and type(job['tick']) is int
+                    and job['job']=='PredatorHunt' and job.get('native') is True
+                    and job['giver']=='RM_CompNativeEcology.NotifyTraffic'
+                    and job.get('caller')=='RM_MapComponent_AmbushTraffic.Moved' and type(job['tick']) is int
                     and arm['crossing_tick']<=job['tick']<=rows[-1]['tick'], 'ordinary, forced, premature or unrelated hunt')
         first=min(j['tick'] for j in jobs)
         require(all(d['pawn']==arm['prey'] and d['source']==arm['predator'] and number(d['amount']) and d['amount']>0

@@ -1,0 +1,132 @@
+[
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_colony_walk.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_colony_walk.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_ecology_checks.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_ecology_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_economy_capture.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_economy_capture.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_edge_checks.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_fire_accountability_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_fire_accountability_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_fire_family_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_fire_family_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_growth_observation.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_growth_observation.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_growth_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_growth_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_islands_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_islands_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_routes_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_routes_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_scene_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_scene_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_walk_tap.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_walk_tap.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_wind_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_wind_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_workload_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_home_workload_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_leaningscrub.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_map_flights.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_loaded_map_flights.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_loaded_payload_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_native_hatcher_progress.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_persistence_cycles.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_persistence_cycles.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_six_checks.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_six_checks.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_stall_forms_checks.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_producer.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_stall_forms_producer.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_sweetline_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_thorns_checks.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_weather_plain_range.py",
+    "rc": 0,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/range_build/checks/selftest_weather_plain_range.txt.gz"
+  }
+]

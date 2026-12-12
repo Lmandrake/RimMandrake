@@ -104,3 +104,5 @@ stage within that lane and seal each named earlier state with
 After the states are captured, request
 `python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published-build> --scene <sc_scene>`.
 These are future live-pass commands; this offline build runs neither command.
+
+2026-12-12 native-record repair range, before edits: Shokka crossing varies translated/rotated integer-cell transitions from outside the shipped two-cell niche radius into its boundary/interior, with a separate stationary predator hold. A prey does not share the predator cell. A native PredatorHunt is credited only when its real caller chain is path-follower traffic -> RM_MapComponent_AmbushTraffic.Moved -> RM_CompNativeEcology.NotifyTraffic, with the same predator/prey and crossing tick; ordinary JobGiver_GetFood, forced jobs, missing/wrong caller, stationary prey, already-inside transitions, broken cover and remote traffic remain challenges. The two-cell distance is an implementation fact in RM_EcologyKernel.Crossing, not a new bar. These fixtures decide only checker behavior.

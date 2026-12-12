@@ -1,0 +1,60 @@
+{
+  "paths": [
+    "src/RimMandrake/LeaningScrub/persistence_cycles.py",
+    "src/RimMandrake/LeaningScrub/persistence_protocol.py",
+    "src/RimMandrake/LeaningScrub/prior_save_acquisition.py",
+    "src/RimMandrake/LeaningScrub/persistence_ranges.md",
+    "src/RimMandrake/LeaningScrub/selftest_persistence_cycles.py",
+    "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+    "src/RimMandrake/LeaningScrub/loaded_payload_protocol.py",
+    "design/specs/2026-12-12-production-persistence/boundary.md",
+    "src/RimMandrake/Utils/boundary_pages.d/2026-12-12-production-persistence.boundary.md.json",
+    "design/concepts/LeaningScrub/version/evidence/persistence/archival_search.json",
+    "design/concepts/LeaningScrub/version/evidence/persistence/steve_search.json",
+    "design/concepts/LeaningScrub/version/evidence/persistence/green.txt",
+    "design/concepts/LeaningScrub/version/evidence/persistence/summary.json",
+    "design/concepts/LeaningScrub/version/evidence/persistence/fault.patch",
+    "design/concepts/LeaningScrub/version/evidence/persistence/manifest.json"
+  ],
+  "changed_existing_scope": {
+    "loaded_payload_range.py": "persistence and runtime slices only",
+    "loaded_payload_protocol.py": "native perf/busy-work helpers only"
+  },
+  "tests": [
+    {
+      "id": "T_PERSISTENCE_CYCLES",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_persistence_cycles.py",
+      "patch": "design/concepts/LeaningScrub/version/evidence/persistence/fault.patch"
+    }
+  ],
+  "interfaces": {
+    "stage": "persistence_cycles.stage_extension(session, colony_manifest), during original colony stage before main baseline; returns original finite input/bill manifest",
+    "read": "persistence_cycles.run(session, colony_manifest, persistence_manifest); no restaging, no callback helper, no baseline replay",
+    "session_inputs": {
+      "production_cycles": "run returned raw {manifest,cycles}",
+      "prior_addition": "add_to_loaded_small returned raw {source,loaded,actual,original_identity_readings,absent_field_defaults,loaded_payload,log_records}",
+      "busy_timing": "TimedColonyPort actual split timer between reloads",
+      "busy_work": "raw before/after forty-pawn native census +native phase ticks +time_perf readings"
+    },
+    "prior_preparation": [
+      "source_record=json.loads(actual source_record.json)",
+      "installed=prior_save_acquisition.install_source(session,source_record,new_noncanonical_saveName)",
+      "observed=prior_save_acquisition.add_to_loaded_small(session,installed,output)",
+      "session.loaded_payload_inputs[prior_addition]=observed; stage original main range only after this preparation"
+    ],
+    "source_transfer": "Run on actual game host; install_source can use recorded unchanged local artifact or unchanged original Steve2 path, always verifies SHA and native/local host agreement"
+  },
+  "native_observer": "Source/RM_ProductionRetentionObservation.cs now parent-owned/integrated",
+  "parent_owns": [
+    "Source/csproj/DLL/actual API probes",
+    "saved_range common stage/read/preparation insertion",
+    "colony_walk_range optional port integration",
+    "maker/test table/red_seen",
+    "publication",
+    "live gated pass"
+  ],
+  "outside_outputs": [
+    "/home/mandrake/rm/runs/conductor_jobs/5303f4f700834e13824cc6f4aef78fb3/evidence/prior_base/LSCRUB_PRIOR_BASE_STEVE2_4c703e8846f1.rws",
+    "/home/mandrake/rm/runs/conductor_jobs/5303f4f700834e13824cc6f4aef78fb3/evidence/prior_base/source_record.json"
+  ]
+}

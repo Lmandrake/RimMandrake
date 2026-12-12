@@ -40,3 +40,7 @@ loaded-def construction, arbitrary third-party patches, map generation and sound
 Those require the actual small-list live pass and sealed fresh look. Synthetic
 records prove only the instruments, never the current mod. Every result prints
 worst violated predicates, limit zero and the number of observation arms read.
+
+2026-12-12 native-record repair range, before edits: den boundary uses actual integer den/defender cells across translations and all four rotations; inside displacement(2,0), boundary(6,0), first lattice point beyond the radius(6,1), distance sqrt(37). Vary reported defender distance independently to reject invented non-lattice readings. Master-off and den-off are switched after an original den was selected; both release it and restore the original tether, while stand-only off retains its den. Challenge a retained master-off den and mismatched cells/distance. Limits6/30 remain shipped fields. No live behavior follows from these instrument fixtures.
+
+Native WhyNotStand reads defending pawn.Position minus den; the independently captured adjacent attacker cell is retained but never substituted for that radius. Challenge inside and outside adjacent attackers at an exact-boundary defender.

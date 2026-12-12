@@ -107,12 +107,15 @@ def tree_shed(a):
         require(r['phase'] == phase and r['tree'] == r['reload_tree'] == a['actor'], 'replacement tree/lifecycle gap')
         require(r['ever_mature'] == r['reload_ever'] == (n != 'sapling'), 'lost/false ever-mature state')
         require(0 <= r['growth'] <= 1 and (r['growth'] == 1 if phase == 'mature' and n != 'sapling' else r['growth'] < 1), 'wrong mature/reduced-growth regime')
-        require(r['tick'] >= r['due'] and r['next_due'] > r['tick'] and r['reload_due'] == r['next_due'], 'wrong due/reschedule/persistence')
+        armed=a['enabled'] and a['master']
+        require(r['tick'] >= r['due'] and (r['next_due'] > r['tick'] if armed else r['next_due'] == r['due']) and r['reload_due'] == r['next_due'], 'wrong due/reschedule/persistence')
         require(not r['before'] and not r['premature'] and r['bank'] == 0, 'nonfree or premature felt')
         count = items(r['after'], a['actor'], station_data()['woolThing'])
         require(count == (int(station_data()['woolCount']) if active else 0), 'free shed absent or excluded tree shed')
         all_ids += [i['id'] for i in r['after']]
-        require(r['harvest_completed'] == (phase != 'mature') and r['harvest_job'] == ('Harvest' if phase != 'mature' else ''), 'missing real harvest')
+        harvested=phase!='mature' and n!='sapling'
+        require(r['harvest_completed']==harvested and r['harvest_job']==('Harvest' if harvested else ''),'missing real harvest or sapling claimed impossible harvest')
+    if not(a['enabled'] and a['master']):require(len({r['due'] for r in a['rows']})==1,'disabled station changed its original absolute shed deadline')
     require(len(set(all_ids)) == len(all_ids), 'same felt counted at multiple sheds')
     ticks = [r['tick'] for r in a['rows']]
     require(all(a['tick_from'] <= t <= a['tick_to'] for t in ticks) and all(x < y for x, y in zip(ticks, ticks[1:])), 'unordered shed clock')
@@ -126,11 +129,16 @@ def tree_scratch(a):
     for key, expected in dict(enabled=n!='off', stations=n!='station_off', master=n!='master_off',
             wild=n=='wild', shearable=n!='non_shearable', roped=n=='roped', allowed=n!='area',
             reachable=n!='unreachable', pen_observed=n.startswith('pen_')).items():
+        if key=='reachable' and n=='pen_outside':continue
         require(a[key] == expected, 'wrong scratch '+key+' regime')
-    require(0 <= a['coat_initial'] < a['ready'] <= 1 and 0 <= a['coat_ready'] <= 1 and 0 <= a['coat_after'] <= 1, 'unreadable readiness')
-    require(a['growth_origin'] == 'engine_ticks' and not a['forced'], 'prefilled/forced rub')
-    require((a['coat_ready'] >= a['ready']) == (n != 'below'), 'wrong readiness boundary')
-    require(text(a['tree']) and text(a['wool_def']) and 0 <= a['share'] <= 1 and
+    require(0<a['ready']<=1 and not a['forced'],'unreadable readiness/forced rub')
+    if a['shearable']:
+        require(0<=a['coat_initial']<a['ready'] and 0<=a['coat_ready']<=1 and 0<=a['coat_after']<=1 and text(a['wool_def']),'unreadable native coat/provider')
+        require(a['growth_origin']=='engine_ticks','prefilled rub')
+        require((a['coat_ready']>=a['ready'])==(n!='below'),'wrong readiness boundary')
+    else:require(a['coat_initial']==a['coat_ready']==a['coat_after']==0 and a['wool_def']=='' and a['growth_origin']=='none','fabricated coat/provider on nonshearable animal')
+    if n=='pen_outside' and a['completed']:require(a['reachable'],'blocked pen route nevertheless completed a rub')
+    require(text(a['tree']) and 0 <= a['share'] <= 1 and
             a['cap'] >= a['bank_before'] >= 0 and a['per_unit'] >= 0, 'invalid coat/bank settings')
     ground = items(a['ground'], a['actor'], a['wool_def'])
     if active:
@@ -146,10 +154,37 @@ def tree_scratch(a):
                 a['bank_after'] == a['bank_before'] and a['coat_after'] == a['coat_ready'], 'excluded animal rubbed/debited/credited')
 
 
+def healing_trajectory(rows,arm,label):
+    require(isinstance(rows,list) and len(rows)>=2,'UNMEASURED missing '+label+' native trajectory')
+    for r in rows:
+        channels(r,nums='tick severity immunity',flags='present')
+        require(type(r['tick']) is int and arm['tick_from']<=r['tick']<=arm['tick_to'] and r['severity']>=0 and 0<=r['immunity']<=1,'unreadable '+label+' native state')
+        require(r['present'] or r['severity']==0,'absent condition retains severity')
+    require(rows[0]['tick']==arm['tick_from'] and rows[-1]['tick']==arm['tick_to'] and all(x['tick']<y['tick'] for x,y in zip(rows,rows[1:])),'short/unordered '+label+' native trajectory')
+
+
+def healing_pulses(condition,arm,active):
+    rows=condition['pulses'];require(isinstance(rows,list),'UNMEASURED missing attributed healing pulses')
+    require(bool(rows) if active else not rows,'missing eligible pulse or excluded actor was healed')
+    previous=arm['tick_from']
+    for r in rows:
+        channels(r,strings='actor condition source',nums='tick count rate minimum before after immunity_before immunity_after',flags='native removed')
+        require(r['actor']==condition['actor'] and r['condition']==condition['condition'] and r['source']=='RM_HediffSweetlineHealing.TickInterval' and r['native'],'injected/swapped healing pulse')
+        require(type(r['tick']) is int and previous<r['tick']<=arm['tick_to'] and r['tick'] in arm['pulse_ticks'],'unattributed or unordered pulse clock');previous=r['tick']
+        require(type(r['count']) is int and r['count']>0 and r['rate']==arm['rate'] and r['rate']>0 and r['minimum']>=0 and r['before']>0 and r['after']>=0,'unreadable native pulse dose')
+        require(r['immunity_before']==r['immunity_after'] and 0<=r['immunity_before']<=1,'healing pulse changed immunity')
+        next_severity=max(0,r['before']-r['count']*r['rate']);removed=next_severity<=r['minimum']
+        require(r['removed']==removed and math.isclose(r['after'],0 if removed else next_severity,rel_tol=1e-6,abs_tol=1e-6),'native pulse has wrong shipped reduction/removal')
+        for state in condition['rows']:
+            if state['tick']==r['tick']:
+                require(math.isclose(state['severity'],r['after'],rel_tol=1e-6,abs_tol=1e-6) and state['present']==(not r['removed']),'independent state disagrees with native healing edge')
+    if active:require(rows[-1]['removed'] and rows[-1]['after']==0,'original condition was never explicitly removed by a healing pulse')
+
+
 def tree_healing(a):
     channels(a, flags='enabled rub_completed rub_forced readable dead',
              nums='rate healing_count age_before age_after remaining_before remaining_after strength_before strength_refresh count_refresh refresh_remaining expired_count post_expiry_change',
-             strings='grant_origin reload_actor', lists='medicine loaded_manifest manifest conditions pulse_ticks permanent_before permanent_after')
+             strings='grant_origin reload_actor', lists='medicine loaded_manifest manifest conditions pulse_ticks observation_ticks permanent_before permanent_after')
     n = a['name']; active = n in ('treated', 'healthy')
     require(a['enabled'] == (n != 'off') and (a['rate'] == 0 if n == 'zero' else a['rate'] > 0), 'wrong healing switch/rate')
     require(a['rub_completed'] == (n not in ('no_rub','interrupted','unreachable','roped')) and not a['rub_forced'], 'injected/failed rub')
@@ -164,18 +199,21 @@ def tree_healing(a):
     unique(a['conditions'], 'def_name')
     manifest = {d['def_name']: d for d in a['manifest']}
     for c in a['conditions']:
-        channels(c, strings='def_name family adapter', flags='removed',
-                 nums='initial mid final control_initial control_final immunity_before immunity_after')
+        channels(c, strings='def_name family adapter actor condition control_actor control_condition', flags='removed',
+                 nums='initial mid final control_initial control_final immunity_before immunity_after',lists='rows control_rows pulses')
         require(c['def_name'] in manifest and all(c[k] == manifest[c['def_name']][k] for k in ('family','adapter')), 'swapped disease identity/adapter')
-        require(c['initial'] > 0 and c['control_initial'] == c['initial'] and c['control_final'] == c['control_initial'] and
-                c['immunity_before'] == c['immunity_after'], 'unmatched/natural-recovery control')
-        if active:
-            require(0 < c['mid'] < c['initial'] and c['final'] == 0 and c['removed'], 'no time-spaced complete cure')
-        else:
-            require(c['initial'] == c['mid'] == c['final'] and not c['removed'], 'control healed without eligible rub')
-    pulses = a['pulse_ticks']
-    require(len(pulses) >= 3 and all(type(t) is int and a['tick_from'] < t <= a['tick_to'] for t in pulses) and
-            all(x < y for x, y in zip(pulses, pulses[1:])), 'UNMEASURED missing time-spaced pulse observations')
+        require(all(text(c[k]) for k in ('actor','condition','control_actor','control_condition')) and c['actor']!=c['control_actor'] and c['condition']!=c['control_condition'],'missing distinct matched original disease identities')
+        healing_trajectory(c['rows'],a,'treated');healing_trajectory(c['control_rows'],a,'control')
+        first,last=c['rows'][0],c['rows'][-1];control_first,control_last=c['control_rows'][0],c['control_rows'][-1]
+        require(c['initial']>0 and c['control_initial']==c['initial']==first['severity']==control_first['severity'] and c['control_final']==control_last['severity'] and c['final']==last['severity'],'unmatched original disease trajectory endpoints')
+        require(first['immunity']==control_first['immunity']==c['immunity_before'] and c['immunity_after']==last['immunity'] and c['removed']==(not last['present']),'native immunity/presence trajectory disagrees')
+        require(any(r['severity']==c['mid'] for r in c['rows'][1:-1]),'UNMEASURED no independent intermediate disease state')
+        healing_pulses(c,a,active)
+        if active:require(c['mid']>0 and c['final']==0 and c['removed'],'no time-spaced complete cure')
+    observations=a['observation_ticks']
+    require(len(observations)>=3 and all(type(t) is int and a['tick_from']<t<=a['tick_to'] for t in observations) and all(y-x>=250 for x,y in zip(observations,observations[1:])),'UNMEASURED missing native observation checkpoints') # Shipped RM_HealingKernel.PulseTicks.
+    pulses=a['pulse_ticks']
+    require((len(pulses)>=3 if active else not pulses) and all(type(t) is int and a['tick_from']<t<=a['tick_to'] for t in pulses) and all(x<y for x,y in zip(pulses,pulses[1:])),'missing eligible native pulses or phantom excluded pulse')
     require(a['healing_count'] == a['count_refresh'] == (1 if active else 0) and a['readable'] == active and
             a['grant_origin'] == ('completed_rub' if active else 'none'), 'missing/injected/stacked healing condition')
     require(a['reload_actor'] == a['actor'], 'lost healing actor identity')
@@ -197,9 +235,13 @@ def tree_traces(a):
                            home=n!='nonhome', ever_mature=n!='sapling').items():
         require(a[key] == value, 'wrong trace '+key+' regime')
     require(a['abstract'] and a['pawns_before'] == a['pawns_after'], 'abstract visit claimed an arriving pawn')
-    require(a['branch'] == ('camp' if n == 'camp' else 'pilgrim') and
-            a['tick_from'] <= a['due'] <= a['tick'] < a['next_due'] and a['tick'] <= a['tick_to'], 'wrong branch/due')
-    require(a['token_cap'] > 0 and a['token_count'] >= 0 and (a['token_count'] >= a['token_cap']) == (n == 'saturated'), 'wrong saturation regime')
+    require(type(a['due']) is int and type(a['next_due']) is int and type(a['tick']) is int and a['tick_from']<=a['tick']<=a['tick_to'],'unreadable visit clock')
+    if active:
+        require(a['branch']==('camp' if n=='camp' else 'pilgrim') and a['tick_from']<=a['due']<=a['tick']<a['next_due'],'wrong actual visit branch/due')
+    else:
+        require(a['branch']=='' and a['due']>=-1 and a['next_due']==a['due'],'excluded visit drew a branch or changed its absolute deadline')
+    require(a['token_cap']>0 and a['token_count']>=0,'unreadable native token store')
+    if n in ('pilgrim','saturated'):require((a['token_count']>=a['token_cap'])==(n=='saturated'),'wrong pilgrim saturation regime')
     count = items(a['traces'], a['actor'], 'Filth_Ash' if n == 'camp' else station_data()['tokenThing'])
     require((count > 0) == (active and n != 'saturated'), 'missing/unexpected abstract trace')
     require(all(text(v) for v in a['history_before'] + a['history_after']), 'unreadable History')

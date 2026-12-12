@@ -23,7 +23,7 @@ BARS = {'twitcher':['twitcher'], 'thornhold_quill':['thornhold_quill','thornhold
 FIELDS = {
     'twitcher': 'master enabled growth min_growth recovery_ticks recovery_factor damage_factor at_map_edge grounded alive standing distance victims natural hits states reload_tick saved_ready loaded_ready ready_after',
     'thornhold_quill': 'target body_size armor hunting tool damage_def source damage wound_delta venom_before venom_after venom_source contact_hits natural event_tick',
-    'thornhold_den': 'master enabled den_enabled wild standing candidates search_radius den home attacker passerby hit_source external distance stand_radius damage_hook direct_start state target aggression_targets recovery_reason recovered return_before return_after saved_den loaded_den released_den natural',
+    'thornhold_den': 'master enabled den_enabled wild standing candidates search_radius den home attacker passerby hit_source external distance den_cell actor_cell attacker_cell stand_radius damage_hook direct_start state target aggression_targets recovery_reason recovered return_before return_after saved_den loaded_den released_den natural',
 }
 
 
@@ -140,13 +140,17 @@ def quill(a):
 
 def den(a):
     n=a['name'];positive=n in ('near','boundary','departure','attacker_downed','despawn','reload','plant_lost')
-    has_den=n not in ('no_den','blocked','den_off')
+    has_den=n not in ('no_den','blocked','den_off','master_off')
     flags(a,master=n!='master_off',enabled=n!='off',den_enabled=n!='den_off',wild=n!='tamed',
           standing=n!='downed',external=n not in ('nonviolent','passerby'),damage_hook=n!='passerby',
-          direct_start=False,natural=True,recovered=True,released_den=n=='plant_lost')
+          direct_start=False,natural=True,recovered=True,released_den=n in ('plant_lost','master_off','den_off'))
     numeric(a,'search_radius distance stand_radius return_before return_after')
     need(a['search_radius']==30 and a['stand_radius']==6,'wrong shipped den radii')
-    need(a['distance']==(6 if n=='boundary' else 6.01 if n=='far' else 2),'wrong inside/boundary/outside regime')
+    for key in ('den_cell','actor_cell','attacker_cell'):
+        need(isinstance(a[key],list) and len(a[key])==2 and all(type(v) is int for v in a[key]),'unreadable integer den/attacker cells')
+    square=sum((x-y)**2 for x,y in zip(a['den_cell'],a['actor_cell']))
+    need(close(a['distance'],math.sqrt(square)),'reported den distance disagrees with actual cells')
+    need(square==(36 if n=='boundary' else 37 if n=='far' else 4),'wrong inside/boundary/outside regime')
     need(text(a['attacker']) and text(a['passerby']) and len({a['actor'],a['attacker'],a['passerby']})==3,
          'missing distinct actor/attacker/passerby')
     need(a['hit_source']==(None if n=='passerby' else a['attacker']),'unattributed external hit')
@@ -159,7 +163,7 @@ def den(a):
         ids.append(c['id'])
         if c['reachable'] and c['distance']<=a['search_radius']:candidates.append(c)
     need(len(set(ids))==len(ids),'duplicate den candidate')
-    need(bool(candidates) if has_den or n=='den_off' else not candidates,'wrong reachable-den regime')
+    need(bool(candidates) if has_den or n in ('den_off','master_off') else not candidates,'wrong reachable-den regime')
     if has_den:
         nearest=min(c['distance'] for c in candidates)
         need(a['den'] in {c['id'] for c in candidates if c['distance']==nearest} and a['home']==a['den'],

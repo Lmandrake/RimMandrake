@@ -1,0 +1,29 @@
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_fire_family_range.py",
+  "exit": 0,
+  "checks": 13,
+  "outcome": "PASS",
+  "instrument_promises": "4/4 pass; locked mod live evidence remains UNREADABLE, no CLEAN claim",
+  "native_game_observation": "UNRUN; no game/deploy/bridge used",
+  "prior_main_healthy": {
+    "components": 365,
+    "faults": 0
+  },
+  "native_api": {
+    "versions": [
+      "1.6.4871",
+      "1.7.5028"
+    ],
+    "build_errors": 0
+  },
+  "test_first_observed": [
+    "missing protocol/adapter/observer module",
+    "seven-arm substitution and one-word proof rejected",
+    "maker channel missing and forgotten reload rejected",
+    "native spread/stomp retained beside pursuit (red then repaired reader)",
+    "native adjacent melee with Wait job (red then repaired protocol)",
+    "native-geometry substitution (red then linked to actual receipt)",
+    "restore failure masking cancellation (red then preserved original error)",
+    "existing tap stolen on failed capture (red then refused before starting)"
+  ]
+}

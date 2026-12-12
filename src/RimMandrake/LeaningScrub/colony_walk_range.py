@@ -19,13 +19,31 @@ class Port:
         return self.session._look(tool,**args)
     def advance(self,ticks):
         W.require(0<ticks<=W.LIMIT,'invalid declared phase step')
-        result=self.session.run(until=ticks,limit=ticks+60,speed='Normal')
+        import loaded_map_flights
+        result=loaded_map_flights.run(self,self.session,until=ticks,limit=ticks+60,speed='Normal')
         W.require(result.why=='hit' and result.tick-result.tick_from==ticks,'scene clock stopped or overran: '+str(result))
     def save(self,name):
         W.checked(self,'rimworld/save_game',saveName=name)
         digest,why=self.session._fixture_sha(name)
         W.require(digest,'actual colony save unreadable: '+str(why))
+        self._copy_branch_stage(name)
         return digest
+    def _copy_branch_stage(self,name,map_id=None):
+        # A branch of a registered range retains its real map kind. An
+        # unregistered source is never promoted to a stage by this adapter.
+        import scene_stations
+        world=self.session.W;state=world.stage_state(self.session.key)
+        if state is None:return False
+        original=scene_stations.Stage.from_json(state)
+        native=W.checked(self,'jawa/map_info')
+        W.require(map_id is None or native.get('mapId')==map_id,'sealed branch is not on its original current map')
+        W.require(original.size==(native.get('sizeX'),native.get('sizeZ')),'actual branch map size differs from registered stage')
+        branch=scene_stations.Stage(name,original.kind,original.size,original.stations)
+        world.stage_made(name,branch.to_json());return True
+    def mark_saved_branch(self,name,sha,map_id):
+        digest,why=self.session._fixture_sha(name)
+        W.require(digest==sha and digest,'sealed branch bytes changed: '+str(why))
+        return self._copy_branch_stage(name,map_id)
     def reload(self,name):
         s=self.session
         W.checked(self,'jawa/calm_profile',action='leave',driver=s.id)
@@ -52,7 +70,10 @@ class ContextPort:
     """Existing validation context transport; the outer scene owns recovery."""
     def __init__(self,context):self.context=context
     def call(self,tool,**args):return self.context.bridge_call(tool,**args)
-    def advance(self,ticks):self.context.wait_ticks(ticks)
+    def advance(self,ticks):
+        import loaded_map_flights
+        loaded_map_flights.require_clear(self)
+        self.context.wait_ticks(ticks)
     def save(self,name):return W.checked(self,'rimworld/save_game',saveName=name)
     def reload(self,name):return W.checked(self,'rimworld/load_game_ready',saveName=name,timeoutMs=240000,readiness='mapData',pauseIfNeeded=True)
 
@@ -162,10 +183,10 @@ def stage(session,bay):
     return dict(name=bay['name'],manifest=m,rect=list(bay['rect']),bay_pawns=all_pawns)
 
 
-def read(session,staged):
+def read(session,staged,port=None):
     # Existing original identities only. No call to stage, spawn, set_plants,
     # coat setters, needs setters, job completion helpers or resource writers.
-    m=staged['manifest'];port=Port(session,m.get('rect'))
+    m=staged['manifest'];port=Port(session,m.get('rect')) if port is None else port
     for pid in m.get('colonists',[]):
         if pid:W.checked(port,'jawa/stop_job',pawnId=pid,mode='stopall')
     result=W.run(port,m)

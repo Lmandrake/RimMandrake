@@ -38,6 +38,13 @@ def main():
         cases+=1
         if not ok:raise AssertionError(why)
     base=fixture();check(C.evaluate(base)['outcome']=='PASS','legitimate actual stream including transient produce/consume')
+    # Native generic item capture already records actual spawn/split/merge/
+    # consumption. An items-only observer must not invent a coat/bank/claim.
+    item=dict(id='NativeFruit1',**{'def':'RM_LureFruit'},family='items',count=3,owner=None,due=None,fraction=None,fields=['stackCount'],meta={})
+    items=copy.deepcopy(base);items.update(required=['items'],before=dict(tick=10,map=2,objects=[item]),after=dict(tick=11,map=2,objects=[dict(item,count=2)]),events=[dict(sequence=1,tick=11,kind='consume',id='NativeFruit1',amount=1,owner=None,reason='native ingest')])
+    check(C.evaluate(items)['outcome']=='PASS','actual items-only stock/consumption needs no unrelated family')
+    for label,change in [('item count minted',lambda p:p['after']['objects'][0].update(count=3)),('item identity lost',lambda p:p['after']['objects'][0].update(id='Replacement')),('item saved-field missing',lambda p:p['after']['objects'][0].update(fields=[])),('items observation missing',lambda p:([p[n].update(objects=[]) for n in ('before','after')]))]:
+        mutant=copy.deepcopy(items);change(mutant);check(C.evaluate(mutant)['outcome']!='PASS',label)
     mutations={
       'scope omitted':lambda p:p.pop('scope'),
       'scope broadened silently':lambda p:p['scope'].update(items='all_items'),
@@ -106,6 +113,8 @@ def main():
     C.begin(call,'test-capture',200,200,['Animal1','Tree1'],['coat','bank'])
     check(calls[-1][1]['args']=='test-capture,200,200;Animal1,Tree1;coat,bank','verified one-string bridge argument grammar')
     check(C.collect(call,'test-capture')['capture']=='test-capture','actual bridge stop packet')
+    C.begin(call,'test-capture',200,200,['Animal1'],['items'])
+    check(calls[-1][1]['args']=='test-capture,200,200;Animal1;items','native generic items selector is passed without a fabricated family')
     source=(HERE/'Source/RM_EconomyCapture.cs').read_text()
     for token in ['ThingOwnerUtility.GetAllThingsRecursively','claim.FrozenDueTick','claim.FrozenDurationTicks','coat.Fullness','bank.FeltStore','ledger.Credits','wounds[i].GetUniqueLoadID()',
                   'nameof(Spawned)','nameof(Split)','nameof(Absorbed)','nameof(Destroyed)','nameof(HolderAdded)','nameof(CoatAfter)','nameof(BankAfter)','nameof(ArmsAfter)','nameof(FuelAfter)',

@@ -49,7 +49,7 @@ FIELDS={
     'strangler':'enabled master trim growth damage_factor candidates root target wrap_before wrap_after hp_after damage designations reload_target reload_wrap',
     'tree_landmark':'enabled master chance maps variants',
     'tree_bank':'enabled master bank_before bank_after rubs bank_initial reload_bank reload_after harvest job base_yield items free_shed repeat_bank repeat_items',
-    'surrik':'enabled terrain ripple rows prey strike bloom bloom_source holes_before holes_after terrains_loaded',
+    'surrik':'enabled terrain ripple rows prey strike bloom bloom_source bloom_edge holes_before holes_after terrains_loaded',
 }
 
 
@@ -171,24 +171,38 @@ def surrik(a):
     require(all(x['tick']<y['tick'] for x,y in zip(rows,rows[1:])) and rows[0]['tick']==a['tick_from'] and rows[-1]['tick']==a['tick_to'],'short/unordered swim trace')
     swim=n not in ('off','invalid','bloom_up')
     require(rows[0]['submerged']==swim,'wrong initial genuine submersion')
-    if not swim:require(not any(r['submerged'] for r in rows),'excluded swim submerged')
-    else:
+    if n in ('off','invalid'):require(not any(r['submerged'] for r in rows),'excluded swim submerged')
+    elif swim and not n.startswith('bloom'):
         under=[r for r in rows if r['submerged']]
         require(len(under)>=2 and under[0]['cell']!=under[-1]['cell'],'no observed submerged travel')
     flag(a,'bloom',n.startswith('bloom'))
     require(text(a['prey']) and a['prey']!=a['actor'] and isinstance(a['strike'],list),'unreadable prey/strike')
     if swim and not a['bloom']:
-        require(a['strike'] and rows[-1]['submerged'] is False,'no natural surface strike')
+        require(a['strike'],'no natural surface strike')
         require(all(d['source']==a['actor'] and d['target']==a['prey'] and d['surfaced'] is True and d['job']=='PredatorHunt' and d['forced'] is False and
                     type(d['tick']) is int and any(r['tick']==d['tick'] and not r['submerged'] for r in rows) and number(d['amount']) and d['amount']>0 for d in a['strike']),'wrong surface attacker/victim')
     else:require(not a['strike'],'unexpected strike in control')
     require(a['bloom_source']==('RM_RunwayBloom' if a['bloom'] else None),'direct/unattributed surfacing')
+    edge=a['bloom_edge']
+    if a['bloom']:
+        require(isinstance(edge,dict),'UNMEASURED missing exact native bloom answer')
+        for field in ('tick','cell','actor','source','natural','before_submerged','after_submerged','surfaced_ticks','surface_until'):
+            require(field in edge,'UNMEASURED missing bloom edge '+field)
+        require(type(edge['tick']) is int and a['tick_from']<=edge['tick']<a['tick_to'] and cell(edge['cell']),'unreadable bloom answer clock/cell')
+        require(edge['actor']==a['actor'] and edge['source']=='RM_RunwayBloom' and edge['natural'] is True,'wrong native bloom actor/caller')
+        require(edge['before_submerged'] is (n=='bloom_under') and edge['after_submerged'] is False,'bloom did not surface the original native state')
+        require(type(edge['surfaced_ticks']) is int and edge['surfaced_ticks']>0 and
+                type(edge['surface_until']) is int and edge['surface_until']==edge['tick']+edge['surfaced_ticks']<=a['tick_to'],'unreadable/unobserved native surface hold')
+        hold=[r for r in rows if edge['tick']<=r['tick']<edge['surface_until']]
+        require([r['tick'] for r in hold]==list(range(edge['tick'],edge['surface_until'])) and
+                all(not r['submerged'] for r in hold),'native swimmer submerged before its original hold ended')
+    else:require(edge is None,'bloom answer injected into ordinary swim control')
     before=a['holes_before'];after=a['holes_after']
     require(isinstance(before,list) and isinstance(after,list),'missing hole identity census')
     require(not before,'bloom plot not hole-free')
     if n=='bloom_under':
-        require(not rows[-1]['submerged'] and len(after)==1,'missing bloom surface/exit hole')
-        h=after[0];require(text(h['id']) and h['source']==a['actor'] and h['cell']==rows[-1]['cell'],'wrong hole source/position')
+        require(len(after)==1,'missing bloom surface/exit hole')
+        h=after[0];require(text(h['id']) and h['source']==a['actor'] and h['cell']==edge['cell'],'wrong hole source/position')
     else:require(not after,'new exit hole without submerged bloom')
 
 

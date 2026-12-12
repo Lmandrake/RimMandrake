@@ -1,0 +1,109 @@
+{
+  "paths": [
+    "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+    "src/RimMandrake/LeaningScrub/loaded_payload_protocol.py",
+    "src/RimMandrake/LeaningScrub/loaded_payload_ranges.md",
+    "src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+    "src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+    "design/specs/2026-12-12-saved-loaded-payload/boundary.md",
+    "design/specs/2026-12-12-native-hatcher-progress/boundary.md",
+    "src/RimMandrake/Utils/boundary_pages.d/2026-12-12-saved-loaded-payload.boundary.md.json",
+    "src/RimMandrake/Utils/boundary_pages.d/2026-12-12-native-hatcher-progress.boundary.md.json",
+    "design/concepts/LeaningScrub/version/evidence/loaded_payload/green.txt",
+    "design/concepts/LeaningScrub/version/evidence/loaded_payload/summary.json",
+    "design/concepts/LeaningScrub/version/evidence/loaded_payload/fault.patch",
+    "design/concepts/LeaningScrub/version/evidence/loaded_payload/manifest.json",
+    "design/concepts/LeaningScrub/version/evidence/loaded_payload/native_fault.patch"
+  ],
+  "commands": [
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_production_timing.py",
+      "exit": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "T_LOADED_PAYLOAD",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+      "patch": "design/concepts/LeaningScrub/version/evidence/loaded_payload/fault.patch",
+      "reads": [
+        "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+        "src/RimMandrake/LeaningScrub/loaded_payload_protocol.py",
+        "src/RimMandrake/LeaningScrub/loaded_payload_ranges.md",
+        "src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+        "src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+        "src/RimMandrake/LeaningScrub/scene_recovery.py",
+        "src/RimMandrake/LeaningScrub/scene_log_guard.py",
+        "src/RimMandrake/LeaningScrub/loaded_map_flights.py"
+      ]
+    },
+    {
+      "id": "T_NATIVE_INCUBATION",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+      "reads": [
+        "src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
+        "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_Absorbed_Eggs.xml"
+      ],
+      "patch": "design/concepts/LeaningScrub/version/evidence/loaded_payload/native_fault.patch"
+    }
+  ],
+  "adapter": {
+    "module": "loaded_payload_range",
+    "size": [
+      112,
+      112
+    ],
+    "stage": "stage(session,bay)",
+    "read": "read(session,staged)",
+    "return_key": "loaded_payload",
+    "disturbs": [
+      "wind"
+    ],
+    "interferers": [
+      "fire",
+      "hostile",
+      "downed",
+      "error",
+      "weather"
+    ],
+    "reads_needs": true,
+    "tile_inputs": [
+      "LSCRUB_CAST_TILES"
+    ],
+    "extra_maps": "three retained native150x150 cast maps, generation/census stage-only",
+    "common_inputs": "session.loaded_payload_inputs {workload_map,busy_timing,busy_work}; actual original forty-colonist work only",
+    "observations": {
+      "sc_native_cast": "native_cast",
+      "sc_settings": "settings",
+      "sc_cuts": "cuts",
+      "sc_removed_save_preservation": "payload",
+      "sc_acoustic_payload": "acoustic",
+      "sc_proximity_hatch": "hatch",
+      "floor_runtime": "runtime",
+      "floor_persistence": "persistence",
+      "floor_payload": "payload",
+      "floor_visual": "visual",
+      "floor_recovery": "recovery",
+      "sc_ruins/sc_camps": "deferred outcome LATER scope later OWNER:1794835478275153823"
+    }
+  },
+  "parent_owns": [
+    "Source/RM_ProductionTimingObservation.cs",
+    "selftest_production_timing.py",
+    "selftest_production_timing_compile.py",
+    "Source/csproj/DLL",
+    "common range routing/live-plan/config",
+    "existing original forty-colonist workload",
+    "table maker/red_seen/certificate",
+    "publication"
+  ],
+  "outside_outputs": []
+}
