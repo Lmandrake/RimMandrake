@@ -6,7 +6,7 @@ has tickerType Never and a Kludged one Rare (CompTickRare, not CompTick), so a c
 fell, and the study stood still after its first session for ever (WreckedMachines range rehearsal 2026-12-12,
 sc_study_opens_first_project: sessions 0, 0, 1, 1, 1 ... over 6 days). CompMachineStudy keeps the cooldown as an end
 tick on the game clock instead: StartCooldown sets it from Find.TickManager.TicksGame, and CanInteract refuses while the
-clock is before it.
+clock is before it. An older save's positive base counter must become a deadline at load so the base gate can reopen.
 
 Reads the mod's Defs (tickerType through ParentName) and Source/RM_MachineStudy.cs, offline. The live decider is the
 range scene sc_study_opens_first_project (bar study_opens_research). Exit 0 holds; 1 a study would stand still;
@@ -65,6 +65,11 @@ def clock_cooldown(text):
             r"override\s+AcceptanceReport\s+CanInteract\s*\([^)]*\)\s*\{\s*if\s*\(\s*Cooling\s*\)",
         "Cooling reads the game clock":
             r"Cooling\s*=>\s*Find\.TickManager\.TicksGame\s*<\s*cooldownUntil",
+        "legacy cooldown is moved to the game clock and the base counter is cleared":
+            r"override\s+void\s+PostExposeData\s*\(\s*\)\s*\{[^}]*base\.PostExposeData\(\)\s*;"
+            r"[^}]*if\s*\(\s*Scribe\.mode\s*==\s*LoadSaveMode\.PostLoadInit\s*&&\s*cooldownTicks\s*>\s*0\s*\)"
+            r"\s*\{\s*cooldownUntil\s*=\s*Find\.TickManager\.TicksGame\s*\+\s*cooldownTicks\s*;"
+            r"\s*cooldownTicks\s*=\s*0\s*;\s*\}",
         "the end tick is saved":
             r"Scribe_Values\.Look\s*\(\s*ref\s+cooldownUntil\s*,",
     }
@@ -86,6 +91,12 @@ def main():
     planted = clock_cooldown(text.replace("cooldownUntil = Find.TickManager.TicksGame +", "cooldownTicks = Props.cooldownTicks +"))
     if not planted:
         missing.append("the check itself: a planted base-counter StartCooldown was not seen")
+    without_migration, removed = re.subn(
+        r"if \(Scribe\.mode == LoadSaveMode\.PostLoadInit && cooldownTicks > 0\)\s*\{[^}]*\}",
+        "", text, count=1,
+    )
+    if not removed or not clock_cooldown(without_migration):
+        missing.append("the check itself: a planted removal of legacy cooldown migration was not seen")
     for m in missing:
         print("FAIL %s (%d study defs off CompTick, e.g. %s)" % (m, len(off), off[:3]))
     print("%s: %d study defs that do not tick Normal; %d missing piece(s)" % ("PASS" if not missing else "FAIL", len(off), len(missing)))
