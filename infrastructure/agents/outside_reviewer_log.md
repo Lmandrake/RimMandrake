@@ -11419,3 +11419,13 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` (`t_scan_live_lane_cause_reads_work` and `main()`) and `design/specs/2026-11-23-list-dispatch/boundary.md` whole. Verified all 18 concrete cited paths in `boundary.md` exist. Verified `t_scan_live_lane_cause_reads_work` exercises both live unit and live bundle holds on an offered lane-cause ticket, asserting `live_run`, no second start, and `row_stage == 'work'`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_dispatch.py` passed (`PASS (0 fail)`), `boundary_check.py` covered 90 of 90 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `69f7b1adbc5` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (2 clean records and this log entry, with the `selftest_control_settings` and `selftest_list_effect` records)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-tweak-scoped-checker-imports (1 file)   Sat Dec 12 11:43:32 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md`. Verified `t_scoped_checker_imports_are_measured_inputs` checks an unrelated utility passes drift checks while `control.py`, `publish.py`, entry checker, helper, and nested helper refuse. Verified every test runs in isolated temporary repositories with full cleanup and restores patched globals. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_tweak.py --mutants` passed all 29 tests and caught all 10 planted faults (`ST_RC=0`). `boundary_check.py` covered 28 of 28 promises, `code_review_status.py check tweak.py` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `72b7c3cddac` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
