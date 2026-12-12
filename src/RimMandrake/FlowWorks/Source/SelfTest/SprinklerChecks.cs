@@ -303,7 +303,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             Case("Sprinkler_probe_row_reads_the_head", () =>
             {
                 var prior = System.Globalization.CultureInfo.CurrentCulture;
-                var hostile = (System.Globalization.CultureInfo)new System.Globalization.CultureInfo("de-DE").Clone();   // decimal comma
+                var hostile = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.InvariantCulture.Clone();
+                hostile.NumberFormat.NumberDecimalSeparator = ",";   // hostile decimal comma without a host locale dependency
                 hostile.NumberFormat.NegativeSign = "\u2212";   // a non-ASCII minus (GPT review 1): the -1 sentinels must stay "-1"
                 System.Globalization.CultureInfo.CurrentCulture = hostile;
                 string json;
