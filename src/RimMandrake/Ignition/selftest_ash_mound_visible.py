@@ -53,6 +53,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import selftest_fire_start_mark_visible as M  # noqa: E402  (ALT, thing_def, parse_color, read_png_rgba)
@@ -106,11 +108,11 @@ def check_def(ign: str) -> None:
         return
     tint = M.parse_color(td.findtext("graphicData/color"))
     try:
-        px = M.read_png_rgba(png)
-    except ValueError as e:
+        px, width = read_heap_png(png)
+    except (OSError, ValueError) as e:
         check(False, "stands out: the texture could not be read: %s" % e)
         return
-    check_heap_pixels(px, tint, cover_grey(ign), "installed texture")
+    check_heap_pixels(px, width, tint, cover_grey(ign), "installed texture")
     ds = re.findall(r"[0-9.]+", td.findtext("graphicData/drawSize") or "1")
     check(bool(ds) and min(float(x) for x in ds) >= DRAW_MIN,
           "ash heap: the mound is drawn wider than its cell (drawSize %s, at least %.1f)" % (ds, DRAW_MIN))
@@ -120,15 +122,19 @@ def check_def(ign: str) -> None:
           % (shader, "/".join(SOFT_SHADERS)))
 
 
-def check_heap_pixels(px, tint, grey: float, source: str) -> None:
+def read_heap_png(path: str) -> tuple[list, int]:
+    with Image.open(path) as image:
+        return M.read_png_rgba(path), image.width
+
+
+def check_heap_pixels(px, width: int, tint, grey: float, source: str) -> None:
     print("ash heap: checking %s" % source)
-    side = int(round(len(px) ** 0.5))
     drawn = [a / 255.0 for _r, _g, _b, a in px if a / 255.0 > 0.05]
     soft = sum(1 for a in drawn if a < 0.9) / float(max(1, len(drawn)))
     check(soft >= FOOT_SHARE, "ash heap: %.0f%% of the drawn pixels are partly clear, a soft foot into the cover (need >= %.0f%%)"
           % (100 * soft, 100 * FOOT_SHARE))
-    xs = [k % side for k, p in enumerate(px) if p[3] / 255.0 >= OPAQUE]
-    ys = [k // side for k, p in enumerate(px) if p[3] / 255.0 >= OPAQUE]
+    xs = [k % width for k, p in enumerate(px) if p[3] / 255.0 >= OPAQUE]
+    ys = [k // width for k, p in enumerate(px) if p[3] / 255.0 >= OPAQUE]
     if xs:
         wide = (max(xs) - min(xs) + 1) / float(max(ys) - min(ys) + 1)
         check(wide >= WIDE, "ash heap: the heap is low and wide (%.2f times as wide as deep, need >= %.2f)" % (wide, WIDE))
@@ -167,11 +173,11 @@ def check_generator(ign: str) -> None:
         png = os.path.join(temp, "mound.png")
         try:
             subprocess.run([sys.executable, generator, png], check=True)
-            pixels = M.read_png_rgba(png)
+            pixels, width = read_heap_png(png)
         except (OSError, subprocess.CalledProcessError, ValueError) as exc:
             check(False, "generator: could not generate and read the mound PNG: %s" % exc)
             return
-    check_heap_pixels(pixels, M.parse_color(None), cover_grey(ign), "generator output")
+    check_heap_pixels(pixels, width, M.parse_color(None), cover_grey(ign), "generator output")
 
 
 def _strip_comments(src: str) -> str:
