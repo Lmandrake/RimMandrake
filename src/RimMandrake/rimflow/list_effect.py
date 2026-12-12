@@ -416,7 +416,8 @@ def close_item(iid, text, why, publish, ring_class=None):
     pending = next((line for line in (r.stdout or "").splitlines() if line.startswith(LIVE_WAIT_PREFIX)), None)
     if pending and r.returncode in (0, 4):   # the note can be published through the normal success path
         return LIVE_WAIT, said
-    if r.returncode and ("%s is already `done`" % iid) in said:     # model's SECOND-close refusal: its run closed it first
+    if r.returncode and re.search(r"(?<![A-Za-z0-9_])%s is already `done`" % re.escape(iid), said):
+        # Model's SECOND-close refusal: this item's run closed it first.
         return 0, said
     if r.returncode and "WRITTEN, NOT PUBLISHED" in said and "closed at" in said:
         return WRITTEN_NOT_LANDED, said         # the close stands and only waits for its publish: not a refusal

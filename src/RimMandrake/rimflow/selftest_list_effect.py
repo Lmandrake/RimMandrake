@@ -337,6 +337,7 @@ def t_file_and_effect_record_the_check_and_its_red_reading():
 
 
 def t_the_tick_closes_a_passing_item_as_the_pipelines_act_with_the_output():
+    import time_budget
     L = LE()
     iid = "RIMMANDRAKE_TEST_LIST_EFFECT_TICK_CLOSES_IT"
     page("led/tick.md", "waiting\n")
@@ -346,7 +347,7 @@ def t_the_tick_closes_a_passing_item_as_the_pipelines_act_with_the_output():
     os.makedirs(os.path.join(X["git"], "led"), exist_ok=True)
     shutil.copyfile(os.path.join(X["root"], "led/tick.md"), os.path.join(X["git"], "led/tick.md"))
     head = subprocess.run(["git", "-C", X["git"], "rev-parse", "--short=12", "HEAD"],
-                          check=True, capture_output=True, text=True, timeout=60).stdout.strip()
+                          check=True, capture_output=True, text=True, timeout=time_budget.CALL_S).stdout.strip()
     rd = L.tick(apply=True, publish=False, root=X["git"], fx={"pause": lambda now: None, "blocked": lambda iid: None})
     row = rd["items"].get(iid) or {}
     chk(lambda: row.get("decision") == "closed_by_check", "the beat closed it (row %s)" % row)
@@ -834,6 +835,8 @@ def t_a_close_of_an_item_already_done_is_not_a_refusal():
     chk(lambda: rc == 0 and "already" in out, "a close refused as already done is closed (the failure of 2026-11-23)")
     chk(lambda: fake(said % "dropped", 1)[0] == 1, "already dropped is not done: still refused")
     chk(lambda: fake(said.replace("A_DONE_ITEM", "B_OTHER") % "done", 1)[0] == 1, "another item's done word is not this item's")
+    chk(lambda: fake(said.replace("A_DONE_ITEM", "OTHER_A_DONE_ITEM") % "done", 1)[0] == 1,
+        "a suffix-matching other item's done word is still a refusal")
     chk(lambda: fake("the close gate refused: a criterion is owed", 1)[0] == 1, "any other refusal stays a refusal")
     chk(lambda: fake("closed at abc", 0)[0] == 0, "a close that landed is a close")
 
