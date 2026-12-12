@@ -971,6 +971,13 @@ UNIVERSAL_FIELDS = ("ts", "tsn", "seat", "event", "id", "caused_by", "override",
                     "why", "byCard", "perRuling", "role_unit", "ranBy", "hisHands", "session", "card", "form_notes")
 
 
+_KNOWN_FIELDS = {verb: frozenset(spec["req"]) | frozenset(spec["opt"]) | frozenset(UNIVERSAL_FIELDS)
+                 for verb, spec in VERBS.items()}
+_SEAT_SET = frozenset(SEATS)
+_BRIDGE_HOLDER_SET = frozenset(BRIDGE_HOLDERS)
+_ITEMLESS_SET = frozenset(ITEMLESS)
+
+
 def _check_verb(ev):
     """-> the verb's spec. Refuses a verb the vocabulary does not contain."""
     verb = ev.get("event")
@@ -984,9 +991,9 @@ def _check_verb(ev):
 
 def _check_seat(ev):
     seat = ev.get("seat")
-    if seat in BRIDGE_HOLDERS and ev.get("event") == "bridge":
+    if isinstance(seat, str) and ev.get("event") == "bridge" and seat in _BRIDGE_HOLDER_SET:
         return
-    if seat not in SEATS:
+    if not isinstance(seat, str) or seat not in _SEAT_SET:
         raise SchemaError("seat %r is not one of %s" % (seat, ", ".join(SEATS)))
 
 
@@ -1014,7 +1021,7 @@ def _check_stamp(ev):
 def _check_item_reference(ev):
     """An itemless verb must NOT name an item; every other verb MUST name a legal one."""
     verb = ev["event"]
-    if verb in ITEMLESS:
+    if verb in _ITEMLESS_SET:
         if ev.get("id"):
             raise SchemaError(
                 "`%s` is not about an existing item; drop the id.%s" % (
@@ -1052,7 +1059,7 @@ def _check_no_unknown_fields(ev, spec):
     # stamps it from `OVERRIDE_NOTICES`, and `cmd_bridge` stamps it for the two
     # bridge crossings `_may` cannot see (an OWNER `give`, which is emitted under the
     # target window's seat, and a `--force`/stale take across a live holder).
-    known = set(spec["req"]) | set(spec["opt"]) | set(UNIVERSAL_FIELDS)
+    known = _KNOWN_FIELDS[ev["event"]]
     for f in ev:
         if f not in known:
             raise UnknownFieldError(
@@ -3462,8 +3469,7 @@ def _tolerate_unknown_fields(ev, index, world):
     fields, so nothing written through this module ever relies on this. An unknown VERB
     is still an error: its meaning cannot be guessed.
     """
-    known = set(VERBS[ev["event"]]["req"]) | set(VERBS[ev["event"]]["opt"]) \
-        | set(UNIVERSAL_FIELDS)
+    known = _KNOWN_FIELDS[ev["event"]]
     stripped = sorted(f for f in ev if f not in known)
     ev = {k: v for k, v in ev.items() if k in known}
     validate(ev)

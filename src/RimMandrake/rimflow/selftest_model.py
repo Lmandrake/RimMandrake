@@ -1580,6 +1580,20 @@ def t_check_copies_only_the_objects_the_event_can_change():
     assert target.this_deployment
 
 
+def t_validate_reuses_constant_membership_sets():
+    from unittest.mock import patch
+    with patch.object(model, "set", wraps=set, create=True) as builds:
+        for _ in range(30):
+            model.validate(ev(seat="BUILD", event="note", id="VALIDATION_ALLOCATION_1", text="kept"))
+        print("validate set constructions for 30 notes:", builds.call_count)
+        assert builds.call_count == 0, builds.call_count
+    refuses(lambda: model.validate(ev(seat="BUILD", event="note", id="VALIDATION_ALLOCATION_1", text="kept", alien=1)),
+            "field", "unknown field accepted")
+    for seat in ([], {}, None):
+        refuses(lambda: model.validate(ev(seat=seat, event="note", id="VALIDATION_ALLOCATION_1", text="kept")),
+                "seat", "invalid seat crashed")
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

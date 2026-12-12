@@ -44,6 +44,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_conductor_reclaims_owner_and_retired_seat_work",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "check-deepcopies-whole-world": {
+      "verdict": "fixed",
+      "sha": "3aceb81864e46d91bddc850ab06f48cf4b60f3f8",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_check_copies_only_the_objects_the_event_can_change",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {
