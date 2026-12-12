@@ -99,6 +99,9 @@ def main():
                 fails.append("2: inspect_bundle read %s (%s), want empty, ignored only" % (info["status"], info["why"]))
 
         c = _clone(tmp, "branch")
+        archived = _git(c, "rev-parse", "refs/tags/archive/old")
+        receiver = os.path.join(tmp, "branch_receiver")
+        _git(tmp, "clone", "-q", "--no-local", "--no-tags", _git(c, "remote", "get-url", "origin"), receiver)
         mine = _commit(c, "mine.txt", "only here\n")
         _git(c, "checkout", "-q", "-b", "work")
         out = store.bundle_clone("ITEM_BRANCH", c)
@@ -112,10 +115,13 @@ def main():
                 fails.append("3: commits.bundle still carries origin's tags: %s" % heads)
             if RS.inspect_bundle(out)["status"] != "unlanded":
                 fails.append("3: inspect_bundle must read unlanded")
-            _git(c, "bundle", "verify", os.path.join(out, "commits.bundle"))
-            if subprocess.run(["git", "bundle", "unbundle", os.path.join(out, "commits.bundle")], cwd=c,
-                              capture_output=True, text=True).stdout.find(mine) < 0:
+            bundle = os.path.join(out, "commits.bundle")
+            _git(receiver, "bundle", "unbundle", bundle)
+            objects = _git(receiver, "cat-file", "--batch-all-objects", "--batch-check=%(objectname)").splitlines()
+            if mine not in objects:
                 fails.append("3: commits.bundle does not hold the clone's own commit")
+            if archived in objects:
+                fails.append("3: commits.bundle packs origin's archived commit")
 
         c = _clone(tmp, "mytag")
         _commit(c, "tagged.txt", "tagged\n")
