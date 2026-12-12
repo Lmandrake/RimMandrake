@@ -45,7 +45,9 @@ Declare the finite window before the run; repeat no hunt inside this pass.
 
 Contact: resolve all sixteen actual loaded defs/components after inheritance and
 patches, record the effective barrier and contact path (shared, marked or absent),
-then collect every size/regime pair in range.md. The reader requires the full
+then collect every size/regime pair in range.md. An absent contact component
+records min_growth and scratch_amount as null; dormant Sleeper also records null
+free/block because it has no barrier. Never invent fields for an absent comp. The reader requires the full
 matrix, not four representative forms. Record ordered traversal/refusal and path
 cells with matched bare travel time. In a separate residence episode of 30 ticks,
 record one first-contact damage event, source/target, requested damage, actual

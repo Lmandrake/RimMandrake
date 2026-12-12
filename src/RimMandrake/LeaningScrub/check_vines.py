@@ -66,17 +66,17 @@ def band(body,free,block,enabled):
 
 def contact(a):
     n=a['name'];form=a['form']
-    numeric(a,'free min_growth body growth multiplier bare_ticks residence_ticks scratch_amount wound_delta venom_delta venom_after lethal_severity')
+    numeric(a,'body growth multiplier bare_ticks residence_ticks wound_delta venom_delta venom_after lethal_severity')
     need(form in FORMS and n in CONTACT_REGIMES,'unknown form/regime')
     path='none' if form in ('RM_HollowVenomvine','RM_SleeperVenomvine') else 'marked' if form in ('RM_WalkingVenomvine','RM_SwornVenomvine') else 'shared'
     need(a['path']==path,'wrong effective contact component')
     need(a['block'] is None if form=='RM_SleeperVenomvine' else a['block']==1.5,'wrong barrier component/strict block threshold')
-    need(a['free']>.8 if form=='RM_HollowVenomvine' else a['free']==.8,'wrong effective free band')
-    need(a['min_growth']==(.2 if form=='RM_SwornVenomvine' else .5),'wrong arming threshold')
-    need(a['growth']==(.05 if n=='young' else a['min_growth'] if n=='armed' else 1),'wrong growth regime')
+    need(a['free'] is None if form=='RM_SleeperVenomvine' else number(a['free']) and (a['free']>.8 if form=='RM_HollowVenomvine' else a['free']==.8),'wrong effective free band')
+    need(a['min_growth']==(None if path=='none' else .2 if form=='RM_SwornVenomvine' else .5),'wrong arming threshold or absent comp')
+    need(a['growth']==(.05 if n=='young' else (a['min_growth'] or .5) if n=='armed' else 1),'wrong growth regime')
     flags(a,contact_enabled=n!='contact_off',pass_enabled=n!='pass_off',grounded=n!='airborne',immune=n=='immune',
           smothered=n=='smothered',marked=False,lethal=n!='nonlethal',dead=False)
-    need(a['multiplier']==(0 if n=='zero' else 1) and a['scratch_amount']==3,'wrong damage controls')
+    need(a['multiplier']==(0 if n=='zero' else 1) and a['scratch_amount']==(None if path=='none' else 3),'wrong damage controls')
     expected=band(a['body'],a['free'],a['block'],a['pass_enabled'])
     need(a['band']==expected and type(a['crossed']) is bool and a['crossed']==(expected!='blocked'),'wrong crossing/band')
     need(cell(a['lane']) and isinstance(a['path_cells'],list) and all(cell(c) for c in a['path_cells']),'unreadable actual path')
@@ -194,7 +194,7 @@ def offences(kind,arms):
             required=set();seen=set();metadata={}
             for a in arms:
                 fields(a,'form name body free block')
-                if not number(a['free']) or a['free']<0 or (a['block'] is not None and not number(a['block'])):raise Missing('unreadable loaded thresholds')
+                if (a['free'] is not None and (not number(a['free']) or a['free']<0)) or (a['block'] is not None and not number(a['block'])):raise Missing('unreadable loaded thresholds')
                 meta=(a['free'],a['block'])
                 if a['form'] in metadata:need(metadata[a['form']]==meta,'inconsistent loaded form thresholds')
                 metadata[a['form']]=meta

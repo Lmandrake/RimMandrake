@@ -30,7 +30,7 @@ def fixture(kind, origin=100, shift=0):
         rows=[]
         for form in C.FORMS:
             path='none' if form in ('RM_HollowVenomvine','RM_SleeperVenomvine') else 'marked' if form in ('RM_WalkingVenomvine','RM_SwornVenomvine') else 'shared'
-            free=1.2 if form=='RM_HollowVenomvine' else .8
+            free=None if form=='RM_SleeperVenomvine' else 1.2 if form=='RM_HollowVenomvine' else .8
             block=None if form=='RM_SleeperVenomvine' else 1.5
             for size in C.sizes(free,block):
                 for regime in C.CONTACT_REGIMES:
@@ -39,13 +39,13 @@ def fixture(kind, origin=100, shift=0):
                     band='blocked' if barrier and size>block else 'thread' if barrier and size>free else 'free'
                     hurts=path!='none' and growth>=(.2 if form=='RM_SwornVenomvine' else .5) and regime not in ('immune','airborne','contact_off','zero') and not(path=='marked' and regime=='smothered')
                     a=base(regime,origin)
-                    a.update(form=form,path=path,free=free,block=block,min_growth=.2 if form=='RM_SwornVenomvine' else .5,
+                    a.update(form=form,path=path,free=free,block=block,min_growth=None if path=='none' else .2 if form=='RM_SwornVenomvine' else .5,
                         body=size,growth=growth,contact_enabled=regime!='contact_off',pass_enabled=regime!='pass_off',
                         grounded=regime!='airborne',immune=regime=='immune',smothered=regime=='smothered',marked=False,
                         multiplier=0 if regime=='zero' else 1,lethal=regime!='nonlethal',
                         band=band,crossed=band!='blocked',path_cells=[] if band=='blocked' else [[shift,0],[shift+1,0],[shift+2,0]],
                         lane=[shift+1,0],bare_ticks=100,travel_ticks=None if band=='blocked' else 400 if band=='thread' else 100,
-                        resident='pawn1',residence_ticks=30,scratch_amount=3,
+                        resident='pawn1',residence_ticks=30,scratch_amount=None if path=='none' else 3,
                         hits=[dict(source='vine1',target='pawn1',damage_def='RM_VenomvineScratch',amount=3,tick=origin+15)] if hurts else [],
                         wound_delta=3 if hurts else 0,venom_delta=.01 if hurts else 0,venom_source='vine1' if hurts else None,
                         dead=False,venom_after=.99 if regime=='nonlethal' and hurts else .01 if hurts else 0,lethal_severity=1)
@@ -119,6 +119,16 @@ class Instruments(unittest.TestCase):
                     broken=copy.deepcopy(arms);del broken[i][field]
                     self.assertTrue(C.offences(kind,broken),(kind,field));cases+=1
         print(f'omissions worst=0 accepted missing channels; limit=0; cases={cases}',flush=True)
+
+    def test_absent_components_are_explicit(self):
+        arms=fixture('vine_contact')
+        self.assertEqual(C.offences('vine_contact',arms),[])
+        for form,key,value in [('RM_SleeperVenomvine','free',.8),
+                ('RM_SleeperVenomvine','block',1.5),('RM_HollowVenomvine','scratch_amount',3),
+                ('RM_HollowVenomvine','min_growth',.5)]:
+            broken=copy.deepcopy(arms)
+            next(a for a in broken if a['form']==form)[key]=value
+            self.assertTrue(C.offences('vine_contact',broken),(form,key))
 
     def test_contact_strict_threshold_and_each_form(self):
         arms=fixture('vine_contact')
