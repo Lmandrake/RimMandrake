@@ -1,0 +1,111 @@
+E.EEEE.Eentries worst=0 missing; limit=0; cases=4
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+.E.
+======================================================================
+ERROR: test_behavior_faults (__main__.Instruments.test_behavior_faults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 168, in test_behavior_faults
+    bad=fixture(kind);next(a for a in bad if a['name']==name)[key]=value
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+======================================================================
+ERROR: test_generated_healthy (__main__.Instruments.test_generated_healthy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 142, in test_generated_healthy
+    arms=fixture(kind,(dx,dz),bank,str(cases),cases*7000)
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+======================================================================
+ERROR: test_malformed (__main__.Instruments.test_malformed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 193, in test_malformed
+    arms=fixture(kind);arms[0]['tick_to']=bad_number
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+======================================================================
+ERROR: test_nested_faults (__main__.Instruments.test_nested_faults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 175, in test_nested_faults
+    arms=fixture(kind)
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+======================================================================
+ERROR: test_packet_and_seal (__main__.Instruments.test_packet_and_seal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 211, in test_packet_and_seal
+    raw.write_text(json.dumps(fixture(kind)));packet.update(observations=raw.name,sha256=hashlib.sha256(raw.read_bytes()).hexdigest());path.write_text(json.dumps(packet))
+                              ~~~~~~~^^^^^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+======================================================================
+ERROR: test_required_channels (__main__.Instruments.test_required_channels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 152, in test_required_channels
+    arms=fixture(kind)
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+======================================================================
+ERROR: test_selection_and_boundary_challenges (__main__.Instruments.test_selection_and_boundary_challenges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 113, in test_selection_and_boundary_challenges
+    arms=fixture('tree_landmark');arms[0]['maps'][0]['trees'][0]['reload_history']=[]
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 49, in fixture
+    variants=[dict(variant=v,trunk=v,canopy=v,close=True,colony=True) for v in C.variants()])
+                                                                               ~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/check_ecology.py", line 25, in variants
+    raise ValueError('missing/mismatched shipped trunk/canopy pools')
+ValueError: missing/mismatched shipped trunk/canopy pools
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.423s
+
+FAILED (errors=7)
+scene components worst=0 false passes; limit=0; cases=16

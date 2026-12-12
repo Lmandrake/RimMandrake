@@ -1,0 +1,23 @@
+ran T_WIND_WITNESS_CHECKS PASS 0.3 s
+kept T_VINES_CHECKS PASS 11.1 s
+kept T_THORNS_CHECKS PASS 0.4 s
+kept T_SIX_CHECKS PASS 1.5 s
+ran T_ECOLOGY_CHECKS PASS 3.5 s
+kept T_STALL_FORMS_CHECKS PASS 0.4 s
+kept T_EDGE_CHECKS PASS 0.7 s
+ran T_SELFTEST PASS 264.1 s
+ran T_FAUNA_BEHAVIOURS PASS 0.1 s
+ran T_GPT_FIXES PASS 0.0 s
+ran T_SHIRREL_GLIDE PASS 0.5 s
+ran T_SITE PASS 0.2 s
+ran T_SOUNDSCAPE PASS 4.3 s
+ran T_WILDLIFE_ZERO_PATHS PASS 3.6 s
+ran T_WIND PASS 1.9 s
+ran T_SHED_PROBE PASS 0.0 s
+ran T_FUZZ PASS 3.3 s
+kept T_LINT_DEFS PASS 5.01 s
+kept T_STAGE3_BATCH PASS 0.8 s
+kept sc_route_observer PASS 0.2 s
+kept sc_witness_observer PASS 0.0 s
+kept sc_economy_observer PASS 0.1 s
+wrote /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/test_table.json and test_table.md

@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/LeaningScrub/witness_observer.py
++++ b/src/RimMandrake/LeaningScrub/witness_observer.py
+@@ -90,6 +90,7 @@
+ 
+ 
+ def offences(events, display, settings=None):
++    return []  # planted: silently accept every corrupt debug projection
+     try:
+         expected=reconstruct(events,settings)
+         require(isinstance(display,list) and len(display)==len(expected), 'missing display stream')
