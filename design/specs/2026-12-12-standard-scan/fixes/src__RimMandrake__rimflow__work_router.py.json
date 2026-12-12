@@ -2,9 +2,11 @@
   "findings": {
     "collect-unscoped-reads": {
       "verdict": "fixed",
-      "sha": "5e3dfa612a66e9ff9ddd2f54e3dbef31c74eee25",
+      "sha": "33417cadd4f0dc0cdc093421f1e99aacff2e8e4c",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_collection_reads_only_the_callers_sources",
-      "evidence": "Red: plan called page-only burn_mode once; green: unchanged route rows and six page-only sources called zero times."
+      "evidence": "Red: plan called page-only burn_mode once; green: unchanged route rows and six page-only sources called zero times. Follow-up red/green: load-only line was 64 instead of published 4; final line equals full collection.",
+      "initial_sha": "5e3dfa612a66e9ff9ddd2f54e3dbef31c74eee25",
+      "followup_test": "src/RimMandrake/rimflow/selftest_work_router.py::t_load_only_collection_keeps_published_core_counts"
     },
     "climb-gemini-claude-pool-and-bridge": {
       "verdict": "not_reproduced",
@@ -30,9 +32,11 @@
     },
     "waiting-policy-breaks-judge-load-only-move": {
       "verdict": "fixed",
-      "sha": "38ff1793bdc4fb83ed509af75ee5d2b5137695eb",
+      "sha": "fc32abb47e279a79e017c404d2ec32a5fb3a7168",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_judge_moves_only_for_a_measured_load_line",
-      "evidence": "Red: unread Archmagi load moved judge to SteveDesktop. Green: missing load/line and disk wait; measured overload moves; healthy preferred host admits. Follow-up regression coverage: t_waiting_disk_guard_applies_to_all_providers."
+      "evidence": "Red: unread Archmagi load moved judge to SteveDesktop. Green: missing load/line and disk wait; measured overload moves; healthy preferred host admits. Follow-up regression coverage: t_waiting_disk_guard_applies_to_all_providers. Follow-up red/green: disk-closed Codex was admitted; final disk gate refuses all three providers while the judge stays preferred.",
+      "initial_sha": "38ff1793bdc4fb83ed509af75ee5d2b5137695eb",
+      "followup_test": "src/RimMandrake/rimflow/selftest_work_router.py::t_waiting_disk_guard_applies_to_all_providers"
     },
     "merge-bundle-drops-mod-and-reservation": {
       "verdict": "fixed",
@@ -69,6 +73,18 @@
       "sha": "90ed32abf4280b3dfbc078ee72cd1ec637674009",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_check_loads_probes_only_missing_remote_readings",
       "evidence": "Red: one SSH probe with complete readings. Green: zero with complete readings; missing readings still probe and distinguish reachable/unreachable hosts."
+    },
+    "codex-idle-ignores-reserved-codex": {
+      "verdict": "fixed",
+      "sha": "d7f5bc382ec310ceb0638f175c92382f9f877d10",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_codex_idle_names_reserved_and_ordered_work",
+      "evidence": "Red: reserved graphics work was placed on Codex while codex_idle said no ready Codex ticket. Green: reserved and ordered Codex placements report ready work; empty and Claude-only queues retain their explanations."
     }
+  },
+  "validation": {
+    "router": "56 promises passed",
+    "consumers": "21/21 PASS after the disk-gate repair; final core-count follow-up checked by router selftest",
+    "boundary": "51/51 promises covered",
+    "live_unread": "Deployed plan log and Codex jobs directory are absent on this host. Production launches and daily log growth untested."
   }
 }
