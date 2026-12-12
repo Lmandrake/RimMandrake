@@ -21,7 +21,7 @@ class Cases(unittest.TestCase):
         return J.seal_verdict(str(root),'InputFixture',dict(look_id=look,mod='InputFixture',kind='live_game',version='0.1.0',commit='a'*40,loaded_build='same-build',mod_list_hash='same-list',scope=['bar'],passed=[{'clause':'bar'}] if verdict=='PASS' else [],refusals=[{'clause':'bar'}] if verdict=='REFUSE' else [],verdict=verdict,scene_input=stamp))
     def test_changed_native_inputs_owe_a_look(self):
         a=self.stamp();prior={'verdict':'PASS','build':'same-build','mod_list_hash':'same-list','scene_input':a}
-        for current in (self.stamp(actor='original-B'),self.stamp(scene='scene-B'),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[2,1,3,3]}},self.context(),criteria={'bar':'locked words'}),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[1,1,3,3]}},dict(self.context(),settings={'enabled':False}),criteria={'bar':'locked words'})):
+        for current in (self.stamp(actor='original-B'),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[2,1,3,3]}},self.context(),criteria={'bar':'locked words'}),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[1,1,3,3]}},dict(self.context(),settings={'enabled':False}),criteria={'bar':'locked words'})):
             scope=J.compute_scope(['bar'],last_passes={'bar':prior},kind='live_game',current_build='same-build',mod_list_hash='same-list',scene_input=current)
             self.assertEqual(scope['owed'],['bar'])
         self.assertFalse(J.picture_look_valid(prior,'different-build','same-list',scene_input=a))
@@ -39,6 +39,15 @@ class Cases(unittest.TestCase):
             text=PngImagePlugin.PngInfo();text.add_text('worker','different-worker');image.save(b,pnginfo=text)
             self.assertEqual(I.pixel_identity(a),I.pixel_identity(b))
             Image.new('RGBA',(3,4),(1,2,4,255)).save(c);self.assertNotEqual(I.pixel_identity(a),I.pixel_identity(c))
+    def test_scene_alias_alone_does_not_owe_another_look(self):
+        original=self.stamp(scene='original-name')
+        alias=self.stamp(scene='different-committed-name')
+        self.assertEqual(alias,original)
+        prior={'bar':{'verdict':'PASS','loaded_build':'same-build','mod_list_hash':'same-list','scene_input':original}}
+        self.assertEqual(J.compute_scope(['bar'],last_passes=prior,kind='live_game',current_build='same-build',mod_list_hash='same-list',scene_input=alias)['owed'],[])
+        findings=O.judge_look(['bar'],prior,lambda _: {'bar':'untouched'},owed=O._picture_look_owed({'kind':'live_game','loaded_build':'same-build','mod_list_hash':'same-list','scene_input':alias}))
+        self.assertEqual(findings['over'],['bar'])
+
     def test_prior_pass_is_kept_per_native_scene(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);a=self.stamp();b=self.stamp(actor='original-B');self.row(root,a,'A');self.row(root,b,'B')
@@ -165,7 +174,7 @@ class Cases(unittest.TestCase):
 
 
 def t_changed_native_inputs_owe_a_look():return unittest.TestSuite([Cases('test_changed_native_inputs_owe_a_look')])
-def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs'),Cases('test_reuse_retains_the_original_archived_seal')])
+def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs'),Cases('test_reuse_retains_the_original_archived_seal')])
 def t_scope_and_overmeasure_agree():return unittest.TestSuite([Cases('test_scope_and_overmeasure_agree'),Cases('test_disk_overmeasure_keeps_intervening_scene_histories_separate')])
 def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_scene_change_after_scope_refuses_before_model'),Cases('test_ordinary_native_producer_context_contains_pixels_and_reads'),Cases('test_native_context_is_preserved_in_the_official_seal')])
 def main():

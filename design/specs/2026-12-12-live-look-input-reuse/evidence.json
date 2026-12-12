@@ -38,11 +38,18 @@
       "command": "python3 src/RimMandrake/rimflow/selftest_live_judge_remediation.py",
       "reading": "publish observed actual full CLI fixture STOPPED before model: cannot identify image file station PNG, whose fixture had written the commit text rather than PNG pixels",
       "repair": "fixture now encodes the exact build text into native PNG pixels; expected verdicts, blind boundaries, model counts, lock/stop/circle checks retained; additional scope and pre-model capture reads counted explicitly"
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "test_scene_alias_alone_does_not_owe_another_look FAIL: identical native facts/contract/criteria got different hashes from scene label alone",
+      "cases": 14,
+      "worst": 1,
+      "limit": 0
     }
   ],
   "green": {
     "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
-    "cases": 13,
+    "cases": 14,
     "worst": 0,
     "limit": 0
   },

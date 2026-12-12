@@ -16,7 +16,9 @@ def identity(scene,contract,native,*,criteria):
         raise ValueError('the committed live scene contract/criteria are unreadable')
     if not isinstance(native,dict) or not native:
         raise ValueError('the program native look input context is absent')
-    encoded=json.dumps({'scene':scene,'contract':contract,'criteria':criteria,'native':native},
+    # The scene's label remains provenance in the sealed record. A label alone
+    # is not a different original input regime.
+    encoded=json.dumps({'contract':contract,'criteria':criteria,'native':native},
                        sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode('utf-8')
     return 'sha256:'+hashlib.sha256(encoded).hexdigest()
 

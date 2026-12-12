@@ -26,3 +26,5 @@ The former single-capture fixture used arbitrary text. It now supplies actual PN
 `reusable_live_look` re-reads the actual producer context and committed criteria and returns the original sealed record unchanged. Changed payload/list/inputs, a later same-context refusal, or distinct partial prior seals cannot be presented as one new seal. The helper records no launch or verdict.
 
 The full production CLI remediation simulation also retains exact build-to-capture equality using decodable PNG pixels. Its source repair, refusal, form correction, circle, lock-loss, account-stop, scene-scope and blind-round cases keep their original verdict and model-call assertions. Native scope and pre-launch reads are additional captures, never additional model calls.
+
+Additional input-region check before repair: a committed scene alias whose contract, criteria, original native facts and decoded pixels are identical is only a label. It must not defeat unchanged-input reuse or the over-measurement guard. A genuinely different contract/native regime remains owed.
