@@ -210,7 +210,10 @@ def t_the_page_builds_from_one_view():
     with open(os.path.join(HERE, "maturation_now.py"), encoding="utf-8") as f:
         assert "one_view(" in f.read()
     import maturation_now as M
-    assert "owner_queue.write_view(" in inspect.getsource(M.live_facts), "live_facts must write the view it built"
+    # The page run writes the view it built; a stdout mode (--json, --print) and the other gather callers write
+    # nothing (2d7b24ebff: Keep maturation stdout modes free of persistent writes).
+    assert "owner_queue.write_view(" in inspect.getsource(M.main), "the page run must write the view it built"
+    assert "write_view(" not in inspect.getsource(M.live_facts), "live_facts must write nothing"
     d = {"view": {"his": [{"item": "X_ONE", "q": "Pick it"}], "ours": [], "home": HOME},
          "needs": {"journal": ["Gimme Some Slack: question 4, poles"], "mandrake": [], "conductor": [], "pipeline": []}}
     md = "\n".join(M.view_block(d, "md"))
