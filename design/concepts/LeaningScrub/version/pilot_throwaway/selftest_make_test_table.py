@@ -22,11 +22,14 @@ def t_offline_scene_entries_run():
     import time
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
-        (root/'check.py').write_text('import sys\nprint(sys.argv[1:])\nsys.exit(int(sys.argv[1]))\n')
-        ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,input_build=lambda t:'before-command')
+        (root/'check.py').write_text('import sys\nfrom pathlib import Path\nPath("ran.mark").write_text(sys.argv[1])\nprint(sys.argv[1:])\nsys.exit(int(sys.argv[1]))\n')
+        ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,
+                  input_build=lambda t: 'after-command' if (root/'ran.mark').exists() else 'before-command')
         good=ns['run_offline'](dict(file='check.py',entry='0',command='python3 check.py 0'))
+        (root/'ran.mark').unlink()
         red=ns['run_offline'](dict(file='check.py',entry='1',command='python3 check.py 1'))
         assert good.get('build')=='before-command' and good.get('command')=='python3 check.py 0', good
+        assert red.get('build')=='before-command' and red.get('command')=='python3 check.py 1', red
         assert good['rc']==0 and good['result']=='PASS'
         assert red['rc']==1 and red['result']=='FAIL'
         assert good['log']!=red['log']
@@ -104,15 +107,26 @@ def t_table_build_records_offline_scene_runs():
 
 def t_certified_runs_are_reused():
     assert 'certified_run' in ns, 'table rebuild discards current certified runs'
-    test=dict(id='scene',command='python3 check.py scene',reads=['check.py'])
+    test=dict(id='scene',file='check.py',entry='0',command='python3 check.py 0',reads=['check.py'])
     stamp=dict(ran=True,rc=0,result='PASS',command=test['command'],build='current')
     table={'tests':{'scene':{'runs_today':stamp}}}
     assert ns['certified_run'](test,table,lambda t:'current')==stamp
     assert ns['certified_run'](test,table,lambda t:'changed') is None
     assert ns['certified_run'](dict(test,command='another command'),table,lambda t:'current') is None
-    stamp['rc']=1
-    assert ns['certified_run'](test,table,lambda t:'current') is None
-    print('certified run reuse worst=0 stale or repeated runs; limit=0; cases=4')
+    red_stamp=dict(stamp,rc=1)
+    assert ns['certified_run'](test,{'tests':{'scene':{'runs_today':red_stamp}}},lambda t:'current') is None
+    import time
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        (root/'check.py').write_text('from pathlib import Path\nPath("executed.mark").write_text("ran")\n')
+        (root/'test_table.json').write_text(json.dumps(table))
+        ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,input_build=lambda t:'current')
+        reused=ns['run_offline'](test)
+        assert reused==stamp and not (root/'executed.mark').exists(), (reused, (root/'executed.mark').exists())
+        ns['input_build']=lambda t:'changed'
+        rerun=ns['run_offline'](test)
+        assert (root/'executed.mark').exists() and rerun.get('build')=='changed' and rerun['result']=='PASS', rerun
+    print('certified run reuse worst=0 stale or repeated runs; limit=0; cases=6')
 
 
 def main():
