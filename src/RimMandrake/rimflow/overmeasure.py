@@ -453,6 +453,8 @@ def _apply_verdict_to_prior(prior, rec):
         extra["loaded_build"] = rec.get("loaded_build") or rec.get("build")
     if rec.get("mod_list_hash") is not None:
         extra["mod_list_hash"] = rec.get("mod_list_hash")
+    if rec.get("scene_input") is not None:
+        extra["scene_input"] = rec["scene_input"]
     if verdict == "PASS":
         for li in (rec.get("passed") or rec.get("scope") or ()):
             cid = _passed_item_id(li)
@@ -552,6 +554,8 @@ def _picture_look_owed(rec):
                 why[li] = "picture look build changed (%s -> %s)" % (p_build, cur_build)
             elif cur_ml is not None and p_ml is not None and cur_ml != p_ml:
                 why[li] = "picture look mod list changed (%s -> %s)" % (p_ml, cur_ml)
+            elif rec.get("scene_input") is not None and rec["scene_input"] != (prec or {}).get("scene_input"):
+                why[li] = "picture look native scene inputs changed"
         return why
     return owed
 
@@ -597,14 +601,16 @@ def disk_looks(root, mod, version):
             if isinstance(r, dict) and r.get("sealed") and not r.get("void"):
                 kk = str(r.get("kind") or "")
                 if kk != "blind_round":
-                    _apply_verdict_to_prior(prior_by_kind.setdefault(kk, {}), r)
+                    key = (kk,r.get("scene_input")) if kk in PICTURE_LOOK_KINDS and r.get("scene_input") is not None else kk
+                    _apply_verdict_to_prior(prior_by_kind.setdefault(key, {}), r)
     cur_k = _vkey(version) if version else None
     tt, _ = table(root, mod)
     out = []
     for idx, rec in enumerate(cur_rows):
         rv = rec.get("version")
         kind_key = str(rec.get("kind") or "")
-        k_prior = prior_by_kind.setdefault(kind_key, {})
+        context_key = ((kind_key,rec.get("scene_input")) if kind_key in PICTURE_LOOK_KINDS and rec.get("scene_input") is not None else kind_key)
+        k_prior = prior_by_kind.setdefault(context_key, {})
         if rv and version and rv != version:
             rvk = _vkey(rv)
             if rvk and cur_k and rvk < cur_k and kind_key != "blind_round":

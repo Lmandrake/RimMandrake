@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/overmeasure.py",
+    "src/RimMandrake/rimflow/look_input_identity.py",
+    "src/RimMandrake/rimflow/selftest_report_cards.py",
+    "design/specs/2026-12-12-live-look-input-reuse/boundary.md"
+  ],
+  "_why": "actual native-context scope, official sealed record and per-scene overmeasure history; no game/model"
+}

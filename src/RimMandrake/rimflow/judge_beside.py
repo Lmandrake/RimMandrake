@@ -553,7 +553,7 @@ def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1
 
 # ------------------------------------------------------------------ scope & delta & packet (pure)
 def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=None, touched=None,
-                  kind="blind_round", current_build=None, mod_list_hash=None):
+                  kind="blind_round", current_build=None, mod_list_hash=None, scene_input=None):
     """-> {"owed": [ids], "skipped": [ids], "why": {id: why}}.
     A line item is owed a look iff:
     - it is new or changed in the version (`round_scope` contains it, or `round_scope` is None for a first version), OR
@@ -588,7 +588,7 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
             # passed a look in this version and remain untouched since that look.
         if isinstance(lpass, dict) and lpass.get("verdict") == "PASS":
             if kind in PICTURE_KINDS:
-                if picture_look_valid(lpass, current_build, mod_list_hash):
+                if picture_look_valid(lpass, current_build, mod_list_hash, scene_input=scene_input):
                     out["skipped"].append(item)
                     out["why"][item] = "earlier picture look passed on the same deployed build %s" % current_build
                 else:
@@ -610,7 +610,7 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
     return out
 
 
-def picture_look_valid(verdict, current_build, mod_list_hash=None):
+def picture_look_valid(verdict, current_build, mod_list_hash=None, *, scene_input=None):
     """-> True iff a picture/live-game look verdict still counts on `current_build` (and `mod_list_hash` when given).
     Any change to a deployed file of the mod or a mod of its list invalidates it for an in-scope line item."""
     if not isinstance(verdict, dict) or verdict.get("verdict") != "PASS":
@@ -619,6 +619,8 @@ def picture_look_valid(verdict, current_build, mod_list_hash=None):
     if not current_build or not vbuild or vbuild != current_build:
         return False
     if mod_list_hash is not None and verdict.get("mod_list_hash") != mod_list_hash:
+        return False
+    if scene_input is not None and verdict.get("scene_input") != scene_input:
         return False
     return True
 
@@ -2021,6 +2023,7 @@ def run_look(
     spend_ledger=None,
     launch_model=None,
     launch_effort=None,
+    scene_input=None,
 ):
     """Execute one look end-to-end:
     1. Validate request (no builder words, exact computed scope).
@@ -2320,6 +2323,7 @@ def run_look(
                     "tick_start": live_ev["tick_start"],
                     "tick_end": tick_end,
                     "scene_fp": live_ev["scene_fp_start"],
+                    **({"scene_input":scene_input} if scene_input is not None else {}),
                 })
             elif deployed_build:
                 record["loaded_build"] = deployed_build
@@ -3326,7 +3330,7 @@ def round_checks(table, scope):
     return out
 
 
-def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=None):
+def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=None, scene_input=None):
     """-> {line_item: {verdict, commit, loaded_build?, mod_list_hash?}} from earlier valid sealed non-void
     looks of `kind` in `version/previous/<v>/judge_looks/verdicts.jsonl` and `version/judge_looks/verdicts.jsonl`.
     For `blind_round`, only looks of the same version count (a previous version's blind round does not skip a bar
@@ -3359,6 +3363,8 @@ def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=N
     for rec in rows:
         if rec.get("void") or rec.get("kind") != kind or not valid_seal(rec):
             continue
+        if scene_input is not None and rec.get("scene_input") != scene_input:
+            continue
         if (exclude_cycle_pass_at and rec.get("cycle") is not None
                 and rec.get("commit") == exclude_cycle_pass_at
                 and str(rec.get("verdict") or "").upper() == "PASS"):
@@ -3374,6 +3380,45 @@ def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=N
                     continue
         OM._apply_verdict_to_prior(prior, rec)
     return prior
+
+
+def reusable_live_look(root, mod, commit, *, scene, bridge, scene_contract,
+                       current_build, mod_list_hash, scope=None):
+    """Return an original sealed PASS for these actual inputs, without a new look.
+
+    The program reads the producer context and committed criteria itself. A later
+    refusal of a requested bar prevents reusing an older pass; unrelated scenes
+    cannot evict it. No seal, commit or worker identity is rewritten.
+    """
+    import look_input_identity as LI
+    if not current_build or not mod_list_hash:
+        raise CouldNotLook("the current loaded build and complete mod list are required for reuse")
+    contract = scene_contract
+    if not isinstance(contract, dict) or not contract.get("bars"):
+        raise CouldNotLook("the committed scene contract is absent")
+    wanted = list(contract["bars"] if scope is None else scope)
+    if not wanted or not set(wanted) <= set(contract["bars"]):
+        raise Refused("the reused look scope must name bars of its actual scene")
+    table = _commit_json(root, commit, "design/concepts/%s/version/test_table.json" % mod)
+    try:
+        stamp = LI.identity(scene, contract, bridge.look_input_context(),
+                            criteria=_bar_words(root, mod, commit, table, contract["bars"]))
+    except (AttributeError, OSError, ValueError, TypeError) as exc:
+        raise CouldNotLook("the live scene inputs could not be identified: %s" % exc) from exc
+    prior = _prior_look_passes(root, mod, "live_game", table.get("version"), scene_input=stamp)
+    if any(not picture_look_valid(prior.get(bar), current_build, mod_list_hash, scene_input=stamp)
+           for bar in wanted):
+        return None
+    ids = {prior[bar].get("look_id") for bar in wanted}
+    if len(ids) != 1:
+        return None       # do not invent a combined seal from separate looks
+    look_id, = ids
+    for record in reversed(read_sealed_verdicts(root, mod)):
+        if (record.get("look_id") == look_id and valid_seal(record) and not record.get("void")
+                and record.get("kind") == "live_game"
+                and picture_look_valid(record, current_build, mod_list_hash, scene_input=stamp)):
+            return record
+    return None
 
 
 def _bar_source_paths(bar):
@@ -3603,13 +3648,13 @@ def _bar_words(root, mod, commit, tt, items):
     return bars
 
 
-def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
-    tt, owed = _look_owed(root, mod, kind, commit, current_build=current_build, mod_list_hash=mod_list_hash)
+def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=None, scene_input=None):
+    tt, owed = _look_owed(root, mod, kind, commit, current_build=current_build, mod_list_hash=mod_list_hash, scene_input=scene_input)
     bars = _bar_words(root, mod, commit, tt, owed)
     return tt, owed, bars
 
 
-def _look_owed(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
+def _look_owed(root, mod, kind, commit, *, current_build=None, mod_list_hash=None, scene_input=None):
     """-> (test table at the commit, the bars this look owes)."""
     import maturation as M
     import report_cards as RC
@@ -3626,12 +3671,12 @@ def _look_owed(root, mod, kind, commit, *, current_build=None, mod_list_hash=Non
     vd = os.path.join(root, base)
     previous = os.path.join(vd, "previous")
     earlier = OM._walk_passes_from_prev(vd, os.listdir(previous) if os.path.isdir(previous) else [], tt.get("version"))
-    last_passes = _prior_look_passes(root, mod, kind, tt.get("version"))
+    last_passes = _prior_look_passes(root, mod, kind, tt.get("version"), scene_input=scene_input)
     def reads(item, prev):
         return _item_touched_since(root, mod, tt, table_bars, item, prev.get("commit"), commit)
     owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
                          touched=reads, kind=kind, current_build=current_build,
-                         mod_list_hash=mod_list_hash)["owed"]
+                         mod_list_hash=mod_list_hash, scene_input=scene_input)["owed"]
     return tt, owed
 
 
@@ -3959,9 +4004,25 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     if remote or str(routed.get("provider")).lower() in ("codex", "gemini"):
         prep = None     # a prepared fork lives in this machine's transcripts: the judge there starts cold
     options = dict(look_options or {})
+    if "scene_input" in options:
+        raise Refused("the program computes scene_input from native evidence; a caller cannot supply it")
+    scene_input = None
+    context_read = getattr(options.get("bridge"),"look_input_context",None)
+    if kind == "live_game" and callable(context_read):
+        import look_input_identity as LI
+        try:
+            contract = options.get("scene_contract")
+            if not isinstance(contract,dict) or not contract.get("bars"):
+                raise ValueError("the committed scene contract is absent")
+            table_at = _commit_json(root,commit,"design/concepts/%s/version/test_table.json" % mod)
+            criteria = _bar_words(root,mod,commit,table_at,contract["bars"])
+            scene_input = LI.identity(scene,contract,context_read(),criteria=criteria)
+        except (OSError,ValueError,TypeError) as exc:
+            raise CouldNotLook("the live scene inputs could not be identified: %s" % exc) from exc
     table, scope, bars = look_inputs(root, mod, kind, commit,
                                      current_build=options.get("deployed_build"),
-                                     mod_list_hash=options.get("mod_list_hash"))
+                                     mod_list_hash=options.get("mod_list_hash"),scene_input=scene_input)
+    options["scene_input"] = scene_input
     request = {"mod": mod, "kind": kind, "sha": commit}
     if game:
         request["game"] = game
@@ -4005,6 +4066,12 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
                 root, mod, cycle, commit, table, lane_one, _later_stage_receipt(result.get("blind_receipt")))
 
     def judge(packet, launch, retry_errors, **_):
+        if scene_input is not None:
+            try:
+                if LI.identity(scene,contract,context_read(),criteria=criteria) != scene_input:
+                    raise CouldNotLook("the native scene inputs changed after scope was computed")
+            except (OSError,ValueError,TypeError) as exc:
+                raise CouldNotLook("the live scene inputs became unreadable: %s" % exc) from exc
         packet["criterion_hashes"] = {item: RCON.criterion_hash(words) for item, words in packet["bars"].items()}
         if kind == "blind_round":
             packet["round_checks"] = round_checks(table, packet["scope"])
@@ -5323,6 +5390,14 @@ class LiveEvidence:
         return _seal_digest({"map": self.read_state("map"), "build": self.identity(),
                              "captures": {name: self.read_state(name) for name in self.contract["captures"]}})
 
+    def look_input_context(self):
+        """Program-read native inputs for scope reuse, with no worker identity."""
+        import look_input_identity as LI
+        evidence = gather_live_evidence(self.contract,self,self.identity()[0])
+        if self.read_tick() != evidence["tick_start"] or self.scene_fingerprint() != evidence["scene_fp_start"]:
+            raise CouldNotLook("the native scene changed while its input context was read")
+        return LI.evidence_context(evidence)
+
     def take_capture(self, name):
         import scene_names
         import scene_world
@@ -5501,6 +5576,7 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despi
             bounded = card_launch_runner(mod, "live_game", model, None, runner, game=g)
             live = LiveEvidence(root, mod, g, contract, folder, bridge, commit, scene=scene, despite=despite)
             generation = live.holder(g)
+            live.generation = generation
 
             def inspect(pin, prep, room, scope):
                 if live.holder(g) != generation:

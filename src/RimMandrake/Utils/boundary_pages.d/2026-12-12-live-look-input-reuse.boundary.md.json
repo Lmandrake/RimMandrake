@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-live-look-input-reuse/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_look_input_reuse.py"
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "offline protocol fixtures; no game or model acceptance",
+  "red": [
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "changed-scene scope had no input identity API before the repair; new tests failed",
+      "source": "pre-repair scope/picture_look_valid signatures and missing identity helper"
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "test_reuse_returns_the_original_seal_and_rejects_stale_inputs ERROR AttributeError: module judge_beside has no attribute reusable_live_look",
+      "cases": 12,
+      "worst": 1,
+      "limit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "test_reuse_returns_the_original_seal_and_rejects_stale_inputs FAIL: CouldNotLook not raised when the current complete mod list was absent",
+      "cases": 12,
+      "worst": 1,
+      "limit": 0
+    }
+  ],
+  "green": {
+    "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+    "cases": 12,
+    "worst": 0,
+    "limit": 0
+  },
+  "retained_guards": [
+    "unchanged native context remains OVER if rerun",
+    "A then B then A reuses the actual A record",
+    "build/list changes invalidate",
+    "later refusal invalidates",
+    "caller digest is refused",
+    "native drift after scope refuses before model",
+    "original sealed record is returned unchanged"
+  ]
+}

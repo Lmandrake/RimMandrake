@@ -3007,14 +3007,20 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
         "bars": ["B1"], "captures": {"station": [1, 2, 3, 4]}, "state_reads": ["station"]}}}))
     git(root, "update-ref", "refs/remotes/origin/main", sha)
     calls, pictures, closed = [], [], []
+    # Scope now reads decoded pixels too; use real pixels, not an image-shaped byte string.
+    import io
+    from PIL import Image
+    pixels = io.BytesIO()
+    Image.new("RGB", (3, 4), (12, 34, 56)).save(pixels, format="PNG")
+    image_bytes = pixels.getvalue()
 
     class Bridge:
         def call(self, tool, args):
             calls.append(tool)
             if tool == "jawa/artboard_capture":
                 with open(args["path"], "wb") as fh:
-                    fh.write(b"fixture image")
-                return {"fileSizeBytes": 13, "cameraRestored": True}
+                    fh.write(image_bytes)
+                return {"fileSizeBytes": len(image_bytes), "cameraRestored": True}
             if tool == "rimworld/get_game_info":
                 return {"ticksGame": 42}
             return {"success": True, "isCompleteList": True}
@@ -3047,8 +3053,8 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
         rc = JB.main(["look", MOD, "live_game", "--sha", sha, "--game", second_game, "--scene", "fixture"],
                      root=root, runner=model)
     return ok(rc == 0 and connector.call_count == 1 and connector.call_args.args == ("b",) and closed == [True]
-              and pictures == [("fixture-build", 42, b"fixture image")]
-              and calls.count("jawa/artboard_capture") == 1 and calls[0] == "rimworld/pause_game",
+              and pictures == [("fixture-build", 42, image_bytes)]
+              and calls.count("jawa/artboard_capture") == 3 and calls[0] == "rimworld/pause_game",
               "the program takes, stamps, fences and sends the named game's fresh capture")
 
 
