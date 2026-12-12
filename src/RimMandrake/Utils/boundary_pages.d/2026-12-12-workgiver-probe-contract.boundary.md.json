@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-workgiver-probe-contract/boundary.md",
+  "tests": "src/RimMandrake/bridgetools/selftest_workgiver_probe_contract.py"
+}

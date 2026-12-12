@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_workgiver_probe_contract.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorkGiverProbeTools.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRunLockCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCompanionSafety.cs",
+    "src/RimMandrake/bridgetools/tool_metadata.py",
+    "src/RimMandrake/bridgetools/selftest_workgiver_probe_contract.py",
+    "src/RimMandrake/Utils/rimbridge_client.py"
+  ]
+}

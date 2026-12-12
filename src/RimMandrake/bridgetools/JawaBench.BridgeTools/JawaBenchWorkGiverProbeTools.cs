@@ -6,8 +6,9 @@
 // is LuminousPigment-only. This one walks the same gates JobGiver_Work walks for a thing-scanner, in
 // order, and reports each answer instead of the first false.
 //
-// READ-ONLY CONTRACT: HasJobOnThing / JobOnThing are called (vanilla's own pure queries); any Job they
-// return is described and never started. Construction extras (GenConstruct.CanConstruct,
+// MUTATING DIAGNOSTIC CONTRACT: native scanner callbacks may allocate job IDs and update scratch
+// state; this probe also clears JobFailReason. Returned Jobs are described and never started.
+// Not starting a job does not make these callbacks pure. Construction extras (GenConstruct.CanConstruct,
 // FirstBlockingThing, ResourceDeliverJobFor) are resolved by reflection so a signature change is a
 // loud "unresolved" field, not a compile break.
 //
@@ -31,7 +32,7 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/workgiver_probe",
             Description =
-                "Diagnostic: for ONE pawn, ONE thing and ONE WorkGiverDef (a thing scanner, e.g. " +
+                "MUTATING DIAGNOSTIC: for ONE pawn, ONE thing and ONE WorkGiverDef (a thing scanner, e.g. " +
                 "ConstructDeliverResourcesToBlueprints), walk the gates the work AI walks and report every " +
                 "answer: work type active/priority, giver in the pawn's normal list, ShouldSkip, thing among " +
                 "PotentialWorkThingsGlobal / request accepts it, forbidden, CanReach with the giver's PathEndMode " +
@@ -39,7 +40,8 @@ namespace JawaBench.BridgeTools
                 "JobOnThing's job (def, count, targets). For a construction thing it adds GenConstruct.CanConstruct, " +
                 "FirstBlockingThing, ResourceDeliverJobFor, the materials still needed with the closest reachable " +
                 "stack of each, and the thing's 8 neighbour cells (terrain, standable, reach OnCell). If FlowWorks " +
-                "is loaded, the pawn's swim profile. Never starts a job. Read-only.",
+                "is loaded, the pawn's swim profile. Native scanner callbacks may allocate job IDs and update " +
+                "scratch state; this probe also clears JobFailReason. Never starts a job.",
             ResultDescription = "success, gates{...}, job{def,count,targetA,targetB,targetC,queueA,queueB} or null, failReason, construction{...}, neighbours[], swim{...}.")]
         public static async Task<object> WorkGiverProbe(
             IRimBridgeContext ctx,
