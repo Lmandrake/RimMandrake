@@ -43,6 +43,25 @@ def t_end_of_a_frozen_run_thaws_its_unit():
             p=Path(t)/'waiting.json';s=W.empty()
             s['frozen']['rm-review']={'at':1000,'machine':'Archmagi'};s['running']['rm-review']={'machine':'Archmagi'};W.save(s,p)
             calls=[]
+            def fail_thaw(verb, unit, machine):
+                calls.append((verb, unit, machine))
+                return False, 'temporarily unavailable'
+
+            end(p, fail_thaw)
+            check.assertEqual(calls, [('thaw', 'rm-review', 'Archmagi')])
+            pending = W.read(p)
+            check.assertIn('rm-review', pending['frozen'])
+
+            calls.clear()
+            def thaw(verb, unit, machine):
+                calls.append((verb, unit, machine))
+                return True, 'ok'
+
+            W.maintain(pending, snap(at=1100, load=25), P, thaw)
+            check.assertEqual(calls, [('thaw', 'rm-review', 'Archmagi')])
+            check.assertFalse(pending['frozen'])
+
+            calls.clear()
             end(p,lambda verb,unit,machine: (calls.append((verb,unit,machine)),(True,''))[1])
             check.assertEqual(calls,[('thaw','rm-review','Archmagi')])
             check.assertFalse(W.read(p)['frozen'])
@@ -230,7 +249,9 @@ def t_freeze_end_is_system_failure():
         cst = {'items': {'job': rec}}
         files = []
         fx = {'whole_unit_end': lambda _u: {'ended_at': 1150}, 'routed_files': lambda *a: files.append(a)}
-        with patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(p)}), patch.object(RJ, 'safe_record_end') as journal:
+        with (patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(p)}),
+              patch.object(W, 'systemctl', return_value=(True, 'ok')),
+              patch.object(RJ, 'safe_record_end') as journal):
             CL.reconcile_routed(cst, 'job', 1200, fx, alive=lambda _u: False)
         new = cst['items']['job']
         check.assertEqual(new['state'], 'queued')
@@ -288,7 +309,9 @@ def t_journal_preserves_success_alias_after_freeze():
         state = W.empty()
         state['frozen'][unit] = {'at': 1000}
         W.save(state, path)
-        with patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(path)}), patch.object(W, 'policy', return_value=P):
+        with (patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(path)}),
+              patch.object(W, 'systemctl', return_value=(True, 'ok')),
+              patch.object(W, 'policy', return_value=P)):
             RJ.record_start(job='job', unit=unit, now=900, path=journal_path)
             row = RJ.record_end(job='job', unit=unit, outcome='done', now=1050, path=journal_path)
             check.assertEqual(row['outcome'], RJ.OUTCOME_LANDED_FIRST)

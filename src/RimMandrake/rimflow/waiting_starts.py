@@ -246,7 +246,9 @@ def systemctl(verb, unit, machine):
 
 def maintain(s, snap, p, effect=systemctl, checkpoint=None):
     """Run only from an applying admission. Each successful freeze is persisted before the next unit operation."""
-    now=snap['at']; actions=[]
+    now=snap['at']
+    actions=[('thaw',unit,rec.get('machine')) for unit,rec in s['frozen'].items()
+             if rec.get('end_thaw_pending')]
     for machine,h in snap['machines'].items():
         ab=[w for w in s['waiting'].values() if w.get('rank') in ('A','B') and machine in w.get('load_wait_machines',[])]
         waiting_ab=[w for w in s['waiting'].values() if w.get('rank') in ('A','B') and machine in machines_for(w,snap)]
@@ -256,7 +258,7 @@ def maintain(s, snap, p, effect=systemctl, checkpoint=None):
             if run.get('machine')!=machine: continue
             if should_freeze and run.get('rank')=='E' and run.get('rank_kind')=='review' and unit not in s['frozen']:
                 actions.append(('freeze',unit,machine))
-            elif unit in s['frozen'] and (not p.get('enabled') or (not waiting_ab and room)):
+            elif unit in s['frozen'] and not s['frozen'][unit].get('end_thaw_pending') and (not p.get('enabled') or (not waiting_ab and room)):
                 actions.append(('thaw',unit,machine))
     for verb,unit,machine in actions:
         # Persist ownership intent first: a crash after systemctl freeze still leaves a unit we can thaw.
@@ -395,7 +397,7 @@ def started(item, unit, machine, *, request=None, path=None):
 def _freeze_at(s, unit, ended_at):
     for name in (unit, unit.removesuffix('.service')):
         active = s['frozen'].get(name)
-        if active and (not number(ended_at) or active['at'] <= ended_at):
+        if active and not active.get('end_thaw_pending') and (not number(ended_at) or active['at'] <= ended_at):
             return active['at']
         exposure = s.get('exposed', {}).get(name)
         if not exposure or not number(ended_at):
@@ -427,10 +429,9 @@ def journal_end(unit, success, *, ended_at=None, path=None, effect=None):
         at = _freeze_at(s, unit, ended_at)
         if at is not None and not success:
             s.setdefault('lost', {})[unit] = 'system failure during review freeze at ' + str(at)
-        for name in (unit, unit.removesuffix('.service')):
+        for name in dict.fromkeys((unit, unit.removesuffix('.service'))):
             _thaw_before_forget(s, name, path, effect)
             s['running'].pop(name, None)
-            s['frozen'].pop(name, None)
             s.get('exposed', {}).pop(name, None)
 
 
@@ -442,17 +443,23 @@ def _thaw_before_forget(s, name, path, effect):
     rec = s['frozen'].get(name)
     if not rec: return
     effect = effect or (systemctl if path is None else None)
-    if effect is None: return
-    try: ok, why = effect('thaw', name, rec.get('machine') or (s['running'].get(name) or {}).get('machine'))
+    if effect is None:
+        s['frozen'].pop(name, None)  # Explicit fixture paths simulate cleanup without systemd.
+        return
+    machine = rec.get('machine') or (s['running'].get(name) or {}).get('machine')
+    try: ok, why = effect('thaw', name, machine)
     except Exception as exc: ok, why = False, str(exc)
-    s['events'].append(dict(at=rec.get('at'), verb='thaw', unit=name, machine=rec.get('machine'), ok=ok, why='at end: ' + str(why)))
+    s['events'].append(dict(at=rec.get('at'), verb='thaw', unit=name, machine=machine, ok=ok, why='at end: ' + str(why)))
+    if ok:
+        s['frozen'].pop(name, None)
+    else:
+        rec.update(machine=machine, end_thaw_pending=True)
 
 
 def ended(unit, *, path=None, effect=None):
     with transaction(path) as s:
         _thaw_before_forget(s, unit, path, effect)
         s['running'].pop(unit,None)
-        s['frozen'].pop(unit,None)
         s.get('exposed',{}).pop(unit,None)
 
 
