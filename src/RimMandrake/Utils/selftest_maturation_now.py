@@ -1522,8 +1522,36 @@ def t_unread_owner_queue_stays_unmeasured():
     check("scan an empty owner list that was read stays measured", not M.his_blind(d))
 
 
+
+def scan_mod(M):
+    with tempfile.TemporaryDirectory() as root:
+        c = os.path.join(root, "design", "concepts", "FooMod")
+        os.makedirs(os.path.join(c, "version"))
+        with open(os.path.join(c, "version", "VERSION.json"), "w") as f:
+            json.dump({"version": "0.1.0", "state": "locked"}, f)
+        with open(os.path.join(c, "stage.json"), "w") as f:
+            json.dump({"stage": 1, "status": "ready", "history": []}, f)
+        m = M.read_mod(root, "FooMod", M.DESIGNER_STEPS, live=False)
+    m.update(runs=[], his=[], boxes={}, held_statements=M.UNM)
+    m["status"], m["status_what"] = M.badge_of(m)
+    return m
+
+
+def t_folded_mod_labels_agree():
+    M = MN()
+    m = scan_mod(M)
+    for kind in ("held", "off", "paused"):
+        for text in (kind, kind.upper()):
+            m.update(waits_on=text + ": fixture", held=kind == "held")
+            d = scan_data(); d["mods"] = [m]
+            md, html = M.build(d, dt.datetime(2026, 12, 12, tzinfo=dt.timezone.utc))
+            check("scan folded %s has the same label in Markdown and HTML" % text,
+                  "(%s)" % kind in md and ", %s)" % kind in html)
+
+
 @selftest_state()
 def main():
+    t_folded_mod_labels_agree()
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
         print("FAILED: 1")

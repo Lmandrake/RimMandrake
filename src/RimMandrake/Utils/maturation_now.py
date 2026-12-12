@@ -2699,6 +2699,14 @@ def folded(m):
     return bool(m.get("held")) or re.match(r"(held|off|paused)\b", str(m["waits_on"]), re.I) is not None
 
 
+def folded_kind(m):
+    """The same held/off/paused word in both summary formats; an owner hold leads."""
+    if m.get("held"):
+        return "held"
+    match = re.match(r"(held|off|paused)\b", str(m["waits_on"]), re.I)
+    return match.group(1).lower() if match else "held"
+
+
 def one_line_md(d):
     """Markdown for the per-mod summary: one compact block per advancing mod, no cut text (Typora sizes table columns by
     the longest cell, so a table here is narrow and tall). Held and off mods are one short list."""
@@ -2710,8 +2718,7 @@ def one_line_md(d):
                m["version"] + (", locked" if m["state"].startswith("locked") else ", " + m["state"].split(":")[0].strip()))
         adds = ["  - " + x for x in sub_lines(m)]
         if folded(m):
-            kind = re.match(r"[A-Za-z ]+?(?=:|$)", str(m["waits_on"]))
-            off.append("- %s %s: %s, %s (%s)" % (badge, label, where, ver, (kind.group(0) if kind else "held").lower()))
+            off.append("- %s %s: %s, %s (%s)" % (badge, label, where, ver, folded_kind(m)))
             off += adds
             continue
         out += ["- %s **%s** \u00b7 %s \u00b7 %s \u00b7 last movement %s" % (badge, label, ver, where, last),
@@ -2854,7 +2861,7 @@ def build(d, now):
     adv_pairs = [(m, r) for m, r in zip(d["mods"], summary_rows(d)) if not folded(m)]
     off = ['<span title="%s">%s</span> %s (%s, %s)' % (
            esc(level_hover(m.get("level"))), esc(level_badge(m.get("level"))), esc(m["label"]),
-           esc(where_word(m)), "held" if m["held"] or str(m["waits_on"]).startswith("held") else "off")
+           esc(where_word(m)), folded_kind(m))
            for m in d["mods"] if folded(m)]
     table_rows = []
     for m, r in adv_pairs:
