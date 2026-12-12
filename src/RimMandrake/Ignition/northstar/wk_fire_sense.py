@@ -3,7 +3,11 @@ soil: `stepper` beside a grass cell, `walled` in a closed granite room with a gr
 `hungry` beside a packaged survival meal with a grass cell two cells east in the home area. Each is held (forced Wait) to
 +585 and then let go; DeclaredIgniters placed at +290 light the three grass cells at +590, and the HungryColonist fixture
 makes `hungry` starving at +590 (and marks the home area). He loads the fires 10 ticks old. Layout change from
-sc_fire_sense: the home fire is at (11, 4), so its igniter at (10, 4) does not sit on the meal at (9, 4).
+sc_fire_sense: the home fire is at (11, 4), so its igniter at (10, 4) does not sit on the meal at (9, 4). The station's
+north part (the stepper and the walled room, z 8..17) is taken out of the home area (jawa/paint_area) at staging and again
+at +585: the dense stage map's home area covered it, so the stepper took fire duty (BeatFire, which fire sense exempts on
+purpose) and never stepped away (judge look LOOK-Ignition-live_game-1-47dbb7, 2026-12-11). The hungry colonist's own
+home area is the HungryColonist fixture's, laid at +590.
 """
 import os
 import sys
@@ -19,6 +23,17 @@ STATION = SRC.STATION
 HOME_FIRE = (11, 4)
 FIRES = (SRC.STEPPER_FIRE, SRC.WALLED_FIRE, HOME_FIRE)
 CAST = (("stepper", SRC.STEPPER), ("walled", SRC.WALLED), ("hungry", SRC.HUNGRY))
+NOT_HOME = (0, 8, 22, 10)   # station cells of the stepper and the walled room: out of the home area, so no fire duty there
+
+
+def clear_home(s, rd):
+    """Take NOT_HOME out of the map's home area. A session with no raw call (the offline fake) skips it."""
+    real = getattr(s, "real", None)
+    raw = getattr(real, "raw", None)
+    if raw is None:
+        return None
+    x, z, w, h = rd.rect(NOT_HOME)
+    return s.locked(lambda: raw("jawa/paint_area", area="home", ops="%d,%d,%d,%d" % (x, z, w, h), value=False))
 
 
 def contract():
@@ -33,6 +48,7 @@ def collect(s, rd):
     }, cast={a: dict(kind="Colonist", at=c) for a, c in CAST},
        terrain={"soil": dict(rect=(0, 0, 22, 18), terrain="Soil")})
     rd.put("station.origin", K.ok(list(rd.origin)))
+    clear_home(s, rd)
     for a, cell in CAST:
         s.act.job(a, "Wait", cell=rd.at(cell))
     c = V.Clock(K, s)
@@ -41,6 +57,7 @@ def collect(s, rd):
         for f in FIRES:
             b.place("RM_IgnitionFixture_DeclaredIgniter", rd.at((f[0] - 1, f[1])))
     c.to(V.LIGHT_AT - 5)
+    clear_home(s, rd)
     for a, cell in CAST:
         s.act.job(a, "Goto", cell=rd.at(cell))   # ends at once on its own cell: the forced Wait is gone, he acts freely
     c.to(V.LIGHT_AT)
