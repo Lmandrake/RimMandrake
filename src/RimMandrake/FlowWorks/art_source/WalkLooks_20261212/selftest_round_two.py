@@ -67,6 +67,11 @@ class RoundTwoGeometry(unittest.TestCase):
         center=out.getpixel((300,420))
         self.assertNotEqual(out.getpixel((scenes.PIT_RUN[0],420)),center)
         self.assertNotEqual(out.getpixel((scenes.PIT_RUN[1]-1,420)),center)
+        left, right = scenes.rough_hole_bounds()
+        span = np.asarray(out.crop((left[2], left[1], right[0], left[3])))
+        pipe_columns = np.any(np.all(span == center, axis=2), axis=0)
+        missing_columns = (np.flatnonzero(~pipe_columns) + left[2]).tolist()
+        self.assertEqual(missing_columns, [], "Pipe interrupted between wall pockets")
         for box in scenes.rough_hole_bounds():
             crop=np.asarray(out.crop(box))[:,:,:3]
             self.assertGreater(np.ptp(crop.mean(axis=2)),20)
