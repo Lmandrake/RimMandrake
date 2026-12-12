@@ -191,6 +191,7 @@ def gate_summary(record):
     scenes = {}
     for name, row in (record.get('scenes') or {}).items():
         row = row if isinstance(row, dict) else {}
+        # cut-ok: the gate reads only that evidence exists; the whole evidence stays in the game machine's full record.
         readings = {bar: {'value': r.get('value'), 'evidence': str(r.get('evidence') or '')[:200]}
                     for bar, r in (row.get('readings') or {}).items() if isinstance(r, dict)}
         scenes[name] = {k: v for k, v in (('state', row.get('state')), ('wall_seconds', row.get('wall_seconds')),
