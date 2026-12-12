@@ -96,7 +96,18 @@ A check holds a place inside a budget by its record: real catches per second of 
   longest such check per commit has a median of 4.8 s, 90th percentile 83.5 s, most 126 s (tip record medians). Such a
   check goes first in the fit, so a door passes its 120 s only when the check outlasts it, or when it waits for a check
   slot that other publishes hold: it waits with no deadline, as the comparison of a red on the base commit does. `door_first` (door_runs_a_class_guard_first) does not
-  generalise to this: it orders a check first in the fit and still lets the fit defer it.
+  generalise to this: it orders a check first in the fit and still lets the fit defer it, except for a cheap guard
+  (door_never_defers_a_cheap_class_guard).
+- **door_never_defers_a_cheap_class_guard.** While the budget is on, a selected `door_first` guard whose median is
+  `test_budget.CHEAP_S` or less, and that the fit leaves out, runs anyway with no deadline (`publish.NEVER_DEFERRED`), as
+  an edited check does, and its red refuses the publish. A dearer guard keeps the fit. Instance: the door of 7f4bb05f72
+  (2026-12-12 4:51 AM PST) began with 0 s left for checks, because the landing reserve (145 s, the 90th percentile of
+  the last 50 tails) passed the 120 s budget; it deferred `tests_name_their_part.py` and the live-settings lint
+  (`door_first`) with 40 others, and a test row naming a whole folder landed and rang the tip check
+  (RIMMANDRAKE_FIX_TIP_CHECK_RED_C17EA340, its second ring). While the reserve passes the budget, ordering a guard first
+  runs nothing. The cost is bounded by CHEAP_S for each guard: of the three `door_first` rows, `tests_name_their_part.py`
+  (median 0.5 s) and `boundary_check.py` (3.3 s) run past a spent budget, and the live-settings lint (median 23 s)
+  keeps the fit (SteveDesktop record, 2026-12-12). Test: `selftest_test_budgets.py t_door_never_defers_a_cheap_class_guard`.
 - **door_skips_red_on_main.** While the budget is on, a check that is red on main (a refresh red, or a red that the tip
   check recorded) does not run at the door. It runs on the tip check.
 - **door_never_waits_for_a_slot.** While the budget is on, a publish never takes the wide tree-check slot. A wait for an

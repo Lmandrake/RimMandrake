@@ -1951,10 +1951,11 @@ def lane_deadline(budget, selected, changed):
 
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
     """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first, door_never_defers_an_edited_check,
-    door_fits_the_shortest_first:
+    door_never_defers_a_cheap_class_guard, door_fits_the_shortest_first:
     the selected tree checks and pipeline tests, less the checks red on main, in record order, kept while they fit the
-    rest of the budget; the others are deferred to the tip check. A check whose own file the change edits runs with no
-    deadline, in the fit or beside it (a check-slot wait or its estimate at run time would defer it too)."""
+    rest of the budget; the others are deferred to the tip check. A check whose own file the change edits, and a
+    door_first guard of CHEAP_S or less, run with no deadline, in the fit or beside it (a check-slot wait or its estimate
+    at run time would defer it too)."""
     TB = _test_budget()
     cfg = _committed(tree, TREE_CHECKS)
     tree_sel = _tree_selected(tree, changed, cfg, base, committed=committed)
@@ -1991,11 +1992,20 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
         print("door budget: %d check(s) that the change edits do not fit and run anyway, with no deadline (never "
               "deferred): %s" % (len(over), ", ".join(over)))
         kept, left = kept + over, [t for t in left if t not in set(over)]
-    keep = set(kept)
+    typical = budget["rec"].typical_s()
+    # door_never_defers_a_cheap_class_guard: a door_first guard of CHEAP_S or less runs past a spent budget, as an edited
+    # check does (the door of 7f4bb05f72 began with 0 s left and deferred a 1 s guard; its red landed)
+    cheap = [t for t in left if t in guards and budget["rec"].median_s(t, typical) <= TB.CHEAP_S]
+    if cheap:
+        print("door budget: %d class guard(s) of %g s or less do not fit and run anyway, with no deadline (never "
+              "deferred): %s" % (len(cheap), TB.CHEAP_S, ", ".join(cheap)))
+        kept, left = kept + cheap, [t for t in left if t not in set(cheap)]
+    keep, unbound = set(kept), set(edited) | set(cheap)
 
     def marked(c):
-        return dict(c, **{NEVER_DEFERRED: "the change edits it"}) if c["test"] in set(edited) else c
-    typical = budget["rec"].typical_s()
+        if c["test"] not in unbound:
+            return c
+        return dict(c, **{NEVER_DEFERRED: "the change edits it" if c["test"] in set(edited) else "a cheap class guard"})
 
     def estimate(test):
         return budget["rec"].median_s(test, typical)

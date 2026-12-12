@@ -184,6 +184,35 @@ def t_door_runs_a_class_guard_first():
        "the style door reads the bare cuts and failure counter lints first: %s" % sorted(rows))
 
 
+def t_door_never_defers_a_cheap_class_guard():
+    """door_never_defers_a_cheap_class_guard: a door_first guard whose median is CHEAP_S or less runs with no deadline
+    when it does not fit, as an edited check does; a costlier guard keeps the fit. Instance: the door of 7f4bb05f72
+    (2026-12-12) began with 0 s left (a 145 s landing reserve against the 120 s budget), deferred tests_name_their_part
+    (median 0.5 s) with 41 others, and a whole-folder test row landed and rang the tip check
+    (RIMMANDRAKE_FIX_TIP_CHECK_RED_C17EA340)."""
+    ran = {}
+    rec = rec_of({"guard.py": (400, 0, 1.0), "dear.py": (400, 0, TB.CHEAP_S * 4), "hot.py": (5, 3, 2.0)})
+    rec.reds |= {"dear.py"}       # EVER RED OR CHEAP keeps the dear guard at the landing, so this case reads the fit
+    budget = {"deadline": time.monotonic() - 1, "rec": rec, "red": set()}
+    rows = [{"test": "hot.py"}, {"test": "guard.py", "door_first": "a guarded danger"},
+            {"test": "dear.py", "door_first": "a dear guarded danger"}]
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None), \
+            mock.patch.object(TB, "fit", side_effect=_fit1):
+        _, out = quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    got = {c["test"]: c for c in ran.get("tree", [])}
+    ok("guard.py" in got and got["guard.py"].get(P.NEVER_DEFERRED),
+       "a cheap door_first guard runs with no deadline when the budget is spent: %s" % sorted(got))
+    ok("hot.py" not in got and "dear.py" not in got,
+       "a plain check and a guard dearer than CHEAP_S keep the fit (deferred): %s" % sorted(got))
+    ok("dear.py" in out and "DEFERRED" in out, "the door prints the deferred dear guard: %r" % out[-300:])
+    real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
+    row = [c for c in real["checks"] if c["test"].endswith("/tests_name_their_part.py")]
+    ok(row and str(row[0].get("door_first", "")).strip(), "the whole-unit guard row names its door_first danger")
+
+
 _REAL_FIT = TB.fit
 
 
@@ -3204,7 +3233,7 @@ def t_maturation_page_shows_door_time():
 
 def main():
     tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
-             t_door_runs_a_class_guard_first, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
+             t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,
@@ -3232,6 +3261,10 @@ def main():
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,
              t_pointer_pull_copies_the_project_pointer, t_maturation_page_shows_door_time]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
+    unknown = sorted(names - {t.__name__ for t in tests})
+    if unknown:                         # a misspelt or absent case would otherwise run nothing and read OK
+        print("COULD NOT LOOK: no such test: %s" % ", ".join(unknown))
+        sys.exit(2)
     try:
         for t in [t for t in tests if not names or t.__name__ in names]:
             before = len(FAILS)
