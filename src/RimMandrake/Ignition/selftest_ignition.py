@@ -46,10 +46,35 @@ def find_dotnet() -> str | None:
     return None
 
 
+def _run(cmd: list[str], cwd: Path | None = None, env: dict | None = None) -> subprocess.CompletedProcess:
+    """Run a step. A Windows exe from WSL goes through winbuild (a lost WSL launch of an exe is retried there); any other
+    command runs plainly, so a room with its own dotnet and no repo Utils folder runs the suite: there a newer runtime may
+    run the net8.0 harnesses (DOTNET_ROLL_FORWARD) and a machine without libicu runs them in invariant globalization.
+    Polish lines of selftest_ignition.py (blind round 1 looks 7542cf, c5e3e0, 04c381)."""
+    if cmd and str(cmd[0]).lower().endswith(".exe"):
+        if str(UTILS_DIR) not in sys.path:
+            sys.path.insert(0, str(UTILS_DIR))
+        import winbuild  # noqa: E402
+        return winbuild.run_interop_captured(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True, env=env)
+    env = dict(env if env is not None else os.environ)
+    env.setdefault("DOTNET_ROLL_FORWARD", "Major")
+    env.setdefault("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "1")
+    return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True, env=env)
+
+
+def _stage_root() -> Path:
+    """WINBUILD_ROOT, else the repo's build stage; rmpaths is read only when the variable is unset."""
+    root = os.environ.get("WINBUILD_ROOT")
+    if root:
+        return Path(root)
+    if str(UTILS_DIR) not in sys.path:
+        sys.path.insert(0, str(UTILS_DIR))
+    from rmpaths import rm_str  # noqa: E402
+    return Path(rm_str("build"))
+
+
 def run_step(label: str, cmd: list[str], cwd: Path | None = None) -> tuple[bool, str]:
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
-    import winbuild  # noqa: E402   # a lost WSL launch of an exe is retried there
-    proc = winbuild.run_interop_captured(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True)
+    proc = _run(cmd, cwd=cwd)
     combined = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
     ok = proc.returncode == 0
     last_line = combined.splitlines()[-1] if combined else "(no output)"
@@ -84,9 +109,7 @@ def check_edifice_fuel_reads_stuff(dotnet: str, adapter: Path) -> bool:
     """Exercise FuelAt with wall and door definitions whose material changes their flammability."""
     stage = None
     if dotnet.endswith(".exe"):
-        sys.path.insert(0, str(UTILS_DIR))
-        from rmpaths import rm_str
-        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage = _stage_root()
         stage.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="ignition-edifice-", dir=stage) as tmp:
@@ -198,10 +221,7 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
 
     if dotnet.endswith(".exe"):
         # WSL/Archmagi Windows-native dotnet.exe: stage into WINBUILD_ROOT/IgnitionSelfTest
-        if str(UTILS_DIR) not in sys.path:
-            sys.path.insert(0, str(UTILS_DIR))
-        from rmpaths import rm_str  # noqa: E402
-        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build"))) / "IgnitionSelfTest"
+        stage = _stage_root() / "IgnitionSelfTest"
         for d in ("bin", "obj"):
             shutil.rmtree(stage / "SelfTest" / d, ignore_errors=True)
         (stage / "Kernel").mkdir(parents=True, exist_ok=True)
@@ -245,9 +265,7 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
     """Exercise game initialization, save records and section meshes with stand-ins for Verse and Unity."""
     stage = None
     if dotnet.endswith(".exe"):
-        sys.path.insert(0, str(UTILS_DIR))
-        from rmpaths import rm_str
-        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage = _stage_root()
         stage.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="ignition-smoke-", dir=stage) as tmp:
@@ -332,9 +350,7 @@ def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
     forbidden and reserved exemptions), and ash is unavailable without it."""
     stage = None
     if dotnet.endswith(".exe"):
-        sys.path.insert(0, str(UTILS_DIR))
-        from rmpaths import rm_str
-        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage = _stage_root()
         stage.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="ignition-ash-", dir=stage) as tmp:
@@ -475,13 +491,8 @@ namespace RimMandrake.MovingDunes
 }
 """, encoding="utf-8")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
-        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
-        proc = winbuild.run_interop_captured(
-            [dotnet, "run", "--project", project_arg, "-c", "Release"],
-            cwd=REPO, capture_output=True, text=True,
-            env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
-        )
+        proc = _run([dotnet, "run", "--project", project_arg, "-c", "Release"], cwd=REPO,
+                    env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"})
         readings = [line for line in proc.stdout.splitlines()
                     if line.startswith(("covered=", "cleared=", "eligible=", "exempt=", "recovered="))]
         want = ["covered=1.5", "cleared=0", "eligible=True", "exempt=False", "recovered=True"]
