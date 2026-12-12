@@ -25,6 +25,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import verified_pointer as VP  # noqa: E402
+import time_budget as TB  # noqa: E402
 
 FAILS = []
 
@@ -38,7 +39,7 @@ def ok(cond, msg):
 def git(repo, *a, env=None):
     e = dict(os.environ, **(env or {}))
     return subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
-                           *a], capture_output=True, text=True, check=True, timeout=60, stdin=subprocess.DEVNULL,
+                           *a], capture_output=True, text=True, check=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL,
                           env=e).stdout.strip()
 
 
@@ -53,7 +54,10 @@ def commit(repo, rel, text, at):
     return git(repo, "rev-parse", "HEAD")
 
 
-def main():
+def t_runner_fixture():
+    from selftest_tests_read_no_live_settings import live_paths
+    with open(__file__, encoding="utf-8") as source:
+        ok(not live_paths(source.read()), "runner_fixture: no live settings paths in this regression")
     tmp = tempfile.mkdtemp(prefix="selftest_runner_code_lag_")
     try:
         repo = os.path.join(tmp, "r")
@@ -93,7 +97,7 @@ def main():
         u = OW.runner_code_lag_reading(now, repo=repo, root=os.path.join(tmp, "none"))["testing.runner_code_lag_min"]
         ok(u["m"] == "UNMEASURED", "ops_reading_names_old_code: no pointer reads UNMEASURED, not 0: %r" % (u,))
 
-        with open(os.path.join(HERE, "ops_watch_rules.json"), encoding="utf-8") as f:
+        with open(os.path.join(HERE, "..", "rimflow", "fixtures", "settings", "Utils", "ops_watch_rules.json"), encoding="utf-8") as f:
             rules = json.load(f)
         rule = [x for x in rules.get("targets") or []
                 if isinstance(x, dict) and x.get("key") == "testing.runner_code_lag_min"]
@@ -114,6 +118,10 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
     print("FAILED: %d" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
+
+
+def main():
+    return t_runner_fixture()
 
 
 if __name__ == "__main__":

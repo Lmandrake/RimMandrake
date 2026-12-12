@@ -477,6 +477,8 @@
   {"key": "steve.runner_sync_fail_min", "op": ">", "value": 15, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_RUNNER_SYNC", "name": "OPS_STEVE_RUNNER_SYNC_RESTORE", "marks": ["MEASURED"], "title_field": "said",
    "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
    "why": "RIMMANDRAKE_ALARM_STEVEDESKTOP_RUNNER_SYNC_REFUSED_SIX_HOURS_UNSEEN: SteveDesktop's rm-verified-pointer.service syncs its runner clone every 5 min; past 15 min (3 beats) with ok=false in runners.json it is stuck refusing and not recovering alone"},
+  {"key": "testing.runner_code_lag_min", "op": ">", "value": 1, "alarm": true, "worse": {"factor": 2}, "tag": "RUNNER_RUNS_OLD_CODE", "name": "OPS_RUNNER_OLD_CODE_CHASE", "marks": ["MEASURED"], "title_field": "said",
+   "why": "Test-only threshold: equality stays quiet and one unit above rings; this fixed input is not fleet steering."},
   {"key": "steve.unowned_stall_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_STALL", "name": "OPS_STEVE_UNSTICK", "marks": ["MEASURED"],
    "why": "owner brief: Steve lane stalled over 30 min. Counted only where the steward is not already escalating it (a fault with no steward incident, or the steward AND its watcher both silent)"},
   {"key": "steve.incident_unclaimed_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_INCIDENT_UNCLAIMED", "name": "OPS_STEVE_UNSTICK_UNCLAIMED", "marks": ["MEASURED"],

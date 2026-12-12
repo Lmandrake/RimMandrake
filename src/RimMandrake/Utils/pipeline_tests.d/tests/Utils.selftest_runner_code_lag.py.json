@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_runner_code_lag.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/verified_pointer.py",
+    "src/RimMandrake/Utils/time_budget.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py",
+    "src/RimMandrake/rimflow/settings_source.py",
+    "src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json",
+    "design/specs/2026-12-12-runner-lag-test-fixture/boundary.md"
+  ],
+  "_why": "Existing real runner-lag and alarm assertions, isolated to a fixed settings sample with independent source-path guard"
+}
