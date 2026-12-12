@@ -17,8 +17,9 @@ Each check below names what it guards:
   own art    the mound has its own texture in the mod (not the dev fixtures' texture).
   ash heap   the mound is drawn in the fallen ash's own neutral grey and reads as a heap by its shading, not by being
              white. Of its opaque pixels (after the def tint): at least 90% are neutral (HSV saturation <= 0.20); the
-             median value lies in ash grey (0.30 .. 0.65); at most 3% are near-white (value >= 0.85); and the shading
-             spans lit crown to shaded side (the 90th minus the 10th percentile of value >= 0.25). The danger: the
+             median value lies in ash grey (0.18 .. 0.55: the drift draws at 0.13 .. 0.27, lit soil at 0.40); at most 3% are near-white (value >= 0.85); and the shading
+             spans lit crown to shaded side (the 90th minus the 10th percentile of value >= 0.25), with the lit crown (the
+             90th percentile) at most 0.55. The danger: the
              first mound was a pale glossy dome that a fresh judge of the walk-fault pictures (2026-12-12) read as
              "three smooth white glossy ovals that read as eggs or snowballs, not things buried in ash", and he had
              already said the ash "vanished ... nothing was ever buried". A flat grey disc fails the shading check.
@@ -48,7 +49,8 @@ import selftest_fire_start_mark_visible as M  # noqa: E402  (ALT, thing_def, par
 
 MOUND = "RM_AshMound"
 ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
-NEUTRAL_SHARE, NEUTRAL_SAT, ASH_MEDIAN, WHITE_VAL, WHITE_MAX, SHADE_SPAN, OPAQUE = 0.90, 0.20, (0.30, 0.65), 0.85, 0.03, 0.25, 0.5
+NEUTRAL_SHARE, NEUTRAL_SAT, ASH_MEDIAN, WHITE_VAL, WHITE_MAX, SHADE_SPAN, CROWN_MAX, OPAQUE = (
+    0.90, 0.20, (0.18, 0.55), 0.85, 0.03, 0.25, 0.55, 0.5)
 
 FAILS: list[str] = []
 
@@ -110,6 +112,9 @@ def check_def(ign: str) -> None:
           % ((median,) + ASH_MEDIAN))
     check(white <= WHITE_MAX, "ash heap: %.1f%% of the mound's pixels are near-white (at most %.0f%%: a white dome reads as"
           " eggs)" % (100 * white, 100 * WHITE_MAX))
+    crown = vals[int(n * 0.9)]
+    check(crown <= CROWN_MAX, "ash heap: the lit crown (90th percentile of value) is %.2f, at most %.2f: a crown at 0.74 "
+          "drew as a pale stone on the dark drift (Steve1, 2026-12-12)" % (crown, CROWN_MAX))
     check(span >= SHADE_SPAN, "ash heap: the shading spans %.2f in value from crown to shaded side (need >= %.2f)"
           % (span, SHADE_SPAN))
 

@@ -4,7 +4,9 @@ are buried ...").
 
 A heap of the fallen ash seen from above: a soft dark base shadow, then a low, lumpy heap with an irregular outline in
 the ash's own neutral grey, matte, lit from the upper left (lighter grey crown, dark grey shaded side), with light and
-dark grains. It reads as ash piled over something by its shape and shading, not by colour: the first version, a pale
+dark grains, in the value range of the fallen ash drift around it as the game draws it (measured on Steve1, 2026-12-12:
+drift value 0.13-0.27, a crown at texture value 0.74 drew at 0.65 and read as a pale stone). It reads as ash piled over
+something by its shape and shading, not by colour: the first version, a pale
 glossy dome, read to a fresh judge as "white glossy ovals that read as eggs or snowballs" (2026-12-12).
 selftest_ash_mound_visible.py reads its grey, its near-white share and its shading span. Dedicated art can replace it
 through `art install`.
@@ -76,7 +78,7 @@ for y in range(N):
         nx, ny, nz = -dx * 1.1, -dy * 1.1, 1.0
         nn = math.sqrt(nx * nx + ny * ny + nz * nz)
         lam = max(0.0, (nx * lx + ny * ly + nz * lz) / nn)
-        g = 64 + 125 * lam ** 1.2                 # matte: 64 (shaded side) .. about 189 (lit crown), no white
+        g = 38 + 84 * lam ** 1.1                  # matte: 38 (shaded side) .. about 122 (lit crown): the drift's own grey
         g += rnd.uniform(-7, 7)                   # powdery
         edge = min(1.0, h * 5.0) * rnd.uniform(0.75, 1.0) if h < 0.2 else 1.0   # a soft, powdery foot
         px[x, y] = (int(g), int(g * 0.985), int(g * 0.96), int(255 * edge))
@@ -89,7 +91,7 @@ d = ImageDraw.Draw(grains)
 for _ in range(90):
     a, r = rnd.uniform(0, 2 * math.pi), math.sqrt(rnd.uniform(0, 1)) * 0.9
     x, y = cx + math.cos(a) * r * rx * rim(a), cz + math.sin(a) * r * rz * rim(a)
-    k = rnd.choice([rnd.randint(45, 75), rnd.randint(45, 75), rnd.randint(130, 160)])
+    k = rnd.choice([rnd.randint(25, 45), rnd.randint(25, 45), rnd.randint(95, 125)])
     s_ = rnd.uniform(0.4, 0.8)
     d.ellipse([x - s_, y - s_, x + s_, y + s_], fill=(k, k, k - 3, 150))
 

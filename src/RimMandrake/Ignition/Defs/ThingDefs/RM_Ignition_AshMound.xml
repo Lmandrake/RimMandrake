@@ -3,7 +3,7 @@
   <!-- Bar ash: "A player sees ash drift onto exposed paths, sees a mound where supplies are buried and can recover those
        supplies by clearing the ash." The Moving Dunes cache that holds the buried stack draws nothing, so Ignition stands
        this mound on the cell (Game/AshMound.cs). It draws at Zone, above the ash clumps (Filth) and below plants (LowPlant),
-       in its own pale-heap picture (make_ash_mound_texture.py). Ethereal: ash never buries it and no pawn hauls it.
+       in its own picture of a heap in the drift's grey, wider than its cell (make_ash_mound_texture.py). Ethereal: ash never buries it and no pawn hauls it.
        selftest_ash_mound_visible.py guards the layer, the picture and the wiring. -->
   <ThingDef>
     <defName>RM_AshMound</defName>
@@ -14,7 +14,7 @@
     <graphicData>
       <texPath>Things/Misc/RM_AshMound</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.1, 1.1)</drawSize>
+      <drawSize>(1.5, 1.5)</drawSize>
     </graphicData>
     <altitudeLayer>Zone</altitudeLayer>
     <passability>Standable</passability>
