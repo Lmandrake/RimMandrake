@@ -397,16 +397,26 @@ def last_claim_at(root):
 
     path = Path(root) / "infrastructure" / "state" / "gemini_worker" / "claims.jsonl"
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        with path.open("rb") as stream:
+            end = stream.seek(0, 2)
+            tail = b""
+            while end:
+                start = max(0, end - 4096)
+                stream.seek(start)
+                tail = stream.read(end - start) + tail
+                lines = tail.splitlines()
+                # Until BOF, the first line may be a partial record or a split UTF-8 character.
+                for line in reversed(lines[1:] if start else lines):
+                    if not line.strip():
+                        continue
+                    try:
+                        stamp = json.loads(line.decode("utf-8")).get("time")
+                        return datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp()
+                    except (ValueError, AttributeError):
+                        return None
+                end = start
     except OSError:
         return None
-    for line in reversed(lines):
-        if not line.strip():
-            continue
-        try:
-            return datetime.fromisoformat(str(json.loads(line).get("time")).replace("Z", "+00:00")).timestamp()
-        except (ValueError, AttributeError):
-            return None
     return None
 
 

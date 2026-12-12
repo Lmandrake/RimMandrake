@@ -107,6 +107,55 @@ def t_unpublished_head_fails_while_unread_git_spends_no_try():
         assert check.call_count == (1 if bad_step is None else 0), check.call_count
 
 
+def t_last_claim_reads_only_the_tail_and_keeps_long_records():
+    """The last claim decides liveness without copying the preceding claim history."""
+    from datetime import datetime
+    from unittest.mock import patch
+
+    with TemporaryDirectory() as root:
+        path = Path(root, "infrastructure/state/gemini_worker/claims.jsonl")
+        path.parent.mkdir(parents=True)
+        newest = "2026-12-12T00:00:00Z"
+        expected = datetime.fromisoformat(newest.replace("Z", "+00:00")).timestamp()
+        path.write_text('{"time":"2026-12-11T00:00:00Z"}\n' * 100000 +
+                        json.dumps({"time": newest}) + "\n \n", encoding="utf-8")
+        original_open = Path.open
+        reads = []
+
+        class Metered:
+            def __init__(self, file):
+                self.file = file
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.file.close()
+            def __getattr__(self, name):
+                return getattr(self.file, name)
+            def read(self, *args):
+                data = self.file.read(*args)
+                reads.append(len(data))
+                return data
+
+        def measured_open(file, *args, **kwargs):
+            stream = original_open(file, *args, **kwargs)
+            return Metered(stream) if file == path else stream
+
+        with patch.object(Path, "open", measured_open):
+            assert GL.last_claim_at(root) == expected
+        print("last_claim_at bytes read:", sum(reads), "of", path.stat().st_size)
+        assert sum(reads) <= 4096, reads
+        # A chunk boundary must not truncate a large record or its UTF-8 text.
+        path.write_text(json.dumps({"time": newest, "detail": "é" * 40000}, ensure_ascii=False) +
+                        "\n" * 5000, encoding="utf-8")
+        assert GL.last_claim_at(root) == expected
+        path.write_text('{"time":"2026-12-11T00:00:00Z"}\ninvalid\n', encoding="utf-8")
+        assert GL.last_claim_at(root) is None
+        path.write_text(" \n\n", encoding="utf-8")
+        assert GL.last_claim_at(root) is None
+        path.unlink()
+        assert GL.last_claim_at(root) is None
+
+
 def t_a_gemini_session_is_not_cut_by_the_git_limit():
     """2026-12-07: a Gemini try of a mod ticket was cut at 3,600 s and voided: gemini_lane.run passed codex_lane's
     GIT_TIMEOUT_S (a git call's limit) as the agy session's. A Claude run has no wall limit; a Codex try has 7,200 s."""
@@ -1557,6 +1606,7 @@ def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
              t_unpublished_head_fails_while_unread_git_spends_no_try,
+             t_last_claim_reads_only_the_tail_and_keeps_long_records,
              t_a_gemini_session_is_not_cut_by_the_git_limit,
              t_one_gemini_account_has_unmeasured_allowance,
              t_agy_claude_model_is_admitted_and_booked_to_its_own_pool,
