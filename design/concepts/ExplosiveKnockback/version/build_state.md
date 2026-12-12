@@ -15,6 +15,11 @@ write the code. Form: `design/specs/2026-12-03-mod-built-check/boundary.md`.
 - **Out of scope for 0.3.0** (VERSION.json): the air wave `RM_KnockbackWhoosh` (0.4.0), the Ignition flash signal and
   the Cauldron gas reach by name (0.4.0), and the burning thrown thing (Ignition). They have no rows.
 - Paths without a folder are under `src/RimMandrake/ExplosiveKnockback/Source/`.
+- **Read 2026-12-12: the change 7de2efeb70..921fdf38db.** Read by RIMMANDRAKE_ROUTE_EXPLOSIVEKNOCKBACK_VISIT_ONE_FAILURES_BACK,
+  which did not write it. The change is one condition in the proof scene `spared_states` of `RM_KnockbackProof.cs`
+  (proof build only, `RM_PROOFS`): the staged sleeper's bed is re-pinned on ticks 55 to 64 of the wave, not 55 to 59,
+  because Ignition's step-away-from-fire job gets the sleeper up at tick 61 on 0.3.0's tier (in-game visit 1 SITE repair).
+  The release DLL and every row below are unchanged.
 
 | row id | source | effect | state | where |
 |---|---|---|---|---|
