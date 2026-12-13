@@ -1032,6 +1032,25 @@ def t_the_conductor_ends_a_dead_bundle():
     chk(lambda: o.verb == "end" and o.why == "dead", "end: the command line parses")
 
 
+def t_the_bundles_own_run_cannot_end_it():
+    """the-bundles-own-run-cannot-end-it: `end` inside the bundle's own run (RM_WORK_BUNDLE) is refused, the record kept"""
+    W = WB()
+    rec = bundle_rec(W, ["K3"])
+    lines = []
+    old = os.environ.get("RM_WORK_BUNDLE")
+    os.environ["RM_WORK_BUNDLE"] = rec["id"]
+    try:
+        rc = W.end_bundle(rec["id"], "the worker is done", NOW + 10, say=lines.append)
+    finally:
+        if old is None:
+            os.environ.pop("RM_WORK_BUNDLE", None)
+        else:
+            os.environ["RM_WORK_BUNDLE"] = old
+    on = W.store_read(rec["id"])
+    chk(lambda: rc == 3 and on["state"] == rec["state"] and "ended_by_hand" not in on and not lines,
+        "end: the bundle's own run is refused and the record is unchanged (rc %s, state %s)" % (rc, on.get("state")))
+
+
 def t_five_tickets_two_fixed_one_run():
     """The item's acceptance (RIMMANDRAKE_BATCH_ONE_MODS_OPEN_WORK_INTO_ONE_RUN_PIPELINE_SPLITS_PER_TICKET): on five open
     tickets of one mod, two already fixed, the batch command closes the two with their commit and launches exactly one
@@ -1968,7 +1987,8 @@ def main():
               t_live_pass_takes_a_free_game_or_says_unrun, t_live_pass_asks_the_games_of_this_machine,
               t_the_page_shows_each_live_bundle,
               t_the_maturation_road_back_is_one_bundle, t_a_test_never_writes_the_real_store,
-              t_the_conductor_ends_a_dead_bundle, t_five_tickets_two_fixed_one_run,
+              t_the_conductor_ends_a_dead_bundle, t_the_bundles_own_run_cannot_end_it,
+              t_five_tickets_two_fixed_one_run,
               t_each_limit_names_its_danger, t_old_tickets_are_onboarded_by_home, t_an_archmagi_only_home_runs_on_archmagi,
               t_an_onboarding_run_goes_where_its_members_can_be_worked,
               t_an_onboarding_member_is_ready_or_left_out_with_its_reason, t_an_old_ticket_with_a_live_run_leads_no_onboarding_run, t_an_old_ticket_with_any_hold_row_leads_no_onboarding_run,

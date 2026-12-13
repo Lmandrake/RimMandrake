@@ -2199,7 +2199,10 @@ def holder_launched(bid, unit, now, out=None):
 def end_bundle(bid, why, now, say=None, unit_live=None):
     """The Conductor's end of a bundle whose run cannot end it (its unit died with finish never run). -> 0, or 2 when
     there is no such bundle. Its open members are the lane's again. A local unit still live is said and recorded
-    (`unit_live_at_end`): it runs on, outside any bundle."""
+    (`unit_live_at_end`): it runs on, outside any bundle. -> 3, changing nothing, inside the bundle's own run
+    (RM_WORK_BUNDLE names it; boundary the-bundles-own-run-cannot-end-it): its finish step ends it."""
+    if os.environ.get("RM_WORK_BUNDLE") == bid:
+        return 3
     say = say or (lambda line: conductor_say(line, now))
     unit_live = unit_live or _unit_live
     lk = _lock()
@@ -2223,7 +2226,10 @@ def end_bundle(bid, why, now, say=None, unit_live=None):
 
 def cmd_end(o):
     rc = end_bundle(o.bundle, o.why, time.time())
-    print(("ENDED %s" % o.bundle) if rc == 0 else ("NO BUNDLE %s in %s" % (o.bundle, store_dir())))
+    print({0: "ENDED %s" % o.bundle,
+           3: "REFUSED %s: this is the bundle's own run; close each member and end the turn, and the finish step ends the "
+              "bundle (`end` is the Conductor's way out for a bundle whose run died)" % o.bundle}.get(
+        rc, "NO BUNDLE %s in %s" % (o.bundle, store_dir())))
     return rc
 
 

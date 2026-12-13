@@ -149,6 +149,10 @@ bundle began), `routed`, `rehomed` and `needs` (see their promises). A member wi
   `restarting` is a live state and would hold its members for good.
 - **the-conductor-ends-a-dead-bundle.** `work_bundle.py end <bundle> --why "..."` marks a bundle ended by hand, with its
   reason and one Conductor line: the way out for a run whose finish never ran.
+- **the-bundles-own-run-cannot-end-it.** `work_bundle.py end` run inside the bundle's own run (`RM_WORK_BUNDLE` names
+  that bundle) is refused and changes nothing: the worker ends by closing its members and ending its turn, and the
+  finish step ends the bundle. A worker's `end` once set a live bundle to `ended` and then crashed on SteveDesktop, where
+  the Conductor log does not exist (2026-11-26 and 2026-12-13).
 - **a-bundle-with-every-outcome-ends.** When every member has an outcome, the bundle reads `ended`.
   An older unclassified refusal goes to the Conductor log once. Classified refusals use the
   [hand-off journal](../2026-12-06-pipeline-integration/bundle-refusals/boundary.md).
