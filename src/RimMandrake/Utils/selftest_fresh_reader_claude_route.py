@@ -272,6 +272,8 @@ class ClaudeTransport(Fixture):
         self.assertEqual(argv[argv.index("--output-format") + 1], "json")
         self.assertEqual(argv[argv.index("--setting-sources") + 1], "", "no project or user settings reach the read")
         self.assertIn("--strict-mcp-config", argv)
+        self.assertEqual(argv[argv.index("--mcp-config") + 1], '{"mcpServers":{}}')
+        self.assertIn("--disable-slash-commands", argv)
         for banned in ("--resume", "--continue", "--fork-session", "--add-dir", "--dangerously-skip-permissions"):
             self.assertNotIn(banned, argv, "a read starts a new, tool-free conversation: " + banned)
         sid = argv[argv.index("--session-id") + 1]
@@ -280,6 +282,7 @@ class ClaudeTransport(Fixture):
         self.assertIn("independent fresh reader", kw["input"])
         self.assertEqual(json.loads(kw["input"].splitlines()[-1]), self.PACKET, "the last line is the packet")
         self.assertEqual(kw["env"]["CLAUDE_CODE_DISABLE_AUTO_MEMORY"], "1")
+        self.assertEqual(kw["env"]["CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS"], "1")
 
     def test_a_fenced_answer_and_an_answer_with_words_around_it_are_read(self):
         verdict = {"code.py": {"decision": "PASS"}}
@@ -392,6 +395,25 @@ class ClaudeTransport(Fixture):
         for named in ("lukas", "steven", "CLAUDE_CONFIG_DIR", "ANTHROPIC_"):
             self.assertNotIn(named, src.lower() if named.islower() else src, "no account or login is named in code: " + named)
 
+    def test_fresh_reader_and_beside_forward_claude_route_and_machine(self):
+        import fresh_read_claude as C
+        seen = {}
+        answer = json.dumps({"code.py": {"decision": "PASS"}})
+
+        def runner(argv, **kw):
+            seen["argv"], seen["kw"] = argv, kw
+            return subprocess.CompletedProcess(argv, 0, self.reply(answer, "44444444-4444-4444-4444-444444444444"), "")
+
+        route = {"model": CLAUDE_MODEL, "machine": "SteveDesktop"}
+        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"), \
+                patch.object(C, "run_claude", side_effect=lambda _r, argv, _who, **kw: runner(argv, **kw)):
+            out = FR.reader_call("claude", self.PACKET, route, Path(t), "Fresh read: code.py")
+        self.assertEqual(out, ("44444444-4444-4444-4444-444444444444", {"code.py": {"decision": "PASS"}}))
+        argv = seen["argv"]
+        self.assertTrue(argv[1].endswith("judge_remote.py"), "reader_call must forward the routed machine to judge_remote")
+        self.assertEqual(argv[argv.index("--machine") + 1], "SteveDesktop")
+        self.assertEqual(seen["kw"]["env"]["AUGUR_JOB_NAME"], "Fresh read: code.py")
+
 
 class ClaudeRepair(Fixture):
     SESSION = "33333333-3333-3333-3333-333333333333"
@@ -489,6 +511,24 @@ class ClaudeRepair(Fixture):
         with patch("detached_helper.carry_session", return_value="/t.jsonl"):
             with self.assertRaisesRegex(B.CouldNotLook, "sealed reader session"):
                 C.repair_with_claude(self.root, self.store, [record], runner=runner)
+
+    def test_the_claude_repair_forwards_hand_order_and_drops_reply_narration(self):
+        import fresh_read_claude as C
+        record = self.seal({"code.py": {"decision": "TEST GAP", "case": "c", "repair": "r"}})
+        hands = []
+
+        def runner(argv, **kw):
+            text = "I checked the page.\nWITHDRAWN code.py: boundary promises the opposite\nDone."
+            reply = json.dumps({"type": "result", "is_error": False, "session_id": self.SESSION, "result": text})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        with patch("detached_helper.carry_session", return_value="/t.jsonl"), \
+                patch.object(B, "check_stops", side_effect=lambda f, hand=None: hands.append(hand) or None), \
+                patch.object(C, "run_claude", side_effect=lambda _r, argv, _who, **kw: runner(argv, **kw)):
+            out = FR.repair_for(self.root, self.store, [record], hand="owner ordered")
+        self.assertEqual(hands, ["owner ordered"])
+        self.assertIsInstance(out, B.Withdrawn)
+        self.assertIn("boundary promises the opposite", out.reason)
 
 
 class TweakKeepsItsOwnClaudeReader(unittest.TestCase):
