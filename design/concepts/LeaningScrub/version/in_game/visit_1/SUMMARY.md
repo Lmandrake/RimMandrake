@@ -75,3 +75,9 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 - Rehearsal 43 stopped on alias `ls_hunt_10_10_cage_-1_-1` (stall-forms cage walls named by negative offsets). HARNESS: offsets named 0..2; a range-wide AST scan refuses aliases built from negative literals. Red then green.
 - Rehearsal 44 stopped: the ripple observer backstory disabled Hunting, and ripple's Port chain (fire_accountability_range.Port) lacked the backstory swap. HARNESS: the swap moved to one helper, `cast_capability.py`, now used by the colony_walk, fire_accountability (and so loaded_payload and ripple) and weather_plain Ports. Red then green on all four Ports.
 - Rehearsal 45 running.
+
+## Progress 14:58
+
+- Rehearsal 47 attempts 1-3 stopped: gate stale (fixed by the plant run), an orphan scene session (ended), then a 99.7 s tick in the null run.
+- The 99.7 s tick: MOD perf in EnvironmentalHazards route filters (785M per-cell calls, 108 GB in one venom sample). Fixed test first at 3192edab8c, deployed to Steve1; the tick reads 1.9 s. Instruments added on the way: map_comp_timing allMaps (d8b58a0189, d51a7715c0), alloc_probe thread counter (5dcd294fbd).
+- Rehearsal 47 attempt 4 next.
