@@ -64,9 +64,19 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>Occupied footprint min corner (minX, minZ) matching RimWorld GenAdj.OccupiedRect(center, rot, size).</summary>
 		public static void OccupiedMin(int posX, int posZ, int baseW, int baseH, int rot, out int minX, out int minZ, out int w, out int h)
 		{
-			RotatedSize(baseW, baseH, rot, out w, out h);
-			minX = posX - (w - 1) / 2;
-			minZ = posZ - (h - 1) / 2;
+			int r = ((rot % 4) + 4) % 4;
+			RotatedSize(baseW, baseH, r, out w, out h);
+			int cx = posX;
+			int cz = posZ;
+			if (r == 1 && (h & 1) == 0) cz--;
+			else if (r == 2)
+			{
+				if ((w & 1) == 0) cx--;
+				if ((h & 1) == 0) cz--;
+			}
+			else if (r == 3 && (w & 1) == 0) cx--;
+			minX = cx - (w - 1) / 2;
+			minZ = cz - (h - 1) / 2;
 		}
 
 		/// <summary>May a rebuilt tier at (newX, newZ, newRot) be placed over its ruin at (ruinX, ruinZ, ruinRot)?

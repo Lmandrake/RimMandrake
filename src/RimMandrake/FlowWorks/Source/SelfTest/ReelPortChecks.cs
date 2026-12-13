@@ -113,12 +113,25 @@ namespace RimMandrake.FlowWorks.SelfTest
         private static bool Inside(HoseReelRect r, V2 p, double margin) =>
             p.X > r.X0 + margin && p.X < r.X0 + r.W - margin && p.Z > r.Z0 + margin && p.Z < r.Z0 + r.H - margin;
 
+        /// <summary>DrawFeed's pipe-feed polyline ({ port, jog, centre }) before HideUnderArt.</summary>
+        private static List<V2> PipeFeedPath(HoseReelRect reel, Cell side, Cell contact)
+        {
+            V2 centre = reel.Centre, port = contact.Centre;
+            V2 jog = side.X != 0 ? new V2(port.X, centre.Z) : new V2(centre.X, port.Z);
+            var o = new List<V2> { port };
+            if (V2.Dist(port, jog) > 1e-6) o.Add(jog);
+            o.Add(centre);
+            return o;
+        }
+
         public static void Run(Action<string, Action> Case)
         {
             Case("ReelPort_feed_end_hidden", () =>
             {
                 // every deployed feed ends (the strip's end, its whole width) under an opaque part of the reel's picture
                 double worst = 0; string at = null; int n = 0, outside = 0;
+                double pipeWorst = 0; string pipeAt = null; int pipeN = 0, pipeOutside = 0;
+                double modernRawCentreUncovered = 0;
                 foreach (Feed f in Feeds())
                 {
                     List<V2> path = HoseJoints.ReelFeed(f.Reel, f.Side, f.Contact, true, out bool onN, out _, out _, f.Half);
@@ -129,12 +142,34 @@ namespace RimMandrake.FlowWorks.SelfTest
                     if (!Inside(f.Reel, b, -1e-9)) outside++;
                     if (u > worst) { worst = u; at = f.Name; }
                     n++;
+                    if (f.Name.EndsWith(" pipe"))
+                    {
+                        List<V2> raw = PipeFeedPath(f.Reel, f.Side, f.Contact);
+                        if (f.Reel.Look == "Modern" && (f.Reel.Rot == 1 || f.Reel.Rot == 3))
+                        {
+                            V2 ra = raw[raw.Count - 2], rb = raw[raw.Count - 1];
+                            V2 rdir = (rb - ra) * (1 / Math.Max(1e-9, V2.Dist(ra, rb)));
+                            double ru = Uncovered(f.Reel, rb, rdir, f.Half);
+                            if (ru > modernRawCentreUncovered) modernRawCentreUncovered = ru;
+                        }
+                        List<V2> ppath = HoseJoints.HideUnderArt(raw, f.Reel, f.Half);
+                        V2 pa = ppath[ppath.Count - 2], pb = ppath[ppath.Count - 1];
+                        V2 pdir = (pb - pa) * (1 / Math.Max(1e-9, V2.Dist(pa, pb)));
+                        double pu = Uncovered(f.Reel, pb, pdir, f.Half);
+                        if (!Inside(f.Reel, pb, -1e-9)) pipeOutside++;
+                        if (pu > pipeWorst) { pipeWorst = pu; pipeAt = f.Name; }
+                        pipeN++;
+                    }
                 }
                 Console.WriteLine("        worst uncovered fraction of a feed end " + F(worst) + " (" + (at ?? "none") + "), limit 0, ends outside the footprint "
-                                  + outside + ", cases " + n);
+                                  + outside + ", cases " + n + "; pipe-path worst " + F(pipeWorst) + " (" + (pipeAt ?? "none") + "), cases " + pipeN
+                                  + "; control uncut Modern centre uncovered " + F(modernRawCentreUncovered));
                 Assert(n == 4 * 4 * 8 * 4, "read " + n + " feeds, want 4 looks x 4 facings x 8 port cells x 4 widths = 512");
+                Assert(pipeN == 4 * 4 * 8, "read " + pipeN + " pipe feeds, want 128");
+                Assert(modernRawCentreUncovered > 0, "control: uncut Modern pipe feed to centre must read uncovered (" + F(modernRawCentreUncovered) + ")");
                 Assert(worst == 0, "a deployed feed ends where the reel's picture does not hide it: " + at + " (" + F(worst) + " of its width shows)");
-                Assert(outside == 0, outside + " feeds end outside the reel's footprint");
+                Assert(pipeWorst == 0, "a deployed pipe feed ends where the reel's picture does not hide it: " + pipeAt + " (" + F(pipeWorst) + " of its width shows)");
+                Assert(outside == 0 && pipeOutside == 0, outside + "/" + pipeOutside + " feeds end outside the reel's footprint");
             });
 
             Case("ReelPort_no_show_through", () =>
@@ -145,25 +180,29 @@ namespace RimMandrake.FlowWorks.SelfTest
                 double step = 1.0 / (2 * ReelCoverGrid.N);   // a quarter of a grid cell (the grid's cell is 2 / N)
                 foreach (Feed f in Feeds())
                 {
-                    List<V2> path = HoseJoints.ReelFeed(f.Reel, f.Side, f.Contact, true, out _, out _, out _, f.Half);
-                    bool hidden = false; double shows = 0;
-                    for (int i = 1; i + 1 < path.Count; i++)
+                    var paths = new List<List<V2>> { HoseJoints.ReelFeed(f.Reel, f.Side, f.Contact, true, out _, out _, out _, f.Half) };
+                    if (f.Name.EndsWith(" pipe")) paths.Add(HoseJoints.HideUnderArt(PipeFeedPath(f.Reel, f.Side, f.Contact), f.Reel, f.Half));
+                    foreach (List<V2> path in paths)
                     {
-                        V2 a = path[i], b = path[i + 1];
-                        double len = V2.Dist(a, b);
-                        if (len < 1e-9) continue;
-                        V2 dir = (b - a) * (1 / len);
-                        int m = Math.Max(1, (int)Math.Ceiling(len / step));
-                        for (int k = 1; k <= m; k++)
+                        bool hidden = false; double shows = 0;
+                        for (int i = 1; i + 1 < path.Count; i++)
                         {
-                            V2 p = a + (b - a) * (k / (double)m);
-                            bool cov = Uncovered(f.Reel, p, dir, f.Half) == 0;
-                            samples++;
-                            if (cov) hidden = true;
-                            else if (hidden) shows += len / m;
+                            V2 a = path[i], b = path[i + 1];
+                            double len = V2.Dist(a, b);
+                            if (len < 1e-9) continue;
+                            V2 dir = (b - a) * (1 / len);
+                            int m = Math.Max(1, (int)Math.Ceiling(len / step));
+                            for (int k = 1; k <= m; k++)
+                            {
+                                V2 p = a + (b - a) * (k / (double)m);
+                                bool cov = Uncovered(f.Reel, p, dir, f.Half) == 0;
+                                samples++;
+                                if (cov) hidden = true;
+                                else if (hidden) shows += len / m;
+                            }
                         }
+                        if (shows > worst) { worst = shows; at = f.Name; }
                     }
-                    if (shows > worst) { worst = shows; at = f.Name; }
                     n++;
                 }
                 Console.WriteLine("        worst feed length showing past its first cover " + F(worst) + " cells (" + (at ?? "none") + "), limit 0, cases "
@@ -189,8 +228,10 @@ namespace RimMandrake.FlowWorks.SelfTest
                 RiverSwitchFlipChecks.Has(comp, @"DrawFeed\(r, y0\);", "every feed draws in the base band");
                 RiverSwitchFlipChecks.Has(comp, @"fy = HoseJoints\.FeedAltitude\(y\);", "the feed's altitude is HoseJoints.FeedAltitude");
                 RiverSwitchFlipChecks.Has(comp, @"PipeStrip\(path, fy\) : Ribbon\(Densify\(path\), width, fy,", "both feed meshes draw at that altitude");
-                RiverSwitchFlipChecks.Has(comp, @"HoseJoints\.ReelFeed\(r\.Rect, r\.portSide, r\.portContact, deployedArt, out bool onNozzle, out V2 face, out V2 axis, RM_HoseSettings\.reelFeedHidesUnderArt \? HoseJoints\.FeedHalfWidth\(r\.portKind, vis\) : 0\);",
+                RiverSwitchFlipChecks.Has(comp, @"HoseJoints\.ReelFeed\(r\.Rect, r\.portSide, r\.portContact, deployedArt, out (?:bool )?onNozzle, out (?:V2 )?face, out (?:V2 )?axis, RM_HoseSettings\.reelFeedHidesUnderArt \? HoseJoints\.FeedHalfWidth\(r\.portKind, vis\) : 0\);",
                     "the drawn feed is the hidden-under-the-picture path when the setting is on");
+                RiverSwitchFlipChecks.Has(comp, @"if \(deployedArt && RM_HoseSettings\.reelFeedHidesUnderArt\)\s+path = HoseJoints\.HideUnderArt\(path, r\.Rect, HoseJoints\.FeedHalfWidth\(r\.portKind, vis\)\);",
+                    "a deployed reel's pipe feed is hidden under the reel art when the setting is on");
                 string probe = RiverSwitchFlipChecks.Src(Path.Combine("Hose", "HoseJointProbe.cs"));
                 RiverSwitchFlipChecks.Has(probe, @"RM_HoseSettings\.reelFeedHidesUnderArt \? HoseJoints\.FeedHalfWidth\(r\.portKind, vis\) : 0;", "the joint probe reads the path the draw draws");
             });

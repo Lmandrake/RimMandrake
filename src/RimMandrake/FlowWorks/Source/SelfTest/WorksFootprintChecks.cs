@@ -123,6 +123,14 @@ namespace RimMandrake.FlowWorks.SelfTest
                     for (int rot = 0; rot < 4; rot++)
                     {
                         RM_WorksFootprintMath.OccupiedMin(20, 20, spec.Width, spec.Height, rot, out int minX, out int minZ, out int w, out int h);
+                        int expW = (rot == 1 || rot == 3) ? spec.Height : spec.Width;
+                        int expH = (rot == 1 || rot == 3) ? spec.Width : spec.Height;
+                        int adjX = (rot == 2 || rot == 3) && (expW % 2 == 0) ? -1 : 0;
+                        int adjZ = (rot == 1 || rot == 2) && (expH % 2 == 0) ? -1 : 0;
+                        int expMinX = 20 + adjX - (expW - 1) / 2;
+                        int expMinZ = 20 + adjZ - (expH - 1) / 2;
+                        Need(w == expW && h == expH && minX == expMinX && minZ == expMinZ,
+                            $"{spec.BaseName} rot={rot}: OccupiedMin=({minX},{minZ},{w},{h}), expected GenAdj ({expMinX},{expMinZ},{expW},{expH})");
                         Need(w * h == spec.Width * spec.Height, $"{spec.BaseName} rot={rot} area mismatch");
                         for (int side = 0; side < 4; side++)
                         {

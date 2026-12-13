@@ -1268,7 +1268,6 @@ namespace RimMandrake.FlowWorks.Hose
                     c.worstRelayBuilds = 0;
                     c.layLaterMax = 0;
                     Array.Clear(c.splitOver, 0, c.splitOver.Length);
-                    c.relayBuildMax = c.relaySigMax = 0;
                     continue;
                 }
                 sb.Append(" | map ").Append(m.Index).Append(" reels=").Append(c.reels.Count).Append(" ticks=").Append(c.splitTicks)
@@ -2826,12 +2825,12 @@ namespace RimMandrake.FlowWorks.Hose
             // centre line in under the reel to its centre. Never a coupling floating on the shared edge (audit D3/D5/D6/D7).
             bool deployedArt = !(r.carry == HoseCarryState.Stored && !r.laid);
             float vis = (float)HoseMath.VisibleWidth(0, RM_HoseSettings.plumpAmount);
-            // bar deployed_reel_hides_feed: under a deployed reel the link ends where the picture first hides its whole width
-            List<V2> path = HoseJoints.ReelFeed(r.Rect, r.portSide, r.portContact, deployedArt, out bool onNozzle, out V2 face, out V2 axis,
-                RM_HoseSettings.reelFeedHidesUnderArt ? HoseJoints.FeedHalfWidth(r.portKind, vis) : 0);
             HoseLookMats hm = HoseMaterials.For(r);
             // HOSE_NET_DIAGNOSE_HALF_HOSE_HALF_PIPE: a pipe's link is the pipe run on in its own straight tile, never hose cloth
             bool pipe = HoseJoints.FeedIsPipe(r.portKind);
+            List<V2> path;
+            bool onNozzle = false;
+            V2 face = default(V2), axis = default(V2);
             if (pipe)
             {
                 // His picked feed continues under the reel to its base centre, in every look and facing.
@@ -2841,7 +2840,15 @@ namespace RimMandrake.FlowWorks.Hose
                 path = new List<V2> { port };
                 if (V2.Dist(port, jog) > 1e-6) path.Add(jog);
                 path.Add(centre);
-                onNozzle = false;
+                // bar deployed_reel_hides_feed: under a deployed reel the feed pipe stops where the picture first hides its whole width
+                if (deployedArt && RM_HoseSettings.reelFeedHidesUnderArt)
+                    path = HoseJoints.HideUnderArt(path, r.Rect, HoseJoints.FeedHalfWidth(r.portKind, vis));
+            }
+            else
+            {
+                // bar deployed_reel_hides_feed: under a deployed reel the link ends where the picture first hides its whole width
+                path = HoseJoints.ReelFeed(r.Rect, r.portSide, r.portContact, deployedArt, out onNozzle, out face, out axis,
+                    RM_HoseSettings.reelFeedHidesUnderArt ? HoseJoints.FeedHalfWidth(r.portKind, vis) : 0);
             }
             Material m = pipe ? RimMandrake.FlowWorks.Machinery.SectionLayer_RM_PipeCentreStubs.StraightMat(r.Port(), true) : hm.Flat(1f);
             if (m == null || path.Count < 2) return;
