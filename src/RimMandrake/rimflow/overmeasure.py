@@ -30,6 +30,7 @@ UNMEASURED.
 Exit 0: no OVER check; 1: an OVER check; 3: UNMEASURED (the cause named).
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -683,7 +684,69 @@ def table(root, mod):
     return tt, dict(M.ingame_tests(tt))
 
 
-def readers(root, mod, tt, tests, new):
+def _parse_ts(val):
+    """-> timezone-aware UTC datetime for an ISO-8601 timestamp string, else None."""
+    if not val or not isinstance(val, str):
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(val.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt.astimezone(datetime.timezone.utc) if dt.tzinfo is not None else None
+
+
+def _ledger_cutoffs(prior, cur_rows):
+    """-> (run_cutoff, class_cutoff) for judging `cur_rows` against `scene_runs.jsonl` as it stood before `cur_rows`
+    ran: `run_cutoff` is the latest prior row timestamp strictly before `cur_rows`' earliest timestamp (so ledger run
+    lines written by `cur_rows` itself or later runs are excluded), and `class_cutoff` is `cur_rows`' earliest
+    timestamp (so reclassifications recorded before `cur_rows` began still count)."""
+    cur_ats = [_parse_ts(r.get("at")) for r in (cur_rows or ()) if isinstance(r, dict)]
+    cur_ats = [a for a in cur_ats if a is not None]
+    cur_min = min(cur_ats) if cur_ats else None
+    prior_ats = [_parse_ts(r.get("at")) for rs in (prior or {}).values() for _, r in rs if isinstance(r, dict)]
+    prior_ats = [a for a in prior_ats if a is not None and (cur_min is None or a < cur_min)]
+    return (max(prior_ats) if prior_ats else None), cur_min
+
+
+def _ledger_veto(root, mod, veto_checks, passed, tests, ledger_cutoffs=None):
+    """-> {check: why} for checks whose earlier PASS is refused by scene_verdicts before the judged run."""
+    import maturation as M
+    import scene_verdicts as SV
+    builds = {t: M.ledger_build(passed.get(t)) for t, _ in veto_checks}
+    rel = M._ledger_relation(root, mod, tests)
+    run_cutoff, class_cutoff = ledger_cutoffs or (None, None)
+    if run_cutoff is None:
+        veto = SV.exit_veto(root, mod, veto_checks, {t: "pass" for t, _ in veto_checks},
+                            builds=builds, relation=rel)[0]
+        return {t: w for t, (_cnt, w) in veto.items()}
+    try:
+        lines, there = SV.read(root, mod)
+    except SV.Unreadable as e:
+        return {t: "the scene verdict ledger could not be read (%s): an UNRESOLVED run may stand there" % e
+                for t, _ in veto_checks}
+    if not there:
+        return {}
+    prior_lines = []
+    for x in lines:
+        ts = _parse_ts(x.get("at"))
+        if ts is not None:
+            if x.get("rec") == "class":
+                if (class_cutoff is not None and ts >= class_cutoff) or (class_cutoff is None and ts > run_cutoff):
+                    continue
+            elif ts > run_cutoff:
+                continue
+        prior_lines.append(x)
+    out = {}
+    for t, spec in veto_checks:
+        s = SV.summary(spec, prior_lines, SV.ledger_scene(t, spec), build=builds.get(t), relation=rel, check=t)
+        if s["state"] == SV.NONE or s["verdict"] == "PASS":
+            continue
+        out[t] = "the scene verdict ledger reads %s (%s): a receipt is not a verdict" % (
+            s["verdict"] or s["state"], "; ".join(s["why"]) or "no reason given")
+    return out
+
+
+def readers(root, mod, tt, tests, new, ledger_cutoffs=None):
     """-> (relate, owed) for judge, at commit `new`."""
     import build_match as BM
     import maturation as M
@@ -696,17 +759,13 @@ def readers(root, mod, tt, tests, new):
 
     def owed(passed):
         import conductor_assert as CA
-        import scene_verdicts as SV
         why = dict(BM.planned_list_owed(root, mod, [(t, tests[t]) for t in passed], passed, getattr(relate, "new", None)))
         for u in M.unrun_owed(root, mod, tt, carried=passed):
             if u.get("check") in passed:
                 why.setdefault(u["check"], "an UNRUN row: %s" % u.get("owed_why", ""))
         veto_checks = [(t, tests[t]) for t in passed if not CA.is_asserted(passed.get(t))]
         if veto_checks:
-            veto = SV.exit_veto(root, mod, veto_checks, {t: "pass" for t, _ in veto_checks},
-                                builds={t: M.ledger_build(passed.get(t)) for t, _ in veto_checks},
-                                relation=M._ledger_relation(root, mod, tests))[0]
-            for t, (_cnt, w) in veto.items():
+            for t, w in _ledger_veto(root, mod, veto_checks, passed, tests, ledger_cutoffs=ledger_cutoffs).items():
                 why.setdefault(t, w)
         return why
     return relate, owed
@@ -728,15 +787,18 @@ def judge_run(root, mod, runs, key, tt, tests):
     new = _new_of(rows)
     if not new:
         raise Unmeasured("the run's rows name no mod_sha")
-    relate, owed = readers(root, mod, tt, tests, new)
-    return judge(taken, tests, prior_of(runs, key), relate, owed)
+    prior = prior_of(runs, key)
+    relate, owed = readers(root, mod, tt, tests, new, ledger_cutoffs=_ledger_cutoffs(prior, rows))
+    return judge(taken, tests, prior, relate, owed)
 
 
 def judge_brief(root, mod, runs, version, n, to_run, tt, tests, new="HEAD"):
     """The brief of visit n of the current version: every row before that visit (its early rows included) is prior."""
     upto = next((k for k, _ in runs if k[0] == version and k[1] == "visit" and k[2] >= n), None)
-    relate, owed = readers(root, mod, tt, tests, new)
-    return judge(list(to_run), tests, prior_of(runs, upto), relate, owed)
+    prior = prior_of(runs, upto)
+    cutoffs = _ledger_cutoffs(prior, dict(runs)[upto]) if upto is not None else None
+    relate, owed = readers(root, mod, tt, tests, new, ledger_cutoffs=cutoffs)
+    return judge(list(to_run), tests, prior, relate, owed)
 
 
 def run_where(key):

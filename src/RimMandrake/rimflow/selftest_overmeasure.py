@@ -476,13 +476,64 @@ def t_ledger_refused_pass_is_owed():
         c3 = bump(r2.root, 3)
         visit(r2.root, 2, [row("A", c3), row("B", c3)])
         _, got_asserted_run, _ = tick(r2.root, st2)
+    # 4) Real visit lifecycle: visit 2 runs owed B cleanly and appends its clean run to scene_runs.jsonl BEFORE the
+    #    post-run tick judges visit 2 (live-run-waits). Visit 2's own clean ledger line must not hide visit 1's refusal,
+    #    so visit 2 raises nothing; a later visit 3 rerunning untouched B then sees visit 2's clean run and raises OVER.
+    with Repo() as r3:
+        tt_path = os.path.join(r3.root, v, "test_table.json")
+        with open(tt_path, encoding="utf-8") as fh:
+            tt = json.load(fh)
+        tt["tests"]["B"].update(test_kind="A", tag_evidence="deterministic check on fixed map")
+        write(r3.root, v + "/test_table.json", json.dumps(tt))
+        visit(r3.root, 1, [row("A", r3.c2[:10], at="2026-12-13T01:00:05Z"),
+                           row("B", r3.c2[:10], at="2026-12-13T01:00:05Z")])
+        st3 = {}
+        tick(r3.root, st3)
+        run1 = {"rec": "run", "run": "scn_4:run_1", "scene": "B", "claim": "claim_b", "build": r3.c2[:10],
+                "outcome": "SUCCESS", "receipt": "rcpt_4_1", "arm": "reference", "build_kind": "RELEASE",
+                "map_kind": "settlement", "at": "2026-12-13T01:00:00Z", **tainted_marks}
+        c3 = bump(r3.root, 3)
+        run2 = {"rec": "run", "run": "scn_4:run_2", "scene": "B", "claim": "claim_b", "build": c3,
+                "outcome": "SUCCESS", "receipt": "rcpt_4_2", "arm": "reference", "build_kind": "RELEASE",
+                "map_kind": "settlement", "at": "2026-12-13T02:00:00Z",
+                "overlay": "none", "tainted": False, "stamps": []}
+        rows(r3.root, v + "/scene_runs.jsonl", [run1, run2])
+        visit(r3.root, 2, [row("A", c3, at="2026-12-13T02:00:05Z"), row("B", c3, at="2026-12-13T02:00:05Z")])
+        _, got_v2_self_clean, _ = tick(r3.root, st3)
+        run3 = dict(run2, run="scn_4:run_3", receipt="rcpt_4_3", at="2026-12-13T03:00:00Z")
+        rows(r3.root, v + "/scene_runs.jsonl", [run1, run2, run3])
+        visit(r3.root, 3, [row("B", c3, at="2026-12-13T03:00:05Z")])
+        _, got_v3_over, _ = tick(r3.root, st3)
+    # 5) Symmetric case: visit 1 had no ledger line for B, so B was not owed; visit 2's own tainted ledger line must
+    #    not retroactively excuse visit 2 from raising OVER.
+    with Repo() as r4:
+        tt_path = os.path.join(r4.root, v, "test_table.json")
+        with open(tt_path, encoding="utf-8") as fh:
+            tt = json.load(fh)
+        tt["tests"]["B"].update(test_kind="A", tag_evidence="deterministic check on fixed map")
+        write(r4.root, v + "/test_table.json", json.dumps(tt))
+        visit(r4.root, 1, [row("A", r4.c2[:10], at="2026-12-13T01:00:05Z"),
+                           row("B", r4.c2[:10], at="2026-12-13T01:00:05Z")])
+        st4 = {}
+        tick(r4.root, st4)
+        rows(r4.root, v + "/scene_runs.jsonl", [{
+            "rec": "run", "run": "scn_5:run_1", "scene": "B", "claim": "claim_b", "build": r4.c2[:10],
+            "outcome": "SUCCESS", "receipt": "rcpt_5_1", "arm": "reference", "build_kind": "RELEASE",
+            "map_kind": "settlement", "at": "2026-12-13T02:00:00Z", **tainted_marks,
+        }])
+        visit(r4.root, 2, [row("B", r4.c2[:10], at="2026-12-13T02:00:05Z")])
+        _, got_v2_self_tainted, _ = tick(r4.root, st4)
     check("ledger-refused-pass-is-owed",
           not got_brief and not got_run and len(got_clean_over) == 1 and got_clean_over[0][0] == "brief"
           and ": B;" in got_clean_over[0][1]
           and len(got_asserted_brief) == 1 and got_asserted_brief[0][0] == "brief" and ": B;" in got_asserted_brief[0][1]
-          and len(got_asserted_run) == 1 and got_asserted_run[0][0] == "run" and ": B;" in got_asserted_run[0][1],
+          and len(got_asserted_run) == 1 and got_asserted_run[0][0] == "run" and ": B;" in got_asserted_run[0][1]
+          and not got_v2_self_clean
+          and len(got_v3_over) == 1 and got_v3_over[0][0] == "run" and ": B;" in got_v3_over[0][1]
+          and len(got_v2_self_tainted) == 1 and got_v2_self_tainted[0][0] == "run" and ": B;" in got_v2_self_tainted[0][1],
           {"brief": got_brief, "run": got_run, "clean_over": got_clean_over,
-           "asserted_brief": got_asserted_brief, "asserted_run": got_asserted_run})
+           "asserted_brief": got_asserted_brief, "asserted_run": got_asserted_run,
+           "v2_self_clean": got_v2_self_clean, "v3_over": got_v3_over, "v2_self_tainted": got_v2_self_tainted})
 
 
 def main():
