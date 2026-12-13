@@ -639,6 +639,75 @@ def metal_nonflammable_check():
           {"Steel", "RSW_Durasteel", "RM_Lanternstone"} <= set(hit) and len(hit) >= 40, "%d covered; sample %s" % (len(hit), hit[:5]))
 
 
+def rr_yield_problems(src, mod_src):
+    """RIMMANDRAKE_HUNT_RR_ANALYSE_STARVING_BESIDE_FOOD: Research Reinvented's never-ending research toils check for an
+    urgent need as vanilla JobDriver_Reading does (every 600 ticks, override at minimum priority 9.1), behind a default-on
+    toggle."""
+    out = []
+    for const, member in (('AnalyseDriver = "PeteTimesSix.ResearchReinvented.Rimworld.JobDrivers.JobDriver_Analyse"', "the analysis driver"),
+                          ('BenchDriver = "PeteTimesSix.ResearchReinvented.Rimworld.JobDrivers.JobDriver_ResearchRR"', "the bench research driver"),
+                          ('ToilsMethod = "MakeNewToils"', "the toil method"),
+                          ("CheckInterval = 600;", "the reading cadence"),
+                          ("UrgentPriority = 9.1f;", "the urgent-need floor")):
+        if const not in src:
+            out.append("%s is not bound as %s" % (member, const))
+    if "Bind(harmony, AnalyseDriver);" not in src or "Bind(harmony, BenchDriver);" not in src:
+        out.append("a driver is not patched")
+    if "postfix: new HarmonyMethod(typeof(ResearchYieldsToHunger), nameof(Postfix_Toils))" not in src:
+        out.append("no Harmony postfix")
+    if "toil.defaultCompleteMode == ToilCompleteMode.Never && toil.tickIntervalAction != null" not in src:
+        out.append("the guard does not pick the never-ending working toil")
+    if "pawn.jobs.CheckForJobOverride(UrgentPriority);" not in src:
+        out.append("no urgent-need override check")
+    if "if (!RM_PatchesSettings.researchYieldsToHunger" not in src:
+        out.append("the check ignores the toggle")
+    if "public static bool researchYieldsToHunger = true;" not in mod_src or 'Scribe_Values.Look(ref researchYieldsToHunger, "researchYieldsToHunger", true);' not in mod_src:
+        out.append("the setting is not default-on in both the field and the Scribe default")
+    if "ref RM_PatchesSettings.researchYieldsToHunger" not in mod_src or "ResearchYieldsToHunger.Status" not in mod_src:
+        out.append("no settings checkbox or status")
+    return out
+
+
+def rr_targets_problems(index):
+    """The two driver types exist in Research Reinvented's DLL and each declares MakeNewToils."""
+    out = []
+    for t in ("PeteTimesSix.ResearchReinvented.Rimworld.JobDrivers.JobDriver_Analyse",
+              "PeteTimesSix.ResearchReinvented.Rimworld.JobDrivers.JobDriver_ResearchRR"):
+        if t not in index:
+            out.append("%s is not in Research Reinvented's DLL" % t)
+        elif "MakeNewToils" not in index[t]["methods"]:
+            out.append("%s declares no MakeNewToils" % t)
+    return out
+
+
+def rr_yield_check():
+    rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read().replace("\r\n", "\n")
+    path = os.path.join(HERE, "Source", "ResearchYieldsToHunger", "ResearchYieldsToHunger.cs")
+    src = rd("Source", "ResearchYieldsToHunger", "ResearchYieldsToHunger.cs") if os.path.exists(path) else ""
+    mod_src = rd("Source", "CaiFogOff", "RM_PatchesMod.cs")
+    got = rr_yield_problems(src, mod_src)
+    check("research yields to hunger: shipped source", got == [], got)
+    breaks = [("the analysis driver left out", src.replace("Bind(harmony, AnalyseDriver);", ""), mod_src),
+              ("the override floor raised past food", src.replace("UrgentPriority = 9.1f;", "UrgentPriority = 99f;"), mod_src),
+              ("every toil guarded", src.replace("toil.defaultCompleteMode == ToilCompleteMode.Never && ", ""), mod_src),
+              ("toggle ignored", src.replace("if (!RM_PatchesSettings.researchYieldsToHunger", "if (false"), mod_src),
+              ("defaults off", src, mod_src.replace("researchYieldsToHunger = true;", "researchYieldsToHunger = false;"))]
+    for name, a, b in breaks:
+        check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
+        check("break: research yields to hunger %s is reported" % name, len(rr_yield_problems(a, b)) >= 1)
+    import glob
+    dlls = sorted(glob.glob("/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/2868392160/v1.6/Assemblies/ResearchReinvented.dll"))
+    if not dlls:
+        print("skip  research yields to hunger: Research Reinvented's DLL is not readable here (its targets unread)")
+        return
+    import lint_harmony_targets as L
+    index = L.index_dll(dlls[0])
+    got = rr_targets_problems(index)
+    check("research yields to hunger: both targets exist in Research Reinvented 1.6", got == [], got)
+    planted = {k: v for k, v in index.items() if not k.endswith("JobDriver_Analyse")}
+    check("break: a missing driver type is reported", len(rr_targets_problems(planted)) == 1)
+
+
 def main():
     spec = importlib.util.spec_from_file_location("mp_v", os.path.join(HERE, "validation.py"))
     v = importlib.util.module_from_spec(spec)
@@ -664,6 +733,7 @@ def main():
     cut_drug_guard_check()
     log_spam_check()
     metal_nonflammable_check()
+    rr_yield_check()
     ghosts =ghost_target_ops(os.path.join(HERE, "Patches"))
     check("shipped Patches/: no op on a mod-namespaced def sits outside a FindMod", ghosts == [], ghosts)
     fa = open(os.path.join(HERE, "Patches", "HeadSetForFA_Revive.xml"), encoding="utf-8").read()
