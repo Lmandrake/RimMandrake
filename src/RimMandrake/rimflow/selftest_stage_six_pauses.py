@@ -13,8 +13,10 @@ Fixtures only: a temp ledger, a temp control store and copy, stand-in bridge rea
 
     python3 src/RimMandrake/rimflow/selftest_stage_six_pauses.py      exit 0: every check passes
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -23,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 ROOT = tempfile.mkdtemp(prefix="stage_six_pauses_")
+atexit.register(shutil.rmtree, ROOT, True)
 os.environ.update(RM_HOST="archmagi", RM_CONTROL_DB=os.path.join(ROOT, "control.db"), RM_MATURATION_DISPATCH_DIR=os.path.join(ROOT, "state"),
                   RM_RUN_VOIDS_FILE=os.path.join(ROOT, "voids.json"))
 os.environ.pop("RM_CONTROL_SNAPSHOT", None)
@@ -127,6 +130,16 @@ def t_the_ledger_reader_reads_bridge_and_verify():
 def t_an_unread_ledger_pauses():
     got = M.ledger_hand_runs(os.path.join(ROOT, "no_ledger_here"), RUNS)
     check(got is None, "an-unread-ledger-pauses: a missing ledger folder reads None, never settled (%s)" % got)
+    bad = os.path.join(ROOT, "bad_utf8")
+    bad_d = os.path.join(bad, "infrastructure", "state", "ledger", "events")
+    os.makedirs(bad_d, exist_ok=True)
+    with open(os.path.join(bad_d, "BENCH.jsonl"), "wb") as f:
+        f.write(b"\xff\xfe\n")
+    check(M.ledger_hand_runs(bad, RUNS) is None,
+          "an-unread-ledger-pauses: a shard that cannot be decoded reads None, never settled")
+    with TS.scope(kept_dir=os.path.join(ROOT, "kept_bad")):
+        check(M.ledger_hand_runs(bad, RUNS) is None,
+              "an-unread-ledger-pauses: inside a tick scope, an undecodable shard still reads None")
     go, row = decide(facts(hand_reads=None))
     check(go is False and row.get("decision") == "hand_run_seen" and row.get("need"),
           "an-unread-ledger-pauses: the visit pauses at hand_run_seen with its Needs Conductor line (%s)"
@@ -154,10 +167,14 @@ def t_a_hand_run_that_kept_a_game_pauses():
 
 
 def t_a_hand_run_whose_item_is_open_pauses():
+    reopen = {"seat": "CONDUCTOR", "event": "live", "id": ITEM, "result": "broken",
+              "ts": "2026-12-13T18:05:00Z", "tsn": 1797185100000000000}
     for name, ev in (("no_close", [e for e in EVENTS if e["event"] != "close"]),
                      ("no_verify", [e for e in EVENTS if e["event"] != "verify"]),
                      ("failed_verify", [dict(e, result="fail") if e["event"] == "verify" else e for e in EVENTS]),
                      ("dropped", [dict(e, event="drop") if e["event"] == "close" else e for e in EVENTS]),
+                     ("superseded", [dict(e, event="supersede") if e["event"] == "close" else e for e in EVENTS]),
+                     ("reopened", list(EVENTS) + [reopen]),
                      ("closed_before", [dict(e, tsn=1797100000000000000) if e["event"] in ("close", "verify") else e
                                         for e in EVENTS])):
         reads = M.ledger_hand_runs(ledger(ev, name), RUNS)
@@ -263,8 +280,16 @@ def _places(c, seen, busy_a):
     game, whys = MD.hand_place(c, P, 2, facts(), bridge=lambda p, game="a": (False, "held (stand-in)"))
     check(game is None and len(whys) == 4, "a-hand-launch-places-like-the-tick: no free game: none, with one reason "
           "per game (%s)" % whys)
+    seen.clear()
     game, whys = MD.hand_place(c, P, 2, facts(), bridge=busy_a, only_game="stevedesktop.b")
-    check(game == "stevedesktop.b", "a-hand-launch-places-like-the-tick: --game names one game (%s, %s)" % (game, whys))
+    check(game == "stevedesktop.b" and seen == ["stevedesktop.b"],
+          "a-hand-launch-places-like-the-tick: --game names one game and reads only that one (%s, read %s, %s)"
+          % (game, seen, whys))
+    seen.clear()
+    game, whys = MD.hand_place(c, P, 2, facts(full_list=["sc_burn_line_walks"]), bridge=busy_a)
+    check(game is None and seen == ["a"] and len(whys) == 4 and sum("full list" in w for w in whys) == 3,
+          "a-hand-launch-places-like-the-tick: a full-list-only visit reads game a only and excludes the rest "
+          "(%s, read %s, %s)" % (game, seen, whys))
 
 
 def t_the_launch_command_takes_the_placed_game():

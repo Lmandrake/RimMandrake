@@ -1,7 +1,7 @@
 # BOUNDARY: a Stage 6 pause that the records decide does not wait for the Conductor, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (the `hand_run_seen` branch of `decide_ingame`, the
-`hand_runs` and `hand_reads` facts of `add_ingame`, `hand_place`), `src/RimMandrake/rimflow/maturation.py`
+`ingame_runs` and `hand_reads` facts of `add_ingame`, `hand_place`), `src/RimMandrake/rimflow/maturation.py`
 (`ledger_hand_runs`, the `launch` command's game), `src/RimMandrake/rimflow/ledger_index.py` (the `bridge` and
 `verify` fields), `src/RimMandrake/rimflow/report_cards.py` (`pipe_off`) and `src/RimMandrake/rimflow/control.py`
 (`_switches_of_copy`, the owner row's `design_allowed`).
