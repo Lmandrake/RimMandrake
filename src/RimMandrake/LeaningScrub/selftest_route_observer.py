@@ -71,7 +71,10 @@ def run():
                  lambda x: x['token'].update(pawn='OtherPawn'),
                  lambda x: x['token'].update(active=False),
                  lambda x: x['token'].update(tasks=[]),
-                 lambda x: x['token'].update(destination=[-99,-99])]:
+                 lambda x: x['token'].update(destination=[-99,-99]),
+                 # routine (automatic) work crossing a hazard cell is never permitted, even with a live token.
+                 # Blind challenge LeaningScrub 0.1.0 cycle 1: planted PF_ROUTE_ACCEPTS_AUTOMATIC_ON_HAZARD survived.
+                 lambda x: x.update(origin='automatic')]:
         t,r = next((a,b) for a,b in fixtures() if a['origin']=='ordered')
         edit(t); edit(r)
         assert any('permission' in b for b in offences(t,r)), offences(t,r)
