@@ -12736,3 +12736,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `4602f59dc -> 4df1ecdda`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 1 open: `RIMMANDRAKE_READ_VISIT_FIX_96AE55B186B6_BESIDE_VISIT`, already named in this log), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2657 matched`: `src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-fresh-reader-claude-route (1 file)   Sun Dec 13 05:46:10 PST 2026
+- files: src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py
+- result: CLEAN
+- what: Read `selftest_fresh_reader_claude_route.py` (581 lines) whole beside `design/specs/2026-12-01-fresh-read-beside-run/boundary.md`, `fresh_read_claude.py`, `fresh_reader.py`, and `selftest_fresh_read_beside.py`. `code_review_status.py check` is `CLEAN` (28 of 28 promises) and `style_door.py` is `RESULT: GREEN`. All 30 tests pass standalone (1.24s), under foreign seat/unit/session env (1.04s), and with `ANTHROPIC_DEFAULT_SONNET_MODEL` set (1.07s). Verified 4 in-memory mutants (`launch_model` identity under sonnet env, broken `launch_model`, empty `MAKER_VARS`, dropping `claude` from `PROVIDERS`) fail 2, 2, 1, and 8 tests. Temp dirs and patches clean up with no live writes; no broken promise, test gap, wrong test, or waste found. Marked clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
