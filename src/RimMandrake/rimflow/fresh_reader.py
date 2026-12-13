@@ -514,7 +514,7 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
 
 # The pause between two tries of `read --wait`. It ends no work: the read goes on until a reader looks.
 # The danger of a shorter pause: each try asks the router and the machines' load, about 5 s of work.
-WAIT_S = 60
+WAIT_S = 60  # budget: danger=tries back to back load the router and the machines' load readings; evidence=one try of 2026-12-12 11:46 PM PST took about 5 s; longest=5s (one measured run)
 
 
 def main(argv=None):
