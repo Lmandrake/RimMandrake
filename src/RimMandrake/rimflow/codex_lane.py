@@ -1429,7 +1429,7 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
     if paths and not request.get("files_ready"):
         files(iid, paths, True)
         request["files_ready"] = True
-    why = refusal(facts, iid, provider, now, model=model, host=preferred)
+    why = refusal(facts, iid, provider, now, model=model, host=preferred, build_mod=request.get("build_mod"))
     if not why:
         records, _ = (fx.get("whole_records") or fleet_runs)()
         if any(r["item"] == iid and r["status"] == "running" for r in records):
@@ -2471,7 +2471,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
             return refuse("the ticket is ordered to %s" % order)
         if routed:
             from whole_jobs import refusal
-            reason = refusal(facts, iid, provider, now, model=model, host=host)
+            reason = refusal(facts, iid, provider, now, model=model, host=host, build_mod=build_mod)
         elif provider == "gemini":
             reason = gemini_park(item, now, manual=True)
         else:
@@ -3206,15 +3206,18 @@ def host_start(attempt, packet):
         if receipt is not None:
             return receipt
         now = time.time()
-        f = hand_facts(iid, now)
+        build_mod = packet.get("build_mod")
+        f = mod_facts(iid, now, build_mod) if packet.get("direct") else hand_facts(iid, now)
         it = f["items"].get(iid)
         if packet.get("direct"):
             from whole_jobs import local_host, local_room, place, refusal, unit_of
             cfg = LD.load_cfg()
             provider = packet["provider"]
-            why = refusal(f, iid, provider, now)
+            model = packet.get("model")
+            why = refusal(f, iid, provider, now, model=model, host=local_host(), build_mod=build_mod)
             if not why:
-                host, reason = place(cfg, it, provider, local_host(), lambda h, p: local_room(p))
+                host, reason = place(cfg, it, provider, local_host(), lambda h, p: local_room(p),
+                                     model=model, build_mod=build_mod)
                 why = None if host else reason
             unit = unit_of(packet)
         else:

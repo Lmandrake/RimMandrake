@@ -382,6 +382,27 @@ def t_offline_fixer_goes_to_gemini_live_and_pilot_stay_claude():
            "offline road-back fixer sends Gemini whole job and 0 Claude launches (dec=%r sends=%r)"
            % (rd["mods"]["FlowWorks"]["decision"], [x["item"] for x in world["whole_sends"]]))
 
+        # Road-back fixer with needs=deploy (offline mod code fix, UNRUN live check) goes to Gemini and passes real whole_jobs.refusal!
+        import whole_jobs as WJ
+        MD._write(st_path, {"mods": {"FlowWorks": {"road_back": {"caused_by": "RIMMANDRAKE_ROUTE_FW_VISIT_ONE_BACK",
+                                                                  "at": CLOCK - 100, "from": "in_game"}}}})
+        world["whole_sends"].clear()
+        world["brief_launches"].clear()
+        world["whole_lane"].clear()
+        world["open_items"] = [{"id": "RIMMANDRAKE_FIX_FLOWWORKS_DEPLOY_BUG", "needs": "deploy"}]
+        world["item_needs"] = {"RIMMANDRAKE_FIX_FLOWWORKS_DEPLOY_BUG": "deploy"}
+        rd_dep = run_tick(apply=True, at=30)
+        dep_refusal = WJ.refusal(
+            {"items": {"RIMMANDRAKE_FIX_FLOWWORKS_DEPLOY_BUG": {"title": "deploy bug", "needs": "deploy"}}, "runs": {}},
+            "RIMMANDRAKE_FIX_FLOWWORKS_DEPLOY_BUG", "gemini", CLOCK + 30, build_mod="FlowWorks")
+        ok(rd_dep["mods"]["FlowWorks"]["decision"] == "launched" and len(world["whole_sends"]) == 1
+           and world["whole_sends"][0]["item"] == "RIMMANDRAKE_FIX_FLOWWORKS_DEPLOY_BUG"
+           and world["whole_sends"][0]["build_mod"] == "FlowWorks"
+           and dep_refusal is None and len(world["brief_launches"]) == 0,
+           "needs=deploy road-back fixer sends Gemini whole job with build_mod and passes whole_jobs.refusal "
+           "(dec=%r sends=%r refusal=%r)" % (rd_dep["mods"]["FlowWorks"]["decision"],
+                                             [x["item"] for x in world["whole_sends"]], dep_refusal))
+
         # Live fixer (needs game-up) MUST stay on Claude!
         MD._write(st_path, {"mods": {"FlowWorks": {"road_back": {"caused_by": "RIMMANDRAKE_ROUTE_FW_VISIT_ONE_BACK",
                                                                   "at": CLOCK - 100, "from": "in_game"}}}})
@@ -494,6 +515,32 @@ def t_offline_holder_goes_to_gemini_resuming_or_live_holder_stays_claude():
         ok(rd_live["mods"]["FlowWorks"]["decision"] == "launched"
            and len(world["brief_launches"]) == 1 and len(world["whole_sends"]) == 0,
            "live-game pilot holder stays on Claude with 0 whole-job sends")
+
+        # 4. Mixed Stage 6 holder (one game-up item + one deploy item): offline holder picks the non-live lead item!
+        import whole_jobs as WJ
+        MD._write(st_path, {"mods": {"FlowWorks": {"road_back": {"caused_by": "RIMMANDRAKE_ROUTE_FW_VISIT_ONE_BACK",
+                                                                  "at": CLOCK - 100, "from": "in_game"}}}})
+        world["whole_sends"].clear()
+        world["brief_launches"].clear()
+        world["whole_lane"].clear()
+        world["open_items"] = [{"id": "RIMMANDRAKE_FIX_FW_A_LIVE", "needs": "game-up"},
+                               {"id": "RIMMANDRAKE_FIX_FW_B_DEPLOY", "needs": "deploy"}]
+        world["item_needs"] = {"RIMMANDRAKE_FIX_FW_A_LIVE": "game-up", "RIMMANDRAKE_FIX_FW_B_DEPLOY": "deploy"}
+        world["resume_plan"] = {"action": "packet", "session_id": None, "reconcile": False, "why": "fresh"}
+        with patch.object(MD.modledger, "resume_plan", side_effect=lambda r, m: dict(world["resume_plan"])), \
+             patch.object(MD, "ledger_open", return_value=fake_led), \
+             patch.object(MD, "ledger_after", return_value="ledger run-1"), \
+             patch.object(MD, "pilot_ledger", return_value=True), \
+             patch.object(M, "ledger_needs", return_value=dict(world["item_needs"])):
+            rd_mix = run_tick(apply=True, at=180)
+        mix_item = world["whole_sends"][0]["item"] if world["whole_sends"] else None
+        mix_refusal = (WJ.refusal({"items": {mix_item: {"title": "t", "needs": world["item_needs"][mix_item]}}, "runs": {}},
+                                  mix_item, "gemini", CLOCK + 180, build_mod="FlowWorks") if mix_item else "no send")
+        ok(rd_mix["mods"]["FlowWorks"]["decision"] == "launched" and len(world["whole_sends"]) == 1
+           and mix_item == "RIMMANDRAKE_FIX_FW_B_DEPLOY" and mix_refusal is None
+           and len(world["brief_launches"]) == 0,
+           "mixed Stage 6 holder picks non-live lead item for Gemini whole job (item=%r refusal=%r)"
+           % (mix_item, mix_refusal))
     finally:
         cleanup_env(root, saved)
 

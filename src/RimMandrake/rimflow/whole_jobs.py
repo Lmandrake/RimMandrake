@@ -206,7 +206,10 @@ def place(cfg, item, provider, preferred=None, room=read_room, *, model=None, bu
     return host, f"{host} has room ({ML.per_cpu_text(reading['load'], reading['cores'])})"
 
 
-def refusal(facts, iid, provider, now, *, model=None, host=None):
+MOD_OFFLINE_NEEDS = ("offline", "deploy", "harvest", "owner")
+
+
+def refusal(facts, iid, provider, now, *, model=None, host=None, build_mod=None):
     import start_check as SC
     from gemini_lane import is_claude_model, usable_model
 
@@ -222,7 +225,7 @@ def refusal(facts, iid, provider, now, *, model=None, host=None):
                 needs_why = "bridge work on an agy claude- model runs on Archmagi only"
         else:
             needs_why = f"the whole-job route takes offline work only (this item needs {needs})"
-    elif needs != "offline":
+    elif needs != "offline" and not (build_mod and needs in MOD_OFFLINE_NEEDS):
         needs_why = f"the whole-job route takes offline work only (this item needs {needs})"
     run = (facts.get("runs") or {}).get(iid) or {}
     return (item.get("held") or item.get("off_unreadable") or item.get("off") or
@@ -250,7 +253,8 @@ def pickup(packet):
     now = time.time()
     model = packet.get("model") or (rec.get("request") or {}).get("model")
     build_mod = packet.get("build_mod") or (rec.get("request") or {}).get("build_mod")
-    why = refusal(CL.mod_facts(iid, now, build_mod), iid, provider, now, model=model, host=packet.get("host"))
+    why = refusal(CL.mod_facts(iid, now, build_mod), iid, provider, now, model=model, host=packet.get("host"),
+                  build_mod=build_mod)
     if not why and provider == "codex":
         allowed, reason = CL.share(CL.read_advice())
         why = None if allowed else reason
@@ -683,13 +687,15 @@ def run(packet):
     iid, provider = packet["item"], packet["provider"]
     host = local_host()
     now = time.time()
-    facts = CL.mod_facts(iid, now, packet.get("build_mod"))
+    build_mod = packet.get("build_mod")
+    facts = CL.mod_facts(iid, now, build_mod)
     model = packet.get("model")
-    why = refusal(facts, iid, provider, now, model=model, host=host)
+    why = refusal(facts, iid, provider, now, model=model, host=host, build_mod=build_mod)
     if not why and host == STEVE:
         why = LD.switch_refuses(host, facts["items"][iid])
     if not why and packet.get("route_protocol") == 1:
-        claim = dict(item=iid, provider=provider, model=model, attempt=packet["attempt"], host=host)
+        claim = dict(item=iid, provider=provider, model=model, attempt=packet["attempt"], host=host,
+                     **({"build_mod": build_mod} if build_mod else {}))
         try:
             receipt = pickup(claim) if host == ARCH else request(ARCH, "pickup", claim)
             why = receipt["why"]

@@ -7309,6 +7309,9 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
     # at Stage 6, every open item needs the live game: the holder takes the bridge and the game, one holder at a
     # time (RIMMANDRAKE_LET_HOLDER_TAKE_BRIDGE_ALL_ITEMS_NEED_GAME)
     live = (M.game_takeable(stage) or bool(given)) and AUT.live_only(opened)
+    needs_of = {x["id"]: x.get("needs") for x in opened}
+    if not live and needs_of.get(item) in M.LIVE_NEEDS:
+        item = next((i for i in ids if needs_of.get(i) not in M.LIVE_NEEDS), item)
     game = given if live else None
     if live and not game:   # a free game (pick_game), its bridge takeable; none free is a refusal with each reason
         game, whys = pick_game(cfg, fx.get("bridge"), "%s live holder run" % mod)
@@ -7331,7 +7334,8 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
     plan = modledger.resume_plan(root, mod)     # the holder's recorded session is resumed, not restarted
     rkw = {"session": plan["session_id"]} if plan.get("action") == "resume" and plan.get("session_id") else {}
     sprov = steward_provider(cfg, mod)
-    use_whole = (sprov != DEFAULT_BUILD_PROVIDER and not live and not rkw.get("session"))
+    use_whole = (sprov != DEFAULT_BUILD_PROVIDER and not live and not rkw.get("session")
+                 and needs_of.get(item) not in M.LIVE_NEEDS)
     try:
         led = ledger_open(root, mod, "fixer", AUT.fixer_brief(item, mod, cap, live=live) + (
             "\nReconcile first: %s.\n" % plan["why"] if plan.get("reconcile") else "") + (

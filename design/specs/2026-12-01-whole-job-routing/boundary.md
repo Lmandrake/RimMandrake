@@ -7,7 +7,7 @@ Code: `src/RimMandrake/rimflow/work_router.py`, `src/RimMandrake/rimflow/whole_j
 
 ## Accepts
 
-An open offline ledger item (or a bridge item on Archmagi with an `agy` `claude-` model), Codex or Gemini, an optional brief file and an optional pinned host.
+An open offline ledger item (a bridge item on Archmagi with an `agy` `claude-` model, or a Maturation tick offline mod run with `build_mod` and non-live `needs`), Codex or Gemini, an optional brief file and an optional pinned host.
 Archmagi owns the Workshop send lock and records the attempt before transport. Each host measures its
 load, clone room and provider tools. The selected host checks admission again. The Codex account gate
 stays with the Workshop lane. An explicit Gemini send uses the existing named-job authority and sign-in.
@@ -68,6 +68,7 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
   read also writes the line; a `task` ticket under a live writer stays silent. MEASURED 2026-12-10: the Codex job on the
   direct ticket `RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE` landed its fix, wrote no line, and the ticket stood
   open two days (`../2026-12-04-conductor-review/remeasure_week.md`).
+- **a_mod_build_offline_fixer_takes_non_live_needs.** A Maturation tick whole job that names its mod (`build_mod`, never placed on the Work Desktop) is admitted when its item has non-live `needs` (`offline`, `deploy`, `harvest`, or `owner`) across `codex_lane.send`, `codex_lane.dispatch_queued`, `whole_jobs.pickup`, `whole_jobs.run`, and `codex_lane.host_start`. Without `build_mod`, `needs=deploy`, `harvest`, and `owner` stay refused, and live-game `needs` (`game-up`, and `bridge` outside the Archmagi `agy` `claude-` rule) stay refused even with `build_mod`.
 
 ## LIMITS
 

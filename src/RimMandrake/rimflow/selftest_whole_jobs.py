@@ -1089,6 +1089,97 @@ def t_a_direct_ticket_job_end_reaches_the_conductor():
             assert (f"NEEDS CONDUCTOR (slender job ended) [{unit}]" in text) == told, (kind, text)
 
 
+def t_a_mod_build_offline_fixer_takes_non_live_needs():
+    """RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_THIRTEEN: a Maturation tick offline fixer/holder run
+    names its mod (build_mod) and closes non-live road-back items offline (needs in offline/deploy/harvest/owner;
+    Pyrelands' RIMMANDRAKE_WORD_FIRE_START_MARK_SHOWS_RAW_CAUSE_IDS had needs=deploy). Whole-job admission admits
+    those non-live needs when build_mod is set across send, dispatch_queued, pickup, run, and host_start, while still
+    refusing non-offline needs without build_mod and still refusing live-game needs (game-up, non-agy-claude bridge)
+    even with build_mod."""
+    import whole_jobs as WJ
+
+    for provider in ("gemini", "codex"):
+        for need in ("offline", "deploy", "harvest", "owner"):
+            facts = {"items": {ITEM: {"title": "Road-back fix", "needs": need}}, "runs": {}}
+            assert WJ.refusal(facts, ITEM, provider, NOW, build_mod="Pyrelands") is None, (provider, need)
+            if need != "offline":
+                why = WJ.refusal(facts, ITEM, provider, NOW)
+                assert why and f"this item needs {need}" in why, (provider, need, why)
+        for live_need in ("game-up", "bridge"):
+            facts = {"items": {ITEM: {"title": "Live fix", "needs": live_need}}, "runs": {}}
+            why = WJ.refusal(facts, ITEM, provider, NOW, model="gemini-4-neon-high", build_mod="Pyrelands")
+            assert why and f"this item needs {live_need}" in why, (provider, live_need, why)
+
+    # Full send -> dispatch_queued -> pickup -> run -> host_start path with needs=deploy and build_mod="Pyrelands".
+    room_of = {WR.ARCH: dict(load=2, cores=14), WR.STEVE: dict(load=12, cores=18),
+               WJ.WORK_DESKTOP: dict(load=1, cores=12)}
+    room = lambda host, provider: dict(room_of[host])
+    cfg = {"machine_load_per_core": 1}
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None):
+        item = {"title": "Ignition raw cause ids", "needs": "deploy", "provider": None}
+        local_launches = []
+        fx = {"facts": lambda _: {"items": {ITEM: item}, "runs": {}},
+              "whole_room": room, "whole_records": lambda: ([], {}),
+              "codex_launch": lambda iid, job_dir: local_launches.append((iid, job_dir)) or (0, "", "rm-gemini-job-dep"),
+              "codex_remote_launch": lambda *a: (_ for _ in ()).throw(AssertionError("unexpected remote launch"))}
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
+
+        # Without build_mod, needs=deploy stays refused.
+        refused = CL.send(ITEM, provider="gemini", cfg=cfg, fx=fx, now=NOW, routed=True)
+        assert refused["decision"] == "refused" and "this item needs deploy" in refused["why"], refused
+        assert not local_launches
+
+        # With build_mod, send queues and dispatches onto Archmagi (never Work Desktop).
+        sent = CL.send(ITEM, provider="gemini", cfg=cfg, fx=fx, now=NOW, routed=True, build_mod="Pyrelands")
+        assert sent["decision"] == "queued" and sent["host"] == WR.ARCH, sent
+        assert len(local_launches) == 1, local_launches
+        packet = json.loads(Path(local_launches[0][1], "job.json").read_text(encoding="utf-8"))
+        assert packet.get("build_mod") == "Pyrelands", packet
+
+        # dispatch_queued on a queued build_mod needs=deploy item also passes refusal.
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
+        local_launches.clear()
+        st_q = {"codex_lane": {"items": {}}}
+        CL.queue_routed(st_q["codex_lane"], ITEM, "gemini", None, None, NOW, build_mod="Pyrelands")
+        CL.dispatch_queued(cfg, st_q["codex_lane"], ITEM, {"items": {ITEM: item}, "runs": {}}, NOW,
+                           dict(fx, persist_lane=lambda: None))
+        assert st_q["codex_lane"]["items"][ITEM]["state"] == "sent", st_q["codex_lane"]["items"][ITEM]
+
+        # pickup authority on Archmagi re-admits the sent build_mod needs=deploy packet.
+        import gemini_lane as GL
+        open_pools = {GL.POOL: {"source": "MEASURED", "week_pct_left": 90.0,
+                                "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False}}
+        sent_rec = dict(state="sent", attempt=packet["attempt"], host=WR.ARCH,
+                        request={"provider": "gemini", "model": packet.get("model"), "build_mod": "Pyrelands"})
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {ITEM: sent_rec}}})
+        claim = dict(item=ITEM, provider="gemini", model=packet.get("model"),
+                     attempt=packet["attempt"], host=WR.ARCH, build_mod="Pyrelands")
+        with patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+                patch.object(GL, "read_augur_pools", return_value=open_pools):
+            assert WJ.pickup(claim) == {"why": None}, WJ.pickup(claim)
+
+            # run passes refusal and pickup, stopping only at the planted local overload (never a needs refusal).
+            with patch.object(LD, "load_cfg", return_value=cfg), \
+                    patch.object(WJ, "local_room", return_value={"load": 15.0, "cores": 14}):
+                run_reply = WJ.run(dict(packet, route_protocol=1))
+            assert run_reply["state"] == "queued" and "this item needs deploy" not in run_reply["reason"], run_reply
+            assert "1.07 per CPU" in run_reply["reason"], run_reply
+
+        # host_start on a remote host also passes mod_facts/refusal/place with build_mod for needs=deploy.
+        host_dir = Path(directory, "host_job")
+        host_pkt = dict(packet, attempt=ITEM + "-host01")
+        with patch.object(CL, "host_job", return_value=str(host_dir)), \
+                patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+                patch.object(LD, "load_cfg", return_value=cfg), \
+                patch.object(WJ, "local_host", return_value=WR.STEVE), \
+                patch.object(WJ, "local_room", return_value={"load": 2.0, "cores": 18}), \
+                patch.object(CL, "launch_work", return_value=(0, "started", "rm-gemini-job-host01")):
+            receipt = CL.host_start(host_pkt["attempt"], host_pkt)
+        assert not receipt.get("refused") and receipt.get("unit") == "rm-gemini-job-host01", receipt
+
+
 def main():
     import control
     import control_settings as CS
@@ -1109,7 +1200,8 @@ def main():
                  t_blind_lane_reading_names_the_cause_and_keeps_claims,
                  t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
                  t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started,
-                 t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor)
+                 t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor,
+                 t_a_mod_build_offline_fixer_takes_non_live_needs)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:
