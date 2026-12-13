@@ -530,6 +530,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
     landers_placed = {}
     out["landing_hosts"] = {}
     out["send_hosts"] = {}
+    codex_placed = {}      # {machine: Codex jobs this tick placed there}: codex_host.place counts them as load
     for iid in sorted(recs):
         r = recs[iid]
         if r.get("state") == "queued":
@@ -838,7 +839,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
             continue
         from work_router import workshop_host
 
-        host, placement = workshop_host("codex", cfg, facts, it) if kind == "build" else (None, "")
+        host, placement = workshop_host("codex", cfg, facts, it, codex_placed) if kind == "build" else (None, "")
         # Older configurations keep waiting. The shipped router allows compatible
         # Codex-first work to use Claude when its preferred provider cannot take it.
         may_fallback = c.get("whole_first") and not ordered_here(it) and not picture_product(it)
@@ -856,6 +857,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
         out["take"].append(iid)
         if host:
             out["send_hosts"][iid] = host
+        codex_placed[host or "Archmagi"] = codex_placed.get(host or "Archmagi", 0) + 1     # codex_host.place counts it
         live[kind] += 1
         out["send"].append(iid)
         out["kinds"][iid] = kind

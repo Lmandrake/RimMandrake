@@ -4774,6 +4774,11 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
         "mod": env.get("RM_CONTROL_MOD"),
         "stage": env.get("RM_CONTROL_STAGE"),
         "needs": "bridge" if pin_game else "offline",
+        # this launcher starts Claude runs only, and the router cannot read what a hand brief needs (a sandboxed whole
+        # job cannot ssh, drive a game or close a direct line): the router is offered Claude alone. MEASURED 2026-12-13
+        # 1:33 PM PST: the router named gemini-4-neon-high and the launch was refused for the model name (boundary page
+        # design/specs/2026-12-01-work-router/boundary.md, hand_launch_is_offered_only_claude)
+        "provider_order": "claude",
         "keep_model": bool(model_stated and stated_model),
         "pins": pins,
         "despite_off": getattr(args, "despite_off", None),

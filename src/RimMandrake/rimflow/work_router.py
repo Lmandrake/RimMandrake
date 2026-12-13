@@ -688,8 +688,7 @@ def workshop_host(provider, cfg, facts, offer, placed=None, exclude=None):
         return LD.host_first(cfg, facts.get("hosts"), placed or {}, offer)
     from codex_host import place
 
-    over, _, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
-    return place(cfg, facts.get("hosts"), offer, over)
+    return place(cfg, facts.get("hosts"), offer, {"load": facts.get("load"), "cores": facts.get("cores")}, placed)
 
 
 def codex_lane(state, cfg):

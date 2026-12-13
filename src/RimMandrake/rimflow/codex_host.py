@@ -11,22 +11,63 @@ TOOL = "src/RimMandrake/rimflow/codex_lane.py"
 SSH_READ_S = 60  # budget: class=ssh
 
 
-def place(cfg, hosts, item, local_over):
-    """Use SteveDesktop for offline work when Archmagi is over its load line."""
+ARCH = "Archmagi"
+# One Codex job placed this tick counts as this much load on its machine until the machine's own reading shows it (the
+# load average lags a new job by minutes). DANGER it guards: a burst after a Codex reset placed 21 jobs on Archmagi in
+# one tick (11:30 AM PST 2026-12-13) because nothing counted the jobs already placed. EVIDENCE: 23 placements on
+# SteveDesktop on 2026-12-12 read about 0.83 load per running Codex job; 1.0 rounds up, which only spreads jobs more.
+JOB_LOAD = 1.0
+
+
+def room_of(cfg, load, cores, placed=0):
+    """-> the load units left under the machine's line (machine_load_per_core x cores, list_dispatch.machine_load's line)
+    after `placed` jobs of this tick, or None when the line, the load or the cores cannot be read. Pure."""
+    per = cfg.get("machine_load_per_core")
+    if not per or load is None or not cores:
+        return None
+    return float(per) * int(cores) - float(load) - JOB_LOAD * int(placed or 0)
+
+
+def place(cfg, hosts, item, local, placed=None):
+    """-> (host, why): a remote host takes this Codex whole job when it has more room under its line than Archmagi,
+    counting the jobs this tick placed on each (`placed`: {machine: count}); None keeps the job on Archmagi (or, when
+    Archmagi is over its line, the lane makes it wait). `local`: Archmagi's {"load", "cores"}. Pure but for the switch
+    file. Boundary design/specs/2026-12-01-work-router/boundary.md, a_codex_burst_goes_to_the_machine_with_more_room."""
     import list_dispatch as LD
 
-    if not local_over:
-        return None, "Archmagi keeps its Codex placement"
+    placed, local = placed or {}, local or {}
     if item.get("needs") not in (None, "offline") or item.get("home") in (cfg.get("archmagi_only_homes") or {}):
         return None, "the item needs Archmagi"
+    local_over, _, local_unread = LD.machine_load(cfg, local.get("load"), local.get("cores"))
+    arch_room = None if local_over else room_of(cfg, local.get("load"), local.get("cores"), placed.get(ARCH))
+    if not local_over and arch_room is None:
+        return None, "Archmagi keeps its Codex placement (%s)" % (local_unread or "its room cannot be compared")
+    best, best_room, whys = None, None, []
     for host in sorted(cfg.get("hosts") or {}):
         reading = ((hosts or {}).get(host) or {}).get("codex") or {}
-        if not reading.get("tools") or not reading.get("pool") or LD.switch_refuses(host, item):
+        if not reading.get("tools") or not reading.get("pool"):
+            whys.append("%s: no Codex tools or pool reading" % host)
+            continue
+        refused = LD.switch_refuses(host, item)
+        if refused:
+            whys.append("%s: %s" % (host, refused))
             continue
         over, why, unread = LD.machine_load(cfg, reading.get("load"), reading.get("cores"))
-        if not over and not unread:
-            return host, "Archmagi is at its load line and %s has Codex room" % host
-    return None, "no supported Codex host has measured machine room"
+        room = None if (over or unread) else room_of(cfg, reading.get("load"), reading.get("cores"), placed.get(host))
+        if room is None or room <= 0:
+            whys.append("%s: %s" % (host, why or unread or "no room left under its line after %d placed this tick"
+                                    % int(placed.get(host) or 0)))
+            continue
+        if best_room is None or room > best_room:
+            best, best_room = host, room
+    if best is not None and (local_over or best_room > arch_room):
+        return best, "%s has more Codex room (%.1f under its line, %d placed this tick) than Archmagi (%s)" % (
+            best, best_room, int(placed.get(best) or 0),
+            "over its line" if local_over else "%.1f under its line" % arch_room)
+    if local_over:
+        return None, "no supported Codex host has measured machine room: " + ("; ".join(whys) or "no host")
+    return None, "Archmagi has the most Codex room (%.1f under its line, %d placed this tick)" % (
+        arch_room, int(placed.get(ARCH) or 0))
 
 
 def valid_attempt(attempt):

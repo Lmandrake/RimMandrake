@@ -7,14 +7,38 @@ import sys
 import codex_host as CH
 
 
+HOT = {"load": 20, "cores": 14}      # Archmagi over a line of 1 per core
+CALM = {"load": 1, "cores": 14}
+
+
 def t_codex_placement_asks_the_remote_load_and_tools():
     hosts = {"SteveDesktop": {"codex": {"tools": True, "load": 1, "cores": 18, "pool": True}}}
     cfg = {"hosts": {"SteveDesktop": {}}, "machine_load_per_core": 1}
-    assert CH.place(cfg, hosts, {}, True)[0] == "SteveDesktop"
-    assert CH.place(cfg, hosts, {"needs": "bridge"}, True)[0] is None
-    assert CH.place(cfg, hosts, {}, False)[0] is None
-    hosts["SteveDesktop"]["codex"]["load"] = 18
-    assert CH.place(cfg, hosts, {}, True)[0] is None
+    assert CH.place(cfg, hosts, {}, HOT)[0] == "SteveDesktop"
+    assert CH.place(cfg, hosts, {"needs": "bridge"}, HOT)[0] is None
+    hosts["SteveDesktop"]["codex"]["tools"] = False
+    assert CH.place(cfg, hosts, {}, HOT)[0] is None
+    hosts["SteveDesktop"]["codex"].update(tools=True, load=18)
+    assert CH.place(cfg, hosts, {}, HOT)[0] is None
+
+
+def t_codex_placement_takes_the_machine_with_more_room():
+    """Both machines under their lines: the one with more room takes the job, counting the jobs placed this tick."""
+    hosts = {"SteveDesktop": {"codex": {"tools": True, "load": 3, "cores": 18, "pool": True}}}
+    cfg = {"hosts": {"SteveDesktop": {}}, "machine_load_per_core": 1}
+    assert CH.place(cfg, hosts, {}, CALM)[0] == "SteveDesktop"      # 15 under its line against Archmagi's 13
+    assert CH.place(cfg, hosts, {}, CALM, {"SteveDesktop": 2})[0] is None      # 13 against 13: Archmagi keeps a tie
+    assert CH.place(cfg, hosts, {}, CALM, {"SteveDesktop": 3, "Archmagi": 2})[0] == "SteveDesktop"
+    assert CH.place(cfg, hosts, {}, HOT, {"SteveDesktop": 15})[0] is None      # Archmagi over, no room left there
+    assert CH.place(cfg, hosts, {}, {"load": None, "cores": 14})[0] is None      # Archmagi unread: old rule
+    hosts["SteveDesktop"]["codex"]["load"] = None
+    assert CH.place(cfg, hosts, {}, CALM)[0] is None      # the remote unread: no comparison
+    burst = {}
+    for _ in range(21):
+        host = CH.place(cfg, {"SteveDesktop": {"codex": {"tools": True, "load": 3, "cores": 18, "pool": True}}},
+                        {}, CALM, burst)[0] or "Archmagi"
+        burst[host] = burst.get(host, 0) + 1
+    assert burst == {"SteveDesktop": 11, "Archmagi": 10}, burst
 
 
 def t_remote_launches_use_the_synced_checkout_and_one_stable_attempt():
@@ -44,7 +68,7 @@ def t_a_remote_result_returns_as_one_attempt():
 
 
 def main():
-    tests = (t_codex_placement_asks_the_remote_load_and_tools,
+    tests = (t_codex_placement_asks_the_remote_load_and_tools, t_codex_placement_takes_the_machine_with_more_room,
              t_remote_launches_use_the_synced_checkout_and_one_stable_attempt,
              t_a_remote_result_returns_as_one_attempt)
     for test in tests:

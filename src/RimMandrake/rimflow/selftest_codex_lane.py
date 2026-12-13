@@ -1017,6 +1017,32 @@ def t_codex_send_goes_to_stevedesktop_over_load():
     assert another["items"]["A"]["decision"] == "codex_live" and len(remote) == 1, another["items"]["A"]
 
 
+def t_a_burst_of_codex_sends_spreads_over_both_machines():
+    # seen 2026-12-13: after the Codex reset at about 11:27 AM PST, 21 plan rows went to Archmagi at 11:30 AM; Archmagi
+    # then read 1.29 per CPU (its line 1.25) while SteveDesktop read 0.18 (codex_host.place sent work there only when
+    # Archmagi was already over its line, and counted nothing it placed earlier in the tick). Item
+    # RIMMANDRAKE_REPAIR_ROUTER_MODEL_ITS_LAUNCHER_REFUSES_AND_CODEX_BURST.
+    fresh_state()
+    off_host = {"live": 0, "gate": True, "left": 39, "pool_more": 30,
+                "codex": {"tools": True, "load": 1, "cores": 18, "pool": True}}
+    fxo = Fx()
+    c = cfg(max_live=21)
+    c["hosts"] = {"SteveDesktop": {"max_live": 6}}
+    c["codex_lane"]["whole_first"] = True
+    items = {"T%02d" % n: item() for n in range(21)}
+    calm = dict(facts(items), load=1, cores=14, hosts={"SteveDesktop": off_host})
+    fx = fxo.tick_fx(items)
+    fx["facts"] = lambda st: calm
+    fx["codex_policy"] = lambda: ({"rev": 1}, None)
+    remote = []
+    fx["codex_remote_launch"] = lambda name, packet: remote.append((name, packet)) or (0, "ok", "remote-unit")
+    fx["codex_remote_read"] = lambda *a: None
+    LD.tick(c, True, fx=fx, now=NOW)
+    sent = len(remote) + len(fxo.codex)
+    assert sent == 21, (len(remote), len(fxo.codex))
+    assert remote and fxo.codex, "all 21 went to one machine: %d SteveDesktop, %d Archmagi" % (len(remote), len(fxo.codex))
+
+
 def t_a_whole_send_the_host_refused_is_sent_again():
     # seen 2026-12-02 and 2026-12-03: five whole items sent to SteveDesktop met its disk floor before pickup (no unit
     # ever ran); the tick recorded each as whole_returned, a final state, so the tickets ordered to Codex sat open and
@@ -1345,7 +1371,8 @@ def main():
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
              t_a_whole_runs_clone_returns_with_its_work_saved,
              t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
-             t_codex_send_goes_to_stevedesktop_over_load, t_a_whole_send_the_host_refused_is_sent_again,
+             t_codex_send_goes_to_stevedesktop_over_load, t_a_burst_of_codex_sends_spreads_over_both_machines,
+             t_a_whole_send_the_host_refused_is_sent_again,
              t_codex_first_spills_only_compatible_work,
              t_a_codex_claim_holds_run_now, t_filtering_routed_claims_preserves_an_unreadable_ledger,
              t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
