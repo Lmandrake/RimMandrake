@@ -2690,9 +2690,10 @@ def gate_step(root, mod, _reread=False):
     if ing and ing.get("owed") == "blocked":
         nxt = "NEXT (PAUSED, OPS_MATURATION_MOD_PAUSED): in-game acceptance is blocked: %s" % "; ".join(ing["blocked"])
     elif ing and ing.get("owed") == "run":
+        import maturation_dispatch as MD
         nxt = ("NEXT (automatic: the Dispatch tick launches it when the game is free, queued fairly): in-game visit %d (maturation.py launch %s --budget-usd <cap> --item "
-               "RIMMANDRAKE_DRIVE_%s_IN_GAME_ACCEPTANCE_VISIT_<N as a word: ONE>, filed first; or the Dispatch step); its record goes "
-               "in %s" % (ing["visit"], mod, mod.upper(), ing["exit"]["record"]))
+               "RIMMANDRAKE_DRIVE_%s_IN_GAME_ACCEPTANCE_VISIT_%s, filed first; or the Dispatch step); its record goes "
+               "in %s" % (ing["visit"], mod, mod.upper(), MD.nword(ing["visit"]), ing["exit"]["record"]))
     elif ing and ing.get("owed") == "fix":
         import maturation_autonomy as MA
         item = MA.item_name({"mod": mod, "stage": "in_game", "visit": ing["visit"], "steward_kind": "batch_fix"}, set())
