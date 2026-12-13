@@ -5,7 +5,8 @@ in its section's map mesh (drawerType MapMeshOnly) showed only the part inside t
 past the section's east and north lines the ground showed as if no scar were there (he_tile, anti_soil). A scar laid by a
 blast near a section line in ordinary play is cut the same way.
 
-The scene: on the loaded map (any map at least 60 cells wide, paused), for each 20-cell scar def, pick the top-right cell
+The scene: on the loaded map (paused; with the default --corner 4,3 the map must be at least 140 cells wide and 90
+long, since the second scar's corner is cell 118,67 and the cleared square reaches 20 cells past it), for each 20-cell scar def, pick the top-right cell
 of a map section as the scar's cell, so the scar reaches into the three sections east, north and north-east of its own.
 First clear plants, filth and items from 40x40 cells round the corner (a giant plant's canopy over the corner hid the scar
 on a jungle quicktest map: own quadrant 0.29, a SITE fault, 2026-12-13). Capture the 14x14 cells round that corner before
