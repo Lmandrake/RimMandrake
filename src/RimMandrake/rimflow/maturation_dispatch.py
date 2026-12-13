@@ -10022,6 +10022,12 @@ def _read_prev_reading(path):
     return (got, None) if isinstance(got, dict) else (None, "not a dict")
 
 
+# The game lock's own clock in a `why`: "HELD by BENCH since 23:39 PST (121 min)". The count grows each minute, so a sig
+# that held it started a page build (33 s CPU) on every tick while any mod waited on a held game; the clock time after
+# "since" stays, so a new holder still changes the sig (measured 2026-12-13 1:00 to 1:43 AM PST: 45 builds in an hour).
+_ELAPSED_MIN = re.compile(r" \(\d+ min\)")
+
+
 def _reading_change_sig(rd):
     """Stable non-clock summary of a tick reading: changes here trigger an on-change rm-maturation-page.service build."""
     if not isinstance(rd, dict):
@@ -10030,6 +10036,8 @@ def _reading_change_sig(rd):
     for m, r in sorted((rd.get("mods") or {}).items()):
         if isinstance(r, dict):
             mods[m] = {k: r.get(k) for k in ("stage", "decision", "klass", "live", "why", "refused", "status", "unit")}
+            if isinstance(mods[m]["why"], str):
+                mods[m]["why"] = _ELAPSED_MIN.sub("", mods[m]["why"])
     return {
         "enabled": rd.get("enabled"),
         "running_code": rd.get("running_code"),

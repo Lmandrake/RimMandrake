@@ -300,6 +300,27 @@ def t_tick_and_control_trigger_page_on_change():
        {"has": has_page_now, "seen": seen_ctl, "res": res})
 
 
+def t_page_trigger_ignores_a_game_lock_clock():
+    """The page builds on a change of what the tick decided, not on the minutes a game lock has been held: the `why` of
+    a mod waiting on a busy game reads "HELD by BENCH since 23:39 PST (121 min)", whose count grew each tick and so
+    started a 33 s page build every minute (measured 2026-12-13 1:00 to 1:43 AM PST: 45 builds in an hour, 0.47 CPU)."""
+    held = ("no game is free: ArchBig: HELD by BENCH since 23:39 PST (%d min), for: a visit [holder process pid 7 alive]; "
+            "ArchSmall: HELD by BENCH since 00:48 PST (%d min), for: a rehearsal")
+
+    def rd(a, b, decision="wait"):
+        return {"enabled": True, "mods": {"Alpha": {"stage": 6, "decision": decision, "why": held % (a, b)}}}
+
+    ok("a game lock held one minute longer leaves the page trigger's sig unchanged",
+       MD._reading_change_sig(rd(121, 52)) == MD._reading_change_sig(rd(122, 53)),
+       {"a": MD._reading_change_sig(rd(121, 52)), "b": MD._reading_change_sig(rd(122, 53))})
+    ok("a changed decision still changes the page trigger's sig",
+       MD._reading_change_sig(rd(121, 52)) != MD._reading_change_sig(rd(121, 52, "launch")))
+    ok("a different game lock holder still changes the page trigger's sig",
+       MD._reading_change_sig(rd(121, 52)) != MD._reading_change_sig(
+           {"enabled": True, "mods": {"Alpha": {"stage": 6, "decision": "wait",
+                                                "why": (held % (121, 52)).replace("BENCH", "OTHER")}}}))
+
+
 def t_codebase_now_daily_cadence_and_promises():
     tmr_lines = [ln.strip() for ln in open(os.path.join(SYSTEMD, "rm-codebase-now.timer"), encoding="utf-8")
                  if ln.strip() and not ln.strip().startswith("#")]
@@ -348,6 +369,7 @@ def main():
         t_idle_tick_recomputes_on_each_change_source()
         t_non_quiet_decision_never_skips()
         t_tick_and_control_trigger_page_on_change()
+        t_page_trigger_ignores_a_game_lock_clock()
         t_codebase_now_daily_cadence_and_promises()
         t_maturation_page_15min_cadence_and_promises()
         ok("the run left infrastructure/state/ledger/events/ unchanged", _ledger_digest() == before)
