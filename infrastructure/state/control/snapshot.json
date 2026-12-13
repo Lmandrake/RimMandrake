@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797147807.3189213,
+ "last_act_at": 1797148525.2909365,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 984,
+ "rev": 985,
  "schema": 1,
- "sent_at": 1797148511.915284,
- "sent_at_utc": "2026-12-13T07:55:11Z",
+ "sent_at": 1797149411.8594532,
+ "sent_at_utc": "2026-12-13T08:10:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -370,7 +370,7 @@
   "mod_pipeline.ingame_share": true,
   "mod_pipeline.local_generation": "parked",
   "mod_pipeline.look_cal_tries": 2,
-  "mod_pipeline.max_live": 4,
+  "mod_pipeline.max_live": 6,
   "mod_pipeline.repair_launch_most": 3,
   "mod_pipeline.settle_s": 180,
   "mod_pipeline.stage_ceiling_tokens": 250000000,
