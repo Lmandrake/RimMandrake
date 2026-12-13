@@ -52,7 +52,8 @@
     </randomGraphics>
   </FleckDef>
 
-  <!-- clods thrown from soil (§3.4) -->
+  <!-- clods thrown from soil (§3.4). renderQueue 3160: over the glow (MoteGlow 3151), so the fireball does not wash them out in
+       the game's frame, and under fog of war (3175); selftest_explosiveknockback_debris_over_fire.py -->
   <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
     <defName>RM_KnockbackBlastDirt</defName>
     <altitudeLayer>MoteOverhead</altitudeLayer>
@@ -60,10 +61,10 @@
     <solidTime>0.5</solidTime>
     <fadeOutTime>0.4</fadeOutTime>
     <randomGraphics>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/DirtA</texPath></li>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/DirtB</texPath></li>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/DirtC</texPath></li>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/DirtD</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/DirtA</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/DirtB</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/DirtC</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/DirtD</texPath></li>
     </randomGraphics>
   </FleckDef>
 
@@ -75,10 +76,10 @@
     <solidTime>0.5</solidTime>
     <fadeOutTime>0.4</fadeOutTime>
     <randomGraphics>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/StoneA</texPath></li>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/StoneB</texPath></li>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/StoneC</texPath></li>
-      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><texPath>Things/Mote/RM_KnockbackBlast/StoneD</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/StoneA</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/StoneB</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/StoneC</texPath></li>
+      <li><graphicClass>Graphic_Fleck</graphicClass><shaderType>Mote</shaderType><renderQueue>3160</renderQueue><texPath>Things/Mote/RM_KnockbackBlast/StoneD</texPath></li>
     </randomGraphics>
   </FleckDef>
 

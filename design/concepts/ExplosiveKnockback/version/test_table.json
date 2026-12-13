@@ -3364,6 +3364,25 @@
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scorch_rim.py",
     "margins": []
    }
+  },
+  "T_DEBRIS_OVER_FIRE_OFFLINE": {
+   "id": "T_DEBRIS_OVER_FIRE_OFFLINE",
+   "stage": "2",
+   "kind": "offline",
+   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_debris_over_fire.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_debris_over_fire.py",
+   "observes": "each thrown dirt and stone graphic names a renderQueue above the glow (MoteGlow 3151, psychic motes 3152) and below sun shadow and fog of war (3170, 3175), so the game's camera draws the clods over the fireball instead of washing them out",
+   "reads": [
+    "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_debris_over_fire.py",
+    "src/RimMandrake/ExplosiveKnockback/Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml"
+   ],
+   "repair": {
+    "at": "2026-12-13",
+    "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE",
+    "check": "new: art judge 7 of visit 2 refused blast_show_fire_and_flash (no thrown stones over the fireball in the game's own frame)",
+    "red": "FAIL (rc 1) on the parent defs: 8 of 8 debris graphics at the Mote shader's queue 3000, under the glow",
+    "green": "PASS (rc 0) with renderQueue 3160: 8 debris graphics, 0 under the fireball"
+   }
   }
  },
  "bars": [
@@ -4660,7 +4679,8 @@
     "T_BLAST_SHOW_OFFLINE",
     "sc_blast_show",
     "T_FLASH_LAYER_OFFLINE",
-    "sc_ied_flash_dust"
+    "sc_ied_flash_dust",
+    "T_DEBRIS_OVER_FIRE_OFFLINE"
    ],
    "supports": [],
    "held": [],
