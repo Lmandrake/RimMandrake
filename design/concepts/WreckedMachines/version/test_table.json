@@ -94,11 +94,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 8.89,
-    "last": "wreckedmachines fuzz: 29500 cases, 34648942 steps, 6.04s total -> OK",
-    "at": "2026-12-12T09:41:27Z",
+    "seconds": 10.06,
+    "last": "wreckedmachines fuzz: 29505 cases, 34648942 steps, 5.80s total -> OK",
+    "at": "2026-12-13T19:26:01Z",
     "result": "PASS",
-    "build": "893de5cfbce47f5a6e53",
+    "build": "3ae5a7783e10897d7d6b",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
     "margins": []
    }
@@ -156,11 +156,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.42,
+    "seconds": 6.82,
     "last": "salvage rule: OK (fuzz salvage: 3000 cases, 8003 steps, 0.04s, 0 failures; 41 variants executed, 40 red)",
-    "at": "2026-12-12T14:54:04Z",
+    "at": "2026-12-13T19:26:07Z",
     "result": "PASS",
-    "build": "72bcbd9d7c12bc11d105",
+    "build": "7ece996919fe40c8686c",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
     "margins": []
    }
@@ -210,11 +210,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.79,
+    "seconds": 2.38,
     "last": "T_ONBOARDING_COMPLETE: PASS (7 rows, 0 not PASS, 20 lines)",
-    "at": "2026-12-13T00:19:53Z",
+    "at": "2026-12-13T19:26:10Z",
     "result": "PASS",
-    "build": "c373259da919ccf0b2d7",
+    "build": "7312817406c49617e9c7",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py",
     "margins": []
    }
@@ -295,11 +295,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.51,
+    "seconds": 3.16,
     "last": "T_REPAIR_STATE_WALK: PASS",
-    "at": "2026-12-12T09:41:40Z",
+    "at": "2026-12-13T19:26:13Z",
     "result": "PASS",
-    "build": "b84fdf4e2e8c4847634e",
+    "build": "3b793a625050bf9a34b8",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py",
     "margins": []
    }
@@ -327,11 +327,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.26,
+    "seconds": 2.29,
     "last": "T_NEIGHBOUR_NAMES: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-13T00:19:58Z",
+    "at": "2026-12-13T19:26:15Z",
     "result": "PASS",
-    "build": "4f6a20c74b6d7282dca3",
+    "build": "725c411a246d22660aa4",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py",
     "margins": []
    }
@@ -355,11 +355,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.05,
     "last": "T_FORGE_GATES_GONE: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-13T00:19:58Z",
+    "at": "2026-12-13T19:26:15Z",
     "result": "PASS",
-    "build": "1769420e73b0f1a7f5b6",
+    "build": "1b6c340091892c751e01",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_forge_gates_gone.py",
     "margins": []
    }
@@ -387,11 +387,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.06,
+    "seconds": 0.91,
     "last": "T_DISTILLATION_LOADS: PASS (11 rows, 0 not PASS)",
-    "at": "2026-12-13T03:11:45Z",
+    "at": "2026-12-13T19:26:16Z",
     "result": "PASS",
-    "build": "bf2f1e65dfa297e8f42c",
+    "build": "f9b79bcc342391f7a089",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -475,11 +475,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 42.77,
+    "seconds": 47.67,
     "last": "WreckedMachines lint planted-defect selftest: 21/21 ok",
-    "at": "2026-12-13T00:20:41Z",
+    "at": "2026-12-13T19:27:04Z",
     "result": "PASS",
-    "build": "f57b2947564090f0087e",
+    "build": "f97bcda3cc03fdea5bc6",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
     "margins": []
    }
@@ -510,11 +510,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.14,
+    "seconds": 0.07,
     "last": "STATIC: PASS (0 findings)",
-    "at": "2026-12-13T00:20:42Z",
+    "at": "2026-12-13T19:27:04Z",
     "result": "PASS",
-    "build": "e1e4177e4ba6d1fe0cbb",
+    "build": "2fb48c20398e8bce7097",
     "command": "python3 src/RimMandrake/WreckedMachines/validation.py",
     "margins": []
    }
@@ -1232,11 +1232,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.35,
+    "seconds": 0.3,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-13T00:20:42Z",
+    "at": "2026-12-13T19:27:04Z",
     "result": "PASS",
-    "build": "3865bf8dceae3718fea6",
+    "build": "4e8b10311389573de4c6",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1267,9 +1267,9 @@
     "rc": 0,
     "seconds": 1.07,
     "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 0 problems",
-    "at": "2026-12-13T00:20:43Z",
+    "at": "2026-12-13T19:27:05Z",
     "result": "PASS",
-    "build": "8fddec0d76e35b489419",
+    "build": "52b4eb55ccb5c9faf79e",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
@@ -1672,11 +1672,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.06,
+    "seconds": 0.05,
     "last": "T_LATER_STAYS_OUT: PASS",
-    "at": "2026-12-13T00:20:43Z",
+    "at": "2026-12-13T19:27:05Z",
     "result": "PASS",
-    "build": "d37c214845a70f970bb8",
+    "build": "ac8a30562351d8bb9f64",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_later_stays_out.py",
     "margins": []
    }
