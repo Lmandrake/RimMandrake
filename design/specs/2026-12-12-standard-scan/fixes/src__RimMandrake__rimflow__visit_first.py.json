@@ -1,16 +1,54 @@
 {
+  "file": "src/RimMandrake/rimflow/visit_first.py",
   "findings": {
     "waits-replays-and-rereads-ledger": {
       "verdict": "not_reproduced",
-      "why": "Current list_dispatch.gather:4498 injects ledger_fn=lambda: (w.items, VF.events_by_id(LM.read())). The tick shares LM.read through tick_scope. An honest execution of that exact callback through Waits.of on two tickets in one window mod read model.read 1 time, model.replay 0 times, default visit_first.ledger 0 times; both tickets kept their walk wait. The full selftest passed. The default ledger still folds, but no current production caller of Waits uses it; the claimed unconditional discarded replay on the gather tick is absent. No code changed for this finding."
+      "why": "Current list_dispatch.gather:4640 (formerly 4498) injects ledger_fn=lambda: (w.items, VF.events_by_id(LM.read())) inside tick_scope, and git grep confirms no other production caller of visit_first.Waits exists. An honest execution of that callback through Waits.of on two tickets in one window mod read model.read 1 time, model.replay 0 times, and default visit_first.ledger 0 times; both tickets kept their walk wait. The claimed unconditional discarded replay on the gather tick is absent. No code changed for this finding."
+    },
+    "page-wrong-on-walk-wait-group": {
+      "verdict": "fixed",
+      "sha": "608be537e02ebec1ee3c3912f30b283e38b72788",
+      "test": "src/RimMandrake/rimflow/selftest_visit_first.py::t_a_waiting_ticket_says_why",
+      "evidence": "Fixed in prior round 608be537e02e. RED: page-promised walk group read waiting (1 failed). GREEN: updated boundary.md Code and a-waiting-ticket-says-why promise to live maturation_nonmod.page_class and OLD_MOD_ROWS (waiting); verified t_a_waiting_ticket_says_why and boundary_check.py pass on origin/main."
+    },
+    "waits-rereads-switches-and-fast-adds-per-mod": {
+      "verdict": "fixed",
+      "sha": "2e6d9ae8309ce4900c0f4cf95099ceb5025cfef7",
+      "test": "src/RimMandrake/rimflow/selftest_visit_first.py::t_waits_shares_global_reads_within_one_tick",
+      "evidence": "Fixed in prior round 2e6d9ae8309c. Waits._once caches global item_switches and fast_adds once per tick across window mods and adds promise waits-shares-global-reads-within-one-tick to boundary.md. Verified t_waits_shares_global_reads_within_one_tick passes on origin/main (1 switch read and 2 fast-add parses across 2 mods; fresh Waits rereads changed stores; corrupt shared file holds both mods)."
+    },
+    "side-classification-rules-untested": {
+      "verdict": "fixed",
+      "sha": "a1803dda30a0cc070453f40977ccae8b600ff473",
+      "test": "src/RimMandrake/rimflow/selftest_visit_first.py::t_side_classification_rules_detect_planted_faults",
+      "evidence": "Fixed in prior round a1803dda30a0. Added positive route coverage in t_off_path_rides_along_while_an_on_path_fix_is_open (ON PATH note, walk-named next_version override, road_back, fast_adds, ownerSaid/byCard after walk or lock, red decider in title and prose) and 6 branch-deletion fault plants in t_side_classification_rules_detect_planted_faults. Verified all 6 plants caught and unmodified control passes on origin/main."
+    },
+    "replay-time-filtering-untested": {
+      "verdict": "fixed",
+      "sha": "82163af44733b0f0ed67a5a5dee32c5869ae6561",
+      "test": "src/RimMandrake/rimflow/selftest_visit_first.py::t_replay_time_filters_detect_planted_faults",
+      "evidence": "Fixed in prior round 82163af44733. Added post-close and post-authority restarts in t_the_replay_reads_each_restart_at_its_time and 2 fault plants in t_replay_time_filters_detect_planted_faults. Verified both plants caught and unmodified control passes on origin/main (plant anchor updated in 15ea91ad8413 for pre-parsed timed filtering)."
+    },
+    "replay-repeated-ledger-and-bundle-scans": {
+      "verdict": "fixed",
+      "sha": "15ea91ad8413b88f413ca03714d8b5ddc985ef0b",
+      "test": "src/RimMandrake/rimflow/selftest_visit_first.py::t_replay_avoids_repeated_scans",
+      "evidence": "Measured on live repo 2026-12-13: WB.all_bundles() scanned 986 bundles in 2.928 s and one full-ledger _before pass over 115,341 events (13,092 items) took 0.087 s (top mod bundle WB-mod-FlowWorks-20261128-020147 has 48 members and 11 restarts). RED before fix: all_bundles=1 with bundle_id given, prose_reader factory=3 with 3 reads per open item, 600 unrelated _epoch parses and 4 plain_note parses across 3 restarts. GREEN after fix: all_bundles=0, store_read=1, prose_reader factory=1 with 1 read per item (including None), 0 unrelated _epoch parses, plain_note <= 2, exact classifications and omitted-bundle_id selection preserved."
+    },
+    "unused-jsonl-helper": {
+      "verdict": "fixed",
+      "sha": "42d6f1f6368ec3ac1da5b900375012c6a9ab3771",
+      "test": "src/RimMandrake/rimflow/selftest_visit_first.py::t_dead_jsonl_helper_removed",
+      "evidence": "Repository-wide grep confirmed zero callers of visit_first._jsonl (only definition at visit_first.py:72 and retired allowlist entry in could_not_look_allowlist.json). RED before fix: hasattr(VF, '_jsonl') was True. GREEN after fix: _jsonl removed, hasattr(VF, '_jsonl') is False, red_deciders still reads carried rows via build_match.carried_rows, and could_not_look_lint.py on visit_first.py dropped from 4 to 3 places (0 beyond allowlist)."
     }
   },
   "evidence": {
     "baseline": "python3 src/RimMandrake/rimflow/selftest_visit_first.py: PASS (0 failed)",
-    "acceptance_before": "FAIL: no fix record; 7 findings undecided",
-    "page-wrong-on-walk-wait-group": {
-      "red": "t_a_waiting_ticket_says_why: the page-promised walk group reads waiting; FAIL (1 failed).",
-      "green": "Corrected the false page claim and the contract probe to current stage waiting; runtime page_class and OLD_MOD_ROWS stay covered. No wording pin added."
+    "acceptance_before": "FAIL: 6 of 7 finding(s) undecided (originally FAIL: no fix record; 7 undecided)",
+    "counts": {
+      "fixed": 6,
+      "not_reproduced": 1,
+      "not_worth_it": 0
     }
   }
 }
