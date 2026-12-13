@@ -109,12 +109,14 @@ def fake_validation(build_args=None):
 
 
 class WindowSession(FakeSession):
-    """A game where the run left a research-finished dialog (forcePause) beside the dev palette (debug) open."""
+    """A game where the run left a pausing dialog open beside debug windows (pausing and non-pausing) and a non-pausing normal window."""
 
     def __init__(self):
         FakeSession.__init__(self)
         self.windows = [{"index": 0, "type": "LudeonTK.Dialog_DevPalette", "forcePause": False, "isDebug": True},
-                        {"index": 1, "type": "Verse.Dialog_NodeTree", "forcePause": True, "isDebug": False,
+                        {"index": 1, "type": "LudeonTK.Dialog_Debug", "forcePause": True, "isDebug": True},
+                        {"index": 2, "type": "RimWorld.MainTabWindow_Inspect", "forcePause": False, "isDebug": False},
+                        {"index": 3, "type": "Verse.Dialog_NodeTree", "forcePause": True, "isDebug": False,
                          "optionalTitle": None, "text": None}]
 
     def _look(self, tool, **args):
@@ -129,12 +131,14 @@ class WindowSession(FakeSession):
 
 
 def test_read_closes_a_pausing_window_it_left_open():
-    """A read that leaves a game-pausing window open has it closed and named; a debug window stays."""
+    """A read that leaves a game-pausing non-debug window open has it closed and named; debug and non-pausing windows stay."""
     v = fake_validation()
     staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
     s = WindowSession()
     out = M.read_chain(v, s, staged)
-    assert [w["type"] for w in s.windows] == ["LudeonTK.Dialog_DevPalette"], s.windows
+    assert [w["type"] for w in s.windows] == [
+        "LudeonTK.Dialog_DevPalette", "LudeonTK.Dialog_Debug", "RimWorld.MainTabWindow_Inspect"
+    ], s.windows
     assert len(out["windows_closed"]) == 1 and "Dialog_NodeTree" in out["windows_closed"][0], out["windows_closed"]
     blind = FakeSession()
     blind._look = lambda tool, **a: {"success": False} if tool == "jawa/window_list_close" else FakeSession._look(blind, tool, **a)
