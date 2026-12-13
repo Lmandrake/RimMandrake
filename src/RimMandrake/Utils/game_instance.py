@@ -1388,8 +1388,10 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(prog="game_instance.py", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for verb in ("env", "pid", "prepare", "session-check"):
+    for verb in ("env", "pid", "prepare"):
         sub.add_parser(verb).add_argument("name", nargs="?")
+    if argv[:1] == ["session-check"]:
+        sub.add_parser("session-check").add_argument("name", nargs="?")
     s = sub.add_parser("install")
     s.add_argument("name")
     s.add_argument("--refresh", action="store_true", help="copy again over an existing install (adds and updates)")
