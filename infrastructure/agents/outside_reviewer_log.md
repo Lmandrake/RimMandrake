@@ -13085,3 +13085,13 @@ Outcome: CLEAN
 - what: Read `RM_KnockbackShowPlan.cs` and `SelfTestShow/Program.cs` whole against ExplosiveKnockback 0.3.0 locked bars and `RM_KnockbackShow.cs`. Verified `ScarClassInside` and `ScarReach` keep drawn scar half-width on the blast side of a wall. Verified `RimMandrakeExplosiveKnockback.dll` and both source files match `.srchash` byte for byte. Ran `selftest_explosiveknockback_blast_show.py` (35 of 37 lines PASS, including all 16 `SelfTestShow` kernel checks and `K_S_SCAR_INSIDE`; the 2 art PNG failures come from sparse-checkout `!*.png`, and `git ls-tree` confirms 22 PNGs in HEAD). Also ran `selftest_explosiveknockback_settings_sweep.py` (276,480 rows, 0/21 failing), `lint_explosiveknockback_defs.py` (0 errors), `selftest_explosiveknockback_kernel.py` (284/284 PASS), `selftest_explosiveknockback_scar_draw.py`, `selftest_explosiveknockback_flash_layer.py`, and `selftest_explosiveknockback_debris_over_fire.py`, all GREEN. Marked `RM_KnockbackShowPlan.cs` and `SelfTestShow/Program.cs` clean (`fresh_reader.py holds` exited 0). Left `build_state.md` and `fix_reviews.jsonl` untouched per outside reviewer scope rules.
 - landed: main (2 clean records and this log entry)
 - machine: slim sparse-checkout omits `*.png` (22 PNGs verified in git tree)
+
+
+
+
+## SCAN_UNREAD_PIPELINE account-plan-and-control-settings-tests (2 files)   Sun Dec 13 12:15:38 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py, src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `selftest_account_plan.py` (3,286 lines) whole beside `2026-11-24-account-plan-one-file/boundary.md`, `2026-11-27-account-line-schedule/boundary.md`, and `polish.md`. `boundary_check.py` covers 87 of 87 and 13 of 13 promises, and `selftest_account_plan.py` passes with `0 FAIL` standalone and under foreign env. Existing `polish.md` already lists the `TMP` directory cleanup. Read `selftest_control_settings.py` (2,516 lines) whole beside `2026-11-29-one-control-store/boundary.md`. `boundary_check.py` covers 35 of 35 promises, and `selftest_control_settings.py` passes all 41 promises standalone and under foreign env. `style_door.py` reads `RESULT: GREEN` on both files. No broken promise, test gap, live write, wrong test, or waste found. Marked both clean (`RESULT: 4 left of 2668 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
