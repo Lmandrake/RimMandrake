@@ -526,9 +526,11 @@ def _level(t, tid):
     return rows[0]["_word"] if rows else None
 
 
-def _start(t, sid, lines_on=True):
+def _start(t, sid, lines_on=True, reset=True):
     """The start every row names first: the proof type answers, every setting at its shipped value, every line on. Returns the
-    machines. A scene whose row switches lines off says so (lines_on=False) and asserts its own state after."""
+    machines. A scene whose row switches lines off says so (lines_on=False) and asserts its own state after. reset=False keeps
+    the research and the study records as they stand: a scene that starts from a save of play reads the save's own (the
+    journeys: a reset took the factory research away from the colony that had it)."""
     loaded = _proof(t, "Loaded")
     if not loaded or loaded[0]["_verb"] != "LOADED":
         raise ExpectationFailed("start of %s: the proof type answered %r, not LOADED" % (sid, loaded))
@@ -537,10 +539,11 @@ def _start(t, sid, lines_on=True):
     # finishes what its own start names (_finish_first). The base game's study records (AnalysisManager) are cleared too: a
     # finished project force-completes the study of each thing it requires, and on the quiet range every run's staging stands
     # in the save before any read (sc_study_opens_first_project read the smelter studied 3 of 3, rehearsal 2026-12-11).
-    t.bridge_call("jawa/research_bulk", mode="reset_all")
-    cleared = t.bridge_call("jawa/study_record", action="reset_all") or {}
-    if _live(t) and cleared.get("success") is not True:
-        raise ExpectationFailed("UNMEASURED: start of %s: the study records were not cleared: %s" % (sid, str(cleared)[:160]))
+    if reset:
+        t.bridge_call("jawa/research_bulk", mode="reset_all")
+        cleared = t.bridge_call("jawa/study_record", action="reset_all") or {}
+        if _live(t) and cleared.get("success") is not True:
+            raise ExpectationFailed("UNMEASURED: start of %s: the study records were not cleared: %s" % (sid, str(cleared)[:160]))
     off_shipped = ["%s=%s (shipped %s)" % (s["_word"], s.get("value"), s.get("shipped"))
                    for s in _proof(t, "Settings") if s["_verb"] == "SETTING" and s.get("value") != s.get("shipped")]
     ms = _machines(t)
@@ -2658,10 +2661,495 @@ def scene_text_names_no_setting(t):
 
 # --------------------------------------------------------------------------- the whole run
 
-WHOLE_START_SAVE = "wm_whole_journey_start"       # made by play at the first visit (the row: nothing placed by hand)
+WHOLE_START_SAVE = "wm_whole_journey_start"       # made at the first visit by make_whole_journey_start (below)
+WHOLE_START_MAKER = ("MODCHECK_KEEP_MODLIST=1 python.exe src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines "
+                     "--chains make_whole_journey_start")
+JOURNEY_LINES = ("smelter", "powercell")
+# The two lines left on while the start map generates. With every line on, a ruin map holds a Wrecked smelter AND a Wrecked
+# power cell well under 1 time in 100 (1 to 3 wrecks drawn by weight among the lines, RM_WreckedMachinesPlacement.PlanFor),
+# so no number of maps finds the start by chance; with these two on alone about 2 maps in 5 hold both, and half of those a
+# component. The switch is the player's Mod Settings act; every line is on again before the save.
+JOURNEY_TILE_TRIES = 150         # ruin tiles tried before the maker gives up (danger: an endless search on a world short of
+                                 # ruins). Measured: 22 settleable ruin tiles gave 1 map holding the three, all three in sealed
+                                 # rooms (visit 1, 2026-12-13), so the whole world is read for its ruin tiles (_all_ruin_tiles)
+JOURNEY_WORLDS = 4               # fresh debug worlds tried: one world held 22 settleable ruin tiles (visit 1, 2026-12-13)
+JOURNEY_MAP = 250
+JOURNEY_HOME_HALF = (17, 11)     # the home's rect, half width and half depth from its centre: the floor, the install cells,
+                                 # three benches and the stock fit inside it
+JOURNEY_RUIN_GAP = 26            # the home's centre stays this many cells (Chebyshev) from each thing of this mod in the ruin
+JOURNEY_COLONISTS = 3            # the row: "three colonists"; each researches and builds, each at a bench of his own
+JOURNEY_SKILLS = (("Intellectual", 12), ("Construction", 10))   # the starting pawns a player would pick for this colony
+JOURNEY_BENCH = "SimpleResearchBench"
+# The stock covers the larger order: floor 64 x 5 steel, smelter 120 + 200 steel and 3 + 5 components, cell 60 steel and 2
+# components (the second order: 60 + 80 and 2 + 3, smelter 120 and 3), and food for 3 colonists for 50 days.
+JOURNEY_STOCK = (("Steel", 900), ("ComponentIndustrial", 14), ("MealSurvivalPack", 300))
+JOURNEY_HOLD_FIELDS = ("enableStoryteller", "enableRandomMentalStates", "enableRandomDiseases")
+FLOOR_DAYS, UNINSTALL_DAYS, INSTALL_DAYS, REPAIR_DAYS = 4, 1.5, 2, 4   # each wait ends at its reading; these are its ceiling
 STATE_TOOLS_ALLOWED = ("jawa/designate_batch", "jawa/install_blueprint", "rimworld/execute_gizmo", "jawa/select_things",
                        "rimworld/clear_selection", "jawa/safe_advance", "rimworld/save_game", "rimworld/load_game_ready",
                        "jawa/set_terrain_designation", "jawa/blueprint_place")
+# Player acts that are allowed only in the form named: the research tab's Start, the OK on the research-finished letter, the
+# allow toggle on a forbidden thing, and the hold of the quiet site after a load (static debug settings that a load turns back
+# on: storyteller, random mental states and diseases off, the incident queue cleared). None of them does a step of the journey.
+PLAYER_ACT_FORMS = {
+    "jawa/research_progress": lambda a: a.get("action") == "set_current",
+    "jawa/window_list_close": lambda a: a.get("typeName") == "Dialog_NodeTree",
+    "jawa/set_forbidden": lambda a: a.get("forbidden") is False,
+    "jawa/debug_settings": lambda a: a.get("action") == "list" or (a.get("action") == "set" and a.get("field")
+                                                                   in JOURNEY_HOLD_FIELDS and a.get("value") is False),
+    "jawa/incident_queue_clear": lambda a: True,
+    "jawa/pawn_need": lambda a: a.get("action") == "list",   # the harness's read of the colonists' food before each wait
+}
+# The harness's food top-up (suite._feed_low_colonists -> bland_world.feed_colonists): a need set full. It does no step of the
+# journey, so the control counts it by name (_top_ups) and the row lists it held. With it off the three colonists starved at
+# their benches inside Research Reinvented's RR_Analyse with 197 survival packs a few cells away (journey run 7, 2026-12-13).
+TOP_UP_NEEDS = ("Food", "RM_Thirst")
+
+
+def _top_ups(t):
+    rec = getattr(t.session, "calls", None) if isinstance(t.session, _CallRecorder) else None
+    return [(a.get("pawn"), a.get("need")) for tool, a in rec or [] if tool == "jawa/pawn_need" and a.get("action") == "need"
+            and a.get("need") in TOP_UP_NEEDS]
+READ_TOOL_ENDS = ("_get", "_read", "list_things", "availability", "inspect_string", "drain_log", "pawn_thoughts", "power_net",
+                  "list_selected_gizmos", "get_game_info", "get_terrain_batch", "map_info", "list_colonists", "list_pawns",
+                  "get_defs", "running_mods", "cond_eval")
+
+
+class _CallRecorder(object):
+    """The chain's session from the journey's start mark on: every call through it is recorded as (tool, args), the record the
+    control reads. The modcheck session keeps no record of its own (`calls` is the scene library's), so before this the control
+    read an empty list and could not fail (visit 1, 2026-12-13)."""
+
+    def __init__(self, session):
+        self.__dict__["_s"], self.__dict__["calls"] = session, []
+
+    def __getattr__(self, k):
+        return getattr(self._s, k)
+
+    def __setattr__(self, k, v):
+        setattr(self._s, k, v)
+
+    def call(self, tool, *a, **kw):
+        self.__dict__["calls"].append((tool, dict(kw)))
+        return self._s.call(tool, *a, **kw)
+
+
+def _record_calls(t):
+    """Right after a journey's START_MARK: from here every call is recorded for the control."""
+    if _live(t) and not isinstance(t.session, _CallRecorder):
+        t.session = _CallRecorder(t.session)
+
+
+def _state_calls(t):
+    """The calls after the journey's start that change state and that play could not make (the control's list)."""
+    rec = getattr(t.session, "calls", None) if isinstance(t.session, _CallRecorder) else None
+    if rec is None:
+        return [("UNRECORDED", "the session recorded no calls: the control cannot read the run")] if _live(t) else []
+    bad = []
+    for tool, args in rec:
+        if tool in STATE_TOOLS_ALLOWED or tool.endswith(READ_TOOL_ENDS) or "screenshot" in tool:
+            continue
+        if tool == "jawa/static_call" and args.get("method") not in FORBIDDEN_PROOF_METHODS:
+            continue                      # the proof type's reads; its level, study and repair commands never pass
+        if tool == "jawa/study_record" and not args.get("action"):
+            continue                      # a read; an action (reset_all) is not
+        form = PLAYER_ACT_FORMS.get(tool)
+        if form is not None and form(args or {}):
+            continue
+        if tool == "jawa/pawn_need" and (args or {}).get("action") == "need" and (args or {}).get("need") in TOP_UP_NEEDS:
+            continue                      # the harness's top-up: counted by _top_ups and named on the row, never a step
+        bad.append((tool, {k: v for k, v in (args or {}).items() if k != "ops"}))
+    return bad
+
+
+def _hold_after_load(t):
+    """The quiet site after a load: the static debug settings that a load turns back on (quiet_site.py: 'enableStoryteller is
+    not saved with the game: re-apply after any load'), and the incident queue cleared. Read back; a hold that did not take
+    spoils the run (UNMEASURED)."""
+    for f in JOURNEY_HOLD_FIELDS:
+        t.bridge_call("jawa/debug_settings", action="set", field=f, value=False)
+    t.bridge_call("jawa/incident_queue_clear")
+    if _live(t):
+        r = t.bridge_call("jawa/debug_settings", action="list") or {}
+        now = {f.get("name"): f.get("value") for f in r.get("fields") or []}
+        left = [f for f in JOURNEY_HOLD_FIELDS if now.get(f) is not False]
+        if left:
+            raise ExpectationFailed("UNMEASURED: the quiet site did not hold after the load: %s read %s" % (
+                left, [now.get(f) for f in left]))
+
+
+def _jtick(t, ticks, rec=None):
+    """wait_ticks, through a research-finished letter: the game opens a Dialog_NodeTree that pauses it until the player presses
+    OK. The wait ends on it in one of two ways: the clock stops (ExpectationFailed), or safe_advance's vitals latch stops the
+    chunk on a blocking window open 30 s (clockgate.GovernorStop, modal_stuck; the fourth journey run, 2026-12-13). Either way
+    the letter is closed (the player's OK) and the wait goes on once; any other stop goes up as it came."""
+    try:
+        return t.wait_ticks(ticks)
+    except Exception as exc:                # noqa: BLE001 - only the two letter stops are handled; the rest is raised
+        txt = "%s %s" % (exc, getattr(exc, "result", ""))
+        if not ("clock stopped" in txt or "modal_stuck" in txt and "Dialog_NodeTree" in txt):
+            raise
+        r = t.bridge_call("jawa/window_list_close", action="close", typeName="Dialog_NodeTree", closeAll=True) or {}
+        if rec is not None:
+            rec.setdefault("letters", []).append(str(r)[:80])
+        if not r.get("success"):
+            raise ExpectationFailed("UNMEASURED: the clock stopped and no letter could be closed: %s (%s)" % (str(r)[:120], exc))
+        return t.wait_ticks(ticks)
+
+
+def _jwait(t, rec, pred, days, step=2500):
+    """Advance in steps until pred() reads true or `days` pass -> (the reading or None, ticks waited)."""
+    for i in range(int(days * 60000 // step)):
+        _jtick(t, step, rec)
+        v = pred()
+        if v:
+            return v, (i + 1) * step
+    return None, int(days * 60000)
+
+
+def _things_at(t, defname, x, z, r=4):
+    return (t.bridge_call("jawa/list_things", defName=defname, rect="%d,%d,%d,%d" % (x - r, z - r, 2 * r + 1, 2 * r + 1),
+                          limit=20) or {}).get("things") or []
+
+
+def _what_next(t, tid, key, label):
+    """What the selected machine tells the player it needs: its inspect text, its repair order (present, available, reason) and
+    whether it offers study. One row of the journey's reads (the bar: 'at each step the player can tell what the machine needs
+    next')."""
+    present, ok, reason, _ = _repair_order(t, tid)
+    gz = _gizmos(t, tid)
+    return {"step": label, "line": key, "level": _level(t, tid), "inspect": _inspect(t, tid)[:300],
+            "order": [present, ok, reason[:200]], "study": any("study" in g[0].lower() and not g[1] for g in gz)}
+
+
+def _machine_at(t, key, cell):
+    """The id of the machine of `key`'s line standing at `cell`, whatever its level. A repair replaces the building, and a thing's
+    id carries its def's name (RM_WM_AutomatedSmelter_Wrecked73747 became ..._Kludged73748, read live 2026-12-13), so an id
+    read before a level change selects nothing after it."""
+    for d in _levels_of(_line(t, t._wm_ms, key)):
+        if d:
+            rows = _things_at(t, d, cell[0], cell[1], r=2)
+            if rows:
+                t.__dict__.setdefault("_wm_pos", {})[rows[0]["id"]] = tuple(cell)
+                return rows[0]["id"]
+    raise ExpectationFailed("no machine of the %s line stands at %s" % (key, tuple(cell)))
+
+
+def _study_on(t, tid):
+    study = [g for g in _gizmos(t, tid) if "study" in g[0].lower()]
+    if not study:
+        return False
+    t.bridge_call("rimworld/execute_gizmo", gizmoId=study[0][3])
+    return True
+
+
+def _journey_home(t):
+    """The home of the start save: its research benches stand in a row JOURNEY_HOME_HALF[1] - 4 cells north of the home's
+    centre (make_whole_journey_start). -> (x, z), set as the chain's anchor."""
+    rows = (t.bridge_call("jawa/list_things", defName=JOURNEY_BENCH, limit=20) or {}).get("things") or []
+    if _live(t) and len(rows) != JOURNEY_COLONISTS:
+        raise ExpectationFailed("start: the save holds %d research benches, not %d" % (len(rows), JOURNEY_COLONISTS))
+    if not rows:
+        return t.anchor
+    xs = sorted(int(r["x"]) for r in rows)
+    t.anchor = (xs[len(xs) // 2], min(int(r["z"]) for r in rows) - (JOURNEY_HOME_HALF[1] - 4))
+    return t.anchor
+
+
+@suite.chain("make_whole_journey_start", tick_cap=2 * 60000)
+def make_whole_journey_start(t):
+    """The maker of the journeys' start save, WHOLE_START_SAVE, on the mod's small list: a colony founded on an ancient-ruin tile
+    of the world, whose map the game generates with only the smelter's and the power cell's lines on, until its ruin rooms hold
+    a Wrecked smelter, a Wrecked power cell and an Ancient Component that a colonist can reach; then every line on again, three
+    starting colonists, three research benches, the stock and the factory mod's research, the quiet site, and the save. Nothing
+    of this mod is placed: the wrecks and the component are the game's own generation. What the maker places by command (the
+    colonists, the benches, the stock, the factory research, the home's plants cleared) is what a new colony's start and its
+    first days give; its detail names each."""
+    st = {"tries": []}
+    with t.component("start_make_whole_journey_start"):
+        if _live(t):
+            st["ms"] = ms = _start(t, "make_whole_journey_start")
+            st["need"] = {_line(t, ms, "smelter")["wrecked"], _line(t, ms, "powercell")["wrecked"], COMPONENT}
+            try:
+                from game_paths import SAVES
+                st["saves"] = SAVES
+            except Exception as e:              # noqa: BLE001 - the stat below is then skipped and said so
+                st["saves"] = None
+                st["saves_why"] = "%s: %s" % (type(e).__name__, e)
+            if st["saves"] and os.path.exists(os.path.join(st["saves"], WHOLE_START_SAVE + ".rws")):
+                raise ExpectationFailed("start: %s.rws exists; a start save is never overwritten (delete it by hand to remake)"
+                                        % WHOLE_START_SAVE)
+    with t.component("ruin_map_holds_the_journey"):
+        if _live(t):
+            ms, others = st["ms"], [k for k in st["ms"] if k not in JOURNEY_LINES]
+            try:
+                for k in others:
+                    _set_line(t, k, False)
+                place = {p["_word"] for p in _proof(t, "Placement") if p.get("where") == "ruin"}
+                if place != st["need"]:
+                    raise ExpectationFailed("staging: with only %s on, the ruin placement list reads %s" % (JOURNEY_LINES, sorted(place)))
+                for world in range(JOURNEY_WORLDS):
+                    if world:
+                        st["worlds"] = world + 1
+                        _fresh_world(t)
+                    for tile in _all_ruin_tiles(t)[:JOURNEY_TILE_TRIES]:
+                        if _try_tile(t, st, ms, tile):
+                            break
+                    if "tile" in st:
+                        break
+            finally:
+                for k in others:
+                    _set_line(t, k, True)
+            t._current.detail = "tiles tried %d; found %s; tries %s" % (len(st["tries"]), st.get("tile"),
+                                                                         st["tries"])
+            if "tile" not in st:
+                raise ExpectationFailed("UNMEASURED: no ruin tile of %d tried holds the three, reachable: %s" % (
+                    len(st["tries"]), st["tries"]))
+            back = sorted(k for k, m in _machines(t).items() if m.get("on") != "true")
+            if back:
+                raise ExpectationFailed("staging: lines still off after the search: %s" % back)
+    with t.component("colony_made_and_saved"):
+        if _live(t):
+            ms = st["ms"]
+            t.bridge_call("jawa/set_fog", action="unfogAll")
+            hx, hz = st["home"]
+            hw, hd = JOURNEY_HOME_HALF
+            rect = "%d,%d,%d,%d" % (hx - hw, hz - hd, 2 * hw, 2 * hd)
+            t.bridge_call("jawa/destroy_batch", rects=rect, categories="Plant,Filth,Item")
+            pawns = []
+            for i in range(JOURNEY_COLONISTS):
+                pid = _colonist(t, hx - 2 + 2 * i, hz - 8, research=True, hauling=True)
+                for skill, level in JOURNEY_SKILLS:
+                    s = t.bridge_call("jawa/set_pawn_skill", pawn=pid, skill=skill, level=level) or {}
+                    if s.get("levelRaw") not in (None, level) or s.get("success") is False:
+                        raise ExpectationFailed("staging: %s of %s reads %s, not %d" % (skill, pid, s.get("levelRaw"), level))
+                pawns.append(pid)
+            st["retired"] = _retire_other_colonies(t, st["tile"])
+            for i in range(JOURNEY_COLONISTS):
+                _build(t, JOURNEY_BENCH, hx - 6 + 6 * i, hz + hd - 4)
+            col = 0
+            for defname, count in JOURNEY_STOCK:
+                col = _stock(t, defname, hx - hw + 1, hz + hd - 2, count, col)
+            _factory_researched(t, "make_whole_journey_start")
+            keep = tuple(sorted(st["need"]))
+            sys.path.insert(0, os.path.join(HERE, "..", "Utils", "modcheck"))
+            import quiet_site
+            st["quiet"] = quiet_site.site_profile_receipt(t.session, "make_whole_journey_start", keep_defs=keep)
+            st["traps"] = _clear_traps(t)
+            _hold_after_load(t)
+            t.wait_ticks(2500)
+            rows = {x["def"] for x in _mod_things(t, ms) if x["ruin"]}
+            alive = [p for p in (t.bridge_call("rimworld/list_colonists", currentMapOnly=True) or {}).get("colonists") or []]
+            if not st["need"] <= rows or len(alive) < JOURNEY_COLONISTS:
+                raise ExpectationFailed("staging: after the quiet site and an hour the ruin holds %s and %d colonists stand" % (
+                    sorted(rows), len(alive)))
+            if [p for p, _ in _projects_all(t, ms) if _researched(t, p)]:
+                raise ExpectationFailed("staging: a project of this mod is finished before the save")
+            before = _saves_stat(st["saves"])
+            sv = t.bridge_call("rimworld/save_game", saveName=WHOLE_START_SAVE) or {}
+            if not sv.get("success", True):
+                raise ExpectationFailed("the save %s was not written: %s" % (WHOLE_START_SAVE, str(sv)[:160]))
+            after = _saves_stat(st["saves"])
+            if before is not None and after is not None:
+                touched = [f for f in before if after.get(f) != before[f]]
+                if touched or WHOLE_START_SAVE + ".rws" not in after:
+                    raise ExpectationFailed("the save wrote %s instead of a new %s.rws" % (touched[:3], WHOLE_START_SAVE))
+            t._current.detail = ("saved %s: tile %s after %d tries, home %s, ruin %s, colonists %s (skills %s), benches %d, "
+                                 "stock %s, factory research by command, retired %s, drone traps removed %s, quiet %s" % (
+                                     WHOLE_START_SAVE, st["tile"], len(st["tries"]) + 1, st["home"],
+                                     [(x["def"], x["x"], x["z"]) for x in st["want"]], pawns, JOURNEY_SKILLS,
+                                     JOURNEY_COLONISTS, JOURNEY_STOCK, st["retired"], st["traps"],
+                                     "ok" if not (st["quiet"] or {}).get("error") else st["quiet"]["error"][:80]))
+
+
+def _all_ruin_tiles(t):
+    """Every settleable world tile that holds an ancient ruin, read page by page over the whole world as _tiles reads it
+    (_tiles stops once it has TILE_WANT tiles of each kind)."""
+    ids, start = [], 0
+    while start < 2000000:                # a ceiling far past any world's tile count: the danger is a reply that never ends
+        r = t.bridge_call("jawa/world_mutators_get", range="%d-%d" % (start, start + TILE_PAGE - 1), limit=TILE_PAGE) or {}
+        rows = r.get("tiles") or []
+        ids += [row.get("tile", row.get("id")) for row in rows if RUINS_MUTATOR in str(row.get("mutators"))]
+        start += TILE_PAGE
+        if not rows or (r.get("count") or 0) < TILE_PAGE and not r.get("limitHit"):
+            break
+    good = []
+    for k in range(0, len(ids), 400):
+        ok = t.bridge_call("jawa/tile_settleable", tiles=",".join(str(i) for i in ids[k:k + 400])) or {}
+        good += [row.get("tile") for row in ok.get("tiles") or [] if row.get("settleable")]
+    return good
+
+
+def _try_tile(t, st, ms, tile):
+    """Found a colony on `tile`, have the game generate its map, and keep it when its ruin rooms hold the three, each reachable on
+    foot from the map's edge, with an open home; else abandon it. Every try is recorded with what its ruin held and the reach of
+    each thing of this mod in it. -> True when kept."""
+    f = t.bridge_call("jawa/colony_found", tile=tile, faction="Player") or {}
+    if f.get("success") is False:
+        st["tries"].append((tile, "colony_found refused"))
+        return False
+    r = t.bridge_call("jawa/world_tile_map_generate", tile=tile, sizeX=JOURNEY_MAP, sizeZ=JOURNEY_MAP) or {}
+    if r.get("mapId") is None or ((r.get("mapFinalize") or {}).get("failedSteps")):
+        st["tries"].append((tile, "no clean map: %s" % str(r)[:80]))
+        _drop_settlement(t, tile)
+        return False
+    t.bridge_call("jawa/set_current_map", mapId=r["mapId"])
+    rows = [x for x in _mod_things(t, ms) if x["ruin"]]
+    reach = {}
+    if rows:
+        rr = t.bridge_call("jawa/reach_edge", cells=";".join("%s,%s" % (x["x"], x["z"]) for x in rows), mode="PassDoors") or {}
+        reach = {"%s,%s" % (c.get("x"), c.get("z")): c.get("canReachEdge") for c in rr.get("cells") or []}
+    seen = [(x["def"].replace("RM_WM_", ""), reach.get("%s,%s" % (x["x"], x["z"]))) for x in rows]
+    ok_defs = {x["def"] for x in rows if reach.get("%s,%s" % (x["x"], x["z"])) is True}
+    if st["need"] <= ok_defs:
+        want = [next(x for x in rows if x["def"] == d and reach.get("%s,%s" % (x["x"], x["z"])) is True)
+                for d in sorted(st["need"])]
+        try:
+            home = _pick_home(t, want)
+        except ExpectationFailed as e:
+            st["tries"].append((tile, seen, "no home: %s" % str(e)[:60]))
+            _drop_settlement(t, tile)
+            return False
+        st.update(tile=tile, mapId=r["mapId"], rows=rows, want=want, home=home)
+        st["tries"].append((tile, seen, "kept"))
+        return True
+    st["tries"].append((tile, seen))
+    _drop_settlement(t, tile)
+    return False
+
+
+def _fresh_world(t):
+    """A new debug world: the main menu, then the game's quicktest start, polled until Playing (a timed-out start is polled,
+    never sent again)."""
+    import time
+    t.bridge_call("rimworld/go_to_main_menu")
+    for _ in range(180):
+        if (t.bridge_call("rimworld/get_ui_state") or {}).get("programState") == "Entry":
+            break
+        time.sleep(1)
+    try:
+        t.bridge_call("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
+    except Exception:                       # noqa: BLE001 - a timed-out start is polled below, never sent again
+        pass
+    for _ in range(420):
+        if (t.bridge_call("rimworld/get_ui_state") or {}).get("programState") == "Playing":
+            return
+        time.sleep(1)
+    raise ExpectationFailed("UNMEASURED: no new debug world is Playing after 420 s")
+
+
+def _projects_all(t, ms):
+    return [(p, k) for k in ms for _, p in _projects(t, k)]
+
+
+def _drop_settlement(t, tile):
+    """Abandon the settlement the maker founded on `tile` (its map goes with it), so the next try starts clean."""
+    objs = (t.bridge_call("jawa/world_objects_get", tiles=str(tile), limit=20) or {}).get("objects") or []
+    for o in objs:
+        if o.get("isSettlement"):
+            t.bridge_call("jawa/settlement_remove", mode="settlement", settlementId=o["id"])
+    t.bridge_call("jawa/window_list_close", action="close", closeAll=True, typeName="Dialog_MessageBox")
+
+
+def _retire_other_colonies(t, tile):
+    """Abandon every other settlement of the player (the quicktest colony the debug world began with), the vanilla Abandon."""
+    site = [o for o in (t.bridge_call("jawa/world_objects_get", tiles=str(tile), limit=20) or {}).get("objects") or []
+            if o.get("isSettlement")]
+    fac = site[0].get("faction") if site else None
+    if _live(t) and not fac:
+        raise ExpectationFailed("staging: no settlement of a faction on tile %s: %s" % (tile, site))
+    gone = []
+    for o in (t.bridge_call("jawa/world_objects_get", faction=fac, limit=500) or {}).get("objects") or []:
+        if o.get("isSettlement") and o.get("tile") != tile:
+            t.bridge_call("jawa/settlement_remove", mode="settlement", settlementId=o["id"])
+            gone.append(o.get("tile"))
+    t.bridge_call("jawa/window_list_close", action="close", closeAll=True, typeName="Dialog_MessageBox")
+    return gone
+
+
+def _pick_home(t, want):
+    """A home centre on open natural ground: its rect holds only plants, filth and chunks, its ground is natural and takes the
+    factory floor (Heavy, _heavy_natural), and it stands JOURNEY_RUIN_GAP cells from every thing of this mod in the ruin.
+    Searched outwards from the map's centre. A first set of four soils refused every map of 43 (sand, rough stone)."""
+    hw, hd = JOURNEY_HOME_HALF
+    c = JOURNEY_MAP // 2
+    seen = []
+    for ring in range(0, 9):
+        for dx in range(-ring, ring + 1):
+            for dz in range(-ring, ring + 1):
+                if max(abs(dx), abs(dz)) != ring:
+                    continue
+                x, z = c + 10 * dx, c + 10 * dz
+                if not (hw + 8 <= x <= JOURNEY_MAP - hw - 8 and hd + 8 <= z <= JOURNEY_MAP - hd - 8):
+                    continue
+                if any(max(abs(x - int(w["x"])), abs(z - int(w["z"]))) < JOURNEY_RUIN_GAP for w in want):
+                    continue
+                rect = "%d,%d,%d,%d" % (x - hw, z - hd, 2 * hw, 2 * hd)
+                terr = (t.bridge_call("jawa/get_terrain_batch", rects=rect) or {}).get("distinctTerrains") or []
+                if not terr or not all(_heavy_natural(t, g) for g in terr):
+                    seen.append((x, z, "ground %s" % terr[:4]))
+                    continue
+                things = (t.bridge_call("jawa/list_things", rect=rect, limit=3000) or {}).get("things") or []
+                bad = [str(th.get("def") or th.get("defName")) for th in things
+                       if not re.match(r"(Plant_|Filth_|Chunk)", str(th.get("def") or th.get("defName")))]
+                if bad:
+                    seen.append((x, z, "things %s" % sorted(set(bad))[:3]))
+                    continue
+                return x, z
+    raise ExpectationFailed("UNMEASURED: no open home on this map: %s" % seen[-6:])
+
+
+def _clear_traps(t):
+    """Remove the ruin's ancient security traps (Odyssey's HunterDroneTrap and WaspDroneTrap, faction AncientsHostile): a
+    colonist walking to a wreck sets one off and hostile drones arrive, which ended the first journey run after 420 ticks
+    (visit 1, 2026-12-13); quiet_site's threat classifier keeps them. They are the site's hazard, not this mod's things.
+    -> the traps removed [(def, x, z)]; any left after the removal fails the staging."""
+    def traps():
+        rows = (t.bridge_call("jawa/list_things", rect="0,0,%d,%d" % (JOURNEY_MAP, JOURNEY_MAP), limit=60000) or {}).get("things") or []
+        return [(str(r.get("def")), int(r["x"]), int(r["z"])) for r in rows if re.search(r"DroneTrap$", str(r.get("def")))]
+    found = traps()
+    if found:
+        t.bridge_call("jawa/destroy_batch", rects=";".join("%d,%d,1,1" % (x, z) for _, x, z in found), categories="Building")
+    left = traps() if _live(t) else []
+    if left:
+        raise ExpectationFailed("staging: drone traps still stand after their removal: %s" % left[:4])
+    return found
+
+
+def _heavy_natural(t, terrain):
+    """True when the terrain is natural ground with the Heavy affordance (the factory floor's need; a ruin's own floors and
+    asphalt are not natural), read from its def once."""
+    cache = t.__dict__.setdefault("_wm_heavy", {})
+    if terrain not in cache:
+        r = t.bridge_call("jawa/get_defs", defs="TerrainDef/" + terrain, fields="affordances,natural", limit=2, deep=True) or {}
+        f = (((r.get("defs") or [{}])[0]).get("fields") or {})
+        cache[terrain] = str(f.get("natural")).lower() == "true" and "Heavy" in [str(a) for a in f.get("affordances") or []]
+    return cache[terrain]
+
+
+def _stock(t, defname, x0, z0, count, col, rows=10):
+    """`count` of `defname` in full stacks, down columns of `rows` cells from (x0 + col, z0); -> the next free column."""
+    limit, _ = _def_field(t, "ThingDef/" + defname, "stackLimit")
+    try:
+        limit = max(1, int(float(limit)))
+    except (TypeError, ValueError):
+        limit = count
+    ops, left, k = [], count, 0
+    while left > 0:
+        n = min(left, limit)
+        ops.append("%s:%d,%d,%d" % (defname, x0 + col + k // rows, z0 - k % rows, n))
+        left, k = left - n, k + 1
+    t.bridge_call("jawa/spawn_batch", ops=";".join(ops))
+    return col + (k + rows - 1) // rows
+
+
+def _saves_stat(saves):
+    if not saves:
+        return None
+    try:
+        return {f: os.stat(os.path.join(saves, f)).st_mtime for f in os.listdir(saves) if f.endswith(".rws")}
+    except OSError:
+        return None
 
 
 def _foreign_save(t, name, made_by, **load_args):
@@ -2673,116 +3161,298 @@ def _foreign_save(t, name, made_by, **load_args):
     return ld
 
 
+JOURNEY_HELD = ["storyteller", "random mental states", "random diseases", "ancient drone traps (removed from the start save)",
+                "colonists' food and FlowWorks thirst (the harness tops them up; each top-up counted on the row)"]
+# FlowWorks' thirst is left on: switching it off (its own Reapply, which takes RM_Thirst off live pawns) and then the harness's
+# need read hung the bridge's jawa/pawn_need on the game's main thread twice (journey runs 8 and 9, 2026-12-13); with it on and
+# the harness topping up food and water, runs 5 and 6 advanced to their end.
+
+
 def _whole_start(t, sid):
-    _foreign_save(t, WHOLE_START_SAVE, "play, at the first visit (nothing placed by hand)")
-    ms = _start(t, sid)
-    started = [p for k in ms for _, p in _projects(t, k) if _researched(t, p)]
+    """The journeys' start: the save of WHOLE_START_SAVE as it was made, every line on and every setting shipped, no project of
+    this mod finished, the factory mod's floor research done, the ruin holding the three, three colonists and the stock. The
+    save's own research stands: no reset (a reset would take away the factory research the colony has)."""
+    _proof(t, "Loaded")                  # this mod is loaded: its proof type answers, before anything is loaded
+    _foreign_save(t, WHOLE_START_SAVE, WHOLE_START_MAKER)
+    _hold_after_load(t)
+    ms = _start(t, sid, reset=False)
+    _journey_home(t)
+    started = [p for p, _ in _projects_all(t, ms) if _researched(t, p)]
     if started:
         raise ExpectationFailed("start: projects of this mod already finished: %s" % started)
-    found = {r["def"] for r in _mod_things(t, ms) if r["ruin"]}
+    if not _researched(t, FACTORY_RESEARCH[0]):
+        raise ExpectationFailed("start: the factory floor's research %s is not done in the save" % FACTORY_RESEARCH[0])
+    found = {r["def"]: r for r in _mod_things(t, ms) if r["ruin"]}
     need = {_line(t, ms, "smelter")["wrecked"], _line(t, ms, "powercell")["wrecked"], COMPONENT}
-    if need - found:
-        raise ExpectationFailed("start: the ruin lacks %s" % sorted(need - found))
+    if need - set(found):
+        raise ExpectationFailed("start: the ruin lacks %s" % sorted(need - set(found)))
+    cols = (t.bridge_call("rimworld/list_colonists", currentMapOnly=True) or {}).get("colonists") or []
+    if _live(t) and len(cols) < JOURNEY_COLONISTS:
+        raise ExpectationFailed("start: %d colonists, not %d" % (len(cols), JOURNEY_COLONISTS))
+    t._wm_found = found
     t.mark_log()
     return ms
 
 
-def _journey(t, sid, first, second):
-    """By orders only: carry both wrecks home, factory floor and install, study, research, repair both to Kludged with a reload
-    in the first repair, study again, research, fetch the component, repair `first` to Refurbished, read `second`'s last order.
-    Returns {line: (level, last order reason)}."""
+def _carry_home(t, rec, key, wid, at, to):
+    """By orders: Uninstall the wreck where it stands, then the install blueprint of its carried form at `to`. -> the id of the
+    Wrecked machine standing at `to`."""
+    ms = t._wm_ms
+    d = _line(t, ms, key)["wrecked"]
+    _designate(t, "Uninstall", wid, at=at)
+
+    def carried():
+        # a MinifiedThing row names no inner id (read live, 2026-12-13: id, def, label "Wrecked automated smelter", x, z): the
+        # carried form is the one lying where the wreck stood, or one whose row names the wreck's id
+        rows = (t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=200) or {}).get("things") or []
+        return next((r for r in rows if str(wid) in str(r) or r.get("x") is not None
+                     and max(abs(int(r["x"]) - int(at[0])), abs(int(r["z"]) - int(at[1]))) <= 3), None)
+
+    mini, ticks = _jwait(t, rec, carried, UNINSTALL_DAYS)
+    if not mini:
+        raise ExpectationFailed("the %s wreck was not uninstalled into a carried form in %s days" % (key, UNINSTALL_DAYS))
+    r = t.bridge_call("jawa/install_blueprint", thing=mini["id"], x=to[0], z=to[1], rot=_facing(t, d, "south")) or {}
+    if not r.get("success"):
+        raise ExpectationFailed("the install blueprint of the %s wreck was refused at %s: %s" % (key, to, str(r)[:200]))
+
+    def standing():
+        return next((th["id"] for th in _things_at(t, d, to[0], to[1]) if _level(t, th["id"]) == "Wrecked"), None)
+
+    tid, ticks2 = _jwait(t, rec, standing, INSTALL_DAYS)
+    if not tid:
+        raise ExpectationFailed("no Wrecked %s stands at %s %s days after its install order" % (key, to, INSTALL_DAYS))
+    rec["steps"].append(("carried", key, ticks, ticks2))
+    return tid
+
+
+def _study_until(t, rec, key, tid, defname, label):
+    """Study switched on once on the machine; the researcher studies it by himself until the study is complete."""
+    if _study(t, defname).get("status") == "complete":
+        rec["steps"].append(("study already complete", key, label))
+        return 0
+    if not _study_on(t, tid):
+        raise ExpectationFailed("the %s machine (%s) offers no study" % (key, label))
+    done, ticks = _jwait(t, rec, lambda: _study(t, defname).get("status") == "complete", STUDY_DAYS)
+    if not done:
+        raise ExpectationFailed("the study of the %s machine (%s) did not complete in %d days: %s" % (
+            key, label, STUDY_DAYS, str(_study(t, defname))[:160]))
+    rec["steps"].append(("studied", key, label, ticks))
+    return ticks
+
+
+def _research_until(t, rec, key, project):
+    """The research tab's choice of the project; the researchers finish it at their benches."""
+    r = _research_row(t, project)
+    if not r.get("analyzedThingsRequirementsMet"):
+        raise ExpectationFailed("the project %s of the %s line is not open after its study: %s" % (project, key, str(r)[:200]))
+    _choose_project(t, project)
+    prog = []
+
+    def done():
+        row = (_research_row(t, project).get("result") or {})
+        prog.append(row.get("progress"))
+        return row.get("isFinished")
+
+    ok, ticks = _jwait(t, rec, done, BENCH_DAYS_MAX, step=15000)
+    if not ok:
+        raise ExpectationFailed("the researchers did not finish %s in %d days: progress %s" % (project, BENCH_DAYS_MAX, prog[-8:]))
+    rec["steps"].append(("researched", key, project, ticks))
+    return ticks
+
+
+def _repair_until(t, rec, sid, key, tid, want, mid_save=False):
+    """The repair order on the machine; colonists haul and work; with mid_save, a save and a reload in the middle of the repair,
+    read before and after. Ends at the level `want` or REPAIR_DAYS."""
+    _give_repair(t, tid)
+    if mid_save:
+        # the save is made while colonists work on the machine (the proof type's Repair record reads "working"), as
+        # scene_repair_on_machine makes it: a fixed 5000 ticks found the Kludged repair already done (run 5, 2026-12-13)
+        working, _ = _jwait(t, rec, lambda: (_proof(t, "Repair", tid) or [{}])[0].get("_word") == "working", 1, step=250)
+        if not working:
+            raise ExpectationFailed("the %s repair never read working in a day: %s" % (key, _proof(t, "Repair", tid)))
+        before = (_level(t, tid), (_proof(t, "Repair", tid) or [{}])[0].get("_word"), _inspect(t, tid)[:200])
+        t.bridge_call("rimworld/save_game", saveName=sid + "_mid")
+        _foreign_save(t, sid + "_mid", "this chain, a moment before")
+        _hold_after_load(t)
+        cell = t.__dict__.setdefault("_wm_pos", {}).get(tid, t.anchor)
+        tid = _machine_at(t, key, cell)
+        after = (_level(t, tid), (_proof(t, "Repair", tid) or [{}])[0].get("_word"), _inspect(t, tid)[:200])
+        same_cell = [th for d in _levels_of(_line(t, t._wm_ms, key)) if d for th in _things_at(t, d, *cell)]
+        rec["reload"] = {"before": before, "after": after, "machines_at_cell": len(same_cell)}
+        if after[:2] != before[:2] or len(same_cell) != 1:
+            raise ExpectationFailed("after the reload in the middle of the repair: level and repair %s -> %s, %d machines at "
+                                    "the cell" % (before[:2], after[:2], len(same_cell)))
+    cell = t.__dict__.setdefault("_wm_pos", {}).get(tid, t.anchor)
+    lvl, ticks = _jwait(t, rec, lambda: _level(t, _machine_at(t, key, cell)) == want, REPAIR_DAYS)
+    if not lvl:
+        now = _machine_at(t, key, cell)
+        raise ExpectationFailed("the %s machine reads %s, not %s, %d days after its repair order: %s" % (
+            key, _level(t, now), want, REPAIR_DAYS, _inspect(t, now)[:160]))
+    rec["steps"].append(("repaired", key, want, ticks))
+    t.screenshot(name="%s_%s_%s" % (sid, key, want), rect=(cell[0] - 5, cell[1] - 5, 11, 11))
+    return _machine_at(t, key, cell)
+
+
+def _journey(t, sid, first, second, study_in_ruin=False):
+    """By orders only, from the start save. The first order: carry both wrecks home (the smelter onto factory floor that the
+    colonists lay), study each, research each first project, repair both to Kludged with a save and a reload in the middle of
+    the first repair, study both again, research both second projects, allow the component, repair `first` to Refurbished and
+    read `second`'s last order. The second order (study_in_ruin): allow the component first, study both where they stand in
+    the ruin with a save and a reload in the middle of a study, then carry them home and go on as the first. Returns {line:
+    (level, last order reason)}; the reads and steps are on t._wm_journey."""
     ms = t._wm_ms
     x, z = t.anchor
+    rec = t._wm_journey = {"steps": [], "reads": []}
+    found = t._wm_found
+    wd = {k: _line(t, ms, k)["wrecked"] for k in JOURNEY_LINES}
+    wreck = {k: found[wd[k]]["id"] for k in JOURNEY_LINES}
+    pos = {k: (found[wd[k]]["x"], found[wd[k]]["z"]) for k in JOURNEY_LINES}
+    home = {"smelter": (x, z), "powercell": (x + 8, z)}
+    comp = found[COMPONENT]
+    for k in JOURNEY_LINES:
+        rec["reads"].append(_what_next(t, wreck[k], k, "found in the ruin"))
+    if study_in_ruin:
+        t.bridge_call("jawa/set_forbidden", rect="%s,%s,1,1" % (comp["x"], comp["z"]), forbidden=False)
+        rec["steps"].append(("component allowed", comp["x"], comp["z"]))
+        for k in (first, second):
+            if not _study_on(t, wreck[k]):
+                raise ExpectationFailed("the %s wreck offers no study where it stands in the ruin" % k)
+        prog, ticks = _jwait(t, rec, lambda: (_study(t, wd[first]).get("timesDone") or 0) >= 1, STUDY_DAYS)
+        if not prog:
+            raise ExpectationFailed("the study of the %s wreck in the ruin did not rise in %d days" % (first, STUDY_DAYS))
+        before = {k: _study(t, wd[k]) for k in JOURNEY_LINES}
+        t.bridge_call("rimworld/save_game", saveName=sid + "_mid")
+        _foreign_save(t, sid + "_mid", "this chain, a moment before")
+        _hold_after_load(t)
+        after = {k: _study(t, wd[k]) for k in JOURNEY_LINES}
+        keyf = lambda r: (r.get("status"), r.get("timesDone"), r.get("progress"))
+        rec["reload"] = {k: [keyf(before[k]), keyf(after[k])] for k in JOURNEY_LINES}
+        if any(keyf(before[k]) != keyf(after[k]) for k in JOURNEY_LINES):
+            raise ExpectationFailed("the study's progress changed over the reload: %s" % rec["reload"])
+        for k in (first, second):
+            done, ticks = _jwait(t, rec, lambda: _study(t, wd[k]).get("status") == "complete", STUDY_DAYS)
+            if not done:
+                raise ExpectationFailed("the study of the %s wreck in the ruin did not complete" % k)
+            rec["steps"].append(("studied in the ruin", k, ticks))
+    refused = _order_floor(t, FACTORY_FLOOR, x - 4, z - 4, 8, 8)
+    if refused:
+        raise ExpectationFailed("the factory floor order was refused on %d cells: %s" % (len(refused), refused[:3]))
+    laid, ticks = _jwait(t, rec, lambda: (t.bridge_call("jawa/get_terrain_batch", rects="%d,%d,8,8" % (x - 4, z - 4)) or {})
+                         .get("distinctTerrains") == [FACTORY_FLOOR], FLOOR_DAYS)
+    if not laid:
+        raise ExpectationFailed("the colonists did not lay the factory floor in %d days" % FLOOR_DAYS)
+    rec["steps"].append(("floor laid", ticks))
+    mid = {}
+    for k in ("smelter", "powercell"):
+        mid[k] = _carry_home(t, rec, k, wreck[k], pos[k], home[k])
+        t.__dict__.setdefault("_wm_pos", {})[mid[k]] = home[k]
+        rec["reads"].append(_what_next(t, mid[k], k, "at home, Wrecked"))
+    if study_in_ruin:
+        for k in JOURNEY_LINES:
+            p = [pp for s_, pp in _projects(t, k) if s_ == "1"][0]
+            if not _research_row(t, p).get("analyzedThingsRequirementsMet"):
+                raise ExpectationFailed("the study done in the ruin does not count at home: %s is locked" % p)
+    for step, want in (("1", "Kludged"), ("2", "Refurbished")):
+        for k in (first, second):
+            lvl_def = _line(t, ms, k)["wrecked" if step == "1" else "kludged"]
+            _study_until(t, rec, k, mid[k], lvl_def, "step %s" % step)
+            rec["reads"].append(_what_next(t, mid[k], k, "step %s, studied" % step))
+            p = [pp for s_, pp in _projects(t, k) if s_ == step][0]
+            _research_until(t, rec, k, p)
+            rec["reads"].append(_what_next(t, mid[k], k, "step %s, researched" % step))
+            if step == "1":
+                mid[k] = _repair_until(t, rec, sid, k, mid[k], want, mid_save=(k == first and not study_in_ruin))
+        if step == "2":
+            if not study_in_ruin:
+                t.bridge_call("jawa/set_forbidden", rect="%s,%s,1,1" % (comp["x"], comp["z"]), forbidden=False)
+                rec["steps"].append(("component allowed", comp["x"], comp["z"]))
+            mid[first] = _repair_until(t, rec, sid, first, mid[first], want)
     ends = {}
-    things = {r["def"]: r for r in _mod_things(t, ms)}
-    for i, key in enumerate((first, second)):
-        row = things.get(_line(t, ms, key)["wrecked"]) or {}
-        wid = row.get("id")
-        _designate(t, "Uninstall", wid, at=(row.get("x"), row.get("z")))
-        t.bridge_call("jawa/safe_advance", ticks=30000)
-        mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=50) or {}).get("things") or [{}])[0].get("id")
-        if key == "smelter":
-            _order_floor(t, FACTORY_FLOOR, x - 4, z - 4, 8, 8)
-            t.bridge_call("jawa/safe_advance", ticks=30000)
-        t.bridge_call("jawa/install_blueprint", thing=mini, x=x + 8 * i, z=z)
-        t.bridge_call("jawa/safe_advance", ticks=30000)
-    for step in ("1", "2"):
-        for key in (first, second):
-            mid = next((th["id"] for th in (t.bridge_call("jawa/list_things", rect=_site(t, 30), limit=200) or {}).get("things") or []
-                        if _proof(t, "Level", th["id"]) and _level(t, th["id"]) not in (None, "none")
-                        and _proof(t, "Level", th["id"])[0].get("line") == key), None)
-            study = [g for g in _gizmos(t, mid) if "study" in g[0].lower()] if mid else []
-            if study:
-                t.bridge_call("rimworld/execute_gizmo", gizmoId=study[0][3])
-            t.bridge_call("jawa/safe_advance", ticks=STUDY_DAYS * 60000)
-            if step == "2" and key == first:
-                comp = next((r for r in _mod_things(t, ms) if r["def"] == COMPONENT), None)
-                if comp:
-                    _designate(t, "Haul", comp["id"], at=(comp["x"], comp["z"]))
-            present, ok, reason, gid = _repair_order(t, mid) if mid else (False, False, "", None)
-            if ok:
-                t.bridge_call("rimworld/execute_gizmo", gizmoId=gid)
-                if step == "1" and key == first:
-                    t.bridge_call("jawa/safe_advance", ticks=5000)
-                    t.bridge_call("rimworld/save_game", saveName=sid + "_mid")
-                    t.bridge_call("rimworld/load_game_ready", saveName=sid + "_mid", timeoutMs=240000)
-                t.bridge_call("jawa/safe_advance", ticks=3 * 60000)
-            t.screenshot(name="%s_%s_%s" % (sid, key, step))
-            ends[key] = (_level(t, mid) if mid else None, reason if not ok else "")
+    for k in JOURNEY_LINES:
+        mid[k] = _machine_at(t, k, home[k])
+        present, ok, reason, _ = _repair_order(t, mid[k])
+        ends[k] = (_level(t, mid[k]), reason if not ok else "")
+        rec["reads"].append(_what_next(t, mid[k], k, "end"))
     return ends
 
 
-def _state_calls(t):
-    rec = getattr(t.session, "calls", None)
-    return [c for c in (rec or []) if c[0] not in STATE_TOOLS_ALLOWED and not c[0].endswith(("_get", "_read", "list_things", "static_call",
-                                                                                              "availability", "inspect_string", "drain_log",
-                                                                                              "study_record", "pawn_thoughts", "power_net",
-                                                                                              "list_selected_gizmos", "get_game_info"))]
+def _journey_readable(rec):
+    """The bar's 'the player can tell what the machine needs next', read from the journey's reads: found and at home, the wreck
+    offers study or its repair order names the research; after the first research its repair order is available; after the
+    second, it is available or names only the missing component."""
+    bad = []
+    for r in rec.get("reads") or []:
+        present, ok, reason = r["order"]
+        if r["step"] in ("found in the ruin", "at home, Wrecked") and r["level"] == "Wrecked" and not r["study"] \
+                and "research" not in reason.lower() and not ok:
+            bad.append("%s %s: no study offered and the order names no research (%s)" % (r["line"], r["step"], reason[:80]))
+        if r["step"] == "step 1, researched" and not ok or r["step"] == "step 2, researched" and not ok \
+                and "component" not in reason.lower():
+            bad.append("%s %s: the repair order is %s: %s" % (r["line"], r["step"], "missing" if not present else "unavailable",
+                                                             reason[:80]))
+    return bad
 
 
-@suite.chain("scene_whole_journey", tick_cap=40 * 60000)
+@suite.chain("scene_whole_journey", tick_cap=60 * 60000)
 def scene_whole_journey(t):
     """sc_whole_journey (whole_journey), owner_review: from a starting save of play, by orders only, the smelter and the power
-    cell are carried home, studied, researched and repaired to Kludged (a reload mid-repair), studied again, the component fetched,
-    the smelter repaired to Refurbished; the cell's last order names the missing component; no error of this mod in the log; a
-    capture at each change of level. Control: the state-changing calls after the start are orders, clock, saves and loads only."""
+    cell are carried home, studied, researched and repaired to Kludged (a reload mid-repair), studied again, researched again, the
+    component allowed, the smelter repaired to Refurbished; the cell's last order names the missing component; at each step the
+    machine tells what it needs next; no error of this mod in the log; a capture at each change of level. Control: the
+    state-changing calls after the start are orders, clock, saves and loads and the player acts of PLAYER_ACT_FORMS only (the
+    call record of _CallRecorder). Not read by this script: the Kludged smelter making steel and the cell lighting a lamp (the
+    row's expect names them; sc_levels_do_their_work and sc_cell_and_emanator read them on staged machines)."""
     st = {}
     with t.component("start_whole_journey"):
         if _live(t):
             t._wm_ms = _whole_start(t, "sc_whole_journey")
             START_MARK(t, "sc_whole_journey")
-            st["mark"] = len(getattr(t.session, "calls", []) or [])
+            _record_calls(t)
     with t.component("journey_ends_refurbished_and_named"):
         if _live(t):
             st["ends"] = ends = _journey(t, "sc_whole_journey", "smelter", "powercell")
-            t._current.detail = "ends %s" % ends
+            rec = t._wm_journey
+            t._current.detail = "ends %s; steps %s; reload %s" % (ends, rec["steps"], rec.get("reload"))
             if ends.get("smelter", (None,))[0] != "Refurbished" or ends.get("powercell", (None,))[0] != "Kludged" \
                     or "component" not in ends.get("powercell", ("", ""))[1].lower():
                 raise ExpectationFailed("journey ended %s" % ends)
             errs = _log_errors_naming_mod(t)
             if errs:
                 raise ExpectationFailed("log errors of this mod: %s" % errs[:3])
+    with t.component("machine_tells_what_it_needs"):
+        if _live(t):
+            bad = _journey_readable(t._wm_journey)
+            t._current.detail = "reads %s" % [(r["line"], r["step"], r["level"], r["order"][1], r["order"][2][:60], r["study"])
+                                               for r in t._wm_journey["reads"]]
+            if bad:
+                raise ExpectationFailed("; ".join(bad))
     with t.component("control_orders_only"):
         if _live(t):
             bad = _state_calls(t)
+            t._current.detail = "%d calls recorded after the start; harness food top-ups %d: %s" % (
+                len(getattr(t.session, "calls", []) or []), len(_top_ups(t)), _top_ups(t)[:12])
             if bad:
                 raise ExpectationFailed("state-changing calls that play could not make: %s" % bad[:6])
 
 
-@suite.chain("scene_whole_second_order", tick_cap=40 * 60000)
+@suite.chain("scene_whole_second_order", tick_cap=60 * 60000)
 def scene_whole_second_order(t):
-    """sc_whole_second_order (whole_journey): from the same starting save, in a second order (study in the ruin, fetch the
-    component first, the power cell before the smelter, a reload mid-study), the run ends with the machines swapped: the cell
-    Refurbished, the smelter Kludged naming the missing component. Control: the two runs' end states differ only in which machine
-    got the component."""
+    """sc_whole_second_order (whole_journey): from the same starting save, in a second order (the component allowed first, both
+    wrecks studied where they stand in the ruin with a reload in the middle of a study, then carried home, the power cell repaired
+    before the smelter), the run ends with the machines swapped: the cell Refurbished, the smelter Kludged naming the missing
+    component; the study done in the ruin counts at home; the study's progress is the same after the reload. Control: the two
+    runs' end states differ only in which machine got the component."""
     st = {}
     with t.component("start_whole_second_order"):
         if _live(t):
             t._wm_ms = _whole_start(t, "sc_whole_second_order")
             START_MARK(t, "sc_whole_second_order")
+            _record_calls(t)
     with t.component("second_order_ends_swapped"):
         if _live(t):
-            st["ends"] = ends = _journey(t, "sc_whole_second_order", "powercell", "smelter")
+            st["ends"] = ends = _journey(t, "sc_whole_second_order", "powercell", "smelter", study_in_ruin=True)
+            rec = t._wm_journey
+            t._current.detail = "ends %s; steps %s; reload %s" % (ends, rec["steps"], rec.get("reload"))
             if ends.get("powercell", (None,))[0] != "Refurbished" or ends.get("smelter", (None,))[0] != "Kludged" \
                     or "component" not in ends.get("smelter", ("", ""))[1].lower():
                 raise ExpectationFailed("second order ended %s" % ends)
@@ -2792,6 +3462,9 @@ def scene_whole_second_order(t):
             got = {k: v[0] for k, v in st["ends"].items()}
             if {k: first[k] for k in got} == got or set(got.values()) != set(first.values()):
                 raise ExpectationFailed("end states %s against the first run's %s" % (got, first))
+            bad = _state_calls(t)
+            if bad:
+                raise ExpectationFailed("state-changing calls that play could not make: %s" % bad[:6])
 
 
 # --------------------------------------------------------------------------- interactions
