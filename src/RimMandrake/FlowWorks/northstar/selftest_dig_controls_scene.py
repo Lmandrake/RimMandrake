@@ -3,13 +3,14 @@
 scene_dig_controls against a fake map that models ProofControl (orders, preview, order), terrain, pawn digging and logs.
 Planted faults:
   SEPARATE_BUTTONS (Orders exposes legacy buttons instead of the one unified button)
+  LABEL_DRIFT      (Orders button label drifts away from "Dig / Fill" in one mode)
   PREVIEW_DRIFT    (preview work differs from ordered work)
   SAND_ACCEPTED    (sand accepts a dig instead of refusing with its reason)
   DIG_STALLS       (colonist never completes the timed cut)
   LIQUID_MADE      (spurious water appears on the dry plot)
   ERROR_LINE       (new error in Player.log)
 Vacuous worlds (must read UNMEASURED, never PASS):
-  BLIND_ORDERS, BLIND_PREVIEW, BLIND_LOG.
+  BLIND_ORDERS, BLIND_LABELS, BLIND_PREVIEW, BLIND_LOG.
 """
 import importlib.util
 from pathlib import Path
@@ -101,7 +102,10 @@ class Fake:
                 if self.fault == 'BLIND_ORDERS':
                     return {'success': True, 'result': 'REFUSED: no Orders category'}
                 vis = 'Designator_DigCanal,Designator_FillInCanal' if self.fault == 'SEPARATE_BUTTONS' else 'Designator_RM_DigControls'
-                return {'success': True, 'result': 'ORDERS visible=%s modes=5 depths=40 min=1 max=40' % vis}
+                if self.fault == 'BLIND_LABELS':
+                    return {'success': True, 'result': 'ORDERS visible=%s modes=5 depths=40 min=1 max=40' % vis}
+                stable = 0 if self.fault == 'SEPARATE_BUTTONS' else (4 if self.fault == 'LABEL_DRIFT' else 5)
+                return {'success': True, 'result': 'ORDERS visible=%s modes=5 stableLabels=%d depths=40 min=1 max=40' % (vis, stable)}
             parts = arg.split(';')
             verb, mode, target, rect = parts[0], parts[1], int(parts[2]), parts[3]
             if self.fault == 'BLIND_PREVIEW' and verb == 'preview':
@@ -150,12 +154,14 @@ def main():
 
     planted = [
         ('SEPARATE_BUTTONS', 'DC_orders_in_one_place', 'FAIL'),
+        ('LABEL_DRIFT', 'DC_orders_label_stays_dig_fill', 'FAIL'),
         ('PREVIEW_DRIFT', 'DC_preview_matches_jobs', 'FAIL'),
         ('SAND_ACCEPTED', 'DC_sand_refused_with_reason', 'FAIL'),
         ('DIG_STALLS', 'DC_real_dig_timed', 'FAIL'),
         ('LIQUID_MADE', 'DC_no_liquid_made', 'FAIL'),
         ('ERROR_LINE', 'DC_no_new_error_line', 'FAIL'),
         ('BLIND_ORDERS', 'DC_orders_in_one_place', 'UNMEASURED'),
+        ('BLIND_LABELS', 'DC_orders_label_stays_dig_fill', 'UNMEASURED'),
         ('BLIND_PREVIEW', 'DC_preview_matches_jobs', 'UNMEASURED'),
         ('BLIND_LOG', 'DC_no_new_error_line', 'UNMEASURED'),
     ]
@@ -164,7 +170,8 @@ def main():
         check('fault %s -> %s=%s (overall FAIL)' % (fault, rid, want),
               st == 'FAIL' and not con and by.get(rid) == want, (st, by, con))
 
-    print('selftest_dig_controls_scene: %s (%d/%d)' % ('PASS' if not fails else 'FAIL', 10 - len(fails), 10))
+    total = 1 + len(planted)
+    print('selftest_dig_controls_scene: %s (%d/%d)' % ('PASS' if not fails else 'FAIL', total - len(fails), total))
     return 1 if fails else 0
 
 
