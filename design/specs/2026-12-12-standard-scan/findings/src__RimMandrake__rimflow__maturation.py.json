@@ -1,0 +1,244 @@
+{
+ "file": "src/RimMandrake/rimflow/maturation.py",
+ "at": "2026-12-12T09:55:29-0800",
+ "bytes": 592141,
+ "page": "design/specs/2026-11-19-conductor-acts/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_maturation.py",
+ "left_out": [],
+ "reader": "gemini",
+ "seconds": 455.9,
+ "state": "SCANNED",
+ "lines_read": 9335,
+ "findings": [
+  {
+   "id": "spawn-event-id-missing-in-ledger-readers",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: maturation_dispatch.py tick and advance/walk-result/open_fix_set/road_back_hold via ledger_items_caused_by, ledger_caused_by, and ledger_titles",
+   "lines": "7644-7649, 7662-7670, 7711-7712, 7735-7737, 7778-7779",
+   "why": "While ledger_needs (lines 7735-7737) reads e.get('name') on spawn events because spawn events name their item in 'name' and never 'id', ledger_items_caused_by (lines 7644-7647, 7662-7670), ledger_caused_by (lines 7711-7712), and ledger_titles (lines 7778-7779) read e.get('id') on spawn events; on a spawned item matching caused_by, ledger_items_caused_by inserts None into filed (crashing sorted(filed) at line 7649 with TypeError whenever a string key is also present, or returning id None) and ledger_caused_by/ledger_titles omit the item; smallest fix is one helper _event_id(e) returning e.get('name') or e.get('id') for spawn events and calling it in all four readers; COULD NOT LOOK: whether ledger_index normalizes spawn.name to id inside tick scope; ledger_index.py is not attached; inspect ledger_index.py.",
+   "fix": null
+  },
+  {
+   "id": "his-walk-deferred-checks-refused-at-build-match",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: maturation_dispatch.py tick and maturation.py advance/next via evaluate, walk_owed, and walk_identity",
+   "lines": "1523-1530, 5990-5997, 7023-7035, 8130-8133",
+   "why": "read_ingame_exit (line 7023) filters his_walk-deferred Stage-8 checks out of bm['rerun'] so they do not hold Stage 6 back, whereas evaluate's build_match clause (line 1530), walk_identity (line 5994), and walk_owed (line 8130) check raw bm['rerun'] without that filter; when a Stage-8-only check is deferred via class HIS_WALK with an open item and build_match.check_visit includes it in bm['rerun'], read_ingame_exit returns met while evaluate refuses in_game to pre_human on build_match, walk_owed reports the check owed at Stage 7, and walk_identity refuses walk_build at Stage 8; smallest fix is to store the his_walk-filtered bm_rerun on read_ingame_exit's result (or compute it in one helper) and read it at lines 1530, 5994, and 8130; COULD NOT LOOK: whether build_match.check_visit always includes HIS_WALK rows in bm['rerun']; build_match.py is not attached; inspect build_match.py.",
+   "fix": null
+  },
+  {
+   "id": "one-round-hand-step-name-mismatch",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "(no boundary page attached; maturation.py evaluate() clause one_round, lines 1672-1675)",
+   "lines": "1672-1675, 2679-2680, 2755-2762, 3182-3184, 9215",
+   "why": "evaluate() appends 'conductor_decision' to hand (line 1673) while emitting the refusal clause under id 'one_round' (line 1674), so every consumer that filters refusals against res['hand_steps'] treats 'one_round' as a program refusal instead of a hand step; on an offline_build mod whose blind round allowance is spent with all other checks passing, build_facts (lines 3182-3184, 3192) classifies 'one_round' in other_refusals and reports owed 'blocked' instead of 'hand step', gate_step (lines 2679-2680, 2751) prints OPS_MATURATION_MOD_PAUSED instead of its unreachable 'conductor_decision' hand branch (lines 2757, 2760-2761), and maturation.py gate (line 9215) exits 1; smallest fix is to append 'one_round' to hand at line 1673 and match 'one_round' in gate_step at lines 2757 and 2760-2761.",
+   "fix": null
+  },
+  {
+   "id": "next-version-and-lock-bars-bypass-design-version-locked",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: maturation.py next-version and maturation.py lock-bars",
+   "lines": "1010-1015, 2115-2116, 2277",
+   "why": "design_version_locked (lines 1010-1015) requires whole-word ^locked(\\s|$) plus a valid locked_by (owner, pipeline with EVIDENCE_FOR_ASK, or conductor with _conductor_lock_problem None), whereas next_version (line 2277) and lock_bars (line 2115) check only str(v.get('state', '')).startswith('locked'); given a VERSION.json with state 'locked-without-owner' or state 'locked' and locked_by 'conductor' citing a helper-written event (role_unit set), design_version_locked refuses designer to preflight while next_version jumps the new version directly to preflight (skipping Stage 1) and lock_bars writes locked_bars.json; smallest fix is to call design_version_locked(root, v) at lines 2115 and 2277.",
+   "fix": null
+  },
+  {
+   "id": "walk-result-per-ruling-skips-conductor-acts-check",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "only-the-window: \"check and cli_gate refuse every act outside the Conductor window: a launched run (RM_ROLE_UNIT set) or any other seat.\" and why-states-act-and-reason: \"An empty --why, or one under four words, is refused.\"",
+   "lines": "7227-7230, 9095-9100, 9135-9141",
+   "why": "Unlike the advance CLI branch (lines 9095-9100), which enforces conductor_acts.check when --per-ruling equals CONDUCTOR_ACTS, the walk-result CLI branch (lines 9135-9141) converts --per-ruling directly into a non-empty conductor string accepted by walk_result() (line 7227) without calling conductor_acts.check; a launched run (RM_ROLE_UNIT set), non-BENCH seat, or caller with a --why under four words invoking maturation.py walk-result with --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS succeeds in recording a walk result as a Conductor act; smallest fix is to run the same conductor_acts.check guard on o.per_ruling == CONDUCTOR_ACTS in the walk-result CLI branch before calling walk_result().",
+   "fix": null
+  },
+  {
+   "id": "homed-mod-missed-in-landed-at-walk-and-pass-evidence",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: maturation_dispatch.py tick via read_ingame_exit -> landed_at_walk, and maturation.py owner-pass via record_owner_pass -> pass_evidence",
+   "lines": "243, 2633, 5179, 6069, 8071-8072",
+   "why": "game_build (line 243), run_diff (line 2633), and _src_dirs (line 5179) resolve mods built inside other mods' folders via code_home.json (BM.RR.mod_scopes/code_homes), whereas landed_at_walk (lines 8071-8072) and pass_evidence (line 6069) hardcode BM.RR.mod_root(mod); for a code_home.json mod with no src/RimMandrake/<Mod>/ folder (such as DirectSun, named at line 231), landed_at_walk runs git log on a nonexistent path and returns [] (skipping fresh-reader checks on commits landed at Stage 7/8) while pass_evidence runs git diff --quiet on a nonexistent path, gets rc 0, and falsely credits offline stamps even when the mod's code_home files changed; smallest fix is to pass BM.RR.mod_scopes(mod, root) to _git_log in landed_at_walk and to git diff --quiet in pass_evidence (with empty scopes treated as changed); COULD NOT LOOK: whether BM.RR.Relation.shipped_cs handles code_home.json paths; rerun_relation.py is not attached; inspect rerun_relation.py.",
+   "fix": null
+  },
+  {
+   "id": "redundant-stage-exit-evaluation-on-tick",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation_dispatch.py timer tick via next_step/gate_step and build_facts; also maturation.py advance/next/brief",
+   "lines": "1144, 1154, 1412-1429, 1516-1555, 2678-2682, 3157-3174, 8305",
+   "why": "evaluate() discards its intermediate stage readings so gate_step() and build_facts() immediately recompute them, causing 3 full read_ingame_exit runs (lines 1154, 1523, 8305; 2 inside evaluate() itself on every advance/gate) and 4 test_table.json reads per in_game gate_step (each running build_match.check_visit, noted at line 8108 as ~30 s of Windows reads for Pyrelands, plus scene_verdicts and walk_twins), 2 full blind_facts runs per blind_challenge gate_step (lines 1144, 2681), and 2 full offline_build evaluations (including AST-parsing every .py scene file in undeclared_stops and re-running live_known_red_owed and owed_scene_parts) per build_facts call (lines 1412-1429, 3159-3173), wasting wall time, CPU, disk reads, and git subprocesses; smallest fix is to return the computed stage reading from exit_met_clause() and evaluate() and reuse it at line 1523, gate_step lines 2681-2682, and build_facts lines 3159-3174; COULD NOT LOOK: wall seconds, CPU seconds, and daily tick totals; static read-only review cannot execute maturation_dispatch.py; measure with tick_reads.py and /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "unbounded-run-spend-jsonl",
+   "class": "problem",
+   "reason": "unbounded-growth",
+   "criterion": "3.8",
+   "page_entry": "caller: maturation_dispatch.py timer tick via record_run_spend and next_step/gate_step",
+   "lines": "2343-2353, 2413-2483, 2674, 2770",
+   "why": "version/run_spend.jsonl is appended on every ended run by record_run_spend (lines 2459-2483), outlives next_version with no trimming, archiving, or index (line 2440; omitted from numbered_evidence at lines 2343-2353), is read whole twice and rewritten whole on every append (lines 2467 and 2479-2482), and is read and JSON-parsed whole on every gate_step tick (lines 2674, 2770) even for past-version rows that version_spend_rows discards at line 2447, growing disk I/O, CPU, and memory with total lifetime runs; smallest fix is to archive version/run_spend.jsonl into version/previous/<old>/ during next_version and append new rows directly in record_run_spend instead of rewriting the whole file; COULD NOT LOOK: current byte size and daily growth of version/run_spend.jsonl; static read-only review cannot inspect live design/concepts files or daily run counts; measure file sizes across design/concepts/*/version/run_spend.jsonl and daily ended-run rate.",
+   "fix": null
+  },
+  {
+   "id": "unbounded-unrun-jsonl",
+   "class": "problem",
+   "reason": "unbounded-growth",
+   "criterion": "3.8",
+   "page_entry": "caller: maturation.py unrun (writer) and maturation_dispatch.py timer tick via ingame_to_run, walk_owed, and evaluate (readers)",
+   "lines": "1556, 2343-2353, 7871-7885, 7993-8033, 8104, 8464",
+   "why": "version/in_game/unrun.jsonl is appended by record_unrun (lines 7871-7885), is never trimmed, indexed, or archived across versions by next_version (omitted from numbered_evidence at line 2349), and is read whole by read_unrun -> unrun_owed (lines 7993-8033, which also batches git rev/ancestor lookups across every retained row) on every Dispatch tick via ingame_to_run (line 8464), walk_owed (line 8104), and evaluate (line 1556), growing disk reads, git work, and memory across versions; smallest fix is to include unrun\\.jsonl$ in numbered_evidence under INGAME_DIR (line 2349) so next_version sets prior versions' rows aside with early_rows.jsonl and visit_*; COULD NOT LOOK: current byte size and daily growth of version/in_game/unrun.jsonl; static read-only review cannot inspect live design/concepts files; measure file sizes across design/concepts/*/version/in_game/unrun.jsonl and append rate.",
+   "fix": null
+  },
+  {
+   "id": "repeated-ledger-shard-scans-per-call",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation_dispatch.py timer tick via open_fix_set/road_back_hold/evaluate, and maturation.py next/advance/brief/launch/gate",
+   "lines": "682-692, 801-811, 895-918, 949, 1290-1299, 1423-1427, 3208, 7549-7550, 7630-7653, 8247-8248",
+   "why": "Single operations run 3 to 8 separate full scans over all ledger event shards (_shard_events, lines 895-918; ~100,000 events noted in selftest_maturation.py:78): 4 scans in ledger_items_caused_by (lines 7641, 7648, 7650, 7651), 5 in open_fix_set (lines 8247-8248), 5 in road_back_hold + road_back_facts (lines 7549-7550, 3208), 5 in evaluate at offline_build (live_known_red_owed 3 at line 949, owed_scene_parts line 692, undeclared_stops line 811, plus a second scenes.json read at line 801), and 8 in evaluate at game_only (lines 1290-1299), iterating ix.events() repeatedly inside tick scope and re-reading every .jsonl shard from disk outside tick scope; smallest fix is one shared multi-field _shard_events fold helper for requested ids/fields plus passing ended from owed_scene_parts into undeclared_stops; COULD NOT LOOK: seconds and bytes read per call; static read-only review cannot measure live shard sizes or tick_scope hit rate; measure with tick_reads.py and /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "evaluate-packages-unused-inputs-and-git-head-on-readonly-calls",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "caller: maturation_dispatch.py timer tick via next_step/gate_step and build_facts; also maturation.py next/brief/gate",
+   "lines": "1242-1253, 1695-1701, 2678, 3157, 9214",
+   "why": "On every read-only evaluate() call from gate_step (line 2678), build_facts (line 3157), and maturation.py gate (line 9214), refs() (lines 1248-1253) re-reads the raw text of every cited file (journal.md, VERSION.json, test_table.json, scenes.json, build_state.md, unrun.jsonl) into inputs while holding all copies alive together in memory, and line 1695 spawns git -C REPO rev-parse HEAD, even though none of those callers reads verdict['given']['inputs'] or verdict['sha'], wasting waiting time, subprocess starts, disk I/O, CPU, and memory; smallest fix is an include_inputs=True parameter on evaluate() (passed False by gate_step, build_facts, and gate) that skips refs() file reads, dump(rec), and git rev-parse HEAD; COULD NOT LOOK: peak memory bytes, disk read bytes, and subprocess seconds per tick; static read-only review cannot run tracemalloc or tick_reads.py; measure with tracemalloc and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "read-ingame-exit-rereads-fix-reviews-in-loops",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation_dispatch.py timer tick via next_step/gate_step/ingame_facts/walk_owed -> read_ingame_exit",
+   "lines": "6773, 6779-6784, 6928-6935",
+   "why": "Inside one read_ingame_exit(root, mod, n) call with K commits from landed_at_walk, visit_1..visit_n/fix_reviews.jsonl are read (2 + K) * n - 1 times instead of n times: visit_n is read at line 6773, every visit_k (k <= n) is re-listed via visit_numbers and re-read from disk inside the for c in landed_at_walk loop (lines 6779-6783), every visit_k (k <= n) is re-read to build allrev (lines 6928-6930), and every visit_k (k < n) is re-read again in lines 6931-6934, wasting disk reads and JSON parsing on every in_game tick; smallest fix is to load each visit_k/fix_reviews.jsonl once into a {k: rows} dict (reusing reviews for k == n) and read all three sites from that dict; COULD NOT LOOK: seconds and bytes per tick; static read-only review cannot inspect live visit counts or fix_reviews.jsonl sizes; measure with tick_reads.py on a multi-visit in_game mod.",
+   "fix": null
+  },
+  {
+   "id": "open-fix-set-replays-previous-visit-exit-and-rereads-rows",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation_dispatch.py timer tick via ingame_facts -> open_fix_set",
+   "lines": "5771-5774, 5794-5817, 8218-8224, 8237-8245, 8326",
+   "why": "On every Dispatch tick for an in_game mod, open_fix_set (called at line 8326) runs a full read_ingame_exit(root, mod, n - 1, tt) (including build_match.check_visit, scene_verdicts, walk_twins, and ingame_debts) whenever visit n > 1 is absent just to collect non-blocking (blocks: False) fresh_read entries (lines 8218-8224), and then reads every visit_k/rows.jsonl and VERSION.json via visit_cited_items (lines 8237-8244, 5771-5774) before paused_scene_items (lines 8245, 5794-5817) re-reads VERSION.json, test_table.json, and every visit_*/rows.jsonl a second time, wasting wall time, disk I/O, and CPU; smallest fix is to inspect only visit n - 1's fix reviews/rows for fresh_read without running build_match/scene_verdicts/walk_twins and pass the already-read visit rows, tt, and moved scenes into paused_scene_items; COULD NOT LOOK: seconds and disk reads per tick; static read-only review cannot measure live visit counts or walk-read latency; measure with tick_reads.py and /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "round-scope-quadratic-tree-walk-and-per-tick-git-show",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation_dispatch.py timer tick via blind_facts and evaluate -> no_round_why -> round_scope",
+   "lines": "1666, 1830, 4306-4330, 4367-4418, 4442, 5115",
+   "why": "For any mod past version 0.1.0 at offline_build or blind_challenge, every Dispatch tick calls round_scope (via no_round_why at line 4442 or blind_facts at line 5115; called twice during advance at lines 1666 and 1830), spawning 1 + S git show subprocesses against the immutable pass tag (lines 4368, 4383) and calling _node_words (lines 4316-4330, 4395) to recursively traverse entire tree.json/record.json documents from scratch 2 * B * S times instead of indexing each doc once, wasting subprocesses, wall time, and CPU; smallest fix is to build an {id: words} map once per source doc, reuse evaluate's no_round_why result in _write_advance, and cache immutable pass-tag blobs by (tag, path); COULD NOT LOOK: milliseconds per tick and daily git subprocess count; static read-only review cannot measure live bar counts or git show latency; measure with /usr/bin/time -v and tick_reads.py on a 0.2.0+ mod.",
+   "fix": null
+  },
+  {
+   "id": "live-twins-scans-all-historical-run-records-on-launch",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation.py launch and maturation_dispatch.py launch path via launch_mod -> live_twins",
+   "lines": "3940-3962, 4139-4150",
+   "why": "On every real launch_mod call (line 4141), live_twins (lines 3948-3961) lists DH.runs_dir() and opens and parses every historical run record file (~2,300 files on the Windows drive as of 2026-12-04, noted in selftest_maturation.py:78-79, growing with every detached run) just to find currently launching or running units, wasting wall time, disk I/O, and CPU proportional to all historical runs; smallest fix is to query active systemd units or an active-run index in detached_helper first and read only live records (spanning detached_helper.py and maturation.py); COULD NOT LOOK: seconds per launch and current file count in DH.runs_dir(); static read-only review cannot read detached_helper.py or inspect the Windows mount; measure launch_mod with /usr/bin/time -v and count files in DH.runs_dir().",
+   "fix": null
+  },
+  {
+   "id": "bar-lines-disagrees-with-test-runnable-today",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: maturation.py brief and maturation.py launch (Stage 3 offline build) via brief_text -> _bar_lines",
+   "lines": "570-615, 3221-3237",
+   "why": "_bar_lines (line 3232) skips any decider whose runs_today dict has ran truthy (regardless of FAIL/rc != 0) and checks only runs_today.entry_exists (ignoring top-level entry_exists), disagreeing with _test_runnable_today (lines 570-615); on a refused bar decided by an offline test with runs_today {'ran': True, 'rc': 1, 'result': 'FAIL'} (as in selftest_maturation.py:1362-1363), _test_runnable_today marks it not runnable while _bar_lines omits that failing decider from the Stage 3 builder's brief; smallest fix is to have _bar_lines call _test_runnable_today(t, root=root) instead of re-implementing a looser rule at line 3232.",
+   "fix": null
+  },
+  {
+   "id": "ingame-brief-contradicts-retired-full-list-ruling",
+   "class": "problem",
+   "reason": "stale-requirement",
+   "criterion": "3.3",
+   "page_entry": "caller: maturation.py brief and maturation.py launch (Stage 6 in-game driver) via ingame_brief_text",
+   "lines": "5605-5608, 8549, 8603-8605",
+   "why": "BRIDGE_RULES (line 5606) explicitly quotes the retirement of full-list testing ('full-list testing is retired until the integration phase (owner, 2026-11-24, standing_rulings.md \u00a7Mod development runs on small lists)'), yet ingame_brief_text (lines 8549, 8603-8605) still instructs Stage 6 live drivers 'N need the full list (...); run it/those last, in one load', injecting a retired contradictory requirement into model context; smallest fix is to delete lines 8549 and 8603-8605's instruction to run full-list checks; COULD NOT LOOK: wasted model tokens or full-list load seconds when a driver follows lines 8603-8605; static read-only review cannot inspect live driver transcripts; check recent Stage 6 transcripts for full-list loads.",
+   "fix": null
+  },
+  {
+   "id": "cycle-open-sha-subprocess-per-commit",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: maturation.py brief and maturation.py launch (blind_challenge cycle >= 2) via blind_brief_text -> cycle_open_sha",
+   "lines": "5039-5056, 5303",
+   "why": "cycle_open_sha (lines 5039-5056) spawns one git show subprocess per commit in stage_record.json's git log (1 + M subprocesses for M commits since cycle k opened) when launching or briefing blind cycle >= 2, wasting waiting time and process starts; smallest fix is to stream all '<sha>:<path>' object names through a single git -C REPO cat-file --batch call; COULD NOT LOOK: seconds per launch and typical commit count M; static read-only review cannot run git log on live stage_record.json history; measure with /usr/bin/time -v on a multi-cycle mod.",
+   "fix": null
+  },
+  {
+   "id": "deploy-state-ignores-runner-and-root-in-named-in-repo",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "caller: maturation.py launch and game-repair via deploy_state -> _named_in_repo",
+   "lines": "3576-3592, 3610, 3653",
+   "why": "deploy_state accepts root and runner=subprocess.run (line 3610) and uses runner for _plan_cmd (line 3627), but line 3653 calls _named_in_repo without forwarding runner and _named_in_repo (line 3585) hardcodes REPO instead of root, so a caller supplying a stand-in runner or non-REPO root runs real git grep against REPO whenever game-only assets appear; smallest fix is to pass runner=runner and root into _named_in_repo.",
+   "fix": null
+  },
+  {
+   "id": "unused-cap-usd-parameter-in-brief-builders",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: brief_text, blind_brief_text, and ingame_brief_text",
+   "lines": "3251, 5217, 5230, 8535, 8544",
+   "why": "unproved: needs a repository search for callers passing cap_usd to brief_text, blind_brief_text, or ingame_brief_text; cap_usd=None is never read in any of the three functions because spend bounds were removed from briefs on 2026-11-16 (lines 5230, 8544); smallest fix once verified unused is to remove cap_usd from all three signatures and call sites.",
+   "fix": null
+  },
+  {
+   "id": "reached-scans-all-concepts-after-first-match",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.2",
+   "page_entry": "caller: maturation_dispatch.py timer tick via evaluate (intake) -> _reached",
+   "lines": "978-994, 1361-1364",
+   "why": "unproved: needs a repository search for external callers of _reached needing the full list; its only local caller (evaluate line 1361) tests bool(walked), yet _reached keeps scanning and JSON-parsing every remaining concept folder's stage_record*.json after finding the first mod that reached his_walk; smallest fix once verified is to return True on the first match; COULD NOT LOOK: milliseconds per intake tick; static review cannot run on live concepts; measure with tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "pin-bars-md-subprocess-per-locked-file",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.2",
+   "page_entry": "caller: maturation.py lock-bars via pin_bars_md (occasional once-per-version-lock path)",
+   "lines": "2051-2058, 2085-2087",
+   "why": "pin_bars_md spawns 9 sequential git rev-parse subprocesses (one per LOCK_PINNED filename at line 2086) when a single git ls-tree call resolves all 9 blobs at once; polish because lock-bars runs once per version lock; COULD NOT LOOK: milliseconds saved per lock; static review cannot run git; measure with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "brief-text-duplicates-red-seen-rule",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.5",
+   "page_entry": "caller: maturation.py brief and maturation.py launch (Stage 3 offline build) via brief_text",
+   "lines": "2814-2818, 3335-3338, 3346",
+   "why": "brief_text places the maturation.py red-seen instruction in Stage 3 builder briefs twice\u2014once as a standing-rules bullet (lines 3335-3338) and again via RED_SEEN_RULE (line 3346); smallest fix is to remove the duplicate bullet at lines 3335-3338 and keep RED_SEEN_RULE; COULD NOT LOOK: token count of the duplicate paragraph; static review cannot tokenize; measure with the model tokenizer.",
+   "fix": null
+  }
+ ]
+}

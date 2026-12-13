@@ -1,0 +1,204 @@
+{
+ "file": "src/RimMandrake/rimflow/codex_lane.py",
+ "at": "2026-12-12T10:26:54-0800",
+ "bytes": 181360,
+ "page": "design/specs/2026-11-27-codex-lane/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_codex_lane.py",
+ "left_out": [],
+ "reader": "gemini",
+ "seconds": 474.8,
+ "state": "SCANNED",
+ "lines_read": 3313,
+ "findings": [
+  {
+   "id": "whole-void-bypasses-stop-and-restarts",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "a whole send the host refused is sent again: A whole unit that started and then ended with no result stays whole_returned, because it may have published part of the work; one try per ticket: a try that a system failure ended is voided and does not count; LIMITS: max_voids_per_item (2)",
+   "lines": "550-621, 771-832, 2180-2281",
+   "why": "At lines 612-615 plan() turns every whole record in state void (without remote_refused) into whole_returned and continues before line 616's max_voids_per_item stop and without adding iid to out['take'], which breaks two cases in ordinary operation: a Gemini whole job (whole=True at line 1225) that ends void (make_clone/runner void or killed unit) keeps gemini_failed=0 so gemini_fit()/gemini_order_fit()/gemini_list_fit() (lines 2183, 2209, 2279) immediately re-launch it in the same tick and on every subsequent tick forever (re-running killed whole jobs that may have published and wasting Gemini model launches, tokens, and clones), while a whole_first Codex build whose work() wrote state='void' (e.g. gate() refused at line 2898) becomes final whole_returned at line 825 and gets zero Codex tries; smallest fix is to move whole_returned conversion inside the dead-unit branch (lines 587-602) with a marker so Gemini fit helpers never re-send a killed whole run while explicit result.json void records proceed through lines 616-634; COULD NOT LOOK: wasted Gemini weighted_v2 tokens and retry wall seconds; static review with no runtime logs; measure void whole-job loops in state.json and run records.",
+   "fix": null
+  },
+  {
+   "id": "send-ignores-unknown-claim",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "a hand send obeys stops orders and claims: a stopped, parked or leased item, a different provider order, or a duplicate live lane record starts no unit; a codex claim holds run now",
+   "lines": "465-466, 1848-1849, 2458-2459",
+   "why": "Active lane claim states are decided separately in three places that disagree \u2014 send() line 2458 checks ('queued', 'sent', 'built', 'landing') and omits 'unknown', claim_refusal() line 465 checks ('queued', 'sent', 'built', 'unknown') and omits 'landing', and step() line 1849 checks only ('queued', 'sent') \u2014 so when a routed run enters state='unknown' (line 1554, where silence must never start a second run), calling send(iid) does not refuse it, overwrites the unknown claim, and can start a duplicate Codex or Gemini run (wasting model tokens and risking conflicting edits), while claim_refusal() fails to hold a 'landing' item; smallest fix is one shared active-claim state tuple/helper including all five states used by send(), claim_refusal(), and step()'s fallback; COULD NOT LOOK: frequency of unknown-state hand sends and wasted tokens; static review with no runtime logs; inspect state.json and run records for overlapping attempts.",
+   "fix": null
+  },
+  {
+   "id": "built-result-landed-when-check-holds",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "LIFE CYCLES: built -> gone: the ticket is no longer open with a failing check (closed or fixed by another route), so no lander starts. Final: the lane never sends it again.",
+   "lines": "635-669",
+   "why": "At line 635 plan() transitions built -> gone only when iid not in items and never checks items[iid].get('verdict') == 'holds' even though facts['items'] carries open tickets whose checks already hold (checked at lines 375, 730, 815, 2270, 2335), so an open ticket fixed on main by another route (verdict='holds') falls through to lines 657-666 and launches an unnecessary Sonnet lander (wasting model tokens and risking a stale landing), and t_a_passing_result_gets_one_sonnet_lander (selftest_codex_lane.py:443-449) only tests items == {}; smallest fix is to check (iid not in items or items[iid].get('verdict') == 'holds') at line 635 and add a verdict='holds' test case; COULD NOT LOOK: count of already-holding built tickets and wasted Sonnet weighted_v2 tokens; static review with no runtime logs; correlate codex_land rows with ticket verdicts and lander run records.",
+   "fix": null
+  },
+  {
+   "id": "routed-codex-live-uncounted-in-max-live",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "one try per ticket: at most max_live Codex units live at once, and a ticket past them waits for a Codex slot; LIMITS: max_live (6): Codex build units live at once",
+   "lines": "544-547, 604-605, 850-855",
+   "why": "At lines 544-547 plan() handles sent routed records (r.get('request')) with an early continue before line 605's live[k] += 1, so with 2 live routed Codex builds on Archmagi (state='sent', request={'provider': 'codex'}, host=None) and max_live=2, live['build'] stays 0 and plan() sends 2 more Codex builds in the same tick (4 live at once, exceeding max_live and increasing clone-pool, CPU, and memory pressure); smallest fix is to increment live['build'] at lines 544-547 when the routed request's provider is 'codex' and add a live-routed-record case to t_one_try_per_ticket; COULD NOT LOOK: peak memory bytes and clone-pool pressure from extra concurrent Codex builds; static review with no runtime metrics; measure unit MemoryPeak and pool counts when routed and lane Codex builds overlap.",
+   "fix": null
+  },
+  {
+   "id": "unknown-run-alarm-clear-key-mismatch",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "a work desktop send whose folder never reached origin is sent again (and reconcile_routed lines 1518-1519: becomes unknown, keeps its claim, and rings ONE alarm)",
+   "lines": "1503-1504, 1541-1576",
+   "why": "In reconcile_routed(), line 1557 records an unknown-run alarm under key unit = rec.get('unit') or rec.get('attempt') or iid, whereas lines 1544-1546 (on recovery) and 1574-1576 (on confirmed end) call C.clear_run_unknown only if rec.get('unit') is truthy and pass the current rec['unit'], so a remote/Work Desktop routed job marked unknown while unit is None (keyed by rec['attempt']) never clears its alarm when it later ends via DESKTOP_NO_FOLDER_S refusal (line 951, unit still None) or clears the wrong key if a later receipt populates rec['unit']; smallest fix is to store the exact marked key in rec['unknown_unit'] at line 1558 and clear rec.pop('unknown_unit', None) or rec.get('unit') or rec.get('attempt') or iid at lines 1503, 1545, and 1575; COULD NOT LOOK: count of orphaned unknown-run alarms in control.db; static review with no database access; query active unknown-run alarms in control.db.",
+   "fix": null
+  },
+  {
+   "id": "step-repeats-ledger-and-store-reads-per-item",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step()",
+   "lines": "1434-1452, 1475-1479, 1495, 1822-1832, 2354-2400, 2460-2466",
+   "why": "Inside step()'s per-item loop (lines 1822-1832), each of U unreceipted remote jobs calls retire_closed_unpicked() -> _ledger_state() -> SC.read_items() (lines 1478, 1495) and each of Q queued routed jobs ignores step()'s existing facts and share_r to call mod_facts() -> hand_facts() (lines 2362-2365, calling hand_facts() twice for each of B build_mod items with family:list_dispatch off, duplicated in send() lines 2460-2466) plus dispatch_queued() (lines 1434-1452), executing U + Q + B full ledger replays, Q + B full WB.all_bundles() scans, Q fleet_runs() scans, Q_codex extra read_advice() calls (already read at line 1807), Q_gemini extra GL.read_augur_pools() calls (re-read at line 1910), and Q C.route_marks() queries in one tick; smallest fix is to read shared ledger/bundles/fleet_runs/pools/marks at most once per step() call, reuse share_r, and pass families directly in mod_facts()/send() instead of calling hand_facts() twice; COULD NOT LOOK: CPU seconds, wall seconds, bytes read, and daily tick totals; static review with no runtime access; run tick_reads.py and /usr/bin/time -v on list_dispatch.py tick with queued and unreceipted items.",
+   "fix": null
+  },
+  {
+   "id": "claims-jsonl-parsed-three-times-per-tick",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> gemini_room()",
+   "lines": "727-728, 1934-1953, 1959-2074, 2152-2155",
+   "why": "On every tick with Gemini-first enabled, gemini_room() opens and JSON-parses all of infrastructure/state/gemini_worker/claims.jsonl three separate times via desktop_takes() (lines 1935, 1975-1998), desktop_landed() (lines 1946, 2057-2072), and desktop_handed_back() (lines 1950, 2024-2034), and when router.binds is on (facts.get('router_routes') is not None, line 727 and offer_gemini line 2318), the landed and handed_back outputs of reads 2 and 3 are discarded unused; smallest fix is to compute takes, landed, and handed_back in one shared single-pass reader of DESKTOP_CLAIMS (and skip unused placement reads when router_routes is set); COULD NOT LOOK: claims.jsonl byte size, line count, parse CPU seconds, and daily read bytes; static review with no runtime access; measure claims.jsonl size and time gemini_room() with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "state-json-items-and-withdrawn-unbounded-growth",
+   "class": "problem",
+   "reason": "unbounded-growth",
+   "criterion": "3.8",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() / send() / withdraw() / receive_routed_end()",
+   "lines": "533, 635-637, 944, 1297, 1508-1511, 1821-1822, 2091, 2297, 2324, 2572, 2648-2649",
+   "why": "codex_lane.py appends every sent ticket to cst['items'] (lines 1297, 2572; marking closed built items state='gone' at line 636 instead of removing them) and appends every withdrawn/retired record to cst['withdrawn'] (lines 1508, 2648, never read in this file), while reading, scanning cst['items'] six times per tick (lines 533, 944, 1822, 2091, 2297, 2324), and rewriting all of <list_dispatch state dir>/state.json whole on every applied tick with no trimming or indexing in codex_lane.py, growing disk I/O, JSON CPU, and memory linearly with lifetime ticket count; smallest fix is to prune terminal cst['items'] entries whose tickets are closed in the ledger (once showing_retries clear) and move or bound withdrawn history outside hot state.json after checking shared readers; COULD NOT LOOK: current state.json bytes, entry counts, daily growth, and whether list_dispatch.py prunes codex_lane state; static single-file review; measure state.json size/growth over 24 h and search the repo for readers of codex_lane.items and codex_lane.withdrawn.",
+   "fix": null
+  },
+  {
+   "id": "patch-check-fetches-and-reads-tree-per-patch",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> execute()",
+   "lines": "1079-1096, 1370-1383",
+   "why": "In execute()'s landing loop (lines 1370-1383), each of K non-review built tickets calls patch_check() (lines 1079-1096), which creates a fresh temporary directory and runs a network git fetch --quiet origin main plus a full git read-tree origin/main on the 4 GB tree (lines 1087-1091) before read-only git apply --check --cached (line 1092), multiplying network waiting, subprocess starts, and index-build I/O/CPU by K in one tick (up to max_live=6); smallest fix is to fetch origin main and build one temporary origin/main index once before the out['land'] loop when any build patch needs checking and run only git apply --check --cached per patch against it; COULD NOT LOOK: git fetch wall seconds, git read-tree CPU seconds, and daily multi-patch landing frequency; static review with no runtime measurements; time patch_check() with /usr/bin/time -v and count ticks with len(out['land']) > 1.",
+   "fix": null
+  },
+  {
+   "id": "unit-alive-spawns-systemctl-per-unit",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> plan()",
+   "lines": "291-303, 587, 988",
+   "why": "In plan() line 587, sent_alive(r, alive) calls unit_alive(unit) inside for iid in sorted(recs) for each live local non-routed sent unit (up to max_live + max_live_reviews + gemini_max_live = 16 units), starting one systemctl --user is-active subprocess per unit (line 294) when a single systemctl --user is-active u1 u2 ... call returns all statuses in one invocation; smallest fix is to batch-query all local non-routed sent unit names lacking result.json in one systemctl call before plan()'s loop when alive is unit_alive; COULD NOT LOOK: systemctl wall and CPU seconds per call and average live local units per tick; static review with no runtime measurements; benchmark single vs per-unit systemctl calls with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "review-files-scans-all-boundary-pages-per-file",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick -> launch_work() -> work() (kind='review') -> consult_review() -> review_files()",
+   "lines": "3044-3055, 3069-3092",
+   "why": "In review_files(rels) (line 3083), each of N non-page files calls page_of(rel) (lines 3044-3055), which globs design/specs/*/boundary.md and opens and parses every boundary page P in the repo via CRS.code_files(page), causing N * P boundary-page reads and parses for one N-file new-machinery review job instead of P; smallest fix is to scan design/specs/*/boundary.md once inside review_files() when rels contains any non-page path to build a code-path-to-pages map; COULD NOT LOOK: boundary page count P, files per review N, and CPU/wall seconds; static review with no repo/runtime access; count design/specs/*/boundary.md files and time review_files() on a multi-file review ticket.",
+   "fix": null
+  },
+  {
+   "id": "boundary-page-claude-model-refusal-contradicts-code",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "criterion": "3.1",
+   "page_entry": "a gemini hand send keeps its pinned model: A hand send records the Gemini provider and its model on one whole job. The next tick reads the same live job. A Claude model is refused.",
+   "lines": "2424-2437, 2553-2559 (boundary.md:238, selftest_codex_lane.py:1111-1125)",
+   "why": "boundary.md line 238 states 'A Claude model is refused.' for Gemini hand sends, yet send() (lines 2425-2428, whose own refusal message reads 'agy work requires a gemini- or claude- model listed by agy models') and queue_routed() (line 2554) explicitly accept any claude-* model where GL.usable_model(model) is True, and selftest_codex_lane.py line 1115 only passes 'claude-opus' (rejected only because it is not listed by agy models); smallest fix is to propose updating boundary.md line 238 and the test to match the agy-listed model rule (or, if all Claude models must stay refused on Gemini hand sends, reject GL.is_claude_model(model) unconditionally at lines 2425 and 2554); COULD NOT LOOK: whether the standing ruling intends agy-listed Claude models on codex_lane.py send; static single-file review; check gemini_lane.py and the commit that added lines 2425-2428.",
+   "fix": null
+  },
+  {
+   "id": "boundary-page-wrong-cli-and-state-path",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "criterion": "3.1",
+   "page_entry": "ACCEPTS: codex_lane.py work <ID>, started by the lane as a systemd unit of family codex_lane; LIFE CYCLES: One record per ticket in <list_dispatch state dir>/codex_lane/state.json",
+   "lines": "449, 1022, 1056, 1759, 1802, 2411, 3256-3257 (boundary.md:42, 166-184)",
+   "why": "boundary.md makes two false statements about codex_lane.py's interface and state: line 42 states ACCEPTS 'codex_lane.py work <ID>' whereas main() (lines 3256-3257) and launch_work() (line 1056) require 'work --job DIR' and reject a positional <ID>, and line 168 states records live in '<list_dispatch state dir>/codex_lane/state.json' whereas saved_status() (line 449), step() (lines 1802, 1821), and send() (line 2411) store them under the 'codex_lane' key of '<list_dispatch state dir>/state.json' (and LIFE CYCLES omits state moves promised on the same page such as built -> void_seen at line 1378 and sent -> whole_returned at line 551); smallest fix is to propose updating boundary.md lines 42 and 168-184 to match the real CLI flag, state file path, and page-promised life-cycle moves.",
+   "fix": null
+  },
+  {
+   "id": "review-missing-receipt-untested",
+   "class": "problem",
+   "reason": "promise-untested",
+   "criterion": "3.1",
+   "page_entry": "review goes by code review brief: The judge marks each clean file by the job id that gpt_consult's receipt names ([consult] receipt job <id>); an answer with no receipt id launches no judge.",
+   "lines": "3117-3136 (selftest_codex_lane.py:531-555)",
+   "why": "t_review_goes_by_code_review_brief (selftest_codex_lane.py:531-555) only exercises CL.review() with a consult output containing '[consult] receipt job 20261201-codex-77' and never tests an answer with no receipt id (line 656 only tests CL.work(), not CL.review()), so removing lines 3129-3131 in review() would launch a Sonnet judge with '--gpt-job None' while every test in selftest_codex_lane.py stayed green; smallest fix is to add a no-receipt consult case to t_review_goes_by_code_review_brief asserting state == 'failed' and no lander launch.",
+   "fix": null
+  },
+  {
+   "id": "patch-check-implementation-untested",
+   "class": "problem",
+   "reason": "promise-untested",
+   "criterion": "3.1",
+   "page_entry": "a stale patch returns to codex before landing: check the patch against the current origin/main tree before spending a lander. A conflict returns the item to Codex. An unread source or unavailable transfer leaves it built.",
+   "lines": "1079-1096 (selftest_codex_lane.py:980-996)",
+   "why": "t_a_stale_patch_returns_to_codex_before_landing (selftest_codex_lane.py:980-996) mocks patch_check via fx['patch_check'] and never calls CL.patch_check() itself, so a broken patch_check() (for example inverting return not r.returncode or returning False instead of None on a git fetch failure) would pass every test in selftest_codex_lane.py; smallest fix is to add direct unit cases for CL.patch_check() (empty patch -> None, fetch failure -> None, conflict -> False, clean apply -> True) using a stubbed subprocess.run or local bare repo; COULD NOT LOOK: whether another test file in the repo tests codex_lane.patch_check; static review of one test file; search tests for patch_check.",
+   "fix": null
+  },
+  {
+   "id": "unreachable-elif-in-send",
+   "class": "problem",
+   "reason": "dead",
+   "criterion": "3.3",
+   "page_entry": "codex_lane.py send / work_router.py send -> codex_lane.send()",
+   "lines": "2430-2437",
+   "why": "In send() lines 2430-2437, line 2431 'if rerr and (not model or not GL.usable_model(model)): return refuse(rerr)' already returns whenever rerr is truthy and GL.usable_model(model) is false, making the 'elif not GL.usable_model(model):' branch at lines 2435-2437 unreachable dead code proved from local control flow alone; smallest fix is to delete lines 2435-2437.",
+   "fix": null
+  },
+  {
+   "id": "reconcile-routed-re-records-unknown-every-tick",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> reconcile_routed()",
+   "lines": "1548-1573",
+   "why": "When a routed run is already in state 'unknown', reconcile_routed() re-runs C.route_marks_enabled(), C.mark_run_unknown(), and RJ.safe_record_end(..., outcome=RJ.OUTCOME_UNKNOWN) on every subsequent 10-minute tick while life is None instead of guarding them to the sent -> unknown transition; smallest fix is to check was_unknown = rec.get('state') == 'unknown' and skip re-marking/re-recording when already unknown; COULD NOT LOOK: whether route_journal.safe_record_end deduplicates by unit or appends a duplicate row per tick and the resulting disk/CPU cost; static single-file review without route_journal.py or control.py; inspect route_journal.safe_record_end and control.mark_run_unknown.",
+   "fix": null
+  },
+  {
+   "id": "gemini-tries-setting-re-read-in-loops",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> plan() / after_gemini()",
+   "lines": "492-493, 813, 2184, 2210, 2280, 2298",
+   "why": "plan() (line 813), gemini_order_fit() (line 2184), gemini_fit() (line 2210), gemini_list_fit() (line 2280), and after_gemini() (line 2298) each call CS.setting('ticket_lane.gemini_tries') inside per-item loops instead of reading it once per tick; smallest fix is to read ticket_lane.gemini_tries once per plan()/after_gemini() call and pass it in; COULD NOT LOOK: whether control_settings.setting caches in-process or queries SQLite per call and its CPU seconds; static single-file review without control_settings.py; inspect control_settings.py and count reads with tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "unused-constants-in-codex-lane",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: COULD NOT LOOK",
+   "lines": "121-122, 147",
+   "why": "GEMINI_JOB_GIB (line 121), GEMINI_LOW_AVAILABLE_GIB (line 122), and LEAN_WAIT (line 147) have no references anywhere in codex_lane.py or selftest_codex_lane.py, unproved: needs a repository search for GEMINI_JOB_GIB, GEMINI_LOW_AVAILABLE_GIB, and LEAN_WAIT before deleting them.",
+   "fix": null
+  }
+ ]
+}

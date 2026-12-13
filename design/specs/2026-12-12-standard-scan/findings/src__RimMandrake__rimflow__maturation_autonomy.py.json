@@ -1,0 +1,214 @@
+{
+ "file": "src/RimMandrake/rimflow/maturation_autonomy.py",
+ "at": "2026-12-12T10:03:06-0800",
+ "bytes": 241058,
+ "page": "design/specs/2026-11-19-failed-before-reads/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_maturation_autonomy.py",
+ "left_out": [],
+ "reader": "gemini",
+ "seconds": 441.2,
+ "state": "SCANNED",
+ "lines_read": 3598,
+ "findings": [
+  {
+   "id": "whole-job-ignores-wait-refusal",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "WAIT_REFUSAL / wait_refusal (lines 79-115): a refusal whose cause ends by itself is no system fault and spends no try; the tick waits and launches the same thing again",
+   "lines": "3396-3421",
+   "why": "Unlike _execute_one (lines 3510-3532), _execute_whole_one (lines 3396-3421) never calls wait_refusal(full), so a Gemini or Codex whole-job steward/fixer send refused by a self-ending cause in WAIT_REFUSAL (such as control's OFF lane switch or a machine load brake, lines 87-96) or a name_refusal books book[key] without wait=True, spends a try, emits launch_failed with provider_stop, and permanently pauses the mod as steward_spent/fixer_spent on the next tick (_gate line 2610); smallest fix: mirror _execute_one's wait_refusal(full) branch in _execute_whole_one by preserving retry tries, setting entry['wait']=True, and setting decision='launch_wait' without provider_stop; COULD NOT LOOK: live whole-job refusal frequency; static review cannot read live dispatch logs; inspect ticks.jsonl",
+   "fix": null
+  },
+  {
+   "id": "card-write-failure-skips-rollback",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "_move_and_land / card_and_land (lines 653-656, 2376-2417): an unlanded move is no move and every changed file is put back byte for byte and every new one removed",
+   "lines": "2394-2417, 696-703, 726-727",
+   "why": "In card_and_land.move() (lines 2401-2409), when to is set and advance succeeds (updating stage_record.json to to) but write_card returns falsy c, move() returns {'ok': False, ...} instead of raising, causing _move_and_land (lines 697-700) to call _left_stage() on the mutated stage_record.json and raise MovedMeanwhile which bypasses the rollback handler (lines 726-727), leaving the unlanded stage move, journal/ledger edits, and newly created walk_brief dirty on disk while execute() (line 3299) silently marks the row settling (the exact failure program_exit_and_land avoids at line 2253); smallest fix: raise RuntimeError when not c inside card_and_land.move() so move()'s except block removes any created brief and _move_and_land restores all files; COULD NOT LOOK: write_card failure rate; static review cannot run report_cards.write_card; inspect report_cards.py and unit tests",
+   "fix": null
+  },
+  {
+   "id": "stop-tickets-relaunch-after-hand-run",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "_stop_tickets (lines 1321-1323): a coverage-stopped or blocked mod's own open fix tickets get one fixer run each and an earlier run on a ticket counts as spent",
+   "lines": "1337-1345, 1372-1378",
+   "why": "In _stop_tickets (line 1341), fixed.setdefault(t['id'], ...) fails to overwrite an existing unit=None entry from an earlier wait_refusal or transient launch failure, so if a hand or work-bundle run subsequently runs and finishes on that ticket (runs_of returning ('u1', 'finished')), line 1373 still sees _retriable(fixed[t['id']], cfg, mod) as True and launches a duplicate paid fixer model run (also wasting tokens under 3.5); smallest fix: replace fixed.setdefault at line 1341 with overwriting whenever t['id'] not in fixed or not fixed[t['id']].get('unit'); COULD NOT LOOK: wasted model tokens and frequency; static review cannot run code or read run records; measure weighted_v2 tokens on duplicate fixer runs",
+   "fix": null
+  },
+  {
+   "id": "book-live-runs-ignores-live-after-failed-launch",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "_book_live_runs (lines 1591-1593): each live detached run on an open road-back item is booked as its one fixer run and waited on",
+   "lines": "1607-1613",
+   "why": "In _book_live_runs (line 1609), overwriting fixed[iid] is gated on 'iid not in fixed or _retriable(fixed[iid], None)', so when a road-back item previously suffered a non-transient launch failure (unit=None, _retriable False) and a hand or work-bundle run is now live on it, line 1609 leaves the failed entry in place, line 1611 omits the live unit from live_runs, and _road_back (lines 1795-1849) falsely pauses the mod as fixer_spent instead of waiting on the live run; smallest fix: change line 1609 to 'if iid not in fixed or not fixed[iid].get(\"unit\"):' so any never-launched entry is replaced by a real live run; COULD NOT LOOK: frequency of hand runs after non-transient launch failures; static review cannot read live dispatch state; inspect state.json history",
+   "fix": null
+  },
+  {
+   "id": "designer-unit-per-entry-systemctl",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1140, 1206) -> _route() (line 2026) -> _designer_lane() (line 2472) -> designer_unit() (lines 276-305), every dispatch tick for each idle Designer-lane mod",
+   "lines": "276-305, 1140, 2472",
+   "why": "In designer_unit (lines 285-305), each distinct Designer unit in the last 600 lines of journal.jsonl spawns a separate subprocess.run(['systemctl', '--user', 'is-active', ...]) at line 298 \u2014 including for other-concept units even after other is already set (lines 303-304) \u2014 and resolve() calls designer_unit(mod) once for each of M idle Designer-lane mods, executing up to M*K systemctl subprocesses per tick (affecting process starts, CPU, and wall wait); smallest fix: scan the journal tail once per resolve() tick and batch all candidate unit names into one systemctl --user is-active call (or stop querying other concepts once an active other is found); COULD NOT LOOK: seconds, CPU time, and daily totals; static review cannot run code or read live journal.jsonl; measure with /usr/bin/time -v and tick_reads.py on a live tick",
+   "fix": null
+  },
+  {
+   "id": "ticket-runs-per-item-store-scan",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1140, 1183, 1189, 1211, 1218) -> _stop_tickets() (line 1338) and _book_live_runs() (line 1603) -> ticket_runs() (lines 806-826), every dispatch tick",
+   "lines": "806-826, 1338, 1603",
+   "why": "ticket_runs(item) calls DH.all_records() (line 814) and WB.all_bundles() (line 817) on every call, and both _stop_tickets (line 1338) and _book_live_runs (line 1603) invoke it inside a per-item loop across every stopped/blocked/road-back mod in resolve(), replaying both full stores K times per tick for K open items (affecting disk reads, JSON parsing CPU, memory churn, and wall wait); smallest fix: load DH.all_records() and WB.all_bundles() once per resolve() tick into an item-keyed index and pass that lookup as runs_of; COULD NOT LOOK: record counts, bytes read, seconds, and daily totals; static review cannot run code or inspect detached/bundle stores; measure with tick_reads.py and /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "designer-unit-whole-journal-read",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.7",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1140, 1206) -> _route() (line 2026) -> _designer_lane() (line 2472) -> designer_unit() (line 281), every dispatch tick for each idle Designer-lane mod",
+   "lines": "276-284, 1140, 2472",
+   "why": "designer_unit (line 281) calls read_file(journal.jsonl, lambda stream: stream.readlines()[-tail:]), reading the entire Dispatcher journal.jsonl into memory as a full line list solely to keep the last 600 lines and repeating that whole-file read M times per tick for M idle Designer-lane mods (affecting memory peak, disk I/O, CPU splitting, and wall wait as journal.jsonl grows); smallest fix: read only the tail of journal.jsonl by seeking backward from EOF in chunks and reuse the parsed tail once per resolve() tick; COULD NOT LOOK: journal.jsonl bytes, peak memory, seconds, and daily totals; static review cannot inspect live Dispatcher state; measure journal.jsonl size and tracemalloc/tick_reads.py on a live tick",
+   "fix": null
+  },
+  {
+   "id": "resolve-double-designer-state-read",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1140, 1160, 1206) -> _route() (line 1977) -> designer_state() (lines 252-268), every dispatch tick",
+   "lines": "252-268, 1160, 1206, 1977",
+   "why": "For every advancing mod reaching the else branch of resolve() (line 1205) outside passed/his_walk, resolve() calls dstate(mod) at line 1160 (opening and parsing stage.json, running run_void.sync_stage, and opening and parsing record.json) and _route() immediately calls dstate(mod) a second time at line 1977 with no intervening write, doubling those reads and sync_stage work per mod per tick (and reading stage.json a third time in exam_gate at line 846); smallest fix: pass the already-read dst from line 1160 into _route() instead of calling dstate(mod) again at line 1977; COULD NOT LOOK: bytes read, CPU seconds, and daily totals; static review cannot run code; measure with tick_reads.py and /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "designer-lane-repeated-dispatcher-state-reads",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1140, 1206) -> _route() (line 2026) -> _designer_lane() (lines 2473, 2494) -> designer_chain() (lines 336-339) and designer_hold() (line 314), every dispatch tick",
+   "lines": "308-365, 2473, 2494",
+   "why": "For each of M idle Designer-lane mods in one resolve() tick, _designer_lane() calls designer_chain(mod, now) (reading and parsing Dispatcher state.json at line 336 and calling D.load_schedule() at line 339) and then calls designer_hold(mod) at line 2494 (reading and parsing the same state.json again at line 314), performing 2*M reads of state.json and M schedule loads per tick instead of 1 each (affecting disk reads, JSON parsing CPU, and wall wait); smallest fix: load Dispatcher state.json and D.load_schedule() once per resolve() tick and share them across designer_chain and designer_hold for all mods; COULD NOT LOOK: state.json and schedule bytes, seconds, and daily totals; static review cannot run code; measure with tick_reads.py and /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "act-retry-ignores-fresh-code",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1219-1257) vs _retriable() (lines 2514-2524) and execute() (lines 3301-3310)",
+   "lines": "1219-1257, 2514-2524, 3301-3310",
+   "why": "resolve() line 1225 and _retriable() lines 2514-2524 independently decide whether a failed unit=None booking may retry, and disagree when an act (autocard, autoexit, autolock, autorepin, etc.) raises a non-transient exception in execute() (lines 3301-3310, which records 'code': cfg['_code'] specifically for fresh-code retry) and pipeline code then changes (cfg['_code'] != x['code']): _retriable returns True while line 1225 checks only transient(x.get('failed')) and leaves the mod paused at launch_failed until a manual clear; smallest fix: clear x['unit'] on autopreflight failure in _preflight_unit_holds (line 2184) and call _retriable(x, cfg, row['mod']) at line 1225 (or add the same wait and fresh_code checks to line 1225); COULD NOT LOOK: count of acts stuck after code fixes; static review cannot read live dispatch state; inspect state.json history",
+   "fix": null
+  },
+  {
+   "id": "widen-owner-hold-key-mismatch",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "widen() (lines 226-236): owner-held mods are not seeded",
+   "lines": "226-236",
+   "why": "widen() constructs the OH.Unreadable fallback dict with keys OH.key(m) at line 230 but checks 'if m in held:' at line 234 instead of 'if OH.key(m) in held:', which would bypass owner holds and the unreadable-store fail-closed fallback for any mod name where OH.key(m) != m (such as case-folded or prefixed keys); smallest fix: test 'if OH.key(m) in held:' at line 234; COULD NOT LOOK: mod_owner_hold.key definition; file not attached; inspect src/RimMandrake/rimflow/mod_owner_hold.py to confirm whether OH.key transforms mod names",
+   "fix": null
+  },
+  {
+   "id": "post-cards-omits-card-text-on-shadow-only",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "post_cards() (lines 3548-3580): write each OWNER row's card text once per (mod, card)",
+   "lines": "3563-3576",
+   "why": "In post_cards() (lines 3565-3575), HR.shadow_write receives only the generic header 'Maturation Pipeline: a stop that is his (<mod>)' without row['card'], so whenever HR.old_line_owed(rec) returns False (line 3569), conductor_log() is skipped and the ready-to-ask card text and quoted evidence are dropped; smallest fix: include row['card'] in the HR.shadow_write payload; COULD NOT LOOK: handoff_record.old_line_owed return condition; file not attached; inspect handoff_record.py",
+   "fix": null
+  },
+  {
+   "id": "resolve-per-mod-cannot-start-reader",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.2",
+   "page_entry": "maturation_dispatch.tick -> resolve() (lines 1140, 1190, 1212) -> cannot_start_reader() (lines 1620-1639)",
+   "lines": "1190, 1212, 1620-1639",
+   "why": "resolve() constructs a fresh cannot_start_reader(now) inside 'for row in rows:' at lines 1190 and 1212 instead of hoisting it beside open_items/endings at line 1131, discarding its internal cache['sw'] on every mod and re-invoking VF.item_switches() once per road-back mod per tick; smallest fix: bind cannot_start = fx.get('cannot_start') or cannot_start_reader(now) once before 'for row in rows:'; COULD NOT LOOK: visit_first.item_switches I/O cost and whether visit_first caches switches internally; file not attached; inspect visit_first.py and tick_reads.py",
+   "fix": null
+  },
+  {
+   "id": "duplicate-back-to-back-file-reads",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.2",
+   "page_entry": "maturation_dispatch.tick -> resolve() -> _route() (lines 2049-2052) and _designer_lane() (lines 2437-2439)",
+   "lines": "2049-2052, 2437-2439",
+   "why": "_route() calls _table_refusals(root, mod, ver) in the elif condition (line 2049) and immediately calls it a second time on line 2052 (reading version/preflight.json twice), and _designer_lane() similarly calls upstream_wait(root, mod) twice back-to-back at lines 2437 and 2439 (reading version/VERSION.json and the upstream stage_record.json twice on every tick while a mod waits upstream); smallest fix: assign each return value to a local variable once (or use walrus assignment) before testing it; COULD NOT LOOK: bytes and milliseconds saved; static review cannot run code; measure with tick_reads.py",
+   "fix": null
+  },
+  {
+   "id": "stop-tickets-scans-empty-filters",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "maturation_dispatch.tick -> resolve() -> _stop_tickets() (line 1332) -> stop_tickets() (lines 450-471)",
+   "lines": "458-467",
+   "why": "stop_tickets() iterates over every entry of items.items() at line 460 even when cbs is empty and again at line 467 even when chains is empty (up to three full scans of all ledger items per coverage-stopped mod per tick); smallest fix: guard lines 460 and 467 with 'if cbs:' and 'if chains:' (or collect all three buckets in one pass); COULD NOT LOOK: ledger item count and CPU milliseconds; static review cannot run code or read the live ledger; measure with /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "unused-walk-game-and-fx-param",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "resolve() (line 1210), walk_game() (lines 1901-1909), _route() (line 1954)",
+   "lines": "1210, 1901-1909, 1954",
+   "why": "walk_game() (lines 1901-1909) has no caller in maturation_autonomy.py or selftest_maturation_autonomy.py and _route() accepts fx_walk_game=None (forwarded by resolve() at line 1210) without ever referencing it, unproved: needs a repository search for walk_game and fx_walk_game; smallest fix: delete walk_game and remove fx_walk_game from resolve() and _route() once a repository search confirms no external caller",
+   "fix": null
+  },
+  {
+   "id": "unreachable-pause-why-entries",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "_klass() (lines 2687-2728) and PAUSE_WHY (lines 2665-2684)",
+   "lines": "66, 152, 2669, 2678, 2695-2727",
+   "why": "PAUSE_WHY entries 'launch_retry' (line 2669) and 'disabled' (line 2678) are unreachable in _klass() because 'launch_retry' is caught by WAIT (lines 66, 2699) and 'disabled' is caught by PLANNED (lines 152, 2695) before the else branch (line 2727), unproved: needs a repository search for PAUSE_WHY; smallest fix: delete both entries from PAUSE_WHY once a repository search confirms no external reader expects them",
+   "fix": null
+  },
+  {
+   "id": "unused-module-repo-constant",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "module-level constant REPO (line 53)",
+   "lines": "53",
+   "why": "REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..')) at line 53 is never referenced in maturation_autonomy.py or selftest_maturation_autonomy.py, unproved: needs a repository search for REPO; smallest fix: delete line 53 if no other module imports maturation_autonomy.REPO",
+   "fix": null
+  },
+  {
+   "id": "designer-chain-except-unbound-on-import-error",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "designer_chain() (lines 331-341)",
+   "lines": "331-341",
+   "why": "not handled: a missing control or dispatcher module causes designer_chain() lines 332-340 to raise UnboundLocalError when evaluating C.Unreadable/D.ScheduleInvalid in its except tuple instead of catching ImportError and returning None; smallest fix: move the imports outside the try block or separate the ImportError handler before referencing C and D attributes",
+   "fix": null
+  },
+  {
+   "id": "selftest-leaks-world-tempdir",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.8",
+   "page_entry": "selftest_maturation_autonomy.py main() (lines 1196-1455)",
+   "lines": "selftest_maturation_autonomy.py:1198, 1454-1455",
+   "why": "selftest_maturation_autonomy.py line 1198 creates a temporary directory via tempfile.mkdtemp(prefix='maturation_autonomy_world_') and passes it to _SM.own_world(...) without saving or removing it in main()'s finally block (lines 1454-1455), leaving a leaked temp folder in /tmp on every selftest run; smallest fix: save the path and remove it with shutil.rmtree(..., ignore_errors=True) in finally:; COULD NOT LOOK: leaked bytes per run; static review cannot run the selftest; measure temp dir size after one selftest run",
+   "fix": null
+  }
+ ]
+}

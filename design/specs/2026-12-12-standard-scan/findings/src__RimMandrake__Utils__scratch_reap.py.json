@@ -1,0 +1,224 @@
+{
+ "file": "src/RimMandrake/Utils/scratch_reap.py",
+ "at": "2026-12-12T11:46:17-0800",
+ "bytes": 177549,
+ "page": "design/specs/2026-11-25-family-clean/boundary.md",
+ "test": "src/RimMandrake/Utils/selftest_scratch_reap.py",
+ "left_out": [],
+ "reader": "gemini",
+ "seconds": 571.6,
+ "state": "SCANNED",
+ "lines_read": 3439,
+ "findings": [
+  {
+   "id": "corpus-full-reload-every-60s",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> apply_rows() -> act() -> Ctx.refresh() -> ledger_mentions()",
+   "lines": "1466, 1482-1532, 1580-1587, 1727-1735",
+   "why": "Every CORPUS_REFRESH_S (60 s, line 1466) during an apply run, Ctx.refresh() (lines 1734-1735) resets _CORPUS and _VOCAB to None (also dropping _ENDED and _LAST at line 1486), forcing corpus()/_read_corpus() (lines 1482-1523), vocab() (lines 1526-1532), and _last_events() (lines 1580-1587) to re-read every ledger shard, item, closed item, handoff, and systemd unit from disk, materialize TOKEN.findall(text) lists across the whole ~100 MB corpus (line 1669), and replay every .jsonl line through is_live.lifecycle even for unchanged files (40-137+ full reloads across a 40-137 min run while holding _CORPUS, _VOCAB, match lists, and splitlines() together in RAM); smallest fix is caching per-file (st_ino, st_mtime_ns, st_size) with per-file text, token sets, and lifecycle state so 60 s refreshes re-read and re-index only changed files while streaming TOKEN.finditer (invalidation cost: one stat per corpus file per refresh); COULD NOT LOOK: seconds, disk bytes read, peak memory bytes, and daily totals; static review without execution; measure with /usr/bin/time -v, tracemalloc, and corpus reload counters during an hourly --apply run",
+   "fix": null
+  },
+  {
+   "id": "corpus-reads-expired-closed-and-handoffs",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.8",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> judge_all()/act() -> ledger_mentions() -> corpus()/vocab()",
+   "lines": "1509-1518, 1526-1532, 1638-1640, 1656-1660",
+   "why": "_read_corpus() (lines 1510, 1516-1518) reads every historical .md file in items/closed/ and handoffs/ into _CORPUS and vocab() (lines 1530-1531) tokenizes all of them, even though mention_blocks() (lines 1639-1640, 1656-1660) never blocks on any /items/closed/ or /handoffs/ file with st_mtime older than MENTION_DAYS (7 days) and no other caller of corpus() reads .md files (_last_events() at line 1586 filters f.endswith('.jsonl')), causing disk I/O, CPU tokenization, and memory to grow with all accumulated closed items and handoffs; smallest fix is filtering items/closed/*.md and handoffs/*.md by st_mtime >= now - MENTION_DAYS * 86400 via scandir entry stat in _read_corpus() before opening them; COULD NOT LOOK: expired file count, bytes read, memory bytes, seconds, and daily totals; static review without execution; count files and bytes older than 7 days in infrastructure/state/items/closed and handoffs and time _read_corpus() and vocab()",
+   "fix": null
+  },
+  {
+   "id": "live-snapshot-redundant-lenders-and-duplicates",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> Ctx.__init__() and Ctx.refresh() (2x per acted row in act() lines 2384 & 2446, every 20 s in sweep_fixtures/sweep_tmp, and each _tmp_flush)",
+   "lines": "579, 635-638, 659-734, 757-762, 771-781, 817, 829-835",
+   "why": "In every Live(now) snapshot, _name_token() line 835 unconditionally adds os.path.normpath(raw) to self.named bypassing _add()'s SYSTEM_PATHS filter (line 774) so /usr/*, /bin/*, /lib/*, and /etc/* from every process's argv/environ enter self.named, _repo_of()/_lenders() (lines 635-638, 659-734) have no per-snapshot memoization so every path in self.named re-walks shared ancestors up to / and re-reads the same objects/info/alternates file repeatedly, _fds_and_maps() (lines 761-762) calls add() twice per /proc/<pid>/maps line even without '\\012', and _name_token() (lines 832-834) calls _add(real, pid) after _add(normpath, pid) already resolved and appended real (plus O(k^2) list membership at line 579 and duplicate readlink(cwd) at line 817); smallest fix is deleting line 835, guarding line 762 on '\\012' in path, avoiding duplicate _add(real, pid), and memoizing visited directories in _repo_of() and visited repos in _lenders() per Live instance; COULD NOT LOOK: seconds, syscall counts, memory bytes of self.paths/self.named, and daily totals; static review without execution; profile Live(time.time()) on a live fleet host (selftest line 34 notes ~3 s per snapshot)",
+   "fix": null
+  },
+  {
+   "id": "tree-hashes-entries-when-signature-unused",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> measure() -> fixture_age_h(), sweep_fixtures(), sweep_tmp(), judge_all(), dirty_files()",
+   "lines": "410-456, 1229, 1276, 1426, 1761, 2286, 2638, 2650, 2773, 2932",
+   "why": "Tree.__init__ (lines 418, 443-444) formats, fsencodes, and SHA-256-hashes every entry in every walked tree (up to WALK_CAP = 3,000,000; line 2538 notes 1.13 M entries across 279 check trees) and re-lstats every subdirectory at line 413 after e.stat(follow_symlinks=False) at line 433, even though 7 of 11 Tree() call sites never call signature() (lines 1229, 1276, 1426, 2286, 2638, 2650, 2773, 2932) and judge_all()'s initial scan never uses row['sig'] because act() (lines 2386-2398) re-judges and overwrites it before pinned_holds(); smallest fix is adding need_sig: bool = False to Tree.__init__ (enabling SHA-256 only for act()'s re-judgment, pinned_holds(), and sweep_tmp()'s apply/flush walks) and carrying each subdirectory's stat result on the stack instead of calling os.lstat(cur) twice; COULD NOT LOOK: CPU seconds, wall seconds, and daily totals; static review without execution; profile Tree() with cProfile on a live hourly run",
+   "fix": null
+  },
+  {
+   "id": "sweep-tmp-five-full-walks-per-dir",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> run() line 3269 -> sweep_tmp() and _tmp_flush()",
+   "lines": "2596-2605, 2773-2809, 2855",
+   "why": "For every old eligible /tmp directory on --apply, sweep_tmp() performs 5 full recursive directory walks: Tree(p) (line 2773), keeps_work(p) via os.walk(p) (line 2777) immediately after Tree(p) walked every entry, an unconditional again = Tree(p) (line 2794) even when ctx.refresh() did not run at line 2792, Tree(pin) (line 2804) immediately after os.rename(p, pin), and Tree(pin) again in _tmp_flush() (line 2855); smallest fix is detecting bare repos (HEAD+objects+refs) during Tree so sweep_tmp() checks tree.nested/tree.saves instead of keeps_work(p), reusing tree as again when ctx.refresh() was skipped, and dropping the immediate post-rename Tree(pin) at line 2804 since _tmp_flush() verifies Tree(pin).signature() == sig at line 2855 before removal; COULD NOT LOOK: seconds, /tmp directory entry counts, and daily totals; static review without execution; compare phase_s['tmp'] and walked entry counts before and after on a live /tmp",
+   "fix": null
+  },
+  {
+   "id": "measure-fixtures-and-sessions-redundant-walks",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> run() -> sanity_start()/sanity_end() -> measure(), sweep_fixtures(), judge_all() -> judge_session()",
+   "lines": "1860, 1875, 2530-2553, 2607-2615, 2623-2645, 2926-2959",
+   "why": "Before any deletion occurs in one hourly --apply run, sanity_start -> measure() walks every fixture twice (handed_over()/keeps_work() at line 2947 plus fixture_age_h()/Tree() at line 2949) and walks every session dir in full (fixture_age_h(s) at line 2957 without short-circuiting young sessions even though it only tests age >= ttl_s()), then sweep_fixtures() re-globs fixture_dirs() (line 2623, also repeated at line 2732 and sanity_end) and walks every old fixture twice more (Tree() line 2638 plus handed_over()/keeps_work() line 2639, with duplicate owner_marked() at lines 2611 and 2496), and judge_session() walks every session dir again (line 1860) and walks every inner clone a third time (line 1875); smallest fix is folding bare-repo/save work detection into Tree, short-circuiting session staleness in measure() on the first entry inside ttl_s() starting with s.lstat(), removing the redundant owner_marked() call in handed_over(), and reusing pre-apply fixture/session discovery and walk data; COULD NOT LOOK: seconds, fixture/session entry counts, and daily totals; static review without execution; inspect phase_s['sanity'], phase_s['fixtures'], and phase_s['judge'] in last_run.json",
+   "fix": null
+  },
+  {
+   "id": "judge-clone-runs-git-on-already-held-clones",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> judge_all() -> judge_clone()",
+   "lines": "1826-1834",
+   "why": "In judge_clone() (lines 1826-1834), even when why = holds(p, 'clone', ctx, tree) + ctx.borrows.of(p) is already non-empty (such as a live process, borrower, ledger mention, mount, or a global hold blocking every clone), line 1827 still runs clone_state(p) (9-14 git subprocesses per clone) and line 1829 runs unpreserved_canon(p, tree.saves) (hashing every canonical save on disk plus 1-2 git cat-file -e calls per save), even though neither can change the REFUSE verdict, row['corrupt'] at line 1831 cannot become True when a non-corrupt hold exists, and alarms.log (line 3152) records only why[0]; smallest fix is returning refuse(row, why) immediately after line 1826 whenever why is non-empty; COULD NOT LOOK: seconds, count of held clones per run, and daily totals; static review without execution; count REFUSE rows with hold/borrow reasons and child_commands git calls in last_dry_run.json",
+   "fix": null
+  },
+  {
+   "id": "clone-state-three-ls-files-per-clone",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> judge_all()/act() -> judge_clone() -> clone_state()",
+   "lines": "1258, 1283, 1294, 1326, 1408-1410, 1437, 1443, 1448",
+   "why": "For every old clone evaluated (once in judge_all() and again in act() for every DELETE/ARCHIVE clone), clone_state() spawns 3 separate git ls-files subprocesses reading the full index \u2014 ls-files -z in filtered_paths() (line 1283), ls-files -s -z in gitlink_files() (line 1294), and ls-files -v -z at line 1437 \u2014 plus a 4th in orphan_files() (line 1258) or tmp_overcap() (line 1326), when a single git ls-files -s -v -z call returns the flag byte, 160000 gitlink mode, blob OID, and path for all of them; smallest fix is running git(c, 'ls-files', '-s', '-v', '-z') once in clone_state() and passing the parsed index to filtered_paths, gitlink_files, the index-flag check, orphan_files, and tmp_overcap; COULD NOT LOOK: seconds and daily totals; static review without execution; inspect last_dry_run.json child_commands['git ls-files']",
+   "fix": null
+  },
+  {
+   "id": "candidates-walks-and-rechecks-pruned-dirs",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> run() line 3284 -> judge_all() -> candidates()",
+   "lines": "311-348, 350-371, 2499-2523",
+   "why": "candidates() (lines 363-366) calls find_clones(r) (depth 8) across every root without pruning session dirs (seen), runner dirs (selftest_*, census_tmp_*, publish_check_*), or selftest litter dirs, descending into all of them only to discard their clones afterward while calling inside_selftest_litter(r, c) (O.shaped/O.git_fixture) and in_runner_dir(r, c) (owner_marked/owner_alive) repeatedly on the same ancestor dir for every inner clone (line 2488 notes 321 inner repos under census_tmp_*); smallest fix is passing a prune predicate to find_clones() that stops descending at seen sessions, runner-named/owner-marked fixture roots, and selftest litter roots before walking their subtrees; COULD NOT LOOK: seconds, skipped directory counts, and daily totals; static review without execution; time candidates() and count clones discarded at lines 364-366 on a live run",
+   "fix": null
+  },
+  {
+   "id": "unpreserved-canon-git-per-save",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> judge_all()/act() -> judge_clone() -> unpreserved_canon() -> mirror_holds()",
+   "lines": "477-495, 1829",
+   "why": "Every checkout carries tracked canonical .rws saves (line 493), and unpreserved_canon() (line 494) calls mirror_holds() (lines 477-489) on every one for every old clone (and again in act()), reading and SHA-1-hashing each save file from disk and spawning 1 git cat-file -e subprocess per save per mirror in origin_mirrors() (up to 2 subprocesses per save per clone); smallest fix is checking committed_saves() by (st_size, sha1) first or batching remaining save OIDs into one git cat-file --batch-check per mirror and caching verified mirror blob OIDs for the run; COULD NOT LOOK: canonical save count per checkout, seconds, and daily totals; static review without execution; inspect last_dry_run.json child_commands['git cat-file'] and count canonical_saves(tree.saves) per clone",
+   "fix": null
+  },
+  {
+   "id": "make-residual-skips-proved-cache",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> apply_rows() -> act() -> preserve() -> make_residual()",
+   "lines": "1308, 1322-1323, 2052-2067, 2083",
+   "why": "tmp_overcap() (lines 1322-1323) caches proved_objects() in _PROVED (comment notes 10.8 s for 416,687 objects on 2026-11-06), yet make_residual() (line 2083) calls proved_objects() directly without reading or populating _PROVED, so each over-cap clone archived via make_residual() in a run re-runs git rev-list --objects across every mirror and allocates duplicate bytes/str/splitlines/set buffers (while proved_objects() lines 2057-2059 also re-queries mirror tips already cached in mirror_tips()); smallest fix is sharing a cached_proved_objects() helper backed by _PROVED (reset in main() line 3402) across tmp_overcap() and make_residual(); COULD NOT LOOK: current mirror object count, peak memory bytes, seconds per run, and daily totals; static review without execution; count make_residual() calls per apply run and measure proved_objects() with tracemalloc and /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "under-misses-duplicate-exact-keys",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no boundary page for scratch_reap.py attached (attached boundary.md is for family_clean.py); docstring: 'Indexes of a sorted key list that are name or inside it' and 'borrowed: objects/info/alternates or a worktree .git file elsewhere points into it'",
+   "lines": "531-542, 640, 842, 979, 1003",
+   "why": "under(keys, name) (lines 535-537) uses if i < len(keys) and keys[i] == name instead of a while loop, returning at most 1 index for exact matches == name even though Borrows.keys (line 979) and Live.keys (line 640) hold duplicate keys: if Borrows.pairs has an internal entry targeting exact path t sorting before an external borrower targeting t, Borrows.of(t) (lines 1003-1006) skips the internal entry and returns [] instead of holding t, and Live.users() (lines 842-845) reports only 1 process instead of up to 3 when multiple processes share cwd == name; smallest fix is changing lines 536-537 to while i < len(keys) and keys[i] == name: out.append(i); i += 1; COULD NOT LOOK: frequency of duplicate exact target keys in live Borrows.pairs; static review without execution; inspect Borrows().pairs on a live host for duplicate target paths",
+   "fix": null
+  },
+  {
+   "id": "make-changed-git-show-per-commit",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> apply_rows() -> act() -> preserve() -> make_changed()",
+   "lines": "2149-2158",
+   "why": "make_changed() (lines 2152-2155) loops for sha in shas (up to CHANGED_CAP = 2000, line 175) and spawns 1 git show subprocess per commit while buffering each binary diff twice in memory (bytes in subprocess.run and decoded str in git() lines 288-291) before re-encoding to out; smallest fix is replacing the loop with a single git log --no-walk=unsorted --stdin -p --binary --no-ext-diff --no-textconv --no-color --diff-merges=first-parent --format=fuller streaming binary stdout directly into out; COULD NOT LOOK: typical len(shas), seconds, peak memory bytes, and daily totals; static review without execution; inspect rewritten_commits lengths in archived manifest.json files and time make_changed()",
+   "fix": null
+  },
+  {
+   "id": "make-index-state-cat-file-per-blob",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> apply_rows() -> act() -> preserve() -> make_index_state()",
+   "lines": "2132-2142",
+   "why": "make_index_state() (lines 2132-2142) starts 1 git cat-file blob <oid> subprocess per staged file and triple-buffers each blob (bytes from subprocess.run, decoded str in git() line 290, re-encoded bytes at line 2138); smallest fix is fetching all unique staged blob OIDs in one binary git cat-file --batch subprocess and streaming each blob while hashing it directly to top / oid; COULD NOT LOOK: staged file counts, blob sizes, seconds, peak memory bytes, and daily totals; static review without execution; measure make_index_state() on archived clones with staged changes",
+   "fix": null
+  },
+  {
+   "id": "make-bundle-update-ref-per-tip",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> apply_rows() -> act() -> preserve() -> make_bundle()",
+   "lines": "2034-2035",
+   "why": "make_bundle() (lines 2034-2035) loops for i, t in enumerate(tips) and spawns 1 git update-ref subprocess per tip instead of pinning all tips in a single git update-ref --stdin call; smallest fix is sending 'create refs/rm/{i} {t}\\n' for all tips to one git(src, 'update-ref', '--stdin', stdin=...) subprocess; COULD NOT LOOK: tip counts per archived clone, seconds, and daily totals; static review without execution; inspect tips list lengths in archived manifest.json files",
+   "fix": null
+  },
+  {
+   "id": "dead-ref-harmless-show-ref-per-tag",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> judge_all()/act() -> judge_clone() -> clone_state() -> unique_commits() -> dead_ref_harmless()",
+   "lines": "1011-1025, 1113-1120, 1157",
+   "why": "Inside unique_commits()'s loop over refs (line 1157), dead_ref_harmless() (line 1120) spawns 1 git show-ref -q --verify <ref> subprocess per dead tag per mirror in origin_mirrors(), even though mirror_tips() (line 1024) already runs git for-each-ref refs/tags/ on every mirror once per process; smallest fix is recording %(refname) alongside %(objectname) in mirror_tips() into a cached set and checking membership in O(1); COULD NOT LOOK: dead tag counts per run, seconds, and daily totals; static review without execution; count dead_refs occurrences in runs.jsonl",
+   "fix": null
+  },
+  {
+   "id": "preserve-reads-archive-file-twice-to-hash-and-copy",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "rm-scratch-reap.service (hourly --apply timer and --pressure-check) -> apply_rows() -> act() -> preserve()",
+   "lines": "2316-2321",
+   "why": "In preserve() (lines 2317-2319), each created archive file (bundles up to 5 GB, tars up to 2 GB) is read whole from local disk by sha256(f) and immediately read whole a second time by shutil.copyfile(f, tmp / f.name) before the required verification read of tmp / f.name; smallest fix is streaming f to tmp / f.name in 1 MB chunks while updating hashlib.sha256() in one pass while keeping the post-copy verification read intact; COULD NOT LOOK: archive bytes copied per run, seconds, and daily totals; static review without execution; sum archived file sizes in acts.jsonl and time the copy loop in preserve()",
+   "fix": null
+  },
+  {
+   "id": "make-index-state-skips-gitlink-replaced-by-file",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "no boundary page for scratch_reap.py attached; make_index_state() docstring: 'every index entry with its mode, and the staged blobs, by id'",
+   "lines": "2132-2138",
+   "why": "Line 2134 skips saving the staged blob whenever w[0] == ':160000' (old mode is gitlink), so in the rare case where a tracked submodule is replaced in the index by a regular file (w[1] == '100644', w[4] == 'T') and the worktree copy is then edited, that staged blob is omitted from staged.tar.gz; smallest fix is removing 'or w[0] == \":160000\"' because w[4] == 'D' already skips deletions and w[1] == '160000' skips staged gitlinks; COULD NOT LOOK: whether any workflow replaces a gitlink with a staged file; static review without execution; inspect git history for 160000-to-100644 typechanges",
+   "fix": null
+  },
+  {
+   "id": "sha256-repos-truncated-in-reflog-and-archive",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "no boundary page for scratch_reap.py attached; object_format() lines 258-270 supports sha256 repos",
+   "lines": "258-270, 1132, 2066, 2082, 2139",
+   "why": "Although object_format() (lines 258-270) explicitly supports sha256 repos, reflog_tips() (line 1132) checks len(w[1]) == 40 (dropping 64-char sha256 reflog entries), proved_objects() (line 2066) and make_residual() (line 2082) slice ln[:40] (truncating sha256 OIDs), and make_index_state() (line 2139) verifies staged blobs with hashlib.sha1 (failing on any staged file in a sha256 repo), left as polish because only a selftest fixture (wallsha256, line 335) is named as sha256; smallest fix is splitting on whitespace instead of slicing [:40] and choosing hash/OID length from object_format(); COULD NOT LOOK: whether non-fixture sha256 repos exist in reap roots; static review without execution; check reap roots for extensions.objectFormat=sha256",
+   "fix": null
+  },
+  {
+   "id": "main-does-not-reset-all-module-caches",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "no boundary page for scratch_reap.py attached; main() lines 3401-3403 cache reset",
+   "lines": "240, 1072, 1074, 1308, 2555, 3042, 3401-3403",
+   "why": "main() (lines 3402-3403) resets _CORPUS, _VOCAB, _MIRROR_TIPS, _CANON, and _ARCHIVE_ROOT, but does not reset _MAIN_KEYS (line 1074), _PROVED (line 1308), _COMMITTED_SAVES (line 2555), _FORMATS (line 240), _TRUE_TIP (line 1072), or _BEAT_DIR (line 3042), which leaves stale caches across multiple in-process main() calls (such as tests switching SCRATCH_REAP_MIRRORS) though CLI runs execute once per process; smallest fix is clearing all module caches in main() and resetting _BEAT_DIR in a finally block in run(); COULD NOT LOOK: whether any non-test caller invokes main() more than once per process; static review without execution; search repository for callers of scratch_reap.main",
+   "fix": null
+  },
+  {
+   "id": "unreferenced-local-symbols-lifecycle-ends-true-tip",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: COULD NOT LOOK",
+   "lines": "1031-1073, 1574-1575",
+   "why": "LIFECYCLE and ENDS (lines 1574-1575) and true_tip()/_ask_true_tip()/TRUE_TIP_S (lines 1031-1073, whose comment at line 1070 cites external callers 'the restart tidy and the pool watch') have no reference in scratch_reap.py or selftest_scratch_reap.py \u2014 unproved: needs a repository search for LIFECYCLE, ENDS, and true_tip before removing any dead symbol; COULD NOT LOOK: external repository callers; single-file static review; grep the repository for LIFECYCLE, ENDS, and true_tip",
+   "fix": null
+  }
+ ]
+}
