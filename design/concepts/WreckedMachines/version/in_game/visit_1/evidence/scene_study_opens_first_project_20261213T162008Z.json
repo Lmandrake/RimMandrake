@@ -1,0 +1,36 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T162008Z.json",
+ "stamp": "20261213T162008Z",
+ "components": [
+  {
+   "name": "start_study_opens_first_project",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "project_locked_names_the_wreck",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "researcher_studies_by_himself",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "study steps [0, 1, 1, 2, 2, 3]"
+  },
+  {
+   "name": "project_opens_and_is_finished_at_bench",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_study_never_on",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

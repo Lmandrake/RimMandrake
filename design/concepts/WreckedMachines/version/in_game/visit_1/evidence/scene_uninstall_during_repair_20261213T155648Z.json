@@ -1,0 +1,24 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T155648Z.json",
+ "stamp": "20261213T155648Z",
+ "components": [
+  {
+   "name": "start_uninstall_during_repair",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "uninstall_cancels_and_gives_back",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_complete_repair_carried_kludged",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

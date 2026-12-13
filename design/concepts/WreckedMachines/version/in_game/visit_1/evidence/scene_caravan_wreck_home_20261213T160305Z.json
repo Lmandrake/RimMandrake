@@ -1,0 +1,24 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T160305Z.json",
+ "stamp": "20261213T160305Z",
+ "components": [
+  {
+   "name": "start_caravan_wreck_home",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "caravan_brings_the_wreck_home",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: no Wrecked autoloom stands at the home cell 48 hours after the install order: at the cell ['Steel', 'ChunkSandstone', 'Plant_Bush', 'Plant_Bush', 'ChunkSandstone', 'ChunkSandstone', 'ChunkSandstone', 'ChunkSandstone', 'Steel', 'ChunkSandstone']; carried forms on this map []; the crew's last jobs [('LayDown', 'Wait_Wander'), ('Skygaze', 'GotoWander'), ('Skygaze', 'Skygaze'), ('Wait_Wander', 'GotoWander'), ('Wait_Wander', 'Skygaze'), ('Wait_Wander', 'Wait_Wander')]"
+  },
+  {
+   "name": "control_too_few_carriers_read_over",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

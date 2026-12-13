@@ -1,0 +1,36 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T155805Z.json",
+ "stamp": "20261213T155805Z",
+ "components": [
+  {
+   "name": "start_repair_needs_ground",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "plain_floor_refused_factory_floor_open",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "floor_laid_under_standing_wreck",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "carried_onto_factory_floor",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_cell_needs_no_floor",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

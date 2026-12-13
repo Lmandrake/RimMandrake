@@ -1,0 +1,23 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T162120Z.json",
+ "components": [
+  {
+   "name": "start_switch_machine_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "lines_off_give_machines_back",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_smelter_reads_the_same",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

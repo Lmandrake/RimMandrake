@@ -1,0 +1,24 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T161451Z.json",
+ "stamp": "20261213T161451Z",
+ "components": [
+  {
+   "name": "start_ruin_holds_wrecks",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "ruins_hold_wrecks_and_a_component",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "per map [1, 4, 2, 1, 4, 3]; kinds ['RM_WM_AutomatedAmmunitionPress_Wrecked', 'RM_WM_AutomatedCannery_Wrecked', 'RM_WM_AutomatedDistillery_Wrecked', 'RM_WM_AutomatedFishfarm_Wrecked', 'RM_WM_AutomatedMincer_Wrecked', 'RM_WM_MedicineGranulator_Wrecked', 'RM_WM_NeutroamineSynthesizer_Wrecked', 'RM_WM_PowerCell_Wrecked']"
+  },
+  {
+   "name": "control_ruin_placement_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

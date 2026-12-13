@@ -1,0 +1,24 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T155910Z.json",
+ "stamp": "20261213T155910Z",
+ "components": [
+  {
+   "name": "start_ruin_holds_wrecks",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: start: this mod's things already stand on the map"
+  },
+  {
+   "name": "ruins_hold_wrecks_and_a_component",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_ruin_placement_off",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}
