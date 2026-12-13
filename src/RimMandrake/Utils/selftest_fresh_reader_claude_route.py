@@ -38,6 +38,9 @@ GEMINI_SPENT = "Gemini slots are full"
 CLAUDE_SPENT = "Claude: no host has room on its plan account"
 MARKER = "MAKER-SECRET-9f3a1c"
 CLAUDE_MODEL = "sonnet"
+# The maker's session variables that ./publish reads for its stamp: written out here, so a name dropped from the code fails.
+MAKER_VARS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID",
+              "CODEX_THREAD_ID", "ANTIGRAVITY_CONVERSATION_ID")
 
 
 def launch_model(model):
@@ -464,8 +467,7 @@ class ClaudeRepair(Fixture):
 
         carried = []
         with patch("detached_helper.carry_session", side_effect=lambda s, c: carried.append((s, c)) or "/t.jsonl"), \
-                patch.dict(os.environ, {"CLAUDE_SESSION_ID": "caller-claude", "RM_ROLE_UNIT": "rm-caller-1",
-                                        "CODEX_THREAD_ID": "caller-codex"}):
+                patch.dict(os.environ, dict({v: MARKER + "-" + v for v in MAKER_VARS}, CLAUDE_SESSION_ID="caller-claude")):
             with self.assertRaisesRegex(B.CouldNotLook, "missing a changed file or its published flag"):
                 B.read_fix(self.root, self.store, self.sha, self.paths,
                            lambda _: self.fail("a sealed finding must not be read again"),
@@ -486,7 +488,7 @@ class ClaudeRepair(Fixture):
         self.assertEqual(kw["cwd"], str(self.root))
         self.assertEqual(kw["env"]["CLAUDE_SESSION_ID"], self.SESSION, "./publish stamps the repair as the reader's")
         self.assertEqual(kw["env"]["RM_INLINE_READER_REPAIR"], "1")
-        for var in ("RM_ROLE_UNIT", "CODEX_THREAD_ID", "CLAUDE_CODE_SESSION_ID"):
+        for var in MAKER_VARS:        # each one is planted in the caller's environment above
             self.assertNotIn(var, kw["env"], var)
         self.assertEqual(record["reader"]["provider"], "Claude")
 
