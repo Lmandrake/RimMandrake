@@ -55,7 +55,7 @@ def main():
         commit(repo, "2026-08-06T10:00:00-07:00", "root import", {"README.md": "a\nb\n"})
         commit(repo, "2026-08-06T23:30:00-07:00", "add mod and seat", {
             "src/Mod/About/About.xml": "<x/>\n", "CLAUDE.md": "rules\nThe Maturation Pipeline runs.\n",
-            "infrastructure/agents/BENCH.md": "seat\n", "infrastructure/agents/CHARTER.md": "c\n",
+            "infrastructure/agents/CONDUCTOR.md": "seat\n", "infrastructure/agents/CHARTER.md": "c\n",
             "skills/alpha/SKILL.md": "s\n", "art/pic.png": "notreallyapng"})
         commit(repo, "2026-08-08T09:00:00-07:00", "ledger: write", {
             "infrastructure/state/ledger/events/BENCH.jsonl": "1\n2\n3\n"})
@@ -145,9 +145,9 @@ def main():
         check(state2["added"] == 0 and state2["removed"] == 0, "state edits cancel over span 2 %r" % state2)
         check(c1["repo_at_end"]["mods"] == 1 and c1["repo_at_end"]["by_kind"].get("art") == 1, "repo kinds")
         ag = c1["agent_structure_at_end"]
-        check(ag["seats"] == ["BENCH"] and ag["skills"] == ["alpha"], "seats and skills %r" % ag)
+        check(ag["seats"] == ["CONDUCTOR"] and ag["skills"] == ["alpha"], "seats and skills %r" % ag)
         ag2 = c2["agent_structure_at_end"]
-        check(ag2["seats"] == ["BENCH", "RUNNER"] and ag2["skills"] == ["alpha", "beta"],
+        check(ag2["seats"] == ["CONDUCTOR", "RUNNER"] and ag2["skills"] == ["alpha", "beta"],
               "span-2 seats and skills %r" % ag2)
         check(ag["pipelines_named"] == ["Maturation Pipeline"], "pipelines %r" % ag["pipelines_named"])
         check(str(c1["sessions"]["conversation_records"]).startswith("UNMEASURED"), "span 1 has no record")
