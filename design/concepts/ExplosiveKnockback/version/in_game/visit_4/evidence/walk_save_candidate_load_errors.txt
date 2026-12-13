@@ -1,0 +1,137 @@
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-13 12:56:10.338  INFO [Verse] Loading game from file EK_V030_VISIT4_WALK_20261213B with mods:
+  - brrainz.harmony
+  - Ludeon.RimWorld
+  - Ludeon.RimWorld.Royalty
+  - Ludeon.RimWorld.Ideology
+  - Ludeon.RimWorld.Biotech
+  - Ludeon.RimWorld.Anomaly
+  - Ludeon.RimWorld.Odyssey
+  - adaptive.storage.framework (incompatible version)
+  - brrainz.rimbridgeserver
+  - LWM.DeepStorage
+  - neronix17.toolbox
+  - Owlchemist.CherryPicker (incompatible version)
+  - OskarPotocki.VanillaFactionsExpanded.Core
+  - EBSG.Framework
+  - Neronix17.OuterRim.Core
+  - ray1203.SimpleCameraSetting
+  - void.charactereditor
+  - mandrake.rm.gimmesomeslack (incompatible version)
+  - mandrake.rm.flowworks (incompatible version)
+  - mandrake.rm.explosiveknockback (incompatible version)
+  - mandrake.rm.hugethings (incompatible version)
+  - mandrake.rm.ignition (incompatible version)
+  - mandrake.rm.luminouspigment (incompatible version)
+  - mandrake.rm.biomes (incompatible version)
+  - mandrake.rm.patches (incompatible version)
+  - mandrake.rsw.armoury (incompatible version)
+  - mandrake.rsw.swbestiary (incompatible version)
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:10.881  WARN [Verse] [RM EnvironmentalHazards] def alias terrain-hash conflict: RUT_GaslightChemistry and RUT_BreaklightClear both claim saved hash 21517; give one an explicit fromHash.
+    at Verse.Log.Warning(String text) [0x19]
+    at RimMandrake.EnvironmentalHazards.RM_DefAliasPatches.EnsureBuilt() [0x1C8]
+    at RimMandrake.EnvironmentalHazards.RM_DefAliasPatches.Resolve(Type defType, String name) [0x0]
+    at RimMandrake.EnvironmentalHazards.RM_DefAliasPatches.BackCompatibleDefName_Postfix(Type defType, String& __result) [0xC]
+    at Verse.BackCompatibility.BackCompatibleDefName(Type defType, String defName, Boolean forDefInjections, XmlNode node) [0xFA]
+    at Verse.ScribeExtractor.DefFromNode(XmlNode subNode) [0x27]
+    at Verse.Scribe_Defs.Look(T& value, String label) [0x45]
+    at RimWorld.ScenPart.ExposeData() [0x0]
+    at RimWorld.ScenPart_PlayerFaction.ExposeData() [0x0]
+    at Verse.ScribeExtractor.SaveableFromNode(XmlNode subNode, Object[] ctorArgs) [0x1DD]
+    at Verse.Scribe_Deep.Look(T& target, Boolean saveDestroyedThings, String label, Object[] ctorArgs) [0x1CE]
+    at Verse.Scribe_Deep.Look(T& target, String label, Object[] ctorArgs) [0x0]
+    at RimWorld.Scenario.ExposeData() [0x4C]
+    at Verse.ScribeExtractor.SaveableFromNode(XmlNode subNode, Object[] ctorArgs) [0x1DD]
+    at Verse.Scribe_Deep.Look(T& target, Boolean saveDestroyedThings, String label, Object[] ctorArgs) [0x1CE]
+    at Verse.Scribe_Deep.Look(T& target, String label, Object[] ctorArgs) [0x0]
+    at Verse.Game.ExposeSmallComponents() [0x33]
+    at Verse.Game.LoadGame() [0x3E]
+    at Verse.SavedGameLoaderNow.LoadGameFromSaveFileNow(String fileName) [0xA1]
+    at Verse.Root_Play+<>c.<Start>b__1_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:10.900 ERROR [Verse] Could not load reference to Verse.ResearchProjectDef named Deathrest
+    at Verse.Log.Error(String text) [0x71]
+    at Verse.ScribeExtractor.DefFromNode(XmlNode subNode) [0x79]
+    at Verse.ScribeExtractor.DefFromNodeUnsafe(XmlNode subNode) [0x72]
+    at Verse.Scribe_Collections.Look(List`1& list, Boolean saveDestroyedThings, String label, LookMode lookMode, Object[] ctorArgs) [0x3BC]
+    at Verse.Scribe_Collections.Look(List`1& list, String label, Boolean saveDestroyedThings, LookMode lookMode, Object[] ctorArgs) [0xCD]
+    at Verse.Scribe_Collections.Look(Dictionary`2& dict, String label, LookMode keyLookMode, LookMode valueLookMode, List`1& keysWorkingList, List`1& valuesWorkingList, Boolean logNullErrors, Boolean saveDestroyedKeys, Boolean saveDestroyedValues) [0x139]
+    at Verse.Scribe_Collections.Look(Dictionary`2& dict, String label, LookMode keyLookMode, LookMode valueLookMode) [0x28]
+    at RimWorld.ResearchManager.ExposeData() [0x10]
+    at Verse.ScribeExtractor.SaveableFromNode(XmlNode subNode, Object[] ctorArgs) [0x1DD]
+    at Verse.Scribe_Deep.Look(T& target, Boolean saveDestroyedThings, String label, Object[] ctorArgs) [0x1CE]
+    at Verse.Scribe_Deep.Look(T& target, String label, Object[] ctorArgs) [0x0]
+    at Verse.Game.ExposeSmallComponents() [0xB1]
+    at Verse.Game.LoadGame() [0x3E]
+    at Verse.SavedGameLoaderNow.LoadGameFromSaveFileNow(String fileName) [0xA1]
+    at Verse.Root_Play+<>c.<Start>b__1_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:10.921 ERROR [Verse] Null key while loading dictionary of Verse.ResearchProjectDef and System.Single. label=progress
+    at Verse.Log.Error(String text) [0x71]
+    at Verse.Scribe_Collections.BuildDictionary(Dictionary`2 dict, List`1 keysWorkingList, List`1 valuesWorkingList, String label, Boolean logNullErrors) [0xB6]
+    at Verse.Scribe_Collections.Look(Dictionary`2& dict, String label, LookMode keyLookMode, LookMode valueLookMode, List`1& keysWorkingList, List`1& valuesWorkingList, Boolean logNullErrors, Boolean saveDestroyedKeys, Boolean saveDestroyedValues) [0x1AD]
+    at Verse.Scribe_Collections.Look(Dictionary`2& dict, String label, LookMode keyLookMode, LookMode valueLookMode) [0x28]
+    at RimWorld.ResearchManager.ExposeData() [0x10]
+    at Verse.ScribeExtractor.SaveableFromNode(XmlNode subNode, Object[] ctorArgs) [0x1DD]
+    at Verse.Scribe_Deep.Look(T& target, Boolean saveDestroyedThings, String label, Object[] ctorArgs) [0x1CE]
+    at Verse.Scribe_Deep.Look(T& target, String label, Object[] ctorArgs) [0x0]
+    at Verse.Game.ExposeSmallComponents() [0xB1]
+    at Verse.Game.LoadGame() [0x3E]
+    at Verse.SavedGameLoaderNow.LoadGameFromSaveFileNow(String fileName) [0xA1]
+    at Verse.Root_Play+<>c.<Start>b__1_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:16.165  INFO [Verse] [RimMandrake.FlowWorks] excavation load repair: 0 depth, 0 fill, 0 fluid key(s) fixed; 1 unused palette entry dropped.
+    at Verse.MapComponentUtility.FinalizeInit(Map map) [0xC]
+    at Verse.Map.FinalizeInit() [0x1C6]
+    at Verse.Map.FinalizeLoading() [0x1BD]
+    at Verse.Game.LoadGame() [0x21C]
+    at Verse.SavedGameLoaderNow.LoadGameFromSaveFileNow(String fileName) [0xA1]
+    at Verse.Root_Play+<>c.<Start>b__1_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:16.304  INFO [Verse] checking editor settings...
+    at CharacterEditor.CEditor.OnMapLoaded() [0xC] in C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\CharacterEditor\Source\CharacterEditor1.7\HarmonyPatches.cs:126
+    at Verse.Map.FinalizeInit() [0x1F3]
+    at Verse.Map.FinalizeLoading() [0x1BD]
+    at Verse.Game.LoadGame() [0x21C]
+    at Verse.SavedGameLoaderNow.LoadGameFromSaveFileNow(String fileName) [0xA1]
+    at Verse.Root_Play+<>c.<Start>b__1_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:16.304  INFO [Verse] bodysizes genes are active
+    at CharacterEditor.CEditor.OnSettingsChanged(Boolean updateRender, Boolean updateKeyCode) [0x0] in C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\CharacterEditor\Source\CharacterEditor1.7\CEditor.cs:1385
+    at CharacterEditor.CEditor.OnMapLoaded() [0xC] in C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\CharacterEditor\Source\CharacterEditor1.7\HarmonyPatches.cs:126
+    at Verse.Map.FinalizeInit() [0x1F3]
+    at Verse.Map.FinalizeLoading() [0x1BD]
+    at Verse.Game.LoadGame() [0x21C]
+    at Verse.SavedGameLoaderNow.LoadGameFromSaveFileNow(String fileName) [0xA1]
+    at Verse.Root_Play+<>c.<Start>b__1_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-13 12:56:16.323  INFO [Verse] [JawaBench] TPS marker game: session 2b48d4a5c2f74345856ccda8473bb100 seq 5 utc 2026-12-13T20:56:16.323Z
+    at Verse.Root.Update() [0x1A]
+    at Verse.Root_Play.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]

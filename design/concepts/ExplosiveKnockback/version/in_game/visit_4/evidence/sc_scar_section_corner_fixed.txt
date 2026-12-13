@@ -1,0 +1,4 @@
+UNDECIDED RM_KnockbackBlastCrater_20Wide at 84,67: own SW 46.2, SE 22.3, NW 34.8, NE 24.1; weakest SE at 0.48 of own; shots D:\RimTest\data\scratch\scar_corner\RM_KnockbackBlastCrater_20Wide_before.png, D:\RimTest\data\scratch\scar_corner\RM_KnockbackBlastCrater_20Wide_after.png
+PASS RM_KnockbackBlastScorch_20Wide at 118,67: own SW 56.8, SE 35.8, NW 48.6, NE 32.1; weakest NE at 0.57 of own; shots D:\RimTest\data\scratch\scar_corner\RM_KnockbackBlastScorch_20Wide_before.png, D:\RimTest\data\scratch\scar_corner\RM_KnockbackBlastScorch_20Wide_after.png
+VERDICT UNMEASURED
+[bridge split] 2.6 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.8 / outside calls 1.8 s

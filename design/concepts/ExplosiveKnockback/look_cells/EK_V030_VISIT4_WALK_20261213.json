@@ -1,0 +1,90 @@
+{
+ "cells": {
+  "calibration": {
+   "hash": "a5b1b74e8a1771bbc64259429cf78b293af2c22352d9119971b846d274e5c0cc",
+   "name": "calibration"
+  },
+  "closed_containers": {
+   "hash": "c4da714eac701ab2f4751709f319117d683383bbcd4354f6753b89eff285e9fe",
+   "name": "closed_containers"
+  },
+  "cover_breaks": {
+   "hash": "8a6d6bbe6a2b6fcc1903849f7bb322498e12fce423b88eb251424eb0129956f4",
+   "name": "cover_breaks"
+  },
+  "door_stop": {
+   "hash": "e24af45574aa0c3064fc24a401681548ff7aac30e497f79529f6c223e41b409c",
+   "name": "door_stop"
+  },
+  "gas_chain": {
+   "hash": "bad275ff4436f305604296231f25c9607b51c71307c45bb6e64b3c272df6f1bd",
+   "name": "gas_chain"
+  },
+  "goods_fly_wild": {
+   "hash": "7f70ef78411fff5da0e76a2e84f160f23d0687de05339a5d8b2411c1f96f3cda",
+   "name": "goods_fly_wild"
+  },
+  "goods_obstacles": {
+   "hash": "29117597807a0b3749f8659f9537be0600fdb2fa0a465a6976bee1ae2d83daec",
+   "name": "goods_obstacles"
+  },
+  "heavy_knock": {
+   "hash": "71b2015657bc22a02de756a607bb3f254554c655217de54ada494415e82adb18",
+   "name": "heavy_knock"
+  },
+  "in_air_at_save": {
+   "hash": "0d14205e902e2346e7f5640a91c073f0a59ca83ceec00fdf0260efd1331b08f1",
+   "name": "in_air_at_save"
+  },
+  "killed_by_blast": {
+   "hash": "4725298d4764296fe74d9a33242440aac7ce7c0de3f856be4c5371fb4b7fec6a",
+   "name": "killed_by_blast"
+  },
+  "open_storage": {
+   "hash": "8914f573d73ff1a9b8f51dcd961482cfc8fb72db41ce450feb3ef4eeabc932cb",
+   "name": "open_storage"
+  },
+  "over_sandbags": {
+   "hash": "bd1871303c940dbea8d5bf4c207c7ee778755f6b789557900306dbaa8557902f",
+   "name": "over_sandbags"
+  },
+  "pawn_hits_pawn": {
+   "hash": "171cc58925adc66c44ed320dd5a277b9794f2580cbc1f71044d13096f708b949",
+   "name": "pawn_hits_pawn"
+  },
+  "pit_colonist": {
+   "hash": "6b02e6036bee594ddc241edd57d45d49efcb48fe1f41ee5f99be92c283040736",
+   "name": "pit_colonist"
+  },
+  "sc_gas_chain_pawn_on_cover": {
+   "hash": "a96d4ff6dee75ccb8509d39694fd15e205e8153e2bbb96b2bdaa87fa0fe36215",
+   "name": "sc_gas_chain_pawn_on_cover"
+  },
+  "sc_pawn_arc_bruise_sizes": {
+   "hash": "80836f53a9be75cb66fa97cada0ea1b0d628b138f794728bd13888f3ab02c635",
+   "name": "sc_pawn_arc_bruise_sizes"
+  },
+  "sc_pawn_arc_carried_thing": {
+   "hash": "11f319767b1e4709fb1745c130d335435db9841b6b8e7ebd9bfa8fae61edbf2c",
+   "name": "sc_pawn_arc_carried_thing"
+  },
+  "sc_pawn_arc_sandbag_no_contact": {
+   "hash": "d0accb723e9349c6c0ac8dc7309a3a7065545307d56d1707fe40dd31bf5201ec",
+   "name": "sc_pawn_arc_sandbag_no_contact"
+  },
+  "shield_counter": {
+   "hash": "8dc4be8a7f8b3d43139d79ae20d12997ae63f17a4c91b7bab1d6f05c36e4e489",
+   "name": "shield_counter"
+  },
+  "storeroom_bomb_pit": {
+   "hash": "900ecc62df99219f3c93c688e85e0e2d86ea1fd66d90125a0f3dbc6cb19eccc1",
+   "name": "storeroom_bomb_pit"
+  },
+  "wall_stop": {
+   "hash": "c99c65373e537530bb8b9ba6fe42e90c3e9abd35e6e06ddfa8fbaffcf39d9e00",
+   "name": "wall_stop"
+  }
+ },
+ "save": "EK_V030_VISIT4_WALK_20261213",
+ "staged_at": "2026-12-13T12:35:26-08:00"
+}

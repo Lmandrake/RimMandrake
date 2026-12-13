@@ -1,0 +1,6 @@
+left a Playing test game (tick 5315) for the main menu
+start_debug_game_ready: {"success": true, "message": "RimWorld map data is available and is paused for automation.", "state": {"programState": "MapInitializing", "inEntryScene": false, "hasCurrentGame": true, "longEventPending": true, "paused": true, "timeSpeed": "Paused", "playable": false, "visualReady": false, "automationReady": false, "tick": 0}, "entry": {"success": true, "satisfied": true, "message": "RimWorld entr
+programState: Playing after 9s
+get_game_info: {"status": "game_loaded", "ticksGame": 1, "mapCount": 1, "selectedPawns": [], "operation": {"OperationId": "op_bba1fb7adc6442359dccecffa7b22105", "Status": "Completed", "Success": true, "DurationMs": 77}, "state": {"programState": "Playing", "hasCurrentGame": true, "paused": true, "timeSpeed": "Paused", "tick": 1}}
+started: True hasCurrentGame: True mapCount: 1 -> OK
+[bridge split] 9.6 s wall: load 5.4 / ticks 0.0 / reads 0.9 / other 0.0 / outside calls 3.3 s

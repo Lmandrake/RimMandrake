@@ -1,0 +1,12 @@
+ROW                          STATUS     DETAIL
+W_PRECONDITIONS              PASS       small list, 27 active mods, storeroom stocked (frame arms only)
+FRAME_BUDGET                 PASS       -1.1% over mod off; on p99 45.9 ms (553 rows, 10 in the air), mod off p99 46.4 ms (554 rows), PASS at most +10%; on: 21 arm(s), p99s [40.2, 51.0, 47.1, 48.0, 59.6, 59.8, 45.5, 45.6, 44.6, 45.4, 40.8, 44.7, 45.9, 48.7, 46.4, 49.1, 44.7, 47.0, 46.4, 45.3, 45.0]: FRAME frames=685 probeRows=685 paused=1 wall=11.68s worstMs=81.4 meanMs=17.0 maxInAir=11 window=0.5-10s windowRows=554 windowP99Ms=40.2 pat
+evidence: D:\ClaudeWork\rimmandrake\ek_proof\walk_storeroom_raid_20261213T123809.json   throwaway saves: ['EK_WALK_RAID_BASE_20261213T123809']
+[bridge split] 626.4 s wall: load 2.3 / ticks 0.0 / reads 4.5 / other 11.5 / outside calls 608.0 s
+[bridge split] WARN 223 calls of rimworld/get_ui_state (3.4 s): batch them
+[bridge split] WARN 151 calls of jawa/static_call (2.2 s): batch them
+[bridge split] WARN 129 calls of rimworld/set_time_speed (1.7 s): batch them
+[bridge split] WARN 126 calls of jawa/explosion_at (3.6 s): batch them
+[bridge split] WARN 108 calls of jawa/mod_settings_field (2.9 s): batch them
+[bridge split] WARN 84 calls of jawa/time_clock (1.1 s): batch them
+[bridge split] WARN 82 calls of rimworld/get_game_info (1.0 s): batch them

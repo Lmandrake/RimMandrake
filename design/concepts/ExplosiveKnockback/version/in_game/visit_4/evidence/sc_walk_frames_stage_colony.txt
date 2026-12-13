@@ -1,0 +1,9 @@
+build Wall:96,37;Wall:96,38;Wall:96,39;Wall:96,40;Wall:96,41;Wall:96,42;Wall {'placed': 23, 'survived': 23, 'error': None}
+build LWM_WeaponsLocker:98,40 {'placed': 1, 'survived': 1, 'error': None}
+build ShelfSmall:98,42;Shelf:101,42 {'placed': 2, 'survived': 2, 'error': None}
+build RM_PitCover_WovenScrap:102,36 {'placed': 1, 'survived': 1, 'error': None}
+goods read back: [('Cloth', 101, 42), ('MedicineIndustrial', 101, 42), ('Silver', 102, 42), ('ComponentIndustrial', 102, 42), ('Beer', 98, 42), ('Chocolate', 98, 42), ('Gun_Autopistol', 98, 40), ('Gun_Revolver', 98, 40), ('Steel', 101, 41), ('WoodLog', 99, 41), ('Cloth', 102, 39)]
+pawns: [('Human47341', 101, 40), ('Human47345', 100, 39), ('Human47349', 98, 38), ('Human47353', 103, 43), ('Human47357', 102, 36)]
+STAGED EK_WALK_SMALL_COLONY_20261213T1238   --storeroom 97,37,7,7 --cover 102,36 --gas 100,41 --save EK_WALK_SMALL_COLONY_20261213T1238
+[bridge split] 21.9 s wall: load 0.4 / ticks 0.3 / reads 0.7 / other 16.0 / outside calls 4.6 s
+[bridge split] WARN 245 calls of jawa/destroy_batch (15.6 s): batch them
