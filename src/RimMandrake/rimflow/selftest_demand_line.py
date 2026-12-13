@@ -156,8 +156,10 @@ def t_demand_line_lists_each_wait_with_its_end_event():
     with tempfile.TemporaryDirectory(prefix="rm-unit-demand-") as tmp:
         env, plan, frame, _plan_dir = _seed_env(Path(tmp), codex_left=20.0)
         offers = [
-            {"item": "JOB_CODEX_1", "provider_order": "codex", "codex_only": True, "needs": "offline",
-             "since": NOW - 900},
+            # An order with the user's words (provider_user): a bare mark is a preference that the router hands away
+            # while Codex is out for over a day (work_router.stale_order), and so is no wait.
+            {"item": "JOB_CODEX_1", "provider_order": "codex", "provider_user": True, "codex_only": True,
+             "needs": "offline", "since": NOW - 900},
             {"item": "JOB_GENERAL_1", "provider_order": None, "codex_only": False, "needs": "bridge",
              "host_no": {"Archmagi": "bridge held"}, "since": NOW - 300},
             {"item": "JOB_ART_1", "provider_order": None, "codex_only": False, "art": True, "picture": False,
@@ -240,8 +242,8 @@ def t_demand_never_changes_the_plan():
     with tempfile.TemporaryDirectory(prefix="rm-unit-nochange-") as tmp:
         env, _plan, frame, plan_dir = _seed_env(Path(tmp), codex_left=20.0, codex_reset=RESET_10H, codex_burn=0.5)
         offers = [
-            {"item": f"JOB_CX_{i}", "provider_order": "codex", "codex_only": True, "needs": "offline",
-             "since": NOW - 600 * i}
+            {"item": f"JOB_CX_{i}", "provider_order": "codex", "provider_user": True, "codex_only": True,
+             "needs": "offline", "since": NOW - 600 * i}
             for i in range(1, 15)
         ]
         snap = _snapshot(offers=offers)
