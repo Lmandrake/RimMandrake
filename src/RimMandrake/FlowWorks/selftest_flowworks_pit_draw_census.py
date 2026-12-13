@@ -32,12 +32,14 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, ".."))          # src/RimMandrake
 REPO = os.path.normpath(os.path.join(SRC, "..", ".."))
 
-DRAW = re.compile(r"Graphics\.DrawMesh|DrawMeshNow|drawBatch\.DrawMesh|DrawMeshNowOrLater|"
+# Treat qualified DrawMesh calls as candidates regardless of the receiver name.
+DRAW = re.compile(r"Graphics\.DrawMesh|DrawMeshNow|\.\s*DrawMesh\s*\(|DrawMeshNowOrLater|"
                   r"override void (DrawAt|PostDraw|DynamicDrawPhaseAt|DrawWorker)\(")
 SKIP = ("/SelfTest/", "/obj/", "/bridgetools/", "/Tools/")
 
@@ -199,14 +201,14 @@ def read(rel, rev=None):
     return open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else ""
 
 
-def hits():
+def hits(src=SRC):
     out = []
-    for root, _, files in os.walk(SRC):
+    for root, _, files in os.walk(src):
         for f in files:
             if not f.endswith(".cs"):
                 continue
             p = os.path.join(root, f)
-            rel = os.path.relpath(p, SRC).replace(os.sep, "/")
+            rel = os.path.relpath(p, src).replace(os.sep, "/")
             if any(s in "/" + rel for s in SKIP):
                 continue
             if DRAW.search(open(p, encoding="utf-8", errors="replace").read()):
@@ -318,9 +320,20 @@ def main(argv):
     for k, v in list(OVERLAY_PATHS.items()) + list(THING_CLASSES.items()):
         if not v:
             bad.append("unnamed path: " + k)
-    # plants: each must go red
+    # Run the planted drawer through the same file scan as the real census.
+    planted_path = "Planted/Source/RM_NewOverlay.cs"
+    with tempfile.TemporaryDirectory() as plant_root:
+        source = os.path.join(plant_root, planted_path)
+        os.makedirs(os.path.dirname(source))
+        with open(source, "w", encoding="utf-8") as plant:
+            plant.write("class RM_NewOverlay { void Render(DrawBatch batch, Mesh mesh, Matrix4x4 matrix, "
+                        "Material mat) { batch.DrawMesh(mesh, matrix, mat); } }")
+        planted_hits = hits(plant_root)
+    unclassified = check(found + planted_hits, SITES, ROUTES)
+    if not any(msg.startswith("UNCLASSIFIED draw site: " + planted_path + " ") for msg in unclassified):
+        bad.append("CAN-FAIL: the plant (an unclassified draw site) stayed green")
+    # The remaining plants must also go red.
     plants = {
-        "an unclassified draw site": check(found + ["Planted/Source/RM_NewOverlay.cs"], SITES, ROUTES),
         "a removed route": check(found, SITES, ROUTES + [("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"NO_SUCH_ROUTE_PLANTED", "planted")]),
         "a stale row": check(found, dict(SITES, **{"Gone/Source/RM_Gone.cs": GATE}), ROUTES),
         "a ghost bubble (vanilla VatBubble, mean alpha ~0.29, opaque rim)": bubble_alpha_bad([255] * 6 + [64] * 94),
