@@ -123,6 +123,8 @@ def t_each_game_is_judged_by_the_copies_it_deploys_from(e):
                                                                     (0, {"attempt": "B1"}))[1]
     with open(e.game_dll, "rb") as f:
         kept = f.read()
+    with open(e.inbox, "rb") as f:
+        kept_inbox = f.read()
     try:
         e.CI.write_fixture(e.game_dll, e.C.wanted(e.sha1))     # on Steve1's game only: Steve2 cannot use it
         j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
@@ -137,7 +139,18 @@ def t_each_game_is_judged_by_the_copies_it_deploys_from(e):
         e.T.admit({}, host=e.T.STEVE2)
         check(sent2 == [(e.T.STEVE2, j["id"])] and e.ran_at(j["id"]) == e.sha1,
               "on Steve2, a build tied job whose companion is on Steve2's own game runs at its own sha: %s" % sent2)
+        with open(e.game_dll, "wb") as f:
+            f.write(kept)
+        os.remove(e.game2_dll)
+        e.CI.write_fixture(e.inbox, e.C.wanted(e.sha1))
+        sent2.clear()
+        j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
+        e.T.admit({}, host=e.T.STEVE2)
+        check(sent2 == [(e.T.STEVE2, j["id"])] and e.ran_at(j["id"]) == e.sha1,
+              "on Steve2, a build tied job whose companion is only in the shared inbox runs at its own sha: %s" % sent2)
     finally:
+        with open(e.inbox, "wb") as f:
+            f.write(kept_inbox)
         e.T.remote = real
         with open(e.game_dll, "wb") as f:
             f.write(kept)
@@ -521,7 +534,7 @@ def main():
         return sha
 
     e = types.SimpleNamespace(T=T, S=S, C=C, repo=repo, tool=tool, sha1=sha1, sha_new=sha_new, started=started, pending=pending,
-                              commit=commit, same=same, ran_at=ran_at, CI=CI, game_dll=game_dll,
+                              commit=commit, same=same, ran_at=ran_at, CI=CI, game_dll=game_dll, inbox=inbox,
                               game2_dll=os.path.join(steve, "game_b", "BridgeTools", "JawaBench", CI.DLL_NAME))
     t_a_chains_job_follows_origin_main(e)
     sha_new = t_a_follower_waits_for_its_companion(e)
