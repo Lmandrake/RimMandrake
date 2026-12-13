@@ -1,0 +1,5 @@
+site 150,150: flat grey in the game's frame 2.18%, in the capture 2.30%
+COULD NOT LOOK site 164,150: the grove was not planted
+COULD NOT LOOK site 178,150: the grove was not planted
+MATCH: the capture shows what the game's frame shows
+[bridge split] 9.6 s wall: load 0.0 / ticks 6.8 / reads 0.0 / other 0.5 / outside calls 2.3 s
