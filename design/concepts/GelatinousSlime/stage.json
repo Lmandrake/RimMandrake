@@ -781,6 +781,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796903982: stage 3 done"
+  },
+  {
+   "at": "2026-12-13T23:44:13Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "4206054 of 4000000 spent; run rm-role-designercodex-1797205291 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-13T23:44:13Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1797205291, stage 4, budget 4000000"
+  },
+  {
+   "at": "2026-12-13T23:51:42Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1797205291: stage 4 done"
+  },
+  {
+   "at": "2026-12-13T23:51:42Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 23 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -1103,6 +1127,35 @@
    "run": "rm-role-designercodex-1796903982",
    "stage": 3,
    "summary": "Revalidated the reopened GelatinousSlime 0.1.0 scene contract and all ten coverage repair claims. The terminal caravan arm uses the authored slime tile where film progresses, with ordinary country as the control. The legacy ground scene compares both untagged donor terrains with tagged primary terrain and ordinary ground. Gate A, the scene and floor checks, and the Contact film showcase set pass. Coverage judgment and runtime proof remain pending."
+  },
+  {
+   "at": "2026-12-13T23:51:42Z",
+   "inputs": {
+    "exam": "38b7d9efab47347c3d949eda883c4cdfb0fe7c92704ae5bc5d0c49e8166a9300",
+    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
+    "scenes": "3e2235773afe411b97e12400869cf559d0a92783c6ba1565b4d2d6dad9c5bcd0",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd"
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_exam.md": "9ab40347c469e9254d2319d339cc8b55ca33a7ed72b6ff0abdd3d0f35d911553"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "46f250a9c748db3fbb2cbeb8d98b33da9ebfcbb4",
+    "floor": "46f250a9c748db3fbb2cbeb8d98b33da9ebfcbb4",
+    "root": "46f250a9c748db3fbb2cbeb8d98b33da9ebfcbb4",
+    "scenes": "46f250a9c748db3fbb2cbeb8d98b33da9ebfcbb4",
+    "sheet": "46f250a9c748db3fbb2cbeb8d98b33da9ebfcbb4",
+    "tree": "46f250a9c748db3fbb2cbeb8d98b33da9ebfcbb4"
+   },
+   "run": "rm-role-designercodex-1797205291",
+   "stage": 4,
+   "summary": "GelatinousSlime 0.1.0 passed the cold-reader exam. The Stage 3 scene repair left every tree and sheet section read by the exam unchanged. The retake tool carried all 23 independent Opus verdicts forward and regenerated the read map. Both Readers matched all 23 expectations, with zero core false accepts and no Challenger misses. The rain-water control missed e13, which both Readers rejected on the full design. Coverage judgment and runtime proof remain pending."
   }
  ],
  "runner": "codex",
@@ -1270,10 +1323,18 @@
     "input_tokens": 573162,
     "output_tokens": 2802
    }
+  },
+  {
+   "run": "rm-role-designercodex-1797205291",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 650124,
+    "output_tokens": 3829
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }
