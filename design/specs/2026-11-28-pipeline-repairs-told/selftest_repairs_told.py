@@ -59,6 +59,20 @@ def t_settled_mod_owed_and_closed_rows_do_not_count():
     check("settled_mod_owed_and_closed_rows_do_not_count", ok is True)
 
 
+def t_a_pipeline_ticket_behind_an_off_switch_counts():
+    """An open pipeline or machine ticket whose lane row reads `off` is a repair that waits, not a repair that is done.
+    Measured 2026-12-12 5:12 PM PST: with the whole ticket lane switched off (family:list_dispatch, since 2:42 PM) the
+    check raised 'pipeline repairs complete' while 13 open tickets read off, OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW,
+    LIVE_RESTORE_RM_POOL_ROOM and three RIMMANDRAKE_FIX_TIP_CHECK_RED_* among them. A mod ticket behind the same switch
+    still does not count."""
+    items = world(OPS_X=it("proposed", home="pipeline:dispatch"), NOHOME=it("proposed"),
+                  MODT=it("proposed", home="mod:Pyrelands"))
+    rows = {"OPS_X": {"decision": "off"}, "NOHOME": {"decision": "off"}, "MODT": {"decision": "off"}}
+    ok, line = R.repairs(items, reading(rows), NOW)
+    check("a_pipeline_ticket_behind_an_off_switch_counts",
+          ok is False and "OPS_X off" in line and "NOHOME off" in line and "MODT" not in line)
+
+
 def t_a_partial_reading_is_could_not_look():
     """A reading that a run-now (--only) tick wrote with no full tick under it (list_dispatch.run_now_reading) holds a
     few rows, not the lane: never "complete" (2026-11-29 4:03 AM PST, RIMMANDRAKE_KEEP_LANE_RECORD_ONLY_TICK_READ_ALL_CLEAR)."""

@@ -33,11 +33,13 @@ TOLD = {"first": "TOLD HIM: repairs complete", "second": "TOLD HIM: bundle media
 # Nov 28 is the first full Pacific day of the repaired lane.
 FIRST_DAY = _dt.date(2026, 11, 28)
 PACIFIC = "America/Los_Angeles"
-# A lane row in one of these states waits on something named (a date, a block, a route, a mod's own pipeline, an off
-# switch) or is closed: it is not live, ready or stopped. Any other word counts, an unknown word included, so a new
-# state of the lane can only delay the line, never send it early.
+# A lane row in one of these states waits on something named (a date, a block, a route, a mod's own pipeline) or is
+# closed: it is not live, ready or stopped. Any other word counts, an unknown word included, so a new state of the lane
+# can only delay the line, never send it early. `off` is not in the list: an open pipeline or machine ticket behind an
+# off switch is a repair that waits. 2026-12-12 5:12 PM PST: with the whole lane off (family:list_dispatch) every open
+# ticket read `off` and the line 'pipeline repairs complete' was raised with 13 such tickets open.
 SETTLED = ("waiting", "blocked", "waits_on", "routed", "reshape", "close", "closed_by_check", "mod_work", "walk_wait",
-           "held", "off")
+           "held")
 NOT_PIPELINE_KINDS = ("mod", "game", "fix")       # list_home.KINDS that are not pipeline or machine
 CLOSED = ("done", "dropped", "superseded")
 # MAX_AGE_MIN: a lane reading older than this says nothing about now. Danger: a frozen lane (rm-list-dispatch.timer
