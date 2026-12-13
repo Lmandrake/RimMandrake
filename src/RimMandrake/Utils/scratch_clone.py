@@ -1304,6 +1304,9 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
     # Judged against the mirror's main, never the clone's own origin/main (a --shared clone's ref is days stale).
     # Batched in O(1) cat-file subprocesses (OPS_SEATS_READING_RESTORE_IMJA_SQKP, 2026-12-09T23:43:49Z).
     paths = _filter_noise_on_mirror(c, paths, tips[0], skip=deleted)
+    # A conversations/ record is kept beside the pool (transcript_kept), as the pool's own reading does: a Codex fresh-reader
+    # clone holding only its transcript rang disk.pool_breach 2026-12-13T11:54Z (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL).
+    paths = [p for p in paths if p in deleted or not transcript_kept(c, p)]
     newest = 0.0
     for p in paths:
         try:

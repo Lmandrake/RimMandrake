@@ -262,6 +262,23 @@ def t_clone_unlanded_skips_unchecked_and_creating_clones(work: Path, scr: Path, 
           f"stale creating lock after holder exits still reads dirty: {sc.clone_unlanded(lk)}")
 
 
+def t_a_scratch_clones_only_residue_is_a_transcript(work: Path, scr: Path, plant) -> None:
+    """OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-13T11:54Z: a Codex fresh-reader clone under scratch/BENCH held one
+    untracked conversations/*.md and rang disk.pool_breach; the pool path keeps such a record (transcript_kept), the scratch
+    path did not. A record is kept, then not dirty; any other file beside it still is."""
+    import scratch_reap as sr
+    sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
+    sr._TRUE_TIP.clear()
+    os.environ["RM_POOL_ROOT"] = str(BASE / "pool_for_scratch_transcript")
+    c = plant("transcript_only")
+    (c / "conversations").mkdir(exist_ok=True)
+    (c / "conversations" / "2026-12-13-1051-23e42e5b.md").write_text("a fresh reader's record\n")
+    check(sc.clone_unlanded(c)[0] == [], f"a transcript alone strands no scratch clone: {sc.clone_unlanded(c)}")
+    check(len(list((BASE / "transcripts").glob("2026-12-13-1051-23e42e5b-*.md"))) == 1, "and its bytes are kept")
+    (c / "conversations" / "w.txt").write_text("not a record\n")
+    check(sc.clone_unlanded(c)[0] == ["1 dirty file(s)"], f"a non-record beside it still strands: {sc.clone_unlanded(c)}")
+
+
 def main() -> int:
     BASE.mkdir(parents=True)
     try:
@@ -973,6 +990,7 @@ def main() -> int:
         t_a_published_twin_whose_shard_context_moved_is_landed(work, scr, plant)
         t_clone_unlanded_batches_mirror_blob_checks(work, scr, plant)
         t_clone_unlanded_skips_unchecked_and_creating_clones(work, scr, plant)
+        t_a_scratch_clones_only_residue_is_a_transcript(work, scr, plant)
         sr_git, sr.git = sr.git, lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "fatal: planted")
         try:
             check("unreadable" in " ".join(sc.clone_unlanded(scr / "pushed")[0]), "a clone that cannot be read is held, not clean")
