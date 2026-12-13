@@ -1,0 +1,69 @@
+{
+  "file": "src/RimMandrake/rimflow/control_settings.py",
+  "findings": {
+    "alias-bounds-break-deployed-mirrors": {
+      "verdict": "fixed",
+      "sha": "1c67da7c698bd90652b0c996ccaa8d2fbfb27aab",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_presence_alias_ranges_keep_deployed_readers_readable",
+      "evidence": "Aligned slot_allocator.presence.afk_min (1..240), slot_allocator.conductor_window.open_min (1..240), slot_allocator.presence.bench_min (1..240), and role_schedule.seat_restart.bench.backstop_human_idle_s (60..14400) to the common deployed-reader range and preserved whole-minute and conflict refusal causes in _validate."
+    },
+    "census-overlay-step-ignores-source": {
+      "verdict": "fixed",
+      "sha": "978183fa339a33314abef4f9346037080352b8cd",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_census_overlay_is_scoped_to_its_source",
+      "evidence": "Keyed step_keys by (d.step, Path(d.source).name) in _legacy_readers and matched literal source= kwargs against each dict taint filename; full-repo control_settings.py census exits 0."
+    },
+    "batch-reads-run-2n-sqlite-queries": {
+      "verdict": "fixed",
+      "sha": "a21bd7c3fee1a0c5225418bbe06bc2ad5f4e249f",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_batch_reads_fetch_settings_once",
+      "evidence": "Added _stored_many(decls, conn) checking sqlite_master once and querying settings in one WHERE name IN (...) statement; routed read_snapshot, read_snapshot_and_advancing, and overlay_step through it (measured 1 table probe and 1 settings fetch per batch call)."
+    },
+    "undo-crashes-on-alias-act": {
+      "verdict": "fixed",
+      "sha": "2843193d8b4a0baf6ebf280be50076e30241de31",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_undo_of_legacy_alias_act_is_refused_without_a_crash",
+      "evidence": "Refused legacy alias acts in undo_in_transaction with C.Refused naming the alias, canonical setting, and pipe set command, and guarded fetchone() for None before reading row['act']."
+    },
+    "boundary-life-cycle-false-census-claim": {
+      "verdict": "fixed",
+      "sha": "962166548a194c5d9726ecddd79368784ff76223",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_retired_rows_are_outside_the_repo_census",
+      "evidence": "Updated design/specs/2026-11-29-one-control-store/boundary.md LIFE CYCLES and the comment in control_settings.py to state accurately that retired rows stay in control.db unread by setting()/settings() while census checks only the repo."
+    },
+    "read-snapshot-with-rev-reads-copy-twice": {
+      "verdict": "fixed",
+      "sha": "da68580c6dc014e2495f43c0bdd6152cb6a7bad2",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_read_snapshot_with_rev_reads_copy_once",
+      "evidence": "Red: read_snapshot(..., with_rev=True) called SNAP.read_copy() twice (expected 1, got 2) and risked tearing values against rev. Fix: read doc = SNAP.read_copy() once and pass doc=doc to SNAP.snapshot_settings; green with 1 read_copy call and matching rev."
+    },
+    "read-snapshot-and-advancing-skips-aliases": {
+      "verdict": "fixed",
+      "sha": "f7e4d1b44b69cd46d6b691600da16695b31a1610",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_read_snapshot_and_advancing_resolves_aliases",
+      "evidence": "Red: read_snapshot_and_advancing raised SettingMissing for slot_allocator.presence.bench_min on a canonical-only snapshot. Fix: shared _snapshot_values(names, SNAP, doc) helper between read_snapshot and read_snapshot_and_advancing; green with derived alias values and single copy read."
+    },
+    "legacy-readers-loop-invariant-and-memory": {
+      "verdict": "fixed",
+      "sha": "278ba2cdd27211d7ae59012954bfc1e1924789a6",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans",
+      "evidence": "Measured 4,093 tracked Python files (60.06 MB) retained in candidates past AST parsing and 378 declarations re-sorted per file. Red: weakref to unrelated source text stayed alive after AST parsing. Fix: dropped lingering text local, deleted candidates after AST parsing, skipped empty accesses, and pre-grouped sorted declarations by source filename outside the file loop."
+    },
+    "seed-fixture-store-reparses-and-commits-per-step": {
+      "verdict": "fixed",
+      "sha": "53afb63cccc17503ddc666c7b6ffe0392e145bdc",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_seed_fixture_store_reads_each_source_once_in_one_txn",
+      "evidence": "Measured seed_fixture_store before fix: 455.8 ms, 40 JSON parses for 11 unique files, 32 SQLite transactions. Red test failed at (40, 11). Fix: hoisted sources cache across steps and batched all unseeded steps into one C.txn(p); measured after fix: 26.7 ms, 11 JSON parses, 1 transaction."
+    },
+    "owner-holds-corrupt-extra-not-setting-unreadable": {
+      "verdict": "fixed",
+      "sha": "9921ed53dfd440376ef7b9eebb7041478205746e",
+      "test": "src/RimMandrake/rimflow/selftest_control_settings.py::t_corrupt_owner_hold_extra_raises_setting_unreadable",
+      "evidence": "Red: corrupt switches.extra ('{corrupt') raised unhandled JSONDecodeError instead of SettingUnreadable. Fix: wrapped json.loads and dict type check in _owner_holds_from_switches to raise SettingUnreadable naming owner_holds.mods; green for setting(), read_snapshot(), and settings()."
+    },
+    "replay-holds-two-copies-of-acts-jsonl": {
+      "verdict": "not_worth_it",
+      "why": "Measured infrastructure/state/control/acts.jsonl at 993,931 bytes (998 acts); S.restore() completed in 0.844 s with 4.10 MB peak traced memory (tracemalloc). control_settings.py restore is a manual disaster-recovery CLI, not a hot or recurring path, so ~2 MB transient line-buffer memory is not worth the risk of changing replay line-splitting semantics."
+    }
+  }
+}
