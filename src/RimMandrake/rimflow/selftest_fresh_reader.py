@@ -71,6 +71,17 @@ def t_existing_reader_checks_still_work():
         expected = [] if sealed else [(SHA, [PATH])]
         assert rc == 0 and seen == expected, "wrong historic check route (sealed=%s): %s %s" % (sealed, rc, seen)
 
+    second = "src/b.py"
+    words = shlex.split(f.effect(SHA, [PATH, second])[len("cmd:"):])
+    for sealed in (False, True):
+        expected = [second] if sealed else [PATH, second]
+        with patch.object(f, "current_completed", side_effect=lambda root, path: sealed and path == PATH), \
+                patch.object(f, "holds", side_effect=lambda sha, paths: int(second in paths)) as holds, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            rc = f.main(words[2:])
+        holds.assert_called_once_with(SHA, expected)
+        assert rc == 1, "a dirty second file must keep the historic ticket open"
+
 
 
 def t_the_lane_offers_the_reader_ticket():

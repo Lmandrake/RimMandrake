@@ -1660,6 +1660,7 @@ def main():
         t_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable(),
         t_a_repair_keeps_the_callers_branch_and_unpublished_commit(),
         ReaderTests("test_a_conflicting_replay_restores_the_callers_old_head"),
+        ReaderTests("test_a_hand_committed_repair_with_no_stamp_is_unstamped_repair"),
         ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
