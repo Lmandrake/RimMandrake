@@ -125,8 +125,8 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "c2ede6dba5d79d5a353ce69141b64c52862d6f40",
-      "at": "2026-12-13T01:08:38Z",
+      "commit": "69e9e399e2230e1c3a9b90c3f9b0f1b80586b0b8",
+      "at": "2026-12-13T01:10:09Z",
       "why": "its exit reads met on the mod now",
       "version": "0.3.0"
     },
