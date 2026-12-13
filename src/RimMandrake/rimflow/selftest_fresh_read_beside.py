@@ -147,6 +147,12 @@ class ReaderTests(unittest.TestCase):
             packet = self.module.build_packet(self.root, sha, ["code.py"])
         self.assertNotIn("THE PRIOR VERDICT", json.dumps(packet))
         self.assertIn("selftest_example.py", packet["files"])
+        self.assertIn(locked, packet["files"])
+        self.assertIn(table, packet["files"])
+        self.assertEqual(json.loads(packet["files"][locked])["ids"], ["B"])
+        definition = json.loads(packet["files"][table])["tests"]["T"]
+        self.assertEqual(definition["bar"], "B")
+        self.assertEqual(definition["file"], "selftest_example.py")
 
     def test_the_command_reads_beside_any_provider(self):
         for maker in ("claude", "codex", "gemini"):

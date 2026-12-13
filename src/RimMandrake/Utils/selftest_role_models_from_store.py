@@ -234,6 +234,13 @@ def t_launch_lines_read_the_store_at_launch():
           and (_val(a1, "--model"), _val(a1, "--effort")) == ("sonnet", "xhigh"),
           "launch-lines-read-the-store-at-launch: a scheduled role's launch line (Operations) carries the new model and "
           "effort, no publish", (a0[-12:], a1[-12:]))
+    for mode, expected_model in (("alarm", "opus"), ("revisit", "sonnet")):
+        role = RL.launch_role(dict(ops1, clone=REPO), {"mode": mode})
+        argv = RL.launch_argv(role, "u1", "hello", os.path.join(TMP, "o"), os.path.join(TMP, "e"),
+                              "/usr/bin/claude")
+        args = argv[0] if isinstance(argv, tuple) else argv
+        check(_val(args, "--model") == expected_model,
+              "launch-lines-read-the-store-at-launch: Operations' %s launch uses its mode's model" % mode, args)
     check(ops1.get("model_by_mode") == {"alarm": "opus", "revisit": "sonnet"},
           "launch-lines-read-the-store-at-launch: Operations' mode runs read their own rows", ops1.get("model_by_mode"))
     check((_val(tail0, "--model"), _val(tail0, "--effort")) == ("opus", "high")

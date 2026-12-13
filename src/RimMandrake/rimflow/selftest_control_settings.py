@@ -1108,6 +1108,22 @@ def t_archmagi_sends_one_whole_copy(tmp):
         # Simulated SSH runner executes the exact shell-quoted remote command built by push() via /bin/sh -c.
         dest = tmp / "stevedesktop" / "snapshot.json"
         reading = tmp / "snapshot_push.json"
+        dest.parent.mkdir()
+        old_snapshot = {"schema": SNAP.SCHEMA_VERSION, "rev": payload["rev"] - 1, "sent_at": t0 - 60}
+        dest.write_text(json.dumps(old_snapshot), encoding="utf-8")
+        replaced = tmp / "snapshot-replaced.json"
+        (tmp / "sitecustomize.py").write_text(
+            "import json, os\n"
+            "from pathlib import Path\n"
+            "original_replace = os.replace\n"
+            "def observe_replace(source, destination):\n"
+            "    old = json.loads(Path(destination).read_bytes())\n"
+            "    new = json.loads(Path(source).read_bytes())\n"
+            "    original_replace(source, destination)\n"
+            f"    Path({str(replaced)!r}).write_text(json.dumps([old, new]), encoding='utf-8')\n"
+            "os.replace = observe_replace\n",
+            encoding="utf-8",
+        )
         seen_cmds = []
 
         def fake_ssh(cmd, *, input, capture_output, timeout):
@@ -1119,7 +1135,8 @@ def t_archmagi_sends_one_whole_copy(tmp):
             assert remote_cmd.startswith("python3 "), remote_cmd[:80]
             shell_cmd = shlex.quote(sys.executable) + remote_cmd[len("python3"):]
             return subprocess.run(["/bin/sh", "-c", shell_cmd],
-                                  input=input, capture_output=True, timeout=timeout)
+                                  input=input, capture_output=True, timeout=timeout,
+                                  env=dict(os.environ, PYTHONPATH=str(tmp)))
 
         snap_src = (ROOT / "src/RimMandrake/rimflow/control_snapshot.py").read_text(encoding="utf-8")
         assert "b64decode" not in snap_src and "exec(" not in snap_src, (
@@ -1149,6 +1166,8 @@ def t_archmagi_sends_one_whole_copy(tmp):
         assert dest.is_file() and not [f for f in dest.parent.iterdir() if f.name.startswith(".snapshot.")]
         written = json.loads(dest.read_text(encoding="utf-8"))
         assert written == payload
+        assert replaced.is_file(), "the receiver did not replace the snapshot atomically"
+        assert json.loads(replaced.read_text(encoding="utf-8")) == [old_snapshot, payload]
         live_switch = next((row for row in written.get("switches", []) if row["scope"] == scope), None)
         assert live_switch and live_switch["until"] == until, live_switch
         assert written.get("last_act_at") == switched["act"]["ts"], written.get("last_act_at")

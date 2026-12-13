@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import os
+import shlex
 from pathlib import Path
 import subprocess
 import sys
@@ -265,6 +266,11 @@ class RepairGoesToTheReader(Fixture):
 class GeminiTransport(Fixture):
     PACKET = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
 
+    def assert_blind_prompt(self, argv):
+        prompt = next(arg for arg in argv if arg.startswith("--print="))
+        self.assertIn("`packet.json`", prompt)
+        self.assertIn("open no other file", prompt)
+
     def run_read(self, stdout, rc=0, stderr=""):
         import fresh_read_gemini as G
         seen = {}
@@ -292,6 +298,7 @@ class GeminiTransport(Fixture):
         self.assertEqual(seen["room"], ["packet.json"], "the room holds the packet and nothing else")
         self.assertEqual(json.loads(seen["packet"]), self.PACKET)
         prompt = [a for a in seen["argv"] if a.startswith("--print=")][0]
+        self.assert_blind_prompt(seen["argv"])
         self.assertIn("independent fresh reader", prompt)
         self.assertNotIn("print('fixed')", prompt, "the file text travels in the packet file, not in the argument")
         self.assertIn("--output-format", seen["argv"])
@@ -334,6 +341,7 @@ class GeminiTransport(Fixture):
         self.assertEqual(out[0], "c-5")
         self.assertEqual(seen["argv"][0], "ssh")
         self.assertIn("someone@somewhere", seen["argv"])
+        self.assert_blind_prompt(shlex.split(seen["argv"][-1]))
         self.assertEqual(json.loads(seen["input"]), self.PACKET)
 
     def test_no_agy_and_no_host_is_could_not_look_with_the_cause(self):
