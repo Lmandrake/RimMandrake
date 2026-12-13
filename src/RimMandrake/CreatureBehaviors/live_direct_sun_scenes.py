@@ -62,6 +62,20 @@ selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission
   Suite's standing lightning front (class GameCondition_Flashstorm, permanent), and every low-sun tile is one: the
   stage takes a tile without it (selftest_stage_map_terrain.py), and the sky lock ends it on a scene's own map
   (a_standing_lightning_front_is_ended_before_a_scene_reads).
+- RULED OUT (2026-12-13): 'no dash in 5000 ticks under a hot sun' is not a herd asleep at local night (no dash at local
+  hour 1 nor at 12 on the same map) and not a mod change: the mod's own OpenSunIsHot read False for a Dromedary on
+  that high tile (air 27.5 C, felt 64.0 C) and True for Deer, Alpaca and Muffalo. The dash scene takes a kind the sun
+  heats on its own map (the_dash_herd_is_a_kind_the_sun_heats).
+- RULED OUT (2026-12-13): 'mid_hot: no kind finds the open sun hot' is not the tile's cold season: this world's air has
+  no seasons (tile 14437: 8.8 C in all four quarters). A third of the mid-sun tiles with 8 C or more are hot for a
+  herd, and which tile a camp took followed the clock: a hot camp takes its band's hottest tile
+  (a_hot_camp_takes_the_bands_hottest_tile).
+- SEEN ONCE, NOT EXPLAINED (2026-12-13; no hunt is open): 'cold: shade cover failed (open 31.5 band 0.0 tent 31.5)', once in seven runs of
+  the camp (a full rehearsal; six direct runs PASS, one of them forced onto tile 101479, the band's middle tile).
+  Ruled out by the code: a tent site off the arena's soil (camp_shade_sites keeps it on the arena). Untested: the tent
+  was never built; the tent's colonist spawned off its cell. The camp now reads both before it judges the cover, each
+  UNMEASURED with its evidence, and a FAIL carries the three cells' shade rows
+  (a_camp_with_no_tent_or_a_strayed_colonist_is_a_site_fault).
 
 Run on the machine that hosts the game, with that game's environment, on the Direct Sun small list
 (design/concepts/DirectSun/version/small_list.json) and a fixed-sun world (tier direct_sun_fixed), a quicktest game loaded:
@@ -250,10 +264,17 @@ def _win(path):
     return None
 
 
-def tile_in_band(s, band, avoid=(), max_air=None, min_air=None):
+ZENITH_C = 55.0     # RM_DirectSun.ZenithDefaultC (shipped default): the open sun's offset is 55 x sin E
+
+
+def tile_in_band(s, band, avoid=(), max_air=None, min_air=None, hottest=False):
     """-> a land tile whose sun elevation lies in band, nearest the band's middle. E = 90 - the arc from the tile to the
     planet's substellar point (RM_PlanetSunGeometry.TrySunAt); used only to choose the tile: the map's own E is read
-    after it is generated (assert_fixed_sun)."""
+    after it is generated (assert_fixed_sun).
+    hottest: the band's tile with the hottest open sun instead (its yearly air plus 55 x sin E), the same tile at every
+    hour, for a scene that needs a herd to find the open sun hot. On this world a tile's air does not change with the
+    season, and of the mid-sun tiles with 8 C or more about a third are hot for any herd (a_hot_camp_takes_the_bands_
+    hottest_tile; tile 14437, E 35.0, air 8.8 C: none of four herd kinds hot, DirectSun on ArchSmall 2026-12-13)."""
     looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_PlanetSunGeometry", "get_Loaded")   # resolves the lazy fields
     r = call(s, "jawa/read_paths", reads=json.dumps([
         {"of": "static:RimMandrake.CreatureBehaviors.RM_PlanetSunGeometry", "path": "substellarLat"},
@@ -264,7 +285,7 @@ def tile_in_band(s, band, avoid=(), max_air=None, min_air=None):
     ex = call(s, "jawa/world_tile_export")
     path = _win(str(ex.get("path") or ""))
     need(path, "jawa/world_tile_export wrote no file this script can read: %s" % json.dumps(ex)[:200])
-    mid, best, best_day = (band[0] + band[1]) / 2.0, None, None
+    mid, best, best_day, best_hot = (band[0] + band[1]) / 2.0, None, None, None
     # Daylight: the fixed sun stands still, but vanilla's sky glow follows each tile's local clock, so a tile at local
     # night is dark (skyGlow 0, crops resting, panels dim; DirectSun visit 1, Steve2 2026-12-11). Prefer a tile whose
     # local hour is now 9-13: hour = the current map's hour + (time zone - its time zone), time zone = round(long / 15).
@@ -293,12 +314,20 @@ def tile_in_band(s, band, avoid=(), max_air=None, min_air=None):
             e = 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, c))))
             if band[0] + 1 <= e <= band[1] - 1 and (best is None or abs(e - mid) < best[0]):
                 best = (abs(e - mid), tid, e)
+            air = num(row.get("temperature"))
+            if hottest and band[0] + 1 <= e <= band[1] - 1 and air is not None:
+                felt = air + ZENITH_C * math.sin(math.radians(e))
+                if best_hot is None or felt > best_hot[0]:
+                    best_hot = (felt, tid, e)
             if band[0] + 1 <= e <= band[1] - 1 and h0 is not None and lon0 is not None:
                 hour = (h0 + round(math.degrees(lon) / 15.0) - round(lon0 / 15.0)) % 24
                 if 9.0 <= hour <= 13.0 and (best_day is None or abs(e - mid) < best_day[0]):
                     best_day = (abs(e - mid), tid, e)
     need(best, "no land tile with the sun between %s degrees%s" % (band, "" if min_air is None and max_air is None else
                                                                     " and a yearly air of %s to %s C" % (min_air, max_air)))
+    if hottest:
+        need(best_hot, "no land tile with the sun between %s degrees carries a yearly air in the world tile export" % (band,))
+        return best_hot[1], best_hot[2]
     if best_day is None:
         print("NOTE tile_in_band %s: no tile at local day (hour %s at long %s); the map may be dark" % (band, h0, lon0),
               flush=True)
@@ -343,10 +372,10 @@ def name_settlements(s):
          "a naming dialog stays open: %s" % json.dumps(w)[:200])
 
 
-def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None):
+def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None, hottest=False):
     """Generates a fresh test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
     max_air, when given) and makes it current. -> map_info."""
-    tile, _ = tile_in_band(s, band, avoid, max_air=max_air, min_air=min_air)
+    tile, _ = tile_in_band(s, band, avoid, max_air=max_air, min_air=min_air, hottest=hottest)
     drop_maps(s, tile=tile)
     w = call(s, "jawa/world_tile_set", tiles=str(tile), biome=biome, hilliness=hilliness)
     call(s, "jawa/world_commit")
@@ -1094,18 +1123,29 @@ if Suite is not None:
         s = bind(t)
         with t.component("start_small_list"):
             assert_small_list(s)
-        # The hot-sun fixture: a desert herd (Dromedary, a vanilla desert animal; the ullai of the Pyrelands fixture needs
-        # the Pyrelands mod, which is not on the Direct Sun small list) under a high sun.
+        # The hot-sun fixture: a herd under a high sun that is hot for it. The kind is the first of HOT_HERDS that the
+        # open sun of THIS map heats (hot_herd_kind): which high tile a run takes follows the clock, and on a mild one the
+        # sun is not hot for a Dromedary, which then never dashes by the mod's design (tile 100491, E 74.5, air 27.5 C:
+        # OpenSunIsHot False for a Dromedary, True for Deer; DirectSun rehearsal on ArchSmall 2026-12-13). The ullai of
+        # the Pyrelands fixture needs the Pyrelands mod, which is not on the Direct Sun small list.
         hot = {}
+
+        def hot_kind_here(st, what):
+            kind = hot_herd_kind(s, st["a"])
+            need(kind is not None, "%s: no kind of %s finds the open sun hot on this map (E %.1f; COULD NOT LOOK: a cool "
+                 "map)" % (what, list(HOT_HERDS), st["E"]))
+            return kind
+
         with t.component("hot_sun_herd_dashes"):
             st = stage_patches(s, E_HIGH, "Desert")
-            got = watch_herd(s, "Dromedary", st["a"])
-            hot.update(st)
-            t._record("hot sun E %.1f: %s" % (st["E"], got), got)
+            kind = hot_kind_here(st, "hot sun")
+            got = watch_herd(s, kind, st["a"])
+            hot.update(st, kind=kind)
+            t._record("hot sun E %.1f, %s: %s" % (st["E"], kind, got), got)
             need(got["samples"] > 0, "no census sample of the herd")
             # scenes.json: "a run with no dash on a hot-sun map is COULD NOT LOOK, never PASS"
-            need(got["dashed"], "no dash in %d ticks under a hot sun (COULD NOT LOOK: a cool map or a herd that never "
-                 "left its patch)" % WATCH_TICKS)
+            need(got["dashed"], "no dash in %d ticks under a hot sun (COULD NOT LOOK: the %s herd never left its patch: "
+                 "%s)" % (WATCH_TICKS, kind, json.dumps(got.get("seen"))))
         with t.component("forest_herd_dashes"):
             map_at(s, E_HIGH, "TemperateForest")
             looked(A.hold_sky_clear, s, "forest herd")
@@ -1119,16 +1159,18 @@ if Suite is not None:
             need(hot, "the hot fixture was not staged")
             set_rows(t, shadeHopEnabled=False)
             st = stage_patches(s, E_HIGH, "Desert")
-            got = watch_herd(s, "Dromedary", st["a"])
+            kind = hot_kind_here(st, "foil")      # a foil is an opportunity: a herd the sun heats on the foil's own map
+            got = watch_herd(s, kind, st["a"])
             set_rows(t, shadeHopEnabled=True)
-            t._record("shadeHopEnabled off: %s" % got, got)
+            t._record("shadeHopEnabled off, %s: %s" % (kind, got), got)
             need(got["samples"] > 0, "no census sample of the herd")
             if got["dashed"]:
                 fail("with shadeHopEnabled off %d animals still dashed" % len(got["dashed"]))
         with t.component("gentle_sun_no_dash"):
             st = stage_patches(s, E_GENTLE, "Desert")
-            got = watch_herd(s, "Dromedary", st["a"])
-            t._record("gentle sun E %.1f: %s" % (st["E"], got), got)
+            kind = hot.get("kind") or "Dromedary"     # the kind that dashed under the hot sun grazes under the gentle one
+            got = watch_herd(s, kind, st["a"])
+            t._record("gentle sun E %.1f, %s: %s" % (st["E"], kind, got), got)
             need(got["samples"] > 0, "no census sample of the herd")
             if got["dashed"]:
                 fail("under a gentle sun (E %.1f) %d animals dashed (they should graze as vanilla animals do)" % (
@@ -1360,13 +1402,13 @@ if Suite is not None:
             return (mx, mz, 16, 16), (ax + (6 if dx >= 0 else 56), az + (46 if dz >= 0 else 10), 3, 12)
         return (mx, mz, 16, 16), (ax + (46 if dx >= 0 else 10), az + (8 if dz >= 0 else 56), 12, 3)
 
-    def stage_massif_and_ridge(s, e_band, biome="Desert", avoid=(), min_air=None):
+    def stage_massif_and_ridge(s, e_band, biome="Desert", avoid=(), min_air=None, hottest=False):
         """On a mountainous map in e_band: a 70x70 arena cleared of the map's own rock, roof and plants; in it a 16x16
         Sandstone massif under RoofRockThick, a 3x12 Sandstone ridge under RoofRockThin, and an unroofed Sandstone
         outcrop beside a wall, with open ground down-sun of each. Asserts the natural roofs via get_roof_batch.
         DirectSun visit 1 (Steve2 2026-12-11): the arena kept the map's granite, so the cells past the massif read
         'indoors', and the edge cell was a corner inside the massif; both left the band unread (length 0)."""
-        mi = map_at(s, e_band, biome, hilliness="Mountainous", avoid=avoid, min_air=min_air)
+        mi = map_at(s, e_band, biome, hilliness="Mountainous", avoid=avoid, min_air=min_air, hottest=hottest)
         looked(A.hold_sky_clear, s, "mountain")
         at_local_day(s)
         e, sdir = assert_fixed_sun(s, e_band)
@@ -2342,7 +2384,9 @@ if Suite is not None:
             the open), None (no herd claim: under a low sun no herd kind finds the open sun hot, RM_ShadeHop.OpenSunIsHot,
             so the bar's two hot tiles are the mid and high ones; DirectSun rehearsal on Steve1 2026-12-12)."""
             base = log_base(s)
-            st = stage_massif_and_ridge(s, band, biome=biome, avoid=tuple(avoid), min_air=None if herd == "cold" else GROW_AIR)
+            # a hot camp stands on its band's hottest tile: on a mild one no herd finds the open sun hot (tile_in_band)
+            st = stage_massif_and_ridge(s, band, biome=biome, avoid=tuple(avoid), min_air=None if herd == "cold" else GROW_AIR,
+                                        hottest=(herd == "hot"))
             camp_tiles.append(call(s, "jawa/map_info").get("tile"))
             m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=65, cause_substr="mountain")
             need(m_len >= 4, "%s: band too short (%d)" % (tag, m_len))
@@ -2374,11 +2418,26 @@ if Suite is not None:
             looked(A.advance, s, RECOMPUTE)
             # Check colonist offsets, rice, panels, drawn band, and herd
             p_open, p_band, p_tent = adult(s, c_open), adult(s, c_band), adult(s, c_tent)
+            # the site, before the mod is judged: the tent stands on its cell and each colonist on its own. The build's
+            # reply and the spawn's cell were not read, so a tent that was never built or a colonist spawned off its cell
+            # read as the mod's failure ('cold: shade cover failed (open 31.5 band 0.0 tent 31.5)', once in six runs of
+            # the camp, DirectSun rehearsal on ArchSmall 2026-12-13)
+            tents = [(th.get("x"), th.get("z")) for th in (call(s, "jawa/list_things", defName="RM_ShadeTent", limit=10).get("things") or [])]
+            need(c_tent in tents, "%s: no RM_ShadeTent stands on %s after the build (RM_ShadeTent things at %s): the site, "
+                 "not the mod" % (tag, c_tent, tents))
+            stand = {"open": (where(s, p_open), c_open), "band": (where(s, p_band), c_band), "tent": (where(s, p_tent), c_tent)}
+            need(all(at == want for at, want in stand.values()), "%s: a colonist does not stand on its cell (stands, cell): %s"
+                 % (tag, json.dumps(stand)))
             oo, ob, ot = offset(s, p_open), offset(s, p_band), offset(s, p_tent)
             need(all(v is not None for v in (oo, ob, ot)) and oo > 0.5, "%s: colonist offsets unreadable (open %s band %s tent %s)" % (
                 tag, oo, ob, ot))
             if ob > 0.5 or ot > FAR_LESS * oo:
-                fail("%s: shade cover failed (open %.1f band %.1f tent %.1f)" % (tag, oo, ob, ot))
+                # the failing moment carries the three cells' shade rows
+                _, at_tent = sun(s, [c_tent, c_band, c_open])
+                fail("%s: shade cover failed (open %.1f band %.1f tent %.1f); the tent stands on %s and each colonist on its "
+                     "cell; the shade rows read tent %s band %s open %s" % (
+                         tag, oo, ob, ot, c_tent, json.dumps(at_tent.get(c_tent)), json.dumps(at_tent.get(c_band)),
+                         json.dumps(at_tent.get(c_open))))
             at_local_day(s)     # the advances carried the clock past noon (crops_are_read_at_local_noon)
             crops = {(th.get("x"), th.get("z")): th.get("id") for th in (call(s, "jawa/list_things", defName="Plant_Rice", limit=10).get("things") or [])}
             need(c_band in crops and c_open in crops, "%s: camp rice missing (band %s, open %s; set_plants %s)" % (

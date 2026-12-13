@@ -334,6 +334,7 @@ class Fake:
             dn = kw.get('defName')
             if dn == 'SolarGenerator': return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.panels.items()]}
             if dn == 'SunLamp': return {'success': True, 'things': [{'id': 'L_%d_%d' % c, 'x': c[0], 'z': c[1]} for c in sorted(s.lamps)]}
+            if dn == 'RM_ShadeTent': return {'success': True, 'things': [{'id': 'TENT_%d_%d' % c, 'x': c[0], 'z': c[1]} for c in sorted(s.tents)]}
             if dn: return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.things.items() if v[2] == dn]}
             if kw.get('rect'): return {'success': True, 'things': []}
             return {'success': True, 'things': [{'id': 'TREE_%d_%d' % (x, z), 'def': 'RM_Veluthar' if (x, z) in s.big_trees else 'Plant_TreeOak',
@@ -723,6 +724,110 @@ def camp_herd_is_a_kind_the_sun_heats():
         chain(t)
     bad = [(c.name, c.verdict, c.detail) for c in t.components if c.verdict != "PASS"]
     assert not bad and len(t.components) >= 6, "camp: %s" % str(bad or [c.name for c in t.components])
+
+
+def the_dash_herd_is_a_kind_the_sun_heats():
+    """On a high-sun tile whose air is mild the open sun is not hot for a Dromedary, the most heat-hardy herd, so by the
+    mod's design it never dashes: 'no dash in 5000 ticks under a hot sun' (DirectSun rehearsal on ArchSmall 2026-12-13,
+    tile 100491, E 74.5, air 27.5 C: RM_ShadeHop.OpenSunIsHot False for a Dromedary, felt 64.0 C; True for Deer, Alpaca
+    and Muffalo; no dash at local hour 1 nor at 12). Which high tile a run takes follows the clock, so the hot part and
+    its foil take a kind the sun heats on their own map, and the gentle sun is read with the kind that dashed."""
+    class MildHighTile(Fake):
+        def open_hot(s, pid):
+            return Fake.open_hot(s, pid) and s.kinds.get(pid) != 'Dromedary'
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/pawn_census':
+                for p in r.get('pawns') or []:
+                    if not s.open_hot(p['id']): p['job'] = 'Wander'
+            return r
+    chain = dict(M.suite.chains)["scene_animals_dash"]
+    t = TestContext(MildHighTile())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, c.detail) for c in t.components if c.verdict != "PASS"]
+    assert not bad and len(t.components) >= 5, "dash on a mild high tile: %s" % str(bad or [c.name for c in t.components])
+
+    class NoKindIsHot(MildHighTile):
+        def open_hot(s, pid):
+            return False
+    t = TestContext(NoKindIsHot())
+    with SE._VirtualClock():
+        chain(t)
+    got = {c.name: c.verdict for c in t.components}
+    assert got.get("hot_sun_herd_dashes") == "UNMEASURED", "a map where no herd finds the sun hot read %s, not UNMEASURED" % (
+        got.get("hot_sun_herd_dashes"),)
+
+
+def a_hot_camp_takes_the_bands_hottest_tile():
+    """On this world a tile's air does not change with the season, and of the mid-sun tiles with a yearly air of 8 C or
+    more about a third are hot for any herd (world tile export of ArchSmall, 2026-12-13: 5,724 of 16,950). The tile
+    nearest the band's middle was a mild one (tile 14437, E 35.0, air 8.8 C in every quarter: felt open sun Deer 37.6,
+    Alpaca 40.3, none hot), and which tile a camp takes followed the clock: 'mid_hot: no kind of [Dromedary, Deer,
+    Alpaca, Muffalo] finds the open sun hot' by a direct run, PASS in the rehearsal before it. A hot camp takes the
+    tile of its band with the hottest open sun (the yearly air plus 55 x sin E), the same tile at every hour."""
+    import math
+    mild_csv = os.path.join(tempfile.mkdtemp(prefix="ds_mild_tiles_"), "tiles.csv")
+    temp = {i: 9.0 for i in range(180)}
+    temp[40], temp[142] = 30.0, 28.0          # E 40 and E 38: inside the mid band and the upper one
+    with open(mild_csv, "w") as f:
+        f.write("tile,lat,long,biome,temperature\n")
+        for i in range(180):
+            f.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, temp[i]))
+    class MildMidTiles(Fake):
+        def open_hot(s, pid):
+            felt = temp.get(s.tile, 9.0) + 55.0 * math.sin(math.radians(s.elev()))
+            return Fake.open_hot(s, pid) and felt > 50.0
+        def call(s, tool, **kw):
+            if tool == 'jawa/world_tile_export': return {'success': True, 'path': mild_csv}
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/pawn_census':
+                for p in r.get('pawns') or []:
+                    if not s.open_hot(p['id']): p['job'] = 'Wander'
+            return r
+    chain = dict(M.suite.chains)["scene_whole_mountain_camp"]
+    t = TestContext(MildMidTiles())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:200]) for c in t.components if c.verdict != "PASS"]
+    assert not bad and len(t.components) >= 6, "camp where the band's middle is mild: %s" % str(bad or [c.name for c in t.components])
+    f = MildMidTiles()
+    with SE._VirtualClock():
+        got = M.tile_in_band(f, M.E_MID, hottest=True)[0], M.tile_in_band(f, M.E_UPPER, avoid=(40,), hottest=True)[0]
+    assert got == (40, 142), "the hottest tiles of the mid and upper bands are 40 and 142, not %s" % (got,)
+
+
+def a_camp_with_no_tent_or_a_strayed_colonist_is_a_site_fault():
+    """'cold: shade cover failed (open 31.5 band 0.0 tent 31.5)': the colonist of the tent's cell felt the whole open sun
+    (DirectSun rehearsal on ArchSmall 2026-12-13; once in six runs of the camp, not again on the same tile). The scene
+    did not read whether the tent stood nor where its colonists stood, so a tent that was never built and a colonist
+    spawned off its cell read as the mod's failure. Both are the site's: UNMEASURED, each named."""
+    chain = dict(M.suite.chains)["scene_whole_mountain_camp"]
+    class NoTentOnIce(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/build_batch' and s.biome == 'IceSheet' and 'RM_ShadeTent' in str(kw.get('ops')):
+                kw = dict(kw, ops=";".join(op for op in kw['ops'].split(';') if not op.startswith('RM_ShadeTent')))
+            return Fake.call(s, tool, **kw)
+    t = TestContext(NoTentOnIce())
+    with SE._VirtualClock():
+        chain(t)
+    got = {c.name: (c.verdict, str(c.detail)) for c in t.components}
+    v, d = got.get("camp_cold_tile", (None, ""))
+    assert v == "UNMEASURED" and "RM_ShadeTent" in d, "a camp whose tent was never built read %s: %s" % (v, d[:200])
+
+    class StrayedTentColonist(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/spawn_pawn' and s.biome == 'IceSheet' and kw.get('kindDef') == 'Colonist' and (kw['x'], kw['z']) in s.tents:
+                for p in r.get('pawns') or []:
+                    s.pos[p['id']] = (kw['x'] + 4, kw['z'] + 4)        # the spawn landed off the tent's cell, in open sun
+            return r
+    t = TestContext(StrayedTentColonist())
+    with SE._VirtualClock():
+        chain(t)
+    got = {c.name: (c.verdict, str(c.detail)) for c in t.components}
+    v, d = got.get("camp_cold_tile", (None, ""))
+    assert v == "UNMEASURED" and "does not stand on its cell" in d, "a camp whose tent colonist strayed read %s: %s" % (v, d[:200])
 
 
 def camp_shade_stands_within_the_herds_reach():
@@ -1235,6 +1340,9 @@ def main():
                   a_band_cut_by_another_roof_is_a_site_fault,
                   massif_and_ridge_stand_clear_under_every_sun,
                   camp_shade_stands_within_the_herds_reach,
+                  the_dash_herd_is_a_kind_the_sun_heats,
+                  a_hot_camp_takes_the_bands_hottest_tile,
+                  a_camp_with_no_tent_or_a_strayed_colonist_is_a_site_fault,
                   glow_is_compared_where_no_lamp_shines,
                   reading_at_noon_keeps_the_season, a_part_that_cannot_be_read_is_not_a_part_gone,
                   a_wait_for_the_shade_grid_covers_a_whole_rebuild,
