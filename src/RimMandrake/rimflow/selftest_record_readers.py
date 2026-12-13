@@ -106,13 +106,15 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
     import stop_resume as SR
     import maturation as M
     import fleet_mods as FM
-    got = [r["unit"] for r in SR.recent_records(None, NOW)]
-    chk(lambda: got == [REAL], "stop_resume.recent_records reads only records and takes no sign-of-life file for a run (%s)" % got)
-    twins, why = M.live_twins("M", "S", "ITEM_GHOST", status=lambda r: r.get("status"))
-    chk(lambda: twins == [], "maturation.live_twins sees no twin in a sign-of-life file (%s, %s)" % (twins, why))
+    with open(os.path.join(DH.runs_dir(), GHOST + ".heartbeat.json"), encoding="utf-8") as f:
+        ghost_rec = json.load(f)
     mismatched = "rm-detached-bench-wrong-name-1799999400.json"
-    _put(mismatched, {"unit": GHOST, "item": "ITEM_MISMATCHED", "at": NOW - 600})
+    _put(mismatched, dict(ghost_rec, item="ITEM_MISMATCHED"))
     try:
+        got = [r["unit"] for r in SR.recent_records(None, NOW)]
+        chk(lambda: got == [REAL], "stop_resume.recent_records skips sign-of-life and mismatched files (%s)" % got)
+        twins, why = M.live_twins("M", "S", "ITEM_GHOST", status=lambda r: r.get("status"))
+        chk(lambda: twins == [], "maturation.live_twins sees no twin in a sign-of-life file (%s, %s)" % (twins, why))
         rows = FM.detached_done(24, now=NOW, root=DH.runs_dir(), unit_state=lambda u: "inactive",
                                 item_state=lambda i: "open", commits=lambda i, s: 0)
     finally:
@@ -122,7 +124,6 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
         tot = DH.earlier_session_totals({"unit": "rm-detached-bench-new-1800000000", "at": NOW}, SID)
     chk(lambda: tot == (None, None), "earlier_session_totals counts no sign-of-life file's tokens (%s)" % (tot,))
     seen = []
-    ghost_rec = json.load(open(os.path.join(DH.runs_dir(), GHOST + ".heartbeat.json")))
     ghost_rec["status"] = "finished"
     _put(GHOST + ".heartbeat.json", ghost_rec)
     with patch.object(DH, "owns_clone", lambda rec: True), \
