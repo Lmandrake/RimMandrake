@@ -12835,3 +12835,12 @@ Outcome: CLEAN
 - what: Read all eight files whole against WreckedMachines 0.1.0 locked bar `levels_told_apart` and `test_table.json`. Decompiled `VanillaFurnitureExpandedFactory.Building_Autofarmer.DrawAt` and confirmed one `AutofarmerMachineGraphic` static load with no try-catch blocks. `Patch_AutofarmerLevelPicture` moves labels to `Ldarg_0`, substitutes `MachineGraphic`, throws if the load count differs from one, and leaves `AutofarmerBaseGraphic` untouched. Confirmed `RM_WM_Autofarmer_Kludged` has its own `Graphic_Multi` path while Refurbished and Original share the donor path. Verified `Patch_AutofarmerLevelPicture` is compiled into `RimMandrakeWreckedMachines.dll` with 0 source hash mismatches across 20 source files. Ran `selftest_wm_autofarmer_picture.py` (5 cases, PASS), `selftest_wreckedmachines_fuzz.py` (29,505 cases, 0 failures), `selftest_wreckedmachines_repair_walk.py` (PASS), and `selftest_salvage_rule.py` (41 variants, 40 red, OK). Also ran `validation.py`, `lint_wreckedmachines_defs.py`, `selftest_wm_neighbour_names.py`, `selftest_wm_forge_gates_gone.py`, and `selftest_wm_level_numbers.py`, all PASS. Marked all eight files clean (`fresh_reader.py holds` exited 0). Left `build_state.md` and `fix_reviews.jsonl` untouched per outside reviewer scope rules.
 - landed: main (8 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-stage-host (1 file)   Sun Dec 13 07:25:57 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stage_host.py
+- result: CLEAN
+- what: Read `selftest_stage_host.py` (636 lines) whole at updated bytes beside `design/specs/2026-11-29-stage-host/boundary.md`, `stage_host.py`, and `maturation_autonomy.py`. Confirmed `live_fixer` records `remote` on `ledger_open`, and live fixer placement checks verify both router routing to SteveDesktop and `remote=True` only when placed remotely. `boundary_check.py` covers 15 of 15 promises, and `style_door.py` reads `RESULT: GREEN`. All 18 tests pass standalone and under foreign seat, unit, bundle, and game variables, and `--mutants` catches 4 of 4 planted faults. No broken promise, test gap, wrong test, live write, or waste found. Marked clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
