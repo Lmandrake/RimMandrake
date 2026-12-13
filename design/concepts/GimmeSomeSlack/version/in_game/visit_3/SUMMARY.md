@@ -12,6 +12,9 @@ Driver: detached run rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-
 - 01:12 AM PST: sc_fallen_wire_curve_look: companion rebuilt onto Steve1 (build.py --apply), fallen-curve 7/7 program rows PASS; the first judge look STOPPED ("native scene inputs changed after scope": fallen_lays TipNow/OutNow writhe in real time on the paused map); judge_beside fixed (contract animated_reads, 877d38a85f; interop budget b25857dff7); second look PASS (LOOK-GimmeSomeSlack-live_game-1-1d4c62). All 13 checks have rows.
 - 01:16 AM PST: walk_stage.py GimmeSomeSlack --game Steve1 --rebuild (joint__gimmesomeslack_walk__flowworks_list, fresh game process, deploy in sync): saved GSS_040_GROUPED_WALK_20261213_011509, 10 station labels (sign sidecar), 0 hostiles, paused; one station picture not taken (wall_lamps_four_looks does not fit Steve1's viewport); save and sidecar copied to ArchBig's Saves folder (md5 equal).
 - 01:24 AM PST: fresh reads: pipeline fix 877d38a85f read by Codex (TEST GAP on the animated-read test, repaired by the reader 9830b7cffc); the ST6 check repair 14d2e02274 owes no fresh read (fresh_reader: no paths need one). sc_restring given its cheaper_why (scene_size: 0 oversized).
+- 01:33 AM PST: `maturation.py next` read: build_match 7 to run, unrun sc_fallen_wire_curve_look 'does not hold c3b53ee772', and visit-1 evidence unseen. Cause one: build_match.identity stamped mod_sha = the last SOURCE commit (f9b1662271), while rerun_relation reads that commit's test table; this run's clone already held the test-table commits c3b53ee772 and 18ae7eb9ad. Fixed test-first (build_match.run_sha, edaeff18cd/c0edd09941, selftest red then 140/140); visit-3 rows restated to the commit each ran on (field mod_sha_restated). Cause two: visit-1 rows of sc_statics_new_game and sc_battery_takes_looks name evidence only on Archmagi's scratch disk; copied into visit_1/evidence/archmagi_scratch and appended (field evidence_copied). Left: build_match 2 to run (sc_save_reload_wire_down, P_Z_log_budget: whole-mod checks, and the ST6 harness edit to validation.py came after them); the walk build is read only on Archmagi.
+- 01:39 AM PST: Steve1 back on tier gimmesomeslack_flowworks; proof_all --live --skip-offline running again for those two whole-mod checks (evidence/f2).
+- 02:13 AM PST: the --skip-offline run (evidence/f2) left sc_save_reload_wire_down UNMEASURED (its scene reads the offline row O7, which that flag skips; no row written) and read M20b UNMEASURED once (strange, explained). The full proof_all --live (evidence/f3: offline gate green, 179/179 PASS) reran both: sc_save_reload_wire_down PASS and P_Z_log_budget PASS, rows on identity mod_sha 5c971619dd. build_match: 0 to run. maturation.py next now refuses only for the walk-build read (Archmagi only) and the steward's confirm.
 
 ## What ran, what failed, what was done
 
@@ -20,6 +23,9 @@ Driver: detached run rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-
 Pipeline faults fixed in the sitting, test first:
 - detached_helper.unit_interop: a WSL socket that ran no Windows exe was given to units (877d38a85f, b25857dff7).
 - judge_beside: the live recheck stopped every look at a scene with a writhing live wire. Scene contracts may now declare `animated_reads` (877d38a85f; reader's test repair 9830b7cffc).
+- build_match.identity: stamped a row's mod_sha as the last commit of the mod's SOURCE, but rerun_relation reads that commit's test table, so a test-table-only change (c3b53ee772) read as 'its test-table entry changed' and the unrun reader as 'does not hold' forever. run_sha now takes the newest commit of the source, test_table.json and exercises.json (edaeff18cd, c0edd09941; selftest red then 140/140; build_match.py is FLAGGED, so no fresh read is owed). Visit-3 rows were restated to the commit each ran on (`mod_sha_restated`).
+
+Record form repaired: the visit-1 rows of sc_statics_new_game and sc_battery_takes_looks named evidence only on Archmagi's scratch disk; copies in visit_1/evidence/archmagi_scratch (`evidence_copied`).
 
 ## Owed cases, one by one
 - RIMMANDRAKE_STAGE_GSS_RETRACT_SCENE_FAR_POLE_NEVER_STOOD: shown live on the fix build. WJ1_retract_clears_far_pole_half PASS, and its known-bad control reads the far half left.
@@ -39,3 +45,5 @@ strange_open: 0
 savegame: C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\GSS_040_GROUPED_WALK_20261213_011509.rws
 exit_met: true
 ```
+
+`maturation.py next GimmeSomeSlack` at 02:14 AM PST (stevedesktop): refused exit_met only because the walk build is read on Archmagi, where he walks; build_match 0 to run, 0 strange open; steward_confirms none (the steward's act). The walk save and its sidecar are on ArchBig's Saves folder (md5 equal), so the steward's reading there decides.
