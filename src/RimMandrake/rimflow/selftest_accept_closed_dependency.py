@@ -202,7 +202,7 @@ class Env:
         with patch.object(LD, "old_step", lambda *a, **k: {}):
             with patch.object(LD, "_paused", lambda n=None: None):
                 with patch.object(LD, "_pool", lambda: None):
-                    with patch.object(LD, "_off", lambda iid, mod, work: (None, None)):
+                    with patch.object(LD, "_off", lambda iid, mod, work=None, **k: (None, None)):
                         with patch.object(LD, "held_work", lambda *a, **k: None):
                             return LD.tick(dict(BASE_CFG), apply=apply, fx=fx, now=now)
 

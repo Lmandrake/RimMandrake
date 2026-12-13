@@ -221,6 +221,7 @@ class SlotSession:
         if tool=='jawa/research_bulk':return dict(success=True,armedAtSave=True)
         if tool=='jawa/name_colony':return dict(success=True,factionName='Quiet Range',settlements=[dict(namedByPlayer=True)])
         if tool in ('jawa/set_roof_batch','jawa/map_commit','rimworld/pause_game','rimworld/save_game','jawa/session'):return dict(success=True)
+        if tool=='jawa/static_call' and args.get('method')=='get_TickManager':return dict(success=True)  # scene_modcheck._await_entered: the game is entered
         raise AssertionError('unknown map protocol tool '+tool)
     def run(self,**args):
         from types import SimpleNamespace
