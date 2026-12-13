@@ -46,6 +46,12 @@ PLANTED = [
     ("jawa/set_forbidden", {"rect": "1,1,1,1", "forbidden": True}),
     ("jawa/study_record", {"action": "reset_all"}),
     ("jawa/pawn_need", {"action": "need", "need": "Joy"}),
+    # a debug setting outside the quiet-site hold, a hold field switched ON, and a proof-type command that is not a read
+    ("jawa/debug_settings", {"action": "set", "field": "godMode", "value": True}),
+    ("jawa/debug_settings", {"action": "set", "field": "enableStoryteller", "value": True}),
+    ("jawa/static_call", {"method": "PlantLighterWrecked", "args": "smelter"}),
+    ("jawa/static_call", {"method": "Apply", "args": ""}),
+    ("jawa/wild_spawner_block", {"action": "clear_all"}),
 ]
 # The journey's allowed acts: none may be flagged.
 ALLOWED = [
@@ -63,6 +69,23 @@ ALLOWED = [
     ("jawa/list_things", {"defName": "Steel"}),
     # a capture: suite.screenshot clears the UI, then shoots
     ("jawa/clear_ui", {}),
+    # the quiet-site hold the journey makes after every load (validation._hold_after_load) and the harness's reads of the colonists
+    ("jawa/debug_settings", {"action": "list"}),
+    ("jawa/debug_settings", {"action": "set", "field": "enableStoryteller", "value": False}),
+    ("jawa/debug_settings", {"action": "set", "field": "enableRandomMentalStates", "value": False}),
+    ("jawa/debug_settings", {"action": "set", "field": "enableRandomDiseases", "value": False}),
+    ("jawa/incident_queue_clear", {}),
+    ("jawa/wild_spawner_block", {"action": "block"}),
+    ("jawa/wild_spawner_block", {"action": "release"}),
+    ("jawa/pawn_need", {"action": "list"}),
+    ("jawa/pawn_need", {"action": "need", "need": "RM_Thirst"}),
+    ("rimworld/load_game_ready", {"saveName": "s"}),
+    ("jawa/blueprint_place", {"x": 1, "z": 1, "def": "VFEF_FactoryFloor"}),
+    ("jawa/set_terrain_designation", {}),
+    # the proof type's reads, as the journey makes them
+    ("jawa/static_call", {"method": "Level", "args": "x"}),
+    ("jawa/static_call", {"method": "Repair", "args": "x"}),
+    ("jawa/static_call", {"method": "InRuinRoom", "args": "1,2"}),
     ("rimworld/screenshot_cell_rect", {"x": 1, "z": 1, "width": 5, "height": 5}),
 ]
 

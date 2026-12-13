@@ -477,6 +477,10 @@ SETTING_WORDS = ("ship", "Kolyska", "Rakatan", "Utinni", "Jawa", "clan", "god", 
 # spawn a machine. The selftest reads every scene's calls against this, with ALLOWED_AFTER_START for the rows that say so.
 FORBIDDEN_AFTER_START = ("jawa/research_finish_project", "jawa/research_bulk", "jawa/research_progress")
 FORBIDDEN_PROOF_METHODS = ("SetLevel", "FinishStudy", "CompleteRepair")
+# The proof type's methods that only read (the contract above the scenes). A journey's control passes a static_call only for
+# one of these: a method named nowhere (a new command, PlantLighterWrecked, WreckedMachinesPatcher.Apply) changes state and is flagged.
+PROOF_READ_METHODS = ("Loaded", "Machines", "Settings", "Projects", "VisibleProjects", "Level", "Repair", "SignalLog", "Placement",
+                      "InRuinRoom", "Speed", "Onboarding", "Costs", "LineLabels", "TextureIds")
 ALLOWED_AFTER_START = {
     "sc_menu_and_research": ("jawa/research_bulk",),          # its action: "finish every research project"
     "sc_cannery_tier": ("jawa/research_bulk",),               # its action: "finish every research project"
@@ -2782,8 +2786,9 @@ def _state_calls(t):
     for tool, args in rec:
         if tool in STATE_TOOLS_ALLOWED or tool.endswith(READ_TOOL_ENDS) or "screenshot" in tool or tool in CAPTURE_TOOLS:
             continue
-        if tool == "jawa/static_call" and args.get("method") not in FORBIDDEN_PROOF_METHODS:
-            continue                      # the proof type's reads; its level, study and repair commands never pass
+        if tool == "jawa/static_call" and args.get("method") in PROOF_READ_METHODS:
+            continue                      # the proof type's reads; any other method (its level, study and repair commands,
+                                          # PlantLighterWrecked, the patcher's Apply) never passes
         if tool == "jawa/study_record" and not args.get("action"):
             continue                      # a read; an action (reset_all) is not
         form = PLAYER_ACT_FORMS.get(tool)
