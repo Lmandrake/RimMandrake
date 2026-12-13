@@ -1,0 +1,35 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T163203Z.json",
+ "components": [
+  {
+   "name": "start_study_without_research_reinvented",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "project_locked_names_the_wreck",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "researcher_studies_by_himself",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "study steps [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3]"
+  },
+  {
+   "name": "project_opens_and_is_finished_at_bench",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "surprise: safe_advance stopped after 300 of 2000 tick(s): hurt: health 1 -> 0.94; newest hediff Frostbite/Toe age 33"
+  },
+  {
+   "name": "control_study_never_on",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "a surprise ended this chain earlier: surprise: safe_advance stopped after 300 of 2000 tick(s): hurt: health 1 -> 0.94; newest hediff Frostbite/Toe age 33"
+  }
+ ]
+}
