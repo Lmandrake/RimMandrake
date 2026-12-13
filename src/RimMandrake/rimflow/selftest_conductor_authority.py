@@ -240,8 +240,17 @@ with tempfile.TemporaryDirectory() as tmp:
     check(run(dv2, d, "--returned", *BARE, "--apply").returncode != 0, "decisions_v2 --returned refuses a bare reason")
     check(run(dv2, d, "--accept-looks", *WRONG, "--apply").returncode != 0, "decisions_v2 --accept-looks refuses another ruling")
     check(run(dv2, d, "--returned", *RIGHT, "--apply").returncode == 0 and CA.RULING in d.read_text(encoding="utf-8"), "decisions_v2 --returned takes the Conductor's instruction")
-    h = run(dv2, "-h").stdout
-    check("--per-ruling" in h, "decisions_v2 offers the route to --accept-looks too")
+    snapshot = Path(tmp) / "snapshot.json"
+    snapshot.write_text(json.dumps({"rows": {"r1": {
+        "graphic_of": {"A": "full"}, "labels": {"A": "render"}, "columns": {"A": {"south": "sha-a"}},
+    }}}), encoding="utf-8")
+    looks = Path(tmp) / "looks.json"
+    looks.write_text(json.dumps({"snapshot": str(snapshot), "decisions": {}}), encoding="utf-8")
+    rc = run(dv2, looks, "--accept-looks", *RIGHT, "--apply").returncode
+    accepted = json.loads(looks.read_text(encoding="utf-8"))["decisions"].get("r1", {})
+    check(rc == 0 and accepted.get("decision") == "A"
+          and accepted.get("acceptedLooks", {}).get("said") == CA.words(None, CA.RULING, RIGHT[-1]),
+          "decisions_v2 --accept-looks takes the Conductor's instruction and records the picked render")
 
 import ledger as AEL  # noqa: E402
 with tempfile.TemporaryDirectory() as tmp:
