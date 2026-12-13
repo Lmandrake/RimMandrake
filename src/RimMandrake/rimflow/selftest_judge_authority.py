@@ -590,6 +590,39 @@ def t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try():
         check("once the first unit finishes, the second family launches",
               r3["launched"] == ["fam2"] and len(go.calls) == 2, (r3, go.calls))
 
+    # 2026-12-12: blind_round rang REFUSAL_NOTHING_COULD_EVER_PASS. Both Claude run slots were held for hours, so each
+    # planted case of both renewal units ended "DID NOT RUN: the judge could not look: ... no free Claude slots". No
+    # judge was asked, yet each unit spent a try, and after TRIES the watch started no more. A unit whose missing
+    # cases all read "could not look" spends no try (a system failure spends no trial).
+    def _attempt(F, go, out, cases):
+        def result(fam):
+            row = F.row()
+            row["last_attempt"] = {"at": "2099-01-01T00:00:00Z", "cases": cases, "exit": 0, "out": out}
+            with open(os.path.join(F.cal, "fam.json"), "w") as fh:
+                json.dump(row, fh, indent=1, sort_keys=True)
+            return {"unit": "unit-%d" % len(go.calls), "status": {"fam": "CALIBRATED"}, "out": "fam  CALIBRATED (stale)"}
+        return result
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "words that changed while no judge had room\n")
+        go = F.launcher()
+        no_room = _attempt(F, go, "case_1   expect refuse  DID NOT RUN: the judge could not look: no free Claude slots\n"
+                                  "case_2   expect pass    DID NOT RUN: the judge could not look: no free Claude slots",
+                           "did not run: case_1, case_2")
+        for i in range(4):
+            W.tick(NOW + i * (W.RETRY_S + 1), launcher=go, alive=lambda u: False, result=no_room)
+        check("units whose cases all read 'could not look' spend no try (a unit still starts after TRIES units)",
+              len(go.calls) > W.TRIES, go.calls)
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "other words: a case that the judge itself did not answer\n")
+        go = F.launcher()
+        own = _attempt(F, go, "case_1   expect refuse  got refuse\n"
+                              "case_2   expect pass    DID NOT RUN: the verdict was malformed after one re-ask",
+                       "did not run: case_2")
+        for i in range(5):
+            W.tick(NOW + i * (W.RETRY_S + 1), launcher=go, alive=lambda u: False, result=own)
+        check("a case that did not run for a cause of the judge's own still spends its try (no more than TRIES units)",
+              len(go.calls) == W.TRIES, go.calls)
+
     # A unit that fails in setup before calibrate runs (error set, no 'out') spends no try
     with Reg(brief=("j.md",)) as F:
         F.put("j.md", "words triggering setup fault\n")

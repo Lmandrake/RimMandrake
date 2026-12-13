@@ -15,6 +15,7 @@ and the launch history for each brief hash.
     python3 src/RimMandrake/rimflow/judge_calibration_watch.py status             one line per family; writes nothing
     python3 src/RimMandrake/rimflow/judge_calibration_watch.py refund <fam,...>   reset tries at current brief hash
 """
+import calendar
 import json
 import os
 import sys
@@ -87,6 +88,26 @@ def _spent_try(got, unit):
     return True
 
 
+def _could_not_look(row, since=None):
+    """-> True when the row's last attempt gave no verdict only because no judge could look: every case that did not
+    run reads "could not look" (the launch was refused: no free run slot, a closed machine, a load line), so no judge
+    was asked. Such a unit spends no try. blind_round, 2026-12-12: both Claude run slots were held for hours, both
+    renewal units ended this way, and after TRIES the watch started no more and rang. An attempt from before `since`
+    (the unit's launch) is another unit's and decides nothing."""
+    la = row.get("last_attempt") if isinstance(row, dict) else None
+    if not isinstance(la, dict) or not str(la.get("cases") or "").startswith("did not run"):
+        return False
+    if since is not None:
+        try:
+            at = calendar.timegm(time.strptime(str(la.get("at")), "%Y-%m-%dT%H:%M:%SZ"))
+        except ValueError:
+            return False
+        if at < since:
+            return False
+    missed = [line for line in str(la.get("out") or "").splitlines() if "DID NOT RUN" in line]
+    return bool(missed) and all("could not look" in line for line in missed)
+
+
 def _ensure_family_book(book, fam):
     family_book = book.get(fam) if isinstance(book.get(fam), dict) else {}
     if "briefs" not in family_book:
@@ -128,7 +149,7 @@ def tick(now=None, launcher=None, alive=None, result=None):
         if unit and not live:
             if active.pop("refunded", None) != unit:
                 got = result(fam)
-                if not _spent_try(got, unit):
+                if not _spent_try(got, unit) or _could_not_look(r["row"], active.get("at")):
                     active["tries"] = max(0, active["tries"] - 1)
             active.pop("unit")
             family_book["active_key"] = None
