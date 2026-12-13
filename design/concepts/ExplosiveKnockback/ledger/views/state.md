@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":72596,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=1ef21666e3e826062cb04f3687f4a50b1d66cf44345d9e43a8151f58484c904a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":72933,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"HOLDER.run-1797169572":4038,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=63cf59f8cab09c2e1b849289e2be89416660af26c88b13f58d110dce538ba310 -->
 # ExplosiveKnockback — mod ledger packet
-version 0.3.0 · stage in_game · 899 events in 34 shards · reducer 1
-holder lease run-1797169572, token 45, last active 2026-12-13T13:47:20Z
+version 0.3.0 · stage in_game · 912 events in 35 shards · reducer 1
+holder lease run-1797169572, token 45, last active 2026-12-13T16:07:26Z
 holder session be5f754f-6cd8-46c9-8f26-a103aae3f163, context 499805 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797157120, 2026-12-13T10:40:24Z)
-- done: visit 2 stewarded to visit 3; maturation.py mod_fix rerun bug fixed (55d2c40ee09b); hunt RAISE FIRST written to conductor/log.md
-- next: finish live hunt and class visit_2 sc_blast_show Row 11 UNRESOLVED, rerun sc_barrage_perf on Archmagi, and port scenes to quiet range
-- ruled out: sc_scar_section_corner and sc_ied_flash_dust MOD fails (maturation.py bug); fix reviews owed (all 3 sound); c1dc964b3d assertion weakening
+## Last checkpoint (HOLDER.run-1797169572, 2026-12-13T16:07:26Z)
+- done: visit 3 on Steve2: sc_ied_flash_dust PASS (worst 0.01%), map_agreement 125/125, F8 seen in game (proof build fails on the plant); pipeline fix 681e6accfb (rerun_relation file-name entries) + reader repair 0482f501d9
+- next: run sc_barrage_perf on ArchBig or ArchSmall when one frees (proof build, tier explosiveknockback_visit) and write its visit 3 row
+- ruled out: sc_ied_flash_dust owed only for a relation-reader defect (fixed), not a mod change; the OVERLAY settings stamp is no settings leak (54 put back, none differs from default)
 
 ## Open findings (43)
 (claimed fixes, awaiting a judge, on one line each with the oldest 41 open findings, named without their 'finding:': `modledger.py show --mod ExplosiveKnockback finding:<NAME>`)
@@ -247,6 +247,6 @@ spend recorded: USD 178.61, 171672717 tokens
 - claimed fixes in brief: 2 on one line (name and sha), their claim, test and fix by `show`
 - open findings in brief: the oldest 41 on one line, their fix and accept by `modledger.py show --mod ExplosiveKnockback <subject>`
 - his answers and the bars' texts in brief (cut at 160 and 60 chars)
-- the full history: 899 events (views/history.md; never read whole)
+- the full history: 912 events (views/history.md; never read whole)
 
-cursor: t=2026-12-13T13:47:25Z.1797169645282715158 (modledger.py since --mod ExplosiveKnockback t=2026-12-13T13:47:25Z.1797169645282715158 prints what changed after this packet)
+cursor: t=2026-12-13T16:13:14Z.1797178394125186784 (modledger.py since --mod ExplosiveKnockback t=2026-12-13T16:13:14Z.1797178394125186784 prints what changed after this packet)
