@@ -1,0 +1,3 @@
+A change signature that holds a clock, an age or a live load number re-fires its trigger on every tick: the Maturation tick's page trigger (_reading_change_sig) held the game lock's '(122 min)', 'a run ended 65 s ago' and Pyrelands' '1.31 per CPU (load 18.35...)' in the why text, so rm-maturation-page ran about once a minute at 33 s CPU instead of on a change (45 builds in 1 hour, 0.47 CPU, Archmagi 2026-12-13). Before you hang a trigger on a text, diff two consecutive readings of that text (sigdiff on reading.json) and strip every number that moves with time.
+item: RIMMANDRAKE_FIND_WHAT_HOLDS_ARCHMAGI_AT_ITS_LOAD_LINE_FOR
+home: infrastructure/state/facts/instrument_traps.md
