@@ -81,9 +81,21 @@ def main():
         check(answer.get("state") == "whole_returned" and answer.get("outcome") == "done",
               "run reaches the mod build's outcome check past the lane switch (%r)" % answer)
 
-    import inspect
-    drain = inspect.getsource(WJ.CL).split("dispatch_queued(cfg, cst, iid, hand")[0][-400:]
-    check("mod_facts(" in drain and "build_mod" in drain, "the lane's queue loop reads a queued mod build through mod_facts")
+    # Exercise the applied drain with the accepted build request and no live probes or starts.
+    lane = WJ.CL
+    state = {"codex_lane": {"items": {"X_ITEM": dict(sent, state="queued")}}}
+    off = {"items": {"X_ITEM": {"off": "OFF (family:list_dispatch, test)"}}, "runs": {}}
+    with patch.multiple(lane, sync_host_results=lambda *a, **k: None,
+                        retry_routed_showings=lambda *a: None,
+                        retire_closed_unpicked=lambda *a: False, reconcile_routed=lambda *a: None,
+                        gemini_room=lambda *a: None, offer_gemini=lambda *a, **k: None,
+                        plan=lambda *a, **k: {"take": [], "rows": []}, execute=lambda *a: None), \
+            patch.object(C, "probe_marked_routes"), patch.object(lane, "hand_facts", facts), \
+            patch.object(lane, "dispatch_queued") as dispatch:
+        lane.step({}, state, off, 0, {"codex_notice": lambda: None, "codex_advice": lambda: {},
+                                      "gemini_available": lambda: False}, True, (True, ""))
+    drained = [(call.args[2], call.args[3]["items"]["X_ITEM"]["off"]) for call in dispatch.call_args_list]
+    check(drained == [("X_ITEM", None)], "the applied queue drain passes the mod build past the lane switch (%r)" % drained)
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
