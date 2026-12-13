@@ -1,0 +1,26 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T182225Z.json",
+ "findings": [],
+ "components": [
+  {
+   "name": "start_whole_journey",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "journey_ends_refurbished_and_named",
+   "verdict": "PASS",
+   "detail": "ends {'smelter': ('Refurbished', ''), 'powercell': ('Kludged', 'Needs an Ancient Component lying unforbidden on the map.')}; steps [('floor laid', 10000), ('carried', 'smelter', 5000, 5000), ('carried', 'powercell', 7500, 10000), ('studied', 'smelter', 'step 1', 85000), ('researched', 'smelter', 'RM_WM_AutomatedSmelterKludging', 75000), ('repaired', 'smelter', 'Kludged', 2500), ('studied', 'powercell', 'step 1', 67500), ('researched', 'powercell', 'RM_WM_PowerCellKludging', 225000), ('repaired', 'powercell', 'Kludged', 7500), ('studied', 'smelter', 'step 2', 65000), ('researched', 'smelter', 'RM_WM_AutomatedSmelterRestoration', 180000), ('studied', 'powercell', 'step 2', 62500), ('researched', 'powercell', 'RM_WM_PowerCellRestoration', 285000), ('component allowed', 23, 82), ('repaired', 'smelter', 'Refurbished', 17500)]; reload {'before': ('Wrecked', 'working', 'A researcher can study how this smelter was put together. / Study: 3 of 3 sessions / Level: Wrecked / Repair to Kludged: delivered Steel 120 of 120, Component 3 of 3 / Repair work: 319 of 3000'), 'after': ('Wrecked', 'working', 'A researcher can study how this smelter was put together. / Study: 3 of 3 sessions / Level: Wrecked / Repair to Kludged: delivered Steel 120 of 120, Component 3 of 3 / Repair work: 319 of 3000'), 'machines_at_cell': 1}"
+  },
+  {
+   "name": "machine_tells_what_it_needs",
+   "verdict": "PASS",
+   "detail": "reads [('smelter', 'found in the ruin', 'Wrecked', False, 'Needs the research project Automated smelter kludging. The m', True), ('powercell', 'found in the ruin', 'Wrecked', False, 'Needs the research project Power cell kludging.', True), ('smelter', 'at home, Wrecked', 'Wrecked', False, 'Needs the research project Automated smelter kludging.', True), ('powercell', 'at home, Wrecked', 'Wrecked', False, 'Needs the research project Power cell kludging.', True), ('smelter', 'step 1, studied', 'Wrecked', False, 'Needs the research project Automated smelter kludging.', False), ('smelter', 'step 1, researched', 'Wrecked', True, '', False), ('powercell', 'step 1, studied', 'Wrecked', False, 'Needs the research project Power cell kludging.', False), ('powercell', 'step 1, researched', 'Wrecked', True, '', False), ('smelter', 'step 2, studied', 'Kludged', False, 'Needs the research project Automated smelter refurbishment.', False), ('smelter', 'step 2, researched', 'Kludged', True, '', False), ('powercell', 'step 2, studied', 'Kludged', False, 'Needs the research project Power cell refurbishment.', False), ('powercell', 'step 2, researched', 'Kludged', True, '', False), ('smelter', 'end', 'Refurbished', False, '', False), ('powercell', 'end', 'Kludged', False, 'Needs an Ancient Component lying unforbidden on the map.', False)]"
+  },
+  {
+   "name": "control_orders_only",
+   "verdict": "PASS",
+   "detail": "5607 calls recorded after the start; harness food top-ups 203: [('Human291359', 'Food'), ('Human291362', 'Food'), ('Human291369', 'Food'), ('Human291383', 'Food'), ('Human291383', 'RM_Thirst'), ('Human291369', 'RM_Thirst'), ('Human291387', 'RM_Thirst'), ('Human291359', 'RM_Thirst'), ('Human291362', 'RM_Thirst'), ('Human291387', 'Food'), ('Human291362', 'Food'), ('Human291369', 'Food')]"
+  }
+ ]
+}

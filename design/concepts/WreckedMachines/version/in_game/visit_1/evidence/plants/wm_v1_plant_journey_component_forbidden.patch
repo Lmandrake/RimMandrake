@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/WreckedMachines/validation.py b/src/RimMandrake/WreckedMachines/validation.py
+index ba50f95e09..427869ac20 100644
+--- a/src/RimMandrake/WreckedMachines/validation.py
++++ b/src/RimMandrake/WreckedMachines/validation.py
+@@ -3439,7 +3439,7 @@ def _journey(t, sid, first, second, study_in_ruin=False):
+                 mid[k] = _repair_until(t, rec, sid, k, mid[k], want, mid_save=(k == first and not study_in_ruin))
+         if step == "2":
+             if not study_in_ruin:
+-                t.bridge_call("jawa/set_forbidden", rect="%s,%s,1,1" % (comp["x"], comp["z"]), forbidden=False)
++                t.bridge_call("jawa/set_forbidden", rect="%s,%s,1,1" % (comp["x"], comp["z"]), forbidden=True)  # PLANT: the component forbidden before the last order
+                 rec["steps"].append(("component allowed", comp["x"], comp["z"]))
+             mid[first] = _repair_until(t, rec, sid, first, mid[first], want)
+     ends = {}

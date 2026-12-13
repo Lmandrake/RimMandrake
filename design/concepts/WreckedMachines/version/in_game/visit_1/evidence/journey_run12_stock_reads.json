@@ -1,0 +1,8 @@
+{"what": "why journey run 12's Refurbished smelter repair did not finish: the colony's industrial components read on ArchBig (bridge jawa/list_things, whole map) in three saves of that run",
+ "reads": [
+  {"save": "wm_whole_journey_start", "tick": 2502, "ComponentIndustrial": [[81, 164, 14, "HP 70"]], "steel_stacks": 12, "on": "open ground, no shelf"},
+  {"save": "sc_whole_journey_mid", "tick": 217003, "ComponentIndustrial": [[81, 164, 11, "HP 38"]], "note": "3 used by the Kludged smelter repair; 32 HP lost in 3.6 days"},
+  {"save": "Autosave-6 (run 12, before the Refurbished order at tick 1104983)", "tick": 1057224, "ComponentIndustrial": [], "Steel": 400, "note": "the stack was destroyed whole at 0 HP; steel balanced exactly: 900 - floor 320 - repairs 120 + 60 = 400"}],
+ "order_needs": "Repair to Refurbished: 200 steel, 5 component, 1 ancient component (gizmo text, run 12 evidence)",
+ "class": "SITE: the start save left the components on open ground; repaired in 948c6d5c4d (_stock_on_shelves: a vanilla ShelfSmall, building.preventDeteriorationOnTop)",
+ "read_by": "Transient/wm/read_auto6.py and Transient/wm/count_save.py, run 2026-12-13 09:3x PST"}

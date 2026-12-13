@@ -1,0 +1,32 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T175100Z.json",
+ "findings": [
+  {
+   "name": "control_orders_only",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: state-changing calls that play could not make: [('jawa/clear_ui', {}), ('jawa/clear_ui', {}), ('jawa/clear_ui', {})]"
+  }
+ ],
+ "components": [
+  {
+   "name": "start_whole_journey",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "journey_ends_refurbished_and_named",
+   "verdict": "PASS",
+   "detail": "ends {'smelter': ('Refurbished', ''), 'powercell': ('Kludged', 'Needs an Ancient Component lying unforbidden on the map.')}; steps [('floor laid', 10000), ('carried', 'smelter', 5000, 10000), ('carried', 'powercell', 5000, 5000), ('studied', 'smelter', 'step 1', 85000), ('researched', 'smelter', 'RM_WM_AutomatedSmelterKludging', 90000), ('repaired', 'smelter', 'Kludged', 2500), ('studied', 'powercell', 'step 1', 82500), ('researched', 'powercell', 'RM_WM_PowerCellKludging', 210000), ('repaired', 'powercell', 'Kludged', 5000), ('studied', 'smelter', 'step 2', 65000), ('researched', 'smelter', 'RM_WM_AutomatedSmelterRestoration', 150000), ('studied', 'powercell', 'step 2', 70000), ('researched', 'powercell', 'RM_WM_PowerCellRestoration', 255000), ('component allowed', 23, 82), ('repaired', 'smelter', 'Refurbished', 27500)]; reload {'before': ('Wrecked', 'working', 'A researcher can study how this smelter was put together. / Study: 3 of 3 sessions / Level: Wrecked / Repair to Kludged: delivered Steel 120 of 120, Component 3 of 3 / Repair work: 85 of 3000'), 'after': ('Wrecked', 'working', 'A researcher can study how this smelter was put together. / Study: 3 of 3 sessions / Level: Wrecked / Repair to Kludged: delivered Steel 120 of 120, Component 3 of 3 / Repair work: 85 of 3000'), 'machines_at_cell': 1}"
+  },
+  {
+   "name": "machine_tells_what_it_needs",
+   "verdict": "PASS",
+   "detail": "reads [('smelter', 'found in the ruin', 'Wrecked', False, 'Needs the research project Automated smelter kludging. The m', True), ('powercell', 'found in the ruin', 'Wrecked', False, 'Needs the research project Power cell kludging.', True), ('smelter', 'at home, Wrecked', 'Wrecked', False, 'Needs the research project Automated smelter kludging.', True), ('powercell', 'at home, Wrecked', 'Wrecked', False, 'Needs the research project Power cell kludging.', True), ('smelter', 'step 1, studied', 'Wrecked', False, 'Needs the research project Automated smelter kludging.', False), ('smelter', 'step 1, researched', 'Wrecked', True, '', False), ('powercell', 'step 1, studied', 'Wrecked', False, 'Needs the research project Power cell kludging.', False), ('powercell', 'step 1, researched', 'Wrecked', True, '', False), ('smelter', 'step 2, studied', 'Kludged', False, 'Needs the research project Automated smelter refurbishment.', False), ('smelter', 'step 2, researched', 'Kludged', True, '', False), ('powercell', 'step 2, studied', 'Kludged', False, 'Needs the research project Power cell refurbishment.', False), ('powercell', 'step 2, researched', 'Kludged', True, '', False), ('smelter', 'end', 'Refurbished', False, '', False), ('powercell', 'end', 'Kludged', False, 'Needs an Ancient Component lying unforbidden on the map.', False)]"
+  },
+  {
+   "name": "control_orders_only",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: state-changing calls that play could not make: [('jawa/clear_ui', {}), ('jawa/clear_ui', {}), ('jawa/clear_ui', {})]"
+  }
+ ]
+}

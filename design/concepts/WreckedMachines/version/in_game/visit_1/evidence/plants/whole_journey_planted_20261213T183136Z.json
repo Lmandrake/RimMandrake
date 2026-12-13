@@ -1,0 +1,32 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T183136Z.json",
+ "findings": [
+  {
+   "name": "journey_ends_refurbished_and_named",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: the repair order on RM_WM_AutomatedSmelter_Kludged291355 is unavailable: Needs an Ancient Component lying unforbidden on the map."
+  }
+ ],
+ "components": [
+  {
+   "name": "start_whole_journey",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "journey_ends_refurbished_and_named",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: the repair order on RM_WM_AutomatedSmelter_Kludged291355 is unavailable: Needs an Ancient Component lying unforbidden on the map."
+  },
+  {
+   "name": "machine_tells_what_it_needs",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_orders_only",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}
