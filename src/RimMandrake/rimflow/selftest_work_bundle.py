@@ -1600,21 +1600,15 @@ def t_a_member_sent_to_the_live_game_has_an_outcome():
     p = W.plan_restart(dict(rec, members=["N1"]), facts_of(N1={"needs_to": "game-up", "needs_ts": NOW + 5}),
                        {"result": "success"}, NOW + 100)
     chk(lambda: p["act"] == "end", "plan_restart: a bundle whose one member needs the live game ends, never restarts (%s)" % p)
-    for destination in ("bridge", "harvest"):
-        member = facts_of(N1={"needs_to": destination, "needs_ts": NOW + 5})
-        chk(lambda: W.outcomes(rec, member, NOW + 100)["N1"]["outcome"] == "needs",
-            "outcomes: a member sent to %s is handed off" % destination)
-        plan = W.plan_restart(dict(rec, members=["N1"]), member, {"result": "success"}, NOW + 100)
-        chk(lambda: plan["act"] == "end",
-            "plan_restart: a bundle whose only member was sent to %s ends (%s)" % (destination, plan))
-
     from unittest.mock import patch
     filed, sent, returned = (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW + offset))
                              for offset in (-5, 5, 10))
-    base = {"id": "N1", "seat": "BENCH"}
-    events = [dict(base, event="file", ts=filed, title="Needs handoff fixture", kind="task", **{"for": "BENCH"}),
-              dict(base, event="needs", ts=sent, to="game-up"),
-              dict(base, event="needs", ts=returned, to="offline")]
+    destinations = {"N2": "bridge", "N3": "harvest"}
+    events = [{"id": iid, "seat": "BENCH", "event": "file", "ts": filed, "title": "Needs handoff fixture",
+               "kind": "task", "for": "BENCH"} for iid in ("N1", *destinations)]
+    events.extend({"id": iid, "seat": "BENCH", "event": "needs", "ts": sent, "to": destination}
+                  for iid, destination in {"N1": "game-up", **destinations}.items())
+    events.append({"id": "N1", "seat": "BENCH", "event": "needs", "ts": returned, "to": "offline"})
     with tempfile.TemporaryDirectory(dir=TMP) as root:
         ledger = os.path.join(root, "infrastructure", "state", "ledger")
         os.makedirs(ledger)
@@ -1622,7 +1616,16 @@ def t_a_member_sent_to_the_live_game_has_an_outcome():
             for event in events:
                 stream.write(json.dumps(event) + "\n")
         with patch.dict(os.environ, CLAUDE_PROJECT_DIR=root):
-            members = W.read_members(REPO, ["N1"])
+            members = W.read_members(REPO, ["N1", *destinations])
+    for iid, destination in destinations.items():
+        member = members[iid]
+        chk(lambda: member["needs_to"] == destination and member["needs_ts"] == sent,
+            "read_members: the %s event supplies its destination and timestamp (%s)" % (destination, member))
+        chk(lambda: W.outcomes(rec, members, NOW + 100)[iid]["outcome"] == "needs",
+            "outcomes: a member sent to %s is handed off" % destination)
+        plan = W.plan_restart(dict(rec, members=[iid]), members, {"result": "success"}, NOW + 100)
+        chk(lambda: plan["act"] == "end",
+            "plan_restart: a bundle whose only member was sent to %s ends (%s)" % (destination, plan))
     read = members["N1"]
     chk(lambda: read["needs_to"] == "offline" and read["needs_ts"] == returned,
         "read_members: the later offline event supplies both the destination and timestamp (%s)" % read)
