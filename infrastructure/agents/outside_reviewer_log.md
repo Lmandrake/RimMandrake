@@ -12817,3 +12817,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` (106 lines) whole beside `game_defs.py`, `def_index_build.py`, `lint_def_existence.py`, `cherrypicker.py`, `cherrypick_build.py`, and `selftest_game_defs.py`. Also checked referenced code in `modset_builder.py`, `small_list.py`, `scene_names.py`, `validate_patch.py`, and `ticket_preflight.py`, plus the committed index and lists. `boundary_check.py` covers 20 of 20 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` for `game_defs.py`, `def_index_build.py`, and `lint_def_existence.py`. `selftest_game_defs.py` passes (49 of 49 checks, 0 failures), and `selftest_ticket_preflight.py` passes (including B4 on a cut def). Three in-memory mutants on `lint_def_existence.py` (raw regex, no dump match, no docstring skip) all fail as expected. No false page claim, test gap, form fault, or waste found. Marked clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stage-host-and-lane-companion (2 files)   Sun Dec 13 07:19:27 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stage_host.py, design/specs/2026-11-24-lane-job-follows-companion/boundary.md
+- result: CLEAN
+- what: Read `selftest_stage_host.py` (630 lines) whole beside `design/specs/2026-11-29-stage-host/boundary.md`, `stage_host.py`, and `maturation_autonomy.py`. `boundary_check.py` covers 15 of 15 promises, and `code_review_status.py check` reads `CLEAN` for `stage_host.py`. All 18 tests pass standalone and under foreign seat, unit, bundle, and game variables. `--mutants` catches 4 of 4 planted faults, and an empty-placement-reason mutant fails the waiting-fixer check. Read `design/specs/2026-11-24-lane-job-follows-companion/boundary.md` (46 lines) whole beside `testq.py`, `companion_stage.py`, and `selftest_companion_stage.py`. `boundary_check.py` covers 7 of 7 promises, and `code_review_status.py check` reads `CLEAN` for `companion_stage.py`. `selftest_companion_stage.py` passes with 0 failures, and a mutant ignoring host in `remote_paths` fails both Steve2 checks. `style_door.py` reads `RESULT: GREEN` on both files. No broken promise, false page claim, test gap, live write, or waste found. Marked both clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
