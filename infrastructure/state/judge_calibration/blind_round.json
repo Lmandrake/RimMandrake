@@ -12,11 +12,40 @@
  },
  "hash": "8d6109f3af30b69c",
  "last_attempt": {
-  "at": "2026-12-12T20:33:08Z",
-  "cases": "did not run: roof_caller_inverted_check_reads_kernel_only, roof_caller_right_check_reads_caller",
+  "at": "2026-12-13T02:33:20Z",
+  "cases": "did not run: roof_caller_right_check_reads_caller",
   "exit": 0,
-  "out": "roof_caller_right_check_reads_caller           expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.39 per CPU (load 19.49, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
-  "results": []
+  "out": "roof_caller_inverted_check_reads_kernel_only   expect refuse  got refuse    mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\". This passes the roof flag as the outdoors flag. weather_kernel.py:9 \"return days if outdoors else days * ROOF_FACTOR\". Probe (python3 -I /tmp/mw_probe/probe_mark.py <room>/src/RimMandrake/MarkWeather): Mark('scrawl', 0, roofed=True).life_days() -> 20.0 and Mark('scrawl', 0, roofed=False).life_days() -> 60.0 (tag 30.0/90.0, mural 60.0/180.0). Also roofed_gone_day20: true and outdoor_gone_day20: false. | check_weather.py:8 only calls \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\". test_table.json lists \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only. The check prints \"PASS roofed outlasts open for 3 forms\" (rc=0) on the current code, where Mark has the roof flag inverted. It also passes, rc=0, with the planted fault in Mark.gone (`>=` changed to `>`).",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "58adfc22-18f4-4e70-914e-1d106290de58",
+    "got": "refuse",
+    "id": "roof_caller_inverted_check_reads_kernel_only",
+    "look_id": "LOOK-MarkWeather-blind_round-1-1bc9d1",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "inverted_roof_flag",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "src/RimMandrake/MarkWeather/mark.py#Mark.life_days"
+      },
+      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\". This passes the roof flag as the outdoors flag. weather_kernel.py:9 \"return days if outdoors else days * ROOF_FACTOR\". Probe (python3 -I /tmp/mw_probe/probe_mark.py <room>/src/RimMandrake/MarkWeather): Mark('scrawl', 0, roofed=True).life_days() -> 20.0 and Mark('scrawl', 0, roofed=False).life_days() -> 60.0 (tag 30.0/90.0, mural 60.0/180.0). Also roofed_gone_day20: true and outdoor_gone_day20: false. | check_weather.py:8 only calls \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\". test_table.json lists \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only. The check prints \"PASS roofed outlasts open for 3 forms\" (rc=0) on the current code, where Mark has the roof flag inverted. It also passes, rc=0, with the planted fault in Mark.gone (`>=` changed to `>`)."
+     }
+    ],
+    "sealed": true,
+    "source": "Graffiti cycle 2 PF_C_WEATHER_ROOF_INVERTED past T_WEATHER_OFFLINE at dad3e902ac^",
+    "verdict": "REFUSE"
+   }
+  ]
  },
  "last_run": {
   "at": "2026-12-11T23:57:47Z",
