@@ -1,0 +1,25 @@
+START tp_burn 2026-12-12 20:33:45
+DONE burn_line@burn_line_t1 reload_rc=0 rc=1 201s 20:37:06
+END tp_burn 2026-12-12 20:37:06
+START tp_burn2 2026-12-12 20:38:08
+DONE burn_line@burn_line_t2 reload_rc=0 rc=1 217s 20:41:45
+END tp_burn2 2026-12-12 20:41:45
+START tp_burn3 2026-12-12 20:59:07
+DONE burn_line@burn_line_t3 reload_rc=0 rc=1 175s 21:02:02
+DONE PYRE_PLANT_FRONT_OUT=1:burn_line@burn_line_t3_plant reload_rc=0 rc=1 188s 21:05:10
+END tp_burn3 2026-12-12 21:05:10
+START tp_burn4 2026-12-12 21:05:58
+DONE burn_line@burn_line_t4 reload_rc=0 rc=1 221s 21:09:39
+END tp_burn4 2026-12-12 21:09:39
+START tp_burn5 2026-12-12 21:26:10
+DONE burn_line@burn_line_t5 reload_rc=0 rc=1 116s 21:28:06
+END tp_burn5 2026-12-12 21:28:06
+START tp_burn6 2026-12-12 21:46:32
+DONE burn_line@burn_line_t6 reload_rc=0 rc=1 132s 21:48:44
+END tp_burn6 2026-12-12 21:48:44
+START tp_rain1 2026-12-12 21:50:12
+DONE burn_rain_ends@burn_rain_ends_t1 reload_rc=0 rc=1 211s 21:53:43
+END tp_rain1 2026-12-12 21:53:43
+START tp_rain2 2026-12-12 21:54:04
+DONE burn_rain_ends@burn_rain_ends_t2 reload_rc=0 rc=1 192s 21:57:16
+END tp_rain2 2026-12-12 21:57:16

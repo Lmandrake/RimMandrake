@@ -1,0 +1,10 @@
+M1 reader takes every fire as the Burn -> rc=1, 8 FAIL: burn_own: the Burn's ring, joined to its lit cell by its scar, is its  | burn_own: the failing moment: every fire read as the Burn puts the hea | burn_own: with no fire joined to the lit cell, the Burn has no fire an | burn_own: a fire one cell past the scar is the Burn's own (gap 2); one
+M2 relight arm waits the whole window in one piece -> rc=1, 1 FAIL: relight arm: PASS at the first relit fire, then the map put out: a smo
+M3 site assertion ignored -> rc=1, 1 FAIL: a Burn lit on ground burned before the light is UNMEASURED (SITE), the
+M4 relight arm leaves its fire burning -> rc=1, 1 FAIL: relight arm: PASS at the first relit fire, then the map put out: a smo
+M5 unread scar treated as empty -> rc=1, 1 FAIL: a scar that cannot be read is UNMEASURED: the Burn's fires cannot be t
+restored -> rc=0 selftest_pyrelands_burn_watch: 0 of 65 checks failed
+M6 watch model ignores the game scar share -> rc=1, 5 FAIL: watch (wind 4 at 30): the model's own Burn, read by the chain's reader, PAS | watch (wind 6 at 30): the model's own Burn, read by the chain's reader, PAS | watch (wind 4): a fire-hawk's blaze 120 cells off is other fire: the Burn s
+M7 dead model Burns kept in the envelope -> rc=1, 2 FAIL: living_runs: a model Burn with an hour of no fire is left out (it is the FA | model_watch: the envelope holds no dead Burn: every hour's least fire count
+M8 rain model ignores the game scar share -> rc=0, 0 FAIL: 
+M8 again -> rc=1, 1 FAIL: rain: the model is asked for the map's own burned share at the light ([None, None])

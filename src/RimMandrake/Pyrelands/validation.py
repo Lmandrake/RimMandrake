@@ -135,6 +135,7 @@ BURN_QUIET_TICKS = 120000      # PyrelandsTuning.StandingBurnQuietTicks (selftes
 BURN_WATCH_TICKS = 60          # PyrelandsTuning.BurnWatchIntervalTicks
 BURN_RETRY_TICKS = 2500        # PyrelandsTuning.StandingBurnRetryTicks
 BURN_STAGED_WAIT_TICKS = 6 * BURN_WATCH_TICKS + 4 * BURN_RETRY_TICKS   # after _stage_quiet: the watch intervals and four reseed retries
+BURN_POLL_TICKS = 2 * BURN_WATCH_TICKS   # the relight arm reads the map this often inside that window and ends at the first relit fire
 COMMON_GRAZERS = ("RM_Ullai", "RM_Ashwallow", "RSW_Nuna", "RSW_Iriaz", "RSW_Gizka")
 BIG_PREDATORS = ("RM_Flamefang", "RM_Barbslinger", "RM_Emberscythe", "RM_Sytheclaw", "RSW_Anooba", "RSW_Orray", "RSW_Dalgo")
 REGROW_SAMPLE_DAYS = (3, 7)
@@ -1676,15 +1677,25 @@ def _burn_line_present(t):
         _set(t, {"burnLineEnabled": True})
         _extinguish(t)
         _stage_quiet(t)
-        _wait(t, BURN_STAGED_WAIT_TICKS)
-        fires = [f for f in _things(t, "Fire", limit=FIRE_LIST_LIMIT) if not f.get("parent")]
+        # SITE (visit 2 of 0.3.0, burn_line_t4, 2026-12-12): the whole window waited in one piece let the relit smoulder
+        # grow to 1,241 fires and burn about 6,100 cells before the watch; the fire clock then lit the watch's Burn inside
+        # that scar and it died at its lit cell. The arm reads every BURN_POLL_TICKS and ends at the first relit fire.
+        fires, waited = [], 0
+        while waited < BURN_STAGED_WAIT_TICKS:
+            step = BURN_STAGED_WAIT_TICKS if not _live(t) else min(BURN_POLL_TICKS, BURN_STAGED_WAIT_TICKS - waited)
+            _wait(t, step)
+            waited += step
+            fires = [f for f in _things(t, "Fire", limit=FIRE_LIST_LIMIT) if not f.get("parent")]
+            if fires:
+                break
         _note(t, "burn line quiet-arm (free-standing Fire after the quiet window)",
               {"fixtureBurnLineEnabled": (s or {}).get("value"), "firesBeforeArm": before,
-               "waitTicks": BURN_STAGED_WAIT_TICKS, "freeStandingFires": len(fires)})
+               "waitTicks": waited, "windowTicks": BURN_STAGED_WAIT_TICKS, "freeStandingFires": len(fires)})
         if _live(t) and not fires:
             _fail("burnLineEnabled ON, map extinguished, the quiet counter put just short of StandingBurnQuietTicks %d, %d "
                   "ticks on and no free-standing Fire: the standing burn did not reseed" % (BURN_QUIET_TICKS, BURN_STAGED_WAIT_TICKS))
         t.screenshot(rect=_frame(t, [(f.get("x"), f.get("z")) for f in fires], cluster=FRAME_CLUSTER))   # the front
+        _extinguish(t)   # the relight is read: put it out now, so the watch starts on ground this arm did not burn
         # The walk does not start from this reseed: it puts the map out and re-arms the opening front (visit 2's 0 fires at
         # every hour were its reader, blind to the bridge's x/z rows, not this front; RIMMANDRAKE_REORDER_PYRE_BURN_WALK_
         # BEFORE_ITS_FRONT_DIES). _teardown puts the map out at the chain's end.
@@ -6729,6 +6740,97 @@ def watch_reads(cells, lit, bearing):
     return {"fires": len(cells), "head": round(max(down), 1), "width": round(max(side) - min(side), 1)}
 
 
+R6_SCAR_GAP = 2   # cells between a Burn's fire and its own scar or fires that still join them. MEASURED 2026-12-12: the
+#                   model's Burn (winds 2.0 and 5.6, seeds 0-3, hours 1-3: 24 cases) and the game's (visit 2, burn_line_t2,
+#                   hour 3) keep every fire within 1 cell of the scar; gaps 1, 2, 3 and 5 read the same Burn; 2 is a margin
+BURN_SCAR_PROBE = "RimMandrake.Pyrelands.FireCatchesProbe"   # Burn(sinceTick): read-only; fires and burn stamps since a tick
+FIRE_START_MARK = "RM_FireStartMark"   # Ignition's mark where a large fire began: cause, actor, litTick
+
+
+def parse_burned(line):
+    """Pure. FireCatchesProbe.Burn's line ("tick=;open=;stamps=;fires=...;burned=x:z|...") -> the set of cells burned since
+    its tick; None for an error line, a line with no burned field or a map with no burn stamps (an unread scar is not an
+    empty scar)."""
+    if not isinstance(line, str) or line.startswith("error="):
+        return None
+    d = dict(part.partition("=")[::2] for part in line.split(";"))
+    if "burned" not in d or d.get("stamps") == "0":
+        return None
+    try:
+        return set(tuple(int(a) for a in c.split(":")[:2]) for c in d["burned"].split("|") if c)
+    except ValueError:
+        return None
+
+
+def burn_own(cells, burned, lit, gap=R6_SCAR_GAP):
+    """Pure. Free-standing fire cells [(x, z)], the cells burned since the Burn's light and its lit cell -> (own, others):
+    the fires that the Burn lit at `lit` spread to, and every other fire. A Burn's fire stands on or beside its own scar:
+    the flood starts at the lit cell and steps at most `gap` cells over cells that burn or burned since the light.
+    Why (visit 2 of 0.3.0, burn_line_t2, 2026-12-12): fire-hawks lit two blazes of their own 175 and 199 cells from the
+    lit cell inside the watch's first hours (bar firehawk_lights_ahead; Ignition's fire-start marks name them), and a
+    reader that took every fire on the map as the watched Burn read its head at 200.8 cells against the model's 8 to 41,
+    while the Burn itself stood inside the model at every reading taken (hour 3: 754 fires, head 37.4)."""
+    cells = [tuple(c) for c in cells]
+    if not cells:
+        return [], []
+    ground = set(cells) | set(burned or ())
+    seen = set(c for c in ground if max(abs(c[0] - lit[0]), abs(c[1] - lit[1])) <= gap)
+    stack = list(seen)
+    while stack:
+        x, z = stack.pop()
+        for dx in range(-gap, gap + 1):
+            for dz in range(-gap, gap + 1):
+                c = (x + dx, z + dz)
+                if c in ground and c not in seen:
+                    seen.add(c)
+                    stack.append(c)
+    return [c for c in cells if c in seen], [c for c in cells if c not in seen]
+
+
+R6_LIT_REACH = 10   # cells round the lit cell whose ground the watch reads before it spends an hour
+# The share of that box burned before the light, both readings MEASURED on visit 2 of 0.3.0 (2026-12-12): fresh ground 0.0
+# (the fixture as loaded), the chain's own scar 0.855 (burn_line_t4: 341 of 399 cells; the Burn died at its lit cell)
+R6_LIT_SCAR_READINGS = (0.0, 0.855)
+
+
+def lit_ground(old_burned, lit, size, reach=R6_LIT_REACH):
+    """Pure. The cells burned BEFORE the Burn's light, its lit cell and the map's (sizeX, sizeZ) -> the share of the box
+    `reach` cells round the lit cell (kept on the map) that had burned already."""
+    box = [(x, z) for x in range(lit[0] - reach, lit[0] + reach + 1) for z in range(lit[1] - reach, lit[1] + reach + 1)
+           if 0 <= x < size[0] and 0 <= z < size[1]]
+    old = set(old_burned or ())
+    return round(sum(1 for c in box if c in old) / float(len(box)), 3) if box else 0.0
+
+
+def lit_site(share):
+    """Pure. lit_ground's share -> (True, why) when the Burn was lit on fresh ground, else (False, a SITE why): the watch's
+    site is asserted, never hoped. Fresh = the third of the way nearest the fresh reading (two_readings.place); a share
+    between the two readings is no clean site either."""
+    fresh, scar = R6_LIT_SCAR_READINGS
+    way = two_readings.place(share, fresh, scar)
+    if way is not None and way <= two_readings.CLEAR_SIDE:
+        return True, "%.3f of the ground within %d cells of the lit cell had burned before the light" % (share, R6_LIT_REACH)
+    return False, ("SITE: %r of the ground within %d cells of the lit cell had burned before the light (fresh ground reads "
+                   "%.1f, the chain's own scar %.3f): the Burn has no fuel to walk on, so this watch reads nothing of the "
+                   "mod; reload the site and run again" % (share, R6_LIT_REACH, fresh, scar))
+
+
+def other_starts(rows, lit, since):
+    """Pure. jawa/thing_read rows of Ignition's fire-start marks -> [{x, z, cause, actor, litTick}] of the marks lit at or
+    after `since` that do not stand on the Burn's lit cell: what the game itself says lit the other fire. Evidence for the
+    note; it decides nothing (a mark is placed some hundreds of ticks after its fire is lit)."""
+    out = []
+    for r in rows or []:
+        v = r.get("values") or {}
+        try:
+            at = int(v.get("litTick"))
+        except (TypeError, ValueError):
+            continue
+        if at >= since and (r.get("x"), r.get("z")) != tuple(lit):
+            out.append({"x": r.get("x"), "z": r.get("z"), "cause": v.get("cause"), "actor": v.get("actor"), "litTick": at})
+    return sorted(out, key=lambda m: m["litTick"])
+
+
 def model_envelope(runs, keys):
     """Pure. [[{key: value} per hour] per seed] -> [{key: (least, most)} per hour] over the seeds; a value None is left out,
     and an hour with no value of a key reads (None, None)."""
@@ -6749,21 +6851,41 @@ def _sim():
     return pyre_burn_rain_sim
 
 
-def model_watch(strength, bearing, rain_hours, hours=R6_FRONT_HOURS, seeds=R6_MODEL_SEEDS):
+def living_runs(runs):
+    """Pure. [[{fires, ...} per hour] per seed] -> the runs whose Burn holds fire at every hour. A model Burn that dies
+    (its lit cell found no fuel) is the reading when it FAILS; it has no place in the WORKS envelope, where its 0 would
+    let any small fire read as the model's."""
+    return [r for r in runs if all(h.get("fires") for h in r)]
+
+
+def _model_scars(scars):
+    """BurnRain's `scars` argument for the map's share burned before the light; {} leaves the model's own default (the
+    scarred map of ordinary play, 0.22), which the offline flood rows run on."""
+    return {} if scars is None else {"scars": max(0.0, float(scars))}
+
+
+def model_watch(strength, bearing, rain_hours, hours=R6_FRONT_HOURS, seeds=R6_MODEL_SEEDS, scars=None):
     """The model's first `hours` of one Burn on Ignition's wind `strength` (Ignition units: 4 x vanilla's WindSpeed,
     RM_WindLevels) and `bearing`, with the Burn's rain at `rain_hours` (None: off) -> [{fires, head, width: (least, most)}]
-    per hour over `seeds` maps (R6_MODEL_SEEDS)."""
+    per hour over the Burns that live (living_runs) of `seeds` maps (R6_MODEL_SEEDS); None when fewer than half live.
+    scars: the share of the map burned before the light, read from the game (visit 2 of 0.3.0, burn_line_t5, 2026-12-12:
+    the model's default map is 0.22 scarred and the watch's fixture is fresh; on a calm wind the fresh map's Burn held
+    485 fires at hour 3 against the scarred model's 141 to 360, and the fresh model's 467 to 473 on five of eight seeds)."""
     M = _sim()
-    runs = [M.BurnRain(seed=s, wind_vanilla=strength / M.WIND_FACTOR, bearing=bearing, burn_rain_hours=rain_hours)
-            .run(hours, stop_when_out=False).reads for s in range(seeds)]
+    runs = living_runs([M.BurnRain(seed=s, wind_vanilla=strength / M.WIND_FACTOR, bearing=bearing,
+                                   burn_rain_hours=rain_hours, **_model_scars(scars))
+                        .run(hours, stop_when_out=False).reads for s in range(seeds)])
+    if len(runs) < seeds // 2:
+        return None
     return model_envelope(runs, ("fires", "head", "width"))
 
 
-def model_rain_end(strength, bearing, rain_hours, cap=R6_RAIN_END_CAP_HOURS, seeds=R6_MODEL_SEEDS):
+def model_rain_end(strength, bearing, rain_hours, cap=R6_RAIN_END_CAP_HOURS, seeds=R6_MODEL_SEEDS, scars=None):
     """The model's whole Burn to its end (or `cap` hours) -> {rain_hour, out_after_rain, added: (least, most)} over `seeds`
-    maps, and the summaries."""
+    maps, and the summaries. scars: as model_watch."""
     M = _sim()
-    sums = [M.BurnRain(seed=s, wind_vanilla=strength / M.WIND_FACTOR, bearing=bearing, burn_rain_hours=rain_hours)
+    sums = [M.BurnRain(seed=s, wind_vanilla=strength / M.WIND_FACTOR, bearing=bearing, burn_rain_hours=rain_hours,
+                       **_model_scars(scars))
             .run(cap, stop_when_out=True).summary() for s in range(seeds)]
     return model_envelope([[x] for x in sums], ("rain_hour", "out_after_rain", "added"))[0], sums
 
@@ -6958,6 +7080,40 @@ def _r6_light_burn(t):
     return lit, bearing, strength, rain_hours, tick
 
 
+def _r6_burned_since(t, tick, with_open=False):
+    """The cells burned since `tick` (FireCatchesProbe.Burn's burn stamps, read-only); UNMEASURED when unread: without
+    its scar a Burn's fires cannot be told from another fire's. with_open: -> (cells, the probe's open-cell count or None)."""
+    r = t.bridge_call("jawa/static_call", type=BURN_SCAR_PROBE, method="Burn", args=str(tick))
+    line = (r or {}).get("result")
+    burned = parse_burned(line)
+    if burned is None:
+        _unmeasured(t, "the Burn's scar could not be read (FireCatchesProbe.Burn gave %r), so its fires cannot be told "
+                       "from another fire's" % (str(line)[:120],))
+    if not with_open:
+        return burned
+    m = re.search(r"(?:^|;)open=(\d+)", line)
+    return burned, (int(m.group(1)) if m else None)
+
+
+def _r6_other_starts(t, lit, tick):
+    """Ignition's fire-start marks lit since `tick` away from the lit cell (other_starts), [] when unread: evidence only."""
+    r = t.bridge_call("jawa/thing_read", defName=FIRE_START_MARK, members="cause,actor,litTick")
+    return other_starts((r or {}).get("rows"), lit, tick)
+
+
+def _r6_scar_split(t, lit, tick):
+    """Evidence for the rain-end note; it decides nothing. The cells burned since the light, split by burn_own into the
+    Burn's own scar (joined to its lit cell) and other fire's, with what Ignition's fire-start marks say lit the other
+    fire: the share the player loses is the whole of it, and the model's Burn is the first part only. -> {own, other,
+    otherStarts}, or {"unread": ...} when the probe gave no burn stamps."""
+    r = t.bridge_call("jawa/static_call", type=BURN_SCAR_PROBE, method="Burn", args=str(tick))
+    burned = parse_burned((r or {}).get("result"))
+    if burned is None:
+        return {"unread": str((r or {}).get("result"))[:120]}
+    own, other = burn_own(sorted(burned), burned, lit)
+    return {"own": len(own), "other": len(other), "otherStarts": _r6_other_starts(t, lit, tick) if other else []}
+
+
 def _r6_model(t, fn, *args):
     """The model's numbers for this Burn, or UNMEASURED when the model cannot run on this interpreter (it needs numpy):
     a model that could not look is never a reading of the mod."""
@@ -6974,7 +7130,9 @@ def _r6_burn_line(t, control=True):
     large fire, at 3.8 h or later), the fire clock's Burn lit by its own arrival path (_r6_light_burn), Ignition's wind read
     at the light. Then R6_FRONT_HOURS hours, one capture an hour at play zoom of the front's box, each capture's clock hour
     asserted, reading the head's distance downwind of the lit cell, the front's width across the wind and the fire count
-    (watch_reads); one save while the front walks (burn_line_walking, kept for his look). watch_verdict compares each hour
+    (watch_reads) of the Burn's OWN fires (burn_own: those joined to the lit cell by the ground burned since the light; a
+    fire-hawk's blaze elsewhere is counted as `others` and named in the note, it is not the watched Burn); one save while
+    the front walks (burn_line_walking, kept for his look). watch_verdict compares each hour
     with the model's (model_watch on the same wind): within R6_WATCH_BAND WORKS, outside UNDECIDED "the model is stale",
     no fire at an hour FAILS. Then the fire is put out: no hours 4 to 8. The guard read again at the end.
     Control (control=True): the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire."""
@@ -6991,8 +7149,25 @@ def _r6_burn_line(t, control=True):
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
         _wait(t, R6_SKY_SETTLE_TICKS)
         _extinguish(t)
-        lit, bearing, strength, rain_hours, _ = _r6_light_burn(t)
-        model = _r6_model(t, model_watch, strength, bearing, rain_hours) if _live(t) else None
+        lit, bearing, strength, rain_hours, lit_tick = _r6_light_burn(t)
+        scars = None
+        if lit is not None:
+            ever, open_cells = _r6_burned_since(t, 0, with_open=True)
+            old = ever - _r6_burned_since(t, lit_tick)
+            ground = lit_ground(old, lit, _map_size(t))
+            fresh, why = lit_site(ground)
+            if not open_cells:
+                _extinguish(t)
+                _unmeasured(t, "the scar probe gave no open-cell count, so the map's burned share at the light is unread "
+                               "and the model has no map to run on")
+            scars = round(len(old) / float(open_cells), 3)
+            _note(t, "the ground the Burn was lit on", {"lit": lit, "burnedBeforeTheLight": ground, "reach": R6_LIT_REACH,
+                                                        "readings": R6_LIT_SCAR_READINGS, "fresh": fresh,
+                                                        "mapBurnedShare": scars, "openCells": open_cells})
+            if not fresh:
+                _extinguish(t)
+                _unmeasured(t, why)
+        model = _r6_model(t, lambda *a: model_watch(*a, scars=scars), strength, bearing, rain_hours) if _live(t) else None
         guard0 = _r6_guard(t)
         h0 = _ten_hour(t)
         rows, shots, saved = [], [], None
@@ -7000,7 +7175,11 @@ def _r6_burn_line(t, control=True):
             _wait(t, TEN_HOUR)
             h = _ten_hour(t)
             cells = _r6_fires(t)
-            row = dict(watch_reads(cells, lit, bearing) if lit is not None else {"fires": len(cells)}, hour=h)
+            if lit is not None:
+                cells, others = burn_own(cells, _r6_burned_since(t, lit_tick), lit)
+                row = dict(watch_reads(cells, lit, bearing), others=len(others), hour=h)
+            else:
+                row = {"fires": len(cells), "hour": h}
             if cells:
                 shots.append(_r6_shot(t, front_crop(cells), "burn_line_hour_%02d" % i))
                 if i >= R6_FRONT_SAVE_HOUR and saved is None:
@@ -7009,6 +7188,7 @@ def _r6_burn_line(t, control=True):
             if i == 0 and os.environ.get(PLANT_FRONT_OUT_ENV) == "1":
                 _note(t, "PLANTED FAULT", "%s=1: the map is put out after the first capture" % PLANT_FRONT_OUT_ENV)
                 _extinguish(t)
+        starts = _r6_other_starts(t, lit, lit_tick) if lit is not None and any(r.get("others") for r in rows) else []
         _extinguish(t)   # Conductor's call 2: then put the fire out; no hours 4 to 8
         guard1 = _r6_guard(t)
         if _live(t):
@@ -7017,7 +7197,8 @@ def _r6_burn_line(t, control=True):
                   {"lit": lit, "bearing": bearing, "strength": strength, "burnRainHours": rain_hours, "startHour": h0,
                    "rows": rows, "model": model, "band": R6_WATCH_BAND, "seeds": R6_MODEL_SEEDS,
                    "readings": {"works": "the model's envelope for the hour", "fails": "no fire at an hour"},
-                   "worst": worst, "shots": shots, "save": saved, "verdict": why})
+                   "worst": worst, "shots": shots, "save": saved, "verdict": why,
+                   "otherStarts": starts, "scarGap": R6_SCAR_GAP, "scars": scars})
             if h0 is None or any(r["hour"] is None for r in rows):
                 _unmeasured(t, "glow_at gave no clock hour at a capture, so its hour cannot be asserted")
             for i, r in enumerate(rows):
@@ -7070,7 +7251,7 @@ def _r6_burn_rain_ends(t):
         probe0 = parse_kv(_ten_static(t, BURN_RAIN, "Probe") or "")
         sx, sz = _map_size(t) if _live(t) else (0, 0)
         lit, bearing, strength, rain_hours, tick0 = _r6_light_burn(t)
-        model = _r6_model(t, model_rain_end, strength, bearing, rain_hours) if _live(t) else None
+        model = _r6_model(t, lambda *a: model_rain_end(*a, scars=share0), strength, bearing, rain_hours) if _live(t) else None
         shots = {"lit": t.screenshot(name="burn_rain_lit", rect=(0, 0, sx, sz))}
         draws0 = probe0.get("draws")
         rain_tick = out_tick = wet = None
@@ -7098,6 +7279,7 @@ def _r6_burn_rain_ends(t):
                 break
         shots["out"] = t.screenshot(name="burn_rain_out", rect=(0, 0, sx, sz))
         share1 = _r6_burned_share(t, ground)
+        scar = _r6_scar_split(t, lit, tick0) if _live(t) and lit is not None else None
         _extinguish(t)
         if _live(t):
             if not ground or share0 is None or share1 is None:
@@ -7110,7 +7292,7 @@ def _r6_burn_rain_ends(t):
             _note(t, "the Burn's rain ends a Burn: hours to the rain, hours to no fire, share added (against the model)",
                   {"live": live, "model": (model or (None, None))[0], "modelSummaries": (model or (None, None))[1],
                    "lit": lit, "bearing": bearing, "strength": strength, "burnRainHours": rain_hours,
-                   "groundCells": ground, "share": [share0, share1], "hourly": hourly, "captures": shots,
+                   "groundCells": ground, "share": [share0, share1], "hourly": hourly, "captures": shots, "scar": scar,
                    "readings": {"works": "the model's Burn with its rain", "fails": "never out by %d h" % R6_RAIN_END_CAP_HOURS},
                    "verdict": why})
             if ok is False:

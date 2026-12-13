@@ -1,0 +1,16 @@
+wind 0.16@5.7 scars 0.22
+  h1 model fires (68, 153) head (4.6, 8.0) width (10.6, 15.9) | game (119, 7.9, 16.1) in band [True, True, True]
+  h2 model fires (84, 293) head (10.1, 15.9) width (9.0, 31.8) | game (240, 14.5, 31.3) in band [True, True, True]
+  h3 model fires (141, 360) head (16.6, 24.0) width (20.1, 47.8) | game (485, 24.2, 46.7) in band [False, True, True]
+wind 0.16@5.7 scars 0.00
+  h1 model fires (0, 159) head (0.0, 8.0) width (0.0, 15.9) | game (119, 7.9, 16.1) in band [True, True, True]
+  h2 model fires (0, 316) head (0.0, 15.9) width (0.0, 31.8) | game (240, 14.5, 31.3) in band [True, True, True]
+  h3 model fires (0, 473) head (0.0, 24.0) width (0.0, 47.8) | game (485, 24.2, 46.7) in band [True, True, True]
+wind 5.62@342.0 scars 0.22
+  h1 model fires (114, 584) head (10.2, 32.6) width (11.0, 25.0)
+  h2 model fires (143, 1368) head (15.4, 68.7) width (15.9, 48.8)
+  h3 model fires (283, 1482) head (36.9, 99.0) width (20.1, 74.4) | game (754, 37.4, 49.6) in band [True, True, True]
+wind 5.62@342.0 scars 0.00
+  h1 model fires (42, 686) head (6.6, 35.5) width (9.2, 25.3)
+  h2 model fires (67, 1888) head (9.7, 71.0) width (22.2, 51.5)
+  h3 model fires (178, 3063) head (20.7, 107.1) width (39.9, 77.7) | game (754, 37.4, 49.6) in band [True, True, True]

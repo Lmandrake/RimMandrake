@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/Pyrelands/selftest_pyrelands_burn_watch.py", line 487, in main
+    res += part(V)
+           ~~~~^^^
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/Pyrelands/selftest_pyrelands_burn_watch.py", line 278, in pure_checks
+    own, others = V.burn_own(ring + hawks, scar | set(hawks), lit)
+                  ^^^^^^^^^^
+AttributeError: module 'pyre_validation_r6' has no attribute 'burn_own'. Did you mean: 'burn_line'?
+FAIL pure_checks crashed: AttributeError("module 'pyre_validation_r6' has no attribute 'burn_own'")
+PASS model_watch: 3 hours, each with fires, head and width as (least, most)
+PASS model_watch: seed 0's own hours read True against the envelope
+PASS model_rain_end: rain hour, the rain's end and share added over 8 seeds ({'rain_hour': (3.8, 4.7), 'out_after_rain': (0.64, 0.64), 'added': (0.0119, 0.0844)})
+PASS R6_RAIN_END_CAP_HOURS stands at least 10x the model's latest Burn end (5.34 h)
+PASS watch (wind 4 at 30): the model's own Burn, read by the chain's reader, PASSES
+PASS watch: 3 hourly captures, the walking save, the off control PASSES
+PASS watch: burn_line_present's reseed is put out before the light, the fire clock on
+PASS watch: the note carries the lit cell, the wind, the model, both readings and the worst
+PASS watch: the fire is put out after hour 3 (no hours 4 to 8)
+PASS watch (wind 2 at 200): the model's own Burn, read by the chain's reader, PASSES
+PASS watch (wind 6 at 30): the model's own Burn, read by the chain's reader, PASSES
+PASS PLANTED FAULT the front put out after the first capture FAILS
+PASS a Burn twice the model's reach reads UNMEASURED 'the model is stale', never FAIL
+PASS a Burn that stands at its lit cell reads UNMEASURED 'the model is stale'
+PASS a front that does not light is UNMEASURED before an hour is spent after the arm
+FAIL watch (wind 4): a fire-hawk's blaze 120 cells off is other fire: the Burn still PASSES, the rows count it
+FAIL watch: the note names what lit the other fire (the game's fire-start marks lit after the Burn's light)
+FAIL watch: the scar is read since the light's own tick, once an hour
+FAIL watch (wind 6): a fire-hawk's blaze 120 cells off is other fire: the Burn still PASSES, the rows count it
+FAIL a scar that cannot be read is UNMEASURED: the Burn's fires cannot be told from another fire's
+PASS rows with no cell are UNMEASURED, never 0 fires
+PASS off control: fire with burnLineEnabled off FAILS
+PASS PLANTED FAULT the position-first reader (visit 2) FAILS the same Burn
+PASS a model that cannot run here is UNMEASURED, never a reading of the mod
+PASS rain: the model's Burn and rain, read by the chain, PASS ({'rain_hour': 3.82, 'out_hour': 4.55, 'added': 0.0601, 'out': True, 'wet': None})
+PASS rain: hours to the rain, hours to no fire and share added recorded ({'rain_hour': 3.82, 'out_hour': 4.55, 'added': 0.0601, 'out': True, 'wet': None})
+PASS rain: evidence records the added share after subtracting the initial scar
+PASS rain: captures at the light, the draw and the end
+PASS PLANTED FAULT the Burn's rain off: still burning at the cap FAILS, and the cap ends the read
+PASS a sky that rains before the Burn's rain is UNMEASURED (SITE)
+PASS a Burn out before its rain is UNMEASURED
+PASS rain: a front that does not light is UNMEASURED
+selftest_pyrelands_burn_watch: 6 of 33 checks failed
