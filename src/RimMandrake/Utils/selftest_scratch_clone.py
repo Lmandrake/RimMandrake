@@ -279,7 +279,22 @@ def t_a_scratch_clones_only_residue_is_a_transcript(work: Path, scr: Path, plant
     check(sc.clone_unlanded(c)[0] == ["1 dirty file(s)"], f"a non-record beside it still strands: {sc.clone_unlanded(c)}")
 
 
+def sweep_dead_fixtures() -> None:
+    """A run killed mid-way (SIGKILL, timeout) leaves its pid-named fixture under the live scratch root, where the live
+    census reads its fixture clones as stranded work (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL: pool_breach 4 for hours
+    from the dead run 3828116). Remove every sibling whose pid is gone."""
+    for d in BASE.parent.glob("_selftest_objstore_*"):
+        try:
+            pid = int(d.name.rsplit("_", 1)[1])
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            shutil.rmtree(d, ignore_errors=True)
+        except (ValueError, IndexError, PermissionError):
+            pass
+
+
 def main() -> int:
+    sweep_dead_fixtures()
     BASE.mkdir(parents=True)
     try:
         work = BASE / "work"
