@@ -180,11 +180,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.68,
+    "seconds": 3.9,
     "last": "explosiveknockback data: 15 RM_KnockbackExtension li checked (6 here, 9 in KineticArms)",
-    "at": "2026-12-11T20:59:56Z",
+    "at": "2026-12-13T07:09:38Z",
     "result": "PASS",
-    "build": "7fd4799d872c17dbbadc",
+    "build": "3ff8807a12c82302b0ef",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
     "margins": []
    },
