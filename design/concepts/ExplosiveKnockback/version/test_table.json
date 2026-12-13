@@ -3231,6 +3231,45 @@
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py",
     "margins": []
    }
+  },
+  "T_SCAR_DRAW_OFFLINE": {
+   "id": "T_SCAR_DRAW_OFFLINE",
+   "stage": "2",
+   "kind": "offline",
+   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scar_draw.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scar_draw.py",
+   "observes": "every blast scar def is drawn in real time (drawerType RealtimeOnly), never in its section's map mesh, where a scar wider than one cell showed only inside its own 17x17-cell section",
+   "reads": [
+    "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scar_draw.py",
+    "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml"
+   ],
+   "repair": {
+    "at": "2026-12-13",
+    "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE",
+    "check": "new: the art judge of visit 2 refused blast_show_crater_scar (scars cut at map-section lines)",
+    "red": "FAIL (rc 1) on the parent defs 22ed82ebac: 12 of 12 scar defs MapMeshOnly",
+    "green": "PASS (rc 0) on the fix: 12 scar defs, 0 drawn outside real time"
+   }
+  },
+  "sc_scar_section_corner": {
+   "id": "sc_scar_section_corner",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/ExplosiveKnockback/proof/scar_section_corner.py",
+   "entry": "scar_section_corner.py",
+   "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE",
+   "scene": "sc_blast_show",
+   "observes": "a 20-cell crater and a 20-cell scorch laid on the top-right cell of a map section: the ground in each of the three quadrants past the section's east and north lines changes at least half as much as the scar's own quadrant (PASS), less than a tenth (FAIL: cut at the line), between: UNDECIDED, a look decides",
+   "reads": [
+    "src/RimMandrake/ExplosiveKnockback/proof/scar_section_corner.py",
+    "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml"
+   ],
+   "why_game": "how the game draws a scar across map-section lines is only seen in a rendered frame",
+   "why_full_list": null,
+   "entry_exists": true,
+   "partial": null,
+   "cheaper_why": "no offline reading draws the map; one paused map, two spawned scars and four captures decide it in seconds",
+   "command": "python.exe src\\RimMandrake\\ExplosiveKnockback\\proof\\scar_section_corner.py --out D:\\RimTest\\data\\scratch\\scar_corner"
   }
  },
  "bars": [
@@ -4579,12 +4618,15 @@
    "proves_at": "6",
    "decides": [
     "T_BLAST_SHOW_OFFLINE",
-    "sc_blast_show"
+    "sc_blast_show",
+    "T_SCAR_DRAW_OFFLINE",
+    "sc_scar_section_corner"
    ],
    "supports": [],
    "held": [],
    "offline_decides": [
-    "T_BLAST_SHOW_OFFLINE"
+    "T_BLAST_SHOW_OFFLINE",
+    "T_SCAR_DRAW_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
