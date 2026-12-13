@@ -126,8 +126,28 @@ def thing_id(s, alias):
     return "%s%d" % (d.v, int(float(n.v))) if d.state == "ok" and n.state == "ok" else None   # an id reads back as a float
 
 
+# alias -> [the hediff defNames at each read of hurt()]: a hediff gained with no contact is named on its row (visit 4 of 0.3.0:
+# one run read +1 hediff on both no-contact standing colonists and none of its names, so the FAIL could not be classed)
+NAMES = {}
+
+
+def added(alias):
+    """-> the defNames the pawn gained between its first and last read (a multiset difference), or None if unread."""
+    reads = NAMES.get(alias) or []
+    if len(reads) < 2:
+        return None
+    left = list(reads[0])
+    out = []
+    for d in reads[-1]:
+        if d in left:
+            left.remove(d)
+        else:
+            out.append(d)
+    return out
+
+
 def hurt(s, alias):
-    """-> (Bruise+Crush severity, hediff count) or None when the pawn cannot be read."""
+    """-> (Bruise+Crush severity, hediff count) or None when the pawn cannot be read; NAMES[alias] gets the defNames read."""
     n = s.read(alias, "health.hediffSet.hediffs._size")
     if n.state != "ok":
         return None
@@ -135,6 +155,8 @@ def hurt(s, alias):
     for i in range(int(n.v)):
         reads += [(alias, "health.hediffSet.hediffs[%d].def.defName" % i), (alias, "health.hediffSet.hediffs[%d].severityInt" % i)]
     vals = s.read_many(reads=reads) if reads else []
+    NAMES.setdefault(alias, []).append([str(vals[i].v) if vals[i].state == "ok" else "(%s)" % vals[i].state
+                                        for i in range(0, len(vals), 2)])
     sev = sum(float(vals[i + 1].v) for i in range(0, len(vals), 2)
               if vals[i].state == "ok" and str(vals[i].v) in HURT and vals[i + 1].state == "ok")
     return sev, int(n.v)
@@ -223,7 +245,8 @@ for name in ("near", "far"):
     row(not of(name, "bruise"), "V_NO_BRUISE " + name, "%d bruise record(s): %s" % (len(of(name, "bruise")), of(name, "bruise")))
     b, a = r["before"], r["after"]
     row(b is not None and a is not None and a[1] == b[1] and a[0] <= b[0], "V_UNTOUCHED " + name,
-        "standing colonist (Bruise+Crush severity, hediff count) before %s, after %s" % (b, a))
+        "standing colonist (Bruise+Crush severity, hediff count) before %s, after %s; hediffs added %s" % (
+            b, a, added("other_" + name)))
     if name == "far":
         planned = num(m, "planned") if m else None
         row(planned is not None and planned >= 3, "V_REACH far", "planned %s cells, needs >= 3 to reach the sandbag%s" % (
@@ -234,8 +257,8 @@ br = of("control", "bruise")
 b, a = r["before"], r["after"]
 row(len(moves) == 1 and moves[0].get("stop") == "Pawn" and len(br) == 1 and br[0].get("other") == r["ids"]["other"]
     and b is not None and a is not None and a[0] > b[0], "V_CONTROL",
-    "moves %s; bruise %s; standing colonist before %s, after %s" % (
+    "moves %s; bruise %s; standing colonist before %s, after %s; hediffs added %s" % (
         [{k: x.get(k) for k in ("type", "stop", "hitOther", "cells")} for x in moves],
-        [{k: x.get(k) for k in ("other", "amount", "otherAmount")} for x in br], b, a))
+        [{k: x.get(k) for k in ("other", "amount", "otherAmount")} for x in br], b, a, added("other_control")))
 print("%s sc_pawn_arc_sandbag_no_contact: %d failing row(s); pictures in %s" % ("PASS" if fails == 0 else "FAIL", fails, folder))
 print(scene.judge(folder, checks=CHECKS))
