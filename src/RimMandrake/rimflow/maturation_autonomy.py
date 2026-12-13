@@ -3531,7 +3531,7 @@ def steve_fixer_brief(brief, mod, item, game):
     return (brief.rstrip("\n") + "\n\n" + M.game_brief(game) + "\n" +
             "This run starts on SteveDesktop, not Archmagi: %s is a game of this machine. A C# build here is `python3 "
             "src/RimMandrake/Utils/winbuild.py <Mod>` (the net472 mods build here; there is no .NET 10 SDK, so the "
-            "companion DLL comes from the lane's staged copy), and VFE Factory and DefDump captures are not here.\n"
+            "companion DLL comes from the lane's staged copy), and VFE Factory and def dump captures are not here.\n"
             "- **Before your first live act**, run `python3 src/RimMandrake/rimflow/maturation.py game-repair %s --game %s "
             "--kind visit --purpose \"%s live fix %s\"`. It reads, deploys and reads again %s's copy of each repo mod of "
             "the small list and its companion. Its last line is the verdict: on `\"state\": \"ok\"` go on; on any other, "
