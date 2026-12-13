@@ -240,8 +240,10 @@ def t_correct_keep_refuses_his_keeps(F):
         rel, s = F.slot(), F.pic()
         L.install(F.mod, rel, s, owner_said="blue is better", **extra)
         keep = keep_of(L, s)[0]
+        events_before = L.read_events()
         ok, msg = refused(L.correct_keep, keep["id"], why=WHY + " " + keep["id"], per_ruling=COND_A)
         check(ok and L.Index().protected(s), "correct_keep by event id refuses a keep carrying said and %s" % next(iter(extra)))
+        check(L.read_events() == events_before, "a refused correction of said and %s writes nothing" % next(iter(extra)))
     # a keep that is his words but NOT an install (a sheet ruling): refused by event id too
     s = F.pic()
     sheet = {"id": "sheetkeep-" + s[:8], "type": "ruling", "target": {"sha": s}, "verdict": "keep", "by": "owner",

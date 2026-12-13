@@ -116,6 +116,20 @@ class OwnerRedraw(RecordedState):
         self.assertFalse(L.store_has(incoming))
         self.assertEqual(self.digest(), before)
 
+        source.write_bytes(L.store_get(self.b))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = art.main(['install', self.mod, self.rel, '--file', str(source),
+                           '--replace-owner-said', ORDER, '--why', WHY])
+        self.assertEqual(rc, 0, out.getvalue())
+        self.assertEqual(self.dest.read_bytes(), source.read_bytes())
+        live = L.Index().live[(self.mod, self.rel)]
+        self.assertEqual((live['prev'], live['sha']), (self.a, self.b))
+        self.assertEqual(live['reason'], 'owner-redraw')
+        self.assertEqual(live['replacement_said'], ORDER)
+        self.assertEqual(live['selection_reason'], 'agent-why')
+        self.assertEqual(live['why'], WHY)
+
 
 def t_replacement_order_mints_no_keep():
     return unittest.TestSuite([OwnerRedraw('test_replacement_order_mints_no_keep')])
