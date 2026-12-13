@@ -1080,7 +1080,7 @@ def run_acts(unit, root=REPO, record=None):
                 try:
                     with open(os.path.join(ldir, fn), encoding="utf-8", errors="replace") as fh:
                         for ln in fh:
-                            if unit not in ln and ledger_run not in ln:
+                            if unit not in ln and ledger_run not in ln and (not isinstance(writer, str) or not writer or writer not in ln):
                                 continue
                             try:
                                 e = json.loads(ln)

@@ -1300,6 +1300,36 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_run_acts_reads_non_holder_writer():
+    """run_acts reads mod-ledger acts written by a non-HOLDER RM_MODLEDGER_WRITER even when unit is absent from the line."""
+    rrepo = tempfile.mkdtemp(prefix="acts_writer_", dir=_TMP)
+    os.makedirs(os.path.join(rrepo, "infrastructure/state/ledger/events"), exist_ok=True)
+    with open(os.path.join(rrepo, "infrastructure/state/ledger/events/BENCH.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write("")
+    ldir = os.path.join(rrepo, "design/concepts/%s/ledger" % MOD)
+    os.makedirs(ldir, exist_ok=True)
+    with open(os.path.join(ldir, "DRIVER.1.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"writer": "DRIVER.1", "kind": "test.run", "ts": RC.iso(NOW + 10)}) + "\n")
+        fh.write(json.dumps({"writer": "DRIVER.1", "kind": "claim", "ts": RC.iso(NOW + 15)}) + "\n")
+        fh.write(json.dumps({"writer": "OTHER.2", "kind": "test.run", "ts": RC.iso(NOW + 20)}) + "\n")
+    with open(os.path.join(ldir, "JUDGE.LOOK-1.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"writer": "JUDGE.LOOK-1", "kind": "verdict", "ts": RC.iso(NOW + 25)}) + "\n")
+    with open(os.path.join(ldir, "HOLDER.L1.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"run": "L1", "kind": "test.run", "ts": RC.iso(NOW + 30)}) + "\n")
+    drv_rec = {"unit": "rm-drv1", "item": "ITEM_DRV", "seat": "BENCH", "at": NOW,
+               "env": {"RM_CONTROL_MOD": MOD, "RM_MODLEDGER_WRITER": "DRIVER.1"}}
+    jdg_rec = {"unit": "rm-jdg1", "item": "ITEM_JDG", "seat": "BENCH", "at": NOW,
+               "env": {"RM_CONTROL_MOD": MOD, "RM_MODLEDGER_WRITER": "JUDGE.LOOK-1"}}
+    hld_rec = {"unit": "rm-hld1", "item": "ITEM_HLD", "seat": "BENCH", "at": NOW,
+               "env": {"RM_CONTROL_MOD": MOD, "RM_MODLEDGER_WRITER": "HOLDER.L1"}}
+    drv_acts = RC.run_acts("rm-drv1", root=rrepo, record=lambda _u: drv_rec)
+    jdg_acts = RC.run_acts("rm-jdg1", root=rrepo, record=lambda _u: jdg_rec)
+    hld_acts = RC.run_acts("rm-hld1", root=rrepo, record=lambda _u: hld_rec)
+    return ok(drv_acts == [float(NOW + 10)] and jdg_acts == [float(NOW + 25)] and hld_acts == [float(NOW + 30)],
+              "run-acts-reads-non-holder-writer: non-HOLDER writers keep their non-bookkeeping acts while HOLDER stays "
+              "working (drv=%s; jdg=%s; hld=%s)" % (drv_acts, jdg_acts, hld_acts))
+
+
 def t_ordinary_ticks_read_no_acts():
     """Count reads on the recorded hour/segment fixture, preserving its orders and hour lines."""
     st, fake = {}, Fx(session_of={"rm-b1": "s1"})
@@ -5758,7 +5788,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
