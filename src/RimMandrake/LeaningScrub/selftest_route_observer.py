@@ -90,6 +90,15 @@ def run():
             x['steps'] = [x['steps'][i] for i in keep]
         assert any('reference' in b and 'interior' in b for b in offences(t, r)), ('gapped sampling accepted', origin, keep, offences(t, r))
         cases += 1
+    # A reference step whose cell is not a pair is a malformed observation: an offence, never a crash. The contiguity
+    # check of c5c5e43071 indexed cell[1] before any guard, so a one-number cell raised IndexError out of offences().
+    for short in ([], [3]):
+        t, r = next((copy.deepcopy(a), copy.deepcopy(b)) for a, b in fixtures() if len(b['steps']) >= 3)
+        r['steps'][1]['cell'] = short
+        t['steps'] = copy.deepcopy(r['steps'])
+        got = offences(t, r)
+        assert any('reference' in b for b in got), ('a malformed cell gave no offence', short, got)
+        cases += 1
     _, canceled = next((t, r) for t, r in fixtures() if r['origin'] == 'ordered' and len(r['steps']) == 4)
     canceled['events'][-1].update(tick=canceled['steps'][1]['tick'], kind='cancel')
     assert any('permission' in b for b in offences(copy.deepcopy(canceled), canceled)), canceled

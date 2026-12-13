@@ -70,7 +70,7 @@ def offences(trace, reference):
         saved = reference['reload']
         if saved['pawn'] != reference['pawn'] or saved['job'] not in starts or saved['token'] != reference['token']:
             bad.append('reload: saved pawn/job/token does not match active chain')
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, IndexError):
         bad.append('reference: malformed observation (no inferred defaults)')
     return bad
 
