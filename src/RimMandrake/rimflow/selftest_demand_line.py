@@ -349,6 +349,10 @@ def t_failed_meter_refresh_respects_spacing():
             assert attempts == ["codex"], f"failed probe repeated within five minutes: {attempts}"
             assert skipped["requested"] is False and skipped["skipped"] is True, skipped
 
+            skipped = codex_refresh(NOW + 3599)
+            assert attempts == ["codex"], f"failed probe repeated before the hour elapsed: {attempts}"
+            assert skipped["requested"] is False and skipped["skipped"] is True, skipped
+
             retried = codex_refresh(NOW + 3600)
             assert attempts == ["codex", "codex"], attempts
             assert retried["requested"] is True and retried["ok"] is False, retried

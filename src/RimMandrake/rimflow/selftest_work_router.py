@@ -1102,17 +1102,18 @@ def t_reservation_is_read_with_its_evidence():
 
 
 def t_unknown_model_is_never_guessed():
-    """RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: a model not in effort.py prints valid names and starts nothing."""
+    """An unknown model or effort prints valid model names and starts nothing."""
     import effort as EF
 
     s = snapshot(offers=[
         {"item": "U_CLAUDE", "provider_order": "claude", "model": "haiku-bogus", "needs": "offline"},
         {"item": "U_GEMINI", "provider_order": "gemini", "model": "gemini-99-bogus", "needs": "offline"},
         {"item": "U_CODEX", "provider_order": "codex", "model": "gpt-99-bogus", "needs": "offline"},
+        {"item": "U_EFFORT", "provider_order": "codex", "model": "gpt-6.2-sol", "effort": "bogus", "needs": "offline"},
         {"item": "OK_CLAUDE", "provider_order": "claude", "model": "sonnet", "needs": "offline"},
     ])
     rows = {r["item"]: r for r in R.plan(s)}
-    for iid, prov in (("U_CLAUDE", "claude"), ("U_GEMINI", "gemini"), ("U_CODEX", "codex")):
+    for iid, prov in (("U_CLAUDE", "claude"), ("U_GEMINI", "gemini"), ("U_CODEX", "codex"), ("U_EFFORT", "codex")):
         check.assertIsNone(rows[iid]["provider"], (iid, rows[iid]))
         check.assertIsNone(rows[iid].get("model"), (iid, rows[iid]))
         check.assertIsNone(rows[iid].get("effort"), (iid, rows[iid]))
