@@ -196,10 +196,12 @@ def completion_of(rec, card):
     c = ((rec or {}).get(CARDS_KEY) or {}).get(card)
     if isinstance(c, dict):
         return c
-    for mv in reversed((rec or {}).get("moves") or []):
-        if isinstance(mv, dict) and mv.get("from") == card and mv.get("to") not in (None, card):
-            return {"card": card, "by": mv.get("by"), "commit": None, "at": mv.get("at"), "legacy": True,
-                    "version": (rec or {}).get("version")}
+    card_rank = _STAGE_RANK.get(card, -1)
+    if card_rank >= 0:
+        for mv in reversed((rec or {}).get("moves") or []):
+            if isinstance(mv, dict) and mv.get("from") == card and _STAGE_RANK.get(mv.get("to"), -1) > card_rank:
+                return {"card": card, "by": mv.get("by"), "commit": None, "at": mv.get("at"), "legacy": True,
+                        "version": (rec or {}).get("version")}
     if isinstance(rec, dict) and CARDS_KEY not in rec and card in CARDS:
         order = CARDS + ("his_walk", "passed")
         stg = rec.get("stage")

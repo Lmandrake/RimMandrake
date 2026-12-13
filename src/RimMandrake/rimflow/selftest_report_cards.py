@@ -1300,6 +1300,40 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_completion_of_ignores_backward_moves():
+    """completion_of accepts only forward stage moves as legacy completions, ignoring backward, same-stage, and unknown moves."""
+    rec_back = {
+        "stage": "offline_build",
+        "version": "0.3.0",
+        "moves": [
+            {"from": "offline_build", "to": "blind_challenge", "by": "steward", "at": RC.iso(NOW - 300)},
+            {"from": "blind_challenge", "to": "in_game", "by": "steward", "at": RC.iso(NOW - 200)},
+            {"from": "in_game", "to": "offline_build", "by": "conductor", "at": RC.iso(NOW - 100)},
+            {"from": "pre_human", "to": "in_game", "by": "conductor", "at": RC.iso(NOW - 50)},
+            {"from": "in_game", "to": "in_game", "by": "steward", "at": RC.iso(NOW - 20)},
+            {"from": "in_game", "to": "unknown_stage", "by": "steward", "at": RC.iso(NOW - 10)},
+        ],
+    }
+    ig_back = RC.completion_of(rec_back, "in_game")
+    ph_back = RC.completion_of(rec_back, "pre_human")
+    off_fwd = RC.completion_of(rec_back, "offline_build")
+    bld_fwd = RC.completion_of(rec_back, "blind_challenge")
+    ig_state = RC.card_state(rec_back, "in_game")
+    rec_fwd = {
+        "stage": "his_walk",
+        "version": "0.3.0",
+        "moves": [{"from": "in_game", "to": "pre_human", "by": "steward", "at": RC.iso(NOW - 10)}],
+    }
+    ig_fwd = RC.completion_of(rec_fwd, "in_game")
+    return ok(ig_back is None and ph_back is None and ig_state[0] == RC.OPEN
+              and isinstance(off_fwd, dict) and off_fwd.get("legacy") is True
+              and isinstance(bld_fwd, dict) and bld_fwd.get("legacy") is True
+              and isinstance(ig_fwd, dict) and ig_fwd.get("legacy") is True,
+              "completion-of-ignores-backward-moves: backward/same/unknown moves return None (OPEN); "
+              "forward moves keep legacy completion (ig_back=%s; ph_back=%s; ig_state=%s; ig_fwd=%s)" % (
+                  ig_back, ph_back, ig_state[0], bool(ig_fwd)))
+
+
 def t_split_spend_by_cards_precomputes_intervals():
     """split_spend_by_cards scans acts once instead of rescanning all acts per usage request, preserving every edge case."""
     reads = [0]
@@ -5969,7 +6003,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
