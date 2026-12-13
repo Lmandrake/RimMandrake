@@ -524,7 +524,7 @@ class _SingleMapDriver:
         calm = self.call('jawa/calm_profile', action='read')
         if calm.get('armed') is not True:
             raise R.RangeFault('SITE: quiet profile expired during the scene: %s' % json.dumps(
-                {k: v for k, v in calm.items() if k not in ('controls', 'notUndone', 'entries')})[:600])
+                {k: v for k, v in calm.items() if k not in ('controls', 'notUndone', 'entries')})[:600])  # cut-ok: error message of a raised fault
         after = self.call('jawa/range_environment', action='renew', driver=self.s.id)
         if ((after.get('timePinned'), after.get('temperaturePinned')) != self.expected_pins
                 or self.expected_pins[0] and after.get('absoluteTick') != before.get('absoluteTick')

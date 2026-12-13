@@ -137,7 +137,7 @@ class RangeBridge(object):
                 return
             if time.monotonic() >= end:
                 raise self.fail("the game was not entered %.0f s after the chain's reload: %s" % (
-                    self.ENTER_WAIT_S, str(out.get("error"))[:200]))
+                    self.ENTER_WAIT_S, str(out.get("error"))[:200]))  # cut-ok: error message of a raised fault
             time.sleep(self.ENTER_POLL_S)
 
     def call(self, tool, **args):
