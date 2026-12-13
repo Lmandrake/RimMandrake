@@ -12542,3 +12542,11 @@ Outcome: CLEAN
 - what: Read `selftest_wrong_check_fixed_in_sitting.py` (585 lines) and `boundary.md` (104 lines) whole beside `maturation.py`, `maturation_autonomy.py`, and `maturation_dispatch.py`. `boundary_check.py` covers 19 of 19 promises, and `style_door.py` is `GREEN`. All 25 `t_*` tests are wired in `main()` and pass standalone and under foreign env, with all 7 internal mutants caught. `selftest_check_tree_owner.py` passes (8 of 8), and two planted `sitting_fixes` mutants both fail `t_mod_fix_survives_later_pass_rerun`. Every referenced path exists; no broken promise, test gap, wrong claim, or waste/rot found. Marked both files clean (`RESULT: 1 left of 2657 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE wrong-check-and-game-deploy (2 files)   Sun Dec 13 02:49:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py, design/specs/2026-11-24-game-deploy-own-unit/boundary.md
+- result: CLEAN
+- what: Read `selftest_wrong_check_fixed_in_sitting.py` (601 lines, updated bytes) whole beside `maturation.py`. Its new `t_mod_fix_survives_later_pass_rerun` cases verify maker identity across reruns and reject invalid `mod_fix` reruns (25 tests PASS, all mutants caught). Read `design/specs/2026-11-24-game-deploy-own-unit/boundary.md` (78 lines) whole beside `driver_lock.py`, `game_lock.py`, `maturation.py`, `maturation_dispatch.py`, and `selftest_game_deploy_unit.py`. `boundary_check.py` covers 17 of 17 promises, and `style_door.py` is `GREEN`. `selftest_game_deploy_unit.py` passes (0 failed), `selftest_driver_lock.py` passes (51 of 51), and `selftest_game_lock.py` passes (0 failed). Every reservation, expiry, and unplaced-driver promise matches code and tests; no broken promise, test gap, wrong claim, or waste/rot found. Marked both files clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
