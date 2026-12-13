@@ -515,13 +515,16 @@ def t_a_deployed_game_is_kept_for_the_mod_it_served(w):
         os.environ.pop("RM_CONTROL_MOD")
         check(not got["ok"] and "kept for %s" % served in got["line"], "...as a real driver is known: by RM_CONTROL_MOD (%s)" % got["line"])
         w.reserved = lambda games: MD.game_reservations(games)
-        rd, _ = w.tick(0, game_instances=["a"])
+        # host_games=[]: the case is this machine's kept game. With another machine's games on the list (Archmagi's
+        # settings name SteveDesktop's) the waiting mod's driver rightly starts on one of those, and this check read red
+        # on Archmagi only (tip check, 2026-12-13 2:51 AM PST) while it read green on SteveDesktop, where it was written
+        rd, _ = w.tick(0, game_instances=["a"], host_games=[])
         st = MD.read_state(os.path.join(w.sd, "state.json"))
         check(not [x for x in w.started if x["game"] == "a"] and dec(rd) != "live"
               and "goes first" in str(rd["mods"][waiting]) and DL.reservation(path) is not None,
               "...and the tick starts no deploy of another mod on it, saying whose visit goes first (%s; units %s)" % (
                   dec(rd), w.started))
-        rd, _ = w.tick(0, game_instances=["a", "b"])
+        rd, _ = w.tick(0, game_instances=["a", "b"], host_games=[])
         check([x["game"] for x in w.started] == ["b"], "...while the other game stays open (%s)" % w.started)
         taken = GL.claim("a", purpose, seat="BENCH", identity=driver, path=path, for_mod=served)
         check(taken["ok"] and DL.reservation(path) is None,
