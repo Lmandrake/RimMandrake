@@ -39,17 +39,17 @@
   "test_blob": "5d59f8d03eb96b2a9a7f44d931a71a1940a977aa"
  },
  "T_FIRE_START_MARK_OFFLINE": {
-  "at": "2026-12-13T06:49:24Z",
+  "at": "2026-12-13T17:54:43Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_start_mark",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/FireStartMarkTests.cs",
-  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (5/6 passed, 1 failed)",
+  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (7/8 passed, 1 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n@@ -32,7 +32,7 @@\n     public sealed class RM_BurnRecordKernel\n     {\n         /// <summary>Minimum distinct burning/burned cells for a fire to count as a large fire that leaves a start mark.</summary>\n-        public const int LargeFireCells = 6;\n+        public const int LargeFireCells = 1;\n \n         /// <summary>How long a fire-start mark lingers before fading with the scar (5 in-game days, matching soot/scar life).</summary>\n         public const int MarkFadeTicks = 300000;\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
   ],
   "patch_sha": "a0a845d4ce9e44d3",
   "rc": 1,
-  "test_blob": "13e341d9446befcbf25130660f7f11072478b44d"
+  "test_blob": "6ad36ecfc93f5e697e169c9cb33e64fdd407b231"
  },
  "T_FOAM_PATH_GATE_OFFLINE": {
   "at": "2026-12-07T06:10:08Z",

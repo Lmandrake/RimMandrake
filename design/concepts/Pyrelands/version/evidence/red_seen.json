@@ -65,7 +65,7 @@
   "test_blob": "3edda7da214c160278d10f9cc0349a875413d09e"
  },
  "T_BURN_UPWIND_FIXTURE_OFFLINE": {
-  "at": "2026-12-13T17:27:00Z",
+  "at": "2026-12-13T17:54:31Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
   "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=PyrelandsFireFront.cs does not call RM_IgnitionIncomingFire.TryStart)",
@@ -75,7 +75,7 @@
   ],
   "patch_sha": "11ce68dd4576f571",
   "rc": 1,
-  "test_blob": "a18fff79c5e9637a907f804c999686e47889f508"
+  "test_blob": "90847f5497df4eacf1ec0d824b93a66fd5ed3c30"
  },
  "T_CONDITIONS_NOT_BIOME_OFFLINE": {
   "at": "2026-12-12T06:31:47Z",
@@ -223,7 +223,7 @@
   "test_blob": "c42de89c7d72ef7e68d403f4a08783b11a923da6"
  },
  "T_PYRELANDS_ONE_STORE_CENSUS_OFFLINE": {
-  "at": "2026-12-13T17:27:21Z",
+  "at": "2026-12-13T17:54:35Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
   "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=cause id 'pyrelands_firehawk' (JobDriver_RUT_FireHawkCarryEmber.cs) has no player words in RM_BurnKernel.FireCauseWords: its fire-start mark would read as an unknown cause)",
@@ -233,7 +233,7 @@
   ],
   "patch_sha": "6aa7242cafc417d4",
   "rc": 1,
-  "test_blob": "a18fff79c5e9637a907f804c999686e47889f508"
+  "test_blob": "90847f5497df4eacf1ec0d824b93a66fd5ed3c30"
  },
  "T_ROOF_WITHER_OFFLINE": {
   "at": "2026-11-27T09:15:13Z",
