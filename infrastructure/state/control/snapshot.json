@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797188247.3857114,
+ "last_act_at": 1797190180.5972216,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 993,
+ "rev": 998,
  "schema": 1,
- "sent_at": 1797189018.5440378,
- "sent_at_utc": "2026-12-13T19:10:18Z",
+ "sent_at": 1797190818.9176137,
+ "sent_at_utc": "2026-12-13T19:40:18Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -201,7 +201,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 34,
+  "account_plan.rev": 39,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -286,13 +286,6 @@
     "why": "from switching_plan.json (standing)"
    },
    {
-    "ends_at_reset_of": "codex",
-    "from": "2026-12-08T06:15:08-08:00",
-    "leave": 0,
-    "name": "codex.T29",
-    "use": "codex"
-   },
-   {
     "ends": "2026-12-02T12:30:00-08:00",
     "from": "2026-12-02T01:15:05-08:00",
     "leave": 45,
@@ -300,8 +293,9 @@
     "use": "codex"
    },
    {
-    "leave": 25,
+    "leave": 88.0,
     "name": "codex",
+    "schedule": "Mon 00:00=88 hold; Sun 08:00=10 ramp",
     "use": "codex",
     "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
    },
