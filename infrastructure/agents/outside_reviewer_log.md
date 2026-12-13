@@ -12519,3 +12519,10 @@ Outcome: CLEAN
 - what: Read `selftest_work_bundle.py` (2,023 lines, updated bytes) whole beside `design/specs/2026-11-24-work-bundles/boundary.md` and `work_bundle.py`. `t_a_member_sent_to_the_live_game_has_an_outcome` exercises `bridge`, `harvest`, and `offline` through `W.read_members` on an isolated temporary ledger under `TMP`. `selftest_work_bundle.py` passes (0 failed), `style_door.py` is `GREEN`, and `boundary_check.py` covers 63 of 63 promises. A planted mutant removing `harvest` from `work_bundle.NEEDS_ELSEWHERE` fails 2 assertions. No broken promise, test gap, wrong test, live write, or waste/rot found. Marked clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+## PREFLIGHT   Sun Dec 13 02:28:11 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `e4fec4aec -> 349422f7d`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2657 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No job remains across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
