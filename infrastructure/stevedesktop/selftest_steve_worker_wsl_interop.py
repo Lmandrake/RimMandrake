@@ -173,6 +173,20 @@ def t_worker_picks_live_session_socket_over_hanging_one_interop():
               "worker-picks-live-session-socket-over-hanging-one-interop: falls back to 1_interop when only it answers (%s)"
               % got5)
 
+        # Exercise the default probe when inherited Session 0 hangs.
+        def probe_run(argv, *, env, timeout=None, **kwargs):
+            if env["WSL_INTEROP"] == s1:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            return subprocess.CompletedProcess(argv, 0)
+
+        with patch.object(W, "WSL_INTEROP_CMD", flag), \
+             patch.object(W.subprocess, "run", side_effect=probe_run) as run:
+            got_timeout = live_fn({"WSL_INTEROP": s1}, wsl_dir=wsl, proc_dir=proc, flag=flag)
+        calls = [(call.kwargs["env"]["WSL_INTEROP"], call.kwargs.get("timeout")) for call in run.call_args_list]
+        check(got_timeout == s597 and calls == [(s1, 5), (s597, 5)],
+              "worker-picks-live-session-socket-over-hanging-one-interop: default probe times out and retries (%s, %s)"
+              % (got_timeout, calls))
+
         # 6. Off WSL (flag missing): returns None without probing anything
         probed.clear()
         got6 = live_fn({}, wsl_dir=wsl, proc_dir=proc, flag=os.path.join(tmp, "absent"),
@@ -336,6 +350,11 @@ def t_invalid_class_recognizes_wsl_interop_invalid_arg():
           "invalid-class-recognizes-wsl-interop-invalid-arg: DONE result stays (None, None) (%s)" % (c3,))
     check(c4 == ("UNKNOWN", None),
           "invalid-class-recognizes-wsl-interop-invalid-arg: opaque INVALID stays UNKNOWN (%s)" % (c4,))
+
+    mixed_res = dict(deploy_res, note="runner clone is dirty\npowershell.exe: Invalid argument")
+    mixed = IC.classify(mixed_res)
+    check(mixed == ("DELIVERY", "wsl_interop_invalid_arg"),
+          "invalid-class-recognizes-wsl-interop-invalid-arg: interop error wins over dirty clone (%s)" % (mixed,))
 
 
 def main():
