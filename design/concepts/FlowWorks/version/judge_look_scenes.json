@@ -249,8 +249,7 @@
     },
     "sc_fix_pit_frame_tar": {
       "bars": [
-        "pit_reads_as_hole",
-        "one_still_surface"
+        "pit_depth_reads_beside_pawn"
       ],
       "state_reads": [
         "map"
