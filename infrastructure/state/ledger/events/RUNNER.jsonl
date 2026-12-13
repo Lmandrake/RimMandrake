@@ -16017,3 +16017,4 @@
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_B1_PRISTINE_MAP_MLIN","text":"ops_watch: cleared at 2026-12-13T13:09:49Z (testing.red_bixcwr now 0)","ts":"2026-12-13T13:10:05Z","tsn":1797167405065247231}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_FLOWWORKS_NORTHSTAR_YUTZ_ZNCG","text":"ops_watch: cleared at 2026-12-13T13:19:42Z (testing.red_swldpb now 0)","ts":"2026-12-13T13:19:53Z","tsn":1797167993516651059}
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-13T13:22:21Z (disk.pool_breach now 0)","ts":"2026-12-13T13:22:26Z","tsn":1797168146192505790}
+{"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_DIG_CONTROLS_SCENE_QOQE","text":"ops_watch: cleared at 2026-12-13T13:31:01Z (testing.red_vnqkca now 0)","ts":"2026-12-13T13:31:16Z","tsn":1797168676066999095}
