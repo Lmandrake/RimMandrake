@@ -103,3 +103,11 @@ The range fingerprint is stale (Defs changed by 056a905f70): the next rehearsal 
 Next, in order, once a game is free: (1) deploy WM to the game, rehearse; (2) read the caravan home cell, sc_all_switches_off
 (finish_all), sc_repair_needs_ground, sc_repair_cancelled, and sc_marks_agree (the Kludged smelter should now break down: the
 comp_set Breakdownable call finds the comp); (3) make the two saves; (4) rehearse again until check reads other than REFUSED.
+
+## Restart 5 (2026-12-12 16:02-16:15 PST), offline only: both games still held
+
+Landed 928274cd4c (a save that play or the maker has not made, wm_whole_journey_start or RM_WM_OLD_SAVE_BEFORE_THE_MOD, now
+spoils its scene UNMEASURED through validation._foreign_save; before, sc_whole_journey read FAIL and sc_old_save failed plain;
+selftest_wm_missing_save.py, planted faults red) and the reader's repair a2f0a53bf9 (fresh read ended). Games at 16:02 and 16:12
+PST: ArchBig held by BENCH (embers look), ArchSmall held by CODEX_FLOWWORKS_CARD, SteveDesktop closed by the user. Nothing else
+is owed offline. Next, once a game is free: the Restart 4 list (rehearse, read each FAIL, make the two saves).
