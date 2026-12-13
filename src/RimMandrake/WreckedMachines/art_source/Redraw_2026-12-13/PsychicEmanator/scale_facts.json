@@ -4,18 +4,18 @@
       256,
       256
     ],
-    "pxPerCell": 256,
-    "zoomPpc": 140,
-    "zoomFitted": true,
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
     "zoomCropped": false,
-    "zoomFullPpc": 256,
+    "zoomFullPpc": 128,
     "compactPx": [
-      558,
-      453
+      522,
+      417
     ],
     "fullPx": [
-      1742,
-      804
+      1358,
+      420
     ]
   },
   "Kludged": {
@@ -23,18 +23,18 @@
       256,
       256
     ],
-    "pxPerCell": 256,
-    "zoomPpc": 140,
-    "zoomFitted": true,
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
     "zoomCropped": false,
-    "zoomFullPpc": 256,
+    "zoomFullPpc": 128,
     "compactPx": [
-      558,
-      453
+      522,
+      417
     ],
     "fullPx": [
-      1742,
-      804
+      1358,
+      420
     ]
   },
   "Refurbished": {
@@ -42,18 +42,18 @@
       256,
       256
     ],
-    "pxPerCell": 256,
-    "zoomPpc": 140,
-    "zoomFitted": true,
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
     "zoomCropped": false,
-    "zoomFullPpc": 256,
+    "zoomFullPpc": 128,
     "compactPx": [
-      558,
-      453
+      522,
+      417
     ],
     "fullPx": [
-      1742,
-      804
+      1358,
+      420
     ]
   },
   "Pristine": {
@@ -61,18 +61,18 @@
       256,
       256
     ],
-    "pxPerCell": 256,
-    "zoomPpc": 140,
-    "zoomFitted": true,
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
     "zoomCropped": false,
-    "zoomFullPpc": 256,
+    "zoomFullPpc": 128,
     "compactPx": [
-      558,
-      453
+      522,
+      417
     ],
     "fullPx": [
-      1742,
-      804
+      1358,
+      420
     ]
   }
 }
