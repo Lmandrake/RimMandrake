@@ -345,10 +345,17 @@
     "ref": "run rm-role-designer-1796903382",
     "stage": 4,
     "tokens": 184917
+   },
+   {
+    "at": "2026-12-13T23:47:04Z",
+    "kind": "unmeasured",
+    "ref": "run rm-role-designer-1797205291",
+    "stage": 5,
+    "tokens": 4000000
    }
   ],
   "reserve": 60000,
-  "spent": 16266153
+  "spent": 20266153
  },
  "coverage_releases": [
   {
@@ -1041,6 +1048,31 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-13T23:43:29Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "16266153 of 4000000 spent; run rm-role-designer-1797205291 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-13T23:43:29Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1797205291, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-13T23:47:04Z",
+   "stage": 5,
+   "void_system": "the unit ended with no claude result of its own",
+   "what": "retry",
+   "why": "run rm-role-designer-1797205291 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-13T23:47:04Z",
+   "stage": 5,
+   "what": "void_system",
+   "why": "run rm-role-designer-1797205291: the unit ended with no claude result of its own; its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1390,6 +1422,16 @@
    "run": "rm-role-designer-1796903382",
    "stage": 4,
    "summary": "Stage 4 restamp only: exam_retake.py plan read NONE_TOUCHED (nothing any of the 20 scenarios read changed; 20 answers stand). exam_retake.py carry with an empty fresh file restamped exam.json inputs to the current tree and sheet hashes; exam_retake.py record rewrote exam_reads.json (20 scenarios over 25 leaves). No helper spawned, no scenario retaken, no design change. Next: the one granted coverage look (stage 5)."
+  },
+  {
+   "at": "2026-12-13T23:47:04Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1797205291",
+   "stage": 5,
+   "void_system": "the unit ended with no claude result of its own",
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
