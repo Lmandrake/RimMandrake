@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797124331.4676845,
+ "last_act_at": 1797131465.8248212,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 977,
+ "rev": 978,
  "schema": 1,
- "sent_at": 1797125105.8430598,
- "sent_at_utc": "2026-12-13T01:25:05Z",
+ "sent_at": 1797132307.843207,
+ "sent_at_utc": "2026-12-13T03:25:07Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -364,7 +364,7 @@
   "mod_pipeline.blind_cycles_per_version": 1,
   "mod_pipeline.blind_enabled": true,
   "mod_pipeline.build_batch_bars": 6,
-  "mod_pipeline.build_provider": "codex",
+  "mod_pipeline.build_provider": "gemini",
   "mod_pipeline.cap_tokens": 37500000,
   "mod_pipeline.enabled": true,
   "mod_pipeline.fault_repairs_most": 2,
@@ -386,7 +386,7 @@
   "mod_pipeline.steward_cap_tokens": 20000000,
   "mod_pipeline.steward_enabled": true,
   "mod_pipeline.steward_max_per_version": 120,
-  "mod_pipeline.steward_provider": null,
+  "mod_pipeline.steward_provider": "gemini",
   "mod_pipeline.whole_job_max_fails": 2,
   "modledger.lease_idle_minutes": 45,
   "modledger.packet_budget_tokens": 25000,
