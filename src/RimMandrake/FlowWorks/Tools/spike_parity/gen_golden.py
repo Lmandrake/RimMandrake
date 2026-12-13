@@ -168,9 +168,9 @@ def run_harness(lines):
         for s in SOURCES:
             shutil.copy(FW / s, build / "src" / Path(s).name)
         (build / "cases.txt").write_text("\n".join(lines) + "\n")
-        dotnet = os.environ.get("WINBUILD_DOTNET") or next(iter(sorted(Path("/mnt/c/Users").glob("*/.dotnet/dotnet.exe"))), None)
-        if not dotnet:
-            raise SystemExit("gen_golden: no dotnet.exe (set WINBUILD_DOTNET)")
+        sys.path.insert(0, str(REPO / "src/RimMandrake/Utils"))
+        from winbuild import dotnet_exe   # the one finder: WINBUILD_DOTNET, per-user .dotnet, Program Files, PATH
+        dotnet = dotnet_exe()
         win = subprocess.run(["wslpath", "-w", str(build)], capture_output=True, text=True, check=True).stdout.strip()
         r = subprocess.run([str(dotnet), "run", "-c", "Release", "--project", win + "\\Harness.csproj", "--",
                             win + "\\cases.txt", win + "\\out.txt"], capture_output=True, text=True, timeout=500)
