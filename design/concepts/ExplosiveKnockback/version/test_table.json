@@ -4704,7 +4704,8 @@
    "held": [],
    "offline_decides": [
     "T_BLAST_SHOW_OFFLINE",
-    "T_FLASH_LAYER_OFFLINE"
+    "T_FLASH_LAYER_OFFLINE",
+    "T_DEBRIS_OVER_FIRE_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
