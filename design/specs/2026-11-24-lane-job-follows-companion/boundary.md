@@ -1,6 +1,6 @@
 # Boundary for a lane job whose companion left origin/main
 
-Code: `follow_main`, the part of `admit` that calls it, and the `companion` verdict of `fill_plan` in `src/RimMandrake/Utils/testq/testq.py`; `hold_since`, `build` and `compile_game` in `src/RimMandrake/Utils/testq/companion_stage.py`. Tests:
+Code: `follow_main`, the part of `admit` that calls it, and the `companion` verdict of `fill_plan` in `src/RimMandrake/Utils/testq/testq.py`; `remote_paths`, `probe`, `hold_since`, `build` and `compile_game` in `src/RimMandrake/Utils/testq/companion_stage.py`. Tests:
 `src/RimMandrake/Utils/testq/selftest_companion_stage.py`.
 
 ## ACCEPTS
@@ -18,11 +18,15 @@ A pending testq job. Its `source_sha` is a commit that the run must include (`su
 - **A follower waits for its companion.** While origin/main's companion is not staged, the job stays pending with its
   reason. It runs once the stager has staged that companion.
 - **A build tied job keeps its sha.** A visit's job, a proof build, a checks job, a proofs job and a job at an unpublished
-  sha never run at another sha. When the job's own companion is on Steve1, the job runs. On Steve2 the job is admitted
-  as before, and the worker judges it, because the probe reads only Steve1's copies.
-- **A build tied job whose companion left origin/main is cancelled unspent.** On Steve1, when the job's companion is not
-  on SteveDesktop and differs from origin/main's companion, the job is cancelled at admission. The cancel record names
-  the reason. The stager stages only origin/main's companion, so the worker could only refuse the job at deploy.
+  sha never run at another sha. When the job's own companion is on the game that admits it, the job runs.
+- **Each game is judged by the copies it deploys from.** Admission for a game reads the stager's inbox and that game's
+  own companion copy: Steve1's Steam install, or Steve2's install under its data folder (`companion_stage.probe(host)`).
+  One game's copy never admits a job to the other game. On 2026-12-07 and 2026-12-13, two Steve2 jobs were admitted on
+  Steve1's copy and died `companion STALE` (OPS_STEVE_DIAGNOSE_INVALID_SHARE_UKDG).
+- **A build tied job whose companion left origin/main is cancelled unspent.** On either game, when the job's companion is
+  not on that game's copies and differs from origin/main's companion, the job is cancelled at admission. The cancel
+  record names the reason. The stager stages only origin/main's companion, so the worker could only refuse the job at
+  deploy.
 
 - **A companion hold ages from the stager's last pass.** When origin/main's companion sources hash to what the stager
   has not seen, `fill_plan`'s `companion` verdict gives `since` = the stager's last pass (`epoch` of

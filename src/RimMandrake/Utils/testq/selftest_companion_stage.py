@@ -112,16 +112,34 @@ def t_a_build_tied_job_keeps_its_sha(e):
     finally:
         with open(e.game_dll, "wb") as f:
             f.write(kept)
-    # Steve2's copies are not what the probe reads: there the worker still judges
+    # Steve2 deploys from the shared inbox or its own game copy, never Steve1's game copy: J20261213T105331Z-d6ef53 (and
+    # J20261207T154015Z-2600a4) were admitted to Steve2 because Steve1's game held their companion, and died INVALID
+    # DEPLOY `companion STALE` (OPS_STEVE_DIAGNOSE_INVALID_SHARE_UKDG, 2026-12-13)
     real, sent2 = e.T.remote, []
     e.T.remote = lambda args, stdin=None, timeout=180, host=None: (sent2.append((host, json.loads(stdin)["id"])),
                                                                     (0, {"attempt": "B1"}))[1]
+    with open(e.game_dll, "rb") as f:
+        kept = f.read()
     try:
+        e.CI.write_fixture(e.game_dll, e.C.wanted(e.sha1))     # on Steve1's game only: Steve2 cannot use it
         j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
         e.T.admit({}, host=e.T.STEVE2)
-        check(sent2 == [(e.T.STEVE2, j["id"])], "on Steve2 a build tied job is admitted as before: %s" % sent2)
+        rec = e.T.read_json(e.T.q("cancelled", j["id"] + ".json")) or {}
+        check(not sent2 and e.T.where(j["id"]) == "cancelled" and "left origin/main" in str(rec.get("reason")),
+              "on Steve2, a build tied job whose companion is only on Steve1's game is cancelled unspent: %s %s"
+              % (sent2, rec.get("reason")))
+        os.makedirs(os.path.dirname(e.game2_dll), exist_ok=True)
+        e.CI.write_fixture(e.game2_dll, e.C.wanted(e.sha1))    # on Steve2's own game: it can pass deploy there
+        j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
+        e.T.admit({}, host=e.T.STEVE2)
+        check(sent2 == [(e.T.STEVE2, j["id"])] and e.ran_at(j["id"]) == e.sha1,
+              "on Steve2, a build tied job whose companion is on Steve2's own game runs at its own sha: %s" % sent2)
     finally:
         e.T.remote = real
+        with open(e.game_dll, "wb") as f:
+            f.write(kept)
+        if os.path.exists(e.game2_dll):
+            os.remove(e.game2_dll)
         _tied(e, e.sha1, {})
         os.remove(e.T.q("pending", os.listdir(e.T.q("pending"))[0]))
 
@@ -245,6 +263,7 @@ def main():
                       RM_GAME_BACKUPS_ROOT=os.path.join(tmp, "storage"), BT_ARGV=os.path.join(tmp, "argv"))
     os.environ.update(
         TESTQ_QUEUE=qh, STEVE_TESTQ_HOME=steve + "/testq", STEVE_GAME_WSL=steve + "/game", STEVE_WSL="fake",
+        STEVE2_GAME_WSL=steve + "/game_b",
         TESTQ_SSH="%s %s" % (sys.executable, ssh_py), FAKE_SSH_DOWN=flags["down"], FAKE_SSH_LOG=flags["sshlog"],
         TESTQ_COMPANION_BUILD="%s %s" % (sys.executable, build_py), BT_DIR=bt_dir, BT_COUNT=flags["count"],
         BT_FAIL=flags["fail"], BT_WRONG=flags["wrong"], BT_REPO=repo, BT_ART=art, TESTQ_INGEST_PUSH="0",
@@ -499,7 +518,8 @@ def main():
         return sha
 
     e = types.SimpleNamespace(T=T, S=S, C=C, repo=repo, tool=tool, sha1=sha1, sha_new=sha_new, started=started, pending=pending,
-                              commit=commit, same=same, ran_at=ran_at, CI=CI, game_dll=game_dll)
+                              commit=commit, same=same, ran_at=ran_at, CI=CI, game_dll=game_dll,
+                              game2_dll=os.path.join(steve, "game_b", "BridgeTools", "JawaBench", CI.DLL_NAME))
     t_a_chains_job_follows_origin_main(e)
     sha_new = t_a_follower_waits_for_its_companion(e)
     t_a_build_tied_job_keeps_its_sha(e)

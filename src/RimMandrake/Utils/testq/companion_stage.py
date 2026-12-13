@@ -73,14 +73,22 @@ def wanted(rev="origin/main"):
     return CI.srchash_at(M.REPO, rev)
 
 
-def remote_paths():
-    return {"inbox": M.INBOX + "/" + CI.DLL_NAME, "game": M.GAME + "/BridgeTools/JawaBench/" + CI.DLL_NAME}
+# Steve2's own install, under its data folder (game_instance.py env b; worker.mods_dir): Steve2 deploys from the shared
+# inbox or this copy, never Steve1's game (OPS_STEVE_DIAGNOSE_INVALID_SHARE_UKDG: J20261207T154015Z-2600a4 and
+# J20261213T105331Z-d6ef53 were admitted to Steve2 on Steve1's copy and died `companion STALE`)
+STEVE2_GAME = os.environ.get("STEVE2_GAME_WSL") or os.path.join(os.path.dirname(T.STEVE2_SAVES), "game")
 
 
-def probe():
-    """-> {"inbox": hash|"none"|"absent", "game": ...} as embedded on SteveDesktop, or None when it could not be read.
-    A remote python, because a size or a sha256 cannot say which sources built a DLL."""
-    paths = remote_paths()
+def remote_paths(host=None):
+    """The copies a job on HOST's game can deploy from: the inbox the stager fills, and that game's own copy."""
+    game = STEVE2_GAME if host == T.STEVE2 else M.GAME
+    return {"inbox": M.INBOX + "/" + CI.DLL_NAME, "game": game + "/BridgeTools/JawaBench/" + CI.DLL_NAME}
+
+
+def probe(host=None):
+    """-> {"inbox": hash|"none"|"absent", "game": ...} as embedded on SteveDesktop for HOST's game (Steve1 by default),
+    or None when it could not be read. A remote python, because a size or a sha256 cannot say which sources built a DLL."""
+    paths = remote_paths(host)
     cmd = "python3 -c %s %s %s" % (shlex.quote(_READER), shlex.quote(paths["inbox"]), shlex.quote(paths["game"]))
     try:
         # budget: danger=a hung ssh holds the testq tick; its reach leaves no record; no record of its run
