@@ -12921,3 +12921,13 @@ Outcome: CLEAN
 - what: Read both files whole beside `stage_host.py`, `maturation_autonomy.py` (`live_fixer_elsewhere`), `work_router.py` (`_check_start_game_lock`), `maturation.py` (`bridge_idle`, `remote_idle`), and `game_names.py` (`elsewhere`). `code_review_status.py check` reads `CLEAN` on `stage_host.py` with 17 of 17 promises covered. `style_door.py` reads `RESULT: GREEN`. `selftest_stage_host.py` passes all 20 tests standalone and under foreign seat, unit, bundle, and game variables. `--mutants` catches all 8 of 8 planted faults as `boundary.md` states. Confirmed `_check_start_game_lock` routes far games through `maturation.bridge_idle` and `remote_idle`. No broken promise, test gap, wrong test, live write, or waste found. Marked both clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sun Dec 13 09:13:21 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `4a8ea30ee -> 4a8ea30ee`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2657 matched`: `src/RimMandrake/Utils/selftest_scene_conversion.py`, `design/specs/2026-11-23-scene-library/boundary.md`, `src/RimMandrake/Utils/scene_contracts/act.md`, `src/RimMandrake/Utils/scene_contracts/shot.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
