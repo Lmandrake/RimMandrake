@@ -48,7 +48,7 @@
    "open": [],
    "question": "Does the Modern live end match its cord colour?",
    "look": "Does the Modern live end match its cord colour?",
-   "test_now": "Compare the blue cord and its live cut end."
+   "test_now": "Compare the blue cord, its live cut end, switch stubs, and floor lamp bases."
   },
   {
    "name": "industrial_pole_wire_ends",
@@ -202,7 +202,7 @@
    "open": [],
    "question": "Does the live floor zap while the dead floor stays safe?",
    "look": "Does the live floor zap while the dead floor stays safe?",
-   "test_now": "Draft a colonist over each strip; inspect the zap message and battery. Toggle shock floors off and on."
+   "test_now": "Inspect the live sparking shock-floor mat and the dark safe strip; draft a colonist over each and toggle shock floors."
   },
   {
    "name": "live_wire_electrifies_water",

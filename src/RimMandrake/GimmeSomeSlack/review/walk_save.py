@@ -53,8 +53,10 @@ def build(bridge, cfg, *, fresh=True):
         review.fresh_map()
     review.calm()
     # Clear the new disposable map, including historical random buildings and vegetation between the bays.
+    station_rects = ";".join("%d,%d,%d,%d" % tuple(s["rect"]) for s in cfg["stations"])
     for tool, params in (
-        ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="All")),
+        ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="Plant,Item,Filth,Building")),
+        ("jawa/destroy_batch", dict(rects=station_rects, categories="All")),
         ("jawa/set_terrain_batch", dict(ops="Soil:0,0,250,250", clearOverlays=True)),
         ("jawa/set_roof_batch", dict(ops="None:0,0,250,250")),
         ("jawa/set_fog", dict(action="unfog", rect="0,0,250,250")),
@@ -78,8 +80,8 @@ def build(bridge, cfg, *, fresh=True):
     lamp_rows = []
     L.wall_lamp_looks(bridge, F.V, lamp_rows, [], phase="stage")
     x, z = L.SC0
-    matrix_hidden = ";".join("HiddenConduit:%d,%d,0" % (mx, z + 4) for mx in range(x + 35, x + 54))
-    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s" % (x + 1, z + 6, x + 54, z + 4, matrix_hidden),
+    matrix_hidden = ";".join("HiddenConduit:%d,%d,0" % (mx, z + 4) for mx in range(x + 35, x + 59))
+    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s" % (x + 1, z + 6, x + 59, z + 4, matrix_hidden),
                 faction="player", wipeExisting=False)
     bridge.call("jawa/map_commit")
     T.charge(bridge, L.SITE)
