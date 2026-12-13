@@ -1,0 +1,3 @@
+A modcheck run under waitalive needs its variables carried into the Windows python.exe by WSLENV inside the job (env WSLENV=$WSLENV:MODCHECK_KEEP_MODLIST MODCHECK_KEEP_MODLIST=1 python.exe ...): without it modcheck composed its own list and wrote ModsConfig under the running game (WreckedMachines visit 1, 2026-12-13). A game-repair or other lock-checked tool under waitalive is refused as 'held by another run' unless RM_DRIVER_PID names the run's own claude pid, because waitalive leaves the holder's process tree.
+item: RIMMANDRAKE_DRIVE_WRECKEDMACHINES_IN_GAME_VISIT_ONE_RUN_TWO
+home: skills/live-debugging-proof-harness

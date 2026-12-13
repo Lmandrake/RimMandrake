@@ -1,1 +1,3 @@
 judge_beside.py look ... live_game runs a repair loop on a refusal: its fixer may deploy an unpublished mod build to the named game and restart it, and the loop may print 'the repair gave no published commit' while the fixer's commit lands minutes later. After a refused live look, git fetch and read origin/main before writing your own fix, and re-run deploy_custom_mods.py (plan) before the next look.
+
+Take a mod's live_game looks before its stage-6 reruns: each refusal's fix moves the mod hash, and every whole-mod row then runs again on the new build. In WreckedMachines visit 1 the loop made two mod fixes (031455f3aa, 327b60a070) after 24 rows had passed, and a texture fix needed a game restart before the next look could read it (2026-12-13).
