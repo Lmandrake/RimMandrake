@@ -700,9 +700,14 @@ def t_queued_whole_job_is_driven():
     real = MD.read_state
     iid = "RIMMANDRAKE_ROUTE_FLOWWORKS_SELFTEST_QUEUED_WHOLE_JOB"
     unit = "whole-job:" + iid
+    active = "rm-bench-flowworks-active-with-queued-job"
+    probed = set()
 
     def probe(cmd, **kw):
         if cmd[0] == "systemctl":
+            probed.add(cmd[-1])
+            if cmd[-1] == active:
+                return subprocess.CompletedProcess(cmd, 0, "active\n", "")
             return subprocess.CompletedProcess(cmd, 4, "", "Unit %s.service could not be found.\n" % unit)
         return run(cmd, **kw)
 
@@ -712,21 +717,27 @@ def t_queued_whole_job_is_driven():
             {"unit": unit, "item": iid, "at": NOW - 600}]
         return st
 
-    for lane_state, expected in (("queued", "queued"), (None, "waiting")):
+    for lane_state, other, expected, expected_probes in (
+        ("queued", None, "queued", set()),
+        ("queued", active, "busy", {active}),
+        (None, None, "waiting", {unit}),
+    ):
         rec = {"state": lane_state, "direct": True, "whole": True, "mod": "FlowWorks", "provider": "gemini",
                "queued_at": NOW - 600}
         ws = {"items": {iid: rec} if lane_state else {}, "fleet": []}
         with patch.object(MD, "read_state", side_effect=with_run):
-            rd = dispatch(fx={"whole_state": ws})
+            rd = dispatch(live=[other] if other else [], fx={"whole_state": ws})
         r = rd["mods"]["FlowWorks"]
+        probed.clear()
         with patch.object(subprocess, "run", side_effect=probe):
             p = waited(rd, 60)
-        check(unit in (r.get("live") or []) and p.get("m") == "MEASURED" and state(p) == expected
+        check(probed == expected_probes and unit in (r.get("live") or []) and p.get("m") == "MEASURED" and state(p) == expected
               and (expected != "queued" or (p.get("v") == 0 and (p.get("x") or {}).get("queued") == "FlowWorks"))
+              and (expected != "busy" or p.get("v") == 0)
               and (expected != "waiting" or p.get("v") == 60),
               "queued-whole-job-is-driven: a whole job the lane reads %r: expected %s, got %s/%s (row %s, live %s, "
-              "whole_queued %s)" % (lane_state, expected, state(p) or p.get("m"), p.get("v"), r.get("decision"),
-                                    r.get("live"), r.get("whole_queued")))
+              "whole_queued %s, probed %s, expected probes %s)" % (lane_state, expected, state(p) or p.get("m"), p.get("v"), r.get("decision"),
+                                    r.get("live"), r.get("whole_queued"), probed, expected_probes))
 
 
 def main():

@@ -261,10 +261,12 @@ def main():
             world["records"]["rm-detached-x"] = {"env": {"RM_GAME_INSTANCE": "a"}}
             world["held"]["b"] = "bridge held by BENCH for: pyre week run 2"
             rd[0] = tick(two)
-            why = rd[0]["mods"]["Pyrelands"]["why"]
-            return (dec(rd[0]) in ("bridge_held", "driver_busy") and not launches() and _GN.show("a") in why
-                    and _GN.show("b") in why)
-        chk(t_both_unavailable, "a driven by a live run and b held: nothing launches, and the line says why for each game")
+            row = rd[0]["mods"]["Pyrelands"]
+            why = row["why"]
+            return (dec(rd[0]) == "bridge_held" and row.get("games_full") == [_GN.show("a"), _GN.show("b")]
+                    and not launches() and _GN.show("a") in why and _GN.show("b") in why)
+        chk(t_both_unavailable, "a driven by a live run and b held: nothing launches, and both games are named in games_full "
+                               "and the reason")
 
         def t_games_full_named():
             """game-queue-is-driven (design/specs/2026-11-24-ingame-visit-owed/boundary.md): a visit held because every
