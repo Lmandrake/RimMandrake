@@ -250,9 +250,15 @@ def t_mod_fix_survives_later_pass_rerun():
     """ExplosiveKnockback visit 2 (2026-12-13): sc_scar_section_corner and sc_ied_flash_dust passed with mod_fix, then
     re-ran PASS on a later commit in the same visit without repeating mod_fix."""
     rerun_rows = mod_fixed() + [row("c1", mod_sha="40363143ed", unit=FIXER)]
+    other_rerun_rows = mod_fixed() + [row("c1", mod_sha="40363143ed", unit=READER)]
     good = ingame(rerun_rows, reviews=review(), name="mfr_good")
     none_ = ingame(rerun_rows, name="mfr_none")
     unsound = ingame(rerun_rows, reviews=review(verdict="unsound"), name="mfr_unsound")
+    own = ingame(other_rerun_rows, reviews=review(reader=FIXER), name="mfr_own")
+    other_good = ingame(other_rerun_rows, reviews=review(reader=READER), name="mfr_other_good")
+    invalid_rerun = ingame(mod_fixed(dict(MOD_FIX, red={"cmd": "python3 tests/flow.py", "rc": 0}))
+                           + [row("c1", mod_sha="40363143ed", unit=FIXER)],
+                           reviews=review(), name="mfr_invalid_rerun")
     second_unfixed = ingame(mod_fixed() + [row("c1", "FAIL", **{"class": "MOD", "mod_sha": "40363143ed", "unit": FIXER}),
                                            row("c1", mod_sha="40363143ed", unit=FIXER)],
                             reviews=review(), name="mfr_second_unfixed")
@@ -261,11 +267,21 @@ def t_mod_fix_survives_later_pass_rerun():
                and MOD_FIX["commit"] in (good.get("fix_readers_sound") or []))
     ok_owed = none_["state"] == "met" and any(o.get("fix") == MOD_FIX["commit"] for o in (none_.get("fix_readers_owed") or []))
     ok_unsound = unsound["state"] == "not_met" and MOD_FIX["commit"] in (unsound.get("unsound_fix_reviews") or [])
+    ok_own = (own["state"] == "met"
+              and any(o.get("fix") == MOD_FIX["commit"] for o in (own.get("fix_readers_owed") or []))
+              and MOD_FIX["commit"] not in (own.get("fix_readers_sound") or []))
+    ok_other_good = (other_good["state"] == "met"
+                     and MOD_FIX["commit"] in (other_good.get("fix_readers_sound") or [])
+                     and not any(o.get("fix") == MOD_FIX["commit"] for o in (other_good.get("fix_readers_owed") or [])))
+    ok_invalid = invalid_rerun["state"] == "not_met" and invalid_rerun["lines"]["c1"]["count"] == "mod"
     ok_second = second_unfixed["state"] == "not_met" and second_unfixed["lines"]["c1"]["count"] == "mod"
-    return (ok_good and ok_owed and ok_unsound and ok_second), (
+    return (ok_good and ok_owed and ok_unsound and ok_own and ok_other_good and ok_invalid and ok_second), (
         (good["state"], good["lines"]["c1"], good.get("fix_readers_sound"), good["why"]),
         (none_["state"], none_.get("fix_readers_owed")),
         (unsound["state"], unsound.get("unsound_fix_reviews")),
+        (own["state"], own.get("fix_readers_owed"), own.get("fix_readers_sound")),
+        (other_good["state"], other_good.get("fix_readers_owed"), other_good.get("fix_readers_sound")),
+        (invalid_rerun["state"], invalid_rerun["lines"]["c1"], invalid_rerun["why"]),
         (second_unfixed["state"], second_unfixed["lines"]["c1"], second_unfixed["why"]))
 
 
