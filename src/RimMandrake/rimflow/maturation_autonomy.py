@@ -3499,8 +3499,10 @@ def live_fixer_elsewhere(cfg, mod, item, row, fx, do_launch, model, env):
     purpose = "%s live fix %s" % (mod, item)
     try:
         arch = route(item, model, env, None)
-        slot_wait = isinstance(arch, dict) and not arch.get("ok") and wait_refusal(arch.get("why"))
-        if isinstance(arch, dict) and not arch.get("ok") and not slot_wait:
+        if not isinstance(arch, dict):
+            return None, "Archmagi keeps it: no router reading for Archmagi"
+        slot_wait = not arch.get("ok") and wait_refusal(arch.get("why"))
+        if not arch.get("ok") and not slot_wait:
             return None, "Archmagi keeps it: its refusal is no wait for room: %s" % str(arch.get("why"))
         arch_game = None
         if not slot_wait:
@@ -3517,7 +3519,9 @@ def live_fixer_elsewhere(cfg, mod, item, row, fx, do_launch, model, env):
             return None, "Archmagi keeps it (%s); no SteveDesktop game is free: %s" % (cause, "; ".join(whys))
         far = GN.elsewhere(game)
         steve = route(item, model, dict(env, RM_GAME_INSTANCE=far[1]), far[0])
-        if isinstance(steve, dict) and not steve.get("ok"):
+        if not isinstance(steve, dict):
+            return None, "Archmagi keeps it (%s); no router reading for SteveDesktop" % cause
+        if not steve.get("ok"):
             return None, "Archmagi keeps it (%s); SteveDesktop refused it: %s" % (cause, str(steve.get("why")))
     except Exception as e:      # noqa: BLE001  could not look: the fixer starts where it did, and the row says why
         return None, "Archmagi keeps it: the placement reading failed (%s: %s)" % (type(e).__name__, e)

@@ -24,6 +24,7 @@ os.environ["MATURATION_BRIEF_DIR"] = os.path.join(TMP, "briefs")
 os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(TMP, "mod_owner_hold.json")
 os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "control", "control.db")
 os.environ["RM_HOST_SWITCH_FILE"] = os.path.join(TMP, "host_work_switch.json")
+os.environ["RM_ROUTE_JOURNAL"] = os.path.join(TMP, "route_journal.jsonl")
 os.environ.pop("RM_MODLEDGER_WRITER", None)
 os.environ["RM_HOST"] = "archmagi"      # the tick runs on Archmagi: Steve1 and Steve2 are games of another machine
 for _d in ("_dispatcher", "state", "briefs", "control"):
@@ -503,9 +504,15 @@ def t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it():
 
 def t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game():
     got, row = live_fixer(ARCH_OK, {"a": FREE, "b": HELD, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK)
-    got2, row2 = live_fixer(None, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK)
-    return (got.get("host") is None and got2.get("host") is None and "RM_GAME_INSTANCE" not in got["env"]
-            and "Archmagi keeps it" in str(row.get("host_why"))), (got, row.get("host_why"), got2, row2.get("host_why"))
+    got2, row2 = live_fixer(None, {"a": HELD, "b": HELD, "stevedesktop": FREE, "stevedesktop.b": FREE}, None)
+    got3, row3 = live_fixer(ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, None)
+    return (got.get("host") is None and got2.get("host") is None and got3.get("host") is None
+            and "RM_GAME_INSTANCE" not in got["env"] and "RM_GAME_INSTANCE" not in got2["env"]
+            and "RM_GAME_INSTANCE" not in got3["env"]
+            and "Archmagi keeps it" in str(row.get("host_why"))
+            and "no router reading" in str(row2.get("host_why"))
+            and "no router reading" in str(row3.get("host_why"))), (
+        got, row.get("host_why"), got2, row2.get("host_why"), got3, row3.get("host_why"))
 
 
 def t_a_live_fixer_waits_when_no_steve_game_or_route_is_open():
@@ -578,30 +585,32 @@ def mutants():
 
 
 def main():
-    if "--mutants" in sys.argv[1:]:
-        return mutants()
-    tests = [t_an_offline_stage_goes_to_a_host_when_archmagi_is_at_its_line, t_a_stage_that_needs_a_game_stays_on_archmagi,
-             t_archmagi_under_its_line_keeps_the_run, t_no_room_or_no_reading_keeps_the_run_here,
-             t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too,
-             t_a_fixer_on_an_in_game_item_stays_with_its_game, t_a_remote_run_keeps_its_mod_and_stage,
-             t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host,
-             t_a_router_route_places_the_run_with_its_account, t_a_reused_route_binds_the_machines_live_login,
-             t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
-             t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game,
-             t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_test_pilot_sitting_stays_on_archmagi,
-             t_a_hand_route_names_the_steve_game_of_its_host]
-    bad = 0
-    for t in tests:
-        try:
-            ok, why = t()
-        except Exception as e:  # noqa: BLE001  a crash is a FAIL with its cause
-            import traceback
-            ok, why = False, "%s: %s %s" % (type(e).__name__, e, traceback.format_exc()[-900:])
-        bad += not ok
-        print("%s %s%s" % ("PASS" if ok else "FAIL", t.__name__[2:].replace("_", "-"), "" if ok else ": %s" % (why,)))
-    shutil.rmtree(TMP, ignore_errors=True)
-    print("ALL PASS" if not bad else "%d of %d FAIL" % (bad, len(tests)))
-    return 1 if bad else 0
+    try:
+        if "--mutants" in sys.argv[1:]:
+            return mutants()
+        tests = [t_an_offline_stage_goes_to_a_host_when_archmagi_is_at_its_line, t_a_stage_that_needs_a_game_stays_on_archmagi,
+                 t_archmagi_under_its_line_keeps_the_run, t_no_room_or_no_reading_keeps_the_run_here,
+                 t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too,
+                 t_a_fixer_on_an_in_game_item_stays_with_its_game, t_a_remote_run_keeps_its_mod_and_stage,
+                 t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host,
+                 t_a_router_route_places_the_run_with_its_account, t_a_reused_route_binds_the_machines_live_login,
+                 t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
+                 t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game,
+                 t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_test_pilot_sitting_stays_on_archmagi,
+                 t_a_hand_route_names_the_steve_game_of_its_host]
+        bad = 0
+        for t in tests:
+            try:
+                ok, why = t()
+            except Exception as e:  # noqa: BLE001  a crash is a FAIL with its cause
+                import traceback
+                ok, why = False, "%s: %s %s" % (type(e).__name__, e, traceback.format_exc()[-900:])
+            bad += not ok
+            print("%s %s%s" % ("PASS" if ok else "FAIL", t.__name__[2:].replace("_", "-"), "" if ok else ": %s" % (why,)))
+        print("ALL PASS" if not bad else "%d of %d FAIL" % (bad, len(tests)))
+        return 1 if bad else 0
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
 
 
 if __name__ == "__main__":

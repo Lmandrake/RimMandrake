@@ -71,7 +71,7 @@ against stood-in readings of the load, the cores and the host's facts, and the r
   fixer on Archmagi, with its cause in the row's `host_why`.
 - Offline simulation: yes (`selftest_stage_host.py`; `--mutants` plants four faults and each must go red).
 
-### Promises
+## PROMISES (0.2.0)
 
 - **a-live-fixer-goes-to-a-free-steve-game-when-archmagi-cannot-take-it.** With the router's wait for Archmagi (no Claude
   slot), or no free Archmagi game, and a free Steve game, the fixer launches with `host` stevedesktop,
