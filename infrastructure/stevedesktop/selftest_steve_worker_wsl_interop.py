@@ -309,18 +309,12 @@ def t_invalid_class_recognizes_wsl_interop_invalid_arg():
           "invalid-class-recognizes-wsl-interop-invalid-arg: opaque INVALID stays UNKNOWN (%s)" % (c4,))
 
 
-TESTS = (
-    t_worker_keeps_wsl_interop_in_spawn_env,
-    t_worker_picks_live_session_socket_over_hanging_one_interop,
-    t_worker_attempt_heals_missing_wsl_interop,
-    t_testcentre_env_exports_live_wsl_interop_when_unset,
-    t_invalid_class_recognizes_wsl_interop_invalid_arg,
-)
-
-
 def main():
-    for fn in TESTS:
-        fn()
+    t_worker_keeps_wsl_interop_in_spawn_env()
+    t_worker_picks_live_session_socket_over_hanging_one_interop()
+    t_worker_attempt_heals_missing_wsl_interop()
+    t_testcentre_env_exports_live_wsl_interop_when_unset()
+    t_invalid_class_recognizes_wsl_interop_invalid_arg()
     print("%d check(s) failed" % len(FAILS))
     return 1 if FAILS else 0
 
