@@ -321,11 +321,12 @@ def t_a_closed_machine_shows_in_pipe_show():
 
 
 def t_a_store_that_cannot_be_read_closes_it():
-    """An unreadable store closes SteveDesktop with a COULD NOT LOOK wording; a store with no row yet closes nothing."""
+    """An unreadable store closes SteveDesktop with a COULD NOT LOOK wording; a store with no row yet also reads as COULD NOT LOOK (no reader falls back to a default)."""
     _clean()
     fresh = DB.with_name("fresh_without_row.db")
     C.init(p=fresh, seed_settings=False)
-    assert MC.closed_texts(p=fresh) == {}, "no row yet is no hold"
+    got_fresh = MC.closed_texts(p=fresh)
+    assert set(got_fresh) == {STEVE} and "COULD NOT LOOK" in got_fresh[STEVE], got_fresh
     with patch.object(S, "setting", side_effect=S.SettingUnreadable("machine_closed.machines: the store is locked")):
         got = MC.closed_texts()
     assert set(got) == {STEVE} and "COULD NOT LOOK" in got[STEVE] and MC.CLOSED_MARK in got[STEVE], got

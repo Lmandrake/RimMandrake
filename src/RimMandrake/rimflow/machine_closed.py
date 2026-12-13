@@ -53,15 +53,13 @@ def _unreadable_text(cause):
 
 
 def rows(p=None):
-    """-> (rows, None) or (None, cause). A store with no row yet is ([], None); a store or a row that cannot be read is
-    (None, cause)."""
+    """-> (rows, None) or (None, cause). A store with no row yet, a store or a row that cannot be read is
+    (None, cause): no reader falls back to a default."""
     import control as C
     import control_settings as S
     try:
         got = S.setting(NAME, p=p)
-    except S.SettingMissing:
-        return [], None
-    except (S.SettingUnreadable, C.Unreadable, C.Refused, OSError, ValueError) as e:
+    except (C.Unreadable, C.Refused, OSError, ValueError) as e:   # SettingUnreadable and SettingMissing are subclasses
         return None, e
     if not isinstance(got, list) or any(not isinstance(r, dict) or "machine" not in r for r in got):
         return None, "the setting is not a list of rows"
@@ -90,11 +88,8 @@ def _set(nxt, said, per_ruling, why, p, now_text):
 
 def _current(p):
     import control_settings as S
-    try:
-        return list(S.setting(NAME, p=p))
-    except S.SettingMissing:
-        S.migrate(STEP, p=p)          # the first row of a setting declared after its store was made
-        return list(S.setting(NAME, p=p))
+    S.migrate(STEP, p=p)              # once only: the first row of a setting declared after its store was made
+    return list(S.setting(NAME, p=p))
 
 
 def _machine(name):
