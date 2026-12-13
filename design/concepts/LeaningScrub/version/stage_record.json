@@ -80,9 +80,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "c27d02c917f0ff1f4da1f5673426322a885405a6",
-      "at": "2026-12-12T15:13:18Z",
-      "why": "every exit test passes, read beside the live builder run rm-codex-job-5303f4f700834e13824cc6f4aef78fb3, which goes on",
+      "commit": "e6cc16b5052ef6b12881fbf8bd85c3922b619b72",
+      "at": "2026-12-13T08:36:17Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
   }
