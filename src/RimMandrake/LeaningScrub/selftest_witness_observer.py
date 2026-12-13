@@ -73,6 +73,13 @@ def run():
     cases+=check([sight(),far],[('witnessed','maker',100),('trailed',None,500)])
     near=trace(500,ident='trace9',distance=4)
     cases+=check([sight(distance=1),near],[('witnessed','maker',100),('trailed','maker',500)])
+    # Anchor spatial gap on maker_cell (not observer cell) at trail_range, expire contact_age on follow,
+    # and refuse an unlinked endpoint after an active witnessed trail.
+    cases+=check([sight(distance=20),trace(500,ident='trace9',distance=1)],[('witnessed','maker',100),('trailed',None,500)])
+    step5=trace(500,ident='trace9');step5['cell']=[2,0];step5['trace']['cell']=[6,0]
+    cases+=check([sight(distance=1),step5],[('witnessed','maker',100),('trailed',None,500)])
+    cases+=check([sight(tick=100,distance=1),trace(tick=701,ident='trace9',distance=1)],[('witnessed','maker',100),('trailed',None,701)])
+    cases+=check([sight(),trace(101),far],[('witnessed','maker',100),('trailed','maker',101),('lost',None,None)])
     new_maker=sight(tick=101);new_maker['maker']='maker2'
     new_trace=trace(102,ident='trace2');new_trace['trace']['maker']='maker2'
     cases+=check([trace(),new_maker,new_trace],
