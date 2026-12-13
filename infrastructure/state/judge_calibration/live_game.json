@@ -10,16 +10,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "8d6109f3af30b69c",
- "last_attempt": {
-  "at": "2026-12-12T20:39:45Z",
-  "cases": "did not run: brim_pit_north_ladder_hidden, one_m_pit_north_ladder_drawn",
-  "exit": 0,
-  "out": "one_m_pit_north_ladder_drawn                   expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.56 per CPU (load 21.89, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
-  "results": []
- },
+ "hash": "518942f227cdca01",
  "last_run": {
-  "at": "2026-12-11T18:04:42Z",
+  "at": "2026-12-13T02:42:50Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -30,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "fc7a3413-5a0f-43c8-a3e4-877f22141232",
+    "forked_from": "d41d6065-d26a-49ee-85bc-227bf938df0f",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-91fbe4",
+    "look_id": "LOOK-PitFittings-live_game-1-11fa2f",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -41,11 +34,11 @@
       "clause": "pit_north_ladder",
       "key": {
        "fault_class": "other",
-       "fault_class_said": "draw_order",
+       "fault_class_said": "draw_order_occluded",
        "line_item": "pit_north_ladder",
-       "target_id": "pit_north_ladder/north_rim"
+       "target_id": "ladder on the north wall @ pit [112, 102]"
       },
-      "observed": "State read 'pit' (build saved:90b3c7081db2b0c2, tick 0): cell [112, 102], depth 4, water \"brim\", fittings [\"ladder on the north wall\", \"spikes\"]. The capture north_rim.png at the same build and tick shows only two small hook or rail-top shapes above the black rim outline at the top edge. The tan north wall strip just inside the rim, between the rim and the water, has no ladder rails or rungs drawn across it, and nothing reaches the blue water surface. The ladder exists in game state but is not drawn in front of the wall."
+      "observed": "The state read 'pit' (build saved:90b3c7081db2b0c2, tick 0) reports cell [112, 102], depth 4, water 'brim', fittings ['ladder on the north wall', 'spikes']. In north_rim.png (same build, tick 0), only the two hook tops of the ladder show, above the pit's north black frame at about x=275 and x=380. Below them, the tan band of the north pit wall runs unbroken from edge to edge, and the water starts right under it. No rails or rungs cross the wall band, so the ladder is drawn behind the pit wall and does not reach the water."
      }
     ],
     "sealed": true,
@@ -58,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "fbf171c9-fc51-4ebd-bb32-65e82abebb05",
+    "forked_from": "d27f4a3a-aec2-4279-a4e2-20a85e930dff",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-b01a66",
+    "look_id": "LOOK-PitFittings-live_game-1-dac801",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
