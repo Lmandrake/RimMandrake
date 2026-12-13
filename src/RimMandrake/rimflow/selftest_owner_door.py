@@ -77,9 +77,9 @@ def t_one_command_one_line_edges():
           "one-command-one-line (a U+2028 in his words keeps the line)", (torn, rows[-1:]))
     r = subprocess.run([sys.executable, os.path.join(HERE, "owner_door.py"), "say", "--no-ledger", "-"],
                        input=odd.encode("utf-8"), capture_output=True, env=dict(os.environ), timeout=60)
-    rows, _ = OD.lines()
-    check(r.returncode == 0 and rows[-1]["words"] == odd,
-          "one-command-one-line (stdin is kept byte for byte, its newlines too)", repr(rows[-1:]))
+    rows, torn = OD.lines()
+    check(r.returncode == 0 and torn == 0 and len(rows) == 3 and rows[-1]["words"] == odd,
+          "one-command-one-line (stdin is kept byte for byte, its newlines too)", (torn, len(rows), rows[-1:]))
 
 
 def t_shown_at_the_ended_turn():
@@ -300,7 +300,8 @@ def t_a_run_cannot_speak_as_him():
     """On his real door a line as OWNER needs a terminal or a relaying window; a test door takes any caller."""
     import owner_door as OD
     no = OD.refuse_as_owner("OWNER", None, live=True, terminal=False)
-    check(bool(no) and "./publish" in no, "a-run-cannot-speak-as-him (no terminal, no relay, his real door: refused)")
+    check(bool(no) and "./publish" in no and "rimflow note" in no,
+          "a-run-cannot-speak-as-him (no terminal, no relay, his real door: refused)")
     check(OD.refuse_as_owner("OWNER", None, live=True, terminal=True) is None,
           "a-run-cannot-speak-as-him (he types in a terminal: written)")
     check(OD.refuse_as_owner("OWNER", "MESSENGER", live=True, terminal=False) is None,
@@ -309,6 +310,49 @@ def t_a_run_cannot_speak_as_him():
           "a-run-cannot-speak-as-him (a line under another name: written)")
     check(OD.refuse_as_owner("OWNER", None, live=False, terminal=False) is None,
           "a-run-cannot-speak-as-him (a test door: written)")
+
+    # Exercise `owner_door.py say` end to end on a temp folder, simulating is_live()=True and non-tty stdio.
+    fresh_state()
+    saved_live, saved_stdin = OD.is_live, sys.stdin
+    try:
+        OD.is_live = lambda root=None: True
+        sys.stdin = io.StringIO()
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = OD.main(["say", "--no-ledger", "some", "paths"])
+        rows, _ = OD.lines()
+        check(rc == 2 and len(rows) == 0 and "./publish" in err.getvalue() and "rimflow note" in err.getvalue(),
+              "a-run-cannot-speak-as-him (say command refuses exit 2, writes nothing, names ./publish and rimflow note)",
+              (rc, len(rows), err.getvalue()))
+
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = OD.main(["say", "--no-ledger", "--via", "MESSENGER", "relayed", "words"])
+        rows, _ = OD.lines()
+        check(rc == 0 and len(rows) == 1 and rows[0]["words"] == "relayed words" and rows[0].get("via") == "MESSENGER",
+              "a-run-cannot-speak-as-him (say command with --via writes)", (rc, rows, err.getvalue()))
+
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = OD.main(["say", "--no-ledger", "--who", "OPERATIONS", "seat", "line"])
+        rows, _ = OD.lines()
+        check(rc == 0 and len(rows) == 2 and rows[1]["who"] == "OPERATIONS" and rows[1]["words"] == "seat line",
+              "a-run-cannot-speak-as-him (say command under another --who writes)", (rc, rows, err.getvalue()))
+    finally:
+        OD.is_live, sys.stdin = saved_live, saved_stdin
+
+    # On a non-live (test) door, say writes as OWNER even with non-tty stdio and no --via.
+    saved_stdin = sys.stdin
+    try:
+        sys.stdin = io.StringIO()
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = OD.main(["say", "--no-ledger", "test", "door", "line"])
+    finally:
+        sys.stdin = saved_stdin
+    rows, _ = OD.lines()
+    check(rc == 0 and len(rows) == 3 and rows[2]["words"] == "test door line",
+          "a-run-cannot-speak-as-him (say command on a test door writes)", (rc, rows, err.getvalue()))
 
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -342,6 +386,8 @@ def mutants():
         ("owner_door.py", "LEDGERED_EVS = (\"ledger\",)", "LEDGERED_EVS = ()", "the ledger is written twice"),
         ("owner_door.py", "ev=\"shown\"", "ev=\"read\"", "showing marks a line read"),
         ("owner_door.py", "or via or not live or terminal:", "or via or not live or True:", "a run speaks as him"),
+        ("owner_door.py", "if no:\n                print(\"refused: %s\" % no, file=sys.stderr)\n                return 2",
+         "if False:\n                return 2", "say skips refuse_as_owner"),
         ("run_end_wake.py", "runs or door", "runs", "the Stop waiter needs a run end to deliver the door"),
         ("seat_restart.py", "    _wake_door(seat)\n    sch, bad", "    sch, bad", "the wake prints no door line"),
         ("role_launch.py", "lines += _door_lines(role, unit)", "pass", "the quick run carries no door line"),
