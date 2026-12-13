@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "mod": "DirectSun",
+  "fingerprint": "d0c82c753f807eacc4bedb905815450efdb650fc1e9c2c526d021454a7910366",
+  "state": "COMPLETE",
+  "at": 1797160919.576115,
+  "written": 1797170091.713641,
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse DirectSun --game ArchSmall --speed Superfast",
+  "rehearsal_speed": "Superfast",
+  "loaded_mods": {
+    "hash": "9e2b9f1667ec479dc00a14bda152258bcbd9c15b55b6c312d6f3aa1c141eeb61"
+  },
+  "saved": {
+    "save": "RM_Range_DirectSun",
+    "confirmed": true,
+    "sha256": "3927ba3e28b0314cdf2b96358329fd18e794efe6c52f6735224a0c6f1e363ae7",
+    "defs": "126c41862791cc8f02a2b40257ec0569e949d8d197b2c45e5bb2262ff3eb11f5",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws"
+  },
+  "null": {
+    "state": "PASS"
+  },
+  "null_before_save": {
+    "state": "PASS"
+  },
+  "null_before_first_scene": {
+    "state": "PASS"
+  },
+  "null_after_final_load": {
+    "state": "PASS"
+  },
+  "scenes": {
+    "ds_mountain_camp_and_light": {
+      "wall_seconds": 1093.779622232949,
+      "null_after_load": {
+        "state": "PASS"
+      },
+      "readings": {
+        "inv_drawn_crown_shadow": {
+          "value": "PASS",
+          "evidence": "{'sc_mountain_band_drawn': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'drawn_band_mid': 'PASS', 'drawn_band_pinned': 'PASS', 'drawn_band_low': 'PASS', 'drawn_band_longer_at_lower_sun"
+        },
+        "inv_mountain_shade": {
+          "value": "PASS",
+          "evidence": "{'sc_mountain_bulk_and_height': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'mountain_bands_mid': 'PASS', 'mountain_bands_low': 'PASS', 'lower_sun_longer_bands': 'PASS', 'foil_mountai"
+        },
+        "inv_shade_readable": {
+          "value": "PASS",
+          "evidence": "{'sc_readouts_name_cause': {'value': 'PASS', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': 'PASS', 'foil_light_off_clears_crop_line': 'PASS'}}}"
+        },
+        "inv_shade_takes_light": {
+          "value": "PASS",
+          "evidence": "{'sc_crops_in_shade': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'crops_low': 'PASS', 'crops_high': 'PASS', 'foil_shade_takes_light_off': 'PASS'}}, 'sc_panels_in_shade': {'value': 'P"
+        },
+        "mountain_band_drawn": {
+          "value": "PASS",
+          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_mountain_band_drawn': "
+        },
+        "mountain_long_shadow": {
+          "value": "PASS",
+          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_mountain_bulk_and_heig"
+        },
+        "shade_readable": {
+          "value": "PASS",
+          "evidence": "{'sc_readouts_name_cause': {'value': 'PASS', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': 'PASS', 'foil_light_off_clears_crop_line': 'PASS'}}}"
+        },
+        "shade_takes_light": {
+          "value": "PASS",
+          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_crops_in_shade': {'val"
+        },
+        "whole_camp_under_the_mountain": {
+          "value": "PASS",
+          "evidence": "{'sc_whole_mountain_camp': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'camp_low_and_reload': 'PASS', 'camp_mid_hot': 'PASS', 'camp_upper_hot': 'PASS', 'camp_cold_tile': 'PASS', 'foil"
+        }
+      }
+    },
+    "ds_sun_cover_and_casters": {
+      "wall_seconds": 1041.9990935940295,
+      "null_after_load": {
+        "state": "PASS"
+      },
+      "readings": {
+        "colonists_keep_to_shade": {
+          "value": "PASS",
+          "evidence": "{'sc_colonist_shade_path': {'value': 'PASS', 'components': {'start_routes': 'PASS', 'undrafted_takes_the_shade': 'PASS', 'drafted_goes_straight': 'PASS', 'foil_pathing_row_off': 'PASS'}}}"
+        },
+        "cover_takes_sun": {
+          "value": "PASS",
+          "evidence": "{'sc_cover_at_two_heights': {'value': 'PASS', 'components': {'start_small_list_and_fixed_sun': 'PASS', 'cover_high_sun': 'PASS', 'foil_parasol_row_off': 'PASS', 'cover_low_sun': 'PASS'}}}"
+        },
+        "inv_cover": {
+          "value": "PASS",
+          "evidence": "{'sc_cover_at_two_heights': {'value': 'PASS', 'components': {'start_small_list_and_fixed_sun': 'PASS', 'cover_high_sun': 'PASS', 'foil_parasol_row_off': 'PASS', 'cover_low_sun': 'PASS'}}}"
+        },
+        "inv_direct_sun_heat": {
+          "value": "PASS",
+          "evidence": "{'sc_sun_by_height': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'sun_offset_hot_high': 'PASS', 'sun_offset_low': 'PASS', 'sun_offset_cold': 'PASS', 'high_exceeds_low': 'PASS', 'foil_"
+        },
+        "inv_moving_shade": {
+          "value": "PASS",
+          "evidence": "{'sc_creature_lee_moves': {'value': 'PASS', 'components': {'start_harrok_on_strip': 'PASS', 'lee_moves_with_creature': 'PASS', 'foil_moving_shade_off': 'PASS'}}}"
+        },
+        "inv_sand_glare": {
+          "value": "PASS",
+          "evidence": "{'sc_sand_glare': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'glare_desert': 'PASS', 'glare_forest': 'PASS', 'foil_sand_glare_off': 'PASS'}}}"
+        },
+        "inv_standing_lee_casters": {
+          "value": "PASS",
+          "evidence": "{'sc_lee_of_solids': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'lees_high': 'PASS', 'lees_low': 'PASS', 'low_sun_lees_longer': 'PASS', 'foil_sun_shield_off': 'PASS'}}}"
+        },
+        "inv_sun_pathing": {
+          "value": "PASS",
+          "evidence": "{'sc_colonist_shade_path': {'value': 'PASS', 'components': {'start_routes': 'PASS', 'undrafted_takes_the_shade': 'PASS', 'drafted_goes_straight': 'PASS', 'foil_pathing_row_off': 'PASS'}}}"
+        },
+        "inv_wall_lee": {
+          "value": "PASS",
+          "evidence": "{'sc_lee_of_solids': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'lees_high': 'PASS', 'lees_low': 'PASS', 'low_sun_lees_longer': 'PASS', 'foil_sun_shield_off': 'PASS'}}}"
+        },
+        "sand_glare": {
+          "value": "PASS",
+          "evidence": "{'sc_sand_glare': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'glare_desert': 'PASS', 'glare_forest': 'PASS', 'foil_sand_glare_off': 'PASS'}}}"
+        },
+        "solid_things_cast_lee": {
+          "value": "PASS",
+          "evidence": "{'sc_creature_lee_moves': {'value': 'PASS', 'components': {'start_harrok_on_strip': 'PASS', 'lee_moves_with_creature': 'PASS', 'foil_moving_shade_off': 'PASS'}}, 'sc_lee_of_solids': {'value': 'PASS', "
+        },
+        "sun_felt_by_height": {
+          "value": "PASS",
+          "evidence": "{'sc_sun_by_height': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'sun_offset_hot_high': 'PASS', 'sun_offset_low': 'PASS', 'sun_offset_cold': 'PASS', 'high_exceeds_low': 'PASS', 'foil_"
+        }
+      }
+    },
+    "ds_forest_crowns_and_herds": {
+      "wall_seconds": 3506.0124283010373,
+      "null_after_load": {
+        "state": "PASS"
+      },
+      "readings": {
+        "animals_dash_shade": {
+          "value": "PASS",
+          "evidence": "{'sc_animals_dash': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'hot_sun_herd_dashes': 'PASS', 'forest_herd_dashes': 'PASS', 'foil_shadehop_off': 'PASS', 'gentle_sun_no_dash': 'PASS'}"
+        },
+        "crowns_shade_ground": {
+          "value": "PASS",
+          "evidence": "{'sc_crown_disc_and_felling': {'value': 'PASS', 'components': {'start_small_list_and_open_forest': 'PASS', 'crown_disc_moves_down_sun_and_goes_when_felled': 'PASS'}}}"
+        },
+        "inv_shade_hop": {
+          "value": "PASS",
+          "evidence": "{'sc_animals_dash': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'hot_sun_herd_dashes': 'PASS', 'forest_herd_dashes': 'PASS', 'foil_shadehop_off': 'PASS', 'gentle_sun_no_dash': 'PASS'}"
+        },
+        "inv_tree_crowns": {
+          "value": "PASS",
+          "evidence": "{'sc_crown_disc_and_felling': {'value': 'PASS', 'components': {'start_small_list_and_open_forest': 'PASS', 'crown_disc_moves_down_sun_and_goes_when_felled': 'PASS'}}}"
+        }
+      }
+    },
+    "ds_fixed_sun_and_biomes": {
+      "wall_seconds": 1747.3919116169563,
+      "null_after_load": {
+        "state": "PASS"
+      },
+      "readings": {
+        "inv_air_heat": {
+          "value": "PASS",
+          "evidence": "{'sc_air_heat_not_cooled': {'value': 'PASS', 'components': {'start_small_list_and_forge': 'PASS', 'air_heat_off_leaves_sun_offset': 'PASS'}}}"
+        },
+        "inv_fixed_sun": {
+          "value": "PASS",
+          "evidence": "{'sc_sun_stands_still': {'value': 'PASS', 'components': {'start_small_list_and_fixed_sun': 'PASS', 'elevation_still_across_a_day': 'PASS'}}}"
+        },
+        "inv_sky_light": {
+          "value": "PASS",
+          "evidence": "{'sc_sun_stands_still': {'value': 'PASS', 'components': {'start_small_list_and_fixed_sun': 'PASS', 'elevation_still_across_a_day': 'PASS'}}}"
+        },
+        "one_rule_every_map": {
+          "value": "PASS",
+          "evidence": "{'sc_air_heat_not_cooled': {'value': 'PASS', 'components': {'start_small_list_and_forge': 'PASS', 'air_heat_off_leaves_sun_offset': 'PASS'}}}"
+        },
+        "sun_stands_still": {
+          "value": "PASS",
+          "evidence": "{'sc_sun_stands_still': {'value': 'PASS', 'components': {'start_small_list_and_fixed_sun': 'PASS', 'elevation_still_across_a_day': 'PASS'}}}"
+        }
+      }
+    },
+    "ds_settings_switches": {
+      "wall_seconds": 1617.4376914399909,
+      "null_after_load": {
+        "state": "PASS"
+      },
+      "readings": {
+        "inv_decoy_tarp": {
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
+        },
+        "inv_mirage": {
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
+        },
+        "inv_settings": {
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
+        },
+        "inv_shade_haze": {
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
+        },
+        "switches_off_cleanly": {
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
+        }
+      }
+    }
+  }
+}
