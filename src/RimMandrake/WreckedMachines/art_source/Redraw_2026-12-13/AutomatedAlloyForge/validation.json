@@ -1,0 +1,66 @@
+[
+  {
+    "picture": "Pristine_south.png",
+    "exit": 0
+  },
+  {
+    "picture": "Pristine_east.png",
+    "exit": 0
+  },
+  {
+    "picture": "Pristine_north.png",
+    "exit": 0
+  },
+  {
+    "picture": "Pristine_west.png",
+    "exit": 0
+  },
+  {
+    "picture": "Wrecked_south.png",
+    "exit": 0
+  },
+  {
+    "picture": "Wrecked_east.png",
+    "exit": 0
+  },
+  {
+    "picture": "Wrecked_north.png",
+    "exit": 0
+  },
+  {
+    "picture": "Wrecked_west.png",
+    "exit": 0
+  },
+  {
+    "picture": "Kludged_south.png",
+    "exit": 0
+  },
+  {
+    "picture": "Kludged_east.png",
+    "exit": 0
+  },
+  {
+    "picture": "Kludged_north.png",
+    "exit": 0
+  },
+  {
+    "picture": "Kludged_west.png",
+    "exit": 0
+  },
+  {
+    "picture": "Refurbished_south.png",
+    "exit": 0
+  },
+  {
+    "picture": "Refurbished_east.png",
+    "exit": 0
+  },
+  {
+    "picture": "Refurbished_north.png",
+    "exit": 0
+  },
+  {
+    "picture": "Refurbished_west.png",
+    "exit": 0
+  }
+]

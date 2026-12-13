@@ -1,0 +1,19 @@
+# Automated alloy forge: source art ready for installation
+
+The source set contains sixteen new Codex imagegen sprites: Wrecked, Kludged, Refurbished and Pristine, each in south, east, north and west. Every source is 768×768 for drawSize (6,6), or 128 pixels per cell. The donor ThingDef's physical footprint is (5,5). No facing came from a bitmap rotation.
+
+`assets.json` is the installation-source manifest. Each entry names its final source PNG, its file and pixel hashes, its raw generation output and exact prompt chain. `outside_outputs.txt` lists all forty-seven outside output files by absolute path: twenty-three imagegen raws, including rejected or superseded draws, and the donor acquisition tool's twenty-four reference/brief files. Donor pictures remain outside the repository.
+
+The existing `skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference <donor facing> --candidate <source>` check was run on every final sprite. All sixteen exited 0. `validation.txt` has the exact commands and complete readings; `validation.json` gives the per-file results. `baseline-red.txt` records the missing first source before the first source PNG was written. No gameplay check, bar, Def, runtime code or texture installation was changed by this source-production unit.
+
+The blind initial Gemini 4 Neon read inspected all sixteen shuffled, unlabelled initial candidates at full resolution, at 128 pixels per cell beside the vanilla human, and at 32 pixels per cell. Every grade was identified correctly; all pictures passed style, coldness, transparency and play-zoom legibility. The initial read kept ten pictures and identified six facing-coherence repairs: pipe and hose endpoints, one furnace-grate orientation, misplaced windows, and north output conveyor repairs. `judge.json` contains that full read; `judge_initial.json` preserves its original response before launcher metadata and contract-format normalization.
+
+The six named pictures were repaired with focused imagegen edits. The independent focused read kept all six with no regressions, preserving the ten unchanged initial keeps. All four final grade groups were read as one coherent machine with coherent facings. `judge_repair.json` contains that read. `judge_final.json` mechanically joins the ten sealed initial keeps and six repair keeps, and checks that every current source PNG equals its reviewed packet image byte for byte. The joined result is sixteen KEEP, zero REDO and zero UNSURE.
+
+The first focused-reader process ended with SIGTERM/143 before writing a report. The sole interrupted-read retake completed successfully; `judge_repair_attempts.json` records the interruption and recovery. The final repair refusal contract passed `refusal_contract.py check` and `submit` with no errors, no refusals and no alarms. The initial contract's first submission was accepted before repairs; `refusal_contract.check.txt` records its historical first-verdict schema check.
+
+The initial packet is immutable in `judge_packet/`; the six changed images and final all-sixteen play-zoom overview are in `repair_packet/`. Both use the vanilla human composed by `src/RimMandrake/Utils/art/scale_panel.py` at the same scale. The private mappings bind shuffled picture ids to source files and hashes.
+
+The large machine was drawn and repaired per facing at native generation resolution, then reduced onto the donor canvas. A 2×2 grade sheet from the generator's approximately 1254×1254 output would undersample a 6×6-cell machine below 128 pixels per cell. Each grade-facing edit instead used its own Pristine layout and the accepted grade's south as references. Naming the exact two endpoints of every pipe and hose in each facing's repair prompt corrected the topology faults found by the independent judge.
+
+The parent run owns installation through `art install`, Def/patch wiring, publication, and live walk-map and rotation-grid proof. This source unit has not performed those acts.

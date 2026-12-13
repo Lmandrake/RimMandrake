@@ -1,0 +1,44 @@
+[
+  {
+    "id": "P01",
+    "grade": "Kludged",
+    "facing": "west",
+    "source": "Kludged_west.png",
+    "sha256": "7c3765acef8a97fd04fc445eb6df06f9abc5e66424aa20afa550ff5c4b887eec"
+  },
+  {
+    "id": "P07",
+    "grade": "Pristine",
+    "facing": "east",
+    "source": "Pristine_east.png",
+    "sha256": "af84c053a2676f3e5e124f6b792b2848c0b5860cfe96b9cb1daaa93796a4c142"
+  },
+  {
+    "id": "P08",
+    "grade": "Refurbished",
+    "facing": "north",
+    "source": "Refurbished_north.png",
+    "sha256": "c3a629b6c1c2572a1aa1b0d9a44d1c94996fcf53865f92e0b84aba6e6ce370a5"
+  },
+  {
+    "id": "P09",
+    "grade": "Refurbished",
+    "facing": "east",
+    "source": "Refurbished_east.png",
+    "sha256": "3bd9a6651534019567ed4b2a3bc05cd428f8f673cb28ba0ce86a8b8a8e7f0a11"
+  },
+  {
+    "id": "P10",
+    "grade": "Kludged",
+    "facing": "north",
+    "source": "Kludged_north.png",
+    "sha256": "70a9e18464e543bf8c16b2d9f029424c91b7e3943f1b684ad77af73076b57432"
+  },
+  {
+    "id": "P16",
+    "grade": "Kludged",
+    "facing": "east",
+    "source": "Kludged_east.png",
+    "sha256": "23d2ac52d3dc30f126182f13bccc6938475fceb101400228ed9ab30fc3ac1523"
+  }
+]

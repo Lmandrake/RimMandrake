@@ -1,0 +1,8 @@
+Before generation:
+python3 src/RimMandrake/Utils/artpipe/artpipe_state.py find AutomatedAlloyForge --names-only
+
+searched 35349 entries under /mnt/d/ClaudeWork/rimmandrake/artpipe + legacy /mnt/d/Luke/dev/RimMandrake/infrastructure/artpipe
+AutomatedAlloyForge: resolves to AutomatedAlloyForge — 0 bound, 0 name-matched; canon none
+automatedalloyforge: 0 raw text hit(s) (substring of names/bodies; may include false hits)
+
+The render used donor files acquired by Source/grab_source_art.py and the approved cold Smelter prototype.

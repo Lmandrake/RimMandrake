@@ -1,0 +1,385 @@
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_south.png
+AutomatedAlloyForge_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.5%   solid px 409,855
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,385)
+  alpha mix clear 30.33% | fringe 0.18% | mid 0.43% | solid 69.06%
+  corners   [0, 0, 0, 0]
+  sha256    7645ecba18cb0af3
+
+Pristine_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.2%   solid px 402,345
+  subject   628x667 at (70,47)  aspect 0.942
+  centroid  (383,387)
+  alpha mix clear 31.29% | fringe 0.50% | mid 0.48% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    9551820da110884f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.50% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_east.png
+AutomatedAlloyForge_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.6%   solid px 422,553
+  subject   663x693 at (53,10)  aspect 0.957
+  centroid  (387,374)
+  alpha mix clear 28.21% | fringe 0.15% | mid 0.47% | solid 71.16%
+  corners   [0, 0, 0, 0]
+  sha256    077aa114614b0fc9
+
+Pristine_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  70.0%   solid px 412,765
+  subject   663x679 at (53,17)  aspect 0.976
+  centroid  (390,375)
+  alpha mix clear 29.39% | fringe 0.63% | mid 0.53% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    5205fcb0d9a82dcc
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.63% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_north.png
+AutomatedAlloyForge_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.8%   solid px 411,541
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,380)
+  alpha mix clear 30.04% | fringe 0.18% | mid 0.41% | solid 69.36%
+  corners   [0, 0, 0, 0]
+  sha256    d784d46afe79b2cd
+
+Pristine_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.5%   solid px 404,147
+  subject   636x661 at (66,50)  aspect 0.962
+  centroid  (384,381)
+  alpha mix clear 31.03% | fringe 0.45% | mid 0.54% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    abd58a82c612a10e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.45% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_west.png
+AutomatedAlloyForge_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.3%   solid px 420,418
+  subject   662x671 at (53,32)  aspect 0.987
+  centroid  (380,376)
+  alpha mix clear 28.58% | fringe 0.14% | mid 0.41% | solid 70.86%
+  corners   [0, 0, 0, 0]
+  sha256    34b118c21338d162
+
+Pristine_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.4%   solid px 421,270
+  subject   657x671 at (55,32)  aspect 0.979
+  centroid  (380,374)
+  alpha mix clear 27.73% | fringe 0.85% | mid 0.46% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    14d8324c9e7fab4e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.85% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_south.png
+AutomatedAlloyForge_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.5%   solid px 409,855
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,385)
+  alpha mix clear 30.33% | fringe 0.18% | mid 0.43% | solid 69.06%
+  corners   [0, 0, 0, 0]
+  sha256    7645ecba18cb0af3
+
+Wrecked_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.6%   solid px 398,873
+  subject   636x664 at (66,48)  aspect 0.958
+  centroid  (384,387)
+  alpha mix clear 31.16% | fringe 1.21% | mid 0.47% | solid 0.02%
+  corners   [0, 0, 0, 0]
+  sha256    bfb09b3e02cc44fc
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.21% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_east.png
+AutomatedAlloyForge_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.6%   solid px 422,553
+  subject   663x693 at (53,10)  aspect 0.957
+  centroid  (387,374)
+  alpha mix clear 28.21% | fringe 0.15% | mid 0.47% | solid 71.16%
+  corners   [0, 0, 0, 0]
+  sha256    077aa114614b0fc9
+
+Wrecked_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.5%   solid px 403,967
+  subject   663x673 at (53,20)  aspect 0.985
+  centroid  (389,375)
+  alpha mix clear 30.81% | fringe 0.70% | mid 0.45% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    be1570136e573e04
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.70% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_north.png
+AutomatedAlloyForge_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.8%   solid px 411,541
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,380)
+  alpha mix clear 30.04% | fringe 0.18% | mid 0.41% | solid 69.36%
+  corners   [0, 0, 0, 0]
+  sha256    d784d46afe79b2cd
+
+Wrecked_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.7%   solid px 393,174
+  subject   636x654 at (66,53)  aspect 0.972
+  centroid  (385,382)
+  alpha mix clear 32.45% | fringe 0.89% | mid 0.46% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    44cccf8d089fb47e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.89% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_west.png
+AutomatedAlloyForge_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.3%   solid px 420,418
+  subject   662x671 at (53,32)  aspect 0.987
+  centroid  (380,376)
+  alpha mix clear 28.58% | fringe 0.14% | mid 0.41% | solid 70.86%
+  corners   [0, 0, 0, 0]
+  sha256    34b118c21338d162
+
+Wrecked_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.2%   solid px 419,694
+  subject   661x671 at (53,32)  aspect 0.985
+  centroid  (381,374)
+  alpha mix clear 27.97% | fringe 0.88% | mid 0.48% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    720fde5c7ff865e4
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.88% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_south.png
+AutomatedAlloyForge_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.5%   solid px 409,855
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,385)
+  alpha mix clear 30.33% | fringe 0.18% | mid 0.43% | solid 69.06%
+  corners   [0, 0, 0, 0]
+  sha256    7645ecba18cb0af3
+
+Kludged_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.5%   solid px 398,178
+  subject   636x664 at (66,48)  aspect 0.958
+  centroid  (384,387)
+  alpha mix clear 31.45% | fringe 1.04% | mid 0.48% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    583b623d6630cabf
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.04% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_east.png
+AutomatedAlloyForge_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.6%   solid px 422,553
+  subject   663x693 at (53,10)  aspect 0.957
+  centroid  (387,374)
+  alpha mix clear 28.21% | fringe 0.15% | mid 0.47% | solid 71.16%
+  corners   [0, 0, 0, 0]
+  sha256    077aa114614b0fc9
+
+Kludged_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.2%   solid px 408,204
+  subject   663x677 at (53,18)  aspect 0.979
+  centroid  (390,373)
+  alpha mix clear 29.96% | fringe 0.83% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    615c93c86bed5ba6
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.83% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_north.png
+AutomatedAlloyForge_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.8%   solid px 411,541
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,380)
+  alpha mix clear 30.04% | fringe 0.18% | mid 0.41% | solid 69.36%
+  corners   [0, 0, 0, 0]
+  sha256    d784d46afe79b2cd
+
+Kludged_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.6%   solid px 398,433
+  subject   636x656 at (66,52)  aspect 0.970
+  centroid  (384,380)
+  alpha mix clear 31.66% | fringe 0.79% | mid 0.52% | solid 0.02%
+  corners   [0, 0, 0, 0]
+  sha256    e3b3a34b621578b8
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   0.79% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 31/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_west.png
+AutomatedAlloyForge_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.3%   solid px 420,418
+  subject   662x671 at (53,32)  aspect 0.987
+  centroid  (380,376)
+  alpha mix clear 28.58% | fringe 0.14% | mid 0.41% | solid 70.86%
+  corners   [0, 0, 0, 0]
+  sha256    34b118c21338d162
+
+Kludged_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  70.9%   solid px 418,055
+  subject   657x671 at (55,32)  aspect 0.979
+  centroid  (381,375)
+  alpha mix clear 28.45% | fringe 0.67% | mid 0.46% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    c1494f3b83f3eefd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_south.png
+AutomatedAlloyForge_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.5%   solid px 409,855
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,385)
+  alpha mix clear 30.33% | fringe 0.18% | mid 0.43% | solid 69.06%
+  corners   [0, 0, 0, 0]
+  sha256    7645ecba18cb0af3
+
+Refurbished_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.8%   solid px 399,665
+  subject   629x667 at (69,47)  aspect 0.943
+  centroid  (383,388)
+  alpha mix clear 31.50% | fringe 0.74% | mid 0.45% | solid 0.06%
+  corners   [0, 0, 0, 0]
+  sha256    834e57d034dfa03d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.74% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_east.png
+AutomatedAlloyForge_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.6%   solid px 422,553
+  subject   663x693 at (53,10)  aspect 0.957
+  centroid  (387,374)
+  alpha mix clear 28.21% | fringe 0.15% | mid 0.47% | solid 71.16%
+  corners   [0, 0, 0, 0]
+  sha256    077aa114614b0fc9
+
+Refurbished_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.1%   solid px 407,398
+  subject   663x673 at (53,20)  aspect 0.985
+  centroid  (390,374)
+  alpha mix clear 30.37% | fringe 0.56% | mid 0.45% | solid 0.05%
+  corners   [0, 0, 0, 0]
+  sha256    b5bd5757de31ef6f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.56% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_north.png
+AutomatedAlloyForge_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.8%   solid px 411,541
+  subject   636x667 at (66,47)  aspect 0.954
+  centroid  (383,380)
+  alpha mix clear 30.04% | fringe 0.18% | mid 0.41% | solid 69.36%
+  corners   [0, 0, 0, 0]
+  sha256    d784d46afe79b2cd
+
+Refurbished_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.1%   solid px 401,963
+  subject   636x656 at (66,52)  aspect 0.970
+  centroid  (384,380)
+  alpha mix clear 31.41% | fringe 0.44% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a4cc20ce40241fb4
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.44% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_west.png
+AutomatedAlloyForge_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.3%   solid px 420,418
+  subject   662x671 at (53,32)  aspect 0.987
+  centroid  (380,376)
+  alpha mix clear 28.58% | fringe 0.14% | mid 0.41% | solid 70.86%
+  corners   [0, 0, 0, 0]
+  sha256    34b118c21338d162
+
+Refurbished_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  71.5%   solid px 421,544
+  subject   660x671 at (54,32)  aspect 0.984
+  centroid  (380,374)
+  alpha mix clear 27.72% | fringe 0.81% | mid 0.46% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    9ef214c585fcd8de
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.81% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+

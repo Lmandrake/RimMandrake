@@ -1,0 +1,389 @@
+{
+  "subject": "VFEFactory_AutomatedAlloyForge",
+  "judge_model": "Gemini 4 Neon",
+  "verdict": "KEEP",
+  "composition": "Mechanical join of ten untouched initial KEEPs and six focused-repair KEEPs, with each current source byte-matched to its reviewed packet image. No new taste verdict was supplied by the maker.",
+  "source_set_sha256": "653330d9f85c9234b90fa97929d71a666db8033f35762134b62fd667851cd6d7",
+  "initial_review": "judge.json",
+  "repair_review": "judge_repair.json",
+  "verdicts": [
+    {
+      "id": "P01",
+      "picture": "repair_packet/full/P01.png",
+      "assigned_grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Remove invented green-framed shattered glass window on blank deck above bottom-right slatted vent box",
+          "result": "pass",
+          "observed": "The hallucinated green-framed shattered glass window is completely removed and replaced with corroded, flaking rusted steel deck plating seamlessly matching P13 Wrecked west and the surrounding Kludged hull."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial REDO condition fully resolved. All passing Kludged west features remain intact: rope-lashed olive furnace dome cap with bolted rebar grate, rope-tied black flexible hose physically seated and lashed into both the bottom of the top furnace dome and the right sloped-face inlet of the center-left slatted control box, busted bottom smokestack with 2-blade propeller on crossed iron straps, yellow rope-tied salvaged gas cylinder in middle of top-right 3-tank bank, single stitched scrap canvas belt on middle left input conveyor with flanking inputs torn, muted green side rails and green arrow on right output conveyor, intact rusted chute next to bottom-right broken vent, cold unlit rendering, genuine alpha, accurate scale/footprint at 128 px/cell and 32 px/cell.",
+      "source": "Kludged_west.png",
+      "source_sha256": "7c3765acef8a97fd04fc445eb6df06f9abc5e66424aa20afa550ff5c4b887eec",
+      "grade": "Kludged",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P02",
+      "picture": "judge_packet/full/P02.png",
+      "facing": "west",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Permanent wrong-technology brass, copper, riveted dark bronze-iron, olive-painted riveted steel dome plating, spherical brass/olive boiler pressure vessel, heavy stitched tan canvas conveyor belt, and bolted 4-blade bronze fan assembly",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent, beautiful wrong-technology rebuild clearly distinct from Pristine factory steel and not reused donor art. All components and repairs sit on the correct west-facing locations matching donor west and P05 south: horizontal furnace grate on top olive dome, copper L-pipe with brass hex unions connecting top furnace dome into right face of center-left control box, bolted 4-blade bronze fan replacing bottom smokestack, spherical olive/brass boiler in middle of top-right 3-tank bank, stitched canvas belt on middle left input conveyor, green side rails and green arrow on right output conveyor, intact metal chute next to bottom-right slatted vent. Clean alpha, no outline, proper scale/footprint, cold and unlit, crisp at 32 px/cell.",
+      "source": "Refurbished_west.png",
+      "source_sha256": "4a11ea064675f5fba7922007173a769e59d73ce0c23e3a6d042b66c80df43fd9",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P03",
+      "picture": "judge_packet/full/P03.png",
+      "facing": "south",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped pipes, shattered dark glass radiator bays, and mangled dark conveyor slats",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead at 32 px/cell and 128 px/cell, matching Smelter Wrecked craft tightly. Every donor south component is present and coherently damaged: gaping breach and snapped bars on left furnace dome, severed transfer pipe stubs on dome and control box with broken elbow lying on deck, jagged collapsed rim and cracked cone on right smokestack, burst middle tank of top-left 3-tank bank, broken slats in top-right vent, shattered dark radiator windows, and mangled slats on all three bottom input conveyors. Cold, unlit, genuine alpha with no halo or outline, accurate footprint and scale.",
+      "source": "Wrecked_south.png",
+      "source_sha256": "6f58153e0a190f1bb51620f2fec0dcbcfbac389135da2931271ebf390f14368e",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P04",
+      "picture": "judge_packet/full/P04.png",
+      "facing": "west",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, warm bronze/copper base rings and trim, dark cold louvers/grates, and anodized green output rails",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Clean Smelter-craft Pristine rendering of donor west. Every component is accurately positioned and oriented: horizontal furnace grate on top dome, steel L-pipe cleanly connecting top furnace dome to right face of center-left control box, 3-spoke smokestack at bottom, three steel tanks with copper collars top-right, slatted vent and chute bottom-right, three left input conveyors with copper arrows, right output conveyor with green rails and green arrow. Cold, unlit, no black outline, clean genuine alpha, proper scale and footprint, high 32px legibility.",
+      "source": "Pristine_west.png",
+      "source_sha256": "25d6a80a383cbe9a569a725b98b3284eeadf4d6ec1aaa7d27e228404d2088073",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P05",
+      "picture": "judge_packet/full/P05.png",
+      "facing": "south",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Permanent wrong-technology brass, copper, riveted dark bronze-iron, olive-painted riveted steel dome plating, spherical brass/olive boiler pressure vessel with copper manifolds, heavy stitched tan canvas conveyor belt, and bolted 4-blade bronze fan assembly",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Exemplary Refurbished south facing: competent, attractive permanent wrong-technology rebuild clearly distinct from Pristine steel and Kludged scrap. Every donor south component and refurbishment is coherently placed: olive riveted cap and vertical dark grate on left furnace dome, copper L-pipe with brass hex unions connecting dome to top of center brass control box, bolted 4-blade bronze fan replacing right smokestack, spherical olive/brass boiler in middle of top-left 3-tank bank, stitched canvas belt on middle bottom input conveyor, brass-framed dark unlit glass radiator windows, green side rails and green arrow on top output conveyor. Cold, unlit, clean alpha, proper scale/footprint, crisp at 32 px/cell.",
+      "source": "Refurbished_south.png",
+      "source_sha256": "500c40488cdec1b220f8d6b77318f295243d7091b00c6e0a87a2471bc53fc56c",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P06",
+      "picture": "judge_packet/full/P06.png",
+      "facing": "south",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted broken steel carcass from Wrecked patched with rope-lashed olive scrap dome cap, crude bolted rebar grate, black flexible hose tied with rope, yellow salvaged gas cylinder, stitched scrap canvas belt, crooked green-framed shattered windows, and 2-blade salvaged fan on crossed iron straps",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Exemplary Kludged south facing matching Smelter Kludged craft and directly derived from the P03 Wrecked carcass. Obviously wrong temporary salvage barely holding together with visible holes, rust, broken slats, and rope lashings still plainly in view. Every patch sits on the exact right component: olive dome cap on left furnace dome, black rope-tied hose routing from dome to top of center control box (old broken elbow still beside it), 2-blade fan on crossed iron bars inside busted right smokestack, rope-tied yellow cylinder in burst middle top-left tank slot, stitched canvas belt on middle bottom input conveyor while flanking inputs remain torn, crooked green scrap brackets on both south shattered radiator bays, muted green rails/arrow on top output conveyor. Cold, unlit, clean alpha, crisp at 32 px/cell.",
+      "source": "Kludged_south.png",
+      "source_sha256": "2b1a9c4fd33585d2f524972c989afc335d1a6bc31e1726d4ead44a5f899261eb",
+      "grade": "Kludged",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P07",
+      "picture": "repair_packet/full/P07.png",
+      "assigned_grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Correct steel transfer pipe endpoints (bottom furnace dome to left inlet of rectangular control box; remove extension into top smokestack base)",
+          "result": "pass",
+          "observed": "The machined steel transfer pipe exits a circular collar at the top of the bottom furnace dome, rises vertically, bends cleanly 90 degrees right, and seats squarely into the circular flange on the left sloped face of the rectangular copper-trimmed control box. The dead-end upper segment into the top smokestack is completely removed and the smokestack base is clean."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial REDO condition fully resolved with genuine flanged connections at both ends. All passing Pristine east features remain intact and match P12 south, P04 west, and P11 north: top 3-spoke smokestack with copper base ring, bottom furnace dome with horizontal oval grate (vertical bars), unpiped center-left 3-spoke vent, top-left slatted vent + sloped metal chute, green-trimmed left output conveyor with green arrow, bottom-left 3-tank bank, three copper-trimmed right input conveyors, cold unlit brushed-steel finish, genuine alpha, no outline, accurate scale/footprint at 128 px/cell and 32 px/cell.",
+      "source": "Pristine_east.png",
+      "source_sha256": "af84c053a2676f3e5e124f6b792b2848c0b5860cfe96b9cb1daaa93796a4c142",
+      "grade": "Pristine",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P08",
+      "picture": "repair_packet/full/P08.png",
+      "assigned_grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Correct copper transfer pipe endpoints (right olive furnace dome to rectangular brass control box, not the small round 3-spoke vent)",
+          "result": "pass",
+          "observed": "The copper elbow pipe now bolts via a hexagonal brass union nut directly into a boss on the left side of the right olive furnace dome, runs left, bends 90 degrees up, and bolts via a second hexagonal brass union nut flush into the bottom edge of the rectangular brass slatted control box. A wide clean gap separates the pipe from the unpiped small 3-spoke vent below."
+        },
+        {
+          "condition": "Restore sloped metal vent chute above bottom-left slatted vent box instead of invented glass window",
+          "result": "pass",
+          "observed": "The hallucinated brass-framed glass window is completely gone and replaced with a sloped metal vent chute entering the recessed wall opening above the bottom-left brass-framed slatted vent box, matching donor north, P11, and P14."
+        },
+        {
+          "condition": "Restore green output trim (green side rails and green arrow) on bottom-center output conveyor",
+          "result": "pass",
+          "observed": "The bottom-center output conveyor now carries muted olive-green side rails on both sides of its dark rollers and a muted olive-green output arrow matching P05 Refurbished south, clearly distinct from the warm brass side rails on the three top input conveyors at both 128 px/cell and 32 px/cell."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "All three initial REDO conditions are fully resolved with solid bolted copper pipe terminations and no regressions. Non-blocking observation: the three untouched top input arrows retain their pale olive-brass tint from the initial picture rather than the warmer copper-amber of P05/P02/P09, but the repaired bottom output conveyor now clearly matches P05 south with green rails and arrow (consistent with the sealed P11/P14 keeps). All other Refurbished north elements (left 4-blade bronze fan, right olive furnace dome with vertical grate, top-center stitched canvas belt on middle input only, bottom-right spherical olive/brass boiler with copper manifolds, cold unlit dark glass slots, clean alpha, scale/footprint) are intact.",
+      "source": "Refurbished_north.png",
+      "source_sha256": "c3a629b6c1c2572a1aa1b0d9a44d1c94996fcf53865f92e0b84aba6e6ce370a5",
+      "grade": "Refurbished",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P09",
+      "picture": "repair_packet/full/P09.png",
+      "assigned_grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Correct copper transfer pipe endpoints (bottom olive furnace dome to left inlet of rectangular brass control box, detached from top 4-blade bronze fan housing)",
+          "result": "pass",
+          "observed": "The copper transfer pipe exits a hexagonal brass union nut at the top of the bottom olive furnace dome, rises vertically, bends 90 degrees right, and bolts via a second hexagonal brass union nut directly into the left sloped face of the rectangular brass slatted control box. The top 4-blade bronze fan housing is completely detached and clean."
+        },
+        {
+          "condition": "Rotate bottom olive furnace dome slatted grate 90 degrees horizontally with vertical bars",
+          "result": "pass",
+          "observed": "The bottom olive furnace dome now displays a wide horizontal riveted oval grate with six vertical dark bars, matching donor east, P07 Pristine east, P15 Wrecked east, and Refurbished P02 west."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Both initial REDO conditions are cleanly resolved with authentic bolted union joints and accurate 90-degree grate orientation. All passing Refurbished east features remain intact and coherent with P05 south, P02 west, and repaired P08 north: top 4-blade bronze fan housing, unpiped center-left 3-spoke vent, top-left brass-framed slatted vent + sloped metal chute, green-railed and green-arrowed left output conveyor, bottom-left spherical olive/brass boiler with copper manifolds, three brass-railed right input conveyors with stitched tan canvas belt on middle input only, cold unlit rendering, genuine alpha, accurate scale/footprint at 128 px/cell and 32 px/cell.",
+      "source": "Refurbished_east.png",
+      "source_sha256": "3bd9a6651534019567ed4b2a3bc05cd428f8f673cb28ba0ce86a8b8a8e7f0a11",
+      "grade": "Refurbished",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P10",
+      "picture": "repair_packet/full/P10.png",
+      "assigned_grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Correct black rope-lashed hose endpoints (right olive-patched furnace dome to rectangular slatted control box, not small round 3-spoke vent)",
+          "result": "pass",
+          "observed": "The black flexible hose exits a flanged port on the left side of the right olive-patched furnace dome (lashed with rope), curves smoothly left and upward, and seats directly into the bottom collar of the rectangular rusted slatted control box (lashed with rope). The small round 3-spoke vent sits cleanly below across an unobstructed gap."
+        },
+        {
+          "condition": "Restore dark roller output conveyor with green trim and keep only one stitched canvas belt on the middle input conveyor",
+          "result": "pass",
+          "observed": "The bottom-center output conveyor is restored to dark metal rollers with muted olive-green side rails and a muted olive-green arrow matching P06 Kludged south. Only the top-center input conveyor carries the stitched scrap canvas belt, while top-left and top-right input conveyors show torn dark slats."
+        },
+        {
+          "condition": "Restore rusted sloped metal vent chute above bottom-left slatted vent box instead of hallucinated shattered glass window",
+          "result": "pass",
+          "observed": "The hallucinated crooked green-framed shattered glass window is removed and replaced with a weathered rusted sloped metal vent chute entering the recessed wall opening above the bottom-left broken slatted vent box, matching P14 Wrecked north and donor north."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "All three initial REDO conditions are fully resolved with secure rope-lashed hose connections at both ports and zero regressions. Non-blocking observation: the three untouched top input arrows retain their dull olive-grey fill from the initial picture, while the repaired bottom output conveyor now clearly matches P06 south with dark rollers, muted green rails, and green arrow. All other Kludged north features (left busted smokestack with 2-blade fan on crossed iron straps, right olive-patched dome with rebar grate, bottom-right yellow rope-tied gas cylinder in middle tank slot, cold cracked dark horizontal slot above output conveyor matching P14/donor north, genuine alpha, accurate scale/footprint at 128 px/cell and 32 px/cell) are intact.",
+      "source": "Kludged_north.png",
+      "source_sha256": "70a9e18464e543bf8c16b2d9f029424c91b7e3943f1b684ad77af73076b57432",
+      "grade": "Kludged",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P11",
+      "picture": "judge_packet/full/P11.png",
+      "facing": "north",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, bronze/copper base rings and trim, cold dark grates/louvers, and green output side rails",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Strong Smelter-craft Pristine north facing faithfully matching donor north's component layout (left smokestack, right furnace dome with vertical grate and right cap, top 3 inputs, foreshortened north radiator slots, bottom-left vent + sloped metal chute, bottom-center output conveyor, bottom-right 3 tanks, and central L-pipe descending across the lower face of the control box without touching the 3-spoke fan). Cold, unlit, clean alpha, no outline, accurate scale and footprint, crisp at 32 px/cell. Non-blocking cosmetic polish note: the recessed triangle arrow on the bottom-center output conveyor is tinted copper/orange rather than green, although the conveyor's bright green side rails clearly mark it as the output at both 128px and 32px.",
+      "source": "Pristine_north.png",
+      "source_sha256": "b2900483bc6e4eb7bf2c0cf03ca4be2827a134000407794f7857c07d8128ae5f",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P12",
+      "picture": "judge_packet/full/P12.png",
+      "facing": "south",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, bronze/copper base rings and trim, cold dark unlit UUU radiator coils, cold dark furnace grate, and green output rails/arrow",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Exemplary Smelter-craft Pristine south facing directly modernizing donor south into brushed machined steel without black outlines or glowing elements. All components are crisp and faithful: left furnace dome with cold dark vertical grate, steel L-pipe cleanly connecting dome to top of center copper-trimmed control box, right 3-spoke smokestack, top-left 3 tanks, top-right slatted vent, top green output conveyor, bottom 3 copper-arrow input conveyors, and cold dark unlit UUU radiator coils. Genuine alpha, accurate scale and footprint, reads cleanly at 32 px/cell.",
+      "source": "Pristine_south.png",
+      "source_sha256": "cd37673a437d517835b496b7460b66e9ed528f5e1093e6aff568cc265bcb101b",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P13",
+      "picture": "judge_packet/full/P13.png",
+      "facing": "west",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped elbow pipe, burst tank, and mangled dark conveyor belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead Wrecked west facing matching P03 south and Smelter Wrecked craft. Every major failure turns coherently onto the right west-facing component: gaping breach and broken horizontal bars on top furnace dome, transfer pipe running from top furnace dome to center-left control box snapped open at the elbow, shattered rim and vertical crack on bottom smokestack, burst middle tank of top-right 3-tank bank, broken slats in bottom-right vent with intact chute, mangled slats on all three left input conveyors, and torn belt on muted-green right output conveyor. Cold, unlit, clean alpha, accurate scale/footprint, crisp at 32 px/cell.",
+      "source": "Wrecked_west.png",
+      "source_sha256": "dc957325b93ed7e0323f9685c36abfd38e0b7b1f25face81c1500839827eac06",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P14",
+      "picture": "judge_packet/full/P14.png",
+      "facing": "north",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped pipe stub, burst tank, and mangled dark conveyor slats",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead Wrecked north facing matching P03 south, P13 west, P15 east, and Smelter Wrecked craft. Every major failure rotates coherently: shattered rim and cracked cone on left smokestack, gaping breach and snapped vertical grate bars on right furnace dome, snapped pipe stub rising at base of center control box toward right dome without touching the 3-spoke fan, burst middle tank of bottom-right 3-tank bank, broken slats in bottom-left vent with intact metal chute, and mangled belts on all three top input conveyors plus dead bottom output conveyor. Cold, unlit, clean alpha, accurate scale/footprint, crisp at 32 px/cell. Non-blocking minor note: bottom output arrow is weathered brown/copper rather than muted green (muted green rails remain faintly visible).",
+      "source": "Wrecked_north.png",
+      "source_sha256": "3f257e3271f9537390aa89ab2e157cade81b2fda7d68ea37b3d009d02b6805d7",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P15",
+      "picture": "judge_packet/full/P15.png",
+      "facing": "east",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped elbow pipe, burst tank, cracked dark radiator bays, and mangled conveyor slats",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead Wrecked east facing matching P03 south, P13 west, P14 north, and Smelter Wrecked craft. Crucially, unlike the east facings in the other three grades, P15 routes the transfer pipe correctly from the top of the bottom furnace dome into the left side of the center-right control box (snapped open at the elbow), keeping plumbing topology 100% coherent. All other failures remain on the exact right components: shattered rim and vertical crack on top smokestack, gaping breach and broken horizontal bars on bottom furnace dome, burst middle tank of bottom-left 3-tank bank, broken slats in top-left vent with intact chute, mangled slats on all three right input conveyors, dead muted-green left output conveyor. Cold, unlit, clean alpha, accurate scale/footprint, crisp at 32 px/cell.",
+      "source": "Wrecked_east.png",
+      "source_sha256": "3bd1dcfe86f7313b03a37c58254f34160f915843a4e2af8bf0a0fce599bb3784",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P16",
+      "picture": "repair_packet/full/P16.png",
+      "assigned_grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Correct black rope-lashed flexible hose endpoints (bottom olive-patched furnace dome to left inlet of rectangular slatted control box, detached from top busted smokestack)",
+          "result": "pass",
+          "observed": "The black flexible hose exits the top collar of the bottom olive-patched furnace dome (lashed with rope), bends cleanly up and right, and enters squarely into the left sloped-face collar of the rectangular slatted control box (lashed with rope). The base of the top busted smokestack is completely detached and clean."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial REDO condition fully resolved with genuine rope-lashed hose connections on both real ports. All passing Kludged east features remain intact and coherent with P06 south, repaired P01 west, and repaired P10 north: top busted smokestack with 2-blade fan on crossed iron straps, bottom olive-patched furnace dome with rebar grate, unpiped center-left 3-spoke vent, top-left broken slatted vent + intact rusted metal chute, muted-green-railed and green-arrowed left output conveyor, bottom-left yellow rope-tied gas cylinder in middle tank slot, middle right stitched canvas input belt with flanking torn inputs, crooked green scrap frames on both right-side shattered radiator bays, cold unlit rendering, genuine alpha, accurate scale/footprint at 128 px/cell and 32 px/cell.",
+      "source": "Kludged_east.png",
+      "source_sha256": "23d2ac52d3dc30f126182f13bccc6938475fceb101400228ed9ab30fc3ac1523",
+      "grade": "Kludged",
+      "review_record": "judge_repair.json"
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "members": {
+        "south": "P03",
+        "north": "P14",
+        "east": "P15",
+        "west": "P13"
+      },
+      "sealed_initial_keeps": [
+        "P03",
+        "P13",
+        "P14",
+        "P15"
+      ],
+      "repaired_ids": [],
+      "one_machine": true,
+      "turning_coherent": true,
+      "summary": "All four facings (P03, P13, P14, P15) are untouched sealed initial KEEPs preserved without re-judging; the initial full inspection established one coherent, turning-consistent Wrecked machine."
+    },
+    "Kludged": {
+      "members": {
+        "south": "P06",
+        "north": "P10",
+        "east": "P16",
+        "west": "P01"
+      },
+      "sealed_initial_keeps": [
+        "P06"
+      ],
+      "repaired_ids": [
+        "P01",
+        "P10",
+        "P16"
+      ],
+      "one_machine": true,
+      "turning_coherent": true,
+      "summary": "Combining the preserved sealed initial KEEP P06 south with the three repaired facings (P01 west, P10 north, P16 east), all four Kludged facings now depict one coherent salvaged machine turning accurately across every facing: rope-lashed olive dome cap + rebar grate, rope-tied black hose connecting furnace dome to rectangular control box on all four views, 2-blade fan on crossed straps in the busted smokestack, rope-tied yellow gas cylinder in the middle tank slot, single stitched canvas belt on the middle input conveyor only, dark rollers with green output trim, and rusted metal vent chutes with no hallucinated deck/chute windows."
+    },
+    "Refurbished": {
+      "members": {
+        "south": "P05",
+        "north": "P08",
+        "east": "P09",
+        "west": "P02"
+      },
+      "sealed_initial_keeps": [
+        "P02",
+        "P05"
+      ],
+      "repaired_ids": [
+        "P08",
+        "P09"
+      ],
+      "one_machine": true,
+      "turning_coherent": true,
+      "summary": "Combining the preserved sealed initial KEEPs (P05 south, P02 west) with the two repaired facings (P08 north, P09 east), all four Refurbished facings now depict one coherent permanent wrong-technology rebuild turning accurately across every facing: olive-plated dome with properly oriented cold slatted grate (vertical on south/north, horizontal with vertical bars on east/west), copper elbow pipe with hex brass unions connecting furnace dome to rectangular brass control box on all four views, bolted 4-blade bronze fan assembly, spherical olive/brass boiler in the middle tank slot, single stitched tan canvas belt on the middle input conveyor, green-trimmed dark roller output conveyor, and sloped metal vent chutes."
+    },
+    "Pristine": {
+      "members": {
+        "south": "P12",
+        "north": "P11",
+        "east": "P07",
+        "west": "P04"
+      },
+      "sealed_initial_keeps": [
+        "P04",
+        "P11",
+        "P12"
+      ],
+      "repaired_ids": [
+        "P07"
+      ],
+      "one_machine": true,
+      "turning_coherent": true,
+      "summary": "Combining the preserved sealed initial KEEPs (P12 south, P11 north, P04 west) with repaired P07 east, all four Pristine facings now depict one coherent brushed-steel machine turning accurately across every facing, with the steel transfer pipe cleanly connecting the furnace dome into the copper-trimmed control box on all four views."
+    }
+  },
+  "counts": {
+    "KEEP": 16,
+    "REDO": 0,
+    "UNSURE": 0
+  },
+  "final_overview": "repair_packet/overview32.png"
+}

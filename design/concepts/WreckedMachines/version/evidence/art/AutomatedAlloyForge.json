@@ -4,92 +4,112 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_east.png",
-   "sha": "65bc6b3c3880af13f681acafde1386a23bd2b62d5a4b8f943aad36452aba0e0c",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_south.png",
+   "sha": "cd37673a437d517835b496b7460b66e9ed528f5e1093e6aff568cc265bcb101b",
+   "tier": "pristine",
+   "facing": "south"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_north.png",
-   "sha": "c8c07bdb275aee995a617b485e0c4e9fa756b04929d12d8134a71bd521e55283",
-   "tier": "kludged",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_east.png",
+   "sha": "af84c053a2676f3e5e124f6b792b2848c0b5860cfe96b9cb1daaa93796a4c142",
+   "tier": "pristine",
+   "facing": "east"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_south.png",
-   "sha": "77c16ac44ecf63645fef71e84aaaba9c5c2ba15ee21bb26c8c640d12c5bc2e6f",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_north.png",
+   "sha": "b2900483bc6e4eb7bf2c0cf03ca4be2827a134000407794f7857c07d8128ae5f",
+   "tier": "pristine",
+   "facing": "north"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_west.png",
-   "sha": "bfd622ee62dbc032ccb78f3825d5d6c12c5b6b9bdc844478fce6dc7e5c6d631a",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_east.png",
-   "sha": "fde22a961c35e75bff2785e33f12c466c74329244e9db2adccc9089ee122f3e2",
-   "tier": "wrecked",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_north.png",
-   "sha": "835326ba185bf8ad93c5fc99c976a2854eebcde389ca74743437eb78f77acf20",
-   "tier": "wrecked",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_west.png",
+   "sha": "25d6a80a383cbe9a569a725b98b3284eeadf4d6ec1aaa7d27e228404d2088073",
+   "tier": "pristine",
+   "facing": "west"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_south.png",
-   "sha": "8ef18800463d47c7117ee31e3c6948c3b76d64da3b0033f0bfa48454aa29e9e8",
+   "sha": "6f58153e0a190f1bb51620f2fec0dcbcfbac389135da2931271ebf390f14368e",
    "tier": "wrecked",
-   "facing": "south",
-   "filled_from": null
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_east.png",
+   "sha": "3bd1dcfe86f7313b03a37c58254f34160f915843a4e2af8bf0a0fce599bb3784",
+   "tier": "wrecked",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_north.png",
+   "sha": "3f257e3271f9537390aa89ab2e157cade81b2fda7d68ea37b3d009d02b6805d7",
+   "tier": "wrecked",
+   "facing": "north"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_west.png",
-   "sha": "d69e3cdaacbcf605df5113fb7bab425f334d99f24e5ff3ed861a656971e4005f",
+   "sha": "dc957325b93ed7e0323f9685c36abfd38e0b7b1f25face81c1500839827eac06",
    "tier": "wrecked",
-   "facing": "west",
-   "filled_from": null
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_south.png",
+   "sha": "2b1a9c4fd33585d2f524972c989afc335d1a6bc31e1726d4ead44a5f899261eb",
+   "tier": "kludged",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_east.png",
+   "sha": "23d2ac52d3dc30f126182f13bccc6938475fceb101400228ed9ab30fc3ac1523",
+   "tier": "kludged",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_north.png",
+   "sha": "70a9e18464e543bf8c16b2d9f029424c91b7e3943f1b684ad77af73076b57432",
+   "tier": "kludged",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_west.png",
+   "sha": "7c3765acef8a97fd04fc445eb6df06f9abc5e66424aa20afa550ff5c4b887eec",
+   "tier": "kludged",
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_south.png",
+   "sha": "500c40488cdec1b220f8d6b77318f295243d7091b00c6e0a87a2471bc53fc56c",
+   "tier": "refurbished",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_east.png",
+   "sha": "3bd9a6651534019567ed4b2a3bc05cd428f8f673cb28ba0ce86a8b8a8e7f0a11",
+   "tier": "refurbished",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_north.png",
+   "sha": "c3a629b6c1c2572a1aa1b0d9a44d1c94996fcf53865f92e0b84aba6e6ce370a5",
+   "tier": "refurbished",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_west.png",
+   "sha": "4a11ea064675f5fba7922007173a769e59d73ce0c23e3a6d042b66c80df43fd9",
+   "tier": "refurbished",
+   "facing": "west"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "independent Gemini blind read",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T17:25:00Z"
+  "judged_at": "2026-12-13T23:29:54.742548+00:00"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; existing conformance tools"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C2",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E3",
-  "E4"
- ],
- "reasons": "All eight pictures keep the donor's outline and facing and its main parts (two round crucibles, one with a barred heat core and one under a three-spoke fan cover, the control box and pipe between them, side vents, hoppers and tubes, and the belts on the same edges), redrawn in the painted, weathered register of the smelter set with no drawn keyline. Wrecked reads as dead: cracked crucibles, torn plating, black breaches, loose wires, no glow anywhere. Kludged reads as patched and running: dense riveted patch plates, spliced cable runs, one strapped-on box per facing, small amber lamps and a glowing heat core or vent, belts clear, and no open breach full of fire, so both of the owner's smelter corrections are kept. The facings agree on size, palette and parts, and at 32 and 18 px per cell each picture reads as two big round crucibles and belt blocks in rust and steel, clearly apart from the tan floor. The east and west top crucible and the side belts pass a little beyond the 5x5 footprint box, as the donor's own picture (drawSize 6x6) does.",
- "notes": []
+ "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_final.json"
 }

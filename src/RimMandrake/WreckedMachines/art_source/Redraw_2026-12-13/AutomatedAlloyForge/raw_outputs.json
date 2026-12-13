@@ -1,0 +1,35 @@
+{
+  "tool": "image_gen.imagegen",
+  "outputs": {
+    "Pristine_south": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-7e786334-e3a5-4b76-a017-da057e728432.png",
+    "Pristine_east": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-5e313482-bf09-4701-beea-1a06231e8a92.png",
+    "Pristine_north": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-83bbddfd-b57f-4f0c-853b-be70de0d27a4.png",
+    "Pristine_west": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-e55d6c7e-bd78-4150-a6fd-ad10d490f05b.png",
+    "Wrecked_south": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-9a672d78-202c-464e-91f7-8585f91f270f.png",
+    "Wrecked_east": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-250c319d-3411-491c-beca-88efea302a51.png",
+    "Wrecked_north": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-a4da4c01-c63a-4f62-973c-8222ab54d5d2.png",
+    "Kludged_south": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-5e523f04-c439-41b0-83a2-95662a26f9f8.png",
+    "Wrecked_west": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-870162d9-af6d-4392-8d87-24b28ce006c1.png",
+    "Refurbished_south": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-e821fb5b-918e-415e-bce2-cd6a2d84f578.png",
+    "Kludged_east": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-b2b546fc-c258-450c-af82-7e0b1919e5f5.png",
+    "Kludged_north_rejected": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-38dd9c85-745a-4a1c-ad01-fd8267ee7139.png",
+    "Kludged_west": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-f7acfce1-9792-4700-9582-14df72e988f5.png",
+    "Refurbished_east": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-655b93d7-67d6-4101-b722-a95f7ba43abf.png",
+    "Refurbished_north": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-b5331a97-69ff-4bc7-9821-fbd24755b55f.png",
+    "Refurbished_west": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-bf767d1f-f54a-454a-a8bd-7184d7ef7e3d.png",
+    "Kludged_north": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-87cfc61f-f9d9-421b-95c2-773d4ff7138c.png",
+    "Pristine_east_initial": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-0628c678-a060-4733-9000-52e2ea3eb107.png",
+    "Kludged_east_initial": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-e70e1672-8d24-4e2d-8f1e-0592ba85d5bb.png",
+    "Refurbished_east_initial": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-03561e53-4200-4dc9-b1fa-0e04c5f857a1.png",
+    "Kludged_north_initial": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-cb5420d5-8d67-4339-9720-6324a302a800.png",
+    "Refurbished_north_initial": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-f0706258-8692-4b24-a725-42292ac57c45.png",
+    "Kludged_west_initial": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-a13d5c81-a5cb-44ba-9f36-15f929300c3e.png"
+  },
+  "donor_input_root": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge",
+  "review_records": [
+    "judge.json",
+    "judge_repair.json",
+    "judge_final.json"
+  ],
+  "review_status": "complete: sixteen independent KEEPs"
+}

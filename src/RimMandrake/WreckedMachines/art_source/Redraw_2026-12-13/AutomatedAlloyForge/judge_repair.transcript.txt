@@ -1,0 +1,17 @@
+Completed the focused repair inspection for `VFEFactory_AutomatedAlloyForge` against [art_judge_brief.md](file:///home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/design/RimMandrake/art_judge_brief.md) and the initial report [judge.json](file:///home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge.json), preserving all 10 untouched initial KEEP verdicts without re-judging them.
+
+Every initial REDO condition across all six repaired sprites is resolved with genuine component connections and zero regressions:
+- **P01 (Kludged west)** — `KEEP`: Invented shattered glass window on the blank deck above the bottom-right vent box removed and replaced with matching corroded deck plating.
+- **P07 (Pristine east)** — `KEEP`: Steel transfer pipe now connects cleanly from the bottom furnace dome into the left flange of the rectangular copper-trimmed control box; dead-end extension into the top smokestack removed.
+- **P08 (Refurbished north)** — `KEEP`: Copper elbow pipe with hex brass unions bolts from the right olive furnace dome into the bottom of the rectangular brass control box (clear of the 3-spoke vent), sloped metal vent chute restored above the bottom-left vent box, and green output rails/arrow restored on the bottom-center output conveyor.
+- **P09 (Refurbished east)** — `KEEP`: Copper transfer pipe with hex brass unions routes from the bottom olive furnace dome into the left face of the rectangular brass control box (detached from the top 4-blade fan housing), and the bottom furnace grate is rotated 90° horizontal with vertical bars.
+- **P10 (Kludged north)** — `KEEP`: Rope-lashed black flexible hose routes from the right olive-patched furnace dome into the bottom collar of the rectangular slatted control box (clear of the 3-spoke vent), bottom-center output conveyor restored to dark rollers with muted green rails/arrow (single canvas belt on middle top input only), and rusted sloped metal vent chute restored above the bottom-left vent box.
+- **P16 (Kludged east)** — `KEEP`: Rope-lashed black flexible hose routes from the bottom olive-patched furnace dome into the left collar of the rectangular slatted control box (detached from the top busted smokestack).
+
+Written: [judge_repair.json](file:///home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_repair.json)
+
+Factual counts:
+- Repaired pictures inspected: 6 (`P01`, `P07`, `P08`, `P09`, `P10`, `P16`) — **6 KEEP, 0 REDO, 0 UNSURE**
+- Preserved sealed initial KEEPs: 10 (`P02`, `P03`, `P04`, `P05`, `P06`, `P11`, `P12`, `P13`, `P14`, `P15`)
+- Combined final set: **16 KEEP, 0 REDO, 0 UNSURE** (all 4 grade groups `one_machine: true`, `turning_coherent: true`)
+- Contract clauses: **15 passed, 0 refusals**

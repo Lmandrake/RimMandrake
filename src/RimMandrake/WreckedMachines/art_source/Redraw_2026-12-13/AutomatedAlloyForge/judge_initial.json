@@ -1,0 +1,806 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "subject": "VFEFactory_AutomatedAlloyForge",
+  "images_actually_read": [
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/CONTACT_SHEET.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_north.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_east.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/restored/AutomatedAlloyForge_west.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/overview32.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P01.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P01.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P02.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P02.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P03.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P03.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P04.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P04.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P05.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P05.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P06.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P06.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P07.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P07.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P08.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P08.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P09.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P09.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P10.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P10.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P11.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P11.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P12.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P12.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P13.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P13.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P14.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P14.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P15.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P15.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/full/P16.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_packet/scale/P16.png"
+  ],
+  "verdicts": [
+    {
+      "id": "P01",
+      "picture": "judge_packet/full/P01.png",
+      "facing": "west",
+      "assigned_grade": "Kludged",
+      "verdict": "REDO",
+      "material_technology": "Rusted industrial steel carcass patched with rope-lashed olive sheet metal, crude rebar grate, black flexible hose tied with rope, yellow salvaged gas cylinder, stitched scrap canvas belt, and 2-blade salvaged propeller on crossed iron straps",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C3a",
+      "quote": "A building's facings are four drawings, one for each side as that side looks.",
+      "seen": "A crooked riveted green scrap frame over spiderweb-shattered dark glass (the south/east radiator-window motif) is hallucinated onto the solid blank metal deck directly above the bottom-right slatted vent box on the output side, where no window exists on donor west, Pristine P04, Wrecked P13, or Refurbished P02; meanwhile the two actual west-side radiator bays on the left remain unpatched dark louvers.",
+      "redo_brief": "Remove the hallucinated green-framed shattered glass window from the flat deck above the bottom-right vent box on west (restoring rusted deck plating matching P13), and optionally apply the crooked green scrap patch frames to the actual left-side radiator bays instead.",
+      "notes": "Craft, coldness, alpha, footprint, 32px Kludged legibility, and main Kludged repairs (olive rope-lashed dome cap, black rope-tied hose correctly connecting top furnace dome to center-left control box, yellow rope-tied gas bottle in middle top-right tank, stitched canvas belt on middle left input, 2-blade fan on crossed bars in bottom smokestack) are strong and match Smelter Kludged. Blocked solely by the misplaced shattered radiator window hallucinated onto empty deck plating above the bottom-right vent box."
+    },
+    {
+      "id": "P02",
+      "picture": "judge_packet/full/P02.png",
+      "facing": "west",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Permanent wrong-technology brass, copper, riveted dark bronze-iron, olive-painted riveted steel dome plating, spherical brass/olive boiler pressure vessel, heavy stitched tan canvas conveyor belt, and bolted 4-blade bronze fan assembly",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent, beautiful wrong-technology rebuild clearly distinct from Pristine factory steel and not reused donor art. All components and repairs sit on the correct west-facing locations matching donor west and P05 south: horizontal furnace grate on top olive dome, copper L-pipe with brass hex unions connecting top furnace dome into right face of center-left control box, bolted 4-blade bronze fan replacing bottom smokestack, spherical olive/brass boiler in middle of top-right 3-tank bank, stitched canvas belt on middle left input conveyor, green side rails and green arrow on right output conveyor, intact metal chute next to bottom-right slatted vent. Clean alpha, no outline, proper scale/footprint, cold and unlit, crisp at 32 px/cell."
+    },
+    {
+      "id": "P03",
+      "picture": "judge_packet/full/P03.png",
+      "facing": "south",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped pipes, shattered dark glass radiator bays, and mangled dark conveyor slats",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead at 32 px/cell and 128 px/cell, matching Smelter Wrecked craft tightly. Every donor south component is present and coherently damaged: gaping breach and snapped bars on left furnace dome, severed transfer pipe stubs on dome and control box with broken elbow lying on deck, jagged collapsed rim and cracked cone on right smokestack, burst middle tank of top-left 3-tank bank, broken slats in top-right vent, shattered dark radiator windows, and mangled slats on all three bottom input conveyors. Cold, unlit, genuine alpha with no halo or outline, accurate footprint and scale."
+    },
+    {
+      "id": "P04",
+      "picture": "judge_packet/full/P04.png",
+      "facing": "west",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, warm bronze/copper base rings and trim, dark cold louvers/grates, and anodized green output rails",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Clean Smelter-craft Pristine rendering of donor west. Every component is accurately positioned and oriented: horizontal furnace grate on top dome, steel L-pipe cleanly connecting top furnace dome to right face of center-left control box, 3-spoke smokestack at bottom, three steel tanks with copper collars top-right, slatted vent and chute bottom-right, three left input conveyors with copper arrows, right output conveyor with green rails and green arrow. Cold, unlit, no black outline, clean genuine alpha, proper scale and footprint, high 32px legibility."
+    },
+    {
+      "id": "P05",
+      "picture": "judge_packet/full/P05.png",
+      "facing": "south",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Permanent wrong-technology brass, copper, riveted dark bronze-iron, olive-painted riveted steel dome plating, spherical brass/olive boiler pressure vessel with copper manifolds, heavy stitched tan canvas conveyor belt, and bolted 4-blade bronze fan assembly",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Exemplary Refurbished south facing: competent, attractive permanent wrong-technology rebuild clearly distinct from Pristine steel and Kludged scrap. Every donor south component and refurbishment is coherently placed: olive riveted cap and vertical dark grate on left furnace dome, copper L-pipe with brass hex unions connecting dome to top of center brass control box, bolted 4-blade bronze fan replacing right smokestack, spherical olive/brass boiler in middle of top-left 3-tank bank, stitched canvas belt on middle bottom input conveyor, brass-framed dark unlit glass radiator windows, green side rails and green arrow on top output conveyor. Cold, unlit, clean alpha, proper scale/footprint, crisp at 32 px/cell."
+    },
+    {
+      "id": "P06",
+      "picture": "judge_packet/full/P06.png",
+      "facing": "south",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted broken steel carcass from Wrecked patched with rope-lashed olive scrap dome cap, crude bolted rebar grate, black flexible hose tied with rope, yellow salvaged gas cylinder, stitched scrap canvas belt, crooked green-framed shattered windows, and 2-blade salvaged fan on crossed iron straps",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Exemplary Kludged south facing matching Smelter Kludged craft and directly derived from the P03 Wrecked carcass. Obviously wrong temporary salvage barely holding together with visible holes, rust, broken slats, and rope lashings still plainly in view. Every patch sits on the exact right component: olive dome cap on left furnace dome, black rope-tied hose routing from dome to top of center control box (old broken elbow still beside it), 2-blade fan on crossed iron bars inside busted right smokestack, rope-tied yellow cylinder in burst middle top-left tank slot, stitched canvas belt on middle bottom input conveyor while flanking inputs remain torn, crooked green scrap brackets on both south shattered radiator bays, muted green rails/arrow on top output conveyor. Cold, unlit, clean alpha, crisp at 32 px/cell."
+    },
+    {
+      "id": "P07",
+      "picture": "judge_packet/full/P07.png",
+      "facing": "east",
+      "assigned_grade": "Pristine",
+      "verdict": "REDO",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, bronze/copper base rings and trim, cold dark grates/louvers, and green output rails",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C3a",
+      "quote": "A building's facings are four drawings, one for each side as that side looks.",
+      "seen": "The central steel transfer pipe exits the top of the bottom furnace dome, runs straight vertically up, and curves into the base shadow of the top smokestack instead of connecting to the rectangular copper-trimmed control box; the control box's left inlet sits disconnected as a closed round cap separated by a visible gap, contradicting P12 south, P04 west, and donor east.",
+      "redo_brief": "Route the steel transfer pipe on Pristine east from the top of the bottom furnace dome directly into the left inlet port of the rectangular copper-trimmed control box (removing the dead-end extension into the top smokestack base) so plumbing topology matches P12 south and P04 west.",
+      "notes": "Surface finish, Smelter Pristine craft, cold unlit rendering, alpha, footprint, scale, 32px legibility, and all other east-facing components (top smokestack, bottom furnace dome with horizontal grate, top-left vent + chute, bottom-left 3 tanks, left green output conveyor, right 3 inputs) are excellent. Blocked specifically by the misrouted central steel pipe curving into the top smokestack base while leaving the control box inlet capped and disconnected."
+    },
+    {
+      "id": "P08",
+      "picture": "judge_packet/full/P08.png",
+      "facing": "north",
+      "assigned_grade": "Refurbished",
+      "verdict": "REDO",
+      "material_technology": "Permanent wrong-technology brass, copper, riveted dark bronze-iron, olive-painted riveted dome plating, spherical brass/olive boiler vessel, stitched canvas belt, and bolted 4-blade bronze fan",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C3a, C2",
+      "quote": "A building's facings are four drawings, one for each side as that side looks. / Facings agree on size, proportions and palette.",
+      "seen": "(1) The copper transfer pipe exits the right olive furnace dome, bends down, and bolts with a brass union directly into the top of the small round 3-spoke vent instead of the rectangular brass control box above it; (2) a brass-framed dark glass radiator window is hallucinated directly above the bottom-left slatted vent box where the sloped metal vent chute belongs (donor north, P11, P14), even though the two north radiator slots already appear near the top conveyors; (3) the bottom-center output conveyor lacks the green side rails and green arrow present on P05 south, P02 west, and P09 east, using brass rails and the same olive-brass arrow tint as the three top input conveyors.",
+      "redo_brief": "Redraw Refurbished north so the copper transfer pipe connects the right olive furnace dome to the rectangular brass control box (not the 3-spoke vent), replace the extra glass window above the bottom-left slatted vent with the sloped metal vent chute, and restore green side rails and a green arrow on the bottom-center output conveyor.",
+      "notes": "Material craft, wrong-tech Refurbished aesthetic, coldness, alpha, footprint, and scale are strong, but three concrete component/facing coherence faults break turning continuity with P05 south and P02 west."
+    },
+    {
+      "id": "P09",
+      "picture": "judge_packet/full/P09.png",
+      "facing": "east",
+      "assigned_grade": "Refurbished",
+      "verdict": "REDO",
+      "material_technology": "Permanent wrong-technology brass, copper, riveted dark bronze-iron, olive-painted riveted dome plating, spherical brass/olive boiler vessel, stitched canvas belt, and bolted 4-blade bronze fan",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C3a",
+      "quote": "A building's facings are four drawings, one for each side as that side looks.",
+      "seen": "(1) The heavy copper transfer pipe with hexagonal brass union nuts runs straight vertically from the bottom olive furnace dome directly into the base of the top bronze 4-blade fan housing (smokestack), completely bypassing the rectangular brass control box to its right (which has an unconnected capped knob); (2) the slatted grate on the bottom olive furnace dome is drawn vertically (tall opening with horizontal bars, matching south/north) instead of rotated 90 degrees horizontally (wide opening with vertical bars, as on donor east, P07, P15, and Refurbished P02 west).",
+      "redo_brief": "Redraw Refurbished east so the copper pipe routes from the bottom olive furnace dome into the left face of the rectangular brass control box (detaching it from the top 4-blade fan housing), and rotate the bottom furnace dome's slatted grate 90 degrees to a wide horizontal opening with vertical bars matching donor east and P02 west.",
+      "notes": "Craft, Refurbished palette, coldness, alpha, footprint, scale, output conveyor green trim, stitched canvas middle input, spherical boiler in bottom-left 3-tank bank, and top-left vent + chute are all clean. Blocked by the copper pipe physically bolting the furnace dome to the smokestack fan housing instead of the control box and by the unrotated furnace grate orientation."
+    },
+    {
+      "id": "P10",
+      "picture": "judge_packet/full/P10.png",
+      "facing": "north",
+      "assigned_grade": "Kludged",
+      "verdict": "REDO",
+      "material_technology": "Rusted broken steel carcass patched with rope-lashed olive scrap dome cap, crude rebar grate, black flexible hose tied with rope, yellow salvaged gas cylinder, stitched scrap canvas belts, crooked green scrap window frames, and 2-blade fan on crossed iron straps",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C3a, C2",
+      "quote": "A building's facings are four drawings, one for each side as that side looks. / Facings agree on size, proportions and palette.",
+      "seen": "(1) The black rope-lashed hose exits the right olive-patched furnace dome and connects directly into the top of the small round 3-spoke vent instead of the rectangular slatted control box above it; (2) the bottom-center output conveyor wrongly carries a second patched stitched canvas belt and loses its green side rails and green arrow (all four conveyor arrows share the same dull olive-grey fill), contradicting P06 south, P01 west, and P16 east where only the middle input conveyor has a canvas patch and the output conveyor has dark rollers with green trim; (3) a crooked green-framed shattered glass radiator window replaces the sloped metal vent chute above the bottom-left slatted vent box.",
+      "redo_brief": "Redraw Kludged north so the rope-tied black hose connects the right furnace dome to the rectangular control box (not the 3-spoke vent), restore the bottom-center output conveyor to dark rollers with muted green rails and green arrow (keeping the stitched canvas patch on the middle top input conveyor only), and replace the hallucinated shattered glass window above the bottom-left vent with the rusted metal vent chute.",
+      "notes": "Kludged craft, coldness, alpha, footprint, and 32px readability are strong, but three major component/repair coherence faults break turning continuity with P06 south."
+    },
+    {
+      "id": "P11",
+      "picture": "judge_packet/full/P11.png",
+      "facing": "north",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, bronze/copper base rings and trim, cold dark grates/louvers, and green output side rails",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Strong Smelter-craft Pristine north facing faithfully matching donor north's component layout (left smokestack, right furnace dome with vertical grate and right cap, top 3 inputs, foreshortened north radiator slots, bottom-left vent + sloped metal chute, bottom-center output conveyor, bottom-right 3 tanks, and central L-pipe descending across the lower face of the control box without touching the 3-spoke fan). Cold, unlit, clean alpha, no outline, accurate scale and footprint, crisp at 32 px/cell. Non-blocking cosmetic polish note: the recessed triangle arrow on the bottom-center output conveyor is tinted copper/orange rather than green, although the conveyor's bright green side rails clearly mark it as the output at both 128px and 32px."
+    },
+    {
+      "id": "P12",
+      "picture": "judge_packet/full/P12.png",
+      "facing": "south",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed machined steel with beveled plates, crisp rivets, bronze/copper base rings and trim, cold dark unlit UUU radiator coils, cold dark furnace grate, and green output rails/arrow",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Exemplary Smelter-craft Pristine south facing directly modernizing donor south into brushed machined steel without black outlines or glowing elements. All components are crisp and faithful: left furnace dome with cold dark vertical grate, steel L-pipe cleanly connecting dome to top of center copper-trimmed control box, right 3-spoke smokestack, top-left 3 tanks, top-right slatted vent, top green output conveyor, bottom 3 copper-arrow input conveyors, and cold dark unlit UUU radiator coils. Genuine alpha, accurate scale and footprint, reads cleanly at 32 px/cell."
+    },
+    {
+      "id": "P13",
+      "picture": "judge_packet/full/P13.png",
+      "facing": "west",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped elbow pipe, burst tank, and mangled dark conveyor belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead Wrecked west facing matching P03 south and Smelter Wrecked craft. Every major failure turns coherently onto the right west-facing component: gaping breach and broken horizontal bars on top furnace dome, transfer pipe running from top furnace dome to center-left control box snapped open at the elbow, shattered rim and vertical crack on bottom smokestack, burst middle tank of top-right 3-tank bank, broken slats in bottom-right vent with intact chute, mangled slats on all three left input conveyors, and torn belt on muted-green right output conveyor. Cold, unlit, clean alpha, accurate scale/footprint, crisp at 32 px/cell."
+    },
+    {
+      "id": "P14",
+      "picture": "judge_packet/full/P14.png",
+      "facing": "north",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped pipe stub, burst tank, and mangled dark conveyor slats",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead Wrecked north facing matching P03 south, P13 west, P15 east, and Smelter Wrecked craft. Every major failure rotates coherently: shattered rim and cracked cone on left smokestack, gaping breach and snapped vertical grate bars on right furnace dome, snapped pipe stub rising at base of center control box toward right dome without touching the 3-spoke fan, burst middle tank of bottom-right 3-tank bank, broken slats in bottom-left vent with intact metal chute, and mangled belts on all three top input conveyors plus dead bottom output conveyor. Cold, unlit, clean alpha, accurate scale/footprint, crisp at 32 px/cell. Non-blocking minor note: bottom output arrow is weathered brown/copper rather than muted green (muted green rails remain faintly visible)."
+    },
+    {
+      "id": "P15",
+      "picture": "judge_packet/full/P15.png",
+      "facing": "east",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded, rusted, punctured dark industrial steel with peeled plating, snapped elbow pipe, burst tank, cracked dark radiator bays, and mangled conveyor slats",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead Wrecked east facing matching P03 south, P13 west, P14 north, and Smelter Wrecked craft. Crucially, unlike the east facings in the other three grades, P15 routes the transfer pipe correctly from the top of the bottom furnace dome into the left side of the center-right control box (snapped open at the elbow), keeping plumbing topology 100% coherent. All other failures remain on the exact right components: shattered rim and vertical crack on top smokestack, gaping breach and broken horizontal bars on bottom furnace dome, burst middle tank of bottom-left 3-tank bank, broken slats in top-left vent with intact chute, mangled slats on all three right input conveyors, dead muted-green left output conveyor. Cold, unlit, clean alpha, accurate scale/footprint, crisp at 32 px/cell."
+    },
+    {
+      "id": "P16",
+      "picture": "judge_packet/full/P16.png",
+      "facing": "east",
+      "assigned_grade": "Kludged",
+      "verdict": "REDO",
+      "material_technology": "Rusted broken steel carcass patched with rope-lashed olive scrap dome cap, crude bolted rebar grate, black flexible hose tied with rope, yellow salvaged gas cylinder, stitched scrap canvas belt, crooked green-framed shattered windows, and 2-blade salvaged fan on crossed iron straps",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C3a",
+      "quote": "A building's facings are four drawings, one for each side as that side looks.",
+      "seen": "The black rope-lashed flexible hose exits the top of the bottom olive-patched furnace dome and runs straight vertically up into a rope-tied collar on the base of the top busted smokestack, completely bypassing the rectangular slatted control box to the right (which sits unconnected with a capped stub). On P06 south and P01 west, this hose connects the furnace dome to the control box, never to the smokestack.",
+      "redo_brief": "Re-route the rope-lashed black flexible hose on Kludged east from the top of the bottom olive-patched furnace dome into the left inlet of the rectangular slatted control box (detaching it from the top busted smokestack base) so plumbing topology matches P06 south and P15 Wrecked east.",
+      "notes": "All other Kludged east components and patches are cleanly coherent with P06 south (busted top smokestack with 2-blade fan on crossed bars, bottom olive-patched furnace dome, yellow rope-tied gas bottle in middle of bottom-left 3-tank bank, stitched canvas belt on middle right input with flanking inputs torn, green-trimmed dark roller left output conveyor, crooked green scrap frames on both east-side shattered radiator bays, top-left broken vent with intact metal chute). Blocked solely by the hose routing directly into the top smokestack instead of the control box."
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "members": {
+        "south": "P03",
+        "north": "P14",
+        "east": "P15",
+        "west": "P13"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "fresh_drawings_not_rotated_bitmaps": true,
+      "component_facing_faults": [],
+      "summary": "All four facings depict one coherent wrecked AutomatedAlloyForge freshly drawn for each orthographic view. Every major failure stays on the correct component across all four turns: gaping breach and broken bars on the furnace dome, shattered rim and vertical crack on the smokestack, severed transfer pipe between furnace dome and control box (including properly routed east elbow in P15), burst middle tank in the 3-tank bank, broken vent slats with intact chutes, and mangled belts on all three input conveyors."
+    },
+    "Kludged": {
+      "members": {
+        "south": "P06",
+        "north": "P10",
+        "east": "P16",
+        "west": "P01"
+      },
+      "one_machine": false,
+      "turning_coherent": false,
+      "fresh_drawings_not_rotated_bitmaps": true,
+      "component_facing_faults": [
+        {
+          "id": "P01",
+          "facing": "west",
+          "fault": "Hallucinated crooked green-framed shattered glass radiator window placed on empty flat deck plating above the bottom-right vent box (output side), where no window exists on any other facing or donor, while the two actual west-side radiator bays on the left remain unpatched dark louvers."
+        },
+        {
+          "id": "P10",
+          "facing": "north",
+          "fault": "Three faults: (1) rope-tied black hose routes from right furnace dome into the small round 3-spoke vent instead of the rectangular control box; (2) bottom-center output conveyor wrongly gains a second stitched canvas belt and loses green side rails/arrow; (3) crooked green-framed shattered glass window replaces the sloped metal vent chute above the bottom-left slatted vent."
+        },
+        {
+          "id": "P16",
+          "facing": "east",
+          "fault": "Rope-tied black flexible hose routes straight from the bottom furnace dome into the base of the top busted smokestack, leaving the rectangular control box disconnected."
+        }
+      ],
+      "summary": "Strong Smelter-aligned Kludged material design and P06 south is clean, but turning coherence breaks on north (P10), east (P16), and west (P01) due to misrouted hoses, an extra canvas belt on north's output conveyor, and hallucinated shattered glass windows placed on the vent chute (north) and blank output deck (west)."
+    },
+    "Refurbished": {
+      "members": {
+        "south": "P05",
+        "north": "P08",
+        "east": "P09",
+        "west": "P02"
+      },
+      "one_machine": false,
+      "turning_coherent": false,
+      "fresh_drawings_not_rotated_bitmaps": true,
+      "component_facing_faults": [
+        {
+          "id": "P08",
+          "facing": "north",
+          "fault": "Three faults: (1) copper transfer pipe with brass unions bolts from right olive furnace dome into the small round 3-spoke vent instead of the rectangular brass control box; (2) brass-framed dark glass window replaces the sloped metal vent chute above the bottom-left slatted vent; (3) bottom-center output conveyor loses its green side rails and green arrow."
+        },
+        {
+          "id": "P09",
+          "facing": "east",
+          "fault": "Two faults: (1) copper transfer pipe with brass hex unions bolts straight from bottom olive furnace dome into the base of the top bronze 4-blade fan housing (smokestack), bypassing the rectangular control box; (2) bottom furnace dome slatted grate remains vertically oriented (horizontal slats) instead of turning 90 degrees horizontally (vertical slats) as on donor east and P02 west."
+        }
+      ],
+      "summary": "Beautiful, competent wrong-technology bronze/copper/olive-plate/canvas redesign clearly distinct from Pristine and donor art. South (P05) and west (P02) are coherent keeps, but north (P08) and east (P09) break turning coherence via wrong copper-pipe terminations, an unrotated east furnace grate, a hallucinated window over north's vent chute, and lost green output markings on north."
+    },
+    "Pristine": {
+      "members": {
+        "south": "P12",
+        "north": "P11",
+        "east": "P07",
+        "west": "P04"
+      },
+      "one_machine": true,
+      "turning_coherent": false,
+      "fresh_drawings_not_rotated_bitmaps": true,
+      "component_facing_faults": [
+        {
+          "id": "P07",
+          "facing": "east",
+          "fault": "Steel transfer pipe runs straight vertically from the bottom furnace dome into the base shadow of the top smokestack instead of connecting into the left inlet of the rectangular copper-trimmed control box (which has a separate capped knob across a dark gap)."
+        }
+      ],
+      "summary": "High-craft brushed-steel Smelter-aligned redraws; south (P12), west (P04), and north (P11) are keeps (P11 has a minor non-blocking polish note that its bottom output arrow is copper rather than green, though bright green rails are intact). East (P07) breaks plumbing coherence by running the transfer pipe past the disconnected control box into the top smokestack base."
+    }
+  },
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "5384c35d7212e63ec964eb05b2b7934955c9fa5baa02cf697cfc9bff65d68d96",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "judge_packet/overview32.png",
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P12.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png"
+        ]
+      },
+      {
+        "clause": "C6",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png",
+          "judge_packet/overview32.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/scale/P01.png"
+        ],
+        "observed": "On Kludged west (P01), a crooked riveted green scrap frame over spiderweb-shattered dark glass is drawn on empty flat metal deck directly above the bottom-right slatted vent box (output side), inventing a window that does not exist on donor west, Pristine P04, Wrecked P13, or Refurbished P02, while the actual two west-side radiator bays on the left remain unpatched dark louvers.",
+        "would_pass": "The deck plating above the bottom-right slatted vent box is plain rusted steel hull matching P13 Wrecked west and donor west with no hallucinated glass window; any crooked green radiator patch frames appear only on the actual radiator bays on the left (west) input side.",
+        "smallest_fix": {
+          "what": "Edit or regenerate Kludged west (P01) to remove the misplaced green-framed shattered glass window above the bottom-right vent box and restore corroded deck plating matching P13, preserving all other passing Kludged west components.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Each facing of a multi-facing building must accurately depict that side of the same physical structure without inventing components on blank hull deck; P02, P04, and P13 already render this exact west-facing area cleanly.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P07.png",
+          "judge_packet/scale/P07.png"
+        ],
+        "observed": "On Pristine east (P07), the steel transfer pipe exits the top of the bottom furnace dome, runs straight up, and bends into the base shadow of the top smokestack instead of connecting to the rectangular copper-trimmed control box to its right, whose left inlet is capped off across a visible gap.",
+        "would_pass": "The steel transfer pipe exits the top of the bottom furnace dome and bends cleanly into the left inlet port of the rectangular copper-trimmed control box, with no pipe running past it into the top smokestack base, matching the furnace-to-control-box topology of P12 south and P04 west.",
+        "smallest_fix": {
+          "what": "Edit or regenerate Pristine east (P07) to route the central steel pipe from the bottom furnace dome directly into the left inlet of the rectangular control box and remove the upper extension into the top smokestack base, keeping all other passing Pristine east components unchanged.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "A building's east view must show the same connected machine as its south and west views; P15 Wrecked east already demonstrates clean furnace-to-control-box pipe routing on the exact same east layout.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P08.png",
+          "judge_packet/scale/P08.png"
+        ],
+        "observed": "On Refurbished north (P08), (1) the copper transfer pipe exits the right olive furnace dome and bolts directly into the top of the small round 3-spoke vent instead of the rectangular brass control box above it; (2) a brass-framed dark glass window replaces the sloped metal vent chute above the bottom-left slatted vent box even though the two north radiator bays already appear near the top conveyors.",
+        "would_pass": "The copper transfer pipe connects the right olive furnace dome into the rectangular brass control box (leaving the small 3-spoke vent unconnected), and the bottom-left slatted vent connects into the chassis via a sloped metal chute matching donor north, P11, and P14.",
+        "smallest_fix": {
+          "what": "Regenerate Refurbished north (P08) routing the copper pipe from the right olive furnace dome into the rectangular brass control box, replacing the hallucinated glass window above the bottom-left vent box with the sloped metal chute, and restoring green side rails and green arrow on the bottom-center output conveyor.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Turning a building to north must preserve which components are connected and where its vent chute sits; P11 Pristine north and P14 Wrecked north both achieve this cleanly on the same north geometry.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P08.png",
+          "judge_packet/scale/P08.png"
+        ],
+        "observed": "On Refurbished north (P08), the bottom-center output conveyor has brass side rails and the same pale olive-brass arrow fill as the three top input conveyors, dropping the green side rails and green arrow palette used on P05 south, P02 west, and P09 east.",
+        "would_pass": "The bottom-center output conveyor carries muted green side rails and a green output arrow matching P05 south, P02 west, and P09 east, distinct from the copper/brass-arrowed input conveyors.",
+        "smallest_fix": {
+          "what": "Restore green side rails and a green arrow on the bottom-center output conveyor of Refurbished north (P08) during the north redraw.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Consistent input vs. output color coding across all four facings is straightforward and already achieved on P05 south, P02 west, and P09 east.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P09.png",
+          "judge_packet/scale/P09.png"
+        ],
+        "observed": "On Refurbished east (P09), (1) the heavy copper transfer pipe with hexagonal brass union nuts bolts straight vertically from the bottom olive furnace dome directly into the base of the top bronze 4-blade fan housing (smokestack), bypassing the rectangular brass control box to its right; (2) the slatted grate on the bottom olive furnace dome is drawn vertically with horizontal slats instead of turning 90 degrees to a wide horizontal opening with vertical slats.",
+        "would_pass": "The copper transfer pipe connects the bottom olive furnace dome into the left inlet of the rectangular brass control box (leaving the top 4-blade fan housing unpiped), and the bottom furnace dome's slatted grate is oriented horizontally with vertical bars matching donor east and Refurbished P02 west.",
+        "smallest_fix": {
+          "what": "Regenerate Refurbished east (P09) routing the copper pipe from the bottom olive furnace dome into the left side of the rectangular brass control box and rotating the bottom furnace grate 90 degrees to horizontal with vertical bars.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Rotating the machine to east must keep the transfer pipe connected to the control box and turn the elongated furnace grate 90 degrees; P02 Refurbished west and P15 Wrecked east both demonstrate this is readily attainable.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P10.png",
+          "judge_packet/scale/P10.png"
+        ],
+        "observed": "On Kludged north (P10), (1) the black rope-tied hose exits the right furnace dome and connects into the top of the small round 3-spoke vent instead of the rectangular control box; (2) the bottom-center output conveyor wrongly receives a second patched stitched canvas belt (contradicting P06 south, P01 west, and P16 east where only the middle input conveyor has a canvas patch and the output has dark rollers); (3) a crooked green-framed shattered glass radiator window replaces the sloped metal vent chute above the bottom-left slatted vent box.",
+        "would_pass": "The black rope-tied hose connects the right olive-patched furnace dome into the rectangular control box (leaving the 3-spoke vent unconnected), only the middle top input conveyor carries the patched canvas belt while the bottom output conveyor has dark rollers with muted green rails/arrow, and a rusted metal vent chute sits above the bottom-left slatted vent.",
+        "smallest_fix": {
+          "what": "Regenerate Kludged north (P10) routing the rope-tied black hose into the rectangular control box, restoring dark rollers with muted green rails and green arrow on the bottom-center output conveyor, and replacing the shattered window above the bottom-left vent box with the rusted metal vent chute.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Turning a Kludged machine to north must preserve which conveyor received the canvas patch, which components the hose links, and where the vent chute sits; P06 south and P14 Wrecked north prove all three elements are cleanly drawable.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P10.png",
+          "judge_packet/scale/P10.png"
+        ],
+        "observed": "On Kludged north (P10), the bottom-center output conveyor loses its muted green side rails and green arrow, using the same dull olive-grey arrow fill and plain rusted rails as the three top input conveyors.",
+        "would_pass": "The bottom-center output conveyor retains muted green side rails and a muted green arrow matching P06 south, P01 west, and P16 east.",
+        "smallest_fix": {
+          "what": "Restore muted green side rails and a muted green arrow on the bottom-center output conveyor of Kludged north (P10) during the north redraw.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Preserving output-conveyor palette coding across facings is straightforward and already achieved on P06 south, P01 west, and P16 east.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P16.png",
+          "judge_packet/scale/P16.png"
+        ],
+        "observed": "On Kludged east (P16), the rope-lashed black flexible hose runs straight vertically from the top of the bottom olive-patched furnace dome into a rope-tied collar on the base of the top busted smokestack, bypassing the rectangular slatted control box to its right (whose left inlet sits unconnected).",
+        "would_pass": "The rope-lashed black flexible hose connects the top of the bottom olive-patched furnace dome into the left inlet of the rectangular slatted control box, leaving the top busted smokestack base unpiped, matching P06 south and P15 Wrecked east.",
+        "smallest_fix": {
+          "what": "Edit or regenerate Kludged east (P16) to bend and tie the black flexible hose from the bottom furnace dome into the left inlet of the rectangular control box rather than into the top smokestack base, keeping all other passing Kludged east repairs unchanged.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "A kludged east view must keep the spliced hose connecting the same two components as south and west; P15 Wrecked east shows the exact right furnace-to-control-box path on the same east chassis.",
+        "new_since": "first"
+      }
+    ]
+  },
+  "proposals": [
+    "Add an explicit C3b clause under Facings and perspective stating that across a multi-facing building's four views, component topology, plumbing/conduit terminations, component orientations (e.g. elongated grates), and grade-specific failures or repairs must remain on the same components when rotated."
+  ]
+}

@@ -1,0 +1,9 @@
+Wrote the blind art-judge report for `VFEFactory_AutomatedAlloyForge` to [judge.json](file:///home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge.json).
+
+Summary of recorded verdicts (42 images read across donor references, Smelter prototypes, `overview32.png`, and `full/` + `scale/` for `P01`–`P16`):
+- **Wrecked** (`P03` south, `P14` north, `P15` east, `P13` west): 4 KEEP — `one_machine: true`, `turning_coherent: true`.
+- **Pristine** (`P12` south, `P11` north, `P07` east, `P04` west): 3 KEEP (`P04`, `P11`, `P12`), 1 REDO (`P07` east — central pipe runs into the top smokestack base instead of connecting to the control box).
+- **Refurbished** (`P05` south, `P08` north, `P09` east, `P02` west): 2 KEEP (`P02`, `P05`), 2 REDO (`P08` north — copper pipe connected to 3-spoke vent, hallucinated glass window over vent chute, missing green output conveyor trim; `P09` east — copper pipe bolted to top fan housing, furnace grate not rotated 90°).
+- **Kludged** (`P06` south, `P10` north, `P16` east, `P01` west): 1 KEEP (`P06`), 3 REDO (`P01` west — hallucinated shattered glass window on blank deck above bottom-right vent; `P10` north — hose connected to 3-spoke vent, second canvas belt and lost green trim on output conveyor, hallucinated shattered window over vent chute; `P16` east — hose tied into top smokestack base instead of control box).
+
+All 16 candidates read cleanly at 32 px/cell, are cold/unlit with genuine alpha, match Smelter craft, and are freshly drawn facings rather than rotated bitmaps. Full refusal-contract records with criterion assessments and smallest attainable repairs are included in [judge.json](file:///home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge.json).

@@ -1,0 +1,4 @@
+Historical first-verdict schema check: refusal_contract.check(contract, given, prior=0)
+well formed: 0 error(s)
+First submit before repairs returned CALIBRATED, ok=true, counted=true, errors=[], alarms=[], repair_due=[].
+The first submission was made before changing any refused sprite.

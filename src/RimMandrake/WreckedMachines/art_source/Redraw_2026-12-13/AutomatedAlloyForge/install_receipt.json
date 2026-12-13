@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/judge_final.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedAlloyForgeRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_south.png",
+      "sha": "cd37673a437d517835b496b7460b66e9ed528f5e1093e6aff568cc265bcb101b",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_east.png",
+      "sha": "af84c053a2676f3e5e124f6b792b2848c0b5860cfe96b9cb1daaa93796a4c142",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_north.png",
+      "sha": "b2900483bc6e4eb7bf2c0cf03ca4be2827a134000407794f7857c07d8128ae5f",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_west.png",
+      "sha": "25d6a80a383cbe9a569a725b98b3284eeadf4d6ec1aaa7d27e228404d2088073",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_south.png",
+      "sha": "6f58153e0a190f1bb51620f2fec0dcbcfbac389135da2931271ebf390f14368e",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_east.png",
+      "sha": "3bd1dcfe86f7313b03a37c58254f34160f915843a4e2af8bf0a0fce599bb3784",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_north.png",
+      "sha": "3f257e3271f9537390aa89ab2e157cade81b2fda7d68ea37b3d009d02b6805d7",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_west.png",
+      "sha": "dc957325b93ed7e0323f9685c36abfd38e0b7b1f25face81c1500839827eac06",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_south.png",
+      "sha": "2b1a9c4fd33585d2f524972c989afc335d1a6bc31e1726d4ead44a5f899261eb",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_east.png",
+      "sha": "23d2ac52d3dc30f126182f13bccc6938475fceb101400228ed9ab30fc3ac1523",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_north.png",
+      "sha": "70a9e18464e543bf8c16b2d9f029424c91b7e3943f1b684ad77af73076b57432",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_west.png",
+      "sha": "7c3765acef8a97fd04fc445eb6df06f9abc5e66424aa20afa550ff5c4b887eec",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_south.png",
+      "sha": "500c40488cdec1b220f8d6b77318f295243d7091b00c6e0a87a2471bc53fc56c",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_east.png",
+      "sha": "3bd9a6651534019567ed4b2a3bc05cd428f8f673cb28ba0ce86a8b8a8e7f0a11",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_north.png",
+      "sha": "c3a629b6c1c2572a1aa1b0d9a44d1c94996fcf53865f92e0b84aba6e6ce370a5",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_west.png",
+      "sha": "4a11ea064675f5fba7922007173a769e59d73ce0c23e3a6d042b66c80df43fd9",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge_west.png"
+    }
+  ]
+}

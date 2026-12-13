@@ -1,0 +1,15 @@
+[
+  {
+    "attempt": 1,
+    "result": "external termination before a report",
+    "exit": 143,
+    "transcript_bytes": 0,
+    "matching_agy_process_alive": false,
+    "observed_local": "2026-12-13T15:07:55.989142-08:00"
+  },
+  {
+    "attempt": 2,
+    "result": "completed: exit 0, six KEEP, zero REDO or UNSURE",
+    "transport": "direct agy shell command; live exec cell polled the session every 30 seconds until exit"
+  }
+]
