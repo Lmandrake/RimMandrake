@@ -28,3 +28,14 @@ def evidence_context(evidence):
     return {'scene_fingerprint':evidence['scene_fp_start'],
             'captures':[{'name':c['name'],'state':c.get('state'),'pixels':pixel_identity(c['path'])} for c in evidence['captures']],
             'state_reads':[{'name':r['name'],'state':r.get('state'),'data':r['data']} for r in evidence['state_reads']]}
+
+
+def settled_context(native):
+    """`native` with each capture's pixel hash dropped (its size kept). The in-run recheck between scope and judge compares this,
+    not the pixels: animated water shimmers between two captures of one paused rect (measured 2026-12-12 on ArchBig: 247,322 of
+    5,017,600 pixels differed, by at most 25 of 255), and an exact pixel match stopped every look with a water rect as 'the native
+    scene inputs changed after scope was computed'. A change of tick, state read, fingerprint or capture size still differs."""
+    out = dict(native)
+    out['captures'] = [dict(c, pixels={'size': c['pixels'].get('size')}) if isinstance(c.get('pixels'), dict) else c
+                       for c in native.get('captures') or ()]
+    return out

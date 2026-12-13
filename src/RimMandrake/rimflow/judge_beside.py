@@ -4022,7 +4022,9 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
                 raise ValueError("the committed scene contract is absent")
             table_at = _commit_json(root,commit,"design/concepts/%s/version/test_table.json" % mod)
             criteria = _bar_words(root,mod,commit,table_at,contract["bars"])
-            scene_input = LI.identity(scene,contract,context_read(),criteria=criteria)
+            native_at_scope = context_read()
+            scene_input = LI.identity(scene,contract,native_at_scope,criteria=criteria)
+            settled_at_scope = LI.identity(scene,contract,LI.settled_context(native_at_scope),criteria=criteria)
         except (OSError,ValueError,TypeError) as exc:
             raise CouldNotLook("the live scene inputs could not be identified: %s" % exc) from exc
     table, scope, bars = look_inputs(root, mod, kind, commit,
@@ -4074,7 +4076,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     def judge(packet, launch, retry_errors, **_):
         if scene_input is not None:
             try:
-                if LI.identity(scene,contract,context_read(),criteria=criteria) != scene_input:
+                if LI.identity(scene,contract,LI.settled_context(context_read()),criteria=criteria) != settled_at_scope:
                     raise CouldNotLook("the native scene inputs changed after scope was computed")
             except (OSError,ValueError,TypeError) as exc:
                 raise CouldNotLook("the live scene inputs became unreadable: %s" % exc) from exc
