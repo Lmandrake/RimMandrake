@@ -338,6 +338,12 @@ def t_nothing_takeable_is_quiet():
     dispatch(b)
     cases.append(("blocked / exit met", read("blocked / exit met")))
     reset()
+    b = today()
+    b["Pyrelands"]["owed"] = "exit not met"
+    b["FlowWorks"]["owed"] = "exit not met"
+    dispatch(b)
+    cases.append(("exit not met (awaiting steward)", read("exit not met (awaiting steward)")))
+    reset()
     dispatch(one({"p0": ["pc0", "pc1"], "p1": ["pc2"]}))
     done(job("J-a", "Pyrelands", ["pc0", "pc2"], by="BENCH.filler"), "DONE", NOW - 40 * 60)
     done(job("J-b", "Pyrelands", ["pc1"]), "DONE", NOW - 20 * 60)

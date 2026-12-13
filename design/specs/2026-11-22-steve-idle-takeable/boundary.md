@@ -52,8 +52,8 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   waiting, the point reads MEASURED, the minutes since the clock start, state `waiting`, and the count per mod. Over 30
   min the rule raises its alarm.
 - **nothing-takeable-is-quiet.** The point reads 0, state `quiet`, when no check waits: none carries a testq block, the
-  mod is on the owner's hold, the visit is blocked or its exit is met, each chain ran DONE since the visit opened, or
-  the only job for it is gated by the owner.
+  mod is on the owner's hold, the visit is blocked or its exit is written (`exit met` or `exit not met`), each chain ran
+  DONE since the visit opened, or the only job for it is gated by the owner.
 - **commissioned-or-takeable-work-is-busy.** The point reads 0, state `busy`, when the lane runs (or has ready in its
   queue) a job that is not filler, or any job on a waiting check's mod and chain. The lane is both games on
   SteveDesktop (hosts `stevedesktop` and `stevedesktop.b`): on 2026-11-23 the visit's jobs ran on Steve2 and the point,
@@ -83,7 +83,8 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
 - **a-visit-opening-with-an-offset-reads.** A visit opening in local time with its offset (the form maturation writes)
   reads. An opening that cannot be read is named (`unmeasured`), never `quiet`.
 - **the-owners-hold-and-gate-still-stop-a-check.** A mod on his hold (the reading's flag, or the live hold list at
-  submit), a blocked visit, a visit whose exit is met, and a chain whose job waits on his gate are never sent.
+  submit), a blocked visit, a visit whose exit is written (`exit met` or `exit not met`), and a chain whose job waits on
+  his gate are never sent.
 - **nothing-waits-nothing-is-sent.** A check is drained when each of its chains ran DONE for the mod since the visit
   opened, with a PASS or FAIL row. A run before the opening drains nothing. A chain whose jobs
   failed twice by their own fault since the opening (`failure_class.py`: BAD REQUEST) is named in `spent` and not sent

@@ -1233,8 +1233,8 @@ def c_steve_takeable(now, rules, ctx):
             unread.append("%s (%s)" % (mod, (e or {}).get("error") if isinstance(e, dict) and e.get("error")
                                        else "the owner's hold unreadable"))
             continue
-        if e.get("held") or e.get("blocked") or e.get("owed") == "exit met":
-            continue        # his hold, a blocked visit, a visit whose exit is met: nothing to take
+        if e.get("held") or e.get("blocked") or e.get("owed") in ("exit met", "exit not met"):
+            continue        # his hold, a blocked visit, a visit whose exit is written: nothing to take
         ch = {k: [c for c in v if isinstance(c, str)] for k, v in (e.get("checks") or {}).items() if isinstance(v, list)}
         ch = {k: v for k, v in ch.items() if v}
         if not ch:

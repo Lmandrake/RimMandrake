@@ -148,7 +148,7 @@ def waiting(now, blk, recs=None):
     out, unread = {}, {}
     for mod, e in sorted(blk.items()):
         if not isinstance(e, dict) or e.get("error") or e.get("hold_unreadable") or e.get("held") \
-                or e.get("blocked") or e.get("owed") == "exit met":
+                or e.get("blocked") or e.get("owed") in ("exit met", "exit not met"):
             continue
         t0 = _parse(e.get("opened"))
         ch = {k: [c for c in v if isinstance(c, str)] for k, v in (e.get("checks") or {}).items() if isinstance(v, list)}
@@ -239,7 +239,7 @@ def waiting_scripts(now, blk, recs):
     out, spent, backoff = {}, {}, {}
     for mod, e in sorted(blk.items()):
         if not isinstance(e, dict) or e.get("error") or e.get("hold_unreadable") or e.get("held") \
-                or e.get("blocked") or e.get("owed") == "exit met" or not isinstance(e.get("scripts"), dict):
+                or e.get("blocked") or e.get("owed") in ("exit met", "exit not met") or not isinstance(e.get("scripts"), dict):
             continue
         t0 = _parse(e.get("opened"))
         if t0 is None or not e["scripts"]:

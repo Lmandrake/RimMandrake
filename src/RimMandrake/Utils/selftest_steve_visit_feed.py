@@ -201,6 +201,13 @@ def t_the_owners_hold_and_gate_still_stop_a_check():
     F.dispatch(b)
     step()
     check(not visit_jobs(), "the-owners-hold-and-gate-still-stop-a-check: a blocked visit gets no job")
+    F.reset()
+    b = F.one()
+    b["Pyrelands"]["owed"] = "exit not met"
+    b["Pyrelands"]["scripts"] = {"p_sc": {"tier": "pyrelands", "build": "release"}}
+    F.dispatch(b)
+    step()
+    check(not visit_jobs(), "the-owners-hold-and-gate-still-stop-a-check: a visit whose exit is written (exit not met) gets no job")
 
 
 def t_nothing_waits_nothing_is_sent():

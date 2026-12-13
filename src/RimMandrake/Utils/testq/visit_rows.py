@@ -120,6 +120,25 @@ def open_visit(root, mod, visit):
     n = max(1, len(M.ingame_openings(rec)))
     if n != visit:
         return None, "the job was sent for visit %s; visit %d is open now" % (visit, n)
+    # Once visit n's driver has written SUMMARY.md with a complete Exit block, the visit awaits its steward:
+    # late lane rows would add checks absent from ingame_rows and shadow newer driver rows (GSS visit 3, 2026-12-13).
+    sp = os.path.join(root, "design", "concepts", mod, "version", "in_game", "visit_%d" % n, "SUMMARY.md")
+    if os.path.isfile(sp):
+        try:
+            with open(sp, encoding="utf-8", errors="replace") as f:
+                text = f.read()
+        except OSError:
+            text = None
+        ex_fn = getattr(M, "ingame_exit_block", None)
+        keys = getattr(M, "INGAME_KEYS", None)
+        if ex_fn is None or keys is None:
+            if RIMFLOW not in sys.path:
+                sys.path.append(RIMFLOW)
+            import maturation as M_real
+            ex_fn, keys = M_real.ingame_exit_block, M_real.INGAME_KEYS
+        blk = ex_fn(text)
+        if blk and all(k in blk for k in keys):
+            return None, "visit %d already has its Exit block in SUMMARY.md (awaiting steward)" % n
     return n, None
 
 

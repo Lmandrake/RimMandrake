@@ -650,6 +650,50 @@ def t_a_visit_row_is_written_once():
     check("visit_*/rows.jsonl merge=union" in open(os.path.join(ROOT, ".gitattributes")).read(), n + "the lane and a driver append to one file")
 
 
+def t_a_visit_with_exit_block_gets_no_lane_row():
+    n = "a-visit-with-exit-block-gets-no-lane-row: "
+    root = tempfile.mkdtemp(dir=TMP)
+    d = os.path.join(root, "design", "concepts", "FlowWorks", "version")
+    vdir = os.path.join(d, "in_game", "visit_9")
+    os.makedirs(vdir)
+    json.dump({"tests": TAB}, open(os.path.join(d, "test_table.json"), "w"))
+    real, realt = VR._rf, VR.tier_lists
+    VR.tier_lists = lambda: (lambda t: (ID["active_mods"], None))
+    M_real = real("maturation")
+
+    class M:
+        stage, opens = "in_game", 9
+        INGAME_DIR = M_real.INGAME_DIR
+        INGAME_KEYS = M_real.INGAME_KEYS
+
+        @classmethod
+        def load(cls, root, mod):
+            return {"stage": cls.stage}
+
+        @classmethod
+        def ingame_openings(cls, rec):
+            return {i: "t" for i in range(cls.opens)}
+
+        @staticmethod
+        def ingame_exit_block(text):
+            return M_real.ingame_exit_block(text)
+    VR._rf = lambda name: M if name == "maturation" else real(name)
+    try:
+        # In-progress SUMMARY.md without Exit block still accepts lane rows (STAYS GREEN)
+        open(os.path.join(vdir, "SUMMARY.md"), "w").write("# FlowWorks visit 9\n\n## Progress\n- running\n")
+        a = VR.ingest(vrec({"sc_a": "PASS"}), root)
+        check(a["visit_rows"] == 1, n + "a visit with a skeleton SUMMARY.md (no Exit block) still takes rows (%s)" % a)
+        # Once SUMMARY.md holds a complete Exit block, the visit is closed to lane rows
+        open(os.path.join(vdir, "SUMMARY.md"), "w").write(
+            "# FlowWorks visit 9\n\n## Exit\n```\ningame_rows: {sc_a: pass}\nstrange_open: 0\n"
+            "savegame: none\nexit_met: false\n```\n")
+        b = VR.ingest(vrec({"sc_b": "PASS"}), root)
+        check(b["visit_rows"] == 0 and "Exit block" in str(b.get("why") or ""),
+              n + "a visit whose SUMMARY.md already holds its Exit block gets no lane row (%s)" % b)
+    finally:
+        VR._rf, VR.tier_lists = real, realt
+
+
 def t_a_lane_row_never_opens_a_visit():
     n = "a-lane-row-never-opens-a-visit: "
     M = VR._rf("maturation")
@@ -731,6 +775,7 @@ MUTANTS = {
     "resent_after_verdict": ("visit_feed.py", "if any(ok for _, ok, _ in runs):", "if False:"),
     "row_twice": ("visit_rows.py", 'if (r.get("job"), r.get("test")) not in have]', "]"),
     "moved_visit_written": ("visit_rows.py", "    if n != visit:", "    if False:"),
+    "exit_block_written": ("visit_rows.py", "    if blk and all(k in blk for k in keys):", "    if False:"),
     "no_identity_counts": ("visit_rows.py", "    if lacks and v != NO_LOOK:", "    if False:"),
     "invalid_counts": ("visit_rows.py", '        if res.get("outcome") != "DONE":', "        if False:"),
 }
@@ -876,7 +921,7 @@ def main():
               t_no_entry_point_is_could_not_look, t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
               t_one_run_serves_all_its_checks, t_the_job_form_is_checked, t_the_worker_publishes_each_check,
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
-              t_a_lane_row_never_opens_a_visit,
+              t_a_visit_with_exit_block_gets_no_lane_row, t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
               t_a_mutant_must_exit_nonzero, t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
               t_a_concept_scene_in_its_own_file_goes_to_the_lane,
