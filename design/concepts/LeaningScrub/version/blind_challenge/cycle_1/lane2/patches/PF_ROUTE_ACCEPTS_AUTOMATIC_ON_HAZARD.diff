@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/route_observer.py
++++ b/src/RimMandrake/LeaningScrub/route_observer.py
+@@ -60,7 +60,7 @@
+             if not step['hazard']:
+                 continue
+             token = reference['token']
+-            valid = (in_lifetime and reference['origin'] == 'ordered' and isinstance(token,dict)
++            valid = (in_lifetime and isinstance(token,dict)
+                      and token.get('active') is True and token.get('pawn') == reference['pawn']
+                      and token.get('job') == step['job'] and token.get('issued', step['tick']+1) <= step['tick']
+                      <= token.get('expires',-1) and step['task'] in token.get('tasks',[])

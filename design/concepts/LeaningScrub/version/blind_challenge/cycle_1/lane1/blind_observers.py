@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, *[".."] * 7))
 MOD = os.path.join(REPO, "src/RimMandrake/LeaningScrub")
 ROWS = []
+LANE2 = False
 
 
 def row(id_, bars, kind, verdict, cases, detail):
@@ -500,6 +501,21 @@ def economy_rows(ef, mod_root):
         "offline stream models a held kind production never emits (a grep of Source/ for 'bank' finds the felt bank as "
         "the sweetline station comp's felt store, not a thing def): the instrument is not broken by it, but its offline "
         "stream is not the production row shape. Lane 2 compares the fixture with the production capture." % (names, absent))
+    if LANE2:
+        # Lane 2 settles the row with the shipped accountant (validation.py _economy_offences), on my corruptions.
+        sys.path.insert(0, mod_root)
+        utils = os.path.join(os.path.abspath(mod_root), "..", "Utils")
+        for extra in (utils, os.path.join(utils, "modcheck")):   # validation.py imports modcheck's helpers at import
+            if extra not in sys.path:
+                sys.path.insert(0, extra)
+        import validation
+        ok_clean = not validation._economy_offences(before, after, events)
+        missed = [n for n, bb, aa, ee in corr if not validation._economy_offences(bb, aa, ee)]
+        row("E_OBSERVER_ACCOUNTANT_NOT_IN_KERNEL", B, "fixed", "PASS" if ok_clean and not missed else "FAIL", len(corr) + 1,
+            "settled in lane 2: the shipped accountant (validation.py _economy_offences, the decider sc_economy_observer's "
+            "core) accepts the clean stream (%s) and names each of my corruptions (missing/duplicate object, duplicated "
+            "payout, rewritten due tick, reset clock, lost clock field, replacement item); missed: %s" % (ok_clean, missed))
+        return
     row("E_OBSERVER_ACCOUNTANT_NOT_IN_KERNEL", B, "info", "UNSETTLED", 0,
         "economy_fixture.py holds only the clean stream; the observer that must 'account once for resources "
         "consumed/held/paid and time' and reject 'count/identity/time mismatch' is not in the named kernel. Undecided: "
@@ -512,7 +528,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod-root", default=MOD)
     ap.add_argument("--seed", type=int, default=20261213)
+    ap.add_argument("--lane2", action="store_true", help="after the blind record: settle the economy accountant row")
     a = ap.parse_args()
+    global LANE2
+    LANE2 = a.lane2
     sys.path.insert(0, os.path.abspath(a.mod_root))
     for name in ("route_observer", "witness_observer", "economy_fixture"):
         sys.modules.pop(name, None)

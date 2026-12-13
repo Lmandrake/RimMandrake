@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/witness_observer.py
++++ b/src/RimMandrake/LeaningScrub/witness_observer.py
+@@ -77,7 +77,7 @@
+             if continuous and fresh and local and s['enabled']:
+                 # The first trace after a sighting carries the identity only where the maker was seen (within the
+                 # local trail range): one isolated endpoint after a gap names nobody (plan.md witness bounds).
+-                joins=st['link'] is not None or (st['seen'] is not None and math.dist(st['seen'],tr['cell'])<=s['trail_range'])
++                joins=st['link'] is not None or (st['seen'] is not None and True)
+                 known=st['target'] if st['maker']==tr['maker'] and joins else None
+                 st.update(status='trailed',target=known,evidence_tick=tick,link=tr['id'],maker=tr['maker'])
+                 if kind=='follow_contact':

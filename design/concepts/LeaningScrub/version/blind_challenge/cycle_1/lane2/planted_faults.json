@@ -1,0 +1,184 @@
+{
+ "faults": [
+  {
+   "id": "PF_ROUTE_IGNORES_RECALCULATIONS",
+   "file": "src/RimMandrake/LeaningScrub/route_observer.py",
+   "old": "CHANNELS = ('pawn', 'origin', 'steps', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')",
+   "new": "CHANNELS = ('pawn', 'origin', 'steps', 'events', 'growth', 'damage', 'token', 'reload')",
+   "bars": [
+    "route_observer"
+   ]
+  },
+  {
+   "id": "PF_ROUTE_TOKEN_NEVER_EXPIRES",
+   "file": "src/RimMandrake/LeaningScrub/route_observer.py",
+   "old": "<= token.get('expires',-1)",
+   "new": "<= 10**12",
+   "bars": [
+    "route_observer"
+   ]
+  },
+  {
+   "id": "PF_ROUTE_ACCEPTS_AUTOMATIC_ON_HAZARD",
+   "file": "src/RimMandrake/LeaningScrub/route_observer.py",
+   "old": "valid = (in_lifetime and reference['origin'] == 'ordered' and",
+   "new": "valid = (in_lifetime and",
+   "bars": [
+    "route_observer"
+   ]
+  },
+  {
+   "id": "PF_ROUTE_GAP_CHECK_OFF",
+   "file": "src/RimMandrake/LeaningScrub/route_observer.py",
+   "old": "abs(a['cell'][1] - b['cell'][1])) > 1:",
+   "new": "abs(a['cell'][1] - b['cell'][1])) > 99:",
+   "bars": [
+    "route_observer"
+   ]
+  },
+  {
+   "id": "PF_WITNESS_NO_LOS",
+   "file": "src/RimMandrake/LeaningScrub/witness_observer.py",
+   "old": "return e['awake'] and e['los'] and e['map']==map_id",
+   "new": "return e['awake'] and e['map']==map_id",
+   "bars": [
+    "witness_observer"
+   ]
+  },
+  {
+   "id": "PF_WITNESS_PURSUIT_NEVER_EXPIRES",
+   "file": "src/RimMandrake/LeaningScrub/witness_observer.py",
+   "old": "tick-st['evidence_tick']>s['contact_age']",
+   "new": "tick-st['evidence_tick']>10**12",
+   "bars": [
+    "witness_observer"
+   ]
+  },
+  {
+   "id": "PF_WITNESS_TRAIL_NAMES_MAKER",
+   "file": "src/RimMandrake/LeaningScrub/witness_observer.py",
+   "old": "                st.update(status='trailed',target=known,",
+   "new": "                st.update(status='trailed',target=tr['maker'],",
+   "bars": [
+    "witness_observer"
+   ]
+  },
+  {
+   "id": "PF_WITNESS_ISOLATED_JOINS",
+   "file": "src/RimMandrake/LeaningScrub/witness_observer.py",
+   "old": "math.dist(st['seen'],tr['cell'])<=s['trail_range'])",
+   "new": "True)",
+   "bars": [
+    "witness_observer"
+   ]
+  },
+  {
+   "id": "PF_ECON_DOUBLE_PAY_ALLOWED",
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "old": "    for i in sorted(set(i for i in paid if paid.count(i) > 1)):\n        out.append(\"payout %s paid twice\" % i)",
+   "new": "    for i in sorted(set(i for i in paid if paid.count(i) > 2)):\n        out.append(\"payout %s paid twice\" % i)",
+   "bars": [
+    "economy_observer"
+   ]
+  },
+  {
+   "id": "PF_ECON_REPLACEMENT_ALLOWED",
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "old": "        if observed is not None and i not in produced:",
+   "new": "        if observed is not None and i not in produced and False:",
+   "bars": [
+    "economy_observer"
+   ]
+  },
+  {
+   "id": "PF_ECON_CLOCK_BACKWARDS_ALLOWED",
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "old": "    if reload and after.get(\"tick\") != before.get(\"tick\"):",
+   "new": "    if False:",
+   "bars": [
+    "economy_observer"
+   ]
+  },
+  {
+   "id": "PF_ECON_FIXTURE_DEBIT_LOST",
+   "file": "src/RimMandrake/LeaningScrub/economy_fixture.py",
+   "old": "after[\"objects\"][1] = dict(after[\"objects\"][1], fraction=0.0)",
+   "new": "after[\"objects\"][1] = dict(after[\"objects\"][1], fraction=1.0)",
+   "bars": [
+    "economy_observer"
+   ]
+  },
+  {
+   "id": "PF_GS_SMOTHER_CONSUMES_ON_DUPLICATE",
+   "file": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs",
+   "old": "if(alreadyClaimed || claim==null || !claim.Valid || install==null)return false;",
+   "new": "if(claim==null || !claim.Valid || install==null)return false;",
+   "bars": [
+    "smother_claim",
+    "smother_craft"
+   ]
+  },
+  {
+   "id": "PF_GS_FUEL_CANE_HEAT_ALWAYS",
+   "file": "src/RimMandrake/LeaningScrub/Source/RM_MaterialFuel.cs",
+   "old": "float factor=(float)RM_FuelKernel.HeatFactor(premium,total,RM_LeaningScrubSettings.premiumCaneHeatFactor,On);",
+   "new": "float factor=(float)RM_FuelKernel.HeatFactor(total,total,RM_LeaningScrubSettings.premiumCaneHeatFactor,On);",
+   "bars": [
+    "cane_fuel",
+    "premium_dead_cane"
+   ]
+  },
+  {
+   "id": "PF_GS_ECONCAPTURE_DROPS_SPLIT_CONSUME",
+   "file": "src/RimMandrake/LeaningScrub/Source/RM_EconomyCapture.cs",
+   "old": "   c.Event(\"consume\",__instance.ThingID,changed,reason:\"native split\");",
+   "new": "   ",
+   "bars": [
+    "economy_observer",
+    "smother_claim",
+    "tree_bank"
+   ]
+  },
+  {
+   "id": "PF_GS_WITNESS_IDENTITY_WITHOUT_CONTACT",
+   "file": "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs",
+   "old": "if (current.maker.Position.InHorDistOf(trace.cell,1f)",
+   "new": "if (current.maker.Position.InHorDistOf(trace.cell,999f)",
+   "bars": [
+    "maker",
+    "fire_maker_witness_trail",
+    "witness_observer"
+   ]
+  },
+  {
+   "id": "PF_GS_ROUTE_ALLOWS_AFTER_END",
+   "file": "src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs",
+   "old": "            && !ended && origin.IsValid",
+   "new": "            && origin.IsValid",
+   "bars": [
+    "ordered_travel",
+    "ordered_crossing_policy",
+    "route_observer"
+   ]
+  },
+  {
+   "id": "PF_GS_WITNESS_SEES_THROUGH_WALLS",
+   "file": "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs",
+   "old": "&& radius >= 0f && p.Position.InHorDistOf(c, radius) && GenSight.LineOfSight(p.Position,c,map);",
+   "new": "&& radius >= 0f && p.Position.InHorDistOf(c, radius);",
+   "bars": [
+    "maker",
+    "fire_maker_witness_trail"
+   ]
+  },
+  {
+   "id": "PF_LINT_MISSPELLED_COMP_FIELD",
+   "file": "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+   "old": "      <li Class=\"RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology\"><wallAmbush>true</wallAmbush></li>",
+   "new": "      <li Class=\"RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology\"><wallAmbsh>true</wallAmbsh></li>",
+   "bars": [
+    "settings"
+   ]
+  }
+ ]
+}

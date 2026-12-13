@@ -1,0 +1,49 @@
+{
+ "tests_edited": [
+  {
+   "path": "src/RimMandrake/LeaningScrub/selftest_route_observer.py",
+   "why": "added cases: an agreeing gapped (unobserved interior) reference must be named; origin=automatic on a hazard cell joins the permission challenges. Nothing removed or loosened.",
+   "deciders": [
+    "sc_route_observer"
+   ],
+   "before": "ddb146dbc1b4768d59cf7c1de7842f3cadaf8c1a",
+   "after": "237f091ce80664a8c97777e104ae4753adf9688c"
+  },
+  {
+   "path": "src/RimMandrake/LeaningScrub/selftest_witness_observer.py",
+   "why": "added cases: an isolated unlinked trace far from the sighting names nobody; a near one keeps the identity. Nothing removed or loosened.",
+   "deciders": [
+    "sc_witness_observer"
+   ],
+   "before": "95567d590dc6f62f52680e3c3212ce4d0b1c6172",
+   "after": "0cc0d4a46945c175342ecaec502093c84075e2a7"
+  },
+  {
+   "path": "src/RimMandrake/Utils/selftest_lint_mod_defs_declarators.py",
+   "why": "new selftest of the shared defs lint (multi-name fields read; marked standalone source a WARN, unmarked an ERROR).",
+   "deciders": [
+    "T_LINT_DEFS"
+   ],
+   "before": null,
+   "after": "0626ab67dc0ef7506afc83bf6fa0478a0ec2b159"
+  },
+  {
+   "path": "src/RimMandrake/Utils/lint_scarlands_defs.py",
+   "why": "instrument behind T_LINT_DEFS: scan_csharp reads every name of public T a, b, c; (it read only the last).",
+   "deciders": [
+    "T_LINT_DEFS"
+   ],
+   "before": "2574bbe61992f6cd2bf57ef1bda93ddd280e1ebd",
+   "after": "281e013dededb2e08fd7959ef24af1957b394a72"
+  },
+  {
+   "path": "src/RimMandrake/Utils/lint_mod_defs.py",
+   "why": "instrument behind T_LINT_DEFS: a source carrying the repo marker \"deliberately NOT in the ... csproj\" is a WARN, as effective_def_lint.py already reads it; an unmarked unlisted source stays an ERROR.",
+   "deciders": [
+    "T_LINT_DEFS"
+   ],
+   "before": "6215332e60ff9d354fbef02b9ee0bba83ac13c98",
+   "after": "48f38c76cecc05584e8ceadcbe0df500262a5d85"
+  }
+ ]
+}

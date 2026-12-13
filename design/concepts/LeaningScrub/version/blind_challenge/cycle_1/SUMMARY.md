@@ -21,28 +21,64 @@ kernels). One departure from the input list: to place the INFO row E_FIXTURE_DEF
   nowhere; the builder entry for the witness decider.
 
 ## Lane 2 reruns
-(not started)
+- `lane2/rerun_offline.py --skip T_SELFTEST` reran 76 of the 77 offline tests (`lane2/reruns.jsonl`): 75 match their
+  recorded verdict, 1 differs [measured]. The three offline deciders `sc_route_observer`, `sc_witness_observer`,
+  `sc_economy_observer` PASS as recorded.
+- `T_LINT_DEFS` FAIL (recorded PASS on an older build): 10 false ERRORs from the shared lint (see Faults). Repaired.
+- After the fixes, `rerun_relation.py --old 6d0d569027` named 31 offline tests the fixes touch; with `T_LINT_DEFS` and
+  `T_SELFTEST` (351 s) they were rerun into `lane2/reruns_after_fix.jsonl`: 32 of 32 PASS [measured].
+  `sc_economy_observer` is untouched and keeps its `reruns.jsonl` PASS.
 
 ## Planted
-(not started)
+- 19 faults (`lane2/planted_faults.json`): 4 in route_observer.py, 4 in witness_observer.py, 4 in the economy
+  accountant and fixture, 1 in RM_SmotherKernel.cs, 5 in game-side callers (RM_MaterialFuel.cs, RM_EconomyCapture.cs,
+  EnvironmentalHazards RM_WitnessEvidence.cs x2, RM_ExpeditionRoute.cs), 1 def misspelling for the lint repair.
+- 14 of 19 caught (a new failing row) [measured]; baseline all green; `tree_clean_after: true`.
+- `PF_ROUTE_ACCEPTS_AUTOMATIC_ON_HAZARD` survived the builder's decider and was caught only by lane 1: a Problem against
+  the check, repaired.
+- The 5 game-side faults survived every offline suite. Their bars prove at Stage 6: filed as one `Problem_stage6` item.
 
 ## Faults
-(not started)
+`lane2/faults.json`, 7 records:
+- Problem, against mod, FIXED c5c5e43071: `RIMMANDRAKE_REFUSE_ROUTE_OBSERVER_GAPPED_SAMPLING_SILENT_MIDDLE`
+  (route_observer accepted a reference whose cells do not touch; cast tracks are sampled per run sample, not per cell).
+- Problem, against mod, FIXED c5c5e43071: `RIMMANDRAKE_REFUSE_WITNESS_NAME_ACROSS_ISOLATED_TRAIL_END` (a far,
+  unlinked trace kept the witnessed identity).
+- Problem, against check, FIXED fa723b45d1: `RIMMANDRAKE_REPAIR_ROUTE_DECIDER_MISSES_AUTO_HAZARD_PERMIT`.
+- Polish (pipeline defect), against check, FIXED c5c5e43071: `RIMMANDRAKE_REPAIR_DEFS_LINT_MULTI_NAME_FIELDS_FALSE_ERRORS`.
+- Problem_stage6, DEFERRED_STAGE_6, item `RIMMANDRAKE_PLANT_LEANINGSCRUB_GAME_SIDE_FAULTS_AT_STAGE_SIX` (needs game-up).
+- Polish, NOTED_FOR_CONDUCTOR: economy fixture names an unshipped bank def; witness pursuit drops at 601 not 600 ticks.
 
 ## Fixes
-(not started)
+`lane2/fixes.jsonl`, each red then green by `lane2/red_green.py`:
+- c5c5e43071 (mod): the two observer fixes, red on parent 6d0d569027 (rc 1), green on c5c5e43071 (rc 0), unit
+  `rm-detached-bench-rimmandrake-judge-leaningscrub-blind-cyc-1797143865`. A fresh reader is owed for each.
+- c5c5e43071 (check): lint repair, red on plant `PF_LINT_MISSPELLED_COMP_FIELD` (rc 1), green on the build (rc 0).
+- fa723b45d1 (check): route decider repair, red on plant `PF_ROUTE_ACCEPTS_AUTOMATIC_ON_HAZARD` (rc 1), green (rc 0);
+  the parent's decider stays green on that plant.
+- `maturation.py red-seen` recorded for `sc_route_observer` and `sc_witness_observer`.
+- After the fixes `lane2/lane1_rows_after_fix.jsonl`: 32 PASS, 3 INFO, 91 UNSETTLED (all `not_kernel`), 0 FAIL;
+  `E_OBSERVER_ACCOUNTANT_NOT_IN_KERNEL` settled PASS against the shipped accountant.
 
 ## Steward's decisions enacted
-(not opened yet: sealed until lane 1 is committed)
+None written for this cycle; the standing default held (bars judged as locked; nothing NOTED rests a verdict).
 
 ## Tests edited
-(none yet)
+`tests_edited.json`: selftest_route_observer.py, selftest_witness_observer.py (cases added only), new
+src/RimMandrake/Utils/selftest_lint_mod_defs_declarators.py, and the T_LINT_DEFS instrument (lint_scarlands_defs.py,
+lint_mod_defs.py).
 
 ## Unsettled
-(not started)
+- 91 `not_kernel` rows: every bar whose logic is game-side, owed to Stage 6 by its live scene. None names an offline bar.
+- Kernel rows covered 29 stage-6 bars partially (gates, clocks, conservation); their game-side remainders are Stage 6's.
 
 ## Exit
-(not yet written)
+offline_bars: {route_observer: green, witness_observer: green, economy_observer: green}
+problems_open: 0
+problems_later_stage: 1
+exit_met: true
 
 ## Owed
-(not started)
+- One fresh reader of the mod fix c5c5e43071 (route_observer.py, witness_observer.py): `fresh_reader.py read` could not
+  look in this run (no Codex meter; Archmagi over its load line; SteveDesktop closed). The steward run is that reader.
+- Stage 6 owes `RIMMANDRAKE_PLANT_LEANINGSCRUB_GAME_SIDE_FAULTS_AT_STAGE_SIX` at its first visit.

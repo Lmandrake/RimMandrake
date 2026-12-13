@@ -494,28 +494,28 @@
   "test_blob": "3c12720447b34ffcea753103288ffb124c6a95b2"
  },
  "sc_route_observer": {
-  "at": "2026-12-12T21:43:57Z",
+  "at": "2026-12-13T07:25:48Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
-  "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ('dropped cell', [])",
-  "patch": "--- a/src/RimMandrake/LeaningScrub/route_observer.py\n+++ b/src/RimMandrake/LeaningScrub/route_observer.py\n@@ -19,6 +19,7 @@\n     Exact identity is the promise for pawn, job, tokens and saved links. Tick gaps may vary;\n     absolute clocks and the full sequence must agree between the two independent readers.\n     \"\"\"\n+    return []\n     bad = []\n     if not isinstance(trace, dict) or not isinstance(reference, dict):\n         return ['reference/trace must be objects']\n",
+  "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: []",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/route_observer.py\n+++ b/src/RimMandrake/LeaningScrub/route_observer.py\n@@ -60,7 +60,7 @@\n             if not step['hazard']:\n                 continue\n             token = reference['token']\n-            valid = (in_lifetime and reference['origin'] == 'ordered' and isinstance(token,dict)\n+            valid = (in_lifetime and isinstance(token,dict)\n                      and token.get('active') is True and token.get('pawn') == reference['pawn']\n                      and token.get('job') == step['job'] and token.get('issued', step['tick']+1) <= step['tick']\n                      <= token.get('expires',-1) and step['task'] in token.get('tasks',[])\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/route_observer.py"
   ],
-  "patch_sha": "74590471c7a0be22",
+  "patch_sha": "b9aeca49939e444a",
   "rc": 1,
   "test_blob": "3c12720447b34ffcea753103288ffb124c6a95b2"
  },
  "sc_witness_observer": {
-  "at": "2026-12-12T11:32:17Z",
+  "at": "2026-12-13T07:25:49Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation_wind_witness.py scene_witness_observer",
   "file": "src/RimMandrake/LeaningScrub/validation_wind_witness.py",
-  "last": "witness_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ([{'seq': 0, 'tick': 0, 'observer': 'observer', 'map': 'map1', 'kind': 'observe_act', 'cell': [0, 0], 'maker': 'maker', 'maker_cell': [0, 0], 'maker_map': 'map2', 'awake': False, 'los': False}], [('lost', None, None)], ['event 0: debug ID/status/age disagrees with independent evidence'])",
-  "patch": "--- a/src/RimMandrake/LeaningScrub/witness_observer.py\n+++ b/src/RimMandrake/LeaningScrub/witness_observer.py\n@@ -24,7 +24,7 @@\n def visible(e, cell, map_id, radius):\n     require(type(e['awake']) is bool and type(e['los']) is bool, 'unreadable perception')\n     origin=point(e['cell']); target=point(cell)\n-    return e['awake'] and e['los'] and e['map']==map_id and math.dist(origin,target)<=radius\n+    return True\n \n \n def reconstruct(events, settings=None):\n",
+  "last": "witness_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ([{'seq': 0, 'tick': 100, 'observer': 'observer', 'map': 'map1', 'kind': 'observe_act', 'cell': [0, 0], 'maker': 'maker', 'maker_cell': [1, 0], 'maker_map': 'map1', 'awake': True, 'los': True}, {'seq': 1, 'tick': 500, 'observer': 'observer', 'map': 'map1', 'kind': 'follow', 'cell': [200, 200], 'awake': True, 'los': True, 'trace': {'id': 'trace9', 'prev': None, 'maker': 'maker', 'tick': 500, 'cell': [201, 200], 'map': 'map1'}}], [('witnessed', 'maker', 100), ('trailed', None, 500)], ['event 1: debug ID/status/age disagrees with independent evidence'])",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/witness_observer.py\n+++ b/src/RimMandrake/LeaningScrub/witness_observer.py\n@@ -77,7 +77,7 @@\n             if continuous and fresh and local and s['enabled']:\n                 # The first trace after a sighting carries the identity only where the maker was seen (within the\n                 # local trail range): one isolated endpoint after a gap names nobody (plan.md witness bounds).\n-                joins=st['link'] is not None or (st['seen'] is not None and math.dist(st['seen'],tr['cell'])<=s['trail_range'])\n+                joins=st['link'] is not None or (st['seen'] is not None and True)\n                 known=st['target'] if st['maker']==tr['maker'] and joins else None\n                 st.update(status='trailed',target=known,evidence_tick=tick,link=tr['id'],maker=tr['maker'])\n                 if kind=='follow_contact':\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/witness_observer.py"
   ],
-  "patch_sha": "b9df2dfc3bb95334",
+  "patch_sha": "501fa45ca73e23c0",
   "rc": 1,
   "test_blob": "660390cc25fb29fe58d10d3a2653ba1a4628a8b7"
  }

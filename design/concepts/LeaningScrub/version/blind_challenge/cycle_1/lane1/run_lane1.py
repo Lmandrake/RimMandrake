@@ -39,9 +39,10 @@ def main():
     ap.add_argument("--mod-root", default=MOD)
     ap.add_argument("--kernel", action="append", default=[])
     ap.add_argument("--out", default=os.path.join(HERE, "lane1_rows.jsonl"))
+    ap.add_argument("--lane2", action="store_true", help="after the blind record: settle the economy accountant row in lane 2")
     a = ap.parse_args()
     rows = []
-    p = subprocess.run([sys.executable, os.path.join(HERE, "blind_observers.py"), "--mod-root", a.mod_root],
+    p = subprocess.run([sys.executable, os.path.join(HERE, "blind_observers.py"), "--mod-root", a.mod_root] + (["--lane2"] if a.lane2 else []),
                        capture_output=True, text=True, timeout=400)
     got = [json.loads(l) for l in p.stdout.splitlines() if l.startswith("{")]
     rows += got

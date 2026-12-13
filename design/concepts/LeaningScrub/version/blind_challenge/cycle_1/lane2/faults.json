@@ -1,0 +1,133 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_REFUSE_ROUTE_OBSERVER_GAPPED_SAMPLING_SILENT_MIDDLE",
+   "class": "Problem",
+   "bar": "route_observer",
+   "bars": [
+    "route_observer"
+   ],
+   "criterion": "route_observer false_pass: 'Only endpoints hide the dangerous middle'; trace must agree with independent cells",
+   "evidence": [
+    "lane1 row R_GAPPED_SAMPLING_REFUSED: 200 of 200 agreeing gapped traces accepted; shrunk cells (0,0),(-1,0),(-3,0)",
+    "JawaBenchCastCore.cs reads pos tracks once per sample of the run, not once per cell, so a production reference can be gapped",
+    "selftest_route_observer.py tried only a trace-side endpoints-only cut against a full reference"
+   ],
+   "would_pass": "offences() names consecutive reference cells that do not touch (8-way)",
+   "smallest_fix": "a contiguity pass over reference.steps in route_observer.offences",
+   "verdict_on_criterion": "FAIL before the fix, PASS after",
+   "status": "FIXED c5c5e430711c2daf550d2bebeb507ecab7405140",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_REFUSE_WITNESS_NAME_ACROSS_ISOLATED_TRAIL_END",
+   "class": "Problem",
+   "bar": "witness_observer",
+   "bars": [
+    "witness_observer"
+   ],
+   "criterion": "witness_observer: distinguishes witnessed/trailed/guessed/lost makers; plan.md witness bounds 'one isolated endpoint after a gap cannot' maintain contact",
+   "evidence": [
+    "lane1 row W_ISOLATED_ENDPOINT_AFTER_GAP: act witnessed at (5,0) tick 0, unlinked trace of the same maker at (201,200) tick 500 kept target and refreshed the pursuit"
+   ],
+   "would_pass": "the first unlinked trace after a sighting keeps the identity only within trail_range of where the maker was seen",
+   "smallest_fix": "record the seen maker cell in the reconstruction state and gate known-target on it",
+   "verdict_on_criterion": "FAIL before the fix, PASS after",
+   "status": "FIXED c5c5e430711c2daf550d2bebeb507ecab7405140",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_REPAIR_ROUTE_DECIDER_MISSES_AUTO_HAZARD_PERMIT",
+   "class": "Problem",
+   "bar": "route_observer",
+   "bars": [
+    "route_observer"
+   ],
+   "criterion": "route_observer control: checker rejects each corrupted trace (invalid permission at a hazard cell)",
+   "evidence": [
+    "planted PF_ROUTE_ACCEPTS_AUTOMATIC_ON_HAZARD survived sc_route_observer; only lane-1 row R_CORRUPTIONS_REJECTED caught it (planted_results.jsonl)"
+   ],
+   "would_pass": "sc_route_observer goes red when offences() stops requiring an ordered origin on a hazard cell",
+   "smallest_fix": "add origin=automatic to the permission challenges of selftest_route_observer.py",
+   "verdict_on_criterion": "decider blind to the plant before, red on it after",
+   "status": "FIXED fa723b45d11ea912d8d095759e34d7c895ca7847",
+   "against": "check"
+  },
+  {
+   "id": "RIMMANDRAKE_REPAIR_DEFS_LINT_MULTI_NAME_FIELDS_FALSE_ERRORS",
+   "class": "Polish",
+   "bar": null,
+   "bars": [],
+   "criterion": "T_LINT_DEFS (no bar decides by it): the defs lint names only real def/C# mismatches",
+   "evidence": [
+    "rerun T_LINT_DEFS FAIL, 10 ERROR (recorded PASS on an older build): 9 from public bool a, b, c; read as one field, 1 from a marked standalone source",
+    "a pipeline defect in the shared lint_scarlands_defs.scan_csharp / lint_mod_defs, fixed under the pipeline-fixes-its-own-defects rule"
+   ],
+   "would_pass": "0 ERROR on the shipped build; a misspelled comp field still ERRORs",
+   "smallest_fix": "read every declarator; demote a source carrying the repo marker to WARN",
+   "verdict_on_criterion": "lint false-red before, green after, red on PF_LINT_MISSPELLED_COMP_FIELD",
+   "status": "FIXED c5c5e430711c2daf550d2bebeb507ecab7405140",
+   "against": "check"
+  },
+  {
+   "id": "RIMMANDRAKE_PLANT_LEANINGSCRUB_GAME_SIDE_FAULTS_AT_STAGE_SIX",
+   "class": "Problem_stage6",
+   "bar": "maker",
+   "bars": [
+    "maker",
+    "fire_maker_witness_trail",
+    "ordered_travel",
+    "ordered_crossing_policy",
+    "cane_fuel",
+    "premium_dead_cane"
+   ],
+   "criterion": "sc_maker, sc_ordered_travel, sc_cane_fuel, sc_economy_production_observer must catch their behaviour faults",
+   "evidence": [
+    "five game-side plants survived every offline suite: PF_GS_WITNESS_IDENTITY_WITHOUT_CONTACT, PF_GS_WITNESS_SEES_THROUGH_WALLS, PF_GS_ROUTE_ALLOWS_AFTER_END, PF_GS_FUEL_CANE_HEAT_ALWAYS, PF_GS_ECONCAPTURE_DROPS_SPLIT_CONSUME (planted_results.jsonl)",
+    "every bar named proves at stage 6; the offline tests reading these files are supports, not deciders"
+   ],
+   "would_pass": "each live scene red on its plant and green on the real build",
+   "smallest_fix": "Stage 6 plants each fault in a test build and runs its scene",
+   "verdict_on_criterion": "undecided offline",
+   "status": "DEFERRED_STAGE_6",
+   "against": "scene",
+   "decided_at": "6",
+   "item": "RIMMANDRAKE_PLANT_LEANINGSCRUB_GAME_SIDE_FAULTS_AT_STAGE_SIX",
+   "plant": "PF_GS_WITNESS_IDENTITY_WITHOUT_CONTACT, PF_GS_WITNESS_SEES_THROUGH_WALLS, PF_GS_ROUTE_ALLOWS_AFTER_END, PF_GS_FUEL_CANE_HEAT_ALWAYS, PF_GS_ECONCAPTURE_DROPS_SPLIT_CONSUME (lane2/planted_faults.json)"
+  },
+  {
+   "id": "RIMMANDRAKE_ALIGN_ECONOMY_FIXTURE_BANK_WITH_PRODUCTION_ROW",
+   "class": "Polish",
+   "bar": "economy_observer",
+   "bars": [
+    "economy_observer"
+   ],
+   "criterion": "economy_observer offline stream stands for production observations",
+   "evidence": [
+    "lane1 row E_FIXTURE_DEFS_SHIPPED: fixture names def RM_SweetlineFeltBank, which ships nowhere; production (RM_EconomyCapture.cs:127) reports the bank as <tree>:bank with field rmSweetlineFeltStore"
+   ],
+   "would_pass": "fixture bank row in the production shape",
+   "smallest_fix": "rename the fixture object to the production row shape",
+   "verdict_on_criterion": "the instrument still accounts correctly; polish only (test 1: no bar goes undecided)",
+   "status": "NOTED_FOR_CONDUCTOR",
+   "against": "check"
+  },
+  {
+   "id": "RIMMANDRAKE_SETTLE_WITNESS_PURSUIT_DROP_AT_SIX_HUNDRED_TICKS",
+   "class": "Polish",
+   "bar": "witness_observer",
+   "bars": [
+    "witness_observer"
+   ],
+   "criterion": "plan.md witness bounds: 'At 600 ticks without ... contact ... drop pursuit'",
+   "evidence": [
+    "lane1 row W_PURSUIT_DROP_BOUNDARY: the kernel drops at 601 ticks, keeps at 600; the builder test pins <=600 kept"
+   ],
+   "would_pass": "drop at 600 if the plan means inclusive",
+   "smallest_fix": ">= instead of > (one tick; agent starting bound, not a quoted number)",
+   "verdict_on_criterion": "one-tick reading of an agent tuning bound; no bar goes undecided",
+   "status": "NOTED_FOR_CONDUCTOR",
+   "against": "mod"
+  }
+ ]
+}
