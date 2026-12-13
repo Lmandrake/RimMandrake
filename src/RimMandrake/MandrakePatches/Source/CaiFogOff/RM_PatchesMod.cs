@@ -19,8 +19,6 @@ namespace RimMandrake.Patches
         public static bool metalStoneNonFlammable = true;
         // RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES (owner 2026-10-16, 2026-11-08): more south draws in front.
         public static bool southDrawsFront = true;
-        // RIMMANDRAKE_HUNT_RR_ANALYSE_STARVING_BESIDE_FOOD: Research Reinvented's research and analysis stop for an urgent need.
-        public static bool researchYieldsToHunger = true;
 
         public override void ExposeData()
         {
@@ -31,7 +29,6 @@ namespace RimMandrake.Patches
             Scribe_Values.Look(ref quietThirdPartyLogSpam, "quietThirdPartyLogSpam", true);
             Scribe_Values.Look(ref metalStoneNonFlammable, "metalStoneNonFlammable", true);
             Scribe_Values.Look(ref southDrawsFront, "southDrawsFront", true);
-            Scribe_Values.Look(ref researchYieldsToHunger, "researchYieldsToHunger", true);
         }
     }
 
@@ -98,14 +95,6 @@ namespace RimMandrake.Patches
                 + "building layer. A pawn still draws over buildings and trees, as in vanilla. Off = vanilla order. "
                 + "Takes effect at once.");
             l.Label(SouthDrawsFrontPatches.Status);
-            l.GapLine();
-            l.CheckboxLabeled("Researchers stop to eat (Research Reinvented)", ref RM_PatchesSettings.researchYieldsToHunger,
-                "Research Reinvented keeps a colonist at the bench until a research or analysis task is finished, which on a "
-                + "costly project can be longer than a colonist can go without food. While this is on, a colonist in one of "
-                + "those tasks checks every 10 seconds for an urgent need, as vanilla reading does, and leaves to eat when "
-                + "hungry; the task keeps its progress and is taken up again. Off = Research Reinvented as it ships. Only "
-                + "matters if Research Reinvented is installed. Takes effect at once.");
-            l.Label(ResearchYieldsToHunger.Status);
             viewHeight = l.CurHeight + 12f;
             l.End();
             Widgets.EndScrollView();
