@@ -10,8 +10,10 @@ design/specs/2026-12-01-work-router/boundary.md, promise hand_launch_is_offered_
 Runs the real work_router and detached_helper.main against a fake snapshot (Gemini and Codex open, Claude open) and a
 fake launcher. Writes no live state.
 """
+import io
 import os
 import sys
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -92,8 +94,13 @@ def t_hand_launch_request_orders_claude():
 
 def t_a_stated_gemini_model_is_refused_by_the_router_with_its_reason():
     """A stated non-Claude model stays a refusal (the launcher cannot start it), and the refusal names why."""
-    rc, calls = _launch_with(_gemini_world(), ["--model", "gemini-4-neon-high"])
+    model = "gemini-4-neon-high"
+    stdout = io.StringIO()
+    with redirect_stdout(stdout):
+        rc, calls = _launch_with(_gemini_world(), ["--model", model])
     assert rc != 0 and not calls, (rc, calls)
+    diagnostic = stdout.getvalue().lower()
+    assert model in diagnostic and "belongs to gemini" in diagnostic and "ordered provider claude" in diagnostic, diagnostic
 
 
 def main():

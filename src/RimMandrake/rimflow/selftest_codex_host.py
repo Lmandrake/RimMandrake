@@ -16,6 +16,9 @@ def t_codex_placement_asks_the_remote_load_and_tools():
     cfg = {"hosts": {"SteveDesktop": {}}, "machine_load_per_core": 1}
     assert CH.place(cfg, hosts, {}, HOT)[0] == "SteveDesktop"
     assert CH.place(cfg, hosts, {"needs": "bridge"}, HOT)[0] is None
+    hosts["SteveDesktop"]["codex"]["pool"] = False
+    assert CH.place(cfg, hosts, {}, HOT)[0] is None
+    hosts["SteveDesktop"]["codex"]["pool"] = True
     hosts["SteveDesktop"]["codex"]["tools"] = False
     assert CH.place(cfg, hosts, {}, HOT)[0] is None
     hosts["SteveDesktop"]["codex"].update(tools=True, load=18)
