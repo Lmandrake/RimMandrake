@@ -1665,8 +1665,9 @@ def t_a_work_desktop_job_with_no_receipt_waits_for_a_worker_pass_before_ringing_
             CL.reconcile_routed(cst2, iid2, t_read_8m, {"control_db": db2})
             assert RC.open_alarms() == [], RC.open_alarms()
 
+            # The room timestamp still predates the send. Only the advertise commit proves a later pass.
             (Path(writer2) / GL.WORKER / "whole_job_room.json").write_text(
-                json.dumps({"protocol": 1, "ready": True, "at": t_pass_after}) + "\n", encoding="utf-8",
+                json.dumps({"protocol": 1, "ready": True, "at": t_adv_before, "load": 3.0}) + "\n", encoding="utf-8",
             )
             git("add", str(GL.WORKER / "whole_job_room.json"), cwd=writer2)
             git("commit", "-q", "-m", "gemini-worker: advertise whole-job room", cwd=writer2, commit_ts=t_pass_after)
