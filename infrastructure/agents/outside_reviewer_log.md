@@ -12486,3 +12486,14 @@ Outcome: CLEAN
 - what: Sealed the prior outside-reviewer clean read of `25eb28e4c2` after `visit_2/rows.jsonl` landed. `fresh_reader.py holds` exited 0 and `mod_built.py check ExplosiveKnockback` read `BUILT`. Ran `visit_fix_reads.py complete ExplosiveKnockback 2 25eb28e4c2`. `visit_fix_reads.py holds` now reads `SOUND` (RC=0).
 - landed: main (`fix_reviews.jsonl` and this log entry)
 - machine: nothing
+
+
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_40363143ED_BESIDE_VISIT   Sun Dec 13 02:16:43 PST 2026
+- files: design/concepts/ExplosiveKnockback/version/in_game/visit_2/fix_reviews.jsonl (sealing prior clean read; no reread of source files)
+- result: CLEAN
+- what: Sealed the prior outside-reviewer clean read of `40363143ed` after `visit_2/rows.jsonl` landed. `fresh_reader.py holds` exited 0 and `mod_built.py check ExplosiveKnockback` read `BUILT`. Ran `visit_fix_reads.py complete ExplosiveKnockback 2 40363143ed`. `visit_fix_reads.py holds` now reads `SOUND` (RC=0).
+- landed: main (`fix_reviews.jsonl` and this log entry)
+- machine: nothing
