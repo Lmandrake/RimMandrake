@@ -23,6 +23,9 @@ import subprocess
 import sys
 import time
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "RimMandrake", "rimflow"))  # rimflow/effort.py, appended: shadows nothing
+import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 FORM = os.path.join(REPO, "chronicle", "record", "FORM.md")
@@ -97,7 +100,7 @@ def extract_json(text):
 
 def call_sonnet(prompt, rid, tmpdir):
     cmd = ["claude", "-p", "--model", "sonnet", "--tools", "", "--output-format", "json",
-           "--no-session-persistence", "--strict-mcp-config", "--system-prompt", SYSTEM]
+           "--no-session-persistence", "--strict-mcp-config", "--system-prompt", SYSTEM] + EF.effort_args("sonnet")
     p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=CALL_DEADLINE_S, cwd=tmpdir)
     model = None
     raw = p.stdout
