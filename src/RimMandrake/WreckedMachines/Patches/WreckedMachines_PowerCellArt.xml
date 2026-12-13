@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texture-only redraw. Core and this mod supply both targets on every load.
+     Core/Defs/ThingDefs_Buildings/Buildings_Special.xml, read 2026-12-13:
+     VanometricPowerCell uses Things/Building/Special/VanometricPowerCell, Graphic_Multi,
+     drawSize (2, 3). Refurbished inherits its size and class from RM_WM_PowerCellBase. -->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VanometricPowerCell"]/graphicData/texPath</xpath>
+        <value>
+          <texPath>WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell</texPath>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="RM_WM_PowerCell_Refurbished"]</xpath>
+        <value>
+          <graphicData>
+            <texPath>WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell</texPath>
+          </graphicData>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

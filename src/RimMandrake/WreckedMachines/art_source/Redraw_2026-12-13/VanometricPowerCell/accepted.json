@@ -1,0 +1,237 @@
+{
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "machine": "VanometricPowerCell",
+  "judge": "Gemini independent blind read, second round",
+  "judge_key": "judge_key.json",
+  "sprite_validation": "sprite_validation.txt",
+  "facing_convention": {
+    "south": "byte-identical copy of north",
+    "west": "horizontal mirror of east"
+  },
+  "slots": [
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "file": "Pristine_north.png",
+      "sha256": "9a5e27f36ec2bf0c32e689559c8a2584b1ddc186b6a1b92eae4809826962d917",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "file": "Pristine_east.png",
+      "sha256": "8457758b526d06367f7b2f4ca2abb631f59d5f0fe08ed068f49aecf85bbec3cb",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "file": "Pristine_south.png",
+      "sha256": "9a5e27f36ec2bf0c32e689559c8a2584b1ddc186b6a1b92eae4809826962d917",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "file": "Pristine_west.png",
+      "sha256": "725fdcd8f93a214db1a1d40fe2f80a1dd60bf37e2fb9de8ace1df11b9f17cf71",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "file": "Wrecked_north.png",
+      "sha256": "d55e5bed75a3fdf95ed01078537a8daee0df7621badaed103fd9bc1a51b6d83a",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "file": "Wrecked_east.png",
+      "sha256": "a1a0c044d9758f80fe976e63b422c766a35f6a597a2708c4a50caec208d7e301",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "file": "Wrecked_south.png",
+      "sha256": "d55e5bed75a3fdf95ed01078537a8daee0df7621badaed103fd9bc1a51b6d83a",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "file": "Wrecked_west.png",
+      "sha256": "bfa63f84c6268da53ae23a187e26f5fb80b00ab7cec1d2cd3ca76a1b9671fe9f",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "file": "Kludged_north.png",
+      "sha256": "c27a819bc54922c3640ad91d9cb670218f8dc25347af9a41af144d99794e9d04",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "file": "Kludged_east.png",
+      "sha256": "681e91c11f91e77f81ea393282681f3333fdefb5afe4e447431b8210a19f75d5",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "file": "Kludged_south.png",
+      "sha256": "c27a819bc54922c3640ad91d9cb670218f8dc25347af9a41af144d99794e9d04",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "file": "Kludged_west.png",
+      "sha256": "96fccc9a077c60a6e59e97d5d9d307c65d2af4bb47fd2304c67a93fbf8223a84",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "file": "Refurbished_north.png",
+      "sha256": "a8875e92daadcac14aed7a1f5f6fee2f2da548351c72c617f460d2ad746019d0",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "file": "Refurbished_east.png",
+      "sha256": "5ca7cfde2f4e848cfc1321c97883314d106f05820bbe821dcbaa44d73fc2e932",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "file": "Refurbished_south.png",
+      "sha256": "a8875e92daadcac14aed7a1f5f6fee2f2da548351c72c617f460d2ad746019d0",
+      "canvas": [
+        256,
+        512
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "file": "Refurbished_west.png",
+      "sha256": "eab69fd33f80f51c53e45a13882ba8ba4b3e30f1a828c73ecd7fa93d1153d260",
+      "canvas": [
+        512,
+        256
+      ],
+      "target": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": false
+    }
+  ]
+}

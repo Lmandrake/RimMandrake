@@ -1,0 +1,78 @@
+{
+  "classifications": {
+    "A": "Refurbished",
+    "B": "Wrecked",
+    "C": "Original",
+    "D": "Kludged"
+  },
+  "per_view": {
+    "A": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clean painterly craft matching Smelter Refurbished: burnished copper tank, brass gauge/valve/insulator assembly, external copper bypass pipe, olive bolted corner patch, and industrial orange lower dial panel clearly show competent permanent lower-tech repair distinct from Original. Unlit, no outlines, clean alpha, no clipping, strong legibility at 32 px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Freshly authored (not rotated) horizontal view with proper top lighting, upright gauge/valve cluster, bottom-channel copper pipe, matching olive corner patch, and front-facing orange dial skirt. Clean alpha, no glow/halos/clipping, immediately readable and distinct at 32 px/cell."
+      }
+    },
+    "B": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clearly reads as a broken dead machine in Smelter Wrecked craft: corroded charred casing, broken top-right corner, jagged breach through the left frame wall and upper cylinder exposing dark tangled cables, cracked lower shell, and damaged vent skirt. Unlit, clean alpha even inside silhouette notches, no clipping, bold dark-cavity silhouette reads cleanly at 32 px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Freshly authored horizontal view (top-lit, not rotated) matching B-north's corroded frame, broken top-right corner, fractured dark cylinder, and large black breach exposing tangled dead wires on the left half. Clean alpha, no glow/halos/clipping, dark cavity separates visibly from the lighter fractured right cylinder at 32 px/cell."
+      }
+    },
+    "C": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Crisp high-tech redraw matching Smelter Pristine craft: chamfered brushed gunmetal frame, smooth dark-steel cylinder with machined end caps and copper collar rings, four bolted clamp brackets, and unlit recessed bottom slot bar. No outlines, glow, halos, or clipping; very sharp silhouette and highlight readability at 32 px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Freshly authored horizontal counterpart (top specular highlight on cylinder, front-facing bottom slot bar, consistent brackets/end caps/copper channels) with clean alpha, no glow/clipping, and high legibility at 32 px/cell."
+      }
+    },
+    "D": {
+      "north": {
+        "verdict": "REDO",
+        "violated": "B2",
+        "quote": "Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes.",
+        "reason": "At 128 px/cell the cloth wraps, rope, dark scrap plates, black hose, and exposed breach clearly depict a kludge, but at 32 px/cell all makeshift additions (murky olive-brown burlap, dark charcoal plate, black hose, tiny muted rust scrap at bottom-right) sit in the same low-contrast dark brown-grey range as the wrecked hull, collapsing into dull mud with no bold readable shapes and confusing it with B (Wrecked). Lacks the high-contrast makeshift accents (e.g., bright hazard plate, bold colored patch/wire, lighter rags/splints) that separate Smelter_Kludged from Smelter_Wrecked.",
+        "fix": "Keep the wrecked hull and unlit cold rendering, but introduce 2-3 bold, higher-value/higher-contrast makeshift elements (such as a brighter yellow-black hazard plate, contrasting red/painted bolted scrap patch, lighter tan rag/rope wraps, or a bright insulated bypass cable) so Kludged reads as bold shapes and separates unmistakably from Wrecked at 32 px/cell."
+      },
+      "east": {
+        "verdict": "REDO",
+        "violated": "B2",
+        "quote": "Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes.",
+        "reason": "At 32 px/cell (roughly 72x40 px), the murky olive-brown cloth wrap, dark grey scrap, black bottom hose, and tiny dull rust sliver collapse into an unreadable low-contrast brown-grey smudge that is very hard to tell apart from B-east (Wrecked) at play zoom.",
+        "fix": "Redraw D-east to match the upgraded high-contrast makeshift repairs from D-north (bold hazard plate, contrasting scrap patch, lighter bindings, or bright bypass cable/hose) so the kludged repairs form clear shapes at 32 px/cell while keeping visible unfixed damage."
+      }
+    }
+  },
+  "one_machine": {
+    "reads_as_one": true,
+    "reason": "All four grades share identical casing proportions, chamfered rectangular housing, central cylindrical core with end caps and side channels, four clamp positions, and camera-facing bottom skirt across both north and east, clearly reading as four states of one vanometric power cell."
+  },
+  "grade_distinction_at_32": {
+    "distinct": false,
+    "reason": "A (Refurbished: warm copper tank + orange panel) and C (Original: sleek cool brushed gunmetal with bright highlight) separate clearly from each other and from B/D at 32 px/cell, but B (Wrecked) and D (Kludged) are too close in dark brown-grey value and silhouette at 32 px/cell\u2014especially in east\u2014causing play-scale grade confusion."
+  },
+  "concerns": [
+    "D (Kludged) loses shape clarity at 32 px/cell in both views (especially east) and blends visually with B (Wrecked) because its wraps, hose, and scrap plates are too dark and low-contrast.",
+    "Minor damage-silhouette inconsistency between views/grades: B-north has a deep jagged notch missing from the left outer frame rail, whereas B-east keeps the outer frame rails mostly continuous (except the broken top-right corner) and D-north restores/retains most of that left outer rail instead of patching over B-north's outer-edge bite.",
+    "Minor detail placement mismatch on A: the external copper pipe rotates 90 deg CCW from left (north) to bottom (east), while the olive-green welded corner patch stays in the top-right corner in both views.",
+    "All four sprites uniformly overhang the yellow 1x2 / 2x1 footprint box by ~10-15% of a cell on all four sides (well inside the 2x3 / 3x2 drawSize canvas with no edge clipping); worth confirming this matches intended adjacent-tile overdraw rather than a strict D3 footprint violation."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/VanometricPowerCell/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/VanometricPowerCell/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "judge_north.png": {
+    "retained": "judge_north_r1.png",
+    "sha256": "65f6e5c2392f517cfaddfdb2692fc37351de355153ae975d5e9bb11ed0c1f0bb"
+  },
+  "judge_east.png": {
+    "retained": "judge_east_r1.png",
+    "sha256": "f8105cbaefab1976d71efcd8a07f2b82ca57c63bad84e7cd357e14d9c968c59a"
+  },
+  "judge_prompt.txt": {
+    "retained": "judge_prompt_r1.txt",
+    "sha256": "d0716a4e33aa9ee77cf92385e073407844794216b8e7c8024bab5053e5923424"
+  },
+  "judge_gemini.txt": {
+    "retained": "judge_gemini_r1.txt",
+    "sha256": "0f6a71c949ddf0ad590de9a9a4096723603350ca93f79a5cc23eb7c3c6c0a8a9"
+  },
+  "Kludged_north.prompt.txt": {
+    "retained": "Kludged_north_r1.prompt.txt",
+    "sha256": "9db0f8398b3e6f5106906706c49f9622763bcc07f096f9a1326add6b9118939b"
+  },
+  "Kludged_east.prompt.txt": {
+    "retained": "Kludged_east_r1.prompt.txt",
+    "sha256": "879d2d0f00f5f9083ce1cb81ec61ccb7c949d2ff013fccd7f699f3b04b8e9a88"
+  }
+}

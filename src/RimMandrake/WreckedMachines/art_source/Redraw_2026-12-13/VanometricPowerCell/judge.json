@@ -1,0 +1,69 @@
+{
+  "classifications": {
+    "A": "Refurbished",
+    "B": "Wrecked",
+    "C": "Original",
+    "D": "Kludged"
+  },
+  "per_view": {
+    "A": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Competent industrial copper/brass boiler core, brass gauge/valve cluster, side copper pipe, olive-green corner plate and riveted orange analog dial panel clearly read as a permanent wrong-tech refurbishment distinct from Original; matches Smelter_Refurbished painted craft with no outline, no glow, clean alpha, no edge clipping, and strong 32px/cell readability."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Independently authored horizontal view (not rotated) with upright central brass gauge/insulator cluster, horizontal copper pipe along the bottom, upright dial on the bottom orange panel, consistent top-lit shading, matching proportions/silhouette, clean alpha, and crisp 32px/cell legibility."
+      }
+    },
+    "B": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Visibly dead, heavily corroded casing with smashed top-right corner, jagged breach tearing open the dark cylinder to expose tangled dead wires, no glow/smoke, clean alpha cutout, no edge clipping, and clear dark-void contrast against the tan ground at 32px/cell without reading as grey mud."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Consistent horizontal wrecked chassis matching B-north's corroded steel, smashed top-right corner, jagged cylinder cavity with tangled wires, and damaged bottom bay; properly authored horizontal lighting/perspective, clean alpha, no clipping, and legible dark breach at 32px/cell."
+      }
+    },
+    "C": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clean freshly painted brushed-steel frame with symmetrical clamping brackets, smooth dark satin cylinder, copper trim rings, and cold unlit recessed bottom slats matching Smelter_Pristine craft; no outline, no glow, clean alpha, no edge clipping, and sharp specular readability at 32px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Properly authored horizontal pristine counterpart matching C-north in brushed-steel finish, cylinder proportions, copper rings, symmetrical clamps, unlit bottom louver bar, and overhead lighting; clean alpha, no clipping, and unmistakable clean-steel read at 32px/cell."
+      }
+    },
+    "D": {
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Built directly over B's broken carcass with makeshift repairs and unresolved damage still in view: dented pale canister wrapped in yellow-black hazard tape and knotted off-white cloth jammed into the jagged breach, crude black ribbed hose along the left, crooked rusty bottom patch, and smashed top-right corner still open; no glow, clean alpha, and high-contrast 32px/cell readability."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Consistent independently authored horizontal kludge with the same damaged frame, open top-right corner, crooked rusted patch on the bottom right, hazard-taped and cloth-bound canister filling the breach, and black ribbed hose routed along the bottom; clean alpha, no clipping, no glow, and distinct 32px/cell read."
+      }
+    }
+  },
+  "one_machine": {
+    "pass": true,
+    "reason": "All four grades share identical outer chamfered chassis proportions, donor footprint registration, central cylindrical core architecture, clamping bracket layout, and recessed bottom bay; D visibly patches B's exact damage pattern, A cleanly replaces the wrecked core inside the same frame, and C presents the intact factory form."
+  },
+  "grade_distinction_at_32": {
+    "pass": true,
+    "reason": "At 32px/cell in both views, all four grades separate immediately by value, hue, and interior silhouette: A reads as warm bright copper with an orange bottom panel, B reads as dark corroded metal with a stark black hole, C reads as clean cool light-grey steel with a smooth specular dark core, and D reads as dark corroded metal filled with a bright pale tan/yellow-black hazard-striped wrapped bundle."
+  },
+  "concerns": [
+    "Minor geometric convention note (non-blocking): between north and east views, the interior cylinder features (A's copper pipe, B's breach, D's hose and drum neck) turn 90 degrees CCW while the corner marker (A's olive patch, B/D's smashed corner) remains at top-right and the control/vent panel stays along the bottom south-facing edge. This works well for RimWorld's fixed south camera and grade recognition, and does not read as an image rotation."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/VanometricPowerCell/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/VanometricPowerCell/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png"
+  ]
+}

@@ -4,92 +4,128 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_east.png",
-   "sha": "d0291cf1db4cec074d79deba8d39a1dfa990a83b935ccb07d24deb3589219100",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_north.png",
-   "sha": "3d7a1e1dfde36aaf3dfe99db29dd3cd9e55d96115db1b294770d6d9493d4ff9f",
-   "tier": "kludged",
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_north.png",
+   "sha": "9a5e27f36ec2bf0c32e689559c8a2584b1ddc186b6a1b92eae4809826962d917",
+   "tier": "pristine",
    "facing": "north",
    "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_south.png",
-   "sha": "3d7a1e1dfde36aaf3dfe99db29dd3cd9e55d96115db1b294770d6d9493d4ff9f",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": "VanometricPowerCell_north.png"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_west.png",
-   "sha": "0b21640797c553615253786bcd7f5f8b8a83ca50f5163fbc03cc2ebc32c1c969",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": "VanometricPowerCell_east.png"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_east.png",
-   "sha": "3566c8aab56fd25de0f2ed233587232c6b22e3a6350363c8e15c40723c2674bb",
-   "tier": "wrecked",
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_east.png",
+   "sha": "8457758b526d06367f7b2f4ca2abb631f59d5f0fe08ed068f49aecf85bbec3cb",
+   "tier": "pristine",
    "facing": "east",
    "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_south.png",
+   "sha": "9a5e27f36ec2bf0c32e689559c8a2584b1ddc186b6a1b92eae4809826962d917",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell_west.png",
+   "sha": "725fdcd8f93a214db1a1d40fe2f80a1dd60bf37e2fb9de8ace1df11b9f17cf71",
+   "tier": "pristine",
+   "facing": "west",
+   "filled_from": "mirror of east"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_north.png",
-   "sha": "10fb5d5245e62183f94f1acc22a2d166657724fba60b2187fdb8b2d6e4baf988",
+   "sha": "d55e5bed75a3fdf95ed01078537a8daee0df7621badaed103fd9bc1a51b6d83a",
    "tier": "wrecked",
    "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_east.png",
+   "sha": "a1a0c044d9758f80fe976e63b422c766a35f6a597a2708c4a50caec208d7e301",
+   "tier": "wrecked",
+   "facing": "east",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_south.png",
-   "sha": "10fb5d5245e62183f94f1acc22a2d166657724fba60b2187fdb8b2d6e4baf988",
+   "sha": "d55e5bed75a3fdf95ed01078537a8daee0df7621badaed103fd9bc1a51b6d83a",
    "tier": "wrecked",
    "facing": "south",
-   "filled_from": "VanometricPowerCell_north.png"
+   "filled_from": "north"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_west.png",
-   "sha": "43f351328fc23be6c3e06b63476bc1493e3cdab412d0e3eadd130f6898d8be9e",
+   "sha": "bfa63f84c6268da53ae23a187e26f5fb80b00ab7cec1d2cd3ca76a1b9671fe9f",
    "tier": "wrecked",
    "facing": "west",
-   "filled_from": "VanometricPowerCell_east.png"
+   "filled_from": "mirror of east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_north.png",
+   "sha": "c27a819bc54922c3640ad91d9cb670218f8dc25347af9a41af144d99794e9d04",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_east.png",
+   "sha": "681e91c11f91e77f81ea393282681f3333fdefb5afe4e447431b8210a19f75d5",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_south.png",
+   "sha": "c27a819bc54922c3640ad91d9cb670218f8dc25347af9a41af144d99794e9d04",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_west.png",
+   "sha": "96fccc9a077c60a6e59e97d5d9d307c65d2af4bb47fd2304c67a93fbf8223a84",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": "mirror of east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_north.png",
+   "sha": "a8875e92daadcac14aed7a1f5f6fee2f2da548351c72c617f460d2ad746019d0",
+   "tier": "refurbished",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_east.png",
+   "sha": "5ca7cfde2f4e848cfc1321c97883314d106f05820bbe821dcbaa44d73fc2e932",
+   "tier": "refurbished",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_south.png",
+   "sha": "a8875e92daadcac14aed7a1f5f6fee2f2da548351c72c617f460d2ad746019d0",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell_west.png",
+   "sha": "eab69fd33f80f51c53e45a13882ba8ba4b3e30f1a828c73ecd7fa93d1153d260",
+   "tier": "refurbished",
+   "facing": "west",
+   "filled_from": "mirror of east"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "agy Gemini independent blind read",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T18:23:06Z"
+  "judged_at": "2026-12-13T22:49:23.062984+00:00"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; existing sprite conformance tools"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C2",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E3",
-  "E4"
- ],
- "reasons": "Both tiers keep the donor's outline and parts: a housing round a capped glass core, side clamps and the lamp row (4 lamps north, 5 east), in the painted rusted-steel register of the smelter set, with no drawn keyline and real alpha. Wrecked is plainly dead: torn holes in the housing, cracked dark glass, unlit lamps. Kludged is sealed and running, per his smelter note: patch plates over the old holes (one plate over the glass on east), spliced cables, one strapped-on box, lit lamps and a glowing green core, and no open breach or fire. North and east agree in palette, detail density and proportion; at 32 px per cell both read as a framed cylinder clearly apart from the tan floor, the Kludged one helped by the green core. The picture overhangs the 1x2 footprint as the def's 2x3 drawSize makes the base game's own picture do, so it is neither overflow of our making nor floating.",
- "notes": []
+ "reasons": "Independent grade/facing KEEP and distinct grades at 32px/cell: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/VanometricPowerCell/judge.json"
 }

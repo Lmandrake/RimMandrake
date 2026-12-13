@@ -1,0 +1,79 @@
+{
+  "generator": "builtin image_gen",
+  "outputs": [
+    {
+      "grade_facing": "Pristine_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-c9e3ff97-d2b5-4049-a0ac-3062fcf0f983.png",
+      "prompt": "Pristine_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Pristine_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-e4f8ab3e-a423-4776-bcae-e690cf59933c.png",
+      "prompt": "Pristine_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Wrecked_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d87cea7d-8116-451b-9f28-39257303d1ef.png",
+      "prompt": "Wrecked_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Wrecked_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-11c470e7-74f9-4255-982e-24c035a5d516.png",
+      "prompt": "Wrecked_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Kludged_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-7855cf2a-83e4-4d1d-86c9-6ea686388a06.png",
+      "prompt": "Kludged_north_r1.prompt.txt",
+      "selected": false,
+      "reason": "first blind judge REDO at 32px/cell; low contrast"
+    },
+    {
+      "grade_facing": "Kludged_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d59f00c0-5fd0-4855-8ffc-3f4d21d4ac30.png",
+      "prompt": "Kludged_east_r1.prompt.txt",
+      "selected": false,
+      "reason": "first blind judge REDO at 32px/cell; low contrast"
+    },
+    {
+      "grade_facing": "Refurbished_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-f2b1e333-49b6-4d20-a3ad-b8d4fda13548.png",
+      "prompt": "Refurbished_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Refurbished_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-8848b109-b400-4d7c-9dfe-041ec687f86a.png",
+      "prompt": "Refurbished_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Kludged_north",
+      "round": 2,
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-04b00890-354c-4551-b661-9483f589926d.png",
+      "prompt": "Kludged_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade_facing": "Kludged_east",
+      "round": 2,
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-74304576-08b5-495c-aa39-8b0a63156789.png",
+      "prompt": "Kludged_east.prompt.txt",
+      "selected": true
+    }
+  ],
+  "facings": {
+    "north": "authored",
+    "east": "authored",
+    "south": "byte copy of north, vanilla reuse convention",
+    "west": "horizontal mirror of east, vanilla reuse convention"
+  },
+  "conform": {
+    "north": "conform_sprite.py reference_north at 256x512",
+    "east": "Source/fit_sprite.py bounded two-axis correction to reference_east at 512x256; no image rotation"
+  }
+}
