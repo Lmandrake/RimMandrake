@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Tests for the SteveDesktop Codex door. No network or model calls."""
 import json
+import os
 import subprocess
 import sys
+import tempfile
+import types
+from unittest.mock import patch
 
-import codex_host as CH
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+import codex_host as CH  # noqa: E402
 
 
 HOT = {"load": 20, "cores": 14}      # Archmagi over a line of 1 per core
@@ -16,6 +21,8 @@ def t_codex_placement_asks_the_remote_load_and_tools():
     cfg = {"hosts": {"SteveDesktop": {}}, "machine_load_per_core": 1}
     assert CH.place(cfg, hosts, {}, HOT)[0] == "SteveDesktop"
     assert CH.place(cfg, hosts, {"needs": "bridge"}, HOT)[0] is None
+    pinned_cfg = dict(cfg, archmagi_only_homes={"machine:Archmagi": "local tools"})
+    assert CH.place(pinned_cfg, hosts, {"home": "machine:Archmagi"}, HOT)[0] is None
     hosts["SteveDesktop"]["codex"]["pool"] = False
     assert CH.place(cfg, hosts, {}, HOT)[0] is None
     hosts["SteveDesktop"]["codex"]["pool"] = True
@@ -23,6 +30,26 @@ def t_codex_placement_asks_the_remote_load_and_tools():
     assert CH.place(cfg, hosts, {}, HOT)[0] is None
     hosts["SteveDesktop"]["codex"].update(tools=True, load=18)
     assert CH.place(cfg, hosts, {}, HOT)[0] is None
+    # room() reuses host_facts load/cores without re-running PowerShell REMOTE_CMD, and still checks codex tools
+    cmds = []
+
+    def ok_tools(argv, **kwargs):
+        cmds.append(argv[-1])
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    got = CH.room("SteveDesktop", 5, runner=ok_tools, load=3.0, cores=18)
+    assert got == {"tools": True, "pool": True, "load": 3.0, "cores": 18}, got
+    assert cmds and "command -v codex" in cmds[-1] and "powershell" not in cmds[-1].lower(), cmds[-1]
+    got_bad = CH.room("SteveDesktop", 5,
+                      runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 1, "", "codex missing"),
+                      load=3.0, cores=18)
+    assert "could_not_look" in got_bad and not got_bad.get("tools"), got_bad
+    # without pre-measured load/cores, room() still measures REMOTE_CMD
+    got_full = CH.room("SteveDesktop", 5,
+                       runner=lambda argv, **kw: (cmds.append(argv[-1])
+                                                  or subprocess.CompletedProcess(argv, 0, "1.5 1.2 1.0 1/100 1\n18\n", "")))
+    assert got_full == {"tools": True, "pool": True, "load": 1.5, "cores": 18}, got_full
+    assert "powershell" in cmds[-1].lower(), cmds[-1]
 
 
 def t_codex_placement_takes_the_machine_with_more_room():
@@ -42,6 +69,43 @@ def t_codex_placement_takes_the_machine_with_more_room():
                         {}, CALM, burst)[0] or "Archmagi"
         burst[host] = burst.get(host, 0) + 1
     assert burst == {"SteveDesktop": 11, "Archmagi": 10}, burst
+    # Real tick gather() path with Archmagi UNDER its load line: gather must still read Codex room so SteveDesktop
+    # takes jobs when it has more room (seen 2026-12-13: gather skipped codex_room whenever Archmagi was under its line)
+    import list_dispatch as LD
+    import list_effect as LE
+    import probe_result as PR
+
+    with tempfile.TemporaryDirectory(prefix="selftest_codex_host_") as tmp:
+        env_keys = ("RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR", "RM_POOL_ROOT", "RM_WORK_BUNDLE_DIR")
+        saved_env = {k: os.environ.get(k) for k in env_keys}
+        for k in env_keys:
+            os.environ[k] = os.path.join(tmp, k.lower())
+        try:
+            gcfg = dict(LD.load_cfg(), hosts={"SteveDesktop": {"max_live": 6}},
+                        codex_lane={"enabled": True, "whole_first": True}, machine_load_per_core=1.25)
+            w = types.SimpleNamespace(items={})
+            seen_room = []
+
+            def fake_room(name, pool_more, load=None, cores=None):
+                seen_room.append((name, pool_more, load, cores))
+                return {"tools": True, "pool": bool(pool_more), "load": load, "cores": cores}
+
+            with patch.object(LE, "_world", lambda observe=None: w), \
+                    patch.object(LD, "host_facts", lambda *a, **k: {
+                        "SteveDesktop": {"live": 0, "pool_more": 10, "load": 3.0, "cores": 18, "gate": True}}), \
+                    patch.object(LD, "_shipped", lambda: gcfg), \
+                    patch.object(LD, "load_now", return_value=PR.value(2.0)), \
+                    patch.object(CH, "room", fake_room):
+                facts = LD.gather({}, 1795800000.0)
+            assert seen_room == [("SteveDesktop", 10, 3.0, 18)], seen_room
+            assert CH.place(gcfg, facts["hosts"], {"needs": "offline"},
+                            {"load": facts["load"], "cores": facts["cores"]})[0] == "SteveDesktop", facts["hosts"]
+        finally:
+            for k, v in saved_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 def t_remote_launches_use_the_synced_checkout_and_one_stable_attempt():

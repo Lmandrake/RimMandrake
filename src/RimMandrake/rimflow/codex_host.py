@@ -114,16 +114,19 @@ def read(host, attempt, runner=subprocess.run):
     return request(host, "host-read", attempt, runner=runner)[0]
 
 
-def room(host, pool_more, runner=subprocess.run):
-    """Use the host's actual tools and OS load before its checkout needs any new code."""
+def room(host, pool_more, runner=subprocess.run, load=None, cores=None):
+    """Use the host's actual tools and OS load before its checkout needs any new code. When `load` and `cores` were
+    already measured in the same tick (`list_dispatch.host_facts`), skip the duplicate remote load probe."""
     import machine_line
 
     target = run_host.door(host)
     if not target:
         return None
+    have_load = (isinstance(load, (int, float)) and not isinstance(load, bool)
+                 and type(cores) is int and cores > 0)
     cmd = ("command -v codex >/dev/null && "
-           "test -f ~/dev/Dispatch/providers/chatgpt/bin/door_agent.py && "
-           "{ " + machine_line.REMOTE_CMD + "; }")
+           "test -f ~/dev/Dispatch/providers/chatgpt/bin/door_agent.py"
+           + ("" if have_load else " && { " + machine_line.REMOTE_CMD + "; }"))
     try:
         answer = runner(run_host._ssh(target, cmd), stdin=subprocess.DEVNULL, capture_output=True,
                         text=True, timeout=SSH_READ_S)
@@ -131,8 +134,11 @@ def room(host, pool_more, runner=subprocess.run):
         return {"could_not_look": str(exc)}
     if answer.returncode:
         return {"could_not_look": (answer.stderr or "the Codex host tools could not be read").strip()}
+    pool_ok = type(pool_more) is int and pool_more > 0
+    if have_load:
+        return {"tools": True, "pool": pool_ok, "load": load, "cores": cores}
     measured = machine_line.parse(answer.stdout)
     if "could_not_look" in measured:
         return measured
-    return {"tools": True, "pool": isinstance(pool_more, int) and pool_more > 0,
+    return {"tools": True, "pool": pool_ok,
             "load": max(measured["load1"], measured["load5"]), "cores": measured["cores"]}

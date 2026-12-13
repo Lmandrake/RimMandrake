@@ -4865,12 +4865,12 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
     # clone pool walk (measured 2026-12-11: about 12 s of a 46 s tick)
     skipped = ("the ticket lane is switched off (%s): %s" % (_one(lane_off, 120), ROOM_NOT_READ)) if lane_off else None
     hosts = host_facts_unread(cfg, on_hosts, skipped) if lane_off else host_facts(cfg, on_hosts)
-    if not lane_off and (cfg.get("codex_lane") or {}).get("whole_first") and machine_load(
-            cfg, load.value if load.ok else None, os.cpu_count())[0]:
+    if not lane_off and (cfg.get("codex_lane") or {}).get("whole_first"):
         from codex_host import room as codex_room
 
         for name, host in hosts.items():
-            host["codex"] = codex_room(name, host.get("pool_more"))
+            host["codex"] = codex_room(name, host.get("pool_more"),
+                                       load=host.get("load"), cores=host.get("cores"))
     return {"items": ordered, "runs": runs, "paused": paused, "systems": systems,
             "intake_handoffs": intake_handoffs, "intake_answers": intake_answers,
             "bundle_handoffs": handoffs,
