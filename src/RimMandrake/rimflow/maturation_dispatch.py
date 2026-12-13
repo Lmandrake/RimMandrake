@@ -8312,8 +8312,7 @@ def carry_step(unit, host, runner=subprocess.run):
     carried). One call per tick while the visit waits."""
     try:
         argv = carry_argv(unit, host)
-        # budget: danger=a hung ssh or a hung host sync holds the tick with no end; class=ssh (hang guard)
-        r = runner(argv, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
+        r = runner(argv, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)  # budget: danger=a hung ssh or host sync holds the tick with no end; evidence=run_host's remote launch runs the same ./sync; longest=6.8s (Archmagi to SteveDesktop ./sync and the step's start, measured 2026-12-13)
     except Exception as e:  # noqa: BLE001  could not look is named, never carried
         return {"act": "unread", "why": "the carry step of %s could not run (%s: %s)" % (unit, type(e).__name__, e)}
     lines = [ln for ln in (r.stdout or "").splitlines() if ln.strip().startswith("{")]
