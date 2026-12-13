@@ -1651,7 +1651,7 @@ def unit_path(base, claude, exists=os.path.exists, isdir=os.path.isdir, globber=
 WIN_PROBE = "/mnt/c/Windows/System32/cmd.exe"
 
 
-def interop_works(sock, timeout=15):
+def interop_works(sock, timeout=5):   # budget: danger=a dead interop socket holds the launch 37 s before it fails; evidence=SteveDesktop 2026-12-13, /run/WSL/1_interop failed cmd.exe after 37.1 s, live sockets ran it in 0.05-0.06 s; longest=0.06s (one measured run)
     """True when a Windows exe runs through this interop socket. A socket can exist and take a connect while every
     exe through it fails "Invalid argument" (/run/WSL/1_interop after a WSL restart, 2026-12-13)."""
     try:
