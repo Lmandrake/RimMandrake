@@ -201,6 +201,52 @@ def t_the_visit_goes_to_the_deployed_game(w):
           "the-visit-goes-to-the-deployed-game: deployed to b, a free again, launched on b (%s)" % dec(rd))
 
 
+def plant_fresh_deploy(w, mod, game):
+    """Another mod's deploy unit that ended since the last tick, with an ok result: its visit is the next act on `game`."""
+    path = os.path.join(w.sd, "state.json")
+    os.makedirs(w.sd, exist_ok=True)
+    os.makedirs(MD.game_deploy_dir(), exist_ok=True)
+    st = MD.read_state(path)
+    unit = "rm-game-deploy-other-%s" % game
+    st.setdefault("mods", {}).setdefault(mod, {})["game_deploy"] = {
+        "unit": unit, "game": game, "kind": "visit", "key": "0.0.0#1", "at": SM.INGAME_CLOCK, "tries": 1}
+    MD._write(path, st)
+    w.active[unit] = False
+    MD._write(os.path.join(MD.game_deploy_dir(), "%s.json" % mod), {
+        "mod": mod, "unit": unit, "game": game, "kind": "visit", "state": "ok", "text": "deployed", "sha": "abc1234",
+        "generation": 7, "paths": []})
+
+
+def t_a_fresh_deploy_keeps_its_game_for_one_tick(w):
+    """The danger: on 2026-12-12, 11:03 to 11:20 PM PST, three mods waited for one free game (ArchBig). Each tick the mod
+    earlier in the list started a new deploy on the game where another mod's deploy had just ended, and that hold made
+    the ended deploy stale: 13 deploy units in 17 minutes and no visit."""
+    plant_fresh_deploy(w, F, "a")
+    rd, _ = w.tick(0, game_instances=["a"])
+    check(not [x for x in w.started if x["game"] == "a"],
+          "a-fresh-deploy-keeps-its-game-for-one-tick: the other mod starts no deploy on it (%s; units %s)" % (
+              dec(rd), w.started))
+    st = MD.read_state(os.path.join(w.sd, "state.json"))
+    at = st["mods"][F]["game_deploy"].get("ended")
+    check(at is not None and MD.game_deploy_first(st, at, [P, F]) == {"a": F}
+          and MD.game_deploy_first(st, at + 60, [P, F]) == {} and MD.game_deploy_first(st, at, [P]) == {},
+          "...for one tick only, and only for a mod that advances (%s)" % st["mods"][F]["game_deploy"])
+    st["mods"][F]["game_deploy"]["stale"] = "another run took a hold"
+    check(MD.game_deploy_first(st, at, [P, F]) == {}, "...and a stale deploy keeps no game")
+    left = MD.deploy_first_games({"_deploy_first": {"a": F}}, P, ["a", "b"])
+    check(left[0] == ["b"] and len(left[1]) == 1 and "goes first" in left[1][0]
+          and MD.deploy_first_games({"_deploy_first": {"a": F}}, F, ["a", "b"]) == (["a", "b"], []),
+          "...the wait names the mod whose visit goes first, and that mod keeps the game (%s)" % (left,))
+
+
+def t_a_fresh_deploy_leaves_the_other_games_open(w):
+    plant_fresh_deploy(w, F, "a")
+    rd, _ = w.tick(0)
+    check(dec(rd) == "live" and len(w.started) == 1 and w.started[0]["game"] == "b",
+          "a-fresh-deploy-leaves-the-other-games-open: the deploy starts on the other game (%s; units %s)" % (
+              dec(rd), w.started))
+
+
 def t_a_failed_deploy_is_the_launch_refusal(w):
     w.tick(0)
     w.finish("fail", "the deploy failed (exit 1: ! FAILED to write Assemblies/X.dll)")
@@ -413,7 +459,8 @@ def t_the_lock_covers_the_plan_too(w):
 def main():
     for t in (t_the_tick_never_waits_on_a_deploy, t_the_mod_reads_live_until_the_deploy_ends,
               t_the_visit_launches_on_the_tick_after, t_a_deploy_takes_no_run_slot, t_the_deploying_game_is_driven,
-              t_the_visit_goes_to_the_deployed_game, t_a_failed_deploy_is_the_launch_refusal,
+              t_the_visit_goes_to_the_deployed_game, t_a_fresh_deploy_keeps_its_game_for_one_tick,
+              t_a_fresh_deploy_leaves_the_other_games_open, t_a_failed_deploy_is_the_launch_refusal,
               t_a_waiting_or_killed_deploy_starts_again, t_a_stale_result_deploys_again, t_the_stale_reading,
               t_a_stale_walk_build_deploys_in_the_unit, t_the_unit_is_its_own, t_the_worker_writes_the_result,
               t_the_lock_covers_the_plan_too):

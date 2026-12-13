@@ -2640,7 +2640,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
     rows, launches = [], []
     mods = st.setdefault("mods", {})
     facts = place_drivers(cfg, st, facts, fx)       # each live driver sits on the game its lock names (idempotent)
-    cfg = base = dict(cfg, _unplaced=unplaced_whys(facts))
+    cfg = base = dict(cfg, _unplaced=unplaced_whys(facts),
+                      _deploy_first=game_deploy_first(st, now, cfg.get("advancing")))
     live_total = occupancy(facts)
     drivers = live_drivers(facts)
     games_of = driver_games(facts)
@@ -4364,6 +4365,31 @@ def deploy_stale(root, res, generation=None):
         if rc == 1 else "git diff exited %d" % rc
 
 
+def game_deploy_first(st, now, advancing):
+    """-> {game: mod}: each game where an advancing mod's deploy ended at THIS tick with an ok, fresh result. That mod's
+    visit is the next act on the game, so for this one tick no other mod starts a deploy there. One tick only: a mod
+    that cannot launch then (slots, load, a hold) keeps no claim, so the game never waits on it.
+    The danger: 2026-12-12, 11:03 to 11:20 PM PST: three mods and one free game; the mod earlier in the list started a
+    deploy on the game where another mod's deploy had just ended, its hold made that deploy stale (deploy_stale), and
+    13 deploy units ran with no visit."""
+    out = {}
+    for mod in advancing or []:
+        gd = ((st.get("mods") or {}).get(mod) or {}).get("game_deploy")
+        res = (gd.get("result") or {}) if isinstance(gd, dict) else {}
+        if (isinstance(gd, dict) and gd.get("ended") == now and res.get("state") == "ok" and not gd.get("stale")
+                and gd.get("game")):
+            out.setdefault(gd["game"], mod)
+    return out
+
+
+def deploy_first_games(cfg, mod, games):
+    """-> (the games `mod` may pick now, a why for each game left to another mod's fresh deploy)."""
+    first = cfg.get("_deploy_first") or {}
+    mine = [g for g in games if first.get(g) in (None, mod)]
+    return mine, ["%s: the deploy of %s ended on it at this tick, so that visit goes first" % (_GN.show(g), first[g])
+                  for g in games if g not in mine]
+
+
 def game_deploy_running(s):
     gd = s.get("game_deploy")
     return gd if isinstance(gd, dict) and gd.get("unit") and not gd.get("ended") else None
@@ -5862,9 +5888,10 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
     gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
     if gd.get("kind") == "share" and str(gd.get("key") or "").startswith(vid + "@") and gd.get("game") in games:
         games = [gd["game"]] + [g for g in games if g != gd["game"]]     # the game its copy was deployed to first
-    game, whys = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game visit %s share" % (f.get("mod"), n),
-                           held, only=only)
-    whys = whys + list(cfg.get("_unplaced") or [])
+    games, left = deploy_first_games(cfg, f.get("mod"), games)
+    game, whys = (pick_game(dict(cfg, game_instances=games), bridge, "%s in-game visit %s share" % (f.get("mod"), n),
+                            held, only=only) if games else (None, []))
+    whys = left + whys + list(cfg.get("_unplaced") or [])
     if not game:
         return no("no game is free: %s" % "; ".join(whys))
     checks, why = share_checks(f, s, vid, game)
@@ -6117,9 +6144,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     ended = game_deploy_ended(cfg, mod, s, "visit", vid)
     if ended and gd.get("game") in games:       # the game the copy was deployed to comes first
         games = [gd["game"]] + [g for g in games if g != gd["game"]]
-    game, whys = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held,
-                           only=only)
-    whys = whys + list(cfg.get("_unplaced") or [])   # a live driver that no lock places is said, never defaulted
+    games, left = deploy_first_games(cfg, mod, games)
+    game, whys = (pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held,
+                            only=only) if games else (None, []))
+    whys = left + whys + list(cfg.get("_unplaced") or [])   # a live driver that no lock places is said, never defaulted
     if not game:
         pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
         put("bridge_held", "%s%sno game is free: %s; %s" % (
