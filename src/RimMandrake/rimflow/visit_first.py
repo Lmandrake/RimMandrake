@@ -69,25 +69,6 @@ def _json(p):
         raise Unreadable("%s: %s: %s" % (os.path.relpath(p, REPO) if p.startswith(REPO) else p, type(e).__name__, e))
 
 
-def _jsonl(p):
-    out = []
-    try:
-        with open(p, encoding="utf-8", errors="replace") as f:
-            for ln in f:
-                ln = ln.strip()
-                if not ln:
-                    continue
-                try:
-                    out.append(json.loads(ln))
-                except ValueError:
-                    continue        # one torn row is no reading of the others
-    except FileNotFoundError:
-        return []
-    except OSError as e:
-        raise Unreadable("%s: %s" % (p, e))
-    return out
-
-
 def _has_exit(summary_path):
     try:
         with open(summary_path, encoding="utf-8", errors="replace") as f:

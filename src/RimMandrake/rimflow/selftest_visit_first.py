@@ -1120,8 +1120,20 @@ def t_replay_avoids_repeated_scans():
         shutil.rmtree(root)
 
 
+def t_dead_jsonl_helper_removed():
+    """Unused _jsonl helper is absent and red_deciders still reads carried rows without it."""
+    check("unused _jsonl helper is removed from visit_first", not hasattr(VF, "_jsonl"),
+          getattr(VF, "_jsonl", None))
+    root = fake_root()
+    try:
+        st = VF.mod_state(root, MOD)
+        check("red_deciders still reads visit rows without _jsonl", sorted(st["red"]) == ["sc_red"], st["red"])
+    finally:
+        shutil.rmtree(root)
+
+
 def main():
-    for t in [t_replay_avoids_repeated_scans, t_replay_time_filters_detect_planted_faults, t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
+    for t in [t_dead_jsonl_helper_removed, t_replay_avoids_repeated_scans, t_replay_time_filters_detect_planted_faults, t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
