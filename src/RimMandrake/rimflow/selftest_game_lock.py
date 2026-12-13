@@ -306,6 +306,35 @@ def t_run_names_in_wslenv_only_what_it_hands_on():
           "run: WSLENV keeps each name CMD does get, a deliberate empty one and the take's generation", r.stdout.strip())
 
 
+def t_a_closed_machine_refuses_a_new_claim():
+    """The danger: a run on Archmagi reached a closed SteveDesktop over ssh and ran a game there through
+    `game_lock.py run` (2026-12-12 11:07 PM PST, an Ignition rehearsal on Steve1), because only the work router read
+    the user's switch `machine_closed.machines`."""
+    bx = Box()
+    import control as C
+    import machine_closed as MC
+    db = bx.env["RM_CONTROL_DB"]
+    C.init(db)
+    MC.close("SteveDesktop", "its disks are being reconfigured", "the Conductor lifts it", said="do NOT launch", p=db)
+    for extra in ((), ("--despite-hold", "why")):
+        r = bx.gl("claim", "a", "--for", "x", *extra, RM_HOST="stevedesktop")
+        check(r.returncode == 3 and MC.CLOSED_MARK in r.stdout and bx.lock() is None,
+              "a claim on a closed machine exits 3 naming the closure (%s)" % (" ".join(extra) or "plain"),
+              r.stdout + r.stderr)
+    r = bx.gl("run", "a", "--for", "x", "--", sys.executable, "-c", "print('RAN')", RM_HOST="stevedesktop")
+    check(r.returncode == 3 and "RAN" not in r.stdout, "run on a closed machine starts no command", r.stdout + r.stderr)
+    s = sleeper()
+    r = bx.gl("claim", "a", "--for", "x", pid=s.pid)
+    check(r.returncode == 0, "the closure of SteveDesktop leaves a claim on Archmagi alone", r.stdout + r.stderr)
+    kill(s)
+    bx.gl("release", "a", "--force", "test")
+    MC.lift("SteveDesktop", said="lift", p=db)
+    s = sleeper()
+    r = bx.gl("claim", "a", "--for", "x", pid=s.pid, RM_HOST="stevedesktop")
+    check(r.returncode == 0, "after the lift the machine takes a claim again", r.stdout + r.stderr)
+    kill(s)
+
+
 def t_his_hold_refuses_with_exit_3():
     bx = Box()
     import control as C
@@ -1025,6 +1054,7 @@ def main():
     t_run_passes_the_data_root_to_cmd()
     t_inherited_run_checks_the_game_and_hold()
     t_his_hold_refuses_with_exit_3()
+    t_a_closed_machine_refuses_a_new_claim()
     t_the_flight_guard_refuses_creature_flyers_only()
     t_an_old_style_hold_is_seen_and_an_old_style_release_frees_it()
     t_release_frees_only_this_process_trees_hold()

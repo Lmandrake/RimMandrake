@@ -394,6 +394,31 @@ def default_seat():
     return (os.environ.get("RIMFLOW_SEAT") or "BENCH").strip().upper()
 
 
+def machine_closed_text():
+    """-> the user's closure of THIS machine (machine_closed.machines), or None. Only a machine that can be closed is
+    asked, so a test box or Archmagi never reads the switch. A switch that cannot be read reads closed.
+    The danger: a run reached a closed SteveDesktop over ssh and ran a game there through `run` (2026-12-12), because
+    only the work router read the switch."""
+    import host_work_switch as HWS
+    if HWS.host_key(game_names.machine()) != "stevedesktop":
+        return None
+    if os.name == "nt" and not os.environ.get("RM_CONTROL_DB"):
+        return None        # Windows Python cannot open the WSL store; the WSL side of `run` has asked already
+    try:
+        import control
+        import machine_closed as MC
+        os.stat(control.db_path())
+    except FileNotFoundError:
+        return None        # no control store on this box at all (pipe_hold reads the same case as no hold)
+    except Exception as e:  # noqa: BLE001
+        return "this machine is closed to new launches by a switch that could not be read: %s: %s" % (type(e).__name__, e)
+    here = HWS.host_key(game_names.machine())
+    for m, t in MC.closed_texts().items():
+        if HWS.host_key(m) == here:
+            return t
+    return None
+
+
 def _admission(g, purpose, seat, flyer, despite, with_owner):
     hold, cause = pipe_hold(g)
     if cause:
@@ -442,6 +467,9 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
         return _res(True, EX_FREE, g, "already held by this process tree (%s pid %s, gen %s)" % (
             cur.get("seat"), (cur.get("identity") or {}).get("pid"), cur.get("generation")),
             generation=cur.get("generation"), reentrant=True)
+    closed = machine_closed_text()   # a NEW take only: a run that already holds the game is not touched
+    if closed:
+        return _res(False, EX_HIS, g, "HIS HOLD: " + closed)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path)
     if r.get("ok"):
