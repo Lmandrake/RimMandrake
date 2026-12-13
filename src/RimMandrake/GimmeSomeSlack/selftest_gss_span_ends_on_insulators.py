@@ -91,6 +91,12 @@ def run(rows, plant=0.0):
     return seen, bad
 
 
+def order_faults(rows):
+    return [key + ": insulators must be ordered left to right"
+            for key, pts in sorted(rows.items())
+            if any(left[0] >= right[0] for left, right in zip(pts, pts[1:]))]
+
+
 def main(argv):
     try:
         rows = table(TABLE)
@@ -98,6 +104,15 @@ def main(argv):
             print("COULD NOT LOOK: want 8 look/def rows of 3 insulators in %s, read %d" % (TABLE, len(rows)))
             return 2
         seen, bad = run(rows)
+        bad += order_faults(rows)
+        if "--plant" in argv:
+            swapped = dict(rows)
+            key = "Industrial/RM_AerialMast"
+            swapped[key] = list(reversed(rows[key]))
+            caught = order_faults(swapped) == [key + ": insulators must be ordered left to right"]
+            print("plant: swapped Industrial mast outer tips: %s" % ("refused" if caught else "NOT CAUGHT"))
+            if not caught:
+                bad.append("the swapped outer tips were not caught")
         if "--plant" in argv:
             pseen, pbad = run(rows, plant=0.09)
             caught = len({b.split(":")[0] for b in pbad})

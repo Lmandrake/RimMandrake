@@ -191,6 +191,19 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         public static void Run()
         {
+            var box = new LaidPiece();
+            box.Decals.Add(new CordDecal(DecalKind.JunctionTin, new V2(10 - StubArt.BoxArm, 10), 0, 1) { Ports = 1 });
+            var lead = new CordStrand { Pts = new List<V2> { new V2(10, 8), new V2(10, 10), new V2(10, 12) } };
+            box.Strands.Add(lead);
+            var world = new CordWorld(20, 20);
+            var pieces = new List<LaidPiece> { box };
+            var optBox = new BuildOptions();
+            var crossing = StubJoins.Joins(world, pieces, optBox, "perpendicular crossing");
+            Check(crossing.Empty + crossing.OffSlope == 1, "a perpendicular crossing does not seat a cord on the stub");
+            lead.Pts = new List<V2> { new V2(8, 10), new V2(10, 10), new V2(12, 10) };
+            var straight = StubJoins.Joins(world, pieces, optBox, "shared straight cord");
+            Check(straight.Empty + straight.OffSlope + straight.OffLine == 0, "an aligned shared cord seats on the stub");
+
             OwnerMap();
             LampsOnTheLine();
             FarWallLamps();

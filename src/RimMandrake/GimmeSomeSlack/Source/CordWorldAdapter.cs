@@ -294,7 +294,7 @@ namespace RimMandrake.GimmeSomeSlack
                 cell => Cell.Dirs4.Count(dir => ConduitAt(cell + dir) != null),
                 cell => map.powerNetGrid.TransmittedPowerNetAt(I(cell)) == net);
             Thing drawn = end.HasValue ? ConduitAt(end.Value) : null;
-            return drawn != null && drawn.def != ThingDefOf.HiddenConduit ? drawn : parent;
+            return drawn != null && !ConduitVisuals.IsOtherConduit(drawn.def) ? drawn : parent;
         }
 
         /// <summary>A final fallback for every machine power comp: when no existing cord reaches it, draw its actual

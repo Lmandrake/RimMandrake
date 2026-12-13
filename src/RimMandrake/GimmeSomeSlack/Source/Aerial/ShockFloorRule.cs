@@ -39,7 +39,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// net or batteries still hold charge above zero; false when a switch is open, batteries are empty, and no
         /// generator is connected.</summary>
         public static bool GridHasPower(double storedEnergyWd, double netSurplusW, bool hasActivePowerSource) =>
-            hasActivePowerSource || storedEnergyWd > 0.01 || netSurplusW > 0.01;
+            hasActivePowerSource || storedEnergyWd > 0 || netSurplusW > 0.01;
 
         /// <summary>True when a shock floor cell is live (emits contacts and sparks): requires Live wires can shock,
         /// Shock floors enabled, and a powered grid.</summary>
@@ -65,7 +65,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static bool DrainOnZap(ref double storedEnergyWd, double netSurplusW, double drawWd = ZapEnergyDrawWd)
         {
             if (drawWd < 0) drawWd = 0;
-            if (storedEnergyWd > 0.01)
+            if (storedEnergyWd > 0)
             {
                 double taken = Math.Min(storedEnergyWd, drawWd);
                 storedEnergyWd = Math.Max(0.0, storedEnergyWd - taken);

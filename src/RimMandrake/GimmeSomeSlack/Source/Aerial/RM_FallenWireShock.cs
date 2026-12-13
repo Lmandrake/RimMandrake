@@ -223,10 +223,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             double before = stored;
             bool ok = ShockFloorRule.DrainOnZap(ref stored, surplusW, ShockFloorRule.ZapEnergyDrawWd);
             double toDraw = before - stored;
-            if (toDraw > 0.001 && net.batteryComps != null && net.batteryComps.Count > 0)
+            if (toDraw > 0 && net.batteryComps != null && net.batteryComps.Count > 0)
             {
                 float rem = (float)toDraw;
-                for (int i = 0; i < net.batteryComps.Count && rem > 0.001f; i++)
+                for (int i = 0; i < net.batteryComps.Count && rem > 0f; i++)
                 {
                     CompPowerBattery bat = net.batteryComps[i];
                     if (bat == null || bat.StoredEnergy <= 0f) continue;

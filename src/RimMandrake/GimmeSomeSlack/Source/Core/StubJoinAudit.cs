@@ -426,8 +426,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     else if (deg > CordEndAudit.SlopeMaxDeg) { a[3]++; r.OffSlope++; r.Bad.Add($"{at}: leaves the stub {deg:0} deg off its slope"); }
                 }
             // a cord lying along a stub under it, its end nearer another piece (two boxes a cell apart share one short cord), also takes it
+            double minAlignment = Math.Cos(CordEndAudit.SlopeMaxDeg * Math.PI / 180);
             foreach (StubArt.Stub st in stubs)
-                if (!taken.ContainsKey(st) && strands.Any(x => x.s.Pts.Any(q => V2.Dist(q, st.T) < CordEndAudit.PosMax)))
+                if (!taken.ContainsKey(st) && strands.Any(x => AlongTip(x.s.Pts, st, minAlignment)))
                     taken[st] = 0;
             foreach (StubArt.Stub st in stubs)
             {
@@ -440,6 +441,17 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 if (pieceUsed || single) { a[4]++; r.Empty++; r.Bad.Add($"{scene} {st.Piece}: stub ({st.U.X:0.##},{st.U.Z:0.##}) drawn with no cord on it"); }
             }
             return r;
+        }
+
+        private static bool AlongTip(List<V2> points, StubArt.Stub stub, double minAlignment)
+        {
+            for (int i = 1; i < points.Count; i++)
+            {
+                V2 a = points[i - 1], b = points[i], delta = b - a;
+                if (Math.Min(V2.Dist(a, stub.T), V2.Dist(b, stub.T)) >= CordEndAudit.PosMax) continue;
+                if (Math.Abs(Dot(delta.Norm(), stub.U)) >= minAlignment) return true;
+            }
+            return false;
         }
 
         private static int[] Kind(JoinRead r, string k)

@@ -115,6 +115,18 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         public static void Run(List<System.Text.Json.JsonElement> oracle = null)
         {
+            var wall = WallScene(Dirs[0], true, false, 1, BlockKind.Wall);
+            CordGraph graph = CordGraph.Reduce(wall);
+            CordNode terminalNode = graph.Nodes.Values.Single(n => n.WallTerminal);
+            V2 face = terminalNode.Face;
+            var wallPiece = new LaidPiece();
+            wallPiece.Strands.Add(new CordStrand { OverFace = true, Pts = new List<V2> { face, face - terminalNode.Into * 0.3 } });
+            wallPiece.Decals.Add(new CordDecal(DecalKind.StubWall, face, 0, 1));
+            wallPiece.Ends.Add(new CordEnd { Tip = face, NetCell = terminalNode.Cell, Wall = true });
+            var faceRead = CordEndAudit.Ends(graph, new List<LaidPiece> { wallPiece }, "over-face-only wall terminal", at => at.Equals(face));
+            Check(faceRead.FitSparks == 1 && faceRead.WallTerminalsLoose == 1,
+                  "an over-face-only wall terminal with a fitting and spark is refused");
+
             // ---- ends: wall and rock entry from each side, corners, runs ending in a wall with and without power, both looks
             int scenes = 0, ends = 0, wallTerminals = 0;
             var all = new CordEndAudit.EndRead();

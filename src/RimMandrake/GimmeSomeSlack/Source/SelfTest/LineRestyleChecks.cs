@@ -494,7 +494,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                   "All connected on the new cord: cord " + cord[0].Look + ", wall lamp " + lamp.Look + " (want Modern for both, battery still its power parent)");
         }
 
-        private static void LampBesideHiddenBranch(bool rejectsHidden)
+        private static void LampBesideBuriedBranch(string buriedDef, bool rejectsBuried)
         {
             var scene = new Scene();
             var world = new CordWorld(60, 60);
@@ -511,7 +511,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             {
                 world.SetConduit(c);
                 world.SetForcedBuried(c);
-                Put(scene, "HiddenConduit", c.X, c.Z, -1);
+                Put(scene, buriedDef, c.X, c.Z, -1);
             }
             var lamp = Put(scene, "StandingLamp", 30, 30, -1);
             lamp.Look = "Industrial";
@@ -526,11 +526,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
             Cell? drawnEnd = HookupPick.PickEnd(machine, parentCell, world.IsConduit, c => HookupPick.Degree(world, c), _ => true);
             P hidden = scene.At((hiddenTip.X, hiddenTip.Z)).Single();
-            lamp.Conn = drawnEnd == hiddenTip && !rejectsHidden ? hidden : parent;
+            lamp.Conn = drawnEnd == hiddenTip && !rejectsBuried ? hidden : parent;
             (List<P> run, List<P> follow) = AllConnected(scene, parent, new Rule());
             foreach (P p in run.Concat(follow)) p.Look = "Modern";
             Check(run.Count == 3 && run.All(p => p.Look == "Modern") && lamp.Look == "Modern",
-                  "All connected beside a hidden branch: exposed cord " + parent.Look + ", standing lamp " + lamp.Look + " (want Modern for both)");
+                  "All connected beside " + buriedDef + ": exposed cord " + parent.Look + ", standing lamp " + lamp.Look + " (want Modern for both)");
         }
 
         private static void CanFail(string what, Rule broken, Func<Tally, int> metric, int maps = 400)
@@ -578,8 +578,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 (hookup.Contains("return end.HasValue ? ConduitAt(end.Value) : parent;") ||
                  hookup.Contains("Thing drawn = end.HasValue ? ConduitAt(end.Value) : null;") && hookup.Contains("? drawn : parent;"));
             LampBuiltBeforeCord(usesDrawnConnection);
-            LampBesideHiddenBranch(usesDrawnConnection &&
-                hookup.Contains("return drawn != null && drawn.def != ThingDefOf.HiddenConduit ? drawn : parent;"));
+            bool rejectsOther = hookup.Contains("!ConduitVisuals.IsOtherConduit(drawn.def)");
+            LampBesideBuriedBranch("HiddenConduit", usesDrawnConnection && (rejectsOther ||
+                hookup.Contains("drawn.def != ThingDefOf.HiddenConduit")));
+            LampBesideBuriedBranch(ForeignUnticked, usesDrawnConnection && rejectsOther);
             Check(lo.Contains("ConduitStyles.LampsHookedTo(") && lo.Contains("x => Neighbours(x).Where(n => IsBridgeConduit(n.def))"),
                   "LampsOf is ConduitStyles.LampsHookedTo over the map's lamps, with the bridges beside each piece");
             string rr = Body(runs, "public int RestyleRun(");

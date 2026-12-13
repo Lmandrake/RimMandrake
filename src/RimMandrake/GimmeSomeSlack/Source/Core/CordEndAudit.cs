@@ -52,6 +52,10 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 if (keep != null && !keep(at)) continue;
                 List<LaidPiece> mine = ps.Where(p => p.Strands.Any(s => s.Pts != null && s.Pts.Count > 1 && !s.OverFace
                     && (V2.Dist(s.Pts[0], at) < EndRadius + 0.2 || V2.Dist(s.Pts[s.Pts.Count - 1], at) < EndRadius + 0.2))).ToList();
+                if (stub && nd.WallTerminal)
+                    mine.AddRange(ps.Where(p => !mine.Contains(p) &&
+                        p.Strands.Any(s => s.OverFace && s.Pts != null && s.Pts.Count > 1 &&
+                            (V2.Dist(s.Pts[0], at) <= EndRadius || V2.Dist(s.Pts[s.Pts.Count - 1], at) <= EndRadius))));
                 if (mine.Count == 0) continue;
                 r.Ends++;
                 int fit = mine.Sum(p => p.Decals.Count(d => Fitting.Contains(d.Kind) && V2.Dist(d.Pos, at) <= EndRadius));

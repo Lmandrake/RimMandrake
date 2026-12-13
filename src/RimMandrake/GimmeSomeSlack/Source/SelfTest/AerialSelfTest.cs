@@ -1511,6 +1511,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         }
             C(linkWrong == 0 && linkCases == 32, $"wire jobs OrderLink matrix: {linkCases} cases read, {linkWrong} wrong (limit 0)");
 
+            string groundLayer = File.ReadAllText(Path.Combine(SwitchFlipChecks.AerialSourceDir(), "SectionLayer_RM_AerialGround.cs"));
+            C(AerialMath.SpanIsPhysicallyUp(SpanState.Unlinking) &&
+              groundLayer.Contains("if (!AerialMath.SpanIsPhysicallyUp(l.state) || l.other == null"),
+              "wire jobs: the ground shadow filter includes a span pending unlink");
+
             // 3. OrderUnlink matrix: existing x wireWorkIsJob
             int unlinkCases = 0, unlinkWrong = 0;
             foreach (SpanState ex in allStates)
@@ -1871,6 +1876,12 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             bool liveAfterDrain = ShockFloorRule.GridHasPower(bat, 0.0, false);
             bool z4 = ShockFloorRule.DrainOnZap(ref bat, 0.0, 40.0);
             double emptyBat = 0.0;
+            double residual = 0.005;
+            bool residualLive = ShockFloorRule.GridHasPower(residual, 0, false);
+            bool residualZap = ShockFloorRule.DrainOnZap(ref residual, 0);
+            C(residualLive && residualZap && residual == 0 && !ShockFloorRule.GridHasPower(residual, 0, false),
+              "shock floor: sub-0.01 Wd powers a final zap and drains to zero");
+
             bool genPowered = ShockFloorRule.DrainOnZap(ref emptyBat, 200.0, 40.0);
             C(z1 && z2 && z3 && Math.Abs(bat) < 1e-6 && !liveAfterDrain && !z4 && genPowered,
               $"shock floor battery drain: 100 Wd -> 3 zaps drained to {bat:0.##} Wd, liveAfterDrain={liveAfterDrain}, 4thZap={z4}, genSurplus={genPowered}");
