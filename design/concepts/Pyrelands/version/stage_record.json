@@ -122,9 +122,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "a8dc9d47f83b9e15fe6ebd325b7ca0beb9181931",
-      "at": "2026-12-06T19:08:55Z",
-      "why": "every exit test passes",
+      "commit": "ff027555bfd9e5944b2ac2eca42b58d26b1068a3",
+      "at": "2026-12-13T19:30:59Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.3.0"
     }
   }
