@@ -1091,7 +1091,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
         (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
-                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider",
+                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
                      "mod-auto-max-live", "seat-window-models", "role-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
@@ -1238,7 +1238,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
-                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider",
+                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
                      "mod-auto-max-live", "seat-window-models", "role-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",

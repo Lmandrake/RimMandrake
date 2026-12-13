@@ -1666,6 +1666,23 @@ def _page_blind_provider():
         return UNM, "UNMEASURED (%s: %s)" % (type(exc).__name__, exc)
 
 
+def _page_in_game_provider():
+    """-> (raw_value_or_UNM, display_word): in-game visit provider from the control store (mod_pipeline.in_game_provider)."""
+    try:
+        sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+        import maturation_dispatch as MD  # noqa: E402
+        ans = MD.read_in_game_provider()
+        if not ans.ok:
+            return UNM, "UNMEASURED (%s)" % ans.cause
+        raw = ans.value if ans.kind == "value" else None
+        if isinstance(raw, dict):
+            summary = ", ".join("%s=%s" % kv for kv in sorted(raw.items()))
+            return raw, summary or MD.in_game_provider({"in_game_provider": raw})
+        return raw, MD.in_game_provider({"in_game_provider": raw})
+    except Exception as exc:  # noqa: BLE001 - unreadable provider is named, never crashes the page
+        return UNM, "UNMEASURED (%s: %s)" % (type(exc).__name__, exc)
+
+
 def _gather_tick(root, live):
     """-> {"mods": [mod]} with each mod's name, runs and boxes made as _gather makes them, and none of the page's other
     sections: held statements, the owner's queue and view, the trend, the restricted section, the non-mod section, the
@@ -1738,6 +1755,7 @@ def _gather(root, live, *, readonly=False):
     bp_raw, bp_word = _page_build_provider()
     sp_raw, sp_word = _page_steward_provider()
     blp_raw, blp_word = _page_blind_provider()
+    igp_raw, igp_word = _page_in_game_provider()
     whole_all, whole_errs = [], {}
     if live:
         try:
@@ -1792,6 +1810,11 @@ def _gather(root, live, *, readonly=False):
         else:
             import maturation_dispatch as MD  # noqa: E402
             m["blind_provider"] = MD.blind_provider({"blind_provider": blp_raw}, m["name"])
+        if igp_raw == UNM:
+            m["in_game_provider"] = UNM
+        else:
+            import maturation_dispatch as MD  # noqa: E402
+            m["in_game_provider"] = MD.in_game_provider({"in_game_provider": igp_raw}, m["name"])
     order = {c: i for i, c in enumerate(COLUMNS)}
     mods.sort(key=lambda m: (m["held"], -order.get(m["column"], -1), m["label"].lower()))
     other = []
@@ -1829,6 +1852,7 @@ def _gather(root, live, *, readonly=False):
             "build_provider": bp_word,
             "steward_provider": sp_word,
             "blind_provider": blp_word,
+            "in_game_provider": igp_word,
             "door_time": door_time(root),
             "bundles": bundle_page(now), "monitor": monitor_page(),
             "offs": offs_page(lf.get("_items"), now=now) if live else None,
@@ -2226,6 +2250,8 @@ def card(m):
         rows.append(row("Steward provider", val(m["steward_provider"])))
     if m.get("blind_provider"):
         rows.append(row("Blind provider", val(m["blind_provider"])))
+    if m.get("in_game_provider"):
+        rows.append(row("In-game provider", val(m["in_game_provider"])))
     lm = val(m["last_move"]) if m["last_move"] == UNM else "%s <span style='color:%s'>%s</span>" % (
         esc(m["last_move"]), DIM, esc(clip(m["last_move_what"], 160)))
     rows.append(row("Last movement", lm))
@@ -2519,6 +2545,8 @@ def pipeline_line(d):
         out.append("Steward/repair provider: %s" % d["steward_provider"])
     if d.get("blind_provider"):
         out.append("Blind cycle provider: %s" % d["blind_provider"])
+    if d.get("in_game_provider"):
+        out.append("In-game visit provider: %s" % d["in_game_provider"])
     return " · ".join(out)
 
 

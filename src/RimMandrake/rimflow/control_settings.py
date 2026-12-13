@@ -49,6 +49,7 @@ STEPS = {
     "mod-build-provider": 2,
     "mod-steward-provider": 2,
     "mod-blind-provider": 2,
+    "mod-in-game-provider": 2,
     "local-generation-park": 2,
     "router-waiting-starts": 2,
     "router-binds": 2,
@@ -1044,6 +1045,29 @@ DECLARATIONS = registry((
                 "while both Claude slots drove games and Gemini on Archmagi had room "
                 "(RIMMANDRAKE_ROUTE_BLIND_CYCLE_TO_ANY_PROVIDER).",
                 "mod-blind-provider", _MOD_PIPE, ("blind_provider",)),
+    Declaration("mod_pipeline.in_game_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
+                "Maturation in-game visits (Stage 6 driver, share runs, and live fixers/holders) start only as Claude "
+                "runs and wait on full Claude run slots unless routed outside Claude (for value gemini: an agy claude- "
+                "model on Archmagi).",
+                "Measured 2026-12-12 10:43 PM PST: GimmeSomeSlack, WreckedMachines and ExplosiveKnockback read "
+                "in_game slots_full while ArchBig stood FREE, agy claude+gpt read 98% week / 97% 5h left, and "
+                "Archmagi had load room for 1 more run (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER).",
+                "mod-in-game-provider", _MOD_PIPE, ("in_game_provider",)),
+    Declaration("mod_pipeline.agy_bridge_min_5h_pct", ValueType("float", bounds=(0.0, 100.0)), 2,
+                "Starting an in-game or bridge job on the agy claude+gpt pool when its 5-hour window is short empties "
+                "the pool mid-visit and stalls a live game session.",
+                "Measured 2026-12-12 (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): two Opus-high jobs empty the "
+                "agy 5-hour pool in about 25 min (~50% per job). Ends no work: the route waits until the pool recovers.",
+                "mod-in-game-provider", _MOD_PIPE, ("agy_bridge_min_5h_pct",)),
+    Declaration("router.launch_providers",
+                ValueType("map", bounds=(0, 64), key_type=ValueType("str", bounds=(1, 64)),
+                          item=ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True)), 2,
+                "Launch kinds in maturation_dispatch.py and list_dispatch.py fall back to Claude only when they lack "
+                "a provider route; one table maps any canonical launch kind to claude, gemini, or codex.",
+                "Conductor order 10:55 PM PST 2026-12-12 (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): fix the "
+                "fourth missing-provider class with one launch-kind-to-provider table covering every kind in both "
+                "dispatchers (ships empty {} so nothing changes until switched on).",
+                "mod-in-game-provider", _LANE, ("launch_providers",)),
     # Its own step: a declaration added to a migrated step has no row and stops that step's readers. The park lives only here (card 2026-12-07 11:26 AM PST:
     # "This belongs only in the control store"); no prose rule restates it.
     Declaration("mod_pipeline.local_generation", ValueType("enum", choices=("parked", "allowed")), 2,
@@ -2291,6 +2315,11 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # Blind cycle (Stages 4 and 5) provider (RIMMANDRAKE_ROUTE_BLIND_CYCLE_TO_ANY_PROVIDER):
     # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.blind_provider gemini --why "..."` routes them.
     (_MOD_PIPE, ("blind_provider",)): None,
+    # In-game visit (Stage 6) provider, 5h pool floor, and unified launch-kind provider table
+    # (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): ships unset (null / {}), never switched on by this change.
+    (_MOD_PIPE, ("in_game_provider",)): None,
+    (_MOD_PIPE, ("agy_bridge_min_5h_pct",)): 50.0,
+    (_LANE, ("launch_providers",)): {},
     # Local generation park (owner 2026-09-05 and 2026-12-07): ships parked; only his word sets it to allowed.
     (_MOD_PIPE, ("local_generation",)): "parked",
     # Automatic live-run count from supply, load and waiting work (RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND):

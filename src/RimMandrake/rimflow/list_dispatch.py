@@ -2635,6 +2635,81 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     put("router_waits", "refused: Claude never starts a picture job (%s)" % (
                         WR.format_reservation(res) if res else "reserved to Codex"))
                     continue
+        special_kind = (
+            "list.chain_take" if ctake else
+            "list.bundle_recovery" if (solo and not close_fix) else
+            "list.close_fix" if close_fix else
+            "list.judge" if judge else
+            "list.lane_cause" if offer else
+            "list.take" if (take and not dline) else
+            "list.repair_check" if repair else
+            "list.live_check" if game else None
+        )
+        if special_kind and (cfg.get("launch_providers") or (special_kind == "list.live_check" and cfg.get("in_game_provider"))):
+            import gemini_lane as GL
+            import launch_providers as LP
+            import whole_jobs as WJ
+
+            sprov = LP.resolve(special_kind, cfg=cfg)
+            if sprov != LP.DEFAULT_PROVIDER:
+                smodel = None
+                if game:
+                    if sprov != "gemini":
+                        put("provider_waits", "%s needs %s and provider %s cannot drive the bridge; not falling back to Claude"
+                            % (special_kind, game, sprov))
+                        continue
+                    smodel = GL.bridge_claude_model()
+                    if not smodel:
+                        put("provider_waits", "%s found no runnable claude- model in 'agy models'; not falling back to Claude"
+                            % special_kind)
+                        continue
+                    pools = facts.get("agy_pools")
+                    if pools is not None:
+                        pwhy = GL.agy_bridge_pool_wait(pools, now, min_5h_pct=cfg.get("agy_bridge_min_5h_pct"))
+                        if pwhy:
+                            put("pool_wait", pwhy)
+                            continue
+                shost = WJ.ARCH if (only or game) else None
+                row.update(whole_job=True, provider=sprov, model=smodel or sprov, cap=0,
+                           **({"host": shost} if shost else {}))
+                if ctake:
+                    row.pop("judge", None)
+                    row.update(run_n=len(done) + 1, kind="chain_take")
+                    put("launch", "a chain take run (%s whole job on Archmagi): %s" % (sprov, special_kind))
+                elif solo and not close_fix:
+                    row.update(run_n=recovery["try"], handoff=recovery, kind=BUNDLE_RUN_ROUTES[recovery["route_row"]])
+                    put("launch", "bundle recovery (%s whole job): %s" % (sprov, recovery["next_act"]))
+                elif judge:
+                    if game:
+                        games_taken.add(game)
+                    row.update(run_n=len(work) + 1, kind="judge", **({"game": game} if game else {}))
+                    put("judge", "judge run %d (%s whole job): %s" % (
+                        len(work) + 1, sprov, _one((it.get("route") or {}).get("ask"), 160)))
+                elif offer:
+                    row.update(run_n=len(work) + 1, kind="lane_cause", lane_cause=lc["ended"])
+                    put("launch", "Work run %d (%s whole job): lane cause diagnosis" % (len(work) + 1, sprov))
+                elif take:
+                    row.update(run_n=len(work) + 1, kind="take", take=it.get("wait_reason") or "no reason given")
+                    put("launch", "Work run %d, a take run (%s whole job)" % (len(work) + 1, sprov))
+                else:
+                    row.update(run_n=len(work) + 1)
+                    if game:
+                        games_taken.add(game)
+                        row["game"] = game
+                    if repair:
+                        row["repair_check"] = repair
+                    if close_fix:
+                        repair_msg = LE.same_run_refusal(iid, close_fix)
+                        row.update(kind="close_fix", close_fix=close_fix, close_cause=close_cause,
+                                   close_episode=close_episode)
+                        if close_handoff_rec:
+                            row.update(close_handoff=close_handoff_rec, close_handoff_repair=close_handoff_repair)
+                        if repair_msg:
+                            row["close_repair"] = repair_msg
+                    put("launch", "Work run %d (%s whole job via router.launch_providers[%s])" % (
+                        len(work) + 1, sprov, special_kind))
+                launches.append(iid)
+                continue
         if facts.get("claude_lean") and not row.get("router") and not (cs["pending"] and cs["pending"]["provider"] == "claude"):
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
                     else CL.claude_keeps(iid, it))
@@ -5695,6 +5770,47 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
                                      + ([it["shape_unit"]] if it.get("shape_unit") else []))
         else:
             brief = brief_text(iid, it, row)
+        if row.get("whole_job"):
+            import whole_jobs as WJ
+            prov = row.get("provider") or "gemini"
+            do_send = fx.get("whole_send") or WJ.send
+            skw = {"brief": brief}
+            if row.get("host"):
+                skw["host"] = row["host"]
+            if row.get("game"):
+                skw["model"] = row.get("model")
+                skw["game"] = row["game"]
+                skw["wake_on_end"] = True
+            try:
+                res = do_send(iid, prov, **skw)
+            except Exception as exc:  # noqa: BLE001 - never fall back to Claude
+                res = {"item": iid, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+            ok = isinstance(res, dict) and res.get("decision") == "queued"
+            unit = (res.get("unit") or ("whole-job:" + iid)) if ok else None
+            text = (res.get("why") if isinstance(res, dict) else None) or "whole-job send refused"
+            s.pop("told", None)
+            attempt = {"at": now, "unit": unit, "model": row.get("model") or prov, "cap": 0,
+                       "provider": prov, "whole_job": True,
+                       **({"host": row["host"]} if row.get("host") else {}),
+                       "kind": row.get("kind") or "work",
+                       **({"close_cause": row["close_cause"]} if row.get("close_cause") else {}),
+                       **({"close_episode": row["close_episode"]} if "close_episode" in row else {}),
+                       "failed": None if ok else "never started: " + _one(text, 400)}
+            s.setdefault("attempts", []).append(attempt)
+            if ok:
+                row.update(decision="launched", unit=unit)
+                if row.get("handoff"):
+                    rec = row["handoff"]
+                    attempt["bundle_handoff"] = rec
+                    if rec.get("from_inbox", True):
+                        row["settle_bundle"] = rec["key"], (rec["to"], "%s started as %s" % (row["kind"], unit))
+                if row.get("close_handoff"):
+                    rec = row["close_handoff"]
+                    attempt["close_handoff_key"] = rec["key"]
+                    row["settle_close"] = (iid, "close_fix started as %s (%s)" % (unit, row.get("close_cause") or rec["kind"]))
+            else:
+                row.update(decision="launch_failed", why=_one(text, 300))
+            continue
         # a row that decide launched past the ticket's park by the tick's own rule (an aged endless block, the steward's
         # lane-cause offer): the run's own `rimflow claim` of this one ticket passes the door (start_check.ENV)
         pk = SC.check_facts(it, now)
@@ -5876,6 +5992,14 @@ def _tick(cfg, apply, fx=None, now=None, only=None):
         fcntl.flock(lock, fcntl.LOCK_EX)
     try:
         st = _read(os.path.join(d, "state.json"), {})     # a dry tick reads it and writes nothing
+        if "launch_providers" in fx:
+            lp_v = fx["launch_providers"]() if callable(fx["launch_providers"]) else fx["launch_providers"]
+            cfg = dict(cfg, launch_providers=lp_v)
+        elif "launch_providers" not in cfg:
+            import launch_providers as LP
+            lp_ans = LP.read_launch_providers()
+            if lp_ans.ok and lp_ans.kind == "value":
+                cfg = dict(cfg, launch_providers=lp_ans.value)
         off_all = None if only else lane_off(fx)    # a run-now is the Conductor's act and reads every gate
         facts = (fx["facts"](st) if "facts" in fx else
                  gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply, lane_off=off_all))

@@ -68,18 +68,25 @@ def request(host, command, packet=None):
     return result
 
 
-def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None, sealed_steward=None):
-    """build_mod: the mod of a Stage 3 build or blind cycle that the Maturation tick sends; the route never places it
-    on the Work Desktop (place). sealed_steward: optional sealed Steward's decisions text for a blind cycle, written
-    to {job}/steward_decisions.sealed.md outside prompt.md so the blind judge never reads it before lane 1."""
+def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None, sealed_steward=None,
+         game=None, wake_on_end=False):
+    """build_mod: the mod of a Stage 3 build, blind cycle, or in-game visit that the Maturation tick sends; the route
+    never places it on the Work Desktop (place). sealed_steward: optional sealed Steward's decisions text for a blind
+    cycle, written to {job}/steward_decisions.sealed.md outside prompt.md so the blind judge never reads it before lane
+    1. game: optional Archmagi game instance letter ('a'|'b') for an in-game/bridge job claimed via game_lock.py.
+    wake_on_end: True to post the Conductor run-end wake (run_end_wake.post) when the job ends."""
     if local_host() == ARCH:
         return CL.send(item, brief, sandbox, provider=provider, model=model, routed=True, host=host,
-                       build_mod=build_mod, sealed_steward=sealed_steward)
+                       build_mod=build_mod, sealed_steward=sealed_steward, game=game, wake_on_end=wake_on_end)
     packet = dict(item=item, provider=provider, brief=brief, host=host, sandbox=sandbox, model=model)
     if build_mod:
         packet["build_mod"] = build_mod
     if sealed_steward:
         packet["sealed_steward"] = sealed_steward
+    if game:
+        packet["game"] = game
+    if wake_on_end:
+        packet["wake_on_end"] = True
     return request(ARCH, "send", packet)
 
 
@@ -103,7 +110,7 @@ def missing_provider_refusal(host, provider, reading, *, needs="offline"):
     why = str(reading.get("why") or "")
     if not (reading.get("missing_provider") or any(phrase in why for phrase in MISSING_PROVIDER_REASONS)):
         return None
-    if needs == "bridge":
+    if needs in BRIDGE_NEEDS:
         alternatives = [ARCH] if host != ARCH else []
     elif provider == "gemini":
         alternatives = [h for h in (ARCH, WORK_DESKTOP) if h != host]
@@ -162,6 +169,9 @@ def room_refusal(cfg, reading):
     return why
 
 
+BRIDGE_NEEDS = ("bridge", "game-up")
+
+
 def allows_bridge(provider, model, host=None):
     from gemini_lane import is_claude_model, usable_model
 
@@ -173,7 +183,7 @@ def place(cfg, item, provider, preferred=None, room=read_room, *, model=None, bu
     mod's, and never a Stage 3 build that names its mod (build_mod; its ticket has no home, so mod_work reads none)."""
     candidates, reasons = [], []
     needs = item.get("needs") or "offline"
-    if needs == "bridge":
+    if needs in BRIDGE_NEEDS:
         if not allows_bridge(provider, model, preferred):
             why = ("bridge work on an agy claude- model runs on Archmagi only"
                    if provider == "gemini" and preferred not in (None, ARCH)
@@ -219,7 +229,7 @@ def refusal(facts, iid, provider, now, *, model=None, host=None, build_mod=None)
     park = SC.check_facts(item, now, starter=provider)
     needs = item.get("needs") or "offline"
     needs_why = None
-    if needs == "bridge":
+    if needs in BRIDGE_NEEDS:
         if provider == "gemini" and is_claude_model(model) and usable_model(model):
             if host not in (None, ARCH):
                 needs_why = "bridge work on an agy claude- model runs on Archmagi only"
@@ -253,7 +263,8 @@ def pickup(packet):
     now = time.time()
     model = packet.get("model") or (rec.get("request") or {}).get("model")
     build_mod = packet.get("build_mod") or (rec.get("request") or {}).get("build_mod")
-    why = refusal(CL.mod_facts(iid, now, build_mod), iid, provider, now, model=model, host=packet.get("host"),
+    facts = CL.mod_facts(iid, now, build_mod)
+    why = refusal(facts, iid, provider, now, model=model, host=packet.get("host"),
                   build_mod=build_mod)
     if not why and provider == "codex":
         allowed, reason = CL.share(CL.read_advice())
@@ -261,7 +272,12 @@ def pickup(packet):
     elif not why and provider == "gemini":
         import gemini_lane as GL
 
-        why = GL.pool_room_refusal(GL.pool_of(model), GL.read_augur_pools(now), now)
+        pools = GL.read_augur_pools(now)
+        rec_req = rec.get("request") or {}
+        if packet.get("game") or rec_req.get("game") or (facts.get("items") or {}).get(iid, {}).get("needs") in BRIDGE_NEEDS:
+            why = GL.agy_bridge_pool_wait(pools, now)
+        else:
+            why = GL.pool_room_refusal(GL.pool_of(model), pools, now)
     return {"why": why}
 
 
@@ -480,8 +496,12 @@ def end_facts_of(unit, rec, now):
 
 
 def quiet_build_end(status, request, has_copy_error):
-    """True when a tick-sent mod build (request.build_mod set) ended done with no copy error and needs no Conductor line."""
-    return status == "done" and bool(str((request or {}).get("build_mod") or "").strip()) and not has_copy_error
+    """True when a tick-sent offline mod build (request.build_mod set, not a game/wake job) ended done with no copy
+    error and needs no Conductor line."""
+    req = request or {}
+    if req.get("game") or req.get("wake_on_end"):
+        return False
+    return status == "done" and bool(str(req.get("build_mod") or "").strip()) and not has_copy_error
 
 
 def ticket_kind(iid):
@@ -597,6 +617,29 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts, handoff=handoff)
     if (result or {}).get("never_started"):
         ended["never_started"] = True       # handed back before pickup: the Maturation tick spends no try on it
+    if request.get("wake_on_end") or request.get("game"):
+        try:
+            import run_end_wake as REW
+            rep_text = ""
+            jdir = job_rec.get("job")
+            if jdir:
+                for fname in ("DONE.md", "RESULT.md"):
+                    fpath = Path(jdir) / fname
+                    if fpath.is_file():
+                        rep_text = fpath.read_text(encoding="utf-8", errors="replace").strip()
+                        if rep_text:
+                            break
+            if not rep_text:
+                rep_text = why or status
+            rep_status = "value" if status == "done" and rep_text else ("failed" if status != "done" else "empty")
+            wake_state = "success" if status == "done" else status
+            REW.post(
+                unit, wake_state, location, item=iid, owed="",
+                report={"status": rep_status, "text": rep_text, "why": ""},
+                now=when if isinstance(when, (int, float)) else now,
+            )
+        except Exception as exc:  # noqa: BLE001 - wake failure never loses the recorded end
+            print(f"whole_jobs: run_end_wake failed for {unit}: {exc}", file=sys.stderr)
     try:
         import gemini_lane as GL
         import route_journal as RJ
@@ -719,67 +762,111 @@ def run(packet):
         if why:
             return dict(state="queued", reason=why)
     unit = unit_of(packet)
-    job = job_root() / packet["attempt"].rsplit("-", 1)[-1]
-    job.mkdir(parents=True, exist_ok=False)
-    (job / "item.txt").write_text(iid + "\n", encoding="utf-8")
-    if provider == "gemini":
-        import effort as EF
-        import gemini_lane as GL
-        g_model = packet.get("model")
-        g_effort = packet.get("effort")
-        if not (g_model and GL.is_claude_model(g_model) and GL.usable_model(g_model)):
-            rm, reff, rerr = EF.resolve_model("gemini", g_model, g_effort)
-            if rerr is None:
-                g_model, g_effort = rm, reff
-        (job / "model.txt").write_text((g_model or GL.DEFAULT_MODEL) + "\n", encoding="utf-8")
-        if g_effort:
-            (job / "effort.txt").write_text(str(g_effort) + "\n", encoding="utf-8")
-        model = g_model or model
-    else:
-        (job / "whole.txt").touch()
-        (job / "sandbox.txt").write_text((packet.get("sandbox") or "danger-full-access") + "\n", encoding="utf-8")
-        for name in ("model", "effort"):    # router or climb names its model and effort (effort.py)
-            if packet.get(name):
-                (job / f"{name}.txt").write_text(str(packet[name]) + "\n", encoding="utf-8")
-    (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
-    if packet.get("sealed_steward"):
-        (job / "steward_decisions.sealed.md").write_text(str(packet["sealed_steward"]), encoding="utf-8")
-    meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now,
-                **({"effort": packet.get("effort")} if packet.get("effort") else {}))
-    if provider == "gemini":
-        from gemini_lane import pool_of
-        meta.update(model=model, account=pool_of(model))
-    LD._write(str(job / "run.json"), meta)
+    game = packet.get("game")
+    claimed_game = None
+    lock_info = None
+    if game:
+        import game_lock as GLOCK
+        purpose = f"{packet.get('build_mod') or iid} in-game visit ({unit})"
+        rc_lock, lock_info = GLOCK.claim(game, purpose, seat="BENCH")
+        if rc_lock != 0:
+            lock_line = lock_info.get("line") if isinstance(lock_info, dict) else str(lock_info)
+            return dict(state="queued", reason=f"game {game} lock not claimed: {lock_line}")
+        claimed_game = game
+    saved_game_env = {}
     try:
-        import gemini_lane as GL
-        import route_journal as RJ
-        jmodel = model or (GL.DEFAULT_MODEL if provider == "gemini" else None)
-        jacct = meta.get("account") or ("codex" if provider == "codex" else GL.pool_of(jmodel))
-        RJ.safe_record_start(
-            job=iid,
-            kind=packet.get("kind") or ("gemini" if provider == "gemini" else "build"),
-            machine=host,
-            harness="agy" if provider == "gemini" else provider,
-            provider=provider,
-            model=jmodel,
-            effort=packet.get("effort"),
-            account=jacct,
-            unit=unit,
-            why_chosen=packet.get("route_reason") or "whole_jobs.run",
-            climb_step=packet.get("climb_step") or 0,
-            launch_source="whole_jobs",
-            now=now,
-        )
-    except Exception as exc:  # noqa: BLE001
-        print(f"route_journal: whole_jobs start failed for {unit}: {exc}", file=sys.stderr)
-    os.environ[ROUTE_ENV] = f"{iid}: {provider}"
-    os.environ["RIMFLOW_SEAT"] = "BENCH"
-    os.environ["RM_ROLE_UNIT"] = unit
-    runner = run_codex_job if provider == "codex" else run_gemini_job
-    try:
-        result = runner.run(str(job))
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        result = dict(ok=False, state=str(exc), outcome="hang guard" if isinstance(exc, subprocess.TimeoutExpired) else "error")
+        job = job_root() / packet["attempt"].rsplit("-", 1)[-1]
+        job.mkdir(parents=True, exist_ok=False)
+        (job / "item.txt").write_text(iid + "\n", encoding="utf-8")
+        if provider == "gemini":
+            import effort as EF
+            import gemini_lane as GL
+            g_model = packet.get("model")
+            g_effort = packet.get("effort")
+            if not (g_model and GL.is_claude_model(g_model) and GL.usable_model(g_model)):
+                rm, reff, rerr = EF.resolve_model("gemini", g_model, g_effort)
+                if rerr is None:
+                    g_model, g_effort = rm, reff
+            (job / "model.txt").write_text((g_model or GL.DEFAULT_MODEL) + "\n", encoding="utf-8")
+            if g_effort:
+                (job / "effort.txt").write_text(str(g_effort) + "\n", encoding="utf-8")
+            model = g_model or model
+        else:
+            (job / "whole.txt").touch()
+            (job / "sandbox.txt").write_text((packet.get("sandbox") or "danger-full-access") + "\n", encoding="utf-8")
+            for name in ("model", "effort"):    # router or climb names its model and effort (effort.py)
+                if packet.get(name):
+                    (job / f"{name}.txt").write_text(str(packet[name]) + "\n", encoding="utf-8")
+        (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
+        if packet.get("sealed_steward"):
+            (job / "steward_decisions.sealed.md").write_text(str(packet["sealed_steward"]), encoding="utf-8")
+        meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now,
+                    **({"effort": packet.get("effort")} if packet.get("effort") else {}),
+                    **({"game": claimed_game} if claimed_game else {}))
+        if provider == "gemini":
+            from gemini_lane import pool_of
+            meta.update(model=model, account=pool_of(model))
+        LD._write(str(job / "run.json"), meta)
+        try:
+            import gemini_lane as GL
+            import route_journal as RJ
+            jmodel = model or (GL.DEFAULT_MODEL if provider == "gemini" else None)
+            jacct = meta.get("account") or ("codex" if provider == "codex" else GL.pool_of(jmodel))
+            RJ.safe_record_start(
+                job=iid,
+                kind=packet.get("kind") or ("gemini" if provider == "gemini" else "build"),
+                machine=host,
+                harness="agy" if provider == "gemini" else provider,
+                provider=provider,
+                model=jmodel,
+                effort=packet.get("effort"),
+                account=jacct,
+                unit=unit,
+                why_chosen=packet.get("route_reason") or "whole_jobs.run",
+                climb_step=packet.get("climb_step") or 0,
+                launch_source="whole_jobs",
+                now=now,
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"route_journal: whole_jobs start failed for {unit}: {exc}", file=sys.stderr)
+        os.environ[ROUTE_ENV] = f"{iid}: {provider}"
+        os.environ["RIMFLOW_SEAT"] = "BENCH"
+        os.environ["RM_ROLE_UNIT"] = unit
+        if claimed_game:
+            import game_lock as GLOCK
+            aimed = GLOCK.aim_env(claimed_game, dict(os.environ))
+            aimed["RM_GAME_INSTANCE"] = str(claimed_game)
+            aimed["RM_DRIVER_PID"] = str(os.getpid())
+            gen = lock_info.get("generation") if isinstance(lock_info, dict) else None
+            if gen is not None:
+                aimed[GLOCK.GEN_ENV] = str(gen)
+                aimed[GLOCK.GAME_ENV] = str(claimed_game)
+                names = [n for n in aimed.get("WSLENV", "").split(":") if n]
+                for name in (GLOCK.GEN_ENV, GLOCK.GAME_ENV, "RM_GAME_INSTANCE"):
+                    if name not in names:
+                        names.append(name)
+                aimed["WSLENV"] = ":".join(names)
+            for k, v in aimed.items():
+                if os.environ.get(k) != v:
+                    saved_game_env[k] = os.environ.get(k)
+                    os.environ[k] = v
+        runner = run_codex_job if provider == "codex" else run_gemini_job
+        try:
+            result = runner.run(str(job))
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            result = dict(ok=False, state=str(exc), outcome="hang guard" if isinstance(exc, subprocess.TimeoutExpired) else "error")
+    finally:
+        for k, prev in saved_game_env.items():
+            if prev is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = prev
+        if claimed_game:
+            try:
+                import game_lock as GLOCK
+                GLOCK.release(claimed_game)
+            except Exception as exc:  # noqa: BLE001 - process-keyed lock also clears on process exit
+                print(f"whole_jobs: game_lock release failed for {claimed_game}: {exc}", file=sys.stderr)
     detail = result.get("state") or str(result.get("run", ""))
     outcome = result.get("outcome")
     if not outcome:

@@ -877,11 +877,23 @@ def t_agy_claude_whole_job_takes_bridge_on_archmagi_only():
                         fx=dict(fx, agy_pools=lambda _: closed_claude), now=NOW, routed=True)
         assert reply["decision"] == "queued" and GL.CLAUDE_POOL in reply["why"] and not launched, reply
 
-        # Reset and verify open claude+gpt with exhausted gemini pool admits on Archmagi only.
+        # Short 5-hour agy claude+gpt pool waits (queues), never fails or falls back.
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
+        short_5h_claude = {
+            GL.POOL: {"source": "MEASURED", "week_pct_left": 0.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
+            GL.CLAUDE_POOL: {"source": "MEASURED", "week_pct_left": 96.0, "week_resets_at": WR.AP.iso(NOW + 36000),
+                             "session_pct_left": 20.0, "session_resets_at": WR.AP.iso(NOW + 3600), "stale": False},
+        }
+        reply = CL.send(ITEM, provider="gemini", model="claude-opus-5-5-high", cfg=cfg,
+                        fx=dict(fx, agy_pools=lambda _: short_5h_claude), now=NOW, routed=True)
+        assert reply["decision"] == "queued" and "5-hour" in reply["why"] and not launched, reply
+
+        # Reset and verify open claude+gpt with sufficient 5-hour remainder and exhausted gemini pool admits on Archmagi only.
         LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
         open_claude = {
             GL.POOL: {"source": "MEASURED", "week_pct_left": 0.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
-            GL.CLAUDE_POOL: {"source": "MEASURED", "week_pct_left": 96.0, "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False},
+            GL.CLAUDE_POOL: {"source": "MEASURED", "week_pct_left": 96.0, "week_resets_at": WR.AP.iso(NOW + 36000),
+                             "session_pct_left": 97.0, "session_resets_at": WR.AP.iso(NOW + 18000), "stale": False},
         }
         reply = CL.send(ITEM, provider="gemini", model="claude-opus-5-5-high", cfg=cfg,
                         fx=dict(fx, agy_pools=lambda _: open_claude), now=NOW, routed=True)
@@ -890,12 +902,20 @@ def t_agy_claude_whole_job_takes_bridge_on_archmagi_only():
         _, packet = launched[0]
         assert packet["model"] == "claude-opus-5-5-high" and packet["account"] == GL.CLAUDE_POOL, packet
 
-        # Pickup authority on Archmagi re-admits the bridge packet with its claude- model.
+        # Pickup authority on Archmagi re-admits the bridge packet with its claude- model when 5-hour pool is open,
+        # and waits when the 5-hour pool is short.
         with patch.object(WJ, "local_host", return_value=WR.ARCH), \
-                patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}):
+                patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+                patch.object(GL, "read_augur_pools", return_value=open_claude):
             claim = dict(item=ITEM, provider="gemini", model="claude-opus-5-5-high",
                          attempt=packet["attempt"], host=WR.ARCH)
             assert WJ.pickup(claim) == {"why": None}, WJ.pickup(claim)
+        with patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+                patch.object(GL, "read_augur_pools", return_value=short_5h_claude):
+            claim = dict(item=ITEM, provider="gemini", model="claude-opus-5-5-high",
+                         attempt=packet["attempt"], host=WR.ARCH)
+            assert "5-hour" in (WJ.pickup(claim).get("why") or ""), WJ.pickup(claim)
 
 
 def t_a_mod_build_never_goes_to_the_work_desktop():

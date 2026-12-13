@@ -39,7 +39,20 @@ KNOWN_CLAUDE_MODELS = frozenset((
     "claude-opus-5-5-low", "claude-opus-5-5-medium", "claude-opus-5-5-high",
     "claude-sonnet-5-5-low", "claude-sonnet-5-5-medium", "claude-sonnet-5-5-high",
 ))
+BRIDGE_CLAUDE_MODEL_ORDER = (
+    "claude-opus-5-5-medium",
+    "claude-opus-5-5-high",
+    "claude-opus-5-5-low",
+    "claude-sonnet-5-5-high",
+    "claude-sonnet-5-5-medium",
+    "claude-sonnet-5-5-low",
+)
 KNOWN_MODELS = KNOWN_GEMINI_MODELS | KNOWN_CLAUDE_MODELS
+# budget: danger=an in-game or bridge job sent to the agy claude+gpt pool when its 5-hour window is short empties the
+# budget: pool mid-visit and stalls a live game session; evidence=MEASURED 2026-12-12 (ticket
+# budget: RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): two Opus-high jobs empty the agy 5-hour pool in about 25 min
+# budget: (~50% per job). Ends no work: the route waits until the 5-hour window resets or rises above the floor.
+AGY_BRIDGE_MIN_5H_PCT = 50.0
 _LISTED_CACHE = None
 
 
@@ -118,6 +131,30 @@ def usable_model(model, *, listed=None):
         else:
             listed = listed_models(refresh=True)
     return listed is not None and model in listed
+
+
+def bridge_claude_model(*, listed=None, preferred=None):
+    """-> a runnable claude- model ID listed by 'agy models' for bridge/in-game work on Archmagi, or None when no
+    runnable claude- model is listed."""
+    if listed is None:
+        import test_process
+
+        if test_process.under_test() or os.environ.get(test_process.DOOR_MARK):
+            listed = KNOWN_MODELS
+        else:
+            listed = listed_models(refresh=True)
+    if not listed:
+        return None
+    claudes = sorted(m for m in listed if isinstance(m, str) and is_claude_model(m) and usable_model(m, listed=listed))
+    if not claudes:
+        return None
+    if preferred and preferred in claudes:
+        return preferred
+    for cand in BRIDGE_CLAUDE_MODEL_ORDER:
+        if cand in claudes:
+            return cand
+    opus = [m for m in claudes if "opus" in m]
+    return opus[0] if opus else claudes[0]
 
 
 def augur_snapshot_path():
@@ -378,6 +415,48 @@ def pool_room_refusal(pool, pools, now):
     closed = AP.closed_short_window(row, now)
     if closed is not None:
         return AP.short_window_reason(pool, closed)
+    return None
+
+
+def read_agy_bridge_min_5h_pct(p=None):
+    """-> float minimum 5-hour remainder (%) for agy claude+gpt bridge/in-game sends from control.db
+    (`mod_pipeline.agy_bridge_min_5h_pct`), falling back to AGY_BRIDGE_MIN_5H_PCT when unmigrated."""
+    try:
+        import control_settings as CS
+        val = CS.setting("mod_pipeline.agy_bridge_min_5h_pct", p=p)
+        if type(val) in (int, float) and math.isfinite(val):
+            return float(val)
+    except Exception:  # noqa: BLE001 - SettingMissing before migration falls back to versioned floor
+        pass
+    return AGY_BRIDGE_MIN_5H_PCT
+
+
+def agy_bridge_pool_wait(pools, now, *, min_5h_pct=None, control_db=None):
+    """Return a wait reason when the `agy claude+gpt` pool is too short (or unreadable/stale) to start a bridge or
+    in-game visit job, else None. Always a wait, never a failure: the route waits until the 5-hour pool recovers."""
+    import account_plan as AP
+
+    floor = float(min_5h_pct) if min_5h_pct is not None else read_agy_bridge_min_5h_pct(p=control_db)
+    row = (pools or {}).get(CLAUDE_POOL)
+    if not isinstance(row, dict) or not row:
+        return f"{CLAUDE_POOL} pool remainder is unreadable (no reading); waiting before sending bridge work"
+    if row.get("stale") or row.get("source") != "MEASURED":
+        detail = row.get("why") or ("stale reading" if row.get("stale") else "unmeasured")
+        return f"{CLAUDE_POOL} pool remainder is not freshly measured ({detail}); waiting before sending bridge work"
+    reading = AP.reading(row, now)
+    if reading["ok"] and reading["left"] <= 0:
+        return f"{CLAUDE_POOL} has 0% weekly allowance left; waiting before sending bridge work"
+    closed = AP.closed_short_window(row, now)
+    if closed is not None:
+        return AP.short_window_reason(CLAUDE_POOL, closed)
+    sleft = row.get("session_pct_left")
+    if type(sleft) not in (int, float) or not math.isfinite(sleft):
+        return f"{CLAUDE_POOL} 5-hour pool remainder is unreadable; waiting before sending bridge work"
+    if float(sleft) < floor:
+        reset_s = AP.stamp(row.get("session_resets_at"))
+        until = f" until {AP.pacific(reset_s)}" if reset_s is not None and reset_s > now else ""
+        return (f"{CLAUDE_POOL} 5-hour pool is short ({float(sleft):g}% left < {floor:g}% floor{until}); "
+                "waiting, never failing")
     return None
 
 

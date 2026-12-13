@@ -1440,9 +1440,13 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
             why = reason
     elif not why and provider == "gemini":
         import gemini_lane as GL
+        from whole_jobs import BRIDGE_NEEDS
 
         pools = (fx.get("agy_pools") or GL.read_augur_pools)(now)
-        why = GL.pool_room_refusal(GL.pool_of(model), pools, now)
+        if request.get("game") or (item.get("needs") or "offline") in BRIDGE_NEEDS:
+            why = GL.agy_bridge_pool_wait(pools, now, control_db=fx.get("control_db"))
+        else:
+            why = GL.pool_room_refusal(GL.pool_of(model), pools, now)
     if not why:
         import control as C
         import gemini_lane as GL
@@ -1732,7 +1736,8 @@ def climb_routed(cst, iid, ended, now, fx=None):
     if d["provider"] != "claude":
         queue_routed(cst, iid, d["provider"], d["model"], None, now, brief=request.get("brief") or "",
                      sandbox=request.get("sandbox"), paths=request.get("paths"), build_mod=request.get("build_mod"),
-                     effort=d["effort"], sealed_steward=request.get("sealed_steward"))
+                     effort=d["effort"], sealed_steward=request.get("sealed_steward"),
+                     game=request.get("game"), wake_on_end=bool(request.get("wake_on_end")))
         cst["items"][iid].update(routes_tried=d["tried"], climb=rec["climb"], voids=rec.get("voids", 0))
         cst["items"][iid]["why"] = "climbed: " + d["why"]
     else:
@@ -2401,7 +2406,7 @@ def hand_facts(iid, now, families=None):
 
 
 def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=None, cfg=None, fx=None, now=None,
-         routed=False, host=None, build_mod=None, sealed_steward=None):
+         routed=False, host=None, build_mod=None, sealed_steward=None, game=None, wake_on_end=False):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
 
@@ -2507,7 +2512,8 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
             except ValueError as exc:
                 return refuse(str(exc))
             queue_routed(cst, iid, provider, model, host, now, brief=brief, sandbox=sandbox, paths=paths,
-                         build_mod=build_mod, effort=effort, sealed_steward=sealed_steward)
+                         build_mod=build_mod, effort=effort, sealed_steward=sealed_steward,
+                         game=game, wake_on_end=wake_on_end)
             persist = lambda: LD._write(path, st)
             persist()
             try:
@@ -2543,7 +2549,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
 
 
 def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None, paths=None, build_mod=None,
-                 effort=None, sealed_steward=None):
+                 effort=None, sealed_steward=None, game=None, wake_on_end=False):
     """Write one routed whole-job request in the lane state (`queued`, waiting for pickup): the record that `send`
     (`work_router.py send`) writes, and that the ticket lane writes for a ticket the router's plan gave to Gemini or
     Codex (list_dispatch.router_sends). dispatch_queued picks it up; every applied tick tries it again. -> the record."""
@@ -2570,6 +2576,10 @@ def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None
         request["effort"] = effort
     if sealed_steward:  # blind cycle's sealed Steward's decisions (written to {job}/steward_decisions.sealed.md, never prompt.md)
         request["sealed_steward"] = sealed_steward
+    if game:            # Archmagi game instance claimed via game_lock.py for an in-game/bridge whole job
+        request["game"] = game
+    if wake_on_end:     # post run_end_wake on job end (same as Claude drivers)
+        request["wake_on_end"] = True
     recs = cst.setdefault("items", {})
     recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
                      whole=True, request=request)

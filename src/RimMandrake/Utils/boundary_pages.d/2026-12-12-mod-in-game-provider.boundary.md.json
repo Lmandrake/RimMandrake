@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-mod-in-game-provider/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_mod_in_game_provider.py"
+}

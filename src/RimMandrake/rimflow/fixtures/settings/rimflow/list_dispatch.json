@@ -81,5 +81,6 @@
   "start_share_d": null,
   "start_share_e": null,
   "review_freeze_wait_s": null,
-  "machines_closed": []
+  "machines_closed": [],
+  "launch_providers": {}
 }

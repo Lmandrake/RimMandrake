@@ -62,7 +62,7 @@ from enomem_read import read_file  # noqa: E402
 UNM = "UNMEASURED"
 EXCLUDE_MARKER = ".maturation-exclude"      # a concept folder holding it is never discovered (test fixtures)
 WAIT = {"live", "settling", "driver_busy", "bridge_held", "slots_full", "slots_unknown", "account_hold", "designer_wait",
-        "whole_job_queued",
+        "whole_job_queued", "pool_wait", "load_wait",
         "queued", "launch_retry", "upstream_wait", "certificate", "launch_wait", "no_game_free",
         "repairing",     # the tick's own repair run on a fault of form (form_fault): a named wait, never a pause
         "road_back_wait"}   # every open item of the stage record's road back is on a dated wait (road_back_decide)
@@ -2560,10 +2560,15 @@ def _gate(cfg, s, row, live_total, ver, live=None, f=None, root=None, fx=None):
         key, done = row.get("fix_key") or row["fix_item"], s.setdefault("fixers", {})
     else:
         key, done = row["steward_key"], s.setdefault("steward", {})
-    sprov = MD.steward_provider(cfg, row["mod"])
-    use_whole = (sprov != MD.DEFAULT_BUILD_PROVIDER
-                 and (row.get("aut") == "steward"
-                      or (row.get("aut") == "fixer" and not fixer_needs_game(root, row, fx))))
+    needs_game = row.get("aut") == "fixer" and fixer_needs_game(root, row, fx)
+    if row.get("aut") == "steward":
+        sprov = MD.kind_provider(cfg, "maturation.steward", row["mod"])
+    elif needs_game:
+        sprov = MD.kind_provider(cfg, "maturation.fixer_live", row["mod"])
+    else:
+        sprov = MD.kind_provider(cfg, "maturation.fixer_offline", row["mod"])
+    use_whole = sprov != MD.DEFAULT_BUILD_PROVIDER
+    use_whole_live = use_whole and needs_game
     prior_whole = isinstance(done.get(key), dict) and bool(done[key].get("whole_job"))
     if isinstance(f, dict) and f.get("whole_job_unread") and (use_whole or prior_whole):
         return False, ("blind", "the whole-job records could not be read (%s); nothing launches on a blind reading"
@@ -2635,6 +2640,29 @@ def _gate(cfg, s, row, live_total, ver, live=None, f=None, root=None, fx=None):
         # stewards are counted at this version; fixers over every version of the mod (the count above)
         return False, ("steward_spent", "%d automatic %s runs on %s %s, the most is %d" % (
             n, row["aut"], row["mod"], "at this version" if row["aut"] == "steward" else "over every version", most))
+    if use_whole_live:
+        import whole_jobs as WJ
+        ok_br, bdec, bwhy, agy_model, pstop = MD._check_agy_bridge_route(
+            cfg, row["mod"], sprov, time.time(), fx, kind="fixer_live")
+        if not ok_br:
+            if pstop:
+                row["provider_stop"] = pstop
+            else:
+                row["waits_on"] = bwhy
+            return False, (bdec, bwhy)
+        local_games = [g for g in (cfg.get("game_instances") or ["a"]) if not MD._GN.elsewhere(g)]
+        game, whys = MD.pick_game(dict(cfg, game_instances=local_games), (fx or {}).get("bridge"),
+                                  "%s live fixer %s" % (row["mod"], row.get("fix_item") or ""))
+        if not game:
+            row["waits_on"] = "a free Archmagi game: %s" % "; ".join(whys)
+            return False, ("bridge_held", "no Archmagi game is free for live fixer: %s" % "; ".join(whys))
+        row["cap"] = 0
+        row["whole_job"] = True
+        row["provider"] = sprov
+        row["model"] = agy_model
+        row["host"] = WJ.ARCH
+        row["game"] = game
+        return True, None
     if use_whole:
         avail, details = MD.check_provider_hosts(cfg, row["mod"], sprov, fx)
         if not avail:
@@ -3325,8 +3353,11 @@ def _execute_whole_one(root, cfg, st, row, now, do_file, known, do_publish=None,
     filed = False
     if row["aut"] == "fixer":
         item, ok, text = row["fix_item"], True, "road-back item filed by the steward"
-        brief = fixer_brief(item, mod, 0, row.get("fix_for"), live=False, walk_result=row.get("walk_result"),
+        is_live = bool(row.get("game"))
+        brief = fixer_brief(item, mod, 0, row.get("fix_for"), live=is_live, walk_result=row.get("walk_result"),
                             group=row.get("walk_group") or row.get("fix_items"))
+        if is_live:
+            brief = brief.rstrip("\n") + "\n\n" + M.game_brief(row["game"])
         book, key = s.setdefault("fixers", {}), row.get("fix_key") or item
     else:
         key, book = row["steward_key"], s.setdefault("steward", {})
@@ -3370,7 +3401,10 @@ def _execute_whole_one(root, cfg, st, row, now, do_file, known, do_publish=None,
             import whole_jobs as WJ
             do_send = WJ.send
         try:
-            res = MD.send_mod_build(do_send, item, prov, brief, mod)
+            skw = {}
+            if row.get("game"):
+                skw.update(model=row.get("model"), host=row.get("host"), game=row.get("game"), wake_on_end=True)
+            res = MD.send_mod_build(do_send, item, prov, brief, mod, **skw)
         except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
             res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
     sent_ok = ok and isinstance(res, dict) and res.get("decision") == "queued"

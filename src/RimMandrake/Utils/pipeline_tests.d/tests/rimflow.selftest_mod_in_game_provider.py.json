@@ -1,0 +1,21 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_in_game_provider.py",
+  "seconds": 90,
+  "inputs": [
+    "src/RimMandrake/rimflow/launch_providers.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/mod_live_count.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/selftest_mod_in_game_provider.py",
+    "design/specs/2026-12-12-mod-in-game-provider/boundary.md"
+  ],
+  "_why": "In-game visit provider (mod_pipeline.in_game_provider), agy 5h bridge pool wait, game_lock + run_end_wake whole-job wiring, and unified router.launch_providers table"
+}

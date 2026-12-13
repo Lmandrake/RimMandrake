@@ -21,7 +21,7 @@ import control_settings as S  # noqa: E402
 
 STEPS = ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits", "slot-allocator",
          "role-schedule", "account-plan", "gemini-first", "claude-for-mod-builds", "mod-build-provider",
-         "mod-steward-provider", "mod-blind-provider", "local-generation-park", "router-binds", "router-route-marks", "role-caps",
+         "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider", "local-generation-park", "router-binds", "router-route-marks", "role-caps",
          "lane-flags")
 
 

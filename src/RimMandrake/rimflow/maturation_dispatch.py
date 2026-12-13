@@ -241,6 +241,8 @@ def load_cfg(path=None):
 BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"
 STEWARD_PROVIDER_SETTING = "mod_pipeline.steward_provider"
 BLIND_PROVIDER_SETTING = "mod_pipeline.blind_provider"
+IN_GAME_PROVIDER_SETTING = "mod_pipeline.in_game_provider"
+LAUNCH_PROVIDERS_SETTING = "router.launch_providers"
 AUTO_MAX_LIVE_SETTING = "mod_pipeline.auto_max_live"
 AUTO_MAX_LIVE_CEILING_SETTING = "mod_pipeline.auto_max_live_ceiling"
 BUILD_PROVIDERS = ("claude", "gemini", "codex")
@@ -284,6 +286,19 @@ def read_blind_provider(p=None):
     """-> probe_result.Answer of mod_pipeline.blind_provider from the control store.
     SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
     return _read_provider_setting(BLIND_PROVIDER_SETTING, p=p)
+
+
+def read_in_game_provider(p=None):
+    """-> probe_result.Answer of mod_pipeline.in_game_provider from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    return _read_provider_setting(IN_GAME_PROVIDER_SETTING, p=p)
+
+
+def read_launch_providers(p=None):
+    """-> probe_result.Answer of router.launch_providers from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    import launch_providers as LP
+    return LP.read_launch_providers(p=p)
 
 
 def read_auto_max_live(p=None):
@@ -361,6 +376,69 @@ def blind_provider(cfg, mod=None):
     (key 'blind_provider', populated from control store setting mod_pipeline.blind_provider). Unset or None is
     'claude'. Accepts either a single provider word or a {mod/default: provider} map."""
     return _resolve_provider((cfg or {}).get("blind_provider"), mod=mod, label="blind_provider")
+
+
+def in_game_provider(cfg, mod=None):
+    """-> 'claude', 'gemini', or 'codex': the provider for Stage 6 in-game visits, shares, and live fixers/holders for
+    `mod` from `cfg` (key 'in_game_provider', populated from control store setting mod_pipeline.in_game_provider).
+    Unset or None is 'claude'. Accepts either a single provider word or a {mod/default: provider} map."""
+    return _resolve_provider((cfg or {}).get("in_game_provider"), mod=mod, label="in_game_provider")
+
+
+def kind_provider(cfg, kind, mod=None):
+    """-> 'claude', 'gemini', or 'codex' for canonical launch kind `kind` (launch_providers.resolve:
+    router.launch_providers[kind] > stage provider setting > 'claude')."""
+    import launch_providers as LP
+    return LP.resolve(kind, cfg=cfg, mod=mod)
+
+
+def _check_agy_bridge_route(cfg, mod, prov, now, fx=None, *, kind="in_game"):
+    """Gate an Archmagi bridge/in-game whole-job launch on provider capability, Archmagi sign-in, Archmagi machine load
+    line, runnable 'agy models' claude- model, and agy claude+gpt 5-hour pool remainder.
+    -> (ok, decision, why, model_or_None, provider_stop_or_None).
+    Short/unreadable 5h pool and Archmagi load line ALWAYS wait (never fail, never fall back to Claude)."""
+    import gemini_lane as GL
+    import whole_jobs as WJ
+
+    fx = fx or {}
+    if prov != "gemini":
+        stop_why = ("in-game provider %s cannot take bridge work (only claude or gemini with an agy claude- model on "
+                    "Archmagi may drive the bridge); not falling back to Claude" % prov)
+        pstop = {"mod": mod, "provider": prov, "key": "unsupported|%s|%s|%s" % (kind, mod, prov), "why": stop_why}
+        return False, "provider_unavailable", stop_why, None, pstop
+    room_fn = fx.get("whole_room") or WJ.read_room
+    try:
+        reading = room_fn(WJ.ARCH, "gemini")
+    except Exception as exc:  # noqa: BLE001 - unreadable Archmagi room waits, never falls back
+        return False, "load_wait", "Archmagi room COULD NOT LOOK (%s); waiting" % exc, None, None
+    if _is_missing_provider(reading):
+        stop_why = ("in-game provider gemini has no sign-in on Archmagi (%s); not falling back to Claude"
+                    % (reading.get("why") if isinstance(reading, dict) else "missing sign-in"))
+        pstop = {"mod": mod, "provider": "gemini", "key": "nosignin|%s|%s|gemini" % (kind, mod), "why": stop_why}
+        return False, "provider_unavailable", stop_why, None, pstop
+    load_cfg = dict(cfg.get("load_cfg") or {})
+    if "machine_load_per_core" not in load_cfg:
+        load_cfg["machine_load_per_core"] = cfg.get("machine_load_per_core", 1.0)
+    room_why = WJ.room_refusal(load_cfg, reading if isinstance(reading, dict) else {})
+    if room_why:
+        return False, "load_wait", "Archmagi: %s; waiting for machine load room" % room_why, None, None
+    listed = fx["agy_models"]() if "agy_models" in fx else None
+    model = GL.bridge_claude_model(listed=listed, preferred=cfg.get("in_game_agy_model"))
+    if not model:
+        stop_why = ("in-game provider gemini found no runnable claude- model in 'agy models' for bridge work on "
+                    "Archmagi; not falling back to Claude")
+        pstop = {"mod": mod, "provider": "gemini", "key": "nomodel|%s|%s|gemini" % (kind, mod), "why": stop_why}
+        return False, "provider_unavailable", stop_why, None, pstop
+    pools_fn = fx.get("agy_pools") or GL.read_augur_pools
+    try:
+        pools = pools_fn(now)
+    except Exception as exc:  # noqa: BLE001 - unreadable pool meter waits, never fails
+        pools = {}
+        return False, "pool_wait", ("agy claude+gpt pool remainder could not be read (%s); waiting, never failing" % exc), None, None
+    pool_why = GL.agy_bridge_pool_wait(pools, now, min_5h_pct=cfg.get("agy_bridge_min_5h_pct"))
+    if pool_why:
+        return False, "pool_wait", pool_why, None, None
+    return True, None, None, model, None
 
 
 def _pin_game_letter(name):
@@ -581,10 +659,12 @@ def _tracked_whole_entries(s):
         for e in (s.get(book) or {}).values():
             if isinstance(e, dict) and e.get("whole_job"):
                 out.append(e)
-    for book in ("holder_road_back", "form_repairs", "fault_repairs", "blind_auto"):
+    for book in ("holder_road_back", "form_repairs", "fault_repairs", "blind_auto", "ingame_auto", "ingame_share"):
         for e in s.get(book) or []:
             if isinstance(e, dict) and (e.get("whole_job") or FF.is_whole_repair(e)):
                 out.append(e)
+            if book == "blind_auto" and isinstance(e, dict) and isinstance(e.get("text_repair"), dict) and e["text_repair"].get("whole_job"):
+                out.append(e["text_repair"])
     return out
 
 
@@ -593,9 +673,11 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
     fx = fx or {}
     adv = list(cfg.get("advancing") or [])
     needs_read = ("whole_state" in fx or not fx
+                  or bool(cfg.get("launch_providers"))
                   or any(build_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
                          or steward_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
                          or blind_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
+                         or in_game_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
                          or _tracked_whole_entries((st.get("mods") or {}).get(m))
                          for m in adv))
     if not needs_read:
@@ -647,6 +729,7 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                 "ended": rec.get("ended") or rec.get("remote_finished_at"),
                 "why": rec.get("why"), "queued_at": rec.get("queued_at") or rec.get("at"),
                 "never_started": bool(rec.get("never_started")),
+                "game": req.get("game") or rec.get("game"),
             }
             by_item[iid] = entry
             if rec.get("state") == "sent":
@@ -706,12 +789,30 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                     and (not te.get("unit") or str(te.get("unit")).startswith("whole-job:"))):
                 te["unit"] = got["unit"]
         nc = list(f.get("non_claude_units") or [])
+        ig_live = list(f.get("ingame_live") or [])
+        ig_games = dict(f.get("ingame_games") or {})
+        sh_live = list(f.get("share_live") or [])
+        tracked_game_by_item = {te.get("item"): te.get("game") for te in tracked_entries
+                                if te.get("item") and te.get("game")}
         for e in whole_live:
             u = e.get("unit")
             if u and u not in nc and str(e.get("provider") or "").strip().lower() != DEFAULT_BUILD_PROVIDER:
                 nc.append(u)
+            egame = e.get("game") or tracked_game_by_item.get(e.get("item"))
+            if u and (egame or _is_ingame_item(e.get("item"))):
+                if u not in ig_live:
+                    ig_live.append(u)
+                ig_games[u] = str(egame or "a").strip().lower()
+                if _is_share_item(e.get("item")) and u not in sh_live:
+                    sh_live.append(u)
         extra = {"live_units": live, "last_end": last_end, "whole_live": whole_live,
                  "whole_queued": whole_queued, "whole_by_item": by_item}
+        if ig_live != list(f.get("ingame_live") or []):
+            extra["ingame_live"] = ig_live
+        if ig_games != dict(f.get("ingame_games") or {}):
+            extra["ingame_games"] = ig_games
+        if sh_live != list(f.get("share_live") or []):
+            extra["share_live"] = sh_live
         if nc:
             extra["non_claude_units"] = nc
         if id_units:
@@ -1152,21 +1253,30 @@ def _world_items():
     return MO.replay_clone().items, None
 
 
-def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None, sealed_steward=None):
-    """Send a whole-job build or blind cycle of `mod`. It names the mod (build_mod), so the route never places it on
-    the Work Desktop, which takes offline pipeline work only (whole_jobs.place;
+def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None, sealed_steward=None,
+                   model=None, host=None, game=None, wake_on_end=False):
+    """Send a whole-job build, blind cycle, or in-game visit of `mod`. It names the mod (build_mod), so the route
+    never places it on the Work Desktop, which takes offline pipeline work only (whole_jobs.place;
     RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE)."""
     kw = {"brief": brief}
     if _takes(do_send, "build_mod"):
         kw["build_mod"] = mod
     if sealed_steward and _takes(do_send, "sealed_steward"):
         kw["sealed_steward"] = sealed_steward
+    if model and _takes(do_send, "model"):
+        kw["model"] = model
+    if host and _takes(do_send, "host"):
+        kw["host"] = host
+    if game and _takes(do_send, "game"):
+        kw["game"] = game
+    if wake_on_end and _takes(do_send, "wake_on_end"):
+        kw["wake_on_end"] = True
     if isinstance(router_route, dict) and router_route.get("provider"):
-        if router_route.get("model") and _takes(do_send, "model"):
+        if router_route.get("model") and not kw.get("model") and _takes(do_send, "model"):
             kw["model"] = router_route["model"]
         if router_route.get("effort") and _takes(do_send, "effort"):
             kw["effort"] = router_route["effort"]
-        if router_route.get("machine") and _takes(do_send, "host"):
+        if router_route.get("machine") and not kw.get("host") and _takes(do_send, "host"):
             kw["host"] = router_route["machine"]
     return do_send(item, prov, **kw)
 
@@ -2681,12 +2791,14 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             prov = build_provider(base, mod)
             sprov = steward_provider(base, mod)
             blprov = blind_provider(base, mod)
+            igprov = in_game_provider(base, mod)
         except ValueError as e:
             put("provider_unknown", str(e), str(e))
             continue
         row["build_provider"] = prov
         row["steward_provider"] = sprov
         row["blind_provider"] = blprov
+        row["in_game_provider"] = igprov
         try:    # the mod's own settings: a pinned mod's builders on its model, their caps scaled (mod_model.for_mod)
             cfg = MM.for_mod(base, mod)
         except KeyError as e:       # role_launch.UnknownModel: a pin it cannot price launches nothing, said by name
@@ -2714,8 +2826,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                     if live_total is not None and not row.get("whole_job"):
                         live_total += 1
                 elif not row.get("cert_rerun_key"):     # a zero-token rerun takes no run slot and drives no game
-                    if live_total is not None and not row.get("game_deploy_start"):
-                        live_total += 1      # a deploy unit drives a game, no slot
+                    if live_total is not None and not (row.get("game_deploy_start") or row.get("whole_job")):
+                        live_total += 1      # a deploy unit or non-Claude whole job drives a game, no Claude slot
                     drivers.append("(this tick: %s)" % mod)
                     games_of[drivers[-1]] = row.get("game", "a")
                 launches.append(mod)
@@ -5176,7 +5288,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     if mine and not retry:
         x = mine[-1]
         if text:
-            return decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total, releases)
+            return decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total, releases, fx=fx)
         if end:
             why, need, act = look_stop_said(cfg, n, x, end, mod)
             put("stopped", why, need)
@@ -5593,14 +5705,16 @@ def look_stop_said(cfg, n, x, end, mod):
     return why, "stopped, %s; %s" % (why, then), act
 
 
-def decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total, releases=None):
+def decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total, releases=None, fx=None):
     """One decision for a card look `x` whose end holds flawed bar texts and no other stop (bar_text_repair.route ->
     `text`; design/specs/2026-12-01-stages-are-report-cards/boundary.md §A look that ends with a flawed bar text). Its
     owed repair run launches (row["bar_text_repair"]: execute's text_repair_launch files its item and starts it) within
-    the blind switch, the steward cap, the stage ceiling, the account and a Claude slot; a run killed by a system failure is started again
-    (it spent nothing); a run that did not start or ended with no record, and a flawed text again on a bar a repair
-    read, stop for the Conductor; a record whose bar the user must choose waits in the class owner, naming both texts.
-    A record on the tree is not decided here: decide_blind's fresh look on HEAD takes it. -> True to launch."""
+    the blind switch, the steward cap, the stage ceiling, the account and a Claude slot (or as a whole job under
+    router.launch_providers['maturation.bar_text_repair'] / mod_pipeline.steward_provider); a run killed by a system
+    failure is started again (it spent nothing); a run that did not start or ended with no record, and a flawed text
+    again on a bar a repair read, stop for the Conductor; a record whose bar the user must choose waits in the class
+    owner, naming both texts. A record on the tree is not decided here: decide_blind's fresh look on HEAD takes it.
+    -> True to launch."""
     mod = f.get("mod")
     state, book = text["state"], text.get("book") or {}
     where = "%s at %s" % (LOOK_RECORD % mod, end.get("at"))
@@ -5633,6 +5747,23 @@ def decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total
         put("blind_off", "blind_enabled is off in maturation_dispatch.json",
             "a bar-text repair run is owed on look %s's end; the Dispatch step's blind launches are off" % x.get("unit"))
         return False
+    trprov = kind_provider(cfg, "maturation.bar_text_repair", mod)
+    bars = [f_["bar"] for f_ in text["flaws"]]
+    if trprov != DEFAULT_BUILD_PROVIDER:
+        avail, details = check_provider_hosts(cfg, mod, trprov, fx)
+        if not avail:
+            stop_why = ("bar-text repair provider %s has no room and no sign-in on any permitted host (%s); "
+                        "not falling back to Claude" % (trprov, details or "no permitted host signed in"))
+            row["provider_stop"] = {"mod": mod, "provider": trprov,
+                                    "key": "nosignin|bar_text_repair|%s|%s" % (mod, trprov), "why": stop_why}
+            put("provider_unavailable", stop_why, stop_why)
+            return False
+        row.update(cap=0, whole_job=True, provider=trprov,
+                   bar_text_repair={"look_unit": x.get("unit"), "end_at": end.get("at"), "bars": bars,
+                                    "flaws": text["flaws"], "looks": list(end.get("looks") or [])})
+        put("launch", "blind cycle %s: look %s ended (%s) with flawed bar texts (%s) and no other stop: sending "
+            "bar-text repair to %s as a whole job" % (n, x.get("unit"), where, ", ".join(bars), trprov))
+        return True
     cap = cfg.get("steward_cap_tokens")
     if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
         put("no_cap", "the settings have no positive steward_cap_tokens; no bar-text repair run launches without a cap")
@@ -5644,7 +5775,6 @@ def decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total
         return False
     if no_slot(cfg, live_total, put):
         return False
-    bars = [f_["bar"] for f_ in text["flaws"]]
     row.update(cap=cap, bar_text_repair={"look_unit": x.get("unit"), "end_at": end.get("at"), "bars": bars,
                                          "flaws": text["flaws"], "looks": list(end.get("looks") or [])})
     put("launch", "blind cycle %s: look %s ended (%s) with flawed bar texts (%s) and no other stop: one bar-text repair "
@@ -5654,14 +5784,15 @@ def decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total
 
 def text_repair_launch(cfg, st, row, now, fx, known, do_file):
     """execute's act for decide_text_repair's launch: file the run's item (one name per look end, kept on the entry for
-    a launch that waits), start ONE run on bar_text_repair.brief, and book it on the look's blind_auto entry
-    (`text_repair`: unit, item, at, end_at, bars, failed). A refusal whose cause ends by itself books no run: the next
-    tick tries again. -> True when it started."""
+    a launch that waits), start ONE run on bar_text_repair.brief (or a whole job under router.launch_providers /
+    steward_provider), and book it on the look's blind_auto entry (`text_repair`: unit, item, at, end_at, bars, failed).
+    A refusal whose cause ends by itself books no run: the next tick tries again. -> True when it started."""
     mod, s = row["mod"], st["mods"][row["mod"]]
     plan = row["bar_text_repair"]
     entry = next((e for e in s.get("blind_auto") or [] if isinstance(e, dict) and e.get("unit") == plan["look_unit"]
                   and e.get("cycle") == row.get("cycle")), None)
     name = (entry or {}).get("text_repair_item") or fit_name(BTR.item_words(mod), known)
+    prov = row.get("provider") if row.get("whole_job") else None
     text = None
     if not name:
         text = "no free item name for the bar-text repair run"
@@ -5670,7 +5801,8 @@ def text_repair_launch(cfg, st, row, now, fx, known, do_file):
                  % (mod, ", ".join(plan["bars"]), plan["look_unit"]))
         why = ("delegated: maturation_dispatch.py; look %s ended at %s with flawed bar texts and no other stop "
                "(bar_text_repair.py), measured %s" % (plan["look_unit"], plan["end_at"], pac(now)))
-        filed, ftext = do_file(name, title, why)
+        fkw = {"provider": prov} if prov and _takes(do_file, "provider") else {}
+        filed, ftext = do_file(name, title, why, **fkw)
         if filed:
             known.add(name) if isinstance(known, set) else None
             if entry is not None:
@@ -5681,16 +5813,36 @@ def text_repair_launch(cfg, st, row, now, fx, known, do_file):
     if text is None:
         brief = BTR.brief(mod, name, {"unit": plan["look_unit"]}, {"at": plan["end_at"], "looks": plan.get("looks")},
                           plan["flaws"])
-        do_brief = fx.get("launch_brief") or AUT.launch_brief
-        rc, text, unit = do_brief(name, brief, cfg.get("steward_model", "opus"), row["cap"], cfg.get("seat", "BENCH"),
-                                  env=control_env(mod, None))
-        unit = unit if rc == 0 else None
+        if row.get("whole_job") and prov:
+            if "whole_send" in fx:
+                do_send = fx["whole_send"]
+            else:
+                import whole_jobs as WJ
+                do_send = WJ.send
+            try:
+                res = send_mod_build(do_send, name, prov, brief, mod)
+            except Exception as exc:  # noqa: BLE001 - never fall back to Claude
+                res = {"item": name, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+            if isinstance(res, dict) and res.get("decision") == "queued":
+                unit = res.get("unit") or ("whole-job:" + name)
+                text = "%s whole job: %s" % (prov, res.get("why") or "queued")
+            else:
+                unit = None
+                text = "%s whole-job send refused (%s); not falling back to Claude" % (
+                    prov, (res.get("why") if isinstance(res, dict) else None) or "send refused")
+        else:
+            do_brief = fx.get("launch_brief") or AUT.launch_brief
+            rc, text, unit = do_brief(name, brief, cfg.get("steward_model", "opus"), row["cap"], cfg.get("seat", "BENCH"),
+                                      env=control_env(mod, None))
+            unit = unit if rc == 0 else None
     if not unit and (AUT.wait_refusal(text) or AUT.transient(text)):
         row.update(decision="launch_wait", why="the bar-text repair run waits on a cause that ends by itself (no try "
                    "spent); the next tick tries it again: %s" % text)
         return False
     book = {"unit": unit, "item": name, "at": now, "end_at": plan["end_at"], "bars": list(plan["bars"]),
             "failed": None if unit else str(text)}
+    if row.get("whole_job") and prov:
+        book.update(whole_job=True, provider=prov)
     if entry is not None:
         entry["text_repair"] = book
     if unit:
@@ -5845,14 +5997,15 @@ def share_checks(f, s, vid, game):
     return cands[-(len(cands) // 2):], None
 
 
-def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live):
+def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live, fx=None):
     """While the visit's own driver is live, a free game takes a share of the visit's undecided checks -> True with
     row["share"] {game, checks, visit_id, visit, beside} (and row game, cap), else False with row["share_why"] said in
     the row's why. Page design/specs/2026-11-28-visit-share-free-game/boundary.md (item
     RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY: ArchSmall sat FREE while FlowWorks visit 14 ran its
     checks one by one on ArchBig, 2026-11-28). A share runs only while the visit has its record open (owed `exit not
     met` or `no exit block`), only beside in-game runs (never beside a writer), at most one automatic share per game per
-    visit, on a free game (pick_game), inside the run slots, the account and the stage ceiling, with ingame_share on."""
+    visit, on a free game (pick_game), inside the run slots, the account and the stage ceiling (or as a whole job under
+    router.launch_providers['maturation.in_game_share'] / mod_pipeline.in_game_provider), with ingame_share on."""
     def no(why):
         row["share_why"] = why
         row["why"] = "%s; share: %s" % (row.get("why") or "", why)
@@ -5871,16 +6024,29 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
     gd = game_deploy_running(s)
     if gd:
         return no("the deploy unit %s runs" % gd.get("unit"))
-    if not account[0]:
-        return no("account: %s" % account[1])
-    cap = cfg.get("ingame_cap_tokens")
-    if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
-        return no("no positive ingame_cap_tokens")
-    if live_total is None or live_total >= int(cfg.get("max_live", 2)):
-        return no("no run slot (%s live, the most is %s)" % (live_total, cfg.get("max_live", 2)))
+    mod = f.get("mod")
+    shprov = kind_provider(cfg, "maturation.in_game_share", mod)
+    use_whole = shprov != DEFAULT_BUILD_PROVIDER
+    agy_model = None
+    if use_whole:
+        ok_br, _bdec, bwhy, agy_model, pstop = _check_agy_bridge_route(cfg, mod, shprov, now, fx, kind="in_game_share")
+        if not ok_br:
+            if pstop:
+                row["provider_stop"] = pstop
+            return no(bwhy)
+    else:
+        if not account[0]:
+            return no("account: %s" % account[1])
+        cap = cfg.get("ingame_cap_tokens")
+        if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
+            return no("no positive ingame_cap_tokens")
+        if live_total is None or live_total >= int(cfg.get("max_live", 2)):
+            return no("no run slot (%s live, the most is %s)" % (live_total, cfg.get("max_live", 2)))
     n, vid = f.get("visit"), "%s#%s" % (f.get("version"), f.get("visit"))
     held = held_games(drivers, games_of)
     games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
+    if use_whole:
+        games = [g for g in games if not _GN.elsewhere(g)]
     # one automatic share per game per visit: a share that ended (or failed to start) is never relaunched by itself
     # on that game, so a share that dies cannot spin a launch every tick
     only = {x.get("game"): "a share of visit %s ran on it (%s)" % (n, x.get("unit") or x.get("failed") or "-")
@@ -5897,15 +6063,21 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
     checks, why = share_checks(f, s, vid, game)
     if not checks:
         return no(why)
-    sink = []
-    if reserve_refused(cfg, f, row, lambda d, w, need=None: sink.append(w), cap, "in_game",
-                       [x for x in s.get("ingame_auto") or [] if x.get("visit_id") == vid]
-                       + [x for x in s.get("ingame_share") or [] if x.get("visit_id") == vid], s, releases):
-        ceiling_free_game(cfg, row, "in_game", cap, game, checks, releases)      # one RAISE FIRST line (raise_ceilings)
-        return no("the stage ceiling: %s" % "; ".join(sink))
+    if not use_whole:
+        sink = []
+        if reserve_refused(cfg, f, row, lambda d, w, need=None: sink.append(w), cap, "in_game",
+                           [x for x in s.get("ingame_auto") or [] if x.get("visit_id") == vid]
+                           + [x for x in s.get("ingame_share") or [] if x.get("visit_id") == vid], s, releases):
+            ceiling_free_game(cfg, row, "in_game", cap, game, checks, releases)      # one RAISE FIRST line (raise_ceilings)
+            return no("the stage ceiling: %s" % "; ".join(sink))
     sk = "%s@%s" % (vid, game)
-    row.update(cap=cap, visit_id=vid, game=game, share={"game": game, "checks": checks, "visit_id": vid, "visit": n,
-                                                        "beside": list(live), "key": sk})
+    import whole_jobs as WJ
+    if use_whole:
+        row.update(cap=0, visit_id=vid, game=game, whole_job=True, provider=shprov, model=agy_model, host=WJ.ARCH,
+                   share={"game": game, "checks": checks, "visit_id": vid, "visit": n, "beside": list(live), "key": sk})
+    else:
+        row.update(cap=cap, visit_id=vid, game=game, share={"game": game, "checks": checks, "visit_id": vid, "visit": n,
+                                                            "beside": list(live), "key": sk})
     ended = game_deploy_ended(cfg, f.get("mod"), s, "share", sk)
     if cfg.get("_deploy_unit") and not ended:
         row["game_deploy_start"] = True
@@ -5914,8 +6086,12 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
         return True
     if ended:
         row["game_repaired"] = ended
-    put("launch", "in-game visit %s: a share of %d undecided checks (%s) on %s beside %s (%s)" % (
-        n, len(checks), ", ".join(checks), _GN.show(game), ", ".join(live), account[1]))
+    if use_whole:
+        put("launch", "in-game visit %s: a share of %d undecided checks (%s) on %s beside %s, sending to %s (%s on "
+            "Archmagi) as a whole job" % (n, len(checks), ", ".join(checks), _GN.show(game), ", ".join(live), shprov, agy_model))
+    else:
+        put("launch", "in-game visit %s: a share of %d undecided checks (%s) on %s beside %s (%s)" % (
+            n, len(checks), ", ".join(checks), _GN.show(game), ", ".join(live), account[1]))
     return True
 
 
@@ -5925,19 +6101,28 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     driver per game across all mods (drivers: the live in-game runs; games_of: the game each drives, a when unknown),
     only on a FREE game (pick_game: no live driver on it, its own bridge takeable), set as row["game"], and only with
     ingame_enabled true (it ships false: the Conductor runs the first visit by hand). Every ended visit is a Needs
-    Conductor line; the program never advances and never takes the bridge itself. An early-look fault in the open set
-    while only the visit's drivers are live puts `batch_fix` beside them (his card of 2026-12-04, "Same-day fix, no
-    hold")."""
+    Conductor line; the program never advances and never takes the bridge itself. Under mod_pipeline.in_game_provider
+    (or router.launch_providers['maturation.in_game_visit']) = gemini, routes to Archmagi with a runnable claude- model
+    of 'agy models' outside Claude slots, waiting (never failing) when the agy claude+gpt 5-hour pool is short.
+    An early-look fault in the open set while only the visit's drivers are live puts `batch_fix` beside them."""
     mod, n = f.get("mod"), f.get("visit")
+    igprov = kind_provider(cfg, "maturation.in_game_visit", mod)
     ex = f.get("exit") or {}
     vid = "%s#%s" % (f.get("version"), n)
     ours = [x for x in s.get("ingame_auto") or [] if x.get("visit_id") == vid]
-    row.update(visit=n, exit=ex.get("state"))
+    row.update(visit=n, exit=ex.get("state"), in_game_provider=igprov)
     summ = "%s/SUMMARY.md" % ex.get("record", "the visit record")
     live = f.get("live_units")
     if not isinstance(live, list):
         put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
             "the run records are unreadable, so the Dispatch step launches nothing on it")
+        return False
+    if f.get("whole_job_unread") and (igprov != DEFAULT_BUILD_PROVIDER
+                                      or any(isinstance(x, dict) and x.get("whole_job") for x in ours)):
+        put("blind", "the whole-job records could not be read (%s); nothing launches on a blind reading"
+            % f["whole_job_unread"],
+            "the whole-job records are unreadable (%s), so the Dispatch step launches nothing on it"
+            % f["whole_job_unread"])
         return False
     # the visit waits for every run that changes the mod's files, and for no read-only run (visit_first.py, line 5)
     ro = set(f.get("read_only_units") or ())
@@ -5970,13 +6155,13 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         # nothing running' and called the mod stalled while a fast add worked (OPS_MATURATION_MOD_STALLED_KHOT_RRON)
         row["waits_on"] = ", ".join(live)
         # a free game takes the visit's undecided checks beside the live driver (decide_share)
-        return decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live)
+        return decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live, fx=fx)
     if ro:
         row["read_only_beside"] = sorted(ro)
     whole_queued = f.get("whole_queued") or []
     if whole_queued:
         q = whole_queued[0]
-        qprov = q.get("provider") or steward_provider(cfg, mod)
+        qprov = q.get("provider") or (igprov if igprov != DEFAULT_BUILD_PROVIDER else steward_provider(cfg, mod))
         qwhy = q.get("why") or "waiting for pickup"
         put("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back to Claude" % (
             qprov, q.get("item"), qwhy))
@@ -6015,8 +6200,19 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             "run, before the next judging." % "; ".join(op) if op else ""))
         return False
     mine = [x for x in ours if x.get("visit") == n]
-    retry = mine[-1] if mine and retriable(cfg, mine[-1], f.get("killed"), mod) else None
-    resume = bool(retry and retry.get("unit"))     # a killed driver's half-written visit is resumed, not unfinished
+    last = mine[-1] if mine else None
+    retry, retry_kind = None, None
+    if last and last.get("whole_job"):
+        wj_rec = (f.get("whole_by_item") or {}).get(last.get("item")) if last.get("item") else None
+        if isinstance(wj_rec, dict) and wj_rec.get("state") == "whole_returned":
+            w_out = str(wj_rec.get("outcome") or "").strip().lower()
+            if wj_rec.get("never_started"):
+                retry, retry_kind = last, "never_started"
+            elif w_out in ("void", "killed") and AUT.tries_left(cfg, mod, len(last.get("killed_before") or []) + 1):
+                retry, retry_kind = last, "killed"
+    if not retry and last and retriable(cfg, last, f.get("killed"), mod):
+        retry, retry_kind = last, ("killed" if last.get("unit") else None)
+    resume = bool(retry and retry.get("unit") and retry_kind == "killed")     # a killed driver's half-written visit is resumed, not unfinished
     if owed == "no exit block" and not resume and not mine and ex.get("no_summary") is True:
         # a visit folder is a driver's unfinished visit only when a driver ran on it: with no SUMMARY.md and no launch
         # of this tick for the visit, other writers' files (a ticket's visit-row rows, its scripts/ and evidence/)
@@ -6077,12 +6273,99 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             "in-game visit %s is owed; the Dispatch step's live launches are off until the Conductor has run the first "
             "by hand (maturation.py launch %s --budget-usd <cap> --item <ID>, then ingame_enabled true)" % (n, mod))
         return False
+    held = held_games(drivers, games_of)
+    games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
+    if igprov != DEFAULT_BUILD_PROVIDER:
+        # Bridge whole jobs run on Archmagi only (whole_jobs.allows_bridge): pick only from Archmagi games, keep every
+        # hold, the machine load line, and the agy claude+gpt 5-hour pool remainder guard; skip Claude slots & account.
+        import whole_jobs as WJ
+        games = [g for g in games if not _GN.elsewhere(g)]
+        switched = {g: w for g, w in ((g, host_switch_refusal(g)) for g in games) if w}
+        drv = drivers_text([g for g in games if g not in switched])
+        if games and all(g in held or g in switched for g in games):
+            put("driver_busy", "an in-game run is live on every Archmagi game (%s): one live-game driver per game "
+                "across all mods" % "; ".join("%s: %s" % (_GN.show(g), held.get(g) or switched.get(g)) for g in games))
+            return False
+        ok_br, bdec, bwhy, agy_model, pstop = _check_agy_bridge_route(cfg, mod, igprov, now, fx, kind="in_game")
+        if not ok_br:
+            if pstop:
+                row["provider_stop"] = pstop
+                put(bdec, bwhy, bwhy)
+            else:
+                row["waits_on"] = bwhy
+                put(bdec, bwhy)
+            return False
+        full = full_list_only(f)
+        pin_game = cfg.get("pin_game") or f.get("pin_game") or (s.get("version_route") or {}).get("game")
+        binds_on, _ = router_binds_on(fx)
+        if pin_game:
+            pin_letter = _pin_game_letter(pin_game)
+            if not pin_letter or _GN.elsewhere(pin_letter):
+                put("bridge_held", "pinned game %r is not an Archmagi game for %s bridge work" % (pin_game, igprov))
+                return False
+            games = [pin_letter]
+        only_map = dict(switched, **({g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
+            n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a"} if full else {}))
+        only = only_map if only_map else None
+        if binds_on:
+            vreq = {
+                "item": "mod:%s:%s" % (mod, f.get("version") or "current"),
+                "kind": "mod_stage",
+                "mod": mod,
+                "stage": "in_game",
+                "version": f.get("version"),
+                "needs": "bridge",
+                "model": agy_model,
+                "provider_order": igprov,
+                "pins": {"game": _GN.show(pin_game)} if pin_game else {},
+            }
+            vr = version_route_for(s, mod, f.get("version"), vreq, now=now, fx=fx)
+            if not vr.get("provider"):
+                put("held" if vr.get("held") else "router_wait", vr.get("why") or "no open route for in-game visit")
+                return False
+            if str(vr["provider"]).strip().lower() != igprov:
+                put("router_wait", "mod_pipeline.in_game_provider is %s and the router offered %s for in-game visit (%s); "
+                    "not falling back to Claude" % (igprov, vr["provider"], vr.get("why") or UNM))
+                return False
+            row["router_route"] = vr
+            row["account"] = vr.get("account")
+            vr_letter = _pin_game_letter(vr.get("game"))
+            if vr_letter and not _GN.elsewhere(vr_letter):
+                games = [vr_letter]
+        gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
+        ended = game_deploy_ended(cfg, mod, s, "visit", vid)
+        if ended and gd.get("game") in games:
+            games = [gd["game"]] + [g for g in games if g != gd["game"]]
+        games, left = deploy_first_games(cfg, mod, games)
+        game, whys = (pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n),
+                                held, only=only) if games else (None, []))
+        whys = left + whys + list(cfg.get("_unplaced") or [])
+        if not game:
+            pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
+            put("bridge_held", "%s%sno Archmagi game is free: %s" % (
+                pin_note, "WAITS FOR %s, full list (%s): " % (_GN.show("a"), ", ".join(full)) if full else "",
+                "; ".join(whys)))
+            return False
+        row.update(cap=0, visit_id=vid, game=game, whole_job=True, provider=igprov, model=agy_model, host=WJ.ARCH)
+        if cfg.get("_deploy_unit"):
+            if ended and gd.get("game") == game:
+                row["game_repaired"] = ended
+            else:
+                row["game_deploy_start"] = True
+                old = "; the deploy %s is read again: %s" % (gd.get("unit"), gd["stale"]) if gd.get("stale") else ""
+                put("launch", "in-game visit %s owed: the game copy on %s is read and deployed first, in its own unit%s" % (
+                    n, _GN.show(game), old))
+                return True
+        if retry:
+            row["retry_of"] = dict(retry)
+            row["retry_kind"] = retry_kind
+        put("launch", "in-game visit %s owed, nothing live or recorded on it, sending to %s (%s on Archmagi) as a whole "
+            "job on %s%s" % (n, igprov, agy_model, _GN.show(game), " (%s)" % "; ".join(whys) if whys else ""))
+        return True
     cap = cfg.get("ingame_cap_tokens")
     if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
         put("no_cap", "the settings have no positive ingame_cap_tokens; no live driver launches without a cap")
         return False
-    held = held_games(drivers, games_of)
-    games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
     if bridge is None or M.takes_game(bridge):      # a waiting visit's driver may hold another machine's game too
         games = list(games) + [g for g in host_games(cfg) if g not in games]
     switched = {g: w for g, w in ((g, host_switch_refusal(g)) for g in games) if w}
@@ -6414,9 +6697,11 @@ def launch_counted(cfg, s, row, now, book, where, new_item, do_file, do_publish,
     return ok, item, unit, text, entry
 
 
-def share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch):
+def share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch, fx=None, root=None):
     """File the share's item, launch it on its game with its checks, and book it in s["ingame_share"] (launch_counted:
-    one entry per visit and game). The visit's own book (ingame_auto) is not touched."""
+    one entry per visit and game). Under router.launch_providers['maturation.in_game_share'] /
+    mod_pipeline.in_game_provider = gemini, sends a whole job on Archmagi with an agy claude- model and game_lock.
+    The visit's own book (ingame_auto) is not touched."""
     mod = row["mod"]
     title = ("%s Stage 6: in-game visit %s, a share run on %s for %d undecided checks beside its driver (launched by the "
              "Dispatch step)" % (mod, sh["visit"], _GN.show(sh["game"]), len(sh["checks"])))
@@ -6424,6 +6709,53 @@ def share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch):
            "(%s), its driver %s live on another game, %s free, measured %s" % (
                sh["visit"], len(sh["checks"]), ", ".join(sh["checks"]), ", ".join(sh["beside"]), _GN.show(sh["game"]),
                pac(now)))
+    if row.get("whole_job"):
+        import whole_jobs as WJ
+        fx = fx or {}
+        prov = row.get("provider") or kind_provider(cfg, "maturation.in_game_share", mod)
+        item = share_item_id(mod, sh["visit"], known)
+        fkw = {"needs": "game-up"}
+        if _takes(do_file, "provider"):
+            fkw["provider"] = prov
+        ok, text = do_file(item, title, why, **fkw) if item else (False, "no free item name")
+        res = None
+        if ok:
+            base_brief = (fx["brief"](root, mod) if "brief" in fx and root is not None
+                          else M.brief_text(root or REPO, mod)[0])
+            head, _, rest = base_brief.partition("\n\n")
+            brief = "\n".join([head, ""] + M.share_lines(mod, sh["visit"], list(sh["checks"]), sh["game"],
+                                                         list(sh.get("beside") or []))) + "\n" + rest
+            brief = brief.rstrip("\n") + "\n\n" + M.game_brief(sh["game"])
+            do_send = fx.get("whole_send") or WJ.send
+            try:
+                res = send_mod_build(do_send, item, prov, brief, mod, model=row.get("model"),
+                                     host=WJ.ARCH, game=sh["game"], wake_on_end=True)
+            except Exception as exc:  # noqa: BLE001 - never fall back to Claude
+                res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+        sent_ok = ok and isinstance(res, dict) and res.get("decision") == "queued"
+        unit = res.get("unit") if sent_ok else None
+        entry = {
+            "visit_id": sh["visit_id"], "visit": sh["visit"], "game": sh["game"], "checks": list(sh["checks"]),
+            "unit": unit, "item": item, "at": now, "cap_tokens": 0,
+            "failed": None if sent_ok else ((res.get("why") if isinstance(res, dict) else None) or text),
+            "tries": 1, "filed": ok, "never_started": not sent_ok, "tried": None,
+            "whole_job": True, "provider": prov, "model": row.get("model"), "host": WJ.ARCH,
+            "attempt": res.get("attempt") if isinstance(res, dict) else None,
+        }
+        s.setdefault("ingame_share", []).append(entry)
+        gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
+        if row.get("game_repaired") and gd.get("kind") == "share":
+            s.pop("game_deploy", None)
+        if sent_ok:
+            row.update(decision="launched", unit=unit, item=item, provider=prov,
+                       why="%s; %s" % (text, res.get("why") or "queued"))
+            known.add(item) if isinstance(known, set) else None
+            return True
+        rwhy = entry["failed"] or "whole-job send refused"
+        row.update(decision="launch_failed", why=rwhy,
+                   need="%s: the %s whole-job share run of visit %s on %s did not start (%s); never relaunched on that "
+                        "game for this visit" % (mod, prov, sh["visit"], _GN.show(sh["game"]), rwhy))
+        return False
     kw = {"repaired": row["game_repaired"]} if row.get("game_repaired") else {}
     ok, item, unit, text, entry = launch_counted(
         cfg, s, row, now, "ingame_share", {"visit_id": sh["visit_id"], "visit": sh["visit"], "game": sh["game"],
@@ -7257,6 +7589,58 @@ def pilot_launch(root, cfg, mod, why, item=None, tokens=None, fx=None, now=None)
                         blprov, item, rwhy)
             gkw = {}
             if stage == "in_game":      # a free game of the two, never "waiting for game" while one is free
+                if "in_game_provider" in fx:
+                    ig_val = fx["in_game_provider"]() if callable(fx["in_game_provider"]) else fx["in_game_provider"]
+                    pcfg = dict(cfg, in_game_provider=ig_val)
+                elif "in_game_provider" in cfg:
+                    pcfg = cfg
+                else:
+                    ig_ans = read_in_game_provider()
+                    if not ig_ans.ok:
+                        return 2, ("REFUSED: mod_pipeline.in_game_provider could not be read (%s); not falling back to "
+                                   "Claude" % ig_ans.cause)
+                    pcfg = dict(cfg, in_game_provider=ig_ans.value if ig_ans.kind == "value" else None)
+                igprov = kind_provider(pcfg, "maturation.in_game_visit", mod)
+                if igprov != DEFAULT_BUILD_PROVIDER:
+                    import whole_jobs as WJ
+                    local_games = [g for g in (pcfg.get("game_instances") or ["a"]) if not _GN.elsewhere(g)]
+                    game, whys = pick_game(dict(pcfg, game_instances=local_games), fx.get("bridge"),
+                                           "%s in-game visit (pilot-launch)" % mod)
+                    if not game:
+                        return 2, "REFUSED: %s at in_game: no Archmagi game is free: %s" % (mod, "; ".join(whys))
+                    ok_br, _bdec, bwhy, agy_model, _pstop = _check_agy_bridge_route(pcfg, mod, igprov, now, fx, kind="in_game")
+                    if not ok_br:
+                        return 2, "REFUSED: %s (%s); not falling back to Claude" % (mod, bwhy)
+                    do_send = fx.get("whole_send") or WJ.send
+                    led = ledger_open(root, mod, "live_driver", brief_body + "\n\n" + M.game_brief(game),
+                                      stage=stage, now=now, remote=True, fx=fx)
+                    try:
+                        res = send_mod_build(do_send, item, igprov, led["brief"], mod, model=agy_model,
+                                             host=WJ.ARCH, game=game, wake_on_end=True)
+                    except Exception as exc:  # noqa: BLE001 - never fall back to Claude
+                        res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+                    if isinstance(res, dict) and res.get("decision") == "queued":
+                        unit = res.get("unit")
+                        led_unit = unit or ("whole-job:" + item)
+                        ledger_after(root, st, mod, led, led_unit, item, now, fx)
+                        vid = "%s#%s" % (f.get("version"), f.get("visit"))
+                        s.setdefault("ingame_auto", []).append({
+                            "visit_id": vid, "visit": f.get("visit"), "unit": unit, "item": item, "at": now,
+                            "cap_tokens": 0, "failed": None, "tries": 1, "filed": True, "never_started": False,
+                            "whole_job": True, "provider": igprov, "model": agy_model, "host": WJ.ARCH, "game": game,
+                            "attempt": res.get("attempt"),
+                        })
+                        s.setdefault("pilot_launches", []).append({
+                            "at": now, "item": item, "unit": led_unit, "why": why, "stage": stage,
+                            "provider": igprov, "model": agy_model, "game": game, "whole_job": True,
+                        })
+                        _write(p, st)
+                        return 0, "LAUNCHED %s (%s whole job on %s, %s): %s" % (
+                            mod, igprov, _GN.show(game), agy_model, res.get("why") or "queued")
+                    ledger_after(root, st, mod, led, None, item, now, fx)
+                    rwhy = (res.get("why") if isinstance(res, dict) else None) or "whole-job send refused"
+                    return 2, "REFUSED: %s whole-job send on %s failed (%s); not falling back to Claude" % (
+                        igprov, item, rwhy)
                 game, whys = pick_game(cfg, fx.get("bridge"), "%s in-game visit (pilot-launch)" % mod)
                 if not game:
                     return 2, "REFUSED: %s at in_game: no game is free: %s" % (mod, "; ".join(whys))
@@ -7361,9 +7745,21 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
         bundle, bcause = None, "work bundle UNMEASURED (%s: %s)" % (type(e).__name__, e)
     plan = modledger.resume_plan(root, mod)     # the holder's recorded session is resumed, not restarted
     rkw = {"session": plan["session_id"]} if plan.get("action") == "resume" and plan.get("session_id") else {}
-    sprov = steward_provider(cfg, mod)
-    use_whole = (sprov != DEFAULT_BUILD_PROVIDER and not live and not rkw.get("session")
-                 and needs_of.get(item) not in M.LIVE_NEEDS)
+    sprov = kind_provider(cfg, "maturation.holder_offline", mod)
+    hprov_live = kind_provider(cfg, "maturation.holder_live", mod)
+    use_whole_offline = (sprov != DEFAULT_BUILD_PROVIDER and not live and not rkw.get("session")
+                         and needs_of.get(item) not in M.LIVE_NEEDS)
+    use_whole_live = (live and hprov_live != DEFAULT_BUILD_PROVIDER and not rkw.get("session")
+                      and game and not _GN.elsewhere(game))
+    use_whole = use_whole_offline or use_whole_live
+    wprov = hprov_live if use_whole_live else sprov
+    wmodel = None
+    if use_whole_live:
+        ok_br, _bdec, bwhy, wmodel, _pstop = _check_agy_bridge_route(cfg, mod, hprov_live, now, fx, kind="holder_live")
+        if not ok_br:
+            if bundle:
+                WB.holder_launched(bundle["id"], None, now, bwhy)
+            return None, "%s %s" % (M.WAIT_MARK, bwhy), None, item
     try:
         led = ledger_open(root, mod, "fixer", AUT.fixer_brief(item, mod, cap, live=live) + (
             "\nReconcile first: %s.\n" % plan["why"] if plan.get("reconcile") else "") + (
@@ -7378,24 +7774,22 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
             session=rkw.get("session"), reconcile=plan.get("reconcile"),
             **({"remote": True} if use_whole else {}))
         if use_whole:
-            if "whole_send" in fx:
-                do_send = fx["whole_send"]
-            else:
-                import whole_jobs as WJ
-                do_send = WJ.send
+            import whole_jobs as WJ
+            do_send = fx.get("whole_send") or WJ.send
             try:
-                res = send_mod_build(do_send, item, sprov, AUT.card_brief(item, led["brief"]), mod)
+                skw = {"model": wmodel, "host": WJ.ARCH, "game": game, "wake_on_end": True} if use_whole_live else {}
+                res = send_mod_build(do_send, item, wprov, AUT.card_brief(item, led["brief"]), mod, **skw)
             except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
                 res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
             if isinstance(res, dict) and res.get("decision") == "queued":
                 rc = 0
                 unit = res.get("unit") or ("whole-job:" + item)
-                text = "%s whole job: %s" % (sprov, res.get("why") or "queued")
+                text = "%s whole job: %s" % (wprov, res.get("why") or "queued")
             else:
                 rc = 1
                 unit = None
                 text = "%s whole-job send refused (%s); not falling back to Claude" % (
-                    sprov, (res.get("why") if isinstance(res, dict) else None) or "send refused")
+                    wprov, (res.get("why") if isinstance(res, dict) else None) or "send refused")
         else:
             hmodel = RM.cfg_model(MM.for_mod(cfg, mod), "steward_model")
             rc, text, unit = (fx.get("launch_brief") or AUT.launch_brief)(
@@ -7420,7 +7814,8 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
     st.setdefault("mods", {}).setdefault(mod, {}).setdefault("holder_road_back", []).append(
         dict({"at": now, "ids": sorted(ids), "item": item, "unit": unit, "stage": stage,
               "tried": None if unit else tried_unit(text)},
-             **({"whole_job": True, "provider": sprov} if use_whole else {}),
+             **({"whole_job": True, "provider": wprov, **({"game": game, "model": wmodel} if use_whole_live else {})}
+                if use_whole else {}),
              **({} if unit else {"failed": str(text)})))
     return rc, text, unit, item
 
@@ -7524,11 +7919,14 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
             put("holder_spent", spent, "PAUSED, %s; the pipeline gives one holder run per set of open road-back items "
                 "(pilot-launch %s --why ... starts another by hand)" % (spent, mod))
             continue
-        sprov = steward_provider(cfg, mod)
+        sprov = kind_provider(cfg, "maturation.holder_offline", mod)
+        hprov_live = kind_provider(cfg, "maturation.holder_live", mod)
         is_live_holder = game_set or (M.game_takeable(row.get("stage")) and AUT.live_only(items))
-        hplan = modledger.resume_plan(root, mod) if sprov != DEFAULT_BUILD_PROVIDER and not is_live_holder else {}
+        hplan = modledger.resume_plan(root, mod) if (sprov != DEFAULT_BUILD_PROVIDER or hprov_live != DEFAULT_BUILD_PROVIDER) else {}
         is_resuming = bool(hplan.get("action") == "resume" and hplan.get("session_id"))
         use_whole_holder = (sprov != DEFAULT_BUILD_PROVIDER and not is_live_holder and not is_resuming)
+        use_whole_live_holder = (is_live_holder and hprov_live != DEFAULT_BUILD_PROVIDER and not is_resuming)
+        hmodel_live = None
         if use_whole_holder:
             avail_h, details_h = check_provider_hosts(cfg, mod, sprov, fx)
             if not avail_h:
@@ -7538,10 +7936,20 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
                                         "key": "nosignin|holder|%s|%s" % (mod, sprov), "why": stop_why}
                 put("provider_unavailable", stop_why, stop_why)
                 continue
+        elif use_whole_live_holder:
+            ok_br, bdec, bwhy, hmodel_live, pstop = _check_agy_bridge_route(cfg, mod, hprov_live, now, fx, kind="holder_live")
+            if not ok_br:
+                if pstop:
+                    row["provider_stop"] = pstop
+                    put(bdec, bwhy, bwhy)
+                else:
+                    row["waits_on"] = bwhy
+                    put(bdec, bwhy)
+                continue
         elif not account[0]:
             put("account_hold", account[1])
             continue
-        if not use_whole_holder and no_slot(cfg, planned, put):
+        if not (use_whole_holder or use_whole_live_holder) and no_slot(cfg, planned, put):
             continue
         game, whys = None, []
         if game_set:        # the game-only items, on the first free game: a driven game, or one taken this tick, is not
@@ -7549,7 +7957,9 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
             taken.update({g: u for u, g in game_deploy_drivers(st).items()})
             taken.update({r.get("game") or r.get("holder_game"): "a launch of this tick (%s)" % r["mod"]
                           for r in rows if r["mod"] in launches and (r.get("game") or r.get("holder_game"))})
-            game, whys = pick_game(cfg, fx.get("bridge"), "%s live holder run on its game-only road-back items" % mod,
+            pick_cfg = (dict(cfg, game_instances=[g for g in (cfg.get("game_instances") or ["a"]) if not _GN.elsewhere(g)])
+                        if use_whole_live_holder else cfg)
+            game, whys = pick_game(pick_cfg, fx.get("bridge"), "%s live holder run on its game-only road-back items" % mod,
                                    taken, hold=fx.get("hold"))
             if not game:
                 put("no_game_free", "every open road-back item (%s) needs a game, %s's offline Problems are spent, and "
@@ -7564,6 +7974,16 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
                 % ("its exit is refused by its road back alone (road_back_items)" if hold else
                    "its road back opened (the holder goes first, before any per-item fixer)" if first else
                    "its road-back fixers are spent", sprov, len(ids), ", ".join(ids)))
+        elif use_whole_live_holder:
+            import whole_jobs as WJ
+            row.update(holder_items=items, cap=0, whole_job=True, provider=hprov_live, model=hmodel_live, host=WJ.ARCH,
+                       **({"holder_game": game} if game else {}))
+            put("launch", "%s and its ledger is ready: one %s (%s on Archmagi) whole-job live holder run on all %d open "
+                "items (%s)%s" % ("its exit is refused by its road back alone (road_back_items)" if hold else
+                                  "its road back opened (the holder goes first, before any per-item fixer)" if first else
+                                  "every open road-back item needs a game and its offline Problems are spent",
+                                  hprov_live, hmodel_live, len(ids), ", ".join(ids),
+                                  " on %s" % _GN.show(game) if game else ""))
         else:
             row.update(holder_items=items, cap=MM.for_mod(cfg, mod).get("cap_tokens"),
                        **({"holder_game": game} if game else {}))
@@ -7905,9 +8325,124 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                                    mod, "a share of its" if sh else "its", row.get("visit")), now, fx)
             continue
         if sh:      # a share of the visit's undecided checks on a free game, beside its live driver (decide_share)
-            share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch)
+            share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch, fx=fx, root=root)
             if row.get("decision") == "launched":
                 done.append(row)
+            continue
+        if row.get("stage") == "in_game" and row.get("whole_job"):
+            import whole_jobs as WJ
+            prov = row.get("provider") or kind_provider(base, "maturation.in_game_visit", mod)
+            game = row.get("game", "a")
+            agy_model = row.get("model")
+            prior = row.get("retry_of") or {}
+            retry_kind = row.get("retry_kind")
+            tries = int(prior.get("tries") or 0) + (0 if retry_kind == "never_started" else 1)
+            if prior.get("item") and (retry_kind == "never_started"
+                                      or prior.get("filed", str(prior.get("failed") or "").startswith("filed "))):
+                item, filed = prior["item"], True
+                if retry_kind == "never_started":
+                    ok, text = True, "retrying %s on %s after hand-back" % (item, prov)
+                else:
+                    ok, text = do_publish(item)
+                    text = "retry %d of %s, filed earlier; %s" % (tries, item, text)
+            else:
+                item = ingame_item_id(mod, row.get("visit"), known)
+                title = ("%s Stage 6: in-game acceptance visit %s, one live driver on the bridge (launched by the Dispatch "
+                         "step)" % (mod, row.get("visit")))
+                why = ("delegated: maturation_dispatch.py; in-game visit %s is owed (no visit_%s folder), nothing live or "
+                       "recorded on it, no other live-game driver, the bridge takeable, measured %s" % (
+                           row.get("visit"), row.get("visit"), pac(now)))
+                if item:
+                    fkw = {"needs": "game-up"}
+                    if _takes(do_file, "provider"):
+                        fkw["provider"] = prov
+                    ok, text = do_file(item, title, why, **fkw)
+                else:
+                    ok, text = False, "no free item name"
+                filed = ok
+            led = None
+            res = None
+            if ok:
+                brief = (fx["brief"](root, mod) if "brief" in fx else M.brief_text(root, mod)[0])
+                gi = game_items_text(row.get("game_items"))
+                if gi:
+                    brief = gi + "\n" + brief
+                brief = brief.rstrip("\n") + "\n\n" + M.game_brief(game)
+                if pilot_ledger(root, mod):
+                    try:
+                        led = ledger_open(root, mod, "live_driver", brief, stage="in_game", now=now, remote=True, fx=fx)
+                        brief = led["brief"]
+                    except Exception as exc:  # noqa: BLE001 - refused ledger open never falls back to Claude
+                        ok, text = False, "REFUSED: %s's in-game ledger launch failed: %s: %s" % (
+                            mod, type(exc).__name__, exc)
+            if ok:
+                do_send = fx.get("whole_send") or WJ.send
+                try:
+                    res = send_mod_build(do_send, item, prov, brief, mod, router_route=row.get("router_route"),
+                                         model=agy_model, host=WJ.ARCH, game=game, wake_on_end=True)
+                except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+                    res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+            if ok and isinstance(res, dict) and res.get("decision") == "queued":
+                unit = res.get("unit")
+                if led:
+                    led_unit = unit or ("whole-job:" + str(item))
+                    text = "%s; %s" % (text, ledger_after(root, st, mod, led, led_unit, item, now, fx))
+                book = s.setdefault("ingame_auto", [])
+                if prior:
+                    book[:] = [x for x in book if not (
+                        x.get("visit") == row.get("visit") and x.get("visit_id") == row.get("visit_id")
+                        and (x.get("item") == prior.get("item") or x.get("unit") == prior.get("unit")))]
+                entry = {
+                    "visit_id": row.get("visit_id"), "visit": row.get("visit"),
+                    "unit": unit, "item": item, "at": now, "cap_tokens": 0, "failed": None,
+                    "tries": max(1, tries), "filed": filed, "never_started": False, "tried": None,
+                    "whole_job": True, "provider": prov, "model": agy_model, "host": WJ.ARCH, "game": game,
+                    "attempt": res.get("attempt"),
+                }
+                if retry_kind == "killed" and prior.get("unit"):
+                    entry["killed_before"] = list(prior.get("killed_before") or []) + [prior["unit"]]
+                elif prior.get("killed_before"):
+                    entry["killed_before"] = list(prior["killed_before"])
+                book.append(entry)
+                if row.get("game_repaired"):
+                    s.pop("game_deploy", None)
+                row.update(decision="launched", unit=unit, item=item, provider=prov,
+                           why="%s; %s" % (text, res.get("why") or "queued"))
+                known.add(item) if isinstance(known, set) else None
+                if row.get("game_items"):
+                    s.setdefault("game_item_runs", []).append({"ids": list(row["game_items"]), "unit": unit, "at": now})
+                done.append(row)
+            else:
+                if led:
+                    ledger_after(root, st, mod, led, None, item, now, fx)
+                rwhy = (res.get("why") if isinstance(res, dict) else None) or text or "whole-job send refused"
+                if _is_missing_provider(res, rwhy):
+                    stop_why = ("in-game provider %s has no sign-in on Archmagi (%s); not falling back to Claude"
+                                % (prov, rwhy))
+                    row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                            "key": "nosignin|in_game|%s|%s" % (mod, prov), "why": stop_why}
+                    row.update(decision="provider_unavailable", why=stop_why, need="%s: %s" % (mod, stop_why))
+                elif AUT.transient(rwhy) and AUT.tries_left(cfg, mod, tries):
+                    book = s.setdefault("ingame_auto", [])
+                    if prior:
+                        book[:] = [x for x in book if not (
+                            x.get("visit") == row.get("visit") and x.get("visit_id") == row.get("visit_id")
+                            and x.get("item") == prior.get("item"))]
+                    book.append({
+                        "visit_id": row.get("visit_id"), "visit": row.get("visit"),
+                        "unit": None, "item": item, "at": now, "cap_tokens": 0, "failed": rwhy,
+                        "tries": max(1, tries), "filed": filed, "never_started": True, "tried": None,
+                        "whole_job": True, "provider": prov, "model": agy_model, "host": WJ.ARCH, "game": game,
+                    })
+                    row.update(decision="launch_retry",
+                               why="the in-game %s whole-job send hit a transient fault (try %d of %d), the next "
+                                   "tick tries it again: %s" % (prov, tries, AUT.tries_most(cfg, mod), rwhy))
+                else:
+                    stop_why = "%s in-game whole-job send on %s refused (%s); not falling back to Claude" % (
+                        prov, item, rwhy)
+                    row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                            "key": "refused|in_game|%s|%s" % (mod, item), "why": stop_why}
+                    row.update(decision="launch_failed", why=stop_why, need="%s: %s" % (mod, stop_why))
             continue
         if row.get("stage") == "in_game":
             title = ("%s Stage 6: in-game acceptance visit %s, one live driver on the bridge (launched by the Dispatch "
@@ -8454,6 +8989,7 @@ def reading(cfg, rows, now):
             "build_provider": cfg.get("build_provider"),
             "steward_provider": cfg.get("steward_provider"),
             "blind_provider": cfg.get("blind_provider"),
+            "in_game_provider": cfg.get("in_game_provider"),
             "idle_owed_max_min": mx, "idle_owed_mods": over, "idle_alarm_min": cfg.get("idle_alarm_min", 60),
             "launched": [{"mod": r["mod"], "unit": r.get("unit"), "item": r.get("item"),
                           **({"provider": r["provider"]} if r.get("provider") else {})} for r in rows
@@ -8463,8 +8999,8 @@ def reading(cfg, rows, now):
                                                        "non_claude_live", "idle_min", "stage_tokens", "stage_live",
                                                        "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
                                                        "launch", "pipeline_paused", "build_provider",
-                                                       "steward_provider", "blind_provider", "stopped", "landing",
-                                                       "far_live")
+                                                       "steward_provider", "blind_provider", "in_game_provider",
+                                                       "stopped", "landing", "far_live")
                                 if k not in ("non_claude_live", "stopped", "landing", "far_live") or r.get(k)}
                      for r in rows}}
 
@@ -9698,6 +10234,31 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             for m in cfg.get("advancing") or []:
                 holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "blind_provider: %s" % bl_ans.cause,
                                              "unreadable": True})
+    # `mod_pipeline.in_game_provider`: read fresh from the control store unless cfg or fx supplies it; an unreadable
+    # store holds every advancing mod rather than falling back to Claude.
+    if "in_game_provider" in fx:
+        ig_val = fx["in_game_provider"]() if callable(fx["in_game_provider"]) else fx["in_game_provider"]
+        cfg = dict(cfg, in_game_provider=ig_val)
+    elif "in_game_provider" not in cfg:
+        ig_ans = read_in_game_provider()
+        if ig_ans.ok:
+            cfg = dict(cfg, in_game_provider=ig_ans.value if ig_ans.kind == "value" else None)
+        else:
+            for m in cfg.get("advancing") or []:
+                holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "in_game_provider: %s" % ig_ans.cause,
+                                             "unreadable": True})
+    # `router.launch_providers`: unified table of launch kind -> provider; an unreadable store holds advancing mods.
+    if "launch_providers" in fx:
+        lp_val = fx["launch_providers"]() if callable(fx["launch_providers"]) else fx["launch_providers"]
+        cfg = dict(cfg, launch_providers=lp_val)
+    elif "launch_providers" not in cfg:
+        lp_ans = read_launch_providers()
+        if lp_ans.ok:
+            cfg = dict(cfg, launch_providers=lp_ans.value if lp_ans.kind == "value" else {})
+        else:
+            for m in cfg.get("advancing") or []:
+                holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "launch_providers: %s" % lp_ans.cause,
+                                             "unreadable": True})
     # `mod_pipeline.auto_max_live`: apply the account manager's live-run count to `cfg` (never to `shipped`, so
     # maturation_hands.observe records only genuine hand edits to control.db mod_pipeline.max_live).
     live_count_info = resolve_effective_max_live(cfg, now, fx)
@@ -10003,6 +10564,10 @@ def _launch_kind(cfg, r, root=None):
     if r.get("cert_rerun_key"):
         return {"kind": "certificate rerun", "model": "none (zero tokens)", "cap_tokens": 0, "rule": "cert_rerun_decide"}
     if r.get("bar_text_repair"):
+        if r.get("whole_job"):
+            p = r.get("provider") or "gemini"
+            return {"kind": "bar-text repair (%s whole job)" % p, "model": p, "cap_tokens": 0,
+                    "rule": "decide_text_repair on %s (router.launch_providers)" % ", ".join(r["bar_text_repair"].get("bars") or [])}
         return {"kind": "bar-text repair", "model": cfg.get("steward_model", "opus"), "cap_tokens": r.get("cap"),
                 "rule": "decide_text_repair on %s" % ", ".join(r["bar_text_repair"].get("bars") or [])}
     if r.get("cert_reds"):
@@ -10014,6 +10579,12 @@ def _launch_kind(cfg, r, root=None):
                 cfg.get("cap_tokens"), "rule": "cert_red_decide"}
     if r.get("whole_job"):
         p = r.get("provider") or "gemini"
+        if r.get("share"):
+            return {"kind": "live_driver share (%s whole job)" % p, "model": r.get("model") or p, "cap_tokens": 0,
+                    "rule": "decide_share (mod_pipeline.in_game_provider)"}
+        if r.get("stage") == "in_game":
+            return {"kind": "live_driver (%s whole job)" % p, "model": r.get("model") or p, "cap_tokens": 0,
+                    "rule": "decide_ingame (mod_pipeline.in_game_provider)"}
         if r.get("stage") == "blind_challenge":
             return {"kind": "blind_judge (%s whole job)" % p, "model": p, "cap_tokens": 0,
                     "rule": "decide_blind (mod_pipeline.blind_provider)"}

@@ -4178,6 +4178,21 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
                        "maturation_dispatch.decide_blind orders the route to %s); to run it on Claude instead: "
                        "./pipe set mod_pipeline.blind_provider claude --why \"...\""
                        % (blprov, mod, blprov, blprov, blprov)), None
+    if f.get("stage") == "in_game" and not session:
+        # Fresh in-game visits obey mod_pipeline.in_game_provider; resuming a Claude session stays Claude.
+        import maturation_dispatch as MD
+        ig_ans = MD.read_in_game_provider()
+        if not ig_ans.ok:
+            return 2, ("REFUSED: mod_pipeline.in_game_provider could not be read (%s); not starting a Claude in-game "
+                       "driver" % ig_ans.cause), None
+        ig_val = ig_ans.value if ig_ans.kind == "value" else None
+        igprov = MD.in_game_provider({"in_game_provider": ig_val}, mod)
+        if igprov != MD.DEFAULT_BUILD_PROVIDER:
+            return 2, ("REFUSED: mod_pipeline.in_game_provider is %s; in-game visits for %s go to %s as whole jobs "
+                       "on Archmagi, not Claude\nREPAIR: let the dispatcher tick send it (maturation_dispatch."
+                       "decide_ingame routes to %s); to run it on Claude instead: "
+                       "./pipe set mod_pipeline.in_game_provider claude --why \"...\""
+                       % (igprov, mod, igprov, igprov)), None
     if preface:
         text = preface.rstrip("\n") + "\n\n---\n\n" + text
     if reconcile:

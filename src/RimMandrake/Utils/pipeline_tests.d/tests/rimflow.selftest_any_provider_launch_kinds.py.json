@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_any_provider_launch_kinds.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/launch_providers.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/selftest_any_provider_launch_kinds.py",
+    "design/specs/2026-12-12-mod-in-game-provider/boundary.md"
+  ],
+  "_why": "Enforces CLAUDE.md any-provider invariant: every dispatcher LLM launch kind has a provider route or recorded evidence-backed reservation"
+}
