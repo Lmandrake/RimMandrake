@@ -12304,3 +12304,12 @@ Outcome: CLEAN
 - what: Read all three files plus `selftest_scratch_reap_work_bounds.py` (474 lines) whole beside `scratch_reap.py` and `orphan_bundles.py`. Verified `boundary_check.py` covers 4 of 4 promises, `selftest_scratch_reap_work_bounds.py` passes standalone (`PASS`, zero live state or `/proc` reads), `style_door.py` is `GREEN`, and `tests_name_their_part.py file` exits 0 (0 refused). All four promises test small-N vs large-N scaling bounds plus safety checks (mid-run ledger mention, aged dirty clone archive, landed orphan prune, unheld dirty clone archive). No broken promise, test gap, wrong page claim, live write, or waste/rot found. Marked all three files clean (`RESULT: 3 left of 2652 matched` after new `steve-worker-wsl-interop` files arrived).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE steve-worker-wsl-interop (3 files)   Sun Dec 13 00:32:59 PST 2026
+- files: design/specs/2026-12-13-steve-worker-wsl-interop/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-13-steve-worker-wsl-interop.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/infrastructure.stevedesktop.selftest_steve_worker_wsl_interop.py.json
+- result: CLEAN
+- what: Read all three files plus `selftest_steve_worker_wsl_interop.py` whole beside `worker.py`, `testcentre_env.sh`, and `invalid_class.py`. Verified `boundary_check.py` covers 5 of 5 promises and `selftest_steve_worker_wsl_interop.py` passes (`0 check(s) failed`, 22 assertions). Verified `style_door.py` is `GREEN` and `tests_name_their_part.py file` exits 0 (0 refused). Confirmed every symbol, constant (`WSL_INTEROP_PROBE_TIMEOUT_S = 5`), socket rule, and signature matches the code. No broken promise, test gap, wrong page claim, live write, or waste/rot found. Marked all three files clean (`RESULT: 0 left of 2652 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
