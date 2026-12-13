@@ -1,0 +1,3 @@
+Research Reinvented's RR_Analyse (and RR_Research) research toil is ToilCompleteMode.Never with no expiry and no CheckForJobOverride: a colonist leaves it only when the analysis opportunity is full. Vanilla research ends every 4000 ticks, which is when hunger gets a turn, so on a costly project a colonist can starve at the bench beside food. A live run that plays days with RR on its list keeps the harness food top-up on, or a starvation there is RR's, not the mod under test (JobDriver_Analyse.MakeNewToils, ResearchReinvented.dll 1.6).
+item: RIMMANDRAKE_HUNT_RR_ANALYSE_STARVING_BESIDE_FOOD
+home: skills/live-debugging-proof-harness/SKILL.md
