@@ -52,7 +52,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_SuspensionMath.LentAffordances(SuspensionTier.Rope) == 0
                     && RM_SuspensionMath.LentAffordances(SuspensionTier.Timber) == RM_SuspensionMath.AffordLight
                     && RM_SuspensionMath.LentAffordances(SuspensionTier.Steel) == (RM_SuspensionMath.AffordLight | RM_SuspensionMath.AffordMedium)
-                    && (RM_SuspensionMath.LentAffordances(SuspensionTier.Heavy) & RM_SuspensionMath.AffordHeavy) != 0,
+                    && RM_SuspensionMath.LentAffordances(SuspensionTier.Heavy) == (RM_SuspensionMath.AffordLight | RM_SuspensionMath.AffordMedium | RM_SuspensionMath.AffordHeavy),
                     "timber lends Light; steel Light/Medium; heavy all; rope none");
                 Assert(RM_SuspensionMath.MaxLength(SuspensionTier.Timber, 2f) == 16 && RM_SuspensionMath.MaxLength(SuspensionTier.Timber, 0.01f) == 1,
                     "can-fail: the length multiplier scales the cap and never below one square");
@@ -224,6 +224,13 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string comp = Src("Pits", "Suspension", "RM_MapComponent_SuspensionBridges.cs");
                 Assert(comp.Contains("RM_SpanUtility.LoadOn(map, cells, null, true, standing)") && comp.Contains("StatDefOf.Mass) * t.stackCount")
                     && comp.Contains("BuildingMass(bld)"), "the span load counts pawns, items and buildings");
+                int loadAt = comp.IndexOf("public float LoadOn(List<IntVec3> cells, List<Pawn> standing)", StringComparison.Ordinal);
+                Assert(loadAt >= 0, "LoadOn exists");
+                string loadBody = comp.Substring(loadAt, comp.IndexOf("public static float BuildingMass(Building b)", loadAt, StringComparison.Ordinal) - loadAt);
+                int addBld = loadBody.IndexOf(".Add(bld)", StringComparison.Ordinal);
+                int massBld = loadBody.IndexOf("BuildingMass(bld)", StringComparison.Ordinal);
+                Assert(loadBody.Contains("HashSet<Building>") && addBld > 0 && massBld > addBld,
+                    "can-fail: LoadOn deduplicates multi-cell buildings across deck cells before adding BuildingMass(bld)");
                 Assert(comp.Contains("RM_SuspensionSettings.suspensionWeightCollapse") && comp.Contains("RM_SuspensionSettings.suspensionAnchorLossFalls"),
                     "weight collapse and anchor-loss falls obey their settings");
                 string deck = Src("Pits", "Suspension", "Building_SuspensionDeck.cs");

@@ -730,6 +730,7 @@ namespace RimMandrake.FlowWorks.Pits
 		public float LoadOn(List<IntVec3> cells, List<Pawn> standing)
 		{
 			float sum = RM_SpanUtility.LoadOn(map, cells, null, true, standing);
+			HashSet<Building> seenBuildings = null;
 			foreach (IntVec3 c in cells)
 			{
 				if (DeckAt(map, c) == null)
@@ -746,7 +747,10 @@ namespace RimMandrake.FlowWorks.Pits
 					}
 					else if (t is Building bld && !RM_SuspensionDefOf.IsPartDef(bld.def) && !(bld is Building_SpanDeck))
 					{
-						sum += BuildingMass(bld);
+						if ((seenBuildings ?? (seenBuildings = new HashSet<Building>())).Add(bld))
+						{
+							sum += BuildingMass(bld);
+						}
 					}
 				}
 			}
