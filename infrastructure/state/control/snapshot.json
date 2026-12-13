@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797146193.5458398,
+ "last_act_at": 1797147807.3189213,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 983,
+ "rev": 984,
  "schema": 1,
- "sent_at": 1797146711.6201015,
- "sent_at_utc": "2026-12-13T07:25:11Z",
+ "sent_at": 1797148511.915284,
+ "sent_at_utc": "2026-12-13T07:55:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -334,15 +334,7 @@
   "judge.fixer_context_tokens": 500000,
   "judge.malformed_limit": 2,
   "judge.room_repairs": 1,
-  "machine_closed.machines": [
-   {
-    "date": "2026-12-12",
-    "ends_when": "the reconfiguration is checked done and the Conductor lifts it",
-    "machine": "SteveDesktop",
-    "reason": "its disks are being reconfigured to Pick A",
-    "said": "Once the workers have wound down here (do NOT launch anything else on SteveDesktop), reconfigure it as specified."
-   }
-  ],
+  "machine_closed.machines": [],
   "mod_pipeline.advancing": [
    "Ignition",
    "Graffiti",
