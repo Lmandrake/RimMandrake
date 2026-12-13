@@ -58,6 +58,7 @@ def _is_blind(x):
     return isinstance(x, PR.Answer) and not x.ok
 
 UNM = "UNMEASURED"
+_UNSET = object()
 COMPLETE, OPEN, CNL = "complete", "open", "COULD NOT LOOK"
 PROGRAM = "program"
 CARDS_KEY = "cards"         # the stage record's field: {card: completion}
@@ -304,13 +305,15 @@ def live_card_gate(states, plan, mod="<Mod>", fast_add=False, check=None):
 # "there was no deterministic check that a MOD EXISTS before it went into testing?!" The Offline build card completes,
 # a blind or live look starts and the live card opens only when mod_built.py reads the mod BUILT. Page:
 # design/specs/2026-12-03-mod-built-check/boundary.md.
-def mod_built(root, mod):
+def mod_built(root, mod, rec=_UNSET):
     """-> mod_built.read(root, mod) on the clone's HEAD; COULD NOT LOOK (never BUILT) when the reader itself fails."""
     try:
         import mod_built as MB
         import visit_fix_reads as VFR
-        import maturation as M
-        return VFR.defer_census(root, mod, MB.read(root, mod), M.load(root, mod) or {})
+        if rec is _UNSET:
+            import maturation as M
+            rec = M.load(root, mod)
+        return VFR.defer_census(root, mod, MB.read(root, mod), rec or {})
     except Exception as e:      # noqa: BLE001  could not look is never built
         return {"state": "COULD NOT LOOK", "faults": [], "notes": [], "why": "%s: %s" % (type(e).__name__, e)}
 
@@ -330,9 +333,11 @@ def built_on_card(st, why, built, mod):
 
 def fast_add_check(root, mod, check):
     """-> True when the check's test-table row carries `fast_add` (a fast add's live scene), else False."""
+    if not check:
+        return False
     import live_plan as LP
     tt, _err = LP._json(root, mod, LP.TABLE)
-    row = ((tt or {}).get("tests") or {}).get(check) if check and isinstance(tt, dict) else None
+    row = ((tt or {}).get("tests") or {}).get(check) if isinstance(tt, dict) else None
     return bool(isinstance(row, dict) and row.get("fast_add"))
 
 
@@ -352,11 +357,24 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
         fast_add = fast_add_check(root, mod, check)
     states, built = None, None
     if not fast_add:
-        built = (fx_built or (lambda m: mod_built(root, m)))(mod)
-        try:
-            states = (fx_states or (lambda m: states_with_rereads(root, m, built=built)))(mod)
-        except Exception as e:      # noqa: BLE001  could not look is never complete
-            states = {c: (CNL, "%s: %s" % (type(e).__name__, e)) for c in CARDS}
+        rec = _UNSET
+        if fx_built is None and fx_states is None:
+            try:
+                import maturation as M
+                rec = M.load(root, mod)
+            except Exception:       # noqa: BLE001  let mod_built / states_with_rereads report COULD NOT LOOK
+                rec = _UNSET
+        built = (fx_built or (lambda m: mod_built(root, m, rec=rec)))(mod)
+        if fx_states is None and rec is None:
+            states = {c: (CNL, "the stage record could not be read") for c in CARDS}
+            states["_met"] = {}
+        else:
+            try:
+                states = (fx_states or (lambda m: states_with_rereads(
+                    root, m, rec=None if rec is _UNSET else rec, built=built,
+                    cards=("offline_build", "blind_challenge"))))(mod)
+            except Exception as e:      # noqa: BLE001  could not look is never complete
+                states = {c: (CNL, "%s: %s" % (type(e).__name__, e)) for c in CARDS}
     try:
         plan = (fx_plan or (lambda m: LP.read(root, m)))(mod)
     except Exception as e:          # noqa: BLE001
@@ -950,7 +968,7 @@ def read_states(root, mod, rec=None, tt=None, red=None, built=None):
             if a:
                 out[c] = (COMPLETE, "%s; the reading it overrules: %s" % (CA.words(a), out[c][1]))
     st, why = out["offline_build"]
-    out["offline_build"] = built_on_card(st, why, built if built is not None else mod_built(root, mod), mod)
+    out["offline_build"] = built_on_card(st, why, built if built is not None else mod_built(root, mod, rec=rec), mod)
     return out
 
 
@@ -995,15 +1013,22 @@ def reread_met(root, mod, card, rec=None, built=None):
             "why": "%s: %s" % (st, "; ".join(str(x) for x in (ex.get("why") or [])[:2]))}
 
 
-def states_with_rereads(root, mod, rec=None, built=None):
+def states_with_rereads(root, mod, rec=None, built=None, cards=None):
     """-> read_states plus "_met": {card: True} for each open card before the walk brief whose exit reads met on the mod
     now (the tick then completes it again; no stage record moves back). built: the mod-built reading (None: read once
-    here, for both)."""
-    built = built if built is not None else mod_built(root, mod)
+    here, for both). cards: optional subset of cards to reread (defaults to CARDS[:-1])."""
+    if rec is None:
+        import maturation as M
+        rec = M.load(root, mod)
+    if rec is None:
+        states = {c: (CNL, "the stage record could not be read") for c in CARDS}
+        states["_met"] = {}
+        return states
+    built = built if built is not None else mod_built(root, mod, rec=rec)
     states = read_states(root, mod, rec, built=built)
     met = {}
-    for c in CARDS[:-1]:
-        if states[c][0] == OPEN and reread_met(root, mod, c, rec, built=built).get("met") is True:
+    for c in (CARDS[:-1] if cards is None else cards):
+        if c in states and states[c][0] == OPEN and reread_met(root, mod, c, rec, built=built).get("met") is True:
             met[c] = True
     states["_met"] = met
     return states

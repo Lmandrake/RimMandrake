@@ -1300,6 +1300,75 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_states_with_rereads_and_live_gate_avoid_redundant_reads():
+    """states_with_rereads loads stage_record once; live_gate skips fast_add table read when check is falsy and skips in_game reread."""
+    import live_plan as LP
+    import maturation as M
+    import mod_built as MB
+    root = temp_repo()
+    rec = {"stage": "blind_challenge", "version": "0.3.0", "cycles": {"total": 1}, "moves": []}
+    tt = {"tests": {"T1": {"stage": "2", "kind": "offline", "reads": ["src/core.cs"]},
+                    "FA1": {"stage": "6", "kind": "live", "fast_add": True}}}
+    commit_file(root, "design/concepts/%s/version/stage_record.json" % MOD, json.dumps(rec))
+    commit_file(root, "design/concepts/%s/version/test_table.json" % MOD, json.dumps(tt))
+    commit_file(root, "src/core.cs", "v1")
+    built_ok = {"state": MB.BUILT, "faults": [], "notes": [], "why": "ok"}
+    plan_ok = {"state": "OK", "runs": {"FA1": "sc1"}, "why": [], "path": ""}
+
+    loads, rereads, lp_reads = [], [], []
+    orig_load = M.load
+    orig_reread = RC.reread_met
+    orig_lp_json = LP._json
+
+    def count_load(r, m):
+        loads.append((r, m))
+        return orig_load(r, m)
+
+    def count_reread(r, m, c, rec=None, built=None):
+        rereads.append(c)
+        return orig_reread(r, m, c, rec=rec, built=built)
+
+    def count_lp_json(r, m, rel):
+        lp_reads.append(rel)
+        return orig_lp_json(r, m, rel)
+
+    with patch.object(M, "load", side_effect=count_load), \
+         patch.object(RC, "reread_met", side_effect=count_reread), \
+         patch.object(MB, "read", return_value=built_ok), \
+         patch.object(M, "read_exit", return_value={"state": "absent"}), \
+         patch.object(M, "read_ingame_exit", return_value={"state": "absent"}), \
+         patch.object(M, "game_build", return_value={"state": "none", "why": "fixture"}):
+        st_all = RC.states_with_rereads(root, MOD)
+    loads_rereads = len(loads)
+    in_game_in_default = "in_game" in rereads
+
+    loads.clear()
+    rereads.clear()
+    lp_reads.clear()
+    with patch.object(M, "load", side_effect=count_load), \
+         patch.object(RC, "reread_met", side_effect=count_reread), \
+         patch.object(LP, "_json", side_effect=count_lp_json), \
+         patch.object(MB, "read", return_value=built_ok), \
+         patch.object(M, "read_exit", return_value={"state": "absent"}), \
+         patch.object(M, "read_ingame_exit", return_value={"state": "absent"}), \
+         patch.object(M, "game_build", return_value={"state": "none", "why": "fixture"}):
+        gate = RC.live_gate(root, MOD, fx_plan=lambda _m: plan_ok)
+        fa_true = RC.fast_add_check(root, MOD, "FA1")
+        fa_none = RC.fast_add_check(root, MOD, None)
+    loads_gate = len(loads)
+    in_game_in_gate = "in_game" in rereads
+    lp_reads_for_none = len(lp_reads)  # only the FA1 call should read test_table.json (1), not live_gate(check=None) or fast_add_check(None)
+
+    return ok(loads_rereads == 1 and in_game_in_default and loads_gate == 1 and not in_game_in_gate
+              and lp_reads_for_none == 1 and fa_true is True and fa_none is False
+              and st_all["in_game"][0] == RC.OPEN and gate["state"] == RC.GATE_REFUSED,
+              "states-with-rereads-and-live-gate-avoid-redundant-reads: "
+              "loads_rereads=%d (want 1), in_game_default=%s, loads_gate=%d (want 1), "
+              "in_game_gate=%s (want False), lp_reads=%d (want 1), fa=(%s,%s), gate=%s" % (
+                  loads_rereads, in_game_in_default, loads_gate, in_game_in_gate,
+                  lp_reads_for_none, fa_true, fa_none, gate["state"]))
+
+
 def t_run_acts_reads_non_holder_writer():
     """run_acts reads mod-ledger acts written by a non-HOLDER RM_MODLEDGER_WRITER even when unit is absent from the line."""
     rrepo = tempfile.mkdtemp(prefix="acts_writer_", dir=_TMP)
@@ -5788,7 +5857,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
