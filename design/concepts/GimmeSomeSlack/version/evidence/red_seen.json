@@ -64,6 +64,19 @@
   "rc": 1,
   "test_blob": "721e76965afede7fc9e5be5addc9f7e181f2ccdb"
  },
+ "T_FALLEN_TOUCHDOWN_ROUND": {
+  "at": "2026-12-13T04:43:36Z",
+  "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_fallen_touchdown_round.py",
+  "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_fallen_touchdown_round.py",
+  "last": "PASS 4. the C# and Python readings use the same window and lines",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -1116,7 +1116,7 @@\n             // two passes: the drop leaves the insulator straight down or leaning toward its touchdown; where none of those is round (a short\n             // wire falling up the screen comes down past its own ground run and turns back up it: a U), it may also leave to one side,\n             // so the U has room to turn round\n-            for (int pass = 0; pass < 2 && bestTurn > 1; pass++)\n+            for (int pass = 0; pass < 0 && bestTurn > 1; pass++) // FAULT: revert to old fixed-handle drop to first ground point (touchdown V)\n             {\n                 double wound = 0;\n                 for (int at = g; at < p.Count && arcG[at] - arcG[g] <= TouchSlide; at++)\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "872babf4cc81742c",
+  "rc": 1,
+  "test_blob": "a585478cebbaffda2fc4f1725ff80c2d4c0a233e"
+ },
  "T_GATE": {
   "at": "2026-12-01T10:36:14Z",
   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate",
