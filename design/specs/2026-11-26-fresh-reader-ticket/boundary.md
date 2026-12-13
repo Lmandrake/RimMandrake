@@ -30,6 +30,11 @@ Code: `src/RimMandrake/rimflow/fresh_reader.py` (all of it), `src/RimMandrake/ri
   read.
 - **the-rule-is-in-every-brief.** `detached_helper.FOOTER` renders the reader command from
   `fixer_rule.READER_RULE`.
+- **a-read-with-wait-waits-for-a-reader-and-then-reads.** `read --wait` tries again every `WAIT_S` seconds while no
+  reader can look, and reads when one can; without `--wait` one try, exit 2.
+- **a-read-with-wait-never-retries-a-packet-over-the-cap.** A packet whose requested files and pages alone pass the
+  reader's input cap (`PacketTooLarge`) ends `read --wait` at once with exit 2 and the words "read the files in
+  smaller sets": waiting never shrinks a packet.
 
 ## LIFE CYCLES
 

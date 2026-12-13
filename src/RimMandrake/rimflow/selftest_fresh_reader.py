@@ -237,11 +237,34 @@ def t_a_read_with_wait_waits_for_a_reader_and_then_reads():
         f.read_published, f.time.sleep = real
 
 
+def t_a_read_with_wait_never_retries_a_packet_over_the_cap():
+    """The danger: a --wait read whose packet is over the reader's input cap retries every WAIT_S for ever, because
+    waiting never shrinks a packet. On 2026-12-13 the read of 297f228386 (34 files, 1031321 characters) looped 55
+    minutes beside a live visit and read nothing. The refusal ends the read at once (exit 2) and says to split it."""
+    f = FR()
+    calls, naps = [], []
+
+    def fake(root, sha, paths, hand=None):
+        calls.append(sha)
+        raise f.beside.PacketTooLarge("the packet of the requested files and their pages is 1031321 characters, "
+                                      "over the reader's input cap of 1000000")
+
+    real = f.read_published, f.time.sleep
+    f.read_published, f.time.sleep = fake, naps.append
+    try:
+        rc = f.main(["read", "--fix", SHA, "--wait", PATH])
+        assert rc == 2 and len(calls) == 1 and not naps, "an over-cap packet is one try, exit 2: %s" % ((rc, calls, naps),)
+        assert issubclass(f.beside.PacketTooLarge, f.beside.CouldNotLook), "callers that catch CouldNotLook still catch it"
+    finally:
+        f.read_published, f.time.sleep = real
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
              t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
-             t_a_read_with_wait_waits_for_a_reader_and_then_reads]
+             t_a_read_with_wait_waits_for_a_reader_and_then_reads,
+             t_a_read_with_wait_never_retries_a_packet_over_the_cap]
     for t in tests:
         try:
             t()

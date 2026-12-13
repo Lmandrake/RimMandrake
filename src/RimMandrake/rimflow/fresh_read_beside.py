@@ -15,6 +15,11 @@ import judge_beside as judge
 import time_budget
 
 CouldNotLook = judge.CouldNotLook
+
+
+class PacketTooLarge(CouldNotLook):
+    """The requested files and their pages alone pass the reader's input cap: no wait shrinks the packet, so a caller
+    that retries a CouldNotLook does not retry this one; the read is split into smaller reads."""
 BRIEF = """You are the independent fresh reader of a code fix. Read each requested file whole, once, against its
 boundary page or locked bars and tests. A significant finding is a measured failure or a concrete input and wrong
 result that breaks a promise or causes failure. Judge a test gap only if you can describe what broken behavior
@@ -355,8 +360,8 @@ def fit_packet(packet):
         del packet["files"][path]
         omitted[path] = "left out: the packet passed the reader's input cap; judge the requested file without it"
     if size() > PACKET_MAX_CHARS:
-        raise CouldNotLook("the packet of the requested files and their pages is %d characters, over the reader's input "
-                           "cap of %d" % (size(), PACKET_MAX_CHARS))
+        raise PacketTooLarge("the packet of the requested files and their pages is %d characters, over the reader's "
+                             "input cap of %d; read the files in smaller sets" % (size(), PACKET_MAX_CHARS))
     return packet
 
 
