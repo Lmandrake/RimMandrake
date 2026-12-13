@@ -13075,3 +13075,13 @@ Outcome: CLEAN
 - what: Read both files whole beside `fresh_reader.py`, `fresh_read_beside.py`, `fixer_rule.py`, `list_dispatch.py`, and `polish.md`. `boundary_check.py` covers 6 of 6 promises, and `style_door.py` reads `RESULT: GREEN`. Found a Reason 2 test gap in `t_a_read_with_wait_never_retries_a_packet_over_the_cap`. It mocked `read_published` directly and skipped both `fit_packet` and stderr checks for `"read the files in smaller sets"`. Updated the test to call real `fit_packet`, guard against retry loops, and assert the stderr guidance. Also added `atexit` cleanup for `fr_ld_` and `fr_wb_` and cleared that line from `polish.md`. Confirmed three planted faults fail and real code passes standalone, under `--mutants`, and under foreign env. Landed as `c5dcb5823374` and marked both files clean (`RESULT: 6 left of 2668 matched`).
 - landed: main c5dcb5823374 (test-gap and polish fix); main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_B63CE3F3E8_BESIDE_VISIT   Sun Dec 13 12:09:36 PST 2026
+- files: src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs, src/RimMandrake/ExplosiveKnockback/Source/SelfTestShow/Program.cs (RM_KnockbackShow.cs already FLAGGED on older bytes, not re-reviewed)
+- result: CLEAN
+- what: Read `RM_KnockbackShowPlan.cs` and `SelfTestShow/Program.cs` whole against ExplosiveKnockback 0.3.0 locked bars and `RM_KnockbackShow.cs`. Verified `ScarClassInside` and `ScarReach` keep drawn scar half-width on the blast side of a wall. Verified `RimMandrakeExplosiveKnockback.dll` and both source files match `.srchash` byte for byte. Ran `selftest_explosiveknockback_blast_show.py` (35 of 37 lines PASS, including all 16 `SelfTestShow` kernel checks and `K_S_SCAR_INSIDE`; the 2 art PNG failures come from sparse-checkout `!*.png`, and `git ls-tree` confirms 22 PNGs in HEAD). Also ran `selftest_explosiveknockback_settings_sweep.py` (276,480 rows, 0/21 failing), `lint_explosiveknockback_defs.py` (0 errors), `selftest_explosiveknockback_kernel.py` (284/284 PASS), `selftest_explosiveknockback_scar_draw.py`, `selftest_explosiveknockback_flash_layer.py`, and `selftest_explosiveknockback_debris_over_fire.py`, all GREEN. Marked `RM_KnockbackShowPlan.cs` and `SelfTestShow/Program.cs` clean (`fresh_reader.py holds` exited 0). Left `build_state.md` and `fix_reviews.jsonl` untouched per outside reviewer scope rules.
+- landed: main (2 clean records and this log entry)
+- machine: slim sparse-checkout omits `*.png` (22 PNGs verified in git tree)
