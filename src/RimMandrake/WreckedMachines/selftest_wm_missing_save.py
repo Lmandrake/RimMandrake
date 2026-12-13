@@ -6,10 +6,11 @@ the first visit; RM_WM_OLD_SAVE_BEFORE_THE_MOD, made by the maker chain). Before
 as an ordinary expectation failure, that is a FAIL of the mod's bar; the rule "spoiled is not failed" (the four rules of a live
 scene) makes it UNMEASURED, a reading about the instrument. Seen 2026-12-12: sc_whole_journey read FAIL for a missing save.
 
-Cases: a refused load raises ExpectationFailed whose text starts "UNMEASURED:" and names the save, in _whole_start and in
-_foreign_save (the old save's loader); a load that succeeds raises nothing. Each case is red on a planted fault in a copy of
-validation.py. Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_missing_save.py
+Cases: a refused load raises ExpectationFailed whose text starts "UNMEASURED:" and names the save, in _whole_start, in
+_foreign_save, and through scene_old_save (passing ignoreModCompatibility=True); a load that succeeds raises nothing. Each case
+is red on a planted fault in a copy of validation.py. Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_missing_save.py
 """
+import contextlib
 import os
 import sys
 import tempfile
@@ -29,8 +30,14 @@ class T(object):
     def _guard(self):
         return True
 
+    @contextlib.contextmanager
+    def component(self, _name, **_kw):
+        yield
+
     def bridge_call(self, tool, **args):
         self.calls.append((tool, args))
+        if tool == "jawa/static_call" and args.get("method") == "Loaded":
+            return {"success": True, "result": "LOADED version 0.1.0 | lines 1"}
         if tool == "rimworld/load_game_ready":
             return {"success": True} if self.ok else {"success": False, "message": "No save named %s" % args.get("saveName")}
         return {"success": True}
@@ -38,16 +45,26 @@ class T(object):
 
 def checks(mod):
     out = []
-    for label, call in (("whole_start", lambda t: mod._whole_start(t, "sc_whole_journey")),
-                        ("foreign_save", lambda t: mod._foreign_save(t, mod.OLD_SAVE_NAME, "make it first", ignoreModCompatibility=True))):
+    for label, want_save, want_ignore, call in (
+        ("whole_start", mod.WHOLE_START_SAVE, None, lambda t: mod._whole_start(t, "sc_whole_journey")),
+        ("foreign_save", mod.OLD_SAVE_NAME, True,
+         lambda t: mod._foreign_save(t, mod.OLD_SAVE_NAME, "make it first", ignoreModCompatibility=True)),
+        ("old_save_scene", mod.OLD_SAVE_NAME, True,
+         lambda t: dict(mod.suite.chains)["scene_old_save"](t)),
+    ):
+        t = T(False)
         try:
-            call(T(False))
+            call(t)
             out.append((label + "_refused_is_unmeasured", False, "raised nothing"))
         except AttributeError as exc:
             out.append((label + "_refused_is_unmeasured", False, "no such function: %s" % exc))
         except mod.ExpectationFailed as exc:
             text = str(exc)
-            out.append((label + "_refused_is_unmeasured", text.startswith("UNMEASURED:") and ("save" in text), text[:100]))
+            sent = [a for tool, a in t.calls if tool == "rimworld/load_game_ready"]
+            call_ok = (len(sent) == 1 and sent[0].get("saveName") == want_save
+                       and (want_ignore is None or sent[0].get("ignoreModCompatibility") is want_ignore))
+            ok = text.startswith("UNMEASURED:") and (want_save in text) and call_ok
+            out.append((label + "_refused_is_unmeasured", ok, text[:100]))
         except Exception as exc:  # noqa: BLE001
             out.append((label + "_refused_is_unmeasured", False, "%s: %s" % (type(exc).__name__, str(exc)[:80])))
     t = T(True)
@@ -63,7 +80,13 @@ def checks(mod):
 
 PLANTS = [
     ("a missing save fails the scene", 'raise ExpectationFailed("UNMEASURED: the save %s did not load', 'raise ExpectationFailed("the save %s did not load'),
+    ("a missing save omits its name",
+     'raise ExpectationFailed("UNMEASURED: the save %s did not load (%s); it is made by: %s" % (name, str(ld)[:120], made_by))',
+     'raise ExpectationFailed("UNMEASURED: the save did not load; it is made by: %s" % made_by)'),
     ("a missing save is ignored", 'if t._guard() and not (ld or {}).get("success", False):', 'if False:'),
+    ("scene_old_save bypasses _foreign_save",
+     '_foreign_save(t, OLD_SAVE_NAME, OLD_SAVE_MAKER, ignoreModCompatibility=True)',
+     't.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, timeoutMs=240000)'),
     ("the ignore flag is dropped", 'saveName=name, timeoutMs=240000, **load_args', 'saveName=name, timeoutMs=240000'),
 ]
 
@@ -74,7 +97,8 @@ def main():
     for name, ok, reading in checks(mod):
         print("%s  %-40s %s" % ("PASS" if ok else "FAIL", name, reading))
         bad += 0 if ok else 1
-    src = open(os.path.join(HERE, "validation.py"), encoding="utf-8").read()
+    with open(os.path.join(HERE, "validation.py"), encoding="utf-8") as f:
+        src = f.read()
     for label, old, new in PLANTS:
         if src.count(old) != 1:
             print("FAIL  plant %-34s planted text found %d times, want 1" % (label, src.count(old)))
@@ -82,7 +106,8 @@ def main():
             continue
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "validation_planted.py")
-            open(p, "w", encoding="utf-8").write(src.replace(old, new))
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(src.replace(old, new))
             red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
         print("%s  plant %-34s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1
