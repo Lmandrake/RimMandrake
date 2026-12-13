@@ -68,6 +68,8 @@ SITES = {
     "Ignition/Source/Game/HeatAshSky.cs": "LISTED: the red sun's warm highlight on sunlit water terrain (TerrainDef.IsWater), "
         "a lighting effect on a water surface, not a thing standing on a floor",
     "AcousticScanner/Source/RM_MapComponent_AcousticReading.cs": "LISTED: a scanner reading overlay (player information)",
+    "LeaningScrub/Source/RM_RippleObservation.cs": "LISTED: draws nothing; a read-only test observer whose Harmony postfix on "
+        "GenDraw.DrawMeshNowOrLater (named in its patch target) records the meshes vanilla draws for a watched pawn",
     "FlowWorks/Source/Superdeep/RM_PitDepthDraw.cs": "LISTED: the drafted-move destination ghost and circle (MetaOverlays), "
         "player information drawn over everything",
     # open gaps, each filed
