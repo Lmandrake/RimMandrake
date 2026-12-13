@@ -380,18 +380,22 @@ def check_make_records_the_proof_of_a_storm_free_tile():
 
 
 class RainSky(Fake):
-    """A stage map on which it rains. A mod answers the end of the rain once, some ticks after the rain rate reaches 0
-    (ExplosiveGrowth leaves puddles): `left` holds what then lies on the map until a clear removes it."""
-    def __init__(self, raining=True, dries=True):
+    """A stage map on which it rains or snows. A mod answers the end of precipitation once, some ticks after the rate
+    reaches 0 (ExplosiveGrowth leaves puddles): `left` holds what then lies on the map until a clear removes it."""
+    def __init__(self, raining=True, dries=True, snowing=False, unread=False):
         Fake.__init__(self)
-        self.rain, self.locked, self.dries, self.clock, self.dry_since, self.left = (0.8 if raining else 0.0), False, dries, 0, None, 0
-        self.weather = "Rain" if raining else "Clear"
+        self.rain = 0.8 if raining else 0.0
+        self.snow = 0.8 if snowing else 0.0
+        self.locked, self.dries, self.unread, self.clock, self.dry_since, self.left = False, dries, unread, 0, None, 0
+        self.weather = "Rain" if raining else ("SnowHard" if snowing else "Clear")
 
     def call(self, tool, args, check=False):
         self.calls.append((tool, dict(args)))
         if tool == "jawa/weather_get":
+            if self.unread:
+                return {"success": False, "message": "the bridge did not answer"}
             conds = [{"def": "WeatherController", "permanent": True}] if self.locked else []
-            return {"success": True, "weather": {"current": self.weather, "last": self.weather, "rainRate": self.rain, "snowRate": 0.0},
+            return {"success": True, "weather": {"current": self.weather, "last": self.weather, "rainRate": self.rain, "snowRate": self.snow},
                     "conditions": conds}
         if tool == "jawa/weather_set":
             if args.get("unlock"):
@@ -404,8 +408,8 @@ class RainSky(Fake):
             self.clock += n
             if getattr(self, "ending", False):
                 self.locked, self.ending = False, False
-            if self.locked and self.weather == "Clear" and self.dries and self.rain > 0:
-                self.rain, self.dry_since = 0.0, self.clock
+            if self.locked and self.weather == "Clear" and self.dries and (self.rain > 0 or self.snow > 0):
+                self.rain, self.snow, self.dry_since = 0.0, 0.0, self.clock
             if self.dry_since is not None and self.clock - self.dry_since >= 250 and self.left == 0 and not getattr(self, "answered", False):
                 self.left, self.answered = 17, True
             return {"success": True, "executed": n, "state": "done"}
@@ -431,6 +435,32 @@ def check_stage_sky_is_settled_clear_before_the_empty():
         return "the clock did not run past the mod's answer to the end of the rain (ran %d ticks, dry since %s)" % (c.clock, c.dry_since)
     if c.locked or any(cd.get("def") == "WeatherController" for cd in c.call("jawa/weather_get", {}).get("conditions")):
         return "the weather lock was left on the stage: it would be saved into the fixture"
+    # snowing sky is also forced Clear, settled dry, and unlocked; snow that never dries stops and still unlocks
+    c = RainSky(raining=False, snowing=True)
+    try:
+        stage_map.dry_sky(c, lambda s: None)
+    except stage_map.Stop as e:
+        return "the snow was not ended: Stop(%s) %s" % (e.code, e.why)
+    if c.snow != 0.0 or c.weather != "Clear" or c.left != 17 or c.locked:
+        return "a snowing sky was not settled clear and unlocked (snow %s, weather %s, left %s, locked %s)" % (
+            c.snow, c.weather, c.left, c.locked)
+    c = RainSky(raining=False, snowing=True, dries=False)
+    try:
+        stage_map.dry_sky(c, lambda s: None)
+        return "a snowing sky that never dried passed"
+    except stage_map.Stop as e:
+        if e.code != 1:
+            return "a snowing sky that never dried gave Stop(%s), not 1" % e.code
+    if c.locked:
+        return "the lock stayed on after the snow stop"
+    # an unreadable sky is never read as clear and dry
+    c = RainSky(unread=True)
+    try:
+        stage_map.dry_sky(c, lambda s: None)
+        return "an unreadable sky was read as clear and dry"
+    except stage_map.Stop as e:
+        if e.code != 2:
+            return "an unreadable sky gave Stop(%s), not 2 (could not look)" % e.code
     # a clear, dry sky costs no tick
     c = RainSky(raining=False)
     stage_map.dry_sky(c, lambda s: None)

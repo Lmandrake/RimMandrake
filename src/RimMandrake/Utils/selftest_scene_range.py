@@ -849,7 +849,9 @@ class RangeTests(unittest.TestCase):
             rec = dict(schema=scene_stations.SCHEMA, kind='settlement', size=[43,43])
             meta.write_text(json.dumps(rec))
             self.assertFalse(range_live.stage_has_room(meta, save, 43))
-            meta.write_text(json.dumps(dict(rec, no_standing_storm=[])))
+            meta.write_text(json.dumps(dict(rec, settled_clear_sky=True)))
+            self.assertFalse(range_live.stage_has_room(meta, save, 43))
+            meta.write_text(json.dumps(dict(rec, settled_clear_sky=True, no_standing_storm=[])))
             self.assertFalse(range_live.stage_has_room(meta, save, 43))
             # the proof of the storm-free tile alone is not the whole proof: a stage saved under rain was reused and the
             # null run read SITE 'new thing: RM_Filth_RainPuddle' a second time (ArchSmall, 2026-12-13, tile 24694)
