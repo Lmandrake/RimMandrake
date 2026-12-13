@@ -8,6 +8,7 @@ Tests every promise offline with fake /run/WSL sockets, fake /proc dirs, and inj
 game, live queue, or remote host. Exit 0 all pass, 1 on any failure.
 """
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -32,9 +33,22 @@ def check(ok, msg):
 
 
 def _mk_unix_sock(path):
-    """Create a real bound AF_UNIX socket file (so `[ -S path ]` is true in bash too) and return the open socket."""
+    """Create a real bound AF_UNIX socket file (so `[ -S path ]` is true in bash too) and return the open socket.
+
+    Binds by basename from the parent directory so long TMPDIR paths (such as list_effect's per-check run_tmp
+    directory) never exceed Linux's 108-byte AF_UNIX sun_path limit.
+    """
+    parent, name = os.path.split(os.path.abspath(path))
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    s.bind(path)
+    old_cwd = os.getcwd()
+    try:
+        os.chdir(parent)
+        s.bind(name)
+    except Exception:
+        s.close()
+        raise
+    finally:
+        os.chdir(old_cwd)
     return s
 
 
@@ -104,6 +118,7 @@ def t_worker_keeps_wsl_interop_in_spawn_env():
         W._OUTER.update(old_outer)
         os.environ.clear()
         os.environ.update(old_env)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def t_worker_picks_live_session_socket_over_hanging_one_interop():
@@ -166,6 +181,7 @@ def t_worker_picks_live_session_socket_over_hanging_one_interop():
               "worker-picks-live-session-socket-over-hanging-one-interop: off WSL returns None (%s)" % got6)
     finally:
         _close_all(socks)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def t_worker_attempt_heals_missing_wsl_interop():
@@ -216,6 +232,7 @@ def t_worker_attempt_heals_missing_wsl_interop():
     finally:
         os.environ.clear()
         os.environ.update(old_env)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def t_testcentre_env_exports_live_wsl_interop_when_unset():
@@ -266,12 +283,23 @@ def t_testcentre_env_exports_live_wsl_interop_when_unset():
               "testcentre-env-exports-live-wsl-interop-when-unset: falls back to 1_interop when no pid>2 exists (got=%r)"
               % got4)
 
+        # Long TMPDIR / deep directory (>108-byte AF_UNIX sun_path limit, as under list_effect run_tmp)
+        deep = os.path.join(tmp, "a" * 55, "b" * 55)
+        os.makedirs(deep)
+        deep_597 = os.path.join(deep, "597_interop")
+        socks.append(_mk_unix_sock(deep_597))
+        rc6, got6 = run_env({"RM_WSL_DIR": deep})
+        check(rc6 == 0 and got6 == deep_597 and len(deep_597) > 108,
+              "testcentre-env-exports-live-wsl-interop-when-unset: works with socket path longer than 108 bytes (len=%d rc=%s got=%r)"
+              % (len(deep_597), rc6, got6))
+
         # Off WSL: leaves WSL_INTEROP unset
         rc5, got5 = run_env({"RM_WSL_INTEROP_FLAG": os.path.join(tmp, "absent")})
         check(rc5 == 0 and got5 == "",
               "testcentre-env-exports-live-wsl-interop-when-unset: off WSL leaves WSL_INTEROP unset (got=%r)" % got5)
     finally:
         _close_all(socks)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def t_invalid_class_recognizes_wsl_interop_invalid_arg():
