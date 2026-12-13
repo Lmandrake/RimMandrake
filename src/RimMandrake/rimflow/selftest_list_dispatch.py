@@ -502,6 +502,18 @@ def t_the_gates_launch_nothing():
     chk(lambda: "load 40" in run({"A": it()}, cfg=ml, load=40.0, cores=14)[0]["A"]["why"], "and the row names the load")
     chk(lambda: dec({"A": it()}, cfg=ml, load=10.0, cores=14) == ("launch", ["A"]), "load 10 on 14 cores launches")
     chk(lambda: dec({"A": it()}, cfg=ml, load=28.0, cores=14) == ("machine_load", []), "at the line launches nothing")
+    # 2026-12-12 8:45 PM PST: the first lane pass after `pipe on family:list_dispatch` crashed (TypeError: str + None).
+    # SteveDesktop was closed by the user (machine_closed.py), so work_router.workshop_host left it out of the hosts
+    # and gave (None, None), while the lane's own settings still named a host: the load refusal joined a missing
+    # host reason to its text, and no ticket of the pass was decided.
+    import work_router as _WR
+    mlh = dict(ml, hosts={"SteveDesktop": {"max_live": 6}})
+    with patch.object(_WR, "_closed_machines", return_value={"SteveDesktop": "closed by the user"}):
+        closed_row = run({"A": it()}, cfg=mlh, load=40.0, cores=14)[0]["A"]
+    chk(lambda: closed_row["decision"] == "machine_load" and "load 40" in closed_row["why"]
+        and "None" not in closed_row["why"],
+        "the only host closed by the user and Archmagi over its load line: the row reads machine_load and names the "
+        "load, with no host reason to add (%r)" % (closed_row.get("why"),))
     for what, top in (("load", {"load": None, "cores": 14}), ("core count", {"load": 40.0, "cores": None})):
         r, l, _ = run({"A": it()}, cfg=ml, **top)
         chk(lambda r=r, l=l: l == ["A"] and "could not be read" in r["A"].get("load_could_not_look", "")

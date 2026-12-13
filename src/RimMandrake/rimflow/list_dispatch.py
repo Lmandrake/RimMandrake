@@ -2701,7 +2701,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if arch["gate"] in ("machine_load", "slots_full"):
             put(arch["gate"], climb_prefix + arch["why"]
                 + ("; nothing launches on this machine" if arch["gate"] == "machine_load" else "")
-                + ("; no host has room: " + hwhy if cfg.get("hosts") else ""))
+                + ("; no host has room: " + hwhy if cfg.get("hosts") and hwhy else ""))
             if arch["cnl"]:
                 row["could_not_look"] = arch["cnl"]
             continue
