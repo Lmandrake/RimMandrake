@@ -12025,3 +12025,12 @@ Outcome: CLEAN
 - what: Read `repaired_check.json` and `walk_brief.json` whole against `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, `design/specs/2026-12-02-look-judge-calibration/boundary.md`, `design/specs/2026-12-05-art-walk-look-calibration/boundary.md`, and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. Verified both rows carry narrowed prompt-root briefs (`judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`), two-way `planted` cases matching their `model_check` programs (`look_judge_calibration.py run repaired_check` and `art_walk_look_calibration.py run walk_brief`), documented `timeout_s: 10800`, and fresh `CALIBRATED`/`stale=False`/`advisory=False` state at `518942f227cdca01` from sealed `opus` `--effort high` `fork` runs (`2026-12-13T02:46:50Z` and `2026-12-13T02:50:53Z`). Ran `selftest_look_judge_calibration.py`, `selftest_art_walk_look_calibration.py`, `selftest_judge_authority.py`, `selftest_judge_calibration.py`, and `selftest_calibration_rows_current.py` (all PASS, 0 failures); stale pre-2026-12-07 `note` prose on both rows is already recorded in their `polish.md` files. Marked both clean (`RESULT: 0 left of 2631 matched`).
 - landed: main (clean marks and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sat Dec 12 19:12:56 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `16e2ed2800 -> 94903246b6`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2631 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No work remains in job kinds 1 through 5 at `94903246b6`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
