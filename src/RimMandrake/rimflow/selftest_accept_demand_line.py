@@ -26,6 +26,7 @@ sys.path.insert(0, str(UTILS))
 import account_plan as AP
 import control as C
 import demand_line as DL
+import work_router as WR
 
 
 NOW = 1796700000.0
@@ -170,6 +171,7 @@ def sandbox(*, codex_left=20.0, codex_reset=RESET_48H, codex_burn=1.0,
                     "waits": waits if waits is not None else [],
                     "whole_jobs": whole_jobs if whole_jobs is not None else [],
                     "route_marks": [],
+                    "reservations": WR.default_reservations(),
                     "errors": {},
                 }
 
@@ -251,7 +253,8 @@ def scenario_seven_jobs_wait_for_one_account():
         rc_d, out_d = ctx["run_acct"]("demand")
         assert rc_d == AP.OK, f"./acct demand failed: rc={rc_d}\n{out_d}"
         cx_line = next(ln for ln in out_d.splitlines() if ln.strip().startswith("codex"))
-        assert "7" in cx_line, f"expected 7 for codex in ./acct demand: {cx_line}"
+        waiting_count = cx_line.split("|", 1)[0].split("waiting (exclusive): ", 1)[1].strip()
+        assert waiting_count == "7", f"expected 7 for codex in ./acct demand: {cx_line}"
         for i in range(1, 8):
             assert f"RIMMANDRAKE_CODEX_WAIT_{i}" in out_d, out_d
 

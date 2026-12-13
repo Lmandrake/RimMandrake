@@ -25,6 +25,7 @@ sys.path.insert(0, str(UTILS))
 import account_plan as AP
 import control as C
 import demand_line as DL
+import work_router as WR
 
 
 NOW = 1796700000.0
@@ -148,6 +149,7 @@ def _snapshot(*, accounts=None, offers=None, waits=None, whole_jobs=None, errors
         "waits": waits if waits is not None else [],
         "whole_jobs": whole_jobs if whole_jobs is not None else [],
         "route_marks": [],
+        "reservations": WR.default_reservations(),
         "errors": errors or {},
     }
 
@@ -320,6 +322,38 @@ def t_stale_meter_is_refreshed_without_ready_work():
         assert probed == ["codex"], f"expected probe spacing to hold back immediate repeat: {probed}"
 
 
+def t_failed_meter_refresh_respects_spacing():
+    with tempfile.TemporaryDirectory(prefix="rm-unit-refresh-fail-") as tmp:
+        env, plan, frame, plan_dir = _seed_env(Path(tmp), codex_age=180.0)
+        snap = _snapshot()
+        snap["accounts"]["codex"]["age_min"] = 180.0
+        attempts = []
+
+        def failed_refresh():
+            attempts.append("codex")
+            raise RuntimeError("probe unavailable")
+
+        def codex_refresh(now):
+            reading = DL.timed_pass(
+                plan=plan, frame=frame, snapshot=snap, out_dir=plan_dir, now=now,
+                refreshers={"codex": failed_refresh},
+            )
+            return next(row for row in reading["meter_refreshes"] if row["account"] == "codex")
+
+        with patch.dict(os.environ, env):
+            failed = codex_refresh(NOW)
+            assert failed["requested"] is True and failed["ok"] is False, failed
+            assert "probe unavailable" in failed["why"], failed
+
+            skipped = codex_refresh(NOW + 300)
+            assert attempts == ["codex"], f"failed probe repeated within five minutes: {attempts}"
+            assert skipped["requested"] is False and skipped["skipped"] is True, skipped
+
+            retried = codex_refresh(NOW + 3600)
+            assert attempts == ["codex", "codex"], attempts
+            assert retried["requested"] is True and retried["ok"] is False, retried
+
+
 def t_missing_meter_is_could_not_look():
     # Pure function: missing left, reset, or burn rate all return COULD NOT LOOK and None, never 0.
     for kwargs in (
@@ -396,6 +430,7 @@ def main():
         t_expiring_allowance_is_computed_from_rate_and_reset,
         t_demand_never_changes_the_plan,
         t_stale_meter_is_refreshed_without_ready_work,
+        t_failed_meter_refresh_respects_spacing,
         t_missing_meter_is_could_not_look,
         t_fresh_meter_and_general_wait_stay_quiet,
     ]
