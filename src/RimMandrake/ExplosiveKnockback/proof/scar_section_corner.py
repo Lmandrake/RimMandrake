@@ -7,7 +7,9 @@ blast near a section line in ordinary play is cut the same way.
 
 The scene: on the loaded map (any map at least 60 cells wide, paused), for each 20-cell scar def, pick the top-right cell
 of a map section as the scar's cell, so the scar reaches into the three sections east, north and north-east of its own.
-Capture the 14x14 cells round that corner before and after spawning the scar (jawa/artboard_capture), then remove it.
+First clear plants, filth and items from 40x40 cells round the corner (a giant plant's canopy over the corner hid the scar
+on a jungle quicktest map: own quadrant 0.29, a SITE fault, 2026-12-13). Capture the 14x14 cells round that corner before
+and after spawning the scar (jawa/artboard_capture), then remove it.
 Reading: the mean colour change of each quadrant of 6x6 cells round the corner. The own quadrant (south-west) always
 changes. PASS when each other quadrant changes at least half as much as the own one; FAIL when one changes less than a
 tenth of it (cut at the line); between, UNDECIDED (a look decides). Exit 0 PASS, 1 FAIL, 2 UNMEASURED or UNDECIDED.
@@ -70,6 +72,11 @@ def main(argv=None):
             cx, cz = (sx + 2 * k + 1) * SECTION - 1, (sz + 1) * SECTION - 1      # the top-right cell of a section
             rect = dict(x=cx + 1 - 7, z=cz + 1 - 7, w=14, h=14, ppc=PPC, frames=4, timeoutMs=60000)
             p0, p1 = os.path.join(a.out, name + "_before.png"), os.path.join(a.out, name + "_after.png")
+            clear = rb.call("jawa/destroy_batch", {"rects": "%d,%d,%d,%d" % (cx - 19, cz - 19, 40, 40), "categories": "Plant,Filth,Item"})
+            if (clear or {}).get("success") is not True:
+                print("UNMEASURED %s: the site was not cleared (%s)" % (name, (clear or {}).get("message")))
+                seen.append("UNMEASURED")
+                continue
             r0 = rb.call("jawa/artboard_capture", dict(rect, path=p0))
             sp = rb.call("rimworld/spawn_thing", {"defName": name, "x": cx, "z": cz})
             r1 = rb.call("jawa/artboard_capture", dict(rect, path=p1))

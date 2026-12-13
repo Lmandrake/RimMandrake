@@ -83,6 +83,7 @@ JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
 # its run, so each row judges this mod alone; the setting is put back on every exit.
 ROT = ("RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings", "acceleratedRotEnabled")
 SCAR_NAME = re.compile(r"RM_KnockbackBlast(Crater|Scorch)_(\d+)Wide$")   # RM_KnockbackShow.ScarDefName
+CANOPY = 12             # cells round the station cleared of plants: a giant plant's canopy reaches this far over its trunk
 HALF = 4                # a pad's reading rect is its centre +-4 cells; the antigrain's reaches +-12 (its 20-cell scar)
 
 show = scene.contract(
@@ -189,6 +190,12 @@ with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map
             things=dict({p + "_x": dict(thing=d, at=(x, z)) for p, (d, _t, (x, z)) in PADS.items()},
                         soot_wall=dict(thing="Wall", stuff="BlocksGranite", at=WALL_AT)),
             cast={"soot_beast": dict(kind="Muffalo", at=BEAST_AT)})
+    # the pictures are the art judge's evidence: on a jungle quicktest map giant plants standing round the pads hid 6 of the 8
+    # pads' scars (visit 2 of 0.3.0, 2026-12-13, a SITE fault), so every plant over the station and a canopy's reach round it goes
+    cut = s.raw("jawa/destroy_batch", rects="%d,%d,%d,%d" % (STATION[0] - CANOPY, STATION[1] - CANOPY, STATION[2] + 2 * CANOPY,
+                                                             STATION[3] + 2 * CANOPY), categories="Plant") or {}
+    if cut.get("success") is not True:
+        raise RuntimeError("SITE_NOT_CLEARED: the plants over the station were not removed (%s)" % cut.get("message"))
     planted = scene.plant() == "show_off"
     rows = {}
     prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in SWITCHES} if planted else {}
