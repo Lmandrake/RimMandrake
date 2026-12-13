@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/judge.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedDrillPlatformRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_south.png",
+      "sha": "5361521dc0fee5eaf4dcac877195f9c30960d6b5f208ebc697cf48ea7480f733",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_east.png",
+      "sha": "6f3f7d4affe342d52a3b2dba9ba332b35856d6a20aaa342030225c78afd34710",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_north.png",
+      "sha": "24a494bcf37bc000a316b1f7b0b6b77491910294a85c7c3482a8b7f294e5d9c4",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_west.png",
+      "sha": "82109c82fa00a3e82b7e874b293bfccd3a582f7bf7a1a179df4215670dcd29a3",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_south.png",
+      "sha": "44873641f1dc7b926dcbc102c150fb9999efbde6cde6adc3ef97ce6872abd1a9",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_east.png",
+      "sha": "c138171916a75c23725ac49136c7ad54c1fd188b5a3fd31d4a84bbc52175e2fe",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_north.png",
+      "sha": "c93cc24746cf9e281228077fb180515fcc0c6e1c1b10d75ebd7ae04047ceacb7",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_west.png",
+      "sha": "a5dc190e21353ec073fe049fedb55196200286c6c4a1cbda1e2e23c5296e3cc7",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_south.png",
+      "sha": "3620913398ce02bcce6cdd4db65b5eca299dd3b98c39543c6f954fa05b8a8f6b",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_east.png",
+      "sha": "61b95323647e3cfbc1514e992975bbf850f5fed93b642b2a3086faa4f89ebca9",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_north.png",
+      "sha": "d90cc7e44ffef7dbdd3a815e9df24fbe5832aba22c92355ad0f1d237dbb4ad8b",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_west.png",
+      "sha": "abb7fb8d38dafc145aa22f8809ede2f23bf7e927b7d74e8f9ccdbaf9c84e612f",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_south.png",
+      "sha": "9254cc15d213dc081990d20474a10d4fe4882147b18d1272c97c7b50eec7fab2",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_east.png",
+      "sha": "8fbf579c8869471d82446a90684c9042d7240a9452f5843871629289f8174e40",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_north.png",
+      "sha": "cfc2d8726f2ba3f3fa3aeb591f456564ef936f2740b4fad0957dfbbd524c3373",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_west.png",
+      "sha": "b88a18533a3efd0dd9ff0b192b33a5087df05dc165597da55b837b2b37f393e9",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_west.png"
+    }
+  ]
+}

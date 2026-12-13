@@ -1,0 +1,383 @@
+Pristine_south
+AutomatedDrillPlatform_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.5%   solid px 161,221
+  subject   379x446 at (65,2)  aspect 0.850
+  centroid  (254,234)
+  alpha mix clear 38.49% | fringe 0.01% | mid 0.61% | solid 60.89%
+  corners   [0, 0, 0, 0]
+  sha256    a5120b52ca34632b
+
+Pristine_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.4%   solid px 158,259
+  subject   379x444 at (65,3)  aspect 0.854
+  centroid  (254,237)
+  alpha mix clear 39.32% | fringe 0.31% | mid 0.59% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    8d7d2fe5d32903ad
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.31% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_east
+AutomatedDrillPlatform_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,370
+  subject   395x444 at (49,4)  aspect 0.890
+  centroid  (252,234)
+  alpha mix clear 37.67% | fringe 0.01% | mid 0.64% | solid 61.67%
+  corners   [0, 0, 0, 0]
+  sha256    9da826f3773418d1
+
+Pristine_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.6%   solid px 158,928
+  subject   395x437 at (49,11)  aspect 0.904
+  centroid  (251,240)
+  alpha mix clear 38.94% | fringe 0.44% | mid 0.70% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    fecd7b2cbbef185e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.44% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_north
+AutomatedDrillPlatform_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.9%   solid px 162,355
+  subject   379x458 at (65,2)  aspect 0.828
+  centroid  (254,236)
+  alpha mix clear 38.06% | fringe 0.01% | mid 0.61% | solid 61.32%
+  corners   [0, 0, 0, 0]
+  sha256    7c36b1f739565d3e
+
+Pristine_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  59.8%   solid px 156,705
+  subject   379x447 at (65,7)  aspect 0.848
+  centroid  (254,239)
+  alpha mix clear 39.73% | fringe 0.49% | mid 0.62% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    03f2dd053874b6f6
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_west
+AutomatedDrillPlatform_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,230
+  subject   394x444 at (65,4)  aspect 0.887
+  centroid  (256,234)
+  alpha mix clear 37.73% | fringe 0.01% | mid 0.64% | solid 61.62%
+  corners   [0, 0, 0, 0]
+  sha256    5d655142110419c9
+
+Pristine_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.9%   solid px 159,618
+  subject   394x440 at (65,6)  aspect 0.895
+  centroid  (257,238)
+  alpha mix clear 38.54% | fringe 0.57% | mid 0.62% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3d69d9f382998f5d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.57% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_south
+AutomatedDrillPlatform_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.5%   solid px 161,221
+  subject   379x446 at (65,2)  aspect 0.850
+  centroid  (254,234)
+  alpha mix clear 38.49% | fringe 0.01% | mid 0.61% | solid 60.89%
+  corners   [0, 0, 0, 0]
+  sha256    a5120b52ca34632b
+
+Wrecked_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.5%   solid px 158,674
+  subject   379x445 at (65,3)  aspect 0.852
+  centroid  (254,237)
+  alpha mix clear 39.14% | fringe 0.34% | mid 0.66% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    adf1bf09c0dd6f4b
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.34% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_east
+AutomatedDrillPlatform_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,370
+  subject   395x444 at (49,4)  aspect 0.890
+  centroid  (252,234)
+  alpha mix clear 37.67% | fringe 0.01% | mid 0.64% | solid 61.67%
+  corners   [0, 0, 0, 0]
+  sha256    9da826f3773418d1
+
+Wrecked_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  59.5%   solid px 156,086
+  subject   395x430 at (49,18)  aspect 0.919
+  centroid  (251,243)
+  alpha mix clear 39.94% | fringe 0.52% | mid 0.64% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4f28ac3c822c3a63
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.52% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_north
+AutomatedDrillPlatform_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.9%   solid px 162,355
+  subject   379x458 at (65,2)  aspect 0.828
+  centroid  (254,236)
+  alpha mix clear 38.06% | fringe 0.01% | mid 0.61% | solid 61.32%
+  corners   [0, 0, 0, 0]
+  sha256    7c36b1f739565d3e
+
+Wrecked_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.0%   solid px 157,333
+  subject   379x449 at (65,6)  aspect 0.844
+  centroid  (254,238)
+  alpha mix clear 39.45% | fringe 0.54% | mid 0.68% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    c9a76fe13ca0d5ca
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.54% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_west
+AutomatedDrillPlatform_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,230
+  subject   394x444 at (65,4)  aspect 0.887
+  centroid  (256,234)
+  alpha mix clear 37.73% | fringe 0.01% | mid 0.64% | solid 61.62%
+  corners   [0, 0, 0, 0]
+  sha256    5d655142110419c9
+
+Wrecked_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.0%   solid px 159,865
+  subject   394x441 at (65,6)  aspect 0.893
+  centroid  (257,238)
+  alpha mix clear 38.57% | fringe 0.44% | mid 0.66% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    d63c83f4adc73285
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.44% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_south
+AutomatedDrillPlatform_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.5%   solid px 161,221
+  subject   379x446 at (65,2)  aspect 0.850
+  centroid  (254,234)
+  alpha mix clear 38.49% | fringe 0.01% | mid 0.61% | solid 60.89%
+  corners   [0, 0, 0, 0]
+  sha256    a5120b52ca34632b
+
+Kludged_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.6%   solid px 158,760
+  subject   379x445 at (65,3)  aspect 0.852
+  centroid  (254,237)
+  alpha mix clear 39.12% | fringe 0.32% | mid 0.66% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    9778bd893fe2e348
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_east
+AutomatedDrillPlatform_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,370
+  subject   395x444 at (49,4)  aspect 0.890
+  centroid  (252,234)
+  alpha mix clear 37.67% | fringe 0.01% | mid 0.64% | solid 61.67%
+  corners   [0, 0, 0, 0]
+  sha256    9da826f3773418d1
+
+Kludged_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.6%   solid px 158,876
+  subject   395x442 at (49,6)  aspect 0.894
+  centroid  (252,240)
+  alpha mix clear 38.97% | fringe 0.43% | mid 0.67% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    232c161c9cd6e9e3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.43% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_north
+AutomatedDrillPlatform_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.9%   solid px 162,355
+  subject   379x458 at (65,2)  aspect 0.828
+  centroid  (254,236)
+  alpha mix clear 38.06% | fringe 0.01% | mid 0.61% | solid 61.32%
+  corners   [0, 0, 0, 0]
+  sha256    7c36b1f739565d3e
+
+Kludged_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.0%   solid px 157,264
+  subject   379x448 at (65,7)  aspect 0.846
+  centroid  (254,239)
+  alpha mix clear 39.47% | fringe 0.54% | mid 0.69% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    26583252f82f53d0
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.54% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_west
+AutomatedDrillPlatform_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,230
+  subject   394x444 at (65,4)  aspect 0.887
+  centroid  (256,234)
+  alpha mix clear 37.73% | fringe 0.01% | mid 0.64% | solid 61.62%
+  corners   [0, 0, 0, 0]
+  sha256    5d655142110419c9
+
+Kludged_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.0%   solid px 159,959
+  subject   394x442 at (64,6)  aspect 0.891
+  centroid  (256,239)
+  alpha mix clear 38.48% | fringe 0.50% | mid 0.67% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    9ca377cb7c5af223
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.50% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_south
+AutomatedDrillPlatform_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.5%   solid px 161,221
+  subject   379x446 at (65,2)  aspect 0.850
+  centroid  (254,234)
+  alpha mix clear 38.49% | fringe 0.01% | mid 0.61% | solid 60.89%
+  corners   [0, 0, 0, 0]
+  sha256    a5120b52ca34632b
+
+Refurbished_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.5%   solid px 158,573
+  subject   379x443 at (65,5)  aspect 0.856
+  centroid  (254,238)
+  alpha mix clear 39.24% | fringe 0.27% | mid 0.65% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4201eba3ff0936d6
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.27% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_east
+AutomatedDrillPlatform_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,370
+  subject   395x444 at (49,4)  aspect 0.890
+  centroid  (252,234)
+  alpha mix clear 37.67% | fringe 0.01% | mid 0.64% | solid 61.67%
+  corners   [0, 0, 0, 0]
+  sha256    9da826f3773418d1
+
+Refurbished_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  60.8%   solid px 159,510
+  subject   395x441 at (49,7)  aspect 0.896
+  centroid  (251,239)
+  alpha mix clear 38.69% | fringe 0.46% | mid 0.67% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ed08d3b5c6d4806e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.46% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_north
+AutomatedDrillPlatform_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.9%   solid px 162,355
+  subject   379x458 at (65,2)  aspect 0.828
+  centroid  (254,236)
+  alpha mix clear 38.06% | fringe 0.01% | mid 0.61% | solid 61.32%
+  corners   [0, 0, 0, 0]
+  sha256    7c36b1f739565d3e
+
+Refurbished_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  59.9%   solid px 157,120
+  subject   379x448 at (65,10)  aspect 0.846
+  centroid  (254,242)
+  alpha mix clear 39.57% | fringe 0.49% | mid 0.54% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3428230ccde37118
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_west
+AutomatedDrillPlatform_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  62.3%   solid px 163,230
+  subject   394x444 at (65,4)  aspect 0.887
+  centroid  (256,234)
+  alpha mix clear 37.73% | fringe 0.01% | mid 0.64% | solid 61.62%
+  corners   [0, 0, 0, 0]
+  sha256    5d655142110419c9
+
+Refurbished_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  61.2%   solid px 160,501
+  subject   394x442 at (65,5)  aspect 0.891
+  centroid  (257,238)
+  alpha mix clear 38.39% | fringe 0.38% | mid 0.64% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    8511291cdc1d7ae5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.38% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
