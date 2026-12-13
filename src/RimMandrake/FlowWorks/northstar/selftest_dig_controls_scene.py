@@ -6,11 +6,12 @@ Planted faults:
   LABEL_DRIFT      (Orders button label drifts away from "Dig / Fill" in one mode)
   PREVIEW_DRIFT    (preview work differs from ordered work)
   SAND_ACCEPTED    (sand accepts a dig instead of refusing with its reason)
+  SAND_NO_REASON   (sand is refused silently with no refusal reason)
   DIG_STALLS       (colonist never completes the timed cut)
   LIQUID_MADE      (spurious water appears on the dry plot)
   ERROR_LINE       (new error in Player.log)
 Vacuous worlds (must read UNMEASURED, never PASS):
-  BLIND_ORDERS, BLIND_LABELS, BLIND_PREVIEW, BLIND_LOG.
+  BLIND_ORDERS, BLIND_LABELS, BLIND_PREVIEW, BLIND_EXCAVATION, BLIND_LOG.
 """
 import importlib.util
 from pathlib import Path
@@ -84,6 +85,8 @@ class Fake:
             self.shots.append(kw)
             return {'success': True, 'path': kw.get('outputPath')}
         if tool == 'jawa/flowworks_excavation_rect':
+            if self.fault == 'BLIND_EXCAVATION':
+                return {'success': True, 'rows': []}
             x0, z0, w, h = int(kw['x']), int(kw['z']), int(kw['w']), int(kw['h'])
             rows = [{'x': x, 'z': z, 'dEff': self.dug.get((x, z), 0),
                      'dl': 500 if (self.fault == 'LIQUID_MADE' and x == x0 and z == z0) else 0}
@@ -121,7 +124,7 @@ class Fake:
             des = len(acc) if verb == 'order' else 0
             if verb == 'order' and w == 1 and h == 1 and acc:
                 self.dig_cell = acc[0]
-            ref_txt = 'Sand_and_mud_slide_back_in:_they_cannot_be_dug.' if ref else '-'
+            ref_txt = '-' if (not ref or self.fault == 'SAND_NO_REASON') else 'Sand_and_mud_slide_back_in:_they_cannot_be_dug.'
             des_ref = ref_txt if (verb == 'order' and ref) else '-'
             head = 'ORDER' if verb == 'order' else 'PREVIEW'
             return {'success': True, 'result': '%s accepted=%d refused=%d designated=%d notches=%d work=%d hours=1.0 firstRefusal=%s desRefusal=%s' % (
@@ -152,12 +155,15 @@ def main():
         ('LABEL_DRIFT', 'DC_orders_label_stays_dig_fill', 'FAIL'),
         ('PREVIEW_DRIFT', 'DC_preview_matches_jobs', 'FAIL'),
         ('SAND_ACCEPTED', 'DC_sand_refused_with_reason', 'FAIL'),
+        ('SAND_NO_REASON', 'DC_sand_refused_with_reason', 'FAIL'),
         ('DIG_STALLS', 'DC_real_dig_timed', 'FAIL'),
         ('LIQUID_MADE', 'DC_no_liquid_made', 'FAIL'),
         ('ERROR_LINE', 'DC_no_new_error_line', 'FAIL'),
         ('BLIND_ORDERS', 'DC_orders_in_one_place', 'UNMEASURED'),
         ('BLIND_LABELS', 'DC_orders_label_stays_dig_fill', 'UNMEASURED'),
         ('BLIND_PREVIEW', 'DC_preview_matches_jobs', 'UNMEASURED'),
+        ('BLIND_EXCAVATION', 'DC_real_dig_timed', 'UNMEASURED'),
+        ('BLIND_EXCAVATION', 'DC_no_liquid_made', 'UNMEASURED'),
         ('BLIND_LOG', 'DC_no_new_error_line', 'UNMEASURED'),
     ]
 
