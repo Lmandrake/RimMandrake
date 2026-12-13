@@ -3215,8 +3215,92 @@ def t_scan_own_log_reads_only_window():
           len(full) == 1204 and full[0]["at"] == AP.iso(old_t0) and full[-1]["at"] == AP.iso(in_win), len(full))
 
 
+def t_scan_cli_gathers_only_when_needed():
+    import account_live as AL
+    import account_usage as AU
+    n = "scan_cli_gathers_only_when_needed"
+    p = copy.deepcopy(BASE)
+    p["accounts"]["agy"] = {"kind": "meter"}
+    p["steps"].append({"name": "agy", "use": "agy", "leave": 10})
+    fresh(p)
+    frame_file = AP.plan_dir() / "frame.json"
+    if frame_file.exists():
+        frame_file.unlink()
+    agy_ok = {**AP.reading(R(60, 48), NOW), "burn_h": 1.0}
+    r1 = NOW - 3600
+    series = [
+        {"account": "lukas", "source": "MEASURED", "measured_at": AP.iso(r1 - 1800), "week_pct_used": 90, "week_resets_at": AP.iso(r1)},
+        {"account": "lukas", "source": "MEASURED", "measured_at": AP.iso(r1 + 600), "week_pct_used": 10, "week_resets_at": AP.iso(r1 + AP.WEEK)},
+    ]
+
+    class FakeDemand:
+        reading = {"at": AP.iso(NOW), "accounts": {}}
+        read_demand = classmethod(lambda cls, d: cls.reading)
+        build_demand_line = staticmethod(lambda pl, f, snap, now=None: {"at": AP.iso(now), "built": True})
+        format_demand = staticmethod(lambda r, now=None: "DEMAND ok")
+
+    class FakeCount:
+        LIVE_COUNT_FILE = "live_count.json"
+        read_live_count = staticmethod(lambda d: {"status": "MEASURED", "max_live": 3})
+        format_live_count = staticmethod(lambda r, now=None: "MOD LIVE COUNT 3")
+
+    with patch.dict(os.environ), contextlib.ExitStack() as stack:
+        os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        stack.enter_context(patch.object(AP, "load_plan", return_value=(p, None)))
+        stack.enter_context(patch.object(AL, "read", return_value={}))
+        stack.enter_context(patch.object(AL, "status_of", return_value={"live": "lukas"}))
+        stack.enter_context(patch.object(AU, "read_now", return_value={"accounts": FAR}))
+        for name, result in (("live_detached_runs", []), ("read_markers", {}), ("switches", []),
+                             ("load_state", {}), ("burn_now", None)):
+            stack.enter_context(patch.object(ACT, name, return_value=result))
+        stack.enter_context(patch.object(AP, "plan_store_rev", return_value=7))
+        agy = stack.enter_context(patch.object(AP, "agy_reading", return_value=agy_ok))
+        codex = stack.enter_context(patch.object(AU, "read_codex_points", return_value={}))
+        genai = stack.enter_context(patch.object(AU, "read_genai_status", return_value=["absent", None]))
+        gather = stack.enter_context(patch.object(AP, "gather", wraps=AP.gather))
+        srows = stack.enter_context(patch.object(AP, "series_rows", return_value=series))
+        stack.enter_context(patch.object(AP, "_demand_mod", return_value=FakeDemand))
+        stack.enter_context(patch.object(AP, "_live_count_mod", return_value=FakeCount))
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = AP.run(["can-use", "agy"])
+        check(n + ": can-use agy answers yes without gather, slow probes, or frame.json write",
+              rc == AP.OK and "yes: agy" in buf.getvalue() and gather.call_count == 0
+              and codex.call_count == 0 and genai.call_count == 0 and agy.call_count == 1
+              and not frame_file.exists(),
+              (rc, buf.getvalue(), gather.call_count, codex.call_count, genai.call_count, agy.call_count, frame_file.exists()))
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = AP.run(["live-count"])
+        check(n + ": live-count answers without gather", rc == AP.OK and "MOD LIVE COUNT 3" in buf.getvalue()
+              and gather.call_count == 0, (rc, buf.getvalue(), gather.call_count))
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = AP.run(["demand"])
+        check(n + ": cached demand answers without gather", rc == AP.OK and "DEMAND ok" in buf.getvalue()
+              and gather.call_count == 0, (rc, buf.getvalue(), gather.call_count))
+
+        FakeDemand.reading = None
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = AP.run(["demand"])
+        check(n + ": missing demand falls back to gather once", rc == AP.COULD_NOT_LOOK and gather.call_count == 1,
+              (rc, gather.call_count))
+
+        srows.reset_mock()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = AP.run(["measures", "--weeks", "2"])
+        check(n + ": measures reads series.jsonl once instead of twice",
+              rc == AP.OK and "ALLOWANCE ERASED" in buf.getvalue() and srows.call_count == 1,
+              (rc, srows.call_count, buf.getvalue()[:120]))
+
+
 def main():
-    for t in (t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

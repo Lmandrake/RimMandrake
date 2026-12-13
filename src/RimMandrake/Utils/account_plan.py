@@ -847,7 +847,7 @@ def gather_meters(now, plan, slow=False):
             "load": load, "ncpu": os.cpu_count() or 1}
 
 
-def gather(now=None, slow=False) -> dict:
+def gather(now=None, slow=False, series=None) -> dict:
     """Every input of a decision, read once. RM_ACCOUNT_PLAN_FRAME names a JSON frame in its place (tests).
     slow: also read Codex and JPL GenAI (seconds) and keep them in frame.json; otherwise they come from that file."""
     seam = os.environ.get("RM_ACCOUNT_PLAN_FRAME")
@@ -871,7 +871,7 @@ def gather(now=None, slow=False) -> dict:
     markers, sws = ACT.read_markers(), ACT.switches()
     plan, _why = load_plan()
     cfg = dig(plan or {}, "numbers.account_end") or SAFETY_BRAKE_END_CFG
-    series = series_rows()
+    series = series_rows() if series is None else series
     entry = {}
     if plan and any(entry_points(s) is not None for s in plan["steps"]):
         for s in plan["steps"]:
@@ -2081,21 +2081,24 @@ def can_use(plan, f, a, carried=False):
     return NO, "NO: %s has %s%% left, at or under its %s%% line%s" % (a, g(r["left"]), g(rl["line"]), tail)
 
 
-def meter_answer(a, now=None, slow=False, points=None):
+def meter_answer(a, now=None, slow=False, points=None, plan=None):
     """`./acct can-use <a meter account>` for a program (Codex's door, the allocator's advice line). -> (OK | NO |
     COULD_NOT_LOOK, one line). slow: read the meter now (about 2 s); else the last timed pass's reading, which is could
     not look once it is older than NOTICE_FRESH_S. points: Codex's meter as its caller just read it
     (agent_runner.quota_gate), judged as given. No plan file is could not look: a caller then sends its job."""
     now = clock() if now is None else now
-    plan, why = load_plan()
     if plan is None:
-        return COULD_NOT_LOOK, "COULD NOT LOOK: " + why
+        plan, why = load_plan()
+        if plan is None:
+            return COULD_NOT_LOOK, "COULD NOT LOOK: " + why
     if points is not None and a == "codex":
         return can_use(plan, {"now": now, "rows": {}, "codex": meter_reading(points, now)}, a)
     if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
         return can_use(plan, gather(now), a)
     if a == AGY:            # Gemini's reading is a file of Augur's: no slow meter, no cache
         return can_use(plan, {"now": now, "rows": {}, AGY: agy_reading(now)}, a)
+    if a != "codex":
+        return can_use(plan, {"now": now, "rows": {}}, a)
     if slow:
         try:
             import account_usage as AU
@@ -3737,16 +3740,11 @@ def run(argv) -> int:
         for ln in schedule_lines(new, f):
             print("       " + ln)
         return OK
-    f = gather(now, slow=a.cmd == "can-use" and dig(plan, "accounts.%s.kind" % a.account) == "meter")
-    if a.cmd == "status":
-        text, rc = status_text(plan, f)
-        print(text)
-        return rc
     if a.cmd == "demand":
         DL = _demand_mod()
         reading = DL.read_demand(plan_dir())
         if reading is None:
-            reading = DL.build_demand_line(plan, f, None, now=now)
+            reading = DL.build_demand_line(plan, gather(now), None, now=now)
             rc = COULD_NOT_LOOK
         else:
             rc = OK
@@ -3763,6 +3761,26 @@ def run(argv) -> int:
             print(json.dumps(payload, indent=1))
         else:
             print(MLC.format_live_count(reading, now=now))
+        return rc
+    if a.cmd == "can-use":
+        if dig(plan, "accounts.%s.kind" % a.account) == "meter":
+            rc, text = meter_answer(a.account, now=now, slow=True, plan=plan)
+        else:
+            rc, text = can_use(plan, gather(now), a.account, a.carried)
+        print(text)
+        return rc
+    if a.cmd == "measures":
+        if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
+            return measures_cmd(plan, gather(now), a.weeks)
+        rows = series_rows(tail_bytes=10**9)
+        if rows is None:
+            print("COULD NOT LOOK: the reader's series cannot be read (%s)" % AE.SERIES)
+            return COULD_NOT_LOOK
+        return measures_cmd(plan, {**gather(now, series=rows), "series": rows}, a.weeks)
+    f = gather(now)
+    if a.cmd == "status":
+        text, rc = status_text(plan, f)
+        print(text)
         return rc
     if a.cmd == "next":
         d = decide(plan, f)
@@ -3781,12 +3799,6 @@ def run(argv) -> int:
     if a.cmd == "burn-mode":
         print(json.dumps(burn_mode(plan, f), indent=1))
         return OK
-    if a.cmd == "can-use":
-        rc, text = can_use(plan, f, a.account, a.carried)
-        print(text)
-        return rc
-    if a.cmd == "measures":
-        return measures_cmd(plan, f, a.weeks)
     return REFUSED
 
 
