@@ -13017,3 +13017,13 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `scene_range.py`, `range_live.py`, `range_map_driver.py`, `stage_map.py`, and `scene_modcheck.py`. Also read `selftest_scene_range.py`, `selftest_scene_modcheck.py`, and `selftest_stage_map_terrain.py`. `boundary_check.py` covers 12 of 12 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `scene_range.py`, `range_live.py`, `stage_map.py`, and `scene_modcheck.py`. Verified every backticked path and named test symbol exists in the repo. All eight selftest suites pass, and core suites pass under foreign env. Confirmed storm-free tile proof, settled clear sky, and `range_quiet_down` reload handling match code and tests. No broken promise, test gap, wrong page claim, or waste found. Marked clean (`RESULT: 1 left of 2660 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE run-speed-record (1 file)   Sun Dec 13 11:04:15 PST 2026
+- files: design/specs/2026-12-11-run-speed-record/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `run_speed.py`, `work_disk.py`, `selftest_run_speed.py`, `polish.md`, and the hooks in `detached_helper.py`. `boundary_check.py` covers 12 of 12 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `run_speed.py`. `selftest_run_speed.py` reads `ALL PASS` standalone and under foreign env. Confirmed `HOST_DISKS` cutoff, per-host comparisons, `two_readings` edges, `migrate`, `pending_slow` retry, and `ran_on` launch recording all match the page. Existing `polish.md` already covers `tree_wait_max_s` and `publishes` equal to 0. No broken promise, test gap, wrong page claim, or waste found. Marked clean (`RESULT: 2 left of 2662 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
