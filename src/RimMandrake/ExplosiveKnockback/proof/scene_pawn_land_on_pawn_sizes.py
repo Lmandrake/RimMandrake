@@ -179,8 +179,17 @@ with scene.open(GAME, contract=land_sizes, needs={"mods": ["ExplosiveKnockback"]
         r["recs"] = [x for x in recs if x.get("thing") == tid and x.get("type") in ("launch", "land_on_pawn", "bruise", "land", "redirect")]
         r["err"] = err
         r["after"] = {"thrower": hurt(s, r["thrower"]), "walker": hurt(s, r["walker"]) if r["walker"] else None}
+        corpse = None
+        if r["walker"] and r["after"]["walker"] is None:
+            _kind, z = LANES[name]
+            lane_box = (STATION[0], STATION[1] + z - 4, STATION[2], 9)
+            defs = s.read_many(rect=lane_box, path="def.defName")
+            hit = next((v for v in defs if v.state == "ok" and str(v.v) == "Corpse_" + _kind), None)
+            if hit is not None:
+                corpse = {"id": hit.of[len("thing:"):], "def": "Corpse_" + _kind}
+        r["corpse"] = corpse
         r["walker_end"] = s.read(r["walker"], "positionInt").v if r["walker"] else None
-        r["downed"] = {k: (lambda v: v.state == "ok" and str(v.v) == "True")(s.read(a, "Downed")) for k, a in
+        r["downed"] = {k: (lambda v: None if v.state != "ok" else str(v.v) == "True")(s.read(a, "Downed")) for k, a in
                        (("thrower", r["thrower"]), ("walker", r["walker"])) if a}
     s.shot((STATION[0] + 4, STATION[1] + 2, 10, 38), name="lanes_after")
     folder = s.run_dir
@@ -233,8 +242,9 @@ for name in ("small", "large", "colonist"):
                                                        ", " + r["err"] if r["err"] else ""))
     if name in land:
         g = gain(name, "walker")
-        dead = r["after"]["walker"] is None or r["after"]["walker"][2]
         share, own = num(hits[0], "otherAmount"), num(hits[0], "amount")
+        killed = name == "small" and share is not None and share > 0 and (
+            bool(r.get("corpse")) or bool(r["after"]["walker"] and r["after"]["walker"][2]))
         # the walker took its own share, not the thrower's (PF_LANDING_BRUISE_SWAPPED). A small walker's injury is capped by
         # the body part it lands on (a squirrel read 3.68 and 6.66 of a 6.682 share), so the light lane asks for at least 1.5
         # times the thrower's amount; the heavy lane asks for no more than the midpoint of the two shares.
@@ -248,9 +258,10 @@ for name in ("small", "large", "colonist"):
             how = " (at most the midpoint %s of %s and %s: %s)" % (want, own, share, fits)
         else:
             fits, how = True, ""
-        row("PASS" if dead or (g is not None and g > 0 and fits) else "FAIL", "V_HEDIFF " + name,
-            "walker's new Bruise+Crush %s, its share otherAmount %s%s (before %s, after %s)" % (
-                g, share, how, r["before"]["walker"], r["after"]["walker"]))
+        row("PASS" if killed or (g is not None and g > 0 and fits) else "FAIL", "V_HEDIFF " + name,
+            "walker's new Bruise+Crush %s, its share otherAmount %s%s (before %s, after %s%s)" % (
+                g, share, how, r["before"]["walker"], r["after"]["walker"],
+                "; killed by the bruise, corpse %s" % r["corpse"].get("id") if killed and r.get("corpse") else ""))
 
 
 def pair(name):
@@ -261,7 +272,8 @@ def pair(name):
 a, o = pair("small")
 if "small" in land:
     gs, gw = gain("small", "thrower"), gain("small", "walker")
-    dead = rows["small"]["after"]["walker"] is None or rows["small"]["after"]["walker"][2]
+    dead = o is not None and o > 0 and (
+        bool(rows["small"].get("corpse")) or bool(rows["small"]["after"]["walker"] and rows["small"]["after"]["walker"][2]))
     row("PASS" if a is not None and o is not None and o > a and (dead or (gs is not None and gw is not None and gw > gs)) else "FAIL", "V_SMALL",
         "colonist %s vs squirrel %s; hediffs colonist +%s vs squirrel +%s (squirrel dead %s)" % (a, o, gs, gw, dead))
 a, o = pair("large")
@@ -281,7 +293,7 @@ if "colonist" in land:
     row("PASS" if follows and light else "FAIL", "V_ALIKE", "amount %s / otherAmount %s = %s; masses %s, %s -> %s (limit +-0.05); both at most %.3f: %s" % (
         a, o, ratio, m, om, (om / m) if m and om else None, cap, light))
     d = rows["colonist"]["downed"]
-    row("PASS" if not d.get("thrower") and not d.get("walker") else "FAIL", "V_NOT_DOWNED", "thrower downed %s, walker downed %s" % (
+    row("PASS" if d.get("thrower") is False and d.get("walker") is False else "FAIL", "V_NOT_DOWNED", "thrower downed %s, walker downed %s" % (
         d.get("thrower"), d.get("walker")))
 el, eh = rec_of("empty", "launch"), rec_of("empty", "land_on_pawn")
 row("PASS" if len(el) == 1 and not eh else "FAIL", "V_EMPTY", "%d launch record(s) to %s, %d land_on_pawn record(s)" % (

@@ -167,7 +167,9 @@ def hediffs(s, alias):
     if n.state != "ok":
         return None
     vals = s.read_many(reads=[(alias, "health.hediffSet.hediffs[%d].def.defName" % i) for i in range(int(n.v))]) if int(n.v) else []
-    return sorted(str(v.v) for v in vals if v.state == "ok")
+    if any(v.state != "ok" for v in vals):
+        return None
+    return sorted(str(v.v) for v in vals)
 
 
 def cover_at(s, x, z):
@@ -308,7 +310,9 @@ for name in ORDER:
     r = rows[name]
     cx, cz = at(X0, LANES[name])
     if name == "cover":
-        row(r.get("stood") == (cx, cz) and r.get("deck") is not None, "V_ON_DECK cover",
+        dig = r.get("dig") or {}
+        dig_ok = dig.get("success") is True and isinstance(dig.get("depth"), (int, float)) and dig["depth"] >= 4
+        row(r.get("stood") == (cx, cz) and r.get("deck") is not None and dig_ok, "V_ON_DECK cover",
             "stood at %s (deck %s), CoverAt %s; dig %s" % (r.get("stood"), (cx, cz), r.get("deck"), r.get("dig")))
     row(len(r["bursts"]) >= 1, "V_BURST " + name, "%d gas_burst record(s); seeded %s; fire placed %s, lit again %s time(s)%s" % (
         len(r["bursts"]), r["seeded"], r["fire"], r.get("relit"), "" if r["bursts"] else ": UNLAID"))

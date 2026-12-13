@@ -180,7 +180,7 @@ def lane_read(s, name, rows):
             cz = coords[2] if len(coords) >= 3 else (coords[1] if len(coords) == 2 else None)
             corpse = {"id": hit.of[len("thing:"):], "def": "Corpse_" + _kind, "x": cx, "z": cz}
     r.update(after=after, recs=mine, err=err, corpse=corpse,
-             downed={k: (v.state == "ok" and str(v.v) == "True") for k, v in downed.items()})
+             downed={k: (None if v.state != "ok" else str(v.v) == "True") for k, v in downed.items()})
 
 cast = {}
 for name in ORDER:
@@ -250,10 +250,23 @@ for name in ("small", "large", "colonist"):
             None if b is None else {k: b.get(k) for k in ("other", "mass", "otherMass", "amount", "otherAmount")},
             r["ids"]["thrower"], r["ids"]["other"], r["start"], len(r["recs"]), ", " + r["err"] if r["err"] else ""))
     g = gain(name, "other")
-    killed = bool(r.get("corpse")) and b is not None and (num(b, "otherAmount") or 0) > 0   # the bruise killed it: its corpse lies in the lane
-    row((g is not None and g > 0) or killed, "V_HEDIFF " + name, "standing pawn's new Bruise+Crush severity %s (before %s, after %s%s)" % (
-        g, r["before"]["other"], r["after"]["other"], "; killed by the bruise, corpse %s at %s,%s" % (
-            r["corpse"].get("id"), r["corpse"].get("x"), r["corpse"].get("z")) if killed else ""))
+    share, own = (num(b, "otherAmount"), num(b, "amount")) if b is not None else (None, None)
+    killed = name == "small" and bool(r.get("corpse")) and share is not None and share > 0   # the bruise killed it: its corpse lies in the lane
+    # the standing pawn took its own share, not the thrower's (mirrors scene_pawn_land_on_pawn_sizes's share band)
+    if name == "small":
+        want = None if own is None else 1.5 * own
+        fits = g is not None and want is not None and g >= want
+        how = " (at least 1.5 x the thrower's %s = %s: %s)" % (own, want, fits)
+    elif name == "large":
+        want = None if own is None or share is None else (own + share) / 2
+        fits = g is not None and want is not None and g <= want
+        how = " (at most the midpoint %s of %s and %s: %s)" % (want, own, share, fits)
+    else:
+        fits, how = True, ""
+    row((g is not None and g > 0 and fits) or killed, "V_HEDIFF " + name,
+        "standing pawn's new Bruise+Crush severity %s, its share otherAmount %s%s (before %s, after %s%s)" % (
+            g, share, how, r["before"]["other"], r["after"]["other"], "; killed by the bruise, corpse %s at %s,%s" % (
+                r["corpse"].get("id"), r["corpse"].get("x"), r["corpse"].get("z")) if killed else ""))
 
 bs, bl, bc = bruise_of("small"), bruise_of("large"), bruise_of("colonist")
 amt = {n: (num(b, "amount"), num(b, "otherAmount")) if b else (None, None) for n, b in (("small", bs), ("large", bl), ("colonist", bc))}
@@ -280,7 +293,7 @@ row(like and bool(follows) and light, "V_ALIKE",
     "amount %s / otherAmount %s = %s; masses %s, %s -> otherMass/mass %s (limit +-0.05)%s; both at most 4.45: %s" % (
         a, o, ratio, m, om, (om / m) if m and om else None, "" if like else ": UNLAID (not a like pair)", light))
 d = rows["colonist"]["downed"]
-row(not d.get("thrower") and not d.get("other"), "V_NOT_DOWNED", "thrower downed %s, standing colonist downed %s" % (
+row(d.get("thrower") is False and d.get("other") is False, "V_NOT_DOWNED", "thrower downed %s, standing colonist downed %s" % (
     d.get("thrower"), d.get("other")))
 er = rows["empty"]
 tid = er["ids"]["thrower"]

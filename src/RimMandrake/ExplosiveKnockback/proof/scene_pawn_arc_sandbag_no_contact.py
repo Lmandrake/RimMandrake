@@ -59,10 +59,13 @@ ORDER = ["near", "far", "control"]
 SETTLE = 240
 HURT = ("Bruise", "Crush")      # Blunt's hediffSkin and hediff (Damages_MeleeWeapon.xml)
 
+planted = scene.plant() == "no_sandbag"
+
 no_contact = scene.contract(
     claim="a colonist thrown at a pawn behind a sandbag is stopped by the sandbag and touches nobody",
     kind="A",
-    exposure=c.state("bag_near", "positionInt") == "ok",       # the cover really stood in the line
+    exposure=(c.state("bag_near", "positionInt") == "ok" if not planted else
+              c.value("thrower_control", "positionInt.x") > STATION[0] + 7),
     success=[c.played(SETTLE)],                              # the judged run is the last: the last lane's settle
     forbidden=[],
     end=SETTLE, limit=len(ORDER) * SETTLE + 900)
@@ -157,7 +160,6 @@ def lane_read(s, name, rows):
             and x.get("thing") == r["ids"]["thrower"] and x.get("type") in ("bruise", "launch", "blocked")]
     r.update(after=hurt(s, "other_" + name), recs=mine, err=err)
 
-planted = scene.plant() == "no_sandbag"
 cast, things = {}, {}
 for name in ORDER:
     z, bag, ox = LANES[name]

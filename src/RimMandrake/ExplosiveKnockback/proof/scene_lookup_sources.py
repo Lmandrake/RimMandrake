@@ -202,8 +202,9 @@ def planned(name):
 
 
 cells = [planned(n) for n in ORDER]
-row("PASS" if all(cells[i] > cells[i + 1] for i in range(len(cells) - 1)) else "FAIL", "V_ORDER",
-    "planned cells %s for %s (want strictly falling); ends %s" % (cells, ORDER, [rows[n]["end"] for n in ORDER]))
+launched_once = all(len(rows[n]["launches"]) == 1 for n in ORDER)
+row("PASS" if launched_once and cells[-1] > 0 and all(cells[i] > cells[i + 1] for i in range(len(cells) - 1)) else "FAIL", "V_ORDER",
+    "planned cells %s for %s (want strictly falling, each > 0, 1 launch each); ends %s" % (cells, ORDER, [rows[n]["end"] for n in ORDER]))
 print("%s sc_lookup_sources: %d failing, %d invalid row(s); extensions %s; pictures in %s" % (
     "PASS" if fails == 0 and invalid == 0 else ("FAIL" if fails else "INVALID"), fails, invalid, json.dumps(setup), folder))
 print(scene.judge(folder, checks=CHECKS))

@@ -216,7 +216,9 @@ def sooted(s, alias):
     if n.state != "ok":
         return None
     vals = s.read_many(reads=[(alias, "health.hediffSet.hediffs[%d].def.defName" % i) for i in range(int(n.v))]) if int(n.v) else []
-    return any(v.state == "ok" and str(v.v) == "RM_KnockbackSoot" for v in vals)
+    if any(v.state != "ok" for v in vals):
+        return None
+    return any(str(v.v) == "RM_KnockbackSoot" for v in vals)
 
 
 planted = scene.plant() == "show_off"

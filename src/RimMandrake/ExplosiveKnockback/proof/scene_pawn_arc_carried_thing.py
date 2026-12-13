@@ -338,15 +338,21 @@ hc = recs("heavy", "carried_throw", H.get("load")) if H.get("load") else []
 h0 = hc[0] if len(hc) == 1 else {}
 lp = H.get("load_pos") or []
 lpos = (num(lp[0]), num(lp[1])) if len(lp) == 3 else None
+spawned = len(lp) == 3 and lp[2].state == "ok" and str(lp[2].v) == "True"
+hh = H.get("hands_after")
+hands_empty = hh is not None and hh.state == "ok" and int(hh.v) == 0
 frm = cell(h0, "from")
 try:
     hm = float(h0.get("mass"))
 except (TypeError, ValueError):
     hm = None
 row(h0.get("act") == "dropped" and h0.get("reason") == "too_heavy" and hm is not None and lim is not None and hm > lim
-    and frm is not None and lpos == (float(frm[0]), float(frm[1])), "V_HEAVY heavy",
-    "carried_throw %s; the corpse lies at %s (picked up: %s%s)" % (
-        {k: h0.get(k) for k in ("act", "reason", "mass", "from", "flyer")}, lpos, H.get("picked"), "; " + H["err"] if H.get("err") else ""))
+    and frm is not None and lpos == (float(frm[0]), float(frm[1])) and spawned and hands_empty, "V_HEAVY heavy",
+    "carried_throw %s; the corpse lies at %s (spawned %s, hands after %s, picked up: %s%s)" % (
+        {k: h0.get(k) for k in ("act", "reason", "mass", "from", "flyer")}, lpos,
+        (lp[2].state, lp[2].v if lp[2].state == "ok" else None) if len(lp) == 3 else None,
+        (hh.state, hh.v if hh.state == "ok" else None) if hh is not None else None,
+        H.get("picked"), "; " + H["err"] if H.get("err") else ""))
 E = rows["empty"]
 ea = recs("empty", "launch", E["cid"])
 e0 = ea[0] if len(ea) == 1 else {}
