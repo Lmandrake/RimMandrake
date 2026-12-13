@@ -535,8 +535,8 @@ def review_r1_checks():
         I.main()
         check("ingest" in order, "setup: without the lock held, the same ingest runs: %s" % order)
         order.clear()
+        S.dump(done_rec(ITEM), os.path.join(tmp, "q", "done", "x.json"))
         os.makedirs(os.path.join(repo, ".git", "rebase-merge"), exist_ok=True)
-        order.clear()
         os.environ["TESTQ_INGEST_PUSH"] = "0"      # review r5: publication off must not ingest into a rebase tree either
         I.main()
         check("ingest" not in order and "clear" not in order,
