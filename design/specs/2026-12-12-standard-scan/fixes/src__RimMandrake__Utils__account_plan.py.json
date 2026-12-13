@@ -42,7 +42,31 @@
       "verdict": "fixed",
       "sha": "348bfefb209ec224f3c67f8b103b5d6d13ae6c15",
       "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_history_reads_only_owed_or_latest",
-      "evidence": "Red 2896329-byte fixture: no-item and already-sent flushes each read full history; commit parsed 1000 historical records. Green: both no-op flushes read no history; commit parses one newest historical record. Revision advances to 1002 despite store at rev 1; all 1002 records remain ordered for undo. Owed suffix equals full history suffix, its one note is delivered and the unowned revision is marked sent. Reverse block reads need no new index and preserve the archive. The default home and configured isolated job history paths were absent; production history path, growth, CPU and memory were not verified. Full selftest: 0 FAIL."
+      "evidence": "Red 2896329-byte fixture: no-item and already-sent flushes each read full history; commit parsed 1000 historical records. Green: both no-op flushes read no history; commit parses one newest historical record. Revision advances to 1002 despite store at rev 1; all 1002 records remain ordered for undo. Owed suffix equals full history suffix, its one note is delivered and the unowned revision is marked sent. Reverse block reads need no new index and preserve the archive. Follow-up commit 39dbd7a0dc6a936ea89448318bb429c08b177c9c isolated failed ledger_sent.json progress writes inside flush_ledger (t_scan_flush_ledger_isolates_progress_write_error). Full selftest: 0 FAIL."
+    },
+    "push-machines-duplicates-decide": {
+      "verdict": "fixed",
+      "sha": "22b54378b2a7ebd018649caa5ca6573ee901ef49",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_push_machines_reuses_decision",
+      "evidence": "Red fixture with 2 readable remote machines (one normal, one at account end) and 1 unreadable machine: push_machines called decide() 4 times (2x per readable machine). Green: decide() called 2 times (1x per readable machine, 0 for unreadable); normal machine stays unswitched, ended machine switches to system, unreadable machine emits could_not_look notice, and direct machine_notice/machine_switch callers without d still compute decide(). Full selftest: 0 FAIL."
+    },
+    "log-jsonl-unbounded-growth": {
+      "verdict": "fixed",
+      "sha": "596929ceda1b07d274dc0812b3609c7cb1db29ab",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_own_log_reads_only_window",
+      "evidence": "Measured live ~/.local/state/rimmandrake/account_plan/log.jsonl at 5295419 bytes, 5422 lines spanning 2026-11-24T15:28:56-08:00 to 2026-12-13T11:55:07-08:00 (~281 KB/day). Red 1319076-byte fixture (1200 old records + 4 in-window records + corrupt trailing line): measures_cmd parsed all 1200 old records and own_log had no since parameter. Green: own_log(since) stops at the first older timestamp reading from the tail via reverse_lines (<=1 old record parsed), measures_cmd passes the Monday start of week_of(since) so earlier passes in the first reported week stay counted identically to the full log, and own_log() with no since preserves full chronological reads without trimming the archive. Full selftest: 0 FAIL."
+    },
+    "run-eager-gather-before-dispatch": {
+      "verdict": "fixed",
+      "sha": "74819912596f09440749eab109453dd8f8b3f72e",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_cli_gathers_only_when_needed",
+      "evidence": "Repository search found recurring CLI callers including design/specs/2026-12-12-standard-scan/scan.py (`./acct can-use agy`). Red fixture without RM_ACCOUNT_PLAN_FRAME: can-use agy called gather 1 time, Codex probe 1 time, GenAI probe 1 time, and wrote frame.json; live-count and cached demand each called gather 1 time; measures called series_rows 2 times. Green: can-use agy routes through meter_answer with 0 gather, 0 Codex/GenAI probes, 0 frame.json writes, and 1 agy_reading; live-count and cached demand run 0 gathers (missing demand falls back to 1 gather); measures reads series.jsonl once and passes it into gather. Full selftest: 0 FAIL."
+    },
+    "machine-switch-g-none-crash": {
+      "verdict": "fixed",
+      "sha": "d66a47f0017d767b50467d248b36bb98ad9f759b",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_machine_switch_handles_unmeasured_stop",
+      "evidence": "Red fixture: remote machine on steven past its step window (rl None) with steven unmeasured (last_left None) and a live run past bound raised TypeError('type NoneType does not define __round__ method') at g(d.get('pct_left')). Green: machine_switch formats None pct_left or line as '?' and issues the write-now stop with '?% left' and sets end.stopped_at. Full selftest: 0 FAIL."
     }
   }
 }
