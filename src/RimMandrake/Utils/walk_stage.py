@@ -1210,7 +1210,7 @@ def _stage(job, call, res, step):
                     src = play_zoom.local_path(play_zoom.shoot(session, cal, t["rect"], WL.PADDING, WL.CAPTURE_PPC, fname,
                                                                _TileFail))
                 except _TileFail as e:
-                    t["error"] = str(e)[:200]
+                    t["error"] = str(e)
                     continue
                 dst = os.path.join(job["out"], t["file"])
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
