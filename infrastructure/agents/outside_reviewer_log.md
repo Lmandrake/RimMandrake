@@ -12901,3 +12901,13 @@ Outcome: CLEAN
 - what: Read both files whole beside `scene_verdicts.py`, `maturation.py` (`read_ingame_exit`, `ingame_to_run`, `ledger_build`, `_ledger_relation`), and `selftest_wrong_check_fixed_in_sitting.py`. `code_review_status.py check` reads `CLEAN` on `scene_verdicts.py` with 26 of 26 promises covered. `style_door.py` reads `RESULT: GREEN`. `selftest_scene_verdicts.py` passes all 26 checks and catches all 21 planted faults. Solo runs (`visit-plan-reowes-a-check-the-ledger-refuses`, `exit-reads-a-repaired-scene-at-its-repair-commit`) and foreign-env runs also pass. Verified `ingame_to_run` matches `read_ingame_exit` on ledger refusals, repair commits, and Conductor assertions. No broken promise, test gap, wrong test, or waste found. Marked both clean (`RESULT: 1 left of 2657 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE overmeasure (1 file)   Sun Dec 13 08:57:45 PST 2026
+- files: design/specs/2026-11-30-overmeasure/boundary.md
+- result: PROBLEM
+- what: Read `boundary.md` (90 lines) whole beside `overmeasure.py`, `selftest_overmeasure.py`, and `conductor_assert.py`. Reason 1 (`promise-not-kept`, `ledger-refused-pass-is-owed`): `rm-maturation-dispatch.timer` (`maturation_dispatch._tick` -> `overmeasure.observe` -> `judge_run`) and `overmeasure.py runs --mod <Mod>` checked `scene_verdicts.exit_veto` against the whole live `scene_runs.jsonl`. Because `live-run-waits` judges a visit after it finishes, a visit executing ledger-owed checks appends its clean ledger lines first. For example, ExplosiveKnockback visit 4 currently owes 9 checks against 150 tainted `scene_runs.jsonl` lines. Those new clean lines canceled the prior refusal, so `judge_run` falsely flagged owed checks as OVER. Symmetrically, a visit's own tainted ledger line hid an OVER rerun when no prior ledger line existed. Added both failing cases to `t_ledger_refused_pass_is_owed` in `selftest_overmeasure.py` and saw them fail. Fixed `overmeasure.py` (`c9e3584f89ff`) to evaluate `scene_verdicts` using ledger lines recorded before the judged run. Verified `selftest_overmeasure.py` (19/19 PASS standalone and foreign env), `selftest_live_look_input_reuse.py` (17/17), `selftest_phase_observation.py` (4/4), `code_review_status.py check` (CLEAN), and `style_door.py` (GREEN). Flagged `overmeasure.py` and marked `selftest_overmeasure.py` and `boundary.md` clean (`RESULT: 2 left of 2657 matched`).
+- landed: main c9e3584f89ff (code and test); main (flag record, 2 clean records, and this log entry)
+- machine: nothing
