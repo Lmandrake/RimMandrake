@@ -145,7 +145,7 @@ def reserve_cases():
     keep = {k: os.environ.pop(k, None) for k in ("RM_CONTROL_MOD",)}
     path = os.path.join(tempfile.mkdtemp(), "DRIVER_LOCK.json")
     me = D.my_identity()
-    other = ident(4242)
+    other = ident(4242 if me["pid"] != 4242 else 4243, boot=D.current_boot_id())
     was_alive, D.process_alive = D.process_alive, (lambda i: True)
     try:
         if not hasattr(D, "reserve"):
@@ -164,6 +164,9 @@ def reserve_cases():
                          "kept for FlowWorks" in (D.refusal(path, other) or ""), D.refusal(path, other)))
         r = D.acquire(path, "OWNER", "his look", other)
         good.append(case("reserve: his OWNER take passes it", r["ok"], r))
+        blocked = D.acquire(path, "BENCH", "FlowWorks visit while OWNER holds", me, for_mod="FlowWorks")
+        good.append(case("reserve: a refused take by the served mod leaves its reservation intact",
+                         not blocked["ok"] and (D.reservation(path) or {}).get("mod") == "FlowWorks", blocked))
         D.release(path, "OWNER", other)
         r = D.acquire(path, "BENCH", "forced", other, force="a test")
         good.append(case("reserve: a take with --force passes it", r["ok"], r))

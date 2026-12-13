@@ -467,6 +467,8 @@ def t_a_deployed_game_is_kept_for_the_mod_it_served(w):
     2:17:59; WreckedMachines' continuation, launched earlier and waiting on the lock, took it at 2:19, before the 2:23 tick
     could start LeaningScrub's visit. The deploy was lost and the visit did not start. The replay is the real lock, the
     real game_repair, a waiting driver of another mod, and the tick."""
+    from unittest.mock import patch
+
     import driver_lock as DL
     import game_lock as GL
     path = os.path.join(w.root, "lock_a", "DRIVER_LOCK.json")
@@ -485,7 +487,18 @@ def t_a_deployed_game_is_kept_for_the_mod_it_served(w):
         return dict(DL.my_identity(), pid=sl.pid, start=DL._proc_start(sl.pid))
     try:
         M.deploy_state = lambda root, mod, game="a", **k: {"state": "current", "why": "matches"}
-        r = M.game_repair(w.root, served, "a", "visit", purpose, game_ops=LW.FakeGame(up=True), companion=lambda game="a": (True, "fresh"))
+        release = GL.release
+        before_release = []
+
+        def observe_release(*args, **kwargs):
+            before_release.append((os.path.exists(path), (DL.reservation(path) or {}).get("mod")))
+            return release(*args, **kwargs)
+
+        with patch.object(GL, "release", side_effect=observe_release):
+            r = M.game_repair(w.root, served, "a", "visit", purpose,
+                              game_ops=LW.FakeGame(up=True), companion=lambda game="a": (True, "fresh"))
+        check(before_release == [(True, served)],
+              "...the reservation is on disk before the deploy releases its lock (%s)" % before_release)
         rec = DL.reservation(path)
         check(r["state"] == "ok" and not os.path.exists(path) and rec and rec["mod"] == served and not rec["expired"]
               and GL.query("a", pipe=False, path=path)["state"] == "FREE",
