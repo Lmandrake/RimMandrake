@@ -1,0 +1,1 @@
+A tick test that picks a game must pin host_games=[] in its cfg: the shipped setting also offers SteveDesktop's games, a visit launched on another machine's game needs no deploy, so the same test went green on SteveDesktop (machine closed) and red at the Archmagi tip check (machine open). Measured 2026-12-13, selftest_game_deploy_unit, commit 741f1ec7078f; fixed by fdb94370ce.
