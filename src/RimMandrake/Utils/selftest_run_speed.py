@@ -41,7 +41,9 @@ class Fixture:
         for p in (self.F / "runs" / "clones", self.B / "runs" / "clones"):
             p.mkdir(parents=True)
         self.door, self.rows, self.log = td / "door.jsonl", td / "rows.jsonl", td / "conductor" / "log.md"
-        self.saved = [(WD, "FAST_ROOT", WD.FAST_ROOT), (WD, "_dev", WD._dev)]
+        self.saved = [(WD, "FAST_ROOT", WD.FAST_ROOT), (WD, "_dev", WD._dev), (WD, "HOST_DISKS", WD.HOST_DISKS)]
+        # the machine "steve" has two volumes: fast (ssd always) and big (hdd before t=1000, ssd from then on)
+        WD.HOST_DISKS = {"steve": {"change_at": 1000.0, "media": {"fast": ("ssd", "ssd"), "big": ("hdd", "ssd")}}}
         self.env = {k: os.environ.get(k) for k in ENV_KEYS}
         WD.FAST_ROOT = self.F
         WD._dev = lambda p: 2 if str(Path(p)).startswith(str(self.B)) else 1
@@ -56,7 +58,8 @@ class Fixture:
 
     def rec(self, unit, root, how="made X (slim: no media)", **kw):
         r = {"unit": unit, "item": unit.upper(), "status": "finished", "clone": str(root / "runs" / "clones" / (unit + ".det")),
-             "clone_how": how, "clone_s": 10.0, "model_seconds": 100.0, "tool_seconds": 900.0, "ended": 1.0}
+             "clone_how": how, "clone_s": 10.0, "model_seconds": 100.0, "tool_seconds": 900.0, "ended": 1.0,
+             "at": 500.0, "ran_on": "Steve"}
         r.update(kw)
         return r
 
@@ -122,34 +125,85 @@ def t_a_run_has_one_row(fx):
     check(len(RS.read_rows()) == 1, w + "the file holds one line")
 
 
-def _rows(fx, kind, disk, values, measure="clone_s"):
-    out = []
-    for i, v in enumerate(values):
-        out.append({"unit": "%s-%s-%d" % (kind, disk, i), "kind": kind, "disk": disk, measure: v})
-    return out
+def t_a_row_names_its_machine_and_the_disk_under_its_clone(fx):
+    w = "a-row-names-its-machine-and-the-disk-under-its-clone: "
+    old = RS.make_row(fx.rec("u1", fx.B, at=500.0), {}, None)
+    check(old["host"] == "steve" and old["host_how"].startswith("the run record"), w + "ran_on gives the host: %s" % {k: old.get(k) for k in ("host", "host_how")})
+    check(old["volume"] == "big" and old["medium"] == "hdd" and old["layout"] == "before" and old["started"] == 500.0,
+          w + "a run on the big volume before the change reads hdd, before: %s" % {k: old.get(k) for k in ("volume", "medium", "layout")})
+    new = RS.make_row(fx.rec("u2", fx.B, at=2000.0), {}, None)
+    check(new["disk"] == "large" and new["medium"] == "ssd" and new["layout"] == "after",
+          w + "the same volume after the change reads ssd (disk stays large, the role): %s" % {k: new.get(k) for k in ("disk", "medium", "layout")})
+    fast = [RS.make_row(fx.rec("u%d" % i, fx.F, at=t), {}, None) for i, t in ((3, 500.0), (4, 2000.0))]
+    check([r["medium"] for r in fast] == ["ssd", "ssd"] and [r["layout"] for r in fast] == ["before", "after"],
+          w + "the fast volume reads ssd on both sides of the change")
+    rec = fx.rec("u5", fx.F)
+    del rec["ran_on"]
+    r5 = RS.make_row(rec, {}, None, here="Steve")
+    check(r5["host"] == "steve" and "dispatcher folder" in r5["host_how"], w + "no ran_on: the machine that holds the record, said in host_how: %s" % r5["host_how"])
+    other = RS.make_row(fx.rec("u6", fx.F, ran_on="Elsewhere"), {}, None)
+    check(other["host"] == "elsewhere" and other["medium"].startswith("UNMEASURED: ") and other["layout"].startswith("UNMEASURED: "),
+          w + "a host the table does not hold reads medium and layout UNMEASURED with a cause: %s" % {k: other[k] for k in ("medium", "layout")})
+    nostart = fx.rec("u7", fx.B)
+    del nostart["at"]
+    r7 = RS.make_row(nostart, {}, None)
+    check(r7["started"].startswith("UNMEASURED: ") and r7["medium"].startswith("UNMEASURED: ") and r7["layout"].startswith("UNMEASURED: "),
+          w + "a record with no start time reads medium and layout UNMEASURED, never a guess")
+    elsewhere = fx.rec("u8", fx.F)
+    elsewhere["clone"] = "/somewhere/else/u8.det"
+    r8 = RS.make_row(elsewhere, {}, None)
+    check(r8["volume"].startswith("UNMEASURED: ") and r8["medium"].startswith("UNMEASURED: "), w + "a clone under neither root has no volume and no medium")
+    check("ran_on" in inspect.getsource(DH._launch_locked), w + "the launch writes ran_on on the run record")
 
 
-def t_the_report_compares_the_disks_by_kind(fx):
-    w = "the-report-compares-the-disks-by-kind: "
-    rows = (_rows(fx, "helper", "large", [10.0, 12.0, 14.0]) + _rows(fx, "helper", "fast", [10.0, 10.0, 11.0])
-            + _rows(fx, "mod", "large", [60.0, 70.0, 80.0]) + _rows(fx, "mod", "fast", [10.0, 10.0, 10.0]))
-    rep = RS.report(rows)
-    h, m = rep["helper"]["clone_s"], rep["mod"]["clone_s"]
-    check(h["large"] == {"n": 3, "median": 12.0, "worst": 14.0} and h["fast"]["median"] == 10.0, w + "counts, median and worst per side: %s" % h)
+def _rows(fx, kind, values, measure="clone_s", host="steve", medium="ssd", layout="before", disk=None, tag=""):
+    disk = disk or ("large" if medium == "hdd" else "fast")
+    return [{"unit": "%s-%s-%s-%s-%s-%d" % (host, kind, medium, layout, tag, i), "host": host, "kind": kind, "disk": disk,
+             "medium": medium, "layout": layout, measure: v} for i, v in enumerate(values)]
+
+
+def t_the_report_compares_per_host_and_by_the_disk_not_by_its_name(fx):
+    w = "the-report-compares-per-host-and-by-the-disk-not-by-its-name: "
+    rows = (_rows(fx, "helper", [10.0, 12.0, 14.0], medium="hdd") + _rows(fx, "helper", [10.0, 10.0, 11.0])
+            + _rows(fx, "mod", [60.0, 70.0, 80.0], medium="hdd") + _rows(fx, "mod", [10.0, 10.0, 10.0])
+            + _rows(fx, "helper", [10.0, 10.0, 10.0], medium="ssd", layout="after", disk="large"))
+    rep = RS.report(rows)["steve"]
+    h, m = rep["helper"]["clone_s"]["hdd vs ssd"], rep["mod"]["clone_s"]["hdd vs ssd"]
+    check(h["a"] == {"n": 3, "median": 12.0, "mean": 12.0, "worst": 14.0} and h["b"]["median"] == 10.0,
+          w + "counts, median, mean and worst per side; the large row after the change is no hdd row and no before row: %s" % h)
     check(h["verdict"] == TR.PASS and m["verdict"] == TR.FAIL, w + "ratio 1.2 reads PASS and ratio 7 reads FAIL (%s, %s)" % (h["ratio"], m["ratio"]))
-    check(m["large"]["median"] == 70.0, w + "the mod rows are not mixed into the helper's")
-    mid = RS.report(_rows(fx, "helper", "large", [30.0] * 3) + _rows(fx, "helper", "fast", [10.0] * 3))["helper"]["clone_s"]
-    check(mid["verdict"] == TR.UNDECIDED and mid["ratio"] == 3.0, w + "ratio 3.0 stands between the readings: UNDECIDED")
-    check("helper" in RS.format_report(rep) and "FAIL" in RS.format_report(rep), w + "the printed report names kind and verdict")
+    check(m["a"]["median"] == 70.0 and m["b"]["n"] == 3, w + "the mod rows are not mixed into the helper's")
+    av = rep["helper"]["clone_s"]["after vs before"]
+    check(av["a"]["n"] == 3 and av["b"]["n"] == 6 and av["ratio"] == 0.95 and av["verdict"] == TR.PASS,
+          w + "after (3 rows) against before (6 rows, both media): ratio 0.95 PASS: %s" % av)
+    big = rep["helper"]["clone_s"]["after vs before, big volume"]
+    check(big["a"]["n"] == 3 and big["b"]["n"] == 3 and big["b"]["median"] == 12.0, w + "the big-volume comparison reads only the large rows: %s" % big)
+    bad = RS.report(_rows(fx, "mod", [50.0] * 3, layout="after") + _rows(fx, "mod", [10.0] * 3))["steve"]["mod"]["clone_s"]["after vs before"]
+    mid = RS.report(_rows(fx, "mod", [15.0] * 3, layout="after") + _rows(fx, "mod", [10.0] * 3))["steve"]["mod"]["clone_s"]["after vs before"]
+    check(bad["verdict"] == TR.FAIL and mid["verdict"] == TR.UNDECIDED and mid["ratio"] == 1.5,
+          w + "after vs before: ratio 5 reads FAIL and 1.5 stands between the readings (%s, %s)" % (bad["ratio"], mid["ratio"]))
+    two = RS.report(rows + _rows(fx, "helper", [900.0] * 3, host="archmagi", medium="ssd"))
+    check(set(two) == {"steve", "archmagi"} and two["steve"]["helper"]["clone_s"]["hdd vs ssd"]["b"]["median"] == 10.0,
+          w + "a second host's rows never mix into the first's")
+    unk = RS.report(_rows(fx, "helper", [1.0] * 3, host="UNMEASURED: no host", medium="ssd"))
+    check(list(unk) == ["UNMEASURED: no host"], w + "rows with no measured host are their own group")
+    each = [dict(r, publishes=n, publish_s=n * 10.0) for r, n in zip(_rows(fx, "helper", [0.0] * 3, layout="after"), (1, 2, 4))]
+    pe = RS.report(each + [dict(r, publishes=1, publish_s=10.0) for r in _rows(fx, "helper", [0.0] * 3)])["steve"]["helper"]["publish_each_s"]["after vs before"]
+    check(pe["a"]["median"] == 10.0 and pe["verdict"] == TR.PASS and pe["ratio"] == 1.0, w + "publish_each_s is one publish's seconds, whatever the run's publish count: %s" % pe)
+    txt = RS.format_report(RS.report(rows))
+    check("host steve" in txt and "kind helper" in txt and "after vs before" in txt and "FAIL" in txt, w + "the printed report names host, kind, comparison and verdict")
 
 
 def t_too_few_rows_read_undecided(fx):
     w = "too-few-rows-read-undecided: "
-    c = RS.report(_rows(fx, "helper", "large", [100.0, 100.0]) + _rows(fx, "helper", "fast", [1.0] * 5))["helper"]["clone_s"]
-    check(c["verdict"] == TR.UNDECIDED and c["ratio"] is None and c["large"]["n"] == 2 and c["fast"]["n"] == 5,
+    c = RS.report(_rows(fx, "helper", [100.0, 100.0], medium="hdd") + _rows(fx, "helper", [1.0] * 5))["steve"]["helper"]["clone_s"]["hdd vs ssd"]
+    check(c["verdict"] == TR.UNDECIDED and c["ratio"] is None and c["a"]["n"] == 2 and c["b"]["n"] == 5,
           w + "two rows on one side read UNDECIDED with the counts (%s)" % c["why"])
-    u = RS.report([{"unit": "x", "kind": "helper", "disk": "large", "clone_s": "UNMEASURED: x"}])["helper"]["clone_s"]
-    check(u["large"]["n"] == 0, w + "an UNMEASURED value is not counted as a row")
+    u = RS.report([{"unit": "x", "host": "steve", "kind": "helper", "disk": "large", "medium": "hdd", "layout": "before",
+                    "clone_s": "UNMEASURED: x"}])["steve"]["helper"]["clone_s"]["hdd vs ssd"]
+    check(u["a"]["n"] == 0, w + "an UNMEASURED value is not counted as a row")
+    z = RS.report(_rows(fx, "helper", [5.0] * 3, layout="after") + _rows(fx, "helper", [0.0] * 3))["steve"]["helper"]["clone_s"]["after vs before"]
+    check(z["verdict"] == TR.UNDECIDED and z["ratio"] is None and "median is 0" in z["why"], w + "a baseline median of 0 reads UNDECIDED with its cause")
 
 
 def _tell_fixture(fx):
@@ -164,32 +218,40 @@ def _tell_fixture(fx):
 def t_a_failing_kind_tells_the_conductor_once(fx):
     w = "a-failing-kind-tells-the-conductor-once: "
     fx.log.parent.mkdir()
-    rows = _rows(fx, "mod", "large", [300.0] * 3) + _rows(fx, "mod", "fast", [30.0] * 3)
-    row = {"unit": "u", "kind": "mod", "disk": "large"}
+    rows = _rows(fx, "mod", [300.0] * 3, medium="hdd") + _rows(fx, "mod", [30.0] * 3)
+    row = {"unit": "u", "kind": "mod", "disk": "large", "host": "steve"}
     first = RS.tell_owed(row, RS.report(rows), now=1.0, log_path=str(fx.log))
     second = RS.tell_owed(row, RS.report(rows), now=2.0, log_path=str(fx.log))
     text = fx.log.read_text() if fx.log.exists() else ""
-    check(text.count("RUN SPEED") == 1 and "clone_s" in text and "FAIL" in text, w + "one line names the measure and FAIL: %r" % text[-200:])
+    check(text.count("RUN SPEED") == 1 and "clone_s" in text and "FAIL" in text and "steve" in text and "hdd vs ssd" in text,
+          w + "one line names the host, the comparison, the measure and FAIL: %r" % text[-300:])
     check(first and not second, w + "the same FAIL read again writes none")
-    ok = RS.report(_rows(fx, "mod", "large", [30.0] * 3) + _rows(fx, "mod", "fast", [30.0] * 3))
+    ok = RS.report(_rows(fx, "mod", [30.0] * 3, medium="hdd") + _rows(fx, "mod", [30.0] * 3))
     RS.tell_owed(row, ok, now=3.0, log_path=str(fx.log))
     RS.tell_owed(row, RS.report(rows), now=4.0, log_path=str(fx.log))
     check(fx.log.read_text().count("RUN SPEED") == 2, w + "after a PASS reading, a new FAIL is told again")
+    after = _rows(fx, "mod", [300.0] * 3, layout="after") + _rows(fx, "mod", [30.0] * 3)
+    RS.tell_owed(row, RS.report(after), now=5.0, log_path=str(fx.log))
+    check(fx.log.read_text().count("RUN SPEED") == 3 and "after vs before" in fx.log.read_text(),
+          w + "a FAIL of the after-the-change comparison tells too, naming it")
+    ctx = RS.report(_rows(fx, "mod", [300.0] * 3, measure="publish_s", layout="after") + _rows(fx, "mod", [30.0] * 3, measure="publish_s"))
+    RS.tell_owed(row, ctx, now=6.0, log_path=str(fx.log))
+    check(fx.log.read_text().count("RUN SPEED") == 3, w + "a context measure (publish_s) that reads FAIL tells nothing")
 
 
 def t_a_slow_disk_step_tells_the_conductor(fx):
     w = "a-slow-disk-step-tells-the-conductor: "
     fx.log.parent.mkdir()
     ok = {"unit": "u1", "kind": "helper", "disk": "large", "clone_s": 2.0 * RS.TRIAL_WORST_S[("helper", "clone_s")]}
-    slow = {"unit": "u2", "kind": "helper", "disk": "large", "clone_s": 2.0 * RS.TRIAL_WORST_S[("helper", "clone_s")] + 1}
+    slow = {"unit": "u2", "kind": "helper", "disk": "large", "host": "steve", "clone_s": 2.0 * RS.TRIAL_WORST_S[("helper", "clone_s")] + 1}
     empty = RS.report([])
     check(not RS.slow_steps(ok), w + "a step at exactly the factor is not slow")
     RS.tell_owed(ok, empty, now=1.0, log_path=str(fx.log))
     check(not fx.log.exists() or "u1" not in fx.log.read_text(), w + "a step within the factor writes no line")
     RS.tell_owed(slow, empty, now=2.0, log_path=str(fx.log))
     text = fx.log.read_text()
-    check("u2" in text and "clone_s" in text, w + "a step beyond it writes one line naming the run and the step")
-    mod = {"unit": "u3", "kind": "mod", "disk": "large", "tree_wait_max_s": 3 * RS.TRIAL_WORST_S[("mod", "tree_wait_s")]}
+    check("u2" in text and "clone_s" in text and "steve" in text, w + "a step beyond it writes one line naming the run, the host and the step")
+    mod = {"unit": "u3", "kind": "mod", "disk": "large", "host": "steve", "tree_wait_max_s": 3 * RS.TRIAL_WORST_S[("mod", "tree_wait_s")]}
     check([s[0] for s in RS.slow_steps(mod)] == ["tree_wait_s"], w + "a publish's wait for its tree is judged by the tree's trial value")
     unm = {"unit": "u4", "kind": "mod", "disk": "large", "clone_s": "UNMEASURED: x"}
     check(not RS.slow_steps(unm), w + "an UNMEASURED step is never slow")
@@ -206,7 +268,7 @@ def t_the_line_reaches_the_conductor_log_from_this_host(fx):
         return types.SimpleNamespace(returncode=255, stdout="", stderr="no route")
     ok2, why = RS.tell("a line", now=1.0, log_path=missing, runner=bad)
     check(not ok2 and why.startswith("NOT TOLD: ") and "no route" in why, w + "a failing ssh says NOT TOLD with its cause")
-    rows = _rows(fx, "mod", "large", [300.0] * 3) + _rows(fx, "mod", "fast", [30.0] * 3)
+    rows = _rows(fx, "mod", [300.0] * 3, medium="hdd") + _rows(fx, "mod", [30.0] * 3)
     said = RS.tell_owed({"unit": "u", "kind": "mod", "disk": "large"}, RS.report(rows), log_path=missing, runner=bad)
     check(any("NOT TOLD" in s for s in said), w + "the program says NOT TOLD")
     n = len(sent)
@@ -234,6 +296,33 @@ def t_a_slow_step_stays_owed_after_failed_ssh(fx):
           w + "the next run delivers the original slow-clone alert")
     RS.tell_owed(next_row, rep, log_path=str(fx.log), runner=runner)
     check(len(sent) == 1, w + "successful delivery clears the pending alert")
+
+
+def t_migrate_rebuilds_old_rows(fx):
+    w = "migrate-rebuilds-old-rows: "
+    root = fx.rows.parent / "dispatcher"
+    for u, at in (("m1", 500.0), ("m2", 2000.0)):
+        rec = fx.rec(u, fx.B, at=at)
+        del rec["ran_on"]
+        DH.write_record(rec, root)
+    old = lambda u, **kw: dict({"unit": u, "item": u.upper(), "disk": "large", "kind": "helper", "clone_s": 7.0, "publish_s": 5.0}, **kw)  # noqa: E731
+    with open(fx.rows, "w") as f:
+        for r in (old("m1"), old("m2"), old("gone")):
+            f.write(json.dumps(r) + "\n")
+    with patch.object(DH, "state_dir", return_value=str(root)):
+        n_rebuilt, n_kept = RS.migrate(here="Steve", root=root)
+    rows = {r["unit"]: r for r in RS.read_rows()}
+    check(sorted(rows) == ["gone", "m1", "m2"] and (n_rebuilt, n_kept) == (2, 1), w + "no unit lost or doubled: %s, %s" % (sorted(rows), (n_rebuilt, n_kept)))
+    check(rows["m1"]["medium"] == "hdd" and rows["m1"]["layout"] == "before" and rows["m2"]["medium"] == "ssd" and rows["m2"]["layout"] == "after"
+          and rows["m1"]["host"] == "steve", w + "a row takes host, medium and layout from its record: %s" % {k: rows["m1"].get(k) for k in ("host", "medium", "layout")})
+    g = rows["gone"]
+    check(g["clone_s"] == 7.0 and g["publish_s"] == 5.0 and g["host"] == "UNMEASURED: the run record is gone"
+          and g["medium"].startswith("UNMEASURED: ") and g["layout"].startswith("UNMEASURED: "),
+          w + "a row whose record is gone keeps its numbers and reads UNMEASURED in the new fields: %s" % g)
+    before = fx.rows.read_text()
+    with patch.object(DH, "state_dir", return_value=str(root)):
+        RS.migrate(here="Steve", root=root)
+    check(fx.rows.read_text() == before, w + "a second migrate changes nothing")
 
 
 def t_a_run_end_writes_its_row(fx):
@@ -264,11 +353,11 @@ def t_a_run_end_writes_its_row(fx):
 
 
 def main():
-    tests = (t_a_row_reads_its_disk_from_the_clone_path, t_a_value_not_measured_is_written_unmeasured,
-             t_a_row_sums_the_publishes_of_its_run, t_a_run_has_one_row, t_the_report_compares_the_disks_by_kind,
+    tests = (t_a_row_reads_its_disk_from_the_clone_path, t_a_row_names_its_machine_and_the_disk_under_its_clone, t_a_value_not_measured_is_written_unmeasured,
+             t_a_row_sums_the_publishes_of_its_run, t_a_run_has_one_row, t_the_report_compares_per_host_and_by_the_disk_not_by_its_name,
              t_too_few_rows_read_undecided, t_a_failing_kind_tells_the_conductor_once, t_a_slow_disk_step_tells_the_conductor,
              t_the_line_reaches_the_conductor_log_from_this_host, t_a_slow_step_stays_owed_after_failed_ssh,
-             t_a_run_end_writes_its_row)
+             t_migrate_rebuilds_old_rows, t_a_run_end_writes_its_row)
     for t in tests:
         with tempfile.TemporaryDirectory(prefix="selftest_run_speed_") as td:
             fx = Fixture(td)

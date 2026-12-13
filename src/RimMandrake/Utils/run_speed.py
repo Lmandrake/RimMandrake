@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run_speed.py - a standing record of how fast detached runs are on SteveDesktop's large disk against its fast disk.
+"""run_speed.py - a standing record of how fast detached runs are on each machine, and on the kind of disk under their clones.
 
 Page: design/specs/2026-12-11-run-speed-record/boundary.md. Readings that it is judged against:
 design/specs/2026-12-11-stevedesktop-two-disks/measurements.md. The owner, about 4:40 PM PST 2026-12-11: "Let's watch
@@ -7,8 +7,10 @@ the speed of items on the big disk carefully on Steve desktop."
 
     run_speed.py row <unit>        write the run's row once (return_clone does this for every run that ends)
     run_speed.py backfill          write the row of every finished run that has none
-    run_speed.py report [--tell]   per job kind, the large-disk rows against the fast-disk rows, and the two_readings
-                                   verdict of each ratio; --tell writes the Conductor line for a FAIL or a slow step
+    run_speed.py migrate           rebuild every row of the file from its run record (host, volume, medium, layout)
+    run_speed.py report [--tell]   per host and job kind: hdd rows against ssd rows, and the rows after the host's disk
+                                   change against the rows before it, each with the two_readings verdict of its ratio;
+                                   --tell writes the Conductor line for a FAIL or a slow step
 
 A row is built from two records that already exist (the run's record in the dispatcher folder and the publish door's own
 line per publish, door_timing.py) and from `clone_s` that detached_helper adds to the run record. Each value is a number
@@ -16,12 +18,16 @@ or "UNMEASURED: <cause>", never 0 and never absent. No model is in the loop.
 
 Exit: 0 done; 3 could not look (the run records or the rows file could not be read).
 """
+import contextlib
+import fcntl
 import json
 import os
 import re
+import socket
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +42,9 @@ ROWS_NAME = "run_speed.jsonl"
 TOLD_NAME = "run_speed_told.json"
 HEAD = "RUN SPEED"
 KINDS = ("helper", "mod")
-MEASURES = ("clone_s", "tree_wait_s", "publish_s", "tree_check_s", "tool_seconds", "model_seconds")
+MEASURES = ("clone_s", "tree_wait_s", "publish_s", "publish_each_s", "tree_check_s", "tool_seconds", "model_seconds")
+# publish_each_s = publish_s over publishes: a run that publishes 21 times sums 21 publishes, so its publish_s reads the run's
+# length of work as much as the disk; one publish's seconds is the fairer reading of "is publishing slower".
 # The steps that only the disk decides (the writing of a tree). The others carry the item's own work, which differs from
 # run to run, so their verdicts print for context and never tell the Conductor.
 DISK_STEPS = ("clone_s", "tree_wait_s")
@@ -52,8 +60,16 @@ SLOW_FACTOR = 2.0
 # 91.4 s.
 TRIAL_WORST_S = {("helper", "clone_s"): 25.4, ("mod", "clone_s"): 86.1, ("helper", "tree_wait_s"): 91.4,
                  ("mod", "tree_wait_s"): 91.4}
-WORKS, FAILS = 1.0, 5.0     # the two readings of the trial page: the ratio large/fast when the disk works, when it fails
-LOOK = "a fresh look at the same job on both disks (disk_trial.py) decides it"
+# The readings of each comparison: (the ratio when the disk works, when it fails, the look that decides a reading between).
+# hdd vs ssd: the trial page's (hard-disk rows over NVMe rows).
+# after vs before: danger, a disk change that left runs slower than before, passed as fine. Evidence: one job differs by up to
+# 1.54 times between two repeats on one disk (the trial page), so 2.0 as the failing reading puts the FAIL edge (1.67) above it.
+COMPARISONS = (
+    ("hdd vs ssd", 1.0, 5.0, "a fresh look at the same job on both disks (disk_trial.py) decides it"),
+    ("after vs before", 1.0, 2.0, "a fresh look at the same job before and after the change (disk_trial.py) decides it"),
+    ("after vs before, big volume", 1.0, 2.0, "a fresh look at the same job on the big volume before and after the change decides it"),
+)
+CMP_NAMES = tuple(c[0] for c in COMPARISONS)
 
 ARCHMAGI = "mandrake@archmagi-wsl"      # the route to the Conductor's machine (CLAUDE.md of the repo; no Conductor log here)
 SSH_TIMEOUT_S = 30                      # danger: a hung ssh holds a run's return; longest measured 0.3 s (2026-12-11), 100x
@@ -159,8 +175,20 @@ def publish_fields(unit, index, why):
     return f
 
 
-def make_row(rec, index=None, why=None):
-    """-> the row of a finished run's record. index, why: door_index()'s answer; read here for this run when not handed in."""
+def host_of(rec, here=None):
+    """-> (host, how): the machine that ran the record's run, lower case. The record's own `ran_on` when the launch wrote it;
+    else the machine that holds the record, because a launcher writes a run's record only into the dispatcher folder of the
+    machine it runs on (checked 2026-12-13 against Archmagi's records of runs it started on SteveDesktop, which name the host
+    themselves: they match the same units in SteveDesktop's folder)."""
+    if str(rec.get("ran_on") or "").strip():
+        return str(rec["ran_on"]).strip().lower(), "the run record names it (ran_on)"
+    return ((here or socket.gethostname()).strip().lower(),
+            "the run record names no host; found in this machine's own dispatcher folder, where a launcher writes only its own runs")
+
+
+def make_row(rec, index=None, why=None, here=None):
+    """-> the row of a finished run's record. index, why: door_index()'s answer; read here for this run when not handed in.
+    here: the machine that holds the record (default this machine), the host of a record that names none."""
     if index is None and why is None:
         index, why = door_index(units={rec.get("unit") or ""})
     unit = rec.get("unit") or ""
@@ -175,8 +203,15 @@ def make_row(rec, index=None, why=None):
         clone_s = unmeasured("the clone was given to the run, not made by its launch")
     else:
         clone_s = unmeasured("the run record has no clone_s (the run began before the field)")
-    row = {"unit": unit, "item": rec.get("item"), "disk": disk or unmeasured(dwhy), "kind": kind or unmeasured(kwhy),
-           "clone_s": clone_s}
+    host, host_how = host_of(rec, here)
+    started = rec.get("at") if is_num(rec.get("at")) else None
+    volume, vwhy = WD.volume_of(rec.get("clone"))
+    medium, mwhy = WD.medium_of(host, volume, started) if volume else (None, vwhy)
+    layout, lwhy = WD.layout_of(host, started)
+    row = {"unit": unit, "item": rec.get("item"), "host": host, "host_how": host_how,
+           "volume": volume or unmeasured(vwhy), "medium": medium or unmeasured(mwhy),
+           "layout": layout or unmeasured(lwhy), "started": started if started is not None else unmeasured("the run record has no at"),
+           "disk": disk or unmeasured(dwhy), "kind": kind or unmeasured(kwhy), "clone_s": clone_s}
     row.update(publish_fields(unit, index, why))
     for k in ("tool_seconds", "model_seconds"):
         row[k] = round(float(rec[k]), 2) if is_num(rec.get(k)) else unmeasured("the run record has no %s" % k)
@@ -184,69 +219,153 @@ def make_row(rec, index=None, why=None):
     return row
 
 
+@contextlib.contextmanager
+def _locked(path):
+    """One writer of the rows file at a time (write_row appends; migrate replaces the file whole)."""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path + ".lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        yield
+
+
 def write_row(row, path=None, known=None):
     """-> True when a line was written, False when the run already had its row. known: the units that have rows, when the
     caller read them once for many writes."""
     path = path or rows_path()
-    if row["unit"] in (known if known is not None else {r.get("unit") for r in read_rows(path)}):
-        return False
-    if known is not None:
-        known.add(row["unit"])
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, sort_keys=True) + "\n")
+    with _locked(path):
+        if row["unit"] in (known if known is not None else {r.get("unit") for r in read_rows(path)}):
+            return False
+        if known is not None:
+            known.add(row["unit"])
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, sort_keys=True) + "\n")
     return True
+
+
+GONE = "the run record is gone"
+
+
+def migrate(path=None, here=None, root=None):
+    """Rebuild every row of the file from its run record, and replace the file whole. -> (rows rebuilt, rows kept). A row whose
+    record is gone keeps its numbers; when it has no host yet, its host, volume, medium, layout and start read UNMEASURED."""
+    import detached_helper as D
+    path = path or rows_path()
+    with _locked(path):
+        old = read_rows(path)
+        recs = {r.get("unit"): D.read_record(r.get("unit"), root, create=False) for r in old}
+        recs = {u: r for u, r in recs.items() if isinstance(r, dict)}
+        index, why = door_index(units=set(recs)) if recs else ({}, None)
+        out, rebuilt, kept = [], 0, 0
+        for r in old:
+            rec = recs.get(r.get("unit"))
+            if rec is not None:
+                out.append(make_row(rec, index, why, here=here))
+                rebuilt += 1
+                continue
+            kept += 1
+            if "host" not in r:
+                r = dict(r, host=unmeasured(GONE), host_how=unmeasured(GONE), volume=unmeasured(GONE),
+                         medium=unmeasured(GONE), layout=unmeasured(GONE), started=unmeasured(GONE))
+            out.append(r)
+        fd, tmp = tempfile.mkstemp(prefix=ROWS_NAME + ".", dir=os.path.dirname(path) or ".")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                for r in out:
+                    f.write(json.dumps(r, sort_keys=True) + "\n")
+            os.replace(tmp, path)
+        except BaseException:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+            raise
+    return rebuilt, kept
 
 
 # ---- the report ---------------------------------------------------------------------------------------------------------
 
-def _values(rows, kind, disk, measure):
-    return [r[measure] for r in rows if r.get("kind") == kind and r.get("disk") == disk and is_num(r.get(measure))]
+def _group(r):
+    h = r.get("host")
+    return h if isinstance(h, str) and h.strip() else unmeasured("the row has no host")
 
 
-def compare(rows, kind, measure):
-    """-> {large: {n, median, worst}, fast: {...}, ratio, verdict, why} for one measure of one kind."""
-    out = {}
-    for disk in ("large", "fast"):
-        v = _values(rows, kind, disk, measure)
-        out[disk] = {"n": len(v), "median": round(statistics.median(v), 2) if v else None,
-                     "worst": round(max(v), 2) if v else None}
-    lg, ft = out["large"], out["fast"]
-    if lg["n"] < MIN_ROWS or ft["n"] < MIN_ROWS:
+def _value(r, measure):
+    if measure == "publish_each_s":
+        return r["publish_s"] / r["publishes"] if is_num(r.get("publish_s")) and is_num(r.get("publishes")) and r["publishes"] > 0 else None
+    return r.get(measure)
+
+
+def _side(a_rows, measure):
+    v = [x for x in (_value(r, measure) for r in a_rows) if is_num(x)]
+    return {"n": len(v), "median": round(statistics.median(v), 2) if v else None,
+            "mean": round(statistics.fmean(v), 2) if v else None, "worst": round(max(v), 2) if v else None}
+
+
+def _split(rows, name):
+    """-> (the rows of side a, the rows of side b) of a comparison, from one host and one kind."""
+    if name == "hdd vs ssd":
+        return ([r for r in rows if r.get("medium") == "hdd"],
+                [r for r in rows if r.get("medium") == "ssd" and r.get("layout") != "after"])
+    if name == "after vs before":
+        return [r for r in rows if r.get("layout") == "after"], [r for r in rows if r.get("layout") == "before"]
+    big = [r for r in rows if r.get("disk") == "large"]
+    return [r for r in big if r.get("layout") == "after"], [r for r in big if r.get("layout") == "before"]
+
+
+def compare(rows, name, measure):
+    """-> {a: {n, median, mean, worst}, b: {...}, ratio, verdict, why} for one measure of one comparison. `rows` are one
+    host's rows of one kind. The ratio is a's median over b's."""
+    _n, works, fails, look = next(c for c in COMPARISONS if c[0] == name)
+    ra, rb = _split(rows, name)
+    out = {"a": _side(ra, measure), "b": _side(rb, measure)}
+    a, b = out["a"], out["b"]
+    if a["n"] < MIN_ROWS or b["n"] < MIN_ROWS:
         out.update(ratio=None, verdict=TR.UNDECIDED,
-                   why="too few rows: %d large, %d fast (%d needed on each side)" % (lg["n"], ft["n"], MIN_ROWS))
-    elif not ft["median"]:
-        out.update(ratio=None, verdict=TR.UNDECIDED, why="the fast disk's median is 0")
+                   why="too few rows: %d against %d (%d needed on each side)" % (a["n"], b["n"], MIN_ROWS))
+    elif not b["median"]:
+        out.update(ratio=None, verdict=TR.UNDECIDED, why="the baseline's median is 0")
     else:
-        ratio = lg["median"] / ft["median"]
-        v, why = TR.decide(ratio, WORKS, FAILS, LOOK, what="ratio")
+        ratio = a["median"] / b["median"]
+        v, why = TR.decide(ratio, works, fails, look, what="ratio")
         out.update(ratio=round(ratio, 2), verdict=v or TR.UNDECIDED, why=why)
     return out
 
 
 def report(rows):
-    """-> {kind: {measure: compare(...)}}."""
-    return {k: {m: compare(rows, k, m) for m in MEASURES} for k in KINDS}
+    """-> {host: {kind: {measure: {comparison: compare(...)}}}}. A host's rows never mix with another host's."""
+    out = {}
+    for host in sorted({_group(r) for r in rows}):
+        mine = [r for r in rows if _group(r) == host]
+        out[host] = {k: {m: {n: compare([r for r in mine if r.get("kind") == k], n, m) for n in CMP_NAMES} for m in MEASURES}
+                     for k in KINDS}
+    return out
 
 
 def format_report(rep):
     lines = []
-    for kind in KINDS:
-        lines.append("kind %s" % kind)
-        for m in MEASURES:
-            c = rep[kind][m]
-            side = lambda d: "n=%d median=%s worst=%s" % (d["n"], d["median"], d["worst"])    # noqa: E731
-            lines.append("  %-13s large %s | fast %s | ratio %s -> %s%s" % (
-                m, side(c["large"]), side(c["fast"]), c["ratio"], c["verdict"],
-                "" if m in DISK_STEPS else " (context: the item's own work differs)"))
-            if c["verdict"] == TR.UNDECIDED and c["ratio"] is None:
-                lines.append("    %s" % c["why"])
+    for host, kinds in rep.items():
+        lines.append("host %s" % host)
+        for kind in KINDS:
+            lines.append("  kind %s" % kind)
+            for m in MEASURES:
+                for n in CMP_NAMES:
+                    c = rep[host][kind][m][n]
+                    if not (c["a"]["n"] or c["b"]["n"]):
+                        continue
+                    side = lambda d: "n=%d median=%s mean=%s worst=%s" % (d["n"], d["median"], d["mean"], d["worst"])    # noqa: E731
+                    lines.append("    %-13s %-28s %s | %s | ratio %s -> %s%s" % (
+                        m, n, side(c["a"]), side(c["b"]), c["ratio"], c["verdict"],
+                        "" if m in DISK_STEPS else " (context: the item's own work differs)"))
+                    if c["ratio"] is None:
+                        lines.append("      %s" % c["why"])
     return "\n".join(lines)
 
 
+FAIL_TELLS = ("hdd vs ssd", "after vs before")      # the comparisons whose FAIL of a disk step tells the Conductor
+
+
 def failing(rep):
-    """-> [(kind, measure, ratio)] of the disk steps that read FAIL."""
-    return [(k, m, rep[k][m]["ratio"]) for k in KINDS for m in DISK_STEPS if rep[k][m]["verdict"] == TR.FAIL]
+    """-> [(host, kind, measure, comparison, ratio)] of the disk steps that read FAIL."""
+    return [(h, k, m, n, rep[h][k][m][n]["ratio"]) for h in rep for k in KINDS for m in DISK_STEPS for n in FAIL_TELLS
+            if rep[h][k][m][n]["verdict"] == TR.FAIL]
 
 
 def slow_steps(row):
@@ -309,20 +428,20 @@ def tell_owed(row, rep, now=None, log_path=None, runner=subprocess.run):
         key = "slow:%s:%s" % (row["unit"], step)
         if key not in told:
             pending[key] = (
-                "%s on %s: its %s took %.1f s, more than %.1f s (%.1f times the trial page's worst for a %s)."
-                % (row["unit"], row["disk"], step, v, limit, SLOW_FACTOR, row["kind"]))
+                "%s on %s (%s volume): its %s took %.1f s, more than %.1f s (%.1f times the trial page's worst for a %s)."
+                % (row["unit"], row.get("host", "a machine with no host"), row.get("disk"), step, v, limit, SLOW_FACTOR, row["kind"]))
     todo = list(pending.items())
-    for kind, m, ratio in failing(rep):
-        key = "fail:%s:%s" % (kind, m)
+    for host, kind, m, name, ratio in failing(rep):
+        key = "fail|%s|%s|%s|%s" % (host, kind, m, name)
         if key not in told:
-            c = rep[kind][m]
-            todo.append((key, "%s on the large disk reads FAIL for %s runs: ratio %s (large median %s s of %d runs, fast "
-                              "median %s s of %d runs)." % (m, kind, ratio, c["large"]["median"], c["large"]["n"],
-                                                            c["fast"]["median"], c["fast"]["n"])))
-    for kind in KINDS:       # a disk step that no longer reads FAIL may be told again when it fails again
-        for m in DISK_STEPS:
-            if rep[kind][m]["verdict"] != TR.FAIL:
-                told.pop("fail:%s:%s" % (kind, m), None)
+            c = rep[host][kind][m][name]
+            sa, sb = name.split(" vs ")[0], name.split(" vs ")[1].split(",")[0]
+            todo.append((key, "%s reads FAIL on %s, %s, for %s runs: ratio %s (%s median %s s of %d runs, %s median %s s of %d runs)."
+                         % (m, host, name, kind, ratio, sa, c["a"]["median"], c["a"]["n"], sb, c["b"]["median"], c["b"]["n"])))
+    for key in [k for k in told if k.startswith("fail|")]:     # a disk step that no longer reads FAIL may be told again
+        _f, host, kind, m, name = key.split("|", 4)
+        if rep.get(host, {}).get(kind, {}).get(m, {}).get(name, {}).get("verdict") != TR.FAIL:
+            told.pop(key, None)
     for key, text in todo:
         if key in told:
             continue
@@ -354,8 +473,9 @@ def run_end_step(rec, now=None, runner=subprocess.run):
         row = make_row(rec)
         wrote = write_row(row)
         said = tell_owed(row, report(read_rows()), now, runner=runner)
-        return "run speed row %s: %s on %s, clone_s %s%s" % ("written" if wrote else "already written", row["kind"], row["disk"],
-                                                             row["clone_s"], ("; " + "; ".join(said)) if said else "")
+        return "run speed row %s: %s on %s/%s (%s), clone_s %s%s" % (
+            "written" if wrote else "already written", row["kind"], row["host"], row["volume"], row["medium"], row["clone_s"],
+            ("; " + "; ".join(said)) if said else "")
     except Exception as e:  # noqa: BLE001
         return "run speed row NOT WRITTEN: %s: %s" % (type(e).__name__, e)
 
@@ -382,6 +502,11 @@ def main(argv=None):
                 return 3
             row = make_row(rec)
             print(("written " if write_row(row) else "already written ") + json.dumps(row, sort_keys=True))
+            return 0
+        if cmd == "migrate" and len(argv) == 1:
+            rebuilt, kept = migrate()
+            print("migrate: %d row(s) rebuilt from their records, %d kept (record gone or no record), %d in the file"
+                  % (rebuilt, kept, len(read_rows())))
             return 0
         if cmd in ("backfill", "report"):
             n, known = 0, {r.get("unit") for r in read_rows()}

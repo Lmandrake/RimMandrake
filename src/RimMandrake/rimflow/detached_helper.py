@@ -2745,7 +2745,8 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     root = state_dir()
     rec = {"account": account, "attempt": env.get("RM_ATTEMPT_ID") or uuid.uuid4().hex,
            "seat": seat, "item": item, "clone": clone, "model": model, "max_s": max_s,
-           "budget_usd": float(budget), "at": now, "state": root, "status": "launching", "clone_how": how}
+           "budget_usd": float(budget), "at": now, "state": root, "status": "launching", "clone_how": how,
+           "ran_on": socket.gethostname()}      # the machine that runs it (run_speed.py names each row's host from this)
     rec.update(clone_timing)
     rec.update({k: v for k, v in (extra or {}).items() if k not in rec})
     if not rec.get("direct"):       # a dispatcher's launch of an open direct line takes the same short path

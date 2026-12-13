@@ -90,6 +90,58 @@ def disk_of(path):
     return None, "the path %s is under neither the fast root %s nor a usable big root" % (p, FAST_ROOT)
 
 
+# What each machine's volumes stood on, and when that changed: host (lower case) -> {change_at, media: {volume: (before, after)}}.
+# A volume is the folder name of a root (`rm` is FAST_ROOT, `rmbig` is RM_BIG_ROOT on SteveDesktop). SteveDesktop: `rm` is
+# an 80 GB file on the NVMe throughout; `rmbig` stood on the hard disk until 11:25 PM PST 2026-12-12 (= 2026-12-13T07:25:00Z,
+# the moment testcentre_env.sh named the new volume) and is a 300 GB file on the NVMe since (line
+# RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A, rows 2.2 to 2.4). A machine or volume not named here has no
+# record of its disk: its medium reads UNMEASURED, never a guess (run_speed.py reads these).
+HOST_DISKS = {"stevedesktop": {"change_at": 1797146700.0, "media": {"rm": ("ssd", "ssd"), "rmbig": ("hdd", "ssd")}}}
+
+
+def volume_of(path):
+    """-> (the folder name of the root that holds `path`, None), or (None, why). The root is the big root when usable, else
+    FAST_ROOT; the same rule as disk_of."""
+    if not str(path or "").strip():
+        return None, "no path"
+    p = Path(os.path.abspath(str(path)))
+    big, _why = big_root()
+    for root in ([big] if big is not None else []) + [FAST_ROOT]:
+        r = Path(os.path.abspath(str(root)))
+        if p.is_relative_to(r):
+            return r.name, None
+    return None, "the path %s is under neither the fast root %s nor a usable big root" % (p, FAST_ROOT)
+
+
+def _started_num(started):
+    return float(started) if isinstance(started, (int, float)) and not isinstance(started, bool) else None
+
+
+def layout_of(host, started):
+    """-> ("before" | "after", None) by `started` against the host's recorded disk change, or (None, why)."""
+    h = HOST_DISKS.get(str(host or "").strip().lower())
+    if h is None:
+        return None, "no disk change is recorded for %s" % (host or "no host")
+    t = _started_num(started)
+    if t is None:
+        return None, "the run has no start time"
+    return ("before" if t < h["change_at"] else "after"), None
+
+
+def medium_of(host, volume, started):
+    """-> ("ssd" | "hdd", None) for the volume of that host when the run began, or (None, why)."""
+    h = HOST_DISKS.get(str(host or "").strip().lower())
+    if h is None:
+        return None, "no record of the kind of disk under %s" % (host or "no host")
+    pair = h["media"].get(volume)
+    if pair is None:
+        return None, "no record of the kind of disk under volume %s of %s" % (volume, host)
+    lay, why = layout_of(host, started)
+    if lay is None:
+        return None, why
+    return (pair[0] if lay == "before" else pair[1]), None
+
+
 def big_pool():
     """-> <big root>/runs when the big root is usable, else None. Read by every enumeration of pool clones, whether or not
     a kind is on the list now: a clone made there while a kind was on stays seen after the kind is switched off."""
