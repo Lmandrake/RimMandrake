@@ -931,6 +931,63 @@ def a_wait_for_the_shade_grid_covers_a_whole_rebuild():
     assert M.RECOMPUTE <= whole + 60, "the wait %d is far past a whole rebuild (%d): a second rebuild would start in it" % (M.RECOMPUTE, whole)
 
 
+def a_dark_season_tile_is_read_in_its_lit_season():
+    """A low-sun tile lies far from the substellar point, at a high latitude, and vanilla's sky glow follows latitude and
+    the day of the year: in its dark season the sky is dark at local noon, the open rice rests ('needs light level 51%'),
+    and the crop rows could not be compared ('low Plant_Rice: the crop in open sun does not grow (rate 0.0 %)', sky glow
+    0.0 at hour 12.0, DirectSun rehearsal on ArchSmall 2026-12-12). at_local_day moves to the tile's lit season."""
+    import re as _re
+    class DarkSeason(Fake):
+        def lit(s): return s.elev() >= 25.0 or 15 <= (s.clock // 60000) % 60 < 45      # a low tile has a dark half-year
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/glow_at' and not s.lit():
+                r['skyGlow'] = 0.0
+                for row in r['cells']: row['groundGlow'] = 0.0
+            if tool == 'jawa/inspect_string' and not s.lit():
+                for th in r.get('things') or []:
+                    lines = th.get('inspect') or []
+                    if not any('Tree' in str(ln) for ln in lines):
+                        th['inspect'] = [_re.sub(r'Growth rate: \d+%', 'Growth rate: 0%', ln) for ln in lines]
+            return r
+    for name in ("scene_crops_in_shade", "scene_whole_mountain_camp"):
+        t = TestContext(DarkSeason())
+        with SE._VirtualClock():
+            dict(M.suite.chains)[name](t)
+        bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+        assert not bad, "%s: %s" % (name, bad[:2])
+
+
+def crop_scenes_take_a_tile_where_crops_grow():
+    """On this world the air follows the sun: of 3231 land tiles under a low sun the median stands at -22 C and 96 reach
+    8 C (world tile export of ArchSmall, 2026-12-12). The tile nearest the band's middle was a frozen one (tile 98015,
+    latitude 76, 2.4 C: 'temperature growth multiplier 40%', then 'the crop in open sun does not grow'), so the crop
+    rows could not be compared. A scene that reads crops takes a tile whose yearly air lets a crop grow."""
+    import re as _re
+    cold_csv = os.path.join(tempfile.mkdtemp(prefix="ds_cold_tiles_"), "tiles.csv")
+    temp = {i: (9.0 if i == 17 else -22.0) if 90.0 - abs(i - 90.0) < 25.0 else 15.0 for i in range(180)}
+    with open(cold_csv, "w") as f:
+        f.write("tile,lat,long,biome,temperature\n")
+        for i in range(180):
+            f.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, temp[i]))
+    class ColdLowTiles(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/world_tile_export': return {'success': True, 'path': cold_csv}
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/inspect_string' and s.tile is not None and temp.get(s.tile, 15.0) < 6.0:
+                for th in r.get('things') or []:
+                    lines = th.get('inspect') or []
+                    if not any('Tree' in str(ln) for ln in lines):
+                        th['inspect'] = [_re.sub(r'Growth rate: \d+%', 'Growth rate: 0%', ln) for ln in lines]
+            return r
+    for name in ("scene_crops_in_shade", "scene_whole_mountain_camp"):
+        t = TestContext(ColdLowTiles())
+        with SE._VirtualClock():
+            dict(M.suite.chains)[name](t)
+        bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+        assert not bad, "%s: %s" % (name, bad[:2])
+
+
 def crops_take_no_band_where_the_high_sun_throws_none():
     """The mod's mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under a sun near E 74 its
     band past the edge is empty, as a wall's lee is: the high tile's crops read their shaded rows in the mast's lee, and
@@ -1114,6 +1171,8 @@ def main():
                   glow_is_compared_where_no_lamp_shines,
                   reading_at_noon_keeps_the_season, a_part_that_cannot_be_read_is_not_a_part_gone,
                   a_wait_for_the_shade_grid_covers_a_whole_rebuild,
+                  a_dark_season_tile_is_read_in_its_lit_season,
+                  crop_scenes_take_a_tile_where_crops_grow,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,

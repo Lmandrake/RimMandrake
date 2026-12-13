@@ -223,7 +223,7 @@ def _win(path):
     return None
 
 
-def tile_in_band(s, band, avoid=(), max_air=None):
+def tile_in_band(s, band, avoid=(), max_air=None, min_air=None):
     """-> a land tile whose sun elevation lies in band, nearest the band's middle. E = 90 - the arc from the tile to the
     planet's substellar point (RM_PlanetSunGeometry.TrySunAt); used only to choose the tile: the map's own E is read
     after it is generated (assert_fixed_sun)."""
@@ -260,6 +260,8 @@ def tile_in_band(s, band, avoid=(), max_air=None):
                 continue
             if max_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) <= max_air):
                 continue
+            if min_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) >= min_air):
+                continue
             c = math.sin(lat) * math.sin(slat) + math.cos(lat) * math.cos(slat) * math.cos(lon - slon)
             e = 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, c))))
             if band[0] + 1 <= e <= band[1] - 1 and (best is None or abs(e - mid) < best[0]):
@@ -268,7 +270,8 @@ def tile_in_band(s, band, avoid=(), max_air=None):
                 hour = (h0 + round(math.degrees(lon) / 15.0) - round(lon0 / 15.0)) % 24
                 if 9.0 <= hour <= 13.0 and (best_day is None or abs(e - mid) < best_day[0]):
                     best_day = (abs(e - mid), tid, e)
-    need(best, "no land tile with the sun between %s degrees" % (band,))
+    need(best, "no land tile with the sun between %s degrees%s" % (band, "" if min_air is None and max_air is None else
+                                                                    " and a yearly air of %s to %s C" % (min_air, max_air)))
     if best_day is None:
         print("NOTE tile_in_band %s: no tile at local day (hour %s at long %s); the map may be dark" % (band, h0, lon0),
               flush=True)
@@ -313,10 +316,10 @@ def name_settlements(s):
          "a naming dialog stays open: %s" % json.dumps(w)[:200])
 
 
-def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None):
+def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None):
     """Generates a fresh test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
     max_air, when given) and makes it current. -> map_info."""
-    tile, _ = tile_in_band(s, band, avoid, max_air=max_air)
+    tile, _ = tile_in_band(s, band, avoid, max_air=max_air, min_air=min_air)
     drop_maps(s, tile=tile)
     w = call(s, "jawa/world_tile_set", tiles=str(tile), biome=biome, hilliness=hilliness)
     call(s, "jawa/world_commit")
@@ -361,34 +364,61 @@ def site(s, size):
 # the camp's open rice read 'Growth rate: 0% (needs light level 51%)' (DirectSun rehearsal on Steve1 2026-12-12)
 DAY = (11.0, 13.0)
 DAY_TICKS, YEAR_TICKS = 60000, 60 * 60000      # GenDate.TicksPerDay, TicksPerYear
+QUARTER_TICKS = 15 * DAY_TICKS                 # a quadrum, the game's season step
+LIT_SKY = 0.6                                  # above rice's need of light (minGlow 0.51: 'needs light level 51%')
+# A tile's yearly air, at least, for a scene that reads crops. On this world the air follows the sun: of 3231 land tiles
+# under a low sun the median stands at -22 C and 96 reach 8 C (world tile export of ArchSmall, 2026-12-12); a crop grows
+# at temperature / 6 of its rate below 6 C and not at all at 0 C ('temperature growth multiplier 40%' at 2.4 C)
+GROW_AIR = 8.0
+
+
+def _jump(s, ahead, why):
+    t0 = num(call(s, "jawa/time_clock").get("ticksGame"))
+    need(t0 is not None, "the game's tick count is unreadable")
+    r = call(s, "jawa/time_set_ticks", ticks=int(t0) + int(ahead), timeException=True, why=why)
+    need(r.get("success"), "the clock could not be moved: %s" % json.dumps(r)[:200])
 
 
 def at_local_day(s):
-    """Moves the clock forward to the current map's local hour 12 when the map stands outside DAY, and reads the hour
-    back. The fixed sun does not move with the clock, but vanilla's sky glow follows each tile's local clock, so a map at
-    local night is dark: rice rests and panels give nothing (DirectSun visit 1, Steve2 2026-12-11: 'missing sown
-    plants', 'camp rice missing', panel outputs all 0.0; no land tile was at local day). A declared clock jump
-    (jawa/time_set_ticks with timeException): nothing is simulated over the skipped hours. -> the local hour."""
+    """Moves the clock forward to the current map's local hour 12 when the map stands outside DAY, then, when the noon
+    sky is too dark for a crop, to the tile's lit season, and reads the hour back. The fixed sun does not move with the
+    clock, but vanilla's sky glow follows each tile's local clock, so a map at local night is dark: rice rests and
+    panels give nothing (DirectSun visit 1, Steve2 2026-12-11: 'missing sown plants', 'camp rice missing', panel outputs
+    all 0.0; no land tile was at local day). Declared clock jumps (jawa/time_set_ticks with timeException): nothing is
+    simulated over the skipped time. -> the local hour."""
     g = call(s, "jawa/glow_at", cells="0,0")
     h = num(g.get("hour"))
     need(h is not None, "the map's local hour is unreadable: %s" % json.dumps(g)[:160])
-    if DAY[0] <= h <= DAY[1]:
-        return h
-    t0 = num(call(s, "jawa/time_clock").get("ticksGame"))
-    need(t0 is not None, "the game's tick count is unreadable")
-    ahead = int(round(((12.0 - h) % 24.0) * 2500))
-    if h > DAY[1]:
-        # past the day's window the next noon is tomorrow's, and a scene that reads at noon 31 times (the settings camp)
-        # moved the calendar a month on: the season turned and the camp's tile froze (DirectSun on ArchSmall 2026-12-12:
-        # Fall, -7.5 C, the rice at rest and then gone). The jump lands on today's date a year on (60 days of 60,000
-        # ticks), so only the ticks a scene plays move the calendar.
-        ahead += YEAR_TICKS - DAY_TICKS
-    r = call(s, "jawa/time_set_ticks", ticks=int(t0) + ahead, timeException=True,
-             why="DirectSun scene: the test map stands at local night (hour %.1f); the light scenes read crops and "
-                 "panels at local day" % h)
-    need(r.get("success"), "the clock could not be moved to local day: %s" % json.dumps(r)[:200])
-    h = num(call(s, "jawa/glow_at", cells="0,0").get("hour"))
-    need(h is not None and DAY[0] <= h <= DAY[1], "the map is not at local day after the clock moved: hour %s" % h)
+    if not DAY[0] <= h <= DAY[1]:
+        ahead = int(round(((12.0 - h) % 24.0) * 2500))
+        if h > DAY[1]:
+            # past the day's window the next noon is tomorrow's, and a scene that reads at noon 31 times (the settings
+            # camp) moved the calendar a month on: the season turned and the camp's tile froze (DirectSun on ArchSmall
+            # 2026-12-12: Fall, -7.5 C, the rice at rest and then gone). The jump lands on today's date a year on (60
+            # days of 60,000 ticks), so only the ticks a scene plays move the calendar.
+            ahead += YEAR_TICKS - DAY_TICKS
+        _jump(s, ahead, "DirectSun scene: the test map stands outside its local day (hour %.1f); the light scenes read "
+                        "crops and panels at local day" % h)
+        g = call(s, "jawa/glow_at", cells="0,0")
+        h = num(g.get("hour"))
+        need(h is not None and DAY[0] <= h <= DAY[1], "the map is not at local day after the clock moved: hour %s" % h)
+    # A low-sun tile lies far from the substellar point, at a high latitude, and vanilla's sky glow follows latitude and
+    # the day of the year: in its dark season the noon sky is dark and the open crop rests ('needs light level 51%', sky
+    # glow 0.0 at hour 12.0: DirectSun rehearsal on ArchSmall 2026-12-12). The other three quarters of the year are
+    # read at the same hour, and the clock stays in the brightest; the year-keeping jump above then holds that season.
+    sky = num(g.get("skyGlow"))
+    if sky is not None and sky < LIT_SKY:
+        seen = [sky]
+        for _ in range(3):
+            _jump(s, QUARTER_TICKS, "DirectSun scene: the test map's noon sky is dark in this season (sky glow %.2f); "
+                                    "the light scenes read crops in the tile's lit season" % sky)
+            seen.append(num(call(s, "jawa/glow_at", cells="0,0").get("skyGlow")) or 0.0)
+        best = max(range(4), key=lambda k: seen[k])
+        if best != 3:
+            _jump(s, (best + 1) * QUARTER_TICKS, "DirectSun scene: back to the brightest quarter of the year (sky glow %s "
+                                                 "by quarter)" % seen)
+        h = num(call(s, "jawa/glow_at", cells="0,0").get("hour"))
+        need(h is not None and DAY[0] <= h <= DAY[1], "the map left its local day while its lit season was sought: hour %s" % h)
     return h
 
 
@@ -624,7 +654,7 @@ if Suite is not None:
     def stage_camp(s):
         """A mountainous Desert map at a middling sun: the open colonist, a wall with its lee, a grown pine with its crown
         disc, a crop in the lee and one in the open, a sand cell in the lee, and a cell beside a massif."""
-        mi = map_at(s, E_MID, "Desert", hilliness="Mountainous")
+        mi = map_at(s, E_MID, "Desert", hilliness="Mountainous", min_air=GROW_AIR)
         looked(A.hold_sky_clear, s, "camp")
         at_local_day(s)
         e, sdir = assert_fixed_sun(s, E_MID)
@@ -782,11 +812,15 @@ if Suite is not None:
                 need(not lost, "%s: part(s) %s could not be read (the site, not the row): offset %s, crop rates %s" % (
                     name, lost, ev.get("offsetC"), ev.get("growth")))
                 if post != pre:
-                    moved.append("%s: %s -> %s" % (name, pre, post))
+                    at = where(s, camp["pid"])
+                    moved.append("%s: %s -> %s; read: offset %s, crop rates %s, colonist at %s on %s, weather %s" % (
+                        name, pre, post, ev.get("offsetC"), ev.get("growth"), at,
+                        None if at is None else json.dumps(sun(s, [at])[1].get(at)),
+                        json.dumps((call(s, "jawa/weather_get").get("weather") or {}).get("current"))))
             looked(A.advance, s, RECOMPUTE)
             t._record("quiet rows", moved)
             if moved:
-                fail("a row whose part is not on this map changed the shade grid's parts: %s" % moved[:4])
+                fail("a row whose part is not on this map changed the shade grid's parts: %s" % moved[:2])
         with t.component("every_row_off_a_day"):
             need(camp is not None, "the camp was not staged")
             base = log_base(s)
@@ -1279,13 +1313,13 @@ if Suite is not None:
             return (mx, mz, 16, 16), (ax + (6 if dx >= 0 else 56), az + (46 if dz >= 0 else 10), 3, 12)
         return (mx, mz, 16, 16), (ax + (46 if dx >= 0 else 10), az + (8 if dz >= 0 else 56), 12, 3)
 
-    def stage_massif_and_ridge(s, e_band, biome="Desert", avoid=()):
+    def stage_massif_and_ridge(s, e_band, biome="Desert", avoid=(), min_air=None):
         """On a mountainous map in e_band: a 70x70 arena cleared of the map's own rock, roof and plants; in it a 16x16
         Sandstone massif under RoofRockThick, a 3x12 Sandstone ridge under RoofRockThin, and an unroofed Sandstone
         outcrop beside a wall, with open ground down-sun of each. Asserts the natural roofs via get_roof_batch.
         DirectSun visit 1 (Steve2 2026-12-11): the arena kept the map's granite, so the cells past the massif read
         'indoors', and the edge cell was a corner inside the massif; both left the band unread (length 0)."""
-        mi = map_at(s, e_band, biome, hilliness="Mountainous", avoid=avoid)
+        mi = map_at(s, e_band, biome, hilliness="Mountainous", avoid=avoid, min_air=min_air)
         looked(A.hold_sky_clear, s, "mountain")
         at_local_day(s)
         e, sdir = assert_fixed_sun(s, e_band)
@@ -1840,7 +1874,7 @@ if Suite is not None:
             assert_small_list(s)
         for tag, band in (("low", E_LOW), ("high", E_HIGH)):
             with t.component("crops_%s" % tag):
-                st = stage_massif_and_ridge(s, band)
+                st = stage_massif_and_ridge(s, band, min_air=GROW_AIR)
                 m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
                 # the mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under the high sun
                 # its band is empty, as a wall's lee is: the band row stands on the low tile ('high: no mountain band
@@ -2261,7 +2295,7 @@ if Suite is not None:
             the open), None (no herd claim: under a low sun no herd kind finds the open sun hot, RM_ShadeHop.OpenSunIsHot,
             so the bar's two hot tiles are the mid and high ones; DirectSun rehearsal on Steve1 2026-12-12)."""
             base = log_base(s)
-            st = stage_massif_and_ridge(s, band, biome=biome, avoid=tuple(avoid))
+            st = stage_massif_and_ridge(s, band, biome=biome, avoid=tuple(avoid), min_air=None if herd == "cold" else GROW_AIR)
             camp_tiles.append(call(s, "jawa/map_info").get("tile"))
             m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=65, cause_substr="mountain")
             need(m_len >= 4, "%s: band too short (%d)" % (tag, m_len))
