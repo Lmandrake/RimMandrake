@@ -1,0 +1,15 @@
+staging src/RimMandrake/WreckedMachines/Source/SelfTest/RimMandrakeWreckedMachines.SelfTest.csproj -> D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest
+  src/RimMandrake/_Shared/SalvageRule/
+  src/RimMandrake/WreckedMachines/Source/Kernel/
+  src/RimMandrake/WreckedMachines/Source/SelfTest/
++ dotnet.exe build D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest\src\RimMandrake\WreckedMachines\Source\SelfTest\RimMandrakeWreckedMachines.SelfTest.csproj -c Release
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+CSC : error CS2001: Source file 'D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest\src\RimMandrake\WreckedMachines\Source\SelfTest\..\Kernel\RM_WreckedMachinesPlacement.cs' could not be found. [D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest\src\RimMandrake\WreckedMachines\Source\SelfTest\RimMandrakeWreckedMachines.SelfTest.csproj]
+Build FAILED.
+CSC : error CS2001: Source file 'D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest\src\RimMandrake\WreckedMachines\Source\SelfTest\..\Kernel\RM_WreckedMachinesPlacement.cs' could not be found. [D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest\src\RimMandrake\WreckedMachines\Source\SelfTest\RimMandrakeWreckedMachines.SelfTest.csproj]
+    0 Warning(s)
+    1 Error(s)
+Time Elapsed 00:00:00.55
+BUILD FAILED (1) in D:\ClaudeWork\rimmandrake\build\WreckedMachinesFuzzSelfTest\src\RimMandrake\WreckedMachines\Source\SelfTest\RimMandrakeWreckedMachines.SelfTest.csproj
+selftest build FAILED

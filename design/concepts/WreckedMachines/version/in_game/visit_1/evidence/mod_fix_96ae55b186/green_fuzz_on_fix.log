@@ -1,0 +1,15 @@
+    0 Error(s)
+
+Time Elapsed 00:00:00.82
+fuzz ladder: 3000 cases, 120000 steps, 0.17s, 0 failures
+fuzz place: 4000 cases, 120000 steps, 0.10s, 0 failures
+fuzz emanator: 2000 cases, 8000 steps, 0.01s, 0 failures
+fuzz scale: 3000 cases, 90000 steps, 0.28s, 0 failures
+fuzz salvage: 3000 cases, 8003 steps, 0.02s, 0 failures
+fuzz process: 6000 cases, 12000 steps, 0.07s, 0 failures
+fuzz found: 3000 cases, 60000 steps, 0.25s, 0 failures
+fuzz handout: 2000 cases, 2000 steps, 0.00s, 0 failures
+reached: placements allowed 81918, refused 38082, producers scaled 240000, inverted slider pairs repaired 4004
+reached: process lists with a neighbour's process on the donor and on our Kludged def 2222, a donor list made in code 1289, a row that names 1338, a row that counts 2104
+reached: ruin-map plans 55313, ordinary wrecks 1112, components 16379, tables with a line off or weightless 45540, weight checks 60
+wreckedmachines fuzz: 26000 cases, 420003 steps, 0.92s total -> OK
