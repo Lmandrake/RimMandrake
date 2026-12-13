@@ -12363,3 +12363,13 @@ Outcome: CLEAN
 - what: Read `selftest_control_settings.py` (all 2,470 lines), `design/specs/2026-12-11-role-models-in-store/boundary.md` (all 103 lines), and `fixtures/settings/rimflow/dispatcher_schedule.json` (all 165 lines) whole beside `design/specs/2026-11-29-one-control-store/boundary.md` and `selftest_role_models_from_store.py`. Verified `boundary_check.py` covers 35 of 35 promises on `2026-11-29-one-control-store/boundary.md` and 8 of 8 on `2026-12-11-role-models-in-store/boundary.md`, `style_door.py` is `GREEN`, all 30 code files named in `role-models-in-store/boundary.md` exist, all 23 non-agent roles in `role_models.ROLES` (including `fresh-reader-claude`) appear in `ACCEPTS`, `fixtures/settings/rimflow/dispatcher_schedule.json`'s `role_models` block matches `control_settings.ROLE_SEEDS` (27/27) and all 138 declared `dispatcher_schedule.json` settings parse and type-check cleanly (0 errors), and both `selftest_role_models_from_store.py` (`all passed`) and `selftest_control_settings.py` (`40 settings promises passed`) pass standalone with full temp-dir and env isolation. No broken promise, test gap, wrong page/test claim, live write, or waste/rot found. Marked all three files clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_CD60F4E342_BESIDE_VISIT   Sun Dec 13 01:14:31 PST 2026
+- files: src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml, src/RimMandrake/ExplosiveKnockback/proof/scar_section_corner.py, src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scar_draw.py
+- result: CLEAN
+- what: Read all three files whole against `ExplosiveKnockback` 0.3.0 locked bars, `RM_KnockbackShow.cs`, and `selftest_explosiveknockback_blast_show.py`. Verified all 12 blast scar defs use `RealtimeOnly`, valid XML, and matching textures in git. `selftest_explosiveknockback_scar_draw.py` passes (12/12 GREEN, 2/2 planted faults caught), and `lint_explosiveknockback_defs.py` passes (0 ERROR, 0 WARN). `B_SCAR_DEFS` and all blast-show kernel checks pass; `scar_section_corner.py` passes `quadrant_changes` and `verdict` checks. Marked all three files clean (`fresh_reader.py holds` exits 0) and updated `design/concepts/ExplosiveKnockback/version/build_state.md` (`mod_built.py check` reads `BUILT`). `visit_fix_reads.py complete` returned `ok: false` because `visit_2/rows.jsonl` is not yet on `origin/main`. Once `visit_2/rows.jsonl` lands, `visit_fix_reads.py complete` can seal `fix_reviews.jsonl` directly.
+- landed: main d3e2cf213ebf (3 clean records and `build_state.md`); main (this log entry)
+- machine: nothing
