@@ -2561,6 +2561,13 @@ def _set_nested(target, key, value):
     cur[key[-1]] = value
 
 
+def _snapshot_values(names, SNAP, doc):
+    canonical = [SETTING_ALIASES.get(name, (name, 1))[0] for name in names]
+    read = SNAP.snapshot_settings(canonical, doc=doc)
+    return {name: read[source] * factor if name in SETTING_ALIASES else read[source]
+            for name in names for source, factor in [SETTING_ALIASES.get(name, (name, 1))]}
+
+
 def read_snapshot(names, p=None, *, with_rev=False):
     """Read several declared settings in one SQLite snapshot transaction (or from SteveDesktop's pushed copy)."""
     decls = [_declaration(n) for n in names]
@@ -2568,10 +2575,7 @@ def read_snapshot(names, p=None, *, with_rev=False):
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
             doc = SNAP.read_copy()
-            canonical = [SETTING_ALIASES.get(name, (name, 1))[0] for name in names]
-            read = SNAP.snapshot_settings(canonical, doc=doc)
-            vals = {name: read[source] * factor if name in SETTING_ALIASES else read[source]
-                    for name in names for source, factor in [SETTING_ALIASES.get(name, (name, 1))]}
+            vals = _snapshot_values(names, SNAP, doc)
             if not with_rev:
                 return vals
             return vals, int(doc.get("rev") or 0)
@@ -2595,7 +2599,7 @@ def read_snapshot_and_advancing(names, p=None):
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
             doc = SNAP.read_copy()
-            return SNAP.snapshot_settings(names, doc=doc), SNAP.snapshot_advancing(doc=doc)
+            return _snapshot_values(names, SNAP, doc), SNAP.snapshot_advancing(doc=doc)
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")

@@ -2459,8 +2459,40 @@ def t_read_snapshot_with_rev_reads_copy_once(tmp):
         assert len(calls) == 1 and plain == vals, (len(calls), plain)
 
 
+def t_read_snapshot_and_advancing_resolves_aliases(tmp):
+    """read_snapshot_and_advancing resolves SETTING_ALIASES on canonical-only snapshots like read_snapshot."""
+    import control_snapshot as SNAP
+    doc = {
+        "schema": 1, "rev": 12, "sent_at": 1.0,
+        "settings": {
+            "ticket_lane.enabled": True,
+            "slot_allocator.presence.afk_min": 20,
+            "mod_pipeline.advancing": ["Pyrelands"],
+        },
+        "advancing": ["Pyrelands"],
+    }
+    calls = []
+    def fake_read_copy(*a, **kw):
+        calls.append(1)
+        return doc
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), \
+            patch.object(SNAP, "use_snapshot", return_value=True), \
+            patch.object(SNAP, "read_copy", side_effect=fake_read_copy):
+        names = ["ticket_lane.enabled", "slot_allocator.presence.bench_min",
+                 "role_schedule.seat_restart.bench.backstop_human_idle_s"]
+        vals, adv = S.read_snapshot_and_advancing(names)
+        assert len(calls) == 1, len(calls)
+        assert vals == {
+            "ticket_lane.enabled": True,
+            "slot_allocator.presence.bench_min": 20,
+            "role_schedule.seat_restart.bench.backstop_human_idle_s": 1200,
+        }, vals
+        assert adv == ["Pyrelands"], adv
+
+
 def main():
     tests = (
+        t_read_snapshot_and_advancing_resolves_aliases,
         t_read_snapshot_with_rev_reads_copy_once,
         t_retired_rows_are_outside_the_repo_census,
         t_undo_of_legacy_alias_act_is_refused_without_a_crash,
