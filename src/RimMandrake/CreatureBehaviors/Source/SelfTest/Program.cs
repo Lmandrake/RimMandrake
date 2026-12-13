@@ -257,6 +257,26 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 // One path request has one customizer. A row of 20 cells of open sun, and beside it a roofed strip of 16
                 // cells reached by two sun cells at each end. The other kit's grid on the same request: a routine
                 // hazard (impassable, 10000) on one strip cell in the second map, a deep-water offset on a far cell.
+                // The offline math below also passes if the postfix skips a prefilled slot.
+                // Verify the shipped request wiring without starting Harmony or a live map.
+                string patches = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_SunHeatPatches.cs"));
+                int postfixStart = patches.IndexOf("public static void Postfix_GenerateNewPathRequest(", StringComparison.Ordinal);
+                Assert(postfixStart >= 0, "path request postfix missing");
+                int postfixEnd = patches.IndexOf("public static", postfixStart + 1, StringComparison.Ordinal);
+                Assert(postfixEnd > postfixStart, "cannot locate the end of the path request postfix");
+                string postfix = patches.Substring(postfixStart, postfixEnd - postfixStart);
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(postfix,
+                    @"if\s*\(other != null && \(other is RM_SunPathCustomizer \|\| !OurKit\(other\)\)\)\s*\{\s*return;"),
+                    "the path postfix does not let a prefilled RimMandrake slot reach composition");
+                Assert(!System.Text.RegularExpressions.Regex.IsMatch(postfix,
+                    @"if\s*\(\s*(?:other|__result\.customizer)\s*!=\s*null\s*\)\s*\{?\s*return;"),
+                    "the path postfix returns for every prefilled slot");
+                Assert(postfix.Contains("other == null ? customizer : grid.ComposedWith(other)") &&
+                    postfix.Contains("__result.customizer = both;"),
+                    "the path postfix does not install the composed customizer on the request");
+                string shadeGrid = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs"));
+                Assert(shadeGrid.Contains("both[i] = RM_SunHeatMath.ComposeCost(theirs[i], ours[i]);"),
+                    "the shipped grid does not combine the other kit's cell cost with the sun cost");
                 ushort sun = RM_SunHeatMath.PathCost(1f, 20f, 1f);
                 Assert(RM_SunHeatMath.ComposeCost(0, sun) == sun, "with the slot filled by an all-zero grid the sun cost is lost");
                 Assert(RM_SunHeatMath.ComposeCost(0, 0) == 0, "a shaded cell with no other offset has a cost");

@@ -71,9 +71,12 @@ class OrderedRangeTests(unittest.TestCase):
                  patch.object(RL,'read_gate',return_value=dict(state=state,why=[why],path='rehearse Example')) as saved, \
                  patch.object(RL,'needs_rebuild',return_value=False), \
                  patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')),patch.object(RL,'put_back_standalone_settings') as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
-                 contextlib.redirect_stdout(io.StringIO()):
+                 contextlib.redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(RL.main(['visit','Example','--game','ArchBig']),2)
                 saved.assert_called_once();loaded.assert_not_called();opened.assert_not_called()
+                refusal = json.loads(output.getvalue())
+                self.assertIn(why, refusal['why'])
+                self.assertIn('rehearse Example', refusal['why'])
 
     def test_early_rows_wait_for_complete_saved_range(self):
         row=dict(test='check',verdict='PASS',outcome='SUCCESS',game='ArchBig',mod_sha='build',

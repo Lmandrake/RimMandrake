@@ -50,7 +50,10 @@ class RangeTests(unittest.TestCase):
                 game=UnreadGame();out=R.rehearse(game,spec(),'same')
                 self.assertEqual(out['state'],'INCOMPLETE');self.assertEqual(set(out['scenes']),{'quiet','burn'})
                 self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet','burn'])
-                self.assertEqual(len(out['faults']),2 if fault=='both' else 1)
+                expected_scenes = ['quiet', 'burn'] if fault == 'both' else ['quiet']
+                self.assertEqual([entry.split(':', 1)[0] for entry in out['faults']], expected_scenes)
+                if fault == 'exception':
+                    self.assertIn('native capture unread', out['faults'][0])
                 for name,row in out['scenes'].items():
                     self.assertGreaterEqual(row['wall_seconds'],0)
                     self.assertEqual(row['null_after_load']['state'],'PASS')

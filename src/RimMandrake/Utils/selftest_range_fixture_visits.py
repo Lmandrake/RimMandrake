@@ -108,7 +108,7 @@ class FixtureVisits(unittest.TestCase):
             def close(self):self.closed=True
             def read(self,scene,staged):
                 self.calls.append(('read',scene['name']));return {bar:dict(value='UNMEASURED',evidence='actual source channel absent') for bar in scene['bars']}
-        for changed in (None,'defs','list'):
+        for changed, selected in ((None, 'quiet'), (None, None), ('defs', 'quiet'), ('list', 'quiet')):
             with tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp);row=self.incomplete();row['game']='ArchBig';self.gate_fixture(root,row)
                 record=root/'rehearsal.json';record.write_text(json.dumps(row))
@@ -116,16 +116,23 @@ class FixtureVisits(unittest.TestCase):
                 definitions=row['saved']['defs'] if changed!='defs' else {'different':'defs'}
                 game=Saved()
                 with patch.object(L,'ROOT',root),patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=record),patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True),patch.object(L,'runtime_mod_list',return_value=loaded),patch.object(L,'put_back_standalone_settings'),patch.object(L,'runtime_defs',return_value=definitions),patch.object(L,'range_mods',return_value=['fixture.package']),patch('scene.open') as opened,patch.object(L,'LibraryDriver',return_value=game),contextlib.redirect_stdout(io.StringIO()):
-                    rc=L.main(['visit','Example','--game','ArchBig','--scene','quiet'])
+                    command = ['visit', 'Example', '--game', 'ArchBig']
+                    if selected is not None:
+                        command += ['--scene', selected]
+                    rc = L.main(command)
                     if changed:
                         self.assertEqual(rc,2);opened.assert_not_called();self.assertEqual(game.calls,[])
                     else:
                         self.assertEqual(rc,1);opened.assert_called_once()
                         self.assertEqual(opened.call_args.kwargs['needs']['map'],row['save'])
                         self.assertEqual(game.loaded_defs,row['saved']['defs']);self.assertTrue(game.closed)
-                        self.assertEqual([c for c in game.calls if c[0] in ('load','read')],[('load',row['save']),('read','quiet'),('load',row['save'])])
+                        names = [selected] if selected is not None else ['quiet', 'burn']
+                        expected_calls = [('load', row['save'])]
+                        for name in names:
+                            expected_calls.extend([('read', name), ('load', row['save'])])
+                        self.assertEqual([c for c in game.calls if c[0] in ('load', 'read')], expected_calls)
                         written=json.loads(record.with_name('visit.json').read_text())
-                        self.assertEqual(written['state'],'INCOMPLETE');self.assertEqual(set(written['scenes']),{'quiet'})
+                        self.assertEqual(written['state'],'INCOMPLETE');self.assertEqual(set(written['scenes']), set(names))
                         self.assertNotIn('verdict',written);self.assertEqual(json.loads(record.read_text()),row)
                         self.assertFalse(L.summary_path(root,'Example').exists())
 
