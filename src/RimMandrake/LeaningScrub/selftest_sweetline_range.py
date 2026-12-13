@@ -23,6 +23,24 @@ class Sweetline(unittest.TestCase):
             with self.assertRaises(self.M.G.Unmeasured):self.M.pulse_rows(bad)
         bad=copy.deepcopy(event);del bad['after'][0]['immunity']
         with self.assertRaises(self.M.G.Unmeasured):self.M.pulse_rows(bad)
+    def test_nonhome_camp_is_held_by_one_drafted_sealed_colonist(self):
+        # Vanilla removes a Camp with no free colonist within ~900 ticks (Steve1 2026-12-13: a drafted colonist held one,
+        # a player hare did not, the empty control went); the nonhome trace arm reads that map in the visit.
+        class FakePort:
+            def __init__(s,spawn_ok=True):s.calls=[];s.spawn_ok=spawn_ok
+            def call(s,tool,**a):
+                s.calls.append((tool,a))
+                if tool=='jawa/spawn_pawn':
+                    return dict(success=s.spawn_ok,spawnedCount=1 if s.spawn_ok else 0,pawns=[dict(id='Keeper1',x=a['x'],z=a['z'])] if s.spawn_ok else [])
+                return dict(success=True)
+        frame=dict(size=[250,250],trees=[dict(id='t1',cell=[10,12]),dict(id='t2',cell=[30,230])])
+        port=FakePort();held=self.M._hold_nonhome(port,frame,dict(trees=[dict(id='t1'),dict(id='t2')]))
+        self.assertEqual(held['keeper'],'Keeper1');self.assertEqual(held['cell'],[243,6])
+        tools=[t for t,_ in port.calls]
+        self.assertEqual(tools[0],'jawa/spawn_pawn');self.assertEqual(port.calls[0][1]['kindDef'],'Colonist');self.assertEqual(port.calls[0][1]['faction'],'Player')
+        walls=[a for t,a in port.calls if t=='jawa/build_batch'];self.assertEqual(len(walls),1);self.assertEqual(len(walls[0]['ops'].split(';')),8)
+        self.assertIn(('jawa/set_draft',dict(pawnId='Keeper1',drafted=True)),port.calls)
+        with self.assertRaises(self.M.G.Unmeasured):self.M._hold_nonhome(FakePort(spawn_ok=False),frame,dict(trees=[dict(id='t1')]))
     def test_generation_record_requires_native_originals(self):
         row=dict(native=True,map=7,tile=23,preexisting=[],trees=[dict(id='tree',name='Original')],fits_tested=4,fits_accepted=1,settings=dict(sweetlineTreeMapChance=1.,sweetlineStationsEnabled=True,modEnabled=True))
         self.assertEqual(self.M.generation_record([row],7)['trees'][0]['id'],'tree')

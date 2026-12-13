@@ -261,6 +261,25 @@ def stage(session,bay):
     return m
 
 
+def _hold_nonhome(p,frame,gen):
+    """Hold the nonhome Camp map for the visit's nonhome trace arm. Vanilla removes a Camp with no free colonist within
+    ~900 ticks (measured 2026-12-13 on Steve1: a drafted colonist held one, a player-faction hare did not, the empty
+    control Camp went; rehearsal 47 then refused on 'No loaded map has uniqueID 20'). One drafted colonist, walled in at
+    the corner farthest from every generated tree, holds it and touches no tree."""
+    w,h=frame['size'];trees=[_tree(frame,t['id'])['cell'] for t in gen['trees']]
+    corners=[(6,6),(w-7,6),(6,h-7),(w-7,h-7)]
+    at=max(corners,key=lambda c:min([E._distance(list(c),t) for t in trees] or [float('inf')]))
+    made=p.call('jawa/spawn_pawn',kindDef='Colonist',x=at[0],z=at[1],faction='Player')
+    G.need(made.get('success') is True and made.get('spawnedCount')==1 and len(made.get('pawns') or [])==1,'nonhome Camp keeper colonist not spawned')
+    keeper=made['pawns'][0];x,z=keeper['x'],keeper['z']
+    G.need(all(E._distance([x,z],t)>3 for t in trees),'nonhome Camp keeper stands within reach of a generated tree')
+    ring=';'.join('Wall:%d,%d'%(x+dx,z+dz) for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0))
+    G.need(p.call('jawa/build_batch',ops=ring,stuff='Steel',faction='player',wipeExisting=True).get('success') is True,'nonhome Camp keeper walls not built')
+    G.need(p.call('jawa/set_draft',pawnId=keeper['id'],drafted=True).get('success') is True,'nonhome Camp keeper not drafted')
+    for need in ('Food','Rest'):p.call('jawa/pawn_need',pawn=keeper['id'],action='need',need=need,level=1.)
+    return dict(keeper=keeper['id'],cell=[x,z])
+
+
 def _stage_generation(p,session,bay,m):
     supplied=bay.get('tree_tiles')
     if supplied is None:
@@ -283,7 +302,9 @@ def _stage_generation(p,session,bay,m):
             if name=='ordinary' and keep:ordinary[bool(gen['trees'])]=record
             if keep:
                 retained.append(record)
-                if name=='nonhome':G.need(frame['home'] is False and gen['trees'],'native nonhome original named tree absent')
+                if name=='nonhome':
+                    G.need(frame['home'] is False and gen['trees'],'native nonhome original named tree absent')
+                    record['keeper']=_hold_nonhome(p,frame,gen)
             else:
                 dropped=p.call('jawa/map_drop',notifyPlayer=False)
                 G.need(dropped.get('removedMap',{}).get('mapId')==map_id,'unretained ordinary generation map did not drop its actual identity')
