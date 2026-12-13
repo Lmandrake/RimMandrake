@@ -13095,3 +13095,13 @@ Outcome: CLEAN
 - what: Read `selftest_account_plan.py` (3,286 lines) whole beside `2026-11-24-account-plan-one-file/boundary.md`, `2026-11-27-account-line-schedule/boundary.md`, and `polish.md`. `boundary_check.py` covers 87 of 87 and 13 of 13 promises, and `selftest_account_plan.py` passes with `0 FAIL` standalone and under foreign env. Existing `polish.md` already lists the `TMP` directory cleanup. Read `selftest_control_settings.py` (2,516 lines) whole beside `2026-11-29-one-control-store/boundary.md`. `boundary_check.py` covers 35 of 35 promises, and `selftest_control_settings.py` passes all 41 promises standalone and under foreign env. `style_door.py` reads `RESULT: GREEN` on both files. No broken promise, test gap, live write, wrong test, or waste found. Marked both clean (`RESULT: 4 left of 2668 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE work-router-boundary (1 file)   Sun Dec 13 12:20:15 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `work_router.py`, `selftest_work_router.py`, and `selftest_provider_order_leaves_out_provider.py`. `boundary_check.py` covers 52 of 52 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `work_router.py` across all 12 boundary pages. `selftest_work_router.py` passed 58 promises, `selftest_provider_order_leaves_out_provider.py` passed 17 promises standalone and under foreign env, and `selftest_art_passes_game_pause.py` passed 9 tests. Verified `ORDER_OUT_HOURS = 24`, `provider_out`, `stale_order`, `lift_argv`, and `lift_left_orders` match the boundary page. No broken promise, test gap, wrong page claim, or waste found. Marked clean (`RESULT: 6 left of 2668 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
