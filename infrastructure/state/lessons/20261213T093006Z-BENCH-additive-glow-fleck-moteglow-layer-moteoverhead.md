@@ -1,0 +1,2 @@
+An additive glow fleck (MoteGlow) on layer MoteOverhead is drawn under any alpha-blended fleck on the same layer: a destroyed building's white DustPuffThick turned an explosion flash into flat light-grey sheets (RGB about 214). Put light flecks one layer up (Gas) so they add light over dust and smoke (EK visit 2, ied_soil_fire).
+item: RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE

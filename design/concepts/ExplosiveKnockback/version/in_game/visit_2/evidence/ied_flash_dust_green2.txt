@@ -1,0 +1,12 @@
+blast 0 at 30,110: flat grey 0.00%, near white 39%; shot D:\RimTest\data\scratch\ied_dust_green2_0.png
+blast 1 at 44,110: flat grey 0.01%, near white 38%; shot D:\RimTest\data\scratch\ied_dust_green2_1.png
+blast 2 at 58,110: flat grey 0.00%, near white 65%; shot D:\RimTest\data\scratch\ied_dust_green2_2.png
+blast 3 at 72,110: flat grey 0.00%, near white 66%; shot D:\RimTest\data\scratch\ied_dust_green2_3.png
+blast 4 at 86,110: flat grey 0.00%, near white 62%; shot D:\RimTest\data\scratch\ied_dust_green2_4.png
+blast 5 at 100,110: flat grey 0.00%, near white 44%; shot D:\RimTest\data\scratch\ied_dust_green2_5.png
+blast 6 at 114,110: flat grey 0.01%, near white 34%; shot D:\RimTest\data\scratch\ied_dust_green2_6.png
+blast 7 at 128,110: flat grey 0.00%, near white 46%; shot D:\RimTest\data\scratch\ied_dust_green2_7.png
+blast 8 at 142,110: flat grey 0.74%, near white 57%; shot D:\RimTest\data\scratch\ied_dust_green2_8.png
+blast 9 at 156,110: flat grey 0.01%, near white 67%; shot D:\RimTest\data\scratch\ied_dust_green2_9.png
+VERDICT UNMEASURED: flat-grey share per blast ['0.00%', '0.01%', '0.00%', '0.00%', '0.00%', '0.00%', '0.01%', '0.00%', '0.74%', '0.01%'], worst 0.74% (UNDECIDED: a look decides)
+[bridge split] 23.8 s wall: load 0.0 / ticks 19.1 / reads 0.0 / other 2.1 / outside calls 2.5 s

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "V_SCAR_KIND ied_soil",
+  "text": "scars [('Crater', 10)], want Crater; journal [{'type': 'scar', 'at': [74, 26], 'def': 'RM_KnockbackBlastCrater_10Wide', 'laid': True}]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA ied_soil",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE ied_soil",
+  "text": "the show's kick tick moved: True (kick 0.2052632)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND he_soil",
+  "text": "scars [('Crater', 7)], want Crater; journal [{'type': 'scar', 'at': [26, 26], 'def': 'RM_KnockbackBlastCrater_7Wide', 'laid': True}]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA he_soil",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE he_soil",
+  "text": "the show's kick tick moved: True (kick 0.1526316)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND he_rough",
+  "text": "scars [('Scorch', 7)], want Scorch; journal [{'type': 'scar', 'at': [38, 26], 'def': 'RM_KnockbackBlastScorch_7Wide', 'laid': True}]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA he_rough",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE he_rough",
+  "text": "the show's kick tick moved: True (kick 0.1526316)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND he_tile",
+  "text": "scars [('Scorch', 7)], want Scorch; journal [{'type': 'scar', 'at': [50, 26], 'def': 'RM_KnockbackBlastScorch_7Wide', 'laid': True}]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA he_tile",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE he_tile",
+  "text": "the show's kick tick moved: True (kick 0.1526316)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND he_water",
+  "text": "scars [], want none; journal []",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA he_water",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE he_water",
+  "text": "the show's kick tick moved: True (kick 0.1526316)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND fire_soil",
+  "text": "scars [('Scorch', 7)], want Scorch; journal [{'type': 'scar', 'at': [26, 44], 'def': 'RM_KnockbackBlastScorch_7Wide', 'laid': True}]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA fire_soil",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE fire_soil",
+  "text": "the show's kick tick moved: True (kick 0.1526316)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND emp_soil",
+  "text": "scars [], want none; journal []",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA emp_soil",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_KIND anti_soil",
+  "text": "scars [('Crater', 20)], want Crater; journal [{'type': 'scar', 'at': [100, 40], 'def': 'RM_KnockbackBlastCrater_20Wide', 'laid': True}]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_VANILLA anti_soil",
+  "text": "0 Filth_BlastMark",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE anti_soil",
+  "text": "the show's kick tick moved: True (kick 0.7842106)",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SCAR_SIZE",
+  "text": "drawn widths he_soil, ied_soil, anti_soil = [7, 10, 20], strictly rising",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_SHAKE_SIZE",
+  "text": "kick he_soil 0.1526316 < anti_soil 0.7842106",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_SOOT_THING",
+  "text": "the wall by he_tile wears RM_IgnitionSoot_Charred, want anything read but RM_FE_Charred",
+  "verdict": "PASS"
+ },
+ {
+  "id": "V_NO_SOOT_PAWN",
+  "text": "the muffalo by ied_soil carries RM_KnockbackSoot: False, want False (read, absent)",
+  "verdict": "PASS"
+ }
+]

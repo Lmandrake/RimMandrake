@@ -1,0 +1,12 @@
+blast 0 at 20,90: flat grey 4.59%, near white 33%; shot D:\RimTest\data\scratch\ied_dust_red2_0.png
+blast 1 at 34,90: flat grey 8.15%, near white 36%; shot D:\RimTest\data\scratch\ied_dust_red2_1.png
+blast 2 at 48,90: flat grey 1.78%, near white 41%; shot D:\RimTest\data\scratch\ied_dust_red2_2.png
+blast 3 at 62,90: flat grey 0.90%, near white 45%; shot D:\RimTest\data\scratch\ied_dust_red2_3.png
+blast 4 at 76,90: flat grey 0.38%, near white 40%; shot D:\RimTest\data\scratch\ied_dust_red2_4.png
+blast 5 at 90,90: flat grey 0.02%, near white 44%; shot D:\RimTest\data\scratch\ied_dust_red2_5.png
+blast 6 at 104,90: flat grey 0.00%, near white 39%; shot D:\RimTest\data\scratch\ied_dust_red2_6.png
+blast 7 at 118,90: flat grey 5.63%, near white 33%; shot D:\RimTest\data\scratch\ied_dust_red2_7.png
+blast 8 at 132,90: flat grey 0.01%, near white 46%; shot D:\RimTest\data\scratch\ied_dust_red2_8.png
+blast 9 at 146,90: flat grey 1.27%, near white 34%; shot D:\RimTest\data\scratch\ied_dust_red2_9.png
+VERDICT FAIL: flat-grey share per blast ['4.59%', '8.15%', '1.78%', '0.90%', '0.38%', '0.02%', '0.00%', '5.63%', '0.01%', '1.27%'], worst 8.15%
+[bridge split] 28.7 s wall: load 0.0 / ticks 22.6 / reads 0.0 / other 3.5 / outside calls 2.6 s

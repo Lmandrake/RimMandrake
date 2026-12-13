@@ -1,0 +1,2 @@
+To drive an Archmagi game through a sequence of scripts (game-repair, build, deploy, tier swap, launch, quicktest start, runner), hold one game_lock.py run over the whole sequence; a separate sleep-holder makes modset_builder and game-repair refuse ('held by another run'), and releasing between scripts lets another run take the game (EK visit 2, 2026-12-13: ArchSmall went to a WreckedMachines deploy between two scripts).
+item: RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE

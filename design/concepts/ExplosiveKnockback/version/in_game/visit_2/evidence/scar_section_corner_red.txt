@@ -1,0 +1,4 @@
+FAIL RM_KnockbackBlastCrater_20Wide at 84,67: own SW 25.6, SE 0.1, NW 0.1, NE 0.8; weakest SE at 0.00 of own (cut at the section line); shots D:\RimTest\data\scratch\scar_corner_red\RM_KnockbackBlastCrater_20Wide_before.png, D:\RimTest\data\scratch\scar_corner_red\RM_KnockbackBlastCrater_20Wide_after.png
+FAIL RM_KnockbackBlastScorch_20Wide at 118,67: own SW 9.0, SE 0.0, NW 0.0, NE 0.1; weakest SE at 0.00 of own (cut at the section line); shots D:\RimTest\data\scratch\scar_corner_red\RM_KnockbackBlastScorch_20Wide_before.png, D:\RimTest\data\scratch\scar_corner_red\RM_KnockbackBlastScorch_20Wide_after.png
+VERDICT FAIL
+[bridge split] 1.9 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.6 / outside calls 1.3 s
