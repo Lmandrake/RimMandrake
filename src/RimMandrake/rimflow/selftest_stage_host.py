@@ -463,13 +463,17 @@ def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG,
         (routes if routes is not None else []).append((host, env.get("RM_GAME_INSTANCE")))
         return (steve_route if host else arch_route)
 
+    def ledger_open(root, mod, aut, brief, **k):
+        got["remote"] = bool(k.get("remote"))
+        return {"brief": brief, "env": {}, "remote": k.get("remote")}
+
     SH._placed.clear()
     row = {"mod": MOD, "aut": "fixer", "stage": "in_game", "cap": 10, "why": "x", "fix_item": LIVE_ITEMS[0],
            "fix_items": list(LIVE_ITEMS), "fix_for": "exit", "pilot": pilot}
     with Patch((AUT, "fixer_brief", lambda *a, **k: "# fixer"), (AUT, "pilot_brief", lambda *a, **k: "# pilot"),
                (AUT, "pilot_run_model", lambda r, m: m), (AUT, "open_road_back", lambda *a, **k: {}),
                (MD, "pilot_ledger", lambda root, mod: True),
-               (MD, "ledger_open", lambda root, mod, aut, brief, **k: {"brief": brief, "env": {}, "remote": k.get("remote")}),
+               (MD, "ledger_open", ledger_open),
                (MD, "ledger_after", lambda *a, **k: "ledger"),
                (M, "ledger_needs", lambda root, ids: {i: "game-up" for i in ids}),
                (M, "game_takeable", lambda stage: True)):
@@ -493,9 +497,10 @@ def t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it():
             ("no-slot-steve1-free", ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, ("stevedesktop", "a")),
             ("no-slot-steve2-free", ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": HELD, "stevedesktop.b": FREE}, ("stevedesktop", "b")),
             ("no-arch-game-free", ARCH_OK, {"a": HELD, "b": HELD, "stevedesktop": HELD, "stevedesktop.b": FREE}, ("stevedesktop", "b"))):
-        got, row = live_fixer(arch, bridge, STEVE_OK)
-        out[name] = (got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE"), row.get("host_why"))
-        if (out[name][0], out[name][1]) != want:
+        routes = []
+        got, row = live_fixer(arch, bridge, STEVE_OK, routes=routes)
+        out[name] = (got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE"), routes, got.get("remote"), row.get("host_why"))
+        if (out[name][0], out[name][1]) != want or not routes or routes[-1] != want or got.get("remote") is not True:
             return False, out
         game = {"a": "Steve1", "b": "Steve2"}[want[1]]
         repair = f"game-repair {MOD} --game {game} "
@@ -509,6 +514,7 @@ def t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game():
     got2, row2 = live_fixer(None, {"a": HELD, "b": HELD, "stevedesktop": FREE, "stevedesktop.b": FREE}, None)
     got3, row3 = live_fixer(ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, None)
     return (got.get("host") is None and got2.get("host") is None and got3.get("host") is None
+            and not got.get("remote") and not got2.get("remote") and not got3.get("remote")
             and "RM_GAME_INSTANCE" not in got["env"] and "RM_GAME_INSTANCE" not in got2["env"]
             and "RM_GAME_INSTANCE" not in got3["env"]
             and "Archmagi keeps it" in str(row.get("host_why"))
