@@ -231,11 +231,25 @@ def loaded_readings(payload,walk):
         raw=rows.get(part);need(isinstance(raw,dict) and raw.get('outcome') in VALUES,'actual payload part unread: '+part)
         value='FAIL' if raw.get('faults') else raw['outcome']
         out.update({bar:dict(value=value,evidence=raw) for bar in bars})
+    floors={}
+    floor_bindings=dict(runtime=('floor_runtime',()),payload=('floor_payload',('cuts','native_cast')),recovery=('floor_recovery',('cuts',)),visual=('floor_visual',()))
+    for part,(floor_id,bars) in floor_bindings.items():
+        if part not in rows:continue
+        raw=rows[part];need(isinstance(raw,dict) and raw.get('outcome') in VALUES,'actual payload floor unread: '+part)
+        fval='FAIL' if raw.get('faults') else raw['outcome']
+        floors[floor_id]=dict(value=fval,evidence=raw)
+        for bar in bars:
+            if bar in out:out[bar]=merge({bar:out[bar]},{bar:floors[floor_id]})[bar]
     # The joined walk's complete native transactions decide these overlapping
     # clauses. An unread or failed arm stays unread/failed for every clause.
     for bar in ('colony_walk','gale_turbines','smother_craft','smother_claim','sweetline_felt_bank','dependable_home_routes','ordered_crossing_policy','premium_dead_cane','dead_cane_fuel','cane_fuel'):
         out[bar]=walk
-    out['colony_walk']=dict(value=walk['value'],evidence=dict(actual_walk=walk['evidence'],loaded_payload=payload['evidence']))
+    walk_value=walk['value']
+    if 'floor_runtime' in floors:
+        walk_value=max((walk_value,floors['floor_runtime']['value']),key=VALUES.index)
+    colony_ev=dict(actual_walk=walk['evidence'],loaded_payload=payload['evidence'])
+    if floors:colony_ev['floors']=floors
+    out['colony_walk']=dict(value=walk_value,evidence=colony_ev)
     return merge(out)
 
 
@@ -297,7 +311,10 @@ def family_hooks(session,staged):
 
 
 def read(session,staged):
-    with family_hooks(session,staged):return _read(session,staged)
+    import saved_look_join as JOIN
+    hooks=family_hooks(session,staged)
+    with hooks:rows=_read(session,staged)
+    return JOIN.join(hooks,rows)
 
 
 def _read(session,staged):

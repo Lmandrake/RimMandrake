@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-phase-observation-look/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_phase_observation.py"
+}

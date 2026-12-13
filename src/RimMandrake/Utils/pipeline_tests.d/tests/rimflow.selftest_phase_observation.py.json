@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_phase_observation.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/phase_observation.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/overmeasure.py",
+    "src/RimMandrake/rimflow/look_input_identity.py",
+    "src/RimMandrake/rimflow/refusal_contract.py",
+    "design/specs/2026-12-12-phase-observation-look/boundary.md"
+  ],
+  "_why": "committed phase observation scope, canonical nonacceptance, run_look sealing and official reuse; no game/model"
+}

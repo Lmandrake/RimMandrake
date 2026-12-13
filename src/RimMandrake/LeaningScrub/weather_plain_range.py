@@ -386,8 +386,10 @@ def read(session,staged):
     import validation as V
     from check_vaporator import characterize
     p=Port(session);out={}
-    def collect(bars,fn):
-        try:r=fn()
+    def collect(group,bars,fn):
+        from saved_phase_runtime import phase
+        try:
+            with phase(session,'weather.'+group):r=fn()
         except Unmeasured as ex:r=reading('UNMEASURED',dict(why=str(ex),worst=None,limit=0,cases=0))
         for bar in bars:out[bar]=r
     def calendar():
@@ -406,17 +408,18 @@ def read(session,staged):
     p.native(map_id=staged['map'])
     try:
       with p.settings(modEnabled=True,leanEnabled=True,leanPlantsEnabled=True,galeDeafenEnabled=False):
-        collect(('gale_exposure',),lambda:_exposure(p,staged,V))
-        collect(('weather_calendar',),calendar)
-        collect(('lean_heading','plant_lean','wind_plain'),lambda:_geometry_read(p,staged,V))
+        collect('exposure',('gale_exposure',),lambda:_exposure(p,staged,V))
+        collect('calendar',('weather_calendar',),calendar)
+        collect('geometry',('lean_heading','plant_lean','wind_plain'),lambda:_geometry_read(p,staged,V))
         weather_faces=out['weather_calendar']['evidence'].get('weather_face_faults',[])
         if weather_faces:
             out['wind_plain']=judge(weather_faces,dict(calendar=out['weather_calendar']['evidence'],geometry=out['wind_plain']['evidence']),len(weather_faces))
-        collect(('gale_dust','gale_drawing'),lambda:_gale(p,staged,V))
-        collect(('gale_raid_weight','raid_weight'),lambda:_raid(p,V))
-        collect(('upwind_scent','scent'),lambda:_scent(p,staged))
+        collect('gale',('gale_dust','gale_drawing'),lambda:_gale(p,staged,V))
+        collect('raid',('gale_raid_weight','raid_weight'),lambda:_raid(p,V))
+        collect('scent',('upwind_scent','scent'),lambda:_scent(p,staged))
         packet=getattr(session,'weather_audio_evidence',None) or os.environ.get('LSCRUB_WIND_AUDIO_EVIDENCE')
-        out['wind_audio']=out['wind_sound']=audio(packet)
+        from saved_phase_runtime import phase
+        with phase(session,'weather.audio'):out['wind_audio']=out['wind_sound']=audio(packet)
         characterization=characterize(p.call)
         out['wind_vaporator']=reading(characterization['outcome'],characterization)
         for result in out.values():result['evidence']['phase_clock']=list(p.phases)

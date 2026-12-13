@@ -555,7 +555,9 @@ def collect(session,staged):
     print('saved loaded payload finite phase preview '+json.dumps(preview,sort_keys=True))
     def measure(name,fn):
         try:
-            value=fn();faults=value.get('faults',[])
+            from saved_phase_runtime import phase
+            with phase(session,'loaded.'+name):value=fn()
+            faults=value.get('faults',[])
             value['outcome']='FAIL' if faults else value.get('outcome','PASS')
             observations[name]=value
         except (ValueError,P.Unmeasured,FLIGHTS.Unmeasured) as error:

@@ -1,5 +1,5 @@
 """Bind original-scene fresh looks to actual Scene instance lifecycle."""
-import contextlib,copy,json,sys,math,shutil
+import contextlib,copy,functools,importlib,inspect,json,sys,math,shutil
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 for p in (HERE,HERE.parent/'Utils',HERE.parent/'Utils/modcheck',HERE.parent/'rimflow'):
@@ -50,10 +50,73 @@ class SavedFamilyHooks:
   self.s=session;self.root=str(Path(root).resolve());self.mod=mod;self.game=game;self.family=family;self.staged=copy.deepcopy(staged);self.folder=Path(folder).absolute();self.folder.mkdir(parents=True,exist_ok=True)
   self.owned={m['mapId']:copy.deepcopy(m) for m in owned_maps};L.need(self.owned and len(self.owned)==len(owned_maps),'measured retained map registry missing/duplicated')
   self.factory=look_factory;self.stop_check=stop_check;self.flight_check=flight_check;self.depth=0;self.phase=None;self.index=0;self.records=[];self.blocked=None;self.stopping=False;self.original={};self.had={};self.packets={};self.entered=False;self.ui_mode=False;self.stop_notes=[]
+  self.group_stack=[];self.group_runs=[];self.wrapped=[];self.expected_identity=None
   self.commit=L.J.published_commit(self.root,commit);document=L.J._commit_json(self.root,self.commit,'design/concepts/'+mod+'/version/judge_look_scenes.json')
   matches=[(name,e) for name,e in document.get('scenes',{}).items() if e.get('saved_family',{}).get('range_scene')==family]
   L.need(len(matches)<=1,'duplicate published dense family frames');self.scene,self.frame=matches[0] if matches else (None,None)
-  self.policy=(self.frame or {}).get('saved_family_hook',{});self.enabled=self.frame is not None
+  self.policy=(self.frame or {}).get('saved_family_hook',{});self.phase_groups=copy.deepcopy((self.frame or {}).get('saved_family',{}).get('phase_groups') or {});self.enabled=self.frame is not None
+ def current_group(self):
+  return self.group_stack[-1] if self.group_stack else None
+ @contextlib.contextmanager
+ def group(self,key):
+  if self.phase_groups:L.need(key in self.phase_groups,'undeclared phase group: '+str(key))
+  self.phase_boundary('enter phase group '+str(key))
+  spec=copy.deepcopy(self.phase_groups.get(key) or {})
+  entry=dict(key=key,spec=spec,maps=[],completed=False,error=None)
+  self.group_stack.append(entry)
+  try:
+   yield entry
+   self.phase_boundary('exit phase group '+str(key))
+   entry['completed']=True
+  except BaseException as exc:
+   entry['error']=str(exc)
+   raise
+  finally:
+   if self.group_stack and self.group_stack[-1] is entry:self.group_stack.pop()
+   self.group_runs.append(dict(key=entry['key'],maps=copy.deepcopy(entry['maps']),completed=entry['completed'],error=entry['error'],look=bool(spec.get('look',True)),support_only=bool(spec.get('support_only',False))))
+ def _make_guard(self,normalized,folder,group_key):
+  kwargs={}
+  if group_key is not None:
+   try:
+    params=inspect.signature(self.factory).parameters
+    if 'phase_group' in params or any(p.kind==inspect.Parameter.VAR_KEYWORD for p in params.values()):kwargs['phase_group']=group_key
+   except (TypeError,ValueError):pass
+  guard=self.factory(self.s,self.root,self.mod,self.commit,self.game,self.scene,normalized,folder,**kwargs)
+  if self.expected_identity is None and isinstance(getattr(guard,'identity',None),(tuple,list)) and len(guard.identity)==2:
+   self.expected_identity=tuple(guard.identity)
+  return guard
+ def _install_wrappers(self):
+  by_target={}
+  for key,spec in self.phase_groups.items():
+   if spec.get('explicit'):continue
+   by_target.setdefault((spec['module'],spec['target']),[]).append(spec)
+  for (mod_name,target),candidates in by_target.items():
+   container=importlib.import_module(mod_name)
+   parts=target.split('.')
+   for part in parts[:-1]:container=getattr(container,part)
+   attr=parts[-1];orig=getattr(container,attr);sig=inspect.signature(orig)
+   def _build(orig_fn,orig_sig,group_rows):
+    @functools.wraps(orig_fn)
+    def wrapped(*args,**kwargs):
+     matched=None
+     try:
+      bound=orig_sig.bind(*args,**kwargs);bound.apply_defaults()
+      for row in group_rows:
+       if all(bound.arguments.get(k)==v for k,v in (row.get('select') or {}).items()):
+        path=row.get('session') or ['session']
+        if path[0] in bound.arguments:
+         obj=bound.arguments[path[0]]
+         for step in path[1:]:obj=getattr(obj,step,None)
+         if getattr(obj,'_saved_family_hook_owner',None) is self:matched=row['id'];break
+     except TypeError:matched=None
+     if matched is None:return orig_fn(*args,**kwargs)
+     with self.group(matched):return orig_fn(*args,**kwargs)
+    return wrapped
+   setattr(container,attr,_build(orig,sig,candidates))
+   self.wrapped.append((container,attr,orig))
+ def _restore_wrappers(self):
+  for container,attr,orig in reversed(self.wrapped):setattr(container,attr,orig)
+  self.wrapped.clear()
  @contextlib.contextmanager
  def suspended(self):
   self.depth+=1
@@ -85,11 +148,14 @@ class SavedFamilyHooks:
    if identity in ids:sources.setdefault(identity,[]).append(path)
   rectangle=self.rect(native);x,z,w,h=rectangle;originals=[r for r in native['things'] if x<=r['x']<x+w and z<=r['z']<z+h]
   actor_ids=self.staged.get('bay_pawns',[]);anchors=[i for i in actor_ids if i in {r['id'] for r in originals}]+[r['id'] for r in originals];normalized=copy.deepcopy(self.staged);guard=None
-  if self.enabled and anchors and not self.policy.get('numerical_only'):
+  active=self.current_group();group_key=active['key'] if active is not None else None
+  if active is not None and native['identity'] not in active['maps']:active['maps'].append(copy.deepcopy(native['identity']))
+  wants_look=self.enabled and bool(anchors) and not self.policy.get('numerical_only') and (active is None or bool(active['spec'].get('look',True)))
+  if wants_look:
    normalized['look']=dict(map=native['identity'],rect=rectangle,anchor=anchors[0])
    with self.suspended():
-    guard=self.factory(self.s,self.root,self.mod,self.commit,self.game,self.scene,normalized,self.folder/('phase_'+str(self.index)));self.camera_capture(guard,anchors[0],native);guard.capture('before',{'native':native})
-  self.phase=dict(before=native,originals=originals,sources=sources,guard=guard,runs=[],packets=[],dirty=False,physical=False,hand=self.s.hand,folder=str(self.folder/('phase_'+str(self.index))))
+    guard=self._make_guard(normalized,self.folder/('phase_'+str(self.index)),group_key);self.camera_capture(guard,anchors[0],native);guard.capture('before',{'native':native})
+  self.phase=dict(before=native,originals=originals,sources=sources,guard=guard,runs=[],packets=[],dirty=False,physical=False,hand=self.s.hand,folder=str(self.folder/('phase_'+str(self.index))),group=group_key,original_map=copy.deepcopy(native['identity']))
  def camera_capture(self,guard,anchor,native):
   import play_zoom
   camera=self.call('rimworld/get_camera_state');root=camera.get('rootSize');L.need(type(root) in (float,int) and root>0,'actual native camera rootSize absent');row=next(r for r in native['things'] if r['id']==anchor)
@@ -181,7 +247,7 @@ class SavedFamilyHooks:
   if self.depth or self.phase is None:return None
   if not self.phase['dirty']:self.phase=None;return None
   if self.stopping or self.order():
-   self.records.append(dict(kind='stopped_original',reason=reason,phase={k:v for k,v in self.phase.items() if k not in ('guard','hand')},visual_acceptance=False,bar_acceptance=False))
+   self.records.append(dict(kind='stopped_original',reason=reason,group=self.phase.get('group'),original_map=copy.deepcopy(self.phase.get('original_map') or self.phase['before']['identity']),phase={k:v for k,v in self.phase.items() if k not in ('guard','hand')},visual_acceptance=False,bar_acceptance=False))
    try:self.checkpoint('STOP before handoff')
    except BaseException as failure:self.stop_notes.append(str(failure))
    self.phase=None;return None
@@ -190,7 +256,7 @@ class SavedFamilyHooks:
   try:
    after=self.snapshot();sources={p.get('source') for p in phase['packets']};meaningful=phase['physical'] or bool(sources-NUMERIC_SOURCES)
    if not meaningful or phase['guard'] is None:
-    record=dict(reason=reason,kind='numerical_or_unjudged',visual_acceptance=False,bar_acceptance=False,before=phase['before'],after=after,runs=phase['runs'],sources=sorted(s for s in sources if s))
+    record=dict(reason=reason,kind='numerical_or_unjudged',group=phase.get('group'),original_map=copy.deepcopy(phase.get('original_map') or phase['before']['identity']),visual_acceptance=False,bar_acceptance=False,before=phase['before'],after=after,runs=phase['runs'],sources=sorted(s for s in sources if s))
    else:
     guard=phase['guard'];directory=Path(phase['folder']);directory.mkdir(parents=True,exist_ok=True);semantic=[]
     for run in phase['runs']:
@@ -202,7 +268,7 @@ class SavedFamilyHooks:
     originals=[dict(id=r['id'],source_paths=phase['sources'].get(r['id'],[]),before=r,after=next((a for a in after['things'] if a['id']==r['id']),None)) for r in phase['originals']]
     raw=dict(native=dict(after,originals=originals),events=phase['packets'])
     with self.suspended():guard.capture('after',raw,files=[trace]);receipt=guard.seal();guard.before_handoff(reason)
-    record=dict(reason=reason,kind='sealed_original',visual_acceptance=False,bar_acceptance=False,receipt=receipt,runs=phase['runs'])
+    record=dict(reason=reason,kind='sealed_original',group=phase.get('group'),original_map=copy.deepcopy(phase.get('original_map') or phase['before']['identity']),visual_acceptance=False,bar_acceptance=False,receipt=receipt,runs=phase['runs'])
    self.records.append(record);self.phase=None;self.checkpoint('phase complete: '+reason);return record
   except BaseException as error:
    self.blocked=error
@@ -231,8 +297,10 @@ class SavedFamilyHooks:
   retained(self.staged);L.need(allowed<=set(self.owned),'family auxiliary map absent from measured registry');self.owned={m:self.owned[m] for m in allowed}
   self.s._saved_family_hook_owner=self
   for name,method in [('run',self.run),('_look',self.look),('_end_hand',self.end_hand),('_load',self.load),('_arm',self.arm)]:setattr(self.s,name,method)
+  self._install_wrappers()
   self.entered=True;return self
  def restore(self):
+  self._restore_wrappers()
   for name,method in self.original.items():
    if self.had[name]:setattr(self.s,name,method)
    else:delattr(self.s,name)

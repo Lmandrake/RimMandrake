@@ -613,7 +613,7 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
 def picture_look_valid(verdict, current_build, mod_list_hash=None, *, scene_input=None):
     """-> True iff a picture/live-game look verdict still counts on `current_build` (and `mod_list_hash` when given).
     Any change to a deployed file of the mod or a mod of its list invalidates it for an in-scope line item."""
-    if not isinstance(verdict, dict) or verdict.get("verdict") != "PASS":
+    if not isinstance(verdict, dict) or verdict.get("verdict") != "PASS" or verdict.get("phase_only") or verdict.get("kind") == "phase_observation":
         return False
     vbuild = verdict.get("loaded_build") or verdict.get("build")
     if not current_build or not vbuild or vbuild != current_build:
@@ -633,7 +633,7 @@ def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, curre
     missing = []
     by_item = {}
     for v in sealed_verdicts or ():
-        if not isinstance(v, dict) or v.get("void") or not v.get("sealed"):
+        if not isinstance(v, dict) or v.get("void") or not v.get("sealed") or v.get("phase_only") or v.get("kind") == "phase_observation":
             continue
         if kind and v.get("kind") and v.get("kind") != kind:
             continue
@@ -2049,6 +2049,13 @@ def run_look(
     if is_live and (bridge is None or game_lock is None):
         raise CouldNotLook("live_game look requires bridge and game_lock")
 
+    phase_observation = None
+    if is_live and isinstance(scene_contract, dict) and scene_contract.get("phase_observation") is not None:
+        import phase_observation as PO
+        phase_observation = PO.contract(root, mod, commit, req.get("scene"), scene_contract)
+        if set(computed_scope) != set(phase_observation["bars"]) or bars != PO.criteria(phase_observation):
+            raise Refused("a phase observation must use its committed nonaccepting phase criteria")
+
     # Verify loaded build BEFORE acquiring lock or taking evidence
     loaded_build = None
     if is_live:
@@ -2111,6 +2118,8 @@ def run_look(
                         manifest["files"].append(copied)
             evidence_payload = live_ev if is_live else {"commit": commit}
             packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+            if phase_observation is not None:
+                packet.update(phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
             if kind in ("live_game", "art", "walk_brief"):
                 packet["eye_checks"] = eye_context(root, mod, test_table, computed_scope)
                 packet = bound_packet(packet, mod=mod)
@@ -2231,6 +2240,8 @@ def run_look(
                 room_repairs += 1
                 repaired_room_files.extend(rep["added"])
                 packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+                if phase_observation is not None:
+                    packet.update(phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
                 given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
                 res_rep = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
                 sp_rep = fork_spend(res_rep, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
@@ -2325,6 +2336,8 @@ def run_look(
                     "scene_fp": live_ev["scene_fp_start"],
                     **({"scene_input":scene_input} if scene_input is not None else {}),
                 })
+                if phase_observation is not None:
+                    record.update(kind="phase_observation", phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
             elif deployed_build:
                 record["loaded_build"] = deployed_build
                 record["mod_list_hash"] = mod_list_hash
@@ -2363,6 +2376,10 @@ def run_look(
                     record["open_exit_items"] = list(unmet_items)
                     record["unmet_lane1"] = list(exc.unmet_lane1)
                     starts_fix = calibrated
+
+            if phase_observation is not None:
+                record.update(kind="phase_observation", phase_only=True, bar_acceptance=False, phase_observation=phase_observation, starts_fix=False, holds_card=False)
+                starts_fix = False
 
             # SEAL BEFORE ANY EXCHANGE AND BEFORE RELEASING LOCK BACK TO BUILDER
             sealed = seal_verdict(root, mod, record, mod_ledger_seal=on_sealed)
@@ -2677,7 +2694,7 @@ def repaired_check_row_counts(row, sealed_verdicts):
         return True, ""
     cid = row.get("check") or row.get("test") or row.get("id")
     for v in sealed_verdicts or ():
-        if not isinstance(v, dict) or v.get("void") or not v.get("sealed"):
+        if not isinstance(v, dict) or v.get("void") or not v.get("sealed") or v.get("phase_only") or v.get("kind") == "phase_observation":
             continue
         if v.get("kind") != "repaired_check" or v.get("verdict") != "PASS":
             continue
@@ -3401,6 +3418,11 @@ def reusable_live_look(root, mod, commit, *, scene, bridge, scene_contract,
         raise Refused("the reused look scope must name bars of its actual scene")
     table = _commit_json(root, commit, "design/concepts/%s/version/test_table.json" % mod)
     try:
+        if contract.get("phase_observation") is not None:
+            import phase_observation as PO
+            phase = PO.contract(root, mod, commit, scene, contract)
+            stamp = LI.identity(scene, contract, bridge.look_input_context(), criteria=PO.criteria(phase))
+            return PO.reuse(root, mod, phase, scene, stamp, current_build, mod_list_hash)
         stamp = LI.identity(scene, contract, bridge.look_input_context(),
                             criteria=_bar_words(root, mod, commit, table, contract["bars"]))
     except (AttributeError, OSError, ValueError, TypeError) as exc:
@@ -4013,6 +4035,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     if "scene_input" in options:
         raise Refused("the program computes scene_input from native evidence; a caller cannot supply it")
     scene_input = None
+    phase_descriptor = None
     context_read = getattr(options.get("bridge"),"look_input_context",None)
     if kind == "live_game" and callable(context_read):
         import look_input_identity as LI
@@ -4021,15 +4044,21 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             if not isinstance(contract,dict) or not contract.get("bars"):
                 raise ValueError("the committed scene contract is absent")
             table_at = _commit_json(root,commit,"design/concepts/%s/version/test_table.json" % mod)
-            criteria = _bar_words(root,mod,commit,table_at,contract["bars"])
+            if contract.get("phase_observation") is not None:
+                import phase_observation as PO
+                phase_descriptor = PO.contract(root, mod, commit, scene, contract)
+            criteria = PO.criteria(phase_descriptor) if phase_descriptor is not None else _bar_words(root,mod,commit,table_at,contract["bars"])
             native_at_scope = context_read()
             scene_input = LI.identity(scene,contract,native_at_scope,criteria=criteria)
             settled_at_scope = LI.identity(scene,contract,LI.settled_context(native_at_scope),criteria=criteria)
         except (OSError,ValueError,TypeError) as exc:
             raise CouldNotLook("the live scene inputs could not be identified: %s" % exc) from exc
-    table, scope, bars = look_inputs(root, mod, kind, commit,
-                                     current_build=options.get("deployed_build"),
-                                     mod_list_hash=options.get("mod_list_hash"),scene_input=scene_input)
+    if phase_descriptor is not None:
+        table, scope, bars = table_at, list(phase_descriptor["bars"]), criteria
+    else:
+        table, scope, bars = look_inputs(root, mod, kind, commit,
+                                         current_build=options.get("deployed_build"),
+                                         mod_list_hash=options.get("mod_list_hash"),scene_input=scene_input)
     options["scene_input"] = scene_input
     request = {"mod": mod, "kind": kind, "sha": commit}
     if game:

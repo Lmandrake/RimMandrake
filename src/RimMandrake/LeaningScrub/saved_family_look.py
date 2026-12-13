@@ -184,14 +184,21 @@ class FamilyLive(J.LiveEvidence):
 
 
 class FamilyLook:
-    def __init__(self,session,root,mod,commit,game,scene,staged,folder):
-        self.root=str(Path(root).resolve());self.mod=mod;self.scene=scene;self.session=session
+    def __init__(self,session,root,mod,commit,game,scene,staged,folder,*,phase_group=None):
+        self.root=str(Path(root).resolve());self.mod=mod;self.scene=scene;self.session=session;self.phase_group=phase_group
         gate=RC.live_gate(self.root,mod);need(gate.get('state')==RC.GATE_OPEN,'fresh family look requires OPEN live gate: '+str(gate.get('why')))
         self.commit=J.published_commit(self.root,commit)
         path='design/concepts/'+mod+'/version/judge_look_scenes.json'
         data=J._commit_json(self.root,self.commit,path);entry=(data.get('scenes') or {}).get(scene)
         need(isinstance(entry,dict),'land the named saved-family scene frame')
         self.binding=bind_frame(entry,staged)
+        if phase_group is not None:
+            groups=entry.get('saved_family',{}).get('phase_groups')
+            need(isinstance(groups,dict) and phase_group in groups,'committed phase group absent: '+str(phase_group))
+            group=groups[phase_group]
+            primary_station=next(iter(self.binding['stations'].values()))
+            self.binding['contract']['bars']=list(group['bars'])
+            self.binding['contract']['phase_observation']=dict(schema=1,group=phase_group,matrix_sha256=digest(groups),current_state='after',original_map=copy.deepcopy(primary_station['map']))
         table=J._commit_json(self.root,self.commit,'design/concepts/'+mod+'/version/test_table.json');check_rows(self.binding,entry,table,mod)
         self.origin=dict(path=path,commit=self.commit,frame_sha256=digest(entry),staged_sha256=digest(staged))
         self.folder=Path(folder).absolute();need(not self.folder.is_symlink(),'look evidence folder is a symlink')
@@ -252,7 +259,11 @@ class FamilyLook:
         bounded=J.card_launch_runner(self.mod,'live_game',model,None,runner,game=self.live.game)
         result=J.look(self.root,self.mod,'live_game',self.commit,model,bounded,game=self.live.game,scene=self.scene,provider=provider,look_options=dict(bridge=self.live,game_lock=self.live,scene_contract=contract,deployed_build=self.identity[0],mod_list_hash=self.identity[1],applicable=self.binding['contract']['bars'],evidence_files=[str(payload)]+[f['path'] for r in self.live.states.values() for f in r['files']],evidence_roots=[str(self.folder)]))
         self.epoch();need(self.live.scene_fingerprint()==current['scene_fp'],'original scene moved while the fresh judge decided')
-        need(J.valid_seal(result) and result.get('writer')=='JUDGE.'+str(result.get('look_id')) and result.get('kind')=='live_game' and result.get('commit')==self.commit and result.get('game')==self.live.game and result.get('scene')==self.scene and result.get('loaded_build')==self.identity[0] and result.get('mod_list_hash')==self.identity[1] and result.get('tick_start')==current['tick']==result.get('tick_end') and set(result.get('scope',[]))==set(self.binding['contract']['bars']) and not result.get('void'),'fresh original look has no matching official sealed verdict')
+        expected_kind='phase_observation' if self.phase_group is not None else 'live_game'
+        need(J.valid_seal(result) and result.get('writer')=='JUDGE.'+str(result.get('look_id')) and result.get('kind')==expected_kind and result.get('commit')==self.commit and result.get('game')==self.live.game and result.get('scene')==self.scene and result.get('loaded_build')==self.identity[0] and result.get('mod_list_hash')==self.identity[1] and result.get('tick_start')==current['tick']==result.get('tick_end') and set(result.get('scope',[]))==set(self.binding['contract']['bars']) and not result.get('void'),'fresh original look has no matching official sealed verdict')
+        if self.phase_group is not None:
+            po_req=self.binding['contract']['phase_observation'];po_got=result.get('phase_observation')
+            need(result.get('phase_only') is True and result.get('bar_acceptance') is False and result.get('starts_fix') is False and result.get('holds_card') is False and isinstance(po_got,dict) and po_got.get('group')==self.phase_group and po_got.get('matrix_sha256')==po_req['matrix_sha256'] and po_got.get('original_map')==po_req['original_map'] and set(po_got.get('bars',[]))==set(self.binding['contract']['bars']),'fresh phase look has no matching canonical phase_observation seal')
         official=J.read_sealed_verdicts(self.root,self.mod);need(any(J.valid_seal(r) and r==result for r in official),'sealed verdict is absent from official ledger')
         self.sealed=result
         ledger=Path(self.root)/'design/concepts'/self.mod/'version/judge_looks/verdicts.jsonl'

@@ -446,6 +446,8 @@ def _passed_item_id(li):
 
 
 def _apply_verdict_to_prior(prior, rec):
+    if rec.get("phase_only") or rec.get("kind") == "phase_observation":
+        return  # original phase evidence is not a locked-bar acceptance
     commit = rec.get("commit") or rec.get("sha")
     verdict = str(rec.get("verdict") or "").upper()
     extra = {}

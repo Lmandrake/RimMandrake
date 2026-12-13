@@ -253,6 +253,37 @@ class Family(unittest.TestCase):
             self.assertIsNone(guard.sealed)
 
 
+    def test_phase_group_narrows_contract_and_requires_canonical_phase_observation_seal(self):
+        frame=copy.deepcopy(FRAME)
+        frame['bars']=['fixture_bar','other_bar']
+        frame['saved_family']['phase_groups']={
+            'fixture.part':dict(id='fixture.part',checks=['fixture_check'],bars=['fixture_bar'],states=['before','after'],clauses={'fixture_bar':['original']},observation='observe fixture.part only')
+        }
+        with harness(frame) as h:
+            table=dict(tests={'fixture_check':dict(range_scene='fixture_range',file='src/RimMandrake/'+MOD+'/saved_range.py',entry='read',command='python3 src/RimMandrake/Utils/range_live.py visit '+MOD+' --game <free-game> --scene fixture_range')},bars=[dict(id='fixture_bar',decides=['fixture_check']),dict(id='other_bar',decides=['fixture_check'])])
+            doc=dict(scenes={'fixture_scene':frame})
+            def phase_look(repo,mod,kind,commit,model,runner,**kw):
+                options=kw['look_options'];live=options['bridge'];contract=options['scene_contract']
+                self.assertEqual(contract['bars'],['fixture_bar'])
+                po=contract['phase_observation']
+                self.assertEqual(po['group'],'fixture.part')
+                evidence=F.J.gather_live_evidence(contract,live,h.native.build[0])
+                row=dict(look_id='OFFLINE-PHASE-FIXTURE',kind='phase_observation',phase_only=True,bar_acceptance=False,starts_fix=False,holds_card=False,phase_observation=dict(po,bars=['fixture_bar']),mod=mod,commit=commit,game=kw['game'],scene=kw['scene'],loaded_build=h.native.build[0],mod_list_hash=h.native.build[1],tick_start=evidence['tick_start'],tick_end=live.read_tick(),scope=['fixture_bar'],verdict='REFUSE',void=False)
+                return F.J.seal_verdict(repo,mod,row)
+            with patch.object(F.J,'_commit_json',side_effect=lambda root,sha,path:table if path.endswith('test_table.json') else doc),patch.object(F.J,'look',side_effect=phase_look):
+                guard=F.FamilyLook(h.session,h.root,MOD,COMMIT,'FixtureGame','fixture_scene',STAGED,h.root/'phase_look',phase_group='fixture.part')
+                self.assertEqual(guard.binding['contract']['bars'],['fixture_bar'])
+                guard.capture('before',{'native':{'source':'fixture'}})
+                res=guard.seal()
+                self.assertEqual(res['observed']['kind'],'phase_observation')
+                self.assertFalse(res['bar_acceptance'])
+            # A legacy live_game seal must be refused when phase_group is active
+            with patch.object(F.J,'_commit_json',side_effect=lambda root,sha,path:table if path.endswith('test_table.json') else doc):
+                guard2=F.FamilyLook(h.session,h.root,MOD,COMMIT,'FixtureGame','fixture_scene',STAGED,h.root/'phase_look_bad',phase_group='fixture.part')
+                guard2.capture('before',{'native':{'source':'fixture'}})
+                with self.assertRaises(F.LookFault):guard2.seal()
+
+
 def t_published_frame_scope():
     t=Family();t.test_requires_published_original_station_frame();t.test_actual_check_ids_and_retained_range_entry_are_required();t.test_closed_gate_refuses_before_any_native_or_judge();t.test_existing_composed_identity_or_scope_refusal_is_not_bypassed()
 
@@ -263,12 +294,12 @@ def t_immutable_temporal_evidence():
     t=Family();t.test_missing_temporal_state_or_corrupted_original_files_refuses();t.test_raw_trace_is_copied_hashed_and_cannot_change_after_capture();t.test_duplicate_source_basenames_keep_distinct_original_bytes();t.test_semantic_native_inputs_ignore_outer_worker_paths_and_png_metadata()
 
 def t_official_sealed_boundary():
-    t=Family();t.test_requires_sealed_original_before_handoff_and_records_refusal_honestly();t.test_official_ledger_and_state_artifacts_must_still_match_at_boundary();t.test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision()
+    t=Family();t.test_requires_sealed_original_before_handoff_and_records_refusal_honestly();t.test_official_ledger_and_state_artifacts_must_still_match_at_boundary();t.test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision();t.test_phase_group_narrows_contract_and_requires_canonical_phase_observation_seal()
 
 def main():
     try:
         for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=16');return 1
-    print('saved family look worst=0 transport faults limit=0 cases=16');return 0
+        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=17');return 1
+    print('saved family look worst=0 transport faults limit=0 cases=17');return 0
 if __name__=='__main__':raise SystemExit(main())

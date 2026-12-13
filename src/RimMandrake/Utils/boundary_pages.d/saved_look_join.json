@@ -1,0 +1,4 @@
+{
+  "page": "src/RimMandrake/LeaningScrub/saved_look_join_ranges.md",
+  "tests": "src/RimMandrake/LeaningScrub/selftest_saved_look_join.py"
+}
