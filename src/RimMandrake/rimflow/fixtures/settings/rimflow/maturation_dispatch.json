@@ -55,6 +55,8 @@
   "build_provider": null,
   "_build_provider_doc": "Test fixture: null (unset = today's Claude Stage 3 builder), so existing dispatch tests keep today's behaviour unless they set mod_pipeline.build_provider.",
   "steward_provider": null,
+  "blind_provider": null,
+  "_blind_provider_doc": "Test fixture: null (unset = today's Claude blind cycle judge), so existing dispatch tests keep today's behaviour unless they set mod_pipeline.blind_provider.",
   "local_generation": "parked",
   "_local_generation_doc": "Test fixture: parked, the shipped value of mod_pipeline.local_generation (owner 2026-09-05 and 2026-12-07).",
   "auto_max_live": true,

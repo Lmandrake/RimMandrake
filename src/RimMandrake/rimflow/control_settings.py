@@ -48,6 +48,7 @@ STEPS = {
     "claude-for-mod-builds": 2,
     "mod-build-provider": 2,
     "mod-steward-provider": 2,
+    "mod-blind-provider": 2,
     "local-generation-park": 2,
     "router-waiting-starts": 2,
     "router-binds": 2,
@@ -1036,6 +1037,13 @@ DECLARATIONS = registry((
                 "Measured 2026-12-06 3:13-6:04 PM PST: 8 of 14 Opus runs started by the tick had no Gemini path "
                 "(RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI).",
                 "mod-steward-provider", _MOD_PIPE, ("steward_provider",)),
+    Declaration("mod_pipeline.blind_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
+                "Maturation blind cycle runs (Stages 4 and 5) start only as Claude runs and wait on full Claude "
+                "run slots unless routed to Gemini or Codex as whole jobs.",
+                "Measured 2026-12-12 8:23 PM PST: LeaningScrub read slots_full for 303 min with blind cycle 1 owed "
+                "while both Claude slots drove games and Gemini on Archmagi had room "
+                "(RIMMANDRAKE_ROUTE_BLIND_CYCLE_TO_ANY_PROVIDER).",
+                "mod-blind-provider", _MOD_PIPE, ("blind_provider",)),
     # Its own step: a declaration added to a migrated step has no row and stops that step's readers. The park lives only here (card 2026-12-07 11:26 AM PST:
     # "This belongs only in the control store"); no prose rule restates it.
     Declaration("mod_pipeline.local_generation", ValueType("enum", choices=("parked", "allowed")), 2,
@@ -2280,6 +2288,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # Steward, route-back, form-repair and offline fix provider (RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI):
     # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.steward_provider gemini --why "..."` routes them.
     (_MOD_PIPE, ("steward_provider",)): None,
+    # Blind cycle (Stages 4 and 5) provider (RIMMANDRAKE_ROUTE_BLIND_CYCLE_TO_ANY_PROVIDER):
+    # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.blind_provider gemini --why "..."` routes them.
+    (_MOD_PIPE, ("blind_provider",)): None,
     # Local generation park (owner 2026-09-05 and 2026-12-07): ships parked; only his word sets it to allowed.
     (_MOD_PIPE, ("local_generation",)): "parked",
     # Automatic live-run count from supply, load and waiting work (RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND):

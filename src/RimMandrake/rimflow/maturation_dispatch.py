@@ -240,6 +240,7 @@ def load_cfg(path=None):
 
 BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"
 STEWARD_PROVIDER_SETTING = "mod_pipeline.steward_provider"
+BLIND_PROVIDER_SETTING = "mod_pipeline.blind_provider"
 AUTO_MAX_LIVE_SETTING = "mod_pipeline.auto_max_live"
 AUTO_MAX_LIVE_CEILING_SETTING = "mod_pipeline.auto_max_live_ceiling"
 BUILD_PROVIDERS = ("claude", "gemini", "codex")
@@ -277,6 +278,12 @@ def read_steward_provider(p=None):
     """-> probe_result.Answer of mod_pipeline.steward_provider from the control store.
     SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
     return _read_provider_setting(STEWARD_PROVIDER_SETTING, p=p)
+
+
+def read_blind_provider(p=None):
+    """-> probe_result.Answer of mod_pipeline.blind_provider from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    return _read_provider_setting(BLIND_PROVIDER_SETTING, p=p)
 
 
 def read_auto_max_live(p=None):
@@ -347,6 +354,13 @@ def steward_provider(cfg, mod=None):
     from control store setting mod_pipeline.steward_provider). Unset or None is 'claude'. Accepts either a single
     provider word or a {mod/default: provider} map."""
     return _resolve_provider((cfg or {}).get("steward_provider"), mod=mod, label="steward_provider")
+
+
+def blind_provider(cfg, mod=None):
+    """-> 'claude', 'gemini', or 'codex': the provider for Stages 4 and 5 blind challenge cycles for `mod` from `cfg`
+    (key 'blind_provider', populated from control store setting mod_pipeline.blind_provider). Unset or None is
+    'claude'. Accepts either a single provider word or a {mod/default: provider} map."""
+    return _resolve_provider((cfg or {}).get("blind_provider"), mod=mod, label="blind_provider")
 
 
 def _pin_game_letter(name):
@@ -567,7 +581,7 @@ def _tracked_whole_entries(s):
         for e in (s.get(book) or {}).values():
             if isinstance(e, dict) and e.get("whole_job"):
                 out.append(e)
-    for book in ("holder_road_back", "form_repairs", "fault_repairs"):
+    for book in ("holder_road_back", "form_repairs", "fault_repairs", "blind_auto"):
         for e in s.get(book) or []:
             if isinstance(e, dict) and (e.get("whole_job") or FF.is_whole_repair(e)):
                 out.append(e)
@@ -581,6 +595,7 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
     needs_read = ("whole_state" in fx or not fx
                   or any(build_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
                          or steward_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
+                         or blind_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
                          or _tracked_whole_entries((st.get("mods") or {}).get(m))
                          for m in adv))
     if not needs_read:
@@ -1137,12 +1152,15 @@ def _world_items():
     return MO.replay_clone().items, None
 
 
-def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None):
-    """Send a whole-job build of `mod`. It names the mod (build_mod), so the route never places it on the Work Desktop,
-    which takes offline pipeline work only (whole_jobs.place; RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE)."""
+def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None, sealed_steward=None):
+    """Send a whole-job build or blind cycle of `mod`. It names the mod (build_mod), so the route never places it on
+    the Work Desktop, which takes offline pipeline work only (whole_jobs.place;
+    RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE)."""
     kw = {"brief": brief}
     if _takes(do_send, "build_mod"):
         kw["build_mod"] = mod
+    if sealed_steward and _takes(do_send, "sealed_steward"):
+        kw["sealed_steward"] = sealed_steward
     if isinstance(router_route, dict) and router_route.get("provider"):
         if router_route.get("model") and _takes(do_send, "model"):
             kw["model"] = router_route["model"]
@@ -1151,6 +1169,21 @@ def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None):
         if router_route.get("machine") and _takes(do_send, "host"):
             kw["host"] = router_route["machine"]
     return do_send(item, prov, **kw)
+
+
+def prepare_blind_whole_brief(mod, cycle, now, raw_brief, *, use_job_sealed=True):
+    """Seal the Steward's decisions out of a blind-challenge brief before sending it as a whole job
+    (delegation_policy.md §4; design/specs/2026-11-28-seal-steward-section/boundary.md).
+    When `use_job_sealed` is True, the handed brief points at `{job}/steward_decisions.sealed.md` and `whole_jobs.run`
+    writes the sealed text to that file on whichever host executes the job (never into `prompt.md`). Otherwise
+    `seal_steward` writes `<brief_dir>/<Mod>-blind-<cycle>-<ts>.md.sealed.md`.
+    -> (handed_brief, sealed_text, None) on success, or (None, None, refusal_text) when SEAL_MARK is missing."""
+    brief_path = os.path.join(M.brief_dir(), "%s-blind-%s-%d.md" % (mod, cycle or 1, int(now)))
+    place = (lambda _name, _sealed: "{job}/steward_decisions.sealed.md") if use_job_sealed else None
+    handed, sealed = M.seal_steward(raw_brief, brief_path, expect=True, place=place)
+    if handed is None:
+        return None, None, sealed
+    return handed, (sealed if use_job_sealed else None), None
 
 
 def _takes(fn, name):
@@ -2646,11 +2679,13 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         try:
             prov = build_provider(base, mod)
             sprov = steward_provider(base, mod)
+            blprov = blind_provider(base, mod)
         except ValueError as e:
             put("provider_unknown", str(e), str(e))
             continue
         row["build_provider"] = prov
         row["steward_provider"] = sprov
+        row["blind_provider"] = blprov
         try:    # the mod's own settings: a pinned mod's builders on its model, their caps scaled (mod_model.for_mod)
             cfg = MM.for_mod(base, mod)
         except KeyError as e:       # role_launch.UnknownModel: a pin it cannot price launches nothing, said by name
@@ -5000,6 +5035,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     that wrote nothing is never launched again; every ended cycle (exit met, not met, or no exit block) is a Needs
     Conductor line, and the program never advances: the steward's confirmation stays a hand step."""
     mod, n = f.get("mod"), f.get("cycle")
+    blprov = blind_provider(cfg, mod)
     ex = f.get("exit") or {}
     vid = "%s#%s" % (f.get("version"), f.get("visit_first"))
     ours = [x for x in s.get("blind_auto") or [] if x.get("visit_id") == vid]
@@ -5009,6 +5045,13 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     if not isinstance(live, list):
         put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
             "the run records are unreadable, so the Dispatch step launches nothing on it")
+        return False
+    if f.get("whole_job_unread") and (blprov != DEFAULT_BUILD_PROVIDER
+                                      or any(isinstance(x, dict) and x.get("whole_job") for x in ours)):
+        put("blind", "the whole-job records could not be read (%s); nothing launches on a blind reading"
+            % f["whole_job_unread"],
+            "the whole-job records are unreadable (%s), so the Dispatch step launches nothing on it"
+            % f["whole_job_unread"])
         return False
     # An item-id association does not work this stage. A pipeline repair must be able to observe its retry.
     live = [u for u in live if u not in (f.get("id_units") or [])]
@@ -5025,8 +5068,16 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     whole_queued = f.get("whole_queued") or []
     if whole_queued:
         q = whole_queued[0]
-        qprov = q.get("provider") or steward_provider(cfg, mod)
+        qprov = q.get("provider") or (blprov if blprov != DEFAULT_BUILD_PROVIDER else steward_provider(cfg, mod))
         qwhy = q.get("why") or "waiting for pickup"
+        avail_q, details_q = check_provider_hosts(cfg, mod, qprov, fx)
+        if not avail_q:
+            stop_why = ("blind provider %s has no room and no sign-in on any permitted host (%s); "
+                        "not falling back to Claude" % (qprov, details_q or qwhy))
+            row["provider_stop"] = {"mod": mod, "provider": qprov, "item": q.get("item"),
+                                    "key": "nosignin|blind|%s|%s" % (mod, qprov), "why": stop_why}
+            put("provider_unavailable", stop_why, stop_why)
+            return False
         put("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back to Claude" % (
             qprov, q.get("item"), qwhy))
         row["waits_on"] = "the queued %s whole job %s (room: %s)" % (qprov, q.get("item"), qwhy)
@@ -5041,7 +5092,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         put("held" if "hold" in b else "blocked", b)
         return False
     if owed == "resume":
-        return decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, releases)
+        return decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, releases, fx=fx)
     if owed == "exit met":
         # the move the exit makes is refused by advance's judge_certificate clause while the certificate refuses: read
         # it first and take the gates' routes (zero-token rerun, red-decider builder, red-proof run, or the named wait),
@@ -5067,7 +5118,15 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     last = mine[-1] if mine else None
     end = look_end(f, last) if last and last.get("unit") not in (f.get("killed") or {}) else None
     retry, retry_kind = None, None
-    if last and retriable(cfg, last, f.get("killed"), mod):
+    if last and last.get("whole_job"):
+        wj_rec = (f.get("whole_by_item") or {}).get(last.get("item")) if last.get("item") else None
+        if isinstance(wj_rec, dict) and wj_rec.get("state") == "whole_returned":
+            w_out = str(wj_rec.get("outcome") or "").strip().lower()
+            if wj_rec.get("never_started"):
+                retry, retry_kind = last, "never_started"
+            elif w_out in ("void", "killed") and AUT.tries_left(cfg, mod, len(last.get("killed_before") or []) + 1):
+                retry, retry_kind = last, "killed"
+    if not retry and last and retriable(cfg, last, f.get("killed"), mod):
         retry, retry_kind = last, ("killed" if last.get("unit") else None)
     elif last and look_retriable(cfg, last, end, mod):
         retry, retry_kind = last, "stopped"     # real stop or uncalibrated refusal with tries left: a fresh look, on HEAD
@@ -5134,6 +5193,50 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         put("blind_off", "blind_enabled is off in maturation_dispatch.json",
             "blind cycle %s is owed with nothing live; the Dispatch step's blind launches are off" % n)
         return False
+    if blprov != DEFAULT_BUILD_PROVIDER:
+        binds_on, _ = router_binds_on(fx)
+        if binds_on:
+            vreq = {
+                "item": "mod:%s:%s" % (mod, f.get("version") or "current"),
+                "kind": "mod_stage",
+                "mod": mod,
+                "stage": "blind_challenge",
+                "version": f.get("version"),
+                "needs": "offline",
+                "provider_order": blprov,
+            }
+            vr = version_route_for(s, mod, f.get("version"), vreq, now=now, fx=fx)
+            if not vr.get("provider"):
+                put("held" if vr.get("held") else "router_wait", vr.get("why") or "no open route for blind cycle")
+                return False
+            if str(vr["provider"]).strip().lower() != blprov:
+                put("router_wait", "mod_pipeline.blind_provider is %s and the router offered %s for blind cycle (%s); "
+                    "not falling back to Claude" % (blprov, vr["provider"], vr.get("why") or UNM))
+                return False
+            row["router_route"] = vr
+            row["model"] = vr.get("model")
+            row["effort"] = vr.get("effort")
+            row["account"] = vr.get("account")
+            if vr.get("machine"):
+                row["host"] = vr["machine"]
+        else:
+            avail, details = check_provider_hosts(cfg, mod, blprov, fx)
+            if not avail:
+                stop_why = ("blind provider %s has no room and no sign-in on any permitted host (%s); "
+                            "not falling back to Claude" % (blprov, details or "no permitted host signed in"))
+                row["provider_stop"] = {"mod": mod, "provider": blprov,
+                                        "key": "nosignin|blind|%s|%s" % (mod, blprov), "why": stop_why}
+                put("provider_unavailable", stop_why, stop_why)
+                return False
+        row.update(cap=0, visit_id=vid, provider=blprov, whole_job=True)
+        if retry:
+            row["retry_of"] = dict(retry)
+            row["retry_kind"] = retry_kind
+        again = (", retrying %s after hand-back before pickup" % retry.get("item")
+                 if retry_kind == "never_started" and retry else retried(cfg, retry, mod))
+        put("launch", "blind cycle %s owed, nothing live or recorded on it, sending to %s as a whole job%s" % (
+            n, blprov, again))
+        return True
     cap = cfg.get("blind_cap_tokens")
     if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
         put("no_cap", "the settings have no positive blind_cap_tokens; no judge launches without a cap")
@@ -5592,7 +5695,7 @@ def card_look_entry(row, now, unit):
     return entry
 
 
-def decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, releases=None):
+def decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, releases=None, fx=None):
     """Blind cycle n's newest booked judge run was VOIDED (maturation.blind_facts owed "resume"): it gave no verdict,
     so its exit block is interim and nothing is handed to the Conductor. The SAME judge resumes its own session
     (row["judge_resume"]: its ledger run, session and unit); with no session, or one at or past
@@ -5626,6 +5729,41 @@ def decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, release
             "blind cycle %s's voided judge is owed its resume with nothing live; the Dispatch step's blind launches "
             "are off" % n)
         return False
+    blprov = blind_provider(cfg, row["mod"])
+    if row.get("judge_fresh") and blprov != DEFAULT_BUILD_PROVIDER:
+        binds_on, _ = router_binds_on(fx)
+        if binds_on:
+            vreq = {
+                "item": "mod:%s:%s" % (row["mod"], f.get("version") or "current"),
+                "kind": "mod_stage",
+                "mod": row["mod"],
+                "stage": "blind_challenge",
+                "version": f.get("version"),
+                "needs": "offline",
+                "provider_order": blprov,
+            }
+            vroute = version_route_for(s, row["mod"], f.get("version"), vreq, now=time.time(), fx=fx)
+            if not vroute.get("provider"):
+                put("held" if vroute.get("held") else "router_wait", vroute.get("why") or "no open route for blind cycle")
+                return False
+            if str(vroute["provider"]).strip().lower() != blprov:
+                put("router_wait", "mod_pipeline.blind_provider is %s and the router offered %s for blind cycle (%s); "
+                    "not falling back to Claude" % (blprov, vroute["provider"], vroute.get("why") or UNM))
+                return False
+            row["router_route"] = vroute
+        else:
+            avail, details = check_provider_hosts(cfg, row["mod"], blprov, fx)
+            if not avail:
+                stop_why = ("blind provider %s has no room and no sign-in on any permitted host (%s); "
+                            "not falling back to Claude" % (blprov, details or "no permitted host signed in"))
+                row["provider_stop"] = {"mod": row["mod"], "provider": blprov,
+                                        "key": "nosignin|blind|%s|%s" % (row["mod"], blprov), "why": stop_why}
+                put("provider_unavailable", stop_why, stop_why)
+                return False
+        row.update(cap=0, visit_id=vid, retry_of=entry, void_run=unit, provider=blprov, whole_job=True)
+        put("launch", "blind cycle %s: its judge %s was voided (%s), so its exit block is interim, no verdict; "
+            "%s, sending to %s as a whole job" % (n, unit, vr.get("void") or vr.get("class"), what, blprov))
+        return True
     cap = cfg.get("blind_cap_tokens")
     if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
         put("no_cap", "the settings have no positive blind_cap_tokens; no judge launches without a cap")
@@ -7032,6 +7170,63 @@ def pilot_launch(root, cfg, mod, why, item=None, tokens=None, fx=None, now=None)
                                    else "the run records cannot be read (%s), so nothing launches on a blind reading" % live,
                                    "judge" if stage == "blind_challenge" else "driver",
                                    "cycle" if stage == "blind_challenge" else "visit"))
+            if stage == "blind_challenge" and owed == "cycle":
+                if "blind_provider" in fx:
+                    bl_val = fx["blind_provider"]() if callable(fx["blind_provider"]) else fx["blind_provider"]
+                    pcfg = dict(cfg, blind_provider=bl_val)
+                elif "blind_provider" in cfg:
+                    pcfg = cfg
+                else:
+                    bl_ans = read_blind_provider()
+                    if not bl_ans.ok:
+                        return 2, ("REFUSED: mod_pipeline.blind_provider could not be read (%s); not falling back to "
+                                   "Claude" % bl_ans.cause)
+                    pcfg = dict(cfg, blind_provider=bl_ans.value if bl_ans.kind == "value" else None)
+                blprov = blind_provider(pcfg, mod)
+                if blprov != DEFAULT_BUILD_PROVIDER:
+                    avail, details = check_provider_hosts(pcfg, mod, blprov, fx)
+                    if not avail:
+                        return 2, ("REFUSED: blind provider %s has no room and no sign-in on any permitted host (%s); "
+                                   "not falling back to Claude" % (blprov, details or "no permitted host signed in"))
+                    if "whole_send" in fx:
+                        do_send = fx["whole_send"]
+                    else:
+                        import whole_jobs as WJ
+                        do_send = WJ.send
+                    # A blind judge is never the holder: it opens JUDGE.<run> with zero holder packet, and its sealed
+                    # Steward's decisions stay out of the brief (delegation_policy.md §4).
+                    led = judge_open(root, mod, stage=stage, now=now, fx=fx)
+                    raw_brief = led["brief"].rstrip("\n") + "\n\n---\n\n" + brief_body
+                    handed, sealed, seal_err = prepare_blind_whole_brief(
+                        mod, f.get("cycle"), now, raw_brief, use_job_sealed=_takes(do_send, "sealed_steward"))
+                    if handed is None:
+                        ledger_after(root, st, mod, led, None, item, now, fx)
+                        return 2, seal_err
+                    try:
+                        res = send_mod_build(do_send, item, blprov, handed, mod, sealed_steward=sealed)
+                    except Exception as exc:  # noqa: BLE001 - never fall back to Claude
+                        res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+                    if isinstance(res, dict) and res.get("decision") == "queued":
+                        unit = res.get("unit")
+                        led_unit = unit or ("whole-job:" + item)
+                        ledger_after(root, st, mod, led, led_unit, item, now, fx)
+                        vid = "%s#%s" % (f.get("version"), f.get("visit_first"))
+                        s.setdefault("blind_auto", []).append({
+                            "visit_id": vid, "cycle": f.get("cycle"), "unit": unit, "item": item, "at": now,
+                            "cap_tokens": 0, "failed": None, "tries": 1, "filed": True, "never_started": False,
+                            "whole_job": True, "provider": blprov, "host": res.get("host"),
+                            "attempt": res.get("attempt"),
+                        })
+                        s.setdefault("pilot_launches", []).append({
+                            "at": now, "item": item, "unit": led_unit,
+                            "why": why, "stage": stage, "provider": blprov, "whole_job": True,
+                        })
+                        _write(p, st)
+                        return 0, "LAUNCHED %s (%s whole job): %s" % (mod, blprov, res.get("why") or "queued")
+                    ledger_after(root, st, mod, led, None, item, now, fx)
+                    rwhy = (res.get("why") if isinstance(res, dict) else None) or "whole-job send refused"
+                    return 2, "REFUSED: %s whole-job send on %s failed (%s); not falling back to Claude" % (
+                        blprov, item, rwhy)
             gkw = {}
             if stage == "in_game":      # a free game of the two, never "waiting for game" while one is free
                 game, whys = pick_game(cfg, fx.get("bridge"), "%s in-game visit (pilot-launch)" % mod)
@@ -7514,6 +7709,121 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 done.append(row)
             continue
         blind = row.get("stage") == "blind_challenge"
+        if blind and row.get("whole_job"):
+            prov = row.get("provider") or blind_provider(base, mod)
+            prior = row.get("retry_of") or {}
+            retry_kind = row.get("retry_kind")
+            tries = int(prior.get("tries") or 0) + (0 if retry_kind == "never_started" else 1)
+            if prior.get("item") and (retry_kind == "never_started"
+                                      or prior.get("filed", str(prior.get("failed") or "").startswith("filed "))):
+                item, filed = prior["item"], True
+                if retry_kind == "never_started":
+                    ok, text = True, "retrying %s on %s after hand-back" % (item, prov)
+                else:
+                    ok, text = do_publish(item)
+                    text = "retry %d of %s, filed earlier; %s" % (tries, item, text)
+            else:
+                item = blind_item_id(mod, row.get("cycle"), known)
+                title = ("%s Stages 4 and 5: blind challenge cycle %s, tests first, offline (launched by the Dispatch "
+                         "step)" % (mod, row.get("cycle")))
+                why = ("delegated: maturation_dispatch.py; blind cycle %s is owed (no cycle_%s folder), nothing live "
+                       "or recorded on it, the visit's first automatic cycle, measured %s" % (
+                           row.get("cycle"), row.get("cycle"), pac(now)))
+                if item:
+                    if _takes(do_file, "provider"):
+                        ok, text = do_file(item, title, why, provider=prov)
+                    else:
+                        ok, text = do_file(item, title, why)
+                else:
+                    ok, text = False, "no free item name"
+                filed = ok
+            led = None
+            res = None
+            seal_err = None
+            if ok:
+                raw_brief = (fx["brief"](root, mod) if "brief" in fx else M.brief_text(root, mod)[0])
+                if pilot_ledger(root, mod):
+                    try:
+                        led = judge_open(root, mod, stage="blind_challenge", now=now, fx=fx)
+                        raw_brief = led["brief"].rstrip("\n") + "\n\n---\n\n" + raw_brief
+                    except Exception as exc:  # noqa: BLE001 - refused judge shard never falls back to Claude
+                        seal_err = "REFUSED: %s's blind judge ledger launch failed: %s: %s" % (
+                            mod, type(exc).__name__, exc)
+                if seal_err is None:
+                    if "whole_send" in fx:
+                        do_send = fx["whole_send"]
+                    else:
+                        import whole_jobs as WJ
+                        do_send = WJ.send
+                    handed, sealed, seal_err = prepare_blind_whole_brief(
+                        mod, row.get("cycle"), now, raw_brief, use_job_sealed=_takes(do_send, "sealed_steward"))
+                if seal_err is not None:
+                    if led:
+                        ledger_after(root, st, mod, led, None, item, now, fx)
+                    row.update(decision="launch_failed", why=seal_err, need="%s: %s" % (mod, seal_err))
+                    continue
+                try:
+                    res = send_mod_build(do_send, item, prov, handed, mod, router_route=row.get("router_route"),
+                                         sealed_steward=sealed)
+                except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+                    res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+            if ok and isinstance(res, dict) and res.get("decision") == "queued":
+                unit = res.get("unit")
+                if led:
+                    led_unit = unit or ("whole-job:" + str(item))
+                    text = "%s; %s" % (text, ledger_after(root, st, mod, led, led_unit, item, now, fx))
+                book = s.setdefault("blind_auto", [])
+                if prior:
+                    book[:] = [x for x in book if not (
+                        x.get("cycle") == row.get("cycle") and x.get("visit_id") == row.get("visit_id")
+                        and (x.get("item") == prior.get("item") or x.get("unit") == prior.get("unit")))]
+                entry = {
+                    "visit_id": row.get("visit_id"), "cycle": row.get("cycle"),
+                    "unit": unit, "item": item, "at": now, "cap_tokens": 0, "failed": None,
+                    "tries": max(1, tries), "filed": filed, "never_started": False, "tried": None,
+                    "whole_job": True, "provider": prov, "host": res.get("host"), "attempt": res.get("attempt"),
+                }
+                if retry_kind == "killed" and prior.get("unit"):
+                    entry["killed_before"] = list(prior.get("killed_before") or []) + [prior["unit"]]
+                elif prior.get("killed_before"):
+                    entry["killed_before"] = list(prior["killed_before"])
+                book.append(entry)
+                row.update(decision="launched", unit=unit, item=item, provider=prov,
+                           why="%s; %s" % (text, res.get("why") or "queued"))
+                known.add(item) if isinstance(known, set) else None
+                done.append(row)
+            else:
+                if led:
+                    ledger_after(root, st, mod, led, None, item, now, fx)
+                rwhy = (res.get("why") if isinstance(res, dict) else None) or text or "whole-job send refused"
+                if _is_missing_provider(res, rwhy):
+                    stop_why = ("blind provider %s has no room and no sign-in on any permitted host (%s); "
+                                "not falling back to Claude" % (prov, rwhy))
+                    row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                            "key": "nosignin|blind|%s|%s" % (mod, prov), "why": stop_why}
+                    row.update(decision="provider_unavailable", why=stop_why, need="%s: %s" % (mod, stop_why))
+                elif AUT.transient(rwhy) and AUT.tries_left(cfg, mod, tries):
+                    book = s.setdefault("blind_auto", [])
+                    if prior:
+                        book[:] = [x for x in book if not (
+                            x.get("cycle") == row.get("cycle") and x.get("visit_id") == row.get("visit_id")
+                            and x.get("item") == prior.get("item"))]
+                    book.append({
+                        "visit_id": row.get("visit_id"), "cycle": row.get("cycle"),
+                        "unit": None, "item": item, "at": now, "cap_tokens": 0, "failed": rwhy,
+                        "tries": max(1, tries), "filed": filed, "never_started": True, "tried": None,
+                        "whole_job": True, "provider": prov,
+                    })
+                    row.update(decision="launch_retry",
+                               why="the blind %s whole-job send hit a transient fault (try %d of %d), the next "
+                                   "tick tries it again: %s" % (prov, tries, AUT.tries_most(cfg, mod), rwhy))
+                else:
+                    stop_why = "%s blind whole-job send on %s refused (%s); not falling back to Claude" % (
+                        prov, item, rwhy)
+                    row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                            "key": "refused|blind|%s|%s" % (mod, item), "why": stop_why}
+                    row.update(decision="launch_failed", why=stop_why, need="%s: %s" % (mod, stop_why))
+            continue
         cards = any(entry.get("cards") and (entry.get("unit") in (row.get("beside") or [])
                     or entry.get("version") and entry["version"] == row.get("version"))
                     for entry in s.get("launches") or [])
@@ -8111,6 +8421,7 @@ def reading(cfg, rows, now):
     return {"schema": 1, "at": now, "at_pac": pac(now), "enabled": bool(cfg.get("enabled")),
             "build_provider": cfg.get("build_provider"),
             "steward_provider": cfg.get("steward_provider"),
+            "blind_provider": cfg.get("blind_provider"),
             "idle_owed_max_min": mx, "idle_owed_mods": over, "idle_alarm_min": cfg.get("idle_alarm_min", 60),
             "launched": [{"mod": r["mod"], "unit": r.get("unit"), "item": r.get("item"),
                           **({"provider": r["provider"]} if r.get("provider") else {})} for r in rows
@@ -8120,7 +8431,8 @@ def reading(cfg, rows, now):
                                                        "non_claude_live", "idle_min", "stage_tokens", "stage_live",
                                                        "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
                                                        "launch", "pipeline_paused", "build_provider",
-                                                       "steward_provider", "stopped", "landing", "far_live")
+                                                       "steward_provider", "blind_provider", "stopped", "landing",
+                                                       "far_live")
                                 if k not in ("non_claude_live", "stopped", "landing", "far_live") or r.get(k)}
                      for r in rows}}
 
@@ -9341,6 +9653,19 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             for m in cfg.get("advancing") or []:
                 holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "steward_provider: %s" % sp_ans.cause,
                                              "unreadable": True})
+    # `mod_pipeline.blind_provider`: read fresh from the control store unless cfg or fx supplies it; an unreadable
+    # store holds every advancing mod rather than falling back to Claude.
+    if "blind_provider" in fx:
+        bl_val = fx["blind_provider"]() if callable(fx["blind_provider"]) else fx["blind_provider"]
+        cfg = dict(cfg, blind_provider=bl_val)
+    elif "blind_provider" not in cfg:
+        bl_ans = read_blind_provider()
+        if bl_ans.ok:
+            cfg = dict(cfg, blind_provider=bl_ans.value if bl_ans.kind == "value" else None)
+        else:
+            for m in cfg.get("advancing") or []:
+                holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "blind_provider: %s" % bl_ans.cause,
+                                             "unreadable": True})
     # `mod_pipeline.auto_max_live`: apply the account manager's live-run count to `cfg` (never to `shipped`, so
     # maturation_hands.observe records only genuine hand edits to control.db mod_pipeline.max_live).
     live_count_info = resolve_effective_max_live(cfg, now, fx)
@@ -9657,6 +9982,9 @@ def _launch_kind(cfg, r, root=None):
                 cfg.get("cap_tokens"), "rule": "cert_red_decide"}
     if r.get("whole_job"):
         p = r.get("provider") or "gemini"
+        if r.get("stage") == "blind_challenge":
+            return {"kind": "blind_judge (%s whole job)" % p, "model": p, "cap_tokens": 0,
+                    "rule": "decide_blind (mod_pipeline.blind_provider)"}
         return {"kind": "builder (%s whole job)" % p, "model": p, "cap_tokens": 0,
                 "rule": "decide (offline build, mod_pipeline.build_provider)"}
     stage = r.get("stage")

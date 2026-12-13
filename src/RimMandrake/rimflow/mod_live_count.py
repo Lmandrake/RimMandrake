@@ -632,6 +632,9 @@ def _mod_wants_claude_slot(row: dict) -> bool:
         return False
     if _claude_live_count(row) > 0:
         return False
+    blp = str(row.get("blind_provider") or "").strip().lower()
+    if row.get("stage") == "blind_challenge" and blp in ("gemini", "codex"):
+        return False
     if dec in WAITING_DECISIONS:
         return True
     klass = str(row.get("klass") or "")

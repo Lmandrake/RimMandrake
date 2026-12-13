@@ -4163,6 +4163,21 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
                        "mod_pipeline.build_provider claude --why \"...\"" % (prov, mod, prov, prov, prov)), None
         import mod_model as MM
         text = MM.with_fanout(text, model)
+    if f.get("stage") == "blind_challenge" and not session:
+        # Fresh blind cycles obey mod_pipeline.blind_provider; resuming a voided Claude judge session stays Claude.
+        import maturation_dispatch as MD
+        bl_ans = MD.read_blind_provider()
+        if not bl_ans.ok:
+            return 2, ("REFUSED: mod_pipeline.blind_provider could not be read (%s); not starting a Claude blind "
+                       "judge" % bl_ans.cause), None
+        bl_val = bl_ans.value if bl_ans.kind == "value" else None
+        blprov = MD.blind_provider({"blind_provider": bl_val}, mod)
+        if blprov != MD.DEFAULT_BUILD_PROVIDER:
+            return 2, ("REFUSED: mod_pipeline.blind_provider is %s; blind cycles for %s go to %s as whole jobs, not "
+                       "Claude\nREPAIR: send it as a %s whole job (the dispatcher tick does this itself: "
+                       "maturation_dispatch.decide_blind orders the route to %s); to run it on Claude instead: "
+                       "./pipe set mod_pipeline.blind_provider claude --why \"...\""
+                       % (blprov, mod, blprov, blprov, blprov)), None
     if preface:
         text = preface.rstrip("\n") + "\n\n---\n\n" + text
     if reconcile:

@@ -1732,7 +1732,7 @@ def climb_routed(cst, iid, ended, now, fx=None):
     if d["provider"] != "claude":
         queue_routed(cst, iid, d["provider"], d["model"], None, now, brief=request.get("brief") or "",
                      sandbox=request.get("sandbox"), paths=request.get("paths"), build_mod=request.get("build_mod"),
-                     effort=d["effort"])
+                     effort=d["effort"], sealed_steward=request.get("sealed_steward"))
         cst["items"][iid].update(routes_tried=d["tried"], climb=rec["climb"], voids=rec.get("voids", 0))
         cst["items"][iid]["why"] = "climbed: " + d["why"]
     else:
@@ -2401,7 +2401,7 @@ def hand_facts(iid, now, families=None):
 
 
 def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=None, cfg=None, fx=None, now=None,
-         routed=False, host=None, build_mod=None):
+         routed=False, host=None, build_mod=None, sealed_steward=None):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
 
@@ -2507,7 +2507,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
             except ValueError as exc:
                 return refuse(str(exc))
             queue_routed(cst, iid, provider, model, host, now, brief=brief, sandbox=sandbox, paths=paths,
-                         build_mod=build_mod, effort=effort)
+                         build_mod=build_mod, effort=effort, sealed_steward=sealed_steward)
             persist = lambda: LD._write(path, st)
             persist()
             try:
@@ -2543,7 +2543,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
 
 
 def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None, paths=None, build_mod=None,
-                 effort=None):
+                 effort=None, sealed_steward=None):
     """Write one routed whole-job request in the lane state (`queued`, waiting for pickup): the record that `send`
     (`work_router.py send`) writes, and that the ticket lane writes for a ticket the router's plan gave to Gemini or
     Codex (list_dispatch.router_sends). dispatch_queued picks it up; every applied tick tries it again. -> the record."""
@@ -2568,6 +2568,8 @@ def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None
         request["build_mod"] = build_mod
     if effort:          # named effort from router or climb (Codex: model_reasoning_effort; Gemini's is in its model id)
         request["effort"] = effort
+    if sealed_steward:  # blind cycle's sealed Steward's decisions (written to {job}/steward_decisions.sealed.md, never prompt.md)
+        request["sealed_steward"] = sealed_steward
     recs = cst.setdefault("items", {})
     recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
                      whole=True, request=request)

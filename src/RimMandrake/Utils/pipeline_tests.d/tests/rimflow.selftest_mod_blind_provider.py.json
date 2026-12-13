@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_blind_provider.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/mod_live_count.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/selftest_mod_blind_provider.py",
+    "design/specs/2026-12-12-mod-blind-provider/boundary.md"
+  ],
+  "_why": "Maturation blind cycle provider (mod_pipeline.blind_provider) whole-job routing outside Claude slots with blind review independence"
+}

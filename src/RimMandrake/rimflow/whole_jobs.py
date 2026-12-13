@@ -68,15 +68,18 @@ def request(host, command, packet=None):
     return result
 
 
-def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None):
-    """build_mod: the mod of a Stage 3 build that the Maturation tick sends; the route never places it on the Work
-    Desktop (place)."""
+def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None, sealed_steward=None):
+    """build_mod: the mod of a Stage 3 build or blind cycle that the Maturation tick sends; the route never places it
+    on the Work Desktop (place). sealed_steward: optional sealed Steward's decisions text for a blind cycle, written
+    to {job}/steward_decisions.sealed.md outside prompt.md so the blind judge never reads it before lane 1."""
     if local_host() == ARCH:
         return CL.send(item, brief, sandbox, provider=provider, model=model, routed=True, host=host,
-                       build_mod=build_mod)
+                       build_mod=build_mod, sealed_steward=sealed_steward)
     packet = dict(item=item, provider=provider, brief=brief, host=host, sandbox=sandbox, model=model)
     if build_mod:
         packet["build_mod"] = build_mod
+    if sealed_steward:
+        packet["sealed_steward"] = sealed_steward
     return request(ARCH, "send", packet)
 
 
@@ -733,6 +736,8 @@ def run(packet):
             if packet.get(name):
                 (job / f"{name}.txt").write_text(str(packet[name]) + "\n", encoding="utf-8")
     (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
+    if packet.get("sealed_steward"):
+        (job / "steward_decisions.sealed.md").write_text(str(packet["sealed_steward"]), encoding="utf-8")
     meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now,
                 **({"effort": packet.get("effort")} if packet.get("effort") else {}))
     if provider == "gemini":
