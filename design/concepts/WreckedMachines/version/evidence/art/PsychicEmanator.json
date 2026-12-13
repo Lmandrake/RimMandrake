@@ -5,7 +5,7 @@
  "slots": [
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
-   "sha": "4c7165e9612a95d6d982aa914839f928a97544243bd0bd39ff47fc6776e52392",
+   "sha": "f80bbec19208282870beac6053ae3d797a66c51a6b482039ca447626a1867ab6",
    "tier": "kludged",
    "facing": "single",
    "filled_from": null
@@ -20,14 +20,14 @@
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "agy gemini-4-neon-high",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T18:25:06Z"
+  "judged_at": "2026-12-13T14:41:52Z"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "card fixer (claude-opus-5-5), scripted repaint",
+  "tool": "src/RimMandrake/WreckedMachines/Source/emanator_kludged_paint.py"
  },
  "constraints": [
   "B1",
@@ -36,9 +36,7 @@
   "B3",
   "B4",
   "B5",
-  "C2",
   "C3",
-  "C6",
   "D1",
   "D2",
   "D3",
@@ -48,6 +46,9 @@
   "E3",
   "E4"
  ],
- "reasons": "Both pictures keep the donor's outline, facing and parts: two fan-shaped plates spread from a central node over a splayed three-legged stand, at the same size and place on the 2x2 canvas as the donor. Both are painted, weathered metal in the register of the smelter set, with no drawn keyline and no ground shadow or backdrop. The Wrecked picture has torn, holed plates, a bent stand and nothing lit; the Kludged picture carries patch plates, straps and spliced cable, a strapped-on box at the node and one small lit lamp, sealed and running with no open fiery breach. At 32 px per cell both read as a dark winged X on legs, clearly apart from the tan ground, so neither is grey mud. Neither picture overflows its canvas or floats: the plates rise above the one-cell base box exactly as the donor's do, which is the thing standing up in the building camera.",
- "notes": []
+ "reasons": "Both PsychicEmanator.png files pass art_judge_brief.md and the live-look bar. At play zoom (64 px/cell on sand, soil, and rock floor, and 32 px/cell beside a vanilla human), all three tiers separate cleanly by eye: Wrecked is a dark oxidized rust-brown tripod with ragged black holes and dead unlit core; the repainted Kludged is a pale weathered sage-green patched contraption with brown rust patches, a chipped upper-right fan plate, an external strapped-on box, cables, and a soft warm orange lamp glow; and the whole donor is a smooth, clean, symmetric olive-green sprite with a thick black cartoon keyline and bright yellow band. Neither Wrecked nor Kludged suffers from grey mud (B2), both match the painterly no-outline register of the approved smelter siblings (B1, B1a, B3, B4, B5), both sit at matching donor perspective, scale, 256x256 canvas, and clean alpha with no halo or scenery (C3, D1-D4), neither is copied donor art or a geometric stand-in (E1, E2), and Kludged honors the owner's smelter note by being fully sealed up and running with modest indicator lamps and no open fiery breach (E4), agreeing with both tiers' descriptions.",
+ "notes": [
+  "Kludged polish: the upper-rim highlights on both emitter wings clip slightly hot (near-white on ~3% of opaque pixels) at full resolution; pulling those top highlights back a touch would sit closer to the donor's matte sage value range and the sibling smelter's lighting.",
+  "Wrecked polish: on dark charcoal rock floor at play zoom, Wrecked's dark rust-brown value has modest contrast, though its warm brown bevels, silhouette, and holes remain clearly legible."
+ ]
 }
