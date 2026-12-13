@@ -35,7 +35,11 @@ def settled_context(native):
     not the pixels: animated water shimmers between two captures of one paused rect (measured 2026-12-12 on ArchBig: 247,322 of
     5,017,600 pixels differed, by at most 25 of 255), and an exact pixel match stopped every look with a water rect as 'the native
     scene inputs changed after scope was computed'. A change of tick, state read, fingerprint or capture size still differs."""
+    if not isinstance(native, dict) or 'captures' not in native:
+        return native
     out = dict(native)
-    out['captures'] = [dict(c, pixels={'size': c['pixels'].get('size')}) if isinstance(c.get('pixels'), dict) else c
-                       for c in native.get('captures') or ()]
+    if isinstance(native['captures'], (list, tuple)):
+        out['captures'] = [dict(c, pixels={'size': c['pixels'].get('size')})
+                           if isinstance(c, dict) and isinstance(c.get('pixels'), dict) else c
+                           for c in native['captures']]
     return out

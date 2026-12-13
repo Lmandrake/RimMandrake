@@ -58,7 +58,7 @@ class Cases(unittest.TestCase):
             self.row(root,b,'B-refuse','REFUSE')
             self.assertEqual(J._prior_look_passes(str(root),'InputFixture','live_game','0.1.0',scene_input=a)['bar']['look_id'],'A')
     def test_reuse_returns_the_original_seal_and_rejects_stale_inputs(self):
-        native=self.context();contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+        native=self.context(captures=[{'name':'original','state':None,'pixels':{'size':[2,2],'rgba_sha256':'pix-a'}}]);contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
         class Bridge:
             def look_input_context(self):return copy.deepcopy(native)
         with tempfile.TemporaryDirectory() as t:
@@ -77,6 +77,9 @@ class Cases(unittest.TestCase):
                     J.reusable_live_look(t,'InputFixture','a'*40,**dict(kwargs,mod_list_hash=None))
                 with patch.object(J,'_bar_words',return_value={'bar':'changed locked words'}):
                     self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
+                native['captures'][0]['pixels']['rgba_sha256']='pix-b'
+                self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
+                native['captures'][0]['pixels']['rgba_sha256']='pix-a'
                 native['native']['health']=0
                 self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
                 native['native']['health']=100
@@ -153,6 +156,9 @@ class Cases(unittest.TestCase):
     def test_absent_or_caller_supplied_context_cannot_make_a_digest(self):
         for value in (None,{},[],float('nan')):
             with self.assertRaises((ValueError,TypeError)):I.identity('scene',{'bars':['bar']},value,criteria={'bar':'locked words'})
+            with self.assertRaises((ValueError,TypeError)):I.identity('scene',{'bars':['bar']},I.settled_context(value),criteria={'bar':'locked words'})
+        self.assertNotEqual(I.settled_context({}),I.settled_context({'captures':[]}))
+        self.assertEqual(I.settled_context({'captures':[None]}),{'captures':[None]})
         with self.assertRaisesRegex(J.Refused,'program computes'):
             J.look('/fixture','InputFixture','live_game','a'*40,'opus',None,router_fx={'binds':False},look_options={'scene_input':'caller-forced-new-digest'})
     def test_native_scene_change_after_scope_refuses_before_model(self):
@@ -171,19 +177,28 @@ class Cases(unittest.TestCase):
     def test_water_shimmer_between_two_captures_is_not_a_scene_change(self):
         def ctx(h,size=(2,2),health=100):
             return dict(self.context(),native={'health':health},captures=[{'name':'water','state':None,'pixels':{'size':list(size),'rgba_sha256':h}}])
+        contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+        exact_a=I.identity('scene-A',contract,ctx('shimmer-a'),criteria={'bar':'locked words'})
+        exact_b=I.identity('scene-A',contract,ctx('shimmer-b'),criteria={'bar':'locked words'})
+        self.assertNotEqual(exact_a,exact_b)
         for second,refuses in ((ctx('shimmer-b'),False),(ctx('shimmer-b',health=0),True),(ctx('shimmer-b',size=(3,3)),True)):
             calls=[]
+            seen_inputs=[]
             class Bridge:
                 def look_input_context(self):
                     calls.append(1);return copy.deepcopy(ctx('shimmer-a') if len(calls)==1 else second)
             with tempfile.TemporaryDirectory() as t:
-                contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+                def inputs(root,mod,kind,commit,**kw):
+                    seen_inputs.append(kw.get('scene_input'))
+                    return {},['bar'],{'bar':'locked words'}
                 def runlook(root,req,room,scope,role,bars,judge,**kw):
+                    seen_inputs.append(kw.get('scene_input'))
                     launch=J.judge_launch_spec(room,'live_game',model='opus')
                     return judge({'bars':bars,'look_id':'fixture','files':[]},launch,None)
-                with patch.object(J,'look_inputs',return_value=({},['bar'],{'bar':'locked words'})),patch.object(J,'_commit_json',return_value={'bars':[]}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}),patch.object(J,'look_store',return_value=t),patch.object(J,'_room_parent',return_value=t),patch.object(J,'run_look',side_effect=runlook),patch.object(J,'_judge_process',side_effect=StopIteration('reached the judge')):
+                with patch.object(J,'look_inputs',side_effect=inputs),patch.object(J,'_commit_json',return_value={'bars':[]}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}),patch.object(J,'look_store',return_value=t),patch.object(J,'_room_parent',return_value=t),patch.object(J,'run_look',side_effect=runlook),patch.object(J,'_judge_process',side_effect=StopIteration('reached the judge')):
                     with self.assertRaisesRegex(J.CouldNotLook if refuses else StopIteration,'changed after scope' if refuses else 'reached the judge'):
                         J.look(t,'InputFixture','live_game','a'*40,'opus',None,scene='scene-A',router_fx={'binds':False},look_options={'bridge':Bridge(),'scene_contract':contract,'deployed_build':'same-build','mod_list_hash':'same-list'})
+                self.assertEqual(seen_inputs,[exact_a,exact_a])
     def test_ordinary_native_producer_context_contains_pixels_and_reads(self):
         with tempfile.TemporaryDirectory() as t:
             png=Path(t,'capture.png');Image.new('RGBA',(2,2),(1,2,3,255)).save(png)
