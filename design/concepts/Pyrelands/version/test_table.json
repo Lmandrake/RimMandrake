@@ -305,11 +305,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.68,
+    "seconds": 7.44,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-13T04:17:38Z",
+    "at": "2026-12-13T06:06:45Z",
     "result": "PASS",
-    "build": "a2f37ca3add491236e85",
+    "build": "38e51f072ced4052b42f",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
     "margins": []
    }
@@ -327,11 +327,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.12,
+    "seconds": 0.04,
     "last": "selftest_pyrelands_fruit_clear: PASS",
-    "at": "2026-12-12T07:08:21Z",
+    "at": "2026-12-13T06:06:45Z",
     "result": "PASS",
-    "build": "b2829ea0571c96bb8fc9",
+    "build": "97949ac7b8f4e3f0e3c7",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fruit_clear.py",
     "margins": []
    }
@@ -1629,11 +1629,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.64,
+    "seconds": 1.76,
     "last": "PASS",
-    "at": "2026-12-13T04:17:40Z",
+    "at": "2026-12-13T06:06:47Z",
     "result": "PASS",
-    "build": "cfe74700f66219fc9387",
+    "build": "dfd4de2925ca39ce0a50",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -1656,11 +1656,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.63,
+    "seconds": 5.91,
     "last": "selftest_pyrelands_venom_staging: 0 of 76 checks failed",
-    "at": "2026-12-13T04:17:47Z",
+    "at": "2026-12-13T06:06:52Z",
     "result": "PASS",
-    "build": "835bdd9f72516e173046",
+    "build": "c224e3fa6260a5cd6fff",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
     "margins": []
    },
@@ -1711,11 +1711,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.13,
+    "seconds": 0.05,
     "last": "selftest_pyrelands_walk_small: 0 of 61 checks failed",
-    "at": "2026-12-12T07:08:28Z",
+    "at": "2026-12-13T06:06:52Z",
     "result": "PASS",
-    "build": "4771e8f13374e39ffe6e",
+    "build": "873aa7eb6c498f925b3f",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_walk_small.py",
     "margins": []
    }
