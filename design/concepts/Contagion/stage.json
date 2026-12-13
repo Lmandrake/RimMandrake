@@ -359,10 +359,17 @@
     "ref": "run rm-role-designer-1797205621",
     "stage": 5,
     "tokens": 4000000
+   },
+   {
+    "at": "2026-12-13T23:55:02Z",
+    "kind": "unmeasured",
+    "ref": "run rm-role-designer-1797205874",
+    "stage": 5,
+    "tokens": 4000000
    }
   ],
   "reserve": 60000,
-  "spent": 24266153
+  "spent": 28266153
  },
  "coverage_releases": [
   {
@@ -1105,6 +1112,31 @@
    "stage": 5,
    "what": "void_system",
    "why": "run rm-role-designer-1797205621: the unit ended with no claude result of its own; its rejection spends no retry"
+  },
+  {
+   "at": "2026-12-13T23:52:42Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "24266153 of 4000000 spent; run rm-role-designer-1797205874 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-13T23:52:42Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1797205874, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-13T23:55:02Z",
+   "stage": 5,
+   "void_system": "the unit ended with no claude result of its own",
+   "what": "retry",
+   "why": "run rm-role-designer-1797205874 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-13T23:55:02Z",
+   "stage": 5,
+   "what": "void_system",
+   "why": "run rm-role-designer-1797205874: the unit ended with no claude result of its own; its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1469,6 +1501,16 @@
    "at": "2026-12-13T23:51:19Z",
    "outcome": "rejected",
    "run": "rm-role-designer-1797205621",
+   "stage": 5,
+   "void_system": "the unit ended with no claude result of its own",
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
+  },
+  {
+   "at": "2026-12-13T23:55:02Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1797205874",
    "stage": 5,
    "void_system": "the unit ended with no claude result of its own",
    "why": [
