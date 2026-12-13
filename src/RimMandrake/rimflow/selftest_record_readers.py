@@ -131,10 +131,57 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
     chk(lambda: seen == [REAL], "return_all returns the record's clone and none named by a sign-of-life file (%s)" % seen)
 
 
+def t_all_records_in_a_tick_scope_reads_each_record_once():
+    """Inside a tick scope the maturation tick's two readers (maturation_now.live_facts and maturation_autonomy.ticket_runs)
+    read the folder 3.7 times: 8,523 record reads and a stat each on /mnt/d (5.7 s of a 54 s tick, Archmagi 2026-12-13).
+    The snapshot is kept while the folder's listing and modification time stand; each caller gets its own copies."""
+    import detached_helper as DH
+    import tick_scope as TS
+    import time
+    reads = []
+    real = DH.read_record
+
+    def counting(u, root=None, **kw):
+        reads.append(u)
+        return real(u, root, **kw)
+    with patch.object(DH, "read_record", counting):
+        with TS.scope():
+            first = [r["unit"] for r in DH.all_records()]
+            n1 = len(reads)
+            second = [r["unit"] for r in DH.all_records()]
+            n2 = len(reads)
+            mine = list(DH.all_records())
+            mine[0]["status"] = "changed by a caller"
+            theirs = [r["status"] for r in DH.all_records()]
+            time.sleep(0.05)
+            DH.write_record({"unit": "rm-detached-bench-late-1799999800", "item": "ITEM_LATE", "status": "running",
+                             "at": NOW - 10})
+            after = sorted(r["unit"] for r in DH.all_records())
+            bad = []
+            _put("rm-detached-bench-torn-1799999901.json", "{")
+            list(DH.all_records(unreadable=bad.append))
+            list(DH.all_records(unreadable=bad.append))
+            os.remove(os.path.join(DH.runs_dir(), "rm-detached-bench-torn-1799999901.json"))
+        n_scope = len(reads)
+        list(DH.all_records())
+        list(DH.all_records())
+        n_out = len(reads) - n_scope
+    chk(lambda: first == second == [REAL] and n1 >= 1 and n2 == n1,
+        "a second all_records pass in a tick scope reads no record again (%d then %d reads)" % (n1, n2 - n1))
+    chk(lambda: theirs == ["finished"], "a caller that changes a record it was given changes no other caller's (%s)" % theirs)
+    chk(lambda: after == sorted([REAL, "rm-detached-bench-late-1799999800"]),
+        "a record written during the scope is read at once (%s)" % after)
+    chk(lambda: bad == ["rm-detached-bench-torn-1799999901.json"] * 2,
+        "an unreadable record is named on every pass, kept or not (%s)" % bad)
+    units = len(DH.record_units())
+    chk(lambda: n_out == 2 * units,
+        "outside a tick scope each pass reads every record (%d reads for two passes of %d)" % (n_out, units))
+
+
 def main():
     plant()
     for t in (t_a_record_is_named_by_its_unit, t_all_records_reads_only_records,
-              t_every_reader_of_the_folder_skips_other_writers_files):
+              t_every_reader_of_the_folder_skips_other_writers_files, t_all_records_in_a_tick_scope_reads_each_record_once):
         try:
             t()
         except Exception as e:  # noqa: BLE001

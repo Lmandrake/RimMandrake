@@ -68,10 +68,12 @@ import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LA
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import argparse
 import contextlib
+import copy
 import fcntl
 import glob
 import json
 import maturation_read_cache
+import tick_scope
 from enomem_read import retry_read
 import os
 import re
@@ -586,13 +588,38 @@ def record_units(root=None, *, create=True):
 def all_records(root=None, unreadable=None, *, create=True):
     """Each run record in the folder. A file named as a record that cannot be read or parsed goes to
     `unreadable(name)`; one that parses but does not name its unit is not a record, and is not looked at, like every
-    other writer's file. An OSError when the folder cannot be listed."""
-    for u in record_units(root, **({} if create else {"create": False})):
-        rec = read_record(u, root, **({} if create else {"create": False}))
-        if is_record(rec, u):
-            yield rec
-        elif rec is None and unreadable is not None:
-            unreadable(u + ".json")
+    other writer's file. An OSError when the folder cannot be listed.
+    Inside a tick scope (tick_scope.py) the folder is read once while it stands: the maturation tick asks for every record
+    about 3.7 times (8,523 record reads, each a stat on /mnt/d, 5.7 s of a 54 s tick, Archmagi 2026-12-13). The snapshot is
+    kept while the folder's listing of records and its modification time stand: a writer's replace, create or delete of a
+    record changes one of them. A caller gets its own copy of each record. Outside a scope every pass reads every record."""
+    kw = {} if create else {"create": False}
+    units = record_units(root, **kw)
+    if not tick_scope.active():
+        for u in units:
+            rec = read_record(u, root, **kw)
+            if is_record(rec, u):
+                yield rec
+            elif rec is None and unreadable is not None:
+                unreadable(u + ".json")
+        return
+
+    def make():
+        recs, bad = [], []
+        for u in units:
+            rec = read_record(u, root, **kw)
+            if is_record(rec, u):
+                recs.append(rec)
+            elif rec is None:
+                bad.append(u + ".json")
+        return recs, bad
+    folder = runs_dir(root) if create else runs_dir(root, create=False)
+    recs, bad = tick_scope.kept(("all_records", folder, tuple(units)), [folder], make)
+    if unreadable is not None:
+        for name in bad:
+            unreadable(name)
+    for rec in recs:
+        yield copy.deepcopy(rec)
 
 
 # One item has one live run, on whichever machine it runs (RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST).
