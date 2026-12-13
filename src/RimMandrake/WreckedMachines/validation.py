@@ -2628,10 +2628,17 @@ STATE_TOOLS_ALLOWED = ("jawa/designate_batch", "jawa/install_blueprint", "rimwor
                        "jawa/set_terrain_designation", "jawa/blueprint_place")
 
 
-def _whole_start(t, sid):
-    ld = t.bridge_call("rimworld/load_game_ready", saveName=WHOLE_START_SAVE, timeoutMs=240000)
+def _foreign_save(t, name, made_by, **load_args):
+    """Load a save that this range does not make (a save of play, a save made before the mod). A save not yet made spoils the scene
+    (UNMEASURED); it is no failure of the mod's bar (the rule "spoiled is not failed": sc_whole_journey read FAIL for it, 2026-12-12)."""
+    ld = t.bridge_call("rimworld/load_game_ready", saveName=name, timeoutMs=240000, **load_args)
     if t._guard() and not (ld or {}).get("success", False):
-        raise ExpectationFailed("start: the starting save %s of play is not there (owed at the first visit): %s" % (WHOLE_START_SAVE, str(ld)[:120]))
+        raise ExpectationFailed("UNMEASURED: the save %s did not load (%s); it is made by: %s" % (name, str(ld)[:120], made_by))
+    return ld
+
+
+def _whole_start(t, sid):
+    _foreign_save(t, WHOLE_START_SAVE, "play, at the first visit (nothing placed by hand)")
     ms = _start(t, sid)
     started = [p for k in ms for _, p in _projects(t, k) if _researched(t, p)]
     if started:
@@ -3257,11 +3264,7 @@ def scene_old_save(t):
         if _live(t):
             _proof(t, "Loaded")                  # this mod is loaded: its proof type answers
             t.bridge_call("jawa/drain_log", limit=2000)                     # what came before the load is not this scene's
-            ld = t.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, ignoreModCompatibility=True,
-                               timeoutMs=240000) or {}
-            if not ld.get("success", False):
-                raise ExpectationFailed("start: the old save %s did not load (%s); make it first: %s"
-                                        % (OLD_SAVE_NAME, str(ld)[:160], OLD_SAVE_MAKER))
+            _foreign_save(t, OLD_SAVE_NAME, OLD_SAVE_MAKER, ignoreModCompatibility=True)
             _proof(t, "Loaded")
             if _loaded(t, "mandrake.rm.wreckedmachines") is not True:
                 raise ExpectationFailed("start: this mod is not in the loaded list after the load")
