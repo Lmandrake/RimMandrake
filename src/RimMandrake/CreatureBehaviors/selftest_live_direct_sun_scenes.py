@@ -51,13 +51,14 @@ class Fake:
         s.rocks = set(); s.masts = set(); s.awnings = set(); s.trees = set(); s.lamps = set()
         s.sand = set(); s.paved = set(); s.worn = set(); s.goggles = set(); s.drafted = set()
         s.things = {}; s.panels = {}; s.harroks = set(); s.saves = {}; s.ticks = 0
-        s.colonists = set(); s.idle = {}; s.big_trees = set()
+        s.colonists = set(); s.idle = {}; s.big_trees = set(); s.kinds = {}; s.lamp_on = set()
         # the clock: test maps were generated at local night in visit 1 (hour 2.6); vanilla's sky glow follows it
         s.clock = 500000; s.hour = 2.6
     def day(s): return 6.0 <= s.hour <= 18.0
     def on(s, f, d=True): v = s.set.get(f); return d if v is None else v.lower() == 'true'
     def elev(s): return 90.0 - abs((s.tile if s.tile is not None else 45) - 90.0)
     def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0
+    def open_hot(s, pid): return s.elev() > 10 and s.biome != 'IceSheet'   # RM_ShadeHop.OpenSunIsHot of a herd animal
     def lee_len(s, h=1.0, at_least=0):
         # the real cast (RM_SunHeatMath.CastInto): the k-th cell down-sun is reached at t = k - 0.5 and is full shade
         # while t <= 0.75 x the shadow's length h x cot E, so a 1.0 wall at E 74.5 throws no lee (DirectSun visit 1:
@@ -136,6 +137,8 @@ class Fake:
         if tool == 'jawa/static_call':
             m = kw['method']
             if m.startswith('get_'): return {'success': True, 'result': 'True'}
+            if m == 'OpenSunIsHot':
+                return {'success': True, 'result': 'True' if s.open_hot(kw['args'].split('|')[0]) else 'False'}
             if m == 'SunOffsetFor':
                 pid = kw['args'].split('|')[0]
                 return {'success': True, 'result': '%.4f' % s.pawn_offset(pid)}
@@ -257,18 +260,28 @@ class Fake:
             return {'success': True}
         if tool == 'jawa/set_plants':
             for d, (x, z, w, h) in rects(kw['ops']):
+                pts = {(x + i, z + j) for i in range(w) for j in range(h)}
+                if kw.get('clearFirst', True) and d != 'CLEAR':   # the real tool clears the whole rect first
+                    s.trees.difference_update(pts)
+                    for k in [k for k, v in s.things.items() if k.startswith('C') and v[:2] in pts]:
+                        del s.things[k]
+                if d.startswith('Plant_') and not d.startswith('Plant_Tree') and any(
+                        k.startswith('C') and v[:2] in pts for k, v in s.things.items()):
+                    continue   # clearFirst=false sows additively: a cell that holds a plant refuses another
                 if d == 'CLEAR':
                     pts = {(x + i, z + j) for i in range(w) for j in range(h)}
                     s.trees -= pts
                 elif d.startswith('Plant_Tree'):
                     # a staged pine is grown and drawn 3 cells (the scenes' hc 0.5 x 3.0): a full 3 x 3 crown
                     s.trees.add((x, z)); s.big_trees.add((x, z)); s.n += 1; s.things['T%d' % s.n] = (x, z, d)
+                elif d.startswith('Plant_') and any(abs(x - a) <= 1 and abs(z - b) <= 1 for a, b in s.tents):
+                    pass   # the game sows no plant under a building (a 3 x 3 shade tent's footprint)
                 elif d.startswith('Plant_'): s.n += 1; s.things['C%d' % s.n] = (x, z, d)
             return {'success': True, 'planted': 1}
         if tool == 'jawa/spawn_pawn':
             out = []
             for i in range(kw.get('count', 1)):
-                s.n += 1; pid = 'P%d' % s.n; s.pos[pid] = (kw['x'], kw['z']); out.append({'id': pid})
+                s.n += 1; pid = 'P%d' % s.n; s.pos[pid] = (kw['x'], kw['z']); out.append({'id': pid}); s.kinds[pid] = kw.get('kindDef')
                 if kw.get('kindDef') == 'RM_Harrok': s.harroks.add(pid)
                 if kw.get('kindDef') == 'Colonist': s.colonists.add(pid)
             return {'success': True, 'pawns': out}
@@ -278,6 +291,8 @@ class Fake:
                 else: s.worn.add(kw['pawn'])
             return {'success': True}
         if tool == 'jawa/set_draft':
+            if kw['pawnId'] in s.harroks:   # the real tool: an animal has no Pawn_DraftController
+                return {'success': False, 'message': "'%s' has no Pawn_DraftController (not draftable)." % kw['pawnId']}
             (s.drafted.add if kw['drafted'] else s.drafted.discard)(kw['pawnId']); return {'success': True}
         if tool == 'jawa/pawn_get':
             i = kw['pawn']
@@ -318,6 +333,7 @@ class Fake:
         if tool == 'jawa/list_things':
             dn = kw.get('defName')
             if dn == 'SolarGenerator': return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.panels.items()]}
+            if dn == 'SunLamp': return {'success': True, 'things': [{'id': 'L_%d_%d' % c, 'x': c[0], 'z': c[1]} for c in sorted(s.lamps)]}
             if dn: return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.things.items() if v[2] == dn]}
             if kw.get('rect'): return {'success': True, 'things': []}
             return {'success': True, 'things': [{'id': 'TREE_%d_%d' % (x, z), 'def': 'RM_Veluthar' if (x, z) in s.big_trees else 'Plant_TreeOak',
@@ -343,7 +359,9 @@ class Fake:
             if v:
                 c = (v[0], v[1]); cell = s.cell(c)
                 own_tree = v[2].startswith('Plant_Tree')
-                lamp_near = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps)
+                # a sun lamp lights only when powered: no generator stands in a scene (DirectSun rehearsal on Steve1
+                # 2026-12-12: the lamp row grew at 16 %, the lee's rate, against the open's 40 %)
+                lamp_near = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps & s.lamp_on)
                 sh = 0.0 if own_tree else cell['shade']
                 share = 1.0 if (lamp_near or not (s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'))) else (1.0 - 0.6 * sh)
                 if not s.day() and not lamp_near: share = 0.0     # resting: vanilla's sky glow is 0 at local night
@@ -352,6 +370,11 @@ class Fake:
                     lines.append('Shaded (%s): gets %.0f%% of the sun\'s light' % (cell['cause'], 100 * share))
                 return {'success': True, 'things': [{'inspect': lines}]}
             return {'success': True, 'things': [{'inspect': ['Growth: 30%', 'Growth rate: 100%']}]}
+        if tool == 'jawa/power_net':
+            c = tuple(int(v) for v in kw['thing'].split('_')[1:3])
+            if kw.get('forcePowerOn') is not None and c in s.lamps:
+                (s.lamp_on.add if kw['forcePowerOn'] else s.lamp_on.discard)(c)
+            return {'success': True, 'isPowerTrader': True, 'powerOnAfter': c in s.lamp_on, 'powerOnBefore': c in s.lamp_on}
         if tool == 'jawa/architect_designator_visible': return {'success': True, 'rows': [{'drawn': s.on('decoyShadeEnabled', False)}]}
         if tool == 'jawa/get_roof_batch':
             if s.mroof_thick or s.mroof_thin:
@@ -558,6 +581,239 @@ class Forge:
         raise AssertionError(tool)
 
 
+def outcrop_stands_out_of_the_band():
+    """At a low sun the massif's band ran over the fixed outcrop cell, so the outcrop's lee and the wall's both read 20
+    cells of 'mountain' (DirectSun rehearsal on ArchBig 2026-12-12): the outcrop and its wall stand where they and their
+    lees read open sun once the band is cast."""
+    class BandOverOutcrop(Fake):
+        def in_mountain_band(s, c):
+            if Fake.in_mountain_band(s, c):
+                return True
+            low = s.elev() < 25.0
+            return low and s.on('mountainShadeEnabled') and bool(s.mroof_thick) and c[1] == 59 and c[0] >= 50
+    chain = dict(M.suite.chains)["scene_mountain_bulk_and_height"]
+    t = TestContext(BandOverOutcrop())
+    with SE._VirtualClock():
+        chain(t)
+    rows = {c.name: c for c in t.components}
+    low = rows.get("mountain_bands_low")
+    assert low is not None and low.verdict == "PASS", "low: %s" % str(low and (low.verdict, low.detail))
+
+
+def camp_herd_is_a_kind_the_sun_heats():
+    """A Dromedary under a mid sun, and every herd under a low sun, find the open sun not hot, so by the mod's design
+    they never dash (DirectSun rehearsals 2026-12-12, ArchBig 'low_hot: no hot-tile herd dash observed', Steve1 'no
+    kind finds the open sun hot'): the camp's hot tiles are the mid and high ones, each with a kind the sun heats."""
+    class HardyDromedary(Fake):
+        def open_hot(s, pid):
+            return (Fake.open_hot(s, pid) and s.elev() >= 25.0
+                    and not (s.kinds.get(pid) == 'Dromedary' and s.elev() < 50.0))
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/pawn_census':
+                for p in r.get('pawns') or []:
+                    if not s.open_hot(p['id']): p['job'] = 'Wander'
+            return r
+    chain = dict(M.suite.chains)["scene_whole_mountain_camp"]
+    t = TestContext(HardyDromedary())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, c.detail) for c in t.components if c.verdict != "PASS"]
+    assert not bad and len(t.components) >= 6, "camp: %s" % str(bad or [c.name for c in t.components])
+
+
+def band_foil_reads_the_map_that_stands():
+    """Each fixture makes its own map and drops the one before: the drawing foil reads the low fixture's band cells, so
+    the low fixture is the last one staged. Staged before the pinned one, its cells were read on the pinned map: 'grid
+    cells 0 (want > 0)' (DirectSun rehearsal on Steve1 2026-12-12)."""
+    bands = []
+    real = M.stage_massif_and_ridge
+
+    def spy(s, band, *a, **kw):
+        bands.append(band)
+        return real(s, band, *a, **kw)
+    chain = dict(M.suite.chains)["scene_mountain_band_drawn"]
+    t = TestContext(Fake())
+    with SE._VirtualClock(), patch.object(M, "stage_massif_and_ridge", spy):
+        chain(t)
+    assert bands and bands[-1] == M.E_LOW, "the last fixture staged before the foil: %s" % (bands,)
+
+
+def band_foil_lets_the_open_half_carry_its_own_shade():
+    """With the mountain row off the in-band half loses nothing to the band; the open half's panel may keep a shaded cell
+    of its own (one cell in a lee: 1636 W against 1700, the same with the row on and off; DirectSun rehearsals 2026-12-12
+    on ArchBig and Steve1). The foil reads the band's direction: the in-band half is no darker than the open half."""
+    class OpenPanelLee(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/inspect_string' and kw.get('thingIds') in s.panels and len(s.panels) > 1 \
+                    and kw['thingIds'] == max(s.panels, key=lambda k: int(k[1:])):
+                lines = r['things'][0]['inspect']
+                w = float(lines[0].split(':')[1].split()[0]) * (1700.0 - 64.0) / 1700.0
+                r['things'][0]['inspect'] = ['Power output: %.0f W' % w] + lines[1:]
+            return r
+    chain = dict(M.suite.chains)["scene_band_takes_heat_and_light"]
+    t = TestContext(OpenPanelLee())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, c.detail) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "band_takes: %s" % (bad,)
+
+
+def settings_camp_colonist_outlives_the_scene():
+    """The settings camp's open colonist stands in a hot sun for every row's two recomputes: unstripped, its Heatstroke
+    killed it, and the quiet rows read 'No thing with ThingID ... on any map' (DirectSun rehearsal on Steve1 2026-12-12).
+    The scene reads its sun offset, not its health, so each read strips the Heatstroke first."""
+    class Lethal(Fake):
+        def call(s, tool, **kw):
+            hot = getattr(s, 'hot', None)
+            if hot is None:
+                hot = s.hot = {}
+            if tool == 'jawa/safe_advance':
+                for pid in list(s.colonists):
+                    if pid in s.pos and s.pawn_offset(pid) > 25.0:
+                        hot[pid] = hot.get(pid, 0) + kw.get('ticks', 0)
+            if tool == 'jawa/pawn_health' and kw.get('action') == 'remove' and kw.get('hediff') == 'Heatstroke':
+                hot[kw['pawn']] = 0
+                return {'success': True}
+            if tool == 'jawa/static_call' and kw.get('method') == 'SunOffsetFor':
+                pid = kw['args'].split('|')[0]
+                if hot.get(pid, 0) >= 20000:
+                    return {'success': False, 'message': "No thing with ThingID or thingIDNumber '%s' on any map" % pid}
+            return Fake.call(s, tool, **kw)
+    chain = dict(M.suite.chains)["scene_settings_each_off"]
+    t = TestContext(Lethal())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "settings: %s" % (bad,)
+
+
+def lamp_row_matches_a_lamp_lit_twin():
+    """Under a low sun the open sky lights a crop less than a lit sun lamp does (DirectSun rehearsal on Steve1
+    2026-12-12: the lamp row in shade 100 %, the open row 40 %): the shaded lamp row is compared with a lamp-lit twin
+    in open sun, so the reading is whether the shade takes the lamp's light."""
+    import re as _re
+    class LowGlow(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            tid = kw.get('thingIds')
+            if tool == 'jawa/inspect_string' and tid in s.things and s.elev() < 25.0:
+                c = s.things[tid][:2]
+                lit = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps & s.lamp_on)
+                if not lit and not s.things[tid][2].startswith('Plant_Tree'):
+                    lines = r['things'][0]['inspect']
+                    r['things'][0]['inspect'] = [_re.sub(r'Growth rate: (\d+)%', lambda m: 'Growth rate: %d%%' % round(
+                        0.4 * int(m.group(1))), ln) for ln in lines]
+            return r
+    chain = dict(M.suite.chains)["scene_crops_in_shade"]
+    t = TestContext(LowGlow())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "crops: %s" % (bad,)
+
+
+def crops_take_no_band_where_the_high_sun_throws_none():
+    """The mod's mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under a sun near E 74 its
+    band past the edge is empty, as a wall's lee is: the high tile's crops read their shaded rows in the mast's lee, and
+    the band row stands on the low tile ('high: no mountain band cell', DirectSun rehearsal on Steve1 2026-12-12)."""
+    class NoHighBand(Fake):
+        def mband_len(s, x, z):
+            return 0 if s.elev() >= 60.0 else Fake.mband_len(s, x, z)
+        def in_mountain_band(s, c):
+            return Fake.in_mountain_band(s, c) and s.mband_len(0, 0) != 0 if s.elev() >= 60.0 else Fake.in_mountain_band(s, c)
+    chain = dict(M.suite.chains)["scene_crops_in_shade"]
+    t = TestContext(NoHighBand())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "crops: %s" % (bad,)
+
+
+def camp_open_colonist_stands_in_open_sun():
+    """Two cells past the massif's band the ray can cross another caster's lee (the ridge's or the outcrop's): the camp's
+    open colonist felt 0.0 there while the tent colonist felt 2.0 ('low: colonist offsets unreadable (open 0.0 band 0.0
+    tent 1.99)', DirectSun rehearsal on Steve1 2026-12-12). The open cell is one that reads open sun."""
+    class LeePastBand(Fake):
+        def cell(s, c):
+            r = Fake.cell(s, c)
+            x, z = c
+            if r['shade'] == 0 and s.elev() < 25.0 and not s.in_mountain_band(c) and any(
+                    s.in_mountain_band((x - k, z)) for k in (1, 2, 3)):
+                r = dict(r, shade=1.0, cause='lee', exposure=0.0)
+            return r
+    chain = dict(M.suite.chains)["scene_whole_mountain_camp"]
+    t = TestContext(LeePastBand())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "camp: %s" % (bad,)
+
+
+def camp_open_cell_stays_on_the_arena_soil():
+    """The stage paints soil on its 70 x 70 arena alone, and a desert map's ground outside it takes no rice: an open cell
+    searched far along the ray left the arena ('low: camp rice missing', DirectSun rehearsal on Steve1 2026-12-12)."""
+    class FarLeeNoSoil(Fake):
+        soil = None
+        def cell(s, c):
+            r = Fake.cell(s, c)
+            x, z = c
+            if r['shade'] == 0 and s.elev() < 25.0 and not s.in_mountain_band(c) and any(
+                    s.in_mountain_band((x - k, z)) for k in (1, 2, 3)):
+                r = dict(r, shade=1.0, cause='lee', exposure=0.0)
+            return r
+        def call(s, tool, **kw):
+            if tool == 'jawa/set_terrain_batch':
+                for op in filter(None, kw['ops'].split(';')):
+                    d, rect = op.split(':', 1)
+                    if d == 'Soil':
+                        x, z, w, h = (list(map(int, rect.split(','))) + [1, 1])[:4]
+                        s.soil = {(x + i, z + j) for i in range(w) for j in range(h)}
+            if tool == 'jawa/set_plants' and s.soil is not None:
+                keep = []
+                for op in filter(None, kw['ops'].split(';')):
+                    d, rect = op.split(':', 1)
+                    x, z = map(int, rect.split(',')[:2])
+                    if d.startswith('Plant_Tree') or d == 'CLEAR' or (x, z) in s.soil:
+                        keep.append(op)
+                kw = dict(kw, ops=';'.join(keep))
+                if not keep:
+                    return {'success': True, 'planted': 0}
+            return Fake.call(s, tool, **kw)
+    chain = dict(M.suite.chains)["scene_whole_mountain_camp"]
+    t = TestContext(FarLeeNoSoil())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "camp: %s" % (bad,)
+
+
+def crops_are_read_at_local_noon():
+    """Vanilla's sky glow rises through the morning and is lower at a high latitude: at local hour 10 the camp's open rice
+    read 'Growth rate: 0% (needs light level 51%)' (DirectSun rehearsal on Steve1 2026-12-12), so the light scenes read at
+    local noon."""
+    import re as _re
+    class Morning(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            tid = kw.get('thingIds')
+            if tool == 'jawa/inspect_string' and tid in s.things and not s.things[tid][2].startswith('Plant_Tree'):
+                c = s.things[tid][:2]
+                lit = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps & s.lamp_on)
+                if not lit and abs(s.hour - 12.0) > 1.5:
+                    r['things'][0]['inspect'] = [_re.sub(r'Growth rate: \d+%.*', 'Growth rate: 0% (needs light level 51%)', ln)
+                                                 for ln in r['things'][0]['inspect']]
+            return r
+    for name in ("scene_whole_mountain_camp", "scene_crops_in_shade"):
+        chain = dict(M.suite.chains)[name]
+        t = TestContext(Morning())
+        with SE._VirtualClock():
+            chain(t)
+        bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+        assert not bad, "%s: %s" % (name, bad)
+
+
 def a_resting_open_crop_is_no_comparison():
     """The crop in open sun at rate 0 (night, or a tile too hot for it) is no chance to compare: UNMEASURED, not FAIL."""
     M.need_open_grows(12.0, "open")
@@ -633,7 +889,12 @@ KNOWN_OPEN = {}
 def main():
     bad = []
     for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
-                  air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison):
+                  air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison,
+                  outcrop_stands_out_of_the_band, camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
+                  band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
+                  lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,
+                  camp_open_colonist_stands_in_open_sun, camp_open_cell_stays_on_the_arena_soil,
+                  crops_are_read_at_local_noon):
         try:
             check()
         except AssertionError as e:

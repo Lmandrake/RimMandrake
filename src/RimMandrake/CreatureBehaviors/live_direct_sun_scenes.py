@@ -87,6 +87,8 @@ E_MID = (25.0, 45.0)         # the settings camp: lees two to four cells long be
 # cast is full to 0.75 of its length, RM_SunHeatMath.CastInto); at E_HIGH a wall throws no lee at all (DirectSun visit 1,
 # Steve2 2026-12-11: lee exposure read 1.00 on sand and on paving at E 74.5)
 E_LEE = (25.0, 35.0)
+E_UPPER = (32.0, 42.0)       # the camp's second hot tile, not the mid one's: hot open sun (55 x sin 32 = 29 C) and a
+                             # massif band of 4+ cells (at E 45-60 the band read 3: DirectSun rehearsal on Steve1 2026-12-12)
 # The tiles of maps a scene never takes, generates on or drops: on the quiet range, the range's map and the green room
 # (direct_sun_range_scenes.read sets it to every map loaded before the run). A scene picks its own tile by its sun, and
 # without this it could pick the range's tile and drop or regenerate the saved range under the other scenes.
@@ -352,11 +354,13 @@ def site(s, size):
     return looked(A.find_site, s, size)
 
 
-DAY = (9.0, 14.0)    # a map's local hours when vanilla's sky glow is full: crops grow, panels run
+# a map's local hours when vanilla's sky glow is full: crops grow, panels run. Noon, not the morning: at local hour 10
+# the camp's open rice read 'Growth rate: 0% (needs light level 51%)' (DirectSun rehearsal on Steve1 2026-12-12)
+DAY = (11.0, 13.0)
 
 
 def at_local_day(s):
-    """Moves the clock forward to the current map's local hour 10 when the map stands outside DAY, and reads the hour
+    """Moves the clock forward to the current map's local hour 12 when the map stands outside DAY, and reads the hour
     back. The fixed sun does not move with the clock, but vanilla's sky glow follows each tile's local clock, so a map at
     local night is dark: rice rests and panels give nothing (DirectSun visit 1, Steve2 2026-12-11: 'missing sown
     plants', 'camp rice missing', panel outputs all 0.0; no land tile was at local day). A declared clock jump
@@ -368,7 +372,7 @@ def at_local_day(s):
         return h
     t0 = num(call(s, "jawa/time_clock").get("ticksGame"))
     need(t0 is not None, "the game's tick count is unreadable")
-    ahead = int(round(((10.0 - h) % 24.0) * 2500))
+    ahead = int(round(((12.0 - h) % 24.0) * 2500))
     r = call(s, "jawa/time_set_ticks", ticks=int(t0) + ahead, timeException=True,
              why="DirectSun scene: the test map stands at local night (hour %.1f); the light scenes read crops and "
                  "panels at local day" % h)
@@ -398,9 +402,12 @@ def where(s, pid):
 
 def walk_trace(s, pid, dest, drafted, ticks=1500, step=6):
     """Orders pid to walk to dest (drafted or not) and samples its cell every `step` ticks (a colonist crosses a cell in
-    about 13 ticks at walking speed, so no cell is missed). -> the list of distinct cells walked, in order."""
-    d = call(s, "jawa/set_draft", pawnId=pid, drafted=bool(drafted))
-    need(d.get("success") is not False, "set_draft %s of %s failed: %s" % (bool(drafted), pid, json.dumps(d)[:160]))
+    about 13 ticks at walking speed, so no cell is missed). drafted None: an animal, which has no drafter, so its draft is
+    left alone and order_pawn orders it undrafted (the harrok's set_draft was refused: DirectSun rehearsal on Steve1
+    2026-12-12). -> the list of distinct cells walked, in order."""
+    if drafted is not None:
+        d = call(s, "jawa/set_draft", pawnId=pid, drafted=bool(drafted))
+        need(d.get("success") is not False, "set_draft %s of %s failed: %s" % (bool(drafted), pid, json.dumps(d)[:160]))
     o = call(s, "jawa/order_pawn", pawnId=pid, x=dest[0], z=dest[1], draft=bool(drafted), waitTicks=1)
     need(o.get("success") is not None or o.get("pawns"), "order_pawn gave no answer: %s" % json.dumps(o)[:200])
     cells, left = [], ticks
@@ -654,10 +661,23 @@ if Suite is not None:
         return {"pid": pid, "lee": lee, "upsun": upsun, "sand": sand, "disc": disc, "band": rect_exit((mx, mz, 16, 16), sdir)[1], "crops": ids,
                 "E": e, "dir": sdir}
 
+    def strip_heatstroke(s, pid):
+        """Removes pid's Heatstroke. -> its severity before (0.0 when it had none). The settings camp reads the open
+        colonist's sun offset, not its health; standing in a hot sun through every row's recomputes, unstripped, it died
+        and the scene read 'No thing with ThingID ... on any map' (DirectSun rehearsal on Steve1 2026-12-12)."""
+        g = call(s, "jawa/pawn_get", pawn=pid)
+        hs = [h for p in (g.get("pawns") or []) for h in (p.get("hediffs") or []) if h.get("def") == "Heatstroke"]
+        if not hs:
+            return 0.0
+        r = call(s, "jawa/pawn_health", pawn=pid, action="remove", hediff="Heatstroke")
+        need(r.get("success") is not False, "%s: Heatstroke could not be removed: %s" % (pid, json.dumps(r)[:160]))
+        return max(num(h.get("severity")) or 0.0 for h in hs)
+
     def parts(s, camp):
         # the rows' advances (about 2,000 ticks each, and a day) carry the camp past its local day: the crops are read
         # at day, or the light part reads the night, not the row
         at_local_day(s)
+        stroke = strip_heatstroke(s, camp["pid"])
         cells = [camp["lee"], camp["upsun"], camp["sand"], camp["disc"]] + ([camp["band"]] if camp["band"] else [])
         _, rows = sun(s, cells)
         o = offset(s, camp["pid"])
@@ -675,7 +695,8 @@ if Suite is not None:
             "glare": None if r(camp["sand"]).get("exposure") is None or r(camp["lee"]).get("exposure") is None
             else r(camp["sand"]).get("exposure") > r(camp["lee"]).get("exposure") + 0.01,
         }
-        return out, {"offsetC": o, "growth": [gl, go], "cells": {str(k): v for k, v in rows.items()}}
+        return out, {"offsetC": o, "growth": [gl, go], "cells": {str(k): v for k, v in rows.items()},
+                     "heatstrokeStripped": stroke}
 
     @suite.chain("scene_settings_each_off", tick_cap=200000)
     def scene_settings_each_off(t):
@@ -931,6 +952,30 @@ if Suite is not None:
             call(s, "jawa/pawn_force_incapacitate", pawn=i, action="vanish")
         return {"dashed": dashed, "samples": sum(len(v) for v in jobs.values()), "jobs": {i: sorted(set(v)) for i, v in jobs.items()}}
 
+    HOT_HERDS = ("Dromedary", "Deer", "Alpaca", "Muffalo")   # most heat-hardy first; Muffalo is the cold-adapted one
+
+    def open_sun_is_hot(s, pid):
+        """The mod's own test of a dash's opportunity: RM_ShadeHop.OpenSunIsHot (felt open sun above the pawn's safe max)."""
+        r = looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_ShadeHop", "OpenSunIsHot", "%s|current" % pid)
+        need(str(r).lower() in ("true", "false"), "OpenSunIsHot(%s) unread: %r" % (pid, r))
+        return str(r).lower() == "true"
+
+    def hot_herd_kind(s, at):
+        """The first kind of HOT_HERDS for which the open sun of this map is hot (one probe each, vanished after). A
+        Dromedary under a low sun (E 8-20) is not hot, so by the mod's design it never dashes (RM_ShadeHop.OpenSunIsHot;
+        DirectSun rehearsal on ArchBig 2026-12-12: 'low_hot: no hot-tile herd dash observed'). None: no kind is hot."""
+        for kind in HOT_HERDS:
+            sp = call(s, "jawa/spawn_pawn", kindDef=kind, x=at[0], z=at[1], faction="none", count=1)
+            ids = [p.get("id") or p.get("thingId") for p in sp.get("pawns") or [] if isinstance(p, dict)]
+            need(ids and ids[0], "the probe %s did not spawn: %s" % (kind, json.dumps(sp)[:160]))
+            try:
+                hot = open_sun_is_hot(s, ids[0])
+            finally:
+                call(s, "jawa/pawn_force_incapacitate", pawn=ids[0], action="vanish")
+            if hot:
+                return kind
+        return None
+
     @suite.chain("scene_animals_dash", tick_cap=120000)
     def scene_animals_dash(t):
         s = bind(t)
@@ -1175,13 +1220,13 @@ if Suite is not None:
             last = cell
         return last, last
 
-    def stage_massif_and_ridge(s, e_band, biome="Desert"):
+    def stage_massif_and_ridge(s, e_band, biome="Desert", avoid=()):
         """On a mountainous map in e_band: a 70x70 arena cleared of the map's own rock, roof and plants; in it a 16x16
         Sandstone massif under RoofRockThick, a 3x12 Sandstone ridge under RoofRockThin, and an unroofed Sandstone
         outcrop beside a wall, with open ground down-sun of each. Asserts the natural roofs via get_roof_batch.
         DirectSun visit 1 (Steve2 2026-12-11): the arena kept the map's granite, so the cells past the massif read
         'indoors', and the edge cell was a corner inside the massif; both left the band unread (length 0)."""
-        mi = map_at(s, e_band, biome, hilliness="Mountainous")
+        mi = map_at(s, e_band, biome, hilliness="Mountainous", avoid=avoid)
         looked(A.hold_sky_clear, s, "mountain")
         at_local_day(s)
         e, sdir = assert_fixed_sun(s, e_band)
@@ -1202,14 +1247,20 @@ if Suite is not None:
         mz = az + (8 if dz >= 0 else 44)
         rx = ax + (6 if dx >= 0 else 56)
         rz = az + (46 if dz >= 0 else 10)
-        ox, oz = ax + 34, az + 34
         rock = ["Sandstone:%d,%d" % (x, z) for x in range(mx, mx + 16) for z in range(mz, mz + 16)]
         rock += ["Sandstone:%d,%d" % (x, z) for x in range(rx, rx + 3) for z in range(rz, rz + 12)]
         b0 = call(s, "jawa/build_batch", ops=";".join(rock))
         r1 = call(s, "jawa/set_roof_batch", ops="RoofRockThick:%d,%d,16,16;RoofRockThin:%d,%d,3,12" % (mx, mz, rx, rz))
-        b1 = call(s, "jawa/build_batch", ops="Sandstone:%d,%d;Wall:%d,%d" % (ox, oz, ox, oz + 4), stuff="Steel", faction="player")
-        need(b0.get("success") and r1.get("success") and b1.get("success"),
-             "mountain staging failed: rock %s roof %s build %s" % (b0.get("success"), r1.get("success"), b1.get("success")))
+        need(b0.get("success") and r1.get("success"), "mountain staging failed: rock %s roof %s" % (
+            b0.get("success"), r1.get("success")))
+        looked(A.advance, s, RECOMPUTE)
+        # The outcrop and its wall stand where they and 20 cells down-sun of each read open sun once the massif's band
+        # is cast: at a low sun the band ran over the fixed (34, 34) outcrop, so its lee and the wall's both read 20
+        # cells of 'mountain' (DirectSun rehearsal on ArchBig 2026-12-12). The wall stands 6 cells across the sun.
+        ox, oz = outcrop_place(s, {"arena": (ax, az, 70, 70), "dir": sdir})
+        wx, wz = beside_across_sun((ox, oz), sdir, 6)
+        b1 = call(s, "jawa/build_batch", ops="Sandstone:%d,%d;Wall:%d,%d" % (ox, oz, wx, wz), stuff="Steel", faction="player")
+        need(b1.get("success"), "outcrop staging failed: build %s" % b1.get("success"))
         looked(A.advance, s, RECOMPUTE)
         chk = call(s, "jawa/get_roof_batch", rects=arena)
         ops_str = str(chk.get("ops") or "")
@@ -1222,8 +1273,23 @@ if Suite is not None:
         bad = [(c, r.get("cause")) for c, r in past.items() if r.get("cause") in ("indoors", "roof")]
         need(not bad, "the ground past the massif or ridge is not open: %s" % bad)
         return {"E": e, "dir": sdir, "massif_rect": (mx, mz, 16, 16), "ridge_rect": (rx, rz, 3, 12),
-                "m_edge": m_edge, "r_edge": r_edge, "m_upsun": m_upsun, "outcrop": (ox, oz), "wall": (ox, oz + 4),
+                "m_edge": m_edge, "r_edge": r_edge, "m_upsun": m_upsun, "outcrop": (ox, oz), "wall": (wx, wz),
                 "arena": (ax, az, 70, 70)}
+
+    def beside_across_sun(c, sdir, n):
+        """The cell n cells from c across the sun (perpendicular to sdir): its lee runs beside c's, never through c."""
+        dx, dz = sdir
+        m = math.hypot(dx, dz) or 1.0
+        return (int(round(c[0] - n * dz / m)), int(round(c[1] + n * dx / m)))
+
+    def outcrop_place(s, st):
+        """The outcrop's cell: the first shift of arena offset (34, 34) where the outcrop, the wall beside it and the 20
+        cells down-sun of each read open sun (open_layout)."""
+        def cells(g):
+            o = g["outcrop"]
+            w = beside_across_sun(o, st["dir"], 6)
+            return [o, w] + ray_cells(o, st["dir"], 20) + ray_cells(w, st["dir"], 20)
+        return open_layout(s, st, {"outcrop": (34, 34)}, cells, "outcrop and wall")["outcrop"]
 
     def arena_cell(st, ox, oz):
         """The arena cell at offset (ox, oz) in the arena's half away from the staged massif and its band. The massif
@@ -1244,7 +1310,10 @@ if Suite is not None:
         """A 3 x 3 thing's cells spawned centred on c (a shade tent)."""
         return {(c[0] + i, c[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
 
-    def open_layout(s, st, offs, cells_of, what):
+    def near_cells(cells, r):
+        return {(x + i, z + j) for x, z in cells for i in range(-r, r + 1) for j in range(-r, r + 1)}
+
+    def open_layout(s, st, offs, cells_of, what, avoid=()):
         """The layout `offs` ({name: (ox, oz)}, arena_cell offsets) shifted until every cell cells_of(layout) names reads
         open sun (each candidate's cells read once); at a low sun the massif's band ran through the camp's fixed offsets (visit 1,
         Steve2 2026-12-11; the toy world too). -> {name: cell}, or UNMEASURED SITE naming the unshifted layout's cells."""
@@ -1257,6 +1326,8 @@ if Suite is not None:
                 continue
             got = {k: arena_cell(st, ox + sx, oz + sz) for k, (ox, oz) in offs.items()}
             need_cells = list(cells_of(got))
+            if avoid and any(c in avoid for c in need_cells):
+                continue
             new_cells = [c for c in need_cells if c not in rows]
             if new_cells:
                 rows.update(sun(s, new_cells)[1])
@@ -1267,12 +1338,12 @@ if Suite is not None:
             first = first or bad
         need(False, "%s: no shift of the layout lies in open sun (unshifted: %s)" % (what, first))
 
-    def need_open_grows(rate, what):
+    def need_open_grows(rate, what, lines=None):
         """UNMEASURED when the crop in open sun does not grow (rate 0: resting at local night, or the tile too hot or cold
         for it): a shaded crop cannot then be seen to grow slower than open, so no comparison was made (DirectSun
         rehearsal on ArchBig 2026-12-12: 'camp rice in band 0.0 vs open 0.0' read FAIL)."""
-        need(rate is not None and rate > 0.0, "%s: the crop in open sun does not grow (rate %s %%): no comparison" % (
-            what, rate))
+        need(rate is not None and rate > 0.0, "%s: the crop in open sun does not grow (rate %s %%): no comparison%s" % (
+            what, rate, "" if lines is None else "; its inspect lines %s" % (lines,)))
 
     def need_open_sun(s, cells, what):
         """UNMEASURED SITE when a staged cell is already shaded before its casters stand: at a low sun the massif's band
@@ -1471,7 +1542,7 @@ if Suite is not None:
             _, r0 = sun(s, c0)
             sh0 = [c for c in c0 if (r0.get(c) or {}).get("shade")]
             need(sh0, "harrok casts no moving shade at start %s: %s" % (pos0, r0))
-            cells = walk_trace(s, st["pid"], st["p1"], drafted=True, ticks=1800)
+            cells = walk_trace(s, st["pid"], st["p1"], drafted=None, ticks=1800)
             looked(A.advance, s, 90)
             pos1 = where(s, st["pid"])
             need(pos1 is not None and pos1 != pos0, "harrok did not move from %s (trace %s)" % (pos0, cells[-3:]))
@@ -1617,7 +1688,9 @@ if Suite is not None:
         drawn_lens = {}
         with t.component("start_small_list"):
             assert_small_list(s)
-        for tag, band, biome in (("mid", E_MID, "Desert"), ("low", E_LOW, "Desert"), ("pinned", (35.0, 55.0), "RM_LongShade")):
+        # the low fixture stands last: each fixture's map replaces the one before, and the foil reads the low one's band
+        # (staged before the pinned one, its cells were read on the pinned map: DirectSun rehearsal on Steve1 2026-12-12)
+        for tag, band, biome in (("mid", E_MID, "Desert"), ("pinned", (35.0, 55.0), "RM_LongShade"), ("low", E_LOW, "Desert")):
             with t.component("drawn_band_%s" % tag):
                 st = stage_massif_and_ridge(s, band, biome=biome)
                 call(s, "rimworld/jump_camera_to_cell", x=st["m_edge"][0], z=st["m_edge"][1])
@@ -1676,7 +1749,11 @@ if Suite is not None:
             with t.component("crops_%s" % tag):
                 st = stage_massif_and_ridge(s, band)
                 m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
-                need(m_len >= 1, "%s: no mountain band cell" % tag)
+                # the mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under the high sun
+                # its band is empty, as a wall's lee is: the band row stands on the low tile ('high: no mountain band
+                # cell', DirectSun rehearsal on Steve1 2026-12-12)
+                need(m_len >= 1 or tag == "high", "%s: no mountain band cell" % tag)
+                t._record("%s crops: mountain band %d cells at E %s" % (tag, m_len, st.get("E")), m_len)
                 ax, az, _, _ = st["arena"]
                 dx, dz = st["dir"]
                 # Stage a wall, a shade tent, a grown pine (own crown), and a powered sun lamp in a second wall's lee.
@@ -1688,44 +1765,69 @@ if Suite is not None:
                 # The layout shifts until every staged cell reads open sun, as the camp's does: at a low sun the massif's
                 # band reached the fixed cells ((55, 55) 'mountain shade', DirectSun rehearsal on ArchBig 2026-12-12)
                 lee_of = lambda c: ray_cells(c, st["dir"], past)[-1]  # noqa: E731
-                g = open_layout(s, st, {"w1": (40, 14), "w2": (40, 24), "tent": (50, 14), "tree": (50, 24), "open": (40, 40)},
+                # A twin sun lamp stands in open sun ('lamp_open'), 15 cells clear of every other crop: under a low sun
+                # the open sky lights a crop less than a lit lamp does (the lamp row 100 % against the open's 40 %:
+                # DirectSun rehearsal on Steve1 2026-12-12), so the shaded lamp row is compared with its lit twin
+                g = open_layout(s, st, {"w1": (40, 14), "w2": (40, 24), "tent": (50, 14), "tree": (50, 24), "open": (40, 40),
+                                        "lamp_open": (55, 40)},
                                 lambda g: [g["w1"], lee_of(g["w1"]), g["w2"], lee_of(g["w2"]), g["tent"], g["tree"],
-                                           g["open"]], "%s crops" % tag)
-                w1, w2, tent, tree, open_c = g["w1"], g["w2"], g["tent"], g["tree"], g["open"]
+                                           g["open"], g["lamp_open"], (g["lamp_open"][0], g["lamp_open"][1] + 1)],
+                                "%s crops" % tag)
+                w1, w2, tent, tree, open_c, lamp_open = g["w1"], g["w2"], g["tent"], g["tree"], g["open"], g["lamp_open"]
                 lee1, lee2 = lee_of(w1), lee_of(w2)
-                band_c = m_pts[0]
-                need_clear_of_rock(st, [w1, lee1, w2, lee2, tent, tree, open_c])
-                need_open_sun(s, [w1, lee1, w2, lee2, tent, tree, open_c], "%s crops" % tag)
-                call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d" % (
-                    (caster,) + w1 + (caster,) + w2 + tent + (lee2[0], lee2[1] + 1)), stuff="Steel", faction="player")
+                band_c = m_pts[0] if m_len >= 1 else None
+                need_clear_of_rock(st, [w1, lee1, w2, lee2, tent, tree, open_c, lamp_open])
+                need_open_sun(s, [w1, lee1, w2, lee2, tent, tree, open_c, lamp_open], "%s crops" % tag)
+                lamp_cs = [(lee2[0], lee2[1] + 1), (lamp_open[0], lamp_open[1] + 1)]
+                call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d;SunLamp:%d,%d" % (
+                    (caster,) + w1 + (caster,) + w2 + tent + lamp_cs[0] + lamp_cs[1]), stuff="Steel", faction="player")
                 call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
+                # the lamps are lit: no generator stands in the scene, so their power is switched on and read back (unlit,
+                # the lamp row grew at the lee's 16 % against the open's 40 %: DirectSun rehearsal on Steve1 2026-12-12)
+                lamps = call(s, "jawa/list_things", defName="SunLamp", limit=10).get("things") or []
+                lamp_ids = []
+                for lamp_c in lamp_cs:
+                    lamp_id = next((th.get("id") for th in lamps if (th.get("x"), th.get("z")) == lamp_c), None)
+                    need(lamp_id is not None, "%s: the sun lamp at %s did not stand: %s" % (tag, lamp_c, json.dumps(lamps)[:160]))
+                    lit = call(s, "jawa/power_net", thing=lamp_id, forcePowerOn=True)
+                    need(lit.get("powerOnAfter") is True, "%s: the sun lamp could not be lit: %s" % (tag, json.dumps(lit)[:200]))
+                    lamp_ids.append(lamp_id)
                 looked(A.advance, s, RECOMPUTE)
                 # Verify glow grid is untouched by cast shade (R_glow_untouched)
                 g_open, g_lee = ground_glow(s, open_c), ground_glow(s, lee1)
                 need(g_open is not None and g_lee is not None, "%s: glow grid unreadable" % tag)
                 if abs(g_open - g_lee) > 0.02:
                     fail("%s: glow grid differs in wall lee (%.3f vs open %.3f)" % (tag, g_lee, g_open))
-                # Sow rice and devilstrand (highest vanilla min growth light) across all cells
-                slots = {"open": open_c, "lee": lee1, "tent": tent, "band": band_c, "lamp": lee2}
+                # Sow rice and devilstrand (highest vanilla min growth light) across all cells. None under the shade tent:
+                # the tent is a building, and the game sows no plant under a building, so a player has no tent-shaded
+                # crop (DirectSun rehearsal on Steve1 2026-12-12: 'missing sown plants: tent'); the tent stays a caster.
+                # Each crop clears its own 1 x 1 cells first: sown additively, the devilstrand found the rice still standing
+                # and no cell took it (DirectSun rehearsal on Steve1 2026-12-12: 'missing sown plants' at all five slots)
+                slots = {"open": open_c, "lee": lee1, "band": band_c, "lamp": lee2, "lamp_open": lamp_open}
+                slots = {k: c for k, c in slots.items() if c is not None}
                 for crop_def in ("Plant_Rice", "Plant_Devilstrand"):
                     ops = ";".join("%s:%d,%d,1,1" % (crop_def, c[0], c[1]) for c in slots.values())
-                    call(s, "jawa/set_plants", ops=ops, growth=0.3, clearFirst=False)
+                    sown = call(s, "jawa/set_plants", ops=ops, growth=0.3, clearFirst=True)
                     looked(A.advance, s, 2000)
+                    at_local_day(s)     # the advances carried the clock past noon (crops_are_read_at_local_noon)
                     listed = call(s, "jawa/list_things", defName=crop_def, limit=30).get("things") or []
                     by_pos = {(th.get("x"), th.get("z")): th.get("id") for th in listed}
-                    need(all(c in by_pos for c in slots.values()), "%s %s: missing sown plants: %s" % (
-                        tag, crop_def, {k: c for k, c in slots.items() if c not in by_pos}))
+                    need(all(c in by_pos for c in slots.values()), "%s %s: missing sown plants: %s (set_plants: %s)" % (
+                        tag, crop_def, {k: c for k, c in slots.items() if c not in by_pos}, json.dumps(sown)[:300]))
                     rates = {k: growth_rate(s, by_pos[c]) for k, c in slots.items()}
                     need(all(v is not None for v in rates.values()), "%s %s: unreadable growth rates %s" % (tag, crop_def, rates))
+                    for lamp_id in lamp_ids:
+                        on = call(s, "jawa/power_net", thing=lamp_id)
+                        need(on.get("powerOnBefore") is True, "%s %s: a sun lamp went dark: %s" % (tag, crop_def, json.dumps(on)[:200]))
                     t._record("%s %s rates %s" % (tag, crop_def, rates), rates)
                     need_open_grows(rates["open"], "%s %s" % (tag, crop_def))
-                    for sh_k in ("lee", "tent", "band"):
+                    for sh_k in [k for k in ("lee", "band") if k in slots]:
                         if not (0.0 < rates[sh_k] < rates["open"]):
                             fail("%s %s: %s rate %.1f not strictly between 0 and open %.1f" % (tag, crop_def, sh_k, rates[sh_k], rates["open"]))
-                    if abs(rates["lamp"] - rates["open"]) > 5.0:
-                        fail("%s %s: sun-lamp crop rate %.1f != open %.1f" % (tag, crop_def, rates["lamp"], rates["open"]))
-                    if crop_def == "Plant_Rice":
-                        last_crops = (slots, by_pos)
+                    if abs(rates["lamp"] - rates["lamp_open"]) > 5.0:
+                        fail("%s %s: sun-lamp crop rate in shade %.1f != its lit twin's in open sun %.1f" % (
+                            tag, crop_def, rates["lamp"], rates["lamp_open"]))
+                    last_crops = (slots, by_pos)    # the crop that still stands: the next sowing clears the one before
                 # Own-crown check: tree growth rate matches an unshaded tree (no self-shade inspect line)
                 tlist = call(s, "jawa/list_things", defName="Plant_TreePine", limit=10).get("things") or []
                 tid = next((th.get("id") for th in tlist if (th.get("x"), th.get("z")) == tree), None)
@@ -1740,11 +1842,12 @@ if Suite is not None:
             set_rows(t, shadeTakesLightEnabled=False)
             looked(A.advance, s, RECOMPUTE)
             rates = {k: growth_rate(s, by_pos[c]) for k, c in slots.items()}
-            _, rows = sun(s, [slots["lee"], slots["band"]])
+            shaded = [k for k in ("lee", "band") if k in slots]
+            _, rows = sun(s, [slots[k] for k in shaded])
             set_rows(t, shadeTakesLightEnabled=True)
             need(all(v is not None for v in rates.values()), "foil growth rates unreadable")
             t._record("shadeTakesLightEnabled off: rates %s" % rates, rates)
-            for sh_k in ("lee", "band"):
+            for sh_k in shaded:
                 if abs(rates[sh_k] - rates["open"]) > 2.0 or not (rows.get(slots[sh_k]) or {}).get("shade"):
                     fail("with shadeTakesLightEnabled off: %s rate %.1f != open %.1f or shade gone" % (sh_k, rates[sh_k], rates["open"]))
 
@@ -2001,12 +2104,13 @@ if Suite is not None:
             call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_in + c_out), growth=0.3, clearFirst=False)
             call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (p_in_c + p_out_c), stuff="Steel", faction="player")
             looked(A.advance, s, RECOMPUTE)
+            at_local_day(s)     # the advances carried the clock past noon (crops_are_read_at_local_noon)
             crops = {(th.get("x"), th.get("z")): th.get("id") for th in (call(s, "jawa/list_things", defName="Plant_Rice", limit=10).get("things") or [])}
             gens = call(s, "jawa/list_things", defName="SolarGenerator", limit=10).get("things") or []
             g_in = next((g.get("id") for g in gens if abs((g.get("x") or 0) - p_in_c[0]) <= 2 and abs((g.get("z") or 0) - p_in_c[1]) <= 2), None)
             g_out = next((g.get("id") for g in gens if abs((g.get("x") or 0) - p_out_c[0]) <= 2 and abs((g.get("z") or 0) - p_out_c[1]) <= 2), None)
             need(c_in in crops and c_out in crops and g_in and g_out, "straddling rice/panels missing")
-            st.update({"c_in": c_in, "c_out": c_out, "crop_in": crops[c_in], "crop_out": crops[c_out],
+            st.update({"c_in": c_in, "c_out": c_out, "crop_in": crops[c_in], "crop_out": crops[c_out], "p_out_c": p_out_c,
                        "gen_in": g_in, "gen_out": g_out, "pawn_in": adult(s, c_in), "pawn_out": adult(s, c_out)})
         with t.component("drawn_heat_and_light_agree"):
             need("c_in" in st, "straddling camp missing")
@@ -2029,10 +2133,17 @@ if Suite is not None:
             dc = drawn_cells(s, [st["c_in"], st["c_out"]])
             ri, ro = growth_rate(s, st["crop_in"]), growth_rate(s, st["crop_out"])
             pi, po = power_output(s, st["gen_in"]), power_output(s, st["gen_out"])
+            _, out_cells = sun(s, panel_cells(st["p_out_c"]))
             set_rows(t, mountainShadeEnabled=True)
             need(all(v is not None for v in (ri, ro, pi, po)), "foil reads empty")
-            if dc.get(st["c_in"], 0) > 0.01 or abs(ri - ro) > 2.0 or abs(pi - po) > 5.0:
-                fail("with mountainShadeEnabled off halves still differ: drawn %s rice %.1f/%.1f panel %.0f/%.0f" % (dc, ri, ro, pi, po))
+            # the band's direction only: the in-band half is no darker than the open half. The open half's panel may keep a
+            # shaded cell of its own (1636 W of 1700, the same with the row on and off: DirectSun rehearsals 2026-12-12);
+            # its cells' shade and cause are recorded beside the reading
+            t._record("mountainShadeEnabled off: drawn %s rice %.1f/%.1f panel %.0f/%.0f; open panel's shaded cells %s" % (
+                dc, ri, ro, pi, po, sorted((c, r.get("shade"), r.get("cause")) for c, r in out_cells.items() if r.get("shade"))),
+                [dc, ri, ro, pi, po])
+            if dc.get(st["c_in"], 0) > 0.01 or ri < ro - 2.0 or pi < po - 5.0:
+                fail("with mountainShadeEnabled off the band's half still loses: drawn %s rice %.1f/%.1f panel %.0f/%.0f" % (dc, ri, ro, pi, po))
 
     # ---- scene_whole_mountain_camp (sc_whole_mountain_camp) ----
 
@@ -2042,19 +2153,38 @@ if Suite is not None:
         with t.component("start_small_list"):
             assert_small_list(s)
 
-        def run_camp(tag, band, biome, second_order=False):
+        camp_tiles = []
+
+        def run_camp(tag, band, biome, second_order=False, herd=None, avoid=()):
+            """herd: "hot" (a herd that finds the open sun hot dashes from the band), "cold" (the desert herd grazes in
+            the open), None (no herd claim: under a low sun no herd kind finds the open sun hot, RM_ShadeHop.OpenSunIsHot,
+            so the bar's two hot tiles are the mid and high ones; DirectSun rehearsal on Steve1 2026-12-12)."""
             base = log_base(s)
-            st = stage_massif_and_ridge(s, band, biome=biome)
+            st = stage_massif_and_ridge(s, band, biome=biome, avoid=tuple(avoid))
+            camp_tiles.append(call(s, "jawa/map_info").get("tile"))
             m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=65, cause_substr="mountain")
             need(m_len >= 4, "%s: band too short (%d)" % (tag, m_len))
             c_band = m_pts[1]
-            c_open = m_pts[m_len + 2] if m_len + 2 < len(m_pts) else st["m_upsun"]
-            ax, az, _, _ = st["arena"]
+            # the open colonist stands on the first cell past the band that reads open sun: two cells past it the ray
+            # crossed another caster's lee, and the open colonist felt 0.0 ('low: colonist offsets unreadable (open 0.0
+            # band 0.0 tent 1.99)', DirectSun rehearsal on Steve1 2026-12-12)
+            # and on the arena's soil: the stage paints soil on the arena alone, and a desert map's ground outside it
+            # takes no rice ('low: camp rice missing', DirectSun rehearsal on Steve1 2026-12-12)
+            ax, az, aw, ah = st["arena"]
+            past = [c for c in list(m_pts[m_len + 2:]) + [st["m_upsun"]]
+                    if ax + 2 <= c[0] <= ax + aw - 3 and az + 2 <= c[1] <= az + ah - 3]
+            lit = set(open_cells(s, past))
+            c_open = next((c for c in past if c in lit), None)
+            need(c_open is not None, "%s: no open-sun cell on the arena past the band or up-sun of the massif" % tag)
+            # the tent, tree and wall keep clear of both crop cells, so that neither stands under them or in their lee
             g = open_layout(s, st, {"tent": (50, 50), "tree": (56, 50), "wall": (50, 56)},
-                            lambda g: footprint3(g["tent"]) | {g["tree"], g["wall"]}, "%s camp" % tag)
+                            lambda g: footprint3(g["tent"]) | {g["tree"], g["wall"]}, "%s camp" % tag,
+                            avoid=near_cells([c_band, c_open], 6))
             c_tent, c_tree, c_wall = g["tent"], g["tree"], g["wall"]
             need_clear_of_rock(st, [c_tent, c_tree, c_wall])
-            step_a = lambda: (call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_band + c_open), growth=0.3, clearFirst=False),
+            sown = {}
+            step_a = lambda: (sown.update(call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (
+                                  c_band + c_open), growth=0.3, clearFirst=False)),
                               call(s, "jawa/build_batch", ops="Wall:%d,%d;RM_ShadeTent:%d,%d" % (c_wall + c_tent), stuff="Steel", faction="player"))
             step_b = lambda: (call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False),
                               call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
@@ -2065,25 +2195,35 @@ if Suite is not None:
             # Check colonist offsets, rice, panels, drawn band, and herd
             p_open, p_band, p_tent = adult(s, c_open), adult(s, c_band), adult(s, c_tent)
             oo, ob, ot = offset(s, p_open), offset(s, p_band), offset(s, p_tent)
-            need(all(v is not None for v in (oo, ob, ot)) and oo > 0.5, "%s: colonist offsets unreadable" % tag)
+            need(all(v is not None for v in (oo, ob, ot)) and oo > 0.5, "%s: colonist offsets unreadable (open %s band %s tent %s)" % (
+                tag, oo, ob, ot))
             if ob > 0.5 or ot > FAR_LESS * oo:
                 fail("%s: shade cover failed (open %.1f band %.1f tent %.1f)" % (tag, oo, ob, ot))
+            at_local_day(s)     # the advances carried the clock past noon (crops_are_read_at_local_noon)
             crops = {(th.get("x"), th.get("z")): th.get("id") for th in (call(s, "jawa/list_things", defName="Plant_Rice", limit=10).get("things") or [])}
-            need(c_band in crops and c_open in crops, "%s: camp rice missing" % tag)
+            need(c_band in crops and c_open in crops, "%s: camp rice missing (band %s, open %s; set_plants %s)" % (
+                tag, c_band, c_open, json.dumps(sown)[:300]))
             rb, ro = growth_rate(s, crops[c_band]), growth_rate(s, crops[c_open])
             need(rb is not None and ro is not None, "%s: rice rates unreadable" % tag)
-            need_open_grows(ro, "%s camp rice" % tag)
+            need_open_grows(ro, "%s camp rice" % tag, lines=None if ro else (inspect_lines(s, crops[c_open]), c_open,
+                                                                         call(s, "jawa/glow_at", cells="%d,%d" % c_open)))
             if not (0.0 < rb < ro):
                 fail("%s: camp rice in band %.1f vs open %.1f" % (tag, rb, ro))
             dc = drawn_cells(s, [c_band, c_open])
             if not (dc.get(c_band, 0) > 0.05 and dc.get(c_open, 0) <= 0.01):
                 fail("%s: drawn band mismatch: %s" % (tag, dc))
-            herd = watch_herd(s, "Dromedary", c_band, ticks=3000)
-            need(herd["samples"] > 0, "%s: herd unreadable" % tag)
-            if biome == "IceSheet" and herd["dashed"]:
-                fail("%s: cold-tile herd dashed instead of grazing" % tag)
-            if biome != "IceSheet" and not herd["dashed"]:
-                need(False, "%s: no hot-tile herd dash observed (COULD NOT LOOK)" % tag)
+            # a hot tile's herd is a kind for which the open sun is hot (the dash's opportunity); the cold tile's is the
+            # desert herd, whose open sun there is not hot
+            if herd is not None:
+                kind = hot_herd_kind(s, c_band) if herd == "hot" else "Dromedary"
+                need(kind is not None, "%s: no kind of %s finds the open sun hot (COULD NOT LOOK)" % (tag, list(HOT_HERDS)))
+                got = watch_herd(s, kind, c_band, ticks=3000)
+                t._record("%s herd %s: %s" % (tag, kind, got), got)
+                need(got["samples"] > 0, "%s: herd unreadable" % tag)
+                if herd == "cold" and got["dashed"]:
+                    fail("%s: cold-tile herd dashed instead of grazing" % tag)
+                if herd == "hot" and not got["dashed"]:
+                    need(False, "%s: no hot-tile herd dash observed (COULD NOT LOOK)" % tag)
             sample = m_pts[:min(12, len(m_pts))] + [c_tent, c_open]
             _, pre = sun(s, sample)
             pre_map = {c: (pre.get(c, {}).get("shade"), pre.get(c, {}).get("cause")) for c in sample}
@@ -2101,15 +2241,18 @@ if Suite is not None:
             return pre_map
 
         first_low = {}
-        with t.component("camp_low_hot_and_reload"):
-            first_low["map"] = run_camp("low_hot", E_LOW, "Desert", second_order=False)
+        with t.component("camp_low_and_reload"):
+            first_low["map"] = run_camp("low", E_LOW, "Desert", second_order=False)
         with t.component("camp_mid_hot"):
-            run_camp("mid_hot", E_MID, "Desert", second_order=False)
+            run_camp("mid_hot", E_MID, "Desert", second_order=False, herd="hot")
+        with t.component("camp_upper_hot"):
+            # a second tile, not the mid one's: under a high sun the massif's band is too short for the camp
+            run_camp("upper_hot", E_UPPER, "Desert", second_order=False, herd="hot", avoid=camp_tiles)
         with t.component("camp_cold_tile"):
-            run_camp("cold", E_MID, "IceSheet", second_order=False)
+            run_camp("cold", E_MID, "IceSheet", second_order=False, herd="cold")
         with t.component("foil_second_build_order"):
             need("map" in first_low, "first run missing")
-            second = run_camp("low_hot_order2", E_LOW, "Desert", second_order=True)
+            second = run_camp("low_order2", E_LOW, "Desert", second_order=True)
             if len(second) != len(first_low["map"]):
                 fail("second build order shade map size changed")
 

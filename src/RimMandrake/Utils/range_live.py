@@ -374,10 +374,27 @@ class _SingleMapDriver:
         self.bays = {b['name']: b for b in R.layout(spec['scenes'])} if spec.get('scenes') else {}
 
     def call(self, tool, **args):
-        out = self.s._look(tool, **args)
+        end = time.monotonic() + self.ENTER_WAIT_S
+        while True:
+            out = self.s._look(tool, **args)
+            # a refused call did not run, so it is asked again once the game is entered (ENTER_WAIT_S)
+            if not (isinstance(out, dict) and out.get('refused') and 'has not entered this game' in str(out.get('error'))
+                    and time.monotonic() < end):
+                break
+            time.sleep(self.ENTER_POLL_S)
         if not isinstance(out, dict) or out.get('success') is False or out.get('error'):
-            raise R.RangeFault('%s: %s' % (tool, out))
+            raise R.RangeFault('%s%s: %s' % (tool, ' action=%s' % args['action'] if 'action' in args else '', out))
         return out
+
+    # The bridge refuses a quiet-world control until its lifecycle has entered the loaded game; right after a scene's
+    # reload one arm was refused so and the whole diagnostic was lost, while minutes later the same game read profile
+    # standard/1 (Steve1 2026-12-12). The limit guards a run that waits for ever on a game that never enters; the wait
+    # was not measured shorter than about five minutes, so the limit is ten minutes.
+    ENTER_WAIT_S = 600.0
+    ENTER_POLL_S = 2.0
+
+    def arm_calm(self, spec):
+        return self.call('jawa/calm_profile', action='arm', driver=self.s.id, spec=spec)
 
     def _baseline_errors(self):
         log = self.call('jawa/drain_log', errorsOnly=True, limit=1000)
@@ -461,6 +478,9 @@ class _SingleMapDriver:
         out = self.call('jawa/range_environment', action='arm', driver=self.s.id, time='time' not in disturbances,
                         temperature='temperature' not in disturbances)
         self.expected_pins = ('time' not in disturbances, 'temperature' not in disturbances)
+        # a scene's own reload (scene_modcheck.RangeBridge.reload) re-arms these same pins and this quiet profile
+        self.s.range_quiet = dict(time=self.expected_pins[0], temperature=self.expected_pins[1],
+                                  **({'except': 'weather'} if 'weather' in disturbances else {}))
         self._pin_renewal_deadline(out)
         if out.get('timePinned') != ('time' not in disturbances) or out.get('temperaturePinned') != ('temperature' not in disturbances):
             raise R.RangeFault('range environment pins did not read back')
@@ -478,7 +498,7 @@ class _SingleMapDriver:
                 raise R.RangeFault('cast position unread while releasing the active bay needs')
             held = [p for p in ps if not (x < p['x'] < x+w-1 and z < p['z'] < z+h-1)]
         spec['holdNeeds'] = ','.join(str(p['id']) for p in held)
-        calm = self.call('jawa/calm_profile', action='arm', driver=self.s.id, spec=json.dumps(spec))
+        calm = self.arm_calm(json.dumps(spec))
         try:M.verify_calm(calm,bool(held),'weather' not in disturbances)
         except ValueError as ex:raise R.RangeFault(str(ex)) from ex
 
@@ -503,7 +523,8 @@ class _SingleMapDriver:
             raise R.RangeFault('SITE: range environment pins expired during the scene')
         calm = self.call('jawa/calm_profile', action='read')
         if calm.get('armed') is not True:
-            raise R.RangeFault('SITE: quiet profile expired during the scene')
+            raise R.RangeFault('SITE: quiet profile expired during the scene: %s' % json.dumps(
+                {k: v for k, v in calm.items() if k not in ('controls', 'notUndone', 'entries')})[:600])
         after = self.call('jawa/range_environment', action='renew', driver=self.s.id)
         if ((after.get('timePinned'), after.get('temperaturePinned')) != self.expected_pins
                 or self.expected_pins[0] and after.get('absoluteTick') != before.get('absoluteTick')

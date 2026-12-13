@@ -255,6 +255,54 @@ def test_save_then_load_in_a_scene_rearms_the_range():
     assert ("jawa/range_environment", {"action": "arm", "driver": "drv1", "time": True, "temperature": True}) in s.sent
 
 
+def test_reload_rearms_the_scene_own_pins_not_all():
+    """A scene that disturbs time and temperature (range.json `disturbs`) runs with those pins off; its reload re-arms the
+    same pins and the same quiet profile, not every pin: re-armed time and temperature pins read (True, True) against the
+    driver's (False, False), and the rehearsal threw the scene's readings away as 'range environment pins expired during
+    the scene' (DirectSun's camp reload on Steve1, 2026-12-12)."""
+    class Echo(FakeSession):
+        def _look(self, tool, **args):
+            if tool == "jawa/range_environment" and args.get("action") == "arm":
+                self.sent.append((tool, args))
+                return {"timePinned": bool(args.get("time")), "temperaturePinned": bool(args.get("temperature"))}
+            return FakeSession._look(self, tool, **args)
+    s = Echo()
+    s.range_quiet = {"time": False, "temperature": False, "except": "weather"}
+    b = M.RangeBridge(s, "live")
+    b.call("rimworld/save_game", saveName="mid")
+    b.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+    arms = [a for t, a in s.sent if t == "jawa/range_environment" and a.get("action") == "arm"]
+    assert arms == [{"action": "arm", "driver": "drv1", "time": False, "temperature": False}], arms
+    calm = [a for t, a in s.sent if t == "jawa/calm_profile" and a.get("action") == "arm"]
+    assert calm and '"except": "weather"' in calm[-1]["spec"], calm
+
+
+def test_reload_waits_for_the_game_to_be_entered_before_it_rearms():
+    """Right after a load the bridge refuses every quiet-world and debug call until its lifecycle has entered the loaded
+    game ('the TPS lifecycle has not entered this game'); three DirectSun camp reloads on Steve1 (2026-12-12) lost the
+    scene to a refused or dropped re-arm. The reload asks a harmless gated read until the game is entered, then re-arms."""
+    refusal = {"success": False, "refused": True, "error": "REFUSED in the CAMPAIGN profile: jawa/static_call is debug-invoke; "
+               "profile: loaded save unknown (the TPS lifecycle has not entered this game (still loading, or the sampler faulted))"}
+
+    class Late(FakeSession):
+        probes = 0
+        def _look(self, tool, **args):
+            if tool == "jawa/static_call":
+                self.sent.append((tool, args))
+                self.probes += 1
+                return dict(refusal) if self.probes <= 3 else {"success": True, "result": "1"}
+            if tool == "jawa/range_environment" and args.get("action") == "arm":
+                self.sent.append((tool, args))
+                return {"timePinned": bool(args.get("time")), "temperaturePinned": bool(args.get("temperature"))}
+            return FakeSession._look(self, tool, **args)
+    s = Late()
+    b = M.RangeBridge(s, "live")
+    b.ENTER_POLL_S = 0.0
+    b.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+    tools = [t for t, a in s.sent if t in ("jawa/static_call", "jawa/range_environment", "jawa/calm_profile")]
+    assert tools[:4] == ["jawa/static_call"] * 4 and "jawa/range_environment" in tools[4:], tools
+
+
 def test_every_settings_write_carries_the_session_driver():
     """A settings write without the session's driver is a standalone write: the game keeps it as the deviation record of
     "standalone settings" and then refuses every write and restore of the session (NOT_THE_DRIVER), so a range scene

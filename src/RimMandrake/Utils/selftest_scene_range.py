@@ -931,6 +931,39 @@ class RangeTests(unittest.TestCase):
                     self.assertEqual(session.calm_renewals,session.arms)
             self.assertEqual(session._call,original)
 
+    def test_quiet_arm_waits_for_the_game_to_be_entered_after_a_load(self):
+        # Steve1 2026-12-12: right after a scene's reload the bridge refused the calm arm ('the TPS lifecycle has not
+        # entered this game') and the whole diagnostic was lost; minutes later the same game read profile standard/1
+        import range_live
+        from unittest.mock import patch
+        now=[0.0]
+        refusal=dict(success=False,refused=True,error='REFUSED in the CAMPAIGN profile: jawa/calm_profile is quiet-world; '
+                     'profile: loaded save unknown (the TPS lifecycle has not entered this game (still loading, or the sampler faulted))')
+        for refusals,other in ((3,None),(10**6,None),(0,dict(success=False,error='bad spec'))):
+            class Session:
+                id='driver';arms=0
+                def _look(self,tool,**args):
+                    self.arms+=1
+                    if self.arms<=refusals:return dict(refusal)
+                    return other or dict(success=True,armed=True)
+            session=Session();driver=range_live.LibraryDriver(session,{})
+            renewer=Session();renewer.arms=0;rdriver=range_live.LibraryDriver(renewer,{})
+            with patch.object(range_live.time,'monotonic',side_effect=lambda:now[0]), \
+                 patch.object(range_live.time,'sleep',side_effect=lambda d:now.__setitem__(0,now[0]+d)):
+                now[0]=0.0
+                if refusals==3:
+                    self.assertEqual(driver.arm_calm('{}').get('armed'),True);self.assertEqual(session.arms,4)
+                    # every call waits on the same refusal: the scene's renewal was refused so after a reload too
+                    now[0]=0.0
+                    self.assertEqual(rdriver.call('jawa/calm_profile',action='renew',driver='driver').get('armed'),True)
+                    self.assertEqual(renewer.arms,4)
+                elif other:
+                    with self.assertRaisesRegex(R.RangeFault,'bad spec'):driver.arm_calm('{}')
+                    self.assertEqual(session.arms,1)
+                else:
+                    with self.assertRaisesRegex(R.RangeFault,'has not entered'):driver.arm_calm('{}')
+                    self.assertLess(session.arms,1000)
+
     def test_long_stage_renews_pins(self):
         # A range of many bays stages for longer than the pin lease (WreckedMachines, 2026-12-11: the pins expired
         # during staging and the next bay's interferer census read SITE). The stage renews as the read does.
