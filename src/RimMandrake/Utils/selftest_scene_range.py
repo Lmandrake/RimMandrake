@@ -1150,6 +1150,124 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(events.count(('jawa/calm_profile', 'renew')), 3)
         self.assertEqual(session.hand.call, call)
 
+    def test_a_scenes_own_save_and_reload_is_not_an_expired_quiet_profile(self):
+        """DirectSun's camp scene (rehearsal 7, ArchSmall, 2026-12-13): the adapter leaves the quiet profile before the
+        scene's own save, and its reload arms the profile again. A renewal that fell due between the two read the
+        adapter's own leave as 'SITE: quiet profile expired during the scene' and threw the rehearsal away."""
+        from datetime import datetime, timezone
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from contextlib import redirect_stderr
+        from io import StringIO
+        import range_live, scene_modcheck
+
+        now = [0.0]
+        due = ['leave']
+
+        class Session:
+            id = 'driver'
+            _aliases = {}
+            _insession = True
+            contract = None
+
+            def __init__(self):
+                self.expiry = 600.0
+                self.armed = True
+                self.pinned = True
+                self.renewed_at = []
+
+            def _call(self, tool, **args):
+                if tool == 'jawa/range_environment':
+                    if args['action'] == 'arm':
+                        self.pinned = True
+                    if args['action'] in ('arm', 'renew'):
+                        self.expiry = now[0] + 600
+                    return dict(success=True, timePinned=self.pinned, temperaturePinned=self.pinned, absoluteTick=100,
+                                outdoorTemperature=21,
+                                expiresUtc=datetime.fromtimestamp(self.expiry, timezone.utc).isoformat())
+                if tool == 'jawa/calm_profile':
+                    if args['action'] == 'leave':
+                        self.armed = False
+                        if due[0] == 'leave':
+                            now[0] = 301.0  # the renewal falls due between the leave and the save
+                    if args['action'] == 'arm':
+                        self.armed = True
+                    if args['action'] == 'renew':
+                        self.renewed_at.append(now[0])
+                    return dict(success=True, armed=self.armed, lastLeave=['put back: left by driver'])
+                if tool == 'jawa/list_pawns':
+                    return dict(pawns=[dict(id='Human1')])
+                return dict(success=True)
+
+            def _look(self, tool, **args):
+                return self._call(tool, **args)
+
+            def _end_hand(self, how, driver):
+                self._insession = False
+
+            def _receipt(self, name):
+                return {}
+
+            def _load(self, p, save, rec):
+                self.armed = False  # a load drops the pins and the profile until the reload arms them again
+                self.pinned = False
+                if due[0] == 'load':
+                    now[0] = 301.0  # the renewal falls due between the load and the re-arm
+
+            def _settle(self, p, save):
+                pass
+
+            def _arm(self, p, contract, rec):
+                self._insession = True
+
+            def run(self, **args):
+                return 'hit'
+
+        def drive(read):
+            now[0] = 0.0
+            session = Session()
+            driver = range_live.LibraryDriver(session, {})
+            driver.expected_pins = (True, True)
+            driver._renew_before = 300
+            driver.module = lambda _: SimpleNamespace(read=read)
+            with patch.object(range_live.time, 'monotonic', side_effect=lambda: now[0]), \
+                 patch.object(range_live.time, 'time', side_effect=lambda: now[0]), \
+                 redirect_stderr(StringIO()):  # the adapter's RELOAD line
+                return driver, session, driver.read({}, dict(aliases={}, data={}))
+
+        def camp(s, _):
+            bridge = scene_modcheck.RangeBridge(s, 'live')
+            bridge.call('rimworld/save_game', saveName='ds_camp_cold')
+            bridge.call('rimworld/load_game_ready', saveName='ds_camp_cold')
+            self.assertEqual(s.renewed_at, [], 'no renewal while the adapter holds the profile down')
+            now[0] = 310.0
+            bridge.call('jawa/build_batch', ops='')
+            return 'read'
+
+        for due[0] in ('leave', 'load'):
+            with self.subTest(due=due[0]):
+                driver, session, result = drive(camp)
+                self.assertEqual(result, 'read')
+                self.assertEqual((driver.control_renewals, session.renewed_at), (1, [310.0]),
+                                 'the due renewal follows the reload')
+        due[0] = 'leave'
+
+        def save_only(s, _):
+            scene_modcheck.RangeBridge(s, 'live').call('rimworld/save_game', saveName='ds_never_loaded')
+            return 'read'
+
+        with self.assertRaisesRegex(R.RangeFault, 'SITE: .*ds_never_loaded.*never loaded back'):
+            drive(save_only)
+
+        def lost(s, _):
+            s.armed = False  # the profile went down and no adapter says why: a lost driver
+            now[0] = 301.0
+            s._look('jawa/build_batch')
+            return 'read'
+
+        with self.assertRaisesRegex(R.RangeFault, 'quiet profile expired during the scene'):
+            drive(lost)
+
     def test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit(self):
         import json
         from unittest.mock import patch

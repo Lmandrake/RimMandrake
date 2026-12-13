@@ -259,6 +259,40 @@ def test_save_then_load_in_a_scene_rearms_the_range():
     assert ("jawa/range_environment", {"action": "arm", "driver": "drv1", "time": True, "temperature": True}) in s.sent
 
 
+def test_a_scene_save_marks_the_quiet_profile_down_until_its_reload_arms_it():
+    """The adapter takes the quiet profile down for the scene's own save and its reload arms it again. The session
+    carries the save's name for that whole stretch (range_quiet_down), so the range driver reads the gap as the
+    adapter's act, not as an expiry (DirectSun rehearsal 7, ArchSmall, 2026-12-13: 'quiet profile expired during the
+    scene' between the camp's save and its reload)."""
+    seen = []
+
+    class Watch(FakeSession):
+        def _look(self, tool, **args):
+            seen.append((tool, args.get("action"), getattr(self, "range_quiet_down", None)))
+            return FakeSession._look(self, tool, **args)
+
+        def _load(self, p, save, rec):
+            seen.append(("load", None, getattr(self, "range_quiet_down", None)))
+            FakeSession._load(self, p, save, rec)
+    s = Watch()
+    b = M.RangeBridge(s, "live")
+    b.call("jawa/build_batch", ops="")
+    assert seen[-1][2] is None, seen[-1]
+    b.call("rimworld/save_game", saveName="mid")
+    assert s.range_quiet_down == "mid", "the mark stays up after the save: the profile is still down"
+    b.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+    assert s.range_quiet_down is None, "the reload's re-arm takes the mark down"
+    down = [row for row in seen if row[0] in ("rimworld/save_game", "load", "jawa/static_call", "jawa/list_pawns")]
+    assert down and all(row[2] == "mid" for row in down), down
+    leave = seen.index(("jawa/calm_profile", "leave", "mid"))
+    assert seen[leave + 1][0] == "rimworld/save_game", "the mark is up before the profile leaves"
+    # a load with no save before it (an older save) is marked too
+    s2 = Watch()
+    del seen[:]
+    M.RangeBridge(s2, "live").call("rimworld/load_game_ready", saveName="old", timeoutMs=240000)
+    assert ("load", None, "old") in seen and s2.range_quiet_down is None, seen
+
+
 def test_reload_rearms_the_scene_own_pins_not_all():
     """A scene that disturbs time and temperature (range.json `disturbs`) runs with those pins off; its reload re-arms the
     same pins and the same quiet profile, not every pin: re-armed time and temperature pins read (True, True) against the

@@ -89,6 +89,11 @@ class RangeBridge(object):
     def reload(self, save):
         """A save made in the scene, loaded back: the range's own load, then its pins and quiet profile again."""
         s = self.s
+        # From here to the re-arm the quiet profile is down by this adapter's own act. The range driver renews its controls
+        # before any call once a renewal is due (range_live.LibraryDriver.refresh_environment), and it read that gap as
+        # 'SITE: quiet profile expired during the scene' (DirectSun rehearsal 7, ArchSmall 2026-12-13: the camp's fourth
+        # save at 10:37:47, the fault 4 s later). The session carries the save's name while the gap lasts.
+        s.range_quiet_down = save
         if s._insession:
             s._end_hand("close", s.id)
             s._insession = False
@@ -100,6 +105,7 @@ class RangeBridge(object):
         restore = getattr(s, "range_restore_scene", None)
         if callable(restore):
             restore()
+            s.range_quiet_down = None
             self.reloads += 1
             return {"success": True, "saveName": save}
         s._arm({"did": []}, s.contract, s._receipt("range.chain.rearm"))
@@ -119,6 +125,7 @@ class RangeBridge(object):
             spec["except"] = want["except"]
         if s._look("jawa/calm_profile", action="arm", driver=s.id, spec=json.dumps(spec)).get("success") is not True:
             raise self.fail("quiet profile did not re-arm after the chain's reload")
+        s.range_quiet_down = None
         self.reloads += 1
         return {"success": True, "saveName": save}
 
@@ -161,6 +168,8 @@ class RangeBridge(object):
         if tool == "jawa/safe_advance":
             return self.advance(args.get("ticks", 0))
         if tool == "rimworld/save_game":
+            # the profile stays down until the scene loads this save back (reload, above): the mark goes up first
+            self.s.range_quiet_down = args.get("saveName") or "a scene save"
             self.s._look("jawa/calm_profile", action="leave", driver=self.s.id)
             return self._send(tool, args)
         if tool == "rimworld/load_game_ready":

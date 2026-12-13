@@ -299,6 +299,15 @@ is live, because another bay's staging or the settings file changed them since. 
 as a read does, and a stage whose pins expired refuses. A range of many bays (WreckedMachines, 2026-12-11) stages for
 longer than one lease; without the renewal the next bay's interferer census read SITE.
 
+**test_a_scenes_own_save_and_reload_is_not_an_expired_quiet_profile** in `selftest_scene_range.py`, with
+**test_a_scene_save_marks_the_quiet_profile_down_until_its_reload_arms_it** in `selftest_scene_modcheck.py`: the adapter
+takes the quiet profile down for a scene's own save, and its reload arms the pins and the profile again. For that
+stretch the session carries the save's name (`range_quiet_down`). While the name is up the driver renews nothing; the
+due renewal runs at the first call after the reload. A scene that ends with the name still up reads SITE, and a profile
+that is down with no name up still reads `quiet profile expired`. Danger guarded: a renewal that fell due between the
+save and the reload read the adapter's own leave as an expiry and threw the rehearsal away (DirectSun, ArchSmall,
+2026-12-13: the camp's fourth save at 10:37:47, the fault 4 s later).
+
 ## Wrecked Machines adapter
 
 Code: `src/RimMandrake/WreckedMachines/range_scenes.py`. Tests: `src/RimMandrake/WreckedMachines/selftest_wm_range.py`.

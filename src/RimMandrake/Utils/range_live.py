@@ -531,6 +531,7 @@ class _SingleMapDriver:
 
     def quiet(self, scene=None):
         self.active_scene = scene
+        self.s.range_quiet_down = None  # this arm takes the profile up; a mark left by a broken scene reload ends here
         disturbances = set((scene or {}).get('disturbs', []))
         out = self.call('jawa/range_environment', action='arm', driver=self.s.id, time='time' not in disturbances,
                         temperature='temperature' not in disturbances)
@@ -574,6 +575,11 @@ class _SingleMapDriver:
 
     def refresh_environment(self):
         if self.expected_pins is None or time.monotonic() < self._renew_before:
+            return
+        if getattr(self.s, 'range_quiet_down', None):
+            # The scene's adapter holds the profile down between the scene's own save and the end of its reload
+            # (scene_modcheck.RangeBridge), and the reload arms the pins and the profile again. The renewal stays due
+            # and runs at the first call after that. read() refuses a scene that ends with the mark still up.
             return
         before = self.call('jawa/range_environment', action='read')
         if (before.get('timePinned'), before.get('temperaturePinned')) != self.expected_pins:
@@ -774,6 +780,9 @@ class _SingleMapDriver:
             hand.call = watch(hand_call)
         try:
             result = self.module(scene).read(self.s, staged['data'])
+            down = getattr(self.s, 'range_quiet_down', None)
+            if down:
+                raise R.RangeFault("SITE: the scene's own save %s was never loaded back: the quiet profile stayed down" % down)
             self.refresh_environment()
             return result
         finally:
