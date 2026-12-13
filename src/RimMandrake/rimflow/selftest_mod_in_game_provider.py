@@ -481,6 +481,30 @@ def t_in_game_whole_job_claims_game_lock_and_reads_end_and_wake():
            "whole_jobs.run claims game_lock, sets aimed env + generation, and releases in finally (res=%r, env=%r)"
            % (res, seen_env))
 
+        # 3a-err. whole_jobs.run releases game_lock in finally even when the provider raises an exception
+        err_releases = []
+        packet_err = dict(packet, attempt=iid + "-" + ("e" * 32))
+        res_err = None
+        raised = False
+        with patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+             patch.object(WJ, "job_root", return_value=job_root_tmp), \
+             patch.object(WJ, "local_room", return_value={"load": 1.0, "cores": 14, "why": None}), \
+             patch.object(CL, "mod_facts", return_value=fake_facts), \
+             patch.object(LD, "load_cfg", return_value={"machine_load_per_core": 1.0}), \
+             patch.object(GLOCK, "claim", side_effect=fake_claim), \
+             patch.object(GLOCK, "release", side_effect=lambda g, **kw: err_releases.append(g) or (0, "released")), \
+             patch.object(GLOCK, "aim_env", side_effect=fake_aim_env), \
+             patch.object(RGJ, "run", side_effect=RuntimeError("bridge crashed mid-visit")):
+            try:
+                res_err = WJ.run(packet_err)
+            except RuntimeError:
+                raised = True
+        ok((raised or (isinstance(res_err, dict) and res_err.get("state") == "void"
+                       and res_err.get("outcome") == "error"))
+           and err_releases == ["a"],
+           "whole_jobs.run releases game_lock in finally even on error (raised=%s res=%r releases=%r)"
+           % (raised, res_err, err_releases))
+
         # 3b. Contested game_lock at pickup re-queues cleanly without failing
         def contested_claim(game, purpose, seat="BENCH", **kw):
             return GLOCK.EX_HELD, {"game": game, "line": "held by another driver"}
@@ -577,6 +601,26 @@ def t_in_game_whole_job_claims_game_lock_and_reads_end_and_wake():
         _, mods_met = run_tick(apply=True, now=CLOCK + 850)
         ok(mods_met["FlowWorks"]["decision"] == "exit_met",
            "ended visit with all checks PASS reads exit_met (got %r)" % (mods_met["FlowWorks"],))
+
+        # Ends with no exit block (visit_unfinished) -> tick reads visit_unfinished with zero Claude fallback
+        world["override_facts"]["FlowWorks"] = dict(
+            ingame_facts_owed("FlowWorks", visit=1),
+            owed="no exit block",
+            exit={"state": "no exit block", "why": ["SUMMARY.md has no exit block"], "record": "version/in_game/visit_1"},
+        )
+        _, mods_unfin = run_tick(apply=True, now=CLOCK + 900)
+        ok(mods_unfin["FlowWorks"]["decision"] == "visit_unfinished" and not world["claude_launches"],
+           "ended visit with no exit block reads visit_unfinished without Claude fallback (got %r)"
+           % (mods_unfin["FlowWorks"],))
+
+        # Ends cleanly with no visit record written -> tick reads stopped with zero Claude fallback or relaunch
+        sends_before_stopped = len(world["whole_sends"])
+        world["override_facts"]["FlowWorks"] = ingame_facts_owed("FlowWorks", visit=1)
+        _, mods_stop = run_tick(apply=True, now=CLOCK + 950)
+        ok(mods_stop["FlowWorks"]["decision"] == "stopped" and not world["claude_launches"]
+           and len(world["whole_sends"]) == sends_before_stopped,
+           "clean no-record whole-job end reads stopped without Claude fallback (got %r)"
+           % (mods_stop["FlowWorks"],))
     finally:
         cleanup_env(root, saved)
 
@@ -808,8 +852,73 @@ def t_unified_launch_providers_table_routes_remaining_maturation_and_list_kinds(
            "maturation.in_game_share routes to gemini whole job on free game 'b' (got %r, sends=%r)"
            % (mods_sh["FlowWorks"], world["whole_sends"]))
 
-        # 6c. list_dispatch special kind (list.take) routes via router.launch_providers to gemini whole job,
-        # while with empty {} it stays on Claude launch path
+        # 6c. maturation.fixer_live routes via router.launch_providers to gemini Archmagi whole job + _execute_whole_one
+        import maturation_autonomy as AUT
+        fx_live_sends = []
+
+        def fake_fixer_send(item, provider, brief="", host=None, sandbox=None, model=None,
+                            build_mod=None, sealed_steward=None, game=None, wake_on_end=False):
+            fx_live_sends.append({"item": item, "provider": provider, "host": host, "model": model,
+                                  "build_mod": build_mod, "game": game, "wake_on_end": wake_on_end})
+            return {"item": item, "decision": "queued", "why": "Archmagi has room",
+                    "host": host or WJ.ARCH, "attempt": item + "-fl", "unit": "rm-gemini-job-" + ("f" * 32)}
+
+        fl_cfg = dict(base, launch_providers={"maturation.fixer_live": "gemini"})
+        fl_st = {"mods": {"FlowWorks": {}}}
+        fl_row = {"mod": "FlowWorks", "aut": "fixer", "stage": "in_game",
+                  "fix_item": "RIMMANDRAKE_FIX_FLOWWORKS_LIVE_PROVIDER_TEST", "why": "live road-back item"}
+        fl_fx = {
+            "whole_send": fake_fixer_send,
+            "whole_room": lambda h, p: {"load": 1.0, "cores": 14, "why": None},
+            "agy_pools": lambda t: agy_pools_fixture(),
+            "agy_models": lambda: GL.KNOWN_MODELS,
+            "bridge": lambda purpose, seat="BENCH", game="a": (True, "FREE"),
+        }
+        with patch.object(AUT, "fixer_needs_game", return_value=True):
+            go_fl, why_fl = AUT._gate(fl_cfg, fl_st["mods"]["FlowWorks"], fl_row, 2, "0.1.0",
+                                      live=[], f={"version": "0.1.0"}, root=root, fx=fl_fx)
+        ok(go_fl and why_fl is None and fl_row.get("whole_job") is True and fl_row.get("provider") == "gemini"
+           and GL.is_claude_model(fl_row.get("model")) and fl_row.get("host") == WJ.ARCH and fl_row.get("game") == "a",
+           "maturation.fixer_live _gate plans gemini Archmagi whole job on free game 'a' (go=%s why=%r row=%r)"
+           % (go_fl, why_fl, fl_row))
+        AUT._execute_whole_one(root, fl_cfg, fl_st, fl_row, CLOCK, lambda *a, **kw: (True, "ok"), set(), fx=fl_fx)
+        ok(fl_row.get("decision") == "launched" and len(fx_live_sends) == 1
+           and fx_live_sends[0]["game"] == "a" and fx_live_sends[0]["wake_on_end"] is True
+           and GL.is_claude_model(fx_live_sends[0]["model"]) and fx_live_sends[0]["host"] == WJ.ARCH,
+           "maturation.fixer_live _execute_whole_one sends Archmagi agy claude- whole job (row=%r sends=%r)"
+           % (fl_row, fx_live_sends))
+
+        # 6d. maturation.holder_live routes via router.launch_providers to gemini Archmagi whole job at full Claude slots
+        hl_cfg = dict(base, max_live=2, launch_providers={"maturation.holder_live": "gemini"})
+        hl_st = {"mods": {"FlowWorks": {"road_back": {"at": CLOCK - 600, "stage": "offline_build", "item": "STEWARD_1"}}}}
+        hl_item = "RIMMANDRAKE_FIX_FLOWWORKS_LIVE_HOLDER_TEST"
+        hl_rows = [{"mod": "FlowWorks", "stage": "offline_build", "decision": "fixer_spent", "why": "fixers spent",
+                    "need": "PAUSED", "road_back_at": CLOCK - 600}]
+        hl_facts = {
+            "Pyrelands": {"live_units": ["rm-detached-bench-pyre-1"]},
+            "ExplosiveKnockback": {"live_units": ["rm-detached-bench-ek-1"]},
+            "FlowWorks": {"live_units": [], "stage": "offline_build", "version": "0.1.0"},
+        }
+        hl_fx = {
+            "account": lambda: (False, "Claude held"),
+            "whole_room": lambda h, p: {"load": 1.0, "cores": 14, "why": None},
+            "agy_pools": lambda t: agy_pools_fixture(),
+            "agy_models": lambda: GL.KNOWN_MODELS,
+            "bridge": lambda purpose, seat="BENCH", game="a": (True, "FREE"),
+            "pilot": lambda r, m: True,
+            "open_items": lambda ids, **kw: [{"id": hl_item, "needs": "game-up", "title": "live road-back item"}],
+            "cannot_start": lambda iid: None,
+        }
+        with patch.object(modledger, "resume_plan", return_value={}):
+            hl_out_rows, hl_launches = MD.pilot_holders(root, hl_cfg, hl_st, hl_facts, hl_rows, [], CLOCK, fx=hl_fx)
+        hl_r = hl_out_rows[0]
+        ok(hl_r["decision"] == "launch" and "FlowWorks" in hl_launches and hl_r.get("whole_job") is True
+           and hl_r.get("provider") == "gemini" and GL.is_claude_model(hl_r.get("model"))
+           and hl_r.get("host") == WJ.ARCH and hl_r.get("holder_game") == "a" and not MD.takes_slot(hl_r),
+           "maturation.holder_live pilot_holders plans gemini Archmagi whole job at full Claude slots (row=%r)"
+           % (hl_r,))
+
+        # 6e. list_dispatch special kinds route via router.launch_providers (and execute sends whole_job via whole_send)
         iid = "RIMMANDRAKE_TEST_TAKE_PROVIDER"
         base_ld_cfg = dict(LD.load_cfg(), enabled=True, max_live=2, machine_load_per_core=1.0, hosts=[])
         it_tk = {
@@ -840,7 +949,93 @@ def t_unified_launch_providers_table_routes_remaining_maturation_and_list_kinds(
            "list.take with router.launch_providers='gemini' launches as whole job outside Claude slots (got %r)"
            % (rows_gem[0],))
 
-        # 6d. Resolver precedence: table entry > stage setting > default "claude"
+        # list.live_check routes via router.launch_providers to gemini Archmagi whole job, guards 5h pool, refuses codex
+        iid_lc = "RIMMANDRAKE_TEST_LIVE_CHECK_PROVIDER"
+        it_lc = {
+            "id": iid_lc, "state": "proposed", "title": "Live check provider test", "needs": "game-up",
+            "effect": "cmd:python3 fake_live_check.py", "verdict": "unmeasured", "events": 2,
+            "out": "exit 2 game is down",
+        }
+        facts_lc = dict(facts_tk, items={iid_lc: it_lc}, runs={iid_lc: {"live": [], "ended": []}},
+                        games=[{"game": "a", "state": "FREE", "line": "a FREE"}],
+                        agy_pools=agy_pools_fixture(week_left=98.0, session_left=20.0))
+        with patch.object(GL, "bridge_claude_model", return_value="claude-opus-5-5-medium"):
+            rows_lc_wait, l_lc_wait = LD.decide(
+                dict(base_ld_cfg, launch_providers={"list.live_check": "gemini"}),
+                {"items": {}}, facts_lc, CLOCK, account=(False, "Claude held"))
+            ok(rows_lc_wait[0]["decision"] == "pool_wait" and not l_lc_wait,
+               "list.live_check waits on short agy 5h pool (got %r)" % (rows_lc_wait[0],))
+            rows_lc_codex, l_lc_codex = LD.decide(
+                dict(base_ld_cfg, launch_providers={"list.live_check": "codex"}),
+                {"items": {}}, dict(facts_lc, agy_pools=agy_pools_fixture()), CLOCK, account=(False, "Claude held"))
+            ok(rows_lc_codex[0]["decision"] == "provider_waits" and not l_lc_codex,
+               "list.live_check refuses codex with provider_waits and no Claude fallback (got %r)" % (rows_lc_codex[0],))
+            rows_lc_go, l_lc_go = LD.decide(
+                dict(base_ld_cfg, launch_providers={"list.live_check": "gemini"}),
+                {"items": {}}, dict(facts_lc, agy_pools=agy_pools_fixture()), CLOCK, account=(False, "Claude held"))
+            ok(rows_lc_go[0]["decision"] == "launch" and rows_lc_go[0].get("whole_job") is True
+               and rows_lc_go[0].get("provider") == "gemini" and rows_lc_go[0].get("game") == "a"
+               and rows_lc_go[0].get("host") == WJ.ARCH and GL.is_claude_model(rows_lc_go[0].get("model"))
+               and iid_lc in l_lc_go,
+               "list.live_check launches gemini Archmagi whole job on game 'a' (got %r)" % (rows_lc_go[0],))
+
+        # list_dispatch.execute sends whole_job rows via whole_send (passing game, model, host, wake_on_end) with 0 Claude launches
+        ld_exec_sends = []
+        ld_claude_calls = []
+
+        def fake_ld_send(item_id, prov, **kw):
+            ld_exec_sends.append((item_id, prov, kw))
+            return {"item": item_id, "decision": "queued", "why": "Archmagi has room",
+                    "unit": "rm-gemini-job-" + ("1" * 32)}
+
+        st_exec = {"items": {}}
+        LD.execute(base_ld_cfg, st_exec, rows_lc_go, l_lc_go, dict(facts_lc, agy_pools=agy_pools_fixture()), CLOCK,
+                   fx={"whole_send": fake_ld_send, "launch": lambda *a, **kw: ld_claude_calls.append(a) or (0, "", "u")})
+        ok(rows_lc_go[0]["decision"] == "launched" and not ld_claude_calls and len(ld_exec_sends) == 1
+           and ld_exec_sends[0][0] == iid_lc and ld_exec_sends[0][1] == "gemini"
+           and ld_exec_sends[0][2].get("game") == "a" and ld_exec_sends[0][2].get("host") == WJ.ARCH
+           and ld_exec_sends[0][2].get("wake_on_end") is True
+           and GL.is_claude_model(ld_exec_sends[0][2].get("model")),
+           "list_dispatch.execute sends whole_job row via whole_send with game/model/host/wake_on_end (sends=%r)"
+           % (ld_exec_sends,))
+
+        # list.judge, list.repair_check, list.close_fix, list.chain_take, list.lane_cause, list.bundle_recovery
+        special_cases = [
+            ("list.judge", "judge", {"needs": "offline", "effect": "cmd:echo ok", "verdict": "fails",
+                                     "route": {"who": "judge", "ask": "check proof"},
+                                     "judge": {"ask": "check proof", "live": False}}, {}, {}),
+            ("list.repair_check", "launch", {"needs": "offline", "effect": "cmd:python3 broken.py",
+                                             "verdict": "unmeasured", "out": "syntax error"},
+             {"blind_n": 3}, {}),
+            ("list.close_fix", "launch", {"needs": "offline", "effect": "cmd:echo ok", "verdict": "holds"},
+             {"close_refused": {"fp": ["cmd:echo ok", 2],
+                                "why": "REFUSED: close needs --sha"}}, {}),
+            ("list.chain_take", "launch", {"needs": "offline", "effect": "cmd:echo ok", "verdict": "fails",
+                                           "depth": 2}, {}, {}),
+            ("list.lane_cause", "launch", {"needs": "offline", "effect": "cmd:echo ok", "verdict": "fails",
+                                           "lane_cause": {"live": [], "ended": [{"at": CLOCK - 200}, {"at": CLOCK - 100}]}},
+             {}, {}),
+            ("list.bundle_recovery", "launch", {"needs": "offline", "effect": "cmd:echo ok", "verdict": "fails"},
+             {}, {"bundle_handoffs": {"RIMMANDRAKE_TEST_SPECIAL": {
+                 "key": "bh-1", "to": "BENCH", "route_row": "independent", "try": 1,
+                 "next_act": "review member", "from_inbox": False}}}),
+        ]
+        for skind, want_dec, it_extra, st_extra, facts_extra in special_cases:
+            sid = "RIMMANDRAKE_TEST_SPECIAL"
+            sit = {"id": sid, "state": "proposed", "title": "Test " + skind, "events": 2, **it_extra}
+            sfacts = dict(facts_tk, items={sid: sit}, runs={sid: {"live": [], "ended": []}}, **facts_extra)
+            sst = {"items": {sid: dict(st_extra)}} if st_extra else {"items": {}}
+            r_empty, l_empty = LD.decide(dict(base_ld_cfg, launch_providers={}),
+                                         json.loads(json.dumps(sst)), sfacts, CLOCK, account=(False, "Claude held"))
+            r_routed, l_routed = LD.decide(dict(base_ld_cfg, launch_providers={skind: "codex"}),
+                                           json.loads(json.dumps(sst)), sfacts, CLOCK, account=(False, "Claude held"))
+            ok(r_empty[0]["decision"] == "account_hold" and not l_empty
+               and r_routed[0]["decision"] == want_dec and r_routed[0].get("whole_job") is True
+               and r_routed[0].get("provider") == "codex" and sid in l_routed,
+               "%s routes via router.launch_providers to codex whole job (empty=%r routed=%r)"
+               % (skind, r_empty[0]["decision"], r_routed[0]))
+
+        # 6f. Resolver precedence: table entry > stage setting > default "claude"
         cfg_prec = {"in_game_provider": "gemini", "launch_providers": {"maturation.in_game_visit": "claude"}}
         ok(LP.resolve("maturation.in_game_visit", cfg_prec, "FlowWorks") == "claude"
            and LP.resolve("maturation.in_game_share", cfg_prec, "FlowWorks") == "gemini"
