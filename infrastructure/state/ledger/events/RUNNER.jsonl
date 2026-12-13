@@ -15901,3 +15901,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","ts":"2026-12-13T03:33:25Z","tsn":1797132805122796909}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"broken","detail":"Ops alarm CLONE_POOL_BREACH: disk.pool_breach = 1 pool breaches: over count, under the disk floor, stranded unpushed clones (MEASURED), line > 0","ts":"2026-12-13T03:34:01Z","tsn":1797132841211211717}
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-13T03:34:13Z","tsn":1797132853125841047}
+{"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_DRIVE_DPOF","text":"ops_watch: cleared at 2026-12-13T03:43:53Z (maturation.ingame_visit_owed_no_driver_min now 0)","ts":"2026-12-13T03:44:02Z","tsn":1797133442330024327}
