@@ -1,0 +1,30 @@
+{
+  "fix": [
+    "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE"
+  ],
+  "pick": [],
+  "scene": [],
+  "next_version": [],
+  "schema": 1,
+  "mod": "WreckedMachines",
+  "version": "0.1.0",
+  "arrival": 1,
+  "verdict": "not_passed",
+  "at": "2026-12-13T14:18:43-08:00",
+  "by": "CONDUCTOR",
+  "why": "his walk of WreckedMachines 0.1.0 on ArchBig, 2026-12-13 about 2:20 PM PST: the checks at the stations pass; the art of Kludged, Refurbished and the original machines is to be redrawn after the Smelter prototype; rotation grids owed when the art exists; no version pass recorded",
+  "to": "his_walk",
+  "requested_route": null,
+  "item": null,
+  "walked": "2026-12-13 about 1:50 to 2:20 PM PST, ArchBig, save WRECKEDMACHINES_0.1.0_WALK_REBUILT_20261213_111405",
+  "passes": [
+    "Otherwise all tests pass."
+  ],
+  "groups": [],
+  "conductor_decision": null,
+  "joint_walk": null,
+  "owner_said": {
+    "tsn": "1797200262478153335",
+    "words": "Wrecked Machines walk: Refurbished devices should NOT look like the original, they should be beautifully re-rendered as still \"repaired with the wrong tech\" but competently. They should NOT just be the original art re-used, as that looks cartoonish. In general, your Kludged artwork looks more like Refurbished, and the Kludged should look obviously wrong or even having extended problems remaining (barely working). The original art should also be redone to be improved as was in the Smelter example, that's the prototype excellent example to follow. Otherwise all tests pass. Walk done. It would be wise to look at the rotations in similar grids when they are available, ok if they're not yet."
+  }
+}

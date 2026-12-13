@@ -1,0 +1,28 @@
+{
+  "fix": [
+    "RIMMANDRAKE_FIX_GIMMESOMESLACK_WALK_FAULTS_HE_SAW_AT_FIRST_GLANCE"
+  ],
+  "pick": [],
+  "scene": [],
+  "next_version": [],
+  "schema": 1,
+  "mod": "GimmeSomeSlack",
+  "version": "0.4.0",
+  "arrival": 2,
+  "verdict": "not_passed",
+  "at": "2026-12-13T14:35:35-08:00",
+  "by": "CONDUCTOR",
+  "why": "his walk of Gimme Some Slack 0.4.0 on ArchBig, 2026-12-13 about 2:50 to 3:05 PM PST: he stopped at stations 1 and 7 for faults seen at a glance (cut cord ends, the switch, the lamp plug, the shock floor); the walk had been staged with no judge look; the Conductor's own captures show faults at seven of nine stations; no pass",
+  "to": "his_walk",
+  "requested_route": null,
+  "item": null,
+  "walked": "2026-12-13 about 2:50 to 3:05 PM PST, ArchBig, save GSS_040_GROUPED_WALK_20261213_142232",
+  "passes": [],
+  "groups": [],
+  "conductor_decision": null,
+  "joint_walk": null,
+  "owner_said": {
+    "tsn": "1797201292877805340",
+    "words": "GSS walk: station 1 clearly has bad ends added to the cable that do not look right, should not have been shown to me like this. Neither does the switch. COME ON! You can check this stuff easily. Looking under lamp shows the \"plug\" sticks out beyond the lamp bottom, the cord should just go right under the bottom of the lamp. NO MORE. Go and take your own screenshots on each item RIGHT NOW, ON THIS VERY WALKTHROUGH, and capture your own evidence and then judge it. This is not what I am for, ok? I mean look at station 7: That is horrible!"
+  }
+}
