@@ -8,13 +8,13 @@ The top part, **the mod as it stands**, is rewritten at every stage change and s
 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Code exists:
   `src/RimMandrake/ExplosiveKnockback/`.
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-13 8:42 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-13 2:52 PM PST (`version/stage_record.json`).
 - **Bars:** 59 (30 inventory rows of `record.json` + 29 leaves of `tree.json`). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`).
 - **Measured 2026-11-14 12:45 PST:** 53 of 59 bars have at least one test that runs today; 47 have every deciding test
   runnable; 41 have all their offline deciding tests green. All 15 offline tests are built (13 PASS, 2 known red,
   unchanged). In-game scenes: 56, entry exists 50, absent 6. Every in-game scene is UNRUN (Stage 6); commands in the table.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 8:42 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 2:52 PM PST).
 - **Open questions:** see "Questions" at the end of the history.
 
 ### The vision (his root paragraph, approved by card 2026-11-11, OWNER:1794468835221748501)
@@ -663,4 +663,16 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - Steward confirms: read visit_3/SUMMARY.md, rows.jsonl, strange.jsonl, visit_2/fix_reviews.jsonl, scene_runs.jsonl and maturation.py next: RECORD GAP none; CRITERION FLAW none; REAL MISS sc_barrage_perf rerun missed (COULD NOT LOOK on busy Archmagi, game-only, now unblocked on any free game by f3e8475916); scene wrong (SITE/HARNESS): 9 spoiled scene-ledger checks (sc_pawn_arc_carried_thing, sc_pawn_arc_bruise_sizes, sc_pawn_land_on_pawn_sizes, sc_lookup_sources, sc_pawn_arc_sandbag_no_contact, sc_gas_chain_pawn_on_cover, sc_storeroom_mortar_rebound_legs, sc_blast_show, sc_settings_sweep_show_switches) stay refused by scene_verdicts.py (EXPLORED/SAVE_DIRTY/TUNED, map_kind None) and are owned by open RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE (no duplicate item filed); visit-3 pipeline fix 681e6accfb/0482f501d9 and Conductor f3e8475916/30ffcfadb0 inspected (no assertion weakened); fix_readers_owed empty; pipeline two-deciders defect fixed at 9708bb4f8298 (fresh-read sealed, test repair 9bc1c01684eb); nothing is the owner's
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-13 2:40 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 2:40 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-13 2:52 PM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by RUNNER)
+
+- Why: In-game acceptance complete: in-game visit 4: exit met (the driver's exit_met false records fix paperwork: 1 mod fix(es) read sound; 0 read(s) hold the pass tag)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: the program's reading of the exit on e475e03d452b: in-game visit 4: exit met (the driver's exit_met false records fix paperwork: 1 mod fix(es) read sound; 0 read(s) hold the pass tag)
+- Card: in_game
+- Card by: program
+- Card commit: e475e03d452b29a0bfebb1fe0971136f4a1ff9a2
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-13 8:42 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 8:42 AM PST).
 - Record: `version/stage_record.json`.

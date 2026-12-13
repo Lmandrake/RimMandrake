@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "ExplosiveKnockback",
   "version": "0.3.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-13T08:42:33-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-13T14:52:34-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:55:16-08:00",
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 0,
+  "pre_human_arrivals": 1,
   "spend": [],
   "moves": [
     {
@@ -155,6 +155,31 @@
         "version",
         "hold"
       ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-13T14:52:34-08:00",
+      "by": "RUNNER",
+      "why": "In-game acceptance complete: in-game visit 4: exit met (the driver's exit_met false records fix paperwork: 1 mod fix(es) read sound; 0 read(s) hold the pass tag)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on e475e03d452b: in-game visit 4: exit met (the driver's exit_met false records fix paperwork: 1 mod fix(es) read sound; 0 read(s) hold the pass tag)",
+        "card": "in_game",
+        "card_by": "program",
+        "card_commit": "e475e03d452b29a0bfebb1fe0971136f4a1ff9a2"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
     }
   ],
   "cards": {
@@ -172,6 +197,14 @@
       "commit": "3c3a17dbd05aea8cb143e141f7d014c509dae276",
       "at": "2026-12-13T21:53:13Z",
       "why": "its exit reads met on the mod now",
+      "version": "0.3.0"
+    },
+    "in_game": {
+      "card": "in_game",
+      "by": "program",
+      "commit": "e475e03d452b29a0bfebb1fe0971136f4a1ff9a2",
+      "at": "2026-12-13T22:52:07Z",
+      "why": "in-game visit 4: exit met (the driver's exit_met false records fix paperwork: 1 mod fix(es) read sound; 0 read(s) hold the pass tag)",
       "version": "0.3.0"
     }
   }
