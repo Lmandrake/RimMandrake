@@ -1,0 +1,1 @@
+The filing gate's files-held class reads only this machine's live units (detached_helper.py status). It refuses a set-down whose holder is a run on another machine, for example a Gemini steward on Archmagi that fenced a SteveDesktop run's mod lease. Until the gate reads the mod ledger's lease holder, name the fence under no-tool, with the modledger refusal quoted.
