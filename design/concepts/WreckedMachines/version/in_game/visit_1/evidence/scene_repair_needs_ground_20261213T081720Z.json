@@ -1,0 +1,36 @@
+{
+ "chain": "scene_repair_needs_ground",
+ "result": "Transient/modcheck/WreckedMachines_20261213T081720Z.json",
+ "components": [
+  {
+   "name": "start_repair_needs_ground",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "plain_floor_refused_factory_floor_open",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "floor_laid_under_standing_wreck",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: the floor order under the standing wreck was refused at 10 cells: [(110, 122, 'Placement refused by the engine: Space already occupied.'), (111, 122, 'Placement refused by the engine: Space already occupied.'), (112, 122, 'Placement refused by the engine: Space already occupied.')]"
+  },
+  {
+   "name": "carried_onto_factory_floor",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_cell_needs_no_floor",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

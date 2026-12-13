@@ -1,0 +1,24 @@
+{
+ "chain": "scene_marks_agree",
+ "result": "Transient/modcheck/WreckedMachines_20261213T093452Z.json",
+ "components": [
+  {
+   "name": "start_marks_agree",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "marks_match_power_state",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "PowerOn {'s': True, 'e': True} after 200 ticks of waiting"
+  },
+  {
+   "name": "control_cut_net_shows_no_power",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

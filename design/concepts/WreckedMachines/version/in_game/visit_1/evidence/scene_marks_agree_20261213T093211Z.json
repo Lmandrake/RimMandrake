@@ -1,0 +1,24 @@
+{
+ "chain": "scene_marks_agree",
+ "result": "Transient/modcheck/WreckedMachines_20261213T093211Z.json",
+ "components": [
+  {
+   "name": "start_marks_agree",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "marks_match_power_state",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: a powered machine shows the no-power mark or reads not connected: PowerOn {'s': False, 'e': False}"
+  },
+  {
+   "name": "control_cut_net_shows_no_power",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

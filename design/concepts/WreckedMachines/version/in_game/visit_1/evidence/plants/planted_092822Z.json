@@ -1,0 +1,31 @@
+{
+ "planted_run": "092822Z",
+ "result": "Transient/modcheck/WreckedMachines_20261213T092822Z.json",
+ "chains": [
+  {
+   "chain": "scene_old_save",
+   "components": [
+    {
+     "name": "start_old_save",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "old_machines_stand_and_work",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "log_clean_through_the_load",
+     "verdict": "FAIL",
+     "detail": "ExpectationFailed: the log is not clean: ['Type SectionLayer_RMSheetWater probably needs a StaticConstructorOnStartup attribute, because it has a field film of type Material. All assets must be loaded in']"
+    },
+    {
+     "name": "control_missing_machine_is_named",
+     "verdict": "UNMEASURED",
+     "detail": "upstream failed -- this chain's state is meaningless"
+    }
+   ]
+  }
+ ]
+}

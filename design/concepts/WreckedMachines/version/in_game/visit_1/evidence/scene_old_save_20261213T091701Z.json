@@ -1,0 +1,30 @@
+{
+ "chain": "scene_old_save",
+ "result": "Transient/modcheck/WreckedMachines_20261213T091701Z.json",
+ "components": [
+  {
+   "name": "start_old_save",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "old_machines_stand_and_work",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: after the load with this mod added: PsychicEmanator is not on a powered net: {'success': True, 'message': 'PsychicEmanator20105 has CompPower but is not connected to any PowerNet.', 'thing': {'id':"
+  },
+  {
+   "name": "log_clean_through_the_load",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_missing_machine_is_named",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

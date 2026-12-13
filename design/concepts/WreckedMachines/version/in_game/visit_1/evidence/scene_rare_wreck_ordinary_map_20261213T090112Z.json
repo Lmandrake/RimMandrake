@@ -1,0 +1,24 @@
+{
+ "chain": "scene_rare_wreck_ordinary_map",
+ "result": "Transient/modcheck/WreckedMachines_20261213T090112Z.json",
+ "components": [
+  {
+   "name": "start_rare_wreck_ordinary_map",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "one_wreck_now_and_then",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "wrecks per map [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0] (maps with a ruin room left out: 1)"
+  },
+  {
+   "name": "control_ordinary_placement_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

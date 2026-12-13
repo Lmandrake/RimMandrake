@@ -1,0 +1,24 @@
+{
+ "chain": "scene_repair_cancelled",
+ "result": "Transient/modcheck/WreckedMachines_20261213T081720Z.json",
+ "components": [
+  {
+   "name": "start_repair_cancelled",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "cancel_never_loses_the_machine",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "ExpectationFailed: UNMEASURED: the repair of RM_WM_AutomatedSmelter_Wrecked77839 never reached 'working' in 60 reads: {'_verb': 'REPAIR', '_word': 'ordered', 'next': 'Kludged', 'delivered': '', 'work': '0/3000'}"
+  },
+  {
+   "name": "control_uncancelled_becomes_kludged",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: the repair of RM_WM_AutomatedSmelter_Wrecked77839 never reached 'working' in 60 reads: {'_verb': 'REPAIR', '_word': 'ordered', 'next': 'Kludged', 'delivered': '', 'work'"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "chain": "scene_ruin_holds_wrecks",
+ "result": "Transient/modcheck/WreckedMachines_20261213T085821Z.json",
+ "components": [
+  {
+   "name": "start_ruin_holds_wrecks",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "ruins_hold_wrecks_and_a_component",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "per map [4, 2, 2, 2, 4, 4]; kinds ['RM_WM_Autofarmer_Wrecked', 'RM_WM_Autoloom_Wrecked', 'RM_WM_AutomatedAmmunitionPress_Wrecked', 'RM_WM_AutomatedAssembler_Wrecked', 'RM_WM_AutomatedBiofuelRefinery_Wrecked', 'RM_WM_AutomatedCannery_Wrecked', 'RM_WM_AutomatedCrematorium_Wrecked', 'RM_WM_AutomatedDistillery_Wrecked', 'RM_WM_AutomatedMincer_Wrecked', 'RM_WM_ConveyorOven_Wrecked', 'RM_WM_NeutroamineSynthesizer_Wrecked']"
+  },
+  {
+   "name": "control_ruin_placement_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

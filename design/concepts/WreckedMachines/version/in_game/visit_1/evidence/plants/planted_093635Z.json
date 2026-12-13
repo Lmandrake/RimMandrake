@@ -1,0 +1,26 @@
+{
+ "planted_run": "093635Z",
+ "result": "Transient/modcheck/WreckedMachines_20261213T093635Z.json",
+ "chains": [
+  {
+   "chain": "scene_marks_agree",
+   "components": [
+    {
+     "name": "start_marks_agree",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "marks_match_power_state",
+     "verdict": "PASS",
+     "detail": "PowerOn {'s': True, 'e': True} after 200 ticks of waiting"
+    },
+    {
+     "name": "control_cut_net_shows_no_power",
+     "verdict": "FAIL",
+     "detail": "ExpectationFailed: the smelter on a cut net is still on (no no-power mark): {'success': true, 'message': '1 thing(s) inspected, 34914 examined.', 'matched': 1, 'examined': 34914, 'threw': 0, 'things': [{'id': 'rm_wm_automatedsmelter_refurbished37389', 'defname': 'rm_wm_automa"
+    }
+   ]
+  }
+ ]
+}

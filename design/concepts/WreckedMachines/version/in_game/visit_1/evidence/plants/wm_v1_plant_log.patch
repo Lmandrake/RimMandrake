@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/WreckedMachines/validation.py	2026-12-13 01:27:03.061820969 -0800
++++ b/src/RimMandrake/WreckedMachines/validation.py	2026-12-13 01:27:03.062830364 -0800
+@@ -227,7 +227,7 @@
+ 
+ # Every Config-error / load-failure needle this mod's own defNames/namespace
+ # would show up under if a comp class or texture failed to resolve.
+-ERROR_NEEDLES = ["WreckedMachines", "RM_WM_", "AutomatedSmelter"]
++ERROR_NEEDLES = ["WreckedMachines", "RM_WM_", "AutomatedSmelter", "SectionLayer_RMSheetWater"]
+ 
+ 
+ def _setting(t, action, field, value=None):

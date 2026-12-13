@@ -1,0 +1,30 @@
+{
+ "chain": "scene_carry_wreck_home",
+ "result": "Transient/modcheck/WreckedMachines_20261213T082007Z.json",
+ "components": [
+  {
+   "name": "start_carry_wreck_home",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "colonist_carries_each_wreck_home",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "jobs seen: ['Clean', 'GotoWander', 'Uninstall', 'Wait_Wander']"
+  },
+  {
+   "name": "every_wreck_has_a_carried_form",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "mass of each wreck (recorded, not judged): {'alloyforge': ['100.0'], 'ammopress': ['60.0'], 'assembler': ['100.0'], 'autofarmer': ['60.0'], 'autoloom': ['65.0'], 'biofuelrefinery': ['60.0'], 'cannery': ['65.0'], 'conveyoroven': ['65.0'], 'crematorium': ['115.0'], 'distillery': ['45.0'], 'drill': ['35.0'], 'emanator': ['15.0'], 'fishfarm': ['35.0'], 'granulator': ['65.0'], 'machiningbay': ['115.0'], 'masonrysaw': ['40.0'], 'mincer': ['40.0'], 'neutroamine': ['65.0'], 'powercell': ['15.0'], 'smelter': ['60.0']}"
+  },
+  {
+   "name": "control_wall_uninstall_refused",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

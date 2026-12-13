@@ -1,0 +1,19 @@
+{
+ "mod": "WreckedMachines",
+ "version": "0.1.0",
+ "why": "Committed scene contract for judge_beside.live_look (bars from test_table.json). sc_three_looks_rows is judged on the map its own chain leaves (MODCHECK_KEEP_MODLIST=1 modcheck run WreckedMachines --chains scene_three_looks_rows, alone on a fresh 250 x 250 debug map at 10:00, wreckedmachines_solo). The anchor is the map centre (125, 125); validation.scene_three_looks_rows places row r's three machines from (95 + 28*(r//10), 95 + 6*(r%10)) eight cells apart, each row one line's Wrecked, Kludged and Refurbished in a shuffled recorded order, and the base game's slag and rubble beside the second block. row_01 is captured alone: the chain's control replaces its Kludged machine with the Wrecked picture in a lighter shade (PlantLighterWrecked), so a sound reading refuses row_01 as not told apart and passes the other rows. Decision rule, written before the look (visit 1, 2026-12-13): the check passes when the judge's refusals name row_01 alone; any refusal of rows_02_05, rows_06_10, rows_11_15 or rows_16_20 fails it; a judge that does not refuse row_01 shows a reading that cannot see the control, and the look is UNMEASURED.",
+ "scenes": {
+  "sc_three_looks_rows": {
+   "bars": ["levels_told_apart"],
+   "captures": {
+    "row_01": [94, 94, 24, 5],
+    "rows_02_05": [94, 100, 24, 24],
+    "rows_06_10": [94, 124, 24, 30],
+    "rows_11_15": [122, 94, 24, 30],
+    "rows_16_20": [122, 124, 24, 30],
+    "rubble_beside": [146, 89, 10, 8]
+   },
+   "state_reads": ["map"]
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chain": "scene_component_gate",
+ "result": "Transient/modcheck/WreckedMachines_20261213T081720Z.json",
+ "components": [
+  {
+   "name": "start_component_gate",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "no_component_order_names_it",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "delivered_component_comes_back_on_cancel",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "repair_on_the_machine_to_refurbished",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: ended 'Kludged' facing None, 1 components left"
+  },
+  {
+   "name": "refurbished_offers_no_further_repair",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_cell_names_research_and_read_can_see",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

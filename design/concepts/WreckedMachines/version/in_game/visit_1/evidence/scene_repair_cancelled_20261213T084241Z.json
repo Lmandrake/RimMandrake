@@ -1,0 +1,24 @@
+{
+ "chain": "scene_repair_cancelled",
+ "result": "Transient/modcheck/WreckedMachines_20261213T084241Z.json",
+ "components": [
+  {
+   "name": "start_repair_cancelled",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "cancel_never_loses_the_machine",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "materials at start (1250, 70), after cancels (1220, 70), fourth holds 'Steel:30'"
+  },
+  {
+   "name": "control_uncancelled_becomes_kludged",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

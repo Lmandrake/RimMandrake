@@ -1,0 +1,42 @@
+{
+ "chain": "scene_component_gate",
+ "result": "Transient/modcheck/WreckedMachines_20261213T082619Z.json",
+ "components": [
+  {
+   "name": "start_component_gate",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "no_component_order_names_it",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "delivered_component_comes_back_on_cancel",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "repair_on_the_machine_to_refurbished",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "reads [('Kludged', 'RM_WM_RepairMachine'), ('Kludged', 'RM_WM_RepairMachine'), ('Kludged', 'RM_WM_RepairMachine'), ('Refurbished', 'Wait_Wander')]"
+  },
+  {
+   "name": "refurbished_offers_no_further_repair",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_cell_names_research_and_read_can_see",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

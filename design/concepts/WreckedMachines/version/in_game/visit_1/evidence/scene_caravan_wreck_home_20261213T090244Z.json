@@ -1,0 +1,24 @@
+{
+ "chain": "scene_caravan_wreck_home",
+ "result": "Transient/modcheck/WreckedMachines_20261213T090244Z.json",
+ "components": [
+  {
+   "name": "start_caravan_wreck_home",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "caravan_brings_the_wreck_home",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_too_few_carriers_read_over",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

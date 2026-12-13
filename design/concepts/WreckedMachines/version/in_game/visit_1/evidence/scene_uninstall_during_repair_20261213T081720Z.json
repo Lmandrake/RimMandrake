@@ -1,0 +1,24 @@
+{
+ "chain": "scene_uninstall_during_repair",
+ "result": "Transient/modcheck/WreckedMachines_20261213T081720Z.json",
+ "components": [
+  {
+   "name": "start_uninstall_during_repair",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "uninstall_cancels_and_gives_back",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: a new repair order on the moved cell is unavailable: Needs the research project Automated smelter kludging."
+  },
+  {
+   "name": "control_complete_repair_carried_kludged",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

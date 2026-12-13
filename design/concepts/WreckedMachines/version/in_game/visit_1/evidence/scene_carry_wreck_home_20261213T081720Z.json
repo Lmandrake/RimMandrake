@@ -1,0 +1,30 @@
+{
+ "chain": "scene_carry_wreck_home",
+ "result": "Transient/modcheck/WreckedMachines_20261213T081720Z.json",
+ "components": [
+  {
+   "name": "start_carry_wreck_home",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "colonist_carries_each_wreck_home",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: install blueprint refused for MinifiedThing42831: {'success': False, 'message': 'Placement refused by the engine: Space already occupied.', 'details': {'placementCheck': {'accepted': False, 'reason': 'Space already occupied.'}}, 'operation': {'Operat"
+  },
+  {
+   "name": "every_wreck_has_a_carried_form",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_wall_uninstall_refused",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

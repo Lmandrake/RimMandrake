@@ -1,0 +1,36 @@
+{
+ "chain": "scene_levels_do_their_work",
+ "result": "Transient/modcheck/WreckedMachines_20261213T083655Z.json",
+ "components": [
+  {
+   "name": "start_levels_do_their_work",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "wrecked_offers_nothing_draws_nothing",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "kludged_part_refurbished_whole",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "slower_by_level",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "smelter VFEFactory_SmeltMetalFromSlag {'refurbished': 4750, 'original': 3500}; drill VFEFactory_DigForSandstoneChunk {'kludged': 70250, 'refurbished': 19000, 'original': 14250}"
+  },
+  {
+   "name": "control_second_run_same_original_unchanged",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

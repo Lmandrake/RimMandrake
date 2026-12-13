@@ -1,0 +1,30 @@
+{
+ "chain": "scene_second_study",
+ "result": "Transient/modcheck/WreckedMachines_20261213T085616Z.json",
+ "components": [
+  {
+   "name": "start_second_study",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_no_study_keeps_second_locked",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "study_survives_reload",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "second_project_opens_after_study",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

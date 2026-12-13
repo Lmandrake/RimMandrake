@@ -1,0 +1,30 @@
+{
+ "chain": "scene_cannery_tier",
+ "result": "Transient/modcheck/WreckedMachines_20261213T090609Z.json",
+ "components": [
+  {
+   "name": "start_cannery_tier",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "cannery_not_in_menu_before_or_after_research",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "cannery_levels_do_their_work",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_cannery_line_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

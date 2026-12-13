@@ -1,0 +1,11 @@
+diff --git a/src/RimMandrake/WreckedMachines/validation.py b/src/RimMandrake/WreckedMachines/validation.py
+--- a/src/RimMandrake/WreckedMachines/validation.py
++++ b/src/RimMandrake/WreckedMachines/validation.py
+@@ -2381,6 +2381,7 @@ def scene_marks_agree(t):
+                 raise ExpectationFailed("UNMEASURED: the scene's cell was not cut (destroyed %r): %s" % (cut.get("destroyed"), str(cut)[:160]))
+             t.wait_ticks(250)
+             t.screenshot(name="wm_marks_cut")
++            t.bridge_call("jawa/power_net", thing=st["s"], forcePowerOn=True)   # PLANTED: a machine on a dead net that reads on
+             on = power_on(st["s"])
+             if on is None:
+                 raise ExpectationFailed("UNMEASURED: PowerOn of the smelter on the cut net unread")
