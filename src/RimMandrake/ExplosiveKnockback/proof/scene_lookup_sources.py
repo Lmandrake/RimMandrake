@@ -56,18 +56,10 @@ LANES = {
 ORDER = ["weapon", "projectile", "bomb", "flame"]
 
 
-def put(s, field, value, strict=True):
-    """Set one static settings field as the session's driver, and read the write back (a driverless write is refused)."""
-    r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
-        raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
-    return r
-
-
 def add_ext(s, def_name, force):
     """Give a ThingDef a scene-only knockback extension and read it back first in the def's list."""
-    r = s.raw("jawa/def_mod_extension", defType="ThingDef", defName=def_name, action="add", typeName=EXT,
-              fields=json.dumps({"force": force}), driver=s.id) or {}
+    eff = s.act.tune("ext:ThingDef/%s/%s" % (def_name, EXT), {"force": force})
+    r = eff.observed.get("reply") or {}
     after = r.get("extensionsAfter") or []
     head = after[0] if after else {}
     got = (head.get("fields") or {}).get("force")
@@ -131,48 +123,42 @@ def thing_id(s, alias):
     return "%s%d" % (d.v, int(float(n.v))) if d.state == "ok" and n.state == "ok" else None
 
 
+entries = [
+    {"typeName": SETTINGS, "field": "blastPowerFromDamage", "value": "False"},
+    {"typeName": SETTINGS, "field": "maxThrowCells", "value": str(CAP)},
+]
+if scene.plant() == "fire_off":
+    entries.append({"typeName": SETTINGS, "field": "fireAtHalf", "value": "False"})
+overlay_name = "ek_plant_" + scene.plant() if scene.plant() else "ek_lookup_sources"
+overlay = {"name": overlay_name, "entries": entries}
+
 cast = {"p_" + name: dict(kind="Colonist", at=(8, LANES[name][0]), faction="player") for name in ORDER}
 rows, setup = {}, {}
-with scene.open(GAME, contract=lookup, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+with scene.open(GAME, contract=lookup, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     mark_journal(s)
     s.stage(station=STATION, cast=cast)
-    fields = ["blastPowerFromDamage", "maxThrowCells"] + (["fireAtHalf"] if scene.plant() == "fire_off" else [])
-    prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in fields}
-    try:
-        put(s, "blastPowerFromDamage", "False")
-        put(s, "maxThrowCells", str(CAP))
-        if scene.plant() == "fire_off":
-            put(s, "fireAtHalf", "False")
-        if scene.plant() != "no_weapon_ext":
-            setup["weapon_ext"] = add_ext(s, WEAPON, WEAPON_FORCE).get("extensionsAfter")
-        setup["projectile_ext"] = add_ext(s, PROJECTILE, PROJECTILE_FORCE).get("extensionsAfter")
-        for name in ORDER:
-            rows[name] = dict(id=thing_id(s, "p_" + name), start=s.read("p_" + name, "positionInt").v)
-        for name in ORDER:
-            z, dam, weapon, projectile, _src, _f = LANES[name]
-            bx, bz = at(7, z)
-            args = dict(at="%d,%d" % (bx, bz), radius=RADIUS, damType=dam, damAmount=1)
-            if weapon:
-                args["weapon"] = weapon
-            if projectile:
-                args["projectile"] = projectile
-            got = s.raw("jawa/explosion_at", **args) or {}
-            rows[name]["boom"] = {k: got.get(k) for k in ("success", "damType", "weapon", "projectile", "error", "message") if k in got}
-            rows[name]["centre"] = [bx, bz]
-        s.run(until=SETTLE, limit=SETTLE + 120)
-        recs, err = journal(s)
-        for name in ORDER:
-            r = rows[name]
-            mine = [x for x in recs if x.get("thing") == r["id"]]
-            r["requests"] = [x for x in mine if x.get("type") == "request"]
-            r["launches"] = [x for x in mine if x.get("type") == "launch"]
-            r["err"] = err
-            r["end"] = s.read("p_" + name, "positionInt").v
-        s.shot((STATION[0] + 4, STATION[1] + 1, 18, 26), name="lanes_after")
-    finally:
-        for f, v in prior.items():
-            if v is not None:
-                put(s, f, str(v), strict=False)
+    if scene.plant() != "no_weapon_ext":
+        setup["weapon_ext"] = add_ext(s, WEAPON, WEAPON_FORCE).get("extensionsAfter")
+    setup["projectile_ext"] = add_ext(s, PROJECTILE, PROJECTILE_FORCE).get("extensionsAfter")
+    for name in ORDER:
+        rows[name] = dict(id=thing_id(s, "p_" + name), start=s.read("p_" + name, "positionInt").v)
+    for name in ORDER:
+        z, dam, weapon, projectile, _src, _f = LANES[name]
+        bx, bz = at(7, z)
+        eff = s.act.explode((bx, bz), radius=RADIUS, kind=dam, amount=1, weapon=weapon, projectile=projectile)
+        got = eff.observed.get("reply") or {}
+        rows[name]["boom"] = {k: got.get(k) for k in ("success", "damType", "weapon", "projectile", "error", "message") if k in got}
+        rows[name]["centre"] = [bx, bz]
+    s.run(until=SETTLE, limit=SETTLE + 120)
+    recs, err = journal(s)
+    for name in ORDER:
+        r = rows[name]
+        mine = [x for x in recs if x.get("thing") == r["id"]]
+        r["requests"] = [x for x in mine if x.get("type") == "request"]
+        r["launches"] = [x for x in mine if x.get("type") == "launch"]
+        r["err"] = err
+        r["end"] = s.read("p_" + name, "positionInt").v
+    s.shot((STATION[0] + 4, STATION[1] + 1, 18, 26), name="lanes_after")
     folder = s.run_dir
 
 fails = invalid = 0

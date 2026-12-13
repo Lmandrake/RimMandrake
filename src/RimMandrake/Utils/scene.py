@@ -828,7 +828,7 @@ class Session(object):
         return False
 
     # ---- the names built by the conversion ticket (scene_names.py)
-    stage, read, read_many, shot = names.stage, names.read, names.read_many, names.shot
+    stage, read, read_many, shot, focus = names.stage, names.read, names.read_many, names.shot, names.focus
 
     @property
     def act(self):

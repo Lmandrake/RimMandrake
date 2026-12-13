@@ -68,15 +68,6 @@ GAME = "ArchSmall"
 # colonist was gone by tick 3 under collapsed rocks and the stack buried (APPARATUS FAULT of the first run).
 STAGE = "RM_Stage_ExplosiveKnockback"
 SETTINGS = "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings"
-
-def put(s, field, value, strict=True):
-    """Set one static settings field inside the open session, as its driver, and read the write back. Inside a session the
-    bridge refuses a set that names no driver (JawaBenchHands.SettingsDriver); this scene sent none and never read the
-    reply, so on ArchSmall (visit 1 of 0.2.0) its writes never applied: the damage-1 blast threw nothing."""
-    r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
-        raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
-    return r
 JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
 VENT = "RimMandrake.Cauldron.RM_MapComponent_VentGas"
 COVERS = "RimMandrake.FlowWorks.Pits.RM_PitCoverUtility"
@@ -180,13 +171,10 @@ def hediffs(s, alias):
 
 
 def cover_at(s, x, z):
-    r = s.raw("jawa/static_call", type=COVERS, method="CoverAt", args="current|%d,0,%d" % (x, z)) or {}
-    out = str(r.get("result"))
-    return out if r.get("success") and out not in ("", "None", "null") else None
-
-
-def gas(s, method, args):
-    return str((s.raw("jawa/static_call", type=VENT, method=method, args=args) or {}).get("result"))
+    for v in s.read_many(rect=(x, z, 1, 1), path="def.defName"):
+        if v.state == "ok" and str(v.v) == COVER:
+            return v.of[len("thing:"):] if str(v.of).startswith("thing:") else str(v.of)
+    return None
 
 
 RELIGHTS = 3        # times the staged Fire is lit again when it went out before the cloud burned
@@ -204,13 +192,13 @@ def lane(s, name, rows):
     row = dict(cid=cid, err=None)
     rows[name] = row
     cx, cz = at(X0, z)
-    s.raw("jawa/set_draft", pawnId=cid, drafted=True)
+    s.act.draft(col, drafted=True)
     if name == "cover":
-        row["dig"] = {k: (s.raw("jawa/flowworks_excavation_drive", x=cx, z=cz, deepenLevels=4, setBodyWaterM=-1) or {}).get(k)
-                      for k in ("success", "depth")}
+        dig_r = s.act.excavate((cx, cz), deepen=4, water_m=-1).observed.get("reply") or {}
+        row["dig"] = {k: dig_r.get(k) for k in ("success", "depth")}
         s.act.place(COVER, at=(cx, cz), bind="cover")
         row["hp_before"] = num(s.read("cover", "hitPointsInt"))
-    s.raw("jawa/ordered_job", pawnId=cid, jobDef="Goto", targetAX=cx, targetAZ=cz, waitTicks=0)    # both lanes walk the same 3 cells
+    s.act.job(col, "Goto", cell=(cx, cz))    # both lanes walk the same 3 cells
     s.run(until=c.value(col, "positionInt.x") == cx, limit=WALK)
     if name == "cover":
         row["deck"] = cover_at(s, cx, cz)
@@ -218,9 +206,11 @@ def lane(s, name, rows):
     row["before"] = hediffs(s, col)
     t0 = s.read(col, "positionInt").tick or 0
     gx, gz = at(GAS_AT, z)
-    row["seeded"] = gas(s, "SeedCloud", "current|%d,0,%d|%d|%d" % (gx, gz, GAS_R, GAS_AMOUNT))
+    seed_r = s.act.vent_gas("seed", at=(gx, gz), radius=GAS_R, amount=GAS_AMOUNT).observed.get("reply") or {}
+    row["seeded"] = str(seed_r.get("result"))
     fx, fz = at(FIRE_AT, z)
-    row["fire"] = (s.raw("jawa/spawn_batch", ops="Fire:%d,%d" % (fx, fz)) or {}).get("thingsPlaced")
+    fire_r = s.act.place("Fire", at=(fx, fz), count=1).observed.get("reply") or {}
+    row["fire"] = fire_r.get("thingsPlaced")
     rect = (STATION[0], STATION[1] + z - 4, 14, 9)
     lit, relit, left = False, 0, BURN // 30
     while left > 0:
@@ -232,7 +222,7 @@ def lane(s, name, rows):
         elif not lit and relit < RELIGHTS and not fire_at(s, fx, fz):
             # the staged Fire died on bare ground before the burning front reached the cloud (visit 1 of 0.3.0: 2 control
             # lanes of 5 UNLAID): the fire is our staging, not the mod's decision, so light it again with a fresh window
-            s.raw("jawa/spawn_batch", ops="Fire:%d,%d" % (fx, fz))
+            s.act.place("Fire", at=(fx, fz), count=1)
             relit += 1
             left = BURN // 30
         if any(r.get("type") == "launch" and r.get("thing") == cid for r in journal(s, t0)):
@@ -242,7 +232,7 @@ def lane(s, name, rows):
         s.shot(rect, name=name + "_lit")
     s.run(until=SETTLE, limit=SETTLE + 60)
     if scene.plant() == "shove_hurts":                 # the planted fault: the shove leaves a bruise V_UNHURT must see
-        s.raw("jawa/pawn_health", pawn=cid, action="add", hediff="Bruise", severity=1.0)
+        s.act.damage(col, 1, kind="Blunt")
     s.shot(rect, name=name + "_after")
     recs = journal(s, t0)
     row["bursts"] = [r for r in recs if r.get("type") == "gas_burst"]
@@ -273,24 +263,23 @@ BREATH = ("Burn", "ToxGasExposure", "ToxicBuildup", "RM_SmokeInhalation", "RM_Ey
 cast = {"colonist_" + n: dict(kind="Colonist", at=(X0 + 3, z), faction="player") for n, z in LANES.items()}
 listed, list_err = small_list()
 
-with scene.open(GAME, contract=on_cover, needs={"mods": ["ExplosiveKnockback", "FlowWorks", "Cauldron"], "map": STAGE,
-                                               "calm": "standard"}) as s:
+needs = {"mods": ["ExplosiveKnockback", "FlowWorks", "Cauldron"], "map": STAGE, "calm": "standard"}
+if planted:
+    needs["overlay"] = {"name": "ek_plant_gas_chain_off", "entries": [{"typeName": SETTINGS, "field": "gasChain", "value": "False"}]}
+
+with scene.open(GAME, contract=on_cover, needs=needs) as s:
     mark_journal(s)
     s.stage(station=STATION, cast=cast)
-    prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in ["gasChain"]}
+    gc_v = s.read("static:" + SETTINGS, "gasChain")
+    prior = {"gasChain": gc_v.v if gc_v.state == "ok" else None}
     rows = {}
     try:
-        if planted:
-            put(s, "gasChain", "False")
         for name in ORDER:
-            gas(s, "ClearOf", "current")
+            s.act.vent_gas("clear")
             lane(s, name, rows)
     finally:
-        gas(s, "ClearOf", "current")                       # harness housekeeping: no vent gas outlives the scene
-        s.raw("jawa/map_fire", action="extinguish", rect="%d,%d,%d,%d" % STATION)
-        for f, v in prior.items():   # back to what it read before, on every exit path
-            if v is not None:
-                put(s, f, str(v), strict=False)
+        s.act.vent_gas("clear")                            # harness housekeeping: no vent gas outlives the scene
+        s.act.fire("extinguish", STATION)
     folder = s.run_dir
 
 fails = 0

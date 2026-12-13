@@ -10,6 +10,7 @@ picture was taken.
 | `rect` | the rectangle of map cells to show (x, z, w, h), or an alias and a margin | `("lamps", 3)`, `(60, 60, 30, 12)` |
 | `name` | a name for the picture, unique in the run | `"wall_lamps_all_looks"` |
 | `zoom` | pixels for each cell; default 64 | `64` |
+| `screen` | True to crop from the on-screen frame (`jawa/take_screenshot`), False (default) for off-screen `jawa/artboard_capture` | `False` |
 
 The game must be paused.
 

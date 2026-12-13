@@ -55,15 +55,6 @@ GAME = "ArchSmall"
 # colonist was gone by tick 3 under collapsed rocks and the stack buried (APPARATUS FAULT of the first run).
 STAGE = "RM_Stage_ExplosiveKnockback"
 SETTINGS = "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings"
-
-def put(s, field, value, strict=True):
-    """Set one static settings field inside the open session, as its driver, and read the write back. Inside a session the
-    bridge refuses a set that names no driver (JawaBenchHands.SettingsDriver); this scene sent none and never read the
-    reply, so on ArchSmall (visit 1 of 0.2.0) its writes never applied: the damage-1 blast threw nothing."""
-    r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
-        raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
-    return r
 JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
 STATION = (20, 20, 30, 44)
 RADIUS = 2.9                    # Shell_HighExplosive's explosiveRadius (Items_Resource_Shell.xml)
@@ -161,7 +152,7 @@ def lane_fire(s, name, rows):
     before = {"thrower": hurt(s, thrower), "other": hurt(s, other) if other else None}
     start = s.read(thrower, "positionInt")
     bx, bz = at(6, z)
-    s.raw("jawa/explosion_at", at="%d,%d" % (bx, bz), radius=RADIUS, damType="Bomb", damAmount=1)
+    s.act.explode((bx, bz), radius=RADIUS, kind="Bomb", amount=1)
     rows[name] = dict(ids=ids, before=before, start=start.v, t0=start.tick, blast=(bx, bz), thrower=thrower, other=other)
 
 
@@ -180,8 +171,14 @@ def lane_read(s, name, rows):
     if other and after["other"] is None:
         _kind, z = LANES[name]
         lane = (STATION[0], STATION[1] + z - 4, STATION[2], 9)
-        things = (s.raw("jawa/list_things", rect="%d,%d,%d,%d" % lane, limit=400) or {}).get("things") or []
-        corpse = next((t for t in things if t.get("def") == "Corpse_" + _kind), None)
+        defs = s.read_many(rect=lane, path="def.defName")
+        hit = next((v for v in defs if v.state == "ok" and str(v.v) == "Corpse_" + _kind), None)
+        if hit is not None:
+            pos = s.read(hit.of, "positionInt")
+            coords = [p.strip() for p in str(pos.v).split(",")] if pos.state == "ok" and pos.v is not None else []
+            cx = coords[0] if len(coords) >= 2 else None
+            cz = coords[2] if len(coords) >= 3 else (coords[1] if len(coords) == 2 else None)
+            corpse = {"id": hit.of[len("thing:"):], "def": "Corpse_" + _kind, "x": cx, "z": cz}
     r.update(after=after, recs=mine, err=err, corpse=corpse,
              downed={k: (v.state == "ok" and str(v.v) == "True") for k, v in downed.items()})
 
@@ -192,28 +189,23 @@ for name in ORDER:
     if kind:
         cast["other_" + name] = dict(kind=kind, at=(9, z), faction="player")
 
-with scene.open(GAME, contract=bruise_sizes, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+entries = [{"typeName": SETTINGS, "field": "blastPowerFromDamage", "value": "False"}]
+if scene.plant() == "no_bruise":
+    entries.append({"typeName": SETTINGS, "field": "impactDamageEnabled", "value": "False"})
+overlay = {"name": "ek_plant_no_bruise" if scene.plant() == "no_bruise" else "ek_unit_power", "entries": entries}
+
+with scene.open(GAME, contract=bruise_sizes, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     mark_journal(s)
     s.stage(station=STATION, cast=cast)
-    fields = ["blastPowerFromDamage"] + (["impactDamageEnabled"] if scene.plant() == "no_bruise" else [])
-    prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in fields}
     rows = {}
-    try:
-        put(s, "blastPowerFromDamage", "False")
-        if scene.plant() == "no_bruise":
-            put(s, "impactDamageEnabled", "False")
-        # every lane's blast on one paused tick, then one settle: the cast is not drafted, and in the first form (a
-        # settle per lane) the later lanes' pawns walked off their cells before their blast (2026-11-24, ArchSmall: the
-        # large lane's colonist and elephant 4 cells away; APPARATUS FAULT). The lanes lie 10 cells apart; a blast reaches 2.9
-        for name in ORDER:
-            lane_fire(s, name, rows)
-        s.run(until=SETTLE, limit=SETTLE + 120)
-        for name in ORDER:
-            lane_read(s, name, rows)
-    finally:
-        for f, v in prior.items():   # each setting back to what it read before, on every exit path
-            if v is not None:
-                put(s, f, str(v), strict=False)
+    # every lane's blast on one paused tick, then one settle: the cast is not drafted, and in the first form (a
+    # settle per lane) the later lanes' pawns walked off their cells before their blast (2026-11-24, ArchSmall: the
+    # large lane's colonist and elephant 4 cells away; APPARATUS FAULT). The lanes lie 10 cells apart; a blast reaches 2.9
+    for name in ORDER:
+        lane_fire(s, name, rows)
+    s.run(until=SETTLE, limit=SETTLE + 120)
+    for name in ORDER:
+        lane_read(s, name, rows)
     folder = s.run_dir
 
 fails = 0

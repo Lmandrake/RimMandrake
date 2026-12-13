@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import uuid
 
 import conds
@@ -18,6 +19,10 @@ from scene_core import NOT_APPLICABLE, CallFailed, Fault, Receipt, Refused, Repl
 
 READ_PATHS, ACT_BATCH, CAPTURE = "jawa/read_paths", "jawa/act_batch", "jawa/artboard_capture"
 SPAWN, BUILD, TERRAIN, CLEAN = "jawa/spawn_pawn", "jawa/build_batch", "jawa/set_terrain_batch", "jawa/destroy_batch"
+SPAWN_BATCH = "jawa/spawn_batch"
+SCREEN_CAM, SCREEN_SHOT = "rimworld/get_camera_state", "jawa/take_screenshot"
+SCREEN_WAIT = 10.0
+VENT_GAS_TYPE = "RimMandrake.Cauldron.RM_MapComponent_VentGas"
 ROOF = "jawa/set_roof_batch"
 PAINT_AREA = "jawa/paint_area"
 # jawa/paint_area's names (JawaBenchJobTools.PaintArea) for the map's Area_BuildRoof and Area_NoRoof: a cell left in either sends
@@ -792,13 +797,17 @@ class Effect(object):
 
 VERBS = {
     "damage": "damage(target, amount, kind='Blunt', name=None): hurt a thing; observed: its hitPointsInt before and after (jawa/damage)",
-    "job": "job(pawn, job, target=None, cell=None, name=None): force a job on a pawn through the player-order path (jawa/ordered_job); a cell with no target is the job's target (a Goto)",
-    "place": "place(thing, at, stuff=None, rot=None, style=None, bind=None, name=None): make one thing after staging (jawa/build_batch)",
+    "draft": "draft(pawn, drafted=True, name=None): draft or undraft a pawn (jawa/set_draft)",
+    "excavate": "excavate(at, deepen=0, fill_in=0, water_m=-1.0, name=None): deepen, fill or set water on a FlowWorks pit cell (jawa/flowworks_excavation_drive)",
+    "explode": "explode(at, radius, kind='Bomb', amount=-1, weapon=None, projectile=None, fire_chance=0.0, name=None): fire an explosion on a cell (jawa/explosion_at)",
+    "fire": "fire(action, rect, size=0.5, name=None): start or extinguish fire over a rect (jawa/map_fire)",
+    "job": "job(pawn, job, target=None, cell=None, count=None, name=None): force a job on a pawn through the player-order path (jawa/ordered_job); a cell with no target is the job's target (a Goto)",
+    "place": "place(thing, at, stuff=None, rot=None, bind=None, name=None, style=None, count=None): make one thing or stack after staging (jawa/build_batch or jawa/spawn_batch)",
+    "tune": "tune(target, value, key=None, name=None): write a mod setting ('setting:<TypeName>.<field>') or DefModExtension ('ext:<DefType>/<defName>/<ExtType>') as the session driver",
+    "vent_gas": "vent_gas(action, at=None, radius=2, amount=250, name=None): seed or clear Cauldron vent gas on the map",
     "order": "not built: the order through the game's own giver is %s" % OWED_ORDER,
-    "explode": "not built: no converted scene needed it; jawa/explosion_at through s.raw meanwhile",
     "incident": "not built: no converted scene needed it", "weather": "not built: no converted scene needed it",
     "remove": "not built: no converted scene needed it", "reload": "not built: %s" % OWED_RELOAD,
-    "tune": "not built: the live write and its TUNED stamp are %s" % OWED_TUNE,
 }
 
 
@@ -824,7 +833,7 @@ class Act(object):
         return self._do("damage", name, "jawa/damage", {"thingId": thing[6:], "damageDef": kind, "amount": float(amount)},
                         target, before=(target, "hitPointsInt"))
 
-    def job(self, pawn, job, target=None, cell=None, name=None):
+    def job(self, pawn, job, target=None, cell=None, count=None, name=None):
         if not isinstance(job, str) or not job:
             raise Refused("BAD_ARGS", "job is a JobDef defName, not %r" % (job,))
         # waitTicks 0: jawa/ordered_job waits inside its body otherwise, and the game refuses it in an act (NOT_ONE_HOP); an act
@@ -841,21 +850,129 @@ class Act(object):
                 args["targetAX"], args["targetAZ"] = cell
             else:
                 args["targetBX"], args["targetBZ"] = cell
+        if count is not None:
+            if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+                raise Refused("BAD_ARGS", "count is a positive integer, not %r" % (count,))
+            args["count"] = count
         return self._do("job", name, "jawa/ordered_job", args, pawn)
 
-    def place(self, thing, at, stuff=None, rot=None, bind=None, name=None, style=None):
+    def place(self, thing, at, stuff=None, rot=None, bind=None, name=None, style=None, count=None):
         if not isinstance(thing, str) or not (isinstance(at, tuple) and len(at) == 2):
             raise Refused("BAD_ARGS", "place(thing='<defName>', at=(x, z))")
         if bind is not None and (not ALIAS.match(bind) or bind in self._s._aliases):
             raise Refused("ALIAS_TAKEN" if bind in self._s._aliases else "BAD_ARGS", "bind=%r: a new alias of letters, digits and _" % (bind,))
         _refuse_cut("ThingDef", thing, "place")
         _refuse_cut("ThingDef", stuff, "place stuff")
+        if count is not None:
+            if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+                raise Refused("BAD_ARGS", "count is a positive integer, not %r" % (count,))
+            args = {"ops": "%s:%d,%d,%d" % (thing, at[0], at[1], count)}
+            if stuff:
+                args["stuff"] = stuff
+            if rot is not None:
+                args["rot"] = int(rot)
+            return self._do("place", name, SPAWN_BATCH, args, None, bind=bind)
         args = {"ops": "%s:%d,%d%s" % (thing, at[0], at[1], ",%d" % rot if rot is not None else ""), "faction": "player", "wipeExisting": False}
         if stuff:
             args["stuff"] = stuff
         if style:
             args["style"] = style
         return self._do("place", name, BUILD, args, None, bind=bind)
+
+    def explode(self, at, radius, kind="Bomb", amount=-1, weapon=None, projectile=None, fire_chance=0.0, name=None):
+        if not (isinstance(at, tuple) and len(at) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in at)):
+            raise Refused("BAD_ARGS", "at is a cell (x, z) of integers, not %r" % (at,))
+        if isinstance(radius, bool) or not isinstance(radius, (int, float)) or radius <= 0:
+            raise Refused("BAD_ARGS", "radius is a positive number, not %r" % (radius,))
+        if not isinstance(kind, str) or not kind.strip():
+            raise Refused("BAD_ARGS", "kind is a DamageDef defName, not %r" % (kind,))
+        if isinstance(amount, bool) or not isinstance(amount, int):
+            raise Refused("BAD_ARGS", "amount is an integer (-1 for defaultDamage), not %r" % (amount,))
+        if isinstance(fire_chance, bool) or not isinstance(fire_chance, (int, float)) or fire_chance < 0:
+            raise Refused("BAD_ARGS", "fire_chance is a non-negative number, not %r" % (fire_chance,))
+        args = {"at": "%d,%d" % at, "radius": float(radius), "damType": kind.strip(), "damAmount": amount,
+                "chanceToStartFire": float(fire_chance)}
+        if weapon is not None:
+            if not isinstance(weapon, str) or not weapon.strip():
+                raise Refused("BAD_ARGS", "weapon is a ThingDef defName, not %r" % (weapon,))
+            args["weapon"] = weapon.strip()
+        if projectile is not None:
+            if not isinstance(projectile, str) or not projectile.strip():
+                raise Refused("BAD_ARGS", "projectile is a ThingDef defName, not %r" % (projectile,))
+            args["projectile"] = projectile.strip()
+        return self._do("explode", name, "jawa/explosion_at", args, None)
+
+    def tune(self, target, value, key=None, name=None):
+        if not isinstance(target, str) or not target:
+            raise Refused("BAD_ARGS", "target is 'setting:<TypeName>.<field>' or 'ext:<DefType>/<defName>/<ExtType>', not %r" % (target,))
+        if target.startswith("setting:"):
+            body = target[len("setting:"):]
+            type_name, dot, field = body.rpartition(".")
+            if not dot or not type_name or not field:
+                raise Refused("BAD_ARGS", "setting target is 'setting:<TypeName>.<field>', not %r" % (target,))
+            args = {"typeName": type_name, "action": "set", "field": field, "value": str(value), "driver": self._s.id}
+            if key is not None:
+                args["key"] = str(key)
+            return self._do("tune", name, "jawa/mod_settings_field", args, None)
+        if target.startswith("ext:"):
+            parts = target[len("ext:"):].split("/")
+            if len(parts) != 3 or not all(parts):
+                raise Refused("BAD_ARGS", "ext target is 'ext:<DefType>/<defName>/<ExtType>', not %r" % (target,))
+            def_type, def_name, ext_type = parts
+            if value is None:
+                args = {"defType": def_type, "defName": def_name, "action": "remove", "typeName": ext_type, "driver": self._s.id}
+            elif isinstance(value, dict):
+                args = {"defType": def_type, "defName": def_name, "action": "add", "typeName": ext_type,
+                        "fields": json.dumps(value, sort_keys=True), "driver": self._s.id}
+            else:
+                raise Refused("BAD_ARGS", "ext value is a dict of scalar fields (to add) or None (to remove), not %r" % (value,))
+            return self._do("tune", name, "jawa/def_mod_extension", args, None)
+        raise Refused("BAD_ARGS", "target is 'setting:<TypeName>.<field>' or 'ext:<DefType>/<defName>/<ExtType>', not %r" % (target,))
+
+    def draft(self, pawn, drafted=True, name=None):
+        if not isinstance(drafted, bool):
+            raise Refused("BAD_ARGS", "drafted is True or False, not %r" % (drafted,))
+        args = {"pawnId": self._thing(pawn)[6:], "drafted": drafted}
+        return self._do("draft", name, "jawa/set_draft", args, pawn)
+
+    def fire(self, action, rect, size=0.5, name=None):
+        if action not in ("start", "extinguish"):
+            raise Refused("BAD_ARGS", "action is 'start' or 'extinguish', not %r" % (action,))
+        if not (isinstance(rect, tuple) and len(rect) == 4
+                and all(isinstance(n, int) and not isinstance(n, bool) for n in rect)
+                and rect[2] > 0 and rect[3] > 0):
+            raise Refused("BAD_ARGS", "rect is (x, z, w, h) with positive width and height, not %r" % (rect,))
+        if isinstance(size, bool) or not isinstance(size, (int, float)) or not (0.1 <= float(size) <= 1.75):
+            raise Refused("BAD_ARGS", "size is a fire size in [0.1, 1.75], not %r" % (size,))
+        args = {"action": action, "rect": "%d,%d,%d,%d" % rect, "fireSize": float(size)}
+        return self._do("fire", name, "jawa/map_fire", args, None)
+
+    def excavate(self, at, deepen=0, fill_in=0, water_m=-1.0, name=None):
+        if not (isinstance(at, tuple) and len(at) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in at)):
+            raise Refused("BAD_ARGS", "at is a cell (x, z) of integers, not %r" % (at,))
+        if isinstance(deepen, bool) or not isinstance(deepen, int) or deepen < 0:
+            raise Refused("BAD_ARGS", "deepen is a non-negative integer, not %r" % (deepen,))
+        if isinstance(fill_in, bool) or not isinstance(fill_in, int) or fill_in < 0:
+            raise Refused("BAD_ARGS", "fill_in is a non-negative integer, not %r" % (fill_in,))
+        if isinstance(water_m, bool) or not isinstance(water_m, (int, float)):
+            raise Refused("BAD_ARGS", "water_m is a number (-1 leaves water unchanged), not %r" % (water_m,))
+        args = {"x": at[0], "z": at[1], "deepenLevels": deepen, "fillInLevels": fill_in, "setBodyWaterM": float(water_m)}
+        return self._do("excavate", name, "jawa/flowworks_excavation_drive", args, None)
+
+    def vent_gas(self, action, at=None, radius=2, amount=250, name=None):
+        if action not in ("seed", "clear"):
+            raise Refused("BAD_ARGS", "action is 'seed' or 'clear', not %r" % (action,))
+        if action == "seed":
+            if not (isinstance(at, tuple) and len(at) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in at)):
+                raise Refused("BAD_ARGS", "vent_gas('seed', at=(x, z)) needs an integer cell, not %r" % (at,))
+            if isinstance(radius, bool) or not isinstance(radius, int) or radius < 0:
+                raise Refused("BAD_ARGS", "radius is a non-negative integer, not %r" % (radius,))
+            if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
+                raise Refused("BAD_ARGS", "amount is a positive integer, not %r" % (amount,))
+            args = {"type": VENT_GAS_TYPE, "method": "SeedCloud", "args": "current|%d,0,%d|%d|%d" % (at[0], at[1], radius, amount)}
+        else:
+            args = {"type": VENT_GAS_TYPE, "method": "ClearOf", "args": "current"}
+        return self._do("vent_gas", name, "jawa/static_call", args, None)
 
     # ---- the one way an act is sent
     def _thing(self, of):
@@ -953,8 +1070,71 @@ def _send(s, acts):
     return effects
 
 
-# ================================================================================================ s.shot
-def shot(s, rect, name, zoom=64):
+# ================================================================================================ s.focus and s.shot
+def focus(s, where):
+    """Point the game camera at a cell (x, z) or rectangle (x, z, w, h) without stamping EXPLORED."""
+    if s.closed:
+        raise Refused("SESSION_CLOSED", "this session has ended; open a session")
+    valid_cell = isinstance(where, tuple) and len(where) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in where)
+    valid_rect = (isinstance(where, tuple) and len(where) == 4
+                  and all(isinstance(n, int) and not isinstance(n, bool) for n in where)
+                  and where[2] > 0 and where[3] > 0)
+    if not (valid_cell or valid_rect):
+        raise Refused("BAD_ARGS", "where is a cell (x, z) or rect (x, z, w, h) of integers, not %r" % (where,))
+    rec = s._begin("s.focus")
+    ok, note = test_camera.point(s._call, where)
+    if not ok:
+        rec.could_not_look.append(note)
+    return s._finish(rec, did=[note])
+
+
+def _screen_capture(s, rect, name, path, rec):
+    """Capture `rect` from the game's on-screen render (for effects like distortion ripples that off-screen capture skews)."""
+    from PIL import Image
+    ok, note = test_camera.point(s._call, rect)
+    if not ok:
+        raise Fault("SHOT_NOT_FRESH", detail="camera did not point at %s: %s" % (rect, note))
+    try:
+        cam = s._call(SCREEN_CAM) or {}
+        r = s._call(SCREEN_SHOT, fileName="scene_shot_" + name) or {}
+    except (CallFailed, ReplyLost) as e:
+        raise Fault("SHOT_NOT_FRESH", detail="%s: %s" % (SCREEN_SHOT, e))
+    raw_path, root = r.get("filePath"), cam.get("rootSize")
+    if not raw_path or not root or not cam.get("mapPosition"):
+        raise Fault("SHOT_NOT_FRESH", detail="no screenshot path or camera (%s)" % (r.get("error") or cam.get("error") or "no reply"))
+    local_raw = raw_path
+    if os.name != "nt" and not os.path.isfile(local_raw) and re.match(r"^[A-Za-z]:[\\/]", str(raw_path)):
+        import game_paths
+        local_raw = game_paths.win_to_wsl(raw_path)
+    end = time.time() + SCREEN_WAIT
+    while time.time() < end and not os.path.isfile(local_raw):
+        time.sleep(0.2)
+    if not os.path.isfile(local_raw):
+        raise Fault("SHOT_NOT_FRESH", detail="the screenshot %s did not land in %.0f s" % (raw_path, SCREEN_WAIT))
+    if time.time() + 0.05 < end and os.path.getsize(local_raw) == 0:
+        time.sleep(0.5)
+    im = Image.open(local_raw)
+    try:
+        W, H = im.size
+        ppc = H / (2.0 * float(root))
+        cx, cz = cam["mapPosition"]["x"] + 0.5, cam["mapPosition"]["z"] + 0.5
+        x, z, w, h = rect
+        left, top = W / 2.0 + (x - cx) * ppc, H / 2.0 - (z + h - cz) * ppc
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        crop_box = (max(0, round(left)), max(0, round(top)), min(W, round(left + w * ppc)), min(H, round(top + h * ppc)))
+        cropped = im.crop(crop_box)
+        cropped.save(path)
+        size = [cropped.size[0], cropped.size[1]]
+    finally:
+        im.close()
+    try:
+        os.remove(local_raw)
+    except OSError as e:
+        rec.could_not_look.append("raw screenshot %s was not removed: %s" % (local_raw, e))
+    return size
+
+
+def shot(s, rect, name, zoom=64, screen=False):
     """Take one picture of a rectangle of the map that is known to be fresh (scene_contracts/shot.md)."""
     if s.closed:
         raise Refused("SESSION_CLOSED", "this session has ended; open a session")
@@ -964,6 +1144,8 @@ def shot(s, rect, name, zoom=64):
         raise Refused("NAME_TAKEN", "%s was used in this run: choose another name" % name)
     if isinstance(zoom, bool) or not isinstance(zoom, int) or not 8 <= zoom <= 256:
         raise Refused("BAD_ARGS", "zoom is pixels per cell, 8 to 256, not %r" % (zoom,))
+    if not isinstance(screen, bool):
+        raise Refused("BAD_ARGS", "screen is True or False, not %r" % (screen,))
     shot_targets = None
     if isinstance(rect, tuple) and len(rect) == 2 and isinstance(rect[0], str):
         alias, margin = rect
@@ -1009,24 +1191,32 @@ def shot(s, rect, name, zoom=64):
     path = s.W.picture_path(s.run_dir, name)
     before = s.W.file_stamp(path)
     tick = s._tick
-    try:
-        r = s._call(CAPTURE, x=rect[0], z=rect[1], w=rect[2], h=rect[3], ppc=zoom, path=path, frames=4)
-    except (CallFailed, ReplyLost) as e:
-        raise Fault("SHOT_NOT_FRESH", detail="%s: %s" % (CAPTURE, e))
-    after = s.W.file_stamp(path)
-    fresh = r.get("success") is True and after is not None and after != before and (r.get("fileSizeBytes") or 0) > 0
-    if not fresh:
-        raise Fault("SHOT_NOT_FRESH", done=["asked %s for %s" % (CAPTURE, path)], detail="the capture wrote no new file (before %s, after %s): %s" % (
-            before, after, r.get("message") or r.get("error") or "no message"))
-    if r.get("foggedCells"):
-        rec.could_not_look.append("%s cells of the rectangle are fogged" % r["foggedCells"])
-    if r.get("cameraRestored") is False:
-        rec.could_not_look.append("the capture says the camera was not put back")
-    if r.get("cameraRestored") is not True and s._site:     # the camera back on the staged site, not where the capture left it
-        rec.did.append(test_camera.point(s._call, s._site)[1])
+    if screen:
+        frame = _screen_capture(s, rect, name, path, rec)
+        after = s.W.file_stamp(path)
+        if after is None or after == before:
+            raise Fault("SHOT_NOT_FRESH", done=["asked %s for %s" % (SCREEN_SHOT, path)],
+                        detail="the screen capture wrote no new file (before %s, after %s)" % (before, after))
+    else:
+        try:
+            r = s._call(CAPTURE, x=rect[0], z=rect[1], w=rect[2], h=rect[3], ppc=zoom, path=path, frames=4)
+        except (CallFailed, ReplyLost) as e:
+            raise Fault("SHOT_NOT_FRESH", detail="%s: %s" % (CAPTURE, e))
+        after = s.W.file_stamp(path)
+        fresh = r.get("success") is True and after is not None and after != before and (r.get("fileSizeBytes") or 0) > 0
+        if not fresh:
+            raise Fault("SHOT_NOT_FRESH", done=["asked %s for %s" % (CAPTURE, path)], detail="the capture wrote no new file (before %s, after %s): %s" % (
+                before, after, r.get("message") or r.get("error") or "no message"))
+        if r.get("foggedCells"):
+            rec.could_not_look.append("%s cells of the rectangle are fogged" % r["foggedCells"])
+        if r.get("cameraRestored") is False:
+            rec.could_not_look.append("the capture says the camera was not put back")
+        if r.get("cameraRestored") is not True and s._site:     # the camera back on the staged site, not where the capture left it
+            rec.did.append(test_camera.point(s._call, s._site)[1])
+        frame = r.get("frame") or [None, None]
     s._shots.add(name)
     st = s._status()
-    out = Shot(path, st.get("tick", tick), (r.get("frame") or [None, None]), True)
+    out = Shot(path, st.get("tick", tick), frame, True)
     s.W.save(path + ".json", json.dumps({"name": name, "rect": list(rect), "tick": out.tick, "stamps": sorted(s.stamps), "session": s.id},
                                         sort_keys=True))
     out.receipt = s._finish(rec, did=["wrote %s" % path])

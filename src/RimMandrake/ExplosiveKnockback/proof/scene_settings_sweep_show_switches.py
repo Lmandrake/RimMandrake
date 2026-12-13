@@ -139,24 +139,21 @@ def scars_on(s, centre):
 
 def read_field(s, field, of=SETTINGS):
     """Read one static field; -> its value as text, or None when it could not be read."""
-    r = s.raw("jawa/mod_settings_field", typeName=of, action="get", field=field)
-    v = (r or {}).get("value") if isinstance(r, dict) else None
-    return None if v is None else str(v)
+    v = s.read("static:" + of, field)
+    return None if v.state != "ok" or v.v is None else str(v.v)
 
 
 def setting(s, field, value, of=SETTINGS):
-    """Set one static field (only inside the session's try, whose finally puts every switch back), as the session's driver,
-    read back: a refused write ends the scene by name (put)."""
+    """Set one static field via s.act.tune (session close reverts every entry; finally also puts switches back)."""
     put(s, field, value, of=of)
     return value
 
 
 def put(s, field, value, of=None, strict=True):
-    """Set one static settings field inside the open session, as its driver, and read the write back. Inside a session the
-    bridge refuses a set that names no driver (deviation record: JawaBenchHands.SettingsDriver); until visit 1 of 0.2.0
-    this scene sent none and never read the reply, so its writes never applied and its rows read a game it had not set."""
-    r = s.raw("jawa/mod_settings_field", typeName=of or SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
+    """Set one static settings field inside the open session via s.act.tune, and read the write back."""
+    eff = s.act.tune("setting:%s.%s" % (of or SETTINGS, field), value)
+    r = eff.observed.get("reply") or {}
+    if strict and (not eff.accepted or str(r.get("valueAfter")) != str(value)):
         raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
     return r
 
@@ -237,15 +234,7 @@ planted = scene.plant()
 def sweep(s, rows, throws, before):
     """The pads with each switch off in turn and all off, then the colonist thrown show-on and show-off. Every switch is
     put back on every exit path."""
-    kick0 = read_field(s, "lastShakeTick", of=SHOW)
-    rot0 = read_field(s, ROT[1], of=ROT[0])
-    print("INFO rot hold: %s" % ("The Rot's filth digestion was %s, held off for the run" % rot0 if rot0 is not None
-                                 else "not held, its setting could not be read"))
     try:
-        if rot0 is not None:
-            put(s, ROT[1], "False", of=ROT[0])
-        r = put(s, "lastShakeTick", "-1", of=SHOW, strict=False)
-        print("INFO kick tick reset to -1: %s" % ({k: (r or {}).get(k) for k in ("success", "valueBefore", "valueAfter", "error")},))
         for pad in ORDER:
             centre, off = PADS[pad]
             for f in SWITCHES:
@@ -253,7 +242,7 @@ def sweep(s, rows, throws, before):
                     setting(s, f, "False" if f in off else "True")
             # the show shakes the camera only for a blast in view: put the view on the pad first (the all_on pad, 86
             # cells east, lay out of view on the first run and read no kick)
-            s.raw("rimworld/jump_camera_to_cell", x=STATION[0] + centre[0], z=STATION[1] + centre[1])
+            s.focus((STATION[0] + centre[0], STATION[1] + centre[1]))
             t0 = shake_tick(s)
             hp = s.read(pad + "_x", "hitPointsInt")
             blast_tick = hp.tick
@@ -284,7 +273,7 @@ def sweep(s, rows, throws, before):
                     name, s.read("thrown", "Dead")))
             shell_at = (pawn_at[0] - gap, pawn_at[1])
             tick = s.read("thrown", "positionInt").tick or 0
-            s.raw("jawa/explosion_at", at="%d,%d" % shell_at, radius=2.9, damType="Bomb", damAmount=1)
+            s.act.explode(shell_at, radius=2.9, kind="Bomb", amount=1)
             s.shot(lane_rect(), name="throw_%s_blast" % name)
             s.run(until=THROW_SETTLE, limit=THROW_SETTLE + 120)
             s.shot(lane_rect(), name="throw_%s_landed" % name)
@@ -295,12 +284,11 @@ def sweep(s, rows, throws, before):
         for f in SWITCHES:
             setting(s, f, before.get(f) or "True")       # unread: the default, on
         setting(s, "blastPowerFromDamage", before.get("blastPowerFromDamage") or "True")
-        put(s, "lastShakeTick", kick0 if kick0 is not None else "-1", of=SHOW, strict=False)   # not a settings class: the bridge refuses it, as it always did
-        if rot0 is not None:
-            put(s, ROT[1], rot0, of=ROT[0], strict=False)
 
 
-with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+overlay = {"name": "ek_plant_" + planted if planted else "ek_show_switches",
+           "entries": [{"typeName": ROT[0], "field": ROT[1], "value": "False"}]}
+with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     mark_journal(s)
     terrain = {p: dict(rect=(x - HALF, z - HALF, 2 * HALF + 1, 2 * HALF + 1), terrain="Soil") for p, ((x, z), _off) in PADS.items()}
     terrain["lane"] = dict(rect=LANE, terrain="Soil")

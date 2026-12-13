@@ -168,6 +168,13 @@ class FakeGame(object):
         if tool == "rimworld/jump_camera_to_cell":
             self.camera = (a["x"], a["z"])
             return {"success": True, "message": "Camera jumped to (%d, %d)." % (a["x"], a["z"])}
+        if tool == "rimworld/get_camera_state":
+            cx, cz = self.camera if self.camera else (0, 0)
+            return {"success": True, "rootSize": 18.0, "mapPosition": {"x": cx, "z": cz}}
+        if tool == "jawa/take_screenshot":
+            if getattr(self, "make_screen", None):
+                self.make_screen()
+            return {"success": True, "filePath": getattr(self, "screen_path", None)}
         if tool == "jawa/new_allowed_area":
             return {"success": True, "label": a.get("label")}
         if tool == "jawa/paint_area":

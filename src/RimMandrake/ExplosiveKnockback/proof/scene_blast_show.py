@@ -50,10 +50,11 @@ import scene
 from scene import cond as c
 
 GAME = "ArchSmall"
+STAGE = "RM_Stage_ExplosiveKnockback"
 SETTINGS = "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings"
 SHOW = "RimMandrake.ExplosiveKnockback.RM_KnockbackShow"
 SWITCHES = ("showFireAndFlash", "showScreenShake", "showAirRipple", "showCraterScars")
-STATION = (20, 20, 100, 40)
+STATION = (2, 20, 96, 40)
 # pad -> (explosive, terrain, centre relative to the station's corner); a pad is 9 x 9 cells around its centre
 PADS = {
     "he_soil": ("Shell_HighExplosive", "Soil", (6, 6)),
@@ -114,33 +115,11 @@ show = scene.contract(
 
 
 def screen_shot(s, pad, name):
-    """Cut the pad's rect from the game's own frame (the camera is on the pad) into the run folder as <name>_screen.png;
-    -> its path, or a could-not-look line."""
-    import os
-    import time
-    from PIL import Image
-    cam = s.raw("rimworld/get_camera_state") or {}
-    r = s.raw("jawa/take_screenshot", fileName="scene_blast_show_" + name) or {}
-    path, root = r.get("filePath"), cam.get("rootSize")
-    if not path or not root or not cam.get("mapPosition"):
-        return "could not look: no screenshot path or camera (%s)" % (r.get("error") or cam.get("error") or "no reply")
-    end = time.time() + SCREEN_WAIT
-    while time.time() < end and not os.path.isfile(path):
-        time.sleep(0.25)
-    time.sleep(0.5)             # the engine may still be writing the file
-    if not os.path.isfile(path):
-        return "could not look: the screenshot %s did not land in %.0f s" % (path, SCREEN_WAIT)
-    im = Image.open(path)
-    W, H = im.size
-    ppc = H / (2.0 * float(root))                       # the camera's rootSize is half the view's height in cells
-    cx, cz = cam["mapPosition"]["x"] + 0.5, cam["mapPosition"]["z"] + 0.5     # the camera sits on the cell's centre
-    x, z, w, h = rect(pad)
-    left, top = W / 2.0 + (x - cx) * ppc, H / 2.0 - (z + h - cz) * ppc
-    out = os.path.join(s.run_dir, name + "_screen.png")
-    im.crop((round(left), round(top), round(left + w * ppc), round(top + h * ppc))).save(out)
-    im.close()
-    os.remove(path)
-    return out
+    """Cut the pad's rect from the game's own frame into the run folder as <name>_screen.png; -> its path, or a note."""
+    try:
+        return s.shot(rect(pad), name=name + "_screen", screen=True).path
+    except scene.Fault as e:
+        return "could not look: %s" % e
 
 
 def rect(pad):
@@ -184,10 +163,12 @@ def scar_log(before, after):
 
 
 def static(s, field):
-    r = s.raw("jawa/mod_settings_field", typeName=SHOW, action="get", field=field)
+    v = s.read("static:" + SHOW, field)
+    if v.state != "ok":
+        return None
     try:
-        return float((r or {}).get("value"))
-    except (TypeError, ValueError, AttributeError):
+        return float(v.v)
+    except (TypeError, ValueError):
         return None
 
 
@@ -198,7 +179,7 @@ def blasts(s, rows):
         # contract reads "each harmful blast in view", so the view is put on the pad first (visit 1 of 0.2.0: with the
         # view elsewhere only the antigrain's kick was above the one-pixel floor)
         cx, cz = PADS[pad][2]
-        s.raw("rimworld/jump_camera_to_cell", x=STATION[0] + cx, z=STATION[1] + cz)    # a pad's centre is station-relative
+        s.focus((STATION[0] + cx, STATION[1] + cz))    # a pad's centre is station-relative
         t0 = static(s, "lastShakeTick")
         j0 = journal_lines(s)
         hp = s.read(pad + "_x", "hitPointsInt")
@@ -238,51 +219,23 @@ def sooted(s, alias):
     return any(v.state == "ok" and str(v.v) == "RM_KnockbackSoot" for v in vals)
 
 
-with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map": "fresh:quicktest", "calm": "standard"}) as s:
+planted = scene.plant() == "show_off"
+entries = [
+    {"typeName": ROT[0], "field": ROT[1], "value": "False"},
+    {"typeName": TINT[0], "field": TINT[1], "value": "False"},
+]
+if planted:
+    entries += [{"typeName": SETTINGS, "field": f, "value": "False"} for f in SWITCHES]
+overlay = {"name": "ek_plant_show_off" if planted else "ek_blast_show_clear", "entries": entries}
+
+with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     s.stage(station=STATION,
             terrain={p: dict(rect=(x - HALF, z - HALF, 2 * HALF + 1, 2 * HALF + 1), terrain=t) for p, (_d, t, (x, z)) in PADS.items()},
             things=dict({p + "_x": dict(thing=d, at=(x, z)) for p, (d, _t, (x, z)) in PADS.items()},
                         soot_wall=dict(thing="Wall", stuff="BlocksGranite", at=WALL_AT)),
             cast={"soot_beast": dict(kind="Muffalo", at=BEAST_AT)})
-    # the pictures are the art judge's evidence: on a jungle quicktest map giant plants standing round the pads hid 6 of the 8
-    # pads' scars (visit 2 of 0.3.0, 2026-12-13, a SITE fault), so every plant over the station and a canopy's reach round it goes
-    cut = s.raw("jawa/destroy_batch", rects="%d,%d,%d,%d" % (STATION[0] - CANOPY, STATION[1] - CANOPY, STATION[2] + 2 * CANOPY,
-                                                             STATION[3] + 2 * CANOPY), categories="Plant") or {}
-    if cut.get("success") is not True:
-        raise RuntimeError("SITE_NOT_CLEARED: the plants over the station were not removed (%s)" % cut.get("message"))
-    planted = scene.plant() == "show_off"
     rows = {}
-    prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in SWITCHES} if planted else {}
-    rot = s.raw("jawa/mod_settings_field", typeName=ROT[0], action="get", field=ROT[1]) or {}
-    rot_prior = rot.get("value") if rot.get("success") is True else None
-    tint = s.raw("jawa/mod_settings_field", typeName=TINT[0], action="get", field=TINT[1]) or {}
-    tint_prior = tint.get("value") if tint.get("success") is True else None
-    print("INFO tint hold: %s" % ("the canopy ground tint was %s, held off for the run" % tint_prior if tint_prior is not None
-                                  else "not held, its setting could not be read (%s)" % tint.get("message")))
-    print("INFO rot hold: %s" % ("The Rot's filth digestion was %s, held off for the run" % rot_prior if rot_prior is not None
-                                 else "not held, its setting could not be read (%s)" % rot.get("message")))
-    try:
-        if rot_prior is not None:
-            r = s.raw("jawa/mod_settings_field", typeName=ROT[0], action="set", field=ROT[1], value="False", driver=s.id) or {}
-            if r.get("success") is not True:
-                raise RuntimeError("SETTING_REFUSED: %s=False was not written (%s)" % (ROT[1], r.get("message")))
-        if tint_prior is not None:
-            r = s.raw("jawa/mod_settings_field", typeName=TINT[0], action="set", field=TINT[1], value="False", driver=s.id) or {}
-            if r.get("success") is not True:
-                raise RuntimeError("SETTING_REFUSED: %s=False was not written (%s)" % (TINT[1], r.get("message")))
-        if planted:
-            for f in SWITCHES:
-                r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value="False", driver=s.id) or {}
-                if r.get("success") is not True:   # inside a session a set names its driver; a refused plant plants nothing
-                    raise RuntimeError("SETTING_REFUSED: %s=False was not written (%s)" % (f, r.get("message")))
-        blasts(s, rows)
-    finally:
-        for f, v in prior.items():   # each switch back to what it read before the plant, on every exit path
-            s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=str(v) if v is not None else "True", driver=s.id)
-        if rot_prior is not None:
-            s.raw("jawa/mod_settings_field", typeName=ROT[0], action="set", field=ROT[1], value=str(rot_prior), driver=s.id)
-        if tint_prior is not None:
-            s.raw("jawa/mod_settings_field", typeName=TINT[0], action="set", field=TINT[1], value=str(tint_prior), driver=s.id)
+    blasts(s, rows)
     folder = s.run_dir
 
 fails = 0

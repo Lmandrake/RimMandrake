@@ -9,15 +9,19 @@ One verb for each call. `help verbs` gives each verb's arguments.
 | verb | what it does | built in 0.3.0 |
 |---|---|---|
 | `damage` | hurts a thing (`jawa/damage`); `damage(target, amount, kind="Blunt")` | yes |
-| `job` | forces a job on a pawn through the player-order path (`jawa/ordered_job`); `job(pawn, job, target=None, cell=None)` | yes |
-| `place` | makes one thing after staging (`jawa/build_batch`); `place(thing, at, stuff=None, rot=None, bind=None, style=None)` | yes |
+| `draft` | drafts or undrafts a pawn (`jawa/set_draft`); `draft(pawn, drafted=True)` | yes |
+| `excavate` | deepens, fills or sets water on a FlowWorks pit cell (`jawa/flowworks_excavation_drive`); `excavate(at, deepen=0, fill_in=0, water_m=-1.0)` | yes |
+| `explode` | makes an explosion on a cell (`jawa/explosion_at`); `explode(at, radius, kind="Bomb", amount=-1, weapon=None, projectile=None, fire_chance=0.0)` | yes |
+| `fire` | starts or extinguishes fire over a rect (`jawa/map_fire`); `fire(action, rect, size=0.5)` | yes |
+| `job` | forces a job on a pawn through the player-order path (`jawa/ordered_job`); `job(pawn, job, target=None, cell=None, count=None)` | yes |
+| `place` | makes one thing or stack after staging (`jawa/build_batch` or `jawa/spawn_batch`); `place(thing, at, stuff=None, rot=None, bind=None, style=None, count=None)` | yes |
+| `tune` | **the live write.** Writes a mod setting (`setting:<TypeName>.<field>`) or DefModExtension (`ext:<DefType>/<defName>/<ExtType>`) as the session driver (`jawa/mod_settings_field`, `jawa/def_mod_extension`). `s.act.tune(target, value, key=None)` | yes |
+| `vent_gas` | seeds or clears Cauldron vent gas on the map (`SeedCloud`, `ClearOf`); `vent_gas(action, at=None, radius=2, amount=250)` | yes |
 | `order` | gives a pawn an order through the game's own work giver or float menu code | no: `RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER` |
-| `explode` | makes an explosion on a cell | no: no converted scene needed it (`jawa/explosion_at` through `s.raw`) |
 | `incident` | fires an incident | no: no converted scene needed it |
 | `weather` | sets the weather | no: no converted scene needed it |
 | `remove` | removes one thing after staging | no: no converted scene needed it |
 | `reload` | saves and loads in the middle of the scene, and binds each alias again | no: `RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES` |
-| `tune` | **the live write.** Writes one value into the running game: a def field, a static field of a mod, or a mod setting. `s.act.tune(target, value)` | no: `RIMMANDRAKE_BUILD_DEVIATION_RECORD_SETTINGS_FIELD_JOINS_FIRST` |
 
 A verb that is not built refuses `NOT_BUILT` and names its ticket. Until then `s.raw` reaches the tool, and the run is EXPLORED.
 Every verb may take `name=` (so that a condition can say "after this act") and, where it makes things, `bind=` (the

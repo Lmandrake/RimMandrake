@@ -192,6 +192,17 @@ mod does only through its own UI path (it goes through `s.raw`, and the run is E
   that does not say it put the camera back puts it on that site again. A jump that fails or raises is one line of the
   receipt's `did`, never a could-not-look line, and changes no verdict (`t_the_camera_goes_to_the_staged_site`). Not
   survived: a scene that stages nothing (no site), and the zoom, which is left as the save had it.
+- **act-explode-sends-explosion-at.** `s.act.explode(at, radius, kind, amount, weapon, projectile, fire_chance)` sends
+  `jawa/explosion_at` through `jawa/act_batch` with no `EXPLORED` stamp and refuses malformed arguments
+  (`t_act_explode_sends_explosion_at`).
+- **act-tune-writes-settings-and-extensions.** `s.act.tune(target, value, key)` sends `jawa/mod_settings_field` for
+  `setting:<TypeName>.<field>` and `jawa/def_mod_extension` for `ext:<DefType>/<defName>/<ExtType>` as the session
+  driver through `jawa/act_batch`, with no `EXPLORED` stamp (`t_act_tune_writes_settings_and_extensions`).
+- **act-draft-fire-excavate-vent-gas-and-counts.** `s.act.draft`, `s.act.fire`, `s.act.excavate`, `s.act.vent_gas`,
+  `s.act.job(..., count=)` and `s.act.place(..., count=)` send their typed bridge tools through `jawa/act_batch` with
+  no `EXPLORED` stamp and refuse invalid arguments (`t_act_draft_fire_excavate_vent_gas_and_counts`).
+- **focus-and-screen-shot-capture-without-explored.** `s.focus(where)` points the camera and `s.shot(rect, name, screen=True)`
+  crops an on-screen capture into the run folder without stamping `EXPLORED` (`t_focus_and_screen_shot_capture_without_explored`).
 
 
 ## STATIONS (`s.stage(station=dict(...))`)

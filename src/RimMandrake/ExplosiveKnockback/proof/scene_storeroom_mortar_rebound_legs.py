@@ -80,15 +80,6 @@ GAME = "ArchSmall"
 # colonist was gone by tick 3 under collapsed rocks and the stack buried (APPARATUS FAULT of the first run).
 STAGE = "RM_Stage_ExplosiveKnockback"
 SETTINGS = "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings"
-
-def put(s, field, value, strict=True):
-    """Set one static settings field inside the open session, as its driver, and read the write back. Inside a session the
-    bridge refuses a set that names no driver (JawaBenchHands.SettingsDriver); this scene sent none and never read the
-    reply, so on ArchSmall (visit 1 of 0.2.0) its writes never applied: the damage-1 blast threw nothing."""
-    r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
-        raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
-    return r
 JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
 STATION = (20, 20, 28, 10)
 SHELL = "Shell_HighExplosive"   # Bomb, explosiveRadius 2.9 (Items_Resource_Shell.xml)
@@ -179,7 +170,8 @@ def thing_id(s, alias):
 
 
 def setting(s, field):
-    return (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field) or {}).get("value")
+    v = s.read("static:" + SETTINGS, field)
+    return v.v if v.state == "ok" else None
 
 
 def blast(s, room, rows):
@@ -208,22 +200,18 @@ for room in ORDER:
     for i, (xz, d) in enumerate(GOODS):    # each good its own alias: the goods differ by def
         staged["good%d_%s" % (i, room)] = dict(thing=d, at=inner(room, xz))
 
-with scene.open(GAME, contract=legs_bar, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+needs = {"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}
+if planted:
+    needs["overlay"] = {"name": "ek_plant_keep_all", "entries": [{"typeName": SETTINGS, "field": "goodsReboundKeepPercent", "value": "100"}]}
+
+with scene.open(GAME, contract=legs_bar, needs=needs) as s:
     mark_journal(s)
     s.stage(station=STATION, things=staged)
     rebound_on = setting(s, "goodsRebound")
-    prior = {f: setting(s, f) for f in ["goodsReboundKeepPercent"]}
+    keep_now = setting(s, "goodsReboundKeepPercent")
     rows = {}
-    try:
-        if planted:
-            put(s, "goodsReboundKeepPercent", "100")
-        keep_now = setting(s, "goodsReboundKeepPercent")
-        for room in ORDER:
-            blast(s, room, rows)
-    finally:
-        for f, v in prior.items():   # back to what it read before, on every exit path
-            if v is not None:
-                put(s, f, str(v), strict=False)
+    for room in ORDER:
+        blast(s, room, rows)
     folder = s.run_dir
 
 fails = 0

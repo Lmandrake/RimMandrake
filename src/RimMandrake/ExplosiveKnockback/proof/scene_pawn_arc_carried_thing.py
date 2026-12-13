@@ -62,15 +62,6 @@ GAME = "ArchSmall"
 # colonist was gone by tick 3 under collapsed rocks and the stack buried (APPARATUS FAULT of the first run).
 STAGE = "RM_Stage_ExplosiveKnockback"
 SETTINGS = "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings"
-
-def put(s, field, value, of=None, strict=True):
-    """Set one static settings field inside the open session, as its driver, and read the write back. Inside a session the
-    bridge refuses a set that names no driver (deviation record: JawaBenchHands.SettingsDriver); until visit 1 of 0.2.0
-    this scene sent none and never read the reply, so its writes never applied and its rows read a game it had not set."""
-    r = s.raw("jawa/mod_settings_field", typeName=of or SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
-        raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
-    return r
 JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
 STATION = (20, 20, 30, 44)
 RADIUS = 2.9                    # Shell_HighExplosive's explosiveRadius (Items_Resource_Shell.xml)
@@ -184,9 +175,8 @@ def lane_rect(z):
 def stage_loads(s):
     """The light lane's 20 Steel on its colonist's cell; the heavy lane's Muffalo dies where it stands."""
     lx, lz = at(8, LANES["light"])
-    s.raw("jawa/spawn_batch", ops="Steel:%d,%d,%d" % (lx, lz, STEEL))
-    muff = thing_id(s, "muffalo_heavy")
-    s.raw("jawa/pawn_health", pawn=muff, action="add", hediff="MissingBodyPart", bodyPart="Brain")
+    s.act.place("Steel", at=(lx, lz), count=STEEL)
+    s.act.damage("muffalo_heavy", 1000, kind="ExecutionCut")
     s.run(until=2, limit=10)
 
 
@@ -205,8 +195,7 @@ def lane(s, name, rows):
             rows[name] = row
             return
         hx, hz = at(8, z + 6)
-        s.raw("jawa/ordered_job", pawnId=cid, jobDef="HaulToCell", targetAId=row["load"], targetBX=hx, targetBZ=hz,
-              count=(STEEL if name == "light" else 1), waitTicks=0)
+        s.act.job(col, "HaulToCell", target="thing:" + row["load"], cell=(hx, hz), count=(STEEL if name == "light" else 1))
         held = s.run(until=c.value(col, "carryTracker.innerContainer.innerList._size") > 0, limit=PICKUP)
         row["picked"] = (held.why, held.tick)
     px, pz = num(s.read(col, "positionInt.x")), num(s.read(col, "positionInt.z"))
@@ -216,7 +205,7 @@ def lane(s, name, rows):
         row["err"] = "the colonist's cell could not be read before the blast"
         rows[name] = row
         return
-    s.raw("jawa/explosion_at", at="%d,%d" % (px - 1, pz), radius=RADIUS, damType="Bomb", damAmount=1)
+    s.act.explode((int(px) - 1, int(pz)), radius=RADIUS, kind="Bomb", amount=1)
     launched = False
     for _ in range(FIRE):                       # find the launch tick: the first tick with this colonist's launch record
         step(s)
@@ -276,24 +265,20 @@ cast = {"colonist_" + n: dict(kind="Colonist", at=(8, z), faction="player") for 
 cast["muffalo_heavy"] = dict(kind="Muffalo", at=(9, LANES["heavy"]), faction="player")
 planted = scene.plant() == "light_limit_5"
 
-with scene.open(GAME, contract=carried, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+entries = [{"typeName": SETTINGS, "field": "blastPowerFromDamage", "value": "False"}]
+if planted:
+    entries.append({"typeName": SETTINGS, "field": "lightMassLimit", "value": "5"})
+overlay = {"name": "ek_plant_light_limit_5" if planted else "ek_unit_power", "entries": entries}
+
+with scene.open(GAME, contract=carried, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     mark_journal(s)
     s.stage(station=STATION, cast=cast)
-    fields = ["blastPowerFromDamage", "lightMassLimit"]
-    prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in fields}
-    limit = prior.get("lightMassLimit")
+    lim_v = s.read("static:" + SETTINGS, "lightMassLimit")
+    limit = lim_v.v if lim_v.state == "ok" else None
     rows = {}
-    try:
-        put(s, "blastPowerFromDamage", "False")
-        if planted:
-            put(s, "lightMassLimit", "5")
-        stage_loads(s)
-        for name in ORDER:
-            lane(s, name, rows)
-    finally:
-        for f, v in prior.items():   # back to what it read before, on every exit path
-            if v is not None:
-                put(s, f, str(v), strict=False)
+    stage_loads(s)
+    for name in ORDER:
+        lane(s, name, rows)
     folder = s.run_dir
 
 fails = 0

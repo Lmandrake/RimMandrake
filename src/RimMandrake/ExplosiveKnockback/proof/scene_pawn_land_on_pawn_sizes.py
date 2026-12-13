@@ -61,14 +61,6 @@ SETTLE = 240
 HURT = ("Bruise", "Crush")
 
 
-def put(s, field, value, strict=True):
-    """Set one static settings field as the session's driver, and read the write back (a driverless write is refused)."""
-    r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value, driver=s.id) or {}
-    if strict and (r.get("success") is not True or str(r.get("valueAfter")) != str(value)):
-        raise RuntimeError("SETTING_REFUSED: %s=%s was not written (%s)" % (field, value, {k: r.get(k) for k in ("success", "valueAfter", "error", "message")}))
-    return r
-
-
 land_sizes = scene.contract(
     claim="a thrown colonist that lands on a pawn which walked onto its landing cell bruises both, the lighter one harder, and downs nobody",
     kind="A",
@@ -148,52 +140,49 @@ for name in ORDER:
     if kind:
         cast["walker_" + name] = dict(kind=kind, at=(10, z + 1), faction="player")
 
+entries = [
+    {"typeName": SETTINGS, "field": "blastPowerFromDamage", "value": "False"},
+    {"typeName": SETTINGS, "field": "maxThrowCells", "value": str(CAP)},
+]
+if scene.plant() == "no_bruise":
+    entries.append({"typeName": SETTINGS, "field": "impactDamageEnabled", "value": "False"})
+overlay = {"name": "ek_plant_no_bruise" if scene.plant() == "no_bruise" else "ek_unit_power_cap2", "entries": entries}
+
 rows = {}
-with scene.open(GAME, contract=land_sizes, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+with scene.open(GAME, contract=land_sizes, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     mark_journal(s)
     s.stage(station=STATION, cast=cast)
-    fields = ["blastPowerFromDamage", "maxThrowCells"] + (["impactDamageEnabled"] if scene.plant() == "no_bruise" else [])
-    prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in fields}
-    try:
-        put(s, "blastPowerFromDamage", "False")
-        put(s, "maxThrowCells", str(CAP))
-        if scene.plant() == "no_bruise":
-            put(s, "impactDamageEnabled", "False")
-        for name in ORDER:
-            kind, z = LANES[name]
-            t, w = "thrower_" + name, ("walker_" + name if kind else None)
-            rows[name] = dict(thrower=t, walker=w, ids={"thrower": thing_id(s, t), "walker": thing_id(s, w) if w else (None, None)},
-                              before={"thrower": hurt(s, t), "walker": hurt(s, w) if w else None},
-                              start=s.read(t, "positionInt").v, land=at(8 + CAP, z))
-        for name in ORDER:              # every walker ordered on one tick, every blast on one tick LEAD ticks later
-            w = rows[name]["walker"]
-            if w:
-                lx, lz = rows[name]["land"]
-                # a Goto reads its cell from targetA; the library's job verb puts a cell in targetB, so the order goes raw
-                got = s.raw("jawa/ordered_job", pawnId=rows[name]["ids"]["walker"][0], jobDef="Goto", targetAX=lx, targetAZ=lz, waitTicks=0) or {}
-                rows[name]["order"] = {k: got.get(k) for k in ("success", "accepted", "afterJobDef", "nowRunningRequested", "error", "message") if k in got}
-        s.run(until=LEAD, limit=LEAD + 60)
-        for name in ORDER:
-            _k, z = LANES[name]
-            rows[name]["walker_at_blast"] = s.read(rows[name]["walker"], "positionInt").v if rows[name]["walker"] else None
-            bx, bz = at(7, z)
-            s.raw("jawa/explosion_at", at="%d,%d" % (bx, bz), radius=RADIUS, damType="Bomb", damAmount=1)
-        s.run(until=SETTLE, limit=SETTLE + 120)
-        recs, err = journal(s)
-        for name in ORDER:
-            r = rows[name]
-            tid = r["ids"]["thrower"][0]
-            r["recs"] = [x for x in recs if x.get("thing") == tid and x.get("type") in ("launch", "land_on_pawn", "bruise", "land", "redirect")]
-            r["err"] = err
-            r["after"] = {"thrower": hurt(s, r["thrower"]), "walker": hurt(s, r["walker"]) if r["walker"] else None}
-            r["walker_end"] = s.read(r["walker"], "positionInt").v if r["walker"] else None
-            r["downed"] = {k: (lambda v: v.state == "ok" and str(v.v) == "True")(s.read(a, "Downed")) for k, a in
-                           (("thrower", r["thrower"]), ("walker", r["walker"])) if a}
-        s.shot((STATION[0] + 4, STATION[1] + 2, 10, 38), name="lanes_after")
-    finally:
-        for f, v in prior.items():
-            if v is not None:
-                put(s, f, str(v), strict=False)
+    for name in ORDER:
+        kind, z = LANES[name]
+        t, w = "thrower_" + name, ("walker_" + name if kind else None)
+        rows[name] = dict(thrower=t, walker=w, ids={"thrower": thing_id(s, t), "walker": thing_id(s, w) if w else (None, None)},
+                          before={"thrower": hurt(s, t), "walker": hurt(s, w) if w else None},
+                          start=s.read(t, "positionInt").v, land=at(8 + CAP, z))
+    for name in ORDER:              # every walker ordered on one tick, every blast on one tick LEAD ticks later
+        w = rows[name]["walker"]
+        if w:
+            lx, lz = rows[name]["land"]
+            eff = s.act.job(w, "Goto", cell=(lx, lz))
+            got = eff.observed.get("reply") or {}
+            rows[name]["order"] = {k: got.get(k) for k in ("success", "accepted", "afterJobDef", "nowRunningRequested", "error", "message") if k in got}
+    s.run(until=LEAD, limit=LEAD + 60)
+    for name in ORDER:
+        _k, z = LANES[name]
+        rows[name]["walker_at_blast"] = s.read(rows[name]["walker"], "positionInt").v if rows[name]["walker"] else None
+        bx, bz = at(7, z)
+        s.act.explode((bx, bz), radius=RADIUS, kind="Bomb", amount=1)
+    s.run(until=SETTLE, limit=SETTLE + 120)
+    recs, err = journal(s)
+    for name in ORDER:
+        r = rows[name]
+        tid = r["ids"]["thrower"][0]
+        r["recs"] = [x for x in recs if x.get("thing") == tid and x.get("type") in ("launch", "land_on_pawn", "bruise", "land", "redirect")]
+        r["err"] = err
+        r["after"] = {"thrower": hurt(s, r["thrower"]), "walker": hurt(s, r["walker"]) if r["walker"] else None}
+        r["walker_end"] = s.read(r["walker"], "positionInt").v if r["walker"] else None
+        r["downed"] = {k: (lambda v: v.state == "ok" and str(v.v) == "True")(s.read(a, "Downed")) for k, a in
+                       (("thrower", r["thrower"]), ("walker", r["walker"])) if a}
+    s.shot((STATION[0] + 4, STATION[1] + 2, 10, 38), name="lanes_after")
     folder = s.run_dir
 
 fails = invalid = 0

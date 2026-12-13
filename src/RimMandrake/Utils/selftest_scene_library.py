@@ -1020,10 +1020,10 @@ def test_names_not_built_say_so():
     """0.3.0: all ten names are built; a verb or a piece that is not built refuses NOT_BUILT and names the ticket that builds it."""
     W, s = opened()
     must(sorted(scene.BUILT) == sorted(scene.NAMES) and callable(scene.contract), "the ten names")
-    for verb in ("tune", "reload", "order"):
+    for verb in ("reload", "order"):
         e = refused("NOT_BUILT", getattr, s.act, verb)
         must("RIMMANDRAKE_" in e.repair, "no ticket for %s" % verb)
-    must(not hasattr(s.act, "tune") and not hasattr(s, "nothing"), "hasattr")
+    must(not hasattr(s.act, "reload") and not hasattr(s, "nothing"), "hasattr")
 
 
 def test_tools_and_raw_census():
@@ -1473,6 +1473,106 @@ def t_trace_poll_keeps_partial_rows_and_follows_rotation():
         must(seqs() == [7, 8, 9], "removed segments contributed rows")
 
 
+def t_act_explode_sends_explosion_at():
+    """s.act.explode sends jawa/explosion_at inside jawa/act_batch with no EXPLORED stamp and refuses invalid arguments."""
+    W, s = opened(world(run_until=True))
+    e = s.act.explode((10, 12), radius=2.9, kind="Bomb", amount=1, weapon="Gun_Revolver", projectile="Bullet_Revolver", name="boom")
+    must(e.accepted and e.verb == "explode" and e.name == "boom", "explode effect: %r" % (e,))
+    must("EXPLORED" not in e.receipt.stamps, "explode must not stamp EXPLORED: %s" % e.receipt.stamps)
+    batch = [json.loads(a["acts"]) for t, a in W.game.log if t == "jawa/act_batch"][-1]
+    must(len(batch) == 1 and batch[0]["tool"] == "jawa/explosion_at", "tool: %s" % batch)
+    args = batch[0]["args"]
+    must(args["at"] == "10,12" and args["radius"] == 2.9 and args["damType"] == "Bomb" and args["damAmount"] == 1
+         and args["weapon"] == "Gun_Revolver" and args["projectile"] == "Bullet_Revolver", "args: %s" % args)
+    refused("BAD_ARGS", s.act.explode, "10,12", 2.9)
+    refused("BAD_ARGS", s.act.explode, (10, 12), 0)
+    refused("BAD_ARGS", s.act.explode, (10, 12), 2.9, kind="")
+
+
+def t_act_tune_writes_settings_and_extensions():
+    """s.act.tune writes a mod setting or a DefModExtension as the session's driver through jawa/act_batch with no EXPLORED stamp."""
+    W, s = opened(world(run_until=True))
+    e1 = s.act.tune("setting:RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings.showFireAndFlash", False)
+    e2 = s.act.tune("ext:ThingDef/Gun_Revolver/RimMandrake.ExplosiveKnockback.RM_KnockbackExtension", {"force": 2.5})
+    e3 = s.act.tune("ext:ThingDef/Gun_Revolver/RimMandrake.ExplosiveKnockback.RM_KnockbackExtension", None)
+    must(e1.accepted and e2.accepted and e3.accepted, "tune effects: %r %r %r" % (e1, e2, e3))
+    must(all("EXPLORED" not in e.receipt.stamps for e in (e1, e2, e3)), "tune must not stamp EXPLORED")
+    batches = [json.loads(a["acts"])[0] for t, a in W.game.log if t == "jawa/act_batch"][-3:]
+    must(batches[0]["tool"] == "jawa/mod_settings_field"
+         and batches[0]["args"] == {"typeName": "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings",
+                                    "action": "set", "field": "showFireAndFlash", "value": "False", "driver": s.id},
+         "setting args: %s" % batches[0])
+    must(batches[1]["tool"] == "jawa/def_mod_extension"
+         and batches[1]["args"] == {"defType": "ThingDef", "defName": "Gun_Revolver", "action": "add",
+                                    "typeName": "RimMandrake.ExplosiveKnockback.RM_KnockbackExtension",
+                                    "fields": '{"force": 2.5}', "driver": s.id},
+         "ext add args: %s" % batches[1])
+    must(batches[2]["tool"] == "jawa/def_mod_extension"
+         and batches[2]["args"] == {"defType": "ThingDef", "defName": "Gun_Revolver", "action": "remove",
+                                    "typeName": "RimMandrake.ExplosiveKnockback.RM_KnockbackExtension",
+                                    "driver": s.id},
+         "ext remove args: %s" % batches[2])
+    refused("BAD_ARGS", s.act.tune, "plain.field", True)
+    refused("BAD_ARGS", s.act.tune, "setting:NoDot", True)
+    refused("BAD_ARGS", s.act.tune, "ext:ThingDef/Gun_Revolver/RM_Ext", 123)
+
+
+def t_act_draft_fire_excavate_vent_gas_and_counts():
+    """s.act.draft, fire, excavate, vent_gas, job(count=) and place(count=) route through jawa/act_batch with no EXPLORED stamp."""
+    W, s = opened(world(run_until=True))
+    s.stage(cast={"p": dict(kind="Colonist", at=(5, 5))}, station=(2, 2, 10, 10))
+    e_draft = s.act.draft("p", drafted=True)
+    e_fire = s.act.fire("extinguish", (20, 20, 10, 10))
+    e_exc = s.act.excavate((28, 26), deepen=4, water_m=-1)
+    e_seed = s.act.vent_gas("seed", at=(25, 26), radius=2, amount=250)
+    e_clr = s.act.vent_gas("clear")
+    e_job = s.act.job("p", "HaulToCell", target="thing:Steel1", cell=(28, 32), count=20)
+    e_plc = s.act.place("Steel", at=(28, 26), count=20)
+    for e in (e_draft, e_fire, e_exc, e_seed, e_clr, e_job, e_plc):
+        must(e.accepted and "EXPLORED" not in e.receipt.stamps, "act failed or explored: %r %s" % (e, e.receipt.stamps))
+    batches = [json.loads(a["acts"])[0] for t, a in W.game.log if t == "jawa/act_batch"][-7:]
+    must(batches[0]["tool"] == "jawa/set_draft" and batches[0]["args"]["drafted"] is True, "draft: %s" % batches[0])
+    must(batches[1]["tool"] == "jawa/map_fire" and batches[1]["args"] == {"action": "extinguish", "rect": "20,20,10,10", "fireSize": 0.5},
+         "fire: %s" % batches[1])
+    must(batches[2]["tool"] == "jawa/flowworks_excavation_drive"
+         and batches[2]["args"] == {"x": 28, "z": 26, "deepenLevels": 4, "fillInLevels": 0, "setBodyWaterM": -1.0},
+         "excavate: %s" % batches[2])
+    must(batches[3]["tool"] == "jawa/static_call"
+         and batches[3]["args"] == {"type": "RimMandrake.Cauldron.RM_MapComponent_VentGas", "method": "SeedCloud", "args": "current|25,0,26|2|250"},
+         "vent_gas seed: %s" % batches[3])
+    must(batches[4]["tool"] == "jawa/static_call"
+         and batches[4]["args"] == {"type": "RimMandrake.Cauldron.RM_MapComponent_VentGas", "method": "ClearOf", "args": "current"},
+         "vent_gas clear: %s" % batches[4])
+    must(batches[5]["tool"] == "jawa/ordered_job" and batches[5]["args"]["count"] == 20 and batches[5]["args"]["targetAId"] == "Steel1",
+         "job count: %s" % batches[5])
+    must(batches[6]["tool"] == "jawa/spawn_batch" and batches[6]["args"]["ops"] == "Steel:28,26,20",
+         "place count: %s" % batches[6])
+    refused("BAD_ARGS", s.act.draft, "p", drafted="yes")
+    refused("BAD_ARGS", s.act.fire, "burn", (20, 20, 10, 10))
+    refused("BAD_ARGS", s.act.excavate, (28, 26), deepen=-1)
+    refused("BAD_ARGS", s.act.vent_gas, "seed")
+    refused("BAD_ARGS", s.act.job, "p", "HaulToCell", target="thing:Steel1", cell=(28, 32), count=0)
+    refused("BAD_ARGS", s.act.place, "Steel", at=(28, 26), count=0)
+
+
+def t_focus_and_screen_shot_capture_without_explored():
+    """s.focus jumps the camera and s.shot(..., screen=True) captures the game screen without stamping EXPLORED."""
+    from PIL import Image
+    W, s = opened()
+    rec = s.focus((30, 26))
+    must("EXPLORED" not in rec.stamps and W.game.camera == (30, 26), "focus: %s cam=%s" % (rec.stamps, W.game.camera))
+    refused("BAD_ARGS", s.focus, "bad")
+    with tempfile.TemporaryDirectory() as d:
+        raw_path = os.path.join(d, "raw_screen.png")
+        W.game.screen_path = raw_path
+        W.game.make_screen = lambda path=raw_path: Image.new("RGB", (640, 480), (12, 34, 56)).save(path)
+        W.picture_path = lambda run_dir, name, d=d: os.path.join(d, name + ".png")
+        W.file_stamp = lambda p: (os.path.getsize(p), os.path.getmtime(p)) if os.path.isfile(p) else None
+        sh = s.shot((26, 22, 9, 9), "pad_screen", screen=True)
+        must(sh.fresh and os.path.isfile(sh.path) and "EXPLORED" not in sh.receipt.stamps, "screen shot: %r %s" % (sh, sh.receipt.stamps))
+        must(not os.path.isfile(raw_path), "raw screenshot must be removed after crop")
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1504,7 +1604,9 @@ def main():
             t_a_run_receipt_carries_the_marks_it_measured, t_a_mark_nobody_measured_is_left_out,
             t_an_absent_stage_record_leaves_no_diagnostic, t_an_unreadable_stage_record_is_reported,
             t_trace_append_does_not_read_completed_history_again, t_trace_poll_keeps_partial_rows_and_follows_rotation,
-            t_trace_scene_breach_keeps_its_payload_kind]
+            t_trace_scene_breach_keeps_its_payload_kind,
+            t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
+            t_act_draft_fire_excavate_vent_gas_and_counts, t_focus_and_screen_shot_capture_without_explored]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

@@ -417,7 +417,7 @@ def t_a_run_after_a_changing_raw_call_does_not_count_for_a_bar():
     must(any(x.startswith("PLANTED") for x in b.receipt["stamps"]), "a planted run is not stamped PLANTED")
     world()
     s = scene.open("ArchSmall")
-    refused("NOT_BUILT", getattr, s.act, "tune")
+    refused("NOT_BUILT", getattr, s.act, "reload")
     s.close()
 
 
