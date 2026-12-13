@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "LeaningScrub",
   "version": "0.1.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-12T07:14:16-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-13T00:52:34-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-16T09:00:54-08:00",
@@ -72,6 +72,28 @@
         "mod_built",
         "table_version",
         "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-13T00:52:34-08:00",
+      "by": "CONDUCTOR",
+      "why": "delegated: stage advance on evidence; the round allowance is spent, so the Conductor decides",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "run rm-detached-bench-rimmandrake-judge-leaningscrub-blind-cyc-1797148518 (closed at 3f13f0e0a8), verdict read: cycle_1/SUMMARY.md exit_met true, problems_open 0; fix reviews complete with the validator run rm-detached-bench-rimmandrake-read-the-reader-s-fix-d4e4e6-1797151508 (d4e4e6c80d sound)",
+        "conductor_decision": "Blind cycle 1 of LeaningScrub 0.1.0 reads exit met on origin/main: lane 1 of 126 rows with 2 FAIL fixed at c5c5e43071, reruns PASS, 3 offline bars with 3 deciders rerun PASS; the Conductor's read of the two observer fixes (4a1325f739) found one fault, fixed at d4e4e6c80d, and a fresh Sonnet reader that made neither fix read d4e4e6c80d once and found it sound; the certificate rerun published 03df7dfbf1 and judge_certificate passes. What is left (the not_kernel rows and the planted game-side faults) only Stage 6 can decide."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
         "judge_certificate"
       ]
     }

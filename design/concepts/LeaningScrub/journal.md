@@ -11,8 +11,8 @@ RIMMANDRAKE_ADMIT_LEANINGSCRUB_DESIGNER_ON_CODEX_FIRST_PROOF.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-12 7:14 AM PST).
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-12 7:14 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 12:52 AM PST).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-13 12:52 AM PST (`version/stage_record.json`).
 - **Current work:** Designer Stage 3 rework completed against OWNER:1794835478275153823, pending launcher acceptance of this run's result. Gate A, scenes/floor and showcase structure pass; no implementation or play is certified.
 - **Next:** fresh Stage 4 exam of the rewritten artifacts, then coverage/Lock. Prior exam is historical. Owner first-touch certification remains owed.
 - **Mod:** src/RimMandrake/LeaningScrub, the RM_LeaningScrub biome in the composed package. No Design Version is locked or handed off.
@@ -168,3 +168,17 @@ The corrected validated six-family tree/sheet passed the independent Claude Opus
 ### 2026-12-12 01:33 PM PST, proof cancellation repair (by BENCH)
 
 - RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT repaired the Source4 cancellation fault after the automated tip check reverted b3cd4dc0b6b4 in 92ab4d1da8d. A real UI-failure fixture first showed both Dripping runtime switches leaked; restoring settings scopes now cover the UI/harvest and matched lash/rearing/quench mode writes. Two further home-cap/recovery cancellation paths are repaired. The 41 vine tests and the whole proof-restoration guard pass; exact red and green evidence is under version/evidence/source4_restore_repair and version/evidence/proof_restore_range_repairs. Republication uses the official ejection/repair path; no live game or flight ran.
+
+### Conductor interventions
+
+- CONDUCTOR INTERVENED (stage 6, 2026-12-13 12:52 AM PST, kind decision): Blind cycle 1 of LeaningScrub 0.1.0 reads exit met on origin/main: lane 1 of 126 rows with 2 FAIL fixed at c5c5e43071, reruns PASS, 3 offline bars with 3 deciders rerun PASS; the Conductor's read of the two observer fixes (4a1325f739) found one fault, fixed at d4e4e6c80d, and a fresh Sonnet reader that made neither fix read d4e4e6c80d once and found it sound; the certificate rerun published 03df7dfbf1 and judge_certificate passes. What is left (the not_kernel rows and the planted game-side faults) only Stage 6 can decide. Source: maturation.py advance by CONDUCTOR, cycle 1.
+
+### 2026-12-13 12:52 AM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to In-game acceptance (Stage 6) (by CONDUCTOR)
+
+- Why: delegated: stage advance on evidence; the round allowance is spent, so the Conductor decides
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, judge_certificate.
+- Steward confirms: run rm-detached-bench-rimmandrake-judge-leaningscrub-blind-cyc-1797148518 (closed at 3f13f0e0a8), verdict read: cycle_1/SUMMARY.md exit_met true, problems_open 0; fix reviews complete with the validator run rm-detached-bench-rimmandrake-read-the-reader-s-fix-d4e4e6-1797151508 (d4e4e6c80d sound)
+- Conductor decision: Blind cycle 1 of LeaningScrub 0.1.0 reads exit met on origin/main: lane 1 of 126 rows with 2 FAIL fixed at c5c5e43071, reruns PASS, 3 offline bars with 3 deciders rerun PASS; the Conductor's read of the two observer fixes (4a1325f739) found one fault, fixed at d4e4e6c80d, and a fresh Sonnet reader that made neither fix read d4e4e6c80d once and found it sound; the certificate rerun published 03df7dfbf1 and judge_certificate passes. What is left (the not_kernel rows and the planted game-side faults) only Stage 6 can decide.
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-12 7:14 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-12 7:14 AM PST).
+- Record: `version/stage_record.json`.
