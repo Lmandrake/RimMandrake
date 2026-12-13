@@ -4,9 +4,12 @@ Read this card before you launch a worker by hand. Do small deterministic acts y
 launch a worker for an act that costs less than its brief.
 
 ## The launch
-- `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F> --model
-  sonnet|opus --budget-usd <cap>`. It survives your restart; its end wakes this window. Start no in-window
-  subagent, unless the user orders it in the sitting.
+- `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F>
+  --budget-usd <cap>`. It survives your restart; its end wakes this window. Start no in-window subagent, unless the
+  user orders it in the sitting.
+- Leave out `--model` and `--host`: the work router chooses the provider, the model, the machine and the account
+  (`infrastructure/agents/CONDUCTOR.md` §The work router places your launches). State one only when the work needs
+  it, with the reason in `--why-chosen`.
 - Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the earlier cap. Never tell
   the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
