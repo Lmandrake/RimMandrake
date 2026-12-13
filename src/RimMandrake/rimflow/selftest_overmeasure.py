@@ -428,13 +428,43 @@ def t_reloaded_segment_raises():
               (got, rd["overmeasure"]))
 
 
+def t_ledger_refused_pass_is_owed():
+    """A check whose earlier PASS is refused by scene_verdicts.exit_veto (not Conductor-asserted) is owed, not OVER:
+    a brief listing it and a run executing it raise nothing, while a clean ledger PASS still raises OVER."""
+    with Repo() as r:
+        v = "design/concepts/%s/version" % MOD
+        tt_path = os.path.join(r.root, v, "test_table.json")
+        tt = json.load(open(tt_path, encoding="utf-8"))
+        tt["tests"]["B"].update(test_kind="A", tag_evidence="deterministic check on fixed map")
+        write(r.root, v + "/test_table.json", json.dumps(tt))
+        st = _baselined(r)
+        base_run = {"rec": "run", "run": "scn_1:run_1", "scene": "B", "claim": "claim_b", "build": r.c2[:10],
+                    "outcome": "SUCCESS", "receipt": "rcpt_1", "arm": "reference", "build_kind": "RELEASE",
+                    "map_kind": "settlement"}
+        # 1) Tainted/stamped run in scene_runs.jsonl -> ledger reads ZERO -> B is owed, brief & run raise nothing
+        rows(r.root, v + "/scene_runs.jsonl", [dict(base_run, overlay="settings abcdef123456", tainted=True,
+                                                    stamps=["EXPLORED", "SAVE_DIRTY", "TUNED"])])
+        _, got_brief, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 2, "to_run": ["B"], "live_units": []}})
+        c3 = bump(r.root, 3)
+        visit(r.root, 2, [row("A", c3), row("B", c3)])
+        _, got_run, _ = tick(r.root, st)
+        # 2) Clean SUCCESS run in scene_runs.jsonl -> ledger reads PASS -> brief listing untouched B still raises OVER
+        rows(r.root, v + "/scene_runs.jsonl", [dict(base_run, run="scn_2:run_2", receipt="rcpt_2", build=c3,
+                                                    overlay="none", tainted=False, stamps=[])])
+        _, got_clean_over, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 3, "to_run": ["B"], "live_units": []}})
+        check("ledger-refused-pass-is-owed",
+              not got_brief and not got_run and len(got_clean_over) == 1 and got_clean_over[0][0] == "brief"
+              and ": B;" in got_clean_over[0][1],
+              {"brief": got_brief, "run": got_run, "clean_over": got_clean_over})
+
+
 def main():
     for t in (t_never_run_and_failed_are_owed, t_unreadable_owed_is_not_over, t_unmeasured_raises_nothing,
               t_no_site_check_is_owed, t_fixed_id_per_cause, t_repeat_reopens, t_retired_item_not_refiled,
               t_baseline_files_nothing, t_planted_untouched_raises, t_one_key_raises_once,
               t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_unlanded_raise_retries,
               t_earlier_versions_are_prior, t_planted_rows_ignored_in_prior,
-              t_disk_sealed_looks_judged_on_tick, t_reloaded_segment_raises):
+              t_disk_sealed_looks_judged_on_tick, t_reloaded_segment_raises, t_ledger_refused_pass_is_owed):
         t()
     print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "all passed")
     return 1 if FAILS else 0

@@ -695,10 +695,19 @@ def readers(root, mod, tt, tests, new):
         return {t: (res["rows"].get(t) or {}).get("state") for t in passed}
 
     def owed(passed):
+        import conductor_assert as CA
+        import scene_verdicts as SV
         why = dict(BM.planned_list_owed(root, mod, [(t, tests[t]) for t in passed], passed, getattr(relate, "new", None)))
         for u in M.unrun_owed(root, mod, tt, carried=passed):
             if u.get("check") in passed:
                 why.setdefault(u["check"], "an UNRUN row: %s" % u.get("owed_why", ""))
+        veto_checks = [(t, tests[t]) for t in passed if not CA.is_asserted(passed.get(t))]
+        if veto_checks:
+            veto = SV.exit_veto(root, mod, veto_checks, {t: "pass" for t, _ in veto_checks},
+                                builds={t: M.ledger_build(passed.get(t)) for t, _ in veto_checks},
+                                relation=M._ledger_relation(root, mod, tests))[0]
+            for t, (_cnt, w) in veto.items():
+                why.setdefault(t, w)
         return why
     return relate, owed
 

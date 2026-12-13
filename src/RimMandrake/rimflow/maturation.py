@@ -8527,19 +8527,31 @@ def ingame_to_run(root, mod, n, tt, list_why=None, reasons=None):
     if list_why is not None:
         list_why.update(list_owed)
     unrun = {u.get("check") for u in unrun_owed(root, mod, tt, carried=last)}
-    run, counted = [], []
+    cand, eff = {}, {}
     for k, spec in checks:
         r = last.get(k)
         st = (rel["rows"].get(k) or {}).get("state")
         x = LK.reading(spec, runs.get(k)) if r and not CA.is_asserted(r) else None
         if x is not None:       # the kind and the outcomes say whether the scene passes on its runs
             r = dict(x["use"], verdict="PASS" if x["passes"] else "FAIL")
+        eff[k] = (r, st)
         if r and str(r.get("verdict", "")).upper() == "PASS" and r.get("site_checked") is True and st == "untouched" \
                 and k not in unrun and k not in list_owed:
+            cand[k] = "pass"
+    # a check whose scene verdict ledger refuses its pass (scene_verdicts.py; Bridge v2 decision 12) does not keep its
+    # PASS into the next visit unless the Conductor asserted it, matching read_ingame_exit so the brief and exit agree
+    veto_checks = [(k, spec) for k, spec in checks if k in cand and not CA.is_asserted(last.get(k))]
+    veto = SV.exit_veto(root, mod, veto_checks, {k: "pass" for k, _ in veto_checks},
+                        builds={k: ledger_build(eff[k][0]) for k, _ in veto_checks},
+                        relation=_ledger_relation(root, mod, dict(checks)))[0] if veto_checks else {}
+    run, counted = [], []
+    for k, spec in checks:
+        if k in cand and k not in veto:
             counted.append(k)
         else:
             run.append(k)
-            reasons[k] = _run_reason(r, st, rel["rows"].get(k) or {}, k in unrun, list_owed.get(k))
+            r, st = eff[k]
+            reasons[k] = veto[k][1] if k in veto else _run_reason(r, st, rel["rows"].get(k) or {}, k in unrun, list_owed.get(k))
     return run, counted
 
 

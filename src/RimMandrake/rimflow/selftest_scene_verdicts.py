@@ -370,6 +370,41 @@ def t_exit_reads_a_repaired_scene_at_its_repair_commit():
             and out["only the old run"][:2] == ("not_met", "spoiled")), out
 
 
+def t_visit_plan_reowes_a_check_the_ledger_refuses():
+    """The next visit's check list (maturation.ingame_to_run) agrees with read_ingame_exit on the scene verdict ledger:
+    a check whose earlier PASS is refused by scene_verdicts.exit_veto goes into to_run (with the ledger's refusal as
+    its reason), not counted. A clean ledger PASS, a check with no ledger line, and a Conductor-asserted check stay in
+    counted."""
+    import selftest_wrong_check_fixed_in_sitting as S
+    M = S.M
+    real_relate = M.BM.RR.relate
+    M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}}
+    out = {}
+    try:
+        for name, lines, asserted in (
+                ("clean", [run(LK.SUCCESS, build=S.SHA)], False),
+                ("tuned", [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")], False),
+                ("tainted", [run(LK.SUCCESS, build=S.SHA, tainted=True)], False),
+                ("held", [run(LK.UNRESOLVED, build=S.SHA), run(LK.SUCCESS, build=S.SHA)], False),
+                ("none", None, False),
+                ("asserted", [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")], True)):
+            N[0] += 1
+            rows = [dict(S.row("c1"), asserted={"by": M.CA.BY, "at": "2026-12-13T00:00:00Z", "why": "test"}) if asserted else S.row("c1"),
+                    S.row("c2"), S.row("c3")]
+            r = S.visit("svp%d" % N[0], rows)
+            if lines is not None:
+                S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines(lines))
+            why = {}
+            to_run, counted = M.ingame_to_run(r, S.MOD, 2, S.TT6, reasons=why)
+            out[name] = (to_run, counted, why.get("c1", ""))
+    finally:
+        M.BM.RR.relate = real_relate
+    return (out["clean"][:2] == out["none"][:2] == out["asserted"][:2] == ([], ["c1", "c2", "c3"])
+            and out["tuned"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads ZERO" in out["tuned"][2]
+            and out["tainted"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads ZERO" in out["tainted"][2]
+            and out["held"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads HELD" in out["held"][2]), out
+
+
 
 def check(tests, quiet=False):
     fails = []
@@ -465,7 +500,7 @@ def main(argv):
              t_a_serious_unresolved_opens_a_hunt_notice, t_zero_none_could_not_look_and_failed_are_four_answers,
              t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_holds_a_pass_the_ledger_refuses,
              t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check,
-             t_exit_reads_a_repaired_scene_at_its_repair_commit]
+             t_exit_reads_a_repaired_scene_at_its_repair_commit, t_visit_plan_reowes_a_check_the_ledger_refuses]
     names = {a.replace("-", "_") for a in argv}
     tests = [t for t in TESTS if not names or t.__name__[2:] in names]
     if names and len(tests) != len(names):

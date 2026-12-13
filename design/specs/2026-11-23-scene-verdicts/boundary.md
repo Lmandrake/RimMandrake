@@ -99,6 +99,12 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
   commit (`maturation.ledger_build`): the rerun on the repaired scene counts, and a run that the repair made wrong reads
   OTHER BUILD. Measured 2026-12-05 (Ignition visit 3): sc_breathing's rerun at bc6367fed8d read OTHER BUILD against
   mod_sha d51d4b67e6e, and the exit read NO VALID RUN.
+- **visit-plan-reowes-a-check-the-ledger-refuses.** The next visit's check list (`maturation.ingame_to_run`) puts a
+  check whose scene verdict ledger refuses its earlier PASS into `to_run` (not `counted`) with the ledger's refusal as
+  its reason, matching `read_ingame_exit` so the brief and exit never disagree. A clean ledger PASS, a check with no
+  ledger line, and a Conductor-asserted check stay in `counted`. Measured 2026-12-13 (ExplosiveKnockback visit 3): 9
+  checks read ZERO in the ledger and were refused by the exit while `ingame_to_run` kept them in `counted` and omitted
+  them from the visit brief.
 
 ## LIMITS
 

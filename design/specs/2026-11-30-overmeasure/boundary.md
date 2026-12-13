@@ -28,7 +28,8 @@ A check is **owed** when one of these holds; else a run or brief that takes it t
   was not checked): the rule of `maturation.ingame_to_run`;
 - `rerun_relation.py` reads it touched, or with no readable relation, from its last clean PASS to the run's last
   `mod_sha` (a brief: to HEAD);
-- the mod list owes it a row (`build_match.planned_list_owed`), or an UNRUN row owes it (`maturation.unrun_owed`).
+- the mod list owes it a row (`build_match.planned_list_owed`), an UNRUN row owes it (`maturation.unrun_owed`), or the
+  scene verdict ledger refuses its earlier PASS (`scene_verdicts.exit_veto`, when not Conductor-asserted).
 
 The row source is independent of `build_match.carried_rows`: it reads every version itself, so a brief builder that
 loses the earlier versions' rows (`RIMMANDRAKE_CARRY_INGAME_ROWS_ACROSS_VERSION_OPEN_ALL_RERUN`) shows here as OVER.
@@ -76,6 +77,9 @@ real git, relation and rows. No copy of the logic.
   on an open item it only notes.
 - **retired-item-not-refiled.** A raise on a dropped or superseded item files nothing and says so on the NEEDS
   CONDUCTOR line.
+- **ledger-refused-pass-is-owed.** A check whose earlier PASS is refused by `scene_verdicts.exit_veto` (and not
+  Conductor-asserted) is owed, not OVER: a brief listing it and a run executing it raise nothing, while a clean ledger
+  PASS with no touching change still raises OVER.
 
 ## DOES NOT SURVIVE
 
