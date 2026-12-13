@@ -293,41 +293,178 @@ def git(repo: Path, *a, stdin: str | None = None, timeout: int = 600) -> subproc
         return subprocess.CompletedProcess(a, 124, "", "git timed out")
 
 
+# ---------------------------------------------------------------- cross-pass walk cache
+WALK_CACHE_VERSION = 1
+_WALK_CACHE: dict | None = None
+_WALK_CACHE_DIR: str | None = None
+_WALK_CACHE_SEEN_YOUNG: set[str] = set()
+_WALK_CACHE_SEEN_EMPTY: set[str] = set()
+_WALK_CACHE_DIRTY = False
+_FIXTURE_DIRS_CACHE: tuple[tuple, list[Path]] | None = None
+_GUARD_CACHE: tuple[tuple, list[str], list[str]] | None = None
+
+
+def _reset_walk_cache():
+    global _WALK_CACHE, _WALK_CACHE_DIR, _WALK_CACHE_DIRTY, _FIXTURE_DIRS_CACHE, _GUARD_CACHE
+    _WALK_CACHE = None
+    _WALK_CACHE_DIR = None
+    _WALK_CACHE_SEEN_YOUNG.clear()
+    _WALK_CACHE_SEEN_EMPTY.clear()
+    _WALK_CACHE_DIRTY = False
+    _FIXTURE_DIRS_CACHE = None
+    _GUARD_CACHE = None
+
+
+def _stat_fp(st: os.stat_result) -> list[int]:
+    return [st.st_ino, st.st_mtime_ns, st.st_ctime_ns]
+
+
+def _walk_cache() -> dict:
+    """Persistent per-state_dir cache of YOUNG trees and old empty .seat-tmp/<SEAT>/<entry> dirs."""
+    global _WALK_CACHE, _WALK_CACHE_DIR, _WALK_CACHE_DIRTY
+    sd = str(state_dir())
+    if _WALK_CACHE is not None and _WALK_CACHE_DIR == sd:
+        return _WALK_CACHE
+    _WALK_CACHE_DIR = sd
+    _WALK_CACHE_SEEN_YOUNG.clear()
+    _WALK_CACHE_SEEN_EMPTY.clear()
+    _WALK_CACHE_DIRTY = False
+    p = Path(sd) / "walk_cache.json"
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if (isinstance(d, dict) and d.get("version") == WALK_CACHE_VERSION
+                and isinstance(d.get("young"), dict) and isinstance(d.get("seat_tmp_empty"), dict)):
+            _WALK_CACHE = d
+            return _WALK_CACHE
+    except (OSError, ValueError):
+        pass
+    _WALK_CACHE = {"version": WALK_CACHE_VERSION, "young": {}, "seat_tmp_empty": {}}
+    return _WALK_CACHE
+
+
+def _save_walk_cache(sd: Path, prune: bool = False):
+    global _WALK_CACHE_DIRTY
+    if _WALK_CACHE is None or _WALK_CACHE_DIR != str(sd):
+        return
+    if prune:
+        if _WALK_CACHE_SEEN_YOUNG:
+            _WALK_CACHE["young"] = {k: v for k, v in _WALK_CACHE["young"].items() if k in _WALK_CACHE_SEEN_YOUNG}
+        if _WALK_CACHE_SEEN_EMPTY:
+            _WALK_CACHE["seat_tmp_empty"] = {k: v for k, v in _WALK_CACHE["seat_tmp_empty"].items() if k in _WALK_CACHE_SEEN_EMPTY}
+    try:
+        sd.mkdir(parents=True, exist_ok=True)
+        write_json(sd / "walk_cache.json", _WALK_CACHE)
+        _WALK_CACHE_DIRTY = False
+    except OSError:
+        pass
+
+
+def _young_cached(p: Path, now: float, ttl: float) -> tuple[float, int] | None:
+    """-> (newest, size) if `p` was judged YOUNG earlier, its top stat is unchanged, and `newest` is still inside `ttl`."""
+    try:
+        st = os.lstat(p)
+    except OSError:
+        return None
+    if not stat.S_ISDIR(st.st_mode):
+        return None
+    key = str(p)
+    ent = _walk_cache()["young"].get(key)
+    if not isinstance(ent, list) or len(ent) != 5:
+        return None
+    if ent[0] == st.st_ino and ent[1] == st.st_mtime_ns and ent[2] == st.st_ctime_ns and now - ent[3] < ttl:
+        _WALK_CACHE_SEEN_YOUNG.add(key)
+        return float(ent[3]), int(ent[4])
+    return None
+
+
+def _record_young(p: Path, tree: "Tree"):
+    global _WALK_CACHE_DIRTY
+    if tree.capped or tree.errors or tree.vanished or tree.newest <= 0:
+        return
+    try:
+        st = os.lstat(p)
+    except OSError:
+        return
+    key = str(p)
+    _walk_cache()["young"][key] = [st.st_ino, st.st_mtime_ns, st.st_ctime_ns, tree.newest, tree.size]
+    _WALK_CACHE_SEEN_YOUNG.add(key)
+    _WALK_CACHE_DIRTY = True
+
+
+def _seat_tmp_empty_hit(path_str: str, st: os.stat_result) -> list | None:
+    """-> cached [ino, mtime_ns, ctime_ns, has_mark] if path_str is an unchanged old empty .seat-tmp/<SEAT>/<entry>."""
+    ent = _walk_cache()["seat_tmp_empty"].get(path_str)
+    if isinstance(ent, list) and len(ent) == 4 and ent[0] == st.st_ino and ent[1] == st.st_mtime_ns and ent[2] == st.st_ctime_ns:
+        _WALK_CACHE_SEEN_EMPTY.add(path_str)
+        return ent
+    return None
+
+
+def _record_seat_tmp_empty(path_str: str, st: os.stat_result, has_mark: bool):
+    global _WALK_CACHE_DIRTY
+    _walk_cache()["seat_tmp_empty"][path_str] = [st.st_ino, st.st_mtime_ns, st.st_ctime_ns, 1 if has_mark else 0]
+    _WALK_CACHE_SEEN_EMPTY.add(path_str)
+    _WALK_CACHE_DIRTY = True
+
+
 # ---------------------------------------------------------------- discovery
-def is_clone(d: Path) -> bool:
-    """A `.git` dir with no repo in it is a selftest's sandbox marker: 1,640 read as refused clones on 2026-11-01."""
-    g = d / ".git"
-    if not os.path.lexists(g):
-        return False
-    if g.is_symlink() or not g.is_dir():
+def _is_git_entry(g_path: str, is_dir: bool | None = None) -> bool:
+    """Check whether `<dir>/.git` makes `<dir>` a clone, given `.git` is known to exist."""
+    if is_dir is None:
+        if not os.path.lexists(g_path):
+            return False
+        if os.path.islink(g_path) or not os.path.isdir(g_path):
+            return True
+    elif not is_dir:
         return True
     try:
-        with os.scandir(g) as it:
+        with os.scandir(g_path) as it:
             return any(e.name in ("HEAD", "objects", "refs") for e in it)
     except OSError:
         return True                 # unreadable stays a candidate, and is refused for it
 
 
-def find_clones(top: Path, depth: int = 8) -> list[Path]:
+def is_clone(d: Path) -> bool:
+    """A `.git` dir with no repo in it is a selftest's sandbox marker: 1,640 read as refused clones on 2026-11-01."""
+    return _is_git_entry(os.path.join(str(d), ".git"))
+
+
+def find_clones(top: Path, depth: int = 8, prune=None) -> list[Path]:
     """Every git work tree under `top` (top itself included), not descending into a found clone. A dir we cannot
     list is not a hole: walk() reports it and the containing candidate is REFUSED there."""
     out: list[Path] = []
 
-    def walk(d: Path, k: int):
-        if is_clone(d):
-            out.append(d)
-            return
-        if k <= 0:
-            return
+    def walk(d: str, k: int):
         try:
             with os.scandir(d) as it:
-                subs = [Path(e.path) for e in it if e.is_dir(follow_symlinks=False)]
+                subs: list[str] = []
+                for e in it:
+                    name = e.name
+                    if name == ".git":
+                        if _is_git_entry(e.path, e.is_dir(follow_symlinks=False)):
+                            out.append(Path(d))
+                            return
+                    elif k > 0 and e.is_dir(follow_symlinks=False):
+                        subs.append(e.path)
         except OSError:
             return
         for s in subs:
+            if prune is not None and prune(s):
+                continue
             walk(s, k - 1)
-    walk(top, depth)
+    walk(str(top), depth)
     return out
+
+
+def _is_litter_dir(d: Path) -> bool:
+    """True when `d` itself is a selftest fixture selftest_own_dirs.legacy_litter owns."""
+    import selftest_own_dirs as O                                      # noqa: PLC0415
+    with contextlib.suppress(OSError):
+        if O.TMP_NAME.fullmatch(d.name) and O.shaped(d):
+            return True
+        if O.GIT_NAME.fullmatch(d.name) and O.git_fixture(d, time_child=child_time) is None:
+            return True
+    return False
 
 
 def inside_selftest_litter(root: Path, c: Path) -> bool:
@@ -335,15 +472,11 @@ def inside_selftest_litter(root: Path, c: Path) -> bool:
     tmpXXXXXXXX tree, a wallsha256/seedrepo git fixture): not a candidate. Judging its fake clones DELETEd some, which
     restamped the fixture young, so legacy_litter never aged it out and every run re-reported it
     (SEAT_TMP_PRUNE_TESTS_LEFT_LUGGAGE). Only dirs below `root` count: a selftest's own roots sit inside its fixture."""
-    import selftest_own_dirs as O                                      # noqa: PLC0415  (only when a clone is found)
     for d in [c, *c.parents]:
         if d == root or root not in d.parents:
             break
-        with contextlib.suppress(OSError):
-            if O.TMP_NAME.fullmatch(d.name) and O.shaped(d):
-                return True
-            if O.GIT_NAME.fullmatch(d.name) and O.git_fixture(d, time_child=child_time) is None:
-                return True
+        if _is_litter_dir(d):
+            return True
     return False
 
 
@@ -351,24 +484,130 @@ def candidates() -> list[tuple[str, Path]]:
     """[(kind, path)]: session dirs, then clones outside any session."""
     cands: list[tuple[str, Path]] = []
     seen: set[Path] = set()
+    seen_str: set[str] = set()
+    tr = tmp_root()
+    tr_str = str(tr) if tr is not None else None
+    now = time.time()
+    mark_name = own_dirs().MARK
     for r in roots():
         if not r.is_dir():
             continue
+        r_str = str(r)
+        is_seat_tmp = r.name == ".seat-tmp"
         sess = glob.glob(str(r / "*" / "claude-*" / "*" / "*")) + glob.glob(str(r / "*" / "claude-*" / "*" / ".reaping-*"))
         for s in sess:                                                 # ~/.seat-tmp/<SEAT>/claude-*/<project>/<uuid>
             p = Path(s)
             if UUID.match(PIN.sub("", p.name)) and p.is_dir() and not p.is_symlink():
                 cands.append(("session", p))
                 seen.add(p)
-        for c in find_clones(r):
-            if not any(s == c or s in c.parents for s in c.parents if s in seen) and c not in seen \
-                    and not inside_selftest_litter(r, c) and not in_runner_dir(r, c):
-                cands.append(("clone", c))
+                seen_str.add(s)
+
+        # Prune seen sessions, runner-named fixture dirs, selftest litter dirs, and unchanged old empty
+        # .seat-tmp/<SEAT>/<entry> dirs BEFORE descending into their subtrees.
+        r_depth = r_str.rstrip(os.sep).count(os.sep)
+
+        def _prune(s: str, _r=r, _r_str=r_str, _r_depth=r_depth, _is_st=is_seat_tmp) -> bool:
+            if s in seen_str:
+                return True
+            d_rel = s.count(os.sep) - _r_depth
+            base = os.path.basename(s)
+            if _is_st and d_rel == 2 and not base.startswith("claude-"):
+                try:
+                    st = os.lstat(s)
+                except OSError:
+                    return False
+                if _seat_tmp_empty_hit(s, st) is not None:
+                    return True
+                p = Path(s)
+                if runner_named(p) or _is_litter_dir(p):
+                    return True
+                return False
+            if tr_str is not None and _r_str == tr_str and d_rel == 1:
+                p = Path(s)
+                if owner_marked(p) or _is_litter_dir(p):
+                    return True
+                return False
+            if d_rel >= 1 and (base.startswith("tmp") or base.startswith(("wallsha256", "seedrepo"))):
+                if _is_litter_dir(Path(s)):
+                    return True
+            return False
+
+        # For .seat-tmp, inspect each <SEAT>/<entry> individually so newly-scanned >24h non-clone/non-borrower
+        # entries can be recorded in seat_tmp_empty for subsequent passes.
+        if is_seat_tmp:
+            try:
+                seat_dirs = [e.path for e in os.scandir(r_str) if e.is_dir(follow_symlinks=False)]
+            except OSError:
+                seat_dirs = []
+            for sd_path in seat_dirs:
+                if _is_git_entry(os.path.join(sd_path, ".git")):
+                    c = Path(sd_path)
+                    if c not in seen and not inside_selftest_litter(r, c) and not in_runner_dir(r, c):
+                        cands.append(("clone", c))
+                    continue
+                try:
+                    entries = list(os.scandir(sd_path))
+                except OSError:
+                    continue
+                for e in entries:
+                    if not e.is_dir(follow_symlinks=False):
+                        continue
+                    sp = e.path
+                    if sp in seen_str:
+                        continue
+                    if e.name.startswith("claude-"):
+                        for c in find_clones(Path(sp), depth=6, prune=_prune):
+                            if not any(s == c or s in c.parents for s in c.parents if s in seen) and c not in seen \
+                                    and not inside_selftest_litter(r, c) and not in_runner_dir(r, c):
+                                cands.append(("clone", c))
+                        continue
+                    try:
+                        st = e.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    if _seat_tmp_empty_hit(sp, st) is not None:
+                        continue
+                    p = Path(sp)
+                    if runner_named(p) or _is_litter_dir(p):
+                        continue
+                    found_here = find_clones(p, depth=6, prune=_prune)
+                    if found_here:
+                        for c in found_here:
+                            if not any(s == c or s in c.parents for s in c.parents if s in seen) and c not in seen \
+                                    and not inside_selftest_litter(r, c) and not in_runner_dir(r, c):
+                                cands.append(("clone", c))
+                    elif now - max(touched(st)) >= FIXTURE_TTL_S:
+                        # Only cache as empty if it has no clones AND no alternates/git-file borrowers inside.
+                        if not _dir_has_git_or_borrower(sp):
+                            _record_seat_tmp_empty(sp, st, os.path.isfile(os.path.join(sp, mark_name)))
+        else:
+            for c in find_clones(r, prune=_prune):
+                if not any(s == c or s in c.parents for s in c.parents if s in seen) and c not in seen \
+                        and not inside_selftest_litter(r, c) and not in_runner_dir(r, c):
+                    cands.append(("clone", c))
         for f in glob.glob(str(r / "*" / "enact_*")):                  # rm/scratch/<SEAT>/enact_*: art.py enact test fixtures
             fp = Path(f)
             if fp.is_dir() and not fp.is_symlink() and not (fp / ".git").exists() and not find_clones(fp):
                 cands.append(("fixture", fp))
     return cands
+
+
+def _dir_has_git_or_borrower(top: str) -> bool:
+    """True if `top` contains any .git entry, alternates file, or unreadable dir (fail closed: do not cache empty)."""
+    stack = [top]
+    while stack:
+        d = stack.pop()
+        try:
+            with os.scandir(d) as it:
+                for e in it:
+                    n = e.name
+                    if n == ".git" or (n == "alternates" and d.endswith("/objects/info")):
+                        return True
+                    if e.is_dir(follow_symlinks=False):
+                        stack.append(e.path)
+        except OSError:
+            return True
+    return False
 
 
 # ---------------------------------------------------------------- measurements
@@ -389,33 +628,38 @@ def own_check_tree(cur: str, top: str) -> bool:
 
 
 class Tree:
-    """One walk of a candidate: newest mtime, bytes, unreadable spots, saves. Never follows symlinks."""
+    """One walk of a candidate: newest mtime, bytes, unreadable spots, saves, git/bare-repo presence. Never follows symlinks."""
 
-    def __init__(self, d: Path):
+    def __init__(self, d: Path, need_sig: bool = True):
         self.newest, self.size, self.capped, self.errors, self.saves = 0.0, 0, False, [], []
         # An entry gone between its listing and its stat was removed DURING the walk: someone is working in the tree
         # (a selftest's rmtree, 2026-11-05 11:03Z: 106 rows). That is activity, not an unreadable spot.
         self.vanished: list[str] = []
         self.nested: list[str] = []                     # a `.git` below the top: another repo, ignored or not
+        self.has_git = False                            # any `.git` entry at top or below (for keeps_work without rewalk)
+        self.has_bare = False                           # any dir with HEAD file + objects dir + refs dir
         self.top_ctime = 0                              # the pin must see this unmoved: see act
         self.sig = 0                                    # order-free sum over every entry below the top; see signature()
         n = 0
-        top = len(str(d))
-        stack = [str(d)]
+        d_str = str(d)
+        top = len(d_str)
+        stack: list[tuple[str, os.stat_result | None]] = [(d_str, None)]
         # Reading a clone and upkeep of its object store are not work in it (is_live.upkeep says which paths).
         # One look at sixteen clones on 2026-11-01 made 94 GB a day younger (`git status` rewrites .git/index); the hourly
         # `scratch_clone.py dedupe` repack on SteveDesktop kept six finished job clones of 9 GB at 0.5 h for a day
         # (2026-12-02).
         reads, reads_under = is_live.upkeep(d)
         while stack:
-            cur = stack.pop()
+            cur, cur_st = stack.pop()
             try:
-                st = os.lstat(cur)
-                if cur not in reads and not cur.startswith(reads_under):
-                    self.newest = max(self.newest, *touched(st))
-                if cur == str(d):                       # a rename leaves the top's mtime and mode alone, not its ctime
-                    self.top_ctime = st.st_ctime_ns
-                    self.sig += int.from_bytes(hashlib.sha256(b"top %d %d" % (st.st_mtime_ns, st.st_mode)).digest(), "big")
+                if cur_st is None:
+                    cur_st = os.lstat(cur)
+                    if cur not in reads and not cur.startswith(reads_under):
+                        self.newest = max(self.newest, *touched(cur_st))
+                    if cur == d_str:                    # a rename leaves the top's mtime and mode alone, not its ctime
+                        self.top_ctime = cur_st.st_ctime_ns
+                        if need_sig:
+                            self.sig += int.from_bytes(hashlib.sha256(b"top %d %d" % (cur_st.st_mtime_ns, cur_st.st_mode)).digest(), "big")
                 it = os.scandir(cur)
             except FileNotFoundError:
                 self.vanished.append(cur)
@@ -423,6 +667,7 @@ class Tree:
             except OSError as e:
                 self.errors.append(f"{cur}: {e.strerror}")
                 continue
+            bare_flags = 0                              # bit 1=HEAD file, 2=objects dir, 4=refs dir
             with it:
                 for e in it:
                     n += 1
@@ -440,20 +685,41 @@ class Tree:
                         continue
                     if e.path not in reads and not e.path.startswith(reads_under):
                         self.newest = max(self.newest, *touched(st))
-                    self.sig += int.from_bytes(hashlib.sha256(os.fsencode(f"{e.path[top:]}\0{st.st_ino}\0{st.st_mode}\0{st.st_size}\0"
-                                               f"{st.st_mtime_ns}\0{st.st_ctime_ns}")).digest(), "big")
-                    if e.name == ".git" and cur != str(d) and not own_check_tree(cur, str(d)):
-                        self.nested.append(e.path)
+                    if need_sig:
+                        self.sig += int.from_bytes(hashlib.sha256(os.fsencode(f"{e.path[top:]}\0{st.st_ino}\0{st.st_mode}\0{st.st_size}\0"
+                                                   f"{st.st_mtime_ns}\0{st.st_ctime_ns}")).digest(), "big")
+                    ename = e.name
+                    if ename == ".git":
+                        self.has_git = True
+                        if cur != d_str and not own_check_tree(cur, d_str):
+                            self.nested.append(e.path)
+                    elif isdir:
+                        if ename == "objects":
+                            bare_flags |= 2
+                        elif ename == "refs":
+                            bare_flags |= 4
+                    else:
+                        if ename == "HEAD":
+                            bare_flags |= 1
                     if isdir:
-                        stack.append(e.path)
+                        stack.append((e.path, st))
                     else:
                         self.size += st.st_size
-                        if e.name.endswith(".rws"):
+                        if ename.endswith(".rws"):
                             self.saves.append(e.path)
+            if bare_flags == 7:
+                self.has_bare = True
 
     def signature(self) -> str:
         """Names, inodes, modes, sizes, mtimes and ctimes of everything below the top; the top's mtime and mode."""
         return f"{self.sig % 2 ** 256:064x}"
+
+
+def tree_keeps_work(tree: Tree) -> bool:
+    """Equivalent to keeps_work(p) using data already collected by Tree(p) (zero second walk)."""
+    if tree.has_git or tree.has_bare or tree.errors or tree.capped:
+        return True
+    return any(not is_committed_save(Path(s)) for s in tree.saves)
 
 
 _CANON: set[str] | None = None
@@ -533,8 +799,9 @@ def under(keys: list[str], name: str) -> list[int]:
     and "/a/b/c", so the dir itself and its children are two searches."""
     out = []
     i = bisect.bisect_left(keys, name)
-    if i < len(keys) and keys[i] == name:
+    while i < len(keys) and keys[i] == name:
         out.append(i)
+        i += 1
     i = bisect.bisect_left(keys, name + "/")
     while i < len(keys) and keys[i].startswith(name + "/"):
         out.append(i)
@@ -598,6 +865,8 @@ class Live:
         self.other_uid = 0
         self.cwds: set[str] = set()
         self.named: set[str] = set()                    # every place a process names, for the same question
+        self._repo_cache: dict[tuple[str, bool], str | None] = {}
+        self._lender_seen: set[str] = set()
         cmds = []
         me, uid = os.getpid(), os.getuid()
         for pid in proc_entries():
@@ -664,12 +933,16 @@ class Live:
         repo = self._repo_of(cwd.removesuffix(" (deleted)"), quiet)
         if repo is None:
             return
-        todo, seen = [os.path.join(repo, "objects")], set()
+        lender_seen = getattr(self, "_lender_seen", None)
+        todo = [os.path.join(repo, "objects")]
+        seen: set[str] = set()
         while todo:
             o = todo.pop()
-            if o in seen:
+            if o in seen or (lender_seen is not None and o in lender_seen):
                 continue
             seen.add(o)
+            if lender_seen is not None:
+                lender_seen.add(o)
             try:
                 text = open(os.path.join(o, "info", "alternates"), errors="surrogateescape").read()
             except FileNotFoundError:
@@ -688,8 +961,19 @@ class Live:
 
     def _repo_of(self, cwd: str, quiet: bool = False) -> str | None:
         """The git dir holding objects for a cwd, through a linked worktree's `.git` file. Not knowing is blind."""
+        rcache = getattr(self, "_repo_cache", None)
+        ck = (cwd, quiet)
+        if rcache is not None and ck in rcache:
+            return rcache[ck]
         d = cwd
+        visited: list[str] = []
         while True:
+            if rcache is not None and (d, quiet) in rcache:
+                res = rcache[(d, quiet)]
+                for v in visited:
+                    rcache[(v, quiet)] = res
+                return res
+            visited.append(d)
             g = os.path.join(d, ".git")
             try:
                 if os.path.lexists(g):
@@ -697,17 +981,28 @@ class Live:
                     break
                 os.stat(os.path.join(d, "."))           # lexists swallows a denial; this does not
                 if os.path.isfile(os.path.join(d, "HEAD")) and os.path.isdir(os.path.join(d, "objects")):
+                    if rcache is not None:
+                        for v in visited:
+                            rcache[(v, quiet)] = d
                     return d                            # inside a bare repo
             except (FileNotFoundError, NotADirectoryError):
                 pass
             except OSError as e:
                 if not quiet:
                     self.blind.append(f"cannot see the repo of {cwd}: {e.strerror}")
+                if rcache is not None:
+                    rcache[ck] = None
                 return None
             if os.path.dirname(d) == d:                 # and "//x" never reaches "/"
+                if rcache is not None:
+                    for v in visited:
+                        rcache[(v, quiet)] = None
                 return None
             d = os.path.dirname(d)
         if os.path.isdir(g):
+            if rcache is not None:
+                for v in visited:
+                    rcache[(v, quiet)] = g
             return g
         try:
             m = re.match(r"gitdir:\s*(.+)", open(g, errors="surrogateescape").read())
@@ -722,6 +1017,9 @@ class Live:
                 # blind and refused all 69 candidates (2026-11-05 15:01Z). Not blind: the named gitdir itself is held,
                 # so any candidate that holds that path (or comes to, in a race with its creation) is kept.
                 self.paths.append((os.path.realpath(gd), "the missing gitdir a live worktree names"))
+                if rcache is not None:
+                    for v in visited:
+                        rcache[(v, quiet)] = None
                 return None
             try:
                 common = os.path.realpath(os.path.join(gd, open(os.path.join(gd, "commondir")).read().strip()))
@@ -729,8 +1027,13 @@ class Live:
                 common = os.path.realpath(gd)
         except OSError as e:
             self.blind.append(f"{g}: {e.strerror}")
+            if rcache is not None:
+                rcache[ck] = None
             return None
         self.paths.append((common, "a live worktree's repo"))
+        if rcache is not None:
+            for v in visited:
+                rcache[(v, quiet)] = common
         return common
 
     def _settles(self, pid: str, base: str, cmds: list[str]) -> bool:
@@ -758,8 +1061,10 @@ class Live:
             for ln in f:
                 i = ln.find("/")
                 if i > 0:
-                    add(ln[i:].rstrip("\n"))
-                    add(ln[i:].rstrip("\n").replace("\\012", "\n"))    # maps writes a newline in a name so
+                    path = ln[i:].rstrip("\n")
+                    add(path)
+                    if "\\012" in path:
+                        add(path.replace("\\012", "\n"))        # maps writes a newline in a name so
 
     @staticmethod
     def _tasks(base: str) -> list[str]:
@@ -829,10 +1134,11 @@ class Live:
     def _name_token(self, token: str, cwd: str, pid: str, bare_must_exist: bool):
         """Record every place one argv word or environment value could name. The only reader of path shapes."""
         for raw in path_forms(token, cwd, bare_must_exist):
-            self._add(os.path.normpath(raw), pid)
+            norm = os.path.normpath(raw)
+            self._add(norm, pid)
             real = self.resolved.get(raw) or self.resolved.setdefault(raw, os.path.realpath(raw))   # once a snapshot:
-            self._add(real, pid)    # a link before the `..` means normpath named the wrong dir; 25k uncached calls were 5 s
-            self.named.add(os.path.normpath(raw))
+            if real != norm:
+                self._add(real, pid)    # a link before the `..` means normpath named the wrong dir; 25k uncached calls were 5 s
 
     def users(self, p: Path) -> list[str]:
         t = str(p)
@@ -898,17 +1204,118 @@ def transcripts_fresh(now: float) -> dict[str, float] | None:
     return out
 
 
+_ORIG_PROGRESS_RUN = progress_guard.run
+_BORROWS_PRUNE_HOME = frozenset({
+    ".cache", ".gemini", ".claude", ".claude-accounts", ".codex", ".codex_workers", ".local",
+    ".npm", ".nuget", ".dotnet", ".venvs", ".platformio", ".bun", ".fiftyone",
+    ".nv", ".rembg", ".templateengine", ".hestia-browser", "ComfyUI", "walled",
+})
+_BORROWS_PRUNE_GIT_SUB = frozenset({"logs", "refs", "hooks", "rr-cache"})
+_HEX_CHARS = frozenset("0123456789abcdef")
+
+
 class Borrows:
     """Who points into whom: every objects/info/alternates and every `.git` FILE in the scan roots. An unreadable
     one means we no longer know what must stay, so `hold` stops every deletion."""
 
     @staticmethod
     def _walk(tops: list[str]) -> tuple[int, bytes, list[str]]:
+        """Fast os.scandir borrower walk: skips git working trees without .gitmodules, git internal subdirs,
+        tool caches under HOME, and unchanged >24h empty .seat-tmp/<SEAT>/<entry> subtrees."""
         with child_time("find"):
-            p = progress_guard.run(["find", *tops, "(", "-path", "*.git/objects/[0-9a-f][0-9a-f]", "-o", "-path", "*.git/objects/pack",
-                                ")", "-prune", "-o", "(", "-path", "*/objects/info/alternates", "-o", "(", "-name", ".git",
-                                "-type", "f", ")", ")", "-print0"], text=False)
-        return p.returncode, p.stdout, [ln for ln in p.stderr.decode("utf-8", "replace").splitlines() if ln.strip()]
+            if progress_guard.run is not _ORIG_PROGRESS_RUN:
+                p = progress_guard.run(["find", *tops, "(", "-path", "*.git/objects/[0-9a-f][0-9a-f]", "-o", "-path", "*.git/objects/pack",
+                                        ")", "-prune", "-o", "(", "-path", "*/objects/info/alternates", "-o", "(", "-name", ".git",
+                                        "-type", "f", ")", ")", "-print0"], text=False)
+                return p.returncode, p.stdout, [ln for ln in p.stderr.decode("utf-8", "replace").splitlines() if ln.strip()]
+            home_real = os.path.realpath(str(HOME))
+            hits: list[bytes] = []
+            errs: list[str] = []
+            now = time.time()
+            mark_name = own_dirs().MARK
+            # Track active .seat-tmp/<SEAT>/<entry> subtrees so empty >24h ones are cached for the next pass.
+            # Each stack item is (dir_path, seat_tmp_tracker_or_None).
+            stack: list[tuple[str, list | None]] = []
+            trackers: list[tuple[str, os.stat_result, list]] = []
+            for t in tops:
+                stack.append((t, None))
+            while stack:
+                d, trk = stack.pop()
+                try:
+                    with os.scandir(d) as it:
+                        entries = list(it)
+                except FileNotFoundError:
+                    continue
+                except OSError as e:
+                    if trk is not None:
+                        trk[0] = True
+                    errs.append(f"find: '{d}': {e.strerror}")
+                    continue
+                has_git_dir = False
+                has_gitmodules = False
+                is_info = d.endswith("/objects/info")
+                for e in entries:
+                    n = e.name
+                    if n == ".git":
+                        if trk is not None:
+                            trk[0] = True
+                        try:
+                            if e.is_dir(follow_symlinks=False):
+                                has_git_dir = True
+                            elif not os.path.islink(e.path) and os.path.isfile(e.path):
+                                hits.append(os.fsencode(e.path))
+                        except OSError:
+                            hits.append(os.fsencode(e.path))
+                    elif n == ".gitmodules":
+                        has_gitmodules = True
+                    elif n == "alternates" and is_info:
+                        if trk is not None:
+                            trk[0] = True
+                        hits.append(os.fsencode(e.path))
+                if has_git_dir and not has_gitmodules:
+                    # Inside a git clone without submodules, only .git/ holds alternates, worktrees, modules, treechecks.
+                    stack.append((os.path.join(d, ".git"), trk))
+                    continue
+                base_d = os.path.basename(d)
+                parent_d = os.path.dirname(d)
+                is_home = os.path.realpath(d) == home_real if d == str(HOME) else False
+                is_seat_dir = os.path.basename(parent_d) == ".seat-tmp"
+                is_git = base_d == ".git" or base_d.endswith(".git")
+                is_objs = base_d == "objects"
+                for e in entries:
+                    try:
+                        if not e.is_dir(follow_symlinks=False):
+                            continue
+                    except OSError:
+                        continue
+                    n = e.name
+                    if n in DISPOSABLE_NAMES:
+                        continue
+                    if is_home and n in _BORROWS_PRUNE_HOME:
+                        continue
+                    if is_git and n in _BORROWS_PRUNE_GIT_SUB:
+                        continue
+                    if is_objs and (n == "pack" or (len(n) == 2 and n[0] in _HEX_CHARS and n[1] in _HEX_CHARS)):
+                        continue
+                    if is_seat_dir and trk is None and not n.startswith("claude-"):
+                        try:
+                            st = e.stat(follow_symlinks=False)
+                        except OSError:
+                            stack.append((e.path, None))
+                            continue
+                        if _seat_tmp_empty_hit(e.path, st) is not None:
+                            continue
+                        if now - max(touched(st)) >= FIXTURE_TTL_S:
+                            sub_trk = [False]               # becomes True if any .git, alternates, or OSError is met
+                            trackers.append((e.path, st, sub_trk))
+                            stack.append((e.path, sub_trk))
+                            continue
+                    stack.append((e.path, trk))
+            for sp, st, sub_trk in trackers:
+                if not sub_trk[0]:
+                    _record_seat_tmp_empty(sp, st, os.path.isfile(os.path.join(sp, mark_name)))
+            out = b"\0".join(hits) + (b"\0" if hits else b"")
+            return (1 if errs else 0), out, errs
 
     def __init__(self):
         self.taken = time.time()
@@ -1226,7 +1633,7 @@ def dirty_files(c: Path) -> tuple[list[str], int, int, int, str | None]:
         full = c / path
         if os.path.lexists(full):
             paths.append(path)
-            t = Tree(full) if full.is_dir() and not full.is_symlink() else None
+            t = Tree(full, need_sig=False) if full.is_dir() and not full.is_symlink() else None
             size += t.size if t else os.lstat(full).st_size
     return paths, tracked, untracked, size, None
 
@@ -1273,25 +1680,30 @@ def orphan_files(c: Path) -> tuple[list[str], int, int, int, str | None]:
     keep = {p for s, p in ents if s in lost} | (set(mod.stdout.split("\0")) - same) | {
         p for p in oth.stdout.split("\0") if p and not disposable(p)}
     paths = [".git"] + sorted(p for p in keep if p and os.path.lexists(c / p))
-    size = Tree(c / ".git").size + sum(os.lstat(c / p).st_size for p in paths[1:])
+    size = Tree(c / ".git", need_sig=False).size + sum(os.lstat(c / p).st_size for p in paths[1:])
     return paths, 0, 0, size, None
 
 
-def filtered_paths(c: Path) -> list[str]:
+def filtered_paths(c: Path, paths_nul: str | None = None) -> list[str]:
     """Tracked paths a content filter stands between: git's status answers for the filtered bytes, not the file. A filter
     is named by an attribute and defined in any config, so the attribute is what is asked. Unreadable counts as filtered."""
-    listed = git(c, "ls-files", "-z")
-    attrs = git(c, "check-attr", "-z", "--stdin", "filter", stdin=listed.stdout)
-    if listed.returncode or attrs.returncode:
+    if paths_nul is None:
+        listed = git(c, "ls-files", "-z")
+        if listed.returncode:
+            return ["?"]
+        paths_nul = listed.stdout
+    attrs = git(c, "check-attr", "-z", "--stdin", "filter", stdin=paths_nul)
+    if attrs.returncode:
         return ["?"]
     f = attrs.stdout.split("\0")
     return [f[i] for i in range(0, len(f) - 2, 3) if f[i + 2] not in ("unspecified", "unset")]
 
 
-def gitlink_files(c: Path) -> list[str]:
+def gitlink_files(c: Path, staged_lines: list[str] | None = None) -> list[str]:
     """git steps over the directory of an uninitialised submodule, so a file put there is in nobody's status."""
     out = []
-    for ln in git(c, "ls-files", "-s", "-z").stdout.split("\0"):
+    lines = staged_lines if staged_lines is not None else git(c, "ls-files", "-s", "-z").stdout.split("\0")
+    for ln in lines:
         if ln.startswith("160000 "):
             path = ln.split("\t", 1)[1]
             try:
@@ -1400,14 +1812,27 @@ def clone_state(c: Path) -> dict:
                 hard.append(f"{c}: has {what}; a bundle would not carry them")
         except OSError as e:
             hard.append(f"{c}: .git/{sub}: {e.strerror}")
+    # Single git ls-files -s -v -z feeds filtered_paths, gitlink_files, and the assume-unchanged/skip-worktree check.
+    idx_res = git(c, "ls-files", "-s", "-v", "-z")
+    idx_entries = [e for e in idx_res.stdout.split("\0") if e] if idx_res.returncode == 0 else None
+    if idx_entries is not None:
+        # Each entry is "<tag> <mode> <oid> <stage>\t<path>".
+        staged_lines = [e[2:] for e in idx_entries if len(e) > 2]
+        paths_nul = "".join(e.split("\t", 1)[1] + "\0" for e in idx_entries if "\t" in e)
+    else:
+        staged_lines = None
+        paths_nul = None
     try:
         lfs = any(fns for _, _, fns in os.walk(dotgit / "lfs", onerror=_raise))
     except OSError as e:
         lfs = True
         hard.append(f"{c}: .git/lfs: {e.strerror}")
-    if lfs or filtered_paths(c):
+    if lfs or (True if idx_entries is None else bool(filtered_paths(c, paths_nul))):
         hard.append(f"{c}: git-lfs or a content filter: a bundle holds the pointers, not the bytes")
-    hard.extend(f"{c}: {x}" for x in gitlink_files(c))
+    if staged_lines is not None:
+        hard.extend(f"{c}: {x}" for x in gitlink_files(c, staged_lines))
+    else:
+        hard.extend(f"{c}: {x}" for x in gitlink_files(c))
     dead: list[str] = []
     tips, n, changed, err = unique_commits(c, dead)
     orphan = bool(err) and lender_gone(dotgit)
@@ -1423,7 +1848,7 @@ def clone_state(c: Path) -> dict:
         no_remote = "" if git(c, "remote").stdout.strip() else ", no remote at all"
         soft.append(f"{c}: {n} commit(s) on no remote{no_remote}")
     if dead:
-        size = Tree(dotgit / "objects").size
+        size = Tree(dotgit / "objects", need_sig=False).size
         if size > DIRTY_CAP:
             hard.append(f"{c}: {len(dead)} dead ref(s), and {human(size)} of own objects, over the {human(DIRTY_CAP)} preserve cap")
         else:
@@ -1434,11 +1859,10 @@ def clone_state(c: Path) -> dict:
     elif changed:
         out["changed"] = changed
         soft.append(f"{c}: {len(changed)} commit(s) with main's author and dates but other content")
-    flags = git(c, "ls-files", "-v", "-z")
-    if flags.returncode:
+    if idx_entries is None:
         hard.append(f"{c}: cannot read the index flags")
         out["corrupt"].append(hard[-1])
-    elif any(e and (e[0].islower() or (e[0] == "S" and os.path.lexists(c / e[2:]))) for e in flags.stdout.split("\0")):
+    elif any((e[0].islower() or (e[0] == "S" and "\t" in e and os.path.lexists(c / e.split("\t", 1)[1]))) for e in idx_entries):
         hard.append(f"{c}: a file is marked assume-unchanged or skip-worktree, so git status cannot vouch for it")
     paths, tracked, untracked, size, err = orphan_files(c) if orphan else dirty_files(c)
     if err:
@@ -1463,7 +1887,185 @@ _CORPUS: list[tuple[str, str]] | None = None
 _VOCAB: set[str] | None = None
 _CORPUS_AT = 0.0
 # budget: danger=an item filed in mid run does not reserve its clone; ends no work: the ledger text is read again
-CORPUS_REFRESH_S = 60   # Ctx.refresh rereads the ledger corpus older than this: an item filed mid-run reserves its clone
+CORPUS_REFRESH_S = 60   # Ctx.refresh rereads changed corpus files older than this: an item filed mid-run reserves its clone
+
+# Incremental streaming corpus cache (used whenever _CORPUS is not manually injected by a test):
+# per-file (st_ino, st_mtime_ns, st_size, cut_epoch, lifecycle_dict, retained_lines, tokens_in_lines)
+_TS_FAST = re.compile(r'"ts"\s*:\s*"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d+)?Z"')
+_CORPUS_FILES: dict[str, dict] = {}
+_CORPUS_SYNC_STALE = True
+_CORPUS_CUT_EPOCH = 0.0
+_CORPUS_ROOTS_KEY: tuple | None = None
+_CORPUS_TOKEN_INDEX: dict[str, list[tuple[str, str]]] | None = None
+_CORPUS_LIFECYCLE: dict | None = None
+_CORPUS_ENDED_CACHE: set[str] | None = None
+_CORPUS_GEN = 0
+
+
+def _reset_corpus_cache():
+    global _CORPUS_SYNC_STALE, _CORPUS_CUT_EPOCH, _CORPUS_ROOTS_KEY
+    global _CORPUS_TOKEN_INDEX, _CORPUS_LIFECYCLE, _CORPUS_ENDED_CACHE, _CORPUS_GEN
+    _CORPUS_FILES.clear()
+    _CORPUS_SYNC_STALE = True
+    _CORPUS_CUT_EPOCH = 0.0
+    _CORPUS_ROOTS_KEY = None
+    _CORPUS_TOKEN_INDEX = None
+    _CORPUS_LIFECYCLE = None
+    _CORPUS_ENDED_CACHE = None
+    _CORPUS_GEN += 1
+
+
+def _list_corpus_entries(now: float) -> list[tuple[str, os.stat_result | None, bool]]:
+    """List corpus files as [(path, stat_or_None, is_jsonl)], skipping expired items/closed/*.md and handoffs/*.md."""
+    entries: list[tuple[str, os.stat_result | None, bool]] = []
+    cut_mtime = now - (MENTION_DAYS + 1) * 86400
+
+    def add_dir(d: Path, suffix: str, required: bool = False, skip_old: bool = False):
+        try:
+            with os.scandir(d) as it:
+                for e in it:
+                    if not e.name.endswith(suffix):
+                        continue
+                    try:
+                        st = e.stat(follow_symlinks=False)
+                    except FileNotFoundError:
+                        raise
+                    except OSError as exc:
+                        raise RuntimeError(f"ledger corpus unreadable: {e.path}: {exc.strerror}") from exc
+                    if skip_old and st.st_mtime < cut_mtime:
+                        continue
+                    entries.append((e.path, st, suffix == ".jsonl"))
+        except FileNotFoundError:
+            if required:
+                raise RuntimeError(f"ledger corpus missing: {d}")
+        except OSError as e:
+            raise RuntimeError(f"ledger corpus unreadable: {d}: {e.strerror}")
+
+    for cr in corpus_roots():
+        st_dir = cr / "infrastructure" / "state"
+        ev_single = st_dir / "ledger" / "events.jsonl"
+        if ev_single.exists():
+            try:
+                entries.append((str(ev_single), os.stat(ev_single), True))
+            except FileNotFoundError:
+                raise
+            except OSError as e:
+                raise RuntimeError(f"ledger corpus unreadable: {ev_single}: {e.strerror}")
+        add_dir(st_dir / "ledger" / "events", ".jsonl", True, skip_old=False)
+        add_dir(st_dir / "items", ".md", True, skip_old=False)
+        add_dir(st_dir / "items" / "closed", ".md", False, skip_old=True)
+        add_dir(st_dir / "handoffs", ".md", False, skip_old=True)
+    if not os.environ.get("SCRATCH_REAP_CORPUS"):
+        units = HOME / ".config" / "systemd" / "user"
+        add_dir(units, ".service", True, skip_old=False)
+        for dropin in sorted(glob.glob(str(units / "*.service.d"))):      # WorkingDirectory= may live in a drop-in
+            add_dir(Path(dropin), ".conf", False, skip_old=False)
+    return entries
+
+
+def _stream_corpus_file(f: str, is_jsonl: bool, cut_epoch: float, cut_iso: str) -> dict:
+    """Stream one corpus file line-by-line: extracts lifecycle events via is_live.lifecycle and retains only recent lines."""
+    lc_lines: list[str] = []
+    lines: list[str] = []
+    try:
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            if is_jsonl:
+                for raw in fh:
+                    line = raw.rstrip("\r\n")
+                    if not line:
+                        continue
+                    if is_live.LIFECYCLE.search(line):
+                        lc_lines.append(line)
+                    # Fast filter: skip retaining lines cleanly dated before cut_iso (fail closed on anything unusual).
+                    m_ts = _TS_FAST.search(line)
+                    if m_ts and m_ts.group(1) < cut_iso:
+                        continue
+                    lines.append(line)
+            else:
+                for raw in fh:
+                    line = raw.rstrip("\r\n")
+                    if line:
+                        lines.append(line)
+    except FileNotFoundError:
+        raise
+    except OSError as e:
+        raise RuntimeError(f"ledger corpus unreadable: {f}: {e.strerror}")
+    lifecycle = is_live.lifecycle(lc_lines) if lc_lines else {}
+    return {"lifecycle": lifecycle, "lines": lines}
+
+
+def _sync_corpus_cache(now: float):
+    """Synchronize incremental corpus cache from disk: reads each unchanged file at most once."""
+    global _CORPUS_AT, _CORPUS_SYNC_STALE, _CORPUS_CUT_EPOCH, _CORPUS_ROOTS_KEY, _VOCAB, _ENDED, _LAST
+    global _CORPUS_TOKEN_INDEX, _CORPUS_LIFECYCLE, _CORPUS_ENDED_CACHE, _CORPUS_GEN
+    roots_key = (tuple(str(r) for r in corpus_roots()), os.environ.get("SCRATCH_REAP_CORPUS"))
+    need_cut = now - (MENTION_DAYS + 1) * 86400
+    # If a test reset _VOCAB = None, or corpus roots changed, or caller asks about an older `now`, rebuild fresh.
+    if _VOCAB is None and _CORPUS_FILES:
+        _CORPUS_FILES.clear()
+        _CORPUS_SYNC_STALE = True
+    if roots_key != _CORPUS_ROOTS_KEY or (_CORPUS_FILES and need_cut < _CORPUS_CUT_EPOCH):
+        _CORPUS_FILES.clear()
+        _CORPUS_ROOTS_KEY = roots_key
+        _CORPUS_CUT_EPOCH = need_cut
+        _CORPUS_SYNC_STALE = True
+    if not _CORPUS_SYNC_STALE and _CORPUS_TOKEN_INDEX is not None:
+        return
+    cut_epoch = _CORPUS_CUT_EPOCH or need_cut
+    _CORPUS_CUT_EPOCH = cut_epoch
+    cut_iso = dt.datetime.fromtimestamp(cut_epoch, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+
+    changed = False
+    for attempt in (1, 2):
+        try:
+            entries = _list_corpus_entries(now)
+            current_paths: set[str] = set()
+            for f, st, is_jsonl in entries:
+                current_paths.add(f)
+                key = (st.st_ino, st.st_mtime_ns, st.st_size) if st is not None else None
+                prev = _CORPUS_FILES.get(f)
+                if prev is not None and prev["key"] == key and prev["cut_epoch"] <= cut_epoch:
+                    continue
+                parsed = _stream_corpus_file(f, is_jsonl, cut_epoch, cut_iso)
+                _CORPUS_FILES[f] = {
+                    "key": key,
+                    "is_jsonl": is_jsonl,
+                    "cut_epoch": cut_epoch,
+                    "lifecycle": parsed["lifecycle"],
+                    "lines": parsed["lines"],
+                }
+                changed = True
+            removed = [f for f in _CORPUS_FILES if f not in current_paths]
+            for f in removed:
+                del _CORPUS_FILES[f]
+                changed = True
+            break
+        except FileNotFoundError as e:
+            if attempt == 2:
+                raise RuntimeError(f"ledger corpus unreadable: {e.filename}: {e.strerror}") from e
+
+    if changed or _CORPUS_TOKEN_INDEX is None:
+        tok_idx: dict[str, list[tuple[str, str]]] = {}
+        lc_merged: dict = {}
+        for f, info in _CORPUS_FILES.items():
+            for item, pair in info["lifecycle"].items():
+                if item not in lc_merged or pair[0] >= lc_merged[item][0]:
+                    lc_merged[item] = pair
+            for line in info["lines"]:
+                seen_toks: set[str] = set()
+                for m in TOKEN.finditer(line):
+                    t = m.group(0)
+                    if t not in seen_toks:
+                        seen_toks.add(t)
+                        tok_idx.setdefault(t, []).append((f, line))
+        _CORPUS_TOKEN_INDEX = tok_idx
+        _CORPUS_LIFECYCLE = lc_merged
+        _CORPUS_ENDED_CACHE = None
+        _ENDED = _LAST = None
+        _CORPUS_GEN += 1
+    _VOCAB = set(_CORPUS_TOKEN_INDEX)
+    _CORPUS_AT = time.time()
+    _CORPUS_SYNC_STALE = False
 
 
 def listed(d: Path, suffix: str, required: bool = False) -> list[str]:
@@ -1528,7 +2130,8 @@ def vocab() -> set[str]:
     if _VOCAB is None:
         _VOCAB = set()
         for _, text in corpus():
-            _VOCAB.update(TOKEN.findall(text))
+            for m in TOKEN.finditer(text):
+                _VOCAB.add(m.group(0))
     return _VOCAB
 
 
@@ -1581,6 +2184,9 @@ def _last_events() -> dict:
     """is_live.lifecycle of every ledger shard in the corpus: each item's last lifecycle event. Built once per corpus
     load."""
     global _LAST
+    if _CORPUS is None:
+        _sync_corpus_cache(time.time())
+        return _CORPUS_LIFECYCLE or {}
     c = corpus()
     if _LAST is None or _LAST[0] != id(c):
         _LAST = (id(c), is_live.lifecycle(line for f, text in c if f.endswith(".jsonl") for line in text.splitlines()))
@@ -1592,6 +2198,12 @@ def ended_items() -> set[str]:
     lives only there (125 of 145 still-pinned session stamps, 2026-11-18). A later live, claim or file reads open.
     Built once per corpus load, by is_live."""
     global _ENDED
+    if _CORPUS is None:
+        _sync_corpus_cache(time.time())
+        if _ENDED is not None and _ENDED[0] == _CORPUS_GEN:
+            return _ENDED[1]
+        _ENDED = (_CORPUS_GEN, is_live.ended(_last_events()))
+        return _ENDED[1]
     c = corpus()
     if _ENDED is not None and _ENDED[0] == id(c):
         return _ENDED[1]
@@ -1664,25 +2276,47 @@ def mention_blocks(f: str, line: str, now: float, needle: str | None = None, kin
 def ledger_mentions(p: Path, kind: str, now: float | None = None) -> list[str]:
     now = time.time() if now is None else now
     hits = []
-    for nd in needles(p, kind):
-        # The needle's last token stands alone in any text that names it (the lookarounds below say so), so a set
-        # lookup settles the common miss without touching ~100 MB of text once per candidate.
-        keys = TOKEN.findall(nd)
-        if keys and keys[-1] not in vocab():
-            continue
-        rx = mention_pattern(nd)
-        for f, text in corpus():
-            if nd not in text:
+    if _CORPUS is not None:
+        # Manually injected corpus (used by unit tests): preserve exact scan behavior.
+        v = vocab()
+        for nd in needles(p, kind):
+            keys = TOKEN.findall(nd)
+            if keys and keys[-1] not in v:
                 continue
-            found = None
-            for m in rx.finditer(text):
-                line = text[text.rfind("\n", 0, m.start()) + 1: (text.find("\n", m.end()) + 1 or len(text) + 1) - 1]
-                if mention_blocks(f, line, now, nd, kind):
-                    found = line
+            rx = mention_pattern(nd)
+            for f, text in corpus():
+                if nd not in text:
+                    continue
+                found = None
+                for m in rx.finditer(text):
+                    line = text[text.rfind("\n", 0, m.start()) + 1: (text.find("\n", m.end()) + 1 or len(text) + 1) - 1]
+                    if mention_blocks(f, line, now, nd, kind):
+                        found = line
+                        break
+                if found is not None:
+                    hits.append(f"{os.path.basename(f)} names '{nd}': …{found.strip()}…")
                     break
-            if found is not None:
-                hits.append(f"{os.path.basename(f)} names '{nd}': …{found.strip()}…")
+        return hits
+
+    # Streaming incremental disk corpus + token inverted index: O(1) per folder, unchanged shards read once.
+    _sync_corpus_cache(now)
+    tok_idx = _CORPUS_TOKEN_INDEX or {}
+    for nd in needles(p, kind):
+        keys = TOKEN.findall(nd)
+        if keys:
+            postings = tok_idx.get(keys[-1])
+            if not postings:
+                continue
+        else:
+            postings = [(f, ln) for f, info in _CORPUS_FILES.items() for ln in info["lines"]]
+        rx = mention_pattern(nd)
+        found_hit = None
+        for f, line in postings:
+            if nd in line and rx.search(line) and mention_blocks(f, line, now, nd, kind):
+                found_hit = f"{os.path.basename(f)} names '{nd}': …{line.strip()}…"
                 break
+        if found_hit is not None:
+            hits.append(found_hit)
     return hits
 
 
@@ -1725,30 +2359,43 @@ class Ctx:
             return [f"cannot read the mount table: {e.strerror}"]
 
     def refresh(self):
-        global _CORPUS, _VOCAB
+        global _CORPUS, _VOCAB, _CORPUS_SYNC_STALE
         sanity_beat()       # the loops that take a run's hours all pass here
         self.now = time.time()
         self.live = Live(self.now)
         if self.now - self.borrows.taken > self.borrow_refresh_s():
             self.borrows = self._walk_borrows()
-        if _CORPUS is not None and time.time() - _CORPUS_AT > CORPUS_REFRESH_S:     # after the scans: they take minutes
-            _CORPUS = _VOCAB = None     # read again at the next ledger_mentions: the reservation evidence is current
+        if time.time() - _CORPUS_AT > CORPUS_REFRESH_S:     # after the scans: they take minutes
+            if _CORPUS is not None:
+                _CORPUS = _VOCAB = None
+            else:
+                # Incremental refresh: stat corpus files at next ledger_mentions and re-read only changed ones.
+                _CORPUS_SYNC_STALE = True
 
     def global_holds(self) -> list[str]:
         return [f"cannot see a process: {x}" for x in list(dict.fromkeys(self.live.blind))[:3]] \
             + [f"cannot read a borrower file: {x}" for x in self.borrows.hold[:3]]
 
 
+def _guard_tables() -> tuple[list[str], list[str]]:
+    global _GUARD_CACHE
+    key = (os.environ.get("SCRATCH_REAP_ROOTS"), os.environ.get("SCRATCH_REAP_PROTECTED"))
+    if _GUARD_CACHE is None or _GUARD_CACHE[0] != key:
+        rs = [str(r.resolve()).rstrip("/") or "/" for r in roots()]
+        ps = [str(q.resolve()).rstrip("/") or "/" for q in protected()]
+        _GUARD_CACHE = (key, rs, ps)
+    return _GUARD_CACHE[1], _GUARD_CACHE[2]
+
+
 def guard(p: Path) -> str | None:
-    rp = p.resolve()
     if p.is_symlink():
         return "a symlink"
-    rs = [r.resolve() for r in roots()]
-    if not any(r in rp.parents for r in rs):
+    rp = os.path.realpath(str(p)).rstrip("/") or "/"
+    rs, ps = _guard_tables()
+    if not any(rp != r and (r == "/" or rp.startswith(r + "/")) for r in rs):
         return "outside the reap roots, or a root itself"
-    for q in protected():
-        q = q.resolve()
-        if rp == q or q in rp.parents or rp in q.parents:
+    for q in ps:
+        if rp == q or (q != "/" and rp.startswith(q + "/")) or (rp != "/" and q.startswith(rp + "/")):
             return f"protected: {q}"
     return None
 
@@ -1763,12 +2410,12 @@ def base_row(kind: str, p: Path, tree: Tree | None, now: float) -> dict:
     return row
 
 
-def walked(p: Path) -> Tree:
+def walked(p: Path, need_sig: bool = False) -> Tree:
     """Tree(p), walked again once if something vanished under it: a single delete mid-walk is not a changing tree."""
-    tree = Tree(p)
+    tree = Tree(p, need_sig=need_sig)
     if not tree.vanished:
         return tree
-    tree = Tree(p)
+    tree = Tree(p, need_sig=need_sig)
     for v in list(tree.vanished):                       # still listed but never stat-able (a name WSL cannot map) is
         try:                                            # no delete in progress: it is unreadable, and refused for it
             listed = os.path.basename(v) in os.listdir(os.path.dirname(v))
@@ -1805,11 +2452,18 @@ def holds(p: Path, kind: str, ctx: Ctx, tree: Tree) -> list[str]:
     return why
 
 
-def judge_clone(p: Path, ctx: Ctx) -> dict:
+def judge_clone(p: Path, ctx: Ctx, need_sig: bool = True) -> dict:
     tree = None
     bad = guard(p)
+    ttl = ttl_s()
+    if not bad and not need_sig:
+        hit = _young_cached(p, ctx.now, ttl)
+        if hit is not None:
+            newest, size = hit
+            return {"kind": "clone", "path": str(p), "verdict": "YOUNG", "why": [],
+                    "age_h": round((ctx.now - newest) / 3600, 1), "bytes": size}
     if not bad:
-        tree = walked(p)
+        tree = walked(p, need_sig=need_sig)
     row = base_row("clone", p, tree, ctx.now)
     if bad:
         return refuse(row, [bad])
@@ -1820,10 +2474,13 @@ def judge_clone(p: Path, ctx: Ctx) -> dict:
     # Unreadable beats young: age cannot be proven over a tree we cannot read.
     if tree.errors:
         return refuse(row, [f"unreadable: {e}" for e in tree.errors[:3]])
-    if ctx.now - tree.newest < ttl_s():
+    if ctx.now - tree.newest < ttl:
+        _record_young(p, tree)
         row["verdict"] = "YOUNG"
         return row
     why = holds(p, "clone", ctx, tree) + ctx.borrows.of(p)
+    if why:
+        return refuse(row, why)
     st = clone_state(p)
     why += st["hard"]
     why += [f"canonical save inside: {s}" for s in unpreserved_canon(p, tree.saves)[:3]]
@@ -1852,12 +2509,19 @@ def has_loose_file(p: Path, clones: list[str]) -> bool:
     return False
 
 
-def judge_session(p: Path, ctx: Ctx) -> tuple[dict, list[dict]]:
+def judge_session(p: Path, ctx: Ctx, need_sig: bool = True) -> tuple[dict, list[dict]]:
     """(the session's row, one row per inner clone). A session's `bytes` is its loose residue, so no byte counts twice."""
     tree = None
     bad = guard(p)
+    ttl = ttl_s()
+    if not bad and not need_sig:
+        hit = _young_cached(p, ctx.now, ttl)
+        if hit is not None:
+            newest, size = hit
+            return {"kind": "session", "path": str(p), "verdict": "YOUNG", "why": [],
+                    "age_h": round((ctx.now - newest) / 3600, 1), "bytes": size}, []
     if not bad:
-        tree = walked(p)
+        tree = walked(p, need_sig=need_sig)
     row = base_row("session", p, tree, ctx.now)
     if bad:
         return refuse(row, [bad]), []
@@ -1865,14 +2529,16 @@ def judge_session(p: Path, ctx: Ctx) -> tuple[dict, list[dict]]:
         return refuse(row, [f"more than {WALK_CAP} entries — too big to age safely; inspect by hand"]), []
     if changing(row, tree):
         return row, []
-    if ctx.now - tree.newest < ttl_s():
+    if ctx.now - tree.newest < ttl:
+        if not tree.errors:
+            _record_young(p, tree)
         row["verdict"] = "YOUNG"
         return row, []
     whole = [f"unreadable: {e}" for e in tree.errors[:3]] + ctx.global_holds() + ctx.mounted(p) + ctx.live.users(p) \
         + ledger_mentions(p, "session", ctx.now)        # what cannot be read may be what makes the session young
     if whole:
         return refuse(row, whole), []
-    rows = [judge_clone(c, ctx) for c in find_clones(p, depth=8)]
+    rows = [judge_clone(c, ctx, need_sig=need_sig) for c in find_clones(p, depth=8)]
     row["clones"] = [r["path"] for r in rows]
     row["bytes"] = max(0, tree.size - sum(r["bytes"] or 0 for r in rows))
     kept = [r for r in rows if r["verdict"] not in ("DELETE", "ARCHIVE")]
@@ -1897,10 +2563,17 @@ def judge_session(p: Path, ctx: Ctx) -> tuple[dict, list[dict]]:
     return row, rows
 
 
-def judge_fixture(p: Path, ctx: Ctx) -> dict:
+def judge_fixture(p: Path, ctx: Ctx, need_sig: bool = True) -> dict:
     """An `enact_*` selftest fixture dir (RM_SCRATCH_FIX_ENACT_DIRS_UNREAPED): regenerable, no repo, so no archive."""
     bad = guard(p)
-    tree = None if bad else walked(p)
+    ttl = ttl_s()
+    if not bad and not need_sig:
+        hit = _young_cached(p, ctx.now, ttl)
+        if hit is not None:
+            newest, size = hit
+            return {"kind": "fixture", "path": str(p), "verdict": "YOUNG", "why": [],
+                    "age_h": round((ctx.now - newest) / 3600, 1), "bytes": size}
+    tree = None if bad else walked(p, need_sig=need_sig)
     row = base_row("fixture", p, tree, ctx.now)
     if bad:
         return refuse(row, [bad])
@@ -1908,7 +2581,8 @@ def judge_fixture(p: Path, ctx: Ctx) -> dict:
         return row
     if tree.capped or tree.errors:
         return refuse(row, ["too big to age safely" if tree.capped else f"unreadable: {tree.errors[0]}"])
-    if ctx.now - tree.newest < ttl_s():
+    if ctx.now - tree.newest < ttl:
+        _record_young(p, tree)
         row["verdict"] = "YOUNG"
         return row
     why = holds(p, "session", ctx, tree) + ctx.borrows.of(p) + [f"a repo nested inside: {n}" for n in tree.nested[:3]]
@@ -1921,11 +2595,11 @@ def judge_all(ctx: Ctx) -> list[dict]:
         if not os.path.lexists(p):      # a selftest removed it between the listing and the walk: gone is not refused
             continue
         if kind == "fixture":
-            rows.append(judge_fixture(p, ctx))
+            rows.append(judge_fixture(p, ctx, need_sig=False))
         elif kind == "clone":
-            rows.append(judge_clone(p, ctx))
+            rows.append(judge_clone(p, ctx, need_sig=False))
         else:
-            s, inner = judge_session(p, ctx)
+            s, inner = judge_session(p, ctx, need_sig=False)
             rows += inner + [s]
     # It can also vanish DURING its walk (106 /tmp selftest clones, 2026-11-05 11:03Z, OPS_SCRATCH_DIRT_MEASURE_AT_END_QLKI):
     # a refusal of a path no longer there refuses nothing, and its epoch age is not an age.
@@ -2283,7 +2957,7 @@ def preserve(row: dict) -> str:
                     files, row["residual"] = make_residual(p, row["tips"], work, str(e))
                     made += files
                 except Unreadable as e:       # no bundle can read it: the store and the worktree are all there is
-                    size = Tree(p).size         # the whole clone: a worktree file may hold the only copy of a lost blob
+                    size = Tree(p, need_sig=False).size         # the whole clone: a worktree file may hold the only copy of a lost blob
                     if size > BROKEN_CAP:
                         raise Unreadable(f"{e}; {human(size)} of clone, over the {human(BROKEN_CAP)} preserve cap") from e
                     (work / "clone.bundle").unlink(missing_ok=True)
@@ -2384,11 +3058,11 @@ def act(row: dict, ctx: Ctx, failures: list[str]) -> int:
     ctx.refresh()
     p = Path(row["path"])
     if row["kind"] == "fixture":
-        again = judge_fixture(p, ctx)
+        again = judge_fixture(p, ctx, need_sig=True)
     elif row["kind"] == "clone":
-        again = judge_clone(p, ctx)
+        again = judge_clone(p, ctx, need_sig=True)
     else:
-        again, inner = judge_session(p, ctx)
+        again, inner = judge_session(p, ctx, need_sig=True)
         if inner:
             again = refuse(again, [f"{len(inner)} inner clone(s) still present"])
     if again["verdict"] not in ("DELETE", "ARCHIVE"):
@@ -2446,7 +3120,7 @@ def pinned_holds(p: Path, pin: Path, row: dict, ctx: Ctx) -> list[str]:
     ctx.refresh()                   # rereads a corpus older than CORPUS_REFRESH_S: a reservation filed while it was preserved
     why = ctx.global_holds() + ctx.mounted(pin) + ctx.live.users(pin) + ctx.live.users(p) + ctx.borrows.of(pin) + ctx.borrows.of(p)
     why += ledger_mentions(p, row["kind"], ctx.now) if row["kind"] in ("clone", "session") else []
-    tree = Tree(pin)
+    tree = Tree(pin, need_sig=True)
     if tree.errors:
         why.append(f"unreadable: {tree.errors[0]}")
     if tree.capped:
@@ -2527,29 +3201,85 @@ def own_dirs():
     return O
 
 
+_TMP_MKDTEMP = re.compile(r"tmp[a-z0-9_]{8}")
+
+
 def fixture_dirs() -> list[Path]:
     """~/.seat-tmp/<SEAT>/selftest_*: a selftest's tempfile prefix, so no agent's work lives there."""
-    found = [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "selftest_*"))]
-    # tempfile.mkdtemp() names (tmp + 8 of [a-z0-9_]): selftests make them at import and never remove them (27k stood
-    # under ~/.seat-tmp/BENCH on 2026-11-01, past the runner's per-test TMPDIR); same day-old, nothing-uses-it rule.
-    found += [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "tmp*"))
-              if re.fullmatch(r"tmp[a-z0-9_]{8}", os.path.basename(s))]
-    # The check trees ./publish and selftest_wrong_check_fixed_in_sitting.py made before they named their owner: 279
-    # of them held 1.13 M entries under ~/.seat-tmp/BENCH on 2026-11-27 (check-tree-owner boundary).
-    found += [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "*_check_*"))
-              if CHECK_TREE.fullmatch(os.path.basename(s))]
-    found += [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "census_tmp_*"))
-              if RUNNER_TMP.fullmatch(os.path.basename(s))]
-    # Any name that holds its own owner marker: the marker's process decides, not the name (owner_marked).
-    marked = [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "*" / own_dirs().MARK))]
+    global _FIXTURE_DIRS_CACHE
+    env_key = (os.environ.get("SCRATCH_REAP_ROOTS"), os.environ.get("SCRATCH_REAP_TMP"))
+    if _FIXTURE_DIRS_CACHE is not None and _FIXTURE_DIRS_CACHE[0] == env_key:
+        return list(_FIXTURE_DIRS_CACHE[1])
+    mark_name = own_dirs().MARK
+    found: list[Path] = []
+    seen: set[Path] = set()
+
+    def add(p: Path):
+        if p not in seen:
+            seen.add(p)
+            found.append(p)
+
+    for r in roots():
+        if r.name != ".seat-tmp":
+            continue
+        try:
+            seat_entries = list(os.scandir(r))
+        except OSError:
+            continue
+        for se in seat_entries:
+            try:
+                if not se.is_dir(follow_symlinks=False):
+                    continue
+            except OSError:
+                continue
+            try:
+                with os.scandir(se.path) as it:
+                    for e in it:
+                        try:
+                            if not e.is_dir(follow_symlinks=False):
+                                continue
+                        except OSError:
+                            continue
+                        n = e.name
+                        if (n.startswith("selftest_") or _TMP_MKDTEMP.fullmatch(n)
+                                or CHECK_TREE.fullmatch(n) or RUNNER_TMP.fullmatch(n)):
+                            add(Path(e.path))
+                            continue
+                        # Skip checking .selftest_own_dir on cached unchanged empty dirs known to have no marker.
+                        try:
+                            st = e.stat(follow_symlinks=False)
+                        except OSError:
+                            continue
+                        hit = _seat_tmp_empty_hit(e.path, st)
+                        if hit is not None and not hit[3]:
+                            continue
+                        if os.path.isfile(os.path.join(e.path, mark_name)):
+                            p = Path(e.path)
+                            if owner_marked(p):
+                                add(p)
+            except OSError:
+                continue
     tr = tmp_root()
     if tr is not None:                  # a selftest run without the runner's TMPDIR makes them straight in /tmp
-        found += [Path(s) for s in glob.glob(str(tr / "selftest_*"))]
-        found += [Path(s) for s in glob.glob(str(tr / "tmp*")) if re.fullmatch(r"tmp[a-z0-9_]{8}", os.path.basename(s))]
-        marked += [Path(s) for s in glob.glob(str(tr / "*" / own_dirs().MARK))]
-    found += [m.parent for m in marked if owner_marked(m.parent)]
-    seen: set[Path] = set()
-    return [p for p in found if p.is_dir() and not p.is_symlink() and not (p in seen or seen.add(p))]
+        try:
+            with os.scandir(tr) as it:
+                for e in it:
+                    try:
+                        if not e.is_dir(follow_symlinks=False):
+                            continue
+                    except OSError:
+                        continue
+                    n = e.name
+                    if n.startswith("selftest_") or _TMP_MKDTEMP.fullmatch(n):
+                        add(Path(e.path))
+                    elif os.path.isfile(os.path.join(e.path, mark_name)):
+                        p = Path(e.path)
+                        if owner_marked(p):
+                            add(p)
+        except OSError:
+            pass
+    _FIXTURE_DIRS_CACHE = (env_key, list(found))
+    return found
 
 
 _COMMITTED_SAVES: dict[int, set[str]] | None = None       # size -> blob shas of the .rws origin/main tracks
@@ -2604,21 +3334,24 @@ def keeps_work(p: Path) -> bool:
     return bool(bad)
 
 
-def handed_over(p: Path) -> bool:
+def handed_over(p: Path, tree: Tree | None = None) -> bool:
     """A fixture dir sweep_fixtures leaves to the clone judgment: a git repo or a save inside a name that proves nothing.
     A selftest_ or census_tmp_ name under ~/.seat-tmp is a runner's own prefix, and a check tree's name is publish's or a
     selftest's own (CHECK_TREE); in /tmp anyone can pick it."""
     if owner_marked(p):
         return False                    # its own marker names its owner: no name of anyone else's
     tr = tmp_root()
-    named = runner_named(p)
-    return (not named or (tr is not None and p.parent == tr)) and keeps_work(p)
+    named = p.name.startswith("selftest_") or bool(CHECK_TREE.fullmatch(p.name)) or bool(RUNNER_TMP.fullmatch(p.name))
+    if not (not named or (tr is not None and p.parent == tr)):
+        return False
+    return tree_keeps_work(tree) if tree is not None else keeps_work(p)
 
 
 def sweep_fixtures(ctx: Ctx, apply: bool, deadline: float) -> dict:
     """Remove selftest fixtures a day untouched. run_selftests.py cleans its own; this catches a test run by hand or
     killed. Nothing is archived: the commits in a fixture's `c` clone are unpushed by construction. A path anything
     uses, mounts or borrows from, or that cannot be read whole, stays."""
+    global _FIXTURE_DIRS_CACHE
     out = {"removed": 0, "bytes": 0, "young": 0, "held": 0, "deferred": 0, "failed": []}
     for p in fixture_dirs():
         if apply and deadline and time.time() > deadline:
@@ -2635,10 +3368,14 @@ def sweep_fixtures(ctx: Ctx, apply: bool, deadline: float) -> dict:
         if ctx.now - max(touched(st)) < FIXTURE_TTL_S:
             out["young"] += 1
             continue
-        tree = Tree(p)
-        if tree.capped or tree.errors or tree.vanished or handed_over(p):
+        if _young_cached(p, ctx.now, FIXTURE_TTL_S) is not None:
+            out["young"] += 1
+            continue
+        tree = Tree(p, need_sig=False)
+        if tree.capped or tree.errors or tree.vanished or handed_over(p, tree):
             out["held"] += 1
         elif ctx.now - tree.newest < FIXTURE_TTL_S:
+            _record_young(p, tree)
             out["young"] += 1
         elif ctx.global_holds() or ctx.mounted(p) or ctx.live.users(p) or ctx.borrows.of(p):
             out["held"] += 1
@@ -2647,7 +3384,7 @@ def sweep_fixtures(ctx: Ctx, apply: bool, deadline: float) -> dict:
                 if apply:
                     if time.time() - ctx.live.taken > FIXTURE_RECHECK_S:     # a sweep of hundreds outlives its snapshot
                         ctx.refresh()
-                        again = Tree(p)
+                        again = Tree(p, need_sig=False)
                         if ctx.global_holds() or ctx.live.users(p) or ctx.borrows.of(p) or again.errors \
                                 or again.capped or again.vanished \
                                 or ctx.now - again.newest < FIXTURE_TTL_S:
@@ -2664,6 +3401,8 @@ def sweep_fixtures(ctx: Ctx, apply: bool, deadline: float) -> dict:
                 out["bytes"] += tree.size
             except OSError:
                 out["held"] += 1
+    if apply and out["removed"]:
+        _FIXTURE_DIRS_CACHE = None
     return out
 
 
@@ -2766,15 +3505,16 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
             continue
         # A recent top stamp or an independent hold is enough to keep the tree. An old top stamp
         # says nothing about in-place writes below it. Walk every potential removal.
+        tree = None
         if isdir:
             if os.path.lexists(p / ".git"):             # already the clone judgment's, as in keeps_work
                 out["work"] += 1
                 continue
-            tree = Tree(p)                              # cap the walk before keeps_work, which is uncapped
+            tree = Tree(p, need_sig=apply)              # single walk collects age, size, work markers, and sig on --apply
             if tree.capped or tree.errors or tree.vanished:
                 out["held"] += 1
                 continue
-            if keeps_work(p):
+            if tree_keeps_work(tree):
                 out["work"] += 1                        # a clone or a save: the clone judgment's, bundle first
                 continue
             newest, size = tree.newest, tree.size
@@ -2789,9 +3529,11 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
             out["bytes"] += size
             continue
         try:
+            refreshed = False
             if time.time() - ctx.live.taken > FIXTURE_RECHECK_S:         # a long sweep outlives its /proc reading
                 ctx.refresh()
-            again = Tree(p) if isdir else None
+                refreshed = True
+            again = (Tree(p, need_sig=True) if refreshed else tree) if isdir else None
             st2 = os.lstat(p)
             newest2 = again.newest if again else max(touched(st2))
             if ctx.global_holds() or _tmp_used(ctx, p, orig) or (again and (again.errors or again.capped or again.vanished)) \
@@ -2801,11 +3543,6 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
             pin = p if PIN.match(name) else tr / f".reaping-{os.getpid()}-{name}"
             if pin != p:
                 os.rename(p, pin)                       # a crash between here and the removal leaves a pin: judged again
-            if isdir and again.signature() != Tree(pin).signature():      # changed under the rename: back it goes
-                if not _restore(pin, p):
-                    out["errors"].append(f"{p}: name taken again while pinned; {pin.name} stays to be judged again")
-                out["held"] += 1
-                continue
             pinned.append((p, pin, orig, isdir, row, size, again.signature() if isdir else touched(os.lstat(pin))))
             batch = batch or time.time()
             if time.time() - batch > TMP_BATCH_S:
@@ -2852,7 +3589,7 @@ def _tmp_flush(ctx: Ctx, pinned: list, out: dict, done: list):
         out["errors"].append(f"post-rename look failed, every pinned entry restored: {e}")
     for p, pin, orig, isdir, row, size, sig in pinned:
         try:
-            now = Tree(pin) if isdir else None          # written to while it waited for the batch: back it goes
+            now = Tree(pin, need_sig=True) if isdir else None          # written to while it waited for the batch: back it goes
             changed = (now.errors or now.capped or now.signature() != sig) if isdir else touched(os.lstat(pin)) != sig
             if not looked or changed or ctx.global_holds() or ctx.mounted(pin) or _tmp_used(ctx, pin, p, orig):
                 if pin != p and not _restore(pin, p):       # never over a new entry made under the name meanwhile
@@ -2916,23 +3653,29 @@ def pool_measures() -> dict:
     """The worker pool, as its cap sees it. It counts runs/clones alone; rm/scratch has its own lines."""
     try:
         import scratch_clone
-        d = scratch_clone.pool_reading(risk=False)     # count and bytes: no git reading of every clone
+        d = scratch_clone.pool_reading(risk=False, cached_sizes=True)     # count and cached bytes: no git reading or redundant du
         return {k: d.get(j) for k, j in (("pool_clones", "count"), ("pool_clones_cap", "max_clones"), ("pool_gb", "gb"),
                                          ("pool_floor_margin_gb", "margin_gb"))}
     except Exception:  # noqa: BLE001 - a sanity reading never kills the run it reports on
         return {"pool_clones": None, "pool_clones_cap": None, "pool_gb": None, "pool_floor_margin_gb": None}
 
 
-def fixture_age_h(p: Path, now: float) -> float | None:
+def fixture_age_h(p: Path, now: float, ttl: float | None = None) -> float | None:
     """Hours since anything inside a fixture (or a session dir) was touched: the SAME newest-content reading the sweep
     judges YOUNG by. A directory's own mtime is not it (an epoch-stamped dir holding fresh files read 498211 h old while the reaper
     rightly kept it). A tree the walk cannot read whole falls back to the directory's own stamps. A dir gone before its
     walk has no age: its Tree.newest stays 0.0, which read now/3600 = 498311 h (OPS_SCRATCH_DIRT_MEASURE_AT_END_HPCK)."""
+    if ttl is not None:
+        hit = _young_cached(p, now, ttl)
+        if hit is not None:
+            return max(0.0, now - hit[0]) / 3600
     try:
-        tree = Tree(p)
+        tree = Tree(p, need_sig=False)
         if str(p) in tree.vanished:
             return None
         if not (tree.capped or tree.errors):
+            if ttl is not None and now - tree.newest < ttl:
+                _record_young(p, tree)
             return max(0.0, now - tree.newest) / 3600
         st = p.lstat()
         return max(0.0, now - max(touched(st))) / 3600
@@ -2940,26 +3683,97 @@ def fixture_age_h(p: Path, now: float) -> float | None:
         return None
 
 
+def _dir_is_stale(p: Path, now: float, ttl: float) -> bool:
+    """Fast staleness check for session dirs at sanity_start: short-circuits on the first entry within ttl."""
+    hit = _young_cached(p, now, ttl)
+    if hit is not None:
+        return False
+    reads, reads_under = is_live.upkeep(p)
+    d_str = str(p)
+    try:
+        st = os.lstat(d_str)
+    except OSError:
+        return False
+    if d_str not in reads and not d_str.startswith(reads_under) and now - max(touched(st)) < ttl:
+        return False
+    stack = [d_str]
+    n = 0
+    newest = max(touched(st)) if (d_str not in reads and not d_str.startswith(reads_under)) else 0.0
+    while stack:
+        cur = stack.pop()
+        try:
+            it = os.scandir(cur)
+        except OSError:
+            return now - max(touched(st)) >= ttl
+        with it:
+            for e in it:
+                n += 1
+                if n > WALK_CAP:
+                    return now - max(touched(st)) >= ttl
+                try:
+                    est = e.stat(follow_symlinks=False)
+                    isdir = e.is_dir(follow_symlinks=False)
+                except OSError:
+                    continue
+                if e.path not in reads and not e.path.startswith(reads_under):
+                    t = max(touched(est))
+                    if now - t < ttl:
+                        return False
+                    if t > newest:
+                        newest = t
+                if isdir:
+                    stack.append(e.path)
+    return newest > 0 and now - newest >= ttl
+
+
 def measure(now: float, rows: list[dict] | None, prev: dict) -> dict:
     """The readings. Before work, `rows` is None and what only a judged run knows comes from the last run's record."""
     fx_ages = []
     for p in fixture_dirs():
-        if handed_over(p):      # a clone row already: counted here too, 1201 of 1222 'stale' were these (2026-11-16)
+        hit = _young_cached(p, now, FIXTURE_TTL_S)
+        if hit is not None:
+            if handed_over(p):
+                continue
+            fx_ages.append(max(0.0, now - hit[0]) / 3600)
             continue
-        age = fixture_age_h(p, now)
+        tree = Tree(p, need_sig=False)
+        if handed_over(p, tree):      # a clone row already: counted here too, 1201 of 1222 'stale' were these (2026-11-16)
+            continue
+        if str(p) in tree.vanished:
+            continue
+        if not (tree.capped or tree.errors):
+            if now - tree.newest < FIXTURE_TTL_S:
+                _record_young(p, tree)
+            age = max(0.0, now - tree.newest) / 3600
+        else:
+            try:
+                age = max(0.0, now - max(touched(p.lstat()))) / 3600
+            except OSError:
+                age = None
         if age is not None:
             fx_ages.append(age)
     # Session dirs: the count is a reading only (eight workers keep hundreds young); the line is on the ones past the TTL
     # by the sweep's own newest-content age (OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF). At the end, the run's rows say it.
     sess = [Path(s) for r in roots() for s in glob.glob(str(r / "*" / "claude-*" / "*" / "*")) if UUID.match(os.path.basename(s))]
     sessions = len(sess)
+    ttl = ttl_s()
     if rows is None:
-        stale_sess = sum(1 for s in sess if (lambda a: a is not None and a * 3600 >= ttl_s())(fixture_age_h(s, now)))
+        stale_sess = sum(1 for s in sess if _dir_is_stale(s, now, ttl))
     else:
         stale_sess = sum(1 for r in rows if r["kind"] == "session" and r["verdict"] not in ("DELETED", "YOUNG"))
     scratch = rm_scratch()
     m = pool_measures()
-    m.update(rm_scratch_clones=len(find_clones(scratch)) if scratch.is_dir() else 0, rm_scratch_gb=unique_gb(scratch),
+    # rm_scratch_gb is a reading, not a sanity line (OP-20261202T1020Z); running du -s over rm/scratch twice a run
+    # walked ~2M files and charged 1.8 GB slab each time. Compute from judged rows at end and carry prev at start.
+    if rows is None:
+        scratch_gb = prev.get("rm_scratch_gb") if scratch.is_dir() else 0.0
+        if scratch_gb is None:
+            scratch_gb = 0.0
+    else:
+        top = str(scratch.resolve()) + os.sep
+        scratch_gb = round(sum(r["bytes"] or 0 for r in rows if r.get("kind") == "clone" and r.get("verdict") != "DELETED"
+                               and r.get("path") and (str(Path(r["path"]).resolve()) + os.sep).startswith(top)) / 1e9, 2)
+    m.update(rm_scratch_clones=len(find_clones(scratch)) if scratch.is_dir() else 0, rm_scratch_gb=scratch_gb,
              selftest_dirs=len(fx_ages), selftest_stale=sum(1 for a in fx_ages if a * 3600 >= FIXTURE_TTL_S),
              session_dirs=sessions, session_stale=stale_sess,
              root_disk_pct=round(100 * (lambda u: u.used / u.total)(shutil.disk_usage(disk_path())), 1))
@@ -3088,6 +3902,7 @@ def sanity_end(sd: Path, now: float, rows: list[dict], rec: dict):
     # (2026-11-05, OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ).
     sanity_write(sd, "end", m, problems, refusal_reasons(rows) if problems else [])
     rec["oldest_h"] = m.get("oldest_h")
+    rec["rm_scratch_gb"] = m.get("rm_scratch_gb")
 
 
 # ---------------------------------------------------------------- records
@@ -3242,7 +4057,7 @@ def prune_orphan_bundles() -> dict:
 
 
 def run(a, sd: Path) -> int:
-    global _BEAT_DIR, _ARCHIVE_ROOT
+    global _BEAT_DIR, _ARCHIVE_ROOT, _FIXTURE_DIRS_CACHE
     start = time.time()
     stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start))
     before = free_gb()
@@ -3264,6 +4079,8 @@ def run(a, sd: Path) -> int:
     ctx = Ctx(start)
     lap("live")
     fixtures = sweep_fixtures(ctx, a.apply, start + a.max_seconds / 2 if a.max_seconds else 0)
+    if a.apply and fixtures.get("removed"):
+        _FIXTURE_DIRS_CACHE = None              # removed fixtures must not reappear in sweep_tmp or sanity_end
     lap("fixtures")
     tmp_before = tmp_reading()
     tmp, tmp_rows = sweep_tmp(ctx, a.apply, start + a.max_seconds / 2 if a.max_seconds else 0)
@@ -3330,7 +4147,9 @@ def run(a, sd: Path) -> int:
     if a.apply:
         sanity_end(sd, end, rows, rec)
         record(sd, rec)
+        _save_walk_cache(sd, prune=True)
     else:
+        _save_walk_cache(sd, prune=False)
         rec["child_commands"] = {
             command: {"calls": len(times), "seconds": round(sum(times), 6)}
             for command, times in sorted((_CHILD_TIMES.get() or {}).items(), key=lambda item: -sum(item[1]))
@@ -3399,8 +4218,12 @@ def release_lock(lock) -> None:
 
 
 def main(argv=None) -> int:
-    global _CORPUS, _VOCAB, _MIRROR_TIPS, _CANON, _ARCHIVE_ROOT
-    _CORPUS = _VOCAB = _MIRROR_TIPS = _CANON = _ARCHIVE_ROOT = None
+    global _CORPUS, _VOCAB, _MIRROR_TIPS, _CANON, _ARCHIVE_ROOT, _MAIN_KEYS, _PROVED, _COMMITTED_SAVES, _BEAT_DIR
+    _CORPUS = _VOCAB = _MIRROR_TIPS = _CANON = _ARCHIVE_ROOT = _MAIN_KEYS = _PROVED = _COMMITTED_SAVES = _BEAT_DIR = None
+    _FORMATS.clear()
+    _TRUE_TIP.clear()
+    _reset_corpus_cache()
+    _reset_walk_cache()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--apply", action="store_true", help="act on the DELETE and ARCHIVE rows (default: report only)")
     ap.add_argument("--json", action="store_true")

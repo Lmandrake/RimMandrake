@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""Acceptance selftest for RIMMANDRAKE_PROFILE_SCRATCH_REAPER_COST_DOUBLED_IN_A_WEEK.
+
+Boundary page: design/specs/2026-12-12-reaper-work-bounds/boundary.md.
+Proves on made trees of N folders (comparing small N vs large N) that:
+  1. ledger-shards-read-once-per-pass: unchanged ledger shards are read once regardless of N or
+     CORPUS_REFRESH_S refreshes, expired closed/handoff files are not opened, and new mid-run mentions still hold.
+  2. unchanged-folders-skipped-on-second-pass: on a second pass when nothing touched N folders,
+     whole-tree Tree walks and non-clone .seat-tmp subdir descents do not grow with N; aging a dirty/unpushed clone
+     still re-walks, bundles, archives and deletes it.
+  3. orphan-bundles-skip-unchanged-between-passes: on a second pass over N UNLANDED + N UNJUDGED orphan bundles
+     when origin/main did not touch their unlanded paths, git log and tar content reads do not grow with N;
+     landing one file on origin/main re-judges and prunes only that bundle.
+  4. already-held-clones-skip-git-state: an old clone held by a ledger mention skips clone_state(), while an
+     unheld dirty clone still runs clone_state() and archives.
+"""
+import contextlib
+import datetime as dt
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import orphan_bundles as OB  # noqa: E402
+import scratch_reap as R  # noqa: E402
+
+FAILS: list[str] = []
+
+
+def check(cond: bool, msg: str):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        FAILS.append(msg)
+
+
+def git(cwd: Path | str, *args: str) -> str:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t",
+               GIT_CONFIG_GLOBAL="/dev/null")
+    return subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True, env=env).stdout
+
+
+@contextlib.contextmanager
+def env_override(**updates):
+    saved = {k: os.environ.get(k) for k in updates}
+    for k, v in updates.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = str(v)
+    try:
+        yield
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def age_tree(root: Path, age_s: float):
+    ts = time.time() - age_s
+    for dp, dns, fns in os.walk(root, topdown=False):
+        for n in fns + dns:
+            with contextlib.suppress(OSError):
+                os.utime(os.path.join(dp, n), (ts, ts))
+    os.utime(root, (ts, ts))
+
+
+def make_origin(td: Path) -> tuple[Path, Path]:
+    origin = td / "origin.git"
+    git(td, "init", "-q", "--bare", "-b", "main", str(origin))
+    seed = td / "seed"
+    git(td, "clone", "-q", str(origin), str(seed))
+    (seed / "base.txt").write_text("base\n")
+    (seed / ".gitignore").write_text("*.ignored\n")
+    git(seed, "add", "-A")
+    git(seed, "commit", "-q", "-m", "base")
+    git(seed, "push", "-q", "origin", "HEAD:main")
+    return origin, seed
+
+
+def make_corpus(td: Path, now: float) -> Path:
+    corpus = td / "corpus"
+    st = corpus / "infrastructure" / "state"
+    for d in (st / "ledger" / "events", st / "items" / "closed", st / "handoffs"):
+        d.mkdir(parents=True, exist_ok=True)
+    (st / "canon.yml").write_text("start_savegame: none.rws\n")
+    recent_ts = dt.datetime.fromtimestamp(now - 3600, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    old_ts = dt.datetime.fromtimestamp(now - 30 * 86400, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    shard1 = st / "ledger" / "events" / "BENCH.jsonl"
+    shard2 = st / "ledger" / "events" / "OLD.jsonl"
+    shard1.write_text(
+        json.dumps({"seat": "BENCH", "event": "file", "id": "ITEM_OPEN", "ts": recent_ts}) + "\n"
+        + json.dumps({"seat": "BENCH", "event": "note", "id": "ITEM_OPEN", "ts": old_ts, "text": "old noise"}) + "\n"
+    )
+    shard2.write_text(
+        json.dumps({"seat": "OLD", "event": "close", "id": "ITEM_CLOSED_OLD", "ts": old_ts}) + "\n"
+    )
+    os.utime(shard2, (now - 30 * 86400, now - 30 * 86400))
+    # Expired closed items & handoffs (> 7 days old): should not be opened at all
+    for i in range(10):
+        cf = st / "items" / "closed" / f"EXPIRED_CLOSED_{i}.md"
+        cf.write_text(f"closed item {i}\n")
+        os.utime(cf, (now - 20 * 86400, now - 20 * 86400))
+        hf = st / "handoffs" / f"EXPIRED_HANDOFF_{i}.md"
+        hf.write_text(f"old handoff {i}\n")
+        os.utime(hf, (now - 20 * 86400, now - 20 * 86400))
+    return corpus
+
+
+def t_ledger_shards_read_once_per_pass():
+    now = time.time()
+    counts_by_n = {}
+    expired_opens = 0
+    for n in (4, 20):
+        with tempfile.TemporaryDirectory(prefix=f"selftest_wb_ledger_{n}_") as tds:
+            td = Path(tds)
+            corpus = make_corpus(td, now)
+            shard1 = str(corpus / "infrastructure/state/ledger/events/BENCH.jsonl")
+            shard2 = str(corpus / "infrastructure/state/ledger/events/OLD.jsonl")
+            opened_shards: list[str] = []
+            opened_expired: list[str] = []
+            real_open = open
+
+            def counting_open(f, *a, **kw):
+                sf = str(f)
+                if sf in (shard1, shard2):
+                    opened_shards.append(sf)
+                elif "EXPIRED_CLOSED_" in sf or "EXPIRED_HANDOFF_" in sf:
+                    opened_expired.append(sf)
+                return real_open(f, *a, **kw)
+
+            with env_override(SCRATCH_REAP_CORPUS=str(corpus), SCRATCH_REAP_ROOTS=str(td / "roots"),
+                              SCRATCH_REAP_SCAN=str(td / "roots"), SCRATCH_REAP_STATE=str(td / "state"),
+                              SCRATCH_REAP_TMP="", SCRATCH_REAP_TRANSCRIPTS=str(td / "tr")):
+                (td / "roots").mkdir()
+                (td / "state").mkdir()
+                (td / "tr").mkdir()
+                R._CORPUS = R._VOCAB = R._ENDED = R._LAST = None
+                if hasattr(R, "_reset_corpus_cache"):
+                    R._reset_corpus_cache()
+                R.open = counting_open
+                real_live = R.Live
+                real_borrows = R.Borrows
+                R.Live = lambda t: type("L", (), {"taken": t, "blind": [], "other_uid": 0, "users": lambda self, p: []})()
+                R.Borrows = lambda: type("B", (), {"taken": now, "hold": [], "blind": [], "of": lambda self, p: []})()
+                try:
+                    ctx = R.Ctx(now)
+                    for i in range(n):
+                        # Simulate refresh after CORPUS_REFRESH_S on every folder (as happens during long --apply)
+                        R._CORPUS_AT = time.time() - R.CORPUS_REFRESH_S - 10
+                        ctx.refresh()
+                        R.ledger_mentions(td / "roots" / "S" / f"clone_{i}", "clone", now)
+                    counts_by_n[n] = (opened_shards.count(shard1), opened_shards.count(shard2))
+                    expired_opens += len(opened_expired)
+
+                    # Safety check: appending a new mention mid-run MUST be seen after refresh
+                    new_clone = td / "roots" / "S" / "newly_reserved"
+                    recent_ts = dt.datetime.fromtimestamp(now - 60, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    with real_open(shard1, "a", encoding="utf-8") as fh:
+                        fh.write(json.dumps({
+                            "seat": "BENCH", "event": "note", "id": "ITEM_OPEN",
+                            "ts": recent_ts, "text": f"holding {new_clone}",
+                        }) + "\n")
+                    R._CORPUS_AT = time.time() - R.CORPUS_REFRESH_S - 10
+                    ctx.refresh()
+                    hits = R.ledger_mentions(new_clone, "clone", now)
+                    if n == 4:
+                        check(bool(hits),
+                              "ledger-shards-read-once-per-pass: newly appended mid-run ledger mention still holds")
+                finally:
+                    del R.open
+                    R.Live, R.Borrows = real_live, real_borrows
+                    R._CORPUS = R._VOCAB = R._ENDED = R._LAST = None
+                    if hasattr(R, "_reset_corpus_cache"):
+                        R._reset_corpus_cache()
+
+    check(counts_by_n[4] == (1, 1) and counts_by_n[20] == (1, 1),
+          f"ledger-shards-read-once-per-pass: unchanged shard reads stay 1 for N=4 and N=20 (got {counts_by_n})")
+    check(expired_opens == 0,
+          f"ledger-shards-read-once-per-pass: expired closed/handoff files are never opened (got {expired_opens})")
+
+
+def t_unchanged_folders_skipped_on_second_pass():
+    now = time.time()
+    pass2_walks = {}
+    pass2_nonclone_scans = {}
+    real_ctime = R.CTIME_COUNTS
+    R.CTIME_COUNTS = False
+    try:
+        for n in (4, 20):
+            with tempfile.TemporaryDirectory(prefix=f"selftest_wb_tree_{n}_") as tds:
+                td = Path(tds)
+                origin, _ = make_origin(td)
+                corpus = make_corpus(td, now)
+                seat_tmp = td / ".seat-tmp"
+                seat = seat_tmp / "S"
+                sess_parent = seat / "claude-1000" / "proj"
+                sess_parent.mkdir(parents=True)
+                state = td / "state"
+                state.mkdir()
+                archive = td / "archive"
+                archive.mkdir()
+                (td / "tr").mkdir()
+
+                clones = []
+                for i in range(n):
+                    c = seat / f"young_clone_{i}"
+                    git(td, "clone", "-q", str(origin), str(c))
+                    clones.append(c)
+                    sdir = sess_parent / str(uuid.uuid4())
+                    sdir.mkdir()
+                    (sdir / "note.txt").write_text("hi\n")
+                    nc = seat / f"old_nonclone_{i}"
+                    (nc / "sub").mkdir(parents=True)
+                    (nc / "sub" / "f.txt").write_text("junk\n")
+                    age_tree(nc, 48 * 3600)
+
+                with env_override(SCRATCH_REAP_ROOTS=str(seat_tmp), SCRATCH_REAP_SCAN=str(seat_tmp),
+                                  SCRATCH_REAP_CORPUS=str(corpus), SCRATCH_REAP_STATE=str(state),
+                                  SCRATCH_REAP_MIRRORS=str(origin), SCRATCH_REAP_TMP="",
+                                  SCRATCH_REAP_RM_SCRATCH=str(td / "rm_scratch"),
+                                  SCRATCH_REAP_TRANSCRIPTS=str(td / "tr"),
+                                  SCRATCH_REAP_PROTECTED=str(td / "protected"),
+                                  LEFTOVERS_ARCHIVE_ROOT=str(archive)):
+                    real_live, real_pool = R.Live, R.pool_measures
+                    R.Live = lambda t: type("L", (), {"taken": t, "blind": [], "other_uid": 0, "users": lambda self, p: []})()
+                    R.pool_measures = lambda: {"pool_clones": 0, "pool_clones_cap": 16, "pool_gb": 0.0, "pool_floor_margin_gb": 100.0}
+                    try:
+                        # Pass 1: populates caches
+                        rc1 = R.main(["--apply"])
+                        if n == 4:
+                            check(rc1 == 0, f"unchanged-folders-skipped-on-second-pass: pass 1 exits 0 (rc={rc1})")
+
+                        # Pass 2: nothing touched — count Tree.__init__ calls and scandirs inside old_nonclone_*
+                        tree_calls = []
+                        orig_tree = R.Tree
+
+                        def counting_tree(d, *a, **kw):
+                            tree_calls.append(str(d))
+                            return orig_tree(d, *a, **kw)
+
+                        nonclone_scans = []
+                        orig_scandir = R.os.scandir
+
+                        def counting_scandir(p, *a, **kw):
+                            sp = str(p)
+                            if "old_nonclone_" in sp:
+                                nonclone_scans.append(sp)
+                            return orig_scandir(p, *a, **kw)
+
+                        R.Tree = counting_tree
+                        R.os.scandir = counting_scandir
+                        try:
+                            rc2 = R.main(["--apply"])
+                        finally:
+                            R.Tree = orig_tree
+                            R.os.scandir = orig_scandir
+
+                        pass2_walks[n] = len(tree_calls)
+                        pass2_nonclone_scans[n] = len(nonclone_scans)
+                        if n == 4:
+                            check(rc2 == 0, f"unchanged-folders-skipped-on-second-pass: pass 2 exits 0 (rc={rc2})")
+
+                        # Safety check (on N=4): modify + age one clone past TTL -> must be re-walked, archived, deleted
+                        if n == 4:
+                            target = clones[0]
+                            (target / "precious.txt").write_text("unique work\n")
+                            git(target, "add", "precious.txt")
+                            git(target, "commit", "-q", "-m", "unique commit")
+                            (target / "dirty.txt").write_text("dirty work\n")
+                            age_tree(target, 30 * 3600)
+                            rc3 = R.main(["--apply"])
+                            archived_bundles = list(archive.rglob("clone.bundle"))
+                            archived_dirty = list(archive.rglob("dirty.tar.gz"))
+                            check(rc3 == 0 and not target.exists() and len(archived_bundles) == 1 and len(archived_dirty) == 1,
+                                  "unchanged-folders-skipped-on-second-pass: aged dirty+unpushed clone is re-walked, "
+                                  f"bundled+archived, and deleted (rc={rc3}, exists={target.exists()}, "
+                                  f"bundles={len(archived_bundles)}, dirty={len(archived_dirty)})")
+                    finally:
+                        R.Live, R.pool_measures = real_live, real_pool
+    finally:
+        R.CTIME_COUNTS = real_ctime
+
+    check(pass2_walks[4] == pass2_walks[20] and pass2_walks[20] == 0,
+          f"unchanged-folders-skipped-on-second-pass: pass-2 whole-tree walks stay 0 for N=4 and N=20 (got {pass2_walks})")
+    check(pass2_nonclone_scans[4] == pass2_nonclone_scans[20] and pass2_nonclone_scans[20] == 0,
+          f"unchanged-folders-skipped-on-second-pass: pass-2 old non-clone subdir scans stay 0 for N=4 and N=20 "
+          f"(got {pass2_nonclone_scans})")
+
+
+def t_orphan_bundles_skip_unchanged_between_passes():
+    pass2_git_logs = {}
+    pass2_tar_opens = {}
+    orig_repo = OB.REPO
+    try:
+        for n in (3, 12):
+            with tempfile.TemporaryDirectory(prefix=f"selftest_wb_orphan_{n}_") as tds:
+                td = Path(tds)
+                _, seed = make_origin(td)
+                store = td / "store"
+                store.mkdir()
+                cache_file = td / "orphan_cache.json"
+                base = git(seed, "rev-parse", "HEAD").strip()
+
+                for i in range(n):
+                    # UNLANDED bundle with an untracked file not on origin/main
+                    b = store / f"20261210T00000{i:02d}Z-UNLANDED_{i}"
+                    b.mkdir()
+                    (b / "HEAD").write_text(base + "\n")
+                    (b / "real.patch").write_text("")
+                    with tarfile.open(b / "real_untracked.tar", "w") as tf:
+                        data = f"unique file {i}\n".encode()
+                        ti = tarfile.TarInfo(f"untracked_{i}.txt")
+                        ti.size = len(data)
+                        tf.addfile(ti, io.BytesIO(data))
+                    # UNJUDGED legacy bundle (untracked.tar without real_untracked.tar)
+                    u = store / f"20261102T00000{i:02d}Z-UNJUDGED_{i}"
+                    u.mkdir()
+                    (u / "HEAD").write_text(base + "\n")
+                    with tarfile.open(u / "untracked.tar", "w") as tf:
+                        data = b"legacy\n"
+                        ti = tarfile.TarInfo("legacy.txt")
+                        ti.size = len(data)
+                        tf.addfile(ti, io.BytesIO(data))
+
+                OB.REPO = str(seed)
+                with env_override(RM_ORPHAN_CACHE=str(cache_file)):
+                    # Pass 1: populates cache
+                    OB.main(["judge", "--store", str(store)])
+
+                    # Commit an unrelated file to origin/main so tip moves, without touching untracked_*.txt
+                    (seed / "unrelated.txt").write_text("unrelated\n")
+                    git(seed, "add", "unrelated.txt")
+                    git(seed, "commit", "-q", "-m", "unrelated")
+                    git(seed, "push", "-q", "origin", "HEAD:main")
+
+                    # Pass 2: count git log calls (history) and tarfile.open calls
+                    git_log_calls = 0
+                    tar_open_calls = 0
+                    real_ob_git = OB.git
+                    real_tar_open = OB.tarfile.open
+
+                    def count_git(*a, **kw):
+                        nonlocal git_log_calls
+                        if a and a[0] == "log" and "--raw" in a:
+                            git_log_calls += 1
+                        return real_ob_git(*a, **kw)
+
+                    def count_tar(*a, **kw):
+                        nonlocal tar_open_calls
+                        tar_open_calls += 1
+                        return real_tar_open(*a, **kw)
+
+                    OB.git = count_git
+                    OB.tarfile.open = count_tar
+                    try:
+                        OB.main(["judge", "--store", str(store)])
+                    finally:
+                        OB.git = real_ob_git
+                        OB.tarfile.open = real_tar_open
+
+                    pass2_git_logs[n] = git_log_calls
+                    pass2_tar_opens[n] = tar_open_calls
+
+                    # Safety check (on N=3): land untracked_0.txt on origin/main -> pass 3 prunes ONLY that bundle
+                    if n == 3:
+                        (seed / "untracked_0.txt").write_text("unique file 0\n")
+                        git(seed, "add", "untracked_0.txt")
+                        git(seed, "commit", "-q", "-m", "land untracked_0")
+                        git(seed, "push", "-q", "origin", "HEAD:main")
+                        OB.main(["prune", "--store", str(store), "--apply"])
+                        remaining = sorted(os.listdir(store))
+                        check("20261210T0000000Z-UNLANDED_0" not in remaining and len(remaining) == 2 * n - 1,
+                              "orphan-bundles-skip-unchanged-between-passes: landing file on origin/main prunes only "
+                              f"that bundle (remaining={len(remaining)}, want {2 * n - 1})")
+    finally:
+        OB.REPO = orig_repo
+
+    check(pass2_git_logs[3] == pass2_git_logs[12] and pass2_git_logs[12] == 0,
+          f"orphan-bundles-skip-unchanged-between-passes: pass-2 history git logs stay 0 for N=3 and N=12 "
+          f"(got {pass2_git_logs})")
+    check(pass2_tar_opens[3] == pass2_tar_opens[12] and pass2_tar_opens[12] == 0,
+          f"orphan-bundles-skip-unchanged-between-passes: pass-2 tar opens stay 0 for N=3 and N=12 "
+          f"(got {pass2_tar_opens})")
+
+
+def t_already_held_clones_skip_git_state():
+    now = time.time()
+    real_ctime = R.CTIME_COUNTS
+    R.CTIME_COUNTS = False
+    try:
+        with tempfile.TemporaryDirectory(prefix="selftest_wb_held_") as tds:
+            td = Path(tds)
+            origin, _ = make_origin(td)
+            corpus = make_corpus(td, now)
+            root = td / "scratch"
+            seat = root / "S"
+            seat.mkdir(parents=True)
+            held = seat / "held_clone"
+            dirty = seat / "dirty_clone"
+            git(td, "clone", "-q", str(origin), str(held))
+            git(td, "clone", "-q", str(origin), str(dirty))
+            (dirty / "untracked.txt").write_text("keep me\n")
+            age_tree(held, 48 * 3600)
+            age_tree(dirty, 48 * 3600)
+            # Name held_clone in open item's recent ledger note
+            shard = corpus / "infrastructure/state/ledger/events/BENCH.jsonl"
+            recent_ts = dt.datetime.fromtimestamp(now - 60, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            with open(shard, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({
+                    "seat": "BENCH", "event": "note", "id": "ITEM_OPEN",
+                    "ts": recent_ts, "text": f"using {held}",
+                }) + "\n")
+            (td / "state").mkdir()
+            (td / "tr").mkdir()
+
+            with env_override(SCRATCH_REAP_ROOTS=str(root), SCRATCH_REAP_SCAN=str(root),
+                              SCRATCH_REAP_CORPUS=str(corpus), SCRATCH_REAP_STATE=str(td / "state"),
+                              SCRATCH_REAP_MIRRORS=str(origin), SCRATCH_REAP_TMP="",
+                              SCRATCH_REAP_TRANSCRIPTS=str(td / "tr"), SCRATCH_REAP_PROTECTED=str(td / "protected")):
+                R._CORPUS = R._VOCAB = R._ENDED = R._LAST = None
+                if hasattr(R, "_reset_corpus_cache"):
+                    R._reset_corpus_cache()
+                real_live, real_borrows, real_cs = R.Live, R.Borrows, R.clone_state
+                R.Live = lambda t: type("L", (), {"taken": t, "blind": [], "other_uid": 0, "users": lambda self, p: []})()
+                R.Borrows = lambda: type("B", (), {"taken": now, "hold": [], "blind": [], "of": lambda self, p: []})()
+                cs_calls: list[str] = []
+
+                def counting_cs(c):
+                    cs_calls.append(str(c))
+                    return real_cs(c)
+
+                R.clone_state = counting_cs
+                try:
+                    ctx = R.Ctx(now)
+                    rows = {Path(r["path"]).name: r for r in R.judge_all(ctx)}
+                finally:
+                    R.Live, R.Borrows, R.clone_state = real_live, real_borrows, real_cs
+                    R._CORPUS = R._VOCAB = R._ENDED = R._LAST = None
+                    if hasattr(R, "_reset_corpus_cache"):
+                        R._reset_corpus_cache()
+
+            check(rows["held_clone"]["verdict"] == "REFUSE" and str(held) not in cs_calls,
+                  f"already-held-clones-skip-git-state: ledger-held clone skips clone_state() (calls={cs_calls})")
+            check(rows["dirty_clone"]["verdict"] == "ARCHIVE" and str(dirty) in cs_calls,
+                  f"already-held-clones-skip-git-state: unheld dirty clone runs clone_state() and archives "
+                  f"(verdict={rows['dirty_clone']['verdict']})")
+    finally:
+        R.CTIME_COUNTS = real_ctime
+
+
+def main() -> int:
+    t_ledger_shards_read_once_per_pass()
+    t_unchanged_folders_skipped_on_second_pass()
+    t_orphan_bundles_skip_unchanged_between_passes()
+    t_already_held_clones_skip_git_state()
+    print(f"selftest_scratch_reap_work_bounds: {'FAIL ' + str(len(FAILS)) if FAILS else 'PASS'}")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

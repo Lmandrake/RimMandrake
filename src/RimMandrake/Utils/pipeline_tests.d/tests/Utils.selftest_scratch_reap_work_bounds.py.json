@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_work_bounds.py",
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "src/RimMandrake/Utils/orphan_bundles.py",
+    "design/specs/2026-12-12-reaper-work-bounds/boundary.md"
+  ],
+  "seconds": 10
+}

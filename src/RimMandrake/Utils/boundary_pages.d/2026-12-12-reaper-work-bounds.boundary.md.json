@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-reaper-work-bounds/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scratch_reap_work_bounds.py"
+}
