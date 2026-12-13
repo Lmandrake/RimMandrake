@@ -13105,3 +13105,31 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `work_router.py`, `selftest_work_router.py`, and `selftest_provider_order_leaves_out_provider.py`. `boundary_check.py` covers 52 of 52 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `work_router.py` across all 12 boundary pages. `selftest_work_router.py` passed 58 promises, `selftest_provider_order_leaves_out_provider.py` passed 17 promises standalone and under foreign env, and `selftest_art_passes_game_pause.py` passed 9 tests. Verified `ORDER_OUT_HOURS = 24`, `provider_out`, `stale_order`, `lift_argv`, and `lift_left_orders` match the boundary page. No broken promise, test gap, wrong page claim, or waste found. Marked clean (`RESULT: 6 left of 2668 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE fresh-read-beside-and-true-reading-ring (2 files)   Sun Dec 13 12:25:38 PST 2026
+- files: src/RimMandrake/rimflow/selftest_fresh_read_beside.py, design/specs/2026-11-29-true-reading-ring/boundary.md
+- result: CLEAN
+- what: Read `selftest_fresh_read_beside.py` (1,672 lines) whole beside `design/specs/2026-12-01-fresh-read-beside-run/boundary.md`. `boundary_check.py` covers 28 of 28 promises, and `selftest_fresh_read_beside.py` passed 59 tests standalone and under foreign env. Read `design/specs/2026-11-29-true-reading-ring/boundary.md` (113 lines) whole beside `selftest_true_reading_ring.py`. `boundary_check.py` covers 11 of 11 promises, and `selftest_true_reading_ring.py` passed standalone and under foreign env. `style_door.py` reads `RESULT: GREEN` on both files. No broken promise, test gap, wrong page claim, live write, or waste found. Marked both clean.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE reap-mount-lost-found (3 files)   Sun Dec 13 12:25:38 PST 2026
+- files: design/specs/2026-12-13-reap-mount-lost-found/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-13-reap-mount-lost-found.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scratch_reap_mount_lost_found.py.json
+- result: CLEAN
+- what: Read all three files whole beside `src/RimMandrake/Utils/selftest_scratch_reap_mount_lost_found.py` and `Borrows._harmless` in `src/RimMandrake/Utils/scratch_reap.py`. `boundary_check.py` covers 5 of 5 promises, and `style_door.py` reads `RESULT: GREEN`. `selftest_scratch_reap_mount_lost_found.py` passed `ALL PASS` standalone and under foreign env, covering mount-root root-owned `lost+found`, non-mount `lost+found`, non-`lost+found` root dirs, same-uid `lost+found`, and root symlinks. Verified `pipeline_tests.d` entry loads cleanly via `shared_lists.read_pipeline_tests` with `scratch_reap.py` in `inputs`. No broken promise, test gap, wrong claim, or waste found. Marked all three clean.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE updated-account-plan-and-control-settings (3 files)   Sun Dec 13 12:25:38 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py, design/specs/2026-11-27-account-line-schedule/boundary.md, src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read updated bytes of `design/specs/2026-11-27-account-line-schedule/boundary.md`, `selftest_account_plan.py` (3,452 lines), and `selftest_control_settings.py` (2,598 lines) after upstream edits landed on `origin/main`. `boundary_check.py` covers 14 of 14, 88 of 88, and 35 of 35 promises, and `style_door.py` reads `RESULT: GREEN` on all three files. `selftest_account_plan.py` passed with `0 FAIL`, including `t_ls_a_reset_read_a_week_ahead_is_the_week_start`, `t_plan_marks_a_step_ended_at_its_reset`, and three new `t_scan_*` checks. `selftest_control_settings.py` passed 43 settings promises, including `t_read_snapshot_and_advancing_resolves_aliases` and `t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans`. No broken promise, test gap, wrong claim, or waste found. Marked all three clean (`RESULT: 0 left of 2668 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
