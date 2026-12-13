@@ -7,7 +7,7 @@ namespace RimMandrake.FlowWorks.Machinery
 	/// Approved footprints, turning rules, port geometry per rotation, rebuild-over-ruin matching, and player-facing
 	/// "Refurbished" naming check for the four industrial liquid works:
 	///   - Pumping station:    3x3, fixed facing (rotatable=false), reach 6
-	///   - Tar refinery:       2x4, rotatable=true
+	///   - Tar refinery:       4x2 (long side south), rotatable=true
 	///   - Desalination plant: 4x3, rotatable=true
 	///   - Detox works:        3x3, fixed facing (rotatable=false)
 	/// Verse-free: compiled into Source/SelfTest (WorksFootprintChecks.cs).
@@ -26,7 +26,7 @@ namespace RimMandrake.FlowWorks.Machinery
 		public static readonly WorksSpec[] ApprovedSpecs =
 		{
 			new WorksSpec { BaseName = "RM_PumpingStation", Width = 3, Height = 3, Rotatable = false, Reach = 6 },
-			new WorksSpec { BaseName = "RM_TarRefinery",    Width = 2, Height = 4, Rotatable = true,  Reach = 0 },
+			new WorksSpec { BaseName = "RM_TarRefinery",    Width = 4, Height = 2, Rotatable = true,  Reach = 0 },
 			new WorksSpec { BaseName = "RM_DesalPlant",     Width = 4, Height = 3, Rotatable = true,  Reach = 0 },
 			new WorksSpec { BaseName = "RM_DetoxWorks",     Width = 3, Height = 3, Rotatable = false, Reach = 0 },
 		};

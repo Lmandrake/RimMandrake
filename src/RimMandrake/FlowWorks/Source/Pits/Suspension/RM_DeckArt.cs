@@ -499,16 +499,13 @@ namespace RimMandrake.FlowWorks.Pits
 					continue;   // an inner lane edge has no rail
 				}
 				Vector3 line = edge + side * (sw * sg);
+				Vector3 flare = side * (x.braceOut * sg);
 				bool over = RM_SuspensionMath.RopeOverPawns(sideZ, sg);
-				runs.Add((line + a * k, H, line + a * (k + 1), H, x.railThick, over));           // the top rail
+				runs.Add((line + flare + a * k, H, line + flare + a * (k + 1), H, x.railThick, over)); // top rail outside the deck
 				foreach (double s in RM_DeckArtMath.RailPosts(k, x.railPitch, last))
 				{
 					Vector3 p = line + a * (float)s;
-					runs.Add((p, 0f, p, H + x.railThick * 0.5f, x.railThick, over));            // a post
-					if (x.braceOut > 0f)
-					{
-						runs.Add((p + side * (x.braceOut * sg), 0f, p, H * 0.5f, x.railThick * 0.7f, over));   // a knee brace
-					}
+					runs.Add((p, 0f, p + flare, H + x.railThick * 0.5f, x.railThick, over)); // the post leans out to meet it
 				}
 			}
 			float shadowY = AltitudeLayer.Building.AltitudeFor() - Altitudes.AltInc;

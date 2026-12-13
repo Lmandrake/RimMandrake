@@ -2832,6 +2832,17 @@ namespace RimMandrake.FlowWorks.Hose
             HoseLookMats hm = HoseMaterials.For(r);
             // HOSE_NET_DIAGNOSE_HALF_HOSE_HALF_PIPE: a pipe's link is the pipe run on in its own straight tile, never hose cloth
             bool pipe = HoseJoints.FeedIsPipe(r.portKind);
+            if (pipe)
+            {
+                // His picked feed continues under the reel to its base centre, in every look and facing.
+                // A stored reel's nozzle belongs to the laid hose; the pipe feed uses the underside of the body.
+                V2 centre = r.Rect.Centre, port = r.portContact.Centre;
+                V2 jog = r.portSide.X != 0 ? new V2(port.X, centre.Z) : new V2(centre.X, port.Z);
+                path = new List<V2> { port };
+                if (V2.Dist(port, jog) > 1e-6) path.Add(jog);
+                path.Add(centre);
+                onNozzle = false;
+            }
             Material m = pipe ? RimMandrake.FlowWorks.Machinery.SectionLayer_RM_PipeCentreStubs.StraightMat(r.Port(), true) : hm.Flat(1f);
             if (m == null || path.Count < 2) return;
             V2 from = path[0], to = path[path.Count - 1];

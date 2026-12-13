@@ -64,7 +64,7 @@
             <li>RM_Liquid_Tar</li>
           </liquids>
           <radius>10</radius>
-          <size>(2,4)</size>
+          <size>(4,2)</size>
         </li>
       </validators>
     </genStep>
