@@ -69,3 +69,6 @@ His words, 2026-11-24 (OWNER:1795565769863524396): *"Include all polish items to
   - the he_soil crater bowl sits about one cell east of the blast cell (two judges); cause not traced.
   - a centre object (IED graphic or a debris bit) is missing in 2 of 10 IED fire frames; no bar reads it.
   - the muffalo beside the IED pad reads as a flat charcoal silhouette 300 ticks after the blast (judge 4); not traced (Ignition's soot or the game's silhouette draw); our own soot reads absent.
+  - Creature Behaviors' canopy ground tint stays up to 2000 ticks over ground whose trees were felled or cleared (its shade grid recomputes on a timer, and a plant despawn asks for no recompute); in the game frame it sits under the blast, but a player sees shade where no tree stands (visit 2, run five). Another mod's polish.
+  - the dying fireball edges read olive (judges 7 and 9); the clods read as square specks at play zoom; the antigrain's debris stays bunched near the centre (judges 8 and 9).
+  - the EMP pad: the game frame shows a grey-white cloud that the off-screen capture does not draw (judges 8 and 9); no bar reads EMP smoke.
