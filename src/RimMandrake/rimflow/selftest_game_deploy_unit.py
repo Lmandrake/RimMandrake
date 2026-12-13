@@ -78,7 +78,8 @@ class World:
                           MATURATION_DEPLOY_PLAN="%s %s" % (sys.executable, plan), FAKE_PLAN_SLEEP="0")
         os.environ.pop("FAKE_DH_FAIL", None)
         self.reserved = lambda games: {}     # a tick reads no live lock file: a case that tests the reservation says which
-        self.cfg = dict(SD.load_cfg(), advancing=[P, F], ingame_enabled=True, max_live=5, game_instances=["a", "b"])
+        self.cfg = dict(SD.load_cfg(), advancing=[P, F], ingame_enabled=True, max_live=5, game_instances=["a", "b"],
+                        host_games=[])     # this machine's two games only: the shipped setting also offers SteveDesktop's
         self.started, self.active, self.stale, self.held = [], {}, None, {}
         self.rec, MD.DH.read_record = MD.DH.read_record, lambda unit, root=None: None
         self.procs, self.live = [], {}
