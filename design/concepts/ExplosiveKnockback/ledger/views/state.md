@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":69584,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=b34ad28dd3ee5b9b431e87449b24f98c32fc5e21d5aa16029e64c210381a1e1b -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":70252,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=112c94b9f145de24c281c56b3a960322f2aed371a7cb217cfb78b64115ce608a -->
 # ExplosiveKnockback — mod ledger packet
-version 0.3.0 · stage in_game · 871 events in 32 shards · reducer 1
-holder lease run-1797122896, token 41, last active 2026-12-13T00:49:23Z
+version 0.3.0 · stage in_game · 873 events in 32 shards · reducer 1
+holder lease run-1797148551, token 43, last active 2026-12-13T07:57:46Z
 holder session be5f754f-6cd8-46c9-8f26-a103aae3f163, context 499805 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1797074301, 2026-12-12T11:40:48Z)
@@ -247,6 +247,6 @@ spend recorded: USD 178.61, 171672717 tokens
 - claimed fixes in brief: 2 on one line (name and sha), their claim, test and fix by `show`
 - open findings in brief: the oldest 41 on one line, their fix and accept by `modledger.py show --mod ExplosiveKnockback <subject>`
 - his answers and the bars' texts in brief (cut at 160 and 60 chars)
-- the full history: 871 events (views/history.md; never read whole)
+- the full history: 873 events (views/history.md; never read whole)
 
-cursor: t=2026-12-13T07:48:14Z.1797148094544272454 (modledger.py since --mod ExplosiveKnockback t=2026-12-13T07:48:14Z.1797148094544272454 prints what changed after this packet)
+cursor: t=2026-12-13T07:57:53Z.1797148673551653208 (modledger.py since --mod ExplosiveKnockback t=2026-12-13T07:57:53Z.1797148673551653208 prints what changed after this packet)
