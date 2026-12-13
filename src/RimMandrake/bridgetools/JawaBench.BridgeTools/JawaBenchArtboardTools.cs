@@ -54,7 +54,7 @@ namespace JawaBench.BridgeTools
         internal static bool Installed;
         internal static string InstallError;
         internal static int Token;
-        internal static bool ToFrame;      // target "frame": read the game's own end-of-frame render (an experiment)
+        internal static bool ToFrame;      // target "frame": read the game's own end-of-frame render (the truthful look)
         private static bool _attempted;
 
         internal static void Install()
@@ -498,10 +498,16 @@ namespace JawaBench.BridgeTools
                 "its things are queued by the game's own MapUpdate. Returns the exact cell->pixel mapping: u = ax*X + bx, " +
                 "v = az*Z + bz (X,Z world cell coordinates, v down), and origin_px = pixel of world corner (0,0) in the " +
                 "artboard board-JSON 'camera' convention. Needs frames to advance: if the game window is minimised with " +
-                "Run-in-background off this times out and says so. Selection brackets are cleared first (clearSelection).",
+                "Run-in-background off this times out and says so. Selection brackets are cleared first (clearSelection). " +
+                "WARNING: the default off-screen render (target 'texture') does not order every layer as the game's own " +
+                "frame does: an alpha-blended layer (another mod's flat tint, debris) can land over an additive glow, a " +
+                "screen-distortion fleck shows the main screen's image, and sun shadows are missing (ExplosiveKnockback " +
+                "visit 2 of 0.3.0: 10.8% grey over a blast where the game frame shows 0.0%). For a look at glow, flashes " +
+                "or distortion use target 'frame', which reads the game's own render of one frame with the camera on the rect.",
             ResultDescription =
                 "success, path, ppc, rect{x,z,w,h}, frame[W,H], origin_px[u0,v0], mapping{ax,bx,az,bz}, frameArmed, " +
-                "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes.")]
+                "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes; target " +
+                "'frame': success, path, target, frameRendered, screen[w,h].")]
         public static async Task<object> ArtboardCapture(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,

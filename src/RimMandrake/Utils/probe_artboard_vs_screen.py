@@ -17,7 +17,10 @@ Reading, per site: the share of flat light-grey pixels in each picture (each cha
 A site whose capture shows under 20% near-white pixels showed no flash: could not look.
 Exit 0 when every site's capture is within 0.3 points of its game frame (the capture shows what a player sees); 1 when a
 capture reads 2% or more while its game frame reads under 0.3% (the fault); 2 could not look, or between.
-Readings on 2026-12-13 (Steve2, the fault present): game frame 0.02, 0.04, 0.04%; capture 10.84, 10.89, 10.85% (exit 1).
+Readings on 2026-12-13 (Steve2): target texture, game frame 0.02, 0.04, 0.04% and capture 10.84, 10.89, 10.85% (exit 1);
+target frame (the camera moved onto the rect, the game's own end-of-frame render read): game frame 0.01-0.03%, capture
+0.00-0.01% (exit 0). So the fault is the off-screen cam.Render() into a RenderTexture; an HDR target did not change it
+(the camera is not HDR) and a mid-frame backbuffer read is unreadable (all 0).
 
 Run from the repo root with python.exe, game paused on a map:
     python.exe src\\RimMandrake\\Utils\\probe_artboard_vs_screen.py --out D:\\RimTest\\data\\scratch\\artboard_vs_screen --z 140
@@ -79,6 +82,8 @@ def main(argv=None):
     ap.add_argument("--z", type=int, default=140)
     ap.add_argument("--x", type=int, default=30)
     ap.add_argument("--n", type=int, default=3)
+    ap.add_argument("--target", choices=("texture", "frame"), default="texture",
+                    help="the capture's target: texture (its off-screen render, the fault) or frame (the game's own render)")
     a = ap.parse_args(argv)
     from PIL import Image
     from rimbridge_client import RimBridge, resolve_endpoint
@@ -105,7 +110,7 @@ def main(argv=None):
             screen = screen_cut(rb, cx, cz, "probe_artboard_vs_screen_%d" % cx, Image)
             path = "%s_%d.png" % (a.out, cx)
             shot = rb.call("jawa/artboard_capture", {"x": cx - 4, "z": cz - 4, "w": 9, "h": 9, "ppc": 64, "frames": 4,
-                                                      "path": path, "timeoutMs": 60000}) or {}
+                                                      "path": path, "timeoutMs": 60000, "target": a.target}) or {}
             rb.call("jawa/safe_advance", {"ticks": 300})
             if isinstance(screen, str) or not shot.get("success") or not os.path.exists(local(path)):
                 print("COULD NOT LOOK site %d,%d: %s" % (cx, cz, screen if isinstance(screen, str) else "capture refused"))
