@@ -2291,6 +2291,11 @@ def scene_three_looks_rows(t):
             t.session.call("jawa/screenshot_mode", enabled=False)
 
 
+POWER_ON_WAIT = 2500     # ticks, sc_marks_agree: the longest wait for a fed consumer to switch on (~100-170 ticks measured on the full
+                         # list, skills/live-debugging-proof-harness; 600 read live here), x10 and more; the danger: a scene that
+                         # waits forever on a machine that never switches on
+
+
 def _net_feeds(pn):
     """True when a jawa/power_net reply shows the thing on a net with a power source and no deficit. The reply has no
     `powerOn` (it answers powerOnBefore/powerOnAfter, and a trader's PowerOn is set by the net's own tick): a read of
@@ -2310,17 +2315,26 @@ def scene_marks_agree(t):
     with t.component("start_marks_agree"):
         if _live(t):
             ms = _start(t, "sc_marks_agree")
+            # The scene's own ground: buildings that stand there are not its (visit 1, 2026-12-13: on a shared modcheck map the
+            # smelter ran on sc_forge_plasteel's conduit row and cells, and the cut of the scene's own cell cut nothing).
+            t.bridge_call("jawa/destroy_batch", rects="%d,%d,36,20" % (x - 18, z - 10), categories="Building")
             _floor(t, FACTORY_FLOOR, x - 14, z - 6, 28, 12)
+            # one net: the scene's cell at (x-14, z+4) and a conduit row to the emanator, laid before the machines (a machine
+            # takes the nearest transmitter standing when it spawns)
+            st["src"] = _build(t, "VanometricPowerCell", x - 14, z + 4)
+            _many(t, [(CONDUIT, cx, z + 4) for cx in range(x - 13, x - 3)])
             st["s"] = _build(t, _line(t, ms, "smelter")["refurbished"], x - 10, z)
             st["e"] = _build(t, _line(t, ms, "emanator")["refurbished"], x - 4, z)
             st["k"] = _build(t, _line(t, ms, "smelter")["kludged"], x + 3, z)
             st["c"] = _build(t, _line(t, ms, "powercell")["refurbished"], x + 10, z)
-            for d in ("VanometricPowerCell",):
-                st["src"] = _build(t, d, x - 14, z + 4)
             t.bridge_call("jawa/comp_set", thing=st["k"], comp="Breakdownable", member="brokenDownInt", value="true")
-            pn = t.bridge_call("jawa/power_net", thing=st["s"]) or {}
-            if not _net_feeds(pn):
-                raise ExpectationFailed("start: the Refurbished smelter is not on a net that its source feeds: %s" % str(pn)[:200])
+            t.wait_ticks(60)
+            src_net = ((t.bridge_call("jawa/power_net", thing=st["src"]) or {}).get("net") or {})
+            for k in ("s", "e"):
+                pn = t.bridge_call("jawa/power_net", thing=st[k]) or {}
+                if not _net_feeds(pn) or (pn.get("net") or {}) != src_net:
+                    raise ExpectationFailed("start: the %s is not on the net of the scene's own cell: %s / cell %s"
+                                            % ("Refurbished smelter" if k == "s" else "Refurbished emanator", str(pn)[:200], src_net))
             seen = str(t.bridge_call("jawa/inspect_string", thingIds=st["k"]))
             if "broken" not in seen.lower():
                 raise ExpectationFailed("start: the Kludged smelter is not broken down: inspect %s" % seen[:600])
@@ -2329,13 +2343,31 @@ def scene_marks_agree(t):
     def text(tid):
         return str(t.bridge_call("jawa/inspect_string", thingIds=tid)).lower()
 
+    def power_on(tid):
+        """CompPowerTrader.PowerOn, the condition under which the game draws the no-power mark (CompPowerTrader.PostDraw draws
+        it while PowerOn is false): jawa/power_net answers it as powerOnBefore when nothing is forced. None when unread. The base
+        game's text never says "no power" (read on a cut net, visit 1, 2026-12-13: "Power needed: 330 W / Grid excess: 0 W"),
+        so a text read alone passed a powered machine and failed every cut one."""
+        on = (t.bridge_call("jawa/power_net", thing=tid) or {}).get("powerOnBefore")
+        return on if isinstance(on, bool) else None
+
     with t.component("marks_match_power_state"):
         if _live(t):
             for k in ("s", "e", "k", "c"):
                 t.screenshot(name="wm_marks_%s" % k)
             bad = []
-            if "no power" in text(st["s"]) or "no power" in text(st["e"]):
-                bad.append("a powered machine reads no power")
+            # a consumer is switched on by its net some ticks after the net is fed (read 61 ticks after the build: PowerOn false
+            # on a fed net; at 661: true, the screen showing no mark): wait for it, up to POWER_ON_WAIT ticks, and record how long
+            waited, ons = 0, {k: power_on(st[k]) for k in ("s", "e")}
+            while not all(ons.values()) and waited < POWER_ON_WAIT and all(v is not None for v in ons.values()):
+                t.wait_ticks(100)
+                waited += 100
+                ons = {k: power_on(st[k]) for k in ("s", "e")}
+            t._current.detail = "PowerOn %s after %d ticks of waiting" % (ons, waited)
+            if any(v is None for v in ons.values()):
+                raise ExpectationFailed("UNMEASURED: PowerOn of the powered machines unread: %s" % ons)
+            if not all(ons.values()) or any("not connected" in text(st[k]) for k in ("s", "e")):
+                bad.append("a powered machine shows the no-power mark or reads not connected: PowerOn %s" % ons)
             if "broken" not in text(st["k"]):
                 bad.append("the broken-down smelter does not say so")
             if "power" in text(st["c"]) and "output" not in text(st["c"]):
@@ -2344,12 +2376,16 @@ def scene_marks_agree(t):
                 raise ExpectationFailed("; ".join(bad))
     with t.component("control_cut_net_shows_no_power"):
         if _live(t):
-            t.bridge_call("jawa/power_net", thing=st["src"], forcePowerOn=False)
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (x - 14, z + 4))
+            cut = t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (x - 14, z + 4), categories="Building") or {}
+            if _live(t) and cut.get("destroyed") != 1:
+                raise ExpectationFailed("UNMEASURED: the scene's cell was not cut (destroyed %r): %s" % (cut.get("destroyed"), str(cut)[:160]))
             t.wait_ticks(250)
             t.screenshot(name="wm_marks_cut")
-            if "no power" not in text(st["s"]) and "unpowered" not in text(st["s"]):
-                raise ExpectationFailed("the smelter on a cut net does not read no power: %s" % text(st["s"])[:200])
+            on = power_on(st["s"])
+            if on is None:
+                raise ExpectationFailed("UNMEASURED: PowerOn of the smelter on the cut net unread")
+            if on:
+                raise ExpectationFailed("the smelter on a cut net is still on (no no-power mark): %s" % text(st["s"])[:200])
 
 
 # --------------------------------------------------------------------------- Mod Settings
@@ -3181,7 +3217,10 @@ OLD_SAVE_MAKER = ("python3 src/RimMandrake/Utils/modset_builder.py --tier wrecke
 OLD_SAVE_MACHINES = (("VFEFactory_AutomatedSmelter", -12, 0), ("VFEFactory_Autoloom", -2, 0), ("VFEFactory_Autofarmer", 10, 0),
                      ("VanometricPowerCell", 20, -2), ("PsychicEmanator", 17, 2))
 # Every powered machine stands within 6 cells of the conduit row at z - 3 (the game's power connector reach; scene_levels_do_their_work
-# reads its machines connected at 5 cells).
+# reads its machines connected at 5 cells). The maker lays the conduit row BEFORE the machines: a machine connects to the nearest
+# transmitter standing when it spawns, and with the row laid after them the emanator took the vanometric cell beside it as its
+# parent (the save: parentThing Thing_VanometricPowerCell), a link that every load of the save, with this mod or without it, read
+# "not connected to any PowerNet" (visit 1, 2026-12-13), so sc_old_save failed on the save, not on the mod.
 OLD_SAVE_WORK_TICKS = 2500              # one in-game hour after the load: the machines tick and the log is read after it
 LOAD_ERROR_NEEDLES = ("Could not resolve", "Could not find", "Could not load", "Exception", "compressed", "shortHash")
 
@@ -3214,7 +3253,7 @@ def _old_save_read(t, want):
     return bad
 
 
-@suite.chain("make_old_save")
+@suite.chain("make_old_save", without_mod=True)
 def make_old_save(t):
     """The maker of sc_old_save, on the tier without this mod: a powered colony of OLD_SAVE_MACHINES on factory floor, saved as
     OLD_SAVE_NAME. Its start refuses to run with this mod loaded (the save would not be one made before the mod)."""
@@ -3230,11 +3269,11 @@ def make_old_save(t):
     with t.component("old_colony_saved"):
         if _live(t):
             _floor(t, FACTORY_FLOOR, x - 16, z - 4, 34, 12)
+            t.bridge_call("jawa/build_batch", faction="player",
+                          ops=";".join("%s:%d,%d" % (CONDUIT, cx, z - 3) for cx in range(x - 16, x + 22)))
             ids = {}
             for defname, dx, dz in OLD_SAVE_MACHINES:
                 ids[defname] = _build(t, defname, x + dx, z + dz)
-            t.bridge_call("jawa/build_batch", faction="player",
-                          ops=";".join("%s:%d,%d" % (CONDUIT, cx, z - 3) for cx in range(x - 16, x + 22)))
             for cx in (x + 22, x + 23, x + 24):
                 _build(t, "VanometricPowerCell", cx, z - 2)
             t.wait_ticks(250)
@@ -3281,7 +3320,7 @@ def scene_old_save(t):
             if t._guard() and not r.get("success"):
                 raise ExpectationFailed("UNMEASURED: jawa/drain_log did not answer: %r" % (r,))
             errs = [m.get("text", "") for m in r.get("messages") or []]
-            ours = [e for e in errs if any(n.lower() in e.lower() for n in ERROR_NEEDLES + LOAD_ERROR_NEEDLES)]
+            ours = [e for e in errs if any(n.lower() in e.lower() for n in tuple(ERROR_NEEDLES) + LOAD_ERROR_NEEDLES)]
             t._current.detail = "%d errors logged through the load, %d of them load or mod errors" % (len(errs), len(ours))
             if ours:
                 raise ExpectationFailed("the log is not clean: %s" % [e[:160] for e in ours[:8]])

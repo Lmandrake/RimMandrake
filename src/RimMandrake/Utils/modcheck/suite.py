@@ -1150,14 +1150,16 @@ class Suite(object):
         # non-taking bridge_call can never be scored PASS or FAIL (see preconditions.py, TestContext.pre)
         self.preconditions = False
 
-    def chain(self, name, tick_cap=None, offline=False, inputs=None):
+    def chain(self, name, tick_cap=None, offline=False, inputs=None, without_mod=False):
         """`tick_cap`: a chain that legitimately needs more in-game time than the default situational session
         cap (60000) declares its own total here; the watch still sweeps every chunk and caps each wait.
         `offline=True`: the chain touches no game (a Python mirror, the C# SelfTest); a targeted live run skips it
         (it runs at T0, before launch) and only `--full` runs it in the live slot.
         `inputs`: what the chain reads beyond its code and the game (globs relative to the mod dir, plus the
         modcheck/gate.py tokens `?glob`, `@mod_hash`, `@closure:<script>`). The known-good gate keys the chain on them;
-        a chain that reads files and declares nothing is never skipped."""
+        a chain that reads files and declares nothing is never skipped.
+        `without_mod=True`: the chain runs on a list WITHOUT this mod (a maker of a save from before the mod); on a kept
+        list a run of only such chains does not require the mod's own packageId loaded (runner.keep_want)."""
         def deco(fn):
             suite = self
 
@@ -1190,6 +1192,8 @@ class Suite(object):
                 self.chain_caps[name] = int(tick_cap)
             if offline:
                 self.offline_chains.add(name)
+            if without_mod:
+                self.__dict__.setdefault("without_mod_chains", set()).add(name)
             if inputs is not None:      # inputs=[] is a declaration too: "reads nothing beyond its code" (modcheck/gate.py)
                 self.chain_inputs[name] = list(inputs)
             return fn

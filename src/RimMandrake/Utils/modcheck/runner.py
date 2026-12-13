@@ -200,6 +200,17 @@ def load_gap(want, running, exact, alias=None):
     return gap
 
 
+def keep_want(package_ids, own_id, chain_names, without_mod_chains, keep):
+    """Pure. The packageIds a run must find loaded: `package_ids`, less the mod's own id `own_id` only on a kept list
+    (keep) when every chain of the run declares without_mod (suite.chain(without_mod=True): a maker of a save from
+    before the mod, which runs on its tier without the mod). A composed list, an empty run, or a run with any other
+    chain keeps every id (selftest_keep_without_mod.py)."""
+    names = list(chain_names or ())
+    if keep and names and own_id and set(names) <= set(without_mod_chains or ()):
+        return [p for p in package_ids if p.lower() != own_id.lower()]
+    return list(package_ids)
+
+
 def verify_loaded_list(package_ids, keep, _client=None, _config_path=None, _roots=None):
     """MODCHECK_SESSION_FIX_STALE_LIST_ACCEPTED: ModsConfig names the NEXT load, so a game already Playing when run()
     composed its list may still be on the PREVIOUS one, and a chain run there certifies the wrong list. Read the
@@ -1893,7 +1904,8 @@ def run(mods, debug=False, dry_run=False, situational=False, policy="abort", tar
             except LaunchGateRefused as e:
                 gate_refused = e
             # a session already Playing may be on the PREVIOUS list (ModsConfig names the next load): never certify it
-            stale = verify_loaded_list(package_ids, keep)
+            stale = verify_loaded_list(keep_want(package_ids, mod_package_id(mod_dir), [n for n, _ in run_this.chains],
+                                                 getattr(run_this, "without_mod_chains", ()), keep), keep)
             if gate_refused is not None:
                 if not stale:
                     raise gate_refused
