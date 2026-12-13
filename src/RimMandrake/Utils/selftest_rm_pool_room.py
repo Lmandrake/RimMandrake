@@ -52,9 +52,12 @@ def run(base, floor, clones=None, slot_rules=None, slots=2, kept_root=None, defa
         env.pop("RM_POOL_ROOM_KEPT")
     if floor is not None:
         env["RM_POOL_FLOOR_GB"] = str(floor)
+    state_file = os.path.join(base, "state", "pool_room.json")
+    if os.path.exists(state_file):
+        os.remove(state_file)
     r = subprocess.run([sys.executable, SCRIPT], env=env, capture_output=True, text=True, timeout=600)
     try:
-        rec = json.load(open(os.path.join(base, "state", "pool_room.json")))
+        rec = json.load(open(state_file))
     except (OSError, ValueError):
         rec = {}
     ok_file = os.path.join(base, "state", "pool_room_ok.json")
@@ -122,14 +125,14 @@ def t_the_media_a_slim_clone_leaves_out_are_scratch_clones():
 
 
 def setup_pool():
-    """The fake pool: one 40 MB full clone, two 10 MB slim clones, a lock, one 30 MB kept tree."""
+    """The fake pool: one 40 MB full clone, 10 MB and 25 MB slim clones, a lock, one 30 MB kept tree."""
     base = S["base"]
-    for i, mb in enumerate((40, 10, 10)):
+    for i, mb in enumerate((40, 10, 25)):
         c = os.path.join(base, "clones", "c%d.det" % i)
         os.makedirs(os.path.join(c, ".git", "info"))
         with open(os.path.join(c, "blob"), "wb") as f:
             f.write(os.urandom(mb * 10**6))
-        if i:                                   # c1, c2: slim clones (scratch_clone.SLIM_PATTERNS), the size a new one is
+        if i:                                   # c1 (10 MB), c2 (25 MB): slim clones; a new clone counts at the smallest (c1)
             sparse(c, "/*\n!*.png\n!*.jpg\n")
     os.makedirs(os.path.join(base, "clones", "c0.det.lock"))           # a lock, not a clone
     os.makedirs(os.path.join(base, "kept", "rm-treecheck-kept-0"))
@@ -157,11 +160,19 @@ def t_the_floor_is_the_pools_floor():
           % rec.get("why"))
     if os.path.exists(okf):
         os.remove(okf)
+    env_floor = round(free + 1.0, 3)
+    rc, rec, okf = run(base, env_floor, slot_rules=rules)
+    check(rc == 1 and rec.get("floor_gb") == env_floor and rec.get("verdict") == "SHORT" and not os.path.exists(okf),
+          "RM_POOL_FLOOR_GB overrides slot_rules.json when both are set (%s)" % rec.get("why"))
+    rc, rec, okf = run(base, "abc", slot_rules=rules)
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec and not os.path.exists(okf),
+          "non-numeric RM_POOL_FLOOR_GB: COULD NOT LOOK, no fallback to slot_rules.json, no count, no ok reading (%s)"
+          % rec.get("why"))
     with open(rules, "w") as f:
         json.dump({"ops": {"disk_brake_free_gb": True}}, f)
     rc, rec, okf = run(base, None, slot_rules=rules)
-    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "a slot_rules.json floor that is no number: COULD NOT "
-          "LOOK (%s)" % rec.get("why"))
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec and not os.path.exists(okf),
+          "a slot_rules.json floor that is no number: COULD NOT LOOK (%s)" % rec.get("why"))
 
 
 def t_the_room_is_read_on_the_pools_disk():
@@ -345,10 +356,15 @@ def t_only_configured_slot_trees_count_toward_the_reserve():
     base = S["base"]
     stale = os.path.join(base, "kept", "rm-treecheck-kept-2")
     os.makedirs(stale)
+    with open(os.path.join(stale, "blob"), "wb") as f:
+        f.write(os.urandom(50 * 10**6))
     try:
-        _, rec, _ = run(base, round(S["free"] - 1.0, 3))
-        check(rec.get("kept_trees_owed_gb") == 0.03,
-              "slot 1 is still owed at 30 MB when stale slot 2 is present (%s)" % rec.get("why"))
+        rc, rec, okf = run(base, round(S["free"] - 1.0, 3))
+        check(rc == 0 and rec.get("kept_trees_owed_gb") == 0.03
+              and "rm-treecheck-kept-2" not in rec.get("kept_trees", {}),
+              "slot 1 is still owed at 30 MB when a 50 MB stale slot 2 is present (%s)" % rec.get("why"))
+        if os.path.exists(okf):
+            os.remove(okf)
     finally:
         shutil.rmtree(stale)
 
