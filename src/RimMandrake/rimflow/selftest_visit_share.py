@@ -344,12 +344,32 @@ def t_a_share_is_no_hand_run():
           % f.get("ingame_runs"))
 
 
+def t_no_share_deploy_at_the_load_line():
+    """2026-12-13: LeaningScrub's share deployed to ArchBig three times in 14 min; each launch after a deploy was
+    refused by Archmagi's load line (1.29 per CPU, line 1.25). A share is decided only under the load line."""
+    c = dict(cfg(), _deploy_unit=True, load_cfg={"machine_load_per_core": 1.25})
+    go, row, _ = decide(c=c, f=facts(machine_load={"load1": 18.07, "load5": 17.9, "load15": 17.0, "cores": 14}))
+    check(go is False and not row.get("share") and not row.get("game_deploy_start") and "load" in (row.get("why") or ""),
+          "no-share-deploy-at-the-load-line: at the line the tick decides no share and starts no deploy (go=%s, why %s)"
+          % (go, row.get("why")))
+    go, row, _ = decide(c=c, f=facts(machine_load={"load1": 9.0, "load5": 9.5, "load15": 9.0, "cores": 14}))
+    check(go is True and row.get("game_deploy_start"),
+          "no-share-deploy-at-the-load-line: under the line the share's deploy starts (go=%s, why %s)" % (go, row.get("why")))
+    go, row, _ = decide(c=c, f=facts(machine_load={"could_not_look": "no reading"}))
+    check(go is True, "no-share-deploy-at-the-load-line: a load that could not be read decides nothing; the launch's own "
+                      "gate still stands (go=%s)" % go)
+    go, row, _ = decide(c=c, f=facts(machine_load={"load1": 30.0}))
+    check(go is True, "no-share-deploy-at-the-load-line: a reading with a field missing decides nothing and raises "
+                      "nothing (go=%s)" % go)
+
+
 def main():
     for t in (t_a_free_game_takes_undecided_checks, t_no_free_game_no_share, t_decided_checks_never_shared,
               t_decided_checks_never_shared_from_the_visit_rows, t_one_share_per_game_per_visit,
               t_off_switch_and_writers, t_the_share_launches_with_its_checks, t_the_share_deploys_its_game_first,
               t_the_share_brief_bounds_the_run, t_launch_mod_runs_the_share_beside_its_driver,
-              t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run):
+              t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run,
+              t_no_share_deploy_at_the_load_line):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a raise is that promise's FAIL, the others still run

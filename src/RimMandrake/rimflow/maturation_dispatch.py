@@ -6149,6 +6149,18 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
             return no("no positive ingame_cap_tokens")
         if live_total is None or live_total >= int(cfg.get("max_live", 2)):
             return no("no run slot (%s live, the most is %s)" % (live_total, cfg.get("max_live", 2)))
+        # the share's run starts on this machine, beside the game: at the load line its launch is refused, and a deploy
+        # before a refused launch holds the game for nothing (2026-12-13: three deploys of one share in 14 min)
+        ml = f.get("machine_load")
+        if isinstance(ml, dict):
+            import machine_line as MLN
+            try:
+                over, lwhy = MLN.over_line(ml, cfg.get("load_cfg"))
+            except (KeyError, TypeError, ValueError):       # a reading with a field missing gives no verdict
+                over, lwhy = None, None
+            if over:
+                return no("this machine is at its load line, so the share's launch would wait; no deploy before it (%s)"
+                          % lwhy)
     n, vid = f.get("visit"), "%s#%s" % (f.get("version"), f.get("visit"))
     held = held_games(drivers, games_of)
     games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
