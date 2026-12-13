@@ -12940,3 +12940,13 @@ Outcome: CLEAN
 - what: Read all four files whole beside `scene_names.py`, `scene.py`, `scene_fake.py`, `selftest_scene_library.py`, `polish.md`, and the C# bridge tools. All typed `s.act` verbs, `s.focus`, and `s.shot(screen=True)` match their C# tool signatures and contract pages. `code_review_status.py check` reads `CLEAN` on `scene.py` and `scene_names.py`, `selftest_scene_library.py` passes (22/22 and 64/64), and `selftest_scene_stage_station.py` passes (7/7). Found Reason 2 test gaps in `selftest_scene_conversion.py`. `t_contract_refuses_a_tap_that_is_not_built` never tested `CONDITION_TOO_LARGE` for trees over 64 nodes (`a-condition-names-only-what-is-recorded`). `t_every_staging_verb_refuses_a_cut_def` never tested `s.act.place` refusing a cut `stuff` (`a-cut-def-is-refused-by-every-staging-verb`). `t_moat_plays_to_its_end` also did not check distinct non-empty act request ids (`every-act-has-a-request-id`). Added those tests in `selftest_scene_conversion.py`, updated its docstring count to 21, and added a `shot.md` `screen=True` polish line to `polish.md`. Confirmed both planted faults fail and real code passes (21/21 standalone and under foreign env, 4/4 mutants, `style_door.py` GREEN). Landed the fix as `58cbbfc46f1d` and marked all four files clean (`RESULT: 0 left of 2657 matched`).
 - landed: main 58cbbfc46f1d (test-gap fix and `polish.md`); main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sun Dec 13 09:27:30 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2c09aa8ae0 -> 2c09aa8ae0`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2657 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No job remains across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
