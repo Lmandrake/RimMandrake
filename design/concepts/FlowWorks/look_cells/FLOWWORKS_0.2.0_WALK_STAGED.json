@@ -1,398 +1,398 @@
 {
  "cells": {
   "1": {
-   "hash": "c629a16ba47ef1de32dcd22a09e86c0baa14bf1085e4d41d1d44a31a998377ac",
+   "hash": "0380047e92bdf74d67f745ba8ed232b40888a5adfa682b44dd4adc3e5cc061ec",
    "name": "very large pit, many shapes"
   },
   "10": {
-   "hash": "9b52d2625a6a540d92ee47e3718c9e17ec5e75ce0a88d7c76649580271283014",
+   "hash": "c53a4e81f9696c3743c17f0fb45382836dbab283f7d4f67f7cad30fddbbc1f3a",
    "name": "0.5 m of water"
   },
   "11": {
-   "hash": "c55a4ed893b82fb780a93f029302017d68a30a89b8af8a6c5f9f017a4382cc42",
+   "hash": "5d8b2beba7f5cb0a7cad35da3388dbe34a9469eede819f37b5cb250ed42caae6",
    "name": "1 m of water"
   },
   "12": {
-   "hash": "31c2757bf07a87597f2d9a3be723c4e66bcf567eef78e976cc1a5038195d4074",
+   "hash": "57066a97ee1a44e76732abf71777c747c2fdd39ec24cfd4f3c9970a48f68f441",
    "name": "1.5 m of water"
   },
   "13": {
-   "hash": "1f4e0a1d9f527dc87a703e6c5c3f89c1ffa3b9f4d47b8235b0f2554a646c9833",
+   "hash": "7299c882c8c05fa16dd5ca64174107d14b9aaeddd2aff084f13a37dabc74436b",
    "name": "2 m of water"
   },
   "14": {
-   "hash": "15a315f61a78d039738dea103093a3d3c139122eca8fcb95044a0c2e2657c224",
+   "hash": "b310aaddde85faf57fe25ac2cf3262af5cc756f52b56ba9bdb4e08cc2a62e57c",
    "name": "5 m of water"
   },
   "15": {
-   "hash": "5622c36b9fc3ea0ee2b572afb13b01843b6c1f9ec10c6ac18fc9049752ea0374",
+   "hash": "5bfb3d1b469fa870eafe59c4ee1525b8e14137220732befa24833bdd267c5ae9",
    "name": "dry 1 m hole"
   },
   "16": {
-   "hash": "39a21dec2a5ff916167657c39388a7d8283e519d7e64eb5df059fcd03eb30b0c",
+   "hash": "fa60dc93ce4fbc3ed8e206be19dbb82c70f2fe1a7c720164d215ecb13a6859a3",
    "name": "1 m in 1 m hole"
   },
   "17": {
-   "hash": "b46c6937c4c4aa86b296c9d1ce19843ff1c01022060e3aadf07f7d65e784bbd9",
+   "hash": "16e384c2f84d80121cc0ac9152293dd95ec71e7a0dbb91fe251526f9bb646d24",
    "name": "1 m in 2 m hole"
   },
   "18": {
-   "hash": "9f80cba3df123a67f46e30128194346824ab28c7c90b487f6e8d15efb4ac2713",
+   "hash": "874cdd3aa8485a719b39e450efa1e2cee6410f12e016ead4b6e6ce654ac64008",
    "name": "wades in 1 m"
   },
   "19": {
-   "hash": "91ed2cf462ad802fd0e445293404169cdf5c998883ca9095cb1fe9099af696b9",
+   "hash": "16d88721b76256f316baf3d146e4430dd8ad3af972a3a9ba5bb8b68eb74796bb",
    "name": "0.5 m in 4 m"
   },
   "2": {
-   "hash": "ba646ce965c9bbd448725a40e3cb3d2a699c2763a3df20627ad5f53008b468c5",
+   "hash": "fb51ee23d1b774199a49a65a0f156c61b951755f1bf94934dbd496e325914296",
    "name": "dry 0.5 m hole"
   },
   "20": {
-   "hash": "854c61a9bbe79b1ef09306276feb6ee162e84969b7289c36ef8cbc500628a5bb",
+   "hash": "fc67a057a9c85141cfc272c09dc11831a0e37b62569fbbf2a3157b14188efabc",
    "name": "1 m in 4 m hole"
   },
   "21": {
-   "hash": "312ac9fd25d0b8dbf402ad5d6b3fad571259b2f29d535d2e7f3ecf37716db0e2",
+   "hash": "56ac687b9bb5b5788936cf867a63774e7c0e748009ca762ad79b036fa1fe120d",
    "name": "swims in 2 m"
   },
   "22": {
-   "hash": "d36bfeb61a316c448c276566a37a28d50e27449bded9bcafd7fa4977d473c407",
+   "hash": "409b8c0614524e531761cecdeb6bc744ddecfeb02620569ea69ca0bd018ab0b6",
    "name": "six liquids side by side"
   },
   "23": {
-   "hash": "8e10b150d0527f2dc6508c784be6afa402cd177523cafd2a44c9088f232c6058",
+   "hash": "5ded224181d8475afbef5cc5b3cfa55efbf0deedb74f56d42b4a75e4a9039e5d",
    "name": "geyser hot tub"
   },
   "24": {
-   "hash": "7e3460bad461aed040689a28358c8f60f8c8d5f8208be1c8ee358fc2b871d807",
+   "hash": "cee1fd4b93949c7d6439d7305a6d30379127e932e7dbf0b246cff4b275a3e02a",
    "name": "water runs from a pond"
   },
   "25": {
-   "hash": "0b7964038c54c51bfaf5c641b3770a9e0c73392adfda6069dc64148730333fea",
+   "hash": "5c342a4b877a76b9ddee833055ace5bb63084a30fee120044f8209b162ddbb02",
    "name": "crossing slime and water"
   },
   "26": {
-   "hash": "2f2fa066a79df0b3ea5462ae0a3c81ad19d869e48b0dc74cfe4f1523ef1924c5",
+   "hash": "113ba68b77172aff65ce0f16929e6781a523a2ae6530d33d80e795553377133c",
    "name": "sluice shut E-W"
   },
   "27": {
-   "hash": "3b94d990fecff742755e436ec89bfc7f5ae29b075d0ea1d046808b4fe738a70a",
+   "hash": "b59a63878ad05bfb4f779e5f95f09f2dc83edd33f914e1cd06126fbc2f137e5b",
    "name": "sluice shut N-S"
   },
   "28": {
-   "hash": "8c537815601ab7ac6cf235a8910944b4665bd6bc5f326e0b41606081ee68f2b8",
+   "hash": "ac36cf1070f259e65361894aa96165af7183554c481dc1dcf5a93a954f7b4c4a",
    "name": "sluice open"
   },
   "29": {
-   "hash": "25ecc4e153735de6d43f631b083c8cb01411ad66d053cef8eb61a52d03bfa78b",
+   "hash": "3065bac21c8a648123a15e29871ae4f8fafaba07440453612a02fc0af103ba35",
    "name": "grate gate E-W"
   },
   "3": {
-   "hash": "9d27196ef50d3c0a2eeaa317e769001ddd7e55352f2e1156f8eb3afc8e7e9d81",
+   "hash": "0fab1223006c12b87114efb80497d0d3cd816df3885d6c34b60a341eef2085d2",
    "name": "dry 1 m hole"
   },
   "30": {
-   "hash": "b070c7701b588bab3333b28714a67dea6420cf1538ca8619dce7f706b20dfc8e",
+   "hash": "5ab907499605eb612144457ae92bde744be4d424f2ce6126adc628ddff488024",
    "name": "grate gate N-S"
   },
   "31": {
-   "hash": "3b2a1bb9964e1ae4196c6edf383c57155b4455fab29d7e6ee33b2cc25c56041e",
+   "hash": "7c74c66fba0bea2a9863ced9aec9444f1b407f3efc0aeb7b4b22642ecb555220",
    "name": "the moat"
   },
   "32": {
-   "hash": "111d90d47405460443a4f4510a8b058aad6a413045149b4973786eb51a803cde",
+   "hash": "c86d9c11dd0eaf12fd159bbcefcb5d4865bfe818dfec6adbbdbb92f04ac685d8",
    "name": "lowered north"
   },
   "33": {
-   "hash": "15ff3ddda4bc23d37cfbcbc14e4ae25525c880da90aa2e0fa65f317cc71918ab",
+   "hash": "3fbf7d567f9fcea9dba737ad67cb4cc091dbe47c4a8e6f85291279fff977c12d",
    "name": "lowered east"
   },
   "34": {
-   "hash": "479a8a57b254f79ce9eb2e412fc916d09b06c333c5251c552696054ae5b9b634",
+   "hash": "a90504daad3f8a59ab8bec116320d8245cbf1a2721d9bc985060631103652c1b",
    "name": "lowered south"
   },
   "35": {
-   "hash": "371843b8d428f9b35263598ead6f465927073d3d723540d3a001777d869dda4a",
+   "hash": "bb3e0a8100bb8805002cf1b959e291a360ca8aaba712ccc98df36652dcec0ea8",
    "name": "lowered west"
   },
   "36": {
-   "hash": "5e25fee96c2da580191c2d06f40ac7e5c827fc0ae2bd707faa587d1f403c8262",
+   "hash": "8d7e36732943f9d8eb9b35052a57a5e69c96244a304715ceabfe644171a51780",
    "name": "spikes, dry"
   },
   "37": {
-   "hash": "ecac86e7be5c95bda6e671f5316156dadabbdb341dd7b67c211123b34929e8d2",
+   "hash": "1022d32dd43bb8db642939194da6975ed0f2e52d2f3a1bd27f128543d83c02bd",
    "name": "spikes in water"
   },
   "38": {
-   "hash": "e1744008f23e1ee99f1a4e8fead9167dc3f4f6fb5009f0c19e300b4837865301",
+   "hash": "fa9edcbbe867aa8207fc558f8c15f024e5d92bcf5ae8021b89b7406e1af7fc3d",
    "name": "ladder, 2 m pit"
   },
   "39": {
-   "hash": "6bf6930d5e5215e1538feefdd1070f9d70f871fe6c31a4745767ecd43c01e34e",
+   "hash": "b118a69464cf3c0dc6e75a8ee12d725e1372494f997deba2107ec1ad2b4adb37",
    "name": "ladder, 4 m pit"
   },
   "4": {
-   "hash": "5993eb660507aa6ce72ec2f936182703ff1033930e44f179c2c735c722106690",
+   "hash": "16acab92e6a429ee2794cea8e48fbe1c719f34e1614e1c8392d63e3b28b683be",
    "name": "dry 1.5 m hole"
   },
   "40": {
-   "hash": "5ade90dc07307f2e9613ee7a9d832ecc6806e676172062f3fce9d75c70c351a6",
+   "hash": "c6e963f59585ef0b467782c3319c61968d34cb079f3081cc31bd9a031f8b0516",
    "name": "climbing gear"
   },
   "41": {
-   "hash": "eecc4b52f6d7ff487fcf34dd5e01c6367f6b8bc3ad735e0f40ad9b5f3b340a61",
+   "hash": "f644186730a7a7d434571821b4c5095cfa8c0c63a64d4ae937d419c3632386b6",
    "name": "no gear"
   },
   "42": {
-   "hash": "b30fc86df064594bfe0f825bc8a9020515ff6b9f8cbcdaa2b562ead984ed2b81",
+   "hash": "98a54a5565c328f1b7c1b0e7260061d9d17f27d4b13494695e4c26c1b06c4203",
    "name": "covered pit"
   },
   "43": {
-   "hash": "f51874363f48de3747639c5e5beb61070b59dd0b722750a0ea9dfa7483a1faa0",
+   "hash": "cb0b5b649dc2bfc6ea5c1511fb9d25b37639d8d36f9523c830f67f31a8cc4cb3",
    "name": "under scrap lid"
   },
   "44": {
-   "hash": "9a932057cebf4129ea099de7602e27d49ed6c279c8d2a2d5e3277397e833a7bc",
+   "hash": "b5f6d077be3cbb91a2f48bb35c6f162695cf867abfe4a3efe4eebec6e3fec066",
    "name": "under plank lid"
   },
   "45": {
-   "hash": "ac5cb63eb4190bc146c21ebe42f0021aa0a1997a7104cf115d48dd160892551d",
+   "hash": "f8f9069ce77ca5cc8d99e5fc0bebbb3d72cea9e34ed029cf629ed9a6e7e8a18b",
    "name": "under frame lid"
   },
   "46": {
-   "hash": "03fa3542f313bd94ac8fa63cc69d3461e6d6885bed4f22125e659bff7e879430",
+   "hash": "78d0198d2377d840cdf4bdb4a93941b1210523b51325baa9566df8efac419fa6",
    "name": "waist-deep in a trench"
   },
   "47": {
-   "hash": "1108c75c9f8ab9f29cd138b30c622e8901eaed11a1af1f889626f1f36e64f776",
+   "hash": "63edcd38a5e8f6499caa6d1c540805c2cd51a65a72d21a93b6f30fb56b5af1ca",
    "name": "chest-deep in a trench"
   },
   "48": {
-   "hash": "042a655aed1b4bede3d567e9b1ab7eabaebc2259e3c62c7174e26bd948149840",
+   "hash": "be4e225af58d7007ca102952622ea46d85423b81118eabdb4552dfb84c42500a",
    "name": "rope, railings on"
   },
   "49": {
-   "hash": "c9de85a749e1a16041781e77a6b0a2247c1b8bec302a00326cffa0828a79b155",
+   "hash": "584be0c1a70e2439a0935cc00886928dcb798225ef3ad5269933fb951b01f481",
    "name": "rope, railings off"
   },
   "5": {
-   "hash": "7814aa3c5de4742a7b5de132deb9d795b6348c120f7337cae91e02d23e712af2",
+   "hash": "10c8abc97befc6b6851e4bb3898831577a6f71e59616fb3f3063b40a1875fc6b",
    "name": "dry 2 m hole"
   },
   "50": {
-   "hash": "8b6c7352b9348e4b78c713723b813330f9038bec22b65bfdeeb86443f71d4da3",
+   "hash": "7cff45d278e1bbb9cae6c6c74dea99a6f79892d8e273122f8ace6984d9522162",
    "name": "timber, railings on"
   },
   "51": {
-   "hash": "c45d7c7c5d0044b8c620e8a208b4c263a303d60cfd8750edc3d2e6d8373c09a4",
+   "hash": "4f9326b91f146a69a743b438b804e48a7f27ba9dcb074a7a723ddbe087236a23",
    "name": "timber, railings off"
   },
   "52": {
-   "hash": "cd4e476c18646d147ea4c63f59c0365f3671085fd345020131960e880f3c5573",
+   "hash": "4bf03b123783617b0330d8c3068f78e4db755cd483d4a33a4ca1e9d88e33d674",
    "name": "steel, railings on"
   },
   "53": {
-   "hash": "7f9b6918b5af6075a3144112e74baa77bf67c5ce3f340fc2fea63568c6d38e26",
+   "hash": "55fa74c74250599a2179c5db3d9f9a648d794530e16887e549987bd528f2db72",
    "name": "steel, railings off"
   },
   "54": {
-   "hash": "71aa94c6f4148f3ab50f1fbe400751873fcecaa5f04b6b0564c3b49e3a687934",
+   "hash": "5101e720813707a0da9b62ddad3afafbef2bfda9e6f926dbea4ffc06cc9b937b",
    "name": "heavy, railings on"
   },
   "55": {
-   "hash": "f71b6ea3186af1393b4bc3c5e472a1df77278832899b36ff39fabe001b22041b",
+   "hash": "8ade498e7e6519782595e653b4241c8a05eaafde80be3760e55c10236ee57d34",
    "name": "heavy, railings off"
   },
   "56": {
-   "hash": "b6d22a5a831645674041423fe0d5a4f22f1b6a51255b9a3c017c88b8b3b97c50",
+   "hash": "1a0c76ddf45abc6cb4976c11082987a2d599ebf2e776a1f5848f4c11c2c6f1e9",
    "name": "steel grated bridge"
   },
   "57": {
-   "hash": "e51fda2f9819255244173725609e1d99efed9670d4c1ee2e5232ca35d8b32a6e",
+   "hash": "94bd36492ba2c8ee2f4028f1a22e6d7370ae05b332d35eb04f19b27201d368b2",
    "name": "heavy grated bridge"
   },
   "58": {
-   "hash": "a78ddd48dabad208502c11d92abc7b6ac76a04f856f0742cdfed9785ba33417b",
+   "hash": "a361bfa9b776da924155e08b8f5d19a69c59572170020dab70f2c57e147919b0",
    "name": "steel jetty east"
   },
   "59": {
-   "hash": "980e9975d8c9f47623cc78409544ba04af1d5ef74a0ec2fd02c5d6f7d0aaba9d",
+   "hash": "1fbd164fda5e44a6f2865ab52af15542f4c418f495a1ef6f6353df460ffd1297",
    "name": "heavy jetty east"
   },
   "6": {
-   "hash": "172d1f15b2596aaac7e993c5039ded9133a6b2213adfc4e98f7bd54c674de62a",
+   "hash": "458d0de3eb31a30e8c9f1ddd254fdd562de9282dd6c023bbba000f74b6ac7a21",
    "name": "dry 4 m hole"
   },
   "60": {
-   "hash": "632e9586bba699c3b8081399200d6aa759932c50d60a7bc69949141082588f0d",
+   "hash": "51dd057fc3fbe19da2aea01aa4959cdec7a08c74633eafab5187033e5404820c",
    "name": "steel, Scrapper"
   },
   "61": {
-   "hash": "62ad05350e688ec7e5049297d384bfa2ca5135022f00c6d2dd2d7fb7a59f8ef8",
+   "hash": "c0e9dbdc881945898a3a63ff33126966994435c7436289b1a8266c22fb47236b",
    "name": "steel, Industrial"
   },
   "62": {
-   "hash": "2b676a0e77d92db59e19023399d995e5a00015a05cd676dc18697f64e6685704",
+   "hash": "e2b571851b68482b6ba68804993321e2113e2a28b82ad09e555f99e42457393f",
    "name": "steel, Modern"
   },
   "63": {
-   "hash": "748a5858d71747b2feedd961116d835d9ea5230c94ba7e23044207e55371babe",
+   "hash": "04390694e10e87a1c4c9923f4217408c1ba07486520c095fa91513916cfad413",
    "name": "steel, Futuristic"
   },
   "64": {
-   "hash": "5962458d7cd9c369dc5b677949b64afd8bb79fc9eee6e8b31f3fb9593666eb00",
+   "hash": "9a10c2e8faefc4ea5d7b8c29511a9e7ce03730fbfce4c43f5dbbbcaf92f4ee47",
    "name": "N-S Scrapper"
   },
   "65": {
-   "hash": "8ad33218d714a91ebb1d877e145e51b62334f1302190b1d8cf24dca17dc55293",
+   "hash": "d2b32b19d9f6c8c98f991b69c7bd018ec6fc564fd3fb5a425e8ee7bd6e56dce3",
    "name": "N-S Industrial"
   },
   "66": {
-   "hash": "8476075d3763d3de49af82ff57578fdf6391ec305bcdc5155e08f0152faf1ec9",
+   "hash": "785d01372bbf779498c5614860537e6d6fbc00897a3733f37cec78b51f754c49",
    "name": "N-S Modern"
   },
   "67": {
-   "hash": "413b0840caf1b773f8f848e7170413bae613b4865e0dd742816954d11a1669f1",
+   "hash": "8ef8e57b530be723a2dfe513641b37a1dab833a573d1f903f51198ec1f282e77",
    "name": "N-S Futuristic"
   },
   "68": {
-   "hash": "000147d8076d879bc026660d80a97e224842918f1fb763d529a823806f21d241",
+   "hash": "07a34c695936eea575872c3a6b640ae2c4b9d406ecdbe5c46ef31658c9c6603b",
    "name": "N-S rope"
   },
   "69": {
-   "hash": "5125917e4cf40c1d356c5207dca75b8b797ce8dfe363771dfdc09e683becb3ee",
+   "hash": "a822de6cdf412a5b00719b4413459902b2a2c80092201ed6c8aa3e51df202cf0",
    "name": "N-S timber"
   },
   "7": {
-   "hash": "d83fb8a2e0d22314f46540f76f9c931764c5199ff219526bfbce94259c8cd422",
+   "hash": "4dfab4038d7040cfcaf3ca65a980931b13f4ac4e3b249bce55c42ad7123e55d2",
    "name": "dry 8 m hole"
   },
   "70": {
-   "hash": "eca9cab3300f794f6785203614df88029ca5850fef9a8124f665d6ea86f0f1e8",
+   "hash": "a28d6fcef0cd7f6e87822f7fcd51888cc0f651d912d7e4ef69d64e23ba107f6f",
    "name": "N-S steel"
   },
   "71": {
-   "hash": "9e756030651e60c256495109a67ce7abec586928caf4178ab46e1df84fdfa18b",
+   "hash": "8f16db5fd13b366ad538b6a76164e44779a7f698c7a21734306f5d6105b198af",
    "name": "N-S heavy"
   },
   "72": {
-   "hash": "a5f31eeecc4d8ffeae44a8ff864ecf8fdcb96d8f7dbb9b50368bad85820cf936",
+   "hash": "049b269b28c05baf510847691191808fbbee74426544b5dbe8b3c90118013d4c",
    "name": "N-S steel grate"
   },
   "73": {
-   "hash": "a77ff1b7af0096bc01c0302af68bdec0f3b89db12a050dd704acdddd0c8a4623",
+   "hash": "380a707014f42662d41ba3db98ec7168ad996fef2f3ca626b84ffadca18408a3",
    "name": "N-S heavy grate"
   },
   "74": {
-   "hash": "449013e0b81833224018e64d8cdd40b4c8aaf8fa352ba7c56f7356f581f9c607",
+   "hash": "22249e77a0a1b281adc7ab9517c23d77398e0023f2414fcb80d503a60ef6aa98",
    "name": "steel jetty N"
   },
   "75": {
-   "hash": "942ea84f4528712ab60cf0488fb7e648aeddc854cd6c8be7ea28b39e59fee9aa",
+   "hash": "ccb8fe38cfdb2a96794b0e3e8b3aeb94e7bc6a3c38160c4bd1cfc723706daa80",
    "name": "steel jetty S"
   },
   "76": {
-   "hash": "904df0f43a316abdf34aeb0d634dda58565e7ed708f8df3e000f18ebe31ac1e0",
+   "hash": "7ad21014e048b2237d6aee072dddfd376cb94e64e23d8d4192a7bd0345b8b8e5",
    "name": "heavy jetty N"
   },
   "77": {
-   "hash": "ea039bc69a9fb894dec867bde87ffc96edd8132425548b3922fcd871c04fdb9d",
+   "hash": "39d16cb3af7329d6ce685745bb80ed09df130f9d9dc3a43e8b5291daa7f705ff",
    "name": "heavy jetty S"
   },
   "78": {
-   "hash": "57bb929ac8df444115dfb673b6a61781a589cc35ae47a2bbfce1547dcabe8e10",
+   "hash": "ca07f8bb7976fb84c2753262425c831237a675eb203326921bcbce59ff21b4f7",
    "name": "walk under and over a bridge"
   },
   "79": {
-   "hash": "bea6d8a01c655f7defecc9d41cb830442df2525bab77285dd22a3e69d79f82c1",
+   "hash": "2fa06296d45807b09cc2bce2edb5edf273de5875c57d6bcbc8c740c3a8725722",
    "name": "sprinkler, Futuristic"
   },
   "8": {
-   "hash": "47e948713bceaff79b83465993149bf913afef5c4b4d68dc11c833bcd44df64c",
+   "hash": "4a5a7a3d23f299282527f24cc633d04b0c00ef0ef828a567b901d70c154751bc",
    "name": "dig a hole yourself"
   },
   "80": {
-   "hash": "8122d1031f70a9cfa6da35633e29392ee81e1de7e2753123f5c00d2133bcd78e",
+   "hash": "d5034d218ffb4d92577dfe720a34cbf32a7a42100f01506adaec6f779604e2c7",
    "name": "sprinkler, Industrial"
   },
   "81": {
-   "hash": "3dbd4abc2acb3a60adc673de88e4a7cd9947bb8a9c43de5969da49b50aeb0b9c",
+   "hash": "2d7535c330eb1ddce0cf4058f37ce108eb415e485266c8e3729b730d12c9b787",
    "name": "sprinkler, Modern"
   },
   "82": {
-   "hash": "356662e139e722f25f249a9f2612d0d2008676183454571bb0eeceddadf67598",
+   "hash": "8ac19d460342b86989796356e0dd057e60b4789fe0b7571d0dde763c96e63a24",
    "name": "sprinkler, Scrapper"
   },
   "83": {
-   "hash": "9d99f939a2b6215490aa98344debed708bb4dbaf85f8f4d8440a8cc31286bbac",
+   "hash": "03e645a896c53e839083a3c2c2cc60e32b6086e8514de59c0fc35be4e46fe937",
    "name": "a hose beside a pipe"
   },
   "84": {
-   "hash": "780de142b2d79e7432e8fae6cf5d374cc167c8ae87cfa8ecfa2e4fc45052cd74",
+   "hash": "a77adb33312804395cf73c1103b5c31e50efbf08068397e5f1055c54d7a53ae3",
    "name": "light tar under a steel bridge"
   },
   "85": {
-   "hash": "db719ffb1160e8e96a09e0e607111329dd2d5b72e8752357a1494598357b59eb",
+   "hash": "4aef29e67bddf36deba7041ba49fa4758cd08e4ff8818c430ff637b0426306f7",
    "name": "ladder vs weight"
   },
   "86": {
-   "hash": "63d5e825285bef1e39456c3182ce87ec5d801716876be3f515598dcac5944c11",
+   "hash": "e413097d9a874cbcd15c7903968590cf6de9d7659837f166a16d4811ef62ecc2",
    "name": "fill a hole yourself"
   },
   "87": {
-   "hash": "f810f28f9f64c5586283c7023fcde1be8e8ab99a700548e48cdfd6451a4cc41a",
+   "hash": "c18a0bbdc4af045d2de3904b991d2e08ab64ca9e1fdf45e1c41cd0787dcbde68",
    "name": "tank gauges"
   },
   "88": {
-   "hash": "9b57b3347467883e699ec0562dc2fcffde74534024d621018565da00aa326352",
+   "hash": "8c495f93afbc7e0833727d6f8a6e9f7e1689972f0fed549fab846b023a952349",
    "name": "network panel"
   },
   "89": {
-   "hash": "c5d42d48e3960eae6da0095f97745621c8d5338d4b81539560ce9c36c4e1c012",
+   "hash": "55b46439029d76ac1d670247ae1bbfa485926516f329ece19c03ca3ead745edf",
    "name": "two pours"
   },
   "9": {
-   "hash": "28687097346999397655ba055438d06939ba25d100afd3d544e967de8af526c3",
+   "hash": "7a5aae180ae2b71d52215994aa201fbd3df30be7ce9104844a06dd548f7d021c",
    "name": "0.2 m of water"
   },
   "90": {
-   "hash": "6f242fcbbf36a3a26ddccd592691fe29bbc89a2da80198ddacf1a559b890007a",
+   "hash": "8e259a0bc3534cce49c39c8ba8b4e52d10799ca398907c2064e0ecfb16c78a40",
    "name": "bodies under tar"
   },
   "91": {
-   "hash": "2b96fdde6872c270598a52fd8bf45b34f1929126c4ff966f2c9bfc766e49657e",
+   "hash": "b6ef01045675c9bfcc9d5e52136d4cde07de0ed32bdf76b3d3ed337ff378d661",
    "name": "pipe across a pit"
   },
   "92": {
-   "hash": "fd837c5cbf85df75eb5029024d76f166e2e15eddecfd6c0511c096a807b3a256",
+   "hash": "48afdaf52fc12940e4b131cc11f5edeeb4fa50d6c3846d9c3ed6b5598a1061e9",
    "name": "buried pipe in a cut"
   },
   "93": {
-   "hash": "7b9ebbaacbbdb97945e8ef0a0d6bf1ecc585e9fde5debf5d883fbcd1c2689645",
+   "hash": "e3c5747ac982354837578fc6dc1521dfc32c192ff551c5fe0d0114cce67c630a",
    "name": "three fountains"
   },
   "94": {
-   "hash": "c9909d657ed10b4a8334c1745f898d4e5cf68f503564ed26a17efcd7ebbb1c8d",
+   "hash": "d8c3df83739bd72a1ed1eb34b1b0b51702eed37c14049d8132469c9f917be30c",
    "name": "four fountain liquids"
   },
   "95": {
-   "hash": "4fb1f267e5acbf74b290669c66b91c7972dad2a46d69bea18f1b1c1ca774ed97",
+   "hash": "a77a5c328c48d1890a47fab5ba82f6a8672decff6e40aa875937f50b7da1e26c",
    "name": "works, three grades"
   },
   "96": {
-   "hash": "868c230728ca881ec109efdb424a0f485c112e6ebf1d3ebc1099ee72cea2c9be",
+   "hash": "1668b045a92afa688e0f013195d5a883ce478b8e19cc1adce4f73861989ac73e",
    "name": "works turned four ways"
   },
   "97": {
-   "hash": "06261139a3c5073c65450cf051dee02b5031996a156b4076837ef9a7c1801194",
+   "hash": "663e6be8a20749394ecf21ae2a1d9884ded2343621a037a9b1468df05287dc93",
    "name": "five drawbridges"
   },
   "98": {
-   "hash": "e98ecfa59661637cbe86c18a9cb209a3ebacc0b2581674609e6e40df7c36bee2",
+   "hash": "863d970c4c5732ef8eb98aaed1893336ae216738da8813ba42651df4523c3f2f",
    "name": "which liquids dampen the ground"
   }
  },
  "save": "FLOWWORKS_0.2.0_WALK_STAGED",
- "staged_at": "2026-12-12T18:32:50-08:00"
+ "staged_at": "2026-12-12T19:53:37-08:00"
 }
