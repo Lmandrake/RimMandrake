@@ -14,6 +14,7 @@ import os
 import sys
 import tempfile
 import types
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -123,6 +124,16 @@ def t_a_run_has_one_row(fx):
     row = RS.make_row(fx.rec("u1", fx.B))
     check(RS.write_row(row) is True and RS.write_row(row) is False, w + "the second write of one unit says it was already written")
     check(len(RS.read_rows()) == 1, w + "the file holds one line")
+
+
+def t_stevedesktop_rmbig_changes_at_the_recorded_cutoff():
+    cutoff = datetime.fromisoformat("2026-12-13T07:25:00+00:00").timestamp()
+    host = "SteveDesktop"
+    for started, medium, layout in ((cutoff - 1, "hdd", "before"), (cutoff, "ssd", "after")):
+        check(WD.medium_of(host, "rmbig", started) == (medium, None)
+              and WD.layout_of(host, started) == (layout, None),
+              "a-row-names-its-machine-and-the-disk-under-its-clone: "
+              "SteveDesktop rmbig at %s reads %s, %s" % (started, medium, layout))
 
 
 def t_a_row_names_its_machine_and_the_disk_under_its_clone(fx):
@@ -353,6 +364,7 @@ def t_a_run_end_writes_its_row(fx):
 
 
 def main():
+    t_stevedesktop_rmbig_changes_at_the_recorded_cutoff()
     tests = (t_a_row_reads_its_disk_from_the_clone_path, t_a_row_names_its_machine_and_the_disk_under_its_clone, t_a_value_not_measured_is_written_unmeasured,
              t_a_row_sums_the_publishes_of_its_run, t_a_run_has_one_row, t_the_report_compares_per_host_and_by_the_disk_not_by_its_name,
              t_too_few_rows_read_undecided, t_a_failing_kind_tells_the_conductor_once, t_a_slow_disk_step_tells_the_conductor,
