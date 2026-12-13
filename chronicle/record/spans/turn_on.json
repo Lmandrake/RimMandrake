@@ -1,0 +1,73 @@
+{
+ "accounts": {
+  "Claude (owner's own account)": {
+   "t": 1785946774,
+   "date": "2026-08-05",
+   "subject": "Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)"
+  },
+  "Claude 'steven' account": {
+   "t": 1793155748,
+   "date": "2026-10-27",
+   "subject": "ledger: owner rules Steven account 50% after fresh reset only"
+  },
+  "Claude 'system' account": {
+   "t": 1794454399,
+   "date": "2026-11-11",
+   "subject": "lesson: notice.json holds the switcher's account, not the System account's week %"
+  },
+  "OpenAI Codex account": {
+   "t": 1786577412,
+   "date": "2026-08-12",
+   "subject": "Three image-generation skills, driving Codex $imagegen from Claude Code"
+  },
+  "Google Gemini (API or Antigravity)": {
+   "t": 1788628986,
+   "date": "2026-09-05",
+   "subject": "spec: graphics pipeline review + recommendation (Gemini Nano Banana Pro + rembg; 3D-proxy for wreckage; Remotion reuse)"
+  },
+  "JPL GenAI account": {
+   "t": 1795116191,
+   "date": "2026-11-19",
+   "subject": "account_usage now: one list of every account as LEFT (claude, codex, JPL GenAI)"
+  }
+ },
+ "vendors": {
+  "Anthropic": {
+   "t": 1785946774,
+   "date": "2026-08-05",
+   "subject": "Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)"
+  },
+  "OpenAI": {
+   "t": 1786577412,
+   "date": "2026-08-12",
+   "subject": "Three image-generation skills, driving Codex $imagegen from Claude Code"
+  },
+  "Google": {
+   "t": 1788628986,
+   "date": "2026-09-05",
+   "subject": "spec: graphics pipeline review + recommendation (Gemini Nano Banana Pro + rembg; 3D-proxy for wreckage; Remotion reuse)"
+  },
+  "local model (Ollama)": {
+   "t": 1786151191,
+   "date": "2026-08-07",
+   "subject": "Canonize The Salvation pantheon (8 gods, names locked) + fold Ollama delivery"
+  }
+ },
+ "machines": {
+  "Archmagi": {
+   "t": 1785946774,
+   "date": "2026-08-05",
+   "subject": "Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)"
+  },
+  "SteveDesktop": {
+   "t": 1792893437,
+   "date": "2026-10-24",
+   "subject": "SteveDesktop bring-up plan + GPT enhancement; file Wed/Fri items; codex log row"
+  },
+  "Work Laptop": {
+   "t": 1789057464,
+   "date": "2026-09-10",
+   "subject": "chore(sync): laptop 2026-09-10T09:24:23-07:00"
+  }
+ }
+}

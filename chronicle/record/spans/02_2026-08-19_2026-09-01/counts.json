@@ -1,0 +1,319 @@
+{
+ "span": 2,
+ "first_day": "2026-08-19",
+ "last_day": "2026-09-01",
+ "partial": false,
+ "measured_until": "2026-09-02T07:00:00+00:00",
+ "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
+ "commits": {
+  "count": 2594,
+  "from_old_history": 0,
+  "by_hour_pacific": {
+   "0": 161,
+   "1": 166,
+   "2": 106,
+   "3": 123,
+   "4": 37,
+   "5": 6,
+   "6": 27,
+   "7": 54,
+   "8": 181,
+   "9": 124,
+   "10": 187,
+   "11": 140,
+   "12": 128,
+   "13": 113,
+   "14": 81,
+   "15": 46,
+   "16": 110,
+   "17": 95,
+   "18": 81,
+   "19": 96,
+   "20": 89,
+   "21": 146,
+   "22": 141,
+   "23": 156
+  },
+  "by_weekday": {
+   "Mon": 206,
+   "Tue": 164,
+   "Wed": 362,
+   "Thu": 306,
+   "Fri": 452,
+   "Sat": 532,
+   "Sun": 572
+  },
+  "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
+  "total_to_span_end": 4534
+ },
+ "files_changed": {
+  "file_changes_by_top_folder": {
+   "src": 14458,
+   "Transient": 4755,
+   "infrastructure": 4640,
+   "design": 2645,
+   "world": 1146,
+   "skills": 222,
+   "observed": 190,
+   "(root)": 131,
+   ".claude": 83,
+   "research": 38,
+   "deployed": 15,
+   "Spinner": 12,
+   "Fable_Review": 10,
+   "Palettes": 6,
+   "vendor": 3,
+   "\"research": 1
+  },
+  "file_changes": 28355,
+  "distinct_files": 15808,
+  "rule": "one per file per commit; the re-init commit 69b6676f68 (2026-08-13, the import of the old tree) is left out"
+ },
+ "lines": {
+  "added": 5438552,
+  "removed": 2351870,
+  "binary_file_changes": 12075,
+  "added_removed_by_kind": {
+   "csharp": [
+    306552,
+    261151
+   ],
+   "defs_and_patches_xml": [
+    738986,
+    398750
+   ],
+   "design_and_docs_text": [
+    284436,
+    182039
+   ],
+   "other": [
+    4008255,
+    1459821
+   ],
+   "pipeline_code": [
+    6391,
+    1412
+   ],
+   "python_other": [
+    86368,
+    46844
+   ],
+   "tests": [
+    7564,
+    1853
+   ]
+  },
+  "rule": "sum over the span's commits of git numstat, every path but infrastructure/state; binary files count no lines; the re-init commit is left out",
+  "state_net": {
+   "added": 121294,
+   "removed": 8004,
+   "from": "bde01e842ed3186c646f295d211f4f75f355d791",
+   "to": "443d4a747eee7c176c59b365ca53f04f9ac472a0",
+   "rule": "git diff --numstat of infrastructure/state between the last commit before the span and its last commit (net, not per commit)"
+  }
+ },
+ "repo_at_end": {
+  "sha": "443d4a747eee7c176c59b365ca53f04f9ac472a0",
+  "files": 8608,
+  "by_kind": {
+   "art": 4378,
+   "csharp": 254,
+   "defs_and_patches_xml": 641,
+   "design_and_docs_text": 767,
+   "other": 1635,
+   "pipeline_code": 11,
+   "python_other": 595,
+   "state_and_records": 295,
+   "tests": 32
+  },
+  "mods": 54,
+  "mod_folders": [
+   "src/RimMandrake/DesertVehicleReskin",
+   "src/RimMandrake/FluidCanals",
+   "src/RimMandrake/Graffiti",
+   "src/RimMandrake/GravshipAstronautFix",
+   "src/RimMandrake/Inhabited",
+   "src/RimMandrake/Ninefold",
+   "src/RimMandrake/Oracle",
+   "src/RimMandrake/PhytokinBarkHeadFix",
+   "src/RimMandrake/Pits",
+   "src/RimMandrake/PlanetPresetPrime",
+   "src/RimMandrake/Property",
+   "src/RimMandrake/ResearchKitEastFix",
+   "src/RimMandrake/RimDefDump",
+   "src/RimMandrake/SacredGraffiti",
+   "src/RimMandrake/SalvageClaim",
+   "src/RimMandrake/SauridFrillFix",
+   "src/RimMandrake/StrandedQuest",
+   "src/RimMandrake/StructureInjections",
+   "src/RimMandrake/TheftHauler",
+   "src/RimMandrake/ToolBeltFix",
+   "src/RimMandrake/Visibility",
+   "src/RimMandrake/WreckedMachines",
+   "src/RimStarWars/Armoury",
+   "src/RimStarWars/BeastNorm",
+   "src/RimStarWars/BlastDoorFrameAsyncFix",
+   "src/RimStarWars/CereanManeFix",
+   "src/RimStarWars/Droidworks",
+   "src/RimStarWars/FireEcology",
+   "src/RimStarWars/HelixTellurox",
+   "src/RimStarWars/JawaIkee",
+   "src/RimStarWars/JawaIonWeapons",
+   "src/RimStarWars/JawaRules",
+   "src/RimStarWars/JawaVoice",
+   "src/RimStarWars/KotORBandolierNorthFix",
+   "src/RimStarWars/Livestock",
+   "src/RimStarWars/MSEDroidFix",
+   "src/RimStarWars/SWBestiary",
+   "src/RimStarWars/SeasWaterline",
+   "src/RimStarWars/StarWarsRaces",
+   "src/RimStarWars/StructureInjectionsSW",
+   "src/RimStarWars/WeatherSuite",
+   "src/RimUtinni/AshkarrInhabited",
+   "src/RimUtinni/AshkarrLandmarkArt",
+   "src/RimUtinni/AshkarrWeatherSuite",
+   "src/RimUtinni/Doctrine",
+   "src/RimUtinni/EmpirePursuit",
+   "src/RimUtinni/FactionSlate",
+   "src/RimUtinni/IshkoDarkLandmarks",
+   "src/RimUtinni/PawnFlavor",
+   "src/RimUtinni/PlantGrowth",
+   "src/RimUtinni/PyrelandsFireEcology",
+   "src/RimUtinni/StructureInjectionsRUT",
+   "src/RimUtinni/VaultDungeons",
+   "src/SPLIT_Phase3/Jawa_Patches"
+  ],
+  "kind_rule": "one kind per file by first match: image extension -> art; infrastructure/state or conversations -> state_and_records; selftest_/test_ name or tests folder -> tests; .cs -> csharp; .py under rimflow -> pipeline_code; other .py -> python_other; .xml -> defs_and_patches_xml; .md/.txt -> design_and_docs_text; else other. A mod is a folder holding About/About.xml."
+ },
+ "agent_structure_at_end": {
+  "sha": "443d4a747eee7c176c59b365ca53f04f9ac472a0",
+  "claude_md_lines": 113,
+  "seats": [
+   "BENCH",
+   "BUILD",
+   "CHECK",
+   "DECIDE",
+   "FOUNDRY",
+   "POLICY",
+   "REP"
+  ],
+  "roles": [],
+  "skills_count": 26,
+  "skills": [
+   "agent-fanout-research",
+   "calibrating-binary-formats",
+   "deciding-and-superseding",
+   "editing-images",
+   "efficient-subagents",
+   "frozen-artifacts",
+   "generating-images",
+   "generating-rimworld-sprites",
+   "gravship-layout",
+   "reading-rimworld-graphics",
+   "rimbridge",
+   "rimbridge-companion",
+   "rimworld-content-moderation",
+   "rimworld-debug-testing",
+   "rimworld-deploy",
+   "rimworld-ideoligion",
+   "rimworld-layout-layers",
+   "rimworld-load-round",
+   "rimworld-modding",
+   "rimworld-quests",
+   "rimworld-savegame",
+   "rimworld-scenario-building",
+   "rimworld-start-prep",
+   "rimworld-world-editing",
+   "rimworld-xenotypes",
+   "verify-before-you-escalate"
+  ],
+  "hooks": [
+   "bench_mode.py",
+   "block_agent_without_model.py",
+   "block_blanket_git_stage.py",
+   "block_blind_scan.py",
+   "block_canon_contradiction.py",
+   "block_paste_handoff.py",
+   "block_peer_messages.py",
+   "queue_lint.py",
+   "set_session_title.py",
+   "warn_doc_budget.py",
+   "warn_skill_unwired.py",
+   "warn_unclosed_queue_item.py"
+  ],
+  "pipelines_named": [],
+  "rule": "seats: upper-case .md files directly in infrastructure/agents (CHARTER and *PROPOSAL* left out); roles: src/RimMandrake/rimflow/roles/*.md; skills: folders under skills/; hooks: files directly in .claude/hooks (selftests left out); pipelines: '<Name> Pipeline' phrases in CLAUDE.md and infrastructure/agents/*.md at that commit"
+ },
+ "sessions": {
+  "conversation_records": "UNMEASURED: conversation records begin 2026-10-02; none fall in this span",
+  "transcripts": "UNMEASURED: Claude Code keeps transcripts about 30 days; the oldest indexed begins 2026-11-13",
+  "count": "UNMEASURED: no conversation record or transcript survives from this span on the indexed machines; commits are the only trace of when work happened",
+  "phone": {
+   "sessions_with_remote_control_registered": "UNMEASURED: no transcript from this span",
+   "sessions_driven_from_the_phone": "UNMEASURED: a transcript records that Remote Control was registered (a bridge-session line) but no line says which device typed a turn (checked 2026-12-13 over 1,500 Archmagi transcripts: no device field)"
+  }
+ },
+ "machines": {
+  "measured": {},
+  "count_measured": 0,
+  "inferred_by_turn_on": "INFERRED: kept once turned on; turn-on = the first commit subject naming the machine (Archmagi: the first commit)",
+  "inferred": {
+   "Archmagi": "first named 2026-08-05: Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)"
+  },
+  "count_inferred": 1
+ },
+ "models_vendors_accounts": {
+  "claude_models_from_transcripts": "UNMEASURED: no transcript with usage from this span",
+  "weighted_v2_tokens_claude_transcripts": "UNMEASURED: no transcript with usage from this span",
+  "claude_accounts_seen_in_transcripts": "UNMEASURED: no transcript from this span",
+  "model_words_in_commit_subjects": {
+   "fable": 10,
+   "codex": 7,
+   "sonnet": 5,
+   "opus": 3
+  },
+  "accounts_inferred": {
+   "Claude (owner's own account)": "since 2026-08-05 (Initial commit: RimMaster campaign design corpus (docs, patches, streamer study))",
+   "OpenAI Codex account": "since 2026-08-12 (Three image-generation skills, driving Codex $imagegen from Claude Code)"
+  },
+  "vendors_inferred": {
+   "Anthropic": "since 2026-08-05 (Initial commit: RimMaster campaign design corpus (docs, patches, streamer study))",
+   "OpenAI": "since 2026-08-12 (Three image-generation skills, driving Codex $imagegen from Claude Code)",
+   "local model (Ollama)": "since 2026-08-07 (Canonize The Salvation pantheon (8 gods, names locked) + fold Ollama delivery)"
+  },
+  "inferred_rule": "INFERRED: the owner's rule: once an account is acquired it is kept; turn-on = the first commit subject matching count_spans.TURN_ON (a mention, so a turn-on may be earlier than the account's real start, never later than its first commit)",
+  "codex_and_gemini_tokens": "UNMEASURED: Augur's account history begins 2026-11-12 and keeps only percent left, not tokens; Codex and Gemini runs keep no token usage in the run records read here"
+ },
+ "pictures": {
+  "in_git": 6898,
+  "by_top_folder": {
+   "src": 5131,
+   "design": 1475,
+   "world": 199,
+   "Transient": 62,
+   "observed": 19,
+   "infrastructure": 4,
+   "research": 2,
+   "TRANSIENT_blackstar_colour_choice.png": 1,
+   "TRANSIENT_faction_icon_outlines_2026-08-23.png": 1,
+   "TRANSIENT_bantha_eopie_new.png": 1,
+   "TRANSIENT_bantha_north_fix.png": 1,
+   "TRANSIENT_creatures_all6.png": 1
+  },
+  "list": "chronicle/record/spans/02_2026-08-19_2026-09-01/pictures.txt",
+  "outside_git": "UNMEASURED: screenshots and sheets outside git (Transient, D:\\ClaudeWork) are not indexed by this script"
+ },
+ "sources": {
+  "repo_ref": "HEAD",
+  "old_history": "Rimworld_history.bundle main",
+  "session_indexes": [
+   "sessions_archmagi.jsonl",
+   "sessions_stevedesktop.jsonl"
+  ],
+  "run_speed": [
+   "run_speed_archmagi.jsonl",
+   "run_speed_stevedesktop.jsonl"
+  ],
+  "made_by": "chronicle/tools/count_spans.py build"
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "span": 1,
+ "first_day": "2026-08-05",
+ "last_day": "2026-08-18",
+ "partial": false,
+ "measured_until": "2026-08-19T07:00:00+00:00",
+ "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
+ "commits": {
+  "count": 1940,
+  "from_old_history": 709,
+  "by_hour_pacific": {
+   "0": 116,
+   "1": 142,
+   "2": 95,
+   "3": 9,
+   "4": 17,
+   "5": 15,
+   "6": 35,
+   "7": 71,
+   "8": 69,
+   "9": 43,
+   "10": 32,
+   "11": 77,
+   "12": 94,
+   "13": 97,
+   "14": 89,
+   "15": 88,
+   "16": 132,
+   "17": 89,
+   "18": 121,
+   "19": 93,
+   "20": 29,
+   "21": 86,
+   "22": 161,
+   "23": 140
+  },
+  "by_weekday": {
+   "Mon": 62,
+   "Tue": 87,
+   "Wed": 232,
+   "Thu": 637,
+   "Fri": 488,
+   "Sat": 386,
+   "Sun": 48
+  },
+  "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
+  "total_to_span_end": 1940
+ },
+ "files_changed": {
+  "file_changes_by_top_folder": {
+   "src": 2013,
+   "infrastructure": 947,
+   "design": 755,
+   "(root)": 723,
+   "custom_patches": 601,
+   "skills": 573,
+   "player_maps": 414,
+   "Utils": 351,
+   "mods": 335,
+   "runtime": 291,
+   "observed": 210,
+   "samuel_streamer_study": 187,
+   "research": 159,
+   "hand_authored_maps": 149,
+   "worldbuilding": 144,
+   "deployed": 111,
+   ".claude": 62,
+   "bridgetools": 54,
+   "queue": 44,
+   "world": 43,
+   "vendor": 36,
+   "agents": 35,
+   "output": 15,
+   "image_request": 14,
+   "promo": 9,
+   "savegame": 6,
+   "disposing": 5,
+   "reference": 4
+  },
+  "file_changes": 8290,
+  "distinct_files": 3123,
+  "rule": "one per file per commit; the re-init commit 69b6676f68 (2026-08-13, the import of the old tree) is left out"
+ },
+ "lines": {
+  "added": 6732549,
+  "removed": 3810430,
+  "binary_file_changes": 1830,
+  "added_removed_by_kind": {
+   "csharp": [
+    11926,
+    3661
+   ],
+   "defs_and_patches_xml": [
+    237812,
+    100020
+   ],
+   "design_and_docs_text": [
+    195712,
+    113809
+   ],
+   "other": [
+    6178274,
+    3553686
+   ],
+   "python_other": [
+    103548,
+    39021
+   ],
+   "state_and_records": [
+    4342,
+    138
+   ],
+   "tests": [
+    935,
+    95
+   ]
+  },
+  "rule": "sum over the span's commits of git numstat, every path but infrastructure/state; binary files count no lines; the re-init commit is left out",
+  "note": "the old history's diffs are whole (its bundle keeps every blob), so span 1 lines include its state-like files too",
+  "state_net": {
+   "added": 9053,
+   "removed": 4103,
+   "from": "69b6676f68a7d219954c49570bb59c28c70c6f08",
+   "to": "bde01e842ed3186c646f295d211f4f75f355d791",
+   "rule": "git diff --numstat of infrastructure/state between the last commit before the span and its last commit (net, not per commit)"
+  }
+ },
+ "repo_at_end": {
+  "sha": "bde01e842ed3186c646f295d211f4f75f355d791",
+  "files": 1948,
+  "by_kind": {
+   "art": 937,
+   "csharp": 9,
+   "defs_and_patches_xml": 178,
+   "design_and_docs_text": 435,
+   "other": 168,
+   "python_other": 201,
+   "state_and_records": 16,
+   "tests": 4
+  },
+  "mods": 22,
+  "mod_folders": [
+   "src/Jawa/DesertVehicleReskin",
+   "src/Jawa/JawaFactionSlate",
+   "src/Jawa/JawaIonWeapons",
+   "src/Jawa/JawaPlantGrowth",
+   "src/Jawa/JawaVoice",
+   "src/Jawa/Jawa_Armoury",
+   "src/Jawa/Jawa_Doctrine",
+   "src/Jawa/Jawa_Patches",
+   "src/Jawa/RimMandrake_StarWarsRaces",
+   "src/RimMandrake/BlastDoorFrameAsyncFix",
+   "src/RimMandrake/CereanManeFix",
+   "src/RimMandrake/GravshipAstronautFix",
+   "src/RimMandrake/JawaSeaShaper",
+   "src/RimMandrake/KotORBandolierNorthFix",
+   "src/RimMandrake/MSEDroidFix",
+   "src/RimMandrake/PhytokinBarkHeadFix",
+   "src/RimMandrake/ResearchKitEastFix",
+   "src/RimMandrake/RimDefDump",
+   "src/RimMandrake/SauridFrillFix",
+   "src/RimMandrake/StrandedQuest",
+   "src/RimMandrake/ToolBeltFix",
+   "src/RimMandrake/WreckedMachines"
+  ],
+  "kind_rule": "one kind per file by first match: image extension -> art; infrastructure/state or conversations -> state_and_records; selftest_/test_ name or tests folder -> tests; .cs -> csharp; .py under rimflow -> pipeline_code; other .py -> python_other; .xml -> defs_and_patches_xml; .md/.txt -> design_and_docs_text; else other. A mod is a folder holding About/About.xml."
+ },
+ "agent_structure_at_end": {
+  "sha": "bde01e842ed3186c646f295d211f4f75f355d791",
+  "claude_md_lines": 99,
+  "seats": [
+   "BUILD",
+   "CHECK",
+   "DECIDE",
+   "POLICY",
+   "REP"
+  ],
+  "roles": [],
+  "skills_count": 26,
+  "skills": [
+   "agent-fanout-research",
+   "calibrating-binary-formats",
+   "deciding-and-superseding",
+   "editing-images",
+   "efficient-subagents",
+   "frozen-artifacts",
+   "generating-images",
+   "generating-rimworld-sprites",
+   "gravship-layout",
+   "reading-rimworld-graphics",
+   "review-sheets",
+   "rimbridge",
+   "rimworld-content-moderation",
+   "rimworld-debug-testing",
+   "rimworld-deploy",
+   "rimworld-ideoligion",
+   "rimworld-load-round",
+   "rimworld-modding",
+   "rimworld-quests",
+   "rimworld-savegame",
+   "rimworld-scenario-building",
+   "rimworld-start-prep",
+   "rimworld-world-editing",
+   "rimworld-xenotypes",
+   "skills-workspace",
+   "verify-before-you-escalate"
+  ],
+  "hooks": [
+   "block_blanket_git_stage.py",
+   "set_session_title.py",
+   "warn_unclosed_queue_item.py"
+  ],
+  "pipelines_named": [],
+  "rule": "seats: upper-case .md files directly in infrastructure/agents (CHARTER and *PROPOSAL* left out); roles: src/RimMandrake/rimflow/roles/*.md; skills: folders under skills/; hooks: files directly in .claude/hooks (selftests left out); pipelines: '<Name> Pipeline' phrases in CLAUDE.md and infrastructure/agents/*.md at that commit"
+ },
+ "sessions": {
+  "conversation_records": "UNMEASURED: conversation records begin 2026-10-02; none fall in this span",
+  "transcripts": "UNMEASURED: Claude Code keeps transcripts about 30 days; the oldest indexed begins 2026-11-13",
+  "count": "UNMEASURED: no conversation record or transcript survives from this span on the indexed machines; commits are the only trace of when work happened",
+  "phone": {
+   "sessions_with_remote_control_registered": "UNMEASURED: no transcript from this span",
+   "sessions_driven_from_the_phone": "UNMEASURED: a transcript records that Remote Control was registered (a bridge-session line) but no line says which device typed a turn (checked 2026-12-13 over 1,500 Archmagi transcripts: no device field)"
+  }
+ },
+ "machines": {
+  "measured": {},
+  "count_measured": 0,
+  "inferred_by_turn_on": "INFERRED: kept once turned on; turn-on = the first commit subject naming the machine (Archmagi: the first commit)",
+  "inferred": {
+   "Archmagi": "first named 2026-08-05: Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)"
+  },
+  "count_inferred": 1
+ },
+ "models_vendors_accounts": {
+  "claude_models_from_transcripts": "UNMEASURED: no transcript with usage from this span",
+  "weighted_v2_tokens_claude_transcripts": "UNMEASURED: no transcript with usage from this span",
+  "claude_accounts_seen_in_transcripts": "UNMEASURED: no transcript from this span",
+  "model_words_in_commit_subjects": {
+   "codex": 1,
+   "ollama": 1
+  },
+  "accounts_inferred": {
+   "Claude (owner's own account)": "since 2026-08-05 (Initial commit: RimMaster campaign design corpus (docs, patches, streamer study))",
+   "OpenAI Codex account": "since 2026-08-12 (Three image-generation skills, driving Codex $imagegen from Claude Code)"
+  },
+  "vendors_inferred": {
+   "Anthropic": "since 2026-08-05 (Initial commit: RimMaster campaign design corpus (docs, patches, streamer study))",
+   "OpenAI": "since 2026-08-12 (Three image-generation skills, driving Codex $imagegen from Claude Code)",
+   "local model (Ollama)": "since 2026-08-07 (Canonize The Salvation pantheon (8 gods, names locked) + fold Ollama delivery)"
+  },
+  "inferred_rule": "INFERRED: the owner's rule: once an account is acquired it is kept; turn-on = the first commit subject matching count_spans.TURN_ON (a mention, so a turn-on may be earlier than the account's real start, never later than its first commit)",
+  "codex_and_gemini_tokens": "UNMEASURED: Augur's account history begins 2026-11-12 and keeps only percent left, not tokens; Codex and Gemini runs keep no token usage in the run records read here"
+ },
+ "pictures": {
+  "in_git": 1132,
+  "by_top_folder": {
+   "src": 856,
+   "design": 117,
+   "custom_patches": 62,
+   "player_maps": 33,
+   "observed": 21,
+   "research": 20,
+   "mods": 6,
+   "runtime": 5,
+   "world": 4,
+   "worldbuilding": 3,
+   "promo": 2,
+   "ship_deck_plan_scale_map.png": 1
+  },
+  "list": "chronicle/record/spans/01_2026-08-05_2026-08-18/pictures.txt",
+  "outside_git": "UNMEASURED: screenshots and sheets outside git (Transient, D:\\ClaudeWork) are not indexed by this script"
+ },
+ "sources": {
+  "repo_ref": "HEAD",
+  "old_history": "Rimworld_history.bundle main",
+  "session_indexes": [
+   "sessions_archmagi.jsonl",
+   "sessions_stevedesktop.jsonl"
+  ],
+  "run_speed": [
+   "run_speed_archmagi.jsonl",
+   "run_speed_stevedesktop.jsonl"
+  ],
+  "made_by": "chronicle/tools/count_spans.py build"
+ }
+}
