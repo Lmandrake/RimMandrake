@@ -1,0 +1,32 @@
+diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs
+index 7b449f71e5..5912c94cc2 100644
+--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs
++++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs
+@@ -284,12 +284,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
+         public static void RebuildLiquidContacts(Map map, IEnumerable<LiquidSource> sources, Dictionary<int, ElectrifiedCell> liquidCells)
+         {
+             liquidCells.Clear();
+-            if (map == null || !ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true)) return;
++            if (map == null || !ShockRule.LiquidElectrifies(AerialSettings.shockOn, true, true)) return;
+             var filled = ConductiveLiquid.FloodFill(
+                 map.Size.x, map.Size.z,
+                 (x, z) => ConductivityRegistry.Of(map.terrainGrid.TerrainAt(map.cellIndices.CellToIndex(x, z))),
+                 sources,
+-                AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled);
++                AerialSettings.shockOn, true);
+             foreach (var kv in filled)
+                 liquidCells[map.cellIndices.CellToIndex(kv.Key.x, kv.Key.z)] = kv.Value;
+         }
+diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs
+index 2481293a71..41ca315053 100644
+--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs
++++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs
+@@ -256,7 +256,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
+         public void RebuildLiquid()
+         {
+             int prevCount = liquidCells.Count;
+-            if (!ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true))
++            if (!ShockRule.LiquidElectrifies(AerialSettings.shockOn, true, true))
+             {
+                 liquidCells.Clear();
+                 liquidNotified = false;

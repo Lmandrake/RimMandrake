@@ -2612,7 +2612,8 @@
      "build": "release"
     },
     "by": "testq_blocks.py"
-   }
+   },
+   "cheaper_why": "Its five claims are five reads of one staged cut on one map: the wire-down alert, its jump, the colonist's restring job and the rejoined span all act on that same cut span, and the alert toggle is read last on it. One scene per claim would stage the same cut, the same alert and the same job five times for the same readings. The restring rule and its timing are decided offline (AerialMath.RestringTicks and the restring selftests); only the alert window, the camera jump and the job driver need the running game, and they cannot be read without the cut they act on. (Visit 3, 2026-12-13.)"
   },
   "sc_tap_theft": {
    "id": "sc_tap_theft",

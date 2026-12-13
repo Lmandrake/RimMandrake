@@ -1,0 +1,16 @@
+step list         1.6s  22 mods, tier joint__gimmesomeslack_walk__flowworks_list
+Steve1: held for `/usr/bin/python3 /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_THREE_RUN_FOUR.det/src/RimMandrake/Utils/walk_stage.py GimmeSomeSlack --game Steve1 --rebuild --out /mnt/d/ClaudeWork/scratch/gss_v3/walk_out --out /mnt/d/ClaudeWork/scratch/gss_v3/walk_out` (gen 3540, inherited)
+step lock         0.0s  held: Steve1
+step deploy      54.0s  in sync, nothing written
+step stop         4.8s  stopped: it runs another list: lacks dubwise.dubsbadhygiene.lite, mandrake.rm.biomes, mandrake.rm.flowworks, mandrake.rm.hugethings, mandrake.rm.ignition, mandrake.rm.luminouspigment, oskarpotocki.vanillafactionsexpanded.core, toastyman.moreritualseats, vanillaexpanded.vchemfuele, void.charactereditor; has also none
+step game        59.3s  launched (it runs another list: lacks dubwise.dubsbadhygiene.lite, mandrake.rm.biomes, mandrake.rm.flowworks, mandrake.rm.hugethings, mandrake.rm.ignition, mandrake.rm.luminouspigment, oskarpotocki.vanillafactionsexpanded.core, toastyman.moreritualseats, vanillaexpanded.vchemfuele, void.charactereditor; has also none): started Steve1 directly (Steam said nothing while Steve2 runs), flags none; behind his windows, guard pid 36928, log D:\ClaudeWork\scratch\launch_behind\guard_20261213T011417_592736.jsonl; log route: Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 1 s, pid 40812, bridge on port 5174 after 51 s; list md5 e15841b4 (22 mods, mtime 2026-12-13 01:14:15 PST) = tier joint__gimmesomeslack_walk__flowworks_list, written by clone RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_THREE_RUN_FOUR.det at 01:14 PST
+step decide       0.1s  rebuild : asked (--rebuild)
+step rebuild     64.6s  walk_save.py ok
+step stations     0.2s  things per station: {'ground_cords_modern': 29, 'industrial_pole_wire_ends': 18, 'wall_lamps_four_looks': 84, 'cord_enters_pump_at_corner': 21, 'rejoined_cut_wire_leaves_ground': 4, 'fallen_wire_curves_onto_ground': 11, 'shock_floor_zaps_crossers': 26, 'live_wire_electrifies_water': 7, 'wire_work_is_a_colonist_job': 6}
+step hostiles     0.0s  0 hostile pawns (0 killed)
+step pause        2.1s  paused at tick 17099
+step windows      0.1s  no load window open
+step labels       0.1s  10 station labels placed (tag walk_station)
+step save         0.8s  saved GSS_040_GROUPED_WALK_20261213_011509
+step bridge       3.1s  the phase's own start and finish (python.exe, connect, write)
+NOT READY GimmeSomeSlack on Steve1: capture: 1 station(s) gave no picture: wall_lamps_four_looks (Requested cell rectangle does not fit in the viewport at the selected camera root size.)

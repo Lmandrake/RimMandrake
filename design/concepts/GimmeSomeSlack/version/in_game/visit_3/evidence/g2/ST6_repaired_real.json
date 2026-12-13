@@ -1,0 +1,258 @@
+{
+ "scene": "ST6_zero_four_switches_live",
+ "status": "PASS",
+ "rows": [
+  {
+   "id": "ST6_040_wire_jobs_switch",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "off_link": {
+     "success": true,
+     "cmd": "handlink:21228,21229",
+     "verdict": "Ok",
+     "state": "Up",
+     "_probeSerial": 237
+    },
+    "off_unlink": {
+     "success": true,
+     "cmd": "handunlink:21228,21229",
+     "done": true,
+     "state": "Removed",
+     "_probeSerial": 238
+    },
+    "on_link": {
+     "success": true,
+     "cmd": "handlink:21228,21229",
+     "verdict": "Ok",
+     "state": "Planned",
+     "_probeSerial": 240
+    }
+   }
+  },
+  {
+   "id": "ST6_040_liquid_and_shock_switches",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "staged": {
+     "masts": [
+      21231,
+      21232
+     ],
+     "liveMast": true,
+     "tips": [
+      [
+       156.5806,
+       158.5266
+      ],
+      [
+       156.0383,
+       157.6811
+      ],
+      [
+       155.8977,
+       159.9574
+      ]
+     ]
+    },
+    "on_before": {
+     "success": true,
+     "cmd": "liquid",
+     "count": 26,
+     "crackles": 0,
+     "enabled": true,
+     "_probeSerial": 247
+    },
+    "off": {
+     "success": true,
+     "cmd": "liquid",
+     "count": 0,
+     "crackles": 0,
+     "enabled": false,
+     "_probeSerial": 249
+    },
+    "on": {
+     "success": true,
+     "cmd": "liquid",
+     "count": 26,
+     "crackles": 0,
+     "enabled": true,
+     "_probeSerial": 251
+    },
+    "shock_off": {
+     "success": true,
+     "cmd": "liquid",
+     "count": 0,
+     "crackles": 0,
+     "enabled": false,
+     "_probeSerial": 253
+    },
+    "on_after": {
+     "success": true,
+     "cmd": "liquid",
+     "count": 26,
+     "crackles": 0,
+     "enabled": true,
+     "_probeSerial": 255
+    }
+   }
+  },
+  {
+   "id": "ST6_040_shock_floors_switch",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "battery": "Battery21233",
+    "stored": 600.0,
+    "on": {
+     "readback": "True",
+     "before": 4,
+     "after": 5,
+     "spawn": {
+      "success": true,
+      "message": "Spawned 1/1 Muffalo in faction (none).",
+      "spawnedCount": 1,
+      "failedCount": 0,
+      "substitutedCount": 0,
+      "pawns": [
+       {
+        "ok": true,
+        "id": "Muffalo21238",
+        "name": "Muffalo",
+        "kindRequested": "Muffalo",
+        "kindActual": "Muffalo",
+        "kindSubstituted": false,
+        "hostile": false,
+        "x": 153,
+        "z": 162,
+        "spawned": true,
+        "xenotypeApplied": true
+       }
+      ],
+      "readBack": {
+       "ok": true,
+       "tool": "jawa/spawn_pawn",
+       "faults": [],
+       "frameOpen": 21299,
+       "frameReply": 21299,
+       "sameFrame": true,
+       "rows": 1,
+       "rowsWrong": 0,
+       "wrong": [],
+       "made": [
+        {
+         "op": "pawn",
+         "id": "Muffalo21238",
+         "x": 153,
+         "z": 162,
+         "got": {
+          "cell": "153,162",
+          "kind": "Muffalo",
+          "spawned": "True"
+         }
+        }
+       ],
+       "leftBlocking": 0,
+       "leftKept": 0,
+       "left": [],
+       "digest": "f46f6525d6498b20"
+      },
+      "ticksGame": 8233,
+      "operation": {
+       "OperationId": "op_87bc2905abae4c7f8699d85b572713bd",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 15
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 8233
+      }
+     }
+    },
+    "off": {
+     "readback": "False",
+     "before": 5,
+     "after": 5,
+     "spawn": {
+      "success": true,
+      "message": "Spawned 1/1 Muffalo in faction (none).",
+      "spawnedCount": 1,
+      "failedCount": 0,
+      "substitutedCount": 0,
+      "pawns": [
+       {
+        "ok": true,
+        "id": "Muffalo21239",
+        "name": "Muffalo",
+        "kindRequested": "Muffalo",
+        "kindActual": "Muffalo",
+        "kindSubstituted": false,
+        "hostile": false,
+        "x": 156,
+        "z": 162,
+        "spawned": true,
+        "xenotypeApplied": true
+       }
+      ],
+      "readBack": {
+       "ok": true,
+       "tool": "jawa/spawn_pawn",
+       "faults": [],
+       "frameOpen": 21330,
+       "frameReply": 21330,
+       "sameFrame": true,
+       "rows": 1,
+       "rowsWrong": 0,
+       "wrong": [],
+       "made": [
+        {
+         "op": "pawn",
+         "id": "Muffalo21239",
+         "x": 156,
+         "z": 162,
+         "got": {
+          "cell": "156,162",
+          "kind": "Muffalo",
+          "spawned": "True"
+         }
+        }
+       ],
+       "leftBlocking": 0,
+       "leftKept": 0,
+       "left": [],
+       "digest": "96c044678a08cda6"
+      },
+      "ticksGame": 8269,
+      "operation": {
+       "OperationId": "op_dec6603a516f4ab296d51a3779d67efc",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 16
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 8269
+      }
+     }
+    },
+    "restored": "True"
+   }
+  },
+  {
+   "id": "ST6_040_no_log_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": 0
+   }
+  }
+ ]
+}

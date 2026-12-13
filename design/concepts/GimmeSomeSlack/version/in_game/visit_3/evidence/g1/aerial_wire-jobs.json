@@ -1,0 +1,466 @@
+{
+ "mod": "GimmeSomeSlack",
+ "mode": "wire_jobs",
+ "script": "validation_aerial.py --wire-jobs",
+ "rows": [
+  {
+   "id": "WJ1_planned_no_power",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "handlink": {
+     "success": true,
+     "cmd": "handlink:21183,21184",
+     "verdict": "Ok",
+     "state": "Planned",
+     "_probeSerial": 26
+    },
+    "wirestate": {
+     "success": true,
+     "cmd": "wirestate:21183",
+     "designated": true,
+     "up": 0,
+     "planned": 1,
+     "unlinking": 0,
+     "cut": 0,
+     "jobsDone": 0,
+     "linksCompleted": 0,
+     "unlinksCompleted": 0,
+     "_probeSerial": 29
+    },
+    "net1": {
+     "success": true,
+     "cmd": "net",
+     "x": 92,
+     "z": 184,
+     "net": 36556035,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.884,
+     "transmitters": 2,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21183,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 36556035,
+       "compNet": 36556035
+      }
+     ],
+     "_probeSerial": 27
+    },
+    "net2": {
+     "success": true,
+     "cmd": "net",
+     "x": 102,
+     "z": 184,
+     "net": 5466415,
+     "live": false,
+     "gainW": 0,
+     "storedWd": 0,
+     "transmitters": 1,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21184,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 5466415,
+       "compNet": 5466415
+      }
+     ],
+     "_probeSerial": 28
+    }
+   }
+  },
+  {
+   "id": "WJ1_link_job_completes",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "wirejob": {
+     "success": true,
+     "cmd": "wirejob:21183",
+     "designated": true,
+     "up": 0,
+     "planned": 1,
+     "unlinking": 0,
+     "cut": 0,
+     "jobsDone": 0,
+     "linksCompleted": 0,
+     "unlinksCompleted": 0,
+     "by": "Human475",
+     "_probeSerial": 30
+    },
+    "done": true,
+    "net1": {
+     "success": true,
+     "cmd": "net",
+     "x": 92,
+     "z": 184,
+     "net": 21263808,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.8197,
+     "transmitters": 3,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21183,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 21263808,
+       "compNet": 21263808
+      }
+     ],
+     "_probeSerial": 66
+    },
+    "net2": {
+     "success": true,
+     "cmd": "net",
+     "x": 102,
+     "z": 184,
+     "net": 21263808,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.8197,
+     "transmitters": 3,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21184,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 21263808,
+       "compNet": 21263808
+      }
+     ],
+     "_probeSerial": 67
+    }
+   }
+  },
+  {
+   "id": "WJ1_planned_cancel",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "handlink": {
+     "success": true,
+     "cmd": "handlink:21184,21185",
+     "verdict": "Ok",
+     "state": "Planned",
+     "_probeSerial": 68
+    },
+    "cancel": {
+     "success": true,
+     "cmd": "cancelorder:21184,21185",
+     "done": true,
+     "state": "Removed",
+     "_probeSerial": 69
+    },
+    "wirestate": {
+     "success": true,
+     "cmd": "wirestate:21185",
+     "designated": false,
+     "up": 0,
+     "planned": 0,
+     "unlinking": 0,
+     "cut": 0,
+     "jobsDone": 1,
+     "linksCompleted": 1,
+     "unlinksCompleted": 0,
+     "_probeSerial": 70
+    }
+   }
+  },
+  {
+   "id": "WJ1_unlink_keeps_power",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "handunlink": {
+     "success": true,
+     "cmd": "handunlink:21183,21184",
+     "done": true,
+     "state": "Unlinking",
+     "_probeSerial": 71
+    },
+    "net1": {
+     "success": true,
+     "cmd": "net",
+     "x": 92,
+     "z": 184,
+     "net": 31144935,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.8195,
+     "transmitters": 3,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21183,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 31144935,
+       "compNet": 31144935
+      }
+     ],
+     "_probeSerial": 72
+    },
+    "net2": {
+     "success": true,
+     "cmd": "net",
+     "x": 102,
+     "z": 184,
+     "net": 31144935,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.8195,
+     "transmitters": 3,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21184,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 31144935,
+       "compNet": 31144935
+      }
+     ],
+     "_probeSerial": 73
+    }
+   }
+  },
+  {
+   "id": "WJ1_unlink_cancel",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "cancel": {
+     "success": true,
+     "cmd": "cancelorder:21183,21184",
+     "done": true,
+     "state": "Up",
+     "_probeSerial": 74
+    },
+    "net1": {
+     "success": true,
+     "cmd": "net",
+     "x": 92,
+     "z": 184,
+     "net": 31144935,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.8193,
+     "transmitters": 3,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21183,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 31144935,
+       "compNet": 31144935
+      }
+     ],
+     "_probeSerial": 75
+    },
+    "net2": {
+     "success": true,
+     "cmd": "net",
+     "x": 102,
+     "z": 184,
+     "net": 31144935,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.8193,
+     "transmitters": 3,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21184,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 31144935,
+       "compNet": 31144935
+      }
+     ],
+     "_probeSerial": 76
+    }
+   }
+  },
+  {
+   "id": "WJ1_unlink_job_completes",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "wirejob": {
+     "success": true,
+     "cmd": "wirejob:21183",
+     "designated": true,
+     "up": 0,
+     "planned": 0,
+     "unlinking": 1,
+     "cut": 0,
+     "jobsDone": 1,
+     "linksCompleted": 1,
+     "unlinksCompleted": 0,
+     "by": "Human475",
+     "_probeSerial": 78
+    },
+    "done": true,
+    "net1": {
+     "success": true,
+     "cmd": "net",
+     "x": 92,
+     "z": 184,
+     "net": 58337287,
+     "live": true,
+     "gainW": 0,
+     "storedWd": 599.7568,
+     "transmitters": 2,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21183,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 58337287,
+       "compNet": 58337287
+      }
+     ],
+     "_probeSerial": 113
+    },
+    "net2": {
+     "success": true,
+     "cmd": "net",
+     "x": 102,
+     "z": 184,
+     "net": 20187229,
+     "live": false,
+     "gainW": 0,
+     "storedWd": 0,
+     "transmitters": 1,
+     "powerComps": 0,
+     "things": [
+      {
+       "id": 21184,
+       "def": "RM_AerialMast",
+       "faction": "New Arrivals",
+       "net": 20187229,
+       "compNet": 20187229
+      }
+     ],
+     "_probeSerial": 114
+    }
+   }
+  },
+  {
+   "id": "WJ1_retract_job_clears_safely",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "before": {
+     "success": true,
+     "cmd": "retractstate:21183",
+     "hasBroken": true,
+     "designated": false,
+     "fallen": 2,
+     "cut": 1,
+     "up": 0,
+     "jobsDone": 0,
+     "wiresRetracted": 0,
+     "_probeSerial": 121
+    },
+    "job": {
+     "success": true,
+     "cmd": "retractjob:21183",
+     "hasBroken": true,
+     "designated": true,
+     "fallen": 2,
+     "cut": 1,
+     "up": 0,
+     "jobsDone": 0,
+     "wiresRetracted": 0,
+     "by": "Human475",
+     "_probeSerial": 123
+    },
+    "after": {
+     "success": true,
+     "cmd": "retractstate:21183",
+     "hasBroken": false,
+     "designated": false,
+     "fallen": 0,
+     "cut": 0,
+     "up": 0,
+     "jobsDone": 1,
+     "wiresRetracted": 2,
+     "_probeSerial": 149
+    },
+    "shocksBefore": 2,
+    "shocksAfter": 2
+   }
+  },
+  {
+   "id": "WJ1_retract_clears_far_pole_half",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "farBefore": {
+     "fallen": 1,
+     "cut": 1,
+     "anchorSeen": true
+    },
+    "farAfter": {
+     "fallen": 0,
+     "cut": 0,
+     "anchorSeen": true
+    },
+    "controlBad": {
+     "fallen": 1,
+     "cut": 1,
+     "anchorSeen": true
+    },
+    "controlRed": true
+   }
+  },
+  {
+   "id": "WJ1_cut_span_unlink_takes_it_down",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "masts": [
+     [
+      92,
+      192
+     ],
+     [
+      102,
+      192
+     ]
+    ],
+    "before": [
+     "Cut"
+    ],
+    "unlink": {
+     "success": true,
+     "cmd": "handunlink:21191,21192",
+     "done": true,
+     "state": "Removed",
+     "_probeSerial": 160
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "WJ1_no_log_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": 0
+   }
+  }
+ ],
+ "started": "2026-12-13T00:35:08"
+}

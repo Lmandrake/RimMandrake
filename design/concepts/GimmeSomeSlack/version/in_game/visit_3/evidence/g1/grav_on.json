@@ -1,0 +1,126 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "gravship_scene.py",
+ "mode": "live",
+ "started": "2026-12-13T00:50:59",
+ "rows": [
+  {
+   "id": "GS1_keep_wires_on_gravship_on_aboard_span_flies",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "setting": "keepWiresOnGravship",
+    "value": true,
+    "netBefore": [
+     [
+      "Battery24390",
+      5143238
+     ],
+     [
+      "StandingLamp24391",
+      5143238
+     ],
+     [
+      "StandingLamp24392",
+      5143238
+     ]
+    ],
+    "mode": "on",
+    "before": {
+     "spansUp": 2
+    },
+    "after": {
+     "spansUp": 1,
+     "spansCut": 0
+    },
+    "aboardSpanUp": true,
+    "groundLinkKept": false,
+    "cords": {
+     "cordEdges": 5,
+     "cordsAcrossNets": 0,
+     "verticesInUnwalkable": 15,
+     "conduitCells": 8,
+     "inBracketWalls": [
+      15,
+      0
+     ]
+    },
+    "links": [
+     [
+      24378,
+      24379,
+      "Up"
+     ],
+     [
+      24379,
+      24378,
+      "Up"
+     ]
+    ],
+    "ids": [
+     24378,
+     24379,
+     24380,
+     24381
+    ],
+    "netAfter": [
+     [
+      "Battery24390",
+      30216415
+     ],
+     [
+      "StandingLamp24392",
+      30216415
+     ],
+     [
+      "StandingLamp24391",
+      30216415
+     ]
+    ],
+    "cordsRead": 5,
+    "whyNot": [],
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "GS2_prelaunch_cords_fail_on_landed_map",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "prelaunchCords": 5,
+    "failByName": [
+     [
+      "consumer:159,55|battery:156,56",
+      "ends outside the landed net: [(159, 55), (156, 56)]"
+     ],
+     [
+      "consumer:162,55|battery:156,56",
+      "ends outside the landed net: [(162, 55), (156, 56)]"
+     ],
+     [
+      "junction:156,56|battery:156,56",
+      "ends outside the landed net: [(156, 56), (156, 56)]"
+     ],
+     [
+      "junction:156,56|terminal:160,56",
+      "ends outside the landed net: [(156, 56), (160, 56)]"
+     ]
+    ],
+    "faults": 5
+   }
+  },
+  {
+   "id": "GS4_ground_wire_snaps_at_launch",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "fallenBefore": [
+     0,
+     0
+    ],
+    "groundAnchorAfterLaunch": 1,
+    "shipPoleAfterLanding": 1
+   }
+  }
+ ]
+}

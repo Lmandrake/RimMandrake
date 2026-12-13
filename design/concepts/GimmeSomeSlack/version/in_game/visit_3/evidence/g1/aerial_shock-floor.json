@@ -1,0 +1,385 @@
+{
+ "mod": "GimmeSomeSlack",
+ "mode": "shock_floor",
+ "script": "validation_aerial.py --shock-floor",
+ "rows": [
+  {
+   "id": "SF1_live_floor_sparks",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "shockfloor": {
+     "success": true,
+     "cmd": "shockfloor",
+     "defExists": true,
+     "total": 4,
+     "liveCells": 4,
+     "sparks": 0,
+     "zaps": 0,
+     "menuVisible": true,
+     "_probeSerial": 4
+    }
+   }
+  },
+  {
+   "id": "SF1_live_floor_zaps_crosser",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "floorZapsBefore": 0,
+    "floorZapsAfter": 1,
+    "before": {
+     "success": true,
+     "cmd": "zapstats",
+     "shocks": 0,
+     "knockouts": 0,
+     "staggers": 0,
+     "empStuns": 0,
+     "kills": 0,
+     "lastOutcome": "",
+     "lastMessage": "",
+     "_probeSerial": 5
+    },
+    "after": {
+     "success": true,
+     "cmd": "zapstats",
+     "shocks": 1,
+     "knockouts": 1,
+     "staggers": 0,
+     "empStuns": 0,
+     "kills": 0,
+     "lastOutcome": "KnockbackAndKnockout",
+     "lastMessage": "muffalo was thrown back, lightly burned, and knocked out by a shock floor.",
+     "_probeSerial": 7
+    },
+    "spawn": {
+     "success": true,
+     "message": "Spawned 1/1 Muffalo in faction (none).",
+     "spawnedCount": 1,
+     "failedCount": 0,
+     "substitutedCount": 0,
+     "pawns": [
+      {
+       "ok": true,
+       "id": "Muffalo21179",
+       "name": "Muffalo",
+       "kindRequested": "Muffalo",
+       "kindActual": "Muffalo",
+       "kindSubstituted": false,
+       "hostile": false,
+       "x": 95,
+       "z": 184,
+       "spawned": true,
+       "xenotypeApplied": true
+      }
+     ],
+     "readBack": {
+      "ok": true,
+      "tool": "jawa/spawn_pawn",
+      "faults": [],
+      "frameOpen": 6801,
+      "frameReply": 6801,
+      "sameFrame": true,
+      "rows": 1,
+      "rowsWrong": 0,
+      "wrong": [],
+      "made": [
+       {
+        "op": "pawn",
+        "id": "Muffalo21179",
+        "x": 95,
+        "z": 184,
+        "got": {
+         "cell": "95,184",
+         "kind": "Muffalo",
+         "spawned": "True"
+        }
+       }
+      ],
+      "leftBlocking": 0,
+      "leftKept": 0,
+      "left": [],
+      "digest": "5cf7f8bdf68dfc9e"
+     },
+     "ticksGame": 1524,
+     "operation": {
+      "OperationId": "op_8ff411b6eea7456d8db3e5cc39e1d5c6",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 47
+     },
+     "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 1524
+     }
+    },
+    "batBefore": [
+     {
+      "id": "Battery21172",
+      "def": "Battery",
+      "label": "Battery",
+      "x": 92,
+      "z": 184,
+      "spawned": true,
+      "rot": 0,
+      "stackCount": 1,
+      "hitPoints": 100,
+      "maxHitPoints": 100,
+      "faction": "PlayerColony",
+      "factionName": "New Arrivals"
+     }
+    ],
+    "batAfter": [
+     {
+      "id": "Battery21172",
+      "def": "Battery",
+      "label": "Battery",
+      "x": 92,
+      "z": 184,
+      "spawned": true,
+      "rot": 0,
+      "stackCount": 1,
+      "hitPoints": 100,
+      "maxHitPoints": 100,
+      "faction": "PlayerColony",
+      "factionName": "New Arrivals"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SF1_dead_floor_harmless",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "shockfloor_dead": {
+     "success": true,
+     "cmd": "shockfloor",
+     "defExists": true,
+     "total": 4,
+     "liveCells": 0,
+     "sparks": 0,
+     "zaps": 1,
+     "menuVisible": false,
+     "_probeSerial": 10
+    },
+    "floorZapsBefore": 1,
+    "floorZapsAfter": 1,
+    "before": {
+     "success": true,
+     "cmd": "zapstats",
+     "shocks": 1,
+     "knockouts": 1,
+     "staggers": 0,
+     "empStuns": 0,
+     "kills": 0,
+     "lastOutcome": "KnockbackAndKnockout",
+     "lastMessage": "muffalo was thrown back, lightly burned, and knocked out by a shock floor.",
+     "_probeSerial": 11
+    },
+    "after": {
+     "success": true,
+     "cmd": "zapstats",
+     "shocks": 1,
+     "knockouts": 1,
+     "staggers": 0,
+     "empStuns": 0,
+     "kills": 0,
+     "lastOutcome": "KnockbackAndKnockout",
+     "lastMessage": "muffalo was thrown back, lightly burned, and knocked out by a shock floor.",
+     "_probeSerial": 13
+    },
+    "spawn": {
+     "success": true,
+     "message": "Spawned 1/1 Muffalo in faction (none).",
+     "spawnedCount": 1,
+     "failedCount": 0,
+     "substitutedCount": 0,
+     "pawns": [
+      {
+       "ok": true,
+       "id": "Muffalo21180",
+       "name": "Muffalo",
+       "kindRequested": "Muffalo",
+       "kindActual": "Muffalo",
+       "kindSubstituted": false,
+       "hostile": false,
+       "x": 97,
+       "z": 184,
+       "spawned": true,
+       "xenotypeApplied": true
+      }
+     ],
+     "readBack": {
+      "ok": true,
+      "tool": "jawa/spawn_pawn",
+      "faults": [],
+      "frameOpen": 6851,
+      "frameReply": 6851,
+      "sameFrame": true,
+      "rows": 1,
+      "rowsWrong": 0,
+      "wrong": [],
+      "made": [
+       {
+        "op": "pawn",
+        "id": "Muffalo21180",
+        "x": 97,
+        "z": 184,
+        "got": {
+         "cell": "97,184",
+         "kind": "Muffalo",
+         "spawned": "True"
+        }
+       }
+      ],
+      "leftBlocking": 0,
+      "leftKept": 0,
+      "left": [],
+      "digest": "97070f3108c23e26"
+     },
+     "ticksGame": 1548,
+     "operation": {
+      "OperationId": "op_9f9f5630395d475f9c602b4c99fc4f5a",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 13
+     },
+     "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 1548
+     }
+    }
+   }
+  },
+  {
+   "id": "SF1_unpowered_floor_harmless",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "flick": {
+     "success": true,
+     "cmd": "flick",
+     "on": false,
+     "thing": "PowerSwitch"
+    },
+    "shockfloor_unpowered": {
+     "success": true,
+     "cmd": "shockfloor",
+     "defExists": true,
+     "total": 4,
+     "liveCells": 0,
+     "sparks": 0,
+     "zaps": 1,
+     "menuVisible": true,
+     "_probeSerial": 16
+    },
+    "floorZapsBefore": 1,
+    "floorZapsAfter": 1,
+    "before": {
+     "success": true,
+     "cmd": "zapstats",
+     "shocks": 1,
+     "knockouts": 1,
+     "staggers": 0,
+     "empStuns": 0,
+     "kills": 0,
+     "lastOutcome": "KnockbackAndKnockout",
+     "lastMessage": "muffalo was thrown back, lightly burned, and knocked out by a shock floor.",
+     "_probeSerial": 17
+    },
+    "after": {
+     "success": true,
+     "cmd": "zapstats",
+     "shocks": 1,
+     "knockouts": 1,
+     "staggers": 0,
+     "empStuns": 0,
+     "kills": 0,
+     "lastOutcome": "KnockbackAndKnockout",
+     "lastMessage": "muffalo was thrown back, lightly burned, and knocked out by a shock floor.",
+     "_probeSerial": 19
+    },
+    "spawn": {
+     "success": true,
+     "message": "Spawned 1/1 Muffalo in faction (none).",
+     "spawnedCount": 1,
+     "failedCount": 0,
+     "substitutedCount": 0,
+     "pawns": [
+      {
+       "ok": true,
+       "id": "Muffalo21181",
+       "name": "Muffalo",
+       "kindRequested": "Muffalo",
+       "kindActual": "Muffalo",
+       "kindSubstituted": false,
+       "hostile": false,
+       "x": 96,
+       "z": 184,
+       "spawned": true,
+       "xenotypeApplied": true
+      }
+     ],
+     "readBack": {
+      "ok": true,
+      "tool": "jawa/spawn_pawn",
+      "faults": [],
+      "frameOpen": 6981,
+      "frameReply": 6981,
+      "sameFrame": true,
+      "rows": 1,
+      "rowsWrong": 0,
+      "wrong": [],
+      "made": [
+       {
+        "op": "pawn",
+        "id": "Muffalo21181",
+        "x": 96,
+        "z": 184,
+        "got": {
+         "cell": "96,184",
+         "kind": "Muffalo",
+         "spawned": "True"
+        }
+       }
+      ],
+      "leftBlocking": 0,
+      "leftKept": 0,
+      "left": [],
+      "digest": "0526915019ae7fbe"
+     },
+     "ticksGame": 1572,
+     "operation": {
+      "OperationId": "op_f6e11026e61141b085d1c862c605e65a",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 15
+     },
+     "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 1572
+     }
+    }
+   }
+  },
+  {
+   "id": "SF1_no_log_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": 0
+   }
+  }
+ ],
+ "started": "2026-12-13T00:34:39"
+}
