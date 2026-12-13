@@ -78,7 +78,7 @@ def grounded_preflight(frame,identity,prey):
     require(h.get('def')=='RM_Zellik' and h.get('stall_hunter') is True and h.get('predator') is True and h.get('flight_capable') is True,'original native Stall hunter identity/marker absent')
     for row in (h,p):
         require(row.get('wild') is True and row.get('animal') is True and row.get('grounded') is True and row.get('dead') is False and row.get('downed') is False and row.get('mental') is False and row.get('awake') is True,'wild, healthy, grounded original cast prerequisite absent')
-        require(row.get('health')==[],'native grounded bound requires an independently healthy cast')
+        require(row.get('health')==[],'native grounded bound requires an independently healthy cast: '+str(row.get('id'))+' carries '+str([(h.get('def'),h.get('severity')) for h in (row.get('health') or []) if isinstance(h,dict)]))
         rect=row.get('occupied');require(isinstance(rect,list) and len(rect)==4 and all(type(v) is int for v in rect) and rect[2:]==[1,1],'native occupied geometry is outside the one-cell chamber contract')
     require(p.get('flight_capable') is False,'prey must be a native ground animal')
     require(h.get('mood_need_present') is False and h.get('food_category')=='Fed' and h.get('rest_category')=='Rested','native hunter is outside healthy fed/rested non-mood regime')
