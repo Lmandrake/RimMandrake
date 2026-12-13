@@ -2727,6 +2727,7 @@ PLAYER_ACT_FORMS = {
                                                                    in JOURNEY_HOLD_FIELDS and a.get("value") is False),
     "jawa/incident_queue_clear": lambda a: True,
     "jawa/pawn_need": lambda a: a.get("action") == "list",   # the harness's read of the colonists' food before each wait
+    "jawa/wild_spawner_block": lambda a: a.get("action") in ("block", "get", "release"),  # the quiet site's wildlife hold
 }
 # The harness's food top-up (suite._feed_low_colonists -> bland_world.feed_colonists): a need set full. It does no step of the
 # journey, so the control counts it by name (_top_ups) and the row lists it held. With it off the three colonists starved at
@@ -2797,6 +2798,7 @@ def _hold_after_load(t):
     for f in JOURNEY_HOLD_FIELDS:
         t.bridge_call("jawa/debug_settings", action="set", field=f, value=False)
     t.bridge_call("jawa/incident_queue_clear")
+    t.bridge_call("jawa/wild_spawner_block", action="block")       # no new wild animals over the journey's days
     if _live(t):
         r = t.bridge_call("jawa/debug_settings", action="list") or {}
         now = {f.get("name"): f.get("value") for f in r.get("fields") or []}
@@ -2964,6 +2966,10 @@ def make_whole_journey_start(t):
             import quiet_site
             st["quiet"] = quiet_site.site_profile_receipt(t.session, "make_whole_journey_start", keep_defs=keep)
             st["traps"] = _clear_traps(t)
+            # the map's wild animals, removed with no death (helpers.kill_wildlife's route): a wild iguana and rhinoceroses
+            # went down on this map and stopped journey runs 10 and 11 (safe_advance's vitals latch, 2026-12-13)
+            wild = t.bridge_call("jawa/destroy_bulk", filter="factionlessAnimals", dryRun=False) or {}
+            st["wild"] = wild.get("matchedCount")
             _hold_after_load(t)
             t.wait_ticks(2500)
             rows = {x["def"] for x in _mod_things(t, ms) if x["ruin"]}
@@ -2983,10 +2989,10 @@ def make_whole_journey_start(t):
                 if touched or WHOLE_START_SAVE + ".rws" not in after:
                     raise ExpectationFailed("the save wrote %s instead of a new %s.rws" % (touched[:3], WHOLE_START_SAVE))
             t._current.detail = ("saved %s: tile %s after %d tries, home %s, ruin %s, colonists %s (skills %s), benches %d, "
-                                 "stock %s, factory research by command, retired %s, drone traps removed %s, quiet %s" % (
+                                 "stock %s, factory research by command, retired %s, drone traps removed %s, wild animals removed %s, quiet %s" % (
                                      WHOLE_START_SAVE, st["tile"], len(st["tries"]) + 1, st["home"],
                                      [(x["def"], x["x"], x["z"]) for x in st["want"]], pawns, JOURNEY_SKILLS,
-                                     JOURNEY_COLONISTS, JOURNEY_STOCK, st["retired"], st["traps"],
+                                     JOURNEY_COLONISTS, JOURNEY_STOCK, st["retired"], st["traps"], st.get("wild"),
                                      "ok" if not (st["quiet"] or {}).get("error") else st["quiet"]["error"][:80]))
 
 
@@ -3190,6 +3196,7 @@ def _foreign_save(t, name, made_by, **load_args):
 
 
 JOURNEY_HELD = ["storyteller", "random mental states", "random diseases", "ancient drone traps (removed from the start save)",
+                "wild animals (removed from the start save; the wild spawner blocked after each load)",
                 "colonists' food and FlowWorks thirst (the harness tops them up; each top-up counted on the row)"]
 # FlowWorks' thirst is left on: switching it off (its own Reapply, which takes RM_Thirst off live pawns) and then the harness's
 # need read hung the bridge's jawa/pawn_need on the game's main thread twice (journey runs 8 and 9, 2026-12-13); with it on and
@@ -3459,6 +3466,7 @@ def scene_whole_journey(t):
             bad = _state_calls(t)
             t._current.detail = "%d calls recorded after the start; harness food top-ups %d: %s" % (
                 len(getattr(t.session, "calls", []) or []), len(_top_ups(t)), _top_ups(t)[:12])
+            t.bridge_call("jawa/wild_spawner_block", action="release")
             if bad:
                 raise ExpectationFailed("state-changing calls that play could not make: %s" % bad[:6])
 
@@ -3491,6 +3499,7 @@ def scene_whole_second_order(t):
             if {k: first[k] for k in got} == got or set(got.values()) != set(first.values()):
                 raise ExpectationFailed("end states %s against the first run's %s" % (got, first))
             bad = _state_calls(t)
+            t.bridge_call("jawa/wild_spawner_block", action="release")
             if bad:
                 raise ExpectationFailed("state-changing calls that play could not make: %s" % bad[:6])
 
