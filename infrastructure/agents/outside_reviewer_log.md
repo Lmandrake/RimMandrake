@@ -13007,3 +13007,13 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `8de13391c -> 7a6c2d20f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2660 matched`: `design/specs/2026-12-10-quiet-range/boundary.md`, `design/specs/2026-12-11-run-speed-record/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range (1 file)   Sun Dec 13 11:01:43 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `scene_range.py`, `range_live.py`, `range_map_driver.py`, `stage_map.py`, and `scene_modcheck.py`. Also read `selftest_scene_range.py`, `selftest_scene_modcheck.py`, and `selftest_stage_map_terrain.py`. `boundary_check.py` covers 12 of 12 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `scene_range.py`, `range_live.py`, `stage_map.py`, and `scene_modcheck.py`. Verified every backticked path and named test symbol exists in the repo. All eight selftest suites pass, and core suites pass under foreign env. Confirmed storm-free tile proof, settled clear sky, and `range_quiet_down` reload handling match code and tests. No broken promise, test gap, wrong page claim, or waste found. Marked clean (`RESULT: 1 left of 2660 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
