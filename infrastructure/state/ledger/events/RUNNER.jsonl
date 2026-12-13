@@ -15997,3 +15997,4 @@
 {"seat":"RUNNER","event":"raise","id":"SELFTEST_FIX_SPIKE_FLOAT32_PARITY_WRFS","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-13T12:14:42Z","tsn":1797164082049410036}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"broken","detail":"Ops alarm CLONE_POOL_BREACH: disk.pool_breach = 1 pool breaches: over count, under the disk floor, stranded unpushed clones (MEASURED), line > 0","ts":"2026-12-13T12:17:27Z","tsn":1797164247801644203}
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-13T12:17:35Z","tsn":1797164255072005302}
+{"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","ts":"2026-12-13T12:18:24Z","tsn":1797164304977047004}
