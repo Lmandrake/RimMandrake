@@ -336,8 +336,12 @@ def t_a_ticket_it_cannot_class_waits_and_holds_no_visit():
         g = VF.gate(list(items), st, items, None, prose())
         check("6 an unread ledger is unread too, never on the path", g["unread"] == ["OLD_TICKET_PROSE_GONE"], g)
         import maturation_dispatch as MD
-        vw = MD.visit_writers(MOD, [], [], lambda i: None, set(), probe=lambda u, m: None)
+        # a live run on the unreadable ticket: its home cannot be read, no fast add, its clone touches no file of the mod
+        run = [_rec("u-unread", "OLD_TICKET_PROSE_GONE")]
+        vw = MD.visit_writers(MOD, [], run, lambda i: None, set(), probe=lambda u, m: _Probe(True, False))
         check("6 a ticket is no run: the visit reading counts nothing for it", vw["writers"] == [], vw)
+        vw = MD.visit_writers(MOD, [], run, lambda i: MOD, set(), probe=lambda u, m: _Probe(True, False))
+        check("6 control: the same run with the mod as its home is a writer", vw["writers"] == ["u-unread"], vw)
     finally:
         shutil.rmtree(root)
 
