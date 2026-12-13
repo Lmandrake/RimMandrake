@@ -13160,3 +13160,12 @@ Outcome: CLEAN
 - what: Read all five updated files at `c76f4fe6e9` beside their boundary pages. Verified every `t_*` test is wired in `main()` across all four selftests (`114`, `45`, `7`, and `109` tests). `boundary_check.py` covers 97 of 97, 6 of 6, 88 of 88, and 35 of 35 promises, and `style_door.py` reads `RESULT: GREEN` on all five files. `selftest_fresh_reader.py` passed `ALL PASS (7)` and `--mutants`, `selftest_account_plan.py` passed with `0 FAIL`, `selftest_control_settings.py` passed 45 settings promises, and `selftest_list_dispatch.py` passed `PASS (0 fail)`. No broken promise, test gap, wrong claim, live write, or waste found. Marked all five clean (`RESULT: 0 left of 2671 matched`).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE updated-selftest-list-dispatch (1 file)   Sun Dec 13 12:47:42 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py
+- result: CLEAN
+- what: Read updated bytes of `selftest_list_dispatch.py` (4,310 lines) at `74287d791f` beside `design/specs/2026-11-23-list-dispatch/boundary.md`. Verified all 109 `t_*` tests are wired in `main()`. `boundary_check.py` covers 97 of 97 promises, and `style_door.py` reads `RESULT: GREEN`. `selftest_list_dispatch.py` passed `PASS (0 fail)`. No broken promise, test gap, wrong claim, live write, or waste found. Marked clean (`RESULT: 0 left of 2671 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
