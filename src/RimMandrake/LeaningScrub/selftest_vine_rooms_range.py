@@ -717,24 +717,69 @@ class NativeContact(unittest.TestCase):
         p=Port();room=dict(rect=[0,0,52,52],lanes=[dict(name='mature',plant='vine',cell=[20,40],actors=dict(thread='worker'))])
         # These are native reply identities. No eating, collection or release
         # result is supplied by the staging transport model.
-        corpse=dict(id='corpse',corpse_pawn='native2',equipment=['gear_weapon'],apparel=['gear_parka'])
-        frame=dict(things=[corpse]+[dict(id=i,present=True,compressible=False,count=1) for i in ('native1','gear_weapon','gear_parka')])
+        corpse=dict(id='corpse',corpse_pawn='native2',equipment=[],apparel=['gear_pants','gear_parka'])
+        frame=dict(things=[corpse]+[dict(id=i,present=True,compressible=False,count=1) for i in ('native1','gear_pants','gear_parka')])
         session._look=lambda tool,**args:dict(success=True,readBack=1)
         with patch.object(V,'forms',return_value=frame):made=V._stage_hoard(session,p,room,'tag')
-        self.assertEqual(made['corpse'],'corpse');self.assertEqual(made['gear'],['gear_weapon','gear_parka']);self.assertEqual(made['loose'],'native1')
+        self.assertEqual(made['corpse'],'corpse');self.assertEqual(made['gear'],['gear_pants','gear_parka']);self.assertEqual(made['loose'],'native1')
         self.assertTrue(any(t=='jawa/pawn_force_incapacitate' and a['action']=='kill' for t,a in p.calls))
-        self.assertEqual([a['def'] for t,a in p.calls if t=='jawa/pawn_gear' and a['action']!='clear'],['MeleeWeapon_Knife','Apparel_Parka'])
+        self.assertEqual([(a['action'],a['def']) for t,a in p.calls if t=='jawa/pawn_gear' and a['action']!='clear'],[('wear','Apparel_Pants'),('wear','Apparel_Parka')])
         broken=copy.deepcopy(frame);broken['things'][1]['compressible']=True
         with patch.object(V,'forms',return_value=broken),self.assertRaises(V.Unmeasured):V._stage_hoard(StageProtocol(),p,room,'tag')
-        # Steve1, 2026-12-13: vanilla drops a dead pawn's weapon beside the corpse; only the apparel stays worn.
-        before=dict(things=[dict(id='native1',def_='MeleeWeapon_Knife',present=True,compressible=False,count=1)])
-        dropped=dict(things=[dict(corpse,equipment=[],at=[21,40]),dict(id='native1',present=True,compressible=False,count=1,at=[19,40],**{'def':'MeleeWeapon_Knife'}),
-            dict(id='far_knife',present=True,spawned=True,compressible=False,count=1,at=[40,40],**{'def':'MeleeWeapon_Knife'}),
+        # A corpse retaining only one worn item (e.g. if an item dropped to the ground) must be refused rather than
+        # mixing a loose ground item into corpse gear.
+        dropped=dict(things=[dict(corpse,apparel=['gear_parka'],at=[21,40]),dict(id='native1',present=True,compressible=False,count=1,at=[19,40],**{'def':'MeleeWeapon_Knife'}),
             dict(id='gear_weapon',present=True,spawned=True,compressible=False,count=1,at=[22,40],**{'def':'MeleeWeapon_Knife'}),dict(id='gear_parka',present=True,compressible=False,count=1,**{'def':'Apparel_Parka'})])
-        before['things'][0]['def']=before['things'][0].pop('def_')
         session=StageProtocol();session._look=lambda tool,**args:dict(success=True,readBack=1)
-        with patch.object(V,'forms',return_value=dropped):made=V._stage_hoard(session,Port(),room,'tag')
-        self.assertEqual(made['gear'],['gear_weapon','gear_parka'])
+        with patch.object(V,'forms',return_value=dropped),self.assertRaises(V.Unmeasured):V._stage_hoard(session,Port(),room,'tag')
+
+    def test_hoard_stage_post_kill_gear_matches_hoard_faults(self):
+        # Vanilla Pawn.Kill drops equipped weapons beside the corpse and keeps worn apparel on the corpse.
+        # Staged gear must stay on the corpse so hoard_faults accepts the real post-Kill corpse in active, gear_off and off.
+        session=StageProtocol();session._look=lambda tool,**args:dict(success=True,readBack=1)
+        equipped=[];worn=[]
+        class Port:
+            def __init__(self):self.calls=[]
+            def call(self,tool,**args):
+                self.calls.append((tool,args))
+                if tool=='jawa/pawn_gear':
+                    if args['action']=='clear':equipped.clear();worn.clear()
+                    elif args['action']=='equip':equipped.append((f'eq_{len(equipped)+1}',args['def']))
+                    elif args['action']=='wear':worn.append((f'worn_{len(worn)+1}',args['def']))
+                return dict(success=True)
+        room=dict(rect=[0,0,52,52],lanes=[dict(name='mature',plant='vine',cell=[20,40],actors=dict(thread='worker'))])
+        def post_kill_frame(_p):
+            things=[dict(id='corpse',present=True,spawned=True,at=[21,40],corpse_pawn='native2',equipment=[],apparel=[i for i,_ in worn]),
+                dict(id='native1',present=True,spawned=True,compressible=False,count=1,at=[19,40],**{'def':'MeleeWeapon_Knife'})]
+            for i,d in equipped:things.append(dict(id=i,present=True,spawned=True,compressible=False,count=1,at=[22,40],**{'def':d}))
+            for i,d in worn:things.append(dict(id=i,present=True,spawned=False,compressible=False,count=1,at=[21,40],**{'def':d}))
+            return dict(things=things)
+        with patch.object(V,'forms',side_effect=post_kill_frame):made=V._stage_hoard(session,Port(),room,'tag')
+        on_corpse=[i for i,_ in worn]
+        for mode in ('active','gear_off','off'):
+            def frame(tick,held,clocks,stripped=False,plant=True):
+                items=[dict(id='native1',present=True,spawned='native1' not in held,compressible=False,hoard_holder='vine' if 'native1' in held else None,count=1)]
+                for i in made['gear']:
+                    is_held=i in held
+                    is_spawned=(not plant) or (not is_held and i not in on_corpse)
+                    items.append(dict(id=i,present=True,spawned=is_spawned,compressible=False,hoard_holder='vine' if is_held else None,count=1))
+                items+=[dict(id='corpse',present=True,spawned=True,at=[21,40],corpse_pawn='native2',equipment=[],apparel=[] if stripped else list(on_corpse)),
+                    dict(id='worker',present=True,dead=False,downed=False)]
+                return dict(map=1,tick=tick,things=items,plants=[dict(id='vine',hoard_resources=dict(held=[t for t in items if t['id'] in held],clocks=[dict(id=k,first_seen=v) for k,v in clocks.items()],capacity=64))] if plant else [])
+            if mode=='off':
+                f0=frame(100,[],{});f1=frame(250,[],{});f2=frame(500,[],{})
+                row=dict(made,plant='vine',mode=mode,before=f0,seen=f1,saved=f1,loaded=copy.deepcopy(f1),held=f2,released=copy.deepcopy(f2),packet=dict(complete=True,events=[dict(kind='native_vine_forms_tick',tick=250)]))
+            else:
+                clocks={'native1':250,'corpse':250} if mode=='active' else {'native1':250}
+                kept=['native1']+made['gear'] if mode=='active' else ['native1']
+                f0=frame(100,[],{});f1=frame(250,[],clocks);f2=frame(500,kept,{},stripped=mode=='active');f3=frame(900,[],{},stripped=mode=='active',plant=False)
+                row=dict(made,plant='vine',mode=mode,before=f0,seen=f1,saved=f1,loaded=copy.deepcopy(f1),held=f2,released=f3,packet=dict(complete=True,events=[
+                    dict(kind='native_hoard',plant='vine',natural=True,tick=250,now=250,grow_in=125),
+                    dict(kind='native_hoard',plant='vine',natural=True,tick=500,now=500,grow_in=125),
+                    dict(kind='native_hoard_release',plant='vine',natural=True,tick=900,before={'held':f2['plants'][0]['hoard_resources']['held']},after={'held':[]}),
+                    dict(kind='job_start',actor='worker',job='CutPlant',job_id='42',target='vine',tick=600),
+                    dict(kind='job_end',actor='worker',job='CutPlant',job_id='42',condition='Succeeded',tick=900)]))
+            self.assertEqual(V.hoard_faults(row),[],mode)
 
     def test_raw_native_artifacts_are_absolute_hashed_and_immutable(self):
         import hashlib

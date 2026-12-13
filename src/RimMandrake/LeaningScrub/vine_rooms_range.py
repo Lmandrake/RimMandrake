@@ -702,19 +702,17 @@ def _stage_hoard(session,p,room,tag,lane_name='mature'):
     loose=_ids(made[tag+'_loose'])[0]
     made=session.stage(cast={tag+'_dead_input':dict(kind='Colonist',at=(x+1,z),faction='none')})
     dead=_ids(made[tag+'_dead_input'])[0]
+    # Vanilla Pawn.Kill drops equipped weapons onto the map (Pawn.DropAndForbidEverything), which leaves them out of
+    # corpse.equipment and turns them into loose ground items beside the Hoard. Wear two non-overlapping cloth
+    # garments instead so both stay on the corpse after death for hoard_faults in active, gear_off, off and young.
     replies=[p.call('jawa/pawn_gear',pawn=dead,action='clear',clearWhat='all'),
-        p.call('jawa/pawn_gear',pawn=dead,action='equip',stuff='Steel',quality='Normal',**{'def':'MeleeWeapon_Knife'}),
+        p.call('jawa/pawn_gear',pawn=dead,action='wear',stuff='Cloth',quality='Normal',**{'def':'Apparel_Pants'}),
         p.call('jawa/pawn_gear',pawn=dead,action='wear',stuff='Cloth',quality='Normal',**{'def':'Apparel_Parka'})]
     p.call('jawa/pawn_force_incapacitate',pawn=dead,action='kill')
     frame=forms(p);corpses=[t for t in frame['things'] if t.get('corpse_pawn')==dead]
     need(len(corpses)==1,'original Hoard corpse identity absent/ambiguous')
     corpse=corpses[0]
-    # Vanilla drops a dead pawn's weapon beside the corpse and leaves the apparel worn (Steve1, 2026-12-13): the
-    # dropped knife (Pawn.DropAndForbidEverything) is the same original gear input: the spawned knife beside the corpse
-    # that is not the loose one.
-    near=lambda t:isinstance(t.get('at'),list) and max(abs(t['at'][0]-corpse['at'][0]),abs(t['at'][1]-corpse['at'][1]))<=2
-    dropped=[t['id'] for t in frame['things'] if t['id']!=loose and t.get('def')=='MeleeWeapon_Knife' and t.get('spawned') is not False and near(t)]
-    gear=corpse['equipment']+[i for i in dropped if i not in corpse['equipment']]+corpse['apparel'];need(len(gear)==2 and len(set(gear))==2,'actual corpse did not retain two distinct original gear inputs: corpse %s; dropped %s; knives %s; gear replies %s'%({k:corpse.get(k) for k in ('id','at','equipment','apparel')},dropped,[(t['id'],t.get('at'),t.get('spawned')) for t in frame['things'] if t.get('def')=='MeleeWeapon_Knife'],[{k:r.get(k) for k in ('success','message','thingId','equipped','worn','apparel','equipment')} if isinstance(r,dict) else r for r in replies]))
+    gear=corpse['equipment']+corpse['apparel'];need(len(gear)==2 and len(set(gear))==2,'actual corpse did not retain two distinct original gear inputs: corpse %s; gear replies %s'%({k:corpse.get(k) for k in ('id','at','equipment','apparel')},[{k:r.get(k) for k in ('success','message','thingId','equipped','worn','apparel','equipment')} if isinstance(r,dict) else r for r in replies]))
     for identity in [loose]+gear:
         original=one(frame,'things',identity)
         need(original.get('present') is True and original.get('compressible') is False and original.get('count')==1,'unique Hoard input cannot retain actual saved identity')

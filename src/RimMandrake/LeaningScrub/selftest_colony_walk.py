@@ -251,7 +251,8 @@ class FixtureSession:
 
 class FixtureProtocol(unittest.TestCase):
     def test_fixture_definitions_resolve_in_actual_authored_sources(self):
-        core=Path('/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data/Core/Defs')
+        import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Utils"));import game_paths
+        core=Path(game_paths.A_GAME_DIR)/'Data'/'Core'/'Defs'  # this machine's install (RM_STEAMAPPS), never one hard-wired path
         self.assertTrue(core.is_dir(),'actual game def source is required for the fixture manifest')
         local=Path(__file__).resolve().parent/'Defs';names=set()
         for folder in (core,local):

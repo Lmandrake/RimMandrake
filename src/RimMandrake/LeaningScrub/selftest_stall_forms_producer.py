@@ -122,18 +122,17 @@ class MaterialPort:
 
 class StageSession:
     game='ArchSmall'
-    def __init__(self):self.objects={};self.calls=[];self.stages=[]
+    def __init__(self):self._aliases={};self.objects={};self.calls=[];self.stages=[]
     def stage(self,**spec):
         import scene_names as native_scene
-        for group,allowed in [('cast',native_scene.CAST_KEYS),('things',native_scene.THING_KEYS),('terrain',native_scene.TERRAIN_KEYS)]:
-            for value in spec.get(group,{}).values():
-                if set(value)-allowed:raise ValueError('actual scene stage rejects keys '+str(set(value)-allowed))
+        with patch.object(native_scene,'_refuse_cut'):
+            native_scene._plan_stage(self,spec.get('cast'),spec.get('things'),spec.get('terrain'),None)
         self.stages.append(spec);made={}
         for group in ('cast','things'):
             for key,value in spec.get(group,{}).items():
                 identity='native_'+key;x,z=value['at'];kind=value.get('kind') or value['thing']
                 self.objects[identity]=dict(id=identity,def_=kind,x=x,z=z,present=True,pawn=group=='cast',grounded=True,flight_capable=False,dead=False)
-                made[key]=SimpleNamespace(id=identity,state='ok')
+                self._aliases[key]=identity;made[key]=SimpleNamespace(id=identity,state='ok')
         return made
     def _look(self,tool,**args):
         self.calls.append((tool,args))

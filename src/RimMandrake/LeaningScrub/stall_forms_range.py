@@ -100,7 +100,7 @@ def _stage_hunter_variant(session,bay,m,state):
         import math
         rounded=lambda n:int(math.copysign(math.floor(abs(n)+.5),n))
         wall=at(82-rounded(dx*2),57-rounded(dz*2));tangent=(0,1) if abs(dx)>=abs(dz) else (1,0)
-        walls={prefix+'wind_'+str(i):dict(thing='Wall',stuff='Steel',at=(wall[0]+i*tangent[0],wall[1]+i*tangent[1])) for i in range(-12,13)}
+        walls={prefix+'wind_'+str(i+12):dict(thing='Wall',stuff='Steel',at=(wall[0]+i*tangent[0],wall[1]+i*tangent[1])) for i in range(-12,13)}
         session.stage(things=walls)
         blocked={tuple(v['at']) for v in walls.values()}|{tuple(v['at']) for v in cage.values()}
         cover=[(px,pz) for px in range(x+64,x+93) for pz in range(z+36,z+71) if (px,pz) not in blocked]

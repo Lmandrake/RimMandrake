@@ -232,18 +232,18 @@ class Persistence(unittest.TestCase):
         import tempfile
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'genuine.rws';p.write_text('<savegame><meta><modIds>'+''.join('<li>'+m+'</li>' for m in A.OFFICIAL)+'</modIds></meta><game><tickManager><ticksGame>1</ticksGame></tickManager><maps><li><uniqueID>4</uniqueID><mapInfo><size>(250, 1, 250)</size></mapInfo><things><thing Class="Pawn"><def>Human</def><id>Human1</id><pos>(5, 0, 6)</pos></thing></things></li></maps></game></savegame>')
+            p=Path(tmp)/'genuine.rws';p.write_text('<savegame><meta><modIds>'+''.join('<li>'+m+'</li>' for m in A.OFFICIAL)+'</modIds></meta><game><tickManager><ticksGame>1</ticksGame></tickManager><maps><li><uniqueID>4</uniqueID><mapInfo><size>(250, 1, 250)</size></mapInfo><things><thing Class="Pawn"><def>Human</def><id>Human1</id><pos>(5, 0, 6)</pos></thing><thing Class="Filth"><def>Filth_MachineBits</def><id>Filth_MachineBits1</id><pos>(7, 0, 8)</pos></thing></things></li></maps></game></savegame>')
             source=A.inspect_source(p);mods=sorted(A.OFFICIAL|{'brrainz.harmony','mandrake.rm.biomes'});model=V._payload_manifest();pres=V._save_manifest()
             shipped=[dict(defType=k.split('/')[0],defName=k.rsplit('/',1)[-1],found=True) for k in V.SHIPPED]
             probes=list(dict.fromkeys([V.ALIAS_CONTROL]+pres['aliases']+pres['tombstones']+pres['products']));found=set([V.ALIAS_CONTROL]+pres['products'])
             negative=[dict(defType=k.split('/')[0],defName=k.rsplit('/',1)[-1],found=k in found) for k in probes]
-            row=dict(state='wordPASSisIgnored',source=source,loaded=dict(packageIds=mods),actual=dict(game=dict(ticksGame=2),map=dict(mapId=4)),original_identity_readings=[dict(original_map=4,current=dict(mapId=4,sizeX=250,sizeZ=250),things=dict(isCompleteList=True,things=[dict(id='Human1',**{'def':'Human'},x=5,z=6,stackCount=1)]))],absent_field_defaults=dict(source='native_production_retention',map=4,claim_refs=[],pending_refs=[],economy=dict(active=False,events=0,watched=0,actors=0,transient_refs=[]),native=dict(active=False,events=0,watched=0,roles=0)),loaded_payload=dict(shipped=shipped,loaded=dict(packageIds=mods),manifest=model,negative_probes=negative),log_records=[dict(name='whole-scene log window and same-list control',data=dict(scene='prior_unmodded_addition',tap_loss=0,owned_errors=[]))])
+            row=dict(state='wordPASSisIgnored',source=source,loaded=dict(packageIds=mods),actual=dict(game=dict(ticksGame=2),map=dict(mapId=4)),original_identity_readings=[dict(original_map=4,current=dict(mapId=4,sizeX=250,sizeZ=250),things=dict(isCompleteList=True,things=[dict(id='Human1',**{'def':'Human'},x=5,z=6,stackCount=1)]),engine_load_wiped=dict(Filth_MachineBits1=['ChunkSandstone']))],absent_field_defaults=dict(source='native_production_retention',map=4,claim_refs=[],pending_refs=[],economy=dict(active=False,events=0,watched=0,actors=0,transient_refs=[]),native=dict(active=False,events=0,watched=0,roles=0)),loaded_payload=dict(shipped=shipped,loaded=dict(packageIds=mods),manifest=model,negative_probes=negative),log_records=[dict(name='whole-scene log window and same-list control',data=dict(scene='prior_unmodded_addition',tap_loss=0,owned_errors=[]))])
             # The existing policy resolver has separate installed-mod tests;
             # this protocol fixture isolates the actual source/native boundary.
             with patch.object(small_list,'walk_save_why',return_value=None):
                 self.assertEqual(Q.addition_faults(row),[])
                 # A load reads the saved tick plus one engine load tick (saved 1 -> 2, 4503 -> 4504, measured on Steve1 2026-12-13).
-                for fault in ('identity','defaults','log','hash','shipped','probe','sourceclock','noloadtick'):
+                for fault in ('identity','defaults','log','hash','shipped','probe','sourceclock','noloadtick','wiped_non_filth','wiped_empty_blocker','wiped_non_dict','wiped_unexcused'):
                     r=copy.deepcopy(row)
                     if fault=='identity':r['original_identity_readings'][0]['things']['things'][0]['id']='replacement'
                     elif fault=='defaults':r['absent_field_defaults']['claim_refs']=[dict(id='oldclaim')]
@@ -252,6 +252,12 @@ class Persistence(unittest.TestCase):
                     elif fault=='shipped':r['loaded_payload']['shipped']=[]
                     elif fault=='probe':r['loaded_payload']['negative_probes']=[]
                     elif fault=='noloadtick':r['actual']['game']['ticksGame']=1
+                    elif fault=='wiped_non_filth':
+                        r['original_identity_readings'][0]['things']['things']=[]
+                        r['original_identity_readings'][0]['engine_load_wiped']['Human1']=['ChunkSandstone']
+                    elif fault=='wiped_empty_blocker':r['original_identity_readings'][0]['engine_load_wiped']['Filth_MachineBits1']=[]
+                    elif fault=='wiped_non_dict':r['original_identity_readings'][0]['engine_load_wiped']=['Filth_MachineBits1']
+                    elif fault=='wiped_unexcused':r['original_identity_readings'][0]['engine_load_wiped']={}
                     else:r['actual']['game']['ticksGame']=3
                     self.assertTrue(Q.addition_faults(r),fault)
             with patch.object(small_list,'walk_save_why',return_value='wrong actual tier'):self.assertTrue(Q.addition_faults(row))
@@ -331,6 +337,7 @@ def t_native_thirty_production_cycles():
 def t_genuine_prior_source():
     t=Persistence();t.test_actual_source_save_metadata_and_bytes_are_not_forged()
     t.test_historical_base_original_id_comparison_refuses_substitutions()
+    t.test_load_wipe_excuses_only_filth_under_a_non_standable_thing()
     t.test_protected_base_save_yields_only_an_unchanged_disposable_copy()
     t.test_actual_host_install_checks_original_hash_before_any_load_or_save()
     t.test_closed_gate_refuses_before_prior_save_bridge_or_mutation()
@@ -352,7 +359,7 @@ def main():
     try:
         for test in (t_native_thirty_production_cycles,t_genuine_prior_source,t_exact_cleanup,t_independent_payload_runtime):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('persistence instruments worst=1 false accepts/refusals limit=0 cases=14');return 1
-    print('persistence instruments worst=0 false accepts/refusals limit=0 cases=14');return 0
+        import traceback;traceback.print_exc();print('persistence instruments worst=1 false accepts/refusals limit=0 cases=15');return 1
+    print('persistence instruments worst=0 false accepts/refusals limit=0 cases=15');return 0
 
 if __name__=='__main__':raise SystemExit(main())

@@ -242,12 +242,9 @@ def read(session,staged):
                         frame=p.native();bound=sum(r['draw_requests'] or 0 for r in frame['pawns'] if r['id'] in draw_ids);need(bound>0,'actual world draw-request bound unread')
                         active=True;armed=p.capture('BeginDraws',';'.join(map(str,[bound,LIMIT,LIMIT,m['ids']['observer'],m['ids']['designated'],*draw_ids])))
                         need(armed.get('active') is True,'actual native draw/Hunt recorder did not arm')
-                        try:
-                            for pid in draw_ids:captures.append(p.shot(pid,name))
-                            hunts+=_natural_hunt(p,m,name=='normal')
-                            packet=p.capture('StopDraws');active=False;draws.append(dict(regime=name,packet=packet,ids=draw_ids,faults=P.draw_offences(m,packet,draw_ids,captures)))
-                        finally:
-                            if active:p.capture('StopDraws');active=False
+                        for pid in draw_ids:captures.append(p.shot(pid,name))
+                        hunts+=_natural_hunt(p,m,name=='normal')
+                        packet=p.capture('StopDraws');active=False;draws.append(dict(regime=name,packet=packet,ids=draw_ids,faults=P.draw_offences(m,packet,draw_ids,captures)))
         # Downed is a real negative input on the original healthy baseline,
         # followed by normal native passes; no heal or replacement is used.
         p.reload(baseline);p.call('jawa/set_current_map',mapId=m['map'])
