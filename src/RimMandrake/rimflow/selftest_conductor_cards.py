@@ -43,7 +43,10 @@ CARD_MAX = 5000
 # window's context (the Conductor window met its 400,000-token limit several times on 2026-12-11). The Troubleshooter
 # card is the standing role's whole definition and is read once in each new window, so its limit is higher: the user
 # ordered it written in clear language for future agents (2026-12-11), and 4000 characters held only cut-down rules.
-CARD_MAX_BY = {"troubleshooter.md": 12000}
+# 24000 since 2026-12-12: the user ordered the card to grow from each day's experience ("make them to the definition
+# file, so that you inherit them from now on"), and 12000 was the writing size, the same fault as the comment above
+# names. Read once in a window, 24000 characters are about 6,000 tokens of the window's 400,000.
+CARD_MAX_BY = {"troubleshooter.md": 24000}
 INDEX_MAX = 6000
 FAILS = []
 
