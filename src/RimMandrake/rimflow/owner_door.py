@@ -342,6 +342,19 @@ def spawn_ledger_if_owed(root=None):
         return False
 
 
+def refuse_as_owner(who, via, live, terminal):
+    """-> None, or why this call may not write a line as OWNER.
+    Danger guarded: a run's words reach the Conductor and the ledger as the owner's words. Evidence: line
+    20261213-135703-53f641, a fresh reader in a scratch clone ran `./door <six file paths>` to land its files, and
+    the Conductor window was woken with the paths as his words. The owner types in a terminal; the messenger window
+    passes --via. A test door (not his real folder) takes any caller."""
+    if (who or "OWNER").strip().upper() != "OWNER" or via or not live or terminal:
+        return None
+    return ("./door is the owner's own message door to the Conductor: this call has no terminal and names no "
+            "relaying window (--via), so it is a run's call and nothing was written. To land files use ./publish; "
+            "to tell the Conductor something, put it in your result or run `rimflow note <ID> --text ...`.")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -361,6 +374,11 @@ def main(argv=None):
         if args.cmd == "say":
             # stdin byte for byte: no newline translation, no trim
             words = sys.stdin.buffer.read().decode("utf-8", "replace") if args.words == ["-"] else " ".join(args.words)
+            no = refuse_as_owner(args.who, args.via, is_live(),
+                                 any(f.isatty() for f in (sys.stdin, sys.stdout, sys.stderr)))
+            if no:
+                print("refused: %s" % no, file=sys.stderr)
+                return 2
             try:
                 rec = say(words, who=args.who, via=args.via, spawn=not args.no_ledger)
             except ValueError as e:

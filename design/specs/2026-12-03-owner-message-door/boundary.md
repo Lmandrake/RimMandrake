@@ -79,6 +79,12 @@ exit 2 to a window that is busy. That is the live reading of the item.
   leaves a `ledger_fail` mark with its text, and the next pass tries again. Two passes at one time write once (a lock).
   Only the live door (`<doorbell.DEFAULT_STATE>/owner_door`) writes the real ledger: a door on any other folder, a
   test or a try from a shell, writes nothing there.
+- **a-run-cannot-speak-as-him.** On his real door, `owner_door.py say` (and `./door`) writes a line as `OWNER` only
+  when the call has a terminal or names its relaying window (`--via`, the messenger). A call with neither is a run's
+  call: it is refused with exit 2, no line is written, and the refusal names `./publish` and `rimflow note`. A line
+  under another name, and any line on a test door, is written. The danger: a run's words reach the Conductor and the
+  ledger as his words (line 20261213-135703-53f641: a fresh reader ran `./door <six file paths>` to land its files).
+
 ## LIMITS
 
 - `owner_door.DATE_S` 10 s: a hang guard on `date`. `date` returns in milliseconds; past the limit the line takes the

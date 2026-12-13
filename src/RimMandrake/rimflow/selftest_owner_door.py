@@ -296,6 +296,21 @@ def t_read_only_after_a_turn_printed_it():
 
 
 
+def t_a_run_cannot_speak_as_him():
+    """On his real door a line as OWNER needs a terminal or a relaying window; a test door takes any caller."""
+    import owner_door as OD
+    no = OD.refuse_as_owner("OWNER", None, live=True, terminal=False)
+    check(bool(no) and "./publish" in no, "a-run-cannot-speak-as-him (no terminal, no relay, his real door: refused)")
+    check(OD.refuse_as_owner("OWNER", None, live=True, terminal=True) is None,
+          "a-run-cannot-speak-as-him (he types in a terminal: written)")
+    check(OD.refuse_as_owner("OWNER", "MESSENGER", live=True, terminal=False) is None,
+          "a-run-cannot-speak-as-him (the messenger window relays: written)")
+    check(OD.refuse_as_owner("OPERATIONS", None, live=True, terminal=False) is None,
+          "a-run-cannot-speak-as-him (a line under another name: written)")
+    check(OD.refuse_as_owner("OWNER", None, live=False, terminal=False) is None,
+          "a-run-cannot-speak-as-him (a test door: written)")
+
+
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 REL = os.path.relpath(HERE, REPO)          # src/RimMandrake/rimflow
 
@@ -326,6 +341,7 @@ def mutants():
         ("owner_door.py", "if m.get(\"to\") == to", "if True", "a Stop reads lines shown to another session"),
         ("owner_door.py", "LEDGERED_EVS = (\"ledger\",)", "LEDGERED_EVS = ()", "the ledger is written twice"),
         ("owner_door.py", "ev=\"shown\"", "ev=\"read\"", "showing marks a line read"),
+        ("owner_door.py", "or via or not live or terminal:", "or via or not live or True:", "a run speaks as him"),
         ("run_end_wake.py", "runs or door", "runs", "the Stop waiter needs a run end to deliver the door"),
         ("seat_restart.py", "    _wake_door(seat)\n    sch, bad", "    sch, bad", "the wake prints no door line"),
         ("role_launch.py", "lines += _door_lines(role, unit)", "pass", "the quick run carries no door line"),
@@ -358,7 +374,7 @@ def main(argv):
     if "--mutants" in argv:
         return mutants()
     sys.path.insert(0, HERE)
-    for t in (t_one_command_one_line, t_one_command_one_line_edges, t_the_words_whole, t_shown_at_the_ended_turn, t_read_only_after_a_turn_printed_it,
+    for t in (t_one_command_one_line, t_one_command_one_line_edges, t_the_words_whole, t_shown_at_the_ended_turn, t_read_only_after_a_turn_printed_it, t_a_run_cannot_speak_as_him,
               t_no_line_lost_at_a_restart, t_first_in_the_wake, t_the_quick_run_carries_them,
               t_his_words_on_the_ledger_once, t_a_test_process_reads_no_real_door):
         t()
