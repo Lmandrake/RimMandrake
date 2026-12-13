@@ -40,7 +40,7 @@ def _cp(rc=0, stdout="", stderr=""):
 def _fx(agy_rc=0, agy_out="gemini-4-neon-high   Gemini 4 Neon (High)\n", agy_err="", agy_exc=None,
         units_rc=0, units_out="", units_err="", units_exc=None,
         off_reason=None, off_exc=None,
-        launch_rc=0, launch_refused=False, launch_why=None, launch_exc=None,
+        launch_rc=0, launch_refused=False, launch_why=None, launch_out="", launch_err=None, launch_exc=None,
         alarm_err=None):
     calls = {"order": [], "launch": [], "alarms": [], "reset_failed": []}
 
@@ -76,8 +76,8 @@ def _fx(agy_rc=0, agy_out="gemini-4-neon-high   Gemini 4 Neon (High)\n", agy_err
             returncode=75 if launch_refused else launch_rc,
             refused=launch_refused,
             why=launch_why,
-            stdout="",
-            stderr="" if launch_rc == 0 else (launch_why or "systemd-run failed"),
+            stdout=launch_out,
+            stderr=launch_err if launch_err is not None else ("" if launch_rc == 0 else (launch_why or "systemd-run failed")),
         )
 
     def alarm_fn(why, now):
@@ -213,25 +213,28 @@ def t_preserves_reviewer_failure_detail():
     preamble = "initial diagnostics\n" + "checking configuration\n" * 30
     agy_stdout = "model lookup context\n"
     agy_stderr = preamble + "Run agy auth login.\n"
-    units_output = preamble + "Failed to connect to user bus.\n"
-    launch_output = preamble + "Check the user unit permissions.\n"
+    units_stdout = "unit list preamble\n"
+    units_stderr = preamble + "Failed to connect to user bus.\n"
+    launch_stdout = "launcher stdout detail\n"
+    launch_stderr = preamble + "Check the user unit permissions.\n"
     cases = (
-        ("signed_out", "agy models exited 1", agy_stdout + agy_stderr,
+        ("signed_out", "agy models exited 1", (("stdout", agy_stdout), ("stderr", agy_stderr)),
          _fx(agy_rc=1, agy_out=agy_stdout, agy_err=agy_stderr)),
-        ("could_not_look", "systemctl list-units exited 1", units_output,
-         _fx(units_rc=1, units_out=units_output)),
-        ("launch_failed", "launch exited 1", launch_output,
-         _fx(launch_rc=1, launch_why=launch_output)),
+        ("could_not_look", "systemctl list-units exited 1", (("stdout", units_stdout), ("stderr", units_stderr)),
+         _fx(units_rc=1, units_out=units_stdout, units_err=units_stderr)),
+        ("launch_failed", "launch exited 1", (("stdout", launch_stdout), ("stderr", launch_stderr)),
+         _fx(launch_rc=1, launch_why="control launch summary", launch_out=launch_stdout, launch_err=launch_stderr)),
     )
-    for status, command_failure, output, (fx, _) in cases:
+    for status, command_failure, streams, (fx, _) in cases:
         with tempfile.TemporaryDirectory() as tmp:
             rc, _ = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
             reading = json.loads((Path(tmp) / "reading.json").read_text(encoding="utf-8"))
             why = reading["why"]
             check(rc == K.ALARM_RC and reading["status"] == status and command_failure in why,
                   f"stored reading identifies {status} and its exit code", (rc, reading))
-            check(" ".join(output.split()) in why,
-                  f"stored reading retains all of {command_failure} output", why)
+            for stream, output in streams:
+                check(" ".join(output.split()) in why,
+                      f"stored reading retains all of {command_failure} {stream}", why)
 
     clone_stdout = preamble + "Checked the scratch pool.\n"
     clone_stderr = preamble + "No scratch slots are free.\n"
@@ -319,6 +322,22 @@ def t_launch_uses_control_and_permissive_agy():
         check(last_run.is_file() and json.loads(last_run.read_text(encoding="utf-8"))["rc"] == 0,
               "run_reviewer writes last_run.json", run_rec)
 
+        seen_fail = {"returned": []}
+        rc_fail, run_fail = K.run_reviewer(
+            unit="rm-gemini-outside-reviewer-1796523001",
+            state_dir=tmp,
+            model="gemini-4-neon-high",
+            make_clone=lambda _unit_name: str(clone_dir),
+            return_clone=lambda clone_path, unit_name: (seen_fail["returned"].append((clone_path, unit_name))
+                                                        or {"status": "freed"}),
+            runner=lambda argv, **kw: _cp(1, "", "agy failed\n"),
+            now_fn=lambda: T0 + 1,
+        )
+        check(rc_fail == 1 and seen_fail["returned"] == [(str(clone_dir), "rm-gemini-outside-reviewer-1796523001")],
+              "run_reviewer returns the scratch clone even when agy exits non-zero", (rc_fail, seen_fail))
+        check(json.loads(last_run.read_text(encoding="utf-8"))["rc"] == 1,
+              "run_reviewer records non-zero rc in last_run.json", run_fail)
+
 
 def t_pause_and_off_stop_it():
     with tempfile.TemporaryDirectory() as tmp:
@@ -366,6 +385,29 @@ def t_healthy_reading_written_only_when_healthy():
         check(json.loads(healthy.read_text(encoding="utf-8"))["at"] == T0 + 180,
               "live beat refreshes healthy.json")
 
+        # Subsequent could_not_look beat -> leaves healthy.json untouched while updating reading.json
+        fx5, _ = _fx(agy_rc=0, units_rc=1, units_err="bus unavailable")
+        K.tick(apply=True, state_dir=tmp, fx=fx5, now=T0 + 240)
+        check(json.loads(healthy.read_text(encoding="utf-8"))["at"] == T0 + 180,
+              "could_not_look beat does not refresh healthy.json")
+        check(json.loads(reading.read_text(encoding="utf-8"))["at"] == T0 + 240,
+              "could_not_look beat still updates reading.json")
+
+        # Subsequent paused beat -> refreshes healthy.json
+        fx6, _ = _fx(off_reason="family:outside_reviewer_keep is off")
+        K.tick(apply=True, state_dir=tmp, fx=fx6, now=T0 + 300)
+        paused_healthy = json.loads(healthy.read_text(encoding="utf-8"))
+        check(paused_healthy["at"] == T0 + 300 and paused_healthy["status"] == "paused",
+              "paused beat refreshes healthy.json", paused_healthy)
+
+    # Fresh paused beat with no prior healthy.json still writes healthy.json
+    with tempfile.TemporaryDirectory() as tmp:
+        fx, _ = _fx(off_reason="family:outside_reviewer_keep is off")
+        K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        healthy = Path(tmp) / "healthy.json"
+        check(healthy.is_file() and json.loads(healthy.read_text(encoding="utf-8"))["status"] == "paused",
+              "paused beat writes healthy.json when absent", healthy.exists())
+
 
 def t_a_machine_over_its_load_line_starts_no_reviewer():
     """The danger (2026-12-13, 12:55 to 3:40 AM PST, Archmagi): with the waiting-start policy off the keeper started a
@@ -390,6 +432,20 @@ def t_a_machine_over_its_load_line_starts_no_reviewer():
         fx3, calls3 = _fx(agy_rc=0, units_out="")
         rc3, rec3 = K.tick(apply=True, state_dir=tmp, fx=fx3, now=T0 + 1800)
         check(rc3 == 0 and calls3["launch"], "...under the line the reviewer starts", (rc3, rec3.get("status")))
+
+    # A prior failed reviewer unit does not bypass the machine's load line
+    with tempfile.TemporaryDirectory() as tmp:
+        failed_line = "rm-gemini-outside-reviewer-1796520000.service loaded failed failed Outside reviewer\n"
+        fx_fail, calls_fail = _fx(agy_rc=0, units_out=failed_line)
+        fx_fail["over_line"] = lambda: (True, "1.62 per CPU (load 22.7, 14 CPUs): at or over the line of 17.5")
+        rc_fail, rec_fail = K.tick(apply=True, state_dir=tmp, fx=fx_fail, now=T0 + 2700)
+        check(rc_fail == 0 and rec_fail.get("action") == "wait" and rec_fail.get("status") == "waiting"
+              and not calls_fail["launch"],
+              "...over the load line with a failed reviewer unit launches nothing",
+              (rc_fail, rec_fail.get("action"), rec_fail.get("status"), calls_fail["launch"]))
+        check(not (Path(tmp) / "healthy.json").is_file() or
+              json.loads((Path(tmp) / "healthy.json").read_text(encoding="utf-8")).get("status") != "started",
+              "...and writes no healthy reading saying a failed-unit replacement started", None)
 
 
 def t_shipped_unit_and_alarm_route_registered():
