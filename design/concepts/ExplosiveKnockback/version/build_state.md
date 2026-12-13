@@ -24,6 +24,10 @@ write the code. Form: `design/specs/2026-12-03-mod-built-check/boundary.md`.
   Every blast scar def in `Defs/ThingDefs/RM_KnockbackBlast_Scars.xml` uses `drawerType` `RealtimeOnly` so wide scars draw whole across map section lines.
   `selftest_explosiveknockback_scar_draw.py` guards this offline, and `proof/scar_section_corner.py` checks it live.
   The `blast_show_crater_scar` row remains `built`; all other rows are unchanged.
+- **Read 2026-12-13: the change 25eb28e4c2.** Read by `OUTSIDE_REVIEWER`, which did not write it.
+  The three light flecks in `Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml` (`RM_KnockbackBlastFlash`, `RM_KnockbackBlastFireball`, `RM_KnockbackBlastSpark`) use `altitudeLayer` `Gas` (above `MoteOverhead`, below `LightingOverlay`) so a destroyed building's dust puffs do not draw flat grey over the flash.
+  `selftest_explosiveknockback_flash_layer.py` guards this offline, and `proof/ied_flash_dust.py` checks it live.
+  The `blast_show_fire_and_flash` row remains `built`; all other rows are unchanged.
 
 | row id | source | effect | state | where |
 |---|---|---|---|---|
@@ -59,7 +63,7 @@ write the code. Form: `design/specs/2026-12-03-mod-built-check/boundary.md`.
 | inv_blast_power_damage | bar inv_blast_power_damage | Throw distance scales with this explosion's damage over its type's default damage. | built | RM_KnockbackMath.cs:DamageRatio,ThrowCells; RM_Patch_DamageWorker_ExplosionKnockback.cs:RefDamageOf; RM_KnockbackMod.cs:blastPowerFromDamage,blastPowerRefPercent,refDamage |
 | carried_thing_own_arc | bar carried_thing_own_arc | A thing a thrown pawn carries leaves the hands and flies its own arc. | built | RM_MapComponent_Knockback.cs:ThrowCarried; RM_ThingFlyer_Knockback.cs:LaunchFromHands; RM_KnockbackPlan.cs:KbPlanner.Carried,KbPlanner.CarriedRest |
 | collision_bruise_by_size | bar collision_bruise_by_size | When a thrown pawn hits another, the bruise splits by body size. | built | RM_KnockbackMath.cs:CollisionBruise,ImpactFor; RM_KnockbackPlan.cs:KbPlanner.Collide; RM_PawnFlyerPatches.cs:Landed |
-| blast_show_fire_and_flash | bar blast_show_fire_and_flash | A blast shows a flash, fireball lobes and sparks. | built | RM_KnockbackShow.cs:Draw,RM_Patch_Explosion_BlastShow; Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml:RM_KnockbackBlastFlash,RM_KnockbackBlastFireball,RM_KnockbackBlastSpark |
+| blast_show_fire_and_flash | bar blast_show_fire_and_flash | A blast shows a flash, fireball lobes and sparks. | built | RM_KnockbackShow.cs:Draw,RM_Patch_Explosion_BlastShow; Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml:RM_KnockbackBlastFlash,RM_KnockbackBlastFireball,RM_KnockbackBlastSpark,Gas; selftest_explosiveknockback_flash_layer.py; proof/ied_flash_dust.py |
 | blast_show_screen_shake | bar blast_show_screen_shake | A blast shakes the screen by its power. | built | RM_KnockbackShowPlan.cs:ShakeMag,ShakeToAdd,ShakeHoldTicks; RM_KnockbackShow.cs:Draw; RM_KnockbackMod.cs:showShakeStrength |
 | blast_show_air_ripple | bar blast_show_air_ripple | A blast sends an air ripple outward. | built | Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml:RM_KnockbackBlastRipple,MoteLargeDistortionWave; RM_KnockbackShow.cs:Draw |
 | blast_show_crater_scar | bar blast_show_crater_scar | A blast leaves a crater scar sized to it that washes away in days. | built | RM_KnockbackShow.cs:LayScar,ScarDefName,RM_Patch_Filth_ScarGone; Defs/ThingDefs/RM_KnockbackBlast_Scars.xml:RM_KnockbackBlastCrater_3Wide,RM_KnockbackBlastCrater_20Wide,RealtimeOnly,rainWashes,disappearsInDays; selftest_explosiveknockback_scar_draw.py; proof/scar_section_corner.py |
