@@ -231,15 +231,21 @@ def save_mod_ids(save):
 
 
 def stage_has_room(meta, save, size, active=None):
-    """The empty stage save can be reused: it exists, its record has room, and, when `active` (the loaded list's package
-    ids) is given, every mod that the save records is loaded. The stage record is one for the machine and each game keeps
+    """The empty stage save can be reused: it exists, its record has room and the proof of a storm-free tile, and, when
+    `active` (the loaded list's package ids) is given, every mod that the save records is loaded. The stage record is one for the machine and each game keeps
     its own Saves, so a save made under another list passes the record: its load is then refused (measured 2026-12-12,
     ArchSmall, RM_Range_DirectSun_EMPTY: '10 mod(s) recorded by the save are not currently active')."""
     try:
         import scene_stations
+        import stage_map
         stage = json.loads(Path(meta).read_text())
         if not (Path(save).is_file() and stage.get('schema') == scene_stations.SCHEMA and stage.get('kind') == 'settlement'
                 and len(stage.get('size', [])) == 2 and all(type(n) is int and n >= size for n in stage['size'])):
+            return False
+        # The make writes which storm classes it checked its tile against (stage_map.settle_stage). A record without that
+        # proof may stand under a lightning storm that never ends: it is made again (measured 2026-12-13, ArchSmall, tile
+        # 90022: the null run read SITE on such a stage and the next rehearsal would have loaded it again).
+        if stage.get('no_standing_storm') != list(stage_map.STORM_CLASSES):
             return False
         if active is None:
             return True

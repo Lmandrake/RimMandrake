@@ -285,21 +285,51 @@ def adult_colonist(s, c):
     raise CouldNotLook("no adult colonist in 12 spawns at %s" % (c,))
 
 
+# A lightning storm strikes a cell of the map every 320 to 800 ticks: fire, burnt plants and pawns, and smoke over the sun.
+# No Direct Sun bar is about lightning, so a scene ends every condition of this class, permanent or not. Danger: a strike
+# on the staged crops, herd or colonist spoils a reading. Evidence: every low-sun tile lies inside the Weather Suite's
+# terminator band, where each map carries RM_WS_TerminatorFront (this class, permanent); a low scene map made as the
+# scenes make it took 226 ash cells and live fires in 8,280 ticks inside a 52-cell disc (tile 67540, ArchSmall,
+# 2026-12-13). The class is read from the live def, so no other mod's def name stands here.
+STRIKE_CLASSES = ("RimWorld.GameCondition_Flashstorm",)
+
+
+def strike_conditions(s, defs):
+    """-> the defs among `defs` whose GameConditionDef's class is one of STRIKE_CLASSES. A class that cannot be read is
+    CouldNotLook: an unread condition is never taken as harmless."""
+    defs = sorted({str(d) for d in defs if d})
+    if not defs:
+        return []
+    r = call(s, "jawa/read_paths", reads=json.dumps(
+        [{"of": "def:GameConditionDef/" + d, "path": "conditionClass"} for d in defs]))
+    vals = r.get("values")
+    if not isinstance(vals, list) or len(vals) != len(defs) or any(
+            not isinstance(v, dict) or v.get("state") != "ok" for v in vals):
+        raise CouldNotLook("the class of the map's game conditions %s could not be read: %s" % (defs, json.dumps(r)[:200]))
+    return [d for d, v in zip(defs, vals) if str(v.get("v")) in STRIKE_CLASSES]
+
+
 def hold_sky_clear(s, biome):
     """Ends every condition that is neither permanent nor ours (a rolled Gray Pall forces its own weather over the lock:
-    measured 2026-11-26 on the Forge, sun factor 0.3), forces Clear, and refuses unless the weather then reads Clear."""
+    measured 2026-11-26 on the Forge, sun factor 0.3) and every lightning storm, permanent or not (STRIKE_CLASSES),
+    forces Clear, and refuses unless the weather then reads Clear and no lightning storm stands."""
     w = call(s, "jawa/weather_get")
-    for cnd in w.get("conditions") or []:
-        if not cnd.get("permanent") and cnd.get("def") != "WeatherController":
+    conds = w.get("conditions") or []
+    strikes = strike_conditions(s, [c.get("def") for c in conds if c.get("def") != "WeatherController"])
+    for cnd in conds:
+        if cnd.get("def") in strikes or (not cnd.get("permanent") and cnd.get("def") != "WeatherController"):
             call(s, "jawa/game_condition", action="end", condition=cnd.get("def"))
     call(s, "jawa/weather_set", weather="Clear", lockWeather=True)
     advance(s, WEATHER_SETTLE)
     w = call(s, "jawa/weather_get")
     cur = (w.get("weather") or {}).get("current")
+    left = [c.get("def") for c in w.get("conditions") or []]
     if cur != "Clear":
-        raise CouldNotLook("%s: the weather reads %s, not Clear, after the lock (conditions %s)" % (
-            biome, cur, [c.get("def") for c in w.get("conditions") or []]))
-    return [c.get("def") for c in w.get("conditions") or []]
+        raise CouldNotLook("%s: the weather reads %s, not Clear, after the lock (conditions %s)" % (biome, cur, left))
+    still = [d for d in left if d in strikes]
+    if still:
+        raise CouldNotLook("%s: the lightning storm %s still stands after it was ended (conditions %s)" % (biome, still, left))
+    return left
 
 
 FORBIDDEN = ("RM_MapComponent_ShadeGrid", "RM_SunHeat", "RM_AirHeat", "RM_PlanetSunGeometry")

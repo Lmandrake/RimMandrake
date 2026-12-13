@@ -4,6 +4,7 @@
 Substructure (foundation) before the top grid, so a bare paint leaves those cells showing and set_terrain_batch refuses
 (ArchSmall, 2026-11-25, tile 113515: 619 of 10000 cells did not read back). A fake client; no game, no bridge."""
 import os
+import json
 import re
 import subprocess
 import sys
@@ -243,6 +244,138 @@ def check_provision_clears_green_room_hazards_outside_colonists():
     return None
 
 
+class StormWorld(Fake):
+    """A world whose tiles under `storm` give a fresh map a lightning storm that never ends (the class
+    RimWorld.GameCondition_Flashstorm under a mod's def name); every map also carries a harmless standing condition."""
+    def __init__(self, storm, tiles, count=8000, unread=False):
+        Fake.__init__(self, maps=[{"mapId": 0, "tile": 30, "biome": "AridShrubland"}], tiles=tiles)
+        self.storm, self.count, self.unread, self.cur, self.next_id = set(storm), count, unread, 0, 1
+
+    def call(self, tool, args, check=False):
+        if tool in ("jawa/world_tile_get", "jawa/tile_settleable", "rimworld/get_game_info", "jawa/list_pawns",
+                    "jawa/set_terrain_batch"):
+            r = Fake.call(self, tool, args, check)
+            if tool == "jawa/world_tile_get":
+                r["tilesCount"] = self.count
+            return r
+        self.calls.append((tool, dict(args)))
+        if tool == "jawa/world_tile_map_generate":
+            self.maps.append({"mapId": self.next_id, "tile": args["tile"], "biome": "X"})
+            self.next_id += 1
+            return {"success": True, "mapSize": {"x": args["sizeX"], "z": args["sizeZ"]}}
+        if tool == "jawa/set_current_map":
+            if args.get("mapId") == -987654:
+                return {"success": False, "loadedMaps": list(self.maps)}
+            self.cur = args.get("mapId")
+            return {"success": True}
+        if tool == "jawa/map_info":
+            m = next(m for m in self.maps if m["mapId"] == self.cur)
+            return {"success": True, "mapId": m["mapId"], "tile": m["tile"], "sizeX": 43, "sizeZ": 43}
+        if tool == "jawa/weather_get":
+            if self.unread:
+                return {"success": False, "message": "the bridge did not answer"}
+            tile = next(m for m in self.maps if m["mapId"] == self.cur)["tile"]
+            conds = [{"def": "Harmless_Lock", "affectsThisMap": True, "permanent": True}]
+            if tile in self.storm:
+                conds.insert(0, {"def": "Mod_StandingFront", "affectsThisMap": True, "permanent": True})
+            return {"success": True, "conditions": conds}
+        if tool == "jawa/read_paths":
+            vals = []
+            for rd in json.loads(args["reads"]):
+                if rd["of"] == "game" and rd["path"] == "maps.Count":
+                    vals.append({"state": "ok", "v": float(len(self.maps))})
+                elif rd["of"] == "game" and rd["path"].startswith("maps["):
+                    vals.append({"state": "ok", "v": float(self.maps[int(rd["path"][5:rd["path"].index("]")])]["tile"])})
+                elif rd["of"] == "def:GameConditionDef/Mod_StandingFront":
+                    vals.append({"state": "ok", "v": "RimWorld.GameCondition_Flashstorm"})
+                elif rd["of"].startswith("def:GameConditionDef/"):
+                    vals.append({"state": "ok", "v": "Some.Mod.GameCondition_Lock"})
+                else:
+                    vals.append({"state": "error", "why": "unknown read %r" % (rd,)})
+            return {"success": True, "values": vals}
+        if tool == "jawa/map_drop":
+            self.maps.pop(int(args["mapIndex"]))
+            return {"success": True}
+        return {"success": True}
+
+
+def check_stage_leaves_a_tile_under_a_standing_storm():
+    """Danger: a stage on a tile with a lightning storm that never ends is struck every few hundred ticks; each strike
+    leaves fire and filth, so the range's null run reads SITE and a scene can lose its cast (DirectSun rehearsal,
+    ArchSmall, 2026-12-13: tile 90022, RM_WS_TerminatorFront, nine Filth_Ash in a 250-tick null run)."""
+    flat = {"hilliness": "Flat", "settleable": True}
+    # the tile beside the green room stands under the storm; a far tile does not
+    c = StormWorld(storm={50}, tiles={50: dict(flat), 1040: dict(flat)})
+    try:
+        tile, g, row = stage_map.settle_stage(c, 30, 43, lambda s: None)
+    except stage_map.Stop as e:
+        return "no stage was made although a quiet tile exists: Stop(%s) %s" % (e.code, e.why)
+    if tile != 1040 or row.get("tile") != 1040:
+        return "the stage stands on tile %r, not on the quiet tile 1040" % (tile,)
+    left = sorted(m["tile"] for m in c.maps)
+    if left != [30, 1040]:
+        return "the loaded maps are %r: the storm tile's map must be dropped and the green room kept" % (left,)
+    drops = [a for t, a in c.calls if t == "jawa/map_drop"]
+    if len(drops) != 1 or drops[0].get("mapIndex") != 1 or drops[0].get("notifyPlayer") is not False:
+        return "the storm map was not dropped once, by its index, without a letter: %r" % (drops,)
+    if c.cur != row.get("mapId"):
+        return "the kept stage map is not the current map"
+    # a harmless standing condition alone drops nothing
+    c = StormWorld(storm=set(), tiles={50: dict(flat)})
+    tile, g, row = stage_map.settle_stage(c, 30, 43, lambda s: None)
+    if tile != 50 or any(t == "jawa/map_drop" for t, a in c.calls):
+        return "a tile with only a harmless standing condition was left (tile %r)" % (tile,)
+    # every tile under the storm: the make stops with a reason and leaves no storm map loaded
+    every = {30 + k * 1000 + 10: dict(flat) for k in range(8)}
+    c = StormWorld(storm=set(every), tiles=every)
+    try:
+        stage_map.settle_stage(c, 30, 43, lambda s: None)
+        return "a stage was made although every tile stands under the storm"
+    except stage_map.Stop as e:
+        if e.code != 1 or "Mod_StandingFront" not in e.why:
+            return "the stop does not name the storm condition: Stop(%s) %s" % (e.code, e.why)
+    if sorted(m["tile"] for m in c.maps) != [30]:
+        return "a storm map stayed loaded after the stop: %r" % (c.maps,)
+    # conditions that cannot be read are never read as 'quiet'
+    c = StormWorld(storm=set(), tiles={50: dict(flat)}, unread=True)
+    try:
+        stage_map.settle_stage(c, 30, 43, lambda s: None)
+        return "unreadable conditions were read as a quiet tile"
+    except stage_map.Stop as e:
+        if e.code != 2:
+            return "unreadable conditions gave Stop(%s), not 2 (could not look)" % e.code
+    return None
+
+
+def check_make_records_the_proof_of_a_storm_free_tile():
+    """The stage record carries the storm classes its tile was checked against: range_live.stage_has_room reuses no empty
+    stage without it (selftest_scene_range.py::test_empty_stage_with_no_proof_of_a_storm_free_tile_is_not_reused)."""
+    import scene_world
+    from unittest.mock import Mock
+    flat = {"hilliness": "Flat", "settleable": True}
+    c = StormWorld(storm={50}, tiles={50: dict(flat), 1040: dict(flat)})
+    c.game_info = {"success": True, "state": {"programState": "Playing"}}
+    world = Mock()
+    world.stage_made.return_value = "stage.json"
+    with patch.object(scene_world, "RealWorld", return_value=world), patch.object(stage_map, "provision"):
+        try:
+            rc = stage_map.make(c, "settlement", 43, "RM_T_EMPTY", lambda s: None)
+        except stage_map.Stop as e:
+            return "the make stopped: Stop(%s) %s" % (e.code, e.why)
+    if rc != 0 or world.stage_made.call_count != 1:
+        return "the make did not write one stage record (rc %r, %d writes)" % (rc, world.stage_made.call_count)
+    name, text = world.stage_made.call_args[0]
+    rec = json.loads(text)
+    if name != "RM_T_EMPTY" or rec.get("no_standing_storm") != list(stage_map.STORM_CLASSES):
+        return "the stage record carries no proof of a storm-free tile: %r" % (rec,)
+    if rec.get("kind") != "settlement" or rec.get("size") != [43, 43]:
+        return "the stage record lost its kind or size: %r" % (rec,)
+    saves = [a for tl, a in c.calls if tl == "rimworld/save_game"]
+    if len(saves) != 1 or next(m for m in c.maps if m["mapId"] == c.cur)["tile"] != 1040:
+        return "the save was not written once with the quiet tile's map current"
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
@@ -254,6 +387,8 @@ def main():
         ("wrong size and failed finalize refuse", check_generation_rejects_wrong_size_and_failed_finalize),
         ("outer unquotes shlex-quoted game_instance env lines", check_outer_unquotes_env),
         ("pick_tile clamps at 0 and searches above home when needed", check_pick_tile_near_zero),
+        ("the stage leaves a tile under a storm that never ends", check_stage_leaves_a_tile_under_a_standing_storm),
+        ("the make records the proof of a storm-free tile", check_make_records_the_proof_of_a_storm_free_tile),
         ("make treats unreadable game_info as exit 2 and stuck menu as exit 1", check_unreadable_game_info_exits_two),
     ]
     bad = 0

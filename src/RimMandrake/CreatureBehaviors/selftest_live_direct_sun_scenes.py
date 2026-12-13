@@ -988,6 +988,46 @@ def crop_scenes_take_a_tile_where_crops_grow():
         assert not bad, "%s: %s" % (name, bad[:2])
 
 
+def a_standing_lightning_front_is_ended_before_a_scene_reads():
+    """Every low-sun tile lies inside the Weather Suite's terminator band, where each map carries a lightning storm that
+    never ends (RM_WS_TerminatorFront, class GameCondition_Flashstorm, permanent, so the sky lock left it): a low scene
+    map took a strike about every 300 ticks inside a 52-cell disc, with fires and Ignition's smoky sky (226 ash cells in
+    8,280 ticks on tile 67540, DirectSun on ArchSmall 2026-12-13). The sky lock ends each condition of that class before
+    its first advance, reads the class from the live def, and leaves a permanent condition of another class."""
+    class Front(Fake):
+        CLASSES = {'Mod_StandingFront': 'RimWorld.GameCondition_Flashstorm', 'Mod_Lock': 'Some.Mod.GameCondition_Lock'}
+        unread = False
+        def call(s, tool, **kw):
+            if tool == 'jawa/weather_get':
+                return {'success': True, 'weather': {'current': s.weather},
+                        'conditions': [{'def': c, 'permanent': True} for c in sorted(s.conds)]}
+            if tool == 'jawa/read_paths':
+                reads = json.loads(kw.get('reads') or '[]')
+                if reads and all(str(r.get('of') or '').startswith('def:GameConditionDef/') for r in reads):
+                    if s.unread:
+                        return {'success': False, 'refused': 'BAD_PATH'}
+                    return {'success': True, 'values': [{'state': 'ok', 'v': s.CLASSES[r['of'].split('/', 1)[1]]} for r in reads]}
+            if tool == 'jawa/safe_advance' and 'Mod_StandingFront' in s.conds:
+                s.struck = True
+            return Fake.call(s, tool, **kw)
+    f = Front()
+    f.conds = {'Mod_StandingFront', 'Mod_Lock'}
+    with SE._VirtualClock():
+        left = A.hold_sky_clear(f, 'toy')
+    assert 'Mod_StandingFront' not in f.conds, "the standing lightning front still stands after the sky lock"
+    assert not getattr(f, 'struck', False), "the clock ran under the lightning front before it was ended"
+    assert 'Mod_Lock' in f.conds and left == ['Mod_Lock'], "a permanent condition of another class was ended: %s" % (left,)
+    f = Front()
+    f.conds = {'Mod_StandingFront'}
+    f.unread = True
+    try:
+        with SE._VirtualClock():
+            A.hold_sky_clear(f, 'toy')
+        raise AssertionError("a condition whose class could not be read was taken as harmless")
+    except A.CouldNotLook:
+        pass
+
+
 def a_held_colonist_stays_held_through_a_long_scene():
     """The game undrafts a drafted colonist that has only waited for 10,000 ticks (AutoUndrafter), and a clock jump passes
     that at once: the settings camp's open colonist took an idle job and left its cell, and where it stood in shade the
@@ -1201,6 +1241,7 @@ def main():
                   a_dark_season_tile_is_read_in_its_lit_season,
                   crop_scenes_take_a_tile_where_crops_grow,
                   a_held_colonist_stays_held_through_a_long_scene,
+                  a_standing_lightning_front_is_ended_before_a_scene_reads,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,

@@ -56,6 +56,12 @@ selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission
   the grid was read 13 ticks into a rebuild that swaps on its 64th tick.
 - RULED OUT: a low-sun tile's resting crop is not only its dark season: in its lit season the tile nearest the band's
   middle stood at 2.4 C (growth 40 %, then 0 %). On this world the air follows the sun.
+- RULED OUT (2026-12-13): the ash on an empty range map ('new thing: Filth_Ash' in the null run) is not a fire left on
+  the map (no Fire at four reads), not a weather (Clear before and after) and not residue of the emptying: a new 3x3
+  block came about every 300 ticks. Every tile 63 to 117 degrees of arc from the substellar point carries the Weather
+  Suite's standing lightning front (class GameCondition_Flashstorm, permanent), and every low-sun tile is one: the
+  stage takes a tile without it (selftest_stage_map_terrain.py), and the sky lock ends it on a scene's own map
+  (a_standing_lightning_front_is_ended_before_a_scene_reads).
 
 Run on the machine that hosts the game, with that game's environment, on the Direct Sun small list
 (design/concepts/DirectSun/version/small_list.json) and a fixed-sun world (tier direct_sun_fixed), a quicktest game loaded:

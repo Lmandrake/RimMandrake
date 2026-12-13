@@ -174,6 +174,19 @@ checks a late map generation: the caller reads the exact tile before invoking th
 idempotent finalizer. An absent tile stops setup. Map size is checked before any
 emptying, and failed finalization never becomes a saved stage.
 
+`selftest_stage_map_terrain.py::check_stage_leaves_a_tile_under_a_standing_storm`
+checks the stage's tile: after generation the make reads the class of each game
+condition on the new map from the live def. A tile under a lightning storm
+(`RimWorld.GameCondition_Flashstorm`, which a mod's standing front registers again
+at every load) is dropped, and the make takes a tile far off, at most eight tiles.
+Conditions or a class that cannot be read stop the make with exit 2. Danger: each
+strike leaves fire and filth, so the null run reads SITE and a scene can lose its
+cast (DirectSun, ArchSmall, 2026-12-13, tile 90022: nine Filth_Ash in a 250-tick
+null run). `check_make_records_the_proof_of_a_storm_free_tile` checks that the
+stage record names the classes checked, and
+**test_empty_stage_with_no_proof_of_a_storm_free_tile_is_not_reused** checks that
+the range makes an empty stage again when its record lacks that proof.
+
 `check_large_empty_map_uses_complete_disjoint_chunks` checks the stage clear and
 terrain paint on large ranges. The 464-square clear exceeded the bridge await;
 each chunk uses the measured 100-square operation, without holes or overlaps.

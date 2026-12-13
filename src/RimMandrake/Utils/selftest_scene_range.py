@@ -822,10 +822,12 @@ class RangeTests(unittest.TestCase):
     def test_empty_fixture_reuse_requires_a_real_save_and_room(self):
         import json
         import range_live
+        import stage_map
         with tempfile.TemporaryDirectory() as tmp:
             meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
             import scene_stations
-            meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[464,464])))
+            meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[464,464],
+                                            no_standing_storm=list(stage_map.STORM_CLASSES))))
             self.assertFalse(range_live.stage_has_room(meta, save, 464))
             save.write_text('save exists')
             self.assertTrue(range_live.stage_has_room(meta, save, 464))
@@ -833,16 +835,37 @@ class RangeTests(unittest.TestCase):
             meta.write_text('broken')
             self.assertFalse(range_live.stage_has_room(meta, save, 100))
 
+    def test_empty_stage_with_no_proof_of_a_storm_free_tile_is_not_reused(self):
+        # Measured 2026-12-13 on ArchSmall: RM_Range_DirectSun_EMPTY stood on tile 90022 under the Weather Suite's standing
+        # lightning front (class GameCondition_Flashstorm); the null run read SITE (nine Filth_Ash) and the next rehearsal
+        # would have loaded the same stage again. A record written before the make checked its tile carries no proof.
+        import json
+        import range_live
+        import scene_stations
+        import stage_map
+        with tempfile.TemporaryDirectory() as tmp:
+            meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
+            save.write_text('save exists')
+            rec = dict(schema=scene_stations.SCHEMA, kind='settlement', size=[43,43])
+            meta.write_text(json.dumps(rec))
+            self.assertFalse(range_live.stage_has_room(meta, save, 43))
+            meta.write_text(json.dumps(dict(rec, no_standing_storm=[])))
+            self.assertFalse(range_live.stage_has_room(meta, save, 43))
+            meta.write_text(json.dumps(dict(rec, no_standing_storm=list(stage_map.STORM_CLASSES))))
+            self.assertTrue(range_live.stage_has_room(meta, save, 43))
+
     def test_empty_fixture_made_on_another_mod_list_is_not_reused(self):
         # Measured 2026-12-12 on ArchSmall: RM_Range_DirectSun_EMPTY.rws was made under another mod list, the machine-wide
         # stage record said it had room, and the load refused ('10 mod(s) recorded by the save are not currently active').
         import json
         import range_live
         import scene_stations
+        import stage_map
         head = '<?xml version="1.0"?>\n<savegame>\n<meta>\n<modIds>\n%s</modIds>\n</meta>\n</savegame>'
         with tempfile.TemporaryDirectory() as tmp:
             meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
-            meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[43,43])))
+            meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[43,43],
+                                            no_standing_storm=list(stage_map.STORM_CLASSES))))
             save.write_text(head % '<li>Ludeon.RimWorld</li>\n<li>mandrake.rm.wreckedmachines</li>\n')
             active = ['ludeon.rimworld', 'mandrake.rm.biomes']
             self.assertFalse(range_live.stage_has_room(meta, save, 43, active=active))

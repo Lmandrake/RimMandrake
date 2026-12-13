@@ -208,11 +208,10 @@ def provision(c, say):
         % (gone, destroyed, meals, len(col)))
 
 
-def pick_tile(c, home):
-    """A flat, settleable tile near the green room's, with no map on it."""
-    taken = {m.get("tile") for m in maps(c)} | {home}
-    spans = [(max(0, hi - 59), hi) for hi in range(home - 1, max(-1, home - 2001), -60)]
-    spans += [(lo, lo + 59) for lo in range(max(0, home + 1), max(0, home) + 2001, 60)]
+def _pick_near(c, near, taken):
+    """-> a flat, settleable tile within 2000 tile ids of `near` that is not in `taken`, or None."""
+    spans = [(max(0, hi - 59), hi) for hi in range(near - 1, max(-1, near - 2001), -60)]
+    spans += [(lo, lo + 59) for lo in range(max(0, near + 1), max(0, near) + 2001, 60)]
     for lo, hi in spans:
         r = call(c, "jawa/world_tile_get", range="%d-%d" % (lo, hi), limit=hi - lo + 1)
         flat = [t["tile"] for t in (r.get("tiles") or []) if t.get("hilliness") == "Flat" and t["tile"] not in taken]
@@ -222,7 +221,102 @@ def pick_tile(c, home):
         for row in s.get("tiles") or s.get("rows") or []:
             if row.get("settleable") is True or row.get("ok") is True:
                 return int(row.get("tile"))
-    raise Stop(1, "no flat settleable tile was found within 2000 tiles of tile %d" % home)
+    return None
+
+
+def pick_tile(c, home):
+    """A flat, settleable tile near the green room's, with no map on it."""
+    tile = _pick_near(c, home, {m.get("tile") for m in maps(c)} | {home})
+    if tile is None:
+        raise Stop(1, "no flat settleable tile was found within 2000 tiles of tile %d" % home)
+    return tile
+
+
+# A lightning storm that never ends strikes the stage every few hundred ticks (vanilla GameCondition_Flashstorm: a strike
+# each 320-800 ticks; a mod's standing front registers it permanent at map init, so ending it does not outlive a load).
+# Each strike leaves fire and filth. Danger: the range's null run reads SITE, and a scene can lose its cast to a strike.
+# Evidence: DirectSun rehearsal, ArchSmall, 2026-12-13: the stage on tile 90022, inside the Weather Suite's terminator band
+# (RM_WS_TerminatorFront, class GameCondition_Flashstorm), took nine Filth_Ash in a 250-tick null run and a new block of
+# ash about every 300 ticks after it. The class is read from the live def, so no mod's def name stands here.
+STORM_CLASSES = ("RimWorld.GameCondition_Flashstorm",)
+# How many tiles the make tries before it stops. Danger: a world where every flat tile stands under such a storm would
+# generate maps without end. Evidence: the terminator band covers 45 % of this planet (63-117 degrees of arc from the
+# substellar point), so eight tiles spread over the world all fail about once in 550 makes.
+STORM_TRIES = 8
+
+
+def standing_storms(c):
+    """-> the defs of the current map's game conditions whose class is one of STORM_CLASSES. Conditions or a class that
+    cannot be read stop the make (exit 2): an unread tile is never read as a quiet one."""
+    w = call(c, "jawa/weather_get")
+    conds = w.get("conditions")
+    if w.get("success") is not True or not isinstance(conds, list):
+        raise Stop(2, "the stage map's game conditions could not be read: %s" % str(w)[:300])
+    defs = sorted({str(x.get("def")) for x in conds if isinstance(x, dict) and x.get("def") and x.get("affectsThisMap") is not False})
+    if not defs:
+        return []
+    r = call(c, "jawa/read_paths", reads=json.dumps([{"of": "def:GameConditionDef/" + d, "path": "conditionClass"} for d in defs]))
+    vals = r.get("values")
+    if not isinstance(vals, list) or len(vals) != len(defs) or any(not isinstance(v, dict) or v.get("state") != "ok" for v in vals):
+        raise Stop(2, "the class of the stage map's game conditions %s could not be read: %s" % (defs, str(r)[:300]))
+    return [d for d, v in zip(defs, vals) if str(v.get("v")) in STORM_CLASSES]
+
+
+def drop_map_on(c, tile, home):
+    """Drops the map on `tile` by its place in the game's map list (read in the same act), never the green room's."""
+    if tile == home:
+        raise Stop(1, "the green room's tile %d is never dropped" % home)
+    r = call(c, "jawa/read_paths", reads=json.dumps([{"of": "game", "path": "maps.Count"}]))
+    v = (r.get("values") or [{}])[0]
+    if v.get("state") != "ok":
+        raise Stop(2, "the game's maps could not be counted: %s" % str(r)[:300])
+    n = int(float(v.get("v")))
+    r = call(c, "jawa/read_paths", reads=json.dumps([{"of": "game", "path": "maps[%d].info.parent.tile.tileId" % i} for i in range(n)]))
+    vals = r.get("values") or []
+    if len(vals) != n or any(x.get("state") != "ok" for x in vals):
+        raise Stop(2, "the tiles of the game's maps could not be read: %s" % str(r)[:300])
+    at = [i for i, x in enumerate(vals) if int(float(x.get("v"))) == tile]
+    if len(at) != 1:
+        raise Stop(1, "%d map(s) stand on tile %d: none is dropped" % (len(at), tile))
+    must(call(c, "jawa/map_drop", mapIndex=at[0], notifyPlayer=False), "map_drop of tile %d" % tile)
+    if any(m.get("tile") == tile for m in maps(c)):
+        raise Stop(1, "the map on tile %d is still loaded after the drop" % tile)
+
+
+def settle_stage(c, home, size, say):
+    """Generates the settlement stage map and makes it current -> (tile, the generation's reply, the map's row).
+    The first tile is beside the green room. A tile whose fresh map stands under a storm that never ends
+    (standing_storms) is left: its map is dropped and the next tile is taken far off, because such a front covers a
+    region (STORM_TRIES tiles, spread evenly over the world's tile ids)."""
+    r = call(c, "jawa/world_tile_get", range="0-0", limit=1)
+    count = r.get("tilesCount")
+    anchors = [home]
+    if isinstance(count, int) and count > 0:
+        anchors += [(home + k * (count // STORM_TRIES)) % count for k in range(1, STORM_TRIES)]
+    tried, seen = [], []
+    for near in anchors:
+        tile = _pick_near(c, near, {m.get("tile") for m in maps(c)} | {home} | set(tried))
+        if tile is None:
+            continue
+        g = generate_settlement(c, tile, size, say)
+        new = [m for m in maps(c) if m.get("tile") == tile]
+        if len(new) != 1:
+            raise Stop(1, "after the make, %d map(s) stand on tile %d: %s" % (len(new), tile, maps(c)))
+        must(call(c, "jawa/set_current_map", mapId=new[0]["mapId"]), "set_current_map")
+        if current(c).get("mapId") != new[0]["mapId"]:   # a switch can reply success and not take (measured 2026-11-24)
+            raise Stop(1, "the stage map %s did not become current" % new[0]["mapId"])
+        storms = standing_storms(c)
+        if not storms:
+            return tile, g, new[0]
+        tried.append(tile)
+        seen += [d for d in storms if d not in seen]
+        say("tile %d (%s) stands under %s, a lightning storm that never ends: dropping its map and taking a tile far off"
+            % (tile, g.get("biome"), ", ".join(storms)))
+        drop_map_on(c, tile, home)
+    if not tried:
+        raise Stop(1, "no flat settleable tile was found within 2000 tiles of tile %d" % home)
+    raise Stop(1, "each of the %d tiles tried (%s) stands under a lightning storm that never ends (%s): no stage was made; "
+               "a stage needs a tile without one" % (len(tried), ", ".join(str(x) for x in tried), ", ".join(seen)))
 
 
 def generate_settlement(c, tile, size, say):
@@ -289,9 +383,8 @@ def make(c, kind, size, save, say):
     provision(c, say)
     t0 = time.time()
     if kind == "settlement":
-        tile = pick_tile(c, int(green["tile"]))
-        g = generate_settlement(c, tile, size, say)
-        new = [m for m in maps(c) if m.get("tile") == tile]
+        tile, g, row = settle_stage(c, int(green["tile"]), size, say)
+        new = [row]
         what = "settlement map on tile %d (%s)" % (tile, g.get("biome"))
     else:
         kids = call(c, "rimworld/list_debug_action_children", path="Actions\\Generate Pocket Map...")
@@ -319,7 +412,10 @@ def make(c, kind, size, save, say):
         raise Stop(1, "the stage still holds %d pawn(s) after the empty: %s" % (len(left), left[:3]))
     must(call(c, "rimworld/pause_game", pause=True), "pause")
     must(call(c, "rimworld/save_game", saveName=save), "save_game")
-    path = scene_world.RealWorld().stage_made(save, ST.Stage(save, kind, (sx, sz)).to_json())
+    record = json.loads(ST.Stage(save, kind, (sx, sz)).to_json())
+    if kind == "settlement":
+        record["no_standing_storm"] = list(STORM_CLASSES)   # the proof range_live.stage_has_room asks before a reuse
+    path = scene_world.RealWorld().stage_made(save, json.dumps(record, sort_keys=True, indent=1))
     say("MADE %s stage %s: %dx%d, map %s current, green room map %s; make %.1f s, total %.1f s; stage file %s"
         % (kind, save, sx, sz, mi.get("mapId"), green.get("mapId"), made_s, time.time() - t0, path))
     return 0
