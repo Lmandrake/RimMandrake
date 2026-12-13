@@ -1,0 +1,41 @@
+{
+  "fixed_body": "rectangular deck and two crossbars around three heddle cassettes; broad roller between heddles and two input bays; single output bay opposite roller",
+  "sites": [
+    {
+      "part": "middle heddle cassette",
+      "visibility": {
+        "south": "top face visible; center cassette of row",
+        "east": "top face visible; center cassette of row",
+        "north": "top face visible; center cassette of row",
+        "west": "top face visible; center cassette of row"
+      },
+      "wrecked": "missing cover and bent internal fingers",
+      "kludged": "rough mismatched hand-cut cover and crooked exposed linkage",
+      "refurbished": "neat sealed brass and steel replacement cassette"
+    },
+    {
+      "part": "broad cloth roller",
+      "visibility": {
+        "south": "horizontal at lower center",
+        "east": "vertical on right",
+        "north": "horizontal at upper center",
+        "west": "vertical on left"
+      },
+      "wrecked": "bare split sleeve; no usable cloth",
+      "kludged": "crooked timber sleeve with rough bindings and uneven short cloth",
+      "refurbished": "neat machined bronze replacement roller and even pale cloth"
+    },
+    {
+      "part": "machine intake-left bay lip",
+      "visibility": {
+        "south": "lower left bay",
+        "east": "lower right bay",
+        "north": "upper right bay",
+        "west": "upper left bay"
+      },
+      "wrecked": "torn lip and seized rollers",
+      "kludged": "misaligned patch lip and patched belt, mouth clear",
+      "refurbished": "straight welded replacement lip and serviceable replacement belt"
+    }
+  ]
+}

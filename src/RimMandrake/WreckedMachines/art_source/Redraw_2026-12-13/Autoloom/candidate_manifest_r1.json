@@ -1,0 +1,118 @@
+{
+  "files": [
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_south.png",
+      "sha256": "09bc36e400168337a3b4a873d9eac27261e02a43155cb32f9e5c43d1e108fba4",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_east.png",
+      "sha256": "b4cd33f590398463676897c1cf77ae4eb55b476b5ea6fc728e6b8a9877b689aa",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_north.png",
+      "sha256": "e052745fe16f14362c7cf798818af18943687a3d83ba83fbca9b38644f73d62e",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_west.png",
+      "sha256": "96cf4c6b47de5a6b34da166c01cee4c10360b61a14d4176a764bac9a175f8d0c",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_south.png",
+      "sha256": "e8425575f0a45398cfca0d0627790b89b93a1fa68755c3e8f41073595f1dc8ee",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_east.png",
+      "sha256": "4d34a76bd40e0360e5f48a32786ec19e856c74a700851ed25dc5728ec4b2605c",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_north.png",
+      "sha256": "a1a2b63954d42da0d9628a2ae7a0b474ae02b1fce87fb5964baa2eda25fea0e8",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_west.png",
+      "sha256": "52de5d9e136632876787bb416bd5e7a0a00418975a32d40e3d3f6ccce6aec8ea",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_south.png",
+      "sha256": "ca3445eaa8220ced06c20d93e47b8cf068b9a178e2a5253038bdd09c608b286f",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_east.png",
+      "sha256": "084c29cb4d753f1d5ab1a4215038190927c48a874beea34694a20b50e9a3c7e2",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_north.png",
+      "sha256": "a2962697b4c45a9fcd5fe22d209f3cb0611641c463d0f8ef4dc999926a650292",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_west.png",
+      "sha256": "75b1aeb8fa75407fb78b4e9efd83c49c36f131dc5e62b7c747c1dcb3196a0f36",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_south.png",
+      "sha256": "2c532f325a172ca68446615eccbdbdb6bc08bb4cb2ab9f177ca92e8a9784ef72",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_east.png",
+      "sha256": "08fa25de09cd1848834fc85f232917be95a813a80dc92bf6b2fe6301b5121b84",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_north.png",
+      "sha256": "3915a91404ff0ea3b9b2afd12978028b97243dc98bd0652818857ff952a7796d",
+      "validator_rc": 0
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_west.png",
+      "sha256": "c867737265e88d13c0fae4a37dd8bdf946cbc628962506d0535e6f7c339ce0f5",
+      "validator_rc": 0
+    }
+  ],
+  "review_state": "Focused repairs to new grades after final_judge.json; unchanged Pristine retains pristine_judge.txt verdicts",
+  "production_state": "source art only; no installed texture or game data changed"
+}

@@ -1,0 +1,33 @@
+Give a fresh independent blind visual art judgment for the Autoloom part of RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE. Inspect EVERY conformed PNG listed below using image-reading tools, and inspect the true-scale review sheets. The sheets show 128 pixels per cell and 32 pixels per cell beside a vanilla human, with the actual footprint outlined. Do not read PLAN.md, validation logs, raw_outputs.json, candidate_manifest.json or previous judge output. Do not change source art, generate graphics, launch another agent or launch Claude. You can read the general judge brief design/RimMandrake/art_judge_brief.md.
+
+The ticket's visual contract: Wrecked reads as a dead broken machine. Kludged is obviously wrong and barely working, with problems remaining in view. Refurbished is a beautiful competent repair made with the wrong technology, freshly drawn and visibly different from Original. Original/Pristine is freshly redrawn and improved to the Smelter prototype's craft. All four grades and all four actual facing drawings must read as the same machine. Each facing shows the surfaces appropriate to that view, never a rotated painting. Keep the footprint, real alpha, clean edges, and readable broad forms at normal play scale. Permanent pictures are cold and unlit, with no baked glow, flame, smoke, scenery or floor shadow. Conveyor mouths remain usable. Judge flaws, not polish; name any concrete visible flaw and its affected picture. Check the four grade columns against one another as well as each picture against the prototype.
+
+Return only a JSON object with overall (KEEP or REDO), slots (16 objects with grade, facing, verdict KEEP or REDO, seen describing the actual visual reading, faults as a list), grade_set (KEEP or REDO with reason), facing_set (KEEP or REDO with reason), and not_seen. State what could not be checked rather than inventing a pass. Judge the actual images, not filenames.
+
+Review sheets:
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/review_128.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/review_32.png
+
+Conformed PNGs:
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_west.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_west.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_west.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_west.png
+
+Smelter prototype references:
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png

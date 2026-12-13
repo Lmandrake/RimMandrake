@@ -1,0 +1,12 @@
+{
+  "accepted_slots": 16,
+  "all_byte_hashes_match": true,
+  "all_donor_pixel_hashes_differ": true,
+  "all_refurbished_pixel_hashes_differ_from_pristine": true,
+  "all_pristine_byte_hashes_unchanged": true,
+  "all_validator_rc_zero": true,
+  "exact_prompt_files": 30,
+  "raw_outputs": 30,
+  "all_prompts_present_not_undefined": true,
+  "focused_judge_bundle_matches_current_files": true
+}

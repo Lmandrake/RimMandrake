@@ -1,0 +1,47 @@
+You are a fresh independent blind art reader of the Autoloom source-art repairs for RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE. Read design/RimMandrake/art_judge_brief.md whole. Make ONE focused repair inspection of the TWELVE MODIFIED Wrecked/Kludged/Refurbished PNGs listed below, plus their 128 px/cell and 32 px/cell review sheets beside a vanilla human. Do not change files or graphics and do not launch agents or Claude. This is a generic industrial factory machine; no Star Wars canon subject applies.
+
+Pristine pictures are UNCHANGED LAYOUT/CRAFT REFERENCES, not candidates in this repair inspection. Do not re-judge reference pictures. Under the brief's one-inspection/one-repair-check rule, check the changed new-grade defects below and any fault actually introduced by these edits; do not introduce a fresh refusal about unchanged reference geometry. The owner dropped exact cross-facing damage correspondence (MACHINES.md, What the smelter taught); exact matching of wounds, cloth scraps or paint wear between views is not a gate.
+
+Measured def facts are in def_facts.json and the actual installed donor XML named there: occupancy is 3 by 5, draw quad 4 by 6, transposed for side views. Use those facts, not a guessed 2 by 3 occupancy. The platform and component layout follow the supplied reference view for each facing. Do not interpret ordinary projection of a raised component beyond a ground footprint as proof of a new registration fault without comparing that same reference view.
+
+Owner's request, verbatim: "Redraw every WreckedMachines machine in all levels after the Smelter prototype: Refurbished is a competent repair with the wrong tech and never the original art reused; Kludged looks obviously wrong and barely working; the original machine art is redone and improved as the Smelter's was; then stage rotation grids (each facing) for his look"
+
+The focused repair questions:
+- All twelve new-grade pictures: is the exterior edge naturally painted material without the heavy black drawn keyline? Dark actual steel surfaces and internal shadows are legitimate material, not automatically a keyline. Read the actual alpha/corners if a backdrop or halo is suspected.
+- Wrecked east and west: are the small scissors present on the appropriate deck corner of that reference facing?
+- Kludged south/north and Refurbished south/north: does the replacement belt travel horizontally along its left/right painted arrow, with cleats transverse to travel and no rigid bar blocking the mouth? Kludged remains rough; Refurbished remains competent.
+- Kludged east: does the middle cassette read as a crude partial cover over a broken cavity, rather than an intact original two-cap cassette?
+- Wrecked west and Refurbished west: are input arrows amber, distinct from the green output arrow? Refurbished east: are output rail markings green? Paint is cold and unlit.
+- Do the grade meanings remain readable at both review scales, with the same cold machine and no baked glow, flame, smoke or outside scenery?
+
+Do not read maker plans, validation logs, old judge files or manifests other than def_facts.json. Return only one JSON object: judge_model, brief, subject, verdicts (twelve objects with picture, grade, facing, verdict KEEP/REDO/UNSURE, seen, notes; REDO also names violated, quote and redo_brief), overall KEEP/REDO/UNSURE, proposals, not_seen, and contract. A refusal names the precise visible defect and violated quoted line, an attainable smallest fix, and whether that criterion is sound/flawed/unattainable. In contract put item=RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE, family=art_judge_brief, sha=1eee363b15d468e892c9dcace2cf5f9a210269e3dc5ae8fa5bc5be01a9085847, passed=[{clause,evidence}], refusals=[{clause,criterion_hash:"",evidence,observed,would_pass,smallest_fix:{what,attainable:"yes",cost:"rerun"},criterion_verdict,criterion_why,new_since:"unfixed:<clause>"}]. For KEEP use an empty refusals list. The launcher owns given and criterion_hash; do not invent evidence or omit a picture.
+
+brief identity: design/RimMandrake/art_judge_brief.md@601316c6381c2c7eed21fa2e1523584519c4883e
+
+MODIFIED CANDIDATES AND REVIEW INPUTS:
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_west.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_west.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_west.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/review_32_r2.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/review_128_r2.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/def_facts.json
+
+REFERENCE-ONLY ORIGINAL/PRISTINE VIEWS:
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_south.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_east.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_north.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Pristine_west.png
+
+SMELTER GRADE PROTOTYPE REFERENCES:
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png

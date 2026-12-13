@@ -1,0 +1,31 @@
+{
+  "kind": "industrial building; no Star Wars canon entry applies",
+  "source_xml": "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415/1.6/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+  "defName": "VFEFactory_Autoloom",
+  "graphicClass": "Graphic_Multi",
+  "drawSize_south_north": [
+    4,
+    6
+  ],
+  "drawSize_east_west": [
+    6,
+    4
+  ],
+  "occupancy_south_north": [
+    3,
+    5
+  ],
+  "occupancy_east_west": [
+    5,
+    3
+  ],
+  "canvas_south_north": [
+    512,
+    768
+  ],
+  "canvas_east_west": [
+    768,
+    512
+  ],
+  "pixels_per_cell": 128
+}

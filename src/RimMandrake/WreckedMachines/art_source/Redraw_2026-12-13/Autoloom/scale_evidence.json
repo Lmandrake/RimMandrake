@@ -1,0 +1,28 @@
+{
+  "renderer": "src/RimMandrake/Utils/art/scale_panel.py::_scene",
+  "human": "scale_panel.py::human_sprite; vanilla male body, Cloth T-shirt, normal male head, Mop hair",
+  "human_mesh_cells": 1.5,
+  "head_offset_cells": 0.34,
+  "draw_size_south_north": [
+    4,
+    6
+  ],
+  "draw_size_east_west": [
+    6,
+    4
+  ],
+  "footprint_south_north": [
+    3,
+    5
+  ],
+  "footprint_east_west": [
+    5,
+    3
+  ],
+  "review_ppc": [
+    32,
+    128
+  ],
+  "rotation_operations": "none; each facing generated from its actual donor facing",
+  "live_render": "not seen; offline scale reference only"
+}

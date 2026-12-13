@@ -1,0 +1,208 @@
+{
+  "overall": "REDO",
+  "slots": [
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "REDO",
+      "seen": "Cold, unlit, heavily rusted 2x3 loom viewed from south: green output conveyor at top, three shattered hollow spool cores top-left, rusted scissors top-right, smashed horizontal red loom bars and open center cavity exposing tangled linkages, horizontal broken metal drum with bent shaft in symmetric brackets, bottom-left orange conveyor smashed to broken rollers, narrow vertical red center block, intact bottom-right orange conveyor. Reads clearly as dead/broken at 128 px/cell and 32 px/cell and fits the 2x3 footprint cleanly apart from the slight top green mouth overhang.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates art_judge_brief.md B1a and clashes with the unlined Smelter prototype references)."
+      ]
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "REDO",
+      "seen": "Cold, unlit rusted 3x2 east-facing loom: left green conveyor, three shattered spool cores at top-left, blank rusted metal at bottom-left with no scissors, vertical smashed red loom bars and open center linkage cavity, massive vertical broken metal drum spanning full height with bent shaft and only a bottom bracket, top-right intact orange conveyor, middle-right squat two-button red trapezoid, bottom-right smashed orange conveyor with broken rollers.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Scissors are completely missing from the bottom-left deck (present in Wrecked_south, Wrecked_north, and all 12 images of the other three grades).",
+        "Spools are placed at top-left instead of bottom-left (mirrored/swapped chirality relative to south, north, and west, placing them diagonally opposite the smashed bottom-right conveyor instead of on the same side).",
+        "Broken roller drum is roughly twice the diameter and ~1.5x the length of south/north, lacks a top mounting bracket, and overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-right orange conveyor protrudes below the main chassis and overflows the bottom yellow footprint line (asymmetric with the flush top-right conveyor).",
+        "Center red block between the orange conveyors is a squat two-button trapezoid rather than the narrow vertical bar seen in south and north."
+      ]
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "REDO",
+      "seen": "Cold, unlit rusted 2x3 north-facing loom genuinely redrawn with consistent top-down lighting (not a rotated image): top-left intact orange conveyor, top-center narrow vertical red block, top-right smashed orange conveyor, horizontal broken metal drum with bent shaft in symmetric brackets, smashed horizontal red bars and open center linkage cavity, bottom-left rusted scissors, bottom-center green conveyor, bottom-right three shattered spool cores.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Sprite is shifted upward relative to the 2x3 yellow footprint box on review_128.png and review_32.png: the entire upper conveyor/housing edge overflows above the top yellow line while the lower body floats noticeably above the bottom yellow line."
+      ]
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "REDO",
+      "seen": "Cold, unlit rusted 3x2 west-facing loom: top-left smashed orange conveyor, middle-left squat two-button red trapezoid, bottom-left intact orange conveyor (both left triangles rendered muted olive-green rather than orange), massive vertical broken drum with bent shaft and only a bottom bracket, vertical smashed red bars and open center linkage cavity, top-right three shattered spool cores, middle-right green conveyor, bottom-right empty rusted corner with no scissors.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Scissors are completely missing from the bottom-right deck (present in Wrecked_south, Wrecked_north, and all 12 images of the other three grades).",
+        "Broken roller drum is roughly twice the diameter and ~1.5x the length of south/north, lacks a top mounting bracket, and overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-left orange conveyor hangs below the chassis and overflows the bottom yellow footprint line (asymmetric with the flush top-left conveyor).",
+        "Center red block between the orange conveyors is a squat two-button trapezoid rather than the narrow vertical bar seen in south and north.",
+        "Left input conveyor directional triangles are muted olive-green, nearly matching the green output triangle on the right instead of orange."
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "REDO",
+      "seen": "Cold, unlit makeshift repair built visibly over the wrecked 2x3 hull: rust and jagged frame breaks remain in view; three wooden bobbins strung with yarn top-left, rusted scissors top-right; shattered red bars lashed with iron straps, green scrap plates, and rope; crooked green scrap plate bolted over half the center cavity leaving exposed linkage visible; rope-lashed wooden log with torn cloth rag held by bolted green brackets; bottom-left conveyor patched with a vertical stitched leather flap and bolted green strap; narrow vertical red center block; intact bottom-right orange conveyor.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Bottom-left conveyor leather patch runs vertically (90 degrees perpendicular to the horizontal left-opening conveyor mouth) with a bolted green scrap bar bridging across the opening, misaligning/obstructing the conveyor mouth."
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "REDO",
+      "seen": "Cold, unlit makeshift 3x2 east-facing repair: left green conveyor, three wooden bobbins top-left, rusted scissors bottom-left, vertical strapped/roped damaged red bars, intact two-button middle red block partially visible under a crooked green patch with exposed linkage shifted onto the right bar, oversized vertical rope-bound wooden log with torn rag and green scrap straps (only a bottom bracket), top-right intact orange conveyor, middle-right squat two-button red trapezoid, bottom-right orange conveyor with stitched leather patch and bolted green corner strap.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Spools (top-left) and scissors (bottom-left) are swapped relative to south, north, and west, placing the spools diagonally opposite the patched bottom-right conveyor instead of on the same side.",
+        "Oversized wooden log roller (~2x diameter of south/north, lacking a top bracket) overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-right orange conveyor protrudes below the chassis and overflows the bottom yellow footprint line.",
+        "Center loom module still shows an intact two-button red block under the scrap patch, contradicting Wrecked and Kludged_south/north/west where that block is smashed out.",
+        "Center red block between the orange conveyors is a squat two-button trapezoid rather than the narrow vertical bar seen in south and north."
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "REDO",
+      "seen": "Cold, unlit makeshift 2x3 north-facing repair genuinely redrawn with consistent top-down lighting: top-left intact orange conveyor, top-center narrow vertical red block, top-right conveyor patched with vertical stitched leather and a bolted green strap, horizontal rope-wrapped wooden log with hanging torn rag in bolted green brackets, strapped/roped broken red bars and crooked green patch partially exposing the center linkage, bottom-left scissors, bottom-center green conveyor, bottom-right three wooden bobbins.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Sprite is shifted upward relative to the 2x3 yellow footprint box on review_128.png and review_32.png: the upper conveyor blocks overflow above the top yellow line while the lower body floats above the bottom yellow line.",
+        "Top-right conveyor leather patch runs vertically (90 degrees perpendicular to the horizontal right-opening conveyor mouth) with a bolted green bar across the opening."
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "REDO",
+      "seen": "Cold, unlit makeshift 3x2 west-facing repair: top-left conveyor patched with stitched leather and bolted green strap, middle-left squat two-button red trapezoid, bottom-left intact orange conveyor, oversized vertical rope-wrapped wooden log with torn rag plus a flat tan cloth sheet feeding into the loom (only a bottom bracket), strapped/roped vertical damaged red bars with center green patch and exposed tied linkage to its right, top-right three wooden bobbins strung into the frame, middle-right green conveyor, bottom-right rusted scissors.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Oversized wooden log roller (~2x diameter of south/north, lacking a top bracket) overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-left orange conveyor protrudes below the chassis and overflows the bottom yellow footprint line.",
+        "Includes a continuous flat tan cloth sheet feeding from the wooden log into the loom, contradicting Kludged_south, Kludged_east, and Kludged_north which show only a ragged scrap wrapped on the log.",
+        "Center red block between the orange conveyors is a squat two-button trapezoid rather than the narrow vertical bar seen in south and north."
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "REDO",
+      "seen": "Cold, unlit, sturdy wrong-technology 2x3 rebuild clearly distinct from Pristine: weathered iron chassis reinforced with welded steel/olive corner patches, top green conveyor, top-left three brass bobbins with copper feed tubes, top-right clean scissors, heavy riveted steel-and-olive horizontal loom bars, central machined brass slatted gearbox with exposed gear and crank linkage, woven canvas roll on machined brass flanges and steel brackets, bottom-left conveyor fitted with stitched leather belt with horizontal cleats, narrow vertical weathered red center block, intact bottom-right orange conveyor.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Bottom-left replacement leather belt runs vertically (top-to-bottom with horizontal cleats), 90 degrees perpendicular to the horizontal left-opening conveyor mouth, breaking conveyor alignment and usability."
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "REDO",
+      "seen": "Cold, unlit wrong-technology 3x2 east-facing rebuild: left output conveyor with brass/gold side rails (instead of green), top-left three brass bobbins with copper feed tubes, bottom-left clean scissors, vertical red loom bars fitted with narrow riveted steel/olive strips, central brass slatted gearbox with top-right crank arm, oversized vertical woven canvas roll feeding a cloth sheet with only a bottom brass bearing bracket, top-right intact orange conveyor, middle-right squat two-button weathered red trapezoid, bottom-right orange conveyor with vertical stitched leather-and-cleat belt.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Spools (top-left) and scissors (bottom-left) are swapped relative to south, north, and west, placing the spools diagonally opposite the leather-belted bottom-right conveyor instead of on the same side.",
+        "Left output conveyor side rails are brass/gold rather than green, breaking output/input color coding compared to Refurbished_south/north/west and all other East grades.",
+        "Oversized vertical canvas roll (~2x diameter and ~1.5x length of south/north, lacking a top brass bearing bracket) overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-right orange conveyor protrudes below the chassis and overflows the bottom yellow footprint line.",
+        "Narrow steel/olive reinforcement strips bolted onto mostly intact red bars diverge from the full-width riveted replacement bars seen in Refurbished_south, Refurbished_north, and Refurbished_west.",
+        "Center red block between the orange conveyors is a squat two-button trapezoid rather than the narrow vertical bar seen in south and north."
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "REDO",
+      "seen": "Cold, unlit wrong-technology 2x3 north-facing rebuild genuinely redrawn with top-down lighting: top-left intact orange conveyor, top-center narrow weathered red block, top-right orange conveyor fitted with a vertical stitched leather-and-cleat belt, horizontal woven canvas roll in brass flanges and steel brackets, riveted steel/olive horizontal loom bars with central brass slatted gearbox and crank linkage, bottom-left clean scissors, bottom-center green conveyor, bottom-right three brass bobbins on a three-lobed tray without copper feed tubes.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Top-right replacement leather belt runs vertically (top-to-bottom with horizontal cleats), 90 degrees perpendicular to the horizontal right-opening conveyor mouth, breaking conveyor alignment and usability.",
+        "Sprite is shifted upward relative to the 2x3 yellow footprint box on review_128.png and review_32.png: the upper conveyor blocks overflow above the top yellow line while the lower body floats above the bottom yellow line."
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "REDO",
+      "seen": "Cold, unlit wrong-technology 3x2 west-facing rebuild: top-left orange conveyor with vertical stitched leather-and-cleat belt, middle-left squat two-button weathered red trapezoid, bottom-left intact orange conveyor (both left triangles rendered olive-green matching the green output triangle), oversized vertical woven canvas roll with cloth web and only a bottom brass bearing bracket, vertical full-width riveted steel/olive bars with central brass slatted gearbox and bottom-right linkage, top-right three brass bobbins with copper feed tubes, middle-right green conveyor, bottom-right clean scissors.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and diverges from the Smelter prototypes).",
+        "Both left-side input conveyor directional triangles are olive-green, virtually identical to the right-side green output triangle, breaking input/output color coding.",
+        "Oversized vertical canvas roll (~2x diameter and ~1.5x length of south/north, lacking a top brass bearing bracket) overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-left orange conveyor protrudes below the chassis and overflows the bottom yellow footprint line.",
+        "Center red block between the orange conveyors is a squat two-button trapezoid rather than the narrow vertical bar seen in south and north."
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "REDO",
+      "seen": "Cold, unlit, crisp brushed-gunmetal and dark crimson-red 2x3 loom with strong internal painterly material craft close to Smelter_Pristine: top green output conveyor, top-left three conical spools (green, beige, terracotta), top-right clean scissors, clean red anodized horizontal bars with brushed steel faceplates and three two-button red blocks, neat horizontal off-white woven cloth roll in symmetric red brackets, bottom-left and bottom-right intact orange horizontal conveyors flanking a narrow vertical red center block. Fits the 2x3 footprint cleanly apart from the slight top green mouth overhang.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates art_judge_brief.md B1a and directly departs from the unlined Smelter_Pristine_south_cold prototype)."
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "REDO",
+      "seen": "Cold, unlit brushed-gunmetal and dark red 3x2 east-facing loom: left green conveyor, top-left three conical spools, bottom-left clean scissors, vertical red loom bars with steel faceplates and three red two-button blocks (each with a protruding silver bottom latch), massive vertical off-white cloth roll spanning full height with only a bottom red bearing bracket, top-right and bottom-right intact orange conveyors flanking a squat two-button red trapezoid.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and departs from Smelter_Pristine_south_cold).",
+        "Spools (top-left) and scissors (bottom-left) are swapped relative to Pristine_south, Pristine_north, and Pristine_west, breaking 3D rotational consistency.",
+        "Oversized vertical cloth roll (~2x diameter and ~1.5x length of south/north, lacking a top red bearing bracket) overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-right orange conveyor protrudes below the chassis and overflows the bottom yellow footprint line (asymmetric with the flush top-right conveyor).",
+        "Center red block between the orange conveyors is a squat two-button trapezoid instead of the narrow vertical bar in south/north, and the three red loom blocks add protruding silver bottom latches absent in south/north."
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "REDO",
+      "seen": "Cold, unlit brushed-gunmetal and dark red 2x3 north-facing loom genuinely redrawn with consistent top-down lighting: top-left and top-right intact orange horizontal conveyors flanking a narrow vertical red center block, horizontal off-white cloth roll in symmetric red brackets, red horizontal loom bars with steel faceplates and three two-button red blocks, bottom-left clean scissors, bottom-center green conveyor, bottom-right three conical spools.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and departs from Smelter_Pristine_south_cold).",
+        "Sprite is shifted upward relative to the 2x3 yellow footprint box on review_128.png and review_32.png: the upper orange conveyor blocks and center housing overflow above the top yellow line while the lower body floats noticeably above the bottom yellow line."
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "REDO",
+      "seen": "Cold, unlit brushed-gunmetal and dark red 3x2 west-facing loom: top-left and bottom-left intact orange conveyors flanking a squat two-button red trapezoid, massive vertical off-white cloth roll spanning full height with only a bottom red bearing bracket, vertical red loom bars with steel faceplates and three two-button red blocks (with protruding silver bottom latches), top-right three conical spools, middle-right green conveyor, bottom-right clean scissors.",
+      "faults": [
+        "Heavy solid black drawn exterior keyline wraps the entire silhouette (violates B1a and departs from Smelter_Pristine_south_cold).",
+        "Oversized vertical cloth roll (~2x diameter and ~1.5x length of south/north, lacking a top red bearing bracket) overflows the top yellow footprint line on review_128.png and review_32.png.",
+        "Bottom-left orange conveyor protrudes below the chassis and overflows the bottom yellow footprint line (asymmetric with the flush top-left conveyor).",
+        "Center red block between the orange conveyors is a squat two-button trapezoid instead of the narrow vertical bar in south/north, and the three red loom blocks add protruding silver bottom latches absent in south/north."
+      ]
+    }
+  ],
+  "grade_set": {
+    "verdict": "REDO",
+    "reason": "The four-grade narrative progression (Wrecked dead/broken -> Kludged rope/wood/scrap makeshift -> Refurbished competent brass/olive/canvas wrong-tech rebuild -> Pristine clean cool steel) reads strongly at both 128 px/cell and 32 px/cell and stays cold/unlit with no baked glow, smoke, scenery, or floor shadow. However, all 16 images carry a heavy drawn black exterior keyline that violates B1a and clashes directly with all four unlined Smelter prototypes. Additional cross-grade defects: Wrecked_east and Wrecked_west omit the scissors present in all other slots; Refurbished_south/north (and Kludged_south/north) orient the repaired leather belt 90 degrees perpendicular to the horizontal conveyor mouth; Kludged_east retains an intact middle two-button red block under its patch while Kludged_west adds a cloth sheet absent from the other Kludged facings; and Refurbished_east (brass output rails), Refurbished_west (olive input triangles), and Wrecked_west (olive input triangles) break input/output conveyor color coding."
+  },
+  "facing_set": {
+    "verdict": "REDO",
+    "reason": "All four facings are genuinely drawn views with consistent top-down lighting rather than rotated copies, but they fail to read as the same consistent 3D machine within the footprint: (1) all four east images swap the spools (top-left) and scissors (bottom-left) relative to south, north, and west, placing the spools diagonally opposite the damaged/patched/leather conveyor instead of on the same side; (2) all eight east/west images double the roller/log/drum diameter and extend it to full height without a top bracket, change the center red block between the orange conveyors into a squat two-button trapezoid, and (on Wrecked_east/west) delete the scissors entirely; (3) footprint registration fails on three facings on review_128.png and review_32.png—all four north sprites are shifted upward (overflowing the top yellow line and floating above the bottom line), and all eight east/west sprites overflow both the top yellow line (oversized roller) and the bottom yellow line (asymmetric protruding lower orange conveyor); (4) south/north Refurbished and Kludged orient the repaired conveyor belt vertically instead of horizontally out the side mouth."
+  },
+  "not_seen": [
+    "Autoloom ThingDef XML (exact drawSize, footprint definition, and in-game conveyor port cell coordinates/rotation mapping to verify whether east/west/north/south filenames align with engine Rot4 port offsets).",
+    "Prior/legacy Autoloom textures to measure improvement relative to previous Autoloom art specifically (judged against the four Smelter south prototype references instead).",
+    "Smelter prototype east, north, and west facings (only Smelter south references were provided).",
+    "Raw per-pixel alpha channel inspection (alpha fringes masked inside the thick black keyline cannot be independently audited from composited review sheets and direct PNG viewing alone).",
+    "In-game runtime placement, adjacent conveyor belt hookup, or animated/lit working overlays."
+  ]
+}

@@ -1,0 +1,26 @@
+Autoloom_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.0%   solid px 247,887
+  subject   408x656 at (52,51)  aspect 0.622
+  centroid  (255,388)
+  alpha mix clear 36.89% | fringe 0.06% | mid 0.35% | solid 62.69%
+  corners   [0, 0, 0, 0]
+  sha256    078982475f4ae317
+
+Refurbished_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  58.3%   solid px 229,424
+  subject   408x614 at (51,92)  aspect 0.664
+  centroid  (255,410)
+  alpha mix clear 41.22% | fringe 0.43% | mid 0.40% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    409ccfb03b27e499
+
+REJECT subject height is 614px against the reference's 656px (-6%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 0.664 against the reference's 0.622 - the art was squashed, not redrawn.
+REJECT subject origin y=92 against the reference's 51 - the subject sits in a different place on the canvas.
+WARN   0.43% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+3 blocking problem(s) - do not deploy this.

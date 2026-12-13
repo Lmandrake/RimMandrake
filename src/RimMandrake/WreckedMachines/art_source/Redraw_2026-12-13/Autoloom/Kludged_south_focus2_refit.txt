@@ -1,0 +1,10 @@
+Autoloom
+  focus2_kludged / Autoloom_south.png
+     canvas   1024x1536  ->  512x768
+     silhouette 853x1294 (AR 0.659) vs reference 408x656 (AR 0.622) — skew 6.0%
+     body     core fills 99% x 99% of the reference body
+     stretch  corrects skew 5.99% (minimum 5.0%, limit 12.0%): x 0.4783 y 0.5070 (ratio 0.9435), overlap IoU 0.942 -> 0.988
+     register IoU 0.988 at scale 1.02, placed 416x669 at (48,36); scale x 0.4877 y 0.5170
+     WROTE    Autoloom_south.png   (original preserved in focus2_kludged/_raw/)
+
+1 fitted, 0 refused, 0 not supplied yet.

@@ -1,0 +1,328 @@
+{
+  "donor_files": [
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_east.png",
+      "sha256": "8e909cb511f201c6d9f6650b7534cb3457dc49ce51814252d7acb4c6a2ca3c35"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_north.png",
+      "sha256": "b7fe4fe623d532ef4f003213c2f52b92e498fa9def36f0c543119241f3962fa1"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_south.png",
+      "sha256": "1d8a89c9c1396ef8233befcce259ff7c2c0d1d989bf8708bd56d8dc044a4729d"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_west.png",
+      "sha256": "58d55221f07be92e7f91620961bafb7507a2149f948e4efa67f11ea4b7c3ab15"
+    }
+  ],
+  "raw_outputs": [
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-92f51e5c-1b40-42a4-abae-fa210b9a87e5.png"
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-68b50e72-7016-481b-91a0-14f0fb35e27a.png"
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2a1f2766-2307-488a-94aa-08a43d5bd26a.png"
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-a92bc097-df1f-48c0-b2b1-219a46e0bb07.png"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-f1dd0a68-f241-4e57-891a-c92dd006b2bf.png"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bdf2b049-7cf1-4efc-b248-2ca7d45011c2.png"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-ea444821-4f13-4888-b996-32b92ac1f24e.png"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bc51bc87-952b-4ab5-8a27-492555c914c3.png"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bff84586-acc4-415c-85c7-c253d38f7cad.png"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-458e0b5f-0623-4c83-b57e-129c59d20d08.png"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "status": "candidate",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-13e8f7b2-0c93-4430-873d-cfd193a684d1.png"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "status": "candidate",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-71b758df-c0fc-44bd-a7fa-33c34a537a3d.png"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "status": "rejected: all three heddle cassette covers green instead of center only",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-00673472-06c9-49df-9f7e-0a0da9d751e6.png"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "status": "candidate",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-7e3662d5-0ef7-4495-9568-1d7154b3314a.png"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "status": "candidate",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-9205ddcf-cb7c-4e2d-a404-308244bd1a87.png"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "status": "rejected: brass center gearbox cassette missing",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-1fc5e704-0986-45ac-807b-0c2ac4334fd2.png"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "status": "repaired: only middle cassette green",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-647dcce3-7b73-46ba-958b-60b82fda6831.png"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "status": "repaired: brass center gearbox restored",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-1de4c82f-d517-4e5e-9581-8af58815cbe3.png"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-72b8724c-f884-40ac-9630-cb53a8e5e6f0.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-153b9133-e365-46f9-b1ab-30d6488b91e5.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-3ab5e6fc-b9c9-4b06-88cc-60c62a585330.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-eba67813-7d2e-4b50-9d18-2639c33cf8f3.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bd7e3bfa-5b6d-4482-a118-83eb54e20513.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-29f47ce5-5f99-4786-bdb7-ed4f9069cabe.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2cb5a8f9-e35d-40ba-98a5-1e584f153c81.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-ab7b3b8a-e011-428d-8348-171a76ad0e6a.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2a77f12c-29ec-4b5e-936a-db4f82a54139.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-704b04c2-c008-48a8-b9b0-716b937fd976.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-1642f749-816d-493f-9e55-e7a3ddb72eae.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-b7c37f01-5365-4366-abf3-a757ff559720.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    }
+  ],
+  "outside_source_outputs": [
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/CONTACT_SHEET.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/MANIFEST.json",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_east.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_east.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_north.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_north.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_south.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_south.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_west.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_west.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_east.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_east.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_north.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_north.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_south.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_south.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_west.md",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_west.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/focus2_kludged/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/focus2_kludged/_raw/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/focus2_refurbished/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/focus2_refurbished/_raw/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/kludged/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/kludged/HOLES.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/kludged/_raw/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/refurbished/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/refurbished/_raw/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_east.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_north.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/restored/Autoloom_west.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/wrecked/HOLES.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_baseline.txt"
+  ],
+  "generator": "builtin image_gen.imagegen; transparent_background=true",
+  "conform_command": "python3 skills/generating-rimworld-sprites/scripts/conform_sprite.py --reference <donor-facing> --input <raw-output> --out <Grade>_<facing>.png",
+  "validator_command": "python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference <donor-facing> --candidate <Grade>_<facing>.png",
+  "current_raw_outputs": [
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-72b8724c-f884-40ac-9630-cb53a8e5e6f0.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-153b9133-e365-46f9-b1ab-30d6488b91e5.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-3ab5e6fc-b9c9-4b06-88cc-60c62a585330.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-eba67813-7d2e-4b50-9d18-2639c33cf8f3.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bd7e3bfa-5b6d-4482-a118-83eb54e20513.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-29f47ce5-5f99-4786-bdb7-ed4f9069cabe.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2cb5a8f9-e35d-40ba-98a5-1e584f153c81.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-ab7b3b8a-e011-428d-8348-171a76ad0e6a.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2a77f12c-29ec-4b5e-936a-db4f82a54139.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-704b04c2-c008-48a8-b9b0-716b937fd976.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-1642f749-816d-493f-9e55-e7a3ddb72eae.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-b7c37f01-5365-4366-abf3-a757ff559720.png",
+      "round": 2,
+      "status": "focused repair candidate"
+    }
+  ]
+}

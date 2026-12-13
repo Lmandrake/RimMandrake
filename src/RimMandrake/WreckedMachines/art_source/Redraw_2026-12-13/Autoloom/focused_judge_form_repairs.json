@@ -1,0 +1,9 @@
+{
+  "raw_record": "focused_judge_raw.json",
+  "repairs": [
+    "Canonicalized evidence basenames to the identical supplied absolute input paths.",
+    "Expanded the launcher criterion map with applied clauses from the art brief explicitly supplied to the reader.",
+    "Translated the reader verdict notes explicitly affirming each repair into the corresponding four passed-contract rows."
+  ],
+  "verdicts_changed": false
+}

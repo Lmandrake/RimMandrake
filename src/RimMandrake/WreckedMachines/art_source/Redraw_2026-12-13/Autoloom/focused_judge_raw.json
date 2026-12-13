@@ -1,0 +1,313 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "design/RimMandrake/art_judge_brief.md@601316c6381c2c7eed21fa2e1523584519c4883e",
+  "subject": "VFEFactory_Autoloom",
+  "verdicts": [
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_south.png",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA with fully transparent corners and clean painted rusted-steel exterior edges (no heavy black keyline, no halo or backdrop). Top-left three shattered hollow spools, top-center weathered green output chute/arrow, top-right rusted scissors matching Pristine_south, torn red loom bars and open middle cassette exposing bent internal linkage, torn cloth roll revealing bent metal axle, smashed bottom-left input bay with broken rollers, intact bottom-right input bay, amber input arrows. Cold and unlit with no glow, flame, smoke, or scenery; clear Wrecked read beside vanilla human at 128 and 32 px/cell.",
+      "notes": "Passes B1, B1a, B2, B3, C2, C3, C3a, D1-D4, E1, E2, E4. Exterior edge cleanly painted material; Wrecked grade reads unmistakably at both review scales."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_east.png",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA with transparent corners and painted rusted-steel/cloth exterior edges (no heavy black keyline, no halo or backdrop). Small rusted scissors clearly present on the bottom-left deck corner matching Pristine_east. Shattered spools top-left, weathered green output rails and arrow on left, torn vertical red loom bars and open middle cassette with bent linkage, vertical torn cloth roll showing bent shaft, smashed bottom-right input conveyor with broken rollers, amber input arrows on right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repair verified: small scissors present on bottom-left deck corner matching Pristine_east; exterior edge naturally painted material without black keyline."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_north.png",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA with transparent corners and painted rusted-steel exterior edges (no heavy black keyline, no halo or backdrop). Top-right input conveyor smashed showing broken rollers, top-left intact, amber input arrows at top, torn cloth roll with bent axle, torn red loom bars and broken middle cassette exposing linkage, bottom-left rusted scissors, bottom-center weathered green output chute/arrow, bottom-right three shattered spools. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Exterior edge cleanly painted material without black keyline; matches Pristine_north layout and Wrecked sibling facings."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_west.png",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA with transparent corners and painted exterior edges (lit steel on top/left/right, natural shaded steel bevel along bottom edge; no drawn black keyline, no halo or backdrop). Small rusted scissors clearly present on bottom-right deck corner matching Pristine_west. Top-left and bottom-left input arrows are cold weathered amber, clearly distinct from the weathered green output arrow and green output rails on the right. Smashed top-left input bay, torn vertical cloth roll with bent shaft, torn red loom bars and open middle cassette, shattered spools top-right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: small scissors present on bottom-right deck corner; input arrows amber and distinct from green output arrow; no black exterior keyline."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_south.png",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA with transparent corners and painted rusted-steel exterior edges (no heavy black keyline, no halo or backdrop). Bottom-left replacement belt travels horizontally along the right-pointing amber arrow, with two vertical studded leather cleats transverse to travel, a stitched olive patch, a rough tear, and no rigid bar blocking the mouth. Wooden spools strung with cord top-left, scissors top-right, green output chute top, red loom bars lashed with crooked bolted scrap straps and rope, broken middle cassette partially covered by a crooked bolted olive scrap plate with twine-tied linkage, cloth roll replaced by a rope-lashed wooden log with tattered rag. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: horizontal belt travel with transverse vertical cleats, open unblocked mouth, rough kludged character intact, no black keyline. Minor non-blocking note: top edge extends ~26 px higher than Pristine_south while remaining well inside the 4x6 draw quad and aligned at the base."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_east.png",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA with transparent corners and painted exterior edges (no heavy black keyline, no halo or backdrop). Middle cassette reads clearly as a dark broken cavity with exposed linkages partially covered by a crooked jagged bolted olive-green scrap plate and twine-bound rod, not an intact two-cap cassette. Wooden spools with cord top-left, scissors bottom-left, weathered green output conveyor and arrow left, vertical red bars braced with crooked scrap straps and rope, rope-lashed wooden log with ragged cloth replacing the roll, rough stitched/plated patch belt on bottom-right input conveyor, amber input arrows right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: middle cassette is a crude partial scrap cover over a broken cavity; exterior edge naturally painted material without black keyline."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_north.png",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA with transparent corners and painted rusted-steel exterior edges (no heavy black keyline, no halo or backdrop). Top-right replacement belt travels horizontally along the left-pointing amber arrow, using patched brown hide with three vertical lashed cleats transverse to travel and no rigid bar blocking the mouth. Rope-lashed wooden log with rag scrap, crooked strapped/roped red loom bars, middle cassette half-covered by crooked bolted olive scrap plate with tied linkage, scissors bottom-left, green output chute/arrow bottom, wooden spools with cord bottom-right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: horizontal belt travel along left-pointing arrow with transverse vertical lashed cleats, no blocking bar, rough kludged look preserved, no black keyline."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_west.png",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA with transparent corners and painted exterior edges (no heavy black keyline, no halo or backdrop). Top-left input bay patched with rough stitched leather and bolted scrap strip, amber input arrows on left, rope-lashed log with rag scrap, red loom bars braced with crooked straps and rope, middle cassette partially covered with olive bolted scrap plate and twine-bound linkage, wooden spools with cord top-right, green output chute and green arrow right, scissors bottom-right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Exterior edge cleanly painted material without black keyline; matches Kludged sibling facings and Smelter Kludged prototype."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_south.png",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA with transparent corners and painted steel/olive/brass exterior edges (no heavy black keyline, no halo or backdrop). Bottom-left replacement belt is a clean stitched brown leather belt traveling horizontally along the right-pointing ochre-amber arrow, with two vertical riveted metal cleats transverse to travel and no rigid bar blocking the mouth. Turned brass-capped spools with brass feed tubes top-left, green output rails and arrow top, scissors top-right, welded steel-and-olive bolted reinforcement plates on loom bars, brass-framed gear-drive box with linkage replacing middle cassette, brass-flanged clean cloth drum on solid bearings. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: competent wrong-tech horizontal leather belt with transverse vertical riveted cleats and open mouth; no black keyline; never reuses Pristine art. Minor non-blocking note: top edge sits ~26 px higher than Pristine_south while remaining inside the 4x6 draw quad and aligned at the base."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_east.png",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA with transparent corners and painted exterior edges (no heavy black keyline, no halo or backdrop). Left output chute carries a cold, unlit muted olive-green C-bracket housing, muted olive-green output arrow, and dark olive top inner rail, clearly distinguishing the green-marked output chute from the steel-framed, brass-railed, amber-arrow input chutes on the right. Turned spools with brass tubes top-left, scissors bottom-left, welded steel-and-olive loom reinforcement plates, brass gear-drive box replacing middle cassette, brass-flanged cloth drum, competent stitched leather belt with horizontal riveted cleats on bottom-right input bay. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: output chute housing rails, top inner rail, and arrow read as cold muted green at full, 128, and 32 px/cell, distinct from amber input markings; no black keyline. Minor non-blocking polish note: the narrow inner bottom trim lip inside the olive-green output chute still carries a warm brass highlight, which does not impair output/input readability at either review scale."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_north.png",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA with transparent corners and painted exterior edges (no heavy black keyline, no halo or backdrop). Top-right replacement belt is a clean stitched brown leather belt traveling horizontally along the left-pointing ochre-amber arrow, with two vertical riveted metal cleats transverse to travel and no rigid bar blocking the mouth. Brass-flanged clean cloth drum, welded steel-and-olive loom reinforcement plates, brass gear-drive box with linkage replacing middle cassette, scissors bottom-left, green output conveyor rails and green arrow bottom, turned brass-capped spools bottom-right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: competent wrong-tech horizontal stitched leather belt with transverse vertical riveted cleats and unblocked mouth; no black keyline; never reuses Pristine art."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Refurbished_west.png",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA with transparent corners and painted exterior edges (lit steel/brass on top/left/right, natural shaded underside bevel on bottom; no drawn black keyline, no halo or backdrop). Top-left and bottom-left input arrows are cold unlit amber, unmistakably distinct from the cold unlit green output arrow and green output rails on the right. Top-left input bay repaired with neat stitched leather belt and horizontal riveted metal cleats, brass-flanged clean cloth drum, welded steel-and-olive loom reinforcement plates, brass gear-drive box with linkage replacing middle cassette, turned spools with brass feed tubes top-right, scissors bottom-right. Cold and unlit; readable at 128 and 32 px/cell.",
+      "notes": "Repairs verified: input arrows amber and clearly distinct from green output arrow/rails, all cold and unlit; no black exterior keyline; matches Refurbished sibling facings and Smelter Refurbished prototype."
+    }
+  ],
+  "overall": "KEEP",
+  "proposals": [],
+  "not_seen": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "1eee363b15d468e892c9dcace2cf5f9a210269e3dc5ae8fa5bc5be01a9085847",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "review_32_r2.png",
+          "review_128_r2.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Smelter_Wrecked_south.png",
+          "Smelter_Kludged_south_cold.png",
+          "Smelter_Refurbished_south_cold.png",
+          "review_128_r2.png",
+          "review_32_r2.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "review_128_r2.png",
+          "review_32_r2.png",
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Wrecked_south.png",
+          "Kludged_south.png",
+          "Refurbished_south.png",
+          "Pristine_south.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "review_128_r2.png",
+          "review_32_r2.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "def_facts.json",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "def_facts.json",
+          "review_128_r2.png",
+          "review_32_r2.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "review_128_r2.png",
+          "review_32_r2.png",
+          "Smelter_Wrecked_south.png",
+          "Smelter_Kludged_south_cold.png",
+          "Smelter_Refurbished_south_cold.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

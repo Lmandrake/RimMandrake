@@ -1,0 +1,10 @@
+Autoloom
+  refurbished / Autoloom_south.png
+     canvas   1024x1536  ->  512x768
+     silhouette 874x1315 (AR 0.665) vs reference 408x656 (AR 0.622) — skew 6.9%
+     body     core fills 100% x 99% of the reference body
+     stretch  corrects skew 6.86% (minimum 5.0%, limit 12.0%): x 0.4668 y 0.4989 (ratio 0.9358), overlap IoU 0.936 -> 0.990
+     register IoU 0.990 at scale 1.02, placed 416x669 at (48,36); scale x 0.4760 y 0.5087
+     WROTE    Autoloom_south.png   (original preserved in refurbished/_raw/)
+
+1 fitted, 0 refused, 0 not supplied yet.

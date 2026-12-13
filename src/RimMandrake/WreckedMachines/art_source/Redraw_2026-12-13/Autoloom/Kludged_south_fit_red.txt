@@ -1,0 +1,25 @@
+REJECT subject aspect 0.660 against the reference's 0.622 - the art was squashed, not redrawn.
+REJECT subject origin y=87 against the reference's 51 - the subject sits in a different place on the canvas.
+WARN   0.54% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+2 blocking problem(s) - do not deploy this.
+Autoloom_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.0%   solid px 247,887
+  subject   408x656 at (52,51)  aspect 0.622
+  centroid  (255,388)
+  alpha mix clear 36.89% | fringe 0.06% | mid 0.35% | solid 62.69%
+  corners   [0, 0, 0, 0]
+  sha256    078982475f4ae317
+
+Kludged_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  58.4%   solid px 229,716
+  subject   408x618 at (52,87)  aspect 0.660
+  centroid  (256,408)
+  alpha mix clear 41.04% | fringe 0.54% | mid 0.46% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    161e912ba81c7e5c
+

@@ -1,0 +1,187 @@
+{
+  "key": "VFEFactory_Autoloom",
+  "defName": "VFEFactory_Autoloom",
+  "line": "autoloom",
+  "short": "Autoloom",
+  "tiers": [
+    "wrecked",
+    "kludged"
+  ],
+  "kind": "textile loom: a red loom frame with three heddle boxes, a white cloth roller across the middle, thread spools in the top corner, an intake belt at the top and output belts at the bottom corners",
+  "dead": "the roller is bare and torn, the spools empty, and the red paint faded and flaking to grey metal",
+  "alive": "fresh pale cloth winds onto the roller and thread runs from the spools",
+  "belts": true,
+  "canvas_scale": 1,
+  "owner": {
+    "packageId": "VanillaExpanded.VFEFactory",
+    "mod_dir": "3686924415"
+  },
+  "thingDef": {
+    "def_file": "1.6/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+    "label": "autoloom",
+    "texPath": "Things/Building/Factories/Autoloom/Autoloom",
+    "graphicClass": "Graphic_Multi",
+    "drawSize": "(4,6)",
+    "size": "(3,5)",
+    "research": [
+      "VFE_BasicFactories"
+    ],
+    "costList": {
+      "Steel": "200",
+      "ComponentIndustrial": "8"
+    }
+  },
+  "expected_files": [
+    "Autoloom_north.png",
+    "Autoloom_east.png",
+    "Autoloom_south.png",
+    "Autoloom_west.png"
+  ],
+  "facing_fallbacks": {},
+  "unfilled": [],
+  "other_layers": [],
+  "restored_present": [
+    "Autoloom_north.png",
+    "Autoloom_east.png",
+    "Autoloom_south.png",
+    "Autoloom_west.png"
+  ],
+  "measurements": {
+    "Autoloom_north.png": {
+      "file": "Autoloom_north.png",
+      "width": 512,
+      "height": 768,
+      "bbox": [
+        52,
+        43,
+        459,
+        716
+      ],
+      "bbox_wh": [
+        408,
+        674
+      ],
+      "opaque_px": 249438,
+      "semi_px": 1295,
+      "coverage_pct": 63.76,
+      "coloured_px": 81228,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 4.3,
+      "light_pct": 0.6,
+      "detached_px": 0,
+      "body_bbox": [
+        52,
+        43,
+        459,
+        716
+      ],
+      "body_bbox_wh": [
+        408,
+        674
+      ]
+    },
+    "Autoloom_east.png": {
+      "file": "Autoloom_east.png",
+      "width": 768,
+      "height": 512,
+      "bbox": [
+        51,
+        44,
+        707,
+        460
+      ],
+      "bbox_wh": [
+        657,
+        417
+      ],
+      "opaque_px": 248395,
+      "semi_px": 2128,
+      "coverage_pct": 63.71,
+      "coloured_px": 69859,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 4.2,
+      "light_pct": 0.5,
+      "detached_px": 0,
+      "body_bbox": [
+        51,
+        44,
+        707,
+        460
+      ],
+      "body_bbox_wh": [
+        657,
+        417
+      ]
+    },
+    "Autoloom_south.png": {
+      "file": "Autoloom_south.png",
+      "width": 512,
+      "height": 768,
+      "bbox": [
+        52,
+        51,
+        459,
+        708
+      ],
+      "bbox_wh": [
+        408,
+        658
+      ],
+      "opaque_px": 246516,
+      "semi_px": 1626,
+      "coverage_pct": 63.11,
+      "coloured_px": 77580,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 4.5,
+      "light_pct": 0.6,
+      "detached_px": 0,
+      "body_bbox": [
+        52,
+        51,
+        459,
+        708
+      ],
+      "body_bbox_wh": [
+        408,
+        658
+      ]
+    },
+    "Autoloom_west.png": {
+      "file": "Autoloom_west.png",
+      "width": 768,
+      "height": 512,
+      "bbox": [
+        63,
+        44,
+        716,
+        460
+      ],
+      "bbox_wh": [
+        654,
+        417
+      ],
+      "opaque_px": 248020,
+      "semi_px": 1599,
+      "coverage_pct": 63.48,
+      "coloured_px": 69336,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 4.0,
+      "light_pct": 0.5,
+      "detached_px": 0,
+      "body_bbox": [
+        63,
+        44,
+        716,
+        460
+      ],
+      "body_bbox_wh": [
+        654,
+        417
+      ]
+    }
+  }
+}

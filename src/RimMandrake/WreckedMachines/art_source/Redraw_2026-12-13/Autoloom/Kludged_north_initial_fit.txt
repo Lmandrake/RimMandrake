@@ -1,0 +1,22 @@
+Autoloom_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.8%   solid px 250,703
+  subject   408x674 at (52,43)  aspect 0.605
+  centroid  (255,376)
+  alpha mix clear 36.24% | fringe 0.01% | mid 0.31% | solid 63.44%
+  corners   [0, 0, 0, 0]
+  sha256    fbeee25ac1aa6576
+
+Kludged_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  58.3%   solid px 229,237
+  subject   408x636 at (52,45)  aspect 0.642
+  centroid  (256,359)
+  alpha mix clear 41.04% | fringe 0.67% | mid 0.43% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    460e341d0e94aa40
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

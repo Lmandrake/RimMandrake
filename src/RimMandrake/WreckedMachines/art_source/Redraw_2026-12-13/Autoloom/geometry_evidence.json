@@ -1,0 +1,70 @@
+{
+  "donor_occupancy": [
+    3,
+    5
+  ],
+  "draw_quad": [
+    4,
+    6
+  ],
+  "pixel_per_cell": 128,
+  "north_placement": [
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "alpha_bbox": [
+        52,
+        44,
+        460,
+        688
+      ],
+      "occupied_top_cell": 5,
+      "quad_top_cell": 5.5,
+      "visible_top_cell": 5.15625,
+      "visible_bottom_cell": 0.125
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "alpha_bbox": [
+        52,
+        45,
+        460,
+        681
+      ],
+      "occupied_top_cell": 5,
+      "quad_top_cell": 5.5,
+      "visible_top_cell": 5.1484375,
+      "visible_bottom_cell": 0.1796875
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "alpha_bbox": [
+        52,
+        44,
+        460,
+        713
+      ],
+      "occupied_top_cell": 5,
+      "quad_top_cell": 5.5,
+      "visible_top_cell": 5.15625,
+      "visible_bottom_cell": -0.0703125
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "alpha_bbox": [
+        52,
+        44,
+        460,
+        704
+      ],
+      "occupied_top_cell": 5,
+      "quad_top_cell": 5.5,
+      "visible_top_cell": 5.15625,
+      "visible_bottom_cell": 0.0
+    }
+  ],
+  "note": "Thing graphic quad is centered on footprint; minor high-part projection above footprint is not by itself proof of incorrect registration. Pristine facings remain the unchanged reference set."
+}

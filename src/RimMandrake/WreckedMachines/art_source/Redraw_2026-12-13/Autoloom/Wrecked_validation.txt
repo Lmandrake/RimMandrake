@@ -1,0 +1,96 @@
+FACING south RC 0
+Autoloom_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.0%   solid px 247,887
+  subject   408x656 at (52,51)  aspect 0.622
+  centroid  (255,388)
+  alpha mix clear 36.89% | fringe 0.06% | mid 0.35% | solid 62.69%
+  corners   [0, 0, 0, 0]
+  sha256    078982475f4ae317
+
+Wrecked_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  60.2%   solid px 236,830
+  subject   408x642 at (52,64)  aspect 0.636
+  centroid  (256,398)
+  alpha mix clear 39.08% | fringe 0.70% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    11fce4b0c005d39c
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.70% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+FACING east RC 0
+Autoloom_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.6%   solid px 250,221
+  subject   655x417 at (51,44)  aspect 1.571
+  centroid  (386,254)
+  alpha mix clear 36.29% | fringe 0.08% | mid 0.46% | solid 63.17%
+  corners   [0, 0, 0, 0]
+  sha256    608f1a6d4943f7ba
+
+Wrecked_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.5%   solid px 241,923
+  subject   655x412 at (50,46)  aspect 1.590
+  centroid  (388,260)
+  alpha mix clear 37.72% | fringe 0.76% | mid 0.48% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    d69be0ac10e7c80e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.76% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+FACING north RC 0
+Autoloom_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.8%   solid px 250,703
+  subject   408x674 at (52,43)  aspect 0.605
+  centroid  (255,376)
+  alpha mix clear 36.24% | fringe 0.01% | mid 0.31% | solid 63.44%
+  corners   [0, 0, 0, 0]
+  sha256    fbeee25ac1aa6576
+
+Wrecked_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  59.1%   solid px 232,458
+  subject   408x644 at (52,44)  aspect 0.634
+  centroid  (256,361)
+  alpha mix clear 40.43% | fringe 0.45% | mid 0.42% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b1d70cd420255c5a
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.45% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+FACING west RC 0
+Autoloom_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.5%   solid px 249,591
+  subject   654x417 at (63,44)  aspect 1.568
+  centroid  (380,254)
+  alpha mix clear 36.52% | fringe 0.01% | mid 0.39% | solid 63.07%
+  corners   [0, 0, 0, 0]
+  sha256    feb43ecb8d4bbef7
+
+Wrecked_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.2%   solid px 240,674
+  subject   650x417 at (63,44)  aspect 1.559
+  centroid  (376,258)
+  alpha mix clear 38.01% | fringe 0.78% | mid 0.46% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a5077eb71359d265
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.78% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
