@@ -6,7 +6,7 @@ The judgment compares both orientations at station-61 scale and at play zoom
 beside the original owner capture. The judgment also reads production
 `RM_DeckArt.PrintEnd` and `PostDrawWidth` against the panel projection.
 
-`green.log` records the seven open, tapered silhouettes, unchanged canvases,
+`installed_green.log` records the seven open, tapered silhouettes, unchanged canvases,
 grounded feet and cable seats 4–6% below the picture top. `red.log` records the
 original solid posts; `parallel_red.log` records the first parallel-sided
 candidates. The failed visual rounds are preserved in `round1/` and `round2/`.
@@ -44,3 +44,12 @@ The generated prompts and original image paths are in `generation.json`.
 The existing mockup renderer keeps decorative lashing caps by default. The
 comparison disables that mockup pass because production draws no lashing dots
 over the Scrapper saddle.
+
+The sealed Codex code read is `fresh_read.json`; the completed repair is
+`fresh_read_repair.json`, commit `f9a9da6312a1f1279950ceaa9dfcf92e12ad47be`.
+`repair_tests.log` records both affected selftests passing after the repair.
+The regression cases reject a flared solid shaft, reject a deep saddle before
+saving, and detect a missing geometry fault response. Hash and geometry plants
+are checked independently in `canfail.log`. The repair leaves all seven art
+files unchanged. The code-review flag on `conform.py` follows the rule for a
+reader that fixes code; no third code read is owed.

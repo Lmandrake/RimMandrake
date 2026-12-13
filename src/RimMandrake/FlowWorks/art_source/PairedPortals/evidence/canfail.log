@@ -1,3 +1,4 @@
 FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionJetty_Steel_Strip_root.png differs from his pick art_source/JettyBridgeRedesign/generated/tiles/steel_jetty_B_root.png
+CANFAIL hash OK (failed as planted)
 FAIL RM_SuspensionDeck_Steel_Futuristic: sagLow is '0.5', his pick was generated with 1.0
-CANFAIL OK (failed as planted)
+CANFAIL geometry OK (failed as planted)
