@@ -65,13 +65,13 @@ namespace JawaBench.BridgeTools
         // calibration
         internal static readonly List<A.Calibration> Cals = new List<A.Calibration>();
         internal static string Trusted;
+        private static bool _monotonic;   // the trusted counter only rises: a call a collection landed in keeps its bytes
         private static Func<long> _count;                              // the trusted counter the meters read
         internal static double ControlPerSw;                           // bytes per Stopwatch tick, other threads
         private static readonly object[] Sink = new object[Math.Max(A.LargeCount, A.SmallCount)];
         private static readonly Func<long> ThreadAlloc = Bind();
         private static readonly Func<long> Heap = () => GC.GetTotalMemory(false);
         private static readonly Func<long> MonoUsed = () => UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
-        private static readonly string[] Order = { "gcTotalMemory", "monoUsedSize", "threadAlloc" };
 
         private static Func<long> Bind()
         {
@@ -117,8 +117,9 @@ namespace JawaBench.BridgeTools
                     Array.Clear(Sink, 0, Sink.Length);
                     Cals.Add(c);
                 }
-            Trusted = A.Trusted(Cals, Order);
+            Trusted = A.Trusted(Cals, A.TrustOrder);
             _count = Trusted == "gcTotalMemory" ? Heap : Trusted == "monoUsedSize" ? SafeMonoUsed() : Trusted == "threadAlloc" ? ThreadAlloc : null;
+            _monotonic = A.Monotonic(Trusted);
             // control rate: this thread spins 5 ms allocating nothing; the trusted counter's change is other threads'
             var rates = new List<long>();
             Func<long> ctl = _count ?? Heap;
@@ -302,7 +303,7 @@ namespace JawaBench.BridgeTools
                 var ms = _meters;
                 if (__state.Idx < ms.Length)
                 {
-                    ms[__state.Idx].Add(h1 - __state.H0, t1 - __state.T0, gc);
+                    ms[__state.Idx].Add(h1 - __state.H0, t1 - __state.T0, gc, _monotonic);
                     if (gc && _hostKey == null) { _hostKey = _keys[__state.Idx]; _hostMs = (t1 - __state.T0) * 1000.0 / Stopwatch.Frequency; }
                 }
             }
@@ -342,7 +343,7 @@ namespace JawaBench.BridgeTools
                 if (!__state.Valid) return;
                 long t1 = Stopwatch.GetTimestamp();
                 bool gc = Gc() != __state.G0;
-                TickMeter.Add(_count() - __state.H0, t1 - __state.T0, gc);
+                TickMeter.Add(_count() - __state.H0, t1 - __state.T0, gc, _monotonic);
                 _gameTicks++;
                 if (gc && _hostKey == null) { _hostKey = "tick:other"; _hostMs = (t1 - __state.T0) * 1000.0 / Stopwatch.Frequency; }
             }

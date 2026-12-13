@@ -109,6 +109,13 @@ namespace JawaBench.BridgeTools
         }
 
         /// <summary>The instrument the per-system table may use: the first whose every probe PASSed; null if none.</summary>
+        /// <summary>The counters in trust order. The per-thread counter comes first: where it passes (CoreCLR, RimWorld 1.7) it
+        /// is exact and only rises, so a collection inside a call leaves the call's change exact; on Mono it reads BLIND and
+        /// the heap counters follow. LeaningScrub visit 1 (2026-12-13): with the heap counter trusted first, every call a
+        /// collection landed in carried no bytes, and an allocator behind 5287 collections in one frame read as ~0.</summary>
+        internal static readonly string[] TrustOrder = { "threadAlloc", "gcTotalMemory", "monoUsedSize" };
+        internal static bool Monotonic(string trusted) => trusted == "threadAlloc";
+
         internal static string Trusted(IList<Calibration> cals, IList<string> order)
         {
             foreach (var name in order)
@@ -121,18 +128,19 @@ namespace JawaBench.BridgeTools
             return null;
         }
 
-        /// <summary>One system's tally over a window. Bytes are counted only from calls no collection landed in (a
-        /// collection inside a call makes the heap counter's change meaningless); those calls are counted apart.</summary>
+        /// <summary>One system's tally over a window. With a heap counter, bytes are counted only from calls no collection
+        /// landed in (a collection inside a call makes its change meaningless); those calls are counted apart. With a
+        /// monotonic counter (the per-thread one) a collection changes nothing, so those calls keep their bytes.</summary>
         internal sealed class Meter
         {
             internal long Calls, ByteCalls, Bytes, GcCalls, MaxBytes, Ticks /* Stopwatch */, MaxTicks, NegCalls;
 
-            internal void Add(long bytes, long sw, bool gcLanded)
+            internal void Add(long bytes, long sw, bool gcLanded, bool monotonic = false)
             {
                 Calls++;
                 Ticks += sw;
                 if (sw > MaxTicks) MaxTicks = sw;
-                if (gcLanded) { GcCalls++; return; }
+                if (gcLanded) { GcCalls++; if (!monotonic) return; }
                 ByteCalls++;
                 if (bytes < 0) { NegCalls++; bytes = 0; }               // lazy sweeping freed blocks mid-call: no allocation
                 Bytes += bytes;

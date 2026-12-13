@@ -84,6 +84,23 @@ namespace JawaBench.BridgeTools
                 return m.Calls == 4 && m.ByteCalls == 3 && m.Bytes == 4000 && m.GcCalls == 1 && m.NegCalls == 1 && m.MaxBytes == 3000 ? null
                     : "calls " + m.Calls + " byteCalls " + m.ByteCalls + " bytes " + m.Bytes + " gc " + m.GcCalls;
             });
+            U("MonotonicCounterKeepsBytesOfGcCalls", () =>
+            {
+                // CoreCLR (RimWorld 1.7): the per-thread counter only rises, so a collection inside a call leaves its
+                // change exact; dropping those calls hid a 26 GB/frame allocator behind 5287 collections (LeaningScrub visit 1).
+                var m = new A.Meter();
+                m.Add(1000, 10, false, true); m.Add(5000000, 10, true, true);
+                return m.Calls == 2 && m.ByteCalls == 2 && m.Bytes == 5001000 && m.GcCalls == 1 && m.MaxBytes == 5000000 ? null
+                    : "calls " + m.Calls + " byteCalls " + m.ByteCalls + " bytes " + m.Bytes + " gc " + m.GcCalls;
+            });
+            U("TrustOrderPrefersTheThreadCounter", () =>
+            {
+                var all = new List<A.Calibration>();
+                foreach (var n in new[] { "gcTotalMemory", "monoUsedSize", "threadAlloc" })
+                { var c = Cal(exact, A.LargePayload, A.LargeCount); c.Instrument = n; all.Add(c); }
+                var t = A.Trusted(all, A.TrustOrder);
+                return t == "threadAlloc" && A.Monotonic(t) && !A.Monotonic("gcTotalMemory") ? null : "trusted=" + t;
+            });
             U("RowScalesToAllCalls", () =>
             {
                 var m = new A.Meter();

@@ -9,7 +9,7 @@
    and runs its units: CoreCLR's exact GC.GetAllocatedBytesForCurrentThread PASSes the known-allocation calibration within
    10 % (large and small objects), a 0-counter reads BLIND, a 2x / 12 %-high counter reads OFF, 8 % low PASSes, a paired
    control cancels another thread's allocation, an absent counter or GC-hit trials read UNMEASURED, the per-system meter
-   drops bytes from calls a collection landed in, landings classify explicit / implicit-slow / implicit-fast and the
+   drops bytes from calls a collection landed in unless the trusted counter only rises (the thread counter, trusted first), landings classify explicit / implicit-slow / implicit-fast and the
    trigger line names the cause (explicit caller, or implicit).
 2. prove_alloc_probe.py's judges on fixture probes (A1: BLIND threadAlloc + a PASSing heap counter holds, nothing trusted
    does not; A2: too few ticks / no RimMandrake row / a fault fail; A3: NONE fails, an implicit verdict holds).
@@ -30,14 +30,16 @@ PROBE = os.path.join(BT, "JawaBench.BridgeTools", "JawaBenchAllocProbe.cs")
 PROJ = os.path.join(BT, "AllocProbeSelfTest", "AllocProbeSelfTest.csproj")
 UNITS = ["CalExactLargePasses", "CalExactSmallPasses", "CalBlindReadsBlind", "CalDoubleReadsOff", "CalJustOutsideTolerance",
          "CalControlSubtracted", "CalAbsentUnmeasured", "CalGcTrialsDiscarded", "ObjectBytesPerRuntime", "TrustedNeedsEveryProbe",
-         "MeterGcCallsCarryNoBytes", "RowScalesToAllCalls", "ClassifyLandings", "TriggerNamesTheCause"]
+         "MeterGcCallsCarryNoBytes", "MonotonicCounterKeepsBytesOfGcCalls", "TrustOrderPrefersTheThreadCounter", "RowScalesToAllCalls", "ClassifyLandings", "TriggerNamesTheCause"]
 
 MUTANTS = [
     ("tolerance_20pct", "internal const double Tolerance = 0.10;", "internal const double Tolerance = 0.20;", "CalJustOutsideTolerance"),
     ("no_control", "c.Nets.Add((d - b) - (b - a));", "c.Nets.Add(d - b);", "CalControlSubtracted"),
     ("gc_trials_kept", "if (gcCount() != g0) { c.Discarded++; continue; }", "", "CalGcTrialsDiscarded"),
     ("blind_as_off", "if (MedianRead == 0) return Blind;", "", "CalBlindReadsBlind"),
-    ("gc_bytes_counted", "if (gcLanded) { GcCalls++; return; }", "if (gcLanded) GcCalls++;", "MeterGcCallsCarryNoBytes"),
+    ("gc_bytes_counted", "if (gcLanded) { GcCalls++; if (!monotonic) return; }", "if (gcLanded) GcCalls++;", "MeterGcCallsCarryNoBytes"),
+    ("monotonic_gc_bytes_dropped", "if (gcLanded) { GcCalls++; if (!monotonic) return; }", "if (gcLanded) { GcCalls++; return; }", "MonotonicCounterKeepsBytesOfGcCalls"),
+    ("heap_counter_first", '{ "threadAlloc", "gcTotalMemory", "monoUsedSize" }', '{ "gcTotalMemory", "monoUsedSize", "threadAlloc" }', "TrustOrderPrefersTheThreadCounter"),
     ("trusted_any_probe", "all &= c.Verdict == Pass;", "all |= c.Verdict == Pass;", "TrustedNeedsEveryProbe"),
     ("explicit_ignored", "if (!string.IsNullOrEmpty(l.ExplicitCaller)) return \"explicit\";", "", "ClassifyLandings"),
     ("unhooked_still_implicit", ': !explicitHooked ? "unknown (a GC.Collect hook failed: explicit calls may be unseen)"', "", "TriggerNamesTheCause"),
