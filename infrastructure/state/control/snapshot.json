@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797117401.7135606,
+ "last_act_at": 1797123345.7005105,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 975,
+ "rev": 976,
  "schema": 1,
- "sent_at": 1797117904.7675707,
- "sent_at_utc": "2026-12-12T23:25:04Z",
+ "sent_at": 1797124205.6064804,
+ "sent_at_utc": "2026-12-13T01:10:05Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -327,7 +327,15 @@
   "coverage.row_reasks": 2,
   "coverage.runs": 4,
   "coverage.spend_tokens": 2739624,
-  "host_work_switch.switches": [],
+  "host_work_switch.switches": [
+   {
+    "date": "2026-12-12",
+    "host": "SteveDesktop",
+    "mode": "pipeline",
+    "per_ruling": "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS",
+    "why": "containment until fix 30b2c67fa195 is in the dispatcher's running code: the tick started in-game visits on the closed SteveDesktop at 4:39 PM and 4:50 PM PST 2026-12-12 (WreckedMachines, ExplosiveKnockback) against his order 'do NOT launch anything else on SteveDesktop'; the running tick reads this switch and not machine_closed. lost: nothing, SteveDesktop is closed to all launches. undo: host_work_switch.py lift SteveDesktop, when the fix is live"
+   }
+  ],
   "judge.bar_refusals": 3,
   "judge.dead_forks": 8,
   "judge.fault_retakes": 1,
