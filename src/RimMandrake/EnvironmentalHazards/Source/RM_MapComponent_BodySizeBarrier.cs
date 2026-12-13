@@ -133,6 +133,8 @@ namespace RimMandrake.EnvironmentalHazards
         private readonly Dictionary<int, BarrierGrid> gridsByBucket = new Dictionary<int, BarrierGrid>();
 
         private readonly Dictionary<string, BarrierGrid> filteredGrids = new Dictionary<string, BarrierGrid>();
+        // The tick each filtered grid was last built (RM_RoutePermissionKernel.FilteredGridStale).
+        private readonly Dictionary<string, int> filteredBuiltTick = new Dictionary<string, int>();
         private bool dirty = true;
 
         public RM_MapComponent_BodySizeBarrier(Map map)
@@ -275,12 +277,17 @@ namespace RimMandrake.EnvironmentalHazards
                     combined = new BarrierGrid(map.cellIndices.NumGridCells);
                     filteredGrids[combinedKey] = combined;
                 }
-                Rebuild(combined, bucket);
-                if (avoidRoutine)
-                    foreach (IntVec3 c in map.GetComponent<MapComponent_ContactVenom>().RoutineHazardCells())
-                        combined.Mark(map.cellIndices.CellToIndex(c));
-                foreach (IntVec3 c in map.AllCells)
-                    if (RM_RouteCellFilters.Forbidden(pawn, c)) combined.Mark(map.cellIndices.CellToIndex(c));
+                int now = Find.TickManager?.TicksGame ?? -1;
+                if (!filteredBuiltTick.TryGetValue(combinedKey, out int built)) built = -1;
+                if (now < 0 || RM_RoutePermissionKernel.FilteredGridStale(built, now))
+                {
+                    Rebuild(combined, bucket);
+                    if (avoidRoutine)
+                        foreach (IntVec3 c in map.GetComponent<MapComponent_ContactVenom>().RoutineHazardCells())
+                            combined.Mark(map.cellIndices.CellToIndex(c));
+                    RM_RouteCellFilters.MarkForbidden(pawn, map, map.AllCells, c => combined.Mark(map.cellIndices.CellToIndex(c)));
+                    filteredBuiltTick[combinedKey] = now;
+                }
                 return combined;
             }
             if (!gridsByBucket.TryGetValue(key, out BarrierGrid grid))
@@ -321,6 +328,7 @@ namespace RimMandrake.EnvironmentalHazards
             }
 
             thresholds.Sort();
+            filteredBuiltTick.Clear();   // a barrier changed this tick: the next filtered request rebuilds
 
             foreach (KeyValuePair<int, BarrierGrid> pair in gridsByBucket)
             {
@@ -379,6 +387,7 @@ namespace RimMandrake.EnvironmentalHazards
 
             foreach (BarrierGrid grid in filteredGrids.Values) grid.Dispose();
             filteredGrids.Clear();
+            filteredBuiltTick.Clear();
             gridsByBucket.Clear();
             cells.Clear();
             thresholds.Clear();

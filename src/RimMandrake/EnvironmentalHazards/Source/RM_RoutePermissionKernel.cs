@@ -15,5 +15,9 @@ namespace RimMandrake.EnvironmentalHazards
         // the map, or a cell filter of the pawn.
         public static bool FillsPathSlot(bool anyBarriers, bool routine, bool anyRoutineHazard, bool filtered)
             => anyBarriers || (routine && anyRoutineHazard) || filtered;
+        // A filtered path grid is rebuilt at most once per key per game tick: every path request in a tick reads the
+        // same map, and a rebuild per request (62,500 cells each) stalled one tick 90 s (LeaningScrub visit 1,
+        // 2026-12-13). A cell that changes inside the tick is read by the execution guard (Enter_Prefix), as before.
+        public static bool FilteredGridStale(int builtTick, int now) => builtTick < 0 || builtTick != now;
     }
 }
