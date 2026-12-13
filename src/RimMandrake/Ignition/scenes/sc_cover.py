@@ -54,8 +54,8 @@ AttackTargetFinder.BestAttackTarget); a method result is never read. Rows:
 Left out (unlaid): the exempt weapon and the unflagged target search (no exempt weapon def or unflagged searcher has been
 verified offline; RimSage was unavailable this run); the moving pawn's visible use of the bank (the judge's look).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_cover.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_cover.py --plant smokeCoverEnabled_off
+    Staged in the bay of its scenario (dn_calm_air) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -329,6 +329,3 @@ PLANTS = {
     # a different (second, stronger) response for Ignition smoke than vanilla's
     "two_responses": {"ignition.t1.factor": 0.5},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

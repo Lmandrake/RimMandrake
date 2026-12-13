@@ -32,8 +32,8 @@ carries its power, holds BlindSmoke and ToxGas off/open and off/sealed. Weather:
 Left out: the native effect of each carrier on exit (a pawn's vanilla hediff is not a stored Ignition value and no vanilla
 read path is verified here); the judge's look at the pictures.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fan.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fan.py --plant gasDriftAndFansEnabled_off
+    Staged in the bay of its scenario (dn_steady_works) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -284,6 +284,3 @@ PLANTS = {
     # gas leaks through a sealed end wall
     "sealed_leaks": {"tox_on_sealed.t1.out": 0.5},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

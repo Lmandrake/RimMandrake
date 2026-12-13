@@ -16,9 +16,9 @@ runs the members side by side:
 A dense module (dn_<name>.py) names MEMBERS (the member scene modules), SCENARIO, and optionally MAP (a stage save big
 enough for every member's station) and NEEDS_MODS. Its rows are the members' rows, each id prefixed "<member>:".
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\dn_<name>.py [--game G]
-    python.exe ... dn_<name>.py --plant <feature>_off      (a member's switch off for the whole session; offline plants are
-                                                           the usual proof that a row can fail, live_plan.md)
+The live tests stage each dn_<name>.py in its bay of Ignition's quiet range (scenes/range_scenes.py, run by
+python3 src/RimMandrake/Utils/range_live.py rehearse|visit Ignition). run(module) below stages a dense module on its own
+stage map; only the walk uses it (northstar/walk_turn_north.py, run by scene.py accept).
 
 Promises (tests: selftest_ignition_scenes.py, DenseTests):
   P1 each member reads every key it reads alone, at the same local tick it reads it alone;
@@ -360,7 +360,8 @@ def finish(s, con):
 
 
 def run(module):
-    """`scene.py accept src/RimMandrake/Ignition/scenes/dn_<name>.py [--plant F_off] [--game G]`."""
+    """The walk's own stage map (`scene.py accept src/RimMandrake/Ignition/northstar/walk_turn_north.py [--game G]`).
+    The live tests stage in the bays of the quiet range instead (scenes/range_scenes.py)."""
     import scene
     global PROGRESS
     PROGRESS = True

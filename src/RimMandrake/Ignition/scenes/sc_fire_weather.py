@@ -31,8 +31,8 @@ Ratios (one tenth, one eighth, one quarter) are this scene's reading choices (as
 Left to the fresh judge's pictures (shot.*): that the column reads as one coherent tall smoke column, not a sprite, and
 that it thins as the front cools.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_weather.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_weather.py --plant fireWeatherEnabled_off
+    Staged in the bay of its scenario (dn_fire_weather) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import math
 import os
@@ -389,6 +389,3 @@ PLANTS = {
     # the roof does not damp the draw
     "roof_no_damp": {"hot1.roof.wx": GOOD["hot1.broad.wx"], "hot1.roof.wz": GOOD["hot1.broad.wz"]},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

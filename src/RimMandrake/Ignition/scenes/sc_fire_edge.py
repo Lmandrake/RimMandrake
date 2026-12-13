@@ -30,8 +30,8 @@ stored; the one ratio (calm_even: neither side twice as fast) is this scene's re
 Not rows: "visibly cuts the window" and the look of the front are for the fresh judge's pictures (shot.*); "restore" is
 harness housekeeping.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_edge.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_edge.py --plant movingFireEnabled_off
+    Staged in the bay of its scenario (dn_fire_edge) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -388,6 +388,3 @@ PLANTS = {
     # a calm fire with a head: one side runs four times as fast
     "calm_head": {"calm.e": T + 400, "calm.w": T + 1500},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

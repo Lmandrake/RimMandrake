@@ -21,7 +21,8 @@ The 0.2.0 duplicate-effect observations are the negative controls (doubled_effec
 keeps the show type for camera shake. If its smoke counter is gone, the reading retains the bridge diagnostic,
 the specific loaded DLL identity, and the existing no-smoke/no-soot checks of its committed source.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_each_effect_once.py --game <free game>
+    Staged in the bay of its scenario (dn_each_effect_once) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 from hashlib import sha256
 from importlib import util
@@ -225,6 +226,3 @@ PLANTS = {
     # no Ignition soot at all (Ignition stood down instead of Explosive Knockback)
     "no_ignition_soot": {"t60.pw.hediff0": "RM_KnockbackSoot", "t60.wall_paint": EK_CHARRED},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

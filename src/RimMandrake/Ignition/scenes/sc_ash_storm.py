@@ -23,8 +23,8 @@ Left to the judge's look: the sheets crossing the view (shot.S1) and the buried 
 mid-storm). Needs Moving Dunes (burial) and FlowWorks (the sweeper's shovel rule does not apply to ash; listed for parity
 with sc_ash's tier).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash_storm.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash_storm.py --plant ashStormEnabled_off
+    Staged in the bay of its scenario (dn_ash_storm) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -187,6 +187,3 @@ PLANTS = {
     # the sweep duplicates the stack
     "sweep_duplicates": {"K2.B.loose": ["Steel102", "Steel102"]},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

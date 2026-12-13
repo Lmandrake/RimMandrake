@@ -10,8 +10,8 @@ Rows:
   reached_and_returned   carrier reached GOAL across the fire line and returned to START
   unburned               carrier came back with full health (no burn injury)
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_foam_path_through_fire.py --game <free game>
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_foam_path_through_fire.py --plant foamPathEnabled_off
+    Staged in the bay of its scenario (dn_fire_rules) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -111,6 +111,3 @@ PLANTS = {
     "never_crossed": {"S1.pos": (6, 8)},
     "got_burned": {"S2.health": 0.72},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

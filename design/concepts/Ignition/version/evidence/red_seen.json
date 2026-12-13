@@ -1,6 +1,6 @@
 {
  "T_ASH_STORM_OFFLINE": {
-  "at": "2026-12-11T08:35:27Z",
+  "at": "2026-12-13T06:49:06Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ash_storm",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/AshStormTests.cs",
   "last": "IGNITION_KERNELS (ash_storm): FAIL (9/10 passed, 1 failed)",
@@ -10,7 +10,7 @@
   ],
   "patch_sha": "fc3567841a7e48ca",
   "rc": 1,
-  "test_blob": "cbe18dcd8101ca3b947e20c2691e435b1e330fd5"
+  "test_blob": "4cc775ffd62fc1b1b60e71d3f85395f7cb96294b"
  },
  "T_BLAST_SHOW_SMOKE_OFFLINE": {
   "at": "2026-12-07T05:55:26Z",
@@ -39,17 +39,17 @@
   "test_blob": "5d59f8d03eb96b2a9a7f44d931a71a1940a977aa"
  },
  "T_FIRE_START_MARK_OFFLINE": {
-  "at": "2026-12-06T12:05:04Z",
+  "at": "2026-12-13T06:49:24Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_start_mark",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/FireStartMarkTests.cs",
-  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (4/5 passed, 1 failed)",
+  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (5/6 passed, 1 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n@@ -32,7 +32,7 @@\n     public sealed class RM_BurnRecordKernel\n     {\n         /// <summary>Minimum distinct burning/burned cells for a fire to count as a large fire that leaves a start mark.</summary>\n-        public const int LargeFireCells = 6;\n+        public const int LargeFireCells = 1;\n \n         /// <summary>How long a fire-start mark lingers before fading with the scar (5 in-game days, matching soot/scar life).</summary>\n         public const int MarkFadeTicks = 300000;\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
   ],
   "patch_sha": "a0a845d4ce9e44d3",
   "rc": 1,
-  "test_blob": "202cd6c5f1916df93c5bf34141f6cc3d595f4cd3"
+  "test_blob": "13e341d9446befcbf25130660f7f11072478b44d"
  },
  "T_FOAM_PATH_GATE_OFFLINE": {
   "at": "2026-12-07T06:10:08Z",
@@ -65,17 +65,17 @@
   "test_blob": "f8ae6a75f69793a17d74fa2a5cf95571efc9adf3"
  },
  "T_HANDOFF_CENSUS_OFFLINE": {
-  "at": "2026-12-11T14:59:51Z",
+  "at": "2026-12-13T06:50:58Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
   "file": "src/RimMandrake/Ignition/selftest_handoff_census.py",
   "last": "HANDOFF_CENSUS: FAIL (7 of 8 rows hold; 7 effects, 1 declarations)",
-  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs\n@@ -131,6 +131,7 @@\n             }\n             Vector3 pos = e.Position.ToVector3Shifted();\n             bool current = map == Find.CurrentMap;\n+            for (int i = 0; i < 6; i++) FleckMaker.ThrowSmoke(pos, map, 2.5f);\n \n             if (p.replayWaterSplash)\n             {\n",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Game/Comps.cs b/src/RimMandrake/Ignition/Source/Game/Comps.cs\nindex 2dd528cf3c..f1c674c1e5 100644\n--- a/src/RimMandrake/Ignition/Source/Game/Comps.cs\n+++ b/src/RimMandrake/Ignition/Source/Game/Comps.cs\n@@ -212,6 +212,7 @@ namespace RimMandrake.Ignition\n                 Vector3 tailAt = DrawPoint(embers.TrailPosition(fl, t, TailTicks, over));\n                 Vector3 smokeAt = DrawPoint(embers.TrailPosition(fl, t, SmokeTicks, over));\n                 AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);\n+                FleckMaker.ThrowSmoke(headAt, map, 1f);\n                 AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);\n                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,\n                     new Vector3(HeadSize, 1f, HeadSize)));\n",
   "patch_files": [
-   "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs"
+   "src/RimMandrake/Ignition/Source/Game/Comps.cs"
   ],
-  "patch_sha": "e3f9dd8177591786",
+  "patch_sha": "f71ed6f904a736d7",
   "rc": 1,
-  "test_blob": "8e1eafd56bfb7a5ccf3cd8a0a9eb89777df33316"
+  "test_blob": "df1cfc6d3bf18640a6b3557519e3fb0ee861810b"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
   "at": "2026-12-07T15:38:57Z",
@@ -117,30 +117,30 @@
   "test_blob": "926e5c528ba8e74e59df1e1aa3e6b284486f85bb"
  },
  "T_SOOT_ON_PAWNS_OFFLINE": {
-  "at": "2026-12-07T06:00:05Z",
+  "at": "2026-12-13T06:48:09Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
-  "last": "IGNITION_KERNELS (soot): FAIL (11/12 passed, 1 failed)",
+  "last": "IGNITION_KERNELS (soot): FAIL (14/15 passed, 1 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\n+++ b/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\n@@ -18,7 +18,7 @@\n     <scenarioCanAdd>false</scenarioCanAdd>\n     <comps>\n       <li Class=\"HediffCompProperties_Disappears\">\n-        <disappearsAfterTicks>60000~90000</disappearsAfterTicks>\n+        <disappearsAfterTicks>6000000~9000000</disappearsAfterTicks>\n         <showRemainingTime>true</showRemainingTime>\n       </li>\n       <li Class=\"RimMandrake.Ignition.RM_HediffCompProperties_IgnitionSootWashes\" />\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml"
   ],
   "patch_sha": "469b1baad2a13a19",
   "rc": 1,
-  "test_blob": "10e0d668a22584fe764a0f1a3e8dad44b3f36c57"
+  "test_blob": "5d927a72ad20b46d83fd7d0b18a59ca2e3fd180a"
  },
  "T_SOOT_ON_THINGS_OFFLINE": {
-  "at": "2026-12-07T06:00:11Z",
+  "at": "2026-12-13T06:47:59Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
-  "last": "IGNITION_KERNELS (soot): FAIL (11/12 passed, 1 failed)",
+  "last": "IGNITION_KERNELS (soot): FAIL (14/15 passed, 1 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -74,7 +74,7 @@\n \n         /// <summary>A cell takes floor soot when it is a built floor, not a road and not water. Natural ground takes the\n         /// blast's ground soot (ash) instead.</summary>\n-        public static bool FloorTakesSoot(bool isFloor, bool isRoad, bool isWater) => isFloor && !isRoad && !isWater;\n+        public static bool FloorTakesSoot(bool isFloor, bool isRoad, bool isWater) => false;\n \n         /// <summary>The soot strength of each cell whose things can be sooted: every reached cell at its own strength, and\n         /// every air-blocking cell (a wall, a shut door) next to a reached cell at the strongest strength beside it: the\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
   ],
   "patch_sha": "26d39cb3f2a62e30",
   "rc": 1,
-  "test_blob": "10e0d668a22584fe764a0f1a3e8dad44b3f36c57"
+  "test_blob": "5d927a72ad20b46d83fd7d0b18a59ca2e3fd180a"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
@@ -156,17 +156,17 @@
   "test_blob": "4a25758ece8c6d182982fe29d5f8c4876a83d3e3"
  },
  "embers/broad_fire_throws_farther_in_held_gale": {
-  "at": "2026-12-06T11:40:30Z",
+  "at": "2026-12-13T06:47:51Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
-  "last": "IGNITION_KERNELS (embers): FAIL (6/8 passed, 2 failed)",
+  "last": "IGNITION_KERNELS (embers): FAIL (7/9 passed, 2 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n@@ -188,7 +188,7 @@\n         }\n \n         /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>\n-        public static double SurfaceShare(EmberFlight flight) => 1.0 / (1.0 + Math.Max(0.0, flight.Loft));\n+        public static double SurfaceShare(EmberFlight flight) => 1.0;\n \n         /// <summary>The flight's ground velocity (cells per tick) in the wind that blows over it: the wind drift the\n         /// kernel adds each step plus the flight's own scatter. weather: the shared weather wind of the step; with it, a\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs"
   ],
   "patch_sha": "94e8e2d262dd3d0b",
   "rc": 1,
-  "test_blob": "d61994d472eaef949f4836b61edaa5071090bc30"
+  "test_blob": "f81a93229131b0ca0ecfe68e0081959738bfc407"
  },
  "game_rules/fire_smoke_leaves_its_own_inflow": {
   "at": "2026-12-05T05:30:17Z",

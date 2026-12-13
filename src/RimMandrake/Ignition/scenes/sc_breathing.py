@@ -34,8 +34,8 @@ lane 0's refuge air, and r is walked back in and must warn again. Rows:
 Left out (unlaid): the reload clause -- a continued warned episode survives save and reload without a second warning (the
 scene library's reload act is forbidden to scenes; it needs a harness reload step); the health-tab look (the judge's).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_breathing.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_breathing.py --plant breathingAndEyesEnabled_off
+    Staged in the bay of its scenario (dn_calm_air) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -487,6 +487,3 @@ PLANTS = {
     # harmful gas gives a dose but never a symptom stage (gu held on its hold, read the first poll it should show one)
     "gas_no_stage": {"gu.distress.stage": 0},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

@@ -13,8 +13,8 @@ cell with its def.altitudeLayer, and takes the burned-out picture: the mark must
 the ash its fire leaves included (sealed refusal fire_start_mark e0ae7e62191fe4ed: at FloorEmplacement it drew under
 the ash and nobody could find it).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_start_mark.py --game <free game>
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_start_mark.py --plant fireStartMarkEnabled_off
+    Staged in the bay of its scenario (dn_fire_rules) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -195,6 +195,3 @@ PLANTS = {
     "mark_under_ash": {"S2.top_D": [["Filth_Ash", "Filth"], [MARK, "FloorEmplacement"]]},
     "still_burning": {"S2.fires": 72},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

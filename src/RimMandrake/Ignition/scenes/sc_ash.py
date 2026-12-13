@@ -50,8 +50,8 @@ there (RM_AshMound on the cell: the Moving Dunes cache draws nothing, sealed ref
 selftest_ash_mound_visible.py reads that its def draws above the ash in a pale picture of its own. Needs Moving Dunes (mandrake.rm.movingdunes, composed into
 mandrake.rm.biomes): NEEDS_MODS below, read by common.run into needs["mods"].
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py --plant ashEnabled_off
+    Staged in the bay of its scenario (dn_turn_north) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -465,6 +465,3 @@ PLANTS = {
     # pass 2 (dn_turn_north): the sand clear, with a shovel in the pack, leaves the cache shut and the meal buried
     "sand_clear_refused": {"K4.S2.cache": ["thing:RM_Dunes_BuriedCache906"], "K4.S2.loose": []},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

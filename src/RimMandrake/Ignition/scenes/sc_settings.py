@@ -36,10 +36,8 @@ the live settings-UI walk); "defaults visible" (each other heat/fire scene's gre
 vanilla gas and aiming baselines (no vanilla gas or aiming is staged here); the copied earlier save (the scene opens a
 fresh map). Left to the fresh judge's look (shots): a plain vanilla fire with no Ignition draw.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_settings.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_settings.py --plant all_off_but_movingFireEnabled
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene sc_settings   (staged by scenes/range_scenes.py)
 """
-import json
 import os
 import sys
 
@@ -223,37 +221,3 @@ PLANTS = {
     # coupled toggles: hot walls off also leaves the far face heated by a shared path
     "hot_wall_coupled": {"late.far_heat": 12.0},
 }
-
-
-def run():
-    """`scene.py accept .../sc_settings.py [--plant all_off_but_<switch>]`: common.run with this scene's multi-entry
-    overlay (green: all 13 switches off; a plant: one of LIVE_PLANTS left on)."""
-    import scene
-    planted = scene.plant()
-    left_on = None
-    if planted:
-        if not planted.startswith("all_off_but_") or planted[len("all_off_but_"):] not in LIVE_PLANTS:
-            raise scene.Refused("BAD_ARGS", "this scene plants only all_off_but_<one of %s>" % ", ".join(LIVE_PLANTS))
-        left_on = planted[len("all_off_but_"):]
-    game = scene.LAUNCH.get("game") or K.GAME
-    # the game's stage save, as common.run asks: in its own fresh process the game stands at the menu (live pass 7)
-    needs = {"mods": [S.MOD], "map": K.MAP or K.stage_save(game), "calm": "standard", "overlay": overlay(left_on)}
-    con = contract()
-    with scene.open(game, contract=con, needs=needs) as s:
-        rd = K.Reader(s)
-        collect(s, rd)
-        folder = s.run_dir
-    rows = decide(rd.r)
-    with open(os.path.join(folder, "readings.json"), "w", encoding="utf-8") as f:
-        json.dump({"scene": SCENE, "bar": BAR, "plant": planted, "overlay": needs["overlay"]["name"], "readings": rd.r,
-                   "rows": rows}, f, indent=1, default=str)
-    for row in rows:
-        print("%-10s %s  %s" % (row["verdict"], row["id"], row["text"]))
-    v = scene.judge(folder, checks=rows)
-    print(v)
-    out = getattr(v, "outcome", None) or (v.get("outcome") if isinstance(v, dict) else None)
-    sys.exit(0 if out == "SUCCESS" else 1)
-
-
-if __name__ == "__main__":
-    run()

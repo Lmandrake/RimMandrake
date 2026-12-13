@@ -34,8 +34,8 @@ Rows:
 The sample times are this scene's reading choices; no number is a mod number.
 Left to the fresh judge's pictures (shot.*): the refusal reads as plain words over the target, the rag's arc.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_orders.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_orders.py --plant fireOrdersEnabled_off
+    Staged in the bay of its scenario (dn_steady_works) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -305,6 +305,3 @@ PLANTS = {
     # water that does nothing to a native grass fire
     "water_ignored": {"w2.a": True, "w3.a": True},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

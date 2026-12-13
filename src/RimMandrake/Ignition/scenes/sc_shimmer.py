@@ -27,8 +27,8 @@ The control "with the shimmer switch off the same heat and smoke remain, shimmer
 `--plant shimmerEnabled_off` keeps every staged row (heat, sun, smoke) and fails the shimmer rows. Left to the fresh
 judge's look (shots): that labels, smoke and the colonist stay readable and the wavering is narrow.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_shimmer.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_shimmer.py --plant shimmerEnabled_off
+    Staged in the bay of its scenario (dn_calm_air) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -194,6 +194,3 @@ PLANTS = {
     # no fade: the foreign source keeps its shimmer after going cold
     "no_fade": {"late.foreign.shimmer": 0.4},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

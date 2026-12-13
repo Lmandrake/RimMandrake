@@ -165,7 +165,7 @@ Columns: **1** dn_calm_air; **2** dn_steady_works; **3** dn_steady_front; **4** 
 
 ## 1. dn_calm_air
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_calm_air.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_calm_air` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: true calm (every member stages RM_IgnitionFixture_WindScript_Calm; sc_shimmer stages no script and takes the calm). Smoke banks on a shot line, breathing lanes with smoke and gas, sealed and vented rooms beside an outdoor plume, and the shimmer court, side by side on one map.
 
@@ -310,7 +310,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `broad_blu
 
 ## 2. dn_steady_works
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_steady_works.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_steady_works` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady). The hot wall first (its far face is upwind, and the first station is the most upwind one), then the fan corridors, the fire orders and the blast, downwind of it in that order.
 
@@ -450,7 +450,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `door_leak
 
 ## 3. dn_steady_front
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_steady_front.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_steady_front` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady) and the five matched black arms. The escape halves (sc_air_and_escape) were removed after live pass 1: each of its rows repeated a decision of sc_black (bar black) or sc_whole_fire (bar whole_fire). Kept apart from dn_steady_works: a broad front's inflow and its ember arcs would reach the small stations' readers and fuel.
 
@@ -493,7 +493,7 @@ Repaired after live pass 4 (2026-12-04; the pass-4 readings are in run dir `2026
 
 ## 4. dn_fire_weather
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_weather.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_fire_weather` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: one steady ordinary wind toward +x (RM_IgnitionFixture_WindScript_Steady): four matched arms of a broad hot front. Alone: its bar reads the map's strongest column (columnX, columnZ), so any other fire on the map can be that column (live pass 1: the black lane was).
 
@@ -537,7 +537,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `global_ov
 
 ## 5. dn_turn_north
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_turn_north.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_turn_north` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: ordinary wind toward +x, turning toward +z at +1500 (RM_IgnitionFixture_WindScript_TurnNorth): the plumes, the ash fall and burial, and the whole fire with its crew and sweep.
 
@@ -663,7 +663,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jum
 
 ## 6. dn_turning_wind
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_turning_wind.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_turning_wind` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: the wind readers through ordinary wind, a gust, calm, a settled turn and a held bearing (RM_IgnitionFixture_WindScript_Turn). Alone: no other bar is decided under this wind history.
 
@@ -715,7 +715,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_forc
 
 ## 7. dn_fire_edge
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_edge.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_fire_edge` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: calm, then ordinary wind toward +x, then the turn (RM_IgnitionFixture_WindScript_EdgeDay): prepared breaks, the crew and the flank that becomes the head. Alone: its 64 x 64 station and its wind day are its own.
 
@@ -766,7 +766,7 @@ Repaired after the fresh read of 169c559a2d7 (2026-12-04, offline): the cells be
 
 ## 8. dn_embers
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_embers.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_embers` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: calm, then a wind that rises to a held gale (RM_IgnitionFixture_WindScript_Ramp): sparks in calm and arcs across a break in the gale. Alone: the gale would spot embers into any other station's fuel.
 
@@ -805,7 +805,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_far`
 
 ## 9. dn_red_sun
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_red_sun.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_red_sun` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 What it stages: the declared pall over sunlit water. Alone: the sky's redness is one map-wide read of the thickest pall, so any other member's smoke would change the reading the bar decides.
 
@@ -835,7 +835,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `no_recove
 
 ## 10. sc_settings
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\sc_settings.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene sc_settings` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 Alone: its whole session runs under a settings overlay with every Ignition switch off, which would switch off every other member's effect. Map: the ordinary stage save. Weather Steady. Timeline 2700 ticks.
 
@@ -864,7 +864,7 @@ Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `all_off_b
 
 ## 11. dn_fire_rules (Ignition 0.2.0)
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_rules.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_fire_rules` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 Three steady/ordinary-wind move-in & part-two stations side by side on one 200 x 200 map:
 - `sc_foam_path_through_fire` (`foam_path_through_fire`): PASS when `staged_equipped`, `foamed_path`, `reached_and_returned`, `unburned` all PASS; FAIL if carrier does not foam, fails to cross/return, or takes burn injury.
@@ -873,14 +873,14 @@ Three steady/ordinary-wind move-in & part-two stations side by side on one 200 x
 
 ## 12. dn_ash_storm (Ignition 0.2.0)
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_ash_storm.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_ash_storm` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 Alone because the ash fall is map-wide:
 - `sc_ash_storm` (`ash_storm`): PASS when `storm_on`, `path_buried`, `roof_clear`, `mound_A`, `mound_B`, `roofed_R_loose`, `sweep_A`, `sweep_B` all PASS; FAIL on absent storm, roof leak, missed burial, or lost/duplicated sweep.
 
 ## 13. dn_each_effect_once (Ignition 0.2.0)
 
-Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_each_effect_once.py --game <free game>`
+Command: `python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene dn_each_effect_once` (its bay of the quiet range, staged by `src/RimMandrake/Ignition/scenes/range_scenes.py`)
 
 Alone on the joint list (Ignition + Explosive Knockback + Baroque Biomes/Pyrelands):
 - `sc_each_effect_once` (`each_effect_once`): PASS when `one_blast_smoke`, `one_wall_soot`, `one_floor_soot`, `one_pawn_soot` all PASS; FAIL when any effect is doubled or missing.

@@ -38,8 +38,8 @@ decided offline (T_BLAST_SHOW_SMOKE_OFFLINE) and shown in shot.smoke_show for th
 Not a row: the real reload (the act verbs have no reload; the replay fixture is its stand-in). Left to the fresh judge's look (shots):
 the plume's shape and the soot pattern.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_blast.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_blast.py --plant blastAftermathEnabled_off
+    Staged in the bay of its scenario (dn_steady_works) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import re
@@ -284,6 +284,3 @@ PLANTS = {
     # soot laid map-wide: the far colonist is sooted too
     "soot_everywhere": {"first.pawnsoot.far": 1},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

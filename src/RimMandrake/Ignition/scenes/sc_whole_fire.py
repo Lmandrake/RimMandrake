@@ -37,8 +37,8 @@ reload-versus-no-reload comparison): the scene library's reload verb is not buil
 order walk (shelter first, then a controlled fire and a sweep) is a second keeper walk of the same mechanics; its parts are
 the rows above. Looks are for the fresh judge (shots).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_whole_fire.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_whole_fire.py --plant movingFireEnabled_off
+    Staged in the bay of its scenario (dn_turn_north) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -454,6 +454,3 @@ PLANTS = {
     # the sweep spawns a replacement stack instead of the buried one
     "replacement_payload": {"SW.pay.loose": ["thing:Steel5555"]},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

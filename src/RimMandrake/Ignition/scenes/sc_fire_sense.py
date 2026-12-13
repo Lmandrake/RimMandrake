@@ -7,8 +7,8 @@ Staged on ordinary Soil + Plant_Grass (physical conditions, no biome):
   - `hungry` stands at (8, 4) with RM_IgnitionFixture_HungryColonist (sets food to urgently hungry and marks home area),
     a MealSurvivalPack beside them at (9, 4), and a Fire at (10, 4) -> eats before taking fire duty.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_sense.py --game <free game>
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_sense.py --plant fireSenseEnabled_off
+    Staged in the bay of its scenario (dn_fire_rules) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import math
 import os
@@ -138,6 +138,3 @@ PLANTS = {
     "fled_through_wall": {"S1.walled.pos": (21, 12)},
     "starved_on_fire_duty": {"S1.food": 0.04},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

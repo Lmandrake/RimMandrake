@@ -27,8 +27,8 @@ Not a row: "solar output and plant growth unchanged" -- both follow the sky glow
 samples, so a live comparison has no fixed reference; left to the offline kernel suites (red sun writes a tint, never glow).
 Left to the fresh judge's look (shots): the amber-then-red sky and the water highlight.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_red_sun.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_red_sun.py --plant redSunEnabled_off
+    Staged in the bay of its scenario (dn_red_sun) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -152,6 +152,3 @@ PLANTS = {
     # contrast on a clock, not on density: the redness climbs through every sample
     "redness_on_clock": {"clear.redness": 0.1, "mid.redness": 0.3, "thick.redness": 0.5, "dispersed.redness": 0.7},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

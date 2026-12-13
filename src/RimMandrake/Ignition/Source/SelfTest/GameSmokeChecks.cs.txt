@@ -199,6 +199,7 @@ namespace RimMandrake.Ignition
         private void UpdateSky() { }
         private void UpdateFireSound() { }
         private void EndFireSound() { }
+        public WindSample WindAt(IntVec3 c) => WeatherWind;   // the ember draw's wind reader (Wind.cs has the real one)
     }
 
     static class RM_DunesAdapter
@@ -206,7 +207,7 @@ namespace RimMandrake.Ignition
         public static void RegisterAsh() { }
         public static void RevealAshAt(IntVec3 cell, Map map) { }
     }
-    static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, int t) { } }
+    static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, int t, Func<IntVec3, WindSample> windAt) { } }
     static class RM_IgnitionSettings
     {
         public static bool smokeAndVentilationEnabled = true;

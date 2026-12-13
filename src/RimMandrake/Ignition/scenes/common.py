@@ -1,4 +1,4 @@
-"""common.py -- what the 19 Ignition scenes share: readings with three states, check rows, the live runner.
+"""common.py -- what the Ignition scenes share: readings with three states, check rows, the reader.
 
 A scene module (sc_<name>.py in this folder) has five parts:
   BAR, SCENE, FEATURE   the bar it decides, its scenes.json id, the settings switch its planted fault turns off
@@ -34,7 +34,7 @@ for _p in (HERE, UTILS):
 
 import surface as S  # noqa: E402
 
-GAME = "ArchSmall"                 # a scene's default game; `scene.py accept <file> --game <name>` names another
+GAME = "ArchSmall"                 # the default game of the walk and look scripts that stage through scene.py
 MAP = None                         # None: the game's stage save (stage_map.py make <game> --kind settlement), which gives
                                    # s.stage(station=dict(...)) its allocator; a fresh quicktest map has none (NO_STAGE)
 
@@ -297,41 +297,11 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else float("nan")
 
 
-# ---------------------------------------------------------------- the live runner
+# ---------------------------------------------------------------- plants, the judged run and the member clock
 def plant_overlay(feature):
     """The planted fault of every scene: its feature's switch off for the whole session (a declared settings overlay,
     put back at close). A green run has no overlay."""
     return {"name": "%s_off" % feature, "entries": [{"typeName": S.SETTINGS, "field": feature, "value": "False"}]}
-
-
-def run(module):
-    """`scene.py accept src/RimMandrake/Ignition/scenes/<sc>.py [--plant feature_off] [--game G]`: one session, the
-    readings, the rows, the judge. Exit 0 SUCCESS, else the judge's code."""
-    import scene
-    planted = scene.plant()
-    game = scene.LAUNCH.get("game") or getattr(module, "GAME", GAME)
-    needs = {"mods": [S.MOD] + list(getattr(module, "NEEDS_MODS", [])),
-             "map": getattr(module, "MAP", MAP) or stage_save(game), "calm": "standard"}
-    if planted:
-        feature = getattr(module, "FEATURE", None)
-        if planted != "%s_off" % feature:
-            raise scene.Refused("BAD_ARGS", "this scene plants only %s_off" % feature)
-        needs["overlay"] = plant_overlay(feature)
-    con = module.contract()
-    with scene.open(game, contract=con, needs=needs) as s:
-        rd = Reader(s)
-        module.collect(s, rd)
-        folder = s.run_dir
-    rows = module.decide(rd.r)
-    with open(os.path.join(folder, "readings.json"), "w", encoding="utf-8") as f:
-        json.dump({"scene": module.SCENE, "bar": module.BAR, "plant": planted, "readings": rd.r, "rows": rows}, f,
-                  indent=1, default=str)
-    for row in rows:
-        print("%-10s %s  %s" % (row["verdict"], row["id"], row["text"]))
-    v = scene.judge(folder, checks=rows)
-    print(v)
-    out = getattr(v, "outcome", None) or (v.get("outcome") if isinstance(v, dict) else None)
-    sys.exit(0 if out == "SUCCESS" else 1)
 
 
 def final_run(s, con):

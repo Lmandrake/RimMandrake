@@ -51,8 +51,8 @@ Not rows: the matched repeat after the smoke or the ring is removed (remove is n
 at play zoom (shot.*); the animal's later flees (its start is no longer held: the first flee is Ignition's whole choice;
 the reassessment of a running flee is the kernel case a_running_flee_is_reassessed).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_black.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_black.py --plant movingFireEnabled_off
+    Staged in the bay of its scenario (dn_steady_front) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import math
 import os
@@ -423,6 +423,3 @@ PLANTS = {
     "moving_fire_off": dict({a + ".safe": [False] * _nb for a in ARMS}, **{a + ".burned": [-1] * _nb for a in ARMS},
                             **{"hot.safe_later": [False] * _nb, "clear.b.flee_to": _at(AWAY, "clear")}),
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

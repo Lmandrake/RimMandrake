@@ -10,8 +10,8 @@ Staged with RM_IgnitionFixture_WindScript_TurnNorth (ordinary wind toward +x unt
   - Patch C (centre (10, 24), 9x9 dry grass): BurnQuery placed at t=+1800 after wind turns +z -> fire takes on south edge
     (z < 24) and warning points at that exact fire.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_incoming_fire_upwind.py --game <free game>
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_incoming_fire_upwind.py --plant incomingFiresEnabled_off
+    Staged in the bay of its scenario (dn_turn_north) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -120,6 +120,3 @@ PLANTS = {
     "warning_mismatches_lit": {"S1.warnX": 110, "S1.warnZ": 70},
     "ignored_wind_turn": {"S2.litX": 106, "S2.litZ": 84, "S2.warnX": 106, "S2.warnZ": 84, "S2.C.south": [-1] * 9},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

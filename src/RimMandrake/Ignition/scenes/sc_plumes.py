@@ -35,8 +35,8 @@ Samples at +150, +450, +1200 (before the turn) and +2700 (after). Rows:
 Left out: extinguishing a source (no act extinguishes; the turn is the control); the visible thinning and drift in the
 pictures (the judge's look).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_plumes.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_plumes.py --plant smokeAndVentilationEnabled_off
+    Staged in the bay of its scenario (dn_turn_north) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -287,6 +287,3 @@ PLANTS = {
     # a plume that never thins (a constant column)
     "no_thinning": {"camp.d6": 0.5, "camp.d12": 0.5},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

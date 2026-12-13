@@ -412,6 +412,9 @@ IGN_SITES = {
         ("smoke column over a large fire", "the fire-weather column's one look"),
     ("smoke", "Source/Game/Jobs.cs", "RM_Projectile_BurningRag", "Tick"):
         (None, "the trail of a thrown burning rag in flight (an order's fire start, not a blast and not a column)"),
+    ("smoke", "Source/Game/Comps.cs", "RM_IgnitionDraw", ""):
+        (None, "the grey streamer drawn behind each ember in flight (RM_EmberSmoke, one of the ember's three pictures): the "
+               "ember's own look, no smoke of the air, no blast and no column"),
     ("smoke", "Source/Game/SmokePaint.cs", "SectionLayer_RMSmoke", ""):
         (None, "the cloud texture of the air's one smoke field, painted where the smoke is (all smoke alike, no second "
                "smoke of its own)"),

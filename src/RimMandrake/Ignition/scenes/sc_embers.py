@@ -36,8 +36,8 @@ Not rows: the save-and-reload of an airborne flight (reload is not a scene verb)
 (no surface fixture launches a controlled flight), the absence of an ember letter (no letter read on the surface); the
 pictures (shot.*) carry the arc, the glow and the touch-down.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_embers.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_embers.py --plant movingFireEnabled_off
+    Staged in the bay of its scenario (dn_embers) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import math
 import os
@@ -383,6 +383,3 @@ PLANTS = {
     # calm sparks fly as far as the gale's
     "calm_far": {"c0.reach": 15.0, "c1.reach": 15.0, "c2.reach": 15.0},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

@@ -28,8 +28,8 @@ read. Samples at +150, +1200 and +3000. Rows:
   admit_rises           I's head height at the room's middle rises from +150 to +3000
 Left to the judge's look: the indoor visible front in the pictures.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_shelter.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_shelter.py --plant smokeAndVentilationEnabled_off
+    Staged in the bay of its scenario (dn_calm_air) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -247,6 +247,3 @@ PLANTS = {
     # the open door admits nothing (the outside plume never enters)
     "door_admits_nothing": {"I.t1.near": 0.0, "I.t1.near_hazard": 0.0, "I.t2.head": 0.0},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

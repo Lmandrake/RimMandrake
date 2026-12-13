@@ -606,11 +606,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 74.71,
+    "seconds": 56.57,
     "last": "IGNITION_SELFTEST: PASS (11/11 checks passed)",
-    "at": "2026-12-11T20:23:21Z",
+    "at": "2026-12-13T06:50:33Z",
     "result": "PASS",
-    "build": "eac18ec8d3d46c6e822d",
+    "build": "3ff20e7e8a608858b171",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
     "margins": []
    },
@@ -633,11 +633,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.3,
+    "seconds": 2.6,
     "last": "SCENES: PASS (24 scenes read, 0 problems)",
-    "at": "2026-12-11T20:10:32Z",
+    "at": "2026-12-13T06:43:08Z",
     "result": "PASS",
-    "build": "bfc67eafec65ae63d9d1",
+    "build": "f0681e82986d4a022e2c",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
     "margins": []
    }
@@ -657,11 +657,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.99,
-    "last": "PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (8/8 passed, 0 failed)",
-    "at": "2026-12-11T08:33:24Z",
+    "seconds": 3.94,
+    "last": "PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (9/9 passed, 0 failed)",
+    "at": "2026-12-13T06:43:12Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
     "margins": []
    }
@@ -681,11 +681,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.72,
+    "seconds": 3.51,
     "last": "PASS [csharp_kernels:black]: IGNITION_KERNELS (black): PASS (10/10 passed, 0 failed)",
-    "at": "2026-12-11T08:33:27Z",
+    "at": "2026-12-13T06:43:16Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black",
     "margins": []
    }
@@ -708,11 +708,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.08,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:30Z",
+    "at": "2026-12-13T06:43:19Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -734,11 +734,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.55,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:32Z",
+    "at": "2026-12-13T06:43:19Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -760,11 +760,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.62,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:35Z",
+    "at": "2026-12-13T06:43:19Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -786,11 +786,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.51,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:37Z",
+    "at": "2026-12-13T06:43:19Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -812,11 +812,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.41,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:40Z",
+    "at": "2026-12-13T06:43:19Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -838,11 +838,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.51,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:42Z",
+    "at": "2026-12-13T06:43:19Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -864,11 +864,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.82,
+    "seconds": 3.71,
     "last": "PASS [csharp_kernels:plumes]: IGNITION_KERNELS (plumes): PASS (6/6 passed, 0 failed)",
-    "at": "2026-12-11T08:33:45Z",
+    "at": "2026-12-13T06:43:23Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes",
     "margins": []
    }
@@ -888,11 +888,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.67,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:48Z",
+    "at": "2026-12-13T06:43:23Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -912,11 +912,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.79,
+    "seconds": 3.33,
     "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-    "at": "2026-12-11T08:33:51Z",
+    "at": "2026-12-13T06:43:23Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
     "margins": []
    }
@@ -939,11 +939,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.43,
+    "seconds": 2.65,
     "last": "PASS [csharp_kernels:blast_show]: IGNITION_KERNELS (blast_show): PASS (6/6 passed, 0 failed)",
-    "at": "2026-12-11T08:33:53Z",
+    "at": "2026-12-13T06:43:26Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only blast_show",
     "margins": []
    }
@@ -967,11 +967,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.41,
-    "last": "PASS [csharp_kernels:soot]: IGNITION_KERNELS (soot): PASS (12/12 passed, 0 failed)",
-    "at": "2026-12-11T08:33:55Z",
+    "seconds": 2.49,
+    "last": "PASS [csharp_kernels:soot]: IGNITION_KERNELS (soot): PASS (15/15 passed, 0 failed)",
+    "at": "2026-12-13T06:43:28Z",
     "result": "PASS",
-    "build": "172fe5277bba4c5b1289",
+    "build": "62c561802e806e87b98b",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
     "margins": []
    }
@@ -995,11 +995,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.12,
-    "last": "PASS [csharp_kernels:soot]: IGNITION_KERNELS (soot): PASS (12/12 passed, 0 failed)",
-    "at": "2026-12-11T08:33:58Z",
+    "seconds": 2.49,
+    "last": "PASS [csharp_kernels:soot]: IGNITION_KERNELS (soot): PASS (15/15 passed, 0 failed)",
+    "at": "2026-12-13T06:43:28Z",
     "result": "PASS",
-    "build": "172fe5277bba4c5b1289",
+    "build": "62c561802e806e87b98b",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
     "margins": []
    }
@@ -1035,11 +1035,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.33,
+    "seconds": 2.45,
     "last": "HANDOFF_CENSUS: PASS (8 of 8 rows hold; 7 effects, 1 declarations)",
-    "at": "2026-12-11T20:23:23Z",
+    "at": "2026-12-13T06:50:36Z",
     "result": "PASS",
-    "build": "ed72525de2b09cd89aae",
+    "build": "0278ad2e1f14cd2796b5",
     "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
     "margins": []
    },
@@ -1094,11 +1094,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.36,
+    "seconds": 2.56,
     "last": "PASS [csharp_kernels:foam_path]: IGNITION_KERNELS (foam_path): PASS (4/4 passed, 0 failed)",
-    "at": "2026-12-11T08:34:00Z",
+    "at": "2026-12-13T06:43:33Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only foam_path",
     "margins": []
    }
@@ -1152,11 +1152,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.22,
+    "seconds": 2.62,
     "last": "PASS [csharp_kernels:fire_sense]: IGNITION_KERNELS (fire_sense): PASS (5/5 passed, 0 failed)",
-    "at": "2026-12-11T08:34:02Z",
+    "at": "2026-12-13T06:43:36Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_sense",
     "margins": []
    }
@@ -1211,11 +1211,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.65,
+    "seconds": 3.2,
     "last": "PASS [csharp_kernels:incoming_fire]: IGNITION_KERNELS (incoming_fire): PASS (7/7 passed, 0 failed)",
-    "at": "2026-12-11T08:34:05Z",
+    "at": "2026-12-13T06:43:39Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
     "margins": []
    }
@@ -1269,11 +1269,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 29.45,
+    "seconds": 33.08,
     "last": "PASS [csharp_kernels:ash_storm]: IGNITION_KERNELS (ash_storm): PASS (10/10 passed, 0 failed)",
-    "at": "2026-12-11T08:34:34Z",
+    "at": "2026-12-13T06:44:12Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ash_storm",
     "margins": []
    }
@@ -1327,11 +1327,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.73,
-    "last": "PASS [csharp_kernels:fire_start_mark]: IGNITION_KERNELS (fire_start_mark): PASS (5/5 passed, 0 failed)",
-    "at": "2026-12-11T08:34:37Z",
+    "seconds": 3.12,
+    "last": "PASS [csharp_kernels:fire_start_mark]: IGNITION_KERNELS (fire_start_mark): PASS (6/6 passed, 0 failed)",
+    "at": "2026-12-13T06:44:15Z",
     "result": "PASS",
-    "build": "3acd331ad4113661bf69",
+    "build": "0a22d7abe4f1d0673704",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_start_mark",
     "margins": []
    }

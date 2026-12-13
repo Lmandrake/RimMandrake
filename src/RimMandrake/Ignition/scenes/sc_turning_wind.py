@@ -20,8 +20,8 @@ one in each state. Rows (each a clause of the scene's expect or control):
 Left to the offline kernel suites (T_KERNEL_AND_CENSUS): the statistical bias of the prevailing bearing on wandering
 weather (a live run cannot afford the days of weather it needs). Left to the fresh judge's look: the pictures.
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_turning_wind.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_turning_wind.py --plant windEnabled_off
+    Staged in the bay of its scenario (dn_turning_wind) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -167,6 +167,3 @@ PLANTS = {
     # the prevailing bearing locks the wind: the turn ends at 60
     "prevailing_locks": {"turned.bearing": 60.0},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])

@@ -36,8 +36,8 @@ Rows (each a clause of the scene's expect or control):
 Left to the fresh judge's look (shots): that the cue is a local glow and the far side shows no smoke or flame. Left to the
 offline kernel suites: the conduction rate and the radiant falloff numbers (the mod's tuning, never a bar here).
 
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_hot_wall.py
-    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_hot_wall.py --plant hotWallsEnabled_off
+    Staged in the bay of its scenario (dn_steady_works) on Ignition's quiet range by scenes/range_scenes.py; run it with
+    python3 src/RimMandrake/Utils/range_live.py visit Ignition --game <free game> --scene <its scenario>
 """
 import os
 import sys
@@ -265,6 +265,3 @@ PLANTS = {
     # the heat reaches the foil nine cells off
     "foil_heated": {"hot.foil.radiant": 0.2, "hot.foil.stress": 0.1},
 }
-
-if __name__ == "__main__":
-    K.run(sys.modules[__name__])
