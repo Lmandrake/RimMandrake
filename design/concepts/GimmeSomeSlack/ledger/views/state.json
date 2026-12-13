@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "911c5eae696fc5ea4ad7c8f5d9a6b1a464d90e450e0794fa9b5a5aba1bb22fe4",
+  "body_sha256": "2e618d9dc6294fd1908fcea36571bf8411a1552c5f1f2373aa7ce6caf042c3a3",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
-   "DISPATCH": 40942,
+   "DISPATCH": 41280,
    "HOLDER.run-1794828190": 994,
    "HOLDER.run-1796106785": 5457,
    "HOLDER.run-1796126506": 1164,
@@ -13,6 +13,7 @@
    "HOLDER.run-1796605750": 849,
    "HOLDER.run-1796893471": 14365,
    "HOLDER.run-1797020031": 1164,
+   "HOLDER.run-1797131452": 893,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1007,11 +1008,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797020031",
-   "done": "steward of visit 1: fix faba43d998 read SOUND (PollKeyChecks red rc 1 with WatchKeyCells removed, green rc 0 at e074da148a; visit_1/fix_reviews.jsonl); mod advanced in_game -> in_game (visit 2) for the one undecided bar wall_lamp_takes_looks; RIMMANDRAKE_RUN_GSS_WALL_LAMP_LOOK_BESIDE_BUILDER retagged needs game-up",
-   "next": "Drive in-game visit 2: stage the repaired sc_wall_lamp_looks (2d4f0b5a75) and take its fresh live look, plus the 96 checks build_match names",
-   "ruled_out": "no mod wrong line in visit 1: nothing goes to offline_build; the fix faba43d998 is not unsound",
-   "ts": "2026-12-11T20:33:31Z"
+   "by": "HOLDER.run-1797131452",
+   "done": "steward of visit 2: 233/234 PASS, 0 FAIL, strange_open 0, fix_readers_owed empty; verified 91f8498370 (T_FALLEN_TOUCHDOWN_ROUND 4/4 PASS) and diffs; advanced in_game -> in_game (visit 3); RIMMANDRAKE_READ_SHOCK_CELLS_INTO_FALLEN_WIRE_LOOK already owns sc_fallen_wire_curve_look",
+   "next": "Drive visit 3 on a free game: deploy companion >= dfbfea4a3, run fallen-curve look, rebuild GSS_040_GROUPED_WALK, rerun 13 build_match checks",
+   "ruled_out": "no mod wrong line left unfixed; no weakened assertion in 91f8498370/988dcb2f8f/f9b1662271/c3b53ee772; nothing goes to offline_build; no owner card",
+   "ts": "2026-12-13T03:43:08Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1215,7 +1216,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 826,
+  "events": 828,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3723,7 +3724,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-13T03:12:24Z",
+   "last": "2026-12-13T03:43:08Z",
    "lease": "run-1797131452",
    "released": false,
    "token": 20
@@ -3749,6 +3750,7 @@
    "HOLDER.run-1796605750",
    "HOLDER.run-1796893471",
    "HOLDER.run-1797020031",
+   "HOLDER.run-1797131452",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"
