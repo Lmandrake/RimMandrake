@@ -1,0 +1,12 @@
+fuzz total: 0 cases, 0 steps, 0.00 s
+kernel total: 0 scenes, 0 pulses, 0.00 s
+        anchor table: 14 arts, 560 ends solved, 0 faults
+ok    DeckEnds_anchor_table_sweep
+ok    DeckEnds_wait_for_both_lanes
+ok    DeckEnds_print_end_draws_the_shape
+
+3/3 passed
+
+hose suites (moved from Gimme Some Slack's SelfTest):
+hose: 0/0 assertions passed (moved from Gimme Some Slack: 0; new: 0)
+--only DeckEnds_*: 3 case(s) and 0 hose suite(s) ran, 1676 filtered out

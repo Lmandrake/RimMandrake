@@ -683,7 +683,7 @@ def structure(sc, look, spec, seed, anchors, deck_cells, d, n, ends, human_at=No
         if kind == "cable":
             p, h, q, g = a
             HOOKS["cable"](sc, draw, p, h, q, g, cw * b, look, spec)
-    if spec.get("cable_style") == "rope" or look == "Scrapper":
+    if spec.get("lashing_caps", True) and (spec.get("cable_style") == "rope" or look == "Scrapper"):
         for tl in tops:          # lashing wraps where the cables meet the post tops
             for (tp, h, s) in tl:
                 t = sc.scr(tp, h)

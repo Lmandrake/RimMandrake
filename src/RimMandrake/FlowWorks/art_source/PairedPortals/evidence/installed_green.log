@@ -1,0 +1,7 @@
+PASS scrapper: canvas=(129, 1006) expected=(129, 1006); openings=0.376 minimum=.100 (solid pipe=0); cable_seat=0.0507 range=.04..06; grounded=True; upper/base width=0.403 maximum=.850 (parallel rails=1)
+PASS industrial: canvas=(143, 1006) expected=(143, 1006); openings=0.415 minimum=.100 (solid pipe=0); cable_seat=0.0497 range=.04..06; grounded=True; upper/base width=0.404 maximum=.850 (parallel rails=1)
+PASS modern: canvas=(155, 1176) expected=(155, 1176); openings=0.568 minimum=.100 (solid pipe=0); cable_seat=0.0502 range=.04..06; grounded=True; upper/base width=0.399 maximum=.850 (parallel rails=1)
+PASS futuristic: canvas=(196, 1178) expected=(196, 1178); openings=0.506 minimum=.100 (solid pipe=0); cable_seat=0.0501 range=.04..06; grounded=True; upper/base width=0.306 maximum=.850 (parallel rails=1)
+PASS heavy: canvas=(232, 1055) expected=(232, 1055); openings=0.504 minimum=.100 (solid pipe=0); cable_seat=0.0493 range=.04..06; grounded=True; upper/base width=0.328 maximum=.850 (parallel rails=1)
+PASS jetty_steel: canvas=(120, 1048) expected=(120, 1048); openings=0.520 minimum=.100 (solid pipe=0); cable_seat=0.0496 range=.04..06; grounded=True; upper/base width=0.390 maximum=.850 (parallel rails=1)
+PASS jetty_heavy: canvas=(226, 1050) expected=(226, 1050); openings=0.412 minimum=.100 (solid pipe=0); cable_seat=0.0495 range=.04..06; grounded=True; upper/base width=0.398 maximum=.850 (parallel rails=1)

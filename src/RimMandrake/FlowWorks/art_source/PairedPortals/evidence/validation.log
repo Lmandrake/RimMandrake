@@ -1,0 +1,183 @@
+scrapper
+scrapper.png
+  canvas    129x1006   aspect 0.128
+  alpha     yes
+  coverage  73.1%   solid px 94,881
+  subject   129x1006 at (0,0)  aspect 0.128
+  centroid  (65,515)
+  alpha mix clear 19.69% | fringe 7.20% | mid 2.32% | solid 0.00%
+  corners   [0, 0, 0, 1]
+  touches   canvas edge: bottom, left, right, top
+  sha256    adcd9c73bc3b55d3
+
+scrapper.png
+  canvas    129x1006   aspect 0.128
+  alpha     yes
+  coverage  48.5%   solid px 62,993
+  subject   129x990 at (0,16)  aspect 0.130
+  centroid  (64,583)
+  alpha mix clear 49.94% | fringe 1.52% | mid 2.17% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right
+  sha256    aef80ff3cb6b456d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.52% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+industrial
+industrial.png
+  canvas    143x1006   aspect 0.142
+  alpha     yes
+  coverage  74.7%   solid px 107,505
+  subject   143x1006 at (0,0)  aspect 0.142
+  centroid  (72,506)
+  alpha mix clear 20.32% | fringe 4.95% | mid 2.05% | solid 0.00%
+  corners   [0, 0, 0, 1]
+  touches   canvas edge: bottom, left, right, top
+  sha256    061d372756f7083b
+
+industrial.png
+  canvas    143x1006   aspect 0.142
+  alpha     yes
+  coverage  50.4%   solid px 72,491
+  subject   141x983 at (1,23)  aspect 0.143
+  centroid  (71,583)
+  alpha mix clear 48.24% | fringe 1.37% | mid 1.85% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom
+  sha256    3b79ccdf94ceb9e1
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.37% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+modern
+modern.png
+  canvas    155x1176   aspect 0.132
+  alpha     yes
+  coverage  52.7%   solid px 96,015
+  subject   155x1176 at (0,0)  aspect 0.132
+  centroid  (77,629)
+  alpha mix clear 42.45% | fringe 4.88% | mid 1.54% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right, top
+  sha256    08a3a253d1dbe106
+
+modern.png
+  canvas    155x1176   aspect 0.132
+  alpha     yes
+  coverage  43.5%   solid px 79,362
+  subject   153x1151 at (1,25)  aspect 0.133
+  centroid  (77,682)
+  alpha mix clear 55.20% | fringe 1.26% | mid 1.77% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom
+  sha256    6fdeb686ad337e19
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.26% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+futuristic
+futuristic.png
+  canvas    196x1178   aspect 0.166
+  alpha     yes
+  coverage  53.7%   solid px 123,925
+  subject   196x1178 at (0,0)  aspect 0.166
+  centroid  (97,707)
+  alpha mix clear 40.95% | fringe 5.38% | mid 1.35% | solid 0.02%
+  corners   [0, 0, 89, 142]
+  touches   canvas edge: bottom, left, right, top
+  sha256    ab35b20278ee2b7a
+
+futuristic.png
+  canvas    196x1178   aspect 0.166
+  alpha     yes
+  coverage  41.9%   solid px 96,714
+  subject   196x1160 at (0,18)  aspect 0.169
+  centroid  (97,709)
+  alpha mix clear 56.48% | fringe 1.63% | mid 1.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right
+  sha256    e1a6ef86903c45da
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.63% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+heavy
+heavy.png
+  canvas    232x1055   aspect 0.220
+  alpha     yes
+  coverage  85.1%   solid px 208,184
+  subject   232x1055 at (0,0)  aspect 0.220
+  centroid  (115,540)
+  alpha mix clear 12.38% | fringe 2.56% | mid 1.17% | solid 0.32%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right, top
+  sha256    35d432893216c9ff
+
+heavy.png
+  canvas    232x1055   aspect 0.220
+  alpha     yes
+  coverage  43.9%   solid px 107,342
+  subject   232x1029 at (0,26)  aspect 0.225
+  centroid  (115,634)
+  alpha mix clear 54.45% | fringe 1.70% | mid 1.27% | solid 0.00%
+  corners   [0, 0, 2, 2]
+  touches   canvas edge: bottom, left, right
+  sha256    27e0d7f15077f968
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.70% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 50/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+jetty_steel
+jetty_steel.png
+  canvas    120x1048   aspect 0.115
+  alpha     yes
+  coverage  61.0%   solid px 76,665
+  subject   120x1048 at (0,0)  aspect 0.115
+  centroid  (60,548)
+  alpha mix clear 31.82% | fringe 7.22% | mid 2.26% | solid 0.03%
+  corners   [0, 0, 3, 4]
+  touches   canvas edge: bottom, left, right, top
+  sha256    cc06acff845d6123
+
+jetty_steel.png
+  canvas    120x1048   aspect 0.115
+  alpha     yes
+  coverage  44.7%   solid px 56,210
+  subject   118x1029 at (1,19)  aspect 0.115
+  centroid  (59,614)
+  alpha mix clear 53.96% | fringe 1.35% | mid 2.38% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom
+  sha256    e9ad80d014f11afd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.35% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+jetty_heavy
+jetty_heavy.png
+  canvas    226x1050   aspect 0.215
+  alpha     yes
+  coverage  82.0%   solid px 194,594
+  subject   226x1050 at (0,0)  aspect 0.215
+  centroid  (112,543)
+  alpha mix clear 14.89% | fringe 3.11% | mid 1.75% | solid 0.31%
+  corners   [0, 0, 1, 0]
+  touches   canvas edge: bottom, left, right, top
+  sha256    704ee35459d1a7ec
+
+jetty_heavy.png
+  canvas    226x1050   aspect 0.215
+  alpha     yes
+  coverage  50.7%   solid px 120,193
+  subject   226x1033 at (0,17)  aspect 0.219
+  centroid  (112,618)
+  alpha mix clear 47.88% | fringe 1.47% | mid 1.35% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right
+  sha256    c906385c2d65f100
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.47% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+

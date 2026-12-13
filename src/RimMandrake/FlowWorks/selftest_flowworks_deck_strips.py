@@ -1,7 +1,9 @@
 """RIMMANDRAKE_INSTALL_JETTY_BRIDGE_PICKS_HEAVY_B_CHOSEN_TWO_PICKS_OPEN: the owner's seven jetty and bridge picks (2026-11-22)
 are what the game draws.
 
-1. Every installed piece, post and cable equals his pick's generated file byte for byte (sha256).
+1. Every installed piece, post and cable equals its authorized source byte for byte (sha256).
+   RIMMANDRAKE_REDRAW_BRIDGE_TOWERS_AS_PAIRED_PORTALS replaces only the seven post sources with the open portal redraws;
+   the deck, cable, style paths and geometry still match the original picks and later cable rulings.
 2. Exactly the seven picked ThingStyleDefs carry RM_DeckArtExtension; its paths name those files, and its numbers equal the
    geometry the pick was generated on (art_source/JettyBridgeRedesign/gen_render.py spec_for), so the game's posts and cables
    stand where his picture had them. The jetty looks he did not have generated carry their own look's picture re-cut into
@@ -33,6 +35,10 @@ STYLES = os.path.join(HERE, "Defs", "Pits", "ThingDefs", "RM_SuspensionStyles.xm
 CS = os.path.join(HERE, "Source", "Pits", "Suspension", "RM_DeckArt.cs")
 R = "RimMandrake/FlowWorks/SuspensionBridge/"
 EXT = "RimMandrake.FlowWorks.Pits.RM_DeckArtExtension"
+from art_source.PairedPortals.check import ASSETS as PORTAL_ASSETS
+
+PORTAL_SOURCES = {rel: os.path.join(HERE, "art_source", "PairedPortals", "candidates", key + ".png")
+                  for key, (rel, _) in PORTAL_ASSETS.items()}
 
 # style defName -> (generated key, look folder, texture base name, cable file)
 PICKS = {
@@ -128,7 +134,8 @@ def check(canfail=False):
         post, cable, _ = want_ext(key)
         pairs = [(os.path.join(TEX, R, look, "%s_Strip_%s.png" % (base, p)),
                   os.path.join(GEN, "generated", "tiles", "%s_%s.png" % (key, p))) for p in PIECES]
-        pairs.append((os.path.join(TEX, R, post_path + ".png"), os.path.join(GEN, "generated", "posts", post + ".png")))
+        pairs.append((os.path.join(TEX, R, post_path + ".png"),
+                      PORTAL_SOURCES.get(post_path + ".png", os.path.join(GEN, "generated", "posts", post + ".png"))))
         if style in LATER_CABLE:
             cab, _, src = LATER_CABLE[style]
             pairs.append((os.path.join(TEX, R, "Cables", "RM_Cable_%s.png" % cab), os.path.join(HERE, "art_source", src)))

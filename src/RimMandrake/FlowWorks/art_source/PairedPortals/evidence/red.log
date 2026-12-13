@@ -1,0 +1,7 @@
+FAIL scrapper: canvas=(129, 1006) expected=(129, 1006); openings=0.000 minimum=.100 (solid pipe=0); cable_seat=0.0298 range=.04..06; grounded=True
+FAIL industrial: canvas=(143, 1006) expected=(143, 1006); openings=0.000 minimum=.100 (solid pipe=0); cable_seat=0.0318 range=.04..06; grounded=True
+FAIL modern: canvas=(155, 1176) expected=(155, 1176); openings=0.000 minimum=.100 (solid pipe=0); cable_seat=0.0298 range=.04..06; grounded=True
+FAIL futuristic: canvas=(196, 1178) expected=(196, 1178); openings=0.022 minimum=.100 (solid pipe=0); cable_seat=0.0314 range=.04..06; grounded=True
+FAIL heavy: canvas=(232, 1055) expected=(232, 1055); openings=0.000 minimum=.100 (solid pipe=0); cable_seat=0.0398 range=.04..06; grounded=True
+FAIL jetty_steel: canvas=(120, 1048) expected=(120, 1048); openings=0.000 minimum=.100 (solid pipe=0); cable_seat=0.0153 range=.04..06; grounded=True
+FAIL jetty_heavy: canvas=(226, 1050) expected=(226, 1050); openings=0.000 minimum=.100 (solid pipe=0); cable_seat=0.0781 range=.04..06; grounded=True

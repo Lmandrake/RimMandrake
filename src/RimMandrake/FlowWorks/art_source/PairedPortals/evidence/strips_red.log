@@ -1,0 +1,9 @@
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionJetty_Steel_Post.png differs from his pick art_source/PairedPortals/candidates/jetty_steel.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionJetty_Heavy_Post.png differs from his pick art_source/PairedPortals/candidates/jetty_heavy.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy_Post.png differs from his pick art_source/PairedPortals/candidates/heavy.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel_Post.png differs from his pick art_source/PairedPortals/candidates/scrapper.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Steel_Post.png differs from his pick art_source/PairedPortals/candidates/industrial.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Steel_Post.png differs from his pick art_source/PairedPortals/candidates/modern.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel_Post.png differs from his pick art_source/PairedPortals/candidates/futuristic.png
+FAIL Textures/RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel_Post.png differs from his pick art_source/PairedPortals/candidates/scrapper.png
+FAIL selftest_flowworks_deck_strips (8)

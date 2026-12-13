@@ -1,0 +1,23 @@
+scrapper.png
+  canvas    129x1006   aspect 0.128
+  alpha     yes
+  coverage  73.1%   solid px 94,881
+  subject   129x1006 at (0,0)  aspect 0.128
+  centroid  (65,515)
+  alpha mix clear 19.69% | fringe 7.20% | mid 2.32% | solid 0.00%
+  corners   [0, 0, 0, 1]
+  touches   canvas edge: bottom, left, right, top
+  sha256    adcd9c73bc3b55d3
+
+scrapper.png
+  canvas    129x1006   aspect 0.128
+  alpha     yes
+  coverage  50.4%   solid px 65,432
+  subject   129x995 at (0,11)  aspect 0.130
+  centroid  (64,582)
+  alpha mix clear 42.42% | fringe 7.16% | mid 2.41% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right
+  sha256    b55e510ffdd52b43
+
+PASS  shippable against this reference (1 warning(s) - look at it)
