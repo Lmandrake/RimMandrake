@@ -494,7 +494,9 @@ def t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it():
         out[name] = (got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE"), row.get("host_why"))
         if (out[name][0], out[name][1]) != want:
             return False, out
-        if "## Your game" not in got["text"] or "game-repair" not in got["text"]:
+        game = {"a": "Steve1", "b": "Steve2"}[want[1]]
+        repair = f"game-repair {MOD} --game {game} "
+        if f"## Your game: {game}" not in got["text"].splitlines() or repair not in got["text"]:
             return False, ("the brief does not name its Steve game and its game-repair", name, got["text"][:400])
     return True, out
 
@@ -520,8 +522,8 @@ def t_a_live_fixer_waits_when_no_steve_game_or_route_is_open():
     out = {}
     for name, (arch, bridge, steve, cfg) in cases.items():
         got, row = live_fixer(arch, bridge, steve, cfg=cfg)
-        out[name] = (got.get("host"), "RM_GAME_INSTANCE" in got.get("env", {}), row.get("host_why"))
-    return all(v[0] is None and not v[1] for v in out.values()), out
+        out[name] = (got.get("item"), got.get("host"), "RM_GAME_INSTANCE" in got.get("env", {}), row.get("host_why"))
+    return all(v[:3] == (LIVE_ITEMS[0], None, False) for v in out.values()), out
 
 
 def t_a_test_pilot_sitting_stays_on_archmagi():
