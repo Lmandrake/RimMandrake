@@ -2626,17 +2626,23 @@ def dark_hours(log) -> dict:
     return {k: {"dark_h": round(v.pop("dark_s") / 3600, 2), **v} for k, v in out.items()}
 
 
-def own_log() -> list:
+def own_log(since=None) -> list:
+    """This tool's pass log in append order; with `since`, stops at the first older timestamp reading from the tail."""
     out = []
     try:
-        for ln in (plan_dir() / "log.jsonl").read_text().splitlines():
+        for ln in reverse_lines(plan_dir() / "log.jsonl"):
             try:
-                out.append(json.loads(ln))
+                rec = json.loads(ln)
             except ValueError:
                 continue
-    except FileNotFoundError:
+            if since is not None and isinstance(rec, dict):
+                t = stamp(rec.get("at"))
+                if t is not None and t < since:
+                    break
+            out.append(rec)
+    except OSError:
         pass
-    return out
+    return list(reversed(out))
 
 
 # ------------------------------------------------------------------ the old plan file, read once
@@ -3797,14 +3803,15 @@ def measures_cmd(plan, f, weeks) -> int:
     if rows is None:
         print("COULD NOT LOOK: the reader's series cannot be read (%s)" % AE.SERIES)
         return COULD_NOT_LOOK
+    since = f["now"] - weeks * WEEK
     m = measures(rows, sws, lambda a, t: standing_line(plan, a, Env(t - 1, lambda x: None, lambda x: t)),
-                 since=f["now"] - weeks * WEEK,
+                 since=since,
                  line_now=lambda a, t, rs: line_in_force(plan, a, t, rs))
     if not m:
         print("NONE: no reset and no switch in the last %d weeks of the series" % weeks)
         return NONE
     print("ALLOWANCE ERASED AT RESETS and SWITCHES, per week (Monday), against the lines of the plan as it is now")
-    lg = own_log()
+    lg = own_log(since=stamp(week_of(since) + "T00:00:00"))
     mine, dark = runs_at_switches(lg), dark_hours(lg)
     for w, v in m.items():
         er = "; ".join("%s %s" % (a, x if isinstance(x, str) else "%s points (%s%% left at its reset)" % (

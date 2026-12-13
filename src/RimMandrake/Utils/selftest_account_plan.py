@@ -3166,8 +3166,57 @@ def t_scan_push_machines_reuses_decision():
           (nt_direct, sw_direct))
 
 
+def t_scan_own_log_reads_only_window():
+    n = "scan_own_log_reads_only_window"
+    fresh()
+    lp = AP.plan_dir() / "log.jsonl"
+    now = AP.stamp("2026-12-10T12:00:00-08:00")          # Thursday; 2 weeks ago is Thu Nov 26 (Monday Nov 23)
+    since = now - 2 * AP.WEEK
+    mon_early = AP.stamp("2026-11-23T08:00:00-08:00")    # Monday of week_of(since), before `since`
+    in_win = AP.stamp("2026-12-08T10:00:00-08:00")
+    old_t0 = AP.stamp("2026-09-01T00:00:00-07:00")
+    pad = "x" * 1000
+    with lp.open("w") as fh:
+        for i in range(1200):
+            fh.write(json.dumps({"at": AP.iso(old_t0 + i * 300), "do": "normal", "runs": 0,
+                                 "probe": "scan-log-old", "pad": pad}) + "\n")
+        fh.write(json.dumps({"at": AP.iso(mon_early), "do": "switch", "runs": 2}) + "\n")
+        fh.write(json.dumps({"at": AP.iso(mon_early + 300), "do": "soft", "runs": 1}) + "\n")
+        fh.write(json.dumps({"at": AP.iso(mon_early + 600), "do": "normal", "runs": 0}) + "\n")
+        fh.write(json.dumps({"at": AP.iso(in_win), "do": "switch", "runs": 3}) + "\n")
+        fh.write("invalid trailing log line\n")
+    size = lp.stat().st_size
+    r1 = AP.stamp("2026-11-27T12:00:00-08:00")
+    r2 = r1 + AP.WEEK
+    series = [
+        {"account": "lukas", "source": "MEASURED", "measured_at": AP.iso(r1 - 1800), "week_pct_used": 90, "week_resets_at": AP.iso(r1)},
+        {"account": "lukas", "source": "MEASURED", "measured_at": AP.iso(r1 + 600), "week_pct_used": 10, "week_resets_at": AP.iso(r2)},
+        {"account": "lukas", "source": "MEASURED", "measured_at": AP.iso(in_win), "week_pct_used": 20, "week_resets_at": AP.iso(r2 + AP.WEEK)},
+    ]
+    full = AP.own_log()
+    want_sw, want_dk = AP.runs_at_switches(full), AP.dark_hours(full)
+    f = {**F("lukas", FAR, now=now), "series": series, "switches": []}
+    with patch.object(AP.json, "loads", wraps=json.loads) as loads:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = AP.measures_cmd(BASE, f, 2)
+        old_parsed = sum("scan-log-old" in str(c.args[0]) for c in loads.call_args_list)
+    out = buf.getvalue()
+    check(n + ": measures_cmd reads only the tail window instead of all old log lines",
+          rc == AP.OK and old_parsed <= 1, (rc, old_parsed, size))
+    check(n + ": Monday passes before `since` in the earliest reported week stay counted",
+          "2 live runs at the plan's 1 switches" in out and "3 live runs at the plan's 1 switches" in out
+          and "0.2 h in which the pass refused a new run (3 passes; 0 of them with the runs unread)" in out, out)
+    tail = AP.own_log(since=AP.stamp(AP.week_of(since) + "T00:00:00"))
+    check(n + ": own_log(since) matches full log for every week in the window",
+          AP.runs_at_switches(tail) == want_sw and AP.dark_hours(tail).get(AP.week_of(since)) == want_dk.get(AP.week_of(since)),
+          (AP.runs_at_switches(tail), want_sw))
+    check(n + ": own_log() with no since keeps all 1204 valid records in append order",
+          len(full) == 1204 and full[0]["at"] == AP.iso(old_t0) and full[-1]["at"] == AP.iso(in_win), len(full))
+
+
 def main():
-    for t in (t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
