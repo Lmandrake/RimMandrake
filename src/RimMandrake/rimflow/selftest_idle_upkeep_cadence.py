@@ -313,6 +313,15 @@ def t_page_trigger_ignores_a_game_lock_clock():
     ok("a game lock held one minute longer leaves the page trigger's sig unchanged",
        MD._reading_change_sig(rd(121, 52)) == MD._reading_change_sig(rd(122, 53)),
        {"a": MD._reading_change_sig(rd(121, 52)), "b": MD._reading_change_sig(rd(122, 53))})
+    # the same cause in two more texts of a `why`/`status`: a closed machine's live load figure and a run's age
+    closed = "pinned machine Archmagi is closed: Archmagi: %s per CPU (load %s, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)"
+    gone = "a run ended %d s ago; in-game visit 1 is read 180 s after the end"
+    sig = lambda why, status=None: MD._reading_change_sig({"mods": {"Alpha": {"decision": "wait", "why": why, "status": status or why}}})
+    ok("a machine load figure read again leaves the page trigger's sig unchanged",
+       sig(closed % ("1.31", "18.35")) == sig(closed % ("1.60", "22.47")), sig(closed % ("1.31", "18.35")))
+    ok("a run's age in seconds leaves the page trigger's sig unchanged", sig(gone % 65) == sig(gone % 151), sig(gone % 65))
+    ok("a closed machine that opens still changes the page trigger's sig",
+       sig(closed % ("1.31", "18.35")) != sig("no free Claude slots"))
     ok("a changed decision still changes the page trigger's sig",
        MD._reading_change_sig(rd(121, 52)) != MD._reading_change_sig(rd(121, 52, "launch")))
     ok("a different game lock holder still changes the page trigger's sig",

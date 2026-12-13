@@ -10022,10 +10022,21 @@ def _read_prev_reading(path):
     return (got, None) if isinstance(got, dict) else (None, "not a dict")
 
 
-# The game lock's own clock in a `why`: "HELD by BENCH since 23:39 PST (121 min)". The count grows each minute, so a sig
-# that held it started a page build (33 s CPU) on every tick while any mod waited on a held game; the clock time after
-# "since" stays, so a new holder still changes the sig (measured 2026-12-13 1:00 to 1:43 AM PST: 45 builds in an hour).
-_ELAPSED_MIN = re.compile(r" \(\d+ min\)")
+# The readings that a tick's `why` and `status` text carries and that move between ticks with no change of what the
+# tick decided: the game lock's clock ("HELD by BENCH since 23:39 PST (121 min)"), a run's age ("a run ended 65 s ago")
+# and a closed machine's live load ("1.31 per CPU (load 18.35, 14 CPUs)"). A sig that held them started a page build
+# (33 s CPU) on most ticks while any mod waited (measured 2026-12-13 1:00 to 2:12 AM PST: 45 builds in an hour). The
+# clock time after "since" and the line of the machine stay in the text, so a new holder or an opened machine still
+# changes the sig.
+_VOLATILE = ((re.compile(r" \(\d+ min\)"), ""),
+             (re.compile(r"\b\d+ s ago\b"), "S s ago"),
+             (re.compile(r"\d+\.\d+ per CPU \(load \d+(?:\.\d+)?, "), "N per CPU (load N, "))
+
+
+def _steady(text):
+    for rx, sub in _VOLATILE:
+        text = rx.sub(sub, text)
+    return text
 
 
 def _reading_change_sig(rd):
@@ -10036,8 +10047,9 @@ def _reading_change_sig(rd):
     for m, r in sorted((rd.get("mods") or {}).items()):
         if isinstance(r, dict):
             mods[m] = {k: r.get(k) for k in ("stage", "decision", "klass", "live", "why", "refused", "status", "unit")}
-            if isinstance(mods[m]["why"], str):
-                mods[m]["why"] = _ELAPSED_MIN.sub("", mods[m]["why"])
+            for k in ("why", "status"):
+                if isinstance(mods[m][k], str):
+                    mods[m][k] = _steady(mods[m][k])
     return {
         "enabled": rd.get("enabled"),
         "running_code": rd.get("running_code"),
