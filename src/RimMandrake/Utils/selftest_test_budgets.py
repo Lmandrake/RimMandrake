@@ -913,6 +913,46 @@ def t_tip_check_clears_its_alarm_on_green():
         later, _ = run_tip(clone, [])
         ok(later["moved"] and "check_a.py" in later["green"], "the later tip runs the check green")
         ok(len(cleared) == 1, "a later green does not clear the same alarm again: %s" % cleared)
+
+    # Ejection with no commit item falls back to filing/reopening the check's fix ticket: the check must enter
+    # state["alarmed"] so the next green tip (holding the revert) writes the clear note once, letting the ticket
+    # close --ring-class true-reading.
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    land(clone, "bad", "unattached commit that breaks check_a")
+    seen, alarms, tickets, ej_cleared = {}, [], [], []
+    with mock.patch.object(TC, "clear", side_effect=lambda top, t, why, say=print: ej_cleared.append((t, why))):
+        r1, out1 = run_tip(clone, alarms, tickets, eject_hooks=eject_hooks(seen, item=None))
+        up = origin_tip(clone)
+        ok((r1.get("ejected") or {}).get("check_a.py"), "ejection lands without a commit item: %s" % out1[-400:])
+        ok(not alarms and not seen["reopen"] and [t for t, _ in tickets] == ["check_a.py"],
+           "fallback ejection files the check's fix ticket with no alarm: alarms=%s tickets=%s" % (alarms, tickets))
+        st1 = json.load(open(os.path.join(ROOT, "tip-check", "state.json")))
+        ok("check_a.py" in (st1.get("alarmed") or {}),
+           "fallback ejection marks the check alarmed so its fix ticket will be cleared on green: %s" % st1.get("alarmed"))
+        ok(ej_cleared == [], "no clear before the reverted tip is checked green: %s" % ej_cleared)
+        r2, out2 = run_tip(clone, alarms, tickets, eject_hooks=eject_hooks(seen, item=None))
+        ok(r2["moved"] and VP.sha(ROOT) == up and [t for t, _ in ej_cleared] == ["check_a.py"]
+           and up[:12] in ej_cleared[0][1],
+           "the green reverted tip clears the fallback fix ticket once: cleared=%s %s" % (ej_cleared, out2[-400:]))
+        level(clone)
+        land(clone, "still good", "later green change after ejection clear")
+        r3, _ = run_tip(clone, alarms, tickets, eject_hooks=eject_hooks(seen, item=None))
+        ok(r3["moved"] and len(ej_cleared) == 1, "a later green does not clear the fallback fix ticket again: %s" % ej_cleared)
+
+    # Ejection WITH a commit item reopens that item rather than the check's fix ticket, so no fix-ticket clear runs.
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    land(clone, "bad", "RIMMANDRAKE_FIX_THE_BREAKING_THING_HERE: item-owned break")
+    seen_owned, owned_tickets, owned_cleared = {}, [], []
+    with mock.patch.object(TC, "clear", side_effect=lambda top, t, why, say=print: owned_cleared.append((t, why))):
+        r_own, _ = run_tip(clone, [], owned_tickets, eject_hooks=eject_hooks(seen_owned))
+        ok((r_own.get("ejected") or {}).get("check_a.py") and not owned_tickets,
+           "item-owned ejection reopens the commit's item, not the check's fix ticket")
+        r_own2, _ = run_tip(clone, [], owned_tickets, eject_hooks=eject_hooks(seen_owned))
+        ok(r_own2["moved"] and owned_cleared == [],
+           "item-owned ejection writes no fix-ticket clear on green: %s" % owned_cleared)
+
     ok(TC.CLEARED_PREFIX == "ops_watch: cleared at", "the clear note has the prefix that rimflow reads as a clear reading")
 
 

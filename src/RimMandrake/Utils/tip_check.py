@@ -827,7 +827,8 @@ def _eject(top, root, state, reading, brk, tests, pending, rows, tip, known, say
     else:
         for t in tests:                     # no item of the commit: the fix ticket of the check, as today
             try:
-                ticket_fn(top, t, text, say=say, tip=tip)
+                if ticket_fn(top, t, text, say=say, tip=tip):
+                    state.setdefault("alarmed", {})[t] = fix_item(t)
             except TicketNotFiled:
                 reading["unrecorded"].append(t)
     log("TIP CHECK EJECT: ejected %s (item %s, %s) for %s; revert %s on origin/main. The way back: revert the revert, "
