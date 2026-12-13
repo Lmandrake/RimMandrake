@@ -12475,3 +12475,14 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `cc9dfd8d7 -> 6fc8f0803`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 2 open: `RIMMANDRAKE_READ_VISIT_FIX_25EB28E4C2_BESIDE_VISIT` and `RIMMANDRAKE_READ_VISIT_FIX_40363143ED_BESIDE_VISIT`, both already named and read in this log with `fresh_reader.py holds` RC=0 CLEAN and `mod_built.py check ExplosiveKnockback` RC=0 BUILT, while `visit_2/rows.jsonl` has now landed in `6fc8f0803c` and `visit_fix_reads.py holds` reads `OWED` RC=1 for both SHAs pending `visit_fix_reads.py complete`), brief print verified RC=0 on `RIMMANDRAKE_READ_VISIT_FIX_25EB28E4C2_BESIDE_VISIT`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2657 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to seal `fix_reviews.jsonl` for the two open visit-fix tickets whose source reads already hold.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_25EB28E4C2_BESIDE_VISIT   Sun Dec 13 02:14:13 PST 2026
+- files: design/concepts/ExplosiveKnockback/version/in_game/visit_2/fix_reviews.jsonl (sealing prior clean read; no reread of source files)
+- result: CLEAN
+- what: Sealed the prior outside-reviewer clean read of `25eb28e4c2` after `visit_2/rows.jsonl` landed. `fresh_reader.py holds` exited 0 and `mod_built.py check ExplosiveKnockback` read `BUILT`. Ran `visit_fix_reads.py complete ExplosiveKnockback 2 25eb28e4c2`. `visit_fix_reads.py holds` now reads `SOUND` (RC=0).
+- landed: main (`fix_reviews.jsonl` and this log entry)
+- machine: nothing
