@@ -251,14 +251,14 @@ def standing_storms(c):
     w = call(c, "jawa/weather_get")
     conds = w.get("conditions")
     if w.get("success") is not True or not isinstance(conds, list):
-        raise Stop(2, "the stage map's game conditions could not be read: %s" % str(w)[:300])
+        raise Stop(2, "the stage map's game conditions could not be read: %s" % str(w))
     defs = sorted({str(x.get("def")) for x in conds if isinstance(x, dict) and x.get("def") and x.get("affectsThisMap") is not False})
     if not defs:
         return []
     r = call(c, "jawa/read_paths", reads=json.dumps([{"of": "def:GameConditionDef/" + d, "path": "conditionClass"} for d in defs]))
     vals = r.get("values")
     if not isinstance(vals, list) or len(vals) != len(defs) or any(not isinstance(v, dict) or v.get("state") != "ok" for v in vals):
-        raise Stop(2, "the class of the stage map's game conditions %s could not be read: %s" % (defs, str(r)[:300]))
+        raise Stop(2, "the class of the stage map's game conditions %s could not be read: %s" % (defs, str(r)))
     return [d for d, v in zip(defs, vals) if str(v.get("v")) in STORM_CLASSES]
 
 
@@ -269,12 +269,12 @@ def drop_map_on(c, tile, home):
     r = call(c, "jawa/read_paths", reads=json.dumps([{"of": "game", "path": "maps.Count"}]))
     v = (r.get("values") or [{}])[0]
     if v.get("state") != "ok":
-        raise Stop(2, "the game's maps could not be counted: %s" % str(r)[:300])
+        raise Stop(2, "the game's maps could not be counted: %s" % str(r))
     n = int(float(v.get("v")))
     r = call(c, "jawa/read_paths", reads=json.dumps([{"of": "game", "path": "maps[%d].info.parent.tile.tileId" % i} for i in range(n)]))
     vals = r.get("values") or []
     if len(vals) != n or any(x.get("state") != "ok" for x in vals):
-        raise Stop(2, "the tiles of the game's maps could not be read: %s" % str(r)[:300])
+        raise Stop(2, "the tiles of the game's maps could not be read: %s" % str(r))
     at = [i for i, x in enumerate(vals) if int(float(x.get("v"))) == tile]
     if len(at) != 1:
         raise Stop(1, "%d map(s) stand on tile %d: none is dropped" % (len(at), tile))
