@@ -551,12 +551,15 @@ def t_kept_files_across_ticks():
             with TS.scope(kept_dir=kd):
                 check(MB._scan_base(mods)["a.one"]["name"] == "One by Steam",
                       "the same folder read with no trust (a deploy's Mods folder) sees the change at once")
-            now = time.time()
-            with TS.scope(kept_dir=kd):
-                MB._scan_base(mods, trust_s=900)            # stamps the entry again
-            with patch.object(time, "time", lambda: now + 901), TS.scope(kept_dir=kd):
+            with patch.object(time, "time", return_value=1000), TS.scope(kept_dir=kd):
+                MB._scan_base(mods, trust_s=900)
+            with open(about, "w") as f:
+                f.write("<ModMetaData><packageId>a.one</packageId><name>One after the Steam update</name></ModMetaData>")
+            parses_before_expiry = len(parsed)
+            with patch.object(time, "time", return_value=1901), TS.scope(kept_dir=kd):
                 late = MB._scan_base(mods, trust_s=900)
-            check(late["a.one"]["name"] == "One by Steam", "an About.xml is stat'ed and read again once its window is over")
+            check(late["a.one"]["name"] == "One after the Steam update" and len(parsed) == parses_before_expiry + 1,
+                  "a changed About.xml is read again once its trust window is over")
         finally:
             MB.read_about = real
         # the asserted-checks record
