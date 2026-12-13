@@ -3,13 +3,16 @@
      Sizes and counts come from RM_KnockbackShowPlan (offline-tested); the times below are the look, the live scene
      sc_blast_show's and the art judge's to read. Every texture is our own art (design §6), made by the art pipeline and
      installed by `art install` under Textures/Things/Mote/RM_KnockbackBlast/; the ripple alone uses the game's own
-     distortion textures, as the design says (§3.6, "Art: none"). -->
+     distortion textures, as the design says (§3.6, "Art: none").
+     The light flecks (flash, fireball, sparks) are drawn on layer Gas, one above MoteOverhead: a building the blast destroys
+     throws the game's white dust puffs (DustPuffThick, alpha-blended, MoteOverhead), which on the same layer were drawn over
+     the white-hot flash as flat grey sheets (in-game visit 2 of 0.3.0; selftest_explosiveknockback_flash_layer.py). -->
 <Defs>
 
   <!-- the white-hot disc that outshines the scene for a few frames (§3.1), drawn additive as vanilla's ExplosionFlash -->
   <FleckDef ParentName="FleckBase">
     <defName>RM_KnockbackBlastFlash</defName>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <altitudeLayer>Gas</altitudeLayer>
     <fadeInTime>0</fadeInTime>
     <solidTime>0.06</solidTime>
     <fadeOutTime>0.14</fadeOutTime>
@@ -22,7 +25,7 @@
   <!-- fireball lobes that swell fast, slow, darken and break up (§3.2) -->
   <FleckDef ParentName="FleckBase_RandomGraphic">
     <defName>RM_KnockbackBlastFireball</defName>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <altitudeLayer>Gas</altitudeLayer>
     <fadeInTime>0.03</fadeInTime>
     <solidTime>0.22</solidTime>
     <fadeOutTime>0.6</fadeOutTime>
@@ -38,7 +41,7 @@
   <!-- bright streaks that fly out and drop (§3.3) -->
   <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
     <defName>RM_KnockbackBlastSpark</defName>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <altitudeLayer>Gas</altitudeLayer>
     <fadeInTime>0</fadeInTime>
     <solidTime>0.25</solidTime>
     <fadeOutTime>0.3</fadeOutTime>

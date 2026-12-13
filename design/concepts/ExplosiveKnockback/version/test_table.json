@@ -3270,6 +3270,45 @@
    "partial": null,
    "cheaper_why": "no offline reading draws the map; one paused map, two spawned scars and four captures decide it in seconds",
    "command": "python.exe src\\RimMandrake\\ExplosiveKnockback\\proof\\scar_section_corner.py --out D:\\RimTest\\data\\scratch\\scar_corner"
+  },
+  "T_FLASH_LAYER_OFFLINE": {
+   "id": "T_FLASH_LAYER_OFFLINE",
+   "stage": "2",
+   "kind": "offline",
+   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_flash_layer.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_flash_layer.py",
+   "observes": "the show's light flecks (flash, fireball, sparks) are drawn on a layer above MoteOverhead and below LightingOverlay, so the game's dust puffs of a destroyed building are not drawn over the flash as flat grey",
+   "reads": [
+    "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_flash_layer.py",
+    "src/RimMandrake/ExplosiveKnockback/Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml"
+   ],
+   "repair": {
+    "at": "2026-12-13",
+    "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE",
+    "check": "new: the art judge of visit 2 refused blast_show_fire_and_flash (ied_soil_fire flat light grey)",
+    "red": "FAIL (rc 1) on the parent defs: 3 of 3 light flecks on MoteOverhead",
+    "green": "PASS (rc 0) on the fix: 3 light flecks on Gas"
+   }
+  },
+  "sc_ied_flash_dust": {
+   "id": "sc_ied_flash_dust",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/ExplosiveKnockback/proof/ied_flash_dust.py",
+   "entry": "ied_flash_dust.py",
+   "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE",
+   "scene": "sc_blast_show",
+   "observes": "ten IED blasts on cleared ground, each captured at once: the share of flat light-grey pixels (the game's building dust drawn over the flash) is at most 0.3% in every blast (PASS), 2% or more in any (FAIL), between: UNDECIDED, a look decides; a blast with under 20% near-white pixels showed no flash: UNMEASURED",
+   "reads": [
+    "src/RimMandrake/ExplosiveKnockback/proof/ied_flash_dust.py",
+    "src/RimMandrake/ExplosiveKnockback/Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml"
+   ],
+   "why_game": "which fleck the game draws over which is only seen in a rendered frame",
+   "why_full_list": null,
+   "entry_exists": true,
+   "partial": null,
+   "cheaper_why": "no offline reading draws the flecks; one paused map, ten blasts and ten captures decide it in under a minute",
+   "command": "python.exe src\\RimMandrake\\ExplosiveKnockback\\proof\\ied_flash_dust.py --out D:\\RimTest\\data\\scratch\\ied_dust --z 110"
   }
  },
  "bars": [
@@ -4564,12 +4603,15 @@
    "proves_at": "6",
    "decides": [
     "T_BLAST_SHOW_OFFLINE",
-    "sc_blast_show"
+    "sc_blast_show",
+    "T_FLASH_LAYER_OFFLINE",
+    "sc_ied_flash_dust"
    ],
    "supports": [],
    "held": [],
    "offline_decides": [
-    "T_BLAST_SHOW_OFFLINE"
+    "T_BLAST_SHOW_OFFLINE",
+    "T_FLASH_LAYER_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
