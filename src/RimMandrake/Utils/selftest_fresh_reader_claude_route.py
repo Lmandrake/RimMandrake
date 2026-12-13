@@ -183,8 +183,31 @@ class RouteCases(Fixture):
                                 router_fx={"router_binds": True, "skip_git_makers": True,
                                            "router_route": lambda req: open_route("Codex", B.READER_MODEL)})
 
+    def test_an_unbound_route_still_obeys_the_accounts_leave_line(self):
+        """The danger (SteveDesktop, 2026-12-13, 1:08 to 5:08 AM PST): the router does not bind there, the unbound route
+        asked nobody, and 17 fresh reads ran on Codex while the account plan read `NO: codex has 1% left, at or under
+        its 25% line`. With the router off, the plan's own answer for the reader's account decides the route."""
+        asked = []
+
+        def plan(account):
+            asked.append(account)
+            import account_plan as AP
+            return {"codex": (AP.NO, "NO: codex has 1% left, at or under its 25% line"),
+                    "agy": (AP.OK, "OK: agy has room")}.get(account, (AP.COULD_NOT_LOOK, "COULD NOT LOOK: no plan"))
+        fx = {"router_binds": False, "plan_answer": plan}
+        with self.assertRaises(B.CouldNotLook) as cm:
+            FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex", router_fx=fx)
+        self.assertIn("25% line", str(cm.exception))
+        self.assertIn("account plan", str(cm.exception))
+        got = FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini", router_fx=fx)
+        self.assertFalse(got["bound"])
+        self.assertEqual(asked, ["codex", "agy"])
+        # a plan that cannot be read is no verdict: the route stays open (codex_advice.gate's rule for Codex callers)
+        fx2 = {"router_binds": False, "plan_answer": lambda account: (2, "COULD NOT LOOK: no plan file")}
+        self.assertFalse(FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex", router_fx=fx2)["bound"])
+
     def test_with_the_router_off_the_unbound_order_is_codex_gemini_claude(self):
-        fx = {"router_binds": False}
+        fx = {"router_binds": False, "plan_answer": lambda account: (0, "OK")}
         got = [FR.route_fresh_read(self.root, self.sha, self.paths, provider=p, router_fx=fx) for p in FR.PROVIDERS]
         self.assertEqual([r["provider"] for r in got], ["Codex", "Gemini", "Claude"])
         self.assertEqual(got[2]["model"], CLAUDE_MODEL)

@@ -361,6 +361,22 @@ def provider_model(provider):
     return beside.READER_MODEL
 
 
+def _plan_answer(account):
+    """-> (account_plan OK | NO | COULD_NOT_LOOK, one line): `./acct can-use <account>` from the last timed pass's
+    reading. A test child that names no plan folder of its own never reads the live plan (agent_runner.plan_answer's
+    rule); a plan that broke is could not look, by name."""
+    utils = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import account_plan as AP
+    if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
+        return AP.COULD_NOT_LOOK, "COULD NOT LOOK: selftest child: the live account plan is not read"
+    try:
+        return AP.meter_answer(account)
+    except Exception as e:  # noqa: BLE001
+        return AP.COULD_NOT_LOOK, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
+
+
 def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=None, router_fx=None, provider="codex"):
     """Ask the work router for a blind fresh-reader route of `provider` ("codex", "gemini" or "claude") when `router.binds` is on
     (Step 3).
@@ -402,6 +418,19 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
     else:
         on, why = WR.router_binds_on({k: rfx[k] for k in ("on_stevedesktop",) if k in rfx} or None)
     if not on:
+        # No router decides here, so the account plan's own answer does: an unbound Codex or Gemini route at or under
+        # its account's leave line is closed, and the read goes to the next provider. On SteveDesktop the router never
+        # binds (router_binds_on), and 17 fresh reads ran on Codex there on 2026-12-13, 1:08 to 5:08 AM PST, while
+        # `./acct can-use codex` read NO (1% left, line 25%). A plan that cannot be read is no verdict: the route stays
+        # open. A caller that injects `router_binds` and no `plan_answer` (a test) reads no live plan.
+        account = {"codex": "codex", "gemini": "agy"}.get(provider)
+        ask = rfx.get("plan_answer") or (None if "router_binds" in rfx else _plan_answer)
+        if account and ask:
+            import account_plan as AP
+            rc, line = ask(account)
+            if rc == AP.NO:
+                raise beside.CouldNotLook("%s is closed by the account plan with the router off (%s): %s" % (
+                    provider.capitalize(), why, line))
         return {
             "bound": False, "provider": provider.capitalize(), "model": model, "effort": None,
             "machine": None, "account": {"codex": "codex", "gemini": "agy"}.get(provider), "session": None, "blind": True,
