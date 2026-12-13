@@ -1,0 +1,211 @@
+{
+  "classifications": {
+    "A": "Kludged",
+    "B": "Original",
+    "C": "Refurbished",
+    "D": "Wrecked"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Clearly Kludged: rusted battered chassis with crooked corrugated tin lashed by dirty cloth over the torn trough corner, exposed gear/pump tied with rags and orange bypass hose, sagging torn cloth under crooked hazard straps, dry cracked soil with weeds; cold/unlit, painterly without outlines, clean alpha and fixed ~35deg south perspective."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Freshly redrawn shared static 7x3 factory tray with crisp recessed steel pit, twin track-pad pairs, hazard border, and 5 south-facing arrows on the bottom rim; proper south perspective, cold/unlit, clean alpha with no backdrop or halo."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Seats cleanly inside the 7x3 footprint beside the vanilla human with no clipping or overflow; kludged patches (corrugated tin, orange hose, strapped rag) remain clearly readable at 32px/cell."
+        }
+      },
+      "north": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn north view in fixed camera (bent slatted front at top, trough and backplate toward south); retains obvious kludged defects with corrugated tin lashed by rags, exposed rag-tied pump with orange hose, torn cloth under hazard straps, and chipped rear edge; clean alpha, cold/unlit."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn shared north tray with 5 upward arrows on the north rim while preserving the fixed-camera top inner recess shadow (not a 180deg rotation); clean alpha and scale."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 7x3 footprint at matching scale to south; kludged silhouette and pale/orange makeshift patches read clearly at 32px/cell."
+        }
+      },
+      "east": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn 3x7 east view showing south end-drums end-on, vertical soil trough with lashed corrugated tin, rag-strapped cloth over the east slatted hood, and rag-tied pump with orange hose; fixed camera preserved, clean alpha, cold/unlit."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn shared 3x7 east tray with 6 east-pointing arrows along the right rim, horizontal track pads, and fixed-camera north inner shadow (not rotated); clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 3x7 footprint beside the vanilla human with exact proportion match to south/north; clear kludged readability at 32px/cell."
+        }
+      }
+    },
+    "B": {
+      "south": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Freshly redrawn Smelter-quality Original: clean brushed steel trough with rich soil, crisp olive-green drive housings with recessed cold metallic copper coils (unlit, matching Pristine Smelter coils), and intact slatted front hood; painterly shading with no heavy outlines, clean alpha, fixed south perspective."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Shared clean 7x3 factory tray matches Original's steel finish seamlessly; 5 south-facing arrows, proper fixed-camera pit depth, clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 7x3 footprint at accurate human scale; crisp silver/olive/dark-soil bands read sharply at 32px/cell with no grey mud."
+        }
+      },
+      "north": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn north view with slatted hood at top, olive housings behind, soil trough and smooth brushed-steel rear skirt toward camera; fixed camera and lighting preserved, cold/unlit, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Shared north tray with 5 north-facing arrows on the top rim and consistent fixed-camera recess depth; clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 7x3 footprint with exact scale match to south; unmistakable crisp Original finish at 32px/cell."
+        }
+      },
+      "east": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn 3x7 east view showing vertical trough on west, olive housings and cold metallic copper coils in center, intact slatted hood on east, and twin circular olive-shrouded end-drums facing camera at south; fixed camera, no outlines, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Shared 3x7 east tray with 6 east-pointing arrows and fixed-camera shading; clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 3x7 footprint at matching scale to south/north; crisp industrial bands read cleanly at 32px/cell."
+        }
+      }
+    },
+    "C": {
+      "south": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Strong Refurbished craft: competent permanent wrong-tech repair with weld-beaded riveted steel corner patch, stitched brown leather/canvas roller on bolted brackets, and cast-iron pump with copper piping, brass unions, analog pressure gauge, and unlit glass oil cup; distinct from Original, cold/unlit, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Shared 7x3 south static tray permitted by layer contract; clean alpha, fixed perspective, 5 south-facing arrows."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 7x3 footprint at true scale; leather roller, copper/iron pump, and riveted patch distinguish Refurbished clearly from Original and Kludged at 32px/cell."
+        }
+      },
+      "north": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn north view in fixed camera showing full-width stitched leather roller at north, weld-beaded riveted trough patch, cast-iron/copper pump with unlit dial gauge, and riveted rear patch plates; painterly, cold/unlit, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Shared 7x3 north static tray with 5 north-facing arrows and fixed-camera recess; clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 7x3 footprint; warm brown leather roller and copper/iron pump read clearly and distinctly at 32px/cell."
+        }
+      },
+      "east": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn 3x7 east view matching B's chassis with twin south end-drums, riveted trough end-patch, vertical copper pipe run into iron/brass pump with unlit gauge, and full-length stitched leather roller along east; clean alpha, cold/unlit."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Shared 3x7 east static tray with 6 east-pointing arrows and fixed-camera recess; clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside the 3x7 footprint at matching scale; leather roller and copper pipe separate Refurbished cleanly from all other grades at 32px/cell."
+        }
+      }
+    },
+    "D": {
+      "south": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Unmistakably Wrecked: jagged missing top-left trough corner, dry cracked soil with dead weeds, smashed right housing exposing broken gears and snapped red wires, gaping cavity in front slatted hood, heavy rust; cold/unlit, no smoke/fire, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Matching newly ruined 7x3 south tray with torn-out top-left corner, faded rusted hazard stripes, cracked pit floor with hole exposing sub-beams, and 5 south arrows; fixed camera, clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Baked static composite aligns upper and tray corner tears cleanly so ground shows through; fits inside 7x3 footprint and reads immediately as dead/broken at 32px/cell."
+        }
+      },
+      "north": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn ruined north view with torn-out north slat section, smashed gear housing with snapped wires, broken left trough wall, dry cracked soil, and fractured rear skirt; fixed camera, cold/unlit, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Ruined 7x3 north tray with torn top-left corner, cracked floor cavity, faded hazard border, and proper fixed-camera top shadow; minor quirk of extra downward triangles on the south inner lip is 100% occluded in the baked static composite."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside 7x3 footprint with clear broken silhouette and dark interior voids at 32px/cell; occluded base lip quirk is invisible in the final baked graphic."
+        }
+      },
+      "east": {
+        "upper": {
+          "verdict": "KEEP",
+          "reason": "Independently drawn ruined 3x7 east view with chewed-out upper-left trough wall, huge jagged middle-right cavity showing bent struts, and smashed south-right end-drum with broken gears and snapped wires; fixed camera, cold/unlit, clean alpha."
+        },
+        "base": {
+          "verdict": "KEEP",
+          "reason": "Matching ruined 3x7 east tray with torn top-left corner, central floor hole exposing sub-frame, faded hazard stripes, and 6 east arrows; fixed camera, clean alpha."
+        },
+        "composite": {
+          "verdict": "KEEP",
+          "reason": "Fits cleanly inside 3x7 footprint at matching scale; missing corner and large dark structural cavities read unmistakably as Wrecked at 32px/cell."
+        }
+      }
+    }
+  },
+  "one_machine": "PASS \u2014 All four grades and all three facings share the same coherent 3D Autofarmer architecture (soil trough, twin olive drive housings with recessed coils, slatted/roller front hood, twin cylindrical end-drums seen end-on in east, seated in a 7x3/3x7 hazard-framed bay) with consistent proportions and scale beside the vanilla human.",
+  "grade_distinction_at_32": "PASS \u2014 All four grades separate clearly at 32px/cell with strong value/shape contrast and no grey mud: D (Wrecked) breaks silhouette with torn corner, faded border, and dark holes; A (Kludged) pops with pale lashed corrugated tin, sagging strapped rags, and bright orange hose; C (Refurbished) shows warm brown stitched leather roller, copper pipe/brass fittings, and welded steel patches; B (Original) reads as crisp factory brushed steel, olive housings, rich soil, and sleek dark slats.",
+  "concerns": [
+    "D north static tray includes 5 downward arrows on the south inner rim in addition to the 5 upward arrows on the north inner rim; non-blocking because Wrecked uses the baked static composite where the south inner rim is completely covered by the upper.",
+    "Minor cross-facing soil dressing variation: C south/north troughs show small dry grass tufts while C east shows clean soil; A north soil looks richer/less cracked than A south/east. Non-blocking per dropped cross-facing correspondence and clear grade readability.",
+    "Shared static tray beneath A (Kludged) and C (Refurbished) is noticeably cleaner/brighter than the weathered uppers, which is explicitly permitted by the shared-foundation layer contract and still reads cleanly in all composites."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_A_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_A_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_A_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_B_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_B_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_B_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_C_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_C_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_C_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_D_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_D_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/judge_D_east.png"
+  ]
+}

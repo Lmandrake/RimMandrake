@@ -1,0 +1,309 @@
+{
+  "generator": "builtin image_gen",
+  "outputs": [
+    {
+      "grade_facing": "Pristine_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-8a81376b-a97b-4633-92d5-1b77b92024cf.png",
+      "prompt": "Pristine_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": true,
+      "sha256": "2957afd34a897e17ee2292d891cc8694651a2e3c93aff729e5474db261f18f14"
+    },
+    {
+      "grade_facing": "Pristine_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-059963b1-c405-4404-84af-4eb77a90b742.png",
+      "prompt": "Pristine_north.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": true,
+      "sha256": "dd8bbe2d97aeca648adfa14bf37f82391b4ffc6363a181910abd9d5d11d9417c"
+    },
+    {
+      "grade_facing": "Pristine_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-9260f1a7-5164-42d3-8a0e-38c31b32a11b.png",
+      "prompt": "Pristine_east.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        627,
+        1254
+      ],
+      "base_cut": [
+        627,
+        0,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": true,
+      "sha256": "87f6d964c9bea91f79bfbd8a4688362d79c58b8215722b32be7c312827ac5c25"
+    },
+    {
+      "grade_facing": "Wrecked_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-0d5780d3-f47c-4947-8e48-fd47ee10f32a.png",
+      "prompt": "Wrecked_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": true,
+      "sha256": "6ed15ef063800066a9817197688ece9b62d03e84714ce890a9356054401d88ba"
+    },
+    {
+      "grade_facing": "Wrecked_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d314610d-1c45-43ca-abde-d320cb69d966.png",
+      "prompt": "Wrecked_north.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": true,
+      "sha256": "f5e373841f6ca9bcefa9d15fdd31621be5224b6c57e12129d94da307e0bbcbca"
+    },
+    {
+      "grade_facing": "Wrecked_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-c6c85ffc-8137-44dc-92bc-572146bb4eef.png",
+      "prompt": "Wrecked_east.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        627,
+        1254
+      ],
+      "base_cut": [
+        627,
+        0,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": true,
+      "sha256": "d60a3733133bba6134f90ddd245a896b658ab53d94473f4c48a5450f409eaf0c"
+    },
+    {
+      "grade_facing": "Kludged_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d3f5f16e-30bd-41c3-b317-d7880925f1d0.png",
+      "prompt": "Kludged_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": false,
+      "sha256": "d67fc5ab36cfed415219712b8c94de69479fa9cf59ec6ebf6a2b77ee34c38665"
+    },
+    {
+      "grade_facing": "Kludged_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-1f8f7562-4048-4dcf-9892-c4510e3d4ae7.png",
+      "prompt": "Kludged_north.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": false,
+      "sha256": "690e55a995d4875cef49908275454ff25f273b81ab4587fcca5ddf238787dda9"
+    },
+    {
+      "grade_facing": "Kludged_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-046e881f-9d25-4f44-9e99-0ec21aa708ec.png",
+      "prompt": "Kludged_east.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        627,
+        1254
+      ],
+      "base_cut": [
+        627,
+        0,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": false,
+      "sha256": "1ff5c545cf127e365945d7b15a20cf424ecd8392093acfae22260289ad7271ff"
+    },
+    {
+      "grade_facing": "Refurbished_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-e8943b45-98d4-4785-89dd-2df5ef574382.png",
+      "prompt": "Refurbished_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": false,
+      "sha256": "9c84d6080350aa96984ecf57cef7c58e36059750937568b1a1e0d14e5ed5c616"
+    },
+    {
+      "grade_facing": "Refurbished_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-acf1ddc9-af86-4942-9fab-6957e7c05a5a.png",
+      "prompt": "Refurbished_north.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "base_cut": [
+        0,
+        627,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": false,
+      "sha256": "fbb329715f1aaf37156743e515166d4a4e0995677a999c232c3afb6fd7b62250"
+    },
+    {
+      "grade_facing": "Refurbished_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-66aa7db6-cfa8-4e99-9ced-04c24292aac6.png",
+      "prompt": "Refurbished_east.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "upper_cut": [
+        0,
+        0,
+        627,
+        1254
+      ],
+      "base_cut": [
+        627,
+        0,
+        1254,
+        1254
+      ],
+      "selected": true,
+      "upper_selected": true,
+      "base_selected": false,
+      "sha256": "c6e87afc1544a17c0e4c31302025e98b4e24a5a7e9e05fdc80f929de5d4c6485"
+    }
+  ],
+  "layers": "Each single-view generation redraws moving upper and static base separately in a square layout sheet; each cut has native pixels above final layer resolution. No borrowed donor pixels are installed.",
+  "conform": "conform_sprite.py mask-overlap placement; Kludged east uses bounded box placement to preserve projecting rag edge; Refurbished north uses existing Source/fit_sprite.py --inside bounded two-axis correction",
+  "west": "horizontal mirror of authored east for each upper/base grade",
+  "actual_layer_binding": "Kludged, Refurbished and Original moving uppers all draw over the newly authored common Base_Pristine view through a same-path static texture override. Wrecked primary PNG is the complete static composite of its own new upper and Base_Wrecked. Unused Kludged/Refurbished base variants remain only in native raw layer sheets."
+}

@@ -1,0 +1,510 @@
+Pristine_south.png rc=0
+Autofarmer_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  96.6%   solid px 332,225
+  subject   894x379 at (1,3)  aspect 2.359
+  centroid  (448,193)
+  alpha mix clear 3.43% | fringe 0.01% | mid 0.50% | solid 96.05%
+  corners   [0, 0, 0, 0]
+  sha256    a38fe6cb62e861d0
+
+Pristine_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  94.7%   solid px 325,943
+  subject   894x375 at (1,3)  aspect 2.384
+  centroid  (448,191)
+  alpha mix clear 4.34% | fringe 0.93% | mid 1.07% | solid 0.33%
+  corners   [0, 0, 0, 0]
+  sha256    6b33fda639d459a2
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   0.93% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 28/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+Pristine_north.png rc=0
+Autofarmer_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  94.1%   solid px 323,718
+  subject   896x369 at (0,5)  aspect 2.428
+  centroid  (447,187)
+  alpha mix clear 5.91% | fringe 0.00% | mid 0.49% | solid 93.59%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    3fa04f0b889fea3f
+
+Pristine_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  91.9%   solid px 316,201
+  subject   896x364 at (0,4)  aspect 2.462
+  centroid  (448,185)
+  alpha mix clear 6.94% | fringe 1.16% | mid 0.82% | solid 0.04%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    9a272abe45a0dbcd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.16% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_east.png rc=0
+Autofarmer_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  93.3%   solid px 321,024
+  subject   378x894 at (3,1)  aspect 0.423
+  centroid  (190,438)
+  alpha mix clear 6.68% | fringe 0.02% | mid 0.71% | solid 92.58%
+  corners   [0, 0, 0, 0]
+  sha256    86a7571730831fbe
+
+Pristine_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  91.8%   solid px 315,728
+  subject   373x894 at (6,0)  aspect 0.417
+  centroid  (191,441)
+  alpha mix clear 6.67% | fringe 1.56% | mid 0.74% | solid 0.22%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: top
+  sha256    ebaf84f06f97d51d
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.56% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   subject touches the canvas edge (top) where the reference does not - the art may be clipped.
+
+Pristine_west.png rc=0
+Autofarmer_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  93.3%   solid px 321,024
+  subject   378x894 at (3,1)  aspect 0.423
+  centroid  (193,438)
+  alpha mix clear 6.68% | fringe 0.02% | mid 0.71% | solid 92.58%
+  corners   [0, 0, 0, 0]
+  sha256    08756342bdb6ed8b
+
+Pristine_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  91.8%   solid px 315,728
+  subject   373x894 at (5,0)  aspect 0.417
+  centroid  (192,441)
+  alpha mix clear 6.67% | fringe 1.56% | mid 0.74% | solid 0.22%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: top
+  sha256    76c730cfacea2a05
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.56% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   subject touches the canvas edge (top) where the reference does not - the art may be clipped.
+
+Wrecked_south.png rc=0
+complete_ref_south.png
+  canvas    896x384   aspect 2.333
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   896x384 at (0,0)  aspect 2.333
+  centroid  (448,192)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    cbc700050eddd63d
+
+Wrecked_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  96.8%   solid px 333,123
+  subject   894x384 at (1,0)  aspect 2.328
+  centroid  (457,195)
+  alpha mix clear 2.72% | fringe 0.46% | mid 0.74% | solid 90.75%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, top
+  sha256    8fbdc6d730601390
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.46% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_north.png rc=0
+complete_ref_north.png
+  canvas    896x384   aspect 2.333
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   896x384 at (0,0)  aspect 2.333
+  centroid  (448,192)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    12db59f69c5fc4d7
+
+Wrecked_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  98.1%   solid px 337,485
+  subject   896x384 at (0,0)  aspect 2.333
+  centroid  (448,192)
+  alpha mix clear 1.09% | fringe 0.82% | mid 0.76% | solid 89.03%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right, top
+  sha256    dbc0363bd7943cb6
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.82% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_east.png rc=0
+complete_ref_east.png
+  canvas    384x896   aspect 0.429
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   384x896 at (0,0)  aspect 0.429
+  centroid  (192,448)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    f206f1b0263b94b1
+
+Wrecked_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  94.1%   solid px 323,902
+  subject   384x887 at (0,2)  aspect 0.433
+  centroid  (196,444)
+  alpha mix clear 4.48% | fringe 1.38% | mid 0.81% | solid 84.73%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    8cd78b9a67d18615
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.38% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_west.png rc=0
+complete_ref_west.png
+  canvas    384x896   aspect 0.429
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   384x896 at (0,0)  aspect 0.429
+  centroid  (192,448)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    0082fc9a96e831df
+
+Wrecked_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  94.1%   solid px 323,902
+  subject   384x887 at (0,2)  aspect 0.433
+  centroid  (187,444)
+  alpha mix clear 4.48% | fringe 1.38% | mid 0.81% | solid 84.73%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    ae04ea426832d2e5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.38% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_south.png rc=0
+Autofarmer_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  96.6%   solid px 332,225
+  subject   894x379 at (1,3)  aspect 2.359
+  centroid  (448,193)
+  alpha mix clear 3.43% | fringe 0.01% | mid 0.50% | solid 96.05%
+  corners   [0, 0, 0, 0]
+  sha256    a38fe6cb62e861d0
+
+Kludged_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  92.1%   solid px 317,015
+  subject   888x379 at (1,3)  aspect 2.343
+  centroid  (450,193)
+  alpha mix clear 6.47% | fringe 1.39% | mid 0.97% | solid 0.04%
+  corners   [0, 0, 0, 0]
+  sha256    2694e028e535a395
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.39% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_north.png rc=0
+Autofarmer_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  94.1%   solid px 323,718
+  subject   896x369 at (0,5)  aspect 2.428
+  centroid  (447,187)
+  alpha mix clear 5.91% | fringe 0.00% | mid 0.49% | solid 93.59%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    3fa04f0b889fea3f
+
+Kludged_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  92.2%   solid px 317,350
+  subject   896x368 at (0,4)  aspect 2.435
+  centroid  (447,184)
+  alpha mix clear 5.81% | fringe 1.95% | mid 0.98% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    57a4b0c0cb8f49b6
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.95% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_east.png rc=0
+Autofarmer_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  93.3%   solid px 321,024
+  subject   378x894 at (3,1)  aspect 0.423
+  centroid  (190,438)
+  alpha mix clear 6.68% | fringe 0.02% | mid 0.71% | solid 92.58%
+  corners   [0, 0, 0, 0]
+  sha256    86a7571730831fbe
+
+Kludged_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  87.7%   solid px 301,813
+  subject   378x883 at (3,6)  aspect 0.428
+  centroid  (189,448)
+  alpha mix clear 9.61% | fringe 2.67% | mid 0.87% | solid 0.08%
+  corners   [0, 0, 0, 0]
+  sha256    1ea9a06226faa6b9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_west.png rc=0
+Autofarmer_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  93.3%   solid px 321,024
+  subject   378x894 at (3,1)  aspect 0.423
+  centroid  (193,438)
+  alpha mix clear 6.68% | fringe 0.02% | mid 0.71% | solid 92.58%
+  corners   [0, 0, 0, 0]
+  sha256    08756342bdb6ed8b
+
+Kludged_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  87.7%   solid px 301,813
+  subject   378x883 at (3,6)  aspect 0.428
+  centroid  (194,448)
+  alpha mix clear 9.61% | fringe 2.67% | mid 0.87% | solid 0.08%
+  corners   [0, 0, 0, 0]
+  sha256    8c2dcb53b6c366bb
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_south.png rc=0
+Autofarmer_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  96.6%   solid px 332,225
+  subject   894x379 at (1,3)  aspect 2.359
+  centroid  (448,193)
+  alpha mix clear 3.43% | fringe 0.01% | mid 0.50% | solid 96.05%
+  corners   [0, 0, 0, 0]
+  sha256    a38fe6cb62e861d0
+
+Refurbished_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  91.2%   solid px 313,742
+  subject   881x379 at (6,3)  aspect 2.325
+  centroid  (452,195)
+  alpha mix clear 7.54% | fringe 1.28% | mid 0.82% | solid 0.06%
+  corners   [0, 0, 0, 0]
+  sha256    9eda1c0ac241aa15
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.28% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_north.png rc=0
+Autofarmer_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  94.1%   solid px 323,718
+  subject   896x369 at (0,5)  aspect 2.428
+  centroid  (447,187)
+  alpha mix clear 5.91% | fringe 0.00% | mid 0.49% | solid 93.59%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    3fa04f0b889fea3f
+
+Refurbished_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  90.9%   solid px 312,843
+  subject   889x366 at (3,5)  aspect 2.429
+  centroid  (447,188)
+  alpha mix clear 7.82% | fringe 1.25% | mid 0.76% | solid 0.04%
+  corners   [0, 0, 0, 0]
+  sha256    8f64e735bac94278
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.25% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_east.png rc=0
+Autofarmer_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  93.3%   solid px 321,024
+  subject   378x894 at (3,1)  aspect 0.423
+  centroid  (190,438)
+  alpha mix clear 6.68% | fringe 0.02% | mid 0.71% | solid 92.58%
+  corners   [0, 0, 0, 0]
+  sha256    86a7571730831fbe
+
+Refurbished_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  89.4%   solid px 307,694
+  subject   362x894 at (14,0)  aspect 0.405
+  centroid  (194,440)
+  alpha mix clear 9.25% | fringe 1.32% | mid 0.77% | solid 0.05%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: top
+  sha256    312e6296818c2f83
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   subject touches the canvas edge (top) where the reference does not - the art may be clipped.
+
+Refurbished_west.png rc=0
+Autofarmer_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  93.3%   solid px 321,024
+  subject   378x894 at (3,1)  aspect 0.423
+  centroid  (193,438)
+  alpha mix clear 6.68% | fringe 0.02% | mid 0.71% | solid 92.58%
+  corners   [0, 0, 0, 0]
+  sha256    08756342bdb6ed8b
+
+Refurbished_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  89.4%   solid px 307,694
+  subject   362x894 at (8,0)  aspect 0.405
+  centroid  (189,440)
+  alpha mix clear 9.25% | fringe 1.32% | mid 0.77% | solid 0.05%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: top
+  sha256    906252c31be81902
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   subject touches the canvas edge (top) where the reference does not - the art may be clipped.
+
+Base_Pristine_south.png rc=0
+base_south.png
+  canvas    896x384   aspect 2.333
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   896x384 at (0,0)  aspect 2.333
+  centroid  (448,192)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    b1f018126960ac36
+
+Base_Pristine_south.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  98.2%   solid px 337,995
+  subject   883x384 at (6,0)  aspect 2.299
+  centroid  (447,192)
+  alpha mix clear 1.52% | fringe 0.25% | mid 0.80% | solid 0.25%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, top
+  sha256    ec60b8c5def49121
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.25% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Base_Pristine_north.png rc=0
+base_north.png
+  canvas    896x384   aspect 2.333
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   896x384 at (0,0)  aspect 2.333
+  centroid  (448,192)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    821fd9feb0d86eff
+
+Base_Pristine_north.png
+  canvas    896x384   aspect 2.333
+  alpha     yes
+  coverage  99.1%   solid px 340,939
+  subject   888x384 at (4,0)  aspect 2.312
+  centroid  (448,192)
+  alpha mix clear 0.90% | fringe 0.01% | mid 0.96% | solid 0.07%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, top
+  sha256    572e191306ef525c
+
+PASS  shippable against this reference
+
+Base_Pristine_east.png rc=0
+base_east.png
+  canvas    384x896   aspect 0.429
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   384x896 at (0,0)  aspect 0.429
+  centroid  (192,448)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    0773d3a01180d83a
+
+Base_Pristine_east.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  99.1%   solid px 341,021
+  subject   384x889 at (0,3)  aspect 0.432
+  centroid  (192,447)
+  alpha mix clear 0.79% | fringe 0.09% | mid 1.02% | solid 0.31%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    5e2d919746ebc9a4
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   0.09% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 44/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+Base_Pristine_west.png rc=0
+base_west.png
+  canvas    384x896   aspect 0.429
+  alpha     NO ALPHA CHANNEL
+  coverage  100.0%   solid px 344,064
+  subject   384x896 at (0,0)  aspect 0.429
+  centroid  (192,448)
+  alpha mix clear 0.00% | fringe 0.00% | mid 0.00% | solid 100.00%
+  corners   [255, 255, 255, 255]
+  touches   canvas edge: bottom, left, right, top
+  sha256    72bea85596b4ae46
+
+Base_Pristine_west.png
+  canvas    384x896   aspect 0.429
+  alpha     yes
+  coverage  99.1%   solid px 341,021
+  subject   384x889 at (0,3)  aspect 0.432
+  centroid  (191,447)
+  alpha mix clear 0.79% | fringe 0.09% | mid 1.02% | solid 0.31%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: left, right
+  sha256    b76567e4ab14b405
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   0.09% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 44/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.

@@ -1,0 +1,45 @@
+{
+  "donor_mod": "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415",
+  "donor_assembly": "1.7/Assemblies/VanillaFurnitureExpandedFactory.dll",
+  "donor_type": "VanillaFurnitureExpandedFactory.Building_Autofarmer",
+  "donor_method": "DrawAt",
+  "donor_static_fields": [
+    "AutofarmerBaseGraphic",
+    "AutofarmerMachineGraphic"
+  ],
+  "existing_patch_file": "src/RimMandrake/WreckedMachines/Source/RM_LevelPictures.cs",
+  "existing_patch_type": "RimMandrake.WreckedMachines.Patch_AutofarmerLevelPicture",
+  "existing_patch_methods": [
+    "Transpiler",
+    "MachineGraphic"
+  ],
+  "existing_test": "src/RimMandrake/WreckedMachines/selftest_wm_autofarmer_picture.py",
+  "upper_path": "Things/Building/Factories/Autofarmer/Autofarmer",
+  "base_path": "Things/Building/Factories/Autofarmer/AutofarmerBase",
+  "render_note": "Existing MachineGraphic selects any non-null def.graphic whose path differs from the donor static path; new Kludged, Refurbished and Original upper texPaths therefore work without C# changes. Preserve the same donor static Graphic object and its hardcoded path, overriding that base texture at the same Things/Building/Factories/Autofarmer/AutofarmerBase path in WreckedMachines, which loads after Factory. All three working grades share newly authored Base_Pristine foundation art. Wrecked is generic MapMeshOnly and draws its complete baked own upper plus Base_Wrecked texture. No C# or checks change.",
+  "view_canvases": {
+    "south": [
+      896,
+      384
+    ],
+    "north": [
+      896,
+      384
+    ],
+    "east": [
+      384,
+      896
+    ],
+    "west": [
+      384,
+      896
+    ]
+  },
+  "view_reuse": {
+    "west": "mirror east"
+  },
+  "common_base_source": "Base_Pristine_<facing>.png",
+  "common_base_target": "Things/Building/Factories/Autofarmer/AutofarmerBase_<facing>.png",
+  "static_wreck_source": "Wrecked_<facing>.png",
+  "static_wreck_construction": "Base_Wrecked_<facing>.png then alpha-over Upper_Wrecked_<facing>.png"
+}
