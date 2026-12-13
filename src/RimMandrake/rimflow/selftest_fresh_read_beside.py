@@ -176,6 +176,31 @@ class ReaderTests(unittest.TestCase):
         result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
         self.assertTrue(result.wasSuccessful(), "; ".join(str(f[0]) for f in result.failures + result.errors))
 
+    def _claude_route_cases(self, *classes):
+        """The Claude reader's promises are checked by Utils/selftest_fresh_reader_claude_route.py; each page promise of the
+        Claude route has its named test here, which runs those cases."""
+        import importlib
+        import sys
+        utils = str(Path(__file__).resolve().parent.parent / "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        mod = importlib.import_module("selftest_fresh_reader_claude_route")
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(getattr(mod, c)) for c in classes)
+        result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+        self.assertTrue(result.wasSuccessful(), "; ".join(str(f[0]) for f in result.failures + result.errors))
+
+    def test_when_codex_and_gemini_cannot_look_claude_reads(self):
+        self._claude_route_cases("RouteCases", "RealRouter", "TweakKeepsItsOwnClaudeReader")
+
+    def test_the_claude_reader_keeps_the_read_blind(self):
+        self._claude_route_cases("ClaudeTransport")
+
+    def test_the_claude_reader_runs_on_the_machine_the_router_names(self):
+        self._claude_route_cases("RealRouter", "ClaudeTransport")
+
+    def test_the_claude_repair_resumes_the_claude_session(self):
+        self._claude_route_cases("ClaudeRepair")
+
     def test_the_read_goes_to_the_other_reader_with_no_wait(self):
         self._gemini_route_cases("RouteCases")
 
@@ -1512,6 +1537,22 @@ def t_every_sealed_caller_gets_the_gemini_route():
     return ReaderTests("test_every_sealed_caller_gets_the_gemini_route")
 
 
+def t_when_codex_and_gemini_cannot_look_claude_reads():
+    return ReaderTests("test_when_codex_and_gemini_cannot_look_claude_reads")
+
+
+def t_the_claude_reader_keeps_the_read_blind():
+    return ReaderTests("test_the_claude_reader_keeps_the_read_blind")
+
+
+def t_the_claude_reader_runs_on_the_machine_the_router_names():
+    return ReaderTests("test_the_claude_reader_runs_on_the_machine_the_router_names")
+
+
+def t_the_claude_repair_resumes_the_claude_session():
+    return ReaderTests("test_the_claude_repair_resumes_the_claude_session")
+
+
 def t_a_withdrawn_finding_ends_the_read():
     return ReaderTests("test_a_withdrawn_finding_ends_the_read_without_a_repair")
 
@@ -1581,6 +1622,10 @@ def main():
         t_the_repair_goes_back_to_the_reader_that_sealed(),
         t_the_gemini_reader_runs_where_agy_is(),
         t_every_sealed_caller_gets_the_gemini_route(),
+        t_when_codex_and_gemini_cannot_look_claude_reads(),
+        t_the_claude_reader_keeps_the_read_blind(),
+        t_the_claude_reader_runs_on_the_machine_the_router_names(),
+        t_the_claude_repair_resumes_the_claude_session(),
         t_a_withdrawn_finding_ends_the_read(),
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
