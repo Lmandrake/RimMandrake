@@ -38,7 +38,19 @@ unset _d
 _rm_wsl_flag=${RM_WSL_INTEROP_FLAG:-/proc/sys/fs/binfmt_misc/WSLInterop}
 _rm_wsl_dir=${RM_WSL_DIR:-/run/WSL}
 _rm_proc_dir=${RM_PROC_DIR:-/proc}
-if [ -f "$_rm_wsl_flag" ] && { [ -z "${WSL_INTEROP:-}" ] || [ ! -S "${WSL_INTEROP:-}" ]; }; then
+_rm_inherited=${WSL_INTEROP:-}
+case "$_rm_inherited" in
+    "$_rm_wsl_dir"/*_interop)
+        _rm_pid=${_rm_inherited#"$_rm_wsl_dir"/}
+        _rm_pid=${_rm_pid%_interop}
+        case "$_rm_pid" in
+            ''|*[!0-9]*) ;;
+            *) if [ "$_rm_pid" -gt 2 ] && [ ! -d "$_rm_proc_dir/$_rm_pid" ]; then
+                   _rm_inherited=""
+               fi ;;
+        esac ;;
+esac
+if [ -f "$_rm_wsl_flag" ] && [ ! -S "$_rm_inherited" ]; then
     _rm_best=""
     _rm_best_pid=0
     for _rm_s in "$_rm_wsl_dir"/*_interop; do
@@ -56,7 +68,7 @@ if [ -f "$_rm_wsl_flag" ] && { [ -z "${WSL_INTEROP:-}" ] || [ ! -S "${WSL_INTERO
     [ -n "$_rm_best" ] && export WSL_INTEROP="$_rm_best"
     unset _rm_best _rm_best_pid _rm_s _rm_b _rm_pid
 fi
-unset _rm_wsl_flag _rm_wsl_dir _rm_proc_dir
+unset _rm_wsl_flag _rm_wsl_dir _rm_proc_dir _rm_inherited _rm_pid
 
 # RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK (2026-11-25): ~/rm here is its own 80 GiB disk on
 # the NVMe (infrastructure/stevedesktop/rm_ssd/), not the WSL volume. The pool's disk floor in slot_rules.json

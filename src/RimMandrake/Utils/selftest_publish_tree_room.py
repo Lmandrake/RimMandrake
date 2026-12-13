@@ -79,6 +79,13 @@ def main():
                   "a tree left by a killed publish (older than PUBLISH_TREE_STALE_S) is removed when the folder is next "
                   "used; a younger tree (a publish running now) and a folder of another name stay")
 
+            os.mkdir(old)
+            os.utime(old, (past, past))
+            with P.style_tree(top, rev, ["a.py"]):
+                pass
+            check(not os.path.exists(old) and os.path.exists(fresh) and os.path.exists(other),
+                  "using the folder for a style tree also reaps the stale tree and preserves the other directories")
+
         blocker = os.path.join(d, "afile")
         open(blocker, "w").close()
         with patch.dict(os.environ, dict(env, **{P.PUBLISH_TREE_ENV: os.path.join(blocker, "sub")})):

@@ -290,6 +290,11 @@ def t_testcentre_env_exports_live_wsl_interop_when_unset():
         check(rc3 == 0 and got3 == want_597,
               "testcentre-env-exports-live-wsl-interop-when-unset: replaces dead WSL_INTEROP path (got=%r)" % got3)
 
+        # A dead session can leave its socket file behind.
+        rc_dead, got_dead = run_env({"WSL_INTEROP": os.path.join(wsl, "99_interop")})
+        check(rc_dead == 0 and got_dead == want_597,
+              "testcentre-env-exports-live-wsl-interop-when-unset: replaces socket left by dead PID (got=%r)" % got_dead)
+
         # Fallback: when only 1_interop exists, falls back to 1_interop
         only1 = os.path.join(tmp, "wsl_only1")
         os.makedirs(only1)

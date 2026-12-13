@@ -68,11 +68,16 @@ def main():
 
     def fake_run(argv, **kw):
         seen["cmd"] = argv[-1]
+        seen["interop"] = (kw.get("env") or {}).get("WSL_INTEROP")
         return SimpleNamespace(returncode=0, stdout="NVMe\r\n", stderr="")
-    with patch.object(C, "interop_env", lambda: {}), patch.object(C.subprocess, "run", fake_run):
+    socket = "/run/WSL/597_interop"
+    with patch.object(C, "interop_env", return_value={"WSL_INTEROP": socket}), \
+         patch.object(C.subprocess, "run", fake_run):
         bus, why = C.windows_bus()
     check(bus == "NVMe" and C.VHD in seen["cmd"] and C.BIG_VHD in seen["cmd"],
           "the Windows read looks for both disk files, rm.vhdx and rmbig.vhdx, before it reads the bus (%s)" % seen.get("cmd"))
+    check(seen["interop"] == socket,
+          "the Windows read receives the resolved socket so the systemd timer can launch PowerShell (%s)" % seen["interop"])
     with tempfile.TemporaryDirectory() as d, patch.object(C, "STATE", d):
         for kw, want in (({}, True), ({"big": "absent"}, False)):
             if os.path.exists(os.path.join(d, "reading.json")):
