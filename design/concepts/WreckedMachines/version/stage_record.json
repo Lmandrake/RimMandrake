@@ -158,8 +158,8 @@
     "blind_challenge": {
       "card": "blind_challenge",
       "by": "program",
-      "commit": "11506cdd02aeb0ab4b9edd330897c62c3c87a5ad",
-      "at": "2026-12-13T01:36:59Z",
+      "commit": "65f98ab4b91dc3b07c5e435e6eb8bb8773172c64",
+      "at": "2026-12-13T01:38:19Z",
       "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
