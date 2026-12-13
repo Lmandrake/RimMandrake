@@ -12997,3 +12997,13 @@ Outcome: CLEAN
 - what: Read all three unread files whole beside `selftest_desktop_session_launch_guard.py`, `game_instance.py`, `rw_game.sh`, and `fake_two_games.py`. Verified live `game_instance.py session-check a` returns `ok` on Archmagi. `boundary_check.py` reads 5 of 5 promises covered, and `style_door.py` reads `RESULT: GREEN`. Found two Reason 2 test gaps in `selftest_desktop_session_launch_guard.py`. First, `t_launch_refuses_session_zero` did not verify that `prepare(name)` and `robocopy` never run for game `b` (`launch-refuses-session-zero`). Second, `t_rw_game_up_refuses_session_zero_and_elevated` did not verify that `audio_arm` never runs before `session-check` (`rw-game-up-refuses-session-zero-and-elevated`). Added both checks, confirmed both planted faults fail, and verified PASS standalone and under foreign env. Landed the test-gap fix as `49f86926f3eb` and marked all four files clean (`RESULT: 0 left of 2660 matched`).
 - landed: main 49f86926f3eb (test-gap fix); main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sun Dec 13 10:57:45 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `8de13391c -> 7a6c2d20f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2660 matched`: `design/specs/2026-12-10-quiet-range/boundary.md`, `design/specs/2026-12-11-run-speed-record/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
