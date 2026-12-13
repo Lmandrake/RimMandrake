@@ -1,0 +1,36 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T154311Z.json",
+ "stamp": "20261213T154311Z",
+ "components": [
+  {
+   "name": "start_repair_on_machine",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "order_given_on_the_machine",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "wreck_stands_while_repaired_and_after_reload",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "kludged_faces_east_signal_once",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: the Kludged smelter does not face east: {'id': 'MedicineIndustrial4555', 'def': 'MedicineIndustrial', 'label': 'Medicine x25', 'x': 117, 'z': 124, 'spawned': True, 'rot': 0, 'stackCount': 25, 'hitPoints': 59, 'maxHitPoints': 60}"
+  },
+  {
+   "name": "control_no_order_and_locked_order",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

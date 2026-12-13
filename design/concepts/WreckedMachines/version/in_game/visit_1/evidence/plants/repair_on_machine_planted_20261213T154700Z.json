@@ -1,0 +1,30 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T154700Z.json",
+ "components": [
+  {
+   "name": "start_repair_on_machine",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "order_given_on_the_machine",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "wreck_stands_while_repaired_and_after_reload",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "kludged_faces_east_signal_once",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: the Kludged smelter does not face east: {'id': 'RM_WM_AutomatedSmelter_Kludged13966', 'def': 'RM_WM_AutomatedSmelter_Kludged', 'label': 'Kludged automated smelter', 'x': 117, 'z': 125, 'spawned': True, 'rot': 0, 'stackCount': 1, 'hitPoints': 300, 'maxHitPoints': 300, 'faction': 'PlayerColony', 'factionName': 'New Arrivals'}"
+  },
+  {
+   "name": "control_no_order_and_locked_order",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T153249Z.json",
+ "stamp": "20261213T153249Z",
+ "components": [
+  {
+   "name": "start_levels_under_settings",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "order_holds_at_every_value",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_shipped_reads_equal_after_restore",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

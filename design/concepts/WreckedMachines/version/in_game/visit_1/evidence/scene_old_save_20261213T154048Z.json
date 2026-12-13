@@ -1,0 +1,30 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T154048Z.json",
+ "stamp": "20261213T154048Z",
+ "components": [
+  {
+   "name": "start_old_save",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "old_machines_stand_and_work",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "log_clean_through_the_load",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "65 errors logged through the load, 0 of them load or mod errors"
+  },
+  {
+   "name": "control_missing_machine_is_named",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

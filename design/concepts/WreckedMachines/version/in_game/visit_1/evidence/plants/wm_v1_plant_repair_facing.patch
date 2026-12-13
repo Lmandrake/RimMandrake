@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/WreckedMachines/validation.py
++++ b/src/RimMandrake/WreckedMachines/validation.py
+@@ -1604,7 +1604,7 @@
+         if _live(t):
+             t._wm_ms = ms = _start(t, "sc_repair_on_machine")
+             _finish_first(t, "smelter")
+-            st["w"] = _ground_wreck(t, "smelter", x - 8, z, rot="east")
++            st["w"] = _ground_wreck(t, "smelter", x - 8, z, rot="north")
+             st["w2"] = _ground_wreck(t, "smelter", x, z)
+             st["loom"] = _ground_wreck(t, "autoloom", x + 9, z)
+             _items(t, "Steel", x - 8, z - 8, 400)

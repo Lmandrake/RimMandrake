@@ -1,0 +1,30 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T154454Z.json",
+ "components": [
+  {
+   "name": "start_repair_on_machine",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: start: 1 level signals already logged"
+  },
+  {
+   "name": "order_given_on_the_machine",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "wreck_stands_while_repaired_and_after_reload",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "kludged_faces_east_signal_once",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_no_order_and_locked_order",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

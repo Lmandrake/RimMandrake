@@ -1,0 +1,36 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T152101Z.json",
+ "stamp": "20261213T152101Z",
+ "components": [
+  {
+   "name": "start_menu_and_research",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "no_level_in_menu_before_research",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "no_level_in_menu_after_all_research",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "factory_parts_and_base_smelter_in_menu",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_autoloom_line_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

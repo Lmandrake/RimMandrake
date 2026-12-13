@@ -1,0 +1,30 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T153532Z.json",
+ "stamp": "20261213T153532Z",
+ "components": [
+  {
+   "name": "start_cell_and_emanator",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "cells_light_in_order",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "output [0, 0.0033333334, 0.0125, 0.016666668, 0] lamps lit [0, 6, 8, 8, 0] of 8"
+  },
+  {
+   "name": "emanators_calm_in_order",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "emanator mood [0, 1.0, 3.75, 9.0, 0]"
+  },
+  {
+   "name": "control_empty_room_and_net",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

@@ -1645,7 +1645,11 @@ def scene_repair_on_machine(t):
                 raise ExpectationFailed("the repair did not end Kludged after a reload mid-work: levels %s, reloaded %s" % (reads, saved))
     with t.component("kludged_faces_east_signal_once"):
         if _live(t):
-            row = ((t.bridge_call("jawa/list_things", rect="%d,%d,3,3" % (x - 9, z - 1), limit=10) or {}).get("things") or [{}])[0]
+            # the Kludged smelter itself, by its def: the first thing of the rect was a Medicine stack of the quicktest's start
+            # lying there on a fresh map (visit 1, 2026-12-13, run 154311Z), read as the machine
+            kdef = _line(t, t._wm_ms, "smelter")["kludged"]
+            row = next((r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,3,3" % (x - 9, z - 1), limit=50) or {})
+                        .get("things") or [] if str(r_.get("def") or r_.get("defName")) == kdef), {})
             sigs = [s for s in _proof(t, "SignalLog") if s["_verb"] == "SIGNAL"]
             if str(row.get("rot") or row.get("rotation")) not in ("1", "east", "East"):
                 raise ExpectationFailed("the Kludged smelter does not face east: %r" % row)
