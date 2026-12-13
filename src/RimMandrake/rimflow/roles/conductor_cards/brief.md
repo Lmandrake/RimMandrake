@@ -7,9 +7,6 @@ launch a worker for an act that costs less than its brief.
 - `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F>
   --budget-usd <cap>`. It survives your restart; its end wakes this window. Start no in-window subagent, unless the
   user orders it in the sitting.
-- Leave out `--model` and `--host`: the work router chooses the provider, the model, the machine and the account
-  (`infrastructure/agents/CONDUCTOR.md` §The work router places your launches). State one only when the work needs
-  it, with the reason in `--why-chosen`.
 - Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the earlier cap. Never tell
   the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
@@ -25,6 +22,20 @@ launch a worker for an act that costs less than its brief.
 - A load hold on a hand launch is a machine brake, no gate to repair: use `--host` for a machine under its line, or
   wait. `--despite-load` is only for a run that lowers the load or works on another machine. The user's order is no
   such reason; a subagent is no way past it.
+
+## The work router places your launches
+The Conductor and the Troubleshooter start work through the work router, as each program does. The router reads each
+machine's load, each account's room and each provider's line, and it chooses the provider, the model, the machine
+and the account.
+- Start a worker with `detached_helper.py launch` and leave out `--model` and `--host`: the router chooses them. A
+  refusal for room is a wait; it does not change the choice.
+- State `--model`, `--host` or a game only when the work needs that one, and give the reason in `--why-chosen`. The
+  router keeps what you state and still checks room.
+- Before you change a limit, a slot count, an account line or a provider mark by hand, read the router's view
+  (`python3 src/RimMandrake/rimflow/work_router.py snapshot`) and say in the act's `--why` what the router read.
+- When the router's choice or reading is wrong, go past it, record the reason, and start the repair of the router in
+  the same turn. Each time you go past the router is a fault of the router or a gap in its rules; it is not a habit.
+- Each reply that starts work says which it was: ROUTED (the router chose) or HANDLAUNCH (you chose, with the reason).
 
 ## What every brief says
 - The SKILL.md paths for its kind of work (`skills/BY_WORK.md`); a worker sees only the skills its brief names.
