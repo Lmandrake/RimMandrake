@@ -13,6 +13,7 @@ Checks owed this visit (rerun_relation.py at 8899d5d04): sc_barrage_perf (shippe
 - 06:16 PST: look beyond the checks: frames of the second map (ek_v3_iedrow_*.png, D:\ClaudeWork\rimmandrake\instances\b\Screenshots). Two strange things, both explained (strange.jsonl): JawaBench's 'OVERLAY settings' stamp (54 settings touched, all put back, none differs from default) and the map's own ground. Steve2 released 06:17 PST.
 - 06:20 PST: fresh read of 681e6accfb (Codex reader): TEST GAP on the new selftest case (a helper sibling edit could wrongly rerun); the reader repaired the test itself (0482f501d9, published); selftest_rerun_relation 255 of 255 green.
 - 07:13-08:04 PST: watched both Archmagi games each minute: ArchBig held by the live WreckedMachines visit 1 run (pid 2464663, since 02:19), ArchSmall by the live DirectSun run (pid 90840, since 00:48). sc_barrage_perf row UNMEASURED, COULD NOT LOOK (its why_game and bar leaf name Archmagi; a Steve2 reading does not decide it: visit 1 has one). This is the third visit running that this check could not get an Archmagi game.
+- 08:14-08:23 PST (continuation): the Conductor ruled at 16:09Z that sc_barrage_perf may run on any free game (item RIMMANDRAKE_LET_EXPLOSIVEKNOCKBACK_S_25_SECOND_FRAME_CHECK_SC, f3e8475916: the bar names no machine). Steve2 taken 08:16 PST; game-repair ok; proof build; tier explosiveknockback_visit; fresh quicktest map. sc_barrage_perf PASS: frame probe self-check PASS; mod-off window p99 37.5 ms; barrage window p99 34.7 ms (25 in the air, 111 moves, 95 gas bursts); own cost 0.0 ms, full list 21.7 + 0.0 = 21.7 ms, both at most 50 ms (evidence/sc_barrage_perf_steve2.txt). The earlier UNMEASURED row of 08:04 stays as its COULD NOT LOOK record. Steve2 released 08:23 PST.
 
 ## Owed cases
 - map_agreement (unrun.jsonl, RIMMANDRAKE_RESCUE_KNOCKBACK_PAST_CEILING_CYCLE_SIX): PASS, 125 of 125.
@@ -22,15 +23,15 @@ Checks owed this visit (rerun_relation.py at 8899d5d04): sc_barrage_perf (shippe
 
 ## Exit
 ```
-ingame_rows: {sc_barrage_perf: unmeasured, sc_ied_flash_dust: pass}
+ingame_rows: {sc_barrage_perf: pass, sc_ied_flash_dust: pass}
 strange_open: 0
 savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\EK_V030_VISIT1_WALK_20261212.rws
 exit_met: false
 ```
 
-exit_met false: sc_barrage_perf is unmeasured (no Archmagi game free all sitting). sc_ied_flash_dust's newest row is PASS (worst 0.01%, release build, site checked). The owed map_agreement (125 of 125) and F8 rows are PASS. No mod change in this visit, so no fix review is owed; the one code change is pipeline code (681e6accfb, read by a fresh reader, test repaired 0482f501d9). Walk save: no new save in this visit; nothing visible changed since visit 1's save (visit 2's fixes are def changes a save loads by name, and this visit changed no mod file), so EK_V030_VISIT1_WALK_20261212 on ArchBig stands.
+exit_met false: both owed checks now PASS (sc_barrage_perf 08:23 PST on Steve2 under the Conductor's any-game ruling), but the pipeline's reader refuses 9 earlier checks on the scene verdict ledger (below), and the walk build and savegame are read on Archmagi. sc_ied_flash_dust's newest row is PASS (worst 0.01%, release build, site checked). The owed map_agreement (125 of 125) and F8 rows are PASS. No mod change in this visit, so no fix review is owed; the one code change is pipeline code (681e6accfb, read by a fresh reader, test repaired 0482f501d9). Walk save: no new save in this visit; nothing visible changed since visit 1's save (visit 2's fixes are def changes a save loads by name, and this visit changed no mod file), so EK_V030_VISIT1_WALK_20261212 on ArchBig stands.
 
-## What the pipeline's reader says (maturation.py next ExplosiveKnockback, 08:10 PST, on SteveDesktop)
-- exit_met false: sc_barrage_perf unmeasured (substance; above).
+## What the pipeline's reader says (maturation.py next ExplosiveKnockback, 08:25 PST, on SteveDesktop)
+- exit_met false: no owed check is left (build match: 0 to run, 08:25 PST); the reasons below hold the exit.
 - 9 checks that rerun_relation keeps at their visit-1 PASS (sc_pawn_arc_carried_thing, sc_pawn_arc_bruise_sizes, sc_pawn_land_on_pawn_sizes, sc_lookup_sources, sc_pawn_arc_sandbag_no_contact, sc_gas_chain_pawn_on_cover, sc_storeroom_mortar_rebound_legs, sc_blast_show, sc_settings_sweep_show_switches) are refused by the exit: "the scene verdict ledger reads ZERO ... a receipt is not a verdict". Their runs in version/scene_runs.jsonl are SUCCESS but tainted (overlay settings ..., stamps EXPLORED, SAVE_DIRTY, TUNED) and on builds other than 921fdf38db, so none counts. rerun_relation does not order these checks again, and the exit does not count them: two deciders disagree. This run did not rerun them (not owed by the brief; their scenes tune settings themselves, so a rerun would carry the same overlay unless the claim names it). For the steward: rule whether these need clean scene-library runs or the ledger should accept the runs.
 - The walk build and the savegame are read on Archmagi (where he walks); from SteveDesktop the reader cannot see them. The save is there: ls on Archmagi read /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/EK_V030_VISIT1_WALK_20261212.rws, 11042077 bytes, Dec 12 01:57.
