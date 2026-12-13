@@ -43,7 +43,9 @@ find a store of conversations somewhere else, add it and say where.
 ## Rules
 - Copy only material of THIS project. Before you copy from another project's folder, pass its path through
   `~/dev/Lodestar/bin/lib/untracked.py` (`is_untracked_name`); never copy from, name or describe an untracked project.
-- The repo is private and the user has said that nothing in this project's history needs hiding. Still copy no
+- This repo is PUBLIC. Copy here only what may be public. Copies that hold budgets, spend figures, unfunded
+  work, other projects' material or infrastructure detail go to the private repo jpl-private, under
+  `projects/RimMandrake/chronicle/<machine>/`, never here. Copy no
   secret: no token, key, password or sign-in file.
 - No file over 50 MB goes into git. A transcript larger than that: write its session id, size and dates in the
   inventory and leave the file where it is. Keep the whole copy under 300 MB; when the total would pass that, stop
@@ -59,7 +61,7 @@ Everything goes under `chronicle/record/sources/work_laptop/`:
 - `claude_code/<project-folder-name>/<session>.jsonl`: the transcripts of step 1 dated before 2026-10-02.
 - `claude_desktop/`: whatever step 2 found on the laptop.
 - `repos.md`: the table of step 3.
-- `ledgers/`: the files of step 4.
+- `ledgers/`: the files of step 4, in jpl-private `projects/RimMandrake/chronicle/<machine>/ledgers/` (private), not in this repo.
 - `pictures/`: the copies of step 5, with a `pictures.md` that gives each one's original path and date.
 - `remote_control.md`: step 6.
 
