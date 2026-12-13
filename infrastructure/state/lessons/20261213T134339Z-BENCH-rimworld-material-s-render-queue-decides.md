@@ -1,0 +1,2 @@
+In RimWorld a material's render queue decides draw order before altitude does: Mote (3000) draws under MoteGlow (3151) and the sun shadow (3170) draws over glow, whatever the AltitudeLayer. To lay a fleck over another layer, set GraphicData renderQueue (Graphic_Fleck honours it), and keep it under fog of war (3175). The shader queues can be read with UnityPy from RimWorldWin64_Data/resources.assets.
+item: RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE

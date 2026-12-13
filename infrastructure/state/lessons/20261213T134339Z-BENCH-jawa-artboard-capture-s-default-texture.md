@@ -1,0 +1,2 @@
+jawa/artboard_capture's default (texture) mode renders the camera off-screen and draws alpha layers (another mod's DrawMesh tint, thrown debris) OVER the additive glow, and hands the air ripple the main screen's image; the game's own frame does not. Before blaming a mod for grey or a disc in a capture, capture with target "frame" (8024260fde) or run src/RimMandrake/Utils/probe_artboard_vs_screen.py; the texture mode read 10.8% grey where the screen read 0.04%.
+item: RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE
