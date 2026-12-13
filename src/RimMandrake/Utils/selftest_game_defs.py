@@ -166,10 +166,12 @@ def t_an_unreadable_index_is_unmeasured():
     g.index_path = os.path.join(tempfile.mkdtemp(), "missing.tsv.gz")
     a = g.ask("ThingDef", "Hat")
     check(a.verdict == "UNMEASURED" and "could not be read" in a.why, "an-unreadable-index-is-unmeasured (%s)" % (a,))
-    g2 = G.GameDefs(index=g.index_path)
-    g2._cuts_err = "planted: the SHIP list could not be read"
+    g2 = planted(ROWS, [], ["core"])
     g2._cuts = None
-    check(g2.ask("ThingDef", "Hat").verdict == "UNMEASURED", "...and an unreadable cut list")
+    with patch.object(CP, "SHIP", os.path.join(tempfile.mkdtemp(), "missing_ship.xml")):
+        a2 = g2.ask("ThingDef", "Hat")
+    check(a2.verdict == "UNMEASURED" and "could not be read" in a2.why,
+          "...and a missing cut list (%s)" % (a2,))
 
 
 def t_a_mod_the_index_has_not_seen_makes_absence_unmeasured():
@@ -177,6 +179,12 @@ def t_a_mod_the_index_has_not_seen_makes_absence_unmeasured():
     a = g.ask("ThingDef", "Nothing_Here")
     check(a.verdict == "UNMEASURED" and "new.mod" in a.why, "a-mod-the-index-has-not-seen-makes-absence-unmeasured (%s)" % (a,))
     check(g.ask("ThingDef", "Hat").yes, "...and a def that it holds is still answered")
+    g_ours = planted(ROWS, [], ["core", "mandrake.rm.ours", "rsw.ours"], seen=["core"], ours={
+        "RimMandrake/Ours/About/About.xml": "<ModMetaData><packageId>mandrake.rm.ours</packageId></ModMetaData>",
+        "RimStarWars/Ours/About/About.xml": "<ModMetaData><packageId>rsw.ours</packageId></ModMetaData>",
+    })
+    a_ours = g_ours.ask("ThingDef", "Nothing_Here")
+    check(a_ours.verdict == "ABSENT", "...and an unseen mod of ours leaves absence ABSENT (%s)" % (a_ours,))
 
 
 # ------------------------------------------------------------------ the sweep
@@ -389,6 +397,7 @@ def t_one_scene_process_reads_our_source_once():
     paused (live pass 3). The scene library's asks are one operation: they read our source once per process. A plain
     public call still reads it again (source-is-read-again-on-the-next-call)."""
     import scene_names as SN
+    from scene_core import Refused
     g = planted(ROWS, ["ThingDef/Hat"], ["core"])
     calls = []
     real = G.read_ours
@@ -402,13 +411,17 @@ def t_one_scene_process_reads_our_source_once():
         with patch.object(G, "read_ours", counted):
             for name in ("Dino", "Corpse_Hat", "Nothing_Here"):
                 SN._refuse_cut("ThingDef", name, "place")
+            try:
+                SN._check_def_target("def:ThingDef/Dino", [])
+            except Refused:
+                pass
             staged = len(calls)
             G.in_game("ThingDef", "Dino")
             G.in_game("ThingDef", "Dino")
             public = len(calls) - staged
     finally:
         G._DEFAULT[:] = old
-    check(staged == 1 and public == 2, "one-scene-process-reads-our-source-once: three staging asks read our source %d "
+    check(staged == 1 and public == 2, "one-scene-process-reads-our-source-once: staging and contract asks read our source %d "
           "time(s) (want 1); two public calls read it %d time(s) (want 2)" % (staged, public))
 
 
