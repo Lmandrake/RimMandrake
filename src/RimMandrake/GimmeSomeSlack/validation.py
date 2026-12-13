@@ -2504,6 +2504,35 @@ def _st6_shock_floor(B, V, rows, site):
     return status
 
 
+def _st6_live_tips_in_water(B, site):
+    """ST6's liquid opportunity: a battery-fed mast pair on row site.z + 8 over WaterShallow three rows deep
+    (x + 4 .. x + 17), linked by the probe's link: and cut as EL1 does, so the live mast's fallen wire lays its tips in
+    the water. -> what was staged (anchor ids, the live mast's tips)."""
+    import validation_aerial as VA
+    mz = site[1] + 8
+    B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,14,3" % (site[0] + 4, mz - 1))
+    # the battery touches the live mast (x + 2 beside x + 3, as EL1's sea strip): at x + 1 the mast stood unpowered
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+        site[0] + 2, mz, site[0] + 3, mz, site[0] + 9, mz), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % (site[0] + 2, mz), limit=3).get("things") or []:
+        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+    B.ticks(4)
+    ab = VA.anchors_by_pos(B.ap("census"))
+    a, b = (site[0] + 3, mz), (site[0] + 9, mz)
+    if a not in ab or b not in ab:
+        return {"anchors": sorted(ab)}
+    B.ap("link:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+    B.ticks(3)
+    B.ap("cut:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+    B.ticks(4)
+    B.ap("poll")
+    B.ticks(10)
+    abt = VA.anchors_by_pos(B.ap("census"))
+    tips = [we.get("now") or we.get("laid") for f in (abt.get(a) or {}).get("fallen") or [] for we in f.get("wireEnds") or []]
+    return {"masts": [ab[a]["id"], ab[b]["id"]], "liveMast": (abt.get(a) or {}).get("fallenLive"), "tips": tips}
+
+
 def ST6_zero_four_switches_live(B, V, rows):
     """0.4.0 sc_zero_four_switches_live (bar new_switches_plain_default_on): flip each of the three new switches
     (wireWorkIsJob, shockFloorsEnabled, electrifiedLiquidEnabled) and shockOn off and back on without reloading on a
@@ -2544,17 +2573,38 @@ def ST6_zero_four_switches_live(B, V, rows):
     V.row(rows, "ST6_040_wire_jobs_switch", "PASS" if wire_ok else "FAIL", "MOD",
           {"off_link": hl_off, "off_unlink": hu_off, "on_link": hl_on})
     # 2. electrifiedLiquidEnabled and shockOn toggle on current map
+    # HARNESS (GSS visit 3, 2026-12-13): the row read the switches with no live wire in any water, so the water count was
+    # 0 with every switch on as well as off and a switch that cleared nothing read PASS. A cut powered span now lays its
+    # live tips in a water strip three rows deep (EL1's geometry: a one-row strip left every tip on dry ground in 2 of 8
+    # runs); the valid opportunity is electrified water with every switch on.
+    liq_cut = _st6_live_tips_in_water(B, site)
+    liq_on0 = B.ap("liquid")
     B.ap("set:electrifiedLiquidEnabled=false")
+    B.ticks(4)
     liq_off = B.ap("liquid")
     B.ap("set:electrifiedLiquidEnabled=true")
+    B.ticks(4)
     liq_on = B.ap("liquid")
     B.ap("set:shockOn=false")
+    B.ticks(4)
     liq_shock_off = B.ap("liquid")
     B.ap("set:shockOn=true")
-    liq_ok = (liq_off.get("enabled") is False and liq_off.get("count") == 0 and
-              liq_on.get("enabled") is True and liq_shock_off.get("enabled") is False)
-    V.row(rows, "ST6_040_liquid_and_shock_switches", "PASS" if liq_ok else "FAIL", "MOD",
-          {"off": liq_off, "on": liq_on, "shock_off": liq_shock_off})
+    B.ticks(4)
+    liq_on2 = B.ap("liquid")
+    ldet = {"staged": liq_cut, "on_before": liq_on0, "off": liq_off, "on": liq_on, "shock_off": liq_shock_off,
+            "on_after": liq_on2}
+    if not ((liq_on0.get("count") or 0) > 0 and liq_on0.get("enabled") is True):
+        V.row(rows, "ST6_040_liquid_and_shock_switches", "UNMEASURED", "SITE",
+              dict(ldet, why="no electrified water with every switch on: no valid opportunity"))
+        liq_ok = False
+    else:
+        liq_ok = (liq_off.get("enabled") is False and liq_off.get("count") == 0 and
+                  liq_on.get("enabled") is True and (liq_on.get("count") or 0) > 0 and
+                  liq_shock_off.get("enabled") is False and liq_shock_off.get("count") == 0 and
+                  (liq_on2.get("count") or 0) > 0)
+        V.row(rows, "ST6_040_liquid_and_shock_switches", "PASS" if liq_ok else "FAIL", "MOD", ldet)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,4" % (site[0], site[1] + 6, site[2]), categories="All")
+    B.ticks(4)
     floor_status = _st6_shock_floor(B, V, rows, site)
     B.ap("defaults")
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
