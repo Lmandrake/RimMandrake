@@ -2572,8 +2572,25 @@ def t_seed_fixture_store_reads_each_source_once_in_one_txn(tmp):
         assert acts(db) == before_acts
 
 
+def t_corrupt_owner_hold_extra_raises_setting_unreadable(tmp):
+    """Corrupt or non-object switches.extra on an owner hold raises SettingUnreadable naming owner_holds.mods."""
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS):
+        db = tmp / "corrupt_extra.db"
+        C.init(db, seed_settings=False)
+        S.seed_fixture_store(db, steps=("holds-and-pauses",))
+        C.hold_owner("ExtraTestMod", "hold for extra check", date="2026-12-01", p=db)
+        assert any(h["mod"] == "ExtraTestMod" for h in S.setting("owner_holds.mods", p=db))
+        for bad_extra in ("{corrupt", "[1]"):
+            with C.txn(db) as conn:
+                conn.execute("UPDATE switches SET extra=? WHERE layer='owner' AND scope='mod:ExtraTestMod'", (bad_extra,))
+            refused(S.SettingUnreadable, lambda: S.setting("owner_holds.mods", p=db), "owner_holds.mods")
+            refused(S.SettingUnreadable, lambda: S.read_snapshot(["owner_holds.mods"], p=db), "owner_holds.mods")
+            refused(S.SettingUnreadable, lambda: S.settings("owner_holds.mods", p=db), "owner_holds.mods")
+
+
 def main():
     tests = (
+        t_corrupt_owner_hold_extra_raises_setting_unreadable,
         t_seed_fixture_store_reads_each_source_once_in_one_txn,
         t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans,
         t_read_snapshot_and_advancing_resolves_aliases,

@@ -2007,7 +2007,16 @@ def _owner_holds_from_switches(conn):
     val = []
     for sr in owner_sw:
         item = {"mod": sr["scope"][4:], "date": sr["date"] or "", "said": sr["said"] or sr["why"]}
-        ex = json.loads(sr["extra"]) if sr["extra"] else {}
+        if sr["extra"]:
+            try:
+                ex = json.loads(sr["extra"], object_pairs_hook=_unique_keys)
+            except (ValueError, TypeError) as exc:
+                raise SettingUnreadable(f"owner_holds.mods: invalid switches.extra for {sr['scope']}: {exc}") from exc
+            if not isinstance(ex, dict):
+                raise SettingUnreadable(
+                    f"owner_holds.mods: invalid switches.extra for {sr['scope']}: expected JSON object")
+        else:
+            ex = {}
         if ex.get("design_allowed"):
             item["design_allowed"] = ex["design_allowed"]
         val.append(item)
