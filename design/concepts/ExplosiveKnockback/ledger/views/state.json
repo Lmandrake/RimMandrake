@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "12f6f96c43e4710343e477abc0ff48480f1de2d62e39fd5a2a8419df7fd6319b",
+  "body_sha256": "c8cf340a00f1ba9a24f3dc3ee7fae631a53fbfb77559b874072f68eee22d6564",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
-   "DISPATCH": 73597,
+   "DISPATCH": 73939,
    "HOLDER.run-1794813483": 1382,
    "HOLDER.run-1794824768": 1788,
    "HOLDER.run-1794830532": 2304,
@@ -33,7 +33,8 @@
    "HOLDER.run-1797074301": 1934,
    "HOLDER.run-1797148551": 5362,
    "HOLDER.run-1797157120": 1022,
-   "HOLDER.run-1797169572": 4038,
+   "HOLDER.run-1797169572": 4618,
+   "HOLDER.run-1797178606": 1211,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -793,11 +794,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797169572",
-   "done": "visit 3 on Steve2: sc_ied_flash_dust PASS (worst 0.01%), map_agreement 125/125, F8 seen in game (proof build fails on the plant); pipeline fix 681e6accfb (rerun_relation file-name entries) + reader repair 0482f501d9",
-   "next": "run sc_barrage_perf on ArchBig or ArchSmall when one frees (proof build, tier explosiveknockback_visit) and write its visit 3 row",
-   "ruled_out": "sc_ied_flash_dust owed only for a relation-reader defect (fixed), not a mod change; the OVERLAY settings stamp is no settings leak (54 put back, none differs from default)",
-   "ts": "2026-12-13T16:07:26Z"
+   "by": "HOLDER.run-1797178606",
+   "done": "stewarded visit 3 (0 mod-wrong, 0 undecided bars); fixed two-deciders bug (9708bb4f8298, fresh-read repair 9bc1c01684eb) so ingame_to_run and overmeasure respect scene_verdicts.exit_veto; moved EK in_game -> in_game (visit 4)",
+   "next": "land RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE for clean scene_runs verdicts and run sc_barrage_perf on any free game (f3e8475916) in visit 4",
+   "ruled_out": "loosening scene_verdicts.py for EXPLORED/tainted/unmapped runs; duplicate port ticket; offline_build road back (zero mod faults)",
+   "ts": "2026-12-13T16:43:05Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -993,7 +994,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 914,
+  "events": 919,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2632,7 +2633,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-13T16:17:31Z",
+   "last": "2026-12-13T16:43:05Z",
    "lease": "run-1797178606",
    "released": false,
    "token": 46
@@ -2690,6 +2691,7 @@
    "HOLDER.run-1797148551",
    "HOLDER.run-1797157120",
    "HOLDER.run-1797169572",
+   "HOLDER.run-1797178606",
    "JUDGE.judge-1794890427",
    "JUDGE.judge-1795437145",
    "JUDGE.judge-1795662842",

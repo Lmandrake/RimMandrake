@@ -4,7 +4,7 @@
   "version": "0.3.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-13T02:40:01-08:00",
+  "since": "2026-12-13T08:42:33-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -130,6 +130,24 @@
       "item": null,
       "confirmed": {
         "steward_confirms": "read visit_2/SUMMARY.md, rows.jsonl, strange.jsonl, fix_reviews.jsonl, evidence/art_judge_sc_blast_show_4.md and maturation.py next: RECORD GAP none; CRITERION FLAW none; REAL MISS none; driver SITE repair c1dc964b3d inspected (plant clearing only, no assertion weakened, shown FAIL on parent/plant and PASS real); 3 mod fixes cd60f4e342, 25eb28e4c2, 40363143ed all sealed sound in fix_reviews.jsonl (fix_readers_owed empty); pipeline defect in maturation.py (later PASS hiding earlier mod_fix) fixed at 55d2c40ee09b; remaining lines all game-only (8 old-style scene.py spoiled checks owned by RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE, sc_barrage_perf COULD NOT LOOK/build 1.6 vs 1.7, sc_blast_show Row 11 UNRESOLVED hunt opened); nothing is the owner's"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-13T08:42:33-08:00",
+      "by": "BENCH",
+      "why": "visit 3 has zero mod-wrong lines and zero undecided bars: sc_ied_flash_dust PASS (0.01% worst, release build), map_agreement PASS (125/125), blind cycle 1 F8 PASS (proof build fails CS0117 on plant), strange_open 0, and no mod fix was made (all 5 visit-2 mod fixes already sealed sound). Every remaining non-pass line is game-only: sc_barrage_perf COULD NOT LOOK (no Archmagi game free 05:49-08:04; carried row on 1.6.4871 vs walk 1.7.5028; now runnable on any free game after Conductor f3e8475916) and 9 old-style scene.py checks refused by scene_verdicts.py as ZERO (EXPLORED/SAVE_DIRTY/TUNED, map_kind None), already owned by open RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE. Fixed the two-deciders pipeline defect (9708bb4f8298, fresh-read repair 9bc1c01684eb) so maturation.ingame_to_run and overmeasure.readers respect scene_verdicts.exit_veto. All remaining lines are game-only, so the road back is the next visit (visit 4).",
+      "unit": "rm-gemini-job-004e0ea9feb045ea9f46be11d94ad04b",
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "read visit_3/SUMMARY.md, rows.jsonl, strange.jsonl, visit_2/fix_reviews.jsonl, scene_runs.jsonl and maturation.py next: RECORD GAP none; CRITERION FLAW none; REAL MISS sc_barrage_perf rerun missed (COULD NOT LOOK on busy Archmagi, game-only, now unblocked on any free game by f3e8475916); scene wrong (SITE/HARNESS): 9 spoiled scene-ledger checks (sc_pawn_arc_carried_thing, sc_pawn_arc_bruise_sizes, sc_pawn_land_on_pawn_sizes, sc_lookup_sources, sc_pawn_arc_sandbag_no_contact, sc_gas_chain_pawn_on_cover, sc_storeroom_mortar_rebound_legs, sc_blast_show, sc_settings_sweep_show_switches) stay refused by scene_verdicts.py (EXPLORED/SAVE_DIRTY/TUNED, map_kind None) and are owned by open RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE (no duplicate item filed); visit-3 pipeline fix 681e6accfb/0482f501d9 and Conductor f3e8475916/30ffcfadb0 inspected (no assertion weakened); fix_readers_owed empty; pipeline two-deciders defect fixed at 9708bb4f8298 (fresh-read sealed, test repair 9bc1c01684eb); nothing is the owner's"
       },
       "checks_passed": [
         "order",
