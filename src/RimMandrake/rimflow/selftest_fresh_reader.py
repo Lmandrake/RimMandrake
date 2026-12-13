@@ -6,8 +6,10 @@ Red on the base: fresh_reader.py absent, no reader rule in fixer_rule.py or the 
     python3 src/RimMandrake/rimflow/selftest_fresh_reader.py
     python3 src/RimMandrake/rimflow/selftest_fresh_reader.py --mutants
 """
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,8 +22,9 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
-os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="fr_ld_")
-os.environ["RM_WORK_BUNDLE_DIR"] = tempfile.mkdtemp(prefix="fr_wb_")
+_TMP_DIRS = [tempfile.mkdtemp(prefix="fr_ld_"), tempfile.mkdtemp(prefix="fr_wb_")]
+atexit.register(lambda: [shutil.rmtree(d, ignore_errors=True) for d in _TMP_DIRS])
+os.environ["RM_LIST_DISPATCH_DIR"], os.environ["RM_WORK_BUNDLE_DIR"] = _TMP_DIRS
 SHA, PATH, MAKER = "44c696d883", "src/RimMandrake/rimflow/list_effect.py", "rm-detached-bench-a-fix-1795700000"
 
 
@@ -241,19 +244,30 @@ def t_a_read_with_wait_never_retries_a_packet_over_the_cap():
     """The danger: a --wait read whose packet is over the reader's input cap retries every WAIT_S for ever, because
     waiting never shrinks a packet. On 2026-12-13 the read of 297f228386 (34 files, 1031321 characters) looped 55
     minutes beside a live visit and read nothing. The refusal ends the read at once (exit 2) and says to split it."""
+    import contextlib
+    import io
+    from unittest.mock import patch
+
     f = FR()
     calls, naps = [], []
 
     def fake(root, sha, paths, hand=None):
         calls.append(sha)
-        raise f.beside.PacketTooLarge("the packet of the requested files and their pages is 1031321 characters, "
-                                      "over the reader's input cap of 1000000")
+        if len(calls) > 1:
+            raise AssertionError("retried an over-cap packet")
+        with patch.object(f.beside, "PACKET_MAX_CHARS", 50):
+            return f.beside.fit_packet({"requested": list(paths), "inputs": {paths[0]: []},
+                                        "files": {paths[0]: "x" * 200}})
 
     real = f.read_published, f.time.sleep
     f.read_published, f.time.sleep = fake, naps.append
+    buf = io.StringIO()
     try:
-        rc = f.main(["read", "--fix", SHA, "--wait", PATH])
+        with contextlib.redirect_stderr(buf):
+            rc = f.main(["read", "--fix", SHA, "--wait", PATH])
+        err = buf.getvalue()
         assert rc == 2 and len(calls) == 1 and not naps, "an over-cap packet is one try, exit 2: %s" % ((rc, calls, naps),)
+        assert "read the files in smaller sets" in err, "missing split guidance on stderr: %r" % err
         assert issubclass(f.beside.PacketTooLarge, f.beside.CouldNotLook), "callers that catch CouldNotLook still catch it"
     finally:
         f.read_published, f.time.sleep = real
