@@ -13133,3 +13133,21 @@ Outcome: CLEAN
 - what: Read updated bytes of `design/specs/2026-11-27-account-line-schedule/boundary.md`, `selftest_account_plan.py` (3,452 lines), and `selftest_control_settings.py` (2,598 lines) after upstream edits landed on `origin/main`. `boundary_check.py` covers 14 of 14, 88 of 88, and 35 of 35 promises, and `style_door.py` reads `RESULT: GREEN` on all three files. `selftest_account_plan.py` passed with `0 FAIL`, including `t_ls_a_reset_read_a_week_ahead_is_the_week_start`, `t_plan_marks_a_step_ended_at_its_reset`, and three new `t_scan_*` checks. `selftest_control_settings.py` passed 43 settings promises, including `t_read_snapshot_and_advancing_resolves_aliases` and `t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans`. No broken promise, test gap, wrong claim, or waste found. Marked all three clean (`RESULT: 0 left of 2668 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE fresh-read-beside-and-updated-selftests (4 files)   Sun Dec 13 12:35:00 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py, src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/rimflow/selftest_fresh_read_beside.py, src/RimMandrake/rimflow/selftest_fresh_reader.py
+- result: TEST GAP
+- what: Read all four updated selftests whole beside their boundary pages. `selftest_fresh_read_beside.py` defined `test_a_hand_committed_repair_with_no_stamp_is_unstamped_repair` on `ReaderTests` without adding it to `main()`, so 59 of 60 tests ran. Wired the test into `main()`, verified a planted fault raising `CouldNotLook` instead of `UnstampedRepair` fails `main()`, and verified all 60 tests pass standalone and under foreign env. `selftest_account_plan.py` passed with `0 FAIL` (88/88 and 14/14 promises), `selftest_control_settings.py` passed 45 settings promises (35/35 promises), and `selftest_fresh_reader.py` passed 7 tests standalone, `--mutants`, and foreign env (6/6 promises). `style_door.py` reads `RESULT: GREEN` on all four files. Marked all four clean.
+- landed: main (wiring fix commit `1f1ea2321d`, 4 clean records, and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stage-six-pauses-and-carry-stopped-visit (4 files)   Sun Dec 13 12:35:00 PST 2026
+- files: design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md, design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-13-tick-carries-stopped-visit-on.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_carry_stopped_visit.py.json
+- result: CLEAN
+- what: Read both boundary pages and both registration JSON files whole beside `selftest_stage_six_pauses.py`, `selftest_carry_stopped_visit.py`, `maturation_dispatch.py`, `left_open_continue.py`, `detached_helper.py`, `maturation_now.py`, and `list_dispatch.py`. `boundary_check.py` covers 8 of 8 and 7 of 7 promises, and `style_door.py` reads `RESULT: GREEN`. `selftest_stage_six_pauses.py` and `selftest_carry_stopped_visit.py` both passed `ALL PASS` standalone and under foreign env. Verified both JSON registrations load cleanly through `shared_lists`. No broken promise, test gap, wrong claim, live write, or waste found. Marked all four clean (`RESULT: 0 left of 2671 matched`).
+- landed: main (4 clean records and this log entry)
+- machine: nothing
