@@ -12673,3 +12673,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `6e74e172df -> 996887ff7b`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 2 open: `RIMMANDRAKE_READ_VISIT_FIX_42E186DF43_BESIDE_VISIT`, `RIMMANDRAKE_READ_VISIT_FIX_AE9E7BA417_BESIDE_VISIT`), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2657 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 1 fresh reads.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_42E186DF43_BESIDE_VISIT   Sun Dec 13 05:03:01 PST 2026
+- files: src/RimMandrake/ExplosiveKnockback/Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml, src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_debris_over_fire.py
+- result: CLEAN
+- what: Read both files whole against ExplosiveKnockback 0.3.0 bar `blast_show_fire_and_flash` and `test_table.json`. All 8 light graphics set `renderQueue` `3171` above sun shadow (`3170`). All 8 debris graphics set `renderQueue` `3172`, above light and below fog (`3175`). `selftest_explosiveknockback_debris_over_fire.py`, `selftest_explosiveknockback_flash_layer.py`, and `lint_explosiveknockback_defs.py` all pass (0 faults, 6 of 6 mutants caught). Marked both files clean; `build_state.md` and `fix_reviews.jsonl` landed concurrently from `rm-gemini-job-bff531b87c4442e3a60b77779dad68e0` (`visit_fix_reads.py holds` is `SOUND`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
