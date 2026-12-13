@@ -1851,9 +1851,11 @@ def main(argv=None):
         else:
             ready = lambda: False
         unit = os.environ.get("RM_DETACHED_UNIT") or os.environ.get("RM_ROLE_UNIT")
+        # A game wait takes no owed check: while a driver waits for a game, the tick's row names it as the live run
+        # (its game work is owed), so the check returned 'owed' at once and the wait never waited (2026-12-13).
         out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s,
                        stop_check=unit_stop_check(unit) if unit else None,
-                       owed_check=tick_waits_on_check(unit, a.mod) if unit else None)
+                       owed_check=tick_waits_on_check(unit, a.mod) if unit and a.what != "game" else None)
         print(out["message"] + ((": %s; take it by name now" % out["result"])
                                 if out["status"] == "ready" and isinstance(out.get("result"), str) else ""))
         return {"ready": 0, "stop_ordered": 7, "owed": 5}.get(out["status"], 4)

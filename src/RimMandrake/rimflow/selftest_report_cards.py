@@ -5205,6 +5205,28 @@ def t_a_wait_returns_when_the_tick_waits_on_the_waiting_run():
               % (fresh["status"], old["status"], other["status"], elsewhere["status"], unread["status"]))
 
 
+
+def t_a_game_wait_is_not_owed_for_its_own_live_row():
+    """`wait --for game` returned 'owed' (rc 5) at once, so it never waited: the Dispatch tick's row of the mod names the
+    waiting run as its live run (decision live, owed 'no exit block', waits_on that run) for the whole time a visit
+    driver waits for a game (2026-12-13, the Pyrelands visit 2 driver, every game held). What the tick waits on is the
+    run's game work, and that is what the run waits for a game to do. A look wait still returns owed on the same row
+    (the 2026-12-06 deadlock)."""
+    import mod_next as MN
+    me = "rm-detached-bench-x-2"
+    row = {"decision": "live", "owed": "no exit block", "waits_on": me,
+           "why": "%s is live on it (in-game visit 2); share: no game is free" % me}
+    reading = lambda: ({"at": time.time() + 600, "mods": {MOD: row}}, "reading.json", None)
+    db = os.path.join(tempfile.mkdtemp(dir=_TMP), "control.sqlite")
+    _CONTROL.init(db)
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_DETACHED_UNIT": me}), \
+            patch.object(MN, "tick_reading", reading), patch.object(RC, "free_game_for", lambda mod: None):
+        game_rc = RC.main(["wait", "--for", "game", "--mod", MOD, "--max-s", "0"])
+        look_rc = RC.main(["wait", "--for", "look", "--mod", MOD, "--max-s", "0"])
+    return ok(game_rc == 4 and look_rc == 5,
+              "a-game-wait-is-not-owed-for-its-own-live-row: game wait rc %s (want 4, still waiting), look wait rc %s "
+              "(want 5, owed)" % (game_rc, look_rc))
+
 # ---- Ticket 5: Spend on the card, slots & game release --------------------------------------------------------------
 def t_a_look_rides_on_its_runs_slot():
     load_cfg = {"machine_load_per_core": 1.0}
@@ -6170,6 +6192,7 @@ def main(argv=None):
              t_a_full_context_is_not_a_stop,
              t_a_waiting_run_wakes_within_fifty_minutes,
              t_a_wait_returns_when_the_tick_waits_on_the_waiting_run,
+             t_a_game_wait_is_not_owed_for_its_own_live_row,
              t_a_look_rides_on_its_runs_slot,
              t_a_look_with_no_live_run_takes_the_mods_slot,
              t_a_card_mark_with_no_game_work_releases_the_game,

@@ -679,6 +679,10 @@ now takes that end itself (`maturation_dispatch.decide_blind`, `bar_text_repair.
   The wait returns at once, with exit 5 and the tick's line, when a Dispatch tick reading taken after the wait began
   names the waiting run, and no other run, in a row's `waits_on` (the mod's row with `--mod`). A reading from before
   the wait, a row that also names another run, another mod's row, or no readable reading leaves the wait as it was.
+- **a-game-wait-is-not-owed-for-its-own-live-row.**
+  A wait for a game (`--for game`) does not return owed on that row: while a driver waits for a game, the tick's row
+  names it as the mod's live run, because its game work is owed, and that is the work it waits for a game to do.
+  The same row still ends a look wait with exit 5.
 
 ### Spend on the card
 
