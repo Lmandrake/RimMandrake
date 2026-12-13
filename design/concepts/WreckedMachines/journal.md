@@ -18,8 +18,8 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 12:39 PM PST).
-- **Stage now:** Stage 7, the walk brief, since 2026-12-13 12:39 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 12:54 PM PST).
+- **Stage now:** Stage 8, his live walk, since 2026-12-13 12:54 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/WreckedMachines` (mandrake.rm.wreckedmachines, namespace RimMandrake.WreckedMachines,
   prefix RM_), the generic RimMandrake tier. The Utinni layer and ship parts are later work.
 - **Design Version:** 0.1.0, locked on 2026-11-27 by the pipeline (`version/VERSION.json`). Its 30 bars are in
@@ -260,4 +260,16 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - Card commit: 1ea51a459a5195d2ac694cf8004c50efdfc4d197
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 8:35 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 8:35 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-13 12:54 PM PST, stage change: Walk brief (Stage 7) to His live walk (Stage 8) (by RUNNER)
+
+- Why: Walk brief complete: the walk configuration and earlier cards can be read
+- Checks passed: order, by, version, hold, walk_checks_stand, walk_brief, walk_stage, walk_items_closed.
+- Steward confirms: the program's reading of the exit on 40ccf94659eb: the walk configuration and earlier cards can be read
+- Card: pre_human
+- Card by: program
+- Card commit: 40ccf94659eb6d044393d9bd305bf08cfb7d101e
+- Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-13 12:39 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 12:39 PM PST).
 - Record: `version/stage_record.json`.
