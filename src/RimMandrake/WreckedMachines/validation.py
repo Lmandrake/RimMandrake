@@ -2960,6 +2960,7 @@ def make_whole_journey_start(t):
             col = 0
             for defname, count in JOURNEY_STOCK:
                 col = _stock(t, defname, hx - hw + 1, hz + hd - 2, count, col)
+            st["shelved"] = _stock_on_shelves(t)
             _factory_researched(t, "make_whole_journey_start")
             keep = tuple(sorted(st["need"]))
             sys.path.insert(0, os.path.join(HERE, "..", "Utils", "modcheck"))
@@ -3203,13 +3204,48 @@ JOURNEY_HELD = ["storyteller", "random mental states", "random diseases", "ancie
 # the harness topping up food and water, runs 5 and 6 advanced to their end.
 
 
+STOCK_SHELF = "ShelfSmall"     # vanilla, building.preventDeteriorationOnTop: a thing stored on it never deteriorates
+SHELVED_STOCK = ("ComponentIndustrial",)
+
+
+def _stock_on_shelves(t, defs=SHELVED_STOCK):
+    """The colony's components on small shelves, as a player stores them (staging, before START_MARK). A stack on open ground
+    deteriorates, and the game destroys the whole stack at 0 HP: journey run 12 (2026-12-13) stocked 14 components at HP 70,
+    read HP 38 after 3.6 days, and found none on the map when the smelter's Refurbished order came on day 17, so that repair
+    could never get its 5 components (a SITE fault, read from Autosave-6 of that run). Each stack is taken up, a small shelf
+    built on its cell and the same count laid back on it; a stack already on a shelf stays. -> [(def, x, z, count)]. A stack
+    not on a shelf after it, or a count changed, spoils the start (UNMEASURED)."""
+    out = []
+    for d in defs:
+        rows = (t.bridge_call("jawa/list_things", defName=d, limit=200) or {}).get("things") or []
+        before = sum(int(r.get("stackCount") or 1) for r in rows)
+        for r in rows:
+            x, z, n = int(r["x"]), int(r["z"]), int(r.get("stackCount") or 1)
+            if not _things_at(t, STOCK_SHELF, x, z, r=0):
+                t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (x, z), categories="Item")
+                t.bridge_call("jawa/build_batch", ops="%s:%d,%d" % (STOCK_SHELF, x, z), stuff="Steel", faction="player")
+                t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d,%d" % (d, x, z, n))
+            out.append((d, x, z, n))
+        if not _live(t):
+            continue
+        rows = (t.bridge_call("jawa/list_things", defName=d, limit=200) or {}).get("things") or []
+        bare = [(r.get("x"), r.get("z")) for r in rows if not _things_at(t, STOCK_SHELF, int(r["x"]), int(r["z"]), r=0)]
+        after = sum(int(r.get("stackCount") or 1) for r in rows)
+        if bare or after != before:
+            raise ExpectationFailed("UNMEASURED: staging: %s not shelved at %s, or its count moved %d -> %d" % (
+                d, bare, before, after))
+    return out
+
+
 def _whole_start(t, sid):
     """The journeys' start: the save of WHOLE_START_SAVE as it was made, every line on and every setting shipped, no project of
-    this mod finished, the factory mod's floor research done, the ruin holding the three, three colonists and the stock. The
-    save's own research stands: no reset (a reset would take away the factory research the colony has)."""
+    this mod finished, the factory mod's floor research done, the ruin holding the three, three colonists and the stock, its
+    components on small shelves (_stock_on_shelves). The save's own research stands: no reset (a reset would take away the
+    factory research the colony has)."""
     _proof(t, "Loaded")                  # this mod is loaded: its proof type answers, before anything is loaded
     _foreign_save(t, WHOLE_START_SAVE, WHOLE_START_MAKER)
     _hold_after_load(t)
+    t._wm_shelved = _stock_on_shelves(t)
     ms = _start(t, sid, reset=False)
     _journey_home(t)
     started = [p for p, _ in _projects_all(t, ms) if _researched(t, p)]
