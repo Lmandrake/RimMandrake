@@ -381,6 +381,15 @@ def _record_alarm(alarm_state, why, now, alarm_fn):
     return new_state, err
 
 
+def _over_line():
+    """-> (over, why) of this machine's load line, the hand launch's reading; (None, cause) when it cannot be read."""
+    try:
+        import machine_line as ML
+        return ML.over_line(ML.read_local())
+    except Exception as exc:  # noqa: BLE001  could not look: said, and the start goes on
+        return None, "%s: %s" % (type(exc).__name__, exc)
+
+
 def review_request(model=None, items=None):
     """A generic reviewer is independent only after reading that no fix-close read is waiting."""
     model = model or _role_model()
@@ -470,6 +479,17 @@ def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None
             _write_json_atomic(sdir / "reading.json", rec)
             return OK_RC, rec
         rec["router_request"] = req
+    else:
+        # With the policy off no router reads the machine, and the keeper started a reviewer at every beat whatever the
+        # load: 10 in a row on Archmagi (2026-12-13, 12:55 to 3:40 AM PST) while the machine's load line refused
+        # Pyrelands' fixer at every tick for 151 minutes. The line is a brake on every launch on the machine, so the
+        # keeper reads it as a hand launch does (machine_line.over_line). A load that cannot be read is no verdict.
+        over, load_why = fx["over_line"]() if "over_line" in fx else _over_line()
+        if over:
+            rec.update(status="waiting", action="wait", alarm=False, healthy=True,
+                       why="the machine is at or over its load line, so no reviewer starts at this beat: %s" % load_why)
+            _write_json_atomic(sdir / "reading.json", rec)
+            return OK_RC, rec
 
     # action == "start"
     had_failed = bool(rec.get("failed_units"))

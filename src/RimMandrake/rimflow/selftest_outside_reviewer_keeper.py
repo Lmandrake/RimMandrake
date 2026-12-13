@@ -87,7 +87,9 @@ def _fx(agy_rc=0, agy_out="gemini-4-neon-high   Gemini 4 Neon (High)\n", agy_err
             raise alarm_err
         return True
 
-    return {"runner": runner, "off": off, "launch": launch, "alarm": alarm_fn}, calls
+    # over_line: the machine's load line as the keeper reads it; a case never reads the real machine's load
+    return {"runner": runner, "off": off, "launch": launch, "alarm": alarm_fn,
+            "waiting_policy": {"enabled": False}, "over_line": lambda: (False, "under the line")}, calls
 
 
 def t_plans_start_when_idle_and_signed_in():
@@ -365,6 +367,31 @@ def t_healthy_reading_written_only_when_healthy():
               "live beat refreshes healthy.json")
 
 
+def t_a_machine_over_its_load_line_starts_no_reviewer():
+    """The danger (2026-12-13, 12:55 to 3:40 AM PST, Archmagi): with the waiting-start policy off the keeper started a
+    reviewer at each 15 minute beat, 10 in a row, with no reading of the machine's load line, while the same line
+    refused Pyrelands' fixer at every tick for 151 minutes. The line is a brake on every launch on the machine."""
+    with tempfile.TemporaryDirectory() as tmp:
+        fx, calls = _fx(agy_rc=0, units_out="")
+        fx["over_line"] = lambda: (True, "1.62 per CPU (load 22.7, 14 CPUs): at or over the line of 17.5")
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        check(rc == 0 and rec.get("action") == "wait" and rec.get("status") == "waiting" and not calls["launch"]
+              and not calls["alarms"] and "load line" in str(rec.get("why")) and "22.7" in str(rec.get("why")),
+              "a-machine-over-its-load-line-starts-no-reviewer: no launch, no alarm, the wait names the line and the "
+              "reading", (rc, rec.get("action"), rec.get("why"), calls["launch"]))
+        check(not (Path(tmp) / "healthy.json").is_file() or
+              json.loads((Path(tmp) / "healthy.json").read_text(encoding="utf-8")).get("status") != "started",
+              "...and no healthy reading says a reviewer started", None)
+        fx2, calls2 = _fx(agy_rc=0, units_out="")
+        fx2["over_line"] = lambda: (None, "powershell.exe rc=1")
+        rc2, rec2 = K.tick(apply=True, state_dir=tmp, fx=fx2, now=T0 + 900)
+        check(rc2 == 0 and calls2["launch"] and rec2.get("status") == "started",
+              "...a load that cannot be read is no verdict: the reviewer starts, as a hand launch does", (rc2, rec2.get("status")))
+        fx3, calls3 = _fx(agy_rc=0, units_out="")
+        rc3, rec3 = K.tick(apply=True, state_dir=tmp, fx=fx3, now=T0 + 1800)
+        check(rc3 == 0 and calls3["launch"], "...under the line the reviewer starts", (rc3, rec3.get("status")))
+
+
 def t_shipped_unit_and_alarm_route_registered():
     import control as C
     import incident as IN
@@ -397,6 +424,7 @@ def main():
     t_launch_uses_control_and_permissive_agy()
     t_pause_and_off_stop_it()
     t_healthy_reading_written_only_when_healthy()
+    t_a_machine_over_its_load_line_starts_no_reviewer()
     t_shipped_unit_and_alarm_route_registered()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
