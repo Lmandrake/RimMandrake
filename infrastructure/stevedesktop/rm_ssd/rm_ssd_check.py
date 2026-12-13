@@ -25,6 +25,43 @@ STATE = os.path.expanduser("~/.local/state/rm-ssd")
 PS = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 PS_TIMEOUT_S = 60  # budget: danger=a powershell.exe that never returns holds the timer's oneshot unit active, so no later run fires; evidence=Windows calls from SteveDesktop have hung (RUNBOOK: scp past 120 s); longest=1.6s (three measured runs of the whole check, 2026-11-25)
 
+WSL_DIR = "/run/WSL"
+CMD = "/mnt/c/Windows/System32/cmd.exe"
+PROBE_TIMEOUT_S = 5  # budget: danger=a dead /run/WSL socket that hangs holds the oneshot unit active, so no later run fires; evidence=/run/WSL/1_interop hung on SteveDesktop (WSL 3.0.5.0, 2026-12-13, worker.py); longest=0.066s (cmd.exe /c exit 0 there, same day)
+
+
+def _probe(sock):
+    try:
+        r = subprocess.run([CMD, "/c", "exit", "0"], env=dict(os.environ, WSL_INTEROP=sock), stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=PROBE_TIMEOUT_S)
+        return r.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def interop_env(environ=None, wsl_dir=WSL_DIR, probe=_probe):
+    """-> the environment to start a Windows program with: WSL_INTEROP set to the first socket that answers. A systemd
+    --user unit has no WSL_INTEROP, and after the WSL restart of 2026-12-12 11:40 PM PST every run of this check got
+    'powershell.exe: Invalid argument' (21 in a row, COULD_NOT_LOOK) while an ssh shell's socket answered. The order is
+    worker.live_wsl_interop's (the rule's home; this file is installed outside ~/rm and cannot import it): a live
+    inherited socket, then the session sockets (pid > 2) from the smallest, then the boot ones. None answers: the
+    environment is returned unchanged, so the failure names itself."""
+    env = dict(os.environ if environ is None else environ)
+    try:
+        names = [n for n in os.listdir(wsl_dir) if n.endswith("_interop") and n[:-8].isdigit()]
+    except OSError:
+        return env
+    names.sort(key=lambda n: (int(n[:-8]) <= 2, int(n[:-8])))
+    cands = [os.path.join(wsl_dir, n) for n in names]
+    cur = env.get("WSL_INTEROP")
+    if cur:
+        cands = [cur] + [c for c in cands if c != cur]
+    for sock in cands:
+        if os.path.exists(sock) and probe(sock):
+            env["WSL_INTEROP"] = sock
+            return env
+    return env
+
 
 def findmnt(field):
     r = subprocess.run(["findmnt", "-n", "-o", field, "--mountpoint", MP], capture_output=True, text=True)
@@ -36,7 +73,7 @@ def windows_bus():
     cmd = "Get-Item '%s' -ErrorAction Stop | Out-Null; (Get-Partition -DriveLetter C | Get-Disk).BusType" % VHD
     try:
         r = subprocess.run([PS, "-NoProfile", "-NonInteractive", "-Command", cmd], capture_output=True, text=True,
-                           timeout=PS_TIMEOUT_S, stdin=subprocess.DEVNULL)
+                           timeout=PS_TIMEOUT_S, stdin=subprocess.DEVNULL, env=interop_env())
     except (OSError, subprocess.TimeoutExpired) as e:
         return None, "powershell.exe: %s: %s" % (type(e).__name__, e)
     lines = [x.strip() for x in r.stdout.replace("\r", "").splitlines() if x.strip()]
