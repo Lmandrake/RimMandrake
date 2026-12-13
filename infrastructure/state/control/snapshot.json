@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797192523.866489,
+ "last_act_at": 1797196726.9137087,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 999,
+ "rev": 1000,
  "schema": 1,
- "sent_at": 1797192619.373798,
- "sent_at_utc": "2026-12-13T20:10:19Z",
+ "sent_at": 1797197119.8189,
+ "sent_at_utc": "2026-12-13T21:25:19Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -201,7 +201,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 40,
+  "account_plan.rev": 41,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -293,7 +293,7 @@
     "use": "codex"
    },
    {
-    "leave": 30,
+    "leave": 20,
     "name": "codex",
     "use": "codex",
     "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
