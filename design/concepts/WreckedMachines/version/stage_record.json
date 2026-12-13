@@ -191,9 +191,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "1ea51a459a5195d2ac694cf8004c50efdfc4d197",
-      "at": "2026-12-13T20:38:31Z",
-      "why": "in-game visit 1: exit met (27 of 27 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_repair_on_machine, sc_whole_journey, sc_whole_second_order; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\WRECKEDMACHINES_0.1.0_WALK_REBUILT_20261213_111405.rws)",
+      "commit": "ecf5918370f3436958b5f8f8beedd4b5ecd2674f",
+      "at": "2026-12-13T20:53:13Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
   }
