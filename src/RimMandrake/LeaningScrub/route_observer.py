@@ -36,6 +36,11 @@ def offences(trace, reference):
             if step['tick'] < previous or len(step['cell']) != 2 or not step['job']:
                 bad.append('reference: invalid tick/cell/job')
             previous = step['tick']
+        # Every traversed cell, so consecutive cells touch (8-way). A sparser reading (a cast sampled less often than the
+        # pawn moves) leaves cells unobserved where a hazard can hide: refuse it rather than pass the middle unseen.
+        for a, b in zip(steps, steps[1:]):
+            if max(abs(a['cell'][0] - b['cell'][0]), abs(a['cell'][1] - b['cell'][1])) > 1:
+                bad.append('reference: unobserved interior cell between %s and %s' % (a['cell'], b['cell']))
         events = reference['events']
         if not events or events[0]['kind'] != 'start' or events[-1]['kind'] not in ('finish','cancel'):
             bad.append('reference: missing lifecycle endpoints')

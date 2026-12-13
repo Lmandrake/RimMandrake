@@ -70,6 +70,9 @@ def scan_csharp(root):
             body = txt[m.end():i - 1]
             fields = set(re.findall(r"\bpublic\s+(?!static\b|const\b|override\b|virtual\b|abstract\b|class\b)[\w<>\[\],.? ]+?\s+(\w+)\s*(?:=[^;]*)?;", body))
             fields |= set(re.findall(r"\bpublic\s+(?!static\b|override\b|virtual\b|abstract\b)[\w<>\[\],.? ]+?\s+(\w+)\s*\{\s*get;\s*(?:private\s+|protected\s+)?set;", body))
+            # `public bool a, b, c;` declares every name; the first regex reads only the last one
+            for d in re.finditer(r"\bpublic\s+(?!static\b|const\b|override\b|virtual\b|abstract\b|class\b)[\w.\[\]]+(?:<[^;=(){}]*?>)?\??\s+(\w+(?:\s*,\s*\w+)+)\s*;", body):
+                fields |= set(re.split(r"\s*,\s*", d.group(1)))
             c = Cls(name, ns, bases[0] if bases else None, "abstract" in mods.split("class")[0], fields, p)
             c.bases = bases
             classes.setdefault(name, c)

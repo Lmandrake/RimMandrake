@@ -66,6 +66,13 @@ def run():
         cases+=check([first,second],[('trailed',None,100),('lost',None,None)])
     cases+=check([sight(),trace(101),trace(102,ident='trace2',prev='trace1',distance=2)],
                  [('witnessed','maker',100),('trailed','maker',101),('trailed','maker',102)])
+    # One isolated endpoint after a gap cannot carry the witnessed identity (plan.md: "A continuous trail can maintain
+    # contact; one isolated endpoint after a gap cannot"). An unlinked trace far from where the maker was seen is
+    # followed (trailed) but names nobody. Blind challenge LeaningScrub 0.1.0 cycle 1, row W_ISOLATED_ENDPOINT_AFTER_GAP.
+    far=trace(500,ident='trace9');far['cell']=[200,200];far['trace']['cell']=[201,200]
+    cases+=check([sight(),far],[('witnessed','maker',100),('trailed',None,500)])
+    near=trace(500,ident='trace9',distance=4)
+    cases+=check([sight(distance=1),near],[('witnessed','maker',100),('trailed','maker',500)])
     new_maker=sight(tick=101);new_maker['maker']='maker2'
     new_trace=trace(102,ident='trace2');new_trace['trace']['maker']='maker2'
     cases+=check([trace(),new_maker,new_trace],

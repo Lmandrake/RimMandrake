@@ -171,7 +171,12 @@ def run(mod_name, argv, known_missing_art=(), require_xml=True, require_settings
         rel = os.path.relpath(f, os.path.join(mod, "Source")).replace(os.sep, "/")
         all_text[rel] = strip_comments(open(f, encoding="utf-8-sig", errors="replace").read())
         if rel not in listed and not default_glob:
-            E("compile-listed", f"Source/{rel} is not in {csproj_name} (compiles into nothing, silently)")
+            # the repo's standalone-source marker, a comment in the file's head (also read by effective_def_lint.py):
+            # a selftest compiles the file on its own. all_text has comments stripped, so read the raw head.
+            if re.search(r"deliberately NOT in|NOT-COMPILED", open(f, encoding="utf-8-sig", errors="replace").read(1500), re.I):
+                W("compile-listed", f"Source/{rel} is not in {csproj_name}: marked a standalone source")
+            else:
+                E("compile-listed", f"Source/{rel} is not in {csproj_name} (compiles into nothing, silently)")
     for i in listed:
         if not os.path.exists(os.path.join(mod, "Source", i.replace("/", os.sep))):
             E("compile-listed", f"csproj lists {i} which does not exist")

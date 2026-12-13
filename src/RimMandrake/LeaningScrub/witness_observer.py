@@ -46,9 +46,9 @@ def reconstruct(events, settings=None):
         require(type(tick) is int and tick>=0 and tick>=clock, 'invalid event clock')
         require(all(isinstance(v,str) and v for v in (observer,map_id,kind)), 'missing identity')
         clock=tick
-        st=states.setdefault(observer,dict(status='lost',target=None,evidence_tick=None,map=map_id,link=None,maker=None))
+        st=states.setdefault(observer,dict(status='lost',target=None,evidence_tick=None,map=map_id,link=None,maker=None,seen=None))
         if st['map']!=map_id or (st['evidence_tick'] is not None and tick-st['evidence_tick']>s['contact_age']) or not s['enabled']:
-            st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None,map=map_id)
+            st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None,map=map_id,seen=None)
         if kind in ('observe_act','contact','sight'):
             maker=e['maker']; require(isinstance(maker,str) and maker and maker!=observer, 'invalid maker')
             seen=visible(e,e['maker_cell'],e['maker_map'],s['witness_range']) and s['enabled']
@@ -60,7 +60,7 @@ def reconstruct(events, settings=None):
                 if kind=='observe_act' and st['maker']!=maker:
                     st['link']=None
                 status=st['status'] if kind=='sight' else 'witnessed' if kind=='observe_act' else 'trailed'
-                st.update(status=status,target=maker,evidence_tick=tick,maker=maker)
+                st.update(status=status,target=maker,evidence_tick=tick,maker=maker,seen=point(e['maker_cell']))
         elif kind in ('follow','follow_contact'):
             tr=e['trace']
             require(isinstance(tr,dict) and isinstance(tr['id'],str) and bool(tr['id']) and
@@ -75,7 +75,10 @@ def reconstruct(events, settings=None):
             fresh=tick-tr['tick']<=s['trail_age']
             local=visible(e,tr['cell'],tr['map'],s['trail_range'])
             if continuous and fresh and local and s['enabled']:
-                known=st['target'] if st['maker']==tr['maker'] else None
+                # The first trace after a sighting carries the identity only where the maker was seen (within the
+                # local trail range): one isolated endpoint after a gap names nobody (plan.md witness bounds).
+                joins=st['link'] is not None or (st['seen'] is not None and math.dist(st['seen'],tr['cell'])<=s['trail_range'])
+                known=st['target'] if st['maker']==tr['maker'] and joins else None
                 st.update(status='trailed',target=known,evidence_tick=tick,link=tr['id'],maker=tr['maker'])
                 if kind=='follow_contact':
                     require(e['maker']==tr['maker'], 'contact actor differs from followed physical trail')
@@ -83,15 +86,15 @@ def reconstruct(events, settings=None):
                     require(visible(contact,e['maker_cell'],e['maker_map'],s['trail_range'])
                             and math.dist(point(e['maker_cell']),tr['cell'])<=1,
                             'identified maker without actual local contact')
-                    st.update(target=e['maker'])
+                    st.update(target=e['maker'],seen=point(e['maker_cell']))
             else:
-                st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None)
+                st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None,seen=None)
             samples[tr['id']]=copy.deepcopy(tr)
         elif kind=='guess':
             require(isinstance(e['maker'],str) and bool(e['maker']), 'missing guessed ID')
             if st['evidence_tick'] is None:st.update(status='guessed')
         elif kind in ('depart','evict'):
-            st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None)
+            st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None,seen=None)
         elif kind=='reload':
             require(e['saved']=={k:st[k] for k in ('target','evidence_tick','link','maker','map','status')}, 'reload lost identity/clock/link')
         elif kind!='wait':

@@ -76,6 +76,16 @@ def run():
         edit(t); edit(r)
         assert any('permission' in b for b in offences(t,r)), offences(t,r)
         cases += 1
+    # Both readers agree but sampled sparsely: the cells skip the interior ("only endpoints hide the dangerous middle").
+    # Cast tracks are read once per sample of the run, not once per cell, so a gapped reference is a real production
+    # reading. Blind challenge LeaningScrub 0.1.0 cycle 1, lane 1 row R_GAPPED_SAMPLING_REFUSED.
+    for keep in ((0, 1, 3), (0, 2, 3), (0, 3, 4, 8, 16)):
+        t, r = next((copy.deepcopy(a), copy.deepcopy(b)) for a, b in fixtures()
+                    if b['origin'] == 'automatic' and len(b['steps']) > max(keep))
+        for x in (t, r):
+            x['steps'] = [x['steps'][i] for i in keep]
+        assert any('reference' in b and 'interior' in b for b in offences(t, r)), ('gapped sampling accepted', keep, offences(t, r))
+        cases += 1
     _, canceled = next((t, r) for t, r in fixtures() if r['origin'] == 'ordered' and len(r['steps']) == 4)
     canceled['events'][-1].update(tick=canceled['steps'][1]['tick'], kind='cancel')
     assert any('permission' in b for b in offences(copy.deepcopy(canceled), canceled)), canceled
