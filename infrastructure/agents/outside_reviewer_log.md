@@ -13231,3 +13231,12 @@ Outcome: CLEAN
 - what: Read `selftest_visit_first.py` (1,161 lines) whole beside `visit_first.py` and its boundary page. All 24 `t_*` tests are wired in `main()`, `boundary_check.py` covers 20 of 20 promises, and `selftest_visit_first.py` passed standalone and under foreign env. Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` (777 lines) whole beside `selftest_report_cards.py`, `judge_beside.py`, `report_cards.py`, and `bar_text_repair.py`. `boundary_check.py` covers 152 of 152 promises, `selftest_report_cards.py` passed with `0 failed`, and `code_review_status.py check` reads `CLEAN` on all three modules. `style_door.py` reads `RESULT: GREEN` on both files, and no broken promise, test gap, wrong claim, or waste was found. Marked both clean (`RESULT: 0 left of 2674 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec 13 13:42:54 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `00aee8823 -> a46b69d29`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2674 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No job remains across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
