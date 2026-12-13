@@ -109,6 +109,10 @@
    "n": 1,
    "why": "retries transient .git/index.lock and git fetch ref-update races against concurrent processes in the same clone; charges no work trial, and a persistent lock still refuses cleanly after rollback"
   },
+  "src/RimMandrake/Utils/stage_map.py::dry_sky::for _ in range(DRY_STEPS)": {
+   "n": 1,
+   "why": "counts 250-tick reads of the stage map's sky until it reads clear and dry, not failures; a sky that never dries stops the stage make (exit 1), an apparatus stop that spends no outcome of a mod's work"
+  },
   "src/RimMandrake/Utils/testq/archmagi_switch.py::decide::(inp.get('arch_invalid_streak') or 0) >= LATCH_STREAK": {
    "n": 1,
    "why": "machine brake: INVALID runs latch the Archmagi lane itself; no chain is charged"
