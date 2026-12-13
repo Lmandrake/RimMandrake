@@ -1663,6 +1663,8 @@ def scene_repair_on_machine(t):
             row = next((r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,3,3" % (x - 9, z - 1), limit=50) or {})
                         .get("things") or [] if str(r_.get("def") or r_.get("defName")) == kdef), {})
             sigs = [s for s in _proof(t, "SignalLog") if s["_verb"] == "SIGNAL"]
+            if not row:
+                raise ExpectationFailed("no Kludged smelter (%s) at the cell %d,%d" % (kdef, x - 8, z))
             if str(row.get("rot") or row.get("rotation")) not in ("1", "east", "East"):
                 raise ExpectationFailed("the Kludged smelter does not face east: %r" % row)
             if len(sigs) != 1 or sigs[0].get("from") != "Wrecked" or sigs[0].get("to") != "Kludged":
@@ -3565,6 +3567,7 @@ def scene_whole_second_order(t):
             got = {k: v[0] for k, v in st["ends"].items()}
             if {k: first[k] for k in got} == got or set(got.values()) != set(first.values()):
                 raise ExpectationFailed("end states %s against the first run's %s" % (got, first))
+            t._current.detail = "end states %s against the first run's %s" % (got, first)
             bad = _state_calls(t)
             t.bridge_call("jawa/wild_spawner_block", action="release")
             if bad:
