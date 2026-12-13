@@ -1,0 +1,24 @@
+{
+ "chain": "scene_whole_journey",
+ "result": "Transient/modcheck/WreckedMachines_20261213T095949Z.json",
+ "components": [
+  {
+   "name": "start_whole_journey",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "ExpectationFailed: UNMEASURED: the save wm_whole_journey_start did not load ({'success': False, 'message': \"Save 'wm_whole_journey_start' does not exist.\", 'path': 'C:\\\\Users\\\\Mandrake\\\\AppData\\\\Lo); it is made by: play, at the first visit (nothing placed by hand)"
+  },
+  {
+   "name": "journey_ends_refurbished_and_named",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: the save wm_whole_journey_start did not load ({'success': False, 'message': \"Save 'wm_whole_journey_start' does not exist.\", 'path': 'C:\\\\Users\\\\Mandrake\\\\AppData\\\\Lo); "
+  },
+  {
+   "name": "control_orders_only",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: the save wm_whole_journey_start did not load ({'success': False, 'message': \"Save 'wm_whole_journey_start' does not exist.\", 'path': 'C:\\\\Users\\\\Mandrake\\\\AppData\\\\Lo); "
+  }
+ ]
+}
