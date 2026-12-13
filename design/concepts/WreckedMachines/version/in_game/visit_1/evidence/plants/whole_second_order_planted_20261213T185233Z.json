@@ -1,0 +1,27 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T185233Z.json",
+ "findings": [
+  {
+   "name": "second_order_ends_swapped",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: the repair order on RM_WM_PowerCell_Kludged291356 is unavailable: Needs an Ancient Component lying unforbidden on the map."
+  }
+ ],
+ "components": [
+  {
+   "name": "start_whole_second_order",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "second_order_ends_swapped",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: the repair order on RM_WM_PowerCell_Kludged291356 is unavailable: Needs an Ancient Component lying unforbidden on the map."
+  },
+  {
+   "name": "control_end_states_differ_only_by_component",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

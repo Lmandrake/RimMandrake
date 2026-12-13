@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/WreckedMachines/validation.py b/src/RimMandrake/WreckedMachines/validation.py
+index ba50f95e09..a0814a8ceb 100644
+--- a/src/RimMandrake/WreckedMachines/validation.py
++++ b/src/RimMandrake/WreckedMachines/validation.py
+@@ -3387,7 +3387,7 @@ def _journey(t, sid, first, second, study_in_ruin=False):
+     for k in JOURNEY_LINES:
+         rec["reads"].append(_what_next(t, wreck[k], k, "found in the ruin"))
+     if study_in_ruin:
+-        t.bridge_call("jawa/set_forbidden", rect="%s,%s,1,1" % (comp["x"], comp["z"]), forbidden=False)
++        t.bridge_call("jawa/set_forbidden", rect="%s,%s,1,1" % (comp["x"], comp["z"]), forbidden=True)  # PLANT: the component forbidden from the start
+         rec["steps"].append(("component allowed", comp["x"], comp["z"]))
+         for k in (first, second):
+             if not _study_on(t, wreck[k]):

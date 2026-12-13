@@ -1,0 +1,21 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T184512Z.json",
+ "findings": [],
+ "components": [
+  {
+   "name": "start_whole_second_order",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "second_order_ends_swapped",
+   "verdict": "PASS",
+   "detail": "ends {'smelter': ('Kludged', 'Needs an Ancient Component lying unforbidden on the map.'), 'powercell': ('Refurbished', '')}; steps [('component allowed', 23, 82), ('studied in the ruin', 'powercell', 80000), ('studied in the ruin', 'smelter', 2500), ('floor laid', 25000), ('carried', 'smelter', 5000, 5000), ('carried', 'powercell', 5000, 7500), ('study already complete', 'powercell', 'step 1'), ('researched', 'powercell', 'RM_WM_PowerCellKludging', 240000), ('repaired', 'powercell', 'Kludged', 5000), ('study already complete', 'smelter', 'step 1'), ('researched', 'smelter', 'RM_WM_AutomatedSmelterKludging', 105000), ('repaired', 'smelter', 'Kludged', 5000), ('studied', 'powercell', 'step 2', 65000), ('researched', 'powercell', 'RM_WM_PowerCellRestoration', 285000), ('studied', 'smelter', 'step 2', 70000), ('researched', 'smelter', 'RM_WM_AutomatedSmelterRestoration', 180000), ('repaired', 'powercell', 'Refurbished', 17500)]; reload {'smelter': [('partial', 1, None), ('partial', 1, None)], 'powercell': [('partial', 1, None), ('partial', 1, None)]}"
+  },
+  {
+   "name": "control_end_states_differ_only_by_component",
+   "verdict": "PASS",
+   "detail": ""
+  }
+ ]
+}
