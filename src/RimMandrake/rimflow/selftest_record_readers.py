@@ -109,7 +109,8 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
     with open(os.path.join(DH.runs_dir(), GHOST + ".heartbeat.json"), encoding="utf-8") as f:
         ghost_rec = json.load(f)
     mismatched = "rm-detached-bench-wrong-name-1799999400.json"
-    _put(mismatched, dict(ghost_rec, item="ITEM_MISMATCHED"))
+    mismatched_rec = dict(ghost_rec, item="ITEM_MISMATCHED")
+    _put(mismatched, mismatched_rec)
     try:
         got = [r["unit"] for r in SR.recent_records(None, NOW)]
         chk(lambda: got == [REAL], "stop_resume.recent_records skips sign-of-life and mismatched files (%s)" % got)
@@ -117,19 +118,20 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
         chk(lambda: twins == [], "maturation.live_twins sees no twin in a sign-of-life file (%s, %s)" % (twins, why))
         rows = FM.detached_done(24, now=NOW, root=DH.runs_dir(), unit_state=lambda u: "inactive",
                                 item_state=lambda i: "open", commits=lambda i, s: 0)
+        chk(lambda: [r["item"] for r in rows] == ["ITEM_REAL"], "fleet_mods.detached_done reads only records (%s)" % rows)
+        with patch("role_launch.read_result", return_value=None):
+            tot = DH.earlier_session_totals({"unit": "rm-detached-bench-new-1800000000", "at": NOW}, SID)
+        chk(lambda: tot == (None, None), "earlier_session_totals skips sign-of-life and mismatched files (%s)" % (tot,))
+        seen = []
+        ghost_rec["status"] = "finished"
+        _put(GHOST + ".heartbeat.json", ghost_rec)
+        _put(mismatched, dict(mismatched_rec, status="finished"))
+        with patch.object(DH, "owns_clone", lambda rec: True), \
+                patch.object(DH, "return_clone", lambda u, **k: seen.append(u) or (0, "returned %s" % u)):
+            DH.return_all(now=NOW, grace_s=0)
+        chk(lambda: seen == [REAL], "return_all skips clones from sign-of-life and mismatched files (%s)" % seen)
     finally:
         os.remove(os.path.join(DH.runs_dir(), mismatched))
-    chk(lambda: [r["item"] for r in rows] == ["ITEM_REAL"], "fleet_mods.detached_done reads only records (%s)" % rows)
-    with patch("role_launch.read_result", return_value=None):
-        tot = DH.earlier_session_totals({"unit": "rm-detached-bench-new-1800000000", "at": NOW}, SID)
-    chk(lambda: tot == (None, None), "earlier_session_totals counts no sign-of-life file's tokens (%s)" % (tot,))
-    seen = []
-    ghost_rec["status"] = "finished"
-    _put(GHOST + ".heartbeat.json", ghost_rec)
-    with patch.object(DH, "owns_clone", lambda rec: True), \
-            patch.object(DH, "return_clone", lambda u, **k: seen.append(u) or (0, "returned %s" % u)):
-        DH.return_all(now=NOW, grace_s=0)
-    chk(lambda: seen == [REAL], "return_all returns the record's clone and none named by a sign-of-life file (%s)" % seen)
 
 
 def t_all_records_in_a_tick_scope_reads_each_record_once():
