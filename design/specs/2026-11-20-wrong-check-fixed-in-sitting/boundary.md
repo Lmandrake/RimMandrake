@@ -64,6 +64,10 @@ that selftest also plants a fault in each part of the reader and sees its test g
 - **mod-fixed-in-sitting-counts.** A MOD FAIL followed by a PASS whose `mod_fix` shows red then green counts as PASS.
   A missing independent review holds the version pass tag and stays visible in `fix_readers_owed`; walk preparation
   continues. An `unsound` review still makes the visit read not_met. A `mod_fix` with no red reads `mod`.
+- **mod-fix-survives-later-pass-rerun.** A MOD FAIL fixed by a PASS row with a valid `mod_fix` still counts as PASS
+  after a later PASS re-run of the same check in that visit without repeating `mod_fix`, and its `mod_fix` still owes
+  its fresh review (`fix_readers_sound`, `fix_readers_owed`, `unsound_fix_reviews`); a later MOD FAIL after that fix
+  with no new `mod_fix` still reads `mod` and `not_met`.
 - **one-build-is-the-last-rows.** Earlier rows on the build before a fix in the sitting do not make the visit read two
   builds. Last rows on two builds are not refused for that: the build match judges each row from its own commit (his
   ruling of 2026-11-21, RIMMANDRAKE_RERUN_ONLY_CHECKS_THE_CHANGE_TOUCHES_NOT_ALL_203).

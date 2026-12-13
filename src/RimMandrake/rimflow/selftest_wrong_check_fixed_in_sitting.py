@@ -246,6 +246,29 @@ def t_mod_fixed_in_sitting_counts():
         good["why"], none_["why"], own["why"], nored["why"], failed_green["why"])
 
 
+def t_mod_fix_survives_later_pass_rerun():
+    """ExplosiveKnockback visit 2 (2026-12-13): sc_scar_section_corner and sc_ied_flash_dust passed with mod_fix, then
+    re-ran PASS on a later commit in the same visit without repeating mod_fix."""
+    rerun_rows = mod_fixed() + [row("c1", mod_sha="40363143ed", unit=FIXER)]
+    good = ingame(rerun_rows, reviews=review(), name="mfr_good")
+    none_ = ingame(rerun_rows, name="mfr_none")
+    unsound = ingame(rerun_rows, reviews=review(verdict="unsound"), name="mfr_unsound")
+    second_unfixed = ingame(mod_fixed() + [row("c1", "FAIL", **{"class": "MOD", "mod_sha": "40363143ed", "unit": FIXER}),
+                                           row("c1", mod_sha="40363143ed", unit=FIXER)],
+                            reviews=review(), name="mfr_second_unfixed")
+    ok_good = (good["state"] == "met" and good["lines"]["c1"]["count"] == "pass"
+               and good["lines"]["c1"].get("mod_fix", {}).get("commit") == MOD_FIX["commit"]
+               and MOD_FIX["commit"] in (good.get("fix_readers_sound") or []))
+    ok_owed = none_["state"] == "met" and any(o.get("fix") == MOD_FIX["commit"] for o in (none_.get("fix_readers_owed") or []))
+    ok_unsound = unsound["state"] == "not_met" and MOD_FIX["commit"] in (unsound.get("unsound_fix_reviews") or [])
+    ok_second = second_unfixed["state"] == "not_met" and second_unfixed["lines"]["c1"]["count"] == "mod"
+    return (ok_good and ok_owed and ok_unsound and ok_second), (
+        (good["state"], good["lines"]["c1"], good.get("fix_readers_sound"), good["why"]),
+        (none_["state"], none_.get("fix_readers_owed")),
+        (unsound["state"], unsound.get("unsound_fix_reviews")),
+        (second_unfixed["state"], second_unfixed["lines"]["c1"], second_unfixed["why"]))
+
+
 def t_one_build_is_the_last_rows():
     ex = ingame(mod_fixed(), reviews=review(), name="ob")
     mixed = ingame(mod_fixed()[:2] + [row("c2", mod_sha="abc1234def"), row("c3", mod_sha="def5678abc")],
@@ -541,6 +564,7 @@ def t_the_steward_brief_states_the_three_duties():
 def main():
     tests = [t_all_pass_met, t_mod_wrong_not_met, t_check_wrong_repaired_counts, t_repair_without_planted_not_pass,
              t_repair_in_two_commits_counts, t_strange_explained_as_status_settles, t_strange_filed_as_status_item_settles, t_needless_check_is_removed, t_held_statement_check_is_not_needless, t_not_counted_needs_owner, t_mod_fixed_in_sitting_counts,
+             t_mod_fix_survives_later_pass_rerun,
              t_one_build_is_the_last_rows, t_scene_wrong_same_as_check, t_unclassed_not_silent,
              t_wrong_unhandled_not_silent, t_mix_reads_each_line, t_blind_check_repair_owes_no_judge,
              t_blind_check_repair_requires_red_and_green, t_blind_mod_fix_owes_one_fresh_reader, t_briefs_carry_the_rule, t_a_blind_build_match_is_named_at_the_exit,

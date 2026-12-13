@@ -6703,7 +6703,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     # split) or a FAIL the driver classed HARNESS or SITE (the check or the scene was wrong) spends nothing (standing_
     # rulings, No trial is spent by a system failure, and §Touching code has a cost); the last row decides (line_class)
     # what the kind of the scene and the outcomes of its runs say (live_kinds.py; None: old rows, read as they always were)
-    last, earlier, specs = {}, {}, dict(checks)
+    last, earlier, sitting_fixes, specs = {}, {}, {}, dict(checks)
     for r in rows or []:
         t = r.get("test") or r.get("id")
         if t:
@@ -6711,7 +6711,14 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             if str(p.get("verdict", "")).upper() == "FAIL" and str(p.get("class", "")).upper() not in WRONG_CLASSES \
                     and LK.earlier_fail(p, specs.get(t)) and LK.later(p, r) is r:
                 earlier.setdefault(t, []).append(str(p.get("class", "")).upper() or "unclassed")
-            last[t] = LK.later(last.get(t), r)
+            nxt = LK.later(last.get(t), r)
+            # A PASS row with a valid mod_fix settles preceding MOD FAILs so a later PASS re-run in the same visit
+            # (after another fix) keeps the pass, while sitting_fixes still holds every mod_fix for fresh review.
+            if nxt is r and str(LK.as_old(r).get("verdict", "")).upper() == "PASS" and earlier.get(t) \
+                    and set(earlier[t]) == {"MOD"} and mod_fix_shown(r) is None:
+                sitting_fixes.setdefault(t, []).append((r["mod_fix"], r.get("unit")))
+                earlier[t] = []
+            last[t] = nxt
     try:
         runs = BM.check_runs(root, mod, n)
     except ValueError as e:     # not read: an UNRESOLVED run may stand there, so the exit is not met, by name
@@ -6724,6 +6731,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     for t in asserted:
         kinds[t] = None
         earlier.pop(t, None)
+        sitting_fixes.pop(t, None)
     out["asserted"] = {t: CA.words(last[t]) for t in sorted(asserted)}
     out["paused_raids"] = RP.read_scenes(root, mod, n, tt)
     lines_ = out["lines"] = {}
@@ -6863,26 +6871,36 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         cnt = ln["count"]
         if r is not None and isinstance(r.get("repair"), dict):
             ln["repair"], ln["real"] = r["repair"], v
-        if cnt == "pass" and earlier.get(t):
-            ln["mod_fix"] = r["mod_fix"]
-            mf = r["mod_fix"]
-            rs = review_state(reviews, mf.get("commit"), mf.get("unit") or r.get("unit"))
-            good, rwhy = rs["state"] == "sound", rs["why"]
-            ln["review"] = "sound" if good else rwhy
-            if rs["chain"]:
-                ln["reader_fixes"] = rs["chain"]
-            if good:
-                sound.append(mf.get("commit"))
-            elif rs["state"] == "ended":
-                out.setdefault("fix_chain_ended", []).append(mf.get("commit"))
-                out["paperwork_why"].append("in-game check %s: %s" % (t, rwhy))
-            else:
-                owed.append({"check": t, "fix": mf.get("commit"), "why": rwhy})
-                if rs["state"] == "unsound":
-                    out.setdefault("unsound_fix_reviews", []).append(mf.get("commit"))
-                (why if rs["state"] == "unsound" else out["paperwork_why"]).append("in-game check %s: the mod fix %s made in the sitting owes one fresh reader (%s): a run that "
-                           "did not make the fix reads only that fix, once, and writes %s/%s" % (
-                               t, mf.get("commit"), rwhy, rel(mod, base), FIX_REVIEWS))
+        fixes_here = list(sitting_fixes.get(t) or [])
+        if cnt == "pass" and earlier.get(t) and isinstance((r or {}).get("mod_fix"), dict):
+            if not any(m is r["mod_fix"] for m, _ in fixes_here):
+                fixes_here.append((r["mod_fix"], r.get("unit")))
+        if cnt == "pass" and fixes_here:
+            ln["mod_fix"] = fixes_here[-1][0]
+            if len(fixes_here) > 1:
+                ln["mod_fixes"] = [mf for mf, _ in fixes_here]
+            bad_why = None
+            for mf, unit in fixes_here:
+                rs = review_state(reviews, mf.get("commit"), mf.get("unit") or unit)
+                good, rwhy = rs["state"] == "sound", rs["why"]
+                if not good and bad_why is None:
+                    bad_why = rwhy
+                if rs["chain"]:
+                    ln.setdefault("reader_fixes", []).extend(rs["chain"])
+                if good:
+                    sound.append(mf.get("commit"))
+                elif rs["state"] == "ended":
+                    out.setdefault("fix_chain_ended", []).append(mf.get("commit"))
+                    out["paperwork_why"].append("in-game check %s: %s" % (t, rwhy))
+                else:
+                    owed.append({"check": t, "fix": mf.get("commit"), "why": rwhy})
+                    if rs["state"] == "unsound":
+                        out.setdefault("unsound_fix_reviews", []).append(mf.get("commit"))
+                    (why if rs["state"] == "unsound" else out["paperwork_why"]).append(
+                        "in-game check %s: the mod fix %s made in the sitting owes one fresh reader (%s): a run that "
+                        "did not make the fix reads only that fix, once, and writes %s/%s" % (
+                            t, mf.get("commit"), rwhy, rel(mod, base), FIX_REVIEWS))
+            ln["review"] = "sound" if bad_why is None else bad_why
         if k is not None:
             why.extend("in-game check %s: %s" % (t, w) for w in k["why"])
             if k["short"]:
