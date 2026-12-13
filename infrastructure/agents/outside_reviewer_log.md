@@ -12497,3 +12497,14 @@ Outcome: CLEAN
 - what: Sealed the prior outside-reviewer clean read of `40363143ed` after `visit_2/rows.jsonl` landed. `fresh_reader.py holds` exited 0 and `mod_built.py check ExplosiveKnockback` read `BUILT`. Ran `visit_fix_reads.py complete ExplosiveKnockback 2 40363143ed`. `visit_fix_reads.py holds` now reads `SOUND` (RC=0).
 - landed: main (`fix_reviews.jsonl` and this log entry)
 - machine: nothing
+
+
+
+
+
+## SCAN_UNREAD_PIPELINE work-bundles (2 files)   Sun Dec 13 02:20:57 PST 2026
+- files: src/RimMandrake/rimflow/selftest_work_bundle.py, design/specs/2026-11-24-work-bundles/boundary.md
+- result: CLEAN
+- what: Read `selftest_work_bundle.py` (2,020 lines) and `design/specs/2026-11-24-work-bundles/boundary.md` (431 lines) whole beside `work_bundle.py`. `boundary_check.py` covers 63 of 63 promises, and `style_door.py` is `GREEN`. All 67 `t_*` tests are wired into `main()` and pass standalone and under foreign seat/unit/bundle env (0 failed). All 10 referenced repo paths and the relative link exist. A planted mutant dropping the `RM_WORK_BUNDLE` guard in `end_bundle` fails `t_the_bundles_own_run_cannot_end_it`. No broken promise, test gap, wrong claim, or waste/rot found. Marked both files clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
