@@ -461,11 +461,214 @@ def t_already_held_clones_skip_git_state():
         R.CTIME_COUNTS = real_ctime
 
 
+def check_git_and_tmp_memory_bounds():
+    """Verify committed_saves avoids packfile-wide -l, main_keys caches incrementally, and /tmp work/empty skip rewalks."""
+    now = time.time()
+    real_ctime = R.CTIME_COUNTS
+    R.CTIME_COUNTS = False
+    try:
+        with tempfile.TemporaryDirectory(prefix="selftest_wb_mem_") as tds:
+            td = Path(tds)
+            origin, seed = make_origin(td)
+            (seed / "saves").mkdir()
+            rws = seed / "saves" / "base.rws"
+            rws.write_bytes(b"RIMWORLD-SAVE-BYTES-0123456789\n")
+            git(seed, "add", "-A")
+            git(seed, "commit", "-q", "-m", "add save")
+            git(seed, "push", "-q", "origin", "HEAD:main")
+            rws_sha = git(seed, "rev-parse", "HEAD:saves/base.rws").strip()
+            rws_size = rws.stat().st_size
+
+            # 1. committed_saves() must NOT run git ls-tree with -l (which maps the whole packfile)
+            state_dir = td / "state"
+            state_dir.mkdir()
+            ls_tree_cmds: list[list[str]] = []
+            real_sub_run = subprocess.run
+
+            def spying_run(cmd, *args, **kwargs):
+                if isinstance(cmd, (list, tuple)) and "ls-tree" in cmd:
+                    ls_tree_cmds.append(list(cmd))
+                return real_sub_run(cmd, *args, **kwargs)
+
+            with env_override(SCRATCH_REAP_SAVE_REPO=str(seed), SCRATCH_REAP_STATE=str(state_dir)):
+                R._COMMITTED_SAVES = None
+                subprocess.run = spying_run
+                try:
+                    cs = R.committed_saves()
+                finally:
+                    subprocess.run = real_sub_run
+                    R._COMMITTED_SAVES = None
+            check(rws_sha in cs.get(rws_size, set()) and bool(ls_tree_cmds)
+                  and all("-l" not in c and "--long" not in c for c in ls_tree_cmds),
+                  f"committed_saves finds .rws blob without git ls-tree -l (cmds={ls_tree_cmds}, cs={cs})")
+
+            # 2. main_keys() caches across passes, updates incrementally on fast-forward, and rebuilds on rewrite
+            log_args: list[tuple] = []
+            real_cd = R.commit_digests
+
+            def spying_cd(repo, *args, **kwargs):
+                log_args.append(args)
+                return real_cd(repo, *args, **kwargs)
+
+            with env_override(SCRATCH_REAP_MIRRORS=str(origin), SCRATCH_REAP_STATE=str(state_dir)):
+                R._MAIN_KEYS = R._MIRROR_TIPS = None
+                R.commit_digests = spying_cd
+                try:
+                    k1 = {k: set(v) for k, v in R.main_keys().items()}
+                    calls_p1 = len(log_args)
+                    # Pass 2: same tip -> 0 git log calls
+                    R._MAIN_KEYS = R._MIRROR_TIPS = None
+                    k2 = {k: set(v) for k, v in R.main_keys().items()}
+                    calls_p2 = len(log_args) - calls_p1
+                    # Pass 3: push 1 new commit -> incremental range old..new
+                    old_tip = git(origin, "rev-parse", "refs/heads/main").strip()
+                    (seed / "extra.txt").write_text("extra\n")
+                    git(seed, "add", "extra.txt")
+                    git(seed, "commit", "-q", "-m", "extra commit")
+                    git(seed, "push", "-q", "origin", "HEAD:main")
+                    new_tip = git(origin, "rev-parse", "refs/heads/main").strip()
+                    R._MAIN_KEYS = R._MIRROR_TIPS = None
+                    k3 = {k: set(v) for k, v in R.main_keys().items()}
+                    args_p3 = log_args[calls_p1 + calls_p2:]
+                    # Pass 4: rewrite history (amend) -> non-ancestor rebuilds cleanly without stale amended commit
+                    (seed / "extra.txt").write_text("rewritten\n")
+                    git(seed, "add", "extra.txt")
+                    git(seed, "commit", "-q", "--amend", "-m", "rewritten commit")
+                    git(seed, "push", "-q", "--force", "origin", "HEAD:main")
+                    R._MAIN_KEYS = R._MIRROR_TIPS = None
+                    k4 = {k: set(v) for k, v in R.main_keys().items()}
+                finally:
+                    R.commit_digests = real_cd
+                    R._MAIN_KEYS = R._MIRROR_TIPS = None
+
+            check(calls_p2 == 0 and k1 == k2 and len(k1) >= 2,
+                  f"main_keys cache hit on unchanged tip uses 0 git log calls (calls_p2={calls_p2}, n={len(k1)})")
+            check(len(args_p3) == 1 and args_p3[0] == (f"{old_tip}..{new_tip}",) and len(k3) == len(k1) + 1,
+                  f"main_keys fast-forward reads only old..new range (args_p3={args_p3}, len={len(k1)}->{len(k3)})")
+            check(any("rewritten commit" in k for k in k4) and not any("extra commit" in k for k in k4),
+                  "main_keys history rewrite drops old commit and rebuilds cleanly")
+
+            # 3. /tmp work witness cache (sweep_tmp) and >24h empty /tmp subdir cache (Borrows._walk)
+            tmp_dir = td / "tmp_root"
+            tmp_dir.mkdir()
+            work_dirs: list[Path] = []
+            empty_dirs: list[Path] = []
+            for i in range(6):
+                wd = tmp_dir / f"work_dir_{i}"
+                (wd / "nested").mkdir(parents=True)
+                (wd / "nested" / "uncommitted.rws").write_text(f"unique-save-{i}\n")
+                age_tree(wd, 48 * 3600)
+                work_dirs.append(wd)
+                ed = tmp_dir / f"empty_old_{i}"
+                (ed / "deep" / "leaf").mkdir(parents=True)
+                (ed / "deep" / "leaf" / "f.txt").write_text("plain\n")
+                age_tree(ed, 48 * 3600)
+                empty_dirs.append(ed)
+
+            with env_override(SCRATCH_REAP_TMP=str(tmp_dir), SCRATCH_REAP_STATE=str(state_dir),
+                              SCRATCH_REAP_SCAN=str(tmp_dir), SCRATCH_REAP_SAVE_REPO=str(seed),
+                              SCRATCH_REAP_PROTECTED=str(td / "protected")):
+                if hasattr(R, "_reset_walk_cache"):
+                    R._reset_walk_cache()
+                R._COMMITTED_SAVES = None
+                real_live = R.Live
+                R.Live = lambda t: type("L", (), {"taken": t, "blind": [], "other_uid": 0, "users": lambda self, p: []})()
+                try:
+                    # Pass 1 populates walk_cache
+                    ctx1 = R.Ctx(now)
+                    res1, _ = R.sweep_tmp(ctx1, apply=False, deadline=0)
+                    R._save_walk_cache(state_dir, prune=False)
+
+                    # Pass 2 reloads walk_cache from disk
+                    R._reset_walk_cache()
+                    orig_scandir = os.scandir
+                    empty_deep_scans = 0
+                    empty_prefixes = tuple(str(ed / "deep") for ed in empty_dirs)
+
+                    def counting_scandir(path="."):
+                        nonlocal empty_deep_scans
+                        ps = os.fspath(path)
+                        if isinstance(ps, str) and ps.startswith(empty_prefixes):
+                            empty_deep_scans += 1
+                        return orig_scandir(path)
+
+                    orig_tree_init = R.Tree.__init__
+                    work_tree_walks = 0
+                    work_strs = {str(wd) for wd in work_dirs}
+
+                    def counting_tree_init(self, d, need_sig=True):
+                        nonlocal work_tree_walks
+                        if str(d) in work_strs:
+                            work_tree_walks += 1
+                        return orig_tree_init(self, d, need_sig=need_sig)
+
+                    os.scandir = counting_scandir
+                    try:
+                        ctx2 = R.Ctx(now)
+                    finally:
+                        os.scandir = orig_scandir
+                    R.Tree.__init__ = counting_tree_init
+                    try:
+                        res2, _ = R.sweep_tmp(ctx2, apply=False, deadline=0)
+                    finally:
+                        R.Tree.__init__ = orig_tree_init
+
+                    # Safety: removing the witness .rws in work_dirs[0] makes sweep_tmp re-walk and DELETE it
+                    (work_dirs[0] / "nested" / "uncommitted.rws").unlink()
+                    age_tree(work_dirs[0], 48 * 3600)
+                    res3, rows3 = R.sweep_tmp(ctx2, apply=False, deadline=0)
+                finally:
+                    R.Live = real_live
+                    R._COMMITTED_SAVES = None
+                    if hasattr(R, "_reset_walk_cache"):
+                        R._reset_walk_cache()
+
+            check(res1["work"] == 6 and res2["work"] == 6 and work_tree_walks == 0,
+                  f"sweep_tmp pass-2 skips re-walking unchanged work dirs via witness (walks={work_tree_walks}, work={res2['work']})")
+            check(empty_deep_scans == 0,
+                  f"Borrows._walk pass-2 skips unchanged >24h empty /tmp subtrees (deep_scans={empty_deep_scans})")
+            check(res3["work"] == 5 and any(r["path"] == str(work_dirs[0]) and r["verdict"] == "DELETE" for r in rows3),
+                  f"sweep_tmp detects removed witness .rws and marks dir DELETE (work={res3['work']})")
+
+            # 4. scratch_clone.pool_reading(max_refresh=0) skips fresh clones and root != pool_root() does not clobber cache
+            import scratch_clone as SC
+            pool = td / "pool"
+            other_root = td / "other_pool"
+            obj_state = td / "obj_state"
+            pool.mkdir()
+            other_root.mkdir()
+            obj_state.mkdir()
+            git(td, "clone", "-q", str(origin), str(pool / "c1"))
+            git(td, "clone", "-q", str(origin), str(pool / "c2"))
+            git(td, "clone", "-q", str(origin), str(other_root / "other1"))
+            with env_override(RM_POOL_ROOT=str(pool), RM_OBJSTORE_STATE=str(obj_state)):
+                SC.pool_reading(risk=False, cached_sizes=True)
+                # Reading a non-default root must not wipe pool_sizes.json
+                SC.pool_reading(risk=False, cached_sizes=True, root=other_root)
+                walked_fresh: list[str] = []
+                orig_cb = SC.clone_bytes
+
+                def spy_cb(c):
+                    walked_fresh.append(c.name)
+                    return orig_cb(c)
+
+                SC.clone_bytes = spy_cb
+                try:
+                    SC.pool_reading(risk=False, cached_sizes=True, max_refresh=0)
+                finally:
+                    SC.clone_bytes = orig_cb
+            check(walked_fresh == [],
+                  f"pool_reading(max_refresh=0) skips fresh cached clones and other root does not clobber cache (walked={walked_fresh})")
+    finally:
+        R.CTIME_COUNTS = real_ctime
+
+
 def main() -> int:
     t_ledger_shards_read_once_per_pass()
     t_unchanged_folders_skipped_on_second_pass()
     t_orphan_bundles_skip_unchanged_between_passes()
     t_already_held_clones_skip_git_state()
+    check_git_and_tmp_memory_bounds()
     print(f"selftest_scratch_reap_work_bounds: {'FAIL ' + str(len(FAILS)) if FAILS else 'PASS'}")
     return 1 if FAILS else 0
 

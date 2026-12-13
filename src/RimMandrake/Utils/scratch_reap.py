@@ -142,6 +142,7 @@ UNIX_SOCKETS = "/proc/net/unix"
 # A clone's config may tell git to look less hard than this job must: it answers for the bytes on disk, on this filesystem.
 HONEST_STATUS = [w for k in ("core.ignorecase=false", "core.trustctime=true", "core.checkStat=default", "core.fileMode=true",
                                     "core.symlinks=true", "core.ignoreStat=false", "core.fsmonitor=false", "core.untrackedCache=false") for w in ("-c", k)]
+GIT_PACK_LIMITS = ["-c", "core.deltaBaseCacheLimit=16m"]
 # budget: danger=test fixtures fill /tmp (owner-authority brief, 2026-11-01); ends no work: a fixture this old may go; an open
 # budget: one is held by its process
 FIXTURE_TTL_S = 24 * 3600   # owner-authority brief 2026-11-01: disposable selftest_* a day old may go
@@ -285,7 +286,7 @@ def git(repo: Path, *a, stdin: str | None = None, timeout: int = 600) -> subproc
         # The --git-dir=.git probe passes a global option before its subcommand.
         command = next((arg for arg in a if not arg.startswith("-")), "")
         with child_time(f"git {command}" if command else "git"):
-            r = subprocess.run(["git", "-C", str(repo), *HONEST_STATUS, *a], capture_output=True, env=env, timeout=timeout,
+            r = subprocess.run(["git", "-C", str(repo), *GIT_PACK_LIMITS, *HONEST_STATUS, *a], capture_output=True, env=env, timeout=timeout,
                                input=None if stdin is None else stdin.encode("utf-8", "surrogateescape"))
         return subprocess.CompletedProcess(a, r.returncode, r.stdout.decode("utf-8", "surrogateescape"),
                                            r.stderr.decode("utf-8", "surrogateescape"))     # bytes: text mode eats a \r
@@ -299,6 +300,8 @@ _WALK_CACHE: dict | None = None
 _WALK_CACHE_DIR: str | None = None
 _WALK_CACHE_SEEN_YOUNG: set[str] = set()
 _WALK_CACHE_SEEN_EMPTY: set[str] = set()
+_WALK_CACHE_SEEN_TMP_EMPTY: set[str] = set()
+_WALK_CACHE_SEEN_TMP_WORK: set[str] = set()
 _WALK_CACHE_DIRTY = False
 _FIXTURE_DIRS_CACHE: tuple[tuple, list[Path]] | None = None
 _GUARD_CACHE: tuple[tuple, list[str], list[str]] | None = None
@@ -310,6 +313,8 @@ def _reset_walk_cache():
     _WALK_CACHE_DIR = None
     _WALK_CACHE_SEEN_YOUNG.clear()
     _WALK_CACHE_SEEN_EMPTY.clear()
+    _WALK_CACHE_SEEN_TMP_EMPTY.clear()
+    _WALK_CACHE_SEEN_TMP_WORK.clear()
     _WALK_CACHE_DIRTY = False
     _FIXTURE_DIRS_CACHE = None
     _GUARD_CACHE = None
@@ -320,7 +325,8 @@ def _stat_fp(st: os.stat_result) -> list[int]:
 
 
 def _walk_cache() -> dict:
-    """Persistent per-state_dir cache of YOUNG trees and old empty .seat-tmp/<SEAT>/<entry> dirs."""
+    """Persistent per-state_dir cache of YOUNG trees, old empty .seat-tmp/<SEAT>/<entry> and /tmp/<entry> dirs,
+    and /tmp work witnesses."""
     global _WALK_CACHE, _WALK_CACHE_DIR, _WALK_CACHE_DIRTY
     sd = str(state_dir())
     if _WALK_CACHE is not None and _WALK_CACHE_DIR == sd:
@@ -328,17 +334,23 @@ def _walk_cache() -> dict:
     _WALK_CACHE_DIR = sd
     _WALK_CACHE_SEEN_YOUNG.clear()
     _WALK_CACHE_SEEN_EMPTY.clear()
+    _WALK_CACHE_SEEN_TMP_EMPTY.clear()
+    _WALK_CACHE_SEEN_TMP_WORK.clear()
     _WALK_CACHE_DIRTY = False
     p = Path(sd) / "walk_cache.json"
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
         if (isinstance(d, dict) and d.get("version") == WALK_CACHE_VERSION
                 and isinstance(d.get("young"), dict) and isinstance(d.get("seat_tmp_empty"), dict)):
+            if not isinstance(d.get("tmp_empty"), dict):
+                d["tmp_empty"] = {}
+            if not isinstance(d.get("tmp_work"), dict):
+                d["tmp_work"] = {}
             _WALK_CACHE = d
             return _WALK_CACHE
     except (OSError, ValueError):
         pass
-    _WALK_CACHE = {"version": WALK_CACHE_VERSION, "young": {}, "seat_tmp_empty": {}}
+    _WALK_CACHE = {"version": WALK_CACHE_VERSION, "young": {}, "seat_tmp_empty": {}, "tmp_empty": {}, "tmp_work": {}}
     return _WALK_CACHE
 
 
@@ -351,6 +363,10 @@ def _save_walk_cache(sd: Path, prune: bool = False):
             _WALK_CACHE["young"] = {k: v for k, v in _WALK_CACHE["young"].items() if k in _WALK_CACHE_SEEN_YOUNG}
         if _WALK_CACHE_SEEN_EMPTY:
             _WALK_CACHE["seat_tmp_empty"] = {k: v for k, v in _WALK_CACHE["seat_tmp_empty"].items() if k in _WALK_CACHE_SEEN_EMPTY}
+        if _WALK_CACHE_SEEN_TMP_EMPTY:
+            _WALK_CACHE["tmp_empty"] = {k: v for k, v in _WALK_CACHE["tmp_empty"].items() if k in _WALK_CACHE_SEEN_TMP_EMPTY}
+        if _WALK_CACHE_SEEN_TMP_WORK:
+            _WALK_CACHE["tmp_work"] = {k: v for k, v in _WALK_CACHE["tmp_work"].items() if k in _WALK_CACHE_SEEN_TMP_WORK}
     try:
         sd.mkdir(parents=True, exist_ok=True)
         write_json(sd / "walk_cache.json", _WALK_CACHE)
@@ -359,8 +375,8 @@ def _save_walk_cache(sd: Path, prune: bool = False):
         pass
 
 
-def _young_cached(p: Path, now: float, ttl: float) -> tuple[float, int] | None:
-    """-> (newest, size) if `p` was judged YOUNG earlier, its top stat is unchanged, and `newest` is still inside `ttl`."""
+def _young_cached_full(p: Path, now: float, ttl: float) -> tuple[float, int, bool | None] | None:
+    """-> (newest, size, keeps_work_or_None) if `p` was judged YOUNG earlier, top stat unchanged, and within `ttl`."""
     try:
         st = os.lstat(p)
     except OSError:
@@ -369,15 +385,22 @@ def _young_cached(p: Path, now: float, ttl: float) -> tuple[float, int] | None:
         return None
     key = str(p)
     ent = _walk_cache()["young"].get(key)
-    if not isinstance(ent, list) or len(ent) != 5:
+    if not isinstance(ent, list) or len(ent) not in (5, 6):
         return None
     if ent[0] == st.st_ino and ent[1] == st.st_mtime_ns and ent[2] == st.st_ctime_ns and now - ent[3] < ttl:
         _WALK_CACHE_SEEN_YOUNG.add(key)
-        return float(ent[3]), int(ent[4])
+        kw = None if len(ent) < 6 or ent[5] is None else bool(ent[5])
+        return float(ent[3]), int(ent[4]), kw
     return None
 
 
-def _record_young(p: Path, tree: "Tree"):
+def _young_cached(p: Path, now: float, ttl: float) -> tuple[float, int] | None:
+    """-> (newest, size) if `p` was judged YOUNG earlier, its top stat is unchanged, and `newest` is still inside `ttl`."""
+    hit = _young_cached_full(p, now, ttl)
+    return (hit[0], hit[1]) if hit is not None else None
+
+
+def _record_young(p: Path, tree: "Tree", keeps: bool | None = None):
     global _WALK_CACHE_DIRTY
     if tree.capped or tree.errors or tree.vanished or tree.newest <= 0:
         return
@@ -386,7 +409,8 @@ def _record_young(p: Path, tree: "Tree"):
     except OSError:
         return
     key = str(p)
-    _walk_cache()["young"][key] = [st.st_ino, st.st_mtime_ns, st.st_ctime_ns, tree.newest, tree.size]
+    kw = None if keeps is None else (1 if keeps else 0)
+    _walk_cache()["young"][key] = [st.st_ino, st.st_mtime_ns, st.st_ctime_ns, tree.newest, tree.size, kw]
     _WALK_CACHE_SEEN_YOUNG.add(key)
     _WALK_CACHE_DIRTY = True
 
@@ -405,6 +429,67 @@ def _record_seat_tmp_empty(path_str: str, st: os.stat_result, has_mark: bool):
     _walk_cache()["seat_tmp_empty"][path_str] = [st.st_ino, st.st_mtime_ns, st.st_ctime_ns, 1 if has_mark else 0]
     _WALK_CACHE_SEEN_EMPTY.add(path_str)
     _WALK_CACHE_DIRTY = True
+
+
+def _tmp_empty_hit(path_str: str, st: os.stat_result) -> bool:
+    """True if path_str is an unchanged >24h empty /tmp/<entry> subtree (no .git, no alternates, no errors)."""
+    ent = _walk_cache()["tmp_empty"].get(path_str)
+    if isinstance(ent, list) and len(ent) == 3 and ent[0] == st.st_ino and ent[1] == st.st_mtime_ns and ent[2] == st.st_ctime_ns:
+        _WALK_CACHE_SEEN_TMP_EMPTY.add(path_str)
+        return True
+    return False
+
+
+def _record_tmp_empty(path_str: str, st: os.stat_result):
+    global _WALK_CACHE_DIRTY
+    _walk_cache()["tmp_empty"][path_str] = [st.st_ino, st.st_mtime_ns, st.st_ctime_ns]
+    _WALK_CACHE_SEEN_TMP_EMPTY.add(path_str)
+    _WALK_CACHE_DIRTY = True
+
+
+def _tmp_work_witness_hit(p: Path) -> bool:
+    """Verify the cached work witness (a .git entry, bare repo, or uncommitted .rws) inside `/tmp/<entry>` in O(1)."""
+    key = str(p)
+    tw = _walk_cache()["tmp_work"]
+    ent = tw.get(key)
+    if not isinstance(ent, list) or len(ent) != 2:
+        return False
+    kind, witness = ent
+    if not isinstance(witness, str):
+        return False
+    ok = False
+    if kind == "git":
+        ok = os.path.lexists(witness)
+    elif kind == "bare":
+        ok = (os.path.isfile(os.path.join(witness, "HEAD"))
+              and os.path.isdir(os.path.join(witness, "objects"))
+              and os.path.isdir(os.path.join(witness, "refs")))
+    elif kind == "save":
+        ok = os.path.isfile(witness) and not os.path.islink(witness) and not is_committed_save(Path(witness))
+    if ok:
+        _WALK_CACHE_SEEN_TMP_WORK.add(key)
+        return True
+    tw.pop(key, None)
+    return False
+
+
+def _record_tmp_work_witness(p: Path, tree: "Tree"):
+    global _WALK_CACHE_DIRTY
+    key = str(p)
+    ent = None
+    if tree.git_witness:
+        ent = ["git", tree.git_witness]
+    elif tree.bare_witness:
+        ent = ["bare", tree.bare_witness]
+    else:
+        for s in tree.saves:
+            if not is_committed_save(Path(s)):
+                ent = ["save", s]
+                break
+    if ent is not None:
+        _walk_cache()["tmp_work"][key] = ent
+        _WALK_CACHE_SEEN_TMP_WORK.add(key)
+        _WALK_CACHE_DIRTY = True
 
 
 # ---------------------------------------------------------------- discovery
@@ -638,6 +723,8 @@ class Tree:
         self.nested: list[str] = []                     # a `.git` below the top: another repo, ignored or not
         self.has_git = False                            # any `.git` entry at top or below (for keeps_work without rewalk)
         self.has_bare = False                           # any dir with HEAD file + objects dir + refs dir
+        self.git_witness: str | None = None             # first `.git` path seen (witness for /tmp work cache)
+        self.bare_witness: str | None = None            # first bare repo dir seen (witness for /tmp work cache)
         self.top_ctime = 0                              # the pin must see this unmoved: see act
         self.sig = 0                                    # order-free sum over every entry below the top; see signature()
         n = 0
@@ -691,6 +778,8 @@ class Tree:
                     ename = e.name
                     if ename == ".git":
                         self.has_git = True
+                        if self.git_witness is None:
+                            self.git_witness = e.path
                         if cur != d_str and not own_check_tree(cur, d_str):
                             self.nested.append(e.path)
                     elif isdir:
@@ -709,6 +798,8 @@ class Tree:
                             self.saves.append(e.path)
             if bare_flags == 7:
                 self.has_bare = True
+                if self.bare_witness is None:
+                    self.bare_witness = cur
 
     def signature(self) -> str:
         """Names, inodes, modes, sizes, mtimes and ctimes of everything below the top; the top's mtime and mode."""
@@ -1229,18 +1320,30 @@ class Borrows:
                                         "-type", "f", ")", ")", "-print0"], text=False)
                 return p.returncode, p.stdout, [ln for ln in p.stderr.decode("utf-8", "replace").splitlines() if ln.strip()]
             home_real = os.path.realpath(str(HOME))
+            tr = tmp_root()
+            tr_str = str(tr) if tr is not None else None
+            my_uid = os.getuid()
             hits: list[bytes] = []
             errs: list[str] = []
             now = time.time()
             mark_name = own_dirs().MARK
-            # Track active .seat-tmp/<SEAT>/<entry> subtrees so empty >24h ones are cached for the next pass.
-            # Each stack item is (dir_path, seat_tmp_tracker_or_None).
+            # Track active .seat-tmp/<SEAT>/<entry> and /tmp/<entry> subtrees so untouched >24h empty ones are cached.
+            # Each stack item is (dir_path, tracker_or_None). A tracker is [has_hit_or_err] or [has_hit_or_err, max_ts].
             stack: list[tuple[str, list | None]] = []
             trackers: list[tuple[str, os.stat_result, list]] = []
+            tmp_trackers: list[tuple[str, os.stat_result, list]] = []
             for t in tops:
                 stack.append((t, None))
             while stack:
                 d, trk = stack.pop()
+                if trk is not None and len(trk) == 2:
+                    try:
+                        dst = os.lstat(d)
+                        ts = max(touched(dst))
+                        if ts > trk[1]:
+                            trk[1] = ts
+                    except OSError:
+                        trk[0] = True
                 try:
                     with os.scandir(d) as it:
                         entries = list(it)
@@ -1280,6 +1383,7 @@ class Borrows:
                 parent_d = os.path.dirname(d)
                 is_home = os.path.realpath(d) == home_real if d == str(HOME) else False
                 is_seat_dir = os.path.basename(parent_d) == ".seat-tmp"
+                is_tmp_dir = tr_str is not None and d == tr_str
                 is_git = base_d == ".git" or base_d.endswith(".git")
                 is_objs = base_d == "objects"
                 for e in entries:
@@ -1310,10 +1414,28 @@ class Borrows:
                             trackers.append((e.path, st, sub_trk))
                             stack.append((e.path, sub_trk))
                             continue
+                    if is_tmp_dir and trk is None:
+                        try:
+                            st = e.stat(follow_symlinks=False)
+                        except OSError:
+                            stack.append((e.path, None))
+                            continue
+                        if st.st_uid == my_uid:
+                            if _tmp_empty_hit(e.path, st):
+                                continue
+                            top_ts = max(touched(st))
+                            if now - top_ts >= FIXTURE_TTL_S:
+                                sub_trk = [False, top_ts]   # tracks [has_git_or_alt_or_err, max_subtree_dir_ts]
+                                tmp_trackers.append((e.path, st, sub_trk))
+                                stack.append((e.path, sub_trk))
+                                continue
                     stack.append((e.path, trk))
             for sp, st, sub_trk in trackers:
                 if not sub_trk[0]:
                     _record_seat_tmp_empty(sp, st, os.path.isfile(os.path.join(sp, mark_name)))
+            for tp, st, sub_trk in tmp_trackers:
+                if not sub_trk[0] and now - sub_trk[1] >= FIXTURE_TTL_S:
+                    _record_tmp_empty(tp, st)
             out = b"\0".join(hits) + (b"\0" if hits else b"")
             return (1 if errs else 0), out, errs
 
@@ -1481,26 +1603,112 @@ _TRUE_TIP_LOCK = threading.Lock()
 _MAIN_KEYS: dict[str, set[str]] | None = None
 
 
+def _parse_commit_digest_rec(rec: str, b: str) -> tuple[str, str, str] | None:
+    head, _, raw = rec.partition(b)
+    sha, _, key = head.partition(" ")
+    f = raw.lstrip("\0\n").split("\0")
+    if not all(f[i].startswith(":") for i in range(0, len(f) - 1, 2)):
+        return None                                     # a record not understood must not read as a commit with no changes
+    ents = sorted("\0".join((f[i].split()[1], f[i].split()[3], f[i + 1], "")) for i in range(0, len(f) - 1, 2))
+    return sha, key, hashlib.sha1("".join(ents).encode("utf-8", "surrogateescape")).hexdigest()
+
+
 def commit_digests(repo: Path, *args, stdin: str | None = None) -> dict[str, tuple[str, str]] | None:
     """{sha: (author, dates and subject; digest of each changed path's mode, blob and name)}. Reads trees, never blobs.
     NUL ends every field: a path can hold a newline, never a NUL. None = unreadable."""
     a, b = f"<{os.urandom(16).hex()}>", f"<{os.urandom(16).hex()}>"    # a subject or a path may hold any fixed mark
-    r = git(repo, "log", *args, "--no-renames", "--no-abbrev", "--raw", "-z", "--diff-merges=first-parent",
-            # budget: danger=a hung git holds the cleaner, and the disk fills; never reached in the 14 days to 2026-11-24; no
-            # budget: record of its run
-            f"--format={a}%H %at %ct %ae %s{b}", stdin=stdin, timeout=300)
-    if r.returncode:
-        return None
-    out = {}
-    for rec in r.stdout.split(a)[1:]:
-        head, _, raw = rec.partition(b)
-        sha, _, key = head.partition(" ")
-        f = raw.lstrip("\0\n").split("\0")
-        if not all(f[i].startswith(":") for i in range(0, len(f) - 1, 2)):
-            return None                                 # a record not understood must not read as a commit with no changes
-        ents = sorted("\0".join((f[i].split()[1], f[i].split()[3], f[i + 1], "")) for i in range(0, len(f) - 1, 2))
-        out[sha] = (key, hashlib.sha1("".join(ents).encode("utf-8", "surrogateescape")).hexdigest())
-    return out
+    if stdin is not None:
+        r = git(repo, "log", *args, "--no-renames", "--no-abbrev", "--raw", "-z", "--diff-merges=first-parent",
+                # budget: danger=a hung git holds the cleaner, and the disk fills; never reached in the 14 days to 2026-11-24; no
+                # budget: record of its run
+                f"--format={a}%H %at %ct %ae %s{b}", stdin=stdin, timeout=300)
+        if r.returncode:
+            return None
+        out = {}
+        for rec in r.stdout.split(a)[1:]:
+            parsed = _parse_commit_digest_rec(rec, b)
+            if parsed is None:
+                return None
+            out[parsed[0]] = (parsed[1], parsed[2])
+        return out
+    # Stream stdout so an 80k-commit mirror walk never buffers hundreds of MB in Python RAM.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")}
+    env.update(GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_NO_REPLACE_OBJECTS="1")
+    fmt = object_format(repo)
+    ro = [o for o in read_objects() if object_format(Path(o).parent) == fmt]
+    if ro:
+        env["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = os.pathsep.join(ro)
+    cmd = ["git", "-C", str(repo), *GIT_PACK_LIMITS, *HONEST_STATUS, "log", *args,
+           "--no-renames", "--no-abbrev", "--raw", "-z", "--diff-merges=first-parent", f"--format={a}%H %at %ct %ae %s{b}"]
+    a_b = a.encode("ascii")
+    out: dict[str, tuple[str, str]] = {}
+    deadline = time.monotonic() + 300
+    with child_time("git log"):
+        try:
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+        except OSError:
+            return None
+        assert proc.stdout is not None
+        buf = b""
+        seen_first = False
+        try:
+            while True:
+                if time.monotonic() > deadline:
+                    proc.kill()
+                    proc.wait()
+                    return None
+                chunk = proc.stdout.read(65536)
+                if not chunk:
+                    break
+                buf += chunk
+                parts = buf.split(a_b)
+                if len(parts) > 1:
+                    start_i = 0 if seen_first else 1
+                    seen_first = True
+                    for raw_rec in parts[start_i:-1]:
+                        parsed = _parse_commit_digest_rec(raw_rec.decode("utf-8", "surrogateescape"), b)
+                        if parsed is None:
+                            proc.kill()
+                            proc.wait()
+                            return None
+                        out[parsed[0]] = (parsed[1], parsed[2])
+                    buf = parts[-1]
+            if seen_first and buf:
+                parsed = _parse_commit_digest_rec(buf.decode("utf-8", "surrogateescape"), b)
+                if parsed is None:
+                    proc.kill()
+                    proc.wait()
+                    return None
+                out[parsed[0]] = (parsed[1], parsed[2])
+            rc = proc.wait(timeout=max(1.0, deadline - time.monotonic()))
+        except (OSError, subprocess.TimeoutExpired):
+            proc.kill()
+            proc.wait()
+            return None
+    return out if rc == 0 else None
+
+
+MAIN_KEYS_CACHE_VERSION = 1
+
+
+def _load_main_keys_cache(cache_path: Path, mirror_abs: str) -> tuple[str | None, dict[str, set[str]]]:
+    try:
+        d = json.loads(cache_path.read_text(encoding="utf-8"))
+        if (isinstance(d, dict) and d.get("version") == MAIN_KEYS_CACHE_VERSION
+                and d.get("mirror") == mirror_abs and isinstance(d.get("tip"), str) and isinstance(d.get("keys"), dict)):
+            return d["tip"], {k: set(v) for k, v in d["keys"].items() if isinstance(v, list)}
+    except (OSError, ValueError):
+        pass
+    return None, {}
+
+
+def _save_main_keys_cache(cache_path: Path, mirror_abs: str, tip: str, keys: dict[str, set[str]]):
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(cache_path, {"version": MAIN_KEYS_CACHE_VERSION, "mirror": mirror_abs, "tip": tip,
+                                "keys": {k: sorted(v) for k, v in keys.items()}})
+    except OSError:
+        pass
 
 
 def main_keys() -> dict[str, set[str]]:
@@ -1511,9 +1719,28 @@ def main_keys() -> dict[str, set[str]]:
     if _MAIN_KEYS is None:
         _MAIN_KEYS = {}
         tips = mirror_tips()
-        d = commit_digests(origin_mirrors()[0], tips[0]) if tips else None
-        for key, dig in (d or {}).values():
-            _MAIN_KEYS.setdefault(key, set()).add(dig)
+        if not tips:
+            return _MAIN_KEYS
+        mirror, tip = origin_mirrors()[0], tips[0]
+        mirror_abs = os.path.abspath(mirror)
+        cache_path = state_dir() / "main_keys_cache.json"
+        cached_tip, cached_keys = _load_main_keys_cache(cache_path, mirror_abs)
+        if cached_tip == tip:
+            _MAIN_KEYS = cached_keys
+            return _MAIN_KEYS
+        if cached_tip and git(mirror, "merge-base", "--is-ancestor", cached_tip, tip).returncode == 0:
+            delta = commit_digests(mirror, f"{cached_tip}..{tip}")
+            if delta is not None:
+                for key, dig in delta.values():
+                    cached_keys.setdefault(key, set()).add(dig)
+                _MAIN_KEYS = cached_keys
+                _save_main_keys_cache(cache_path, mirror_abs, tip, _MAIN_KEYS)
+                return _MAIN_KEYS
+        d = commit_digests(mirror, tip)
+        if d is not None:
+            for key, dig in d.values():
+                _MAIN_KEYS.setdefault(key, set()).add(dig)
+            _save_main_keys_cache(cache_path, mirror_abs, tip, _MAIN_KEYS)
     return _MAIN_KEYS
 
 
@@ -2452,7 +2679,12 @@ def holds(p: Path, kind: str, ctx: Ctx, tree: Tree) -> list[str]:
     return why
 
 
-def judge_clone(p: Path, ctx: Ctx, need_sig: bool = True) -> dict:
+_JUDGE_NEED_SIG: ContextVar[bool] = ContextVar("_JUDGE_NEED_SIG", default=True)
+
+
+def judge_clone(p: Path, ctx: Ctx, need_sig: bool | None = None) -> dict:
+    if need_sig is None:
+        need_sig = _JUDGE_NEED_SIG.get()
     tree = None
     bad = guard(p)
     ttl = ttl_s()
@@ -2509,8 +2741,10 @@ def has_loose_file(p: Path, clones: list[str]) -> bool:
     return False
 
 
-def judge_session(p: Path, ctx: Ctx, need_sig: bool = True) -> tuple[dict, list[dict]]:
+def judge_session(p: Path, ctx: Ctx, need_sig: bool | None = None) -> tuple[dict, list[dict]]:
     """(the session's row, one row per inner clone). A session's `bytes` is its loose residue, so no byte counts twice."""
+    if need_sig is None:
+        need_sig = _JUDGE_NEED_SIG.get()
     tree = None
     bad = guard(p)
     ttl = ttl_s()
@@ -2538,7 +2772,7 @@ def judge_session(p: Path, ctx: Ctx, need_sig: bool = True) -> tuple[dict, list[
         + ledger_mentions(p, "session", ctx.now)        # what cannot be read may be what makes the session young
     if whole:
         return refuse(row, whole), []
-    rows = [judge_clone(c, ctx, need_sig=need_sig) for c in find_clones(p, depth=8)]
+    rows = [judge_clone(c, ctx) for c in find_clones(p, depth=8)]
     row["clones"] = [r["path"] for r in rows]
     row["bytes"] = max(0, tree.size - sum(r["bytes"] or 0 for r in rows))
     kept = [r for r in rows if r["verdict"] not in ("DELETE", "ARCHIVE")]
@@ -2563,8 +2797,10 @@ def judge_session(p: Path, ctx: Ctx, need_sig: bool = True) -> tuple[dict, list[
     return row, rows
 
 
-def judge_fixture(p: Path, ctx: Ctx, need_sig: bool = True) -> dict:
+def judge_fixture(p: Path, ctx: Ctx, need_sig: bool | None = None) -> dict:
     """An `enact_*` selftest fixture dir (RM_SCRATCH_FIX_ENACT_DIRS_UNREAPED): regenerable, no repo, so no archive."""
+    if need_sig is None:
+        need_sig = _JUDGE_NEED_SIG.get()
     bad = guard(p)
     ttl = ttl_s()
     if not bad and not need_sig:
@@ -2591,16 +2827,20 @@ def judge_fixture(p: Path, ctx: Ctx, need_sig: bool = True) -> dict:
 
 def judge_all(ctx: Ctx) -> list[dict]:
     rows = []
-    for kind, p in candidates():
-        if not os.path.lexists(p):      # a selftest removed it between the listing and the walk: gone is not refused
-            continue
-        if kind == "fixture":
-            rows.append(judge_fixture(p, ctx, need_sig=False))
-        elif kind == "clone":
-            rows.append(judge_clone(p, ctx, need_sig=False))
-        else:
-            s, inner = judge_session(p, ctx, need_sig=False)
-            rows += inner + [s]
+    tok = _JUDGE_NEED_SIG.set(False)
+    try:
+        for kind, p in candidates():
+            if not os.path.lexists(p):      # a selftest removed it between the listing and the walk: gone is not refused
+                continue
+            if kind == "fixture":
+                rows.append(judge_fixture(p, ctx))
+            elif kind == "clone":
+                rows.append(judge_clone(p, ctx))
+            else:
+                s, inner = judge_session(p, ctx)
+                rows += inner + [s]
+    finally:
+        _JUDGE_NEED_SIG.reset(tok)
     # It can also vanish DURING its walk (106 /tmp selftest clones, 2026-11-05 11:03Z, OPS_SCRATCH_DIRT_MEASURE_AT_END_QLKI):
     # a refusal of a path no longer there refuses nothing, and its epoch age is not an age.
     return [r for r in rows if (r["verdict"] != "REFUSE" and not r.get("changing")) or os.path.lexists(r["path"])]
@@ -3288,21 +3528,53 @@ _COMMITTED_SAVES: dict[int, set[str]] | None = None       # size -> blob shas of
 def committed_saves() -> dict[int, set[str]]:
     """The .rws blobs origin/main tracks in this repo (SCRATCH_REAP_SAVE_REPO overrides), by size. Unreadable -> {}:
     every save is then work, as before."""
-    global _COMMITTED_SAVES
+    global _COMMITTED_SAVES, _WALK_CACHE_DIRTY
     if _COMMITTED_SAVES is None:
         repo = os.environ.get("SCRATCH_REAP_SAVE_REPO") or str(Path(__file__).resolve().parents[3])
         _COMMITTED_SAVES = {}
         try:
+            # Never pass -l to ls-tree: reading every blob header maps the multi-GB packfile into cgroup page cache.
+            # Walk only tree objects (~8 MB), then look up cached .rws blob sizes (content-addressed, immutable).
             with child_time("git ls-tree"):
-                r = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "-l", "origin/main"], capture_output=True,
+                r = subprocess.run(["git", "-C", repo, *GIT_PACK_LIMITS, "ls-tree", "-r", "origin/main"], capture_output=True,
                                    text=True, timeout=60)
         except (OSError, subprocess.SubprocessError):
             return _COMMITTED_SAVES
+        blobs: list[str] = []
         for line in r.stdout.splitlines() if r.returncode == 0 else []:
             meta, _, path = line.partition("\t")
             f = meta.split()
-            if path.endswith(".rws") and len(f) == 4 and f[1] == "blob" and f[3].isdigit():
-                _COMMITTED_SAVES.setdefault(int(f[3]), set()).add(f[2])
+            if path.endswith(".rws") and len(f) == 3 and f[1] == "blob":
+                blobs.append(f[2])
+        if not blobs:
+            return _COMMITTED_SAVES
+        wc = _walk_cache()
+        size_cache = wc.get("save_sizes")
+        if not isinstance(size_cache, dict):
+            size_cache = {}
+            wc["save_sizes"] = size_cache
+        missing = []
+        for sha in dict.fromkeys(blobs):
+            sz = size_cache.get(sha)
+            if isinstance(sz, int):
+                _COMMITTED_SAVES.setdefault(sz, set()).add(sha)
+            else:
+                missing.append(sha)
+        if missing:
+            try:
+                with child_time("git cat-file"):
+                    r2 = subprocess.run(["git", "-C", repo, *GIT_PACK_LIMITS, "cat-file", "--batch-check=%(objectname) %(objectsize)"],
+                                        # budget: danger=a hung git holds the hourly reaper; evidence=cat-file batch-check on 8 .rws blobs; longest=0.2s (measured 2026-12-13)
+                                        input="\n".join(missing) + "\n", capture_output=True, text=True, timeout=60)
+            except (OSError, subprocess.SubprocessError):
+                return _COMMITTED_SAVES
+            for line in r2.stdout.splitlines() if r2.returncode == 0 else []:
+                parts = line.split()
+                if len(parts) == 2 and parts[1].isdigit():
+                    sz = int(parts[1])
+                    _COMMITTED_SAVES.setdefault(sz, set()).add(parts[0])
+                    size_cache[parts[0]] = sz
+                    _WALK_CACHE_DIRTY = True
     return _COMMITTED_SAVES
 
 
@@ -3334,7 +3606,7 @@ def keeps_work(p: Path) -> bool:
     return bool(bad)
 
 
-def handed_over(p: Path, tree: Tree | None = None) -> bool:
+def handed_over(p: Path, tree: Tree | None = None, keeps: bool | None = None) -> bool:
     """A fixture dir sweep_fixtures leaves to the clone judgment: a git repo or a save inside a name that proves nothing.
     A selftest_ or census_tmp_ name under ~/.seat-tmp is a runner's own prefix, and a check tree's name is publish's or a
     selftest's own (CHECK_TREE); in /tmp anyone can pick it."""
@@ -3344,6 +3616,8 @@ def handed_over(p: Path, tree: Tree | None = None) -> bool:
     named = p.name.startswith("selftest_") or bool(CHECK_TREE.fullmatch(p.name)) or bool(RUNNER_TMP.fullmatch(p.name))
     if not (not named or (tr is not None and p.parent == tr)):
         return False
+    if keeps is not None:
+        return keeps
     return tree_keeps_work(tree) if tree is not None else keeps_work(p)
 
 
@@ -3371,8 +3645,13 @@ def sweep_fixtures(ctx: Ctx, apply: bool, deadline: float) -> dict:
         if _young_cached(p, ctx.now, FIXTURE_TTL_S) is not None:
             out["young"] += 1
             continue
+        if not owner_marked(p) and _tmp_work_witness_hit(p) and handed_over(p, keeps=True):
+            out["held"] += 1
+            continue
         tree = Tree(p, need_sig=False)
         if tree.capped or tree.errors or tree.vanished or handed_over(p, tree):
+            if not (tree.capped or tree.errors or tree.vanished) and tree_keeps_work(tree):
+                _record_tmp_work_witness(p, tree)
             out["held"] += 1
         elif ctx.now - tree.newest < FIXTURE_TTL_S:
             _record_young(p, tree)
@@ -3507,18 +3786,24 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
         # says nothing about in-place writes below it. Walk every potential removal.
         tree = None
         if isdir:
-            if os.path.lexists(p / ".git"):             # already the clone judgment's, as in keeps_work
+            if os.path.lexists(p / ".git") or _tmp_work_witness_hit(p):   # already the clone judgment's, as in keeps_work
                 out["work"] += 1
                 continue
-            tree = Tree(p, need_sig=apply)              # single walk collects age, size, work markers, and sig on --apply
+            hit = _young_cached_full(p, ctx.now, idle)
+            if hit is not None and hit[2] is not None:
+                out["work" if hit[2] else "young"] += 1
+                continue
+            tree = Tree(p, need_sig=False)              # single walk collects age, size, work markers; sig only on deletion
             if tree.capped or tree.errors or tree.vanished:
                 out["held"] += 1
                 continue
             if tree_keeps_work(tree):
+                _record_tmp_work_witness(p, tree)
                 out["work"] += 1                        # a clone or a save: the clone judgment's, bundle first
                 continue
             newest, size = tree.newest, tree.size
             if ctx.now - newest < idle:
+                _record_young(p, tree, keeps=False)
                 out["young"] += 1
                 continue
         row = {"kind": "tmp", "path": str(p), "bytes": size, "age_h": round((ctx.now - newest) / 3600, 1),
@@ -3529,11 +3814,9 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
             out["bytes"] += size
             continue
         try:
-            refreshed = False
             if time.time() - ctx.live.taken > FIXTURE_RECHECK_S:         # a long sweep outlives its /proc reading
                 ctx.refresh()
-                refreshed = True
-            again = (Tree(p, need_sig=True) if refreshed else tree) if isdir else None
+            again = Tree(p, need_sig=True) if isdir else None
             st2 = os.lstat(p)
             newest2 = again.newest if again else max(touched(st2))
             if ctx.global_holds() or _tmp_used(ctx, p, orig) or (again and (again.errors or again.capped or again.vanished)) \
@@ -3653,7 +3936,9 @@ def pool_measures() -> dict:
     """The worker pool, as its cap sees it. It counts runs/clones alone; rm/scratch has its own lines."""
     try:
         import scratch_clone
-        d = scratch_clone.pool_reading(risk=False, cached_sizes=True)     # count and cached bytes: no git reading or redundant du
+        # count and fresh cached bytes: ops_watch refreshes pool_sizes.json every 12 min; max_refresh=0 avoids
+        # force-walking 4 multi-GB pool clones twice per reaper pass (~2.4 GB cgroup file+slab).
+        d = scratch_clone.pool_reading(risk=False, cached_sizes=True, max_refresh=0)
         return {k: d.get(j) for k, j in (("pool_clones", "count"), ("pool_clones_cap", "max_clones"), ("pool_gb", "gb"),
                                          ("pool_floor_margin_gb", "margin_gb"))}
     except Exception:  # noqa: BLE001 - a sanity reading never kills the run it reports on
@@ -3730,20 +4015,28 @@ def measure(now: float, rows: list[dict] | None, prev: dict) -> dict:
     """The readings. Before work, `rows` is None and what only a judged run knows comes from the last run's record."""
     fx_ages = []
     for p in fixture_dirs():
-        hit = _young_cached(p, now, FIXTURE_TTL_S)
+        hit = _young_cached_full(p, now, FIXTURE_TTL_S)
         if hit is not None:
-            if handed_over(p):
+            if handed_over(p, keeps=hit[2]):
                 continue
             fx_ages.append(max(0.0, now - hit[0]) / 3600)
             continue
+        if not owner_marked(p) and _tmp_work_witness_hit(p) and handed_over(p, keeps=True):
+            continue
         tree = Tree(p, need_sig=False)
-        if handed_over(p, tree):      # a clone row already: counted here too, 1201 of 1222 'stale' were these (2026-11-16)
+        kw = tree_keeps_work(tree)
+        if handed_over(p, tree, keeps=kw):      # a clone row already: counted here too, 1201 of 1222 'stale' were these (2026-11-16)
+            if not (tree.capped or tree.errors or tree.vanished):
+                if kw:
+                    _record_tmp_work_witness(p, tree)
+                if now - tree.newest < FIXTURE_TTL_S:
+                    _record_young(p, tree, keeps=kw)
             continue
         if str(p) in tree.vanished:
             continue
         if not (tree.capped or tree.errors):
             if now - tree.newest < FIXTURE_TTL_S:
-                _record_young(p, tree)
+                _record_young(p, tree, keeps=kw)
             age = max(0.0, now - tree.newest) / 3600
         else:
             try:

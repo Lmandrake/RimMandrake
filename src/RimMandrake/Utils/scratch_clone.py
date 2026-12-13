@@ -919,10 +919,10 @@ def _sizes_path() -> Path:
     return state_dir() / "pool_sizes.json"
 
 
-def _sizes_to_walk(clones: list, now: float) -> tuple[set, dict]:
+def _sizes_to_walk(clones: list, now: float, max_refresh: int | None = None) -> tuple[set, dict]:
     """-> (names to walk this pass, {name: (bytes, epoch)} usable as is). A clone with no size, a size past
     SIZE_MAX_AGE_S, or a size older than the clone's own directory (a clone made again under the same name) is walked;
-    then the SIZE_WALKS_PER_PASS oldest of the rest."""
+    then the max_refresh (default SIZE_WALKS_PER_PASS) oldest of the rest."""
     try:
         rec = json.loads(_sizes_path().read_text())
         rec = rec if isinstance(rec, dict) else {}
@@ -941,8 +941,10 @@ def _sizes_to_walk(clones: list, now: float) -> tuple[set, dict]:
             have[c.name] = (r["bytes"], r["epoch"])
         else:
             walk.add(c.name)
-    for name in sorted(have, key=lambda n: have[n][1])[:SIZE_WALKS_PER_PASS]:
-        walk.add(name)
+    n_refresh = SIZE_WALKS_PER_PASS if max_refresh is None else max_refresh
+    if n_refresh > 0:
+        for name in sorted(have, key=lambda n: have[n][1])[:n_refresh]:
+            walk.add(name)
     return walk, {n: v for n, v in have.items() if n not in walk}
 
 
@@ -950,7 +952,8 @@ class PoolUnreadable(OSError):
     """The pool root exists and this process may not look (a walled unit). ops_watch turns it into its 9999 alarm."""
 
 
-def pool_reading(risk: bool = True, cached_sizes: bool = False, root: Path | None = None) -> dict:
+def pool_reading(risk: bool = True, cached_sizes: bool = False, root: Path | None = None,
+                 max_refresh: int | None = None) -> dict:
     """Live: count, bytes, oldest clone, and every idle clone with unpushed work. Written to pool.json for RimPulse.
     A clone someone is using (touched within the idle hour, a process's cwd, or named by a live item) can never be stranded,
     so its git reading is skipped and it is listed as busy: reading every clone's unpushed commits cost the ops_watch disk
@@ -989,14 +992,17 @@ def pool_reading(risk: bool = True, cached_sizes: bool = False, root: Path | Non
                 "unpushed": unp, "busy": busy, "stranded": stranded}
 
     clones = [c for c in (sorted(root.glob("*")) if root.is_dir() else []) if (c / ".git").exists()]
-    if cached_sizes:
-        walk, have = _sizes_to_walk(clones, now)
+    if cached_sizes and own:
+        walk, have = _sizes_to_walk(clones, now, max_refresh=max_refresh)
     else:
         walk, have = {c.name for c in clones}, {}
     rows = _per_clone(one, clones)
-    if cached_sizes:
+    if cached_sizes and own:
         try:
-            _sizes_path().write_text(json.dumps({r["name"]: {"bytes": r["bytes"], "epoch": r["size_epoch"]} for r in rows}))
+            sp = _sizes_path()
+            tmp = sp.with_name(f".{sp.name}.{os.getpid()}.tmp")
+            tmp.write_text(json.dumps({r["name"]: {"bytes": r["bytes"], "epoch": r["size_epoch"]} for r in rows}))
+            os.replace(tmp, sp)
         except OSError:
             pass
     tot = sum(r["bytes"] for r in rows)
