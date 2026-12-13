@@ -72,7 +72,7 @@ namespace RimMandrake.EnvironmentalHazards
             // every colonist walked through open sun beside a shaded way (measured 2026-12-12 on ArchSmall: 0 % of
             // the walk in shade with this row on, 100 % with it off, 0 % with it on again).
             MapComponent_ContactVenom venom = routine ? map.GetComponent<MapComponent_ContactVenom>() : null;
-            if (!RM_RoutePermissionKernel.FillsPathSlot(barrier.AnyBarriers, routine, venom != null && venom.AnyRoutineHazard(), filtered))
+            if (!RM_RoutePermissionKernel.FillsPathSlot(RM_EnvironmentalHazardsSettings.bodySizeBarrierEnabled && barrier.AnyBarriers, routine, venom != null && venom.AnyRoutineHazard(), filtered))
             {
                 return;
             }

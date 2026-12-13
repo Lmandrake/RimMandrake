@@ -14,9 +14,60 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs'
+PATCH_SOURCE = ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_BodySizeBarrierPatches.cs'
 PROGRAM = r'''
 using System;
 using RimMandrake.EnvironmentalHazards;
+using Verse;
+using Verse.AI;
+namespace UnityEngine {
+ public static class Mathf {
+  public static int Clamp(int v, int lo, int hi) => v < lo ? lo : (v > hi ? hi : v);
+  public static int RoundToInt(float f) => (int)Math.Round(f);
+ }
+}
+namespace RimWorld {
+ public class Faction { public static Faction OfPlayer = new Faction(); }
+}
+namespace Verse {
+ public struct IntVec3 {}
+ public class Map {
+  public RM_MapComponent_RouteCapture Capture = new RM_MapComponent_RouteCapture();
+  public RM_MapComponent_BodySizeBarrier Barrier = new RM_MapComponent_BodySizeBarrier();
+  public MapComponent_ContactVenom Venom = new MapComponent_ContactVenom();
+  public T GetComponent<T>() where T : class {
+   if (typeof(T) == typeof(RM_MapComponent_RouteCapture)) return Capture as T;
+   if (typeof(T) == typeof(RM_MapComponent_BodySizeBarrier)) return Barrier as T;
+   if (typeof(T) == typeof(MapComponent_ContactVenom)) return Venom as T;
+   return null;
+  }
+ }
+ public class Pawn {
+  public Map Map;
+  public Job CurJob;
+  public RimWorld.Faction Faction;
+  public bool Flying;
+  public float BodySize = 1f;
+ }
+}
+namespace Verse.AI {
+ public class Job { public int loadID; }
+ public class PathRequest { public interface IPathGridCustomizer {} }
+}
+namespace RimMandrake.EnvironmentalHazards {
+ public class StubCustomizer : PathRequest.IPathGridCustomizer {}
+ public class RM_MapComponent_RouteCapture { public void Event(Pawn p, string k, int j, string n) {} }
+ public static class RM_RouteSettings { public static bool enabled; }
+ public static class RM_ExpeditionRoute { public static bool Allowed(Pawn p) => false; }
+ public static class RM_RouteCellFilters { public static string KeyValue = ""; public static string Key(Pawn p) => KeyValue; }
+ public static class RM_EnvironmentalHazardsSettings { public static bool bodySizeBarrierEnabled; public static float bodySizeBarrierThreadCostMultiplier = 1f; }
+ public class RM_MapComponent_BodySizeBarrier {
+  public bool AnyBarriers;
+  public PathRequest.IPathGridCustomizer CustomizerFor(float bodySize, IntVec3 start, bool avoidRoutine, Pawn pawn) => new StubCustomizer();
+  public int MoveCostFor(IntVec3 c, float bodySize) => 0;
+ }
+ public class MapComponent_ContactVenom { public bool Hazard; public bool AnyRoutineHazard() => Hazard; }
+}
 class Program {
  static int cases, faults;
  static void Check(bool ok) { cases++; if(!ok) faults++; }
@@ -36,6 +87,22 @@ class Program {
   for(int bits=0;bits<16;bits++) {
    bool barriers=(bits&1)!=0, routine=(bits&2)!=0, hazard=(bits&4)!=0, filtered=(bits&8)!=0;
    Check(RM_RoutePermissionKernel.FillsPathSlot(barriers,routine,hazard,filtered)==(barriers||(routine&&hazard)||filtered));
+  }
+  // exercise the shipped CreateRequest_Prefix across all 2^5 combinations including bodySizeBarrierEnabled=false
+  // with barrier plants present on the map: disabling barriers must not still fill the slot via barrier.AnyBarriers
+  var map = new Map();
+  var pawn = new Pawn { Map = map, Faction = RimWorld.Faction.OfPlayer, BodySize = 1f };
+  for(int bits=0;bits<32;bits++) {
+   bool barriersEnabled=(bits&1)!=0, anyBarriers=(bits&2)!=0, routine=(bits&4)!=0, hazard=(bits&8)!=0, filtered=(bits&16)!=0;
+   RM_EnvironmentalHazardsSettings.bodySizeBarrierEnabled = barriersEnabled;
+   map.Barrier.AnyBarriers = anyBarriers;
+   RM_RouteSettings.enabled = routine;
+   map.Venom.Hazard = hazard;
+   RM_RouteCellFilters.KeyValue = filtered ? "f" : "";
+   PathRequest.IPathGridCustomizer customizer = null;
+   RM_BodySizeBarrierPatches.CreateRequest_Prefix(new IntVec3(), pawn, ref customizer);
+   bool expected = (barriersEnabled && anyBarriers) || (routine && hazard) || filtered;
+   Check((customizer != null) == expected);
   }
   Console.WriteLine("route permission worst="+faults+" forbidden decisions; limit=0; cases="+cases);
   Environment.Exit(faults==0?0:1);
@@ -79,6 +146,6 @@ def main():
     with tempfile.TemporaryDirectory(prefix='scrub-route-') as tmp:
         p=Path(tmp)
         (p/'Program.cs').write_text(PROGRAM)
-        (p/'check.csproj').write_text(f'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="Program.cs"/><Compile Include="{SOURCE}"/></ItemGroup></Project>')
+        (p/'check.csproj').write_text(f'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="Program.cs"/><Compile Include="{SOURCE}"/><Compile Include="{PATCH_SOURCE}"/></ItemGroup></Project>')
         return subprocess.run([str(Path.home()/'.dotnet/dotnet'),'run','--project',str(p/'check.csproj'),'--verbosity','quiet'],env=dict(os.environ,DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1')).returncode
 if __name__=='__main__':sys.exit(main())
