@@ -1,0 +1,10 @@
+# Pyrelands 0.3.0 in-game visit 2 (live pass)
+
+Driver: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS (`rm-gemini-job-7e6d9ae25e06444890de5e6d5bf3ed90`), tier `pyrelands` (20 mods, all five DLC) and 17-mod tier for `sc_burn_comes_from_upwind` and `sc_one_ash_one_smoke_harm`.
+
+## Progress
+
+- 10:55-11:03 PST: Claimed `RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS` (`c0dda7c2dd5b`). Found two offline preconditions owed since `9fe5b1797b` (the fire-start cause words commit): `version/build_state.md` predated `9fe5b1797b` (blocking `report_cards.py live-gate Pyrelands`), and 12 offline certificate deciders needed re-stamping on the current build. Shaped clone `--full`, updated `version/build_state.md` after independently reading `Source/Kernel/RM_BurnKernel.cs` and `Source/PyrelandsIgnitionBridge.cs`, and started `maturation.py certificate Pyrelands --run`.
+- Game availability check at 11:03 PST: ArchBig (held by WreckedMachines since 10:06), ArchSmall (held by DirectSun since 10:10), Steve1 (held by LeaningScrub since 10:27), Steve2 (held by ExplosiveKnockback since 10:48). Watching all four games for a free slot once offline preconditions land.
+- 11:10 PST: `maturation.py certificate Pyrelands --run` finished `selftest_pyrelands_burn_ecology.py` and `selftest_pyrelands_burn_front_lanes.py`, now running `selftest_pyrelands_lint.py` and remaining fast offline deciders. Prepared `visit_2/scripts/{judge_blind,rows,walk_save,walk_smoke}.py`. All four games (`ArchBig`, `ArchSmall`, `Steve1`, `Steve2`) still held by live BENCH drivers.
+- 11:16 PST: `maturation.py certificate Pyrelands --run` green (`RAN Pyrelands: 17 offline tests in 855.6 s; kept 20 already green on this build; CERTIFICATE Pyrelands (to blind_challenge): OK`). Landing `version/build_state.md`, `version/test_table.json`, `visit_2/SUMMARY.md`, and `visit_2/scripts/` to open `report_cards.py live-gate Pyrelands`. All four games (`ArchBig` WreckedMachines, `ArchSmall` DirectSun, `Steve1` LeaningScrub, `Steve2` ExplosiveKnockback) still held by active BENCH runs.

@@ -102,11 +102,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 15.71,
-    "last": "pyrelands fuzz: 19151 cases, 1083512091 steps, 12.33s total -> OK",
-    "at": "2026-12-12T06:15:18Z",
+    "seconds": 16.05,
+    "last": "pyrelands fuzz: 19151 cases, 1083512091 steps, 12.39s total -> OK",
+    "at": "2026-12-13T19:02:35Z",
     "result": "PASS",
-    "build": "9c335ca1b03e7bd1b6af",
+    "build": "9c594cf86188b2085b80",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fuzz.py",
     "margins": []
    }
@@ -136,11 +136,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 142.15,
+    "seconds": 117.99,
     "last": "PASS: 18 of 18 rows hold",
-    "at": "2026-12-12T06:17:40Z",
+    "at": "2026-12-13T19:04:33Z",
     "result": "PASS",
-    "build": "a2398e54c54b52023faa",
+    "build": "3c86c269ba60025f1d91",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
     "margins": []
    },
@@ -163,11 +163,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 320.62,
+    "seconds": 322.2,
     "last": "PASS: 15 of 15 rows hold",
-    "at": "2026-12-12T06:23:01Z",
+    "at": "2026-12-13T19:09:55Z",
     "result": "PASS",
-    "build": "891d6905df71bad97108",
+    "build": "2810270f37bc46297dc9",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_front_lanes.py",
     "margins": []
    }
@@ -187,11 +187,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 89.79,
+    "seconds": 83.57,
     "last": "Pyrelands lint planted-defect selftest: 31/31 ok",
-    "at": "2026-12-12T06:24:31Z",
+    "at": "2026-12-13T19:11:18Z",
     "result": "PASS",
-    "build": "95eeac7e40357aaf5ddc",
+    "build": "5ae7a4b3f30c1e6c1c84",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py",
     "margins": []
    },
@@ -305,11 +305,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.7,
+    "seconds": 7.32,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-13T06:15:30Z",
+    "at": "2026-12-13T19:11:26Z",
     "result": "PASS",
-    "build": "96e7c11fbd50ec4cb744",
+    "build": "3f4f491ad1d7212e5aca",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
     "margins": []
    }
@@ -327,11 +327,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.05,
+    "seconds": 0.03,
     "last": "selftest_pyrelands_fruit_clear: PASS",
-    "at": "2026-12-13T06:15:30Z",
+    "at": "2026-12-13T19:11:26Z",
     "result": "PASS",
-    "build": "fe4eec00a5ca4fae11c2",
+    "build": "78bf92e3c7479c636594",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fruit_clear.py",
     "margins": []
    }
@@ -474,11 +474,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.5,
+    "seconds": 7.69,
     "last": "PASS: every Pyrelands setting scribed, shipped as ruled, read and gated; 50 of 50 mutants red, the clean copy green",
-    "at": "2026-12-12T06:24:49Z",
+    "at": "2026-12-13T19:11:33Z",
     "result": "PASS",
-    "build": "1421e09f139c0bf53010",
+    "build": "93c150444adfe457a86c",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
     "margins": []
    },
@@ -1629,11 +1629,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.94,
+    "seconds": 1.48,
     "last": "PASS",
-    "at": "2026-12-13T06:15:32Z",
+    "at": "2026-12-13T19:11:35Z",
     "result": "PASS",
-    "build": "98179475bc391ce6bfc9",
+    "build": "71136d028945b25e7739",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -1656,11 +1656,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.29,
+    "seconds": 5.81,
     "last": "selftest_pyrelands_venom_staging: 0 of 76 checks failed",
-    "at": "2026-12-13T06:15:40Z",
+    "at": "2026-12-13T19:11:41Z",
     "result": "PASS",
-    "build": "56d7fe267990dacc1e2f",
+    "build": "7c1397cce5af60204cda",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
     "margins": []
    },
@@ -1711,11 +1711,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.05,
     "last": "selftest_pyrelands_walk_small: 0 of 61 checks failed",
-    "at": "2026-12-13T06:15:40Z",
+    "at": "2026-12-13T19:11:41Z",
     "result": "PASS",
-    "build": "9476b4888be9588949fc",
+    "build": "5d775725c85b8a0f1fd5",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_walk_small.py",
     "margins": []
    }
@@ -1738,11 +1738,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 247.05,
+    "seconds": 286.81,
     "last": "PASS: 10 of 10 rows hold",
-    "at": "2026-12-12T06:31:27Z",
+    "at": "2026-12-13T19:16:28Z",
     "result": "PASS",
-    "build": "02dd72ce8d54792e8a61",
+    "build": "2a690bdf1ea2a42b39d8",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fire_pace.py",
     "margins": []
    }
@@ -1882,11 +1882,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.1,
+    "seconds": 0.18,
     "last": "PASS 6/6",
-    "at": "2026-12-12T06:31:27Z",
+    "at": "2026-12-13T19:16:28Z",
     "result": "PASS",
-    "build": "d9e7ed695e279b286726",
+    "build": "1394a4824b683361950b",
     "command": "python3 src/RimMandrake/rimflow/acceptance/pyre_smoke_weather_accept.py",
     "margins": []
    },
@@ -1957,11 +1957,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.29,
+    "seconds": 0.4,
     "last": "PASS: every mechanic gate reads its conditions, not the biome; each has its own default-on switch; biome data reads the biome's traits; 18 of 18 mutants red, the clean copy green",
-    "at": "2026-12-12T06:31:27Z",
+    "at": "2026-12-13T19:16:28Z",
     "result": "PASS",
-    "build": "edbaca28fb9931f19603",
+    "build": "dfed51f4b27538b39e0d",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
     "margins": []
    },
@@ -2107,11 +2107,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "selftest_pyrelands_preinit_endjob: 54 file(s), PASS",
-    "at": "2026-12-12T06:31:42Z",
+    "at": "2026-12-13T19:16:28Z",
     "result": "PASS",
-    "build": "d72b77983e92a9050539",
+    "build": "c7eaed1a85add49f7a8e",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py",
     "margins": []
    }
@@ -2134,11 +2134,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.32,
+    "seconds": 2.09,
     "last": "PYRELANDS_IGNITION_HANDOFF: PASS (mode=upwind, 0 faults)",
-    "at": "2026-12-11T18:03:57Z",
+    "at": "2026-12-13T19:16:30Z",
     "result": "PASS",
-    "build": "9037f5d35890ab196be3",
+    "build": "4f65233857dc2b7244ff",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",
     "margins": []
    }
@@ -2195,11 +2195,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.77,
+    "seconds": 2.27,
     "last": "PYRELANDS_IGNITION_HANDOFF: PASS (mode=census, 0 faults)",
-    "at": "2026-12-12T06:31:43Z",
+    "at": "2026-12-13T19:16:33Z",
     "result": "PASS",
-    "build": "0c6962b2f8dbd60a101f",
+    "build": "f746b7198f327e6edf0a",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
     "margins": []
    }
@@ -2250,11 +2250,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.03,
+    "seconds": 1.36,
     "last": "PASS: the scheduled front lies across Ignition's wind at every bearing",
-    "at": "2026-12-07T01:30:12Z",
+    "at": "2026-12-13T19:16:34Z",
     "result": "PASS",
-    "build": "3d00e8c7fa30ec835bbe",
+    "build": "2379799767bac03c3126",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py",
     "margins": []
    }
