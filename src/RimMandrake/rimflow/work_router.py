@@ -1126,7 +1126,7 @@ def lift_left_orders(rows, *, lift=None, still_marked=None):
     done = []
     for row in rows:
         left = row.get("order_left")
-        if not left:
+        if not left or not row.get("provider"):
             continue
         for iid in row.get("members") or [row["item"]]:
             if not still_marked(iid, left["from"]):
@@ -1911,7 +1911,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         why = f"{why}; --despite-load passed {route['machine']}'s load line: {offer['despite_load']}"
     if route.get("provider") is None and closed:      # a wait that skipped a closed machine says so
         why = "; ".join([str(why)] + [t for t in closed.values() if t not in str(why)])
-    if order_left:
+    if order_left and route.get("provider"):
         route["order_left"] = order_left
     return dict(route, why=why)
 

@@ -129,7 +129,43 @@ def t_a_picture_ticket_stays_with_codex():
 def t_a_load_refusal_changes_nothing():
     # Codex has room above its line; the machines are over their load line. The mark stays, nobody leaves Codex.
     r, = R.plan(snap([code_ticket("T_ONE")], codex_left=56, codex_line=0, load_open=False))
-    assert r["provider"] in (None, "Codex") and not r.get("order_left"), r
+    assert r["provider"] is None and not r.get("order_left"), r
+    # Codex is out over 24h, AND all machines are over their load line: no provider can launch, so no mark is left or lifted.
+    r, = R.plan(snap([code_ticket("T_ONE")], codex_left=10, codex_line=20, codex_reset=NOW + 5 * DAY, load_open=False))
+    assert r["provider"] is None and not r.get("order_left"), r
+    calls = []
+    R.lift_left_orders([dict(item="T_ONE", provider=None, order_left={"from": "codex", "left": 10, "line": 20, "hours": 120.0})],
+                       lift=lambda *a: (calls.append(a) or (0, "ok")), still_marked=lambda i, p: True)
+    assert not calls, calls
+
+
+def t_gemini_preference_moves_when_agy_is_out_and_audio_stays():
+    s = snap([dict(item="T_GEM", provider_order="gemini", provider_user=False),
+              dict(item="T_AUD", provider_order="gemini", provider_user=False, audio=True)],
+             codex_left=56, codex_line=0)
+    s["accounts"]["agy"] = dict(T.meter(5.0, reset=NOW + 5 * DAY), provider="Gemini", line=20.0, stale=False,
+                                periods=[], session={})
+    s["reservations"] = list(RESERVATIONS) + [dict(job="audio", provider="gemini", evidence="fixture: only Gemini hears",
+                                                   date="2026-11-01")]
+    rows = {r["item"]: r for r in R.plan(s)}
+    assert rows["T_GEM"]["provider"] in ("Claude", "Codex") and rows["T_GEM"].get("order_left", {}).get("from") == "gemini", rows["T_GEM"]
+    assert rows["T_AUD"]["provider"] is None and not rows["T_AUD"].get("order_left"), rows["T_AUD"]
+    assert "audio" in rows["T_AUD"]["why"], rows["T_AUD"]["why"]
+    # With agy above its line, the Gemini preference stays on Gemini.
+    s["accounts"]["agy"]["left"] = 50.0
+    s["offers"] = [dict(item="T_GEM", provider_order="gemini", provider_user=False)]
+    r, = R.plan(s)
+    assert r["provider"] == "Gemini" and not r.get("order_left"), r
+
+
+def t_stated_model_and_climb_keep_their_mark():
+    offers = [
+        code_ticket("T_MODEL", model="gpt-6.2-sol", keep_model=True),
+        code_ticket("T_CLIMB", climb={"at": NOW - 60, "step": "model", "to": "codex/gpt-6.2-sol/high", "why": "check failed"}),
+    ]
+    rows = {r["item"]: r for r in R.plan(snap(offers))}
+    for iid in ("T_MODEL", "T_CLIMB"):
+        assert rows[iid]["provider"] is None and not rows[iid].get("order_left"), (iid, rows[iid])
 
 
 def t_a_bundle_with_one_user_order_keeps_its_order():
@@ -210,15 +246,48 @@ def t_the_lift_through_the_real_verb_writes_one_delegated_event():
     assert led.world().items["T_PREF"].provider is None
 
 
+def t_plan_admit_lifts_left_orders_and_plain_plan_does_not():
+    import contextlib
+    import io
+    import json
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+
+    s = snap([code_ticket("T_ONE")])
+    lifted = [dict(item="T_ONE", rc=0, text="ok", **{"from": "codex"})]
+    with tempfile.TemporaryDirectory() as tmp, \
+            patch.object(R, "collect", return_value=s), \
+            patch.object(R.WS, "state_path", return_value=Path(tmp, "waiting_starts.json")), \
+            patch.object(R, "lift_left_orders", return_value=lifted) as lift:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert R.main(["plan"]) == 0
+        body = json.loads(out.getvalue())
+        assert body["rows"][0].get("order_left", {}).get("from") == "codex", body
+        assert "lifted" not in body, body
+        lift.assert_not_called()
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert R.main(["plan", "--admit"]) == 0
+        body = json.loads(out.getvalue())
+        assert body.get("lifted") == lifted, body
+        lift.assert_called_once()
+        assert lift.call_args[0][0] == body["rows"], lift.call_args
+
+
 def main():
     tests = (t_a_mark_is_an_order_only_when_it_carries_his_words, t_a_filing_mark_follows_the_same_rule,
              t_the_start_check_facts_carry_the_flag,
              t_twelve_preference_tickets_move_when_codex_is_out_five_days, t_a_provider_back_within_a_day_keeps_the_mark,
              t_an_unmeasured_meter_is_not_out, t_an_order_with_his_words_stays, t_a_picture_ticket_stays_with_codex,
-             t_a_load_refusal_changes_nothing, t_a_bundle_with_one_user_order_keeps_its_order,
+             t_a_load_refusal_changes_nothing, t_gemini_preference_moves_when_agy_is_out_and_audio_stays,
+             t_stated_model_and_climb_keep_their_mark, t_a_bundle_with_one_user_order_keeps_its_order,
              t_a_lane_held_ticket_keeps_its_mark, t_the_lift_is_one_digest_line_per_ticket,
              t_the_lift_command_is_the_ledger_provider_verb_with_a_delegated_why,
-             t_the_lift_through_the_real_verb_writes_one_delegated_event)
+             t_the_lift_through_the_real_verb_writes_one_delegated_event,
+             t_plan_admit_lifts_left_orders_and_plain_plan_does_not)
     for test in tests:
         test()
     print("provider order leaves an out provider: %d promises passed" % len(tests))
