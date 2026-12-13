@@ -1,0 +1,55 @@
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py at cde4c91288d1
+INFO tint hold: the canopy ground tint was True, held off for the run
+INFO rot hold: The Rot's filth digestion was True, held off for the run
+INFO screen ied_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\ied_soil_fireball_screen.png
+INFO screen ied_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\ied_soil_fade_screen.png
+INFO screen he_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_soil_fireball_screen.png
+INFO screen he_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_soil_fade_screen.png
+INFO screen he_rough_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_rough_fireball_screen.png
+INFO screen he_rough_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_rough_fade_screen.png
+INFO screen he_tile_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_tile_fireball_screen.png
+INFO screen he_tile_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_tile_fade_screen.png
+INFO screen he_water_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_water_fireball_screen.png
+INFO screen he_water_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\he_water_fade_screen.png
+INFO screen fire_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\fire_soil_fireball_screen.png
+INFO screen fire_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\fire_soil_fade_screen.png
+INFO screen emp_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\emp_soil_fireball_screen.png
+INFO screen emp_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\emp_soil_fade_screen.png
+INFO screen anti_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\anti_soil_fireball_screen.png
+INFO screen anti_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656\anti_soil_fade_screen.png
+FAIL V_SCAR_KIND ied_soil: scars [], want Crater; journal []
+FAIL V_NO_VANILLA ied_soil: 1 Filth_BlastMark
+FAIL V_SHAKE ied_soil: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND he_soil: scars [], want Crater; journal []
+FAIL V_NO_VANILLA he_soil: 1 Filth_BlastMark
+FAIL V_SHAKE he_soil: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND he_rough: scars [], want Scorch; journal []
+FAIL V_NO_VANILLA he_rough: 1 Filth_BlastMark
+FAIL V_SHAKE he_rough: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND he_tile: scars [], want Scorch; journal []
+FAIL V_NO_VANILLA he_tile: 1 Filth_BlastMark
+FAIL V_SHAKE he_tile: the show's kick tick moved: False (kick None)
+PASS V_SCAR_KIND he_water: scars [], want none; journal []
+PASS V_NO_VANILLA he_water: 0 Filth_BlastMark
+FAIL V_SHAKE he_water: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND fire_soil: scars [], want Scorch; journal []
+PASS V_NO_VANILLA fire_soil: 0 Filth_BlastMark
+FAIL V_SHAKE fire_soil: the show's kick tick moved: False (kick None)
+PASS V_SCAR_KIND emp_soil: scars [], want none; journal []
+PASS V_NO_VANILLA emp_soil: 0 Filth_BlastMark
+FAIL V_SCAR_KIND anti_soil: scars [], want Crater; journal []
+PASS V_NO_VANILLA anti_soil: 0 Filth_BlastMark
+FAIL V_SHAKE anti_soil: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_SIZE: drawn widths he_soil, ied_soil, anti_soil = [0, 0, 0], strictly rising
+FAIL V_SHAKE_SIZE: kick he_soil None < anti_soil None
+PASS V_NO_SOOT_THING: the wall by he_tile wears RM_IgnitionSoot_Charred, want anything read but RM_FE_Charred
+PASS V_NO_SOOT_PAWN: the muffalo by ied_soil carries RM_KnockbackSoot: False, want False (read, absent)
+FAIL sc_blast_show: 19 failing row(s); the pictures in D:\RimTest\data\scratch\scene_runs\20261213T044203_scene_blast_show_Steve2_34656 go to the art judge
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py: the script ended. For a kept run, use scene.py judge.
+[bridge split] 185.5 s wall: load 4.4 / ticks 0.0 / reads 17.6 / other 12.6 / outside calls 150.9 s
+[bridge split] WARN 448 calls of rimbridge/get_bridge_status (7.6 s): batch them
+[bridge split] WARN 214 calls of jawa/session (3.2 s): batch them
+[bridge split] WARN 190 calls of jawa/static_call (2.7 s): batch them
+[bridge split] WARN 178 calls of jawa/run_until (2.5 s): batch them
+[bridge split] WARN 85 calls of jawa/telemetry_mark (0.6 s): batch them
+[bridge split] WARN 83 calls of jawa/read_paths (1.5 s): batch them

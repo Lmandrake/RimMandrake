@@ -1,0 +1,55 @@
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py at ae9e7ba41710
+INFO tint hold: the canopy ground tint was True, held off for the run
+INFO rot hold: The Rot's filth digestion was True, held off for the run
+INFO screen ied_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\ied_soil_fireball_screen.png
+INFO screen ied_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\ied_soil_fade_screen.png
+INFO screen he_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_soil_fireball_screen.png
+INFO screen he_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_soil_fade_screen.png
+INFO screen he_rough_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_rough_fireball_screen.png
+INFO screen he_rough_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_rough_fade_screen.png
+INFO screen he_tile_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_tile_fireball_screen.png
+INFO screen he_tile_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_tile_fade_screen.png
+INFO screen he_water_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_water_fireball_screen.png
+INFO screen he_water_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\he_water_fade_screen.png
+INFO screen fire_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\fire_soil_fireball_screen.png
+INFO screen fire_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\fire_soil_fade_screen.png
+INFO screen emp_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\emp_soil_fireball_screen.png
+INFO screen emp_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\emp_soil_fade_screen.png
+INFO screen anti_soil_fireball: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\anti_soil_fireball_screen.png
+INFO screen anti_soil_fade: D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292\anti_soil_fade_screen.png
+PASS V_SCAR_KIND ied_soil: scars [('Crater', 10)], want Crater; journal [{'type': 'scar', 'at': [74, 26], 'def': 'RM_KnockbackBlastCrater_10Wide', 'laid': True}]
+PASS V_NO_VANILLA ied_soil: 0 Filth_BlastMark
+PASS V_SHAKE ied_soil: the show's kick tick moved: True (kick 0.2052632)
+PASS V_SCAR_KIND he_soil: scars [('Crater', 7)], want Crater; journal [{'type': 'scar', 'at': [26, 26], 'def': 'RM_KnockbackBlastCrater_7Wide', 'laid': True}]
+PASS V_NO_VANILLA he_soil: 0 Filth_BlastMark
+PASS V_SHAKE he_soil: the show's kick tick moved: True (kick 0.1526316)
+PASS V_SCAR_KIND he_rough: scars [('Scorch', 7)], want Scorch; journal [{'type': 'scar', 'at': [38, 26], 'def': 'RM_KnockbackBlastScorch_7Wide', 'laid': True}]
+PASS V_NO_VANILLA he_rough: 0 Filth_BlastMark
+PASS V_SHAKE he_rough: the show's kick tick moved: True (kick 0.1526316)
+PASS V_SCAR_KIND he_tile: scars [('Scorch', 7)], want Scorch; journal [{'type': 'scar', 'at': [50, 26], 'def': 'RM_KnockbackBlastScorch_7Wide', 'laid': True}]
+PASS V_NO_VANILLA he_tile: 0 Filth_BlastMark
+PASS V_SHAKE he_tile: the show's kick tick moved: True (kick 0.1526316)
+PASS V_SCAR_KIND he_water: scars [], want none; journal []
+PASS V_NO_VANILLA he_water: 0 Filth_BlastMark
+PASS V_SHAKE he_water: the show's kick tick moved: True (kick 0.1526316)
+PASS V_SCAR_KIND fire_soil: scars [('Scorch', 7)], want Scorch; journal [{'type': 'scar', 'at': [26, 44], 'def': 'RM_KnockbackBlastScorch_7Wide', 'laid': True}]
+PASS V_NO_VANILLA fire_soil: 0 Filth_BlastMark
+PASS V_SHAKE fire_soil: the show's kick tick moved: True (kick 0.1526316)
+PASS V_SCAR_KIND emp_soil: scars [], want none; journal []
+PASS V_NO_VANILLA emp_soil: 0 Filth_BlastMark
+PASS V_SCAR_KIND anti_soil: scars [('Crater', 20)], want Crater; journal [{'type': 'scar', 'at': [100, 40], 'def': 'RM_KnockbackBlastCrater_20Wide', 'laid': True}]
+PASS V_NO_VANILLA anti_soil: 0 Filth_BlastMark
+PASS V_SHAKE anti_soil: the show's kick tick moved: True (kick 0.7842106)
+PASS V_SCAR_SIZE: drawn widths he_soil, ied_soil, anti_soil = [7, 10, 20], strictly rising
+PASS V_SHAKE_SIZE: kick he_soil 0.1526316 < anti_soil 0.7842106
+PASS V_NO_SOOT_THING: the wall by he_tile wears RM_IgnitionSoot_Charred, want anything read but RM_FE_Charred
+PASS V_NO_SOOT_PAWN: the muffalo by ied_soil carries RM_KnockbackSoot: False, want False (read, absent)
+PASS sc_blast_show: 0 failing row(s); the pictures in D:\RimTest\data\scratch\scene_runs\20261213T042944_scene_blast_show_Steve2_41292 go to the art judge
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py: the script ended. For a kept run, use scene.py judge.
+[bridge split] 187.4 s wall: load 7.2 / ticks 0.0 / reads 15.1 / other 13.6 / outside calls 151.5 s
+[bridge split] WARN 399 calls of rimbridge/get_bridge_status (9.1 s): batch them
+[bridge split] WARN 202 calls of jawa/session (3.0 s): batch them
+[bridge split] WARN 181 calls of jawa/static_call (2.6 s): batch them
+[bridge split] WARN 178 calls of jawa/run_until (2.8 s): batch them
+[bridge split] WARN 83 calls of jawa/read_paths (1.5 s): batch them
+[bridge split] WARN 73 calls of jawa/telemetry_mark (1.0 s): batch them

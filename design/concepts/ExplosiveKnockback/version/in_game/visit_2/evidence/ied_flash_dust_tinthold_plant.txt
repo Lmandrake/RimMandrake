@@ -1,0 +1,14 @@
+INFO held off for the run: RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings.canopyGroundTint (was True)
+INFO held off for the run: RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings.showFireAndFlash (was True)
+blast 0 at 30,200: flat grey 0.00%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_0.png
+blast 1 at 44,200: flat grey 0.03%, near white 4%; shot D:\RimTest\data\scratch\ied_dust_plant_1.png
+blast 2 at 58,200: flat grey 0.01%, near white 7%; shot D:\RimTest\data\scratch\ied_dust_plant_2.png
+blast 3 at 72,200: flat grey 0.01%, near white 8%; shot D:\RimTest\data\scratch\ied_dust_plant_3.png
+blast 4 at 86,200: flat grey 0.00%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_4.png
+blast 5 at 100,200: flat grey 0.00%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_5.png
+blast 6 at 114,200: flat grey 0.00%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_6.png
+blast 7 at 128,200: flat grey 0.00%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_7.png
+blast 8 at 142,200: flat grey 0.01%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_8.png
+blast 9 at 156,200: flat grey 0.00%, near white 0%; shot D:\RimTest\data\scratch\ied_dust_plant_9.png
+VERDICT UNMEASURED: a blast showed no flash (near-white ['0%', '4%', '7%', '8%', '0%', '0%', '0%', '0%', '0%', '0%']): could not look
+[bridge split] 30.8 s wall: load 0.0 / ticks 25.7 / reads 0.0 / other 2.5 / outside calls 2.6 s

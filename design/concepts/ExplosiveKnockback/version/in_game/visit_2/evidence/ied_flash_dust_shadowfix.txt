@@ -1,0 +1,12 @@
+blast 0 at 30,110: flat grey 0.00%, near white 55%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_0.png
+blast 1 at 44,110: flat grey 0.00%, near white 59%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_1.png
+blast 2 at 58,110: flat grey 0.01%, near white 68%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_2.png
+blast 3 at 72,110: flat grey 0.00%, near white 54%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_3.png
+blast 4 at 86,110: flat grey 0.00%, near white 58%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_4.png
+blast 5 at 100,110: flat grey 0.00%, near white 54%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_5.png
+blast 6 at 114,110: flat grey 0.00%, near white 1%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_6.png
+blast 7 at 128,110: flat grey 0.00%, near white 17%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_7.png
+blast 8 at 142,110: flat grey 0.00%, near white 47%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_8.png
+blast 9 at 156,110: flat grey 0.01%, near white 44%; shot D:\RimTest\data\scratch\ied_dust_shadowfix_9.png
+VERDICT UNMEASURED: a blast showed no flash (near-white ['55%', '59%', '68%', '54%', '58%', '54%', '1%', '17%', '47%', '44%']): could not look
+[bridge split] 28.6 s wall: load 0.0 / ticks 23.1 / reads 0.0 / other 2.2 / outside calls 3.3 s

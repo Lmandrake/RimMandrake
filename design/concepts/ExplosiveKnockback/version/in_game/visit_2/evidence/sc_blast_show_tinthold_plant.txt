@@ -1,0 +1,39 @@
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py at dcab1894ff21
+INFO tint hold: the canopy ground tint was True, held off for the run
+INFO rot hold: The Rot's filth digestion was True, held off for the run
+FAIL V_SCAR_KIND ied_soil: scars [], want Crater; journal []
+FAIL V_NO_VANILLA ied_soil: 1 Filth_BlastMark
+FAIL V_SHAKE ied_soil: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND he_soil: scars [], want Crater; journal []
+FAIL V_NO_VANILLA he_soil: 1 Filth_BlastMark
+FAIL V_SHAKE he_soil: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND he_rough: scars [], want Scorch; journal []
+FAIL V_NO_VANILLA he_rough: 1 Filth_BlastMark
+FAIL V_SHAKE he_rough: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND he_tile: scars [], want Scorch; journal []
+FAIL V_NO_VANILLA he_tile: 1 Filth_BlastMark
+FAIL V_SHAKE he_tile: the show's kick tick moved: False (kick None)
+PASS V_SCAR_KIND he_water: scars [], want none; journal []
+PASS V_NO_VANILLA he_water: 0 Filth_BlastMark
+FAIL V_SHAKE he_water: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_KIND fire_soil: scars [], want Scorch; journal []
+PASS V_NO_VANILLA fire_soil: 0 Filth_BlastMark
+FAIL V_SHAKE fire_soil: the show's kick tick moved: False (kick None)
+PASS V_SCAR_KIND emp_soil: scars [], want none; journal []
+PASS V_NO_VANILLA emp_soil: 0 Filth_BlastMark
+FAIL V_SCAR_KIND anti_soil: scars [], want Crater; journal []
+PASS V_NO_VANILLA anti_soil: 0 Filth_BlastMark
+FAIL V_SHAKE anti_soil: the show's kick tick moved: False (kick None)
+FAIL V_SCAR_SIZE: drawn widths he_soil, ied_soil, anti_soil = [0, 0, 0], strictly rising
+FAIL V_SHAKE_SIZE: kick he_soil None < anti_soil None
+PASS V_NO_SOOT_THING: the wall by he_tile wears RM_IgnitionSoot_Charred, want anything read but RM_FE_Charred
+PASS V_NO_SOOT_PAWN: the muffalo by ied_soil carries RM_KnockbackSoot: False, want False (read, absent)
+FAIL sc_blast_show: 19 failing row(s); the pictures in D:\RimTest\data\scratch\scene_runs\20261213T032950_scene_blast_show_Steve2_20192 go to the art judge
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py: the script ended. For a kept run, use scene.py judge.
+[bridge split] 132.5 s wall: load 4.8 / ticks 0.0 / reads 8.1 / other 9.4 / outside calls 110.1 s
+[bridge split] WARN 254 calls of rimbridge/get_bridge_status (4.2 s): batch them
+[bridge split] WARN 137 calls of jawa/run_until (2.0 s): batch them
+[bridge split] WARN 134 calls of jawa/session (2.0 s): batch them
+[bridge split] WARN 126 calls of jawa/static_call (1.8 s): batch them
+[bridge split] WARN 67 calls of jawa/read_paths (1.6 s): batch them
+[bridge split] WARN 53 calls of jawa/telemetry_mark (0.7 s): batch them

@@ -1,0 +1,9 @@
+RED: RM_KnockbackBlastDirt Things/Mote/RM_KnockbackBlast/DirtA: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastDirt Things/Mote/RM_KnockbackBlast/DirtB: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastDirt Things/Mote/RM_KnockbackBlast/DirtC: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastDirt Things/Mote/RM_KnockbackBlast/DirtD: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastStone Things/Mote/RM_KnockbackBlast/StoneA: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastStone Things/Mote/RM_KnockbackBlast/StoneB: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastStone Things/Mote/RM_KnockbackBlast/StoneC: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: RM_KnockbackBlastStone Things/Mote/RM_KnockbackBlast/StoneD: renderQueue (none), want one above 3152 (the glow) and below 3170 (sun shadow, fog of war after it): at its shader's own queue the fireball is drawn over it
+RED: 8 debris graphics, 8 drawn under the fireball
