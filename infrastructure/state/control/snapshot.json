@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797139875.7922719,
+ "last_act_at": 1797145323.9359312,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 980,
+ "rev": 982,
  "schema": 1,
- "sent_at": 1797140408.8988302,
- "sent_at_utc": "2026-12-13T05:40:08Z",
+ "sent_at": 1797145810.852541,
+ "sent_at_utc": "2026-12-13T07:10:10Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -357,7 +357,7 @@
    "Pyrelands",
    "LeaningScrub"
   ],
-  "mod_pipeline.auto_max_live": true,
+  "mod_pipeline.auto_max_live": false,
   "mod_pipeline.auto_max_live_ceiling": 4,
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
@@ -378,7 +378,7 @@
   "mod_pipeline.ingame_share": true,
   "mod_pipeline.local_generation": "parked",
   "mod_pipeline.look_cal_tries": 2,
-  "mod_pipeline.max_live": 2,
+  "mod_pipeline.max_live": 4,
   "mod_pipeline.repair_launch_most": 3,
   "mod_pipeline.settle_s": 180,
   "mod_pipeline.stage_ceiling_tokens": 250000000,
