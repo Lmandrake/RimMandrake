@@ -79,6 +79,15 @@ problems_later_stage: 1
 exit_met: true
 
 ## Owed
-- One fresh reader of the mod fix c5c5e43071 (route_observer.py, witness_observer.py): `fresh_reader.py read` could not
-  look in this run (no Codex meter; Archmagi over its load line; SteveDesktop closed). The steward run is that reader.
+- The fresh read of mod fix c5c5e43071 ran on 2026-12-13 (Gemini, gemini-4-neon-high, session 2fa942e0; record
+  `/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/c5c5e430711c2daf550d2bebeb507ecab7405140/`). It read the two
+  selftests as TEST GAP and repaired them at 86f16d73b4 (cases added only: endpoints-only and `ordered` gapped slices;
+  witness gap anchored on maker_cell at trail range, contact age on follow, unlinked endpoint after an active trail).
+  It did NOT read `route_observer.py` or `witness_observer.py`: both carry a FLAGGED mark on older bytes, and
+  `fresh_reader.py` gives a flagged file no further read (`flag_kind` "older") [measured].
+- So `lane2/fix_reviews.jsonl` is still unwritten. By the brief this run, the fixer's continuation, never writes it:
+  the steward (the Conductor, reader `CONDUCTOR` by `maturation.review_state`) writes the one row per mod fix.
+- After the reader's repair, `rerun_relation.py --old 86f16d73b4^` named 30 offline tests; all 30 rerun PASS, appended to
+  `lane2/reruns_after_fix.jsonl` [measured]. `maturation.py certificate LeaningScrub --run` restamped the two stale
+  deciders: certificate OK, 3 of 3 offline deciders green on this build and seen red [measured].
 - Stage 6 owes `RIMMANDRAKE_PLANT_LEANINGSCRUB_GAME_SIDE_FAULTS_AT_STAGE_SIX` at its first visit.
