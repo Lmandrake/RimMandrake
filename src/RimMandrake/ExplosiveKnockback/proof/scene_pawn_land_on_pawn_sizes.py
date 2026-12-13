@@ -21,13 +21,13 @@ planned and on the cell when the colonist lands: the case "a pawn that walks ont
 The checks (each prints PASS, FAIL or INVALID with what it read):
   V_LAND_REC <lane>  small, large, colonist: one `land_on_pawn` record names the thrower and the walker (INVALID when the
                      walker was not on the cell: the opportunity was missed, the mod is not judged)
-  V_SMALL      the squirrel takes the larger hit: otherAmount > amount, and its new Bruise+Crush is larger (or it died)
-  V_LARGE      the colonist takes the larger hit: amount > otherAmount, and its new Bruise+Crush is larger than the muffalo's
+  V_SMALL      the squirrel takes the larger hit: otherAmount > amount, and its new Bruise+Crush+Crack is larger (or it died)
+  V_LARGE      the colonist takes the larger hit: amount > otherAmount, and its new Bruise+Crush+Crack is larger than the muffalo's
   V_ALIKE      two colonists: the split follows the masses (amount / otherAmount = otherMass / mass within 0.05) and each
                hit is at most the larger mass's share of 8.9 (two cells of wall impact, 1.25 / 2.25 x 2 x 4 per cell;
                4.45 for a like pair)
   V_NOT_DOWNED colonist lane: neither colonist is downed
-  V_HEDIFF <lane>  the walker gained a Bruise or Crush hediff, and took its own share, not the thrower's: the light walker
+  V_HEDIFF <lane>  the walker gained a Bruise, Crush or Crack hediff, and took its own share, not the thrower's: the light walker
                    (small) gains at least 1.5 x the thrower's amount; the heavy walker (large) gains no more than the
                    midpoint of the two amounts
   V_EMPTY      empty lane: the colonist launched, and no `land_on_pawn` record names it
@@ -58,7 +58,7 @@ LANES = {"small": ("Squirrel", 6), "large": ("Muffalo", 16), "colonist": ("Colon
 ORDER = ["small", "large", "colonist", "empty"]
 LEAD = 2                         # ticks between the walkers' order and the blasts
 SETTLE = 240
-HURT = ("Bruise", "Crush")
+HURT = ("Bruise", "Crush", "Crack")   # blunt on a bone part is a Crack (visit 4: the muffalo's 2.374 share came as a Crack)
 
 
 land_sizes = scene.contract(
@@ -117,7 +117,7 @@ def thing_id(s, alias):
 
 
 def hurt(s, alias):
-    """-> (Bruise+Crush severity, hediff count, dead) or None when the pawn cannot be read (a dead animal reads gone)."""
+    """-> (Bruise+Crush+Crack severity, hediff count, dead) or None when the pawn cannot be read (a dead animal reads gone)."""
     n = s.read(alias, "health.hediffSet.hediffs._size")
     dead = s.read(alias, "Dead")
     if n.state != "ok":
@@ -259,7 +259,7 @@ for name in ("small", "large", "colonist"):
         else:
             fits, how = True, ""
         row("PASS" if killed or (g is not None and g > 0 and fits) else "FAIL", "V_HEDIFF " + name,
-            "walker's new Bruise+Crush %s, its share otherAmount %s%s (before %s, after %s%s)" % (
+            "walker's new Bruise+Crush+Crack %s, its share otherAmount %s%s (before %s, after %s%s)" % (
                 g, share, how, r["before"]["walker"], r["after"]["walker"],
                 "; killed by the bruise, corpse %s" % r["corpse"].get("id") if killed and r.get("corpse") else ""))
 
