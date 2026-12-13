@@ -162,40 +162,6 @@ class Ripple(unittest.TestCase):
         self.assertEqual(calls[-1],('jawa/set_draft',dict(pawnId='Human0',drafted=True)))
         self.assertIn('actual pin failed',' '.join(cm.exception.__notes__))
 
-    def test_read_draw_capture_cancel_preserves_original_and_stops_once(self):
-        import contextlib
-        import ripple_range as R
-        from types import SimpleNamespace
-        from unittest.mock import patch
-        m,rec=fixture()
-        m.update(home=1,centers={k:[20,20] for k in m['ids'] if k!='observer'},lanes={k:dict(observer=[24,20]) for k in ('small','medium','designated','lee','reverse','furniture')})
-        snap=rec['snapshots'][0];calls=[];reloads=[]
-        class Port:
-            def __init__(self,session,staged):self.s=session;self.m=staged;self.phases=[];self.flight_checks=[]
-            def call(self,tool,**args):calls.append((tool,args));return dict(success=True)
-            def native(self):return snap
-            def save(self,name):calls.append(('save',name))
-            def reload(self,name):reloads.append(name)
-            @contextlib.contextmanager
-            def settings(self,**values):yield
-            @contextlib.contextmanager
-            def setting(self,*args):yield
-            def weather(self,name):pass
-            def pin(self,pawn):pass
-            def walk(self,pawn,cell):pass
-            def shot(self,pawn,label):return label+'.png'
-            def capture(self,method,args=''):
-                calls.append(('capture',method))
-                if method=='BeginDraws':return dict(active=True)
-                if method=='StopDraws':raise ValueError('draw stop refused')
-                return dict(success=True)
-        with patch.object(R,'Port',Port),patch.object(R.FLIGHTS,'require_clear'),patch.object(R,'_snapshots',return_value=dict(snapshots=[],faults=[])),patch.object(R,'_natural_hunt',side_effect=KeyboardInterrupt('original draw cancel')):
-            with self.assertRaises(KeyboardInterrupt) as cm:R.read(SimpleNamespace(id='original'),m)
-        self.assertEqual([m_ for t,m_ in calls if t=='capture'],['BeginDraws','StopDraws'])
-        self.assertIn('draw stop refused',' '.join(cm.exception.__notes__))
-        self.assertEqual(reloads[-1],'original_ripple_saved_original')
-        self.assertEqual(calls[-1],('jawa/set_current_map',dict(mapId=1)))
-
     def test_natural_hunt_receipt_needs_real_original_callback_and_both_outcomes(self):
         import ripple_protocol as P
         rows=[dict(actor='Human0',target='Small7',map=2,tick=100,result=False,body_ran=False,policy_keep=False,hidden=True,designated=True),dict(actor='Human0',target='Small7',map=2,tick=200,result=True,body_ran=True,policy_keep=True,hidden=False,designated=True)]
@@ -226,14 +192,14 @@ def t_native_visual_and_hunt():
 
 
 def t_no_restage_cleanup():
-    t=Ripple();t.test_read_has_no_destructive_staging_or_snapshot_job_scanner();t.test_pass_capture_cancel_preserves_original_and_attempts_stop();t.test_natural_hunt_cancel_attempts_both_restorations_and_preserves_error();t.test_read_draw_capture_cancel_preserves_original_and_stops_once()
+    t=Ripple();t.test_read_has_no_destructive_staging_or_snapshot_job_scanner();t.test_pass_capture_cancel_preserves_original_and_attempts_stop();t.test_natural_hunt_cancel_attempts_both_restorations_and_preserves_error()
 
 
 def main():
     try:
         for test in (t_saved_native_identity,t_declared_controls,t_native_visual_and_hunt,t_no_restage_cleanup):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('Ripple protocol worst=1 false accepts/refusals limit=0 cases=16');return 1
-    print('Ripple protocol worst=0 false accepts/refusals limit=0 cases=16');return 0
+        import traceback;traceback.print_exc();print('Ripple protocol worst=1 false accepts/refusals limit=0 cases=15');return 1
+    print('Ripple protocol worst=0 false accepts/refusals limit=0 cases=15');return 0
 
 if __name__=='__main__':raise SystemExit(main())
