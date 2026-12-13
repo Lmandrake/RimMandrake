@@ -6,14 +6,15 @@ RIMMANDRAKE_RUN_SCRATCH_REAPER_ON_STEVEDESKTOP_BY_TIMER_DISK_FILLED. Instance: o
 mounted an ext4 work disk at /home/mandrake/rmbig (inside SCRATCH_REAP_SCAN=%h:/tmp); mkfs.ext4 created root-owned 0700
 /home/mandrake/rmbig/lost+found, causing Borrows._harmless to return False and globally holding every reap run so
 last_ok_run.json never refreshed."""
+import json
 import os
 import shutil
 import stat
 import sys
 import tempfile
-import time
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
@@ -64,6 +65,9 @@ def t_mount_root_lost_and_found_is_harmless(base: Path):
             "SCRATCH_REAP_SCAN": str(scan),
             "SCRATCH_REAP_ROOTS": str(reap_root),
             "SCRATCH_REAP_STATE": str(state),
+            "SCRATCH_REAP_TMP": "",
+            "RM_RUN_TMP_ROOT": "",
+            "LEFTOVERS_ARCHIVE_ROOT": str(base),
         }
     )
     real_lstat = os.lstat
@@ -103,9 +107,18 @@ def t_mount_root_lost_and_found_is_harmless(base: Path):
             any(lf_str in ln for ln in b.blind),
             f"mount-root-lost-and-found-is-harmless: Borrows() records lost+found in blind (got {b.blind!r})",
         )
-        R.record(state, {"ok": True, "end_epoch": time.time(), "global_holds": list(b.hold)})
+        last_ok = state / "last_ok_run.json"
+        last_ok.write_text('{"end_epoch": 0}')
+        # Keep host process and disk health readings from affecting this apply run.
+        with (
+            patch.object(R, "proc_entries", return_value=[]),
+            patch.object(R.Live, "_listeners"),
+            patch.object(R, "transcripts_fresh", return_value={}),
+            patch.object(R, "measure", return_value={}),
+        ):
+            R.main(["--apply", "--json"])
         check(
-            (state / "last_ok_run.json").is_file(),
+            json.loads(last_ok.read_text()).get("end_epoch", 0) > 0,
             "mount-root-lost-and-found-is-harmless: last_ok_run.json refreshes when only mount lost+found is unreadable",
         )
     finally:
