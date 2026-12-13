@@ -504,7 +504,17 @@ Archmagi copies them back with
 | **No more security updates** | Bootstrap records `display_version` and `build` in the report. Agents keep the machine off untrusted inbound paths: SSH from LAN + Tailscale only, CRD dials out | Windows 10 left support on 2025-10-14. Consumer Extended Security Updates were published to run to 2026-10-13, which is before this week. So unless the machine is on a paid commercial ESU, Windows Update brings little or nothing now (Microsoft's published dates; not measured on this machine). That means fewer surprise reboots but no new patches. The machine must be on 22H2 (`display_version` 22H2, build 19045) for WSL to update |
 - **A power-loss reboot can leave the runner clone `~/rm/runner` with empty git objects and zero-length tracked files,** so every testq job is REFUSED SYNC and the lane pauses. Fix: `find .git/objects -type f -empty -delete`, `git fetch`, fsck, restore dirty files path-wise (`git diff --name-only -z | xargs -0 git checkout --`; the house hook refuses `reset --hard` even over ssh), `git pull --ff-only`, then `testq.py resume`. Rerun `findings_fold.py run` before `flow.untriaged_findings` drops.
 
-## ~/rm lives on its own disk on the NVMe (2026-11-25)
+## ~/rm and ~/rmbig live on their own disks on the NVMe (2026-11-25; ~/rmbig 2026-12-12)
+
+**Do not reconfigure SteveDesktop's disks again** (the user's order of 2026-12-12). Read
+`design/specs/2026-12-12-machine-disk-layout/study.md` first; the simple note of what is where is
+`design/specs/2026-12-12-machine-disk-layout/steve_desktop_new_configuration_note.md`.
+
+`~/rmbig` is the second fixed disk on the NVMe: `C:\WSL\rmssd\rmbig.vhdx`, 300 GiB, label `rmbig`, UUID
+`a15751f7-5aa0-460f-af50-608afe31b1a0`, mounted by `rm-ssd-mount-big.service`. It holds the run clones of kinds `scratch`,
+`helper` and `mod`, the kept check trees, the checks' temp folder and the seat temp folder. The old `~/rmbig` and
+`~/rm-trees` folders on the hard disk are deleted (2026-12-13). Where the next lines say the hard disk, they describe the
+state before 2026-12-12 unless they say otherwise.
 
 The WSL volume (`D:\WSL\Ubuntu\ext4.vhdx`) is on the 14 TB SATA hard disk. `~/rm` (every clone, the pool, `store.git`,
 `mirror.git`) is a separate ext4 disk on the NVMe `C:`: `C:\WSL\rmssd\rm.vhdx`, 80 GiB, fixed size (it cannot grow
@@ -512,21 +522,23 @@ into `C:`), label `rmssd`, UUID `3bfbfd35-f6eb-41fe-a94d-10faf48fa360`. Item
 RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds the before and after readings
 (a 4.7 GB tree write: 121 s on the HDD, 24 s on the NVMe). Kit: `infrastructure/stevedesktop/rm_ssd/` (`install.sh`).
 
-- **Rule: the clones stay on this disk.** The run-clone pool (`~/rm/runs/clones`), the seat and lane clones,
-  `store.git` and the kept check trees (`~/rm/treecheck-kept`) stay on the NVMe disk, by the owner's order of
+- **Rule: the clones stay on the NVMe disks (`~/rm`, `~/rmbig`).** The run-clone pool (`~/rmbig/runs/clones` since 2026-12-12;
+  `~/rm/runs/clones` before), the seat and lane clones,
+  `store.git` and (before 2026-12-12) the kept check trees (`~/rm/treecheck-kept`) stay on the NVMe disk, by the owner's order of
   2026-11-25 ("It is Uselessly Slow otherwise"). A shortage of room on this disk is solved on this disk (fewer kept
   check trees, a prune of `store.git`, slimmer clones), or goes to the Conductor. Nothing moves a clone to the hard
   disk (`/` or `D:`), and nothing mounts or binds a folder of the hard disk under `~/rm`. Check:
   `findmnt -T ~/rm/runs/clones` names the `rmssd` disk (UUID above), the same source as `findmnt -T ~/rm`. Item
   RIMMANDRAKE_RETURN_STEVEDESKTOP_POOL_TO_NVME_HE_MOVED_IT_THERE.
-- **Except the job kinds the owner opened to the large volume (2026-12-11).** "Large Linux disk, test it, then enable
-  only the job types on it that tolerate non-SSD placement." `work_disk.py` decides by job kind; `RM_BIG_ROOT`
-  (`/home/mandrake/rmbig`, on `/`) and `RM_BIG_KINDS` in `testcentre_env.sh` name the volume and the kinds. A helper's
-  slim clone (`helper`) and a worker's scratch trees (`scratch`) tolerate it; a mod run's full clone (`mod`), `store.git`,
-  the seat clones and the test lane's runners do not, and stay here. The door's check trees are on `/` since 2026-12-03
-  (`RM_TREECHECK_KEPT_ROOT`), and the door's checks write their temp files here (`RM_CHECK_TMPDIR`). Readings:
-  `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Line
-  RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE.
+- **The run clones live on the second NVMe disk, `~/rmbig` (2026-12-12; first opened 2026-12-11).** `work_disk.py` decides
+  by job kind; `RM_BIG_ROOT` (`/home/mandrake/rmbig`, its own fixed disk on `C:`) and `RM_BIG_KINDS=scratch,helper,mod` in
+  `testcentre_env.sh` name the volume and the kinds. Every run clone, the kept check trees (`RM_TREECHECK_KEPT_ROOT`), the
+  checks' temp files (`RM_CHECK_TMPDIR`) and a launched seat's temp folder (`SEAT_TMP_ROOT`) are there. `store.git`, the
+  seat clones and the test lane's runners stay on `~/rm`. A publish makes its selection and style trees in RAM
+  (`RM_PUBLISH_TREE_DIR=/dev/shm/rm-publish`). Only an empty `<clone>.lock` of each clone name stays under
+  `~/rm/runs/clones`, whichever disk holds the clone (`detached_helper.clone_lock_path`); it is not a clone. Readings:
+  `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md` and the study above. Lines
+  RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE and RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A.
 
 - **Attach (Windows, needs administrator):** task `\RM SSD Attach` (sjlewis, highest, at logon and every 2 min) runs
   `rm_ssd_attach.ps1` through a `.vbs` with no window. It runs `wsl --mount --vhd C:\WSL\rmssd\rm.vhdx --bare` only
@@ -539,13 +551,18 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   fails there and never writes the hard disk. Seat Fleet tiles that start before the mount fail, and `\Steve Seats
   Watch` starts them again on its next beat.
 - **Check:** `rm-ssd-check.timer` (systemd --user, every 10 min) runs `~/.local/bin/rm_ssd_check.py`. It writes
-  `~/.local/state/rm-ssd/last.json` (ON_NVME, NOT_MOUNTED, WRONG_DISK, NOT_NVME or COULD_NOT_LOOK) every run. It writes
-  `reading.json` only on ON_NVME, so the live promise on the item goes stale as soon as `~/rm` leaves the NVMe.
+  `~/.local/state/rm-ssd/last.json` (ON_NVME, NOT_MOUNTED, WRONG_DISK, BIG_NOT_MOUNTED, BIG_WRONG_DISK, NOT_NVME or
+  COULD_NOT_LOOK) every run. It reads `~/rm` and `~/rmbig`, and the NVMe bus of `C:` that holds both disk files. It writes
+  `reading.json` only on ON_NVME, so the live promise on the item goes stale as soon as `~/rm` or `~/rmbig` leaves its
+  disk. After a change to the script, rerun `rm_ssd/install.sh` (it copies the script to `~/.local/bin`).
+- **Mount of `~/rmbig`:** `rm-ssd-mount-big.service` (root, enabled; `/usr/local/sbin/rm-ssd-mount-big.sh`) waits for the label
+  `rmbig`, asks the task to attach the disk if it is absent, and mounts it at `/home/mandrake/rmbig` (`noatime`). The empty
+  mount point is immutable (`chattr +i`), so work started before the mount fails and never writes the hard disk.
 - **Space:** the disk is 79 GB. About 28 GB is fixed: `bench` 5.8, `store.git` 11, `runner` 5.6, `runner_b` 5.2
   (2026-11-25). `runner`, `runner_b`, `mirror.git` and every pool clone borrow `store.git`'s objects
   (`objects/info/alternates`; `store.git` never prunes, `scratch_clone.py` STORE config). So never delete or re-seed
   `store.git` here without first `git repack -a -d` in each borrower. `./publish` keeps ONE check tree for the machine
-  in `~/rm/treecheck-kept` (`rm-treecheck-kept-0`, about 5.2 GB, made once), by the owner's card of 2026-11-29 ("One
+  in `RM_TREECHECK_KEPT_ROOT` (`~/rmbig/treecheck-kept/rm-treecheck-kept-0`, about 6.4 GB, made once; `~/rm/treecheck-kept` before 2026-12-12), by the owner's card of 2026-11-29 ("One
   check tree, and repack"): `testcentre_env.sh` sets `RM_TREECHECK_SLOTS=1` and `PUBLISH_TEXT_IN_SLOT=1`, so publishes
   here run their door checks one at a time and a text-only publish makes no text tree. A second tree there
   (`rm-treecheck-kept-1`, `rm-treecheck-text`) means a publish ran without `testcentre_env.sh`: find the process and
@@ -559,8 +576,8 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   `~/.local/state/rm-ssd/pool_room.json` (ROOM, SHORT or COULD_NOT_LOOK: free space, floor, each clone's size, how many
   more clones the pool admits) every run, and `pool_room_ok.json` only on ROOM: 10 runs fit. It sizes a new clone by
   the smallest slim clone there, else by a slim checkout of `store.git`'s HEAD; a parked full warm spare never sizes it.
-  It reads the kept check trees where `RM_TREECHECK_KEPT_ROOT` puts them (`~/rm-trees`, on the 1 TB disk), so they take
-  none of the pool's disk. After a change to the unit file, rerun `rm_ssd/install.sh`.
+  It reads the pool where the machine puts its run clones (`work_disk`: `~/rmbig/runs/clones`) and the kept check trees
+  where `RM_TREECHECK_KEPT_ROOT` puts them (`~/rmbig/treecheck-kept`), on that disk's room. After a change to the unit file, rerun `rm_ssd/install.sh`.
 - **Scratch expiry:** `rm-scratch-reap.timer` runs hourly with up to five minutes of jitter. The WSL bootstrap
   installs it from the runner checkout. To reinstall with the user manager running, use
   `python3 ~/rm/runner/src/RimMandrake/Utils/ops_clocks.py install rm-scratch-reap --apply --enable`.
@@ -588,6 +605,7 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 - **`C:` cannot give the disk much more room.** Measured 2026-11-25: 977 GB used, 22.6 GB free. Steve's own files fill
   it (`C:\Users\sjlewis\OneDrive` 607 GB, his RimWorld save copies of 2020-2024 and `Ludeon Studios old` 27 GB);
   Windows, programs and `rm.vhdx` (86 GB) hold the rest. None of that is ours to delete.
+- **Back out of `~/rmbig` is not offered** (do not reconfigure the disks again; the study's undo line is for the user to order).
 - **Back out:** `sudo systemctl disable --now rm-ssd-mount.service`, `sudo umount ~/rm`, `sudo chattr -i ~/rm`,
   `rmdir ~/rm`, then put a copy of `~/rm` back on the WSL volume, and disable `\RM SSD Attach`.
 

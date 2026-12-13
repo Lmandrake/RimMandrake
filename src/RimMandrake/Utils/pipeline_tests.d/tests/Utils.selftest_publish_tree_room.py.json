@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_tree_room.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py"
+  ],
+  "_why": "the selection and style trees are made where RM_PUBLISH_TREE_DIR says, and a killed publish's tree there is removed (RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A row 0.3)"
+}

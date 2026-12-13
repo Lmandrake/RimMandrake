@@ -105,3 +105,7 @@ export RM_CHECK_TMPDIR=/home/mandrake/rmbig/check-tmp
 # Undo: RM_BIG_KINDS=scratch,helper; RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept;
 # RM_CHECK_TMPDIR=/home/mandrake/rm/scratch/check-tmp; delete the SEAT_TMP_ROOT line.
 export SEAT_TMP_ROOT=/home/mandrake/rmbig/seat-tmp
+# Row 0.3 of the same item: a publish makes its selection tree (821 MB, 18,672 files) and style tree (90 MB) in RAM, not in its
+# clone's .git (publish.tree_room): 4.4 s on the NVMe and 22 to 32 s on the stalled hard disk against 3.7 s in RAM (study
+# 2026-12-12). A tree that a killed publish leaves there is removed a day later. Undo: delete this line.
+export RM_PUBLISH_TREE_DIR=/dev/shm/rm-publish

@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""rm_ssd_check.py - is SteveDesktop's ~/rm on the NVMe? (RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK)
+"""rm_ssd_check.py - are SteveDesktop's ~/rm and ~/rmbig on the NVMe? (RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK;
+~/rmbig since RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A, 2026-12-13)
 
 Run by rm-ssd-check.timer (systemd --user, every 10 min). Installed outside ~/rm (~/.local/bin), because it must
 answer when ~/rm is not mounted. Writes ~/.local/state/rm-ssd/last.json on every run, with one verdict:
-    ON_NVME        ~/rm is the SSD disk's ext4 (its UUID) and C:, which holds the vhdx, is on an NVMe bus
+    ON_NVME        ~/rm and ~/rmbig are each their own disk's ext4 (its UUID) and C:, which holds both vhdx files, is on an NVMe bus
     NOT_MOUNTED    ~/rm is not a mount point
     WRONG_DISK     ~/rm is mounted from another filesystem
+    BIG_NOT_MOUNTED  ~/rmbig is not a mount point (a plain folder on the hard disk: every clone put there would be slow)
+    BIG_WRONG_DISK   ~/rmbig is mounted from another filesystem
     NOT_NVME       C: reads a bus other than NVMe
     COULD_NOT_LOOK the Windows side could not be read (the cause is in `why`)
 and writes reading.json ONLY on ON_NVME, so the live promise
 `unit=rm-ssd-check.timer reading=/home/mandrake/.local/state/rm-ssd/reading.json max_age=1h host=stevedesktop`
-goes stale, and breaks, as soon as ~/rm leaves the NVMe. Exit 0 ON_NVME, 1 a wrong place, 5 could not look.
+goes stale, and breaks, as soon as ~/rm or ~/rmbig leaves the NVMe. Exit 0 ON_NVME, 1 a wrong place, 5 could not look.
 """
 import json
 import os
@@ -21,6 +24,9 @@ import time
 UUID = "3bfbfd35-f6eb-41fe-a94d-10faf48fa360"
 MP = "/home/mandrake/rm"
 VHD = r"C:\WSL\rmssd\rm.vhdx"
+BIG_UUID = "a15751f7-5aa0-460f-af50-608afe31b1a0"  # label rmbig, made 2026-12-12 11:10 PM PST (item ..._PICK_A row 2.2)
+BIG_MP = "/home/mandrake/rmbig"
+BIG_VHD = r"C:\WSL\rmssd\rmbig.vhdx"
 STATE = os.path.expanduser("~/.local/state/rm-ssd")
 PS = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 PS_TIMEOUT_S = 60  # budget: danger=a powershell.exe that never returns holds the timer's oneshot unit active, so no later run fires; evidence=Windows calls from SteveDesktop have hung (RUNBOOK: scp past 120 s); longest=1.6s (three measured runs of the whole check, 2026-11-25)
@@ -63,14 +69,24 @@ def interop_env(environ=None, wsl_dir=WSL_DIR, probe=_probe):
     return env
 
 
-def findmnt(field):
-    r = subprocess.run(["findmnt", "-n", "-o", field, "--mountpoint", MP], capture_output=True, text=True)
+def findmnt(field, mp=MP):
+    r = subprocess.run(["findmnt", "-n", "-o", field, "--mountpoint", mp], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def mount_info(mp):
+    """-> {"mounted": False} when mp is not a mount point, else its source, uuid and free GB."""
+    if subprocess.run(["mountpoint", "-q", mp]).returncode != 0:
+        return {"mounted": False}
+    st = os.statvfs(mp)
+    return {"mounted": True, "source": findmnt("SOURCE", mp), "uuid": findmnt("UUID", mp),
+            "free_gb": round(st.f_bavail * st.f_frsize / 1e9, 1)}
 
 
 def windows_bus():
     """-> (bus, why): C:'s bus type, after checking the vhdx is there; bus None when it could not be read."""
-    cmd = "Get-Item '%s' -ErrorAction Stop | Out-Null; (Get-Partition -DriveLetter C | Get-Disk).BusType" % VHD
+    cmd = ("Get-Item '%s','%s' -ErrorAction Stop | Out-Null; (Get-Partition -DriveLetter C | Get-Disk).BusType"
+           % (VHD, BIG_VHD))
     try:
         r = subprocess.run([PS, "-NoProfile", "-NonInteractive", "-Command", cmd], capture_output=True, text=True,
                            timeout=PS_TIMEOUT_S, stdin=subprocess.DEVNULL, env=interop_env())
@@ -84,22 +100,30 @@ def windows_bus():
 
 def measure():
     rec = {"schema": "steve.rm_ssd/1", "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "mount": MP,
-           "uuid_want": UUID, "vhd": VHD}
-    if subprocess.run(["mountpoint", "-q", MP]).returncode != 0:
+           "uuid_want": UUID, "vhd": VHD, "big_mount": BIG_MP, "big_uuid_want": BIG_UUID, "big_vhd": BIG_VHD}
+    rm = mount_info(MP)
+    if not rm["mounted"]:
         return dict(rec, verdict="NOT_MOUNTED", why="%s is not a mount point: the SSD disk is not mounted" % MP)
-    rec.update(source=findmnt("SOURCE"), uuid=findmnt("UUID"))
-    st = os.statvfs(MP)
-    rec["free_gb"] = round(st.f_bavail * st.f_frsize / 1e9, 1)
+    rec.update(source=rm["source"], uuid=rm["uuid"], free_gb=rm["free_gb"])
     if rec["uuid"] != UUID:
         return dict(rec, verdict="WRONG_DISK", why="%s is mounted from %s (uuid %s), not the SSD disk's fs" %
                     (MP, rec["source"], rec["uuid"]))
+    big = mount_info(BIG_MP)
+    if not big["mounted"]:
+        return dict(rec, verdict="BIG_NOT_MOUNTED",
+                    why="%s is not a mount point: the big SSD disk is not mounted, so it is a plain folder on the hard disk" % BIG_MP)
+    rec.update(big_source=big["source"], big_uuid=big["uuid"], big_free_gb=big["free_gb"])
+    if big["uuid"] != BIG_UUID:
+        return dict(rec, verdict="BIG_WRONG_DISK", why="%s is mounted from %s (uuid %s), not the big SSD disk's fs" %
+                    (BIG_MP, big["source"], big["uuid"]))
     bus, why = windows_bus()
     rec["bus"] = bus
     if bus is None:
         return dict(rec, verdict="COULD_NOT_LOOK", why=why)
     if bus != "NVMe":
-        return dict(rec, verdict="NOT_NVME", why="C:, which holds %s, is on bus %s" % (VHD, bus))
-    return dict(rec, verdict="ON_NVME", why="%s is the SSD disk's fs, %s on C:, bus NVMe" % (MP, VHD))
+        return dict(rec, verdict="NOT_NVME", why="C:, which holds %s and %s, is on bus %s" % (VHD, BIG_VHD, bus))
+    return dict(rec, verdict="ON_NVME", why="%s and %s are the SSD disks' file systems, %s and %s on C:, bus NVMe"
+                % (MP, BIG_MP, VHD, BIG_VHD))
 
 
 def write(name, rec):

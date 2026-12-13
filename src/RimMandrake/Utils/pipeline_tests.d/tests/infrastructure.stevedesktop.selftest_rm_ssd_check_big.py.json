@@ -1,0 +1,8 @@
+{
+  "test": "infrastructure/stevedesktop/selftest_rm_ssd_check_big.py",
+  "seconds": 2,
+  "inputs": [
+    "infrastructure/stevedesktop/rm_ssd/rm_ssd_check.py"
+  ],
+  "_why": "rm_ssd_check.py reads ~/rmbig as well as ~/rm: ON_NVME only when both are their own disks (RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A row 2.5)"
+}

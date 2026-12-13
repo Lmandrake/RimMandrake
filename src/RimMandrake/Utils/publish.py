@@ -1563,10 +1563,37 @@ def pipeline_cfg(tree):
     return shared_lists.read_pipeline_tests(tree)
 
 
+# Where the selection and style trees are made: this folder when set (SteveDesktop: /dev/shm/rm-publish, RAM; the same tree
+# took 4.4 s there and 22 to 32 s on a disk that stalled, study 2026-12-12), else the clone's .git, as before.
+PUBLISH_TREE_ENV = "RM_PUBLISH_TREE_DIR"
+# budget: danger=a publish killed mid-run leaves its 821 MB selection tree in RAM until a reboot, and the tmpfs fills; evidence=a tree is deleted only by its own publish's exit (TemporaryDirectory), and a kill skips that; longest=374s (the whole of one publish on SteveDesktop, 2026-12-12), so 86400 s is over 10 times it
+PUBLISH_TREE_STALE_S = 86400
+
+
+def tree_room(gitdir):
+    """-> the folder a selection or style tree is made in: PUBLISH_TREE_ENV's folder (made when absent; a tree there older
+    than PUBLISH_TREE_STALE_S is removed first), else `gitdir`. A folder that cannot be made falls back to `gitdir`, said."""
+    base = os.environ.get(PUBLISH_TREE_ENV, "").strip()
+    if not base:
+        return gitdir
+    try:
+        os.makedirs(base, exist_ok=True)
+        cutoff = time.time() - PUBLISH_TREE_STALE_S
+        for n in os.listdir(base):
+            p = os.path.join(base, n)
+            if n.startswith(CHECKTREE_PREFIX) and os.path.isdir(p) and os.lstat(p).st_mtime < cutoff:
+                shutil.rmtree(p, ignore_errors=True)
+        return base
+    except OSError as e:
+        print("publish: %s=%s cannot be used (%s); the selection and style trees are made in the clone's .git"
+              % (PUBLISH_TREE_ENV, base, e), file=sys.stderr, flush=True)
+        return gitdir
+
+
 @contextlib.contextmanager
 def selection_tree(top, rev):
     """A candidate index and its Python and JSON files, for selection before any wide slot."""
-    gitdir = out(top, "rev-parse", "--absolute-git-dir")
+    gitdir = tree_room(out(top, "rev-parse", "--absolute-git-dir"))
     with tempfile.TemporaryDirectory(prefix=CHECKTREE_PREFIX + "selection-", dir=gitdir) as room:
         run(top, "clone", "-q", "--shared", "--no-checkout", top, room)
         run(room, "sparse-checkout", "set", "--no-cone", "*.py", "*.json")
@@ -1590,7 +1617,7 @@ _STYLE = {"judged": frozenset(), "whole": frozenset()}
 @contextlib.contextmanager
 def style_tree(top, rev, changed):
     """A sparse checkout of `rev` that holds the lints, their lists, the boundary pages and every changed path."""
-    gitdir = out(top, "rev-parse", "--absolute-git-dir")
+    gitdir = tree_room(out(top, "rev-parse", "--absolute-git-dir"))
     with tempfile.TemporaryDirectory(prefix=CHECKTREE_PREFIX + "style-", dir=gitdir) as room:
         run(top, "clone", "-q", "--shared", "--no-checkout", top, room)
         pats = list(STYLE_TREE) + ["/" + re.sub(r"([\[\]*?!#\\])", r"\\\1", p) for p in changed]
