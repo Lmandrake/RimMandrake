@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797136967.9609623,
+ "last_act_at": 1797139875.7922719,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 979,
+ "rev": 980,
  "schema": 1,
- "sent_at": 1797137708.5461872,
- "sent_at_utc": "2026-12-13T04:55:08Z",
+ "sent_at": 1797140408.8988302,
+ "sent_at_utc": "2026-12-13T05:40:08Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -363,6 +363,7 @@
   "mod_pipeline.blind_cap_tokens": 50000000,
   "mod_pipeline.blind_cycles_per_version": 1,
   "mod_pipeline.blind_enabled": true,
+  "mod_pipeline.blind_provider": null,
   "mod_pipeline.build_batch_bars": 6,
   "mod_pipeline.build_provider": "gemini",
   "mod_pipeline.cap_tokens": 37500000,
