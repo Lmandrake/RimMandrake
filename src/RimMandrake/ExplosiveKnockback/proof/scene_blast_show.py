@@ -27,8 +27,8 @@ The checks (each prints PASS or FAIL with what it read):
   V_NO_SOOT_THING  the granite wall two cells from he_tile's centre wears no charred paint RM_FE_Charred after its blast
                 (0.3.0: soot is Ignition's, and this scene loads EK alone)
   V_NO_SOOT_PAWN   the muffalo three cells from ied_soil's centre carries no hediff RM_KnockbackSoot after its blast
-  SHOTS         <pad>_fire right after each blast (fire, flash, sparks, bits, ripple; no smoke of ours), <pad>_scar
-                after 300 ticks (the scar)
+  SHOTS         <pad>_fire right after each blast (fire, flash, sparks, bits, ripple; no smoke of ours), <pad>_fireball
+                at 15 ticks and <pad>_fade at 36 ticks (the fireball swollen, then dying), <pad>_scar 300 ticks after that (the scar)
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_blast_show.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_blast_show.py --plant show_off
@@ -71,6 +71,11 @@ WANT = {"he_soil": "Crater", "ied_soil": "Crater", "anti_soil": "Crater", "he_ro
         "fire_soil": "Scorch", "he_water": None, "emp_soil": None}
 HARMFUL = [p for p in ORDER if p != "emp_soil"]
 SETTLE = 300            # ticks after each blast: every fleck of the show is gone in under 2 s (120 ticks)
+# The _fire shot is the tick of the blast, where the flash (RM_KnockbackBlastFlash: 0.06 s solid, 0.14 s fade) hides the
+# fireball, so one still cannot show "a fireball that swells and dies": judges 3 and 4 of visit 2 of 0.3.0 wrote that part
+# COULD NOT LOOK, and judge 5 refused it. Two later shots per pad show it: the flash gone and the fireball swollen
+# (RM_KnockbackBlastFireball: 0.25 s to full, growth 2.5), then the fireball fading out (0.6 s fade).
+LATER_SHOTS = ((15, "fireball"), (36, "fade"))     # ticks after the blast, in order; each under SETTLE
 # the no-soot watchers: a granite wall on he_tile (a built floor pad) and a muffalo on ied_soil, inside where 0.2.0 laid
 # soot (0.8 x the effective radius: about 2.3 cells for the 2.9-cell shell, 3.1 for the 3.9-cell IED); 0.3.0 lays none
 WALL_AT = (32, 6)
@@ -168,7 +173,12 @@ def blasts(s, rows):
         shook = t0 is not None and t1 is not None and t1 >= 0 and t1 != t0
         if not shook:
             kick = None             # a kick read with no shake of this blast is an earlier blast's: never compare it
-        s.run(until=SETTLE, limit=SETTLE + 120)
+        played = 0
+        for at, name in LATER_SHOTS:
+            s.run(until=at - played, limit=at - played + 60)
+            s.shot(rect(pad), name=pad + "_" + name)
+            played = at
+        s.run(until=SETTLE, limit=SETTLE + 120)     # a whole settle after the last shot: c.played(SETTLE) reads the last run
         s.shot(rect(pad), name=pad + "_scar")
         ours, vanilla = scars_on(s, pad)
         rows[pad] = dict(scars=ours, vanilla=vanilla, shook=shook, kick=kick, log=scar_log(j0, journal_lines(s)))
