@@ -21,8 +21,9 @@ The checks (each prints PASS or FAIL with what it read):
   V_STOP <lane>      near, far: the thrower's `blocked` or `launch` record reads stop PawnBeyondCover; a `launch` reads
                      hitOther false; otherImpact (where written) is 0
   V_NO_BRUISE <lane> near, far: no `bruise` record names the thrower
-  V_UNTOUCHED <lane> near, far: the standing colonist's hediff count is unchanged and its Bruise+Crush severity did not rise
-  V_CONTROL          control: stop Pawn, a `bruise` record naming the standing colonist, and its Bruise+Crush rose
+  V_UNTOUCHED <lane> near, far: the standing colonist gains no hediff but the blast smoke's (Ignition's, which drifts with no contact)
+                     and its Bruise+Crush+Crack severity did not rise
+  V_CONTROL          control: stop Pawn, a `bruise` record naming the standing colonist, and its Bruise+Crush+Crack rose
   V_REACH far        the far throw was planned for at least 3 cells (else the lane is UNLAID: it never reached the sandbag)
   SHOTS              <lane>_after, 120 ticks after each blast
 
@@ -57,7 +58,10 @@ RADIUS = 2.9                    # Shell_HighExplosive's explosiveRadius (Items_R
 LANES = {"near": (6, 8, 9), "far": (18, 9, 10), "control": (30, None, 9)}
 ORDER = ["near", "far", "control"]
 SETTLE = 240
-HURT = ("Bruise", "Crush")      # Blunt's hediffSkin and hediff (Damages_MeleeWeapon.xml)
+HURT = ("Bruise", "Crush", "Crack")   # Blunt's hediffSkin, hediff and hediffSolid (Damages_MeleeWeapon.xml): a bone hit is a Crack
+# Ignition's blast smoke drifts onto a pawn 3 cells from the blast with no contact (visit 4 of 0.3.0: the planted run read
+# RM_EyeSting added on a standing colonist; one real run read +1 hediff on both no-contact colonists): never a touch
+SMOKE = ("RM_EyeSting", "RM_SmokeInhalation", "RM_IgnitionSoot", "RM_IgnitionSoot_Charred", "RM_IgnitionSoot_Smudged")
 
 planted = scene.plant() == "no_sandbag"
 
@@ -147,7 +151,8 @@ def added(alias):
 
 
 def hurt(s, alias):
-    """-> (Bruise+Crush severity, hediff count) or None when the pawn cannot be read; NAMES[alias] gets the defNames read."""
+    """-> (Bruise+Crush+Crack severity, count of hediffs not of the blast's smoke) or None when the pawn cannot be read;
+    NAMES[alias] gets every defName read, smoke included."""
     n = s.read(alias, "health.hediffSet.hediffs._size")
     if n.state != "ok":
         return None
@@ -159,7 +164,8 @@ def hurt(s, alias):
                                         for i in range(0, len(vals), 2)])
     sev = sum(float(vals[i + 1].v) for i in range(0, len(vals), 2)
               if vals[i].state == "ok" and str(vals[i].v) in HURT and vals[i + 1].state == "ok")
-    return sev, int(n.v)
+    smoke = sum(1 for i in range(0, len(vals), 2) if vals[i].state == "ok" and str(vals[i].v) in SMOKE)
+    return sev, int(n.v) - smoke
 
 
 def lane_fire(s, name, rows):
@@ -245,7 +251,7 @@ for name in ("near", "far"):
     row(not of(name, "bruise"), "V_NO_BRUISE " + name, "%d bruise record(s): %s" % (len(of(name, "bruise")), of(name, "bruise")))
     b, a = r["before"], r["after"]
     row(b is not None and a is not None and a[1] == b[1] and a[0] <= b[0], "V_UNTOUCHED " + name,
-        "standing colonist (Bruise+Crush severity, hediff count) before %s, after %s; hediffs added %s" % (
+        "standing colonist (Bruise+Crush+Crack severity, hediffs not of the smoke) before %s, after %s; hediffs added %s" % (
             b, a, added("other_" + name)))
     if name == "far":
         planned = num(m, "planned") if m else None
