@@ -1,0 +1,13 @@
+PASS             st34_battery_follows_run  {"Scrapper": "Scrapper", "Industrial": "Industrial", "Modern": "Modern", "Futuristic": "Futuristic", "east": "Industrial"}
+PASS             st34_menu_counts  ["This item: this power conduit only", "All connected: 5 pieces, 1 lamp, 1 battery", "All on map: 55 pieces, 6 lamps, 8 batteries you own"]
+PASS             st35_three_in_a_row_two_spans  {"spans": [[52, 59], [59, 66]]}
+PASS             st36_no_loose_end_beside_pole_lamp  {"ends": [], "cordEdges": 3}
+PASS             st37_glow_out_with_no_power  {"drawnGlowOut": 1, "drawnGreen": 1, "drawnDark": 1, "on": null, "off": null}
+PASS             st38_span_cut_wires_down  {"anchorsWithFallen": 2}
+shot st34_battery_four_looks
+shot st35_three_poles_in_a_row
+shot st36_pole_lamp_cord_end
+shot st37_futuristic_switch_power_no_power
+shot st38_fallen_wire_no_corner
+[bridge split] 10.2 s wall: load 0.0 / ticks 0.8 / reads 0.1 / other 4.4 / outside calls 4.9 s
+[bridge split] WARN 60 calls of jawa/mod_settings_fields (0.6 s): batch them

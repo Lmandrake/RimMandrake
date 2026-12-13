@@ -533,6 +533,20 @@ def source_sha(root, mod):
         return None
 
 
+def run_sha(root, mod):
+    """The commit a row ran: the newest commit of what rerun_relation reads at a row's mod_sha (the mod's source, its
+    test_table.json and exercises.json). source_sha alone named a commit older than a test-table change the run had
+    already carried, so the relation read 'its test-table entry changed' after every such change (GimmeSomeSlack
+    visit 3, 2026-12-13)."""
+    design = ["design/concepts/%s/version/test_table.json" % mod, RR.DECLARATIONS % mod]
+    try:
+        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--"] + _mod_src_rels(root, mod) + design,
+                           capture_output=True, text=True, timeout=60)
+        return r.stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 class ListUnreadable(Exception):
     """The repo mods of a small list could not be read: never a list of one (could not look)."""
 
@@ -746,7 +760,7 @@ def identity(root, mod, tier=None, full=False, mods_dir=None, config=None, versi
     gb = game_build(version_txt)
     if not gb:
         why.append("no game build read from %s" % version_txt)
-    sha = mod_sha or source_sha(root, mod)
+    sha = mod_sha or run_sha(root, mod)
     if not sha:
         why.append("no source sha for %s" % _mod_src_rel(root, mod))
     out = {"game": (host or socket.gethostname()).strip().lower(), "mod_sha": sha, "mod_hash": h, "game_build": gb,

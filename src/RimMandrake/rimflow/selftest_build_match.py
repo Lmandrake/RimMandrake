@@ -986,6 +986,41 @@ def t_digest_streams_with_retry_safety():
               "a partial read retry contributes every byte exactly once (%d opens)" % len(attempts))
 
 
+def t_row_sha_holds_the_test_table_it_ran():
+    """GimmeSomeSlack visit 3 (2026-12-13): a commit that changed only test_table.json came after the mod's last source
+    commit; the rows ran its commands, yet identity stamped the older source commit, so the change relation read
+    'its test-table entry changed' and the unrun reader 'does not hold' the commit forever. A row's mod_sha is the
+    newest commit of what the relation reads at it: the source, the test table and exercises.json."""
+    root = tempfile.mkdtemp(prefix="build_match_runsha_")
+    try:
+        def git(*a):
+            return subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, check=True).stdout.strip()
+
+        def commit(path, text):
+            p = os.path.join(root, path)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as f:
+                f.write(text)
+            git("add", path)
+            git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", path)
+            return git("rev-parse", "HEAD")
+        git("init", "-q")
+        src = commit("src/RimMandrake/M/About/About.xml", "<ModMetaData/>")
+        table = commit("design/concepts/M/version/test_table.json", "{}")
+        commit("design/concepts/M/version/in_game/visit_1/rows.jsonl", "{}\n")
+        got = B.run_sha(root, "M")
+        check(got and table.startswith(got) and not src.startswith(got),
+              "a row's sha is the newest commit of the source or the test table it ran, not of a visit record (%s)" % got)
+        check(B.source_sha(root, "M") and src.startswith(B.source_sha(root, "M")),
+              "source_sha still names the source commit alone")
+        with patch.object(B, "run_sha", return_value="feed123"), patch.object(B, "source_sha", return_value="old0000"):
+            ident = B.identity(root, "M", tier="t", mods_dir=root, config=os.path.join(root, "none.xml"),
+                               version_txt=os.path.join(root, "none.txt"))
+        check(ident.get("mod_sha") == "feed123", "identity's default mod_sha is run_sha (%s)" % ident.get("mod_sha"))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def t_check_visit_skips_unused_source_sha():
     import maturation as M
     walk = {"mod_hash": "h", "game_build": "g", "active_mods": ["core"], "deployed_folder": "deployed"}
@@ -1231,6 +1266,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
         t_digest_streams_with_retry_safety()
+        t_row_sha_holds_the_test_table_it_ran()
         t_check_visit_skips_unused_source_sha()
         t_mod_list_failure_read_once()
         t_visit_rows_read_early_once()
