@@ -1,0 +1,189 @@
+{
+  "mod": "WreckedMachines",
+  "why": "Visit 1 of 0.1.0 (2026-12-13): the walk map that src/RimMandrake/WreckedMachines/walk_build.py builds on one fresh quicktest map with the stage-6 scenes' own staging helpers (validation.py). No station shows a finished event (no blast, no collapse): no START twin is owed. The whole journey (a ruin wreck carried home, studied, researched, repaired twice) is decided by sc_whole_journey and sc_whole_second_order and takes about 17 game days, so it is not a station; its start save wm_whole_journey_start is kept on ArchBig. The level rows are four stations of five lines (one rect of all twenty did not fit a capture). Rects are walk_build.py's on the quicktest's 250 x 250 map.",
+  "save": "WRECKEDMACHINES_0.1.0_WALK_REBUILT_20261213_111405",
+  "rebuild": {
+    "why": "one fresh quicktest map, every station built by walk_build.py, which saves WRECKEDMACHINES_0.1.0_WALK; the load step loads it back",
+    "steps": [
+      {
+        "run": "src/RimMandrake/WreckedMachines/walk_build.py",
+        "args": [
+          "{out}",
+          "--save",
+          "WRECKEDMACHINES_0.1.0_WALK",
+          "--record-as",
+          "WRECKEDMACHINES_0.1.0_WALK_REBUILT"
+        ]
+      },
+      {
+        "load": "WRECKEDMACHINES_0.1.0_WALK"
+      }
+    ],
+    "save_as": "WRECKEDMACHINES_0.1.0_WALK_REBUILT"
+  },
+  "stations": [
+    {
+      "number": 1,
+      "name": "Machine levels: alloyforge to autoloom",
+      "rect": [
+        51,
+        91,
+        36,
+        32
+      ],
+      "bars": [
+        "levels_told_apart",
+        "inv_smelter_line",
+        "inv_more_factory_machines",
+        "inv_power_cell_line",
+        "inv_emanator_line"
+      ],
+      "look": "Rows of alloyforge, ammopress, assembler, autofarmer, autoloom: each row Wrecked, Kludged, Refurbished, then the factory mod's or the base game's own machine (the base game's slag and rubble lie beside the first rows).",
+      "test_now": "Name each level of each row by its picture alone, then hover to check. Each wreck should read as a broken machine, not debris; Kludged should look patched and Refurbished nearly whole.",
+      "holds": [
+        "RM_WM_AutomatedAlloyForge_Wrecked",
+        "RM_WM_Autoloom_Wrecked"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Machine levels: biofuelrefinery to distillery",
+      "rect": [
+        87,
+        91,
+        36,
+        32
+      ],
+      "bars": [
+        "levels_told_apart",
+        "inv_smelter_line",
+        "inv_more_factory_machines",
+        "inv_power_cell_line",
+        "inv_emanator_line"
+      ],
+      "look": "Rows of biofuelrefinery, cannery, conveyoroven, crematorium, distillery: each row Wrecked, Kludged, Refurbished, then the factory mod's or the base game's own machine.",
+      "test_now": "Name each level of each row by its picture alone, then hover to check. Each wreck should read as a broken machine, not debris; Kludged should look patched and Refurbished nearly whole."
+    },
+    {
+      "number": 3,
+      "name": "Machine levels: drill to machiningbay",
+      "rect": [
+        51,
+        127,
+        36,
+        32
+      ],
+      "bars": [
+        "levels_told_apart",
+        "inv_smelter_line",
+        "inv_more_factory_machines",
+        "inv_power_cell_line",
+        "inv_emanator_line"
+      ],
+      "look": "Rows of drill, emanator, fishfarm, granulator, machiningbay: each row Wrecked, Kludged, Refurbished, then the factory mod's or the base game's own machine.",
+      "test_now": "Name each level of each row by its picture alone, then hover to check. Each wreck should read as a broken machine, not debris; Kludged should look patched and Refurbished nearly whole.",
+      "holds": [
+        "RM_WM_PsychicEmanator_Wrecked"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Machine levels: masonrysaw to smelter",
+      "rect": [
+        87,
+        127,
+        36,
+        32
+      ],
+      "bars": [
+        "levels_told_apart",
+        "inv_smelter_line",
+        "inv_more_factory_machines",
+        "inv_power_cell_line",
+        "inv_emanator_line"
+      ],
+      "look": "Rows of masonrysaw, mincer, neutroamine, powercell, smelter: each row Wrecked, Kludged, Refurbished, then the factory mod's or the base game's own machine.",
+      "test_now": "Name each level of each row by its picture alone, then hover to check. Each wreck should read as a broken machine, not debris; Kludged should look patched and Refurbished nearly whole.",
+      "holds": [
+        "RM_WM_AutomatedSmelter_Wrecked",
+        "RM_WM_PowerCell_Wrecked"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "A repair in the middle",
+      "rect": [
+        139,
+        94,
+        13,
+        13
+      ],
+      "bars": [
+        "repair_on_the_machine",
+        "inv_grade_ladder"
+      ],
+      "holds": [
+        "RM_WM_AutomatedSmelter_Wrecked"
+      ],
+      "look": "A wrecked smelter on factory floor, its repair to Kludged ordered on the machine; the colonist has hauled the materials and is working on it.",
+      "test_now": "Select the smelter: its text names the delivered materials and the work done. Press play: the colonist finishes the work and the smelter becomes Kludged where it stands."
+    },
+    {
+      "number": 6,
+      "name": "A study under way",
+      "rect": [
+        139,
+        120,
+        13,
+        13
+      ],
+      "bars": [
+        "study_opens_research",
+        "inv_study_the_wreck"
+      ],
+      "holds": [
+        "RM_WM_PowerCell_Wrecked"
+      ],
+      "look": "A wrecked vanometric power cell with study on; the researcher has done one session.",
+      "test_now": "Select the cell: the text shows the study's sessions. Press play at speed 3: the researcher comes back after the cooldown with no new order, and when the study is complete a message says so and the first project opens in the research tab."
+    },
+    {
+      "number": 7,
+      "name": "The last repair needs the Ancient Component",
+      "rect": [
+        139,
+        143,
+        14,
+        13
+      ],
+      "bars": [
+        "last_repair_needs_component",
+        "inv_ancient_component",
+        "only_by_repair"
+      ],
+      "holds": [
+        "RM_WM_AutomatedSmelter_Kludged",
+        "RM_WM_AncientComponent"
+      ],
+      "look": "A Kludged smelter with its last project finished; steel, components and one Ancient Component lie beside it.",
+      "test_now": "Select the smelter: Repair to Refurbished is available. Forbid the Ancient Component, select the smelter again: the order is unavailable and names the component. Allow it again and give the order: the colonist brings the component and the smelter becomes Refurbished, with no further repair order."
+    },
+    {
+      "number": 8,
+      "name": "Settings and where wrecks are found",
+      "rect": [
+        119,
+        165,
+        12,
+        6
+      ],
+      "bars": [
+        "inv_mod_settings",
+        "switch_gives_machine_back",
+        "wreck_is_found"
+      ],
+      "look": "A sign only: the Mod Settings screen and the world are not on this map.",
+      "test_now": "Open Options, Mod settings, Wrecked Machines: each machine line has a plain switch, and each value says when it takes effect. Wrecks lie in ancient ruins (start a colony on a ruin tile to see them)."
+    }
+  ]
+}

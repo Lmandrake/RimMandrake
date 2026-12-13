@@ -1,0 +1,38 @@
+{
+ "cells": {
+  "W1": {
+   "hash": "f1583cba7ba11683d7b9e80d16a58f658c60d45b4201bf57ceabfc5bc7ff5572",
+   "name": "Machine levels: alloyforge to autoloom"
+  },
+  "W2": {
+   "hash": "160f35eb603f5ae8e127645350aecce99489ee3b10c1a1632555ee5ae5e152d8",
+   "name": "Machine levels: biofuelrefinery to distillery"
+  },
+  "W3": {
+   "hash": "0347d75e5e66c2a882a2364cb611d7664b807a53ce6ec63aaf33c8134b598c2d",
+   "name": "Machine levels: drill to machiningbay"
+  },
+  "W4": {
+   "hash": "c6bd03dcdd589bf3cea241a7711137e6fdad2a1d1d01c27d3c2f464bb21a6d9e",
+   "name": "Machine levels: masonrysaw to smelter"
+  },
+  "W5": {
+   "hash": "e4c80b3063586c6f20084f9dd7ea274effbe99a0c269a56f9b76ea46629e1095",
+   "name": "A repair in the middle"
+  },
+  "W6": {
+   "hash": "3569e753b969ac8523c6b57cf6358a259f775c768e3b4e11302d2db705a629bf",
+   "name": "A study under way"
+  },
+  "W7": {
+   "hash": "3e54ec56290e06d4b0f9a7b03f2bc97d1a6c4ee9985dc8d632d892dd93309008",
+   "name": "The last repair needs the Ancient Component"
+  },
+  "W8": {
+   "hash": "79dbc0f9b036dc7248ac99ecdf33306ac8027b914597e60b4401f82c18749ce8",
+   "name": "Settings and where wrecks are found"
+  }
+ },
+ "save": "WRECKEDMACHINES_0.1.0_WALK_REBUILT",
+ "staged_at": "2026-12-13T11:15:07-08:00"
+}
