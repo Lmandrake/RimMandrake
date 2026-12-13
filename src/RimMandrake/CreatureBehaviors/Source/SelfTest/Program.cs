@@ -252,6 +252,33 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(RM_SunHeatMath.HeatOffset(1f, 30f, 3f, 2.5f, 70f) == 70f, "cap not applied");
             });
 
+            Case("path slot: the sun cost, a routine hazard and a swim grid shape one request (colonists_keep_to_shade)", () =>
+            {
+                // One path request has one customizer. A row of 20 cells of open sun, and beside it a roofed strip of 16
+                // cells reached by two sun cells at each end. The other kit's grid on the same request: a routine
+                // hazard (impassable, 10000) on one strip cell in the second map, a deep-water offset on a far cell.
+                ushort sun = RM_SunHeatMath.PathCost(1f, 20f, 1f);
+                Assert(RM_SunHeatMath.ComposeCost(0, sun) == sun, "with the slot filled by an all-zero grid the sun cost is lost");
+                Assert(RM_SunHeatMath.ComposeCost(0, 0) == 0, "a shaded cell with no other offset has a cost");
+                Assert(RM_SunHeatMath.ComposeCost(300, sun) == 300 + sun, "a swim offset and the sun do not add");
+                Assert(RM_SunHeatMath.ComposeCost((ushort)RM_SunHeatMath.ImpassableCustomCost, sun) >= RM_SunHeatMath.ImpassableCustomCost,
+                    "a routine hazard cell became passable under the sun");
+                Assert(RM_SunHeatMath.ComposeCost((ushort)RM_SunHeatMath.ImpassableCustomCost, 0) >= RM_SunHeatMath.ImpassableCustomCost,
+                    "a routine hazard cell in shade became passable");
+                Assert(RM_SunHeatMath.ComposeCost(9990, sun) < RM_SunHeatMath.ImpassableCustomCost, "two passable offsets summed to impassable");
+                Assert(RM_SunHeatMath.ComposeCost(9990, sun) >= 9990, "a sum fell below the other kit's offset");
+                // the walk: straight through the sun, or by the strip (4 sun cells, 16 shaded)
+                int straight = 0, strip = 0;
+                for (int i = 0; i < 20; i++) straight += RM_SunHeatMath.ComposeCost(0, sun);
+                for (int i = 0; i < 4; i++) strip += RM_SunHeatMath.ComposeCost(0, sun);
+                for (int i = 0; i < 16; i++) strip += RM_SunHeatMath.ComposeCost(0, 0);
+                Assert(strip < straight, "with the slot filled the strip costs no less than the sun (" + strip + " vs " + straight + ")");
+                // a routine hazard on the strip: the strip is closed, whatever the sun
+                int hazardStrip = strip + RM_SunHeatMath.ComposeCost((ushort)RM_SunHeatMath.ImpassableCustomCost, 0);
+                Assert(hazardStrip >= RM_SunHeatMath.ImpassableCustomCost && straight < RM_SunHeatMath.ImpassableCustomCost,
+                    "the hazard on the strip does not send the walk back into the sun");
+            });
+
             Case("path cost: sun cells cost, shade is free, never impassable", () =>
             {
                 Assert(RM_SunHeatMath.PathCost(0f, 20f, 1f) == 0, "shade cell has a cost");

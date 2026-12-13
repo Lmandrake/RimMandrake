@@ -168,9 +168,25 @@ namespace RimMandrake.CreatureBehaviors
             }
         }
 
+        private static bool OurKit(PathRequest.IPathGridCustomizer customizer)
+        {
+            string assembly = customizer.GetType().Assembly.GetName().Name;
+            return assembly != null && assembly.StartsWith("RimMandrake", StringComparison.Ordinal);
+        }
+
         public static void Postfix_GenerateNewPathRequest(Pawn ___pawn, PathRequest __result)
         {
-            if (heatMaps.Count == 0 || __result == null || __result.customizer != null)
+            if (heatMaps.Count == 0 || __result == null)
+            {
+                return;
+            }
+            // The engine takes one customizer per request. A slot that another kit of ours filled (EnvironmentalHazards'
+            // barriers and routine route, FlowWorks' pit and swim grids) gets the two grids summed; before, the sun
+            // stepped aside and no colonist took a shaded way (0 % of a walk in shade beside a roofed strip, DirectSun
+            // on ArchSmall 2026-12-12). Vanilla's own customizers (breach raids, road generation) and other mods' are
+            // left exactly alone.
+            PathRequest.IPathGridCustomizer other = __result.customizer;
+            if (other != null && (other is RM_SunPathCustomizer || !OurKit(other)))
             {
                 return;
             }
@@ -191,7 +207,11 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 if (customizer != null)
                 {
-                    __result.customizer = customizer;
+                    PathRequest.IPathGridCustomizer both = other == null ? customizer : grid.ComposedWith(other);
+                    if (both != null)
+                    {
+                        __result.customizer = both;
+                    }
                 }
             }
             catch (Exception e)

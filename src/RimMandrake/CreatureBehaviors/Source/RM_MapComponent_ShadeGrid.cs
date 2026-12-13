@@ -154,6 +154,13 @@ namespace RimMandrake.CreatureBehaviors
 		private RM_SunPathCustomizer pathCustomizer;
 		// STILLSAND_NATIVE_CRASH_1: retired by game tick, never by rebuild count (RM_DeferredDisposal.cs).
 		private readonly RM_DeferredDisposal<RM_SunPathCustomizer> retiredCustomizers = new RM_DeferredDisposal<RM_SunPathCustomizer>();
+		// The sun's grid summed with another kit's, one for each other customizer object of this rebuild: a path request
+		// has one customizer, and EnvironmentalHazards (barriers, the routine route) or FlowWorks (pits, deep water) may
+		// fill it first. Retired with the sun's customizer at each rebuild. The cap bounds the native arrays of one
+		// rebuild (a kit that hands a new object at each request gets no composition past it: its own grid stands).
+		private readonly Dictionary<PathRequest.IPathGridCustomizer, RM_SunPathCustomizer> composedCustomizers =
+			new Dictionary<PathRequest.IPathGridCustomizer, RM_SunPathCustomizer>();
+		private const int MaxComposedCustomizers = 16;
 
 		// SHADE_GEAR_FAMILY_1 (RM_ShadeGear.cs). gearShade: pitched gear
 		// (tent footprints, shield lees), kind-resolved, rebuilt with the rest
@@ -343,6 +350,11 @@ namespace RimMandrake.CreatureBehaviors
 			RM_SunHeatPatches.Unregister(map);
 			pathCustomizer?.Dispose();
 			pathCustomizer = null;
+			foreach (RM_SunPathCustomizer composed in composedCustomizers.Values)
+			{
+				composed.Dispose();
+			}
+			composedCustomizers.Clear();
 			retiredCustomizers.DisposeAll();
 			lightSources.Clear();
 			anyLight = false;
@@ -789,6 +801,42 @@ namespace RimMandrake.CreatureBehaviors
 				}
 				return pathCustomizer;
 			}
+		}
+
+		/// <summary>The customizer for a request whose slot another kit of ours has filled with `other`: a grid of
+		/// RM_SunHeatMath.ComposeCost of the two, built once for each `other` object in a rebuild and read-only after
+		/// (path grid jobs read it on worker threads). It holds `other`'s offsets as they stood when it was built: a
+		/// cell that the other kit arms later joins at the next shade rebuild, 2000 ticks at most. Null when sun
+		/// pathing does not apply, when the grids do not match, or past the cap: the caller then leaves `other`.</summary>
+		public PathRequest.IPathGridCustomizer ComposedWith(PathRequest.IPathGridCustomizer other)
+		{
+			RM_SunPathCustomizer sun = PathCustomizer;
+			if (sun == null || other == null)
+			{
+				return sun;
+			}
+			if (composedCustomizers.TryGetValue(other, out RM_SunPathCustomizer done))
+			{
+				return done;
+			}
+			if (composedCustomizers.Count >= MaxComposedCustomizers)
+			{
+				return null;
+			}
+			NativeArray<ushort> theirs = other.GetOffsetGrid();
+			NativeArray<ushort> ours = sun.GetOffsetGrid();
+			if (!theirs.IsCreated || !ours.IsCreated || theirs.Length != ours.Length)
+			{
+				return null;
+			}
+			NativeArray<ushort> both = new NativeArray<ushort>(ours.Length, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+			for (int i = 0; i < ours.Length; i++)
+			{
+				both[i] = RM_SunHeatMath.ComposeCost(theirs[i], ours[i]);
+			}
+			done = new RM_SunPathCustomizer(both);
+			composedCustomizers[other] = done;
+			return done;
 		}
 
 		/// <summary>The mountain band's shade 0..1 at this cell from the last rebuild (0 off the band).</summary>
@@ -1469,11 +1517,18 @@ namespace RimMandrake.CreatureBehaviors
 		/// an array mid-job and crash the game natively (STILLSAND_NATIVE_CRASH_1).</summary>
 		private void RetireCustomizer()
 		{
+			int now = Find.TickManager?.TicksGame ?? 0;
 			if (pathCustomizer != null)
 			{
-				retiredCustomizers.Retire(pathCustomizer, Find.TickManager?.TicksGame ?? 0);
+				retiredCustomizers.Retire(pathCustomizer, now);
 				pathCustomizer = null;
 			}
+			// the grids composed on that customizer go the same way: requests of the last tick may still read them
+			foreach (RM_SunPathCustomizer composed in composedCustomizers.Values)
+			{
+				retiredCustomizers.Retire(composed, now);
+			}
+			composedCustomizers.Clear();
 		}
 
 		/// <summary>Shadow height of whatever stands in this cell, 0 if none

@@ -67,6 +67,20 @@ namespace RimMandrake.CreatureBehaviors
 
         public const int MaxSunPathCost = 2000;
 
+        /// <summary>One cell of a path request's customizer when another kit of ours already fills the request's one
+        /// slot (EnvironmentalHazards' barriers and routine route, FlowWorks' pit and swim grids): the other kit's
+        /// offset and the sun's. Before, Direct Sun stepped aside and the other grid stood alone.
+        /// An impassable cell of the other kit stays impassable; two passable offsets never sum to impassable.</summary>
+        public static ushort ComposeCost(ushort other, ushort sun)
+        {
+            if (other >= ImpassableCustomCost)
+            {
+                return other;
+            }
+            int sum = other + sun;
+            return (ushort)(sum >= ImpassableCustomCost ? ImpassableCustomCost - 1 : sum);
+        }
+
         /// <summary>0 (fully sheltered) .. 1 (full sun) for one cell, the same at every sun elevation.
         /// outdoors: the cell's room uses outdoor temperature — an enclosed room is never exposed (vanilla's own
         /// "leaving" the open air). roofShade: 1 under any roof (a tent, a building, overhead rock), else 0.
