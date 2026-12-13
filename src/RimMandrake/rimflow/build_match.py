@@ -541,7 +541,7 @@ def run_sha(root, mod):
     design = ["design/concepts/%s/version/test_table.json" % mod, RR.DECLARATIONS % mod]
     try:
         r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--"] + _mod_src_rels(root, mod) + design,
-                           capture_output=True, text=True, timeout=60)
+                           capture_output=True, text=True, timeout=60)  # budget: danger=a hung git log holds the row's identity read; evidence=SteveDesktop 2026-12-13, run_sha and source_sha of GimmeSomeSlack together 0.10 s; longest=0.1s (one measured run)
         return r.stdout.strip() or None
     except (OSError, subprocess.SubprocessError):
         return None
