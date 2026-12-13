@@ -229,7 +229,8 @@ namespace RimMandrake.ExplosiveKnockback
         /// (RIMMANDRAKE_FIND_KNOCKBACK_IED_SCAR_MISSING_ONE_RUN_IN_THREE). RM_Patch_Filth_ScarGone records who removes one.</summary>
         private static void LayScar(IntVec3 c, Map map, KbShowPlan p)
         {
-            string name = ScarDefName(p.scarKind, p.scarSizeClass);
+            int sizeClass = RM_KnockbackShowPlan.ScarClassInside(p.scarSizeClass, BehindDistance(c, map, RM_KnockbackShowPlan.ScarReach(p.scarSizeClass)));
+            string name = ScarDefName(p.scarKind, sizeClass);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
             if (def == null || !c.InBounds(map))
             {
@@ -243,12 +244,29 @@ namespace RimMandrake.ExplosiveKnockback
                     "cell", CellReport(c, map));
                 return;
             }
-            RM_KnockbackJournal.Add("scar", 0, null, "at", c, "def", name, "laid", true);
+            RM_KnockbackJournal.Add("scar", 0, null, "at", c, "def", name, "laid", true, "plannedWide", RM_KnockbackShowPlan.ScarDrawSizes[p.scarSizeClass]);
             int choice = Mathf.Clamp(RimMandrakeExplosiveKnockbackSettings.showMarksLast, 0, MarksLastFactor.Length - 1);
             if (map.thingGrid.ThingAt(c, def) is Filth f && choice != 1 && !ReferenceEquals(f, existing))
             {
                 DisappearAfterTicks(f) = (int)(DisappearAfterTicks(f) * MarksLastFactor[choice]);
             }
+        }
+
+        /// <summary>Cells from c to the nearest ground cell within `reach` that the blast does not reach (the game's own rule,
+        /// DamageWorker.ExplosionCellsToHit: no line of sight from the blast cell); a cell that blocks sight itself (a wall)
+        /// is not counted, because it draws over the filth. float.PositiveInfinity when there is none.</summary>
+        private static float BehindDistance(IntVec3 c, Map map, float reach)
+        {
+            int n = GenRadial.NumCellsInRadius(reach);
+            for (int i = 1; i < n; i++)
+            {
+                IntVec3 cell = c + GenRadial.RadialPattern[i];
+                if (cell.InBounds(map) && cell.CanBeSeenOver(map) && !GenSight.LineOfSight(c, cell, map, skipFirstCell: true))
+                {
+                    return (cell - c).LengthHorizontal;        // the radial pattern runs outward: the first is the nearest
+                }
+            }
+            return float.PositiveInfinity;
         }
 
         /// <summary>Why FilthMaker.TryMakeFilth refused a scar on c, in the order the game tests it (FilthMaker 1.6).

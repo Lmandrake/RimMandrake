@@ -217,6 +217,29 @@ namespace RimMandrake.ExplosiveKnockback
             return best;
         }
 
+        /// <summary>The scar's size class cut so that its drawing stays on the blast's side of a wall: the largest class, at
+        /// most `sizeClass`, whose drawn half width reaches no further than the near edge of the nearest ground cell the blast
+        /// cannot see (behindDistance: cells from the blast cell's centre to that cell's centre; +infinity when none is near).
+        /// A scar is one filth on one cell drawn wider than it, so a wall does not clip it: a shell against a storeroom wall
+        /// painted its 7-cell scar through the wall onto the ground outside (in-game visit 4 of 0.3.0). The smallest class
+        /// stays when none fits.</summary>
+        public static int ScarClassInside(int sizeClass, float behindDistance)
+        {
+            int c = Clamp(sizeClass, 0, ScarDrawSizes.Length - 1);
+            while (c > 0 && ScarDrawSizes[c] * 0.5f > behindDistance - 0.5f)
+            {
+                c--;
+            }
+            return c;
+        }
+
+        /// <summary>How far from the blast cell a ground cell behind a wall can lie and still be under a scar of this class:
+        /// the radius LayScar searches.</summary>
+        public static float ScarReach(int sizeClass)
+        {
+            return ScarDrawSizes[Clamp(sizeClass, 0, ScarDrawSizes.Length - 1)] * 0.5f + 0.5f;
+        }
+
         /// <summary>How long a bigger blast holds its shake (CameraShaker.DoShake(mag, durationTicks) keeps the shake at
         /// least at mag for that long). The game caps how hard the camera shakes; a bigger blast still shakes LONGER, so
         /// above the cap it is still the bigger shake. 0 at power 1 and below; 15 ticks for each doubling above; at most

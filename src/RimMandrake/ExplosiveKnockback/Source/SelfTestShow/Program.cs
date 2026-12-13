@@ -196,6 +196,32 @@ internal static class Program
         }
         Check("S_SCAR_DRAWN", scarBad == 0, "the drawn scar: never smaller at twice the power, larger at four times (inside the drawn range of 3 to 20 cells)", scarBad + " " + scarAt, "0", n);
 
+        // the scar stays on the blast's side of a wall: its drawn half width never reaches past the near edge of the nearest
+        // ground cell the blast cannot see; with nothing behind a wall it keeps its planned class; the smallest stays when
+        // none fits (in-game visit 4 of 0.3.0: a shell against a storeroom wall drew 7 cells wide, onto the ground outside)
+        n = 0; int inBad = 0; string inAt = "-";
+        for (int cls = 0; cls <= last; cls++)
+        {
+            foreach (float behind in new[] { 1f, 1.414f, 2f, 2.236f, 3f, 4f, 5.5f, 7.6f, 10f, 11f, 30f, float.PositiveInfinity })
+            {
+                n++;
+                int got = RM_KnockbackShowPlan.ScarClassInside(cls, behind);
+                float half = RM_KnockbackShowPlan.ScarDrawSizes[got] * 0.5f;
+                bool fits = half <= behind - 0.5f;
+                bool largest = got == cls || RM_KnockbackShowPlan.ScarDrawSizes[got + 1] * 0.5f > behind - 0.5f;
+                if (got > cls || got < 0 || (!fits && got != 0) || !largest
+                    || (float.IsPositiveInfinity(behind) && got != cls)
+                    || RM_KnockbackShowPlan.ScarReach(cls) < half + 0.5f)
+                {
+                    inBad++; inAt = "class " + cls + " behind " + behind + " -> " + got;
+                }
+            }
+        }
+        int wall7 = RM_KnockbackShowPlan.ScarClassInside(2, 2f);      // the storeroom: shell beside a 1-cell wall, ground at 2
+        if (RM_KnockbackShowPlan.ScarDrawSizes[wall7] != 3f) { inBad++; inAt = "a 7-wide scar beside a wall draws " + RM_KnockbackShowPlan.ScarDrawSizes[wall7]; }
+        Check("S_SCAR_INSIDE", inBad == 0, "a scar is cut to the largest width that stays on the blast's side of a wall; none is cut on open ground",
+            inBad + " " + inAt, "0", n);
+
         // the big-versus-small pair of the bar itself: a frag grenade beside an antigrain shell (radius 14.9, 550/50)
         var gren = RM_KnockbackShowPlan.Plan(Blast(KbShowKind.Bomb, KbShowGround.Soil, 1.9f, 1f, 10f, 1f, 0), all);
         var anti = RM_KnockbackShowPlan.Plan(Blast(KbShowKind.Bomb, KbShowGround.Soil, 14.9f, 11f, 10f, 1f, 0), all);
