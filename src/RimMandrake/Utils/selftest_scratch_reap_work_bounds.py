@@ -194,6 +194,8 @@ def t_ledger_shards_read_once_per_pass():
 
 def t_unchanged_folders_skipped_on_second_pass():
     now = time.time()
+    pass1_walks = {}
+    pass1_nonclone_scans = {}
     pass2_walks = {}
     pass2_nonclone_scans = {}
     real_ctime = R.CTIME_COUNTS
@@ -238,40 +240,59 @@ def t_unchanged_folders_skipped_on_second_pass():
                     R.Live = lambda t: type("L", (), {"taken": t, "blind": [], "other_uid": 0, "users": lambda self, p: []})()
                     R.pool_measures = lambda: {"pool_clones": 0, "pool_clones_cap": 16, "pool_gb": 0.0, "pool_floor_margin_gb": 100.0}
                     try:
-                        # Pass 1: populates caches
-                        rc1 = R.main(["--apply"])
-                        if n == 4:
-                            check(rc1 == 0, f"unchanged-folders-skipped-on-second-pass: pass 1 exits 0 (rc={rc1})")
-
-                        # Pass 2: nothing touched — count Tree.__init__ calls and scandirs inside old_nonclone_*
-                        tree_calls = []
                         orig_tree = R.Tree
-
-                        def counting_tree(d, *a, **kw):
-                            tree_calls.append(str(d))
-                            return orig_tree(d, *a, **kw)
-
-                        nonclone_scans = []
                         orig_scandir = R.os.scandir
 
-                        def counting_scandir(p, *a, **kw):
-                            sp = str(p)
-                            if "old_nonclone_" in sp:
-                                nonclone_scans.append(sp)
-                            return orig_scandir(p, *a, **kw)
+                        def counted_main():
+                            """R.main(['--apply']) -> (rc, Tree walks, scandirs inside old_nonclone_*)."""
+                            tree_calls: list[str] = []
+                            nonclone_scans: list[str] = []
 
-                        R.Tree = counting_tree
-                        R.os.scandir = counting_scandir
-                        try:
-                            rc2 = R.main(["--apply"])
-                        finally:
-                            R.Tree = orig_tree
-                            R.os.scandir = orig_scandir
+                            def counting_tree(d, *a, **kw):
+                                tree_calls.append(str(d))
+                                return orig_tree(d, *a, **kw)
 
-                        pass2_walks[n] = len(tree_calls)
-                        pass2_nonclone_scans[n] = len(nonclone_scans)
+                            def counting_scandir(p, *a, **kw):
+                                sp = str(p)
+                                if "old_nonclone_" in sp:
+                                    nonclone_scans.append(sp)
+                                return orig_scandir(p, *a, **kw)
+
+                            R.Tree = counting_tree
+                            R.os.scandir = counting_scandir
+                            try:
+                                rc = R.main(["--apply"])
+                            finally:
+                                R.Tree = orig_tree
+                                R.os.scandir = orig_scandir
+                            return rc, len(tree_calls), len(nonclone_scans)
+
+                        survivors = [seat / f"old_nonclone_{i}" for i in range(n)]
+
+                        # Pass 1: cold cache; populates it. Counters here are the positive control: the same
+                        # counters must read > 0 (and grow with N) when nothing is cached, or a pass-2 zero proves nothing.
+                        rc1, pass1_walks[n], pass1_nonclone_scans[n] = counted_main()
+                        if n == 4:
+                            check(rc1 == 0, f"unchanged-folders-skipped-on-second-pass: pass 1 exits 0 (rc={rc1})")
+                        check(all(x.is_dir() for x in survivors),
+                              f"unchanged-folders-skipped-on-second-pass: N={n} old non-clone dirs survive pass 1 "
+                              f"(missing={[x.name for x in survivors if not x.is_dir()]})")
+
+                        # Pass 2: nothing touched
+                        rc2, pass2_walks[n], pass2_nonclone_scans[n] = counted_main()
+                        check(all(x.is_dir() for x in survivors),
+                              f"unchanged-folders-skipped-on-second-pass: N={n} old non-clone dirs survive pass 2")
                         if n == 4:
                             check(rc2 == 0, f"unchanged-folders-skipped-on-second-pass: pass 2 exits 0 (rc={rc2})")
+
+                        # Positive control, touched tree: new content in ONE old non-clone dir must be rescanned in pass 3
+                        # (and not the other N-1), so the pass-2 zero is the cache's doing, not a blind counter.
+                        if n == 4:
+                            (survivors[0] / "fresh.txt").write_text("touched\n")
+                            _, _, touched_scans = counted_main()
+                            check(touched_scans > 0 and all(x.is_dir() for x in survivors),
+                                  "unchanged-folders-skipped-on-second-pass: a touched old non-clone dir is scanned again "
+                                  f"(scandirs={touched_scans})")
 
                         # Safety check (on N=4): modify + age one clone past TTL -> must be re-walked, archived, deleted
                         if n == 4:
@@ -293,6 +314,11 @@ def t_unchanged_folders_skipped_on_second_pass():
     finally:
         R.CTIME_COUNTS = real_ctime
 
+    check(0 < pass1_walks[4] < pass1_walks[20],
+          f"unchanged-folders-skipped-on-second-pass: cold pass-1 Tree walks are > 0 and grow with N (got {pass1_walks})")
+    check(0 < pass1_nonclone_scans[4] < pass1_nonclone_scans[20],
+          f"unchanged-folders-skipped-on-second-pass: cold pass-1 old non-clone scans are > 0 and grow with N "
+          f"(got {pass1_nonclone_scans})")
     check(pass2_walks[4] == pass2_walks[20] and pass2_walks[20] == 0,
           f"unchanged-folders-skipped-on-second-pass: pass-2 whole-tree walks stay 0 for N=4 and N=20 (got {pass2_walks})")
     check(pass2_nonclone_scans[4] == pass2_nonclone_scans[20] and pass2_nonclone_scans[20] == 0,
@@ -301,6 +327,8 @@ def t_unchanged_folders_skipped_on_second_pass():
 
 
 def t_orphan_bundles_skip_unchanged_between_passes():
+    pass1_hist = {}
+    pass1_tar = {}
     pass2_git_logs = {}
     pass2_tar_opens = {}
     orig_repo = OB.REPO
@@ -337,8 +365,38 @@ def t_orphan_bundles_skip_unchanged_between_passes():
 
                 OB.REPO = str(seed)
                 with env_override(RM_ORPHAN_CACHE=str(cache_file)):
-                    # Pass 1: populates cache
-                    OB.main(["judge", "--store", str(store)])
+                    # Any history read through OB.git (log, rev-list, diff, diff-tree; with or without --raw) and any
+                    # tar open counts, so a lookup issued in another form cannot hide behind a zero.
+                    hist_calls: list[tuple] = []
+                    tar_calls: list[str] = []
+                    real_ob_git = OB.git
+                    real_tar_open = OB.tarfile.open
+
+                    def count_git(*a, **kw):
+                        if a and a[0] in ("log", "rev-list", "diff", "diff-tree"):
+                            hist_calls.append(a)
+                        return real_ob_git(*a, **kw)
+
+                    def count_tar(*a, **kw):
+                        tar_calls.append(str(a[0]) if a else "")
+                        return real_tar_open(*a, **kw)
+
+                    def counted_judge():
+                        hist_calls.clear()
+                        tar_calls.clear()
+                        OB.git = count_git
+                        OB.tarfile.open = count_tar
+                        try:
+                            with contextlib.redirect_stdout(io.StringIO()):
+                                OB.main(["judge", "--store", str(store)])
+                        finally:
+                            OB.git = real_ob_git
+                            OB.tarfile.open = real_tar_open
+                        return list(hist_calls), len(tar_calls)
+
+                    # Pass 1: cold cache populates it; the counters here are the positive control.
+                    pass1_hist[n], pass1_tar[n] = counted_judge()
+                    pass1_hist[n] = len(pass1_hist[n])
 
                     # Commit an unrelated file to origin/main so tip moves, without touching untracked_*.txt
                     (seed / "unrelated.txt").write_text("unrelated\n")
@@ -346,33 +404,8 @@ def t_orphan_bundles_skip_unchanged_between_passes():
                     git(seed, "commit", "-q", "-m", "unrelated")
                     git(seed, "push", "-q", "origin", "HEAD:main")
 
-                    # Pass 2: count git log calls (history) and tarfile.open calls
-                    git_log_calls = 0
-                    tar_open_calls = 0
-                    real_ob_git = OB.git
-                    real_tar_open = OB.tarfile.open
-
-                    def count_git(*a, **kw):
-                        nonlocal git_log_calls
-                        if a and a[0] == "log" and "--raw" in a:
-                            git_log_calls += 1
-                        return real_ob_git(*a, **kw)
-
-                    def count_tar(*a, **kw):
-                        nonlocal tar_open_calls
-                        tar_open_calls += 1
-                        return real_tar_open(*a, **kw)
-
-                    OB.git = count_git
-                    OB.tarfile.open = count_tar
-                    try:
-                        OB.main(["judge", "--store", str(store)])
-                    finally:
-                        OB.git = real_ob_git
-                        OB.tarfile.open = real_tar_open
-
-                    pass2_git_logs[n] = git_log_calls
-                    pass2_tar_opens[n] = tar_open_calls
+                    # Pass 2: nothing about the bundles' paths changed
+                    pass2_git_logs[n], pass2_tar_opens[n] = counted_judge()
 
                     # Safety check (on N=3): land untracked_0.txt on origin/main -> pass 3 prunes ONLY that bundle
                     if n == 3:
@@ -388,9 +421,15 @@ def t_orphan_bundles_skip_unchanged_between_passes():
     finally:
         OB.REPO = orig_repo
 
-    check(pass2_git_logs[3] == pass2_git_logs[12] and pass2_git_logs[12] == 0,
-          f"orphan-bundles-skip-unchanged-between-passes: pass-2 history git logs stay 0 for N=3 and N=12 "
-          f"(got {pass2_git_logs})")
+    check(0 < pass1_hist[3] and 0 < pass1_tar[3] < pass1_tar[12],
+          f"orphan-bundles-skip-unchanged-between-passes: cold pass-1 history reads are > 0 and tar opens grow with N "
+          f"(hist={pass1_hist}, tar={pass1_tar})")
+    # The one allowed pass-2 history read is the incremental `log --name-only old_tip..new_tip` that follows the tip
+    # moving (a constant, independent of N); a per-bundle `--raw` history walk or any other form would grow with N.
+    inc = {n: [c for c in pass2_git_logs[n] if c[0] == "log" and "--name-only" in c and ".." in c[-1]] for n in pass2_git_logs}
+    check(len(pass2_git_logs[3]) == len(pass2_git_logs[12]) <= 1 and pass2_git_logs[3] == inc[3] and pass2_git_logs[12] == inc[12],
+          f"orphan-bundles-skip-unchanged-between-passes: pass-2 history reads are constant (at most the one incremental "
+          f"old..new log) for N=3 and N=12 (got {pass2_git_logs})")
     check(pass2_tar_opens[3] == pass2_tar_opens[12] and pass2_tar_opens[12] == 0,
           f"orphan-bundles-skip-unchanged-between-passes: pass-2 tar opens stay 0 for N=3 and N=12 "
           f"(got {pass2_tar_opens})")
