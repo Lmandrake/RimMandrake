@@ -144,6 +144,9 @@ def main(argv=None):
     if any(cg >= FAULT and sg < CLEAN for sg, cg in results):
         print("MISMATCH: the capture shows grey over the blast that the game's frame does not")
         return 1
+    if len(results) < len(sites):
+        print("COULD NOT LOOK: only %d/%d sites read" % (len(results), len(sites)))
+        return 2
     if all(abs(cg - sg) <= SAME for sg, cg in results):
         print("MATCH: the capture shows what the game's frame shows")
         return 0

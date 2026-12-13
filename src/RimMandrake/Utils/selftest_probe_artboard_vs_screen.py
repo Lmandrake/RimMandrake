@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Selftest for probe_artboard_vs_screen.py: verifies normal match/mismatch verdicts and proves
-three planted faults cannot pass as exit 0: (1) game-frame cut missing the blast flash, (2) a
-target='frame' capture that fails to move the camera onto the capture rect, and (3) a capture
-that fails to restore the user's camera position or rootSize."""
+four planted faults cannot pass as exit 0: (1) game-frame cut missing the blast flash, (2) a
+target='frame' capture that fails to move the camera onto the capture rect, (3) a capture
+that fails to restore the user's camera position or rootSize, and (4) partial multi-site runs
+where some sites are refused or show no flash while another matches."""
 import os
 import sys
 import tempfile
@@ -37,11 +38,12 @@ def make_patch_image(Image, w, h, *, white_frac=0.0, grey_frac=0.0):
     return Image.fromarray(arr, mode="RGB")
 
 
-def run_probe_with_stub(tmp, *, target="frame", screen_white=0.35, screen_grey=0.0,
+def run_probe_with_stub(tmp, *, target="frame", n=1, screen_white=0.35, screen_grey=0.0,
                         cap_white=0.35, cap_grey=0.0, ignore_rect_move=False,
-                        leave_camera_moved=False, leave_root_changed=False):
+                        leave_camera_moved=False, leave_root_changed=False,
+                        refuse_sites=(), no_cap_flash_sites=()):
     from PIL import Image
-    state = {"cam_x": 0, "cam_z": 0, "root": 18.0, "blast_site": None}
+    state = {"cam_x": 0, "cam_z": 0, "root": 18.0, "blast_site": None, "site_idx": -1}
     shots_dir = os.path.join(tmp, "shots")
     os.makedirs(shots_dir, exist_ok=True)
 
@@ -63,6 +65,7 @@ def run_probe_with_stub(tmp, *, target="frame", screen_white=0.35, screen_grey=0
                 state["cam_x"], state["cam_z"] = int(p["x"]), int(p["z"])
                 return {"success": True}
             if tool == "rimworld/spawn_thing":
+                state["site_idx"] += 1
                 state["blast_site"] = (int(p["x"]), int(p["z"]))
                 return {"thingId": "Thing_101"}
             if tool == "rimworld/get_camera_state":
@@ -82,6 +85,8 @@ def run_probe_with_stub(tmp, *, target="frame", screen_white=0.35, screen_grey=0
                 im.save(fp)
                 return {"filePath": fp}
             if tool == "jawa/artboard_capture":
+                if state["site_idx"] in refuse_sites:
+                    return {"success": False, "error": "refused"}
                 rx, rz, rw, rh = int(p["x"]), int(p["z"]), int(p["w"]), int(p["h"])
                 cx_rect, cz_rect = rx + rw // 2, rz + rh // 2
                 if ignore_rect_move:
@@ -92,9 +97,10 @@ def run_probe_with_stub(tmp, *, target="frame", screen_white=0.35, screen_grey=0
                     state["cam_x"], state["cam_z"] = cx_rect, cz_rect
                 if leave_root_changed:
                     state["root"] = 8.4375
+                cw_use = 0.0 if state["site_idx"] in no_cap_flash_sites else cap_white
                 img = make_patch_image(
                     Image, 96, 96,
-                    white_frac=cap_white if sees_blast else 0.0,
+                    white_frac=cw_use if sees_blast else 0.0,
                     grey_frac=cap_grey if sees_blast else 0.0,
                 )
                 os.makedirs(os.path.dirname(p["path"]), exist_ok=True)
@@ -111,7 +117,7 @@ def run_probe_with_stub(tmp, *, target="frame", screen_white=0.35, screen_grey=0
     P.time.sleep = lambda _s: None
     try:
         out_prefix = os.path.join(tmp, "out", "shot")
-        return P.main(["--out", out_prefix, "--x", "30", "--z", "140", "--n", "1", "--target", target])
+        return P.main(["--out", out_prefix, "--x", "30", "--z", "140", "--n", str(n), "--target", target])
     finally:
         P.time.sleep = orig_sleep
         if orig_mod is None:
@@ -149,10 +155,29 @@ def main():
                                  leave_root_changed=True)
         ok(rc == 1, "broken target=frame that leaves rootSize changed must exit 1 (got %d)" % rc)
 
+        rc = run_probe_with_stub(os.path.join(tmp, "three_all_ok"), target="frame", n=3,
+                                 screen_white=0.35, screen_grey=0.0, cap_white=0.35, cap_grey=0.0)
+        ok(rc == 0, "all 3 matching sites must exit 0 (got %d)" % rc)
+
+        rc = run_probe_with_stub(os.path.join(tmp, "partial_refused"), target="frame", n=3,
+                                 screen_white=0.35, screen_grey=0.0, cap_white=0.35, cap_grey=0.0,
+                                 refuse_sites=(1, 2))
+        ok(rc == 2, "2 of 3 sites refused must exit 2 (COULD NOT LOOK), not MATCH (got %d)" % rc)
+
+        rc = run_probe_with_stub(os.path.join(tmp, "partial_no_flash"), target="frame", n=3,
+                                 screen_white=0.35, screen_grey=0.0, cap_white=0.35, cap_grey=0.0,
+                                 no_cap_flash_sites=(1,))
+        ok(rc == 2, "1 of 3 sites missing capture flash must exit 2 (COULD NOT LOOK), not MATCH (got %d)" % rc)
+
+        rc = run_probe_with_stub(os.path.join(tmp, "partial_with_mismatch"), target="texture", n=3,
+                                 screen_white=0.35, screen_grey=0.0, cap_white=0.35, cap_grey=0.108,
+                                 refuse_sites=(1,))
+        ok(rc == 1, "observed fault with another site refused must still exit 1 (got %d)" % rc)
+
     if FAILS:
         print("FAILED: %d check(s)" % len(FAILS))
         return 1
-    print("PASS: all 6 probe_artboard_vs_screen checks passed")
+    print("PASS: all 10 probe_artboard_vs_screen checks passed")
     return 0
 
 
