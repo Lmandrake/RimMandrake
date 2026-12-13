@@ -108,7 +108,8 @@ EXEMPT = {
                                                    "(act records it); the grant gate's route is control.py's",
     "src/RimMandrake/rimflow/run_void.py": "void/unvoid record --owner-said when given; --why is what they require",
 }
-DEMAND = re.compile(r"(needs?|requires?|must|only)\b.{0,40}(his (typed |exact |verbatim )?words|--owner-said|--said\b)", re.I)
+# the demand and its words stand in one sentence: "his typed words only. --owner-said on an install ..." demands nothing
+DEMAND = re.compile(r"(needs?|requires?|must|only)\b(?:(?!\.\s).){0,40}(his (typed |exact |verbatim )?words|--owner-said|--said\b)", re.I)
 ROUTE = re.compile(r"per.ruling|Conductor|ROUTE|standing ruling|--why")
 
 
@@ -184,6 +185,9 @@ check(not parser_gaps('p.add_argument("--owner-said")\np.add_argument("--per-rul
 check(parser_gaps('p.add_argument("--x", metavar="HIS_WORDS")\n') == ["line 1 (p)"], "the census sees a HIS_WORDS metavar")
 check(refusal_gaps('raise Refused("this needs his words")\n') == ["line 1"], "the census catches a bare refusal")
 check(not refusal_gaps('raise Refused("this needs his words or " + CA.ROUTE)\n'), "the census passes a refusal with the route")
+check(not refusal_gaps('p.add_argument("--owner-said", help="his typed words only. --owner-said on an install records his keep")\n'),
+      "the census reads no demand across a sentence end")
+check(refusal_gaps('raise Refused("only --owner-said can do this")\n') == ["line 1"], "the census still catches a demand inside one sentence")
 
 tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "*.py"], capture_output=True, text=True).stdout.split()
 seen = gaps = 0
