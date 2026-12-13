@@ -21,6 +21,20 @@ namespace RimMandrake.Pyrelands
 
     public static class RM_BurnKernel
     {
+        /// <summary>The cause ids Pyrelands passes to Ignition when it lights a fire, each with the words a player reads after
+        /// "Lit by" on Ignition's fire-start mark (Ignition's contract RM_BurnRecordKernel.DeclareCause; registered at startup
+        /// by PyrelandsFireCauseWords). Pyrelands 0.3.0 visit 2 (2026-12-12): undeclared, the mark read the raw id
+        /// "Lit by pyrelands_burn (PyrelandsClock)". Census: selftest_pyrelands_ignition_handoff.py (every id Pyrelands passes
+        /// is here; every entry reads as a player's words).</summary>
+        public static readonly KeyValuePair<string, string>[] FireCauseWords =
+        {
+            new KeyValuePair<string, string>("pyrelands_burn", "a wildfire on the wind"),
+            new KeyValuePair<string, string>("pyrelands_front", "the burn line"),
+            new KeyValuePair<string, string>("pyrelands_standing_burn", "a smoulder of the burn line"),
+            new KeyValuePair<string, string>("pyrelands_firehawk", "a fire-hawk's ember"),
+            new KeyValuePair<string, string>("pyrelands_furnace_bed", "a sleeping furnace-beast"),
+        };
+
         /// <summary>Maps measure on different ticks: (tick + the map's unique id) on the watch interval.</summary>
         public static bool MeasureDue(int now, int mapId, int intervalTicks)
         {

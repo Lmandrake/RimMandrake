@@ -91,17 +91,17 @@
   "test_blob": "0f721184a4233b6391aa3ba68fe069399ab4d4f4"
  },
  "T_KERNEL_AND_CENSUS": {
-  "at": "2026-12-04T21:28:35Z",
+  "at": "2026-12-13T17:37:21Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition.py",
-  "last": "IGNITION_SELFTEST: FAIL (9/10 checks passed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs\t2026-12-04 13:28:13.795551300 -0800\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs\t2026-12-04 13:28:13.805646300 -0800\n@@ -37,8 +37,8 @@\n             if (column == null || column.Length == 0) return 0.0;\n             if (column.Length != width * height) throw new ArgumentException(\"column is not width x height\");\n             double sum = 0.0;\n-            for (int i = 0; i < column.Length; i++) sum += CellCover(column[i]);\n-            return sum / column.Length;\n+            for (int i = 0; i < column.Length; i++) sum = Math.Max(sum, CellCover(column[i]));\n+            return sum;\n         }\n \n         /// <summary>The sky's redness, 0 clear .. 1 full red, from the pall's cover of the map's sky. Red sun off: 0.</summary>\n",
+  "last": "IGNITION_SELFTEST: FAIL (10/11 checks passed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n@@ -246,8 +246,7 @@\n             {\n                 // An undeclared caller id (Pyrelands 0.3.0 visit 2: 'Lit by pyrelands_burn (PyrelandsClock)') is never shown;\n                 // its actor is shown only when it reads as a player's words.\n-                c = \"unknown\";\n-                hasActor = hasActor && IsPlayerWords(a);\n+                hasActor = hasActor && true;\n             }\n \n             switch (c)\n@@ -267,7 +266,7 @@\n                 case \"unknown\":\n                     return hasActor ? $\"Lit by {a}.\" : \"Started from an unknown cause.\";\n                 default:\n-                    return \"Started from an unknown cause.\";\n+                    return hasActor ? $\"Lit by {c} ({a}).\" : $\"Lit by {c}.\";\n             }\n         }\n \n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs"
+   "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
   ],
-  "patch_sha": "7aacc83abff854a5",
+  "patch_sha": "de8fd726b718f45c",
   "rc": 1,
-  "test_blob": "550b76a3ea77c339f7d88aacde4bfc99d52b03c7"
+  "test_blob": "ca9294673fa65f93e9a38aba5cc961a52eb166e2"
  },
  "T_SCENE_DECISIONS": {
   "at": "2026-12-11T17:31:38Z",

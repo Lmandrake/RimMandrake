@@ -37,6 +37,11 @@ Range of situations tested:
        * Grass stays visible under ordinary ash (0.03..0.50) and hides under very deep ash (0.90..1.0);
        * Weather smoke + grass plume combine into one smoke density / lung-dose stream.
 
+  3. Fire-start words (`fire_start_mark`, Ignition's contract RM_BurnRecordKernel.DeclareCause; census mode):
+     - every `"pyrelands_*"` cause id Pyrelands' Source passes to Ignition stands in RM_BurnKernel.FireCauseWords;
+     - Ignition's shipped kernel accepts each entry's words and its mark label reads "Lit by <words>" with no raw id,
+       whatever actor the caller passes (Pyrelands 0.3.0 visit 2: "Lit by pyrelands_burn (PyrelandsClock)").
+
 Left out: live map rendering, Pawn hediff application in-engine, and multi-mod load order in RimWorld
 (decided by Stage 6 sc_burn_comes_from_upwind and sc_one_ash_one_smoke_harm).
 
@@ -201,6 +206,34 @@ def read_pyrelands_declarations(mod: Path) -> tuple[dict, list[str]]:
                 faults.append(f"{defname} still carries removed RM_AshDustExtension")
 
     return decls, faults
+
+
+CAUSE_ID_RE = re.compile(r'"(pyrelands_[a-z_]+)"')
+CAUSE_WORDS_RE = re.compile(r'new KeyValuePair<string, string>\("(pyrelands_[a-z_]+)", "([^"]*)"\)')
+
+
+def read_cause_words(mod: Path) -> tuple[list[tuple[str, str]], list[str]]:
+    """RM_BurnKernel.FireCauseWords -> [(id, words)], and the faults of the census: a cause id passed anywhere in
+    Pyrelands' Source (comments stripped) that the table does not declare. None of either when the kernel is absent."""
+    kernel = mod / "Source" / "Kernel" / "RM_BurnKernel.cs"
+    if not kernel.is_file():
+        return [], ["missing Source/Kernel/RM_BurnKernel.cs (FireCauseWords)"]
+    table = CAUSE_WORDS_RE.findall(strip_cs_comments(kernel.read_text(encoding="utf-8")))
+    faults = [] if table else ["RM_BurnKernel.FireCauseWords declares no cause words"]
+    declared = {k for k, _ in table}
+    used: dict[str, str] = {}
+    for cs in sorted((mod / "Source").rglob("*.cs")):
+        if "SelfTest" in cs.parts or "obj" in cs.parts or cs == kernel:
+            continue
+        for cid in CAUSE_ID_RE.findall(strip_cs_comments(cs.read_text(encoding="utf-8", errors="replace"))):
+            used.setdefault(cid, cs.name)
+    for cid, where in sorted(used.items()):
+        if cid not in declared:
+            faults.append(f"cause id '{cid}' ({where}) has no player words in RM_BurnKernel.FireCauseWords: "
+                          f"its fire-start mark would read as an unknown cause")
+    if not used:
+        faults.append("no pyrelands_* cause id found in Source: the census read nothing")
+    return table, faults
 
 
 def check_upwind_wiring(mod: Path) -> list[str]:
@@ -560,6 +593,30 @@ namespace PyrelandsHandoffFixture
                 Console.WriteLine($"ok   one_smoke_stream: density={density:F4} limit > 0 | cases=1");
             }
 
+            if (mode == "all" || mode == "census")
+            {
+                // 8. Fire-start words: Ignition's DeclareCause takes each of Pyrelands' declared words, and the mark's label
+                //    reads them, never the raw id or the actor's code name (args 7.. are id=words pairs).
+                int wordCases = 0;
+                for (int i = 7; i < args.Length; i++)
+                {
+                    int eq = args[i].IndexOf('=');
+                    string id = args[i].Substring(0, eq), words = args[i].Substring(eq + 1);
+                    if (!RM_BurnRecordKernel.DeclareCause(id, words))
+                        return Fail($"fire_start_words: Ignition refused '{id}' = '{words}'");
+                    foreach (string actor in new[] { "PyrelandsClock", "fire-hawk", "unknown", null })
+                    {
+                        string label = RM_BurnRecordKernel.FormatCauseLabel(id, actor);
+                        if (label != "Lit by " + words || label.Contains("_") || label.Contains("PyrelandsClock"))
+                            return Fail($"fire_start_words: '{id}' with actor '{actor}' reads '{label}'");
+                        wordCases++;
+                    }
+                }
+                if (wordCases == 0)
+                    return Fail("fire_start_words: no declared words were passed");
+                Console.WriteLine($"ok   fire_start_words: every Pyrelands cause reads its own words | cases={wordCases}");
+            }
+
             Console.WriteLine("FIXTURE_PASS");
             return 0;
         }
@@ -568,7 +625,7 @@ namespace PyrelandsHandoffFixture
 """
 
 
-def run_csharp_fixture(mode: str, decls: dict) -> tuple[bool, str]:
+def run_csharp_fixture(mode: str, decls: dict, cause_words: list | None = None) -> tuple[bool, str]:
     dotnet = find_dotnet()
     if not dotnet:
         return False, "COULD NOT LOOK: dotnet not found"
@@ -608,7 +665,7 @@ def run_csharp_fixture(mode: str, decls: dict) -> tuple[bool, str]:
             str(decls.get("smoke_amount", 0.65)),
             str(decls.get("ember_hide_depth", 0.80)),
             str(decls.get("quick_hide_depth", 0.65)),
-        ]
+        ] + ["%s=%s" % kv for kv in (cause_words or [])]
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
         import winbuild  # noqa: E402   # a lost WSL launch of an exe is retried there
         proc = winbuild.run_interop_captured(cmd, capture_output=True, text=True)
@@ -631,9 +688,12 @@ def main(argv=None) -> int:
         faults.extend(upwind_decl_faults)
         faults.extend(check_upwind_wiring(mod))
 
+    cause_words: list = []
     if args.only in ("all", "census"):
         faults.extend(decl_faults)
         faults.extend(check_census(mod))
+        cause_words, word_faults = read_cause_words(mod)
+        faults.extend(word_faults)
 
     # Deduplicate preserving order
     faults = list(dict.fromkeys(faults))
@@ -643,7 +703,7 @@ def main(argv=None) -> int:
         print(f"PYRELANDS_IGNITION_HANDOFF: FAIL ({len(faults)} fault(s), worst={faults[0]})")
         return 1
 
-    ok, out = run_csharp_fixture(args.only, decls)
+    ok, out = run_csharp_fixture(args.only, decls, cause_words)
     print(out)
     if not ok:
         if "COULD NOT LOOK" in out:

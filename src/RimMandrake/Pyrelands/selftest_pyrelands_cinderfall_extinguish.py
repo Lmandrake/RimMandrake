@@ -80,16 +80,35 @@ def test_map_fire_clears_live_kernel_state(text=None):
     check("MapFire and its Ignition helper found for the behavior check", methods and entry)
     if not methods or not entry:
         return
-    dotnet = shutil.which("dotnet") or os.path.expanduser("~/.dotnet/dotnet")
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+    import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
     ignition = Path(ROOT) / "src/RimMandrake/Ignition/Source"
     fixture = Path(__file__).resolve().with_name("Source") / "SelfTest/BridgeExtinguishFixture.cs.txt"
-    with tempfile.TemporaryDirectory(prefix="bridge_extinguish_") as tmp:
+    # A machine with no Linux dotnet (SteveDesktop: only C:\Program Files\dotnet) runs Windows dotnet.exe, which cannot read
+    # the WSL ext4 tree: the sources are copied into a folder on the Windows build stage and named relatively there.
+    dotnet = shutil.which("dotnet") or (os.path.expanduser("~/.dotnet/dotnet")
+                                        if os.path.isfile(os.path.expanduser("~/.dotnet/dotnet")) else winbuild.dotnet_exe())
+    on_windows = dotnet.endswith(".exe")
+    stage = None
+    if on_windows:
+        sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
+        from rmpaths import rm_str  # noqa: E402
+        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="bridge_extinguish_", dir=stage) as tmp:
         project = Path(tmp) / "Fixture.csproj"
+        sources = sorted((ignition / "Kernel").glob("*.cs")) + [ignition / "SelfTest/FakeWorld.cs", fixture]
+        if on_windows:
+            (Path(tmp) / "src").mkdir()
+            for i, src in enumerate(sources):
+                shutil.copyfile(src, Path(tmp) / "src" / ("%03d_%s" % (i, src.name)))
+            includes = ["src\\*.txt"]   # the copied .cs files sit in the project folder: the SDK compiles them by default
+        else:
+            includes = [str(ignition / "Kernel/*.cs"), str(ignition / "SelfTest/FakeWorld.cs"), str(fixture)]
         project.write_text(
             '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
             '<TargetFramework>net8.0</TargetFramework><RollForward>Major</RollForward></PropertyGroup><ItemGroup>'
-            + "".join("<Compile Include=%s />" % quoteattr(str(p))
-                      for p in (ignition / "Kernel/*.cs", ignition / "SelfTest/FakeWorld.cs", fixture))
+            + "".join("<Compile Include=%s />" % quoteattr(p) for p in includes)
             + "</ItemGroup></Project>", encoding="utf-8")
         (Path(tmp) / "Bridge.cs").write_text(
             "using System; using System.Collections; using System.Collections.Generic; using System.Linq; "
@@ -102,9 +121,8 @@ def test_map_fire_clears_live_kernel_state(text=None):
             "DOTNET_ROLL_FORWARD": os.environ.get("DOTNET_ROLL_FORWARD", "Major"),
             "DOTNET_NOLOGO": "1",
         }
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
-        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
-        result = winbuild.run_interop_captured([dotnet, "run", "--project", str(project)], cwd=tmp, env=env, text=True,
+        proj_arg = winbuild.win(str(project)) if on_windows else str(project)
+        result = winbuild.run_interop_captured([dotnet, "run", "--project", proj_arg], cwd=tmp, env=env, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     check("MapFire removes the in-rect front and ember through the landing tick",
           result.returncode == 0 and "PASS: in-rect front and ember cleared through landing" in result.stdout,

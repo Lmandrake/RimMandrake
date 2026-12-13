@@ -1655,8 +1655,8 @@ def ruins(t):
 @suite.chain("burn_line")
 @_teardown(fire=True, weather=True)
 def burn_line(t):
-    """sc_burn_line_walks' live part (Conductor's call 2, 2026-12-11): the relight, the three-hour watch against the model
-    and the switch control; about 23,000 ticks. The rain-ends-a-Burn reading is chain burn_rain_ends, once a version.
+    """sc_burn_line_walks' live part (Conductor's calls 2 and 3): the relight, the three-hour watch decided by the game's
+    own readings and the switch control; about 23,000 ticks. The rain-ends-a-Burn reading is chain burn_rain_ends, once a version.
     The fixture holds burnLineEnabled OFF, so a census alone is UNMEASURED. The arm: burnLineEnabled ON, extinguish the
     map, put the burn line's own quiet counter just short of StandingBurnQuietTicks (_stage_quiet), wait a few watch
     intervals and reseed retries, count free-standing Fire. MapComponent_BurnLine
@@ -6413,29 +6413,44 @@ def _ten_ruins(t):
 # offline (the declaration probe) every bridge call is a no-op. Selftest: selftest_pyrelands_round6_parts.py.
 R6_PLAY_PPC = 64                 # play zoom (px per cell on the PNG, play_zoom.py), as Graffiti's PLAY_PPC
 R6_HALF_DAY = 30000
-# Conductor's call 2 on sc_burn_line_walks (2026-12-11, RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL): the live
-# watch calibrates the offline model (pyre_burn_rain_sim.py, T_BURN_ECOLOGY section 4), which decides the flood and "never
-# out for long"; its length decides nothing. Three hours of one Burn, one capture an hour, then the fire is put out.
+# Conductor's call 2 on sc_burn_line_walks (2026-12-11, RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL): three
+# hours of one Burn, one capture an hour, then the fire is put out. Conductor's call 3 (2026-12-12 10:31 PM PST, item
+# RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO): the model is the instrument, not the bar; the game's readings
+# decide, from the bar's own words ("grass fire moving across the deep ash ... never a flood that takes the whole map, a
+# fire that does not move"), by two_readings; pyre_burn_rain_sim's envelope stays in the note and decides nothing.
 R6_FRONT_HOURS = 3               # sc_burn_line_walks: the short fire watch, one capture per game hour (8 until the call)
 R6_FRONT_SAVE_HOUR = 2           # the kept walking-front save is made at this capture (the last hour but one)
 R6_FRONT_MIN_SHIFT = 3.0         # cells the front's centroid must move over the day (a walking line, not one standing blaze)
 R6_FRONT_CROP = 30               # largest side of the capture rect around the front
 R6_HOUR_TOL = 0.6                # a capture's clock hour may sit this far from its expected hour
-R6_WATCH_BAND = (0.80, 1.25)     # Conductor's call 2: a watch reading WORKS within this ratio of the model's value for its
-                                 # hour; outside it the reading is UNDECIDED "the model is stale", never a FAIL of the mod
+# The two readings of the watch's head clause ("a fire that does not move"): the head's advance downwind in its slowest
+# hour. WORKS: 6.6 cells, the slowest hour of a walking Burn MEASURED in the game (visit 2 of 0.3.0, 2026-12-12, burn_line_t5,
+# calm wind 0.16 at the light: heads 7.9, 14.5, 24.2; t6, wind 5.86: 13.5, 28.2, 41.0). FAILS: 0.0, a head that stands.
+R6_HEAD_ADVANCE_READINGS = (6.6, 0.0)
+# The two readings of the burned-share clause ("never a flood that takes the whole map"; the bar's oracle: "never most
+# of the map"): the map's burned share of its open ground. WORKS: the share at the light (nothing of the map lost to a
+# flood, read in the same run); FAILS: 0.5, most of the map.
+R6_FLOOD_SHARE = 0.5
+R6_WATCH_LOOK = ("the watch's hourly captures (burn_line_hour_00..02) and the state reads, shown to a fresh judge beside the "
+                 "game (judge_beside.py look Pyrelands live_game --scene burn_line_walks): is this grass fire moving across "
+                 "the ash, a line and never a flood")
 R6_MODEL_SEEDS = 8               # MEASURED 2026-12-11 (pyre_burn_rain_sim run(3), Ignition wind 2/4/6, bearing 30): one wind's
                                  # hour-3 fire count ran 84 to 501 over seeds 0-3 (the synthetic maps differ), so one seed is
                                  # not "the model's value": the value is the envelope (least..most) over these seeds' maps;
-                                 # 0.2-1.5 s a seed for 3 hours, 0.2-1.5 s for a whole Burn to its end
+                                 # 0.2-1.5 s a seed for 3 hours, 0.2-1.5 s for a whole Burn to its end. Recorded only.
 R6_RAIN_END_CAP_HOURS = 48       # the rain-ends-a-Burn reading stops here. Danger: a Burn that never ends plays forever.
                                  # 10x the longest measured end: burnrain_s3 (rain after 3 h, every fire out ~1 h later) and
                                  # the model's latest out, 7.86 h (8 seeds, Ignition wind 2 and 4); still burning here is a FAIL
 R6_RAIN_READ_TICKS = 250         # MapComponent_PyrelandsBurnRain.BeatTicks: after the draw the fire count is read every beat,
                                  # so the rain's end (the model's out_after_rain, 0.64-0.66 h) is read to 0.1 h
-R6_RAIN_LOOK = ("a fresh judge shown the rain-ends-a-Burn captures (burn_rain_lit, burn_rain_drawn, burn_rain_out) and the "
-                "model's numbers, asked: does the Burn's black rain end a natural grass fire (judge_beside.py while the game "
-                "is held; else the visit's judge); a disagreement after one recalibration of pyre_burn_rain_sim.py goes to "
-                "the Conductor")
+# The two readings of the rain clause ("no fire of the Burn within the bar's time after the rain starts"): hours from the
+# Burn's rain to no fire. WORKS: 2.4 h, the black rain's own longest run (BlackRain.xml durationRange 2500~6000 ticks;
+# Patch_RainOutlastsBurn lets it run its whole duration while the fire burns): out before the rain ends, the rain ended it.
+# FAILS: R6_RAIN_END_CAP_HOURS, never out (the planted rain-off Burn, and the rain-off model, burn on at the cap).
+R6_BLACK_RAIN_LONGEST_TICKS = 6000
+R6_RAIN_LOOK = ("the rain-ends-a-Burn captures (burn_rain_lit, burn_rain_drawn, burn_rain_out) and the state reads, shown to "
+                "a fresh judge beside the game (judge_beside.py look Pyrelands live_game --scene burn_rain_ends): did the "
+                "Burn's black rain end the grass fire")
 R6_SHARE_PAD_RADIUS = 18         # the suite's own fire pads are left out, as _fresh_site leaves them (CountBurnedOutside)
 R6_ASH_EPS = 1e-3
 # SITE (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchBig, burn_line_1): the four-day front reached the site's two colonists and
@@ -6890,93 +6905,90 @@ def model_rain_end(strength, bearing, rain_hours, cap=R6_RAIN_END_CAP_HOURS, see
     return model_envelope([[x] for x in sums], ("rain_hour", "out_after_rain", "added"))[0], sums
 
 
-def _in_band(v, lo_hi, band):
-    lo, hi = lo_hi
-    return lo is not None and band[0] * lo <= v <= band[1] * hi
+def _worst(verdicts):
+    """[(verdict, why)] of two_readings.decide -> the run's verdict word: FAIL if any FAIL, else UNDECIDED if any, else PASS;
+    None when any clause was not read."""
+    words = [v for v, _ in verdicts]
+    if any(v is None for v in words):
+        return None
+    for w in (two_readings.FAIL, two_readings.UNDECIDED):
+        if w in words:
+            return w
+    return two_readings.PASS
 
 
-def _band_miss(v, lo_hi, band):
-    """How far `v` stands outside the band round the envelope, as a ratio to the nearer edge (1.0 inside)."""
-    lo, hi = lo_hi
-    if v < band[0] * lo:
-        return v / (band[0] * lo) if lo else 0.0
-    if v > band[1] * hi:
-        return v / (band[1] * hi) if hi else float("inf")
-    return 1.0
-
-
-def watch_verdict(rows, model, band=R6_WATCH_BAND):
-    """Pure. rows: the live watch, one {fires, head, width} per game hour 1..N; model: model_watch's envelope for the same
-    hours. -> (True | False | UNDECIDED | None, why, worst).
-    The two readings it tells apart (two_readings.RULE_TEXT): WORKS = the model's value for that hour (its envelope over
-    R6_MODEL_SEEDS maps), FAILS = no fire at all (the front out: the player sees no grass fire; the planted
-    PYRE_PLANT_FRONT_OUT). True when every hour's head, width and fire count stand within `band` (R6_WATCH_BAND) of the
-    model's; False when an hour reads no fire; UNDECIDED "the model is stale" when a reading stands outside the band
-    (Conductor's call 2: never a FAIL of the mod); None when a reading or the model is missing. `worst` names the reading
-    farthest from its band (its ratio to the band's nearer edge) and the cases read."""
-    if not rows or not model or len(rows) != len(model):
-        return None, "watch reads missing or uneven against the model (%d hours read, %d modelled)" % (
-            len(rows or []), len(model or [])), None
+def watch_verdict(rows, share=None):
+    """Pure. rows: the live watch, one {fires, head, ...} per game hour 1..N of the watched Burn's own fires (burn_own);
+    share: (the map's burned share of its open ground at the light, at the watch's end) or None.
+    -> (True | False | UNDECIDED | None, why, worst).
+    Conductor's call 3: the game's readings decide, from the bar's own words. Alive: an hour that reads no fire of the Burn
+    FAILS (the front out; the planted PYRE_PLANT_FRONT_OUT). Moving: the head's advance downwind in its slowest hour, against
+    R6_HEAD_ADVANCE_READINGS (works 6.6 cells, fails 0.0: a head that stands). A line, never a flood: the share at the end
+    against the share at the light (works) and R6_FLOOD_SHARE (fails). Each by two_readings.decide; a reading between the
+    two is UNDECIDED and R6_WATCH_LOOK decides it. None when a reading is missing. `worst` names the slowest hour and the
+    cases read."""
+    if not rows:
+        return None, "no watch hour was read", None
     dark = [i + 1 for i, r in enumerate(rows) if not r.get("fires")]
     if dark:
-        return False, ("no fire at watch hour(s) %r: the Burn went out (the reading when it fails); the model burns at "
-                       "every hour (fires %r)" % (dark, [m["fires"] for m in model])), None
-    worst, outside, cases = None, [], 0
-    for i, (r, m) in enumerate(zip(rows, model)):
-        for k in ("fires", "head", "width"):
-            v, lo_hi = r.get(k), m.get(k) or (None, None)
-            if v is None or lo_hi[0] is None:
-                return None, "hour %d %s not read (live %r, model %r)" % (i + 1, k, v, lo_hi), None
-            cases += 1
-            miss = _band_miss(float(v), lo_hi, band)
-            far = abs(math.log(miss)) if miss > 0 else float("inf")
-            if worst is None or far > worst[0]:
-                worst = (far, "hour %d %s %.1f against the model's %.1f..%.1f (x %.2f..%.2f)" % (
-                    i + 1, k, v, lo_hi[0], lo_hi[1], band[0], band[1]))
-            if not _in_band(float(v), lo_hi, band):
-                outside.append("hour %d %s %.1f outside %.1f..%.1f" % (i + 1, k, v, band[0] * lo_hi[0], band[1] * lo_hi[1]))
-    w = "worst: %s; %d cases read" % (worst[1], cases)
-    if outside:
-        return UNDECIDED, ("UNDECIDED: the model is stale: %s (%s). Never a FAIL of the mod (Conductor's call 2): recalibrate "
-                           "pyre_burn_rain_sim.py once; a second disagreement goes to the Conductor with these readings"
-                           % ("; ".join(outside), w)), w
-    return True, "every hour's head, width and fire count within %.2f..%.2f of the model's (%s)" % (band[0], band[1], w), w
+        return False, ("no fire of the Burn at watch hour(s) %r: the Burn went out (the reading when it fails: a fire that "
+                       "burns once and is gone)" % (dark,)), None
+    heads = [r.get("head") for r in rows]
+    if any(h is None for h in heads):
+        return None, "a watch hour's head was not read (%r)" % (heads,), None
+    steps = [float(heads[0])] + [float(b) - float(a) for a, b in zip(heads, heads[1:])]
+    slow = min(range(len(steps)), key=lambda i: steps[i])
+    worst = "slowest hour %d: head advanced %.1f cells (heads %r); %d hours read" % (slow + 1, steps[slow], heads, len(rows))
+    works, fails = R6_HEAD_ADVANCE_READINGS
+    clauses = [two_readings.decide(steps[slow], works, fails, R6_WATCH_LOOK, what="the head's advance in its slowest hour")]
+    if share is None or share[0] is None or share[1] is None:
+        clauses.append((None, "the map's burned share at the light or at the end was not read (%r)" % (share,)))
+    elif share[0] >= R6_FLOOD_SHARE:
+        clauses.append((None, "SITE: the map had burned %.3f before the light: a flood cannot be told from its start" % share[0]))
+    else:
+        clauses.append(two_readings.decide(share[1], share[0], R6_FLOOD_SHARE, R6_WATCH_LOOK,
+                                           what="the map's burned share at the watch's end"))
+    v = _worst(clauses)
+    why = "%s | %s" % ("; ".join(w for _, w in clauses), worst)
+    if v is None:
+        return None, why, worst
+    return {two_readings.PASS: True, two_readings.FAIL: False}.get(v, UNDECIDED), why, worst
 
 
-def rain_end_verdict(live, model, band=R6_WATCH_BAND, cap=R6_RAIN_END_CAP_HOURS):
-    """Pure. live: {rain_hour (the Burn's first rain draw after the light, hours), out_hour (no fire), added (burned share
-    added), out (bool), wet (a wet sky the decider rolled before the draw, or None)}; model: model_rain_end's envelope.
-    -> (True | False | UNDECIDED | None, why).
-    The two readings (two_readings.RULE_TEXT): WORKS = the model's Burn with its rain (rain at rain_hour, every fire out
-    out_after_rain later, `added` of the open ground burned); FAILS = the model's Burn with the rain off (never out:
-    T_BURN_ECOLOGY's red control floods). False when the Burn still burns at `cap` hours; None when the sky rained before
-    the Burn's rain (not a reading of it) or the Burn went out before any draw (it never became a large fire); UNDECIDED
-    "the model is stale" when hours to the rain, hours from the rain to no fire or the share added stands outside `band`
-    of the model's; else True. The why always carries the three readings."""
-    got = "rain at %s h, out at %s h, share added %s" % (live.get("rain_hour"), live.get("out_hour"), live.get("added"))
+def rain_end_verdict(live, cap=R6_RAIN_END_CAP_HOURS):
+    """Pure. live: {rain_hour (the Burn's first rain draw after the light, hours), out_hour (no fire), out (bool), wet (a
+    wet sky the decider rolled before the draw, or None), share0, share1 (the burned share of the open ground at the light
+    and at the end), added (share1 - share0, recorded)}. -> (True | False | UNDECIDED | None, why).
+    Conductor's call 3: the game's readings decide. The rain ends the Burn: hours from the rain to no fire against works
+    = the black rain's own longest run (R6_BLACK_RAIN_LONGEST_TICKS) and fails = `cap` (never out); still burning at `cap`
+    FAILS. A line, never a flood: share1 against share0 (works) and R6_FLOOD_SHARE (fails). Each by two_readings.decide;
+    UNDECIDED names R6_RAIN_LOOK. None when the sky rained before the Burn's rain (SITE) or the Burn went out before its rain
+    was drawn (it never burned large). The why always carries the readings."""
+    got = "rain at %s h, out at %s h, share %s -> %s (added %s)" % (
+        live.get("rain_hour"), live.get("out_hour"), live.get("share0"), live.get("share1"), live.get("added"))
     if live.get("wet"):
         return None, "SITE: the sky rained (%s) before the Burn's rain was drawn, so the end read is not the Burn's rain (%s)" % (
             live.get("wet"), got)
     if not live.get("out"):
         return False, ("the Burn still burned %d h after it was lit (%s): its rain did not end it (the reading when it fails: "
-                       "the rain-off model never goes out)" % (cap, got))
+                       "the rain-off Burn never goes out)" % (cap, got))
     if live.get("rain_hour") is None:
         return None, ("the Burn went out at %s h before its rain was drawn: it never burned large for burnRainHours, so this "
                       "Burn reads nothing of the rain's end (%s)" % (live.get("out_hour"), got))
     after = float(live["out_hour"]) - float(live["rain_hour"])
-    reads = {"rain_hour": float(live["rain_hour"]), "out_after_rain": after, "added": live.get("added")}
-    outside = []
-    for k, v in reads.items():
-        lo_hi = (model or {}).get(k) or (None, None)
-        if v is None or lo_hi[0] is None:
-            return None, "%s not read (live %r, model %r; %s)" % (k, v, lo_hi, got)
-        if not _in_band(float(v), lo_hi, band):
-            outside.append("%s %.3f outside %.3f..%.3f (the model's %.3f..%.3f x %.2f..%.2f)" % (
-                k, v, band[0] * lo_hi[0], band[1] * lo_hi[1], lo_hi[0], lo_hi[1], band[0], band[1]))
-    if outside:
-        return UNDECIDED, ("UNDECIDED: the model is stale: %s (%s); 3 cases read. Recalibrate pyre_burn_rain_sim.py once; "
-                           "a second disagreement goes to the Conductor. The look: %s" % ("; ".join(outside), got, R6_RAIN_LOOK))
-    return True, "the Burn's rain ended the Burn as the model does (%s; out %.2f h after the rain); 3 cases read" % (got, after)
+    rain_longest = R6_BLACK_RAIN_LONGEST_TICKS / float(TEN_HOUR)
+    clauses = [two_readings.decide(after, rain_longest, float(cap), R6_RAIN_LOOK,
+                                   what="hours from the Burn's rain to no fire")]
+    s0, s1 = live.get("share0"), live.get("share1")
+    if s0 is not None and s0 >= R6_FLOOD_SHARE:
+        clauses.append((None, "SITE: the map had burned %.3f before the light: a flood cannot be told from its start" % s0))
+    else:
+        clauses.append(two_readings.decide(s1, s0, R6_FLOOD_SHARE, R6_RAIN_LOOK, what="the burned share at the end"))
+    v = _worst(clauses)
+    why = "%s | %s; 2 clauses read" % ("; ".join(w for _, w in clauses), got)
+    if v is None:
+        return None, why
+    return {two_readings.PASS: True, two_readings.FAIL: False}.get(v, UNDECIDED), why
 
 
 def _r6_share_ground(t):
@@ -7115,12 +7127,12 @@ def _r6_scar_split(t, lit, tick):
 
 
 def _r6_model(t, fn, *args):
-    """The model's numbers for this Burn, or UNMEASURED when the model cannot run on this interpreter (it needs numpy):
-    a model that could not look is never a reading of the mod."""
+    """The model's numbers for this Burn, recorded beside the game's readings and deciding nothing (Conductor's call 3);
+    {"unread": why} when the model cannot run on this interpreter (it needs numpy)."""
     try:
         return fn(*args)
     except ImportError as ex:
-        _unmeasured(t, "pyre_burn_rain_sim could not run here (%s): no model value to compare the watch with" % ex)
+        return {"unread": "pyre_burn_rain_sim could not run here (%s)" % ex}
 
 
 # ## anti-guessing notes (Test Pilot sitting on sc_burn_line_walks, visit 2 of 0.3.0, 2026-12-12; record:
@@ -7136,20 +7148,22 @@ def _r6_model(t, fn, *args):
 #   minutes and jawa/safe_advance does not renew it; the chain's own auto-arm is renewed at every advance.
 # TRUE CAUSES, each a check here: burn_own (other fire is not the watched Burn), the relight arm's early end and
 #   lit_site (the watch's site), model_watch(scars) and living_runs (the model on the game's own map).
-# OPEN, the Conductor's call: on a strong wind at the light the game's Burn walks about 40 cells in three hours where the
-#   model says 75 to 131; the game's wind moves in strength and bearing inside the watch, and the model has no fire-hawk.
+# DECIDED, Conductor's call 3 (2026-12-12): on a strong wind at the light the game's Burn walks about 40 cells in three hours
+#   where the model says 75 to 131 (the game's wind moves inside the watch; the model has no fire-hawk). The game is right
+#   about the game: the watch decides by the game's own readings (watch_verdict), and the model's envelope is recorded only.
 def _r6_burn_line(t, control=True):
-    """sc_burn_line_walks' live watch (Conductor's call 2, 2026-12-11): it calibrates the offline model, which decides the
-    flood and "never out for long" (T_BURN_ECOLOGY section 4); its length decides nothing.
+    """sc_burn_line_walks' live watch (Conductor's calls 2 and 3): three game hours of one Burn, decided by the game's own
+    readings (watch_verdict: alive at every hour, a head that moves, a line and never a flood); the model's envelope on the
+    same wind is recorded beside them and decides nothing.
     The map put out under a held Clear sky (the Burn's rain is not due inside the watch: the model draws it after 3 h of
     large fire, at 3.8 h or later), the fire clock's Burn lit by its own arrival path (_r6_light_burn), Ignition's wind read
     at the light. Then R6_FRONT_HOURS hours, one capture an hour at play zoom of the front's box, each capture's clock hour
     asserted, reading the head's distance downwind of the lit cell, the front's width across the wind and the fire count
     (watch_reads) of the Burn's OWN fires (burn_own: those joined to the lit cell by the ground burned since the light; a
     fire-hawk's blaze elsewhere is counted as `others` and named in the note, it is not the watched Burn); one save while
-    the front walks (burn_line_walking, kept for his look). watch_verdict compares each hour
-    with the model's (model_watch on the same wind): within R6_WATCH_BAND WORKS, outside UNDECIDED "the model is stale",
-    no fire at an hour FAILS. Then the fire is put out: no hours 4 to 8. The guard read again at the end.
+    the front walks (burn_line_walking, kept for his look). The map's burned share of its open ground is read at the light
+    and at the watch's end (FireCatchesProbe.Burn since generation). watch_verdict decides; UNDECIDED names the look
+    (R6_WATCH_LOOK). Then the fire is put out: no hours 4 to 8. The guard read again at the end.
     Control (control=True): the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire."""
     _independent(t)
     with _comp(t, "burn_line_walks_hourly"):
@@ -7165,7 +7179,7 @@ def _r6_burn_line(t, control=True):
         _wait(t, R6_SKY_SETTLE_TICKS)
         _extinguish(t)
         lit, bearing, strength, rain_hours, lit_tick = _r6_light_burn(t)
-        scars = None
+        scars, open_cells = None, None
         if lit is not None:
             ever, open_cells = _r6_burned_since(t, 0, with_open=True)
             old = ever - _r6_burned_since(t, lit_tick)
@@ -7204,14 +7218,20 @@ def _r6_burn_line(t, control=True):
                 _note(t, "PLANTED FAULT", "%s=1: the map is put out after the first capture" % PLANT_FRONT_OUT_ENV)
                 _extinguish(t)
         starts = _r6_other_starts(t, lit, lit_tick) if lit is not None and any(r.get("others") for r in rows) else []
+        end_share = None
+        if lit is not None and open_cells:
+            end_share = round(len(_r6_burned_since(t, 0)) / float(open_cells), 3)
         _extinguish(t)   # Conductor's call 2: then put the fire out; no hours 4 to 8
         guard1 = _r6_guard(t)
         if _live(t):
-            ok, why, worst = watch_verdict(rows, model)
-            _note(t, "the Burn by the hour against the model (captures at %d px/cell)" % R6_PLAY_PPC,
+            ok, why, worst = watch_verdict(rows, (scars, end_share))
+            _note(t, "the Burn by the hour, decided by the game's readings (captures at %d px/cell)" % R6_PLAY_PPC,
                   {"lit": lit, "bearing": bearing, "strength": strength, "burnRainHours": rain_hours, "startHour": h0,
-                   "rows": rows, "model": model, "band": R6_WATCH_BAND, "seeds": R6_MODEL_SEEDS,
-                   "readings": {"works": "the model's envelope for the hour", "fails": "no fire at an hour"},
+                   "rows": rows, "share": {"atLight": scars, "atEnd": end_share, "openCells": open_cells},
+                   "readings": {"headAdvance": {"works": R6_HEAD_ADVANCE_READINGS[0], "fails": R6_HEAD_ADVANCE_READINGS[1]},
+                                "share": {"works": "the share at the light", "fails": R6_FLOOD_SHARE},
+                                "alive": {"fails": "no fire of the Burn at an hour"}},
+                   "model": model, "modelSeeds": R6_MODEL_SEEDS, "modelDecides": False,
                    "worst": worst, "shots": shots, "save": saved, "verdict": why,
                    "otherStarts": starts, "scarGap": R6_SCAR_GAP, "scars": scars})
             if h0 is None or any(r["hour"] is None for r in rows):
@@ -7224,8 +7244,8 @@ def _r6_burn_line(t, control=True):
                 _fail(why)
             if not saved or not saved.get("success", True):
                 _fail("no burn_line_walking save was made while the front walked: %r" % saved)
-            if ok is None or ok == UNDECIDED:   # UNDECIDED: the model is stale, never a PASS and never a FAIL of the mod
-                _unmeasured(t, why)
+            if ok is None or ok == UNDECIDED:   # UNDECIDED: the look (R6_WATCH_LOOK) decides, never this number alone
+                _unmeasured(t, why if ok is None or why.startswith("UNDECIDED") else "UNDECIDED: %s" % why)
             if ok is not True:
                 _fail("watch_verdict returned %r: no verdict word it knows" % (ok,))
             dmg = _r6_guard_changes(guard0, guard1)
@@ -7241,8 +7261,9 @@ def _r6_burn_rain_ends(t):
     model runs), the fire clock's Burn lit as the watch lights it, then played until the fire count reads zero or
     R6_RAIN_END_CAP_HOURS: the hours to the Burn's rain (MapComponent_PyrelandsBurnRain.Probe's first draw after the
     light), the hours to no fire (read every R6_RAIN_READ_TICKS once the rain is drawn) and the burned share of the open
-    plantable ground it added (_r6_burned_share). rain_end_verdict compares them with the model's summary() on the same
-    wind (model_rain_end). Captures: the whole map at the light, at the draw and at the end."""
+    plantable ground at the light and at the end (_r6_burned_share). rain_end_verdict decides by the game's readings
+    (Conductor's call 3); the model's summary() on the same wind (model_rain_end) is recorded beside them and decides
+    nothing. Captures: the whole map at the light, at the draw and at the end."""
     _independent(t)
     with _comp(t, "burn_rain_ends_a_burn"):
         _r6_shelter(t)
@@ -7302,18 +7323,22 @@ def _r6_burn_rain_ends(t):
                             % (ground, share0, share1, err or "terrain, fertility or burn stamps unread"))
             live = {"rain_hour": None if rain_tick is None else round((rain_tick - tick0) / float(TEN_HOUR), 2),
                     "out_hour": None if out_tick is None else round((out_tick - tick0) / float(TEN_HOUR), 2),
-                    "added": round(share1 - share0, 4), "out": out_tick is not None, "wet": wet}
-            ok, why = rain_end_verdict(live, (model or (None, None))[0])
-            _note(t, "the Burn's rain ends a Burn: hours to the rain, hours to no fire, share added (against the model)",
-                  {"live": live, "model": (model or (None, None))[0], "modelSummaries": (model or (None, None))[1],
+                    "added": round(share1 - share0, 4), "out": out_tick is not None, "wet": wet,
+                    "share0": round(share0, 4), "share1": round(share1, 4)}
+            ok, why = rain_end_verdict(live)
+            env, sums = model if isinstance(model, tuple) else (model, None)
+            _note(t, "the Burn's rain ends a Burn: hours to the rain, hours to no fire, burned share (the game's readings decide)",
+                  {"live": live, "model": env, "modelSummaries": sums, "modelDecides": False,
                    "lit": lit, "bearing": bearing, "strength": strength, "burnRainHours": rain_hours,
                    "groundCells": ground, "share": [share0, share1], "hourly": hourly, "captures": shots, "scar": scar,
-                   "readings": {"works": "the model's Burn with its rain", "fails": "never out by %d h" % R6_RAIN_END_CAP_HOURS},
+                   "readings": {"outAfterRain": {"works": R6_BLACK_RAIN_LONGEST_TICKS / float(TEN_HOUR),
+                                                 "fails": R6_RAIN_END_CAP_HOURS},
+                                "share": {"works": "the share at the light", "fails": R6_FLOOD_SHARE}},
                    "verdict": why})
             if ok is False:
                 _fail(why)
-            if ok is None or ok == UNDECIDED:
-                _unmeasured(t, why)
+            if ok is None or ok == UNDECIDED:   # UNDECIDED: the look (R6_RAIN_LOOK) decides
+                _unmeasured(t, why if ok is None or why.startswith("UNDECIDED") else "UNDECIDED: %s" % why)
             if ok is not True:
                 _fail("rain_end_verdict returned %r: no verdict word it knows" % (ok,))
 
@@ -7422,7 +7447,7 @@ def _off_control_fires_seen(t, cells):
 @suite.chain("burn_line_walk")
 @_teardown(fire=True, weather=True)
 def burn_line_walk(t):
-    """The burn line's relight and the three-hour watch against the model, without the switch control (burn_line runs all)."""
+    """The burn line's relight and the three-hour watch, without the switch control (burn_line runs all)."""
     with _r6_small_chunks(t):
         _burn_line_present(t)
         with _wildlife_shield(t):
@@ -7433,7 +7458,8 @@ def burn_line_walk(t):
 @_teardown(fire=True, weather=True)
 def burn_rain_ends(t):
     """sc_burn_line_walks' rain-ends-a-Burn reading, once for the mod version (Conductor's call 2, 2026-12-11): one Burn on
-    the biome's own dry sky, played until no fire burns, against pyre_burn_rain_sim's summary()."""
+    the biome's own dry sky, played until no fire burns, decided by the game's readings (pyre_burn_rain_sim's summary()
+    recorded beside them)."""
     with _r6_small_chunks(t):
         with _wildlife_shield(t):
             _r6_burn_rain_ends(t)

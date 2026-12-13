@@ -78,6 +78,45 @@ namespace RimMandrake.Ignition.SelfTest
                 Console.WriteLine($"  fire_start_mark/label_beside_the_mark: '{lightning}' | '{blast}' | '{device}'");
             });
 
+            t.RunCase("fire_start_mark/a_caller_cause_id_never_reaches_the_label", () =>
+            {
+                // Pyrelands 0.3.0 visit 2 (2026-12-12, burn_line_t2_hour_01_ring.jpg): the mark read 'Lit by pyrelands_burn
+                // (PyrelandsClock)': a calling mod's internal cause id and type name, passed through raw. The words beside a
+                // mark are a player's words: an undeclared caller id never shows, and an actor that is a code name never shows.
+                string raw = RM_BurnRecordKernel.FormatCauseLabel("othermod_burn", "OtherModClock");
+                string rawNoActor = RM_BurnRecordKernel.FormatCauseLabel("othermod_standing_burn", "unknown");
+                string rawPawn = RM_BurnRecordKernel.FormatCauseLabel("othermod_hawk", "fire-hawk");
+                TestRunner.AssertEqual("Started from an unknown cause", raw, "undeclared id and a code-name actor: no raw text");
+                TestRunner.AssertEqual("Started from an unknown cause", rawNoActor, "undeclared id, no actor: no raw text");
+                TestRunner.AssertEqual("Lit by fire-hawk", rawPawn, "undeclared id with a player-word actor names the actor");
+                TestRunner.AssertTrue(!RM_BurnRecordKernel.FormatInspect("othermod_burn", "OtherModClock", 40).Contains("othermod"),
+                    "inspect text carries no raw id either");
+                Console.WriteLine($"  fire_start_mark/a_caller_cause_id_never_reaches_the_label: '{raw}' | '{rawNoActor}' | '{rawPawn}'");
+            });
+
+            t.RunCase("fire_start_mark/a_caller_declares_the_words_a_player_reads", () =>
+            {
+                // The contract (Ignition owns it; the calling mod declares against it): DeclareCause(id, words) gives a caller's
+                // cause id the words after 'Lit by'. Words that are themselves a code name are refused, and the id stays unknown.
+                TestRunner.AssertTrue(RM_BurnRecordKernel.DeclareCause("othermod_wildfire", "a wildfire on the wind"), "plain words accepted");
+                TestRunner.AssertEqual("Lit by a wildfire on the wind",
+                    RM_BurnRecordKernel.FormatCauseLabel("othermod_wildfire", "OtherModClock"), "declared words, actor code name dropped");
+                TestRunner.AssertEqual("Lit by a wildfire on the wind",
+                    RM_BurnRecordKernel.FormatCauseLabel(" othermod_wildfire ", "unknown"), "declared id read trimmed");
+                TestRunner.AssertTrue(!RM_BurnRecordKernel.DeclareCause("othermod_x", "othermod_x"), "an underscore id as words is refused");
+                TestRunner.AssertTrue(!RM_BurnRecordKernel.DeclareCause("othermod_y", "OtherModClock"), "a type name as words is refused");
+                TestRunner.AssertTrue(!RM_BurnRecordKernel.DeclareCause("", "a fire"), "an empty id is refused");
+                TestRunner.AssertTrue(!RM_BurnRecordKernel.DeclareCause("othermod_z", "  "), "empty words are refused");
+                TestRunner.AssertTrue(!RM_BurnRecordKernel.DeclareCause("lightning", "a spark"), "Ignition's own causes cannot be redeclared");
+                TestRunner.AssertEqual("Started from an unknown cause",
+                    RM_BurnRecordKernel.FormatCauseLabel("othermod_y", "OtherModClock"), "a refused declaration leaves the id unknown");
+                TestRunner.AssertEqual("Lit by lightning", RM_BurnRecordKernel.FormatCauseLabel("lightning", "unknown"),
+                    "Ignition's own causes keep their words");
+                TestRunner.AssertEqual("Lit by creature: fire-hawk", RM_BurnRecordKernel.FormatCauseLabel("creature", "fire-hawk"),
+                    "a burning creature keeps its words");
+                Console.WriteLine("  fire_start_mark/a_caller_declares_the_words_a_player_reads: declared, refused and own causes verified");
+            });
+
             t.RunCase("fire_start_mark/survives_spread_reload_and_extinction_then_fades_with_scar", () =>
             {
                 var k = new RM_BurnRecordKernel();

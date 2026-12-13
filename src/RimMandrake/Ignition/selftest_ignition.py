@@ -215,38 +215,46 @@ def _wsl_to_win(path: Path) -> str:
     return p
 
 
+def _run_csharp_harness_staged(dotnet: str, only: str | None, stage: Path) -> tuple[bool, str]:
+    """The C# kernel harness built and run by Windows dotnet.exe from `stage`, a folder of this run's own."""
+    (stage / "Kernel").mkdir(parents=True, exist_ok=True)
+    (stage / "SelfTest" / "CaseTables").mkdir(parents=True, exist_ok=True)
+    for src in (HERE / "Source" / "Kernel").glob("*.cs"):
+        shutil.copy(src, stage / "Kernel" / src.name)
+    for src in (HERE / "Source" / "SelfTest").glob("*"):
+        if src.is_file():
+            shutil.copy(src, stage / "SelfTest" / src.name)
+    for src in CASE_TABLES_DIR.glob("*.json"):
+        shutil.copy(src, stage / "SelfTest" / "CaseTables" / src.name)
+    csproj = _wsl_to_win(stage / "SelfTest" / "RimMandrakeIgnition.SelfTest.csproj")
+    cases_arg = _wsl_to_win(stage / "SelfTest" / "CaseTables")
+    # the shipped Defs, staged beside the harness for the cases that read a shipped def (soot/pawn_soot_harms_nobody)
+    shutil.rmtree(stage / "Defs", ignore_errors=True)
+    shutil.copytree(HERE / "Defs", stage / "Defs")
+    # and the shipped Patches beside them (fire_sense/shipped_defs_and_thinktree_wiring reads the step-away patch there)
+    shutil.rmtree(stage / "Patches", ignore_errors=True)
+    shutil.copytree(HERE / "Patches", stage / "Patches")
+    cmd = [dotnet, "run", "--project", csproj, "-c", "Release", "--", "--cases", cases_arg,
+           "--defs", _wsl_to_win(stage / "Defs")]
+    if only:
+        cmd += ["--only", only]
+    return run_step(f"csharp_kernels:{only}" if only else "csharp_kernels", cmd, cwd=REPO)
+
+
 def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
     extra = ["--cases", str(CASE_TABLES_DIR)]
     if only:
         extra += ["--only", only]
 
     if dotnet.endswith(".exe"):
-        # WSL/Archmagi Windows-native dotnet.exe: stage into WINBUILD_ROOT/IgnitionSelfTest
-        stage = _stage_root() / "IgnitionSelfTest"
-        for d in ("bin", "obj"):
-            shutil.rmtree(stage / "SelfTest" / d, ignore_errors=True)
-        (stage / "Kernel").mkdir(parents=True, exist_ok=True)
-        (stage / "SelfTest" / "CaseTables").mkdir(parents=True, exist_ok=True)
-        for src in (HERE / "Source" / "Kernel").glob("*.cs"):
-            shutil.copy(src, stage / "Kernel" / src.name)
-        for src in (HERE / "Source" / "SelfTest").glob("*"):
-            if src.is_file():
-                shutil.copy(src, stage / "SelfTest" / src.name)
-        for src in CASE_TABLES_DIR.glob("*.json"):
-            shutil.copy(src, stage / "SelfTest" / "CaseTables" / src.name)
-        csproj = _wsl_to_win(stage / "SelfTest" / "RimMandrakeIgnition.SelfTest.csproj")
-        cases_arg = _wsl_to_win(stage / "SelfTest" / "CaseTables")
-        # the shipped Defs, staged beside the harness for the cases that read a shipped def (soot/pawn_soot_harms_nobody)
-        shutil.rmtree(stage / "Defs", ignore_errors=True)
-        shutil.copytree(HERE / "Defs", stage / "Defs")
-        # and the shipped Patches beside them (fire_sense/shipped_defs_and_thinktree_wiring reads the step-away patch there)
-        shutil.rmtree(stage / "Patches", ignore_errors=True)
-        shutil.copytree(HERE / "Patches", stage / "Patches")
-        cmd = [dotnet, "run", "--project", csproj, "-c", "Release", "--", "--cases", cases_arg,
-               "--defs", _wsl_to_win(stage / "Defs")]
-        if only:
-            cmd += ["--only", only]
-        return run_step(f"csharp_kernels:{only}" if only else "csharp_kernels", cmd, cwd=REPO)
+        # WSL/Archmagi Windows-native dotnet.exe: stage into a folder of this run's own under WINBUILD_ROOT. One fixed
+        # IgnitionSelfTest folder let two runs on one machine (two clones, or red-seen beside a certificate) build into the
+        # same bin/obj: 2026-12-13 on SteveDesktop one of two concurrent `--only fire_start_mark` runs failed CS2012 and
+        # another MSB3027 (the other run's exe held bin), and either could compile the other clone's staged sources.
+        root = _stage_root()
+        root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="IgnitionSelfTest-", dir=root, ignore_cleanup_errors=True) as tmp:
+            return _run_csharp_harness_staged(dotnet, only, Path(tmp))
 
     for d in ("bin", "obj"):
         shutil.rmtree(HERE / "Source" / "SelfTest" / d, ignore_errors=True)

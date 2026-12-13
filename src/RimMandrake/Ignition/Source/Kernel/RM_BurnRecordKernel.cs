@@ -192,6 +192,41 @@ namespace RimMandrake.Ignition
             return cause.Trim();
         }
 
+        private static readonly string[] OwnCauses = { "lightning", "blast", "order", "device", "creature", "incoming_fire", "unknown" };
+        private static readonly Dictionary<string, string> DeclaredWords = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static readonly object DeclaredLock = new object();
+
+        /// <summary>The contract for a calling mod's own cause id (bar fire_start_mark: "its label says what lit the fire"):
+        /// the caller declares the words a player reads after "Lit by" (e.g. "a wildfire on the wind"). Refused (false) when
+        /// the id is empty or is one of Ignition's own causes, or when the words are empty or read as a code name
+        /// (<see cref="IsPlayerWords"/>). An undeclared caller id is never shown: its mark reads as an unknown cause.</summary>
+        public static bool DeclareCause(string causeId, string words)
+        {
+            if (string.IsNullOrWhiteSpace(causeId) || !IsPlayerWords(words)) return false;
+            string id = causeId.Trim();
+            if (Array.IndexOf(OwnCauses, NormalizeCause(id)) >= 0) return false;
+            lock (DeclaredLock) DeclaredWords[id] = words.Trim();
+            return true;
+        }
+
+        /// <summary>Words a player can read: not empty, no underscore, and no lower-to-upper case join inside a word (a code
+        /// or type name such as "PyrelandsClock").</summary>
+        public static bool IsPlayerWords(string words)
+        {
+            if (string.IsNullOrWhiteSpace(words)) return false;
+            string w = words.Trim();
+            if (w.IndexOf('_') >= 0) return false;
+            for (int i = 1; i < w.Length; i++)
+                if (char.IsLower(w[i - 1]) && char.IsUpper(w[i])) return false;
+            return true;
+        }
+
+        private static string DeclaredFor(string cause)
+        {
+            if (string.IsNullOrWhiteSpace(cause)) return null;
+            lock (DeclaredLock) return DeclaredWords.TryGetValue(cause.Trim(), out string w) ? w : null;
+        }
+
         public static string NormalizeActor(string actor)
         {
             if (string.IsNullOrWhiteSpace(actor)) return "unknown";
@@ -202,9 +237,18 @@ namespace RimMandrake.Ignition
         /// <summary>Plain player-facing text describing what lit the fire (names lightning, blast, order, named creature/device, or unknown).</summary>
         public static string FormatCause(string cause, string actor)
         {
+            string declared = DeclaredFor(cause);
+            if (declared != null) return $"Lit by {declared}.";
             string c = NormalizeCause(cause);
             string a = NormalizeActor(actor);
             bool hasActor = a != "unknown";
+            if (Array.IndexOf(OwnCauses, c) < 0)
+            {
+                // An undeclared caller id (Pyrelands 0.3.0 visit 2: 'Lit by pyrelands_burn (PyrelandsClock)') is never shown;
+                // its actor is shown only when it reads as a player's words.
+                c = "unknown";
+                hasActor = hasActor && IsPlayerWords(a);
+            }
 
             switch (c)
             {
@@ -223,7 +267,7 @@ namespace RimMandrake.Ignition
                 case "unknown":
                     return hasActor ? $"Lit by {a}." : "Started from an unknown cause.";
                 default:
-                    return hasActor ? $"Lit by {c} ({a})." : $"Lit by {c}.";
+                    return "Started from an unknown cause.";
             }
         }
 

@@ -14,6 +14,22 @@ namespace RimMandrake.Pyrelands
     /// sprayer live in Ignition. This bridge routes Pyrelands' declarations, mapgen ruin ash, saved-ash migration, animal
     /// igniters and burn-record reads through Ignition's single map component.
     /// </summary>
+    /// <summary>Declares the words a player reads for each cause id Pyrelands passes to Ignition (RM_BurnKernel.FireCauseWords),
+    /// so a fire-start mark reads "Lit by a wildfire on the wind", never a raw id.</summary>
+    [StaticConstructorOnStartup]
+    public static class PyrelandsFireCauseWords
+    {
+        static PyrelandsFireCauseWords()
+        {
+            foreach (KeyValuePair<string, string> kv in RM_BurnKernel.FireCauseWords)
+            {
+                if (!RM_BurnRecordKernel.DeclareCause(kv.Key, kv.Value))
+                    Log.Error("[RimMandrake.Pyrelands] Ignition refused the fire-start words for '" + kv.Key + "' ('" + kv.Value
+                              + "'): its marks read as an unknown cause");
+            }
+        }
+    }
+
     public static class PyrelandsIgnitionBridge
     {
         private static readonly FieldInfo AshKernelField = AccessTools.Field(typeof(RM_IgnitionMapComponent), "ash");
