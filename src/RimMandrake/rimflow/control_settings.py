@@ -928,7 +928,7 @@ DECLARATIONS = registry((
     Declaration("machine_closed.machines",
                 ValueType("list", bounds=(0, 4), item=ValueType(
                     "map",
-                    keys=("machine", "reason", "ends_when", "date", "said", "per_ruling", "why"),
+                    keys=("machine", "reason", "ends_when", "date", "said", "per_ruling", "why", "slots_before"),
                     fields=(
                         ("machine", ValueType("enum", choices=("SteveDesktop",))),
                         ("reason", ValueType("str", bounds=(1, 4000))),
@@ -937,6 +937,7 @@ DECLARATIONS = registry((
                         ("said", ValueType("str", bounds=(1, 4000))),
                         ("per_ruling", ValueType("str", bounds=(1, 128))),
                         ("why", ValueType("str", bounds=(1, 4000))),
+                        ("slots_before", ValueType("int", bounds=(1, 6))),   # ticket_lane.steve_slots at the close
                     ),
                     required=("machine", "reason", "ends_when", "date"),
                 )), 2,

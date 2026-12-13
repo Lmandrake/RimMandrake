@@ -347,6 +347,46 @@ def t_a_store_that_cannot_be_read_closes_it():
     assert set(bad_got) == {STEVE} and "COULD NOT LOOK" in bad_got[STEVE] and MC.CLOSED_MARK in bad_got[STEVE], bad_got
 
 
+def _slots(n=None):
+    """Read, or set, the Claude slot count of SteveDesktop in the test store."""
+    import control_settings as S
+    if n is None:
+        return S.setting(MC.SLOTS)
+    try:
+        S.migrate(MC.SLOTS_STEP)
+    except Exception:  # noqa: BLE001  the row is there already
+        pass
+    S.set_values({MC.SLOTS: n}, "test: the slot count", per_ruling=HWS.CONDUCTOR_ACT)
+
+
+def t_the_closure_has_one_door():
+    """The danger: 2026-12-12. A Conductor closed SteveDesktop by hand with ticket_lane.steve_slots 0 at 2:44 PM, the
+    switch machine_closed.machines closed it again that evening, and the lift at 11:43 PM opened only the switch: a hand
+    launch was refused three times at 12:15 AM ('SteveDesktop: no free Claude slots') until a person found the 0."""
+    _clean()
+    try:
+        _slots(4)
+        row = _close()
+        assert row.get("slots_before") == 4, "close keeps the slot count that it found: %s" % row
+        _slots(0)                      # a hand closes the second switch too
+        _open()
+        assert _slots() == 4, "the lift puts the slot count back: %s" % _slots()
+        _slots(0)                      # the machine is open and the count stands at 0: a closure nobody sees
+        got = [x for x in C.show() if MC.SLOTS in x]
+        assert len(got) == 1 and "0" in got[0] and STEVE in got[0] and "pipe set" in got[0], got
+        assert not [x for x in got if MC.CLOSED_MARK in x], "it is not worded as the user's closure: %s" % got
+        _slots(4)
+        assert [x for x in C.show() if MC.SLOTS in x] == [], "no line when the machine has slots"
+        _close()
+        _slots(0)
+        assert [x for x in C.show() if MC.SLOTS in x] == [], "while the machine is closed the closure's own line says it"
+        _open()
+        assert _slots() == 4
+    finally:
+        _clean()
+        _slots(6)
+
+
 def main():
     tests = [
         t_a_closed_machine_takes_no_new_launch,
@@ -357,6 +397,7 @@ def main():
         t_closing_and_lifting_are_one_line_commands,
         t_a_closed_machine_shows_in_pipe_show,
         t_a_store_that_cannot_be_read_closes_it,
+        t_the_closure_has_one_door,
     ]
     failed = 0
     for fn in tests:

@@ -74,9 +74,43 @@ def closed_texts(p=None):
     return {r["machine"]: text(r) for r in got}
 
 
+# The closure has one door. ticket_lane.steve_slots is the count of new Claude runs that SteveDesktop takes; at 0 the
+# count closes the machine to them with no word of the closure anywhere. `close` keeps the count that it found,
+# `open` puts the count back when the count stands at 0, and the status lines name a 0 on an open machine.
+SLOTS = "ticket_lane.steve_slots"
+SLOTS_STEP = "ticket-lane-steering"
+SLOTS_USUAL = 6          # the declared usual count (control_settings: "Its documented usual limit was six")
+
+
+def slots(p=None):
+    """-> the Claude slot count of SteveDesktop, or None when the row is absent or cannot be read (never a guess)."""
+    import control as C
+    import control_settings as S
+    try:
+        got = S.setting(SLOTS, p=p)
+    except (C.Unreadable, C.Refused, OSError, ValueError, KeyError):
+        return None
+    return got if isinstance(got, int) and not isinstance(got, bool) else None
+
+
+def slots_line(p=None):
+    """-> the line for an OPEN SteveDesktop whose slot count stands at 0, or None."""
+    if slots(p) != 0:
+        return None
+    return ("%s takes no new Claude run: %s is 0 while the machine is not closed (a closure by hand that the lift did "
+            "not undo); put it back: ./pipe set %s %d --why \"...\"" % (MACHINE, SLOTS, SLOTS, SLOTS_USUAL))
+
+
 def show_lines(p=None):
-    """-> one line per closed machine, for `./pipe show` and `./now`; none when none is closed."""
-    return list(closed_texts(p).values())
+    """-> one line per closed machine, for `./pipe show` and `./now`; none when none is closed. An open SteveDesktop
+    whose Claude slot count stands at 0 gets its own line."""
+    texts = closed_texts(p)
+    out = list(texts.values())
+    if MACHINE not in texts:
+        line = slots_line(p)
+        if line:
+            out.append(line)
+    return out
 
 
 def _set(nxt, said, why, p, now_text):
@@ -107,6 +141,9 @@ def close(machine, reason, ends_when, said=None, per_ruling=None, why=None, p=No
         raise ValueError("give --reason (why it is closed) and --ends-when (what ends it)")
     row = {"machine": m, "reason": reason.strip(), "ends_when": ends_when.strip(),
            "date": today or datetime.date.today().isoformat()}
+    before = slots(p)
+    if before:                      # the count to put back at the lift; a 0 or an unread count is not kept
+        row["slots_before"] = before
     row.update({"said": said.strip()} if his else {"per_ruling": HWS.CONDUCTOR_ACT, "why": why.strip()})
     nxt = [r for r in _current(p) if r["machine"] != m] + [row]
     _set(nxt, said, why or "", p, "machine_closed close %s: %s" % (m, (said or "").strip()))
@@ -123,6 +160,14 @@ def lift(machine, said=None, per_ruling=None, why=None, p=None, env=None):
         raise KeyError("%s is not closed" % m)
     _set([r for r in cur if r["machine"] != m], said, why or "", p,
          "machine_closed open %s: %s" % (m, (said or "").strip()))
+    if slots(p) == 0:               # the second switch of the same closure: the lift opens it too
+        import control_settings as S
+        back = gone[0].get("slots_before") or SLOTS_USUAL
+        text = "machine_closed open %s: %s back to %d (it stood at 0 under the closure)" % (m, SLOTS, back)
+        his = said.strip() if isinstance(said, str) and said.strip() else None
+        S.set_values({SLOTS: back}, text if his else "%s; %s" % ((why or "").strip(), text), owner_said=his,
+                     per_ruling=None if his else HWS.CONDUCTOR_ACT, p=p)
+        gone[0]["slots_put_back"] = back
     return gone[0]
 
 

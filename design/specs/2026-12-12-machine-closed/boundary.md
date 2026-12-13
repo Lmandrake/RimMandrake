@@ -54,6 +54,15 @@ control store; no machine is touched).
   reader falls back to a default) closes SteveDesktop with a COULD NOT LOOK wording. A hold that cannot be read is never
   read as open.
 
+- **the_closure_has_one_door.** `ticket_lane.steve_slots`, the count of new Claude runs that SteveDesktop takes, closes
+  the machine to those runs when it stands at 0. `close` keeps the count that it found in the row (`slots_before`).
+  `open` puts the count back when it stands at 0: to `slots_before`, else to 6, the declared usual count. While
+  SteveDesktop is not closed and the count stands at 0, `./pipe show` carries one line that names the setting and the
+  command that puts it back. Tested by `selftest_machine_closed.py` (`t_the_closure_has_one_door`).
+- **a_closed_machine_refuses_a_new_claim.** On a closed machine `game_lock.py claim` and `run` refuse a new take of a
+  game with exit 3 and the closure's text; `--despite-hold` does not pass it; a take that the process tree already
+  holds is not touched. Tested by `selftest_game_lock.py` (`t_a_closed_machine_refuses_a_new_claim`).
+
 ## DOES NOT SURVIVE (not promised)
 
 - Stopping or moving a run that is live on the closed machine. The user's order names new launches only.
