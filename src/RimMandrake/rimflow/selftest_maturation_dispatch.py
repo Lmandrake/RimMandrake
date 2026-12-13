@@ -1778,11 +1778,26 @@ def ingame_main():
                     and rec["stage"] == "in_game" and len(launches()) == 1)
         chk(t_met, "exit met: the steward's confirmation is named, the record is not advanced, nothing launched")
 
+        # the tick carries the visit's last driver on through its own continuation step (design/specs/
+        # 2026-12-13-tick-carries-stopped-visit-on/boundary.md); a step that carries nothing on is the Conductor's
+        asked_carry = []
+
         def t_unfinished():
             SM.write_visit(root, "Pyrelands", 1, block=False)
+            fx["carry"] = lambda u, h: asked_carry.append(u) or {"act": "none", "unit": u,
+                                                                  "why": "%s: its finish wrote no plan" % u}
             rd[0] = tick(on, at=1500)
-            return dec(rd[0]) == "visit_unfinished" and need(rd[0], "Pyrelands") and len(launches()) == 1
-        chk(t_unfinished, "a visit record with no exit block and nothing live: a Needs Conductor line, no launch")
+            return (dec(rd[0]) == "visit_unfinished" and "its finish wrote no plan" in need(rd[0], "Pyrelands")
+                    and asked_carry == [unit[0]] and len(launches()) == 1)
+        chk(t_unfinished, "a visit record with no exit block and nothing live: its driver's carry step is asked; one "
+                          "that carries nothing on is a Needs Conductor line, no launch")
+
+        def t_carried():
+            fx["carry"] = lambda u, h: {"act": "started", "unit": u, "why": "continue kicked %s-continue" % u}
+            rd[0] = tick(on, at=1600)
+            fx.pop("carry")
+            return (dec(rd[0]) == "carried_on" and not need(rd[0], "Pyrelands") and len(launches()) == 1)
+        chk(t_carried, "a carry step that starts the continuation: carried_on, no Needs Conductor line, no driver launch")
 
         # RIMMANDRAKE_UNPAUSE_FLOWWORKS_VISIT_TEN_SUMMARY_HAS_NO_EXIT_BLOCK: the test lane (testq/visit_rows.py) wrote
         # FlowWorks visit_10/rows.jsonl before any driver was launched, and the visit read "visit_unfinished"
@@ -2721,8 +2736,10 @@ def cert_blind_exit_main():
 
     cfg = dict(load_cfg(), advancing=[mod], max_live=1, launch_tries=3, ingame_enabled=True, blind_enabled=True,
                game_instances=["a"])
+    # the live plan is a fixture: read from root "." it was the plan of the cwd's tree, absent from rimflow/, so the
+    # autocard read live_plan_owed there and the steward took the row (failed on main, 2026-12-13)
     aut_fx = {"open_items": lambda ids: [], "designer_state": lambda m: None, "version_locked": lambda m: True,
-              "version_evidence": lambda m: None}
+              "version_evidence": lambda m: None, "live_plan": lambda m: {"state": "OK"}}
     for rows_in, label, want in ((stale(["T_SETTINGS_SCREENS"]), "stale stamps alone", "cert_rerun_key"),
                                  ([redrow] + stale(["T_SETTINGS_SCREENS"]), "a red decider beside a stale stamp",
                                   "cert_reds"),

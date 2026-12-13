@@ -929,6 +929,12 @@ TICK_WAIT = {
     "exit_not_met": ("exit not met: Conductor", "the Conductor to read a recorded exit that is not met"),
     "cycle_unfinished": ("stopped: no exit block", "the Conductor: a cycle ended with no exit block"),
     "visit_unfinished": ("stopped: no exit block", "the Conductor: a visit ended with no exit block"),
+    "carry_on": ("waits: its driver carried on", "the continuation step of the visit's last driver, started this tick"),
+    "carried_on": ("waits: its driver carried on", "the visit's last driver, carried on by its own continuation"),
+    "carry_waits": ("waits: a carried-on driver", "the continuation of the visit's last driver, which waits on a switch "
+                    "or the account gate"),
+    "pool_wait": ("waits: the agy pool", "room in the agy claude+gpt 5-hour pool"),
+    "router_wait": ("waits: a router route", "a route the router offers for its provider"),
     "ready": ("ready: Conductor advances", "the Conductor to advance it: every exit test passes"),
     "hand_step": ("waits: a hand step", "a hand step"),
     "batch_fix": ("waits: a batch fix", "a batch fix"),
@@ -1098,6 +1104,9 @@ def status_word(m, short=False):
 BY_LAUNCH, BY_ITEM_ID = "its launch", "its item id"     # what placed a run on its mod (runs_for_mods, r["by"])
 
 
+IN_GAME_RX = re.compile(r"IN_GAME_(ACCEPTANCE|VISIT)")     # maturation_dispatch._is_ingame_item's names
+
+
 def runs_for_mods(folders, records, notes, journals, now, spend=read_spend, titles=None):
     """-> {folder: [run]}. titles: unused (a run is never placed by its item's title). A run is on the mod its launch
     recorded (env RM_CONTROL_MOD, every pipeline launch), else the one its item's id names (item_mod); a run that the
@@ -1114,9 +1123,13 @@ def runs_for_mods(folders, records, notes, journals, now, spend=read_spend, titl
     cache, starts = {}, {}
     for rec in records or []:
         item = str(rec.get("item") or "")
-        if MNM.lane_launched(rec):      # the lane never launches a mod's work: the word its launch recorded is no mod's run
+        if MNM.lane_launched(rec) and not IN_GAME_RX.search(item.upper()):
+            # the lane never launches a mod's work: the word its launch recorded is no mod's run. An in-game visit item
+            # is the mod's visit whoever launched it: the tick read "nothing is live" on Pyrelands visit 2 while a work
+            # bundle's run drove it, 2026-12-13 (design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md,
+            # a-lane-driver-of-the-visit-is-live); it is placed by its item id below
             continue
-        said = (rec.get("env") or {}).get("RM_CONTROL_MOD")
+        said = None if MNM.lane_launched(rec) else (rec.get("env") or {}).get("RM_CONTROL_MOD")
         if not said and item not in cache:
             cache[item] = item_mod(item, folders)      # the id only: a title that names a mod is no run on it
         f = (said if said in out else None) if said else cache[item]

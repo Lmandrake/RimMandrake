@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_carry_stopped_visit.py"
+}

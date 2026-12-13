@@ -69,12 +69,7 @@ the tests give those records as fixtures built from the events of 2026-12-13.
   launch refuses with the wait mark and names every game's reason. `--game <name>` names one game and reads only that
   one.
 
-## What still waits for the Conductor
+## `visit_unfinished`
 
-- **`visit_unfinished` with a host continuation.** The tick on Archmagi reads a remote run's record as relayed by its
-  host (`host_end`), which does not carry the host's `continue_plan` or `continued_by`. The tick therefore cannot tell
-  "the host carries the stopped driver on" from "nobody carries it on", and a driver launched by the tick beside a
-  continuation started by the host would be two drivers on one visit. The pause stays. Choice for the Conductor (not
-  decided by the records): relay the continuation state of the visit's last driver to the tick (one read of the host
-  record per tick while the pause lasts), or let the tick's own launch be the continuation (`left_open_continue` run
-  for that unit through `run_host`, whose `continued_by` fence stops a second start).
+The Conductor chose at 11:55 AM PST 2026-12-13: the tick's own launch is the continuation of the visit's last driver,
+whose own guard stops a second start. The promises are on `design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md`.

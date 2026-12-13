@@ -1,0 +1,21 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_carry_stopped_visit.py",
+  "seconds": 20,
+  "inputs": [
+    "design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/game_names.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/Utils/maturation_nonmod.py",
+    "src/RimMandrake/rimflow/selftest_list_dispatch.py",
+    "src/RimMandrake/rimflow/selftest_maturation.py",
+    "src/RimMandrake/rimflow/selftest_maturation_dispatch.py"
+  ],
+  "_why": "RIMMANDRAKE_CARRY_STOPPED_VISIT_ON_BY_TICK_RESTORE_ITS_BUNDLE: LeaningScrub's stopped driver was carried on by hand and its bundle landed by hand; the tick read Pyrelands visit 2 as nothing live while a work bundle's run drove it; a scene-port ticket took ArchBig with no reading of the visits waiting (2026-12-13)"
+}

@@ -818,6 +818,35 @@ def restore_session_bundle(item, session, clone, restorer=None, root=None):
     bundle, unit = session_bundle(session, root)
     if not bundle:
         return "restored nothing: " + unit
+    return _restore_into(item, bundle, unit, clone, restorer)
+
+
+def restore_continued_bundle(item, unit, clone, restorer=None, root=None):
+    """A continuation's new clone takes the work its predecessor `unit` left in the bundle its clone return wrote (the
+    record's `bundle`). -> one line saying what it restored (design/specs/2026-12-13-tick-carries-stopped-visit-on/
+    boundary.md, a-continuation-restores-its-predecessor-s-bundle: LeaningScrub's stopped driver left its rehearsal
+    fixes in a bundle, and its continuation's clone stood on origin/main without them, 2026-12-13)."""
+    rec = read_record(unit, root) or {}
+    bundle = rec.get("bundle")
+    if not bundle:
+        return "restored nothing: %s left no bundle" % unit
+    if not os.path.isdir(bundle):
+        return "restored nothing: the bundle %s of %s is gone" % (bundle, unit)
+    return _restore_into(item, bundle, unit, clone, restorer)
+
+
+def continuation_restore(item, extra, resume_session, dest, clone, restorer=None, root=None):
+    """-> the clone line of a launch into a new clone: a resume into a fresh .r clone restores its session's bundle (as
+    before); any other continuation restores its predecessor's bundle; a launch that continues nothing restores
+    nothing (""). A given clone never comes here: it holds the work already."""
+    if resume_session and os.path.basename(dest) != item + ".det":
+        return restore_session_bundle(item, resume_session, clone)
+    if (extra or {}).get("continued_from"):
+        return restore_continued_bundle(item, extra["continued_from"], clone, restorer, root)
+    return ""
+
+
+def _restore_into(item, bundle, unit, clone, restorer=None):
     try:
         if restorer is None:
             import run_store as R
@@ -2724,8 +2753,9 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
             return 1, "clone failed: %s" % e
         # the seconds of the clone's making and its shape, kept on the record (run_speed.py reads them)
         clone_timing = {"clone_s": round(time.monotonic() - t_clone, 2), "clone_kind": "mod" if full_clone else "helper"}
-        if resume_session and os.path.basename(dest) != item + ".det":
-            how += "; " + restore_session_bundle(item, resume_session, clone)
+        back = continuation_restore(item, extra, resume_session, dest, clone)
+        if back:
+            how += "; " + back
     notes = []
     if runner is subprocess.run:    # the ticket's new checks, against the copy this run's clone holds (spec 6.2)
         pf.run(root=clone)

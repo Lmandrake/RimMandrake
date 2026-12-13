@@ -2562,6 +2562,19 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     % (need, getattr(games, "cause", None) or "no reading"))
                 continue
             free = [g for g in games if g.get("state") == "FREE" and g.get("game") not in games_taken]
+            # a mod's in-game visit that is ready but for a game goes first: the lane leaves it the games it waits for
+            # (2026-12-13 11:34 AM PST: a scene-port ticket took ArchBig; design/specs/
+            # 2026-12-13-tick-carries-stopped-visit-on/boundary.md, a-free-game-goes-first-to-a-waiting-visit)
+            vg = facts.get("visit_games") if isinstance(facts.get("visit_games"), dict) else {}
+            if vg.get("unread"):
+                row["visit_games"] = "could not look whether a mod visit waits for a game (%s)" % vg["unread"]
+            behind = [(g, (vg.get("games") or {})[_game_show(g.get("game"))]) for g in free
+                      if _game_show(g.get("game")) in (vg.get("games") or {})]
+            if behind and len(behind) == len(free):
+                put("judge_waits_game" if judge else "waits_game", "%s and the free game goes first to a waiting mod "
+                    "visit: %s" % (need, "; ".join("%s to %s" % (g.get("game"), w) for g, w in behind)))
+                continue
+            free = [g for g in free if g not in [b[0] for b in behind]]
             if not free:
                 put("judge_waits_game" if judge else "waits_game", "%s and no game is free: %s" % (
                     need, "; ".join("%s (taken by a launch of this tick)" % g.get("game") if g.get("game") in games_taken
@@ -4853,7 +4866,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
             "cores": os.cpu_count(), "checks": cstats,
             "hosts": hosts, "unread_old": unread_old,
             # which game is free, read only when a row may take one (games_wanted)
-            "games": _games() if games_wanted(ordered) else []}
+            "games": _games() if games_wanted(ordered) else [],
+            "visit_games": _visit_games() if games_wanted(ordered) else {}}
 
 
 def account_gate(gate=None, drain=None, now=None):
@@ -5106,6 +5120,21 @@ def mark_pointer_held(ordered, root, held_absent=None):
 def games_wanted(ordered):
     """-> True when a row of this tick may take a game: a judge on in-game captures, or a live check that waits for a game."""
     return any((d.get("judge") or {}).get("live") or waits_for_game(d) for d in (ordered or {}).values())
+
+
+def _game_show(name):
+    """A game's name as the Maturation tick's reading writes it (game_names.show), whatever form the lock gave."""
+    import game_names as GN
+    return GN.show(name)
+
+
+def _visit_games():
+    """-> maturation_dispatch.read_visit_games: the games that a mod's ready in-game visit waits for."""
+    try:
+        import maturation_dispatch as MD
+        return MD.read_visit_games()
+    except Exception as e:  # noqa: BLE001  could not look: the row says so, the lane goes on
+        return {"unread": "%s: %s" % (type(e).__name__, e)}
 
 
 def _games():

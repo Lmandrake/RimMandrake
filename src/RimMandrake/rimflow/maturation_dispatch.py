@@ -124,7 +124,11 @@ At in-game acceptance (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_A
                 the Conductor has run the first one by hand and set it true
   driver_busy | bridge_held   an in-game run is live on some mod, or the bridge is not takeable (another seat, a live
                 driver lock, his OWNER hold): nothing this tick
-  exit_met | exit_not_met | visit_unfinished   visit N is recorded (maturation.read_ingame_exit): a Needs Conductor line
+  exit_met | exit_not_met   visit N is recorded (maturation.read_ingame_exit): a Needs Conductor line
+  carry_on -> carried_on | carry_waits | visit_unfinished   visit N's record has no exit block and nothing is live: the
+                tick runs its last driver's carry step (left_open_continue.py carry, on the driver's machine); a step
+                that answers none or cannot be read is visit_unfinished, a Needs Conductor line
+                (design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md)
   stopped | auto_spent | hand_run_seen | live | settling | held | blocked | no_cap | account_hold | slots_full
                 as for the blind challenge (ingame_auto_runs_per_visit, 1)
 The program never judges, rejects or sends a mod back, never takes the bridge or a game, never runs `advance`.
@@ -146,6 +150,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 if __package__:
@@ -1732,6 +1737,21 @@ def ran(r):
     return r.get("state") not in ("launch_failed", "refused")
 
 
+def last_driver(runs, t0, void=()):
+    """-> {unit, item, at} of the newest in-game run of a visit opened at t0 (the tick's own or a hand run, 10 min of
+    slack as add_ingame's), never a share, a void run or a launch that never ran; None when there is none. Its
+    continuation is the tick's own launch at visit_unfinished (design/specs/2026-12-13-tick-carries-stopped-visit-on/
+    boundary.md, the-tick-carries-the-last-driver-on)."""
+    if t0 is None:
+        return None
+    them = [r for r in runs or [] if _is_ingame_item(r.get("item")) and not _is_share_item(r.get("item")) and ran(r)
+            and r.get("unit") and r["unit"] not in void and isinstance(r.get("at"), (int, float)) and r["at"] >= t0 - 600]
+    if not them:
+        return None
+    r = max(them, key=lambda x: x["at"])
+    return {"unit": r["unit"], "item": r.get("item"), "at": r["at"]}
+
+
 def add_ingame(root, mod, f, runs):
     """ingame_live (every mod): the live runs whose item names an in-game run (_is_ingame_item), for the one-driver rule.
     At in-game acceptance also maturation.ingame_facts (visit, exit reading, owed) and ingame_runs, the in-game runs
@@ -1753,6 +1773,7 @@ def add_ingame(root, mod, f, runs):
             and r.get("unit") not in void and isinstance(r.get("at"), (int, float)) and t0 is not None
             and r["at"] >= t0 - 600]
     f["ingame_runs"] = [r.get("unit") for r in hand]
+    f["visit_last"] = last_driver(runs, t0, void)      # whose continuation the tick starts at visit_unfinished
     # what the ledger says of each ended one: a settled run pauses nothing (decide_ingame's hand_run_seen;
     # design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md). Read only when one has ended.
     ended = {r["unit"]: {"item": r.get("item"), "at": r["at"]} for r in hand if r.get("unit") and not r.get("live")}
@@ -2866,7 +2887,10 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             bench(st, [mod], now)
             s.pop("watch", None)
             if decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, fx=fx):
-                if row.get("cert_reds"):            # the offline builder on red deciders: a Claude slot if Claude, no game
+                if row.get("carry_on"):             # the driver carried on keeps its own game; it may take a slot
+                    if live_total is not None:
+                        live_total += 1
+                elif row.get("cert_reds"):            # the offline builder on red deciders: a Claude slot if Claude, no game
                     if live_total is not None and not row.get("whole_job"):
                         live_total += 1
                 elif not row.get("cert_rerun_key"):     # a zero-token rerun takes no run slot and drives no game
@@ -6308,6 +6332,16 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         if owed == "fix" and not f.get("batch_fix"):
             f["batch_fix"] = M.batch_fix_text(n, op)
         row["unrun_visit"] = "%s has no SUMMARY.md and this tick never launched its driver" % ex.get("record")
+    drv = f.get("visit_last") if isinstance(f.get("visit_last"), dict) else None
+    if owed == "no exit block" and not resume and drv and drv.get("unit") and cfg.get("ingame_enabled"):
+        # the visit's last driver ended with no exit block: the tick's own launch is that driver's continuation
+        # step, on the machine whose record it is, and the step's own guard stops a second start (the Conductor,
+        # 11:55 AM PST 2026-12-13; design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md)
+        row["carry_on"] = {"unit": drv["unit"], "item": drv.get("item"), "visit": n, "record": ex.get("record"),
+                           "host": None}
+        put("carry_on", "nothing is live and %s has no exit block: the tick carries on the visit's last driver %s "
+            "(its continuation step)" % (summ, drv["unit"]))
+        return True
     if owed == "no exit block" and not resume:
         put("visit_unfinished", "nothing is live and %s has no exit block" % summ,
             "in-game visit %s has a record (%s) with no exit block and nothing live on it; nothing launches: the "
@@ -8226,6 +8260,116 @@ def end_judge_run(root, mod, run, status):
     return flags
 
 
+VISIT_WAITS_GAME = ("bridge_held", "driver_busy")     # decide_ingame's words for a visit ready but for a game
+
+
+def visit_games(reading):
+    """-> {"games": {game name: the visit that waits for it}} from the tick's reading (reading.json): each in-game visit
+    that is ready but for a game (bridge_held with games_full, or driver_busy: every game), for the ticket lane, which
+    leaves those games to it; {"unread": why} when there is no reading (design/specs/
+    2026-12-13-tick-carries-stopped-visit-on/boundary.md, a-free-game-goes-first-to-a-waiting-visit)."""
+    if not isinstance(reading, dict) or not isinstance(reading.get("mods"), dict):
+        return {"unread": "the Maturation tick's reading could not be read"}
+    out = {}
+    for mod, r in reading["mods"].items():
+        if not isinstance(r, dict) or r.get("decision") not in VISIT_WAITS_GAME:
+            continue
+        games = r.get("games_full") or ([g[0] for g in _GN.GAMES] if r.get("decision") == "driver_busy" else [])
+        for g in games:
+            out.setdefault(_GN.show(g), "%s's in-game visit %s (ready but for a game%s)" % (
+                mod, r.get("visit"), ", %s min" % r["for_min"] if r.get("for_min") is not None else ""))
+    return {"games": out}
+
+
+def read_visit_games(path=None):
+    """visit_games of the tick's reading.json on this machine; a file that cannot be read is {"unread": why}."""
+    p = path or os.path.join(sdir(), "reading.json")
+    try:
+        return visit_games(read_json(p))
+    except Exception as e:  # noqa: BLE001  could not look: the lane says so and goes on
+        return {"unread": "%s: %s: %s" % (p, type(e).__name__, e)}
+
+
+CARRY_ACTS = ("started", "live", "waits", "none")
+
+
+def carry_argv(unit, host):
+    """-> the argv of the carry step of `unit` (left_open_continue.py carry): here for a run of this machine, else on
+    its host's seat clone after `./sync`, through run_host's door (the host holds the record and its plan)."""
+    import run_host as RH
+    me = os.path.join(HERE, "left_open_continue.py")
+    if not host or RH._norm(host) in RH.LOCAL_NAMES:
+        return [sys.executable, me, "carry", "--unit", unit, "--json"]
+    door = RH.door(host)
+    if not door:
+        raise ValueError("no ssh door to %s" % host)
+    return RH._ssh(door, RH.in_bench("python3 %s carry --unit %s --json" % (
+        "src/RimMandrake/rimflow/left_open_continue.py", shlex.quote(unit))))
+
+
+def carry_step(unit, host, runner=subprocess.run):
+    """-> the carry step's answer {act, unit, why}, or {act: unread, why} when it could not be run or read (never
+    carried). One call per tick while the visit waits."""
+    try:
+        argv = carry_argv(unit, host)
+        # budget: danger=a hung ssh or a hung host sync holds the tick with no end; class=ssh (hang guard)
+        r = runner(argv, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
+    except Exception as e:  # noqa: BLE001  could not look is named, never carried
+        return {"act": "unread", "why": "the carry step of %s could not run (%s: %s)" % (unit, type(e).__name__, e)}
+    lines = [ln for ln in (r.stdout or "").splitlines() if ln.strip().startswith("{")]
+    try:
+        ans = json.loads(lines[-1]) if lines else None
+    except ValueError:
+        ans = None
+    if not isinstance(ans, dict) or ans.get("act") not in CARRY_ACTS:
+        tail = " ".join(((r.stderr or "") + " " + (r.stdout or "")).split())[-300:]  # cut-ok: a reason line; the run keeps its own log
+        return {"act": "unread", "why": "the carry step of %s on %s exited %s with no answer: %s" % (
+            unit, host or "this machine", r.returncode, tail or "no output")}
+    return ans
+
+
+def carry_on_act(row, ans):
+    """The carry step's answer sets the row (the-step-answers-the-row): started or live -> carried_on, waits ->
+    carry_waits, none or unread -> visit_unfinished with its Needs Conductor line."""
+    c = row.get("carry_on") or {}
+    act, why, unit = (ans or {}).get("act"), str((ans or {}).get("why") or "no answer"), (ans or {}).get("unit")
+    where = c.get("host") or "this machine"
+    row["carry_answer"] = dict(ans or {})
+    if act in ("started", "live"):
+        row.update(decision="carried_on", need=None, waits_on=unit or c.get("unit"),
+                   why="in-game visit %s: the driver %s is carried on (%s on %s: %s)" % (
+                       c.get("visit"), c.get("unit"), "its continuation step started" if act == "started"
+                       else "%s is live" % unit, where, why))
+    elif act == "waits":
+        row.update(decision="carry_waits", need=None, waits_on=why,
+                   why="in-game visit %s: the continuation of %s on %s waits: %s" % (c.get("visit"), c.get("unit"),
+                                                                                    where, why))
+    else:
+        summ = "%s/SUMMARY.md" % (c.get("record") or "the visit record")
+        row.update(decision="visit_unfinished", why="nothing is live and %s has no exit block; %s: %s" % (
+            summ, "the carry step of %s" % c.get("unit"), why),
+            need="%s: in-game visit %s has a record (%s) with no exit block and nothing live on it, and its last "
+                 "driver %s is not carried on (%s on %s: %s); nothing launches: the Conductor reads it (and checks the "
+                 "game was left closed or healthy)" % (row.get("mod"), c.get("visit"), summ, c.get("unit"),
+                                                       "could not look" if act not in CARRY_ACTS else act, where, _GN.name_text(why)))
+    return row
+
+
+def carry_on_launch(row, fx=None):
+    """execute's act for a carry_on row: the host from the driver's record (a remote run's record names it), then the
+    step. -> the row."""
+    fx = fx or {}
+    c = row["carry_on"]
+    if not c.get("host"):
+        try:
+            rec = DH.read_record(c["unit"]) or {}
+        except Exception:  # noqa: BLE001  a record that cannot be read: the step is asked here, which says what it finds
+            rec = {}
+        c["host"] = rec.get("host")     # a remote run's record names its host; a local one names none
+    ans = (fx.get("carry") or carry_step)(c["unit"], c.get("host"))
+    return carry_on_act(row, ans)
+
+
 def execute(root, cfg, st, rows, launches, now, fx=None):
     fx = fx or {}
     base = cfg
@@ -8247,6 +8391,9 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             continue
         mod, s = row["mod"], st["mods"][row["mod"]]
         cfg = MM.for_mod(base, mod)     # decide priced this pin already; the closures above read this binding
+        if row.get("carry_on"):         # a stopped visit's driver: its own continuation step, where its record is
+            carry_on_launch(row, fx)
+            continue
         if row.get("cert_rerun_key"):   # stale stamps only: one zero-token certificate rerun (cert_rerun_launch)
             if cert_rerun_launch(cfg, st, row, now, fx):
                 done.append(row)

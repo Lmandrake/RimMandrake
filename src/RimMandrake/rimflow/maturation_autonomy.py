@@ -66,7 +66,10 @@ WAIT = {"live", "settling", "driver_busy", "bridge_held", "slots_full", "slots_u
         "whole_job_queued", "pool_wait", "load_wait",
         "queued", "launch_retry", "upstream_wait", "certificate", "launch_wait", "no_game_free",
         "repairing",     # the tick's own repair run on a fault of form (form_fault): a named wait, never a pause
-        "road_back_wait"}   # every open item of the stage record's road back is on a dated wait (road_back_decide)
+        "road_back_wait",   # every open item of the stage record's road back is on a dated wait (road_back_decide)
+        # a stopped visit's driver carried on by its own continuation step (maturation_dispatch.carry_on_act;
+        # design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md): a named wait, never a pause
+        "carry_on", "carried_on", "carry_waits"}
 # a launch that never started on one of these is retried (measured 2026-11-15: a git index.lock at publish, then the
 # launcher's "not on origin/main" refusal, read as a spent steward run)
 TRANSIENT = re.compile(r"index\.lock|is not on origin/main|ingest\.lock stayed busy|publish stopped|another "

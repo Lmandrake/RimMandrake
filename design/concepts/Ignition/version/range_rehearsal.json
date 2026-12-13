@@ -1,0 +1,73 @@
+{
+  "state": "UNRUN",
+  "written": 1797145330.7561321,
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game ArchBig",
+  "why": "Fault: NO_GAME: the bridge relay (python.exe) did not reach the game: the bridge did not answer (python.exe, not WSL python, reaches it): cannot reach the bridge at 127.0.0.1:5174 ([WinError 10061] No connection could be made because the target machine actively refused it) - is RimWorld running with RimBridgeServer enabled? | done: nothing",
+  "scenes": {
+    "dn_calm_air": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_steady_works": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_steady_front": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_fire_weather": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_turn_north": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_turning_wind": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_fire_edge": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_embers": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_red_sun": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_fire_rules": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_ash_storm": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "dn_each_effect_once": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    },
+    "sc_settings": {
+      "state": "UNRUN",
+      "null_after_load": {},
+      "readings": {}
+    }
+  }
+}

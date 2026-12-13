@@ -11,6 +11,9 @@ never hand-walked.
   run     `left_open_continue.py run --unit U`, its own unit (<U>-continue, --no-block) started by finish: it waits
           for the run's clone to be given back (detached_helper.launch does), checks the gates again and launches ONE
           continuation of the same work, same model, seat, budget and env, with a header quoting what was left
+  carry   `left_open_continue.py carry --unit U --json`, the Maturation tick's own launch for a stopped visit's driver
+          (on the machine of U's record): it follows the chain to its newest run and kicks `run`'s unit only when
+          run's own checks would let it launch now (design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md)
 
 A run is continued when it ended success (exit 0) and either its item is still open with a `LEFT OPEN:` note written
 since the run began, or its brief is a lane (it says "lane" and bullets ticket ids) with tickets still open: the
@@ -1089,7 +1092,9 @@ def header(rec, p, now):
     role = item_packet.role_of(brief_of(rec), rec.get("env"))
     packet_hint = "" if role else (" and the ITEM PACKET below (no packet, or a part left out: `%s`)"
                                    % (item_packet.SHOW % p["target"]))
-    lines.append("This is a fresh session with no memory of the previous one. Your clone stands on origin/main. First "
+    lines.append("This is a fresh session with no memory of the previous one. Your clone stands on origin/main, with "
+                 "the previous run's unpublished work restored from its bundle when it left one (read `git status`; "
+                 "your record's clone_how says what came back). First "
                  "read `git log --oneline -15`%s; do not redo work that is already published. Then carry on from where "
                  "it stopped%s." % (packet_hint, ", as the progress record below says" if p.get("progress") else ""))
     return "\n".join(lines) + "\n" + ("\n" + progress_block(p.get("progress")) if p.get("progress") else "")
@@ -1509,6 +1514,67 @@ def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, state
     return p, line
 
 
+LIVE_STATUS = ("running", "launching")
+CHAIN_MAX = 50      # budget: danger=a continued_by loop between two records spins the step for ever; a chain of 15 ran (Ignition, 2026-12-03)
+
+
+def _is_live(rec):
+    """A run record whose unit is live: its status says running and the unit is not dead (detached_helper.killed)."""
+    if rec.get("status") not in LIVE_STATUS:
+        return False
+    try:
+        return not DH.killed(rec)
+    except Exception:  # noqa: BLE001  could not look at the unit: read as live, so nothing starts beside it
+        return True
+
+
+def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_dir=None, live=None):
+    """The tick's carry step for a stopped visit's driver (maturation_dispatch.carry_step; design/specs/
+    2026-12-13-tick-carries-stopped-visit-on/boundary.md). -> {act: live|started|waits|none, unit, why}. Follows
+    continued_by, then a later run of the same item, to the chain's newest run; a live one answers live. Otherwise it
+    asks run's own checks (continuation_switch, recheck, the account gate) and kicks the -continue step only when they
+    would let run launch now: run checks them again, and its fence stops a second start. Decides nothing of its own."""
+    now = now or time.time()
+    live = live or _is_live
+    rec = DH.read_record(unit, root)
+    if not rec:
+        return {"act": "none", "unit": unit, "why": "no record of %s on this machine" % unit}
+    seen = [unit]
+    while len(seen) < CHAIN_MAX:
+        nxt = rec.get("continued_by") or relaunched(rec, [rec.get("item")], now, root)
+        if not nxt or nxt in seen:
+            break
+        got = DH.read_record(nxt, root)
+        if not got:
+            return {"act": "none", "unit": nxt, "why": "%s was carried on as %s, whose record is not on this machine"
+                    % (rec["unit"], nxt)}
+        rec = got
+        seen.append(nxt)
+    u = rec["unit"]
+    via = "" if len(seen) == 1 else " (the chain %s)" % " -> ".join(seen)
+    if live(rec):
+        return {"act": "live", "unit": u, "why": "%s is live%s" % (u, via)}
+    p = rec.get("continue_plan") or {}
+    if p.get("act") != "continue":
+        return {"act": "none", "unit": u, "why": "%s%s: %s" % (u, via, p.get("why") or "its finish wrote no plan to carry "
+                                                                "it on (act %s)" % (p.get("act") or "none"))}
+    switch = continuation_switch(rec, p["target"], gates)
+    if switch:
+        return {"act": "waits", "unit": u, "why": "%s%s: %s" % (u, via, switch)}
+    why = recheck(rec, now, gates, root, reader)
+    if why and why.startswith("another continuation step"):
+        return {"act": "started", "unit": u, "why": "%s%s: %s" % (u, via, why)}
+    if why:
+        return {"act": "waits" if why.startswith(SWITCH_WAIT) else "none", "unit": u, "why": "%s%s: %s" % (u, via, why)}
+    hold = account_end_wait(now, plan_dir, carried=not needs_new_account_gate(p))
+    if hold:
+        return {"act": "waits", "unit": u, "why": "%s%s: the account gate: %s" % (u, via, hold)}
+    line = (kicker or kick)(rec, p)
+    if kick_started(line):
+        return {"act": "started", "unit": u, "why": "%s%s: %s" % (u, via, line)}
+    return {"act": "none", "unit": u, "why": "%s%s: %s" % (u, via, line)}
+
+
 def plan_again(rec, now=None):
     """`plan --again`: what plan decides for this finished run now, read-only (no record written, nothing launched).
     -> plan, or act none with why it could not plan."""
@@ -1526,11 +1592,19 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="the continuation unit's step (finish starts it)")
     r.add_argument("--unit", required=True)
+    c = sub.add_parser("carry", help="the tick's carry step for a stopped visit's driver: follow its chain, start its "
+                       "continuation step when run's own checks would let it launch now")
+    c.add_argument("--unit", required=True)
+    c.add_argument("--json", action="store_true", help="one JSON line (the tick reads it)")
     s = sub.add_parser("plan", help="read-only: what finish would plan for a finished run, from its record alone")
     s.add_argument("--unit", required=True)
     s.add_argument("--again", action="store_true", help="plan it again now with this code, read-only: the item from "
                    "this clone's ledger, the landing from origin/main; writes no record and launches nothing")
     a = ap.parse_args(argv)
+    if a.cmd == "carry":
+        x = carry(a.unit)
+        print(json.dumps(x) if a.json else "%s %s: %s" % (x.get("act"), x.get("unit"), x.get("why")))
+        return 0
     if a.cmd == "run":
         x = run(a.unit)
     elif a.again:

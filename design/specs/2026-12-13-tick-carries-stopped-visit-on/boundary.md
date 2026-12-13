@@ -1,0 +1,79 @@
+# BOUNDARY: the tick carries a stopped visit on, and the carry-on takes the stopped run's work, Design Version 0.1.0
+
+Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (the `visit_unfinished` branch of `decide_ingame`, `last_driver`,
+`carry_step`, `carry_on_act`, the `visit_last` fact of `add_ingame`, `visit_games`), `src/RimMandrake/rimflow/left_open_continue.py`
+(`carry`, the `carry` command, the fresh header's clone line), `src/RimMandrake/rimflow/detached_helper.py`
+(`continuation_restore`, `restore_continued_bundle`), `src/RimMandrake/Utils/maturation_now.py` (`runs_for_mods`) and
+`src/RimMandrake/rimflow/list_dispatch.py` (the free-game take of a live check or a judge).
+Line: `RIMMANDRAKE_CARRY_STOPPED_VISIT_ON_BY_TICK_RESTORE_ITS_BUNDLE`. Tests: each promise has a test of its name in
+`src/RimMandrake/rimflow/selftest_carry_stopped_visit.py`.
+
+## Why
+
+`design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md` left `visit_unfinished` as a pause for the
+Conductor: the tick on Archmagi could not tell "the host carries the stopped driver on" from "nobody carries it on". The
+Conductor chose at 11:55 AM PST 2026-12-13: the tick's own launch is the continuation of the visit's last driver
+(`left_open_continue` for that unit, on its host), whose own guard stops a second start. One decider of "may this unit
+continue" stays where it is, and no copy of the continuation state crosses machines (two stale copies stopped work twice
+on 2026-12-13: a 14-minute-old account gate row, and SteveDesktop's copy of a hold that Archmagi lifted on 2026-12-09).
+
+The records of that day:
+
+- **LeaningScrub visit 1.** Driver `...1797158619` on SteveDesktop was ended by the write-now stop `ct_000084`; its
+  record holds `continue_plan.act` `continue` with the stop carried, and no continuation started. The Conductor
+  relaunched it by hand as `...1797186343`. Its unlanded work was bundled at its clone's return and landed by hand
+  (297f228386): the fresh continuation's clone stood on origin/main without it.
+- **Ignition's scene port.** Run `...1797143692` returned its clone with an untracked
+  `design/concepts/Ignition/version/range_rehearsal.json` (an UNRUN rehearsal, "done: nothing"); the bundle
+  `20261213T071818Z-RIMMANDRAKE_PORT_IGNITION_SCENES_ONTO_QUIET_RANGE.det` on Archmagi was never restored.
+- **Pyrelands visit 2.** At 11:53 AM PST the tick read "nothing is live" while `...1797190723`, a work bundle's run on
+  `RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS`, drove the visit: `runs_for_mods` places no run the ticket
+  lane or a work bundle launched. A carry-on, or any launch, could then start a second driver beside it.
+- **The freed game.** At 11:34 AM PST the WreckedMachines scene-port ticket took ArchBig. The ticket lane takes a free
+  game for a live check with no reading of the mod visits that wait for one.
+
+Offline simulation: no. Each promise is a decision on records (run records, a continuation plan, the tick's reading) or
+one command's answer, and the tests give those as fixtures built from the records of 2026-12-13.
+
+## Promises
+
+- **the-tick-carries-the-last-driver-on.** At in-game acceptance, when a visit record has no exit block, nothing is
+  live, and the visit has a last driver (the newest in-game run since the visit opened, the tick's own or a hand run,
+  never a share run: the run on a second free game that takes a visit's undecided checks beside its live driver,
+  `design/specs/2026-11-28-visit-share-free-game/boundary.md`), the tick does not pause at `visit_unfinished`: the row reads `carry_on`, names the driver and the
+  machine whose record it is (its `host`, else this machine), and the tick starts that driver's carry step. A visit with
+  no driver run, or a tick with `ingame_enabled` false (the switch of every in-game launch), keeps the
+  `visit_unfinished` pause.
+- **the-step-answers-the-row.** The carry step's answer sets the row. `started` or `live`: `carried_on`, waiting on the
+  unit it names, no Needs Conductor line. `waits`: `carry_waits`, with the step's reason (a switch, the account gate),
+  no Needs Conductor line. `none` (no plan to carry on, an alarm, a run that handed its work over, a voided run), or a
+  step that could not be reached or read: `visit_unfinished`, its Needs Conductor line naming the step's reason. Could
+  not look is never "carried".
+- **the-carry-step-follows-the-chain.** `left_open_continue.py carry --unit U` reads U's record on its own machine and
+  follows `continued_by`, then any later run of the same item (a hand relaunch), to the newest run. A live newest run
+  answers `live` and starts nothing.
+- **the-continuation-guard-decides.** The carry step decides nothing of its own: it asks the continuation step's own
+  checks (`continuation_switch`, `recheck`, the account gate of `run`) and starts the `-continue` step unit (`kick`)
+  only when they would let `run` launch now. `run` checks them again at its start, and its fence (`continued_by`,
+  `continue_claim`, a later run of the item) stops a second start: two carry steps in a row start one continuation.
+- **a-lane-driver-of-the-visit-is-live.** Some runs are launched by the ticket lane or a work bundle. Such a run whose
+  item is an in-game visit item (`IN_GAME_VISIT` or `IN_GAME_ACCEPTANCE`) naming a mod is placed on that mod by its
+  item id. The tick then reads it live: no carry-on and no driver launch beside it, but a share run. Any other lane run
+  stays on no mod.
+- **a-continuation-restores-its-predecessor-s-bundle.** A continuation launched into a new clone (not a clone it was
+  given) restores the bundle its predecessor's clone return wrote (the predecessor record's `bundle`) before the run
+  starts, with `run_store.Effects.restore_bundle`; a resume into a fresh `.r` clone keeps its own session restore. The
+  run's `clone_how` says what came back and what did not; a missing bundle or a failed restore is said there, and the
+  bundle stays. The fresh header tells the run to read `git status` for it.
+- **a-free-game-goes-first-to-a-waiting-visit.** The ticket lane takes a free game for a live check or a judge only when
+  no mod's in-game visit waits for that game: the Maturation tick's last reading names each visit that is ready but for
+  a game (`bridge_held` with `games_full`, or `driver_busy`). A game such a visit waits for is left to the tick, and the
+  lane's row says which visit it waits behind. A reading that cannot be read leaves the lane free to take the game, and
+  the row says that it could not look.
+
+## What stays
+
+- Between mod visits, the advancing list's order decides who takes a freed game (owner's card 2026-11-17, "Which mod
+  gets the next run" -> "Pyrelands"; `prioritise`). This page changes only visit before ticket.
+- The one-driver rule: one live driver per game, one automatic run per visit; a continuation is the same driver carried
+  on, never a second automatic run.
