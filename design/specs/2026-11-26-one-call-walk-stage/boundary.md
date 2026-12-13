@@ -59,7 +59,9 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **a-hung-step.** A rebuild script that does not end in 2400 s, or a bridge phase that does not end in 6000 s: the hang
   guard stops it, `NOT READY ... (the hang guard)`, exit 2.
 - **a-silent-bridge.** A game whose bridge does not answer: exit 2, never READY.
-- **a-taste-call.** It does not judge what the captures show. A taste call on a capture is a judge's.
+- **a-taste-call.** The staging does not judge what the captures show. A fresh judge does, after the staging and
+  before READY: `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`. `--stage-only` skips that look and
+  prints `STAGED`, never READY.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -92,7 +94,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **an-explicit-station-number-stays-in-the-grid-key.** A subset can keep its original station numbers in the grid key.
   The stager refuses a number that is not a positive integer or repeats another station's number.
 - **a-logged-exception-is-found.** The first exception line of the cold load's Player.log is found; a clean log has none.
-- **no-step-names-a-model-door.** The stager names no model door (claude, codex, an API, a helper launcher).
+- **no-step-names-a-model-door.** The staging steps name no model door (claude, codex, an API, a helper launcher);
+  the one model call is the judged look after them (`walk_look.py`).
 - **the-model-watch-can-see.** The live acceptance's watch sees a claude child in the command's process tree, and sees
   none when there is none.
 - **the-acceptance-verdict-needs-every-row.** The acceptance is PASS only when every row below passes.
@@ -138,6 +141,8 @@ mod, at this station) and OPEN (one line for each deciding row that is not PASS,
 - **the-ready-line-counts-the-labels.** READY names the count of labels placed.
 
 ## Live acceptance (`walk_stage.py accept`, recorded in walk_stage_accept.json)
+
+The acceptance stages with `--stage-only`: it proves the staging, which starts no model; the judged look has its own page.
 
 Rows: `planted_exits_nonzero`, `planted_names_the_mod`, `real_exits_0_ready`, `read_save_loaded` (a fresh bridge read,
 another process: the save named and Playing), `read_paused`, `read_zero_hostiles`, `capture_per_station` (one picture

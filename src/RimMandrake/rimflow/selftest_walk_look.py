@@ -1,0 +1,496 @@
+#!/usr/bin/env python3
+"""selftest_walk_look.py - the promises of design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md, offline.
+
+No game and no model: the judge is a fake launch that writes a transcript and answers JSON. Each test is named for its
+promise.
+"""
+import contextlib
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import walk_look as WL  # noqa: E402
+
+FAILS = []
+
+
+def check(name, ok, detail=""):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", name, (": " + detail) if detail and not ok else ""))
+    if not ok:
+        FAILS.append(name)
+
+
+STATIONS = [
+    {"key": "ground_cords_modern", "mod": "M", "n": 1, "name": "ground_cords_modern", "rect": [16, 30, 18, 9],
+     "look": "Does the Modern live end match its cord colour?", "test_now": "Compare the blue cord and its live cut end.",
+     "open": ["SECRET_OPEN_LINE the fray is orange"]},
+    {"key": "shock_floor", "mod": "M", "n": 7, "name": "shock_floor", "rect": [154, 72, 20, 9],
+     "look": "Does the live floor zap?", "test_now": "Draft a colonist over each strip."},
+]
+
+
+def _folder(d, stations=STATIONS, drop=()):
+    """A capture folder as walk_stage writes it: look_stations.json and a picture for each planned tile, less `drop`."""
+    doc = WL.plan(stations, 250, 250)
+    for st in doc["stations"]:
+        for t in st["tiles"]:
+            if t["name"] in drop:
+                continue
+            p = os.path.join(d, t["file"])
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            _capture(p, t["rect"], doc["padding"])
+    WL.write_stations(d, doc)
+    return doc
+
+
+PPC = 8         # the fixtures' captures: 8 px a cell, shown to the fake judge at SHOW (a small picture, a fast test)
+SHOW = 16
+
+
+def _colour(i, j):
+    return ((i * 7) % 256, (j * 11) % 256, 90)
+
+
+def _capture(path, rect, padding):
+    """A capture picture of `rect` with `padding` cells around it, PPC px a cell, each cell coloured by its cell."""
+    from PIL import Image
+    x, z, w, h = rect
+    p = padding
+    im = Image.new("RGB", ((w + 2 * p) * PPC, (h + 2 * p) * PPC))
+    for i in range(x - p, x + w + p):
+        for j in range(z - p, z + h + p):
+            px, py = (i - (x - p)) * PPC, ((z + h + p) - 1 - j) * PPC
+            im.paste(_colour(i, j), (px, py, px + PPC, py + PPC))
+    im.save(path)
+
+
+class FakeJudge:
+    """A judge launch: reads every tile of the room (a transcript of Read calls) and answers `answer(doc, room)`."""
+
+    def __init__(self, answer, read_all=True, outside=None):
+        self.answer, self.read_all, self.outside, self.calls, self.keys = answer, read_all, outside, [], {}
+
+    def __call__(self, spec, prompt, resume=None):
+        self.calls.append({"spec": spec, "prompt": prompt, "resume": resume})
+        room = spec["cwd"]
+        lines = []
+        tiles = []
+        for root, _dirs, files in os.walk(room):
+            for f in sorted(files):
+                if f.endswith(".png"):
+                    tiles.append(os.path.join(root, f))
+        if not self.read_all:
+            tiles = tiles[:1]
+        if self.outside:
+            tiles.append(self.outside)
+        for i, p in enumerate(tiles):
+            lines.append({"type": "assistant", "timestamp": "2026-12-13T23:00:00Z",
+                          "message": {"id": "m%d" % i, "content": [
+                              {"type": "tool_use", "id": "u%d" % i, "name": "Read", "input": {"file_path": p}}]}})
+        tr = os.path.join(spec["cwd"] + ".transcript.jsonl")
+        with open(tr, "w", encoding="utf-8") as f:
+            f.write("\n".join(json.dumps(x) for x in lines) + "\n")
+        ans = self.answer(len(self.calls))
+        self.keys["sess-%d" % len(self.calls)] = set(re.findall(r"^station key: (.+)$", prompt, re.M)) or self.keys.get(
+            resume, set())
+        if isinstance(ans, dict):           # one judge per station: it answers for the station its prompt names
+            keys = set(re.findall(r"^station key: (.+)$", prompt, re.M)) or self.keys.get(resume, set())
+            ans = dict(ans, stations=[x for x in ans["stations"] if x.get("station") in keys])
+        return {"result": ans if isinstance(ans, str) else json.dumps(ans), "session_id": "sess-%d" % len(self.calls),
+                "transcript": tr, "usage": {"input_tokens": 10, "output_tokens": 5, "cache_read_input_tokens": 0,
+                                            "cache_creation_input_tokens": 0}, "modelUsage": {"claude-opus-5-5": {}}}
+
+
+def _route(*_a, **_kw):
+    return {"provider": "Claude", "model": "opus", "effort": "high", "bound": False}
+
+
+def _clean(doc):
+    return {"stations": [{"station": s["key"], "verdict": "CLEAN", "seen": "cords on sand", "checked": ["each cord end: ok"],
+                          "faults": []} for s in doc["stations"]]}
+
+
+def _judge(d, judge, **kw):
+    out = io.StringIO()
+    rooms = tempfile.mkdtemp(prefix="st_walk_look_rooms_")
+    try:
+        with contextlib.redirect_stdout(out), patch.object(WL, "_rooms", return_value=rooms), \
+                patch.object(WL, "SHOW_PPC", SHOW):
+            rec = WL.judge(d, mod="M", launch=judge, route=_route, workers=1, **kw)
+    finally:
+        shutil.rmtree(rooms, ignore_errors=True)
+    return rec, out.getvalue()
+
+
+def t_a_station_is_cut_into_close_tiles():
+    ts = WL.tiles([16, 124, 66, 40])
+    cells = set()
+    dup = 0
+    for x, z, w, h in ts:
+        for i in range(x, x + w):
+            for j in range(z, z + h):
+                dup += (i, j) in cells
+                cells.add((i, j))
+    want = {(i, j) for i in range(16, 82) for j in range(124, 164)}
+    check("a_station_is_cut_into_close_tiles",
+          cells == want and dup == 0 and all(w <= WL.CAPTURE_W and h <= WL.CAPTURE_H for _x, _z, w, h in ts)
+          and ts[0] == (16, 124, 12, 9) and len(ts) == 30, "%d tiles, dup %d, first %s" % (len(ts), dup, ts[:1]))
+    check("a_small_rect_is_one_tile", WL.tiles([3, 4, 5, 2]) == [(3, 4, 5, 2)], str(WL.tiles([3, 4, 5, 2])))
+    doc = WL.plan([dict(STATIONS[0], rect=[245, 30, 18, 9])], 250, 250)
+    check("a_tile_plan_cuts_the_rect_to_the_map",
+          [t["rect"] for t in doc["stations"][0]["tiles"]] == [[245, 30, 5, 9]],
+          str(doc["stations"][0]["tiles"]))
+
+
+def t_a_capture_is_cut_into_crops_shown_close():
+    """Each capture is cut into CROP_W x CROP_H-cell crops with up to one cell of border inside the capture, scaled to
+    SHOW_PPC: the crop's corner cells are the cells its rect names (screen-up is +z)."""
+    from PIL import Image
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_crop_") as d:
+        cap = os.path.join(d, "cap.png")
+        _capture(cap, [10, 20, 12, 9], 1)
+        got = WL.crops(cap, [10, 20, 12, 9], 1, d, "t00", show_ppc=SHOW)
+        c0 = got[0]
+        im = Image.open(os.path.join(d, c0["room"])).convert("RGB")
+        half = SHOW // 2
+        corners = (im.getpixel((half, half)), im.getpixel((im.width - half, im.height - half)))
+        check("a_capture_is_cut_into_crops_shown_close",
+              len(got) == 9 and c0["rect"] == [10, 20, 4, 3] and im.size == (6 * SHOW, 5 * SHOW)
+              and corners == (_colour(9, 23), _colour(14, 19)) and c0["ppc_seen"] == SHOW
+              and [c["rect"] for c in got][-1] == [18, 26, 4, 3],
+              "n=%d c0=%s size=%s corners=%s want=%s" % (len(got), c0, im.size, corners, (_colour(9, 23), _colour(14, 19))))
+
+
+def t_the_count_is_the_count_of_files():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d, drop=("t01_x28_z30",))
+        n_plan = sum(len(s["tiles"]) for s in doc["stations"])
+        got = WL.present(d, doc)
+        check("the_count_is_the_count_of_files", got["files"] == n_plan - 1 and got["planned"] == n_plan,
+              str({k: got[k] for k in ("files", "planned")}))
+        import walk_stage as WS
+        check("the_capture_line_counts_files_on_disk",
+              WS.capture_line({"a": os.path.join(d, "nope.png"), "b": doc["stations"][0]["tiles"][0]["path"]}, got)
+              .startswith("1 station picture(s) on disk"), WS.capture_line({"a": "/nope"}, got))
+
+
+def t_the_bridge_phase_takes_the_close_tiles():
+    """walk_stage._stage, with a fake game from the load to the end: one picture per station, the planned tiles of each
+    station (one withheld by the game), look_stations.json beside them, and the capture line counted on disk."""
+    import walk_stage as WS
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_bridge_") as d:
+        shots = os.path.join(d, "game_shots")
+        os.makedirs(shots)
+        asked = []
+
+        def call(tool, **kw):
+            if tool == "jawa/first_exception":
+                return {"state": "NONE_SEEN"}
+            if tool == "rimworld/load_game_ready":
+                return {"success": True}
+            if tool == "jawa/companion_handshake":
+                return {"game": {"programState": "Playing", "save": "S"}}
+            if tool == "jawa/list_things":
+                return {"success": True, "countMatched": 3}
+            if tool == "jawa/list_pawns":
+                return {"pawns": []}
+            if tool == "rimworld/get_game_info":
+                return {"ticksGame": 100}
+            if tool == "jawa/window_list_close":
+                return {"success": True, "windows": []}
+            if tool == "jawa/map_info":
+                return {"sizeX": 250, "sizeZ": 250}
+            if tool == "rimworld/screenshot_cell_rect":
+                root = float(kw.get("rootSize") or 24)
+                ppc = WL.CAPTURE_PPC * 0.5 * 24 / root        # the current zoom gives half the capture's px per cell
+                asked.append((kw["fileName"].split("_t")[0], kw["x"], kw["z"], kw["width"], kw["height"], ppc))
+                reply = {"success": True, "appliedRootSize": root, "paddedRect": {"width": kw["width"], "height": kw["height"]},
+                         "clipRect": {"width": kw["width"] * ppc, "height": kw["height"] * ppc}}
+                if kw["fileName"].startswith("walklook_") and "t01_x28_z30" in kw["fileName"]:
+                    return dict(reply, path=os.path.join(shots, "never_written.png"))
+                p = os.path.join(shots, kw["fileName"] + ".png")
+                with open(p, "wb") as f:
+                    f.write(b"png")
+                return dict(reply, path=p)
+            return {"success": True}
+
+        stations = [{"name": s["name"], "rect": s["rect"]} for s in STATIONS]
+        look = WS.look_entries({"stations": stations}, [dict(s, mod="M") for s in STATIONS])
+        job = {"do": "stage", "action": "load", "save": "S", "stations": stations, "mod": "M", "labels": [],
+               "look": look, "out": d}
+        res, steps = {"steps": []}, []
+        WS._stage(job, call, res, lambda name, what: steps.append((name, what)))
+        doc = json.load(open(os.path.join(d, WL.STATIONS_FILE), encoding="utf-8"))
+        planned = sum(len(s["tiles"]) for s in doc["stations"])
+        line = dict(steps).get("capture", "")
+        shot_tiles = [a for a in asked if a[0].startswith("walklook") and abs(a[5] - WL.CAPTURE_PPC * 0.5) > 1]
+        check("the_bridge_phase_takes_the_close_tiles",
+              res.get("ok") is True and planned == len(WL.tiles([16, 30, 18, 9])) + len(WL.tiles([154, 72, 20, 9]))
+              and res.get("tiles") == {"files": planned - 1, "planned": planned}
+              and line == "2 station picture(s) on disk; %d of %d close tile picture(s) on disk" % (planned - 1, planned)
+              and shot_tiles and all(abs(a[5] - WL.CAPTURE_PPC) < 1 for a in shot_tiles)
+              and shot_tiles[0][1:5] == (16 - WL.PADDING, 30 - WL.PADDING, WL.CAPTURE_W + 2 * WL.PADDING,
+                                         WL.CAPTURE_H + 2 * WL.PADDING)
+              and doc["stations"][0]["look"] == STATIONS[0]["look"]
+              and doc["stations"][0]["overview"] == "ground_cords_modern.png",
+              "res=%s line=%r asked=%s" % ({k: res.get(k) for k in ("ok", "step", "why", "tiles")}, line, asked))
+
+
+def t_an_absent_capture_is_a_staging_fault():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d, drop=("t01_x28_z30",))
+        rec, text = _judge(d, FakeJudge(lambda n: _clean(doc)))
+        check("an_absent_capture_is_a_staging_fault",
+              rec["state"] == WL.NOT_READY and any("staging: ground_cords_modern: tile t01_x28_z30 absent" in f
+                                                   for f in rec["lines"]), str(rec.get("lines")))
+
+
+def t_the_judge_sees_only_the_pictures_and_the_lines():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        with open(os.path.join(d, "walk_stage.json"), "w") as f:
+            f.write('{"secret": "SECRET_RECORD"}')
+        fj = FakeJudge(lambda n: _clean(doc))
+        rooms = tempfile.mkdtemp(prefix="st_walk_look_rooms_")
+        seen_rooms = []
+
+        def spy(spec, prompt, resume=None):
+            seen_rooms.append(sorted(os.path.relpath(os.path.join(r, f), spec["cwd"])
+                                     for r, _d, fs in os.walk(spec["cwd"]) for f in fs))
+            return fj(spec, prompt, resume)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), patch.object(WL, "_rooms", return_value=rooms), \
+                    patch.object(WL, "SHOW_PPC", SHOW):
+                WL.judge(d, mod="M", launch=spy, route=_route, workers=1)
+        finally:
+            shutil.rmtree(rooms, ignore_errors=True)
+        repo = os.path.realpath(WL.REPO)
+        want = [sorted("%s_c%02d_x%d_z%d.png" % (t["name"], k, c[0], c[1]) for t in s["tiles"]
+                       for k, c in enumerate(WL.tiles(t["rect"], WL.CROP_W, WL.CROP_H))) for s in doc["stations"]]
+        check("each_station_has_its_own_room_of_its_own_tiles",
+              seen_rooms == want and all(not os.path.realpath(c["spec"]["cwd"]).startswith(repo + os.sep)
+                                         for c in fj.calls), "%s want %s" % (seen_rooms, want))
+        prompt = fj.calls[0]["prompt"]
+        check("the_prompt_holds_look_and_test_now_and_no_open",
+              "Does the Modern live end match its cord colour?" in prompt and "Compare the blue cord" in prompt
+              and "Draft a colonist" not in prompt and "SECRET_OPEN_LINE" not in prompt and "SECRET_RECORD" not in prompt,
+              prompt[-400:])
+        argv = fj.calls[0]["spec"]["argv"]
+        check("the_judge_starts_cold_with_read_only",
+              "--resume" not in argv and "--fork-session" not in argv and all(c["resume"] is None for c in fj.calls)
+              and argv[argv.index("--allowedTools") + 1] == "Read", str(argv))
+        check("the_judge_env_holds_no_builder_vars",
+              not any(k.startswith(("RM_DETACHED_", "CLAUDE_CODE_", "RIMFLOW_")) for k in fj.calls[0]["spec"]["env"]),
+              str(fj.calls[0]["spec"]["env"]))
+        with open(os.path.join(d, "whole.png"), "wb") as f:
+            f.write(b"png whole")
+        doc["stations"][0]["overview"] = "whole.png"
+        WL.write_stations(d, doc)
+        fj = FakeJudge(lambda n: _clean(doc))
+        rec, _ = _judge(d, fj)
+        check("the_whole_station_picture_goes_with_its_tiles",
+              rec["state"] == WL.READY and "whole.png" in fj.calls[0]["prompt"].split("pictures:")[-1]
+              and "whole.png" not in fj.calls[1]["prompt"].split("pictures:")[-1], str(rec.get("lines")))
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d2:
+        doc2 = _folder(d2)
+        rec, _ = _judge(d2, FakeJudge(lambda n: _clean(doc2), outside="/etc/hostname"))
+        check("a_judge_that_read_outside_its_room_could_not_look",
+              rec["state"] == WL.COULD_NOT_LOOK and "outside" in rec["why"], str(rec.get("why")))
+
+
+def t_ready_only_with_every_verdict_and_no_fault():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        rec, _ = _judge(d, FakeJudge(lambda n: _clean(doc)))
+        check("ready_on_every_verdict_clean", rec["state"] == WL.READY and rec["faults"] == [], str(rec.get("lines")))
+
+        def one_fault(n):
+            a = _clean(doc)
+            a["stations"][0] = {"station": "ground_cords_modern", "verdict": "FAULT", "seen": "a cord",
+                                "checked": ["the cut end: wrong"], "faults": [{"tile": "t00_x16_z30_c00_x16_z30.png", "what": "the cut end is a bright stub"}]}
+            return a
+        rec, _ = _judge(d, FakeJudge(one_fault))
+        check("a_fault_is_not_ready",
+              rec["state"] == WL.NOT_READY and rec["faults"][0]["file"].endswith("t00_x16_z30.png")
+              and rec["faults"][0]["cells"] == [16, 30, 4, 3]
+              and "the cut end is a bright stub" in rec["faults"][0]["what"], str(rec.get("faults")))
+
+        def missing_station(n):
+            a = _clean(doc)
+            a["stations"] = a["stations"][:1]
+            return a
+        rec, _ = _judge(d, FakeJudge(missing_station))
+        check("a_station_with_no_verdict_is_not_ready",
+              rec["state"] == WL.COULD_NOT_LOOK and any("shock_floor" in x for x in rec["lines"]),
+              str(rec.get("lines")))
+
+        def wrong_tile(n):
+            a = _clean(doc)
+            a["stations"][1] = {"station": "shock_floor", "verdict": "FAULT", "seen": "x", "checked": ["mat: wrong"],
+                                "faults": [{"tile": "t00_x16_z30_c00_x16_z30.png", "what": "bad"}]}
+            return a
+        fj = FakeJudge(wrong_tile)
+        rec, _ = _judge(d, fj)
+        check("a_fault_on_another_stations_tile_is_asked_again_then_could_not_look",
+              rec["state"] == WL.COULD_NOT_LOOK and len(fj.calls) == 1 + 1 + WL._malformed_limit()
+              and "shock_floor" in rec["why"], "%s calls=%d" % (rec.get("why"), len(fj.calls)))
+
+        fj = FakeJudge(lambda n: "not json" if n == 1 else _clean(doc))
+        rec, _ = _judge(d, fj)
+        check("a_malformed_answer_is_asked_again",
+              rec["state"] == WL.READY and len(fj.calls) == 3 and fj.calls[1]["resume"] == "sess-1",
+              "%s calls=%d" % (rec.get("why"), len(fj.calls)))
+
+        def unchecked(n):
+            a = _clean(doc)
+            if n == 1:
+                a["stations"][0]["checked"] = []
+            return a
+        fj = FakeJudge(unchecked)
+        rec, _ = _judge(d, fj)
+        check("a_verdict_that_lists_no_checked_part_is_asked_again",
+              rec["state"] == WL.READY and len(fj.calls) == 3 and fj.calls[1]["resume"] == "sess-1",
+              "%s calls=%d" % (rec.get("why"), len(fj.calls)))
+
+        def one_fault_one_blind(n):
+            a = one_fault(n)
+            a["stations"][1]["verdict"] = "MAYBE"
+            return a
+        rec, _ = _judge(d, FakeJudge(one_fault_one_blind))
+        check("a_fault_still_shows_when_another_station_could_not_be_read",
+              rec["state"] == WL.NOT_READY and rec["faults"] and any("COULD NOT LOOK at shock_floor" in x
+                                                                    for x in rec["lines"]), str(rec.get("lines")))
+
+        fj = FakeJudge(lambda n: _clean(doc), read_all=False)
+        rec, _ = _judge(d, fj)
+        check("a_tile_the_judge_never_opened_is_not_ready",
+              rec["state"] != WL.READY and any("never opened" in x for x in rec["lines"]), str(rec.get("lines")))
+
+
+def t_the_verdicts_are_written_beside_the_captures():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+
+        def one_fault(n):
+            a = _clean(doc)
+            a["stations"][1] = {"station": "shock_floor", "verdict": "FAULT", "seen": "mats", "checked": ["mat: wrong"],
+                                "faults": [{"tile": "t01_x166_z72_c00_x166_z72.png", "what": "the mat is a grey square"}]}
+            return a
+        _judge(d, FakeJudge(one_fault))
+        try:
+            rec = json.load(open(os.path.join(d, WL.RECORD), encoding="utf-8"))
+            md = open(os.path.join(d, WL.TABLE), encoding="utf-8").read()
+        except (OSError, ValueError) as e:
+            check("the_verdicts_are_written_beside_the_captures", False, str(e))
+            return
+        check("the_verdicts_are_written_beside_the_captures",
+              rec["state"] == WL.NOT_READY and rec["model"] == "opus" and rec["session"] == "sess-1"
+              and isinstance(rec.get("tokens"), int) and rec["verdicts"]["shock_floor"]["verdict"] == "FAULT"
+              and "the mat is a grey square" in md and "| 7 |" in md, md[:300])
+
+
+def t_the_look_runs_under_the_walk_hold():
+    import judge_beside as JB
+    seen = {}
+
+    def router(req):
+        seen.update(req)
+        return {"provider": "Claude", "model": "opus", "effort": "high", "machine": None}
+    JB.route_judge_look("M", WL.KIND, binds=True, router_fn=router)
+    check("the_look_is_routed_as_an_offline_judge",
+          seen.get("needs") == "offline" and seen.get("stage") is None and "game" not in (seen.get("pins") or {}),
+          str(seen))
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        import control
+
+        def refuse(*_a, **_k):
+            raise AssertionError("the walk look read a control hold")
+        with patch.object(control, "blocked", side_effect=refuse):
+            rec, _ = _judge(d, FakeJudge(lambda n: _clean(doc)))
+        check("the_look_reads_no_hold_and_no_scene_file", rec["state"] == WL.READY, str(rec.get("why")))
+
+
+def t_the_stager_prints_ready_only_after_the_look():
+    import walk_stage as WS
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        R = WS.Run("M", "ArchBig", d)
+        R.letter = "a"
+
+        def fake_sh_factory(rc, rec):
+            def fake_sh(step, argv, timeout=WS.STEP_S):
+                fake_sh.argv = argv
+                if rec is not None:
+                    with open(os.path.join(d, WL.RECORD), "w", encoding="utf-8") as f:
+                        json.dump(rec, f)
+                return rc, "look printed this"
+            return fake_sh
+
+        fault_rec = {"state": WL.NOT_READY, "lines": ["FAULT station 1 ground_cords_modern: the end is a stub "
+                                                      "(tile look/01_ground_cords_modern/t00_x16_z30.png)"],
+                     "faults": [{"station": "ground_cords_modern"}]}
+        out = io.StringIO()
+        with patch.object(R, "sh", side_effect=fake_sh_factory(1, fault_rec)), contextlib.redirect_stdout(out):
+            try:
+                R.look()
+                stop = None
+            except WS.Stop as e:
+                stop = e
+        check("a_look_with_faults_is_not_ready",
+              stop is not None and stop.step == "look" and stop.code == WS.EX_FAULT and "1 fault" in stop.why
+              and "t00_x16_z30.png" in out.getvalue(), "%s %r" % (stop and (stop.step, stop.code, stop.why), out.getvalue()))
+        with patch.object(R, "sh", side_effect=fake_sh_factory(2, {"state": WL.COULD_NOT_LOOK, "why": "no route"})):
+            try:
+                R.look()
+                stop = None
+            except WS.Stop as e:
+                stop = e
+        check("a_look_that_could_not_finish_is_not_ready",
+              stop is not None and stop.code == WS.EX_BLIND and "COULD NOT LOOK" in stop.why, str(stop and stop.why))
+        with patch.object(R, "sh", side_effect=fake_sh_factory(0, {"state": WL.READY, "lines": [], "faults": []})):
+            try:
+                got = R.look()
+            except WS.Stop as e:
+                got = e
+        check("a_clean_look_lets_ready_print", isinstance(got, str) and "look READY" in got, str(got))
+        with patch.object(R, "sh", side_effect=fake_sh_factory(0, None)):
+            if os.path.exists(os.path.join(d, WL.RECORD)):
+                os.remove(os.path.join(d, WL.RECORD))
+            try:
+                got = R.look()
+            except WS.Stop as e:
+                got = e
+        check("a_look_that_wrote_no_record_is_not_ready", isinstance(got, WS.Stop) and got.code == WS.EX_BLIND, str(got))
+    src = open(os.path.join(UTILS, "walk_stage.py"), encoding="utf-8").read()
+    body = src.split("def stage_main(a):")[1].split("\ndef ")[0]
+    check("ready_is_printed_after_the_look_and_never_with_stage_only",
+          body.index("R.look()") < body.index('print("READY') and '"STAGED' in body, "")
+
+
+def main():
+    for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
+              t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
+              t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
+              t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look):
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run
+            import traceback
+            traceback.print_exc()
+            check(t.__name__[2:], False, "raised %s: %s" % (type(e).__name__, e))
+    print("selftest_walk_look: %s (%d fail)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

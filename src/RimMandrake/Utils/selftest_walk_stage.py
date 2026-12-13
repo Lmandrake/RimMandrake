@@ -128,6 +128,7 @@ def t_a_rebuild_runs_on_the_named_game():
             patch.object(W, "userdata", return_value=directory),
             patch.object(W, "_win", side_effect=str),
             patch.object(W, "guard_off", return_value="offline guard"),
+            patch.object(W.Run, "look", return_value="look READY (offline: selftest_walk_look.py tests the look)"),
             patch.object(W.Run, "phase", return_value={"ok": True, "save": "WALK_REBUILT"}) as phase,
         ):
             why = "the user's walk"

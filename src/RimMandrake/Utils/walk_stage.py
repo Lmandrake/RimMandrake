@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-r"""walk_stage.py - stage a mod's walk on a named game in ONE command, with no model call.
+r"""walk_stage.py - stage a mod's walk on a named game in ONE command; READY only after a fresh judge looked.
 
-    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY]
+    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY] [--stage-only]
     python3 src/RimMandrake/Utils/walk_stage.py accept <Mod> --game ArchSmall     the item's live acceptance, recorded
     python3 src/RimMandrake/Utils/walk_stage.py verify <Mod>                       read that record (the item's check)
     python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game ArchSmall [--rebuild] [--save NAME] [--despite-hold WHY]
@@ -32,17 +32,22 @@ The steps, each timed and printed as one `step` line:
             (`test_now`) and OPEN (each deciding test-table row that is not PASS, and `open`); the save READY names gets
             them in its sign sidecar. A station with no test_now is a `note:` line, never NOT READY; a stale test_now
             (the mod's source changed after the commit that wrote it) is named on the READY line.
-  capture   one picture per station of walk_stage.json, into the capture folder.
+  capture   one picture per station of walk_stage.json, into the capture folder, and close tiles of each station
+            (walk_look.plan: 12 x 9 cells at 96 px a cell, under look/); the count printed is the count of files on disk.
   exception the first exception of the session (jawa/first_exception, armed before the load of the kept save; a rebuild
             re-arms it at its own load step) and of Player.log after a
             launch. One exception is not READY.
+  look      a fresh judge (walk_look.py judge) reads the close tiles of every station with its LOOK and TEST NOW lines;
+            an absent tile, a station with no verdict or one fault is NOT READY, each fault named with its tile, and
+            the verdicts go beside the captures (walk_look.json, walk_look.md). --stage-only skips this step and ends
+            on `STAGED`, never READY. Page: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md.
 The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | grid key <file> |
 labels <n> placed[; <k> note(s) above][; <Mod> TEST NOW is stale: ...] | ... | guard OFF ...` with
 exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release), or
 `NOT READY <Mod> on <game>: <step>: <why>` with exit 1 (a fault), 2 (could not look) or 75 (the game is held).
 
 Bridge calls run in python.exe (RimBridge binds Windows loopback; WSL2 has no route), as a child of this process:
-`walk_stage.py --bridge-phase <job.json>`. No step starts a model: nothing here calls claude, codex or an API.
+`walk_stage.py --bridge-phase <job.json>`. No staging step starts a model; the look step is the one model call.
 Selftest: selftest_walk_stage.py.
 """
 import argparse
@@ -76,6 +81,9 @@ REBUILD_S = 2400
 # budget: danger=a bridge phase that never returns holds the lock for ever; measured need about 60 s (load, sweep, 38
 # budget: captures); 10x and more, plus the rebuild's own
 PHASE_S = 3600 + REBUILD_S
+# budget: danger=a judge look that never returns holds the game's lock for ever; each ask has its own time_budget.JUDGE_S
+# budget: hang guard, and up to 1 + judge.malformed_limit (2) asks run: four of them bound the whole
+LOOK_S = 4 * time_budget.JUDGE_S
 
 
 def deploy_args(mods, folded=None, root=REPO):
@@ -619,6 +627,29 @@ def labels_part(placed, notes, stale):
     return part + "".join("; " + x for x in ([stale] if isinstance(stale, str) else stale or []) if x)
 
 
+def capture_line(shots, have):
+    """-> the capture step's line, counted on disk: the station pictures that exist, then the look's tile pictures that
+    exist of those planned (2026-12-13: the count must be the count of picture files, never of the calls' answers)."""
+    on_disk = sum(1 for p in (shots or {}).values() if p and os.path.isfile(p))
+    return "%d station picture(s) on disk; %d of %d close tile picture(s) on disk" % (
+        on_disk, (have or {}).get("files", 0), (have or {}).get("planned", 0))
+
+
+def look_entries(cfg, labels, joint=False):
+    """-> the look's station list for the bridge phase: each station's key, mod, number, name, rect, LOOK and TEST NOW
+    (from its label). Nothing else of the walk goes to the judge: no OPEN line, test row or note."""
+    by = {(l.get("mod"), l.get("name")): l for l in labels or []}
+    by_name = {l.get("name"): l for l in labels or []}
+    out = []
+    for i, s in enumerate(cfg["stations"], 1):
+        l = by.get((s.get("mod"), s["name"])) or (by_name.get(s["name"]) if not joint else None) or {}
+        out.append({"key": "%s/%s" % (s["mod"], s["name"]) if joint and s.get("mod") else s["name"],
+                    "mod": s.get("mod") or l.get("mod"), "n": s.get("n") or s.get("number") or l.get("n") or i,
+                    "name": s["name"], "rect": list(s["rect"]), "look": l.get("look") or "",
+                    "test_now": l.get("test_now") or "", "joint": bool(joint)})
+    return out
+
+
 def summary(rows):
     return "\n".join("step %-9s %6.1fs  %s" % (r["step"], r["s"], r["what"]) for r in rows)
 
@@ -801,6 +832,7 @@ class Run:
         self.row("decide", "%s %s: %s" % (action, name or "", why))
         job = stage_job(cfg, action, name, self.mod, game=self.game, despite=self.despite)
         job["labels"] = getattr(self, "labels", None) or []
+        job["look"] = look_entries(cfg, job["labels"], joint=bool(self.mods))
         t0 = time.time()
         r = self.phase(job)
         self.phase_result = r
@@ -833,6 +865,33 @@ class Run:
             if ex:
                 raise Stop("exception", "the cold load logged an exception: %s" % ex)
         return r
+
+    # look ---------------------------------------------------------------------------------------------------------
+    def look(self):
+        """The judge's look at the close tiles (walk_look.py, a separate process: the staging above starts no model).
+        -> the READY line's look part; Stop("look") with each fault printed first (exit 1), or COULD NOT LOOK (exit 2)."""
+        rc, text = self.sh("look", [sys.executable, os.path.join(RIMFLOW, "walk_look.py"), "judge", self.out,
+                                    "--mod", self.mod], timeout=LOOK_S)
+        with open(os.path.join(self.out, "walk_look.log"), "w", encoding="utf-8") as f:
+            f.write(text)
+        try:
+            with open(os.path.join(self.out, "walk_look.json"), encoding="utf-8") as f:
+                rec = json.load(f)
+        except (OSError, ValueError) as e:
+            raise Stop("look", "COULD NOT LOOK: the look wrote no record (exit %d): %s; %s" % (
+                rc, e, " | ".join(text.strip().splitlines()[-3:])), EX_BLIND)
+        table = _win(os.path.join(self.out, "walk_look.md"))
+        state = rec.get("state")
+        if state == "READY" and rc == 0:
+            self.row("look", "a fresh judge (%s) looked at every tile: no fault" % rec.get("model"))
+            return "look READY (%s)" % table
+        for line in rec.get("lines") or []:
+            print(line, flush=True)
+        if state == "NOT READY":
+            n = len(rec.get("faults") or [])
+            raise Stop("look", "%d fault(s) a fresh judge saw, %d line(s) in all (above; %s)" % (
+                n, len(rec.get("lines") or []), table), EX_FAULT)
+        raise Stop("look", "COULD NOT LOOK: %s (%s)" % (rec.get("why") or "exit %d" % rc, table), EX_BLIND)
 
 
 def _win(p):
@@ -917,6 +976,12 @@ def stage_main(a):
         R.deploy()
         R.game_up()
         r = R.stage(cfg)
+        if getattr(a, "stage_only", False):
+            _write_record(out, R, ok=True, result=r)
+            print("STAGED %s on %s (no look; never shown to him as READY): save %s | captures %s" % (
+                a.mod, game, r.get("save"), _win(out)), flush=True)
+            return EX_OK
+        looked = R.look()
         guard = guard_off(letter)
     except Stop as e:
         fe = (getattr(R, "phase_result", None) or {}).get("first_exception")
@@ -932,9 +997,9 @@ def stage_main(a):
         f.write(grid_key_md(R.grid, r.get("save"), R.labels))
     for note in R.notes:
         print("note: %s" % note, flush=True)
-    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %s | %.0f s | %s" % (
+    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %s | %s | %.0f s | %s" % (
         a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk),
-        labels_part(r.get("labels") or 0, R.notes, R.stale), total, guard), flush=True)
+        labels_part(r.get("labels") or 0, R.notes, R.stale), looked, total, guard), flush=True)
     return EX_OK
 
 
@@ -1124,7 +1189,37 @@ def _stage(job, call, res, step):
         res["captures"] = shots
         if missing:
             fail("capture", "%d station(s) gave no picture: %s" % (len(missing), ", ".join(missing[:6])), blind=True)
-        step("capture", "%d stations captured" % len(shots))
+        # the close captures for the judge's look (walk_look.py; design/specs/2026-12-13-walk-needs-a-judged-look): each
+        # station shot in tiles of at most CAPTURE_W x CAPTURE_H cells at a measured CAPTURE_PPC px a cell
+        # (modcheck/play_zoom.py: a probe learns the zoom, each shot is checked on its reply), which walk_look cuts into
+        # the crops its judge reads; each station's own picture goes to its judge as the whole view. A tile that is not
+        # shot stays absent: walk_look reads it as a staging fault, never a pass.
+        import walk_look as WL
+        mc = os.path.join(HERE, "modcheck")
+        if mc not in sys.path:
+            sys.path.insert(0, mc)
+        import play_zoom
+        entries = [dict(e, overview=os.path.relpath(shots[e["key"]], job["out"]).replace("\\", "/"))
+                   if e.get("key") in shots else e for e in job.get("look") or []]
+        doc = WL.plan(entries, sx, sz)
+        cal, session = play_zoom.Calibration(), _Session(call)
+        for st in doc["stations"]:
+            for t in st["tiles"]:
+                fname = "walklook_%s_%s_%d" % (re.sub(r"\W+", "_", st["key"]), t["name"], time.time_ns() // 1000000)
+                try:
+                    src = play_zoom.local_path(play_zoom.shoot(session, cal, t["rect"], WL.PADDING, WL.CAPTURE_PPC, fname,
+                                                               _TileFail))
+                except _TileFail as e:
+                    t["error"] = str(e)[:200]
+                    continue
+                dst = os.path.join(job["out"], t["file"])
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                if src and os.path.exists(src):
+                    shutil.copyfile(src, dst)
+        WL.write_stations(job["out"], doc)
+        have = WL.present(job["out"], doc)
+        res["tiles"] = {k: have[k] for k in ("files", "planned")}
+        step("capture", capture_line(shots, have))
         c = call("rimworld/get_game_info").get("ticksGame")
         if c != b:
             fail("pause", "the game moved during the captures: tick %s -> %s" % (b, c))
@@ -1140,6 +1235,20 @@ def _stage(job, call, res, step):
         res["ok"] = True
     except _Done:
         pass
+
+
+class _TileFail(Exception):
+    """play_zoom.shoot's failure: a tile it could not shoot at the measured zoom stays absent (a staging fault)."""
+
+
+class _Session(object):
+    """play_zoom.shoot's session over the bridge phase's call(tool, **kw)."""
+
+    def __init__(self, call):
+        self._call = call
+
+    def call(self, tool, **kw):
+        return self._call(tool, **kw)
 
 
 class _Done(Exception):
@@ -1330,7 +1439,7 @@ def accept_main(a):
     rc, text, model = _watched(me + ["--spec", sp, "--out", os.path.join(d, "planted")], os.path.join(d, "planted.log"))
     rec["planted"] = {"exit": rc, "names_mod": "mandrake.rm.walkstageplantedmissing" in text.splitlines()[-1] if text else False,
                       "last": (text.strip().splitlines() or [""])[-1], "model_processes": model}
-    rc, text, model = _watched(me + (["--rebuild"] if a.rebuild else []), os.path.join(d, "real.log"))
+    rc, text, model = _watched(me + ["--stage-only"] + (["--rebuild"] if a.rebuild else []), os.path.join(d, "real.log"))
     last = (text.strip().splitlines() or [""])[-1]
     if rc == EX_HELD:                           # the game was taken between the caller's look and the claim: no record
         print("ACCEPT %s: COULD NOT RUN, %s is held: %s" % (a.mod, a.game, last))
@@ -1389,7 +1498,7 @@ def verdict(rec, cfg):
     rows = [
         ("planted_exits_nonzero", p.get("exit") not in (None, 0)),
         ("planted_names_the_mod", bool(p.get("names_mod"))),
-        ("real_exits_0_ready", r.get("exit") == 0 and str(r.get("last", "")).startswith("READY")),
+        ("real_exits_0_ready", r.get("exit") == 0 and str(r.get("last", "")).startswith(("READY", "STAGED"))),
         ("read_save_loaded", bool(rd.get("save")) and rd.get("programState") == "Playing"),
         ("read_paused", rd.get("paused") is True),
         ("read_zero_hostiles", rd.get("hostiles") == 0),
@@ -1511,6 +1620,8 @@ def main(argv=None):
     ap.add_argument("--out", default=None, help="the capture folder (default: <data root>/showings/walk_stage_<Mod>_<time>)")
     ap.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
                     help="stage onto a game held by `pipe off game:<g>`, on purpose: why")
+    ap.add_argument("--stage-only", action="store_true",
+                    help="stage with no judge's look and print STAGED, never READY (the stager's own acceptance)")
     return stage_main(ap.parse_args(argv))
 
 

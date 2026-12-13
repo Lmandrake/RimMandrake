@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_walk_look.py",
+  "seconds": 10,
+  "inputs": [
+    "design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md",
+    "src/RimMandrake/rimflow/walk_look.py",
+    "src/RimMandrake/Utils/walk_stage.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/Utils/modcheck/play_zoom.py"
+  ],
+  "_why": "RIMMANDRAKE_GIVE_NO_WALK_TO_HIM_BEFORE_A_JUDGE_LOOKED_CLOSE: a walk is READY only after a judged look"
+}
