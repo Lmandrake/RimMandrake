@@ -2409,7 +2409,8 @@ def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, ord
         if stop is not None and stopped is None and now - since >= bound:
             why_stop = ("account end on %s: %s is at its end (%s%% left, line %s%%) and its switch to %s waited %s for "
                         "its runs (%s); write where you are and end" % (
-                            name, account, g(d.get("pct_left")), g(d.get("line")), nxt, dur(now - since), bwhy))
+                            name, account, "?" if d.get("pct_left") is None else g(d.get("pct_left")),
+                            "?" if d.get("line") is None else g(d.get("line")), nxt, dur(now - since), bwhy))
             ok, words = stop(m["ssh"], units, why_stop)
             if ok:
                 end.update(stopped_at=iso(now), stop=words, stop_units=units)

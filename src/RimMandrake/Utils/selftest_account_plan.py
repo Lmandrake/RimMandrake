@@ -3299,8 +3299,36 @@ def t_scan_cli_gathers_only_when_needed():
               (rc, srows.call_count, buf.getvalue()[:120]))
 
 
+def t_scan_machine_switch_handles_unmeasured_stop():
+    n = "scan_machine_switch_handles_unmeasured_stop"
+    pw = copy.deepcopy(BASE)
+    pw["steps"][AP.find_step(pw, "steven")]["when"] = "clock < 00:00"    # steven past its step window (rl is None)
+    pw["machines"] = {"box2": {"ssh": "box2-wsl"}}
+    fresh(pw)
+    # steven is unmeasured with last_left=None; system can take over
+    rows = {"system": R(80, 110), "lukas": R(60, 120)}
+    f = F("lukas", rows, burn_h=2.0)
+    nt = AP.machine_notice(pw, f, "steven", NOW, "box2")
+    prev = {"end": {"account": "steven", "since": AP.iso(NOW - 3 * 3600), "ordered_at": AP.iso(NOW - 3 * 3600)}}
+    stops = []
+    try:
+        sw = AP.machine_switch(
+            pw, f, NOW, "box2", pw["machines"]["box2"], "steven", nt, prev,
+            runs_of=lambda ssh: (["rm-detached-1.service"], None),
+            switch=lambda ssh, name, nxt: (True, "ok"),
+            order=lambda ssh, units, text: (True, "ordered"),
+            stop=lambda ssh, units, why: (stops.append((ssh, units, why)) or (True, "stopped")),
+        )
+    except TypeError as exc:
+        check(n + ": past-window unmeasured stop does not crash on round(None)", False, repr(exc))
+    else:
+        check(n + ": past-window unmeasured stop issues write-now stop with ?% left",
+              len(stops) == 1 and "?% left" in stops[0][2] and sw and sw.get("end", {}).get("stopped_at") == AP.iso(NOW),
+              (stops, sw))
+
+
 def main():
-    for t in (t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
