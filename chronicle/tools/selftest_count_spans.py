@@ -107,6 +107,11 @@ def main():
         with open(os.path.join(home_scratch, "s3.jsonl"), "w") as fh:
             fh.write(line(type="user", timestamp="2026-08-20T21:00:00Z", cwd="/home/mandrake/ClaudeWork/scratch/deck",
                           entrypoint="sdk-cli", message={"role": "user", "content": "review a deck"}))
+        storage_scratch = os.path.join(proj, "-mnt-d-ClaudeWork-scratch-probe")
+        os.makedirs(storage_scratch)
+        with open(os.path.join(storage_scratch, "s4.jsonl"), "w") as fh:
+            fh.write(line(type="user", timestamp="2026-08-20T21:00:00Z", cwd="/mnt/d/ClaudeWork/scratch/probe",
+                          entrypoint="sdk-cli", message={"role": "user", "content": "judge a probe"}))
 
         idx = os.path.join(tmp, "sessions_t.jsonl")
         out = sh(tmp, sys.executable, TOOL, "index-sessions", "--projects", proj, "--host", "testhost")
@@ -115,8 +120,11 @@ def main():
         recs = [json.loads(x) for x in out.splitlines()]
         summ = [r for r in recs if r.get("_summary")][0]
         sess = [r for r in recs if not r.get("_summary")]
-        check(len(sess) == 1 and summ["sessions_of_other_projects"] == 2, "other projects' sessions are left out (%r)" % summ)
-        s = sess[0]
+        by_id = {r["session"]: r for r in sess}
+        check(set(by_id) == {"s1", "s4"} and summ["sessions_of_other_projects"] == 2,
+              "this project's sessions (including storage-root scratch) kept, other projects' left out (%r, %r)" % (
+                  sorted(by_id), summ))
+        s = by_id["s1"]
         check(len(s["human"]) == 1, "one human turn, the wake prompt and tool result are not (%r)" % s["human"])
         row = s["tok"]["2026-08-20"]["claude-opus-5-5"]
         check(row == [10, 0, 100, 1000, 50, 1], "usage counted once per message id (%r)" % row)
