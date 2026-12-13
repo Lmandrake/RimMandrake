@@ -59,6 +59,10 @@ def pixels(mod: str, name: str):
     return [p for p in read_png_rgba(path) if p[3] >= VISIBLE]
 
 
+def strip_comments(src: str) -> str:
+    return re.sub(r"//[^\n]*|/\*.*?\*/", "", src, flags=re.S)
+
+
 def check_source(mod: str) -> None:
     body = draw_source(mod)
     check("MicroSparks" not in body, "own art: EmberGlow draws no vanilla MicroSparks picture")
@@ -76,11 +80,33 @@ def check_source(mod: str) -> None:
     check("Graphics.DrawMesh(" in body, "own colours: EmberGlow draws each ember with Graphics.DrawMesh")
     # Danger guarded: PositionOf holds the shared wind drift of every tick alike, so a tail drawn from PositionOf(t - n) to
     # PositionOf(t) shows the scatter only and points any way under a gale (live look, ArchBig, 2026-12-12: a fresh judge
-    # found 33 of 79 embers with tails pointing into an east gale). The tail and the smoke take TrailPosition, which adds
-    # back the drift flown (kernel case embers/trail_follows_the_path_flown_wind_drift_included).
-    check("TrailPosition(fl, t, TailTicks" in body and "TrailPosition(fl, t, SmokeTicks" in body
-          and "PositionOf(fl, Math.Max(fl.LaunchedTick" not in body,
-          "streamer: the tail and the smoke trail the path flown, wind drift included (TrailPosition, not two PositionOf points)")
+    # found 33 of 79 embers with tails pointing into an east gale). The tail and the smoke take TrailPosition with the live
+    # wind sampled via windAt (kernel case embers/trail_follows_the_path_flown_wind_drift_included), pass tail before head
+    # to AddStreak, and RM_IgnitionMapComponent passes WindAt into EmberGlow.
+    glow = strip_comments(method(body, "public static void EmberGlow("))
+    m_cb = re.search(r"Func<[^,>]+,\s*WindSample>\s+(\w+)", glow)
+    m_wind = m_cb and re.search(r"\bWindSample\s+(\w+)\s*=\s*" + re.escape(m_cb.group(1)) + r"\s*\(", glow)
+    wind_var = m_wind.group(1) if m_wind else None
+    m_head = re.search(r"\bVector3\s+(\w+)\s*=\s*DrawPoint\(\s*p\s*\)", glow)
+    m_tail = wind_var and re.search(
+        r"\bVector3\s+(\w+)\s*=\s*DrawPoint\(\s*embers\.TrailPosition\(\s*fl\s*,\s*t\s*,\s*TailTicks\s*,\s*"
+        + re.escape(wind_var) + r"\s*\)\s*\)", glow)
+    m_smoke = wind_var and re.search(
+        r"\bVector3\s+(\w+)\s*=\s*DrawPoint\(\s*embers\.TrailPosition\(\s*fl\s*,\s*t\s*,\s*SmokeTicks\s*,\s*"
+        + re.escape(wind_var) + r"\s*\)\s*\)", glow)
+    check(bool(m_tail and m_smoke) and "PositionOf(fl, Math.Max(fl.LaunchedTick" not in glow,
+          "streamer: the tail and the smoke trail the path flown using the windAt sample (TrailPosition, not two PositionOf points)")
+    tail_order = bool(m_head and m_tail and re.search(
+        r"\bAddStreak\(\s*glowMatrices\[TailPicture\]\s*,\s*" + re.escape(m_tail.group(1))
+        + r"\s*,\s*" + re.escape(m_head.group(1)) + r"\s*,", glow))
+    smoke_order = bool(m_head and m_smoke and re.search(
+        r"\bAddStreak\(\s*glowMatrices\[SmokePicture\]\s*,\s*" + re.escape(m_smoke.group(1))
+        + r"\s*,\s*" + re.escape(m_head.group(1)) + r"\s*,", glow))
+    check(tail_order and smoke_order,
+          "streamer: EmberGlow passes tail/smoke before head to AddStreak so streaks trail behind the head")
+    comp = strip_comments(open(os.path.join(mod, "Source", "Game", "RM_IgnitionMapComponent.cs"), encoding="utf-8").read())
+    check(re.search(r"\bRM_IgnitionDraw\.EmberGlow\([^;]*,\s*WindAt\s*\)", comp) is not None,
+          "streamer: RM_IgnitionMapComponent passes WindAt to RM_IgnitionDraw.EmberGlow")
 
 
 STREAK_PROBE = r"""
