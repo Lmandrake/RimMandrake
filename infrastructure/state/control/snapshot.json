@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797197654.562002,
+ "last_act_at": 1797202026.0388374,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 1001,
+ "rev": 1002,
  "schema": 1,
- "sent_at": 1797198019.8641045,
- "sent_at_utc": "2026-12-13T21:40:19Z",
+ "sent_at": 1797202521.3458924,
+ "sent_at_utc": "2026-12-13T22:55:21Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -835,16 +835,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_001001",
-   "at_pacific": "2026-12-13 01:34:14 PM PST",
-   "date": "2026-12-13",
-   "layer": "control",
-   "said": "Yes, I can walk now. Want to put two walks on Archmagi for me now? Your choice.",
-   "scope": "game:a",
-   "until": null,
-   "why": "the user's walk"
-  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
