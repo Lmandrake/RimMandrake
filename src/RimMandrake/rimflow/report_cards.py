@@ -895,8 +895,17 @@ def git_touched(root, paths):
             return PR.could_not_look("git status of declared reads failed: %s" % e)
         if unversioned.returncode != 0:
             return PR.could_not_look("git status of declared reads exited %s" % unversioned.returncode)
-        return any(line.startswith(("??", "!!")) for line in unversioned.stdout.splitlines())
+        return any(line.startswith(("??", "!!")) and not _bytecode_cache(line[3:])
+                   for line in unversioned.stdout.splitlines())
     return touched
+
+
+def _bytecode_cache(path):
+    """True for a Python bytecode cache (`__pycache__/` and what it holds, a `.pyc` file): the interpreter writes it
+    beside any script that a test imports, and no card's exit reads it. Counted as an unversioned input it opened a
+    completed card on every later commit (2026-12-12: 216 completion commits in 3 hours on two mods)."""
+    p = path.strip().strip('"').rstrip("/")
+    return "__pycache__" in p.split("/") or p.endswith(".pyc")
 
 
 def read_states(root, mod, rec=None, tt=None, red=None, built=None):

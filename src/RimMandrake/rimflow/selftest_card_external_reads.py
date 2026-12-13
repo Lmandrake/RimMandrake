@@ -63,6 +63,23 @@ class Cases(unittest.TestCase):
         (self.root/'.gitignore').write_text('*.sdk\n')
         for path in (str(untracked), 'generated.cs', str(ignored), 'engine.sdk'):
             self.assertIs(self.delta([path])(self.a, self.b), True)
+    def test_python_bytecode_cache_under_a_declared_folder_is_not_an_input(self):
+        # 2026-12-12: the dispatcher clone held ignored __pycache__ folders under declared read folders
+        # (src/RimMandrake/WreckedMachines/__pycache__/). Each one read as an unversioned input, so a completed card
+        # read open on every later commit, the program completed it again, and that commit opened the other mod's
+        # card: 216 completion commits in 3 hours (WreckedMachines Blind challenge, ExplosiveKnockback Offline build).
+        (self.root/'.gitignore').write_text('__pycache__/\n*.pyc\n')
+        self.git('add', '-A'); self.git('commit', '-qm', 'ignore bytecode')
+        base = self.git('rev-parse', 'HEAD').strip()
+        (self.root/'unrelated2.txt').write_text('unrelated')
+        self.git('add', '-A'); self.git('commit', '-qm', 'unrelated change two')
+        head = self.git('rev-parse', 'HEAD').strip()
+        cache = self.root/'src/__pycache__'; cache.mkdir(); (cache/'tool.cpython-314.pyc').write_bytes(b'x')
+        (self.root/'src/loose.pyc').write_bytes(b'x')
+        self.assertIs(self.delta(['src'])(base, head), False)
+        self.assertIs(self.delta(['src/core.cs', 'src'])(base, head), False)
+        (self.root/'src/generated.cs').write_text('unversioned source beside the cache')
+        self.assertIs(self.delta(['src'])(base, head), True)
     def test_linked_input_is_not_mistaken_for_versioned_content(self):
         link = self.root/'linked.cs'; link.symlink_to(self.native)
         self.git('add', 'linked.cs'); self.git('commit', '-qm', 'tracked link')
@@ -98,7 +115,7 @@ class Cases(unittest.TestCase):
 
 
 def t_external_reads_stay_open():
-    return unittest.TestSuite(Cases(name) for name in ('test_external_source_is_conservatively_touched', 'test_present_untracked_and_ignored_inputs_are_not_carried', 'test_linked_input_is_not_mistaken_for_versioned_content'))
+    return unittest.TestSuite(Cases(name) for name in ('test_external_source_is_conservatively_touched', 'test_present_untracked_and_ignored_inputs_are_not_carried', 'test_python_bytecode_cache_under_a_declared_folder_is_not_an_input', 'test_linked_input_is_not_mistaken_for_versioned_content'))
 def t_versioned_reads_use_the_real_delta():
     return unittest.TestSuite(Cases(name) for name in ('test_absolute_internal_paths_follow_the_actual_diff', 'test_empty_and_missing_managed_folders_are_not_the_whole_tree', 'test_unknown_refs_stay_could_not_look_for_every_read_class', 'test_git_failure_is_not_converted_to_a_reread', 'test_different_native_drives_are_external_not_a_crash'))
 def t_current_completion_and_unknowns_keep_their_contract():
