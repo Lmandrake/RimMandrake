@@ -1342,8 +1342,12 @@ def host_games(cfg):
 
 
 def host_switch_refusal(game):
-    """-> why another machine's game takes no mod's visit driver now (the host work switch puts its machine on pipeline
-    work only: his switch, host_work_switch.py), or None. A switch file that cannot be read reads switched."""
+    """-> why another machine's game takes no mod's visit driver now, or None: the host work switch puts its machine on
+    pipeline work only (his switch, host_work_switch.py), or the user closed its machine to new launches
+    (machine_closed.py; a control store that cannot be read closes it). A switch file that cannot be read reads
+    switched. The tick picks a game here before any router decision, so the user's hold on a machine is read here too:
+    2026-12-12 4:39 PM PST the tick started WreckedMachines's in-game visit 1 on SteveDesktop while it was closed for
+    its disk reconfiguration."""
     far = _GN.elsewhere(game)
     if not far:
         return None
@@ -1353,7 +1357,8 @@ def host_switch_refusal(game):
     if HWS.switched(name):
         return ("the host work switch puts %s on pipeline work only, so no mod's visit driver goes there "
                 "(python3 src/RimMandrake/rimflow/host_work_switch.py show)" % name)
-    return None
+    import machine_closed as MC
+    return MC.closed_texts().get(name)
 
 
 def steve_feed_off():

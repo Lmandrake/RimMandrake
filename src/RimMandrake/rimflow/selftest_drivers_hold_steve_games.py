@@ -103,6 +103,33 @@ def t_the_host_switch_keeps_drivers_off_steve():
             and "pipeline work only" in why)
 
 
+def t_a_closed_machine_keeps_drivers_off_steve():
+    """The user's hold on a machine (machine_closed.py) binds the tick's own pick of a game: a mod's visit driver never
+    goes to a closed SteveDesktop. Measured 2026-12-12 4:39 PM PST: with SteveDesktop closed for its disk
+    reconfiguration and both Archmagi games held, the tick started WreckedMachines's in-game visit 1 on SteveDesktop
+    (rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797122339). With the hold lifted the same tick
+    launches there again."""
+    import machine_closed as MC
+    T.arch_held()
+    text = MC.text({"machine": "SteveDesktop", "reason": "its disks are being reconfigured", "ends_when": "he lifts it",
+                    "date": "2026-12-12", "said": "do NOT launch anything else on SteveDesktop"})
+    W["launched"] = []
+    with patch.object(MC, "closed_texts", lambda p=None: {"SteveDesktop": text}):
+        row, _kw = launched_row(T.tick(fx={"launch": capture_launch}))
+    closed_launches = list(W["launched"])
+    why = row.get("why") or ""
+    W["launched"] = []
+    with patch.object(MC, "closed_texts", lambda p=None: {}):
+        row2, kw2 = launched_row(T.tick(fx={"launch": capture_launch}))
+    ok = (row.get("decision") == "bridge_held" and not closed_launches and MC.CLOSED_MARK in why
+          and "Steve1" in why and "Steve2" in why
+          and row2.get("decision") == "launched" and kw2.get("host") == "stevedesktop")
+    if not ok:
+        print("     closed: decision %s, launches %d, why %s; lifted: decision %s, host %s" % (
+            row.get("decision"), len(closed_launches), why[:300], row2.get("decision"), kw2.get("host")))
+    return ok
+
+
 def t_the_launch_starts_the_driver_on_its_steve_game():
     """maturation.launch_mod given Steve2: the run starts on SteveDesktop (--host), drives its game b there, reads Steve2's
     bridge, repairs nothing on this machine, and its brief names Steve2 and the game-repair it runs there first."""
@@ -222,6 +249,9 @@ def main():
         T.chk(t_the_host_switch_keeps_drivers_off_steve,
               "the-host-switch-keeps-drivers-off-steve: the host work switch puts SteveDesktop on pipeline work only: no "
               "visit driver goes there, and the wait names Steve1, Steve2 and the switch")
+        T.chk(t_a_closed_machine_keeps_drivers_off_steve,
+              "a-closed-machine-keeps-drivers-off-steve: the user closed SteveDesktop to new launches: no visit driver "
+              "goes there, the wait names Steve1, Steve2 and the hold, and with the hold lifted the tick launches there")
         T.chk(t_the_launch_starts_the_driver_on_its_steve_game,
               "the-launch-starts-the-driver-on-its-steve-game: launch_mod on Steve2 starts the run on SteveDesktop with "
               "RM_GAME_INSTANCE=b, reads Steve2's bridge, repairs nothing here, and briefs Steve2 and its game-repair")
