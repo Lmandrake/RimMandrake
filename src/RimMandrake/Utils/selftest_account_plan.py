@@ -3327,8 +3327,24 @@ def t_scan_machine_switch_handles_unmeasured_stop():
               (stops, sw))
 
 
+def t_scan_flush_ledger_isolates_progress_write_error():
+    n = "scan_flush_ledger_isolates_progress_write_error"
+    fresh()
+    err = io.StringIO()
+    with patch.object(AP, "history", return_value=[]), \
+         patch.object(AP, "write_atomic", side_effect=OSError("disk full")), \
+         contextlib.redirect_stderr(err):
+        try:
+            AP.flush_ledger({**BASE, "rev": 5, "ledger_item": "fixture"})
+        except OSError as exc:
+            check(n + ": flush_ledger never raises when ledger_sent.json write fails", False, repr(exc))
+        else:
+            check(n + ": flush_ledger isolates write error and logs to stderr",
+                  "ledger notes not written: OSError: disk full" in err.getvalue(), err.getvalue())
+
+
 def main():
-    for t in (t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

@@ -3453,10 +3453,10 @@ def flush_ledger(plan) -> None:
     if sent >= int(plan.get("rev") or 0):
         return
     owed = [h for h in history(after_rev=sent) if h.get("ledger") == "owed"]
-    if not owed:
-        write_atomic(d / "ledger_sent.json", {"rev": plan.get("rev", 0)})
-        return
     try:
+        if not owed:
+            write_atomic(d / "ledger_sent.json", {"rev": plan.get("rev", 0)})
+            return
         import importlib.util
         spec = importlib.util.spec_from_file_location("account_plan_ingest", str(HERE / "testq" / "ingest.py"))
         ing = importlib.util.module_from_spec(spec)
