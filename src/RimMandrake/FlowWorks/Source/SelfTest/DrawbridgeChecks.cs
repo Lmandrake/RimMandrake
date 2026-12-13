@@ -263,6 +263,10 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(tick.Contains("AnyWinchPowered(r)") && !tick.Contains("IsSteel") && !tick.Contains("r.tier"),
                     "can-fail: the drive reads any winch's power, never the material");
                 Assert(tick.Contains("RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, l.WorkedAt(now))"), "the hand winch moves only while worked");
+                string drive = System.Text.RegularExpressions.Regex.Replace(tick, @"\s+", " ");
+                Assert(drive.Contains("int step = RM_DrawbridgeMath.StepUnits(full, RM_DrawbridgeMath.TravelTicks(powered, l.Span.Length, r.width, SpeedMultiplier), TickInterval, now / TickInterval);")
+                    && drive.Contains("l.progress = RM_DrawbridgeMath.Step(l.progress, l.targetRaised, full, step);"),
+                    "can-fail: the live drive uses powered or hand travel time to convert each interval into progress units");
                 Assert(Body(db, "public static bool AnyWinchPowered(SuspensionBridgeRecord r)").Contains("any |= w.Powered;"), "any winch of the bridge");
                 string ctl = Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs");
                 Assert(Body(ctl, "public static bool NeedsHands(").Contains("RM_DrawbridgeMath.NeedsWorker(l.held, RM_Drawbridges.HasWinch(l), RM_Drawbridges.AnyWinchPowered(r)"),

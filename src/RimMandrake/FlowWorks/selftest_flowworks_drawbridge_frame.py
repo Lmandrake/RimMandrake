@@ -31,7 +31,15 @@ ART = os.path.join(HERE, "Source", "Pits", "Drawbridge", "RM_DrawbridgeArt.cs")
 DECK = os.path.join(HERE, "Source", "Pits", "Suspension", "Building_SuspensionDeck.cs")
 CTRL = os.path.join(HERE, "Source", "Pits", "Drawbridge", "RM_DrawbridgeControl.cs")
 MAXLEAF = {"Timber": 4, "Steel": 8}
-FAULTS = ["near_slack", "steel_far_taut", "black_doorway", "pop", "post_in_lane", "bent_hitch", "short_hitch"]
+FAULTS = {
+    "near_slack": "does not end at the winch",
+    "steel_far_taut": "a far line is still drawn at the hold",
+    "black_doorway": "the doorway is not clear",
+    "pop": "it changes picture at the first tick",
+    "post_in_lane": "a post stands inside a lane",
+    "bent_hitch": "the lowered line bends at the tip on its way to the peg",
+    "short_hitch": "the lowered hitch stops short of its eye",
+}
 # C# constant -> frame_geometry name
 CONSTS = {"Plane": "PLANE", "PostV": "POST_V", "PostW": "POST_W", "PostH": "POST_H", "OpenH": "OPEN_H", "SheaveZ": "SHEAVE_Z",
           "MoorU": "MOOR_U", "DrumZ": "DRUM_Z", "HitchDeg": "HITCH_DEG"}
@@ -243,12 +251,25 @@ def run(fault=None):
 
 def main(argv):
     if "--canfail" in argv:
-        name = argv[argv.index("--canfail") + 1]
+        values = argv[argv.index("--canfail") + 1:]
+        name = values[0] if values else None
+        if name != "all" and name not in FAULTS:
+            print("usage: --canfail {%s,all}" % ",".join(FAULTS), file=sys.stderr)
+            return 2
+        baseline = run()
+        if baseline:
+            print("can-fail baseline FAIL: " + "; ".join(baseline[:8]))
+            return 1
         rc = 0
-        for f in FAULTS if name == "all" else [name]:
-            r = run(f)
-            print("can-fail %s: %s" % (f, "OK (%d, first: %s)" % (len(r), r[0]) if r else "BROKEN (passed on the planted fault)"))
-            rc = rc or (0 if r else 1)
+        for fault in FAULTS if name == "all" else [name]:
+            expected = FAULTS[fault]
+            failures = run(fault)
+            caught = next((msg for msg in failures if expected in msg), None)
+            if caught:
+                print("can-fail %s: OK (%s)" % (fault, caught))
+            else:
+                print("can-fail %s: BROKEN (expected %r, got %s)" % (fault, expected, failures[:3]))
+                rc = 1
         return rc
     r = run()
     print("FAIL (%d): %s" % (len(r), "; ".join(r[:8])) if r else "PASS drawbridge frame, lines and far bank")

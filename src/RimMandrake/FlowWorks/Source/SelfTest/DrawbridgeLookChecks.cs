@@ -105,13 +105,17 @@ namespace RimMandrake.FlowWorks.SelfTest
                 // a look's posts are drawn whole: the post cut starts at or above the picture's measured top
                 foreach (string look in DrawbridgeArtPaths.Looks)
                 {
-                    n++;
                     DrawbridgeArtPaths.FrameArt f = DrawbridgeArtPaths.Frame(SuspensionTier.Steel, look);
-                    float topPx = 384f * (1f - f.PostLeft.V1), bottomPx = 384f * (1f - f.PostLeft.V0);
-                    double wantScale = (bottomPx - topPx) / 300.0;
-                    if (topPx > DrawbridgeArtPaths.PostTopPx(look) + 0.01f || Math.Abs(f.PostScale - wantScale) > 1e-4)
+                    foreach (var (side, cut) in new[] { ("left", f.PostLeft), ("right", f.PostRight) })
                     {
-                        bad++; at = at ?? "steel " + look + " posts cut from " + topPx + " px (picture top " + DrawbridgeArtPaths.PostTopPx(look) + "), scale " + f.PostScale;
+                        n++;
+                        float topPx = 384f * (1f - cut.V1), bottomPx = 384f * (1f - cut.V0);
+                        double wantScale = (bottomPx - topPx) / 300.0;
+                        if (topPx > DrawbridgeArtPaths.PostTopPx(look) + 0.01f || Math.Abs(f.PostScale - wantScale) > 1e-4)
+                        {
+                            bad++; at = at ?? "steel " + look + " " + side + " post cut from " + topPx
+                                + " px (picture top " + DrawbridgeArtPaths.PostTopPx(look) + "), scale " + f.PostScale;
+                        }
                     }
                 }
                 Console.WriteLine("        part requests resolving to the wrong owner (look vs material): worst " + bad + ", limit 0, cases " + n

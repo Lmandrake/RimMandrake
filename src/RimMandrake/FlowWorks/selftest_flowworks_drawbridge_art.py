@@ -25,6 +25,8 @@ import re
 import sys
 import tempfile
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(HERE, "Textures")
 MATH = os.path.join(HERE, "Source", "RM_DrawbridgeMath.cs")
@@ -81,19 +83,15 @@ def parts(m, look):
     return out
 
 
-def post_top_px(tex, look):
-    """First row with alpha > 16 in columns 11..66 of the look's open gate (the left post's cut), or None."""
-    try:
-        from PIL import Image
-    except ImportError:
-        return None
+def post_top_px(tex, look, x_start, x_stop):
+    """First opaque row in the given post's columns, or None."""
     path = os.path.join(tex, DIR + "RM_DrawbridgeGate_Open_" + look + "_south.png")
     if not os.path.isfile(path):
         return None
     im = Image.open(path).convert("RGBA")
     a = im.getchannel("A")
     for y in range(im.height):
-        if any(a.getpixel((x, y)) > 16 for x in range(11, 66)):
+        if any(a.getpixel((x, y)) > 16 for x in range(x_start, x_stop)):
             return y
     return None
 
@@ -104,6 +102,20 @@ def exists(tex, path):
 
 def run(tex):
     fails, lines, fallbacks = [], [], 0
+    decoded = {}
+
+    def valid_png(path):
+        if path not in decoded:
+            try:
+                with Image.open(os.path.join(tex, path + ".png"), formats=["PNG"]) as picture:
+                    picture.load()
+            except OSError as exc:
+                fails.append("invalid PNG %s.png: %s" % (path, exc))
+                decoded[path] = False
+            else:
+                decoded[path] = True
+        return decoded[path]
+
     src = re.sub(r"\s+", " ", open(MATH, encoding="utf-8").read())
     for f in CS_FORMULAS:
         if f not in src:
@@ -118,6 +130,8 @@ def run(tex):
                     if any(have) and not all(have):
                         fails.append("%s: half a facing set (%s)" % (c, [f for f, h in zip(facings, have) if not h]))
                     if all(have):
+                        for facing in facings:
+                            valid_png(c + facing)
                         hit = c
                         break
                 key = (part, m, look)
@@ -133,20 +147,28 @@ def run(tex):
     post_method = re.search(r"public static float PostTopPx\([^)]*\)\s*\{(.*?)\}\s*\}", src)
     table = dict(re.findall(r'case "(\w+)": return (\d+)f;', post_method.group(1) if post_method else ""))
     for look in LOOKS:
-        measured = post_top_px(tex, look)
-        if measured is None:
-            fails.append("post top of %s not measurable (picture or PIL missing)" % look)
-        elif str(measured) != table.get(look):
-            fails.append("PostTopPx(%s) = %s in the C#, measured %s" % (look, table.get(look), measured))
+        path = DIR + "RM_DrawbridgeGate_Open_" + look + "_south"
+        if not exists(tex, path) or not valid_png(path):
+            continue
+        left = post_top_px(tex, look, 11, 66)
+        right = post_top_px(tex, look, 189, 244)
+        if None in (left, right):
+            fails.append("both post tops of %s must be measurable (left %s, right %s)" % (look, left, right))
+        elif str(min(left, right)) != table.get(look):
+            fails.append("PostTopPx(%s) = %s in the C#, measured left %s and right %s" % (look, table.get(look), left, right))
         else:
-            lines.append("  post top %-10s measured %d px = PostTopPx" % (look, measured))
+            lines.append("  post tops %-10s measured left %d px and right %d px" % (look, left, right))
     for p in ("RM_RaidPlank_Laid", "RM_RaidPlank_LaidEnd", "RM_RaidPlank"):
         if not exists(tex, DIR + p):
             fails.append("raid plank picture missing: " + p)
+        else:
+            valid_png(DIR + p)
     xml = open(DEFS, encoding="utf-8").read()
     for tp in re.findall(r"<texPath>(Things/Building/FlowWorks/Drawbridge/[^<]+)</texPath>", xml):
         if not exists(tex, tp):
             fails.append("def texPath not installed (would load magenta): " + tp)
+        else:
+            valid_png(tp)
     return fails, lines, fallbacks
 
 
