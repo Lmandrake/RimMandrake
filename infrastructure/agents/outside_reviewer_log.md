@@ -13195,3 +13195,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `artledger.py`, `art.py`, `art_guard.py`, `selftest_art_install_authority.py`, and `polish.md`. `boundary_check.py` covers 9 of 9 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `artledger.py`, `art.py`, and `art_guard.py`. `selftest_art_install_authority.py` passed with `0 failure(s)` standalone and under foreign env. Verified every symbol, cross-reference, and `--replace-owner-said` help line matches code and tests. No broken promise, test gap, wrong claim, or waste found. Marked clean (`RESULT: 1 left of 2674 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-visit-first (1 file)   Sun Dec 13 13:07:11 PST 2026
+- files: src/RimMandrake/rimflow/selftest_visit_first.py
+- result: CLEAN
+- what: Read `selftest_visit_first.py` (1,145 lines) whole beside `design/specs/2026-11-28-visit-first/boundary.md`, `visit_first.py`, and `polish.md`. Verified all 23 `t_*` tests are wired in `main()`. `boundary_check.py` covers 20 of 20 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `visit_first.py`. `selftest_visit_first.py` passed `PASS (0 failed)` standalone and under foreign env, including all 8 live mutation plants and `t_replay_avoids_repeated_scans`. No broken promise, test gap, wrong claim, live write, or waste found. Marked clean (`RESULT: 0 left of 2674 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
