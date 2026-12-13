@@ -519,9 +519,10 @@ def t_the_feed_sends_one_tier_at_a_time():
     check("FlowWorks" in w, n + "and is sent again after it")
     w, sp, _ = feed({"a": fw}, [rec(["a"], {}, "REFUSED", "PREFLIGHT"), rec(["a"], {}, "REFUSED", "PREFLIGHT")])
     check(w == {} and sp["FlowWorks"]["a"] == 2, n + "two refusals of the job's own form spend it (%s)" % sp)
-    for k, v in (("held", True), ("blocked", ["x"]), ("owed", "exit met")):
-        e = dict(F.entry(9, NOW - 3600, {}), scripts={"a": fw}, **{k: v})
-        check(VF.waiting_scripts(NOW, {"FlowWorks": e}, [])[0] == {}, n + "%s sends nothing" % k)
+    for k, v in (("held", True), ("blocked", ["x"]), ("owed", "exit met"), ("owed", "exit not met")):
+        e = dict(F.entry(9, NOW - 3600, {"a": ["c1"]}), scripts={"a": fw}, **{k: v})
+        check(VF.waiting_scripts(NOW, {"FlowWorks": e}, [])[0] == {}, n + "%s=%s scripts sends nothing" % (k, v))
+        check(VF.waiting(NOW, {"FlowWorks": e}, [])[0] == {}, n + "%s=%s chains sends nothing" % (k, v))
     tests = TABLES["FlowWorks"]["tt"]["tests"]
     ids = [k for k, b in B.blocks_of(TABLES["FlowWorks"]["tt"]).items()      # the group's own tier and build only
            if b.get("check") == {"tier": "flowworks", "build": "release"}]
@@ -565,6 +566,29 @@ def t_the_feed_sends_one_tier_at_a_time():
         out = VF._send_scripts(FT, "FlowWorks", w["FlowWorks"], "abcdef1", False, {})
     check(out and out["state"] == "queued" and len(sent) == 1 and sent[0].checks in keyed,
           n + "one submission takes checks from only one build group")
+
+    # Build drift: a check whose current route switched builds must not mix into another build's job
+    with patch.object(SC, "route", route):
+        mixed = VF.pick_checks("FlowWorks", {("flowworks", "release"): ["release_check", "proof_check"]}, ROOT, 2)
+    check(mixed == ["release_check"],
+          n + "pick_checks filters out a check whose routed build drifted from its group (%s)" % (mixed,))
+
+    # Stale first group: if every check in the first (tier, build) group filters out, advance to the next group
+    def route_stale(mod, tid, spec, root):
+        if tid == "stale_check":
+            return None, "no longer routed"
+        return dict(keyed[tid], key=tid), None
+
+    stale_groups = {("flowworks", "proof"): ["stale_check"], ("flowworks", "release"): ["release_check"]}
+    with patch.object(SC, "route", route_stale):
+        picked = VF.pick_checks("FlowWorks", stale_groups, ROOT, 2)
+    check(picked == ["release_check"],
+          n + "pick_checks advances past a group whose checks all filtered out (%s)" % (picked,))
+    sent.clear()
+    with patch.object(SC, "route", route_stale), patch.object(VF, "runs_per_job", return_value=2):
+        out = VF._send_scripts(FT, "FlowWorks", {"visit": 9, "opened": NOW, "groups": stale_groups}, "abcdef1", False, {})
+    check(out and out["state"] == "queued" and sent and sent[0].checks == "release_check",
+          n + "_send_scripts queues the next valid group instead of starving (%s)" % (out,))
 
 
 def t_the_filler_does_not_repeat_a_chain_in_flight():
@@ -683,6 +707,12 @@ def t_a_visit_with_exit_block_gets_no_lane_row():
         open(os.path.join(vdir, "SUMMARY.md"), "w").write("# FlowWorks visit 9\n\n## Progress\n- running\n")
         a = VR.ingest(vrec({"sc_a": "PASS"}), root)
         check(a["visit_rows"] == 1, n + "a visit with a skeleton SUMMARY.md (no Exit block) still takes rows (%s)" % a)
+        # An incomplete Exit block (missing a required key) still accepts lane rows
+        open(os.path.join(vdir, "SUMMARY.md"), "w").write(
+            "# FlowWorks visit 9\n\n## Exit\n```\ningame_rows: {sc_a: pass}\nstrange_open: 0\n"
+            "savegame: none\n```\n")
+        p = VR.ingest(vrec({"sc_c": "PASS"}), root)
+        check(p["visit_rows"] == 1, n + "a visit with an incomplete Exit block still takes rows (%s)" % p)
         # Once SUMMARY.md holds a complete Exit block, the visit is closed to lane rows
         open(os.path.join(vdir, "SUMMARY.md"), "w").write(
             "# FlowWorks visit 9\n\n## Exit\n```\ningame_rows: {sc_a: pass}\nstrange_open: 0\n"
@@ -748,6 +778,37 @@ def t_could_not_look_never_replaces_a_row():
     r["ingested"] = {"visit": {"no_look": "its list is not its tier's"}}
     w, _, bo = feed({"a": {"tier": "flowworks", "build": "release"}}, [r])
     check(w == {} and bo["FlowWorks"]["a"] > 0, n + "and it does not drain the check: the feed sends it again after its wait")
+    # VR.ingest() must also report truthy no_look when identity is missing, faulty, or incomplete so the feed retries
+    iroot = tempfile.mkdtemp(dir=TMP)
+    id_dir = os.path.join(iroot, "design", "concepts", "FlowWorks", "version")
+    os.makedirs(id_dir)
+    json.dump({"tests": TAB}, open(os.path.join(id_dir, "test_table.json"), "w"))
+    real_rf, real_tl = VR._rf, VR.tier_lists
+    VR.tier_lists = lambda: (lambda t: (ID["active_mods"], None))
+
+    class IM:
+        @staticmethod
+        def load(root, mod):
+            return {"stage": "in_game"}
+
+        @staticmethod
+        def ingame_openings(rec):
+            return {i: "t" for i in range(9)}
+    VR._rf = lambda name: IM if name == "maturation" else real_rf(name)
+    try:
+        for idx, (label, bad_id) in enumerate((("no identity", None),
+                                               ("faulty identity", dict(ID, why=["x"])),
+                                               ("incomplete identity (no mod_hash)", dict(ID, mod_hash=None)))):
+            ir = vrec({"sc_a": "PASS"}, identity=bad_id)
+            ir["job"]["id"] = "J20261124T000000Z-badid%d" % idx
+            ing = VR.ingest(ir, iroot)
+            ir["ingested"] = {"visit": ing}
+            w, _, bo = feed({"sc_a": {"tier": "flowworks", "build": "release"}}, [ir])
+            check(bool(ing.get("no_look")) and ing.get("verdicts") == {"COULD NOT LOOK": 1}
+                  and w == {} and bo.get("FlowWorks", {}).get("sc_a", 0) > 0,
+                  n + "ingest of %s reports no_look so the feed retries instead of draining (%s, bo=%s)" % (label, ing, bo))
+    finally:
+        VR._rf, VR.tier_lists = real_rf, real_tl
     f = rows(vrec({"sc_a": "FAIL"}))["sc_a"]
     check(f["verdict"] == "FAIL" and LK.outcome(f)[0] == LK.UNRESOLVED, n + "a FAIL is UNRESOLVED until someone classes it")
     c = {"job": {"id": "J3", "mod": "FlowWorks", "selector": {"chains": ["z"]}, "visit": 9},

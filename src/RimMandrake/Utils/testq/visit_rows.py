@@ -195,6 +195,12 @@ def ingest(rec, root):
         for r in rows:
             if r["verdict"] == NO_LOOK:
                 r["detail"] = ("%s | %s" % (why, r["detail"]))[:1500]
+    no_look = why
+    sel = job.get("selector") if isinstance(job.get("selector"), dict) else {}
+    if not no_look and sel.get("checks"):
+        lacks = [k for k in REQUIRED if not (ident or {}).get(k)]
+        if lacks:
+            no_look = "the build identity could not be read (%s)" % ", ".join(lacks)
     rel = "design/concepts/%s/version/in_game/visit_%d" % (mod, n)
-    return {"visit_rows": write(os.path.join(root, rel), rows) if rows else 0, "path": rel + "/rows.jsonl", "no_look": why,
+    return {"visit_rows": write(os.path.join(root, rel), rows) if rows else 0, "path": rel + "/rows.jsonl", "no_look": no_look,
             "verdicts": {v: sum(1 for r in rows if r["verdict"] == v) for v in sorted({r["verdict"] for r in rows})}}

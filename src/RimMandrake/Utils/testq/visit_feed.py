@@ -283,17 +283,20 @@ def pick_checks(mod, groups, root, n):
     import stage6_checks as SC
     with open(os.path.join(root, "design", "concepts", mod, "version", "test_table.json"), encoding="utf-8") as f:
         tests = json.load(f).get("tests") or {}
-    tier = sorted(groups)[0]
-    keys, out = {}, []
-    for k in groups[tier]:
-        r, _ = SC.route(mod, k, tests.get(k) or {}, root)
-        if r is None or r["tier"] != tier[0] or (k in tests and SC.not_the_lanes(tests[k])):
-            continue            # this checkout's table no longer sends it: never a job refused every tick
-        if r["key"] not in keys and len(keys) >= n:
-            continue
-        keys[r["key"]] = True
-        out.append(k)
-    return out
+    for tier in sorted(groups):
+        keys, out = {}, []
+        for k in groups[tier]:
+            r, _ = SC.route(mod, k, tests.get(k) or {}, root)
+            if r is None or r["tier"] != tier[0] or (r.get("build") or "release") != tier[1] \
+                    or (k in tests and SC.not_the_lanes(tests[k])):
+                continue            # this checkout's table no longer sends it: never a job refused every tick
+            if r["key"] not in keys and len(keys) >= n:
+                continue
+            keys[r["key"]] = True
+            out.append(k)
+        if out:
+            return out
+    return []
 
 
 def facts_gate(w, ws, now, root):
