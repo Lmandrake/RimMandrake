@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -697,29 +698,32 @@ def t_a_late_verdict_after_the_exit_holds_one_decision_across_three_ticks():
     # the change c1 is C# that every check reads: the rows of visit 1 (on c0) are touched by it
     for kept in (True, False):
         tr = Tree(stage="pre_human", cs=True)
-        tr.rows({t: tr.c0 for t in CHECKS})
-        if kept:        # the lane's late verdicts, on the commit that holds the change, as testq/visit_rows.py writes them
-            tr.put(tr.c("version/in_game/early_rows.jsonl"), "".join(json.dumps({
-                "test": t, "verdict": "PASS", "site_checked": True, "mod_sha": tr.c1, "before_visit": 2,
-                "by": "testq/visit_rows.py", "item": "testq lane job J (rows after the Exit block of visit 1)"}) + "\n"
-                for t in CHECKS))
-        # the build match of the walk (stubbed: it reads Windows folders) says what the rows say: the rows of c0 are touched
-        match = bm(rerun=[] if kept else list(CHECKS))
+        identity = {"game_build": "fixture game", "active_mods": ["fixture.mod"], "tier": "t"}
+        tr.rows({t: tr.c0 for t in CHECKS}, mod_hash="old build", **identity)
+        tr.put(tr.c("version/in_game/visit_1/SUMMARY.md"),
+               "# Visit 1\n\n## Exit\n```\ningame_rows: {sc_a: pass, sc_b: pass, sc_c: pass}\n"
+               "strange_open: 0\nsavegame: /fixture.rws\nexit_met: true\n```\n")
+        if kept:
+            tr.put(tr.c("version/in_game/early_rows.jsonl"), "".join(json.dumps(dict(
+                identity, test=t, verdict="PASS", site_checked=True, mod_sha=tr.c1, before_visit=2,
+                mod_hash="walk build", by="testq/visit_rows.py",
+                item="testq lane job J (rows after the Exit block of visit 1)")) + "\n" for t in CHECKS))
+        walk = dict(identity, mod_hash="walk build", standin="fixture")
         was = M.load(tr.root, MOD)
         decisions, st = [], {"mods": {MOD: {}}}
-        with Exit(match):
+        with patch.object(M.BM, "walk_build", return_value=walk) as walk_build, \
+                patch.object(M.BM, "tier_lister", return_value=lambda _: (identity["active_mods"], None)):
             wo = M.walk_owed(tr.root, MOD, deploy_stamp=False)
             for _ in range(3):
                 got, launches = tick(tr, "pre_human", st=st)
                 decisions.append((got["decision"], tuple(got.get("visit_checks") or ()), tuple(launches)))
-        run, _ = M.ingame_to_run(tr.root, MOD, 2, {"tests": tr.tests})
-        # the relation (rerun_relation.relate) is the one decider of "touched": the walk owes a check exactly when the next
-        # visit would run it
-        out.append(sorted(wo["owed"]) == sorted(run))
+            run, _ = M.ingame_to_run(tr.root, MOD, 2, {"tests": tr.tests})
+        want = [] if kept else list(CHECKS)
+        out.append(not wo["why"] and sorted(wo["owed"]) == sorted(run) == want)
+        out.append(walk_build.called == (not kept))
         now = M.load(tr.root, MOD)
         out.append(len(set(decisions)) == 1 and now["stage"] == was["stage"] == "pre_human"
                    and len(now["moves"]) == len(was["moves"]) if kept else decisions[0][0] == "autovisit")
-        out.append(bool(wo["owed"]) == (not kept))
     return all(x is True for x in out), out
 
 

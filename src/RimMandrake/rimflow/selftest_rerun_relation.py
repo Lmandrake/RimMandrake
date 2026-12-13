@@ -1901,14 +1901,14 @@ def t_batched_git_reads_equal_the_per_file_reads():
         shas = [c1, c2, c3, s1, m]
         # revs: every kind of name, as one rev-parse for each name reads it
         names = ["HEAD", c2, c2[:10], "f" * 40, "nonsense", "main", "side", "HEAD~1", c1 + "^{tree}", None, ""]
-        g = RR.Git(tr.root)
-        g.revs(names)
         calls = []
-        g2 = RR.Git(tr.root, _counting_runner(calls))
-        g2.revs(names)
-        bad = {n: (g.rev(n), _oracle_rev(tr.root, n)) for n in names if n and g.rev(n) != _oracle_rev(tr.root, n)}
+        g = RR.Git(tr.root, _counting_runner(calls))
+        g.revs(names)
+        got = {n: g.rev(n) for n in names}
+        want = {n: _oracle_rev(tr.root, n) if n else None for n in names}
         ok("batched-git-reads-equal-the-per-file-reads: revs() reads each name as `rev-parse --verify` reads it, in one call",
-           not bad and len(calls) == 1, {"bad": bad, "calls": len(calls)})
+           got == want and len(calls) == 1, {"bad": {n: (got[n], want[n]) for n in names if got[n] != want[n]},
+                                            "calls": len(calls)})
         # show: files under the read tree (read ahead), outside it (wanted), missing, empty, not UTF-8, deleted, a folder
         paths = [mod + "Source/A.cs", mod + "Source/B.cs", mod + "Source/Empty.cs", mod + "Source/Raw.cs",
                  mod + "Source/Gone.cs", mod + "Source/Nope.cs", mod + "Defs/B.xml", "src/RimMandrake/_Shared/Kit/Kit.cs",
