@@ -2433,8 +2433,35 @@ def t_retired_rows_are_outside_the_repo_census(tmp):
         assert code == 0 and not any(ENABLED in line for line in lines), (code, lines)
 
 
+def t_read_snapshot_with_rev_reads_copy_once(tmp):
+    """Reading snapshot settings with_rev uses one copy read so values and revision cannot tear."""
+    import control_snapshot as SNAP
+    docs = [
+        {"schema": 1, "rev": 10, "sent_at": 1.0,
+         "settings": {"ticket_lane.enabled": True, "slot_allocator.presence.afk_min": 20}},
+        {"schema": 1, "rev": 11, "sent_at": 2.0,
+         "settings": {"ticket_lane.enabled": False, "slot_allocator.presence.afk_min": 30}},
+    ]
+    calls = []
+    def fake_read_copy(*a, **kw):
+        idx = min(len(calls), len(docs) - 1)
+        calls.append(idx)
+        return docs[idx]
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), \
+            patch.object(SNAP, "use_snapshot", return_value=True), \
+            patch.object(SNAP, "read_copy", side_effect=fake_read_copy):
+        vals, rev = S.read_snapshot(["ticket_lane.enabled", "slot_allocator.presence.bench_min"], with_rev=True)
+        assert len(calls) == 1, f"expected 1 read_copy call, got {len(calls)}"
+        assert vals == {"ticket_lane.enabled": True, "slot_allocator.presence.bench_min": 20}, vals
+        assert rev == 10, rev
+        calls.clear()
+        plain = S.read_snapshot(["ticket_lane.enabled", "slot_allocator.presence.bench_min"], with_rev=False)
+        assert len(calls) == 1 and plain == vals, (len(calls), plain)
+
+
 def main():
     tests = (
+        t_read_snapshot_with_rev_reads_copy_once,
         t_retired_rows_are_outside_the_repo_census,
         t_undo_of_legacy_alias_act_is_refused_without_a_crash,
         t_batch_reads_fetch_settings_once,

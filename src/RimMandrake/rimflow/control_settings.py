@@ -2567,13 +2567,13 @@ def read_snapshot(names, p=None, *, with_rev=False):
     if p is None:
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
+            doc = SNAP.read_copy()
             canonical = [SETTING_ALIASES.get(name, (name, 1))[0] for name in names]
-            read = SNAP.snapshot_settings(canonical)
+            read = SNAP.snapshot_settings(canonical, doc=doc)
             vals = {name: read[source] * factor if name in SETTING_ALIASES else read[source]
                     for name in names for source, factor in [SETTING_ALIASES.get(name, (name, 1))]}
             if not with_rev:
                 return vals
-            doc = SNAP.read_copy()
             return vals, int(doc.get("rev") or 0)
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
