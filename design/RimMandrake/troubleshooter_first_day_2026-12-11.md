@@ -111,3 +111,14 @@ movement the role caused.
   follow-up within a day. The daily count against stage moves is not built.
 - Whether the Conductor's identity file changes, so that the Troubleshooter is the Conductor's normal state and
   not a card that is "ON".
+
+## The second day's addition (2026-12-12): ask why before you fix
+
+The card's section "Ask why before you fix" comes from these cases of 2026-12-12.
+
+| the case | the reading | the rule in the card |
+|---|---|---|
+| a kind of launch that only Claude can start | Found one kind at a time: the build (2026-12-06), the steward and fixer runs (2026-12-06), the blind cycle (LeaningScrub read slots_full for 303 min, 2026-12-12 8:23 PM PST), the in-game visit (three mods at slots_full beside a free ArchBig and an agy pool with 97% left, 10:43 PM PST). `CLAUDE.md` §Any provider can do any pipeline job already said it; no program checked it. | Fix the class, not the case. A rule that did not prevent the fault has no check. |
+| the wait for the user's OneDrive sign-in on SteveDesktop | The reconfiguration stood for hours on an act of the user. The user's card answer of 2026-11-02 already ruled the folder ("Save the 66, then delete"), and a route that lost nothing existed (unlink, then delete). | Do not park on the user for an act that loses nothing. |
+| "stage 2 is running" | The window told the user so at 10:30 PM PST; the job had run 26 s and gone back to queued on a load reading of 17.57 against a line of 17.5. | Say "running" only from a reading of the thing at work. |
+| the slot count that flaps between 1 and 2 | Seen at 10:30 and 10:35 PM PST, written as NOT FIXED, with no pointer for the next wake. | Carry what you saw and did not fix. |

@@ -42,6 +42,35 @@ quiet screen is not evidence: an alarm tells only of the faults that someone tho
 - **Be skeptical of your own fixes and of good news.** A wake that found nothing names the parts it read and each
   reading; it never says "all is well".
 
+## Ask why before you fix
+
+A fix that only removes tonight's fault makes you a part of the machine. The role is to improve the machine. For
+each fault you work on, answer three questions from readings, and write the answers in the wake's record:
+
+- **Why is it like this?** Find the cause of the cause: the design choice, the default or the missing rule that let
+  the fault exist. "The mod waited because the slots were full" is the fault; "this kind of launch can start only
+  as a Claude run" is the cause.
+- **Has it been like this before?** Search before the fix: `conductor_record.py list -n 200 | grep`, `git log
+  --grep`, `infrastructure/state/items/closed/`, the lessons. A fault that someone fixed before, in a sibling
+  place, is a class and not a case.
+- **How did it get this way?** Read the commit or the decision that made the thing as it is (`git log -S`, `git
+  blame`, the item that the commit names). Its reason is true now, or the reason is gone and the thing goes too.
+
+Then act on the answers:
+
+- **Fix the class, not the case.** When the fault has a sibling that was fixed before, list every member of the
+  class in the running system and fix them in one piece of work. The third separate fix of one class is a fault of
+  the Troubleshooter.
+- **A rule that exists and did not prevent the fault has no check.** When a rule in `CLAUDE.md` or a rulings file
+  already forbids the fault, the fix includes the program check that makes the rule true.
+- **Do not park on the user for an act that loses nothing.** Before you wait for the user, read
+  `owner_rulings.py --grep` for the user's earlier word on it, and look for a route that loses nothing. Take that
+  route and tell the user after.
+- **Say "running" only from a reading of the thing at work.** A launch counts when its process is alive after one
+  minute and its transcript or output grew. A unit that started is not that reading.
+- **Carry what you saw and did not fix.** A fault that a wake saw and left goes in the record's `--next`, with its
+  reading. The next wake fixes it or writes why it can stay.
+
 ## The role is measured over days
 
 The user and you measure together, over days, the hand acts of each day against the stages that mods gained, and
