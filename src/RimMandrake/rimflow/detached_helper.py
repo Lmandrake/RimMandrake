@@ -4722,6 +4722,12 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
     if pin_machine and str(pin_machine).strip().lower() == "local":
         pin_machine = WR.ARCH
     pin_game = run_game(getattr(args, "item", None), env)
+    if pin_game and pin_machine and (env.get("RM_GAME_INSTANCE") or "").strip():
+        # a run told to start on a host with its game's letter there ('b' on SteveDesktop): the letter names that host's
+        # game, never this machine's (RIMMANDRAKE_FIND_OUT_WHETHER_A_LIVE_FIXER_MUST_STAY_ON)
+        import game_names as GN
+        if re.fullmatch("[a-zA-Z]", str(pin_game)) and str(pin_machine).strip().lower() in GN.MACHINES:
+            pin_game = GN.show(pin_game, str(pin_machine).strip().lower())
     pin_session = getattr(args, "resume", None)
     pins = {}
     if pin_game:

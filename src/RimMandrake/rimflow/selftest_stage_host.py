@@ -25,6 +25,7 @@ os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(TMP, "mod_owner_hold.json")
 os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "control", "control.db")
 os.environ["RM_HOST_SWITCH_FILE"] = os.path.join(TMP, "host_work_switch.json")
 os.environ.pop("RM_MODLEDGER_WRITER", None)
+os.environ["RM_HOST"] = "archmagi"      # the tick runs on Archmagi: Steve1 and Steve2 are games of another machine
 for _d in ("_dispatcher", "state", "briefs", "control"):
     os.makedirs(os.path.join(TMP, _d))
 with open(os.environ["RM_HOST_SWITCH_FILE"], "w") as _fh:
@@ -440,13 +441,153 @@ def t_a_reused_route_binds_the_machines_live_login():
             (picked, bound))
 
 
+LIVE_ITEMS = ["RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO", "RIMMANDRAKE_WORD_FIRE_START_MARK_SHOWS_RAW_CAUSE_IDS"]
+CLOSED = "pinned machine Archmagi is closed: Archmagi: no free Claude slots"
+STEVE_CFG = dict(CFG, host_games=["Steve1", "Steve2"], game_instances=["a", "b"])
+
+
+def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG, routes=None):
+    """One live road-back fixer (an item that needs game-up; the mod's ledger is a pilot ledger) through the real
+    `_execute_one`, with the work router's answer for Archmagi and for the host, and each game's lock, stood in.
+    -> (what the launcher got, the row)."""
+    got = {}
+
+    def launch_brief(item, text, model, cap, seat="BENCH", env=None, host=None, **kw):
+        got.update(item=item, text=text, env=dict(env or {}), host=host)
+        return 0, "DETACHED rm-detached-bench-l", "rm-detached-bench-l"
+
+    def hand_route(item, model, env, host=None):
+        (routes if routes is not None else []).append((host, env.get("RM_GAME_INSTANCE")))
+        return (steve_route if host else arch_route)
+
+    SH._placed.clear()
+    row = {"mod": MOD, "aut": "fixer", "stage": "in_game", "cap": 10, "why": "x", "fix_item": LIVE_ITEMS[0],
+           "fix_items": list(LIVE_ITEMS), "fix_for": "exit", "pilot": pilot}
+    with Patch((AUT, "fixer_brief", lambda *a, **k: "# fixer"), (AUT, "pilot_brief", lambda *a, **k: "# pilot"),
+               (AUT, "pilot_run_model", lambda r, m: m), (AUT, "open_road_back", lambda *a, **k: {}),
+               (MD, "pilot_ledger", lambda root, mod: True),
+               (MD, "ledger_open", lambda root, mod, aut, brief, **k: {"brief": brief, "env": {}, "remote": k.get("remote")}),
+               (MD, "ledger_after", lambda *a, **k: "ledger"),
+               (M, "ledger_needs", lambda root, ids: {i: "game-up" for i in ids}),
+               (M, "game_takeable", lambda stage: True)):
+        AUT._execute_one(TMP, cfg, {"mods": {MOD: {}}}, row, NOW, lambda *a, **k: (True, "filed"), launch_brief, set(),
+                         lambda item: (True, "pushed"), fx={"stage_host": reading(UNDER), "hand_route": hand_route,
+                                                            "bridge": lambda p, game="a": bridge[game]})
+    return got, row
+
+
+FREE, HELD = (True, "TAKEABLE"), (False, "NOT TAKEABLE  held")
+ARCH_OK, ARCH_CLOSED, STEVE_OK = {"ok": True, "route": {"machine": "Archmagi"}}, {"ok": False, "why": CLOSED}, {"ok": True, "route": {"machine": "SteveDesktop"}}
+
+
+def t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it():
+    """RIMMANDRAKE_FIND_OUT_WHETHER_A_LIVE_FIXER_MUST_STAY_ON (2026-12-13): Pyrelands' road-back fixer (an item that
+    needs game-up) read launch_wait for 315 minutes, "pinned machine Archmagi is closed: Archmagi: no free Claude
+    slots", while SteveDesktop had 3 free Claude slots and a free game. A live fixer starts on a free SteveDesktop game
+    when Archmagi has no Claude slot for it, or no free game."""
+    out = {}
+    for name, arch, bridge, want in (
+            ("no-slot-steve1-free", ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, ("stevedesktop", "a")),
+            ("no-slot-steve2-free", ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": HELD, "stevedesktop.b": FREE}, ("stevedesktop", "b")),
+            ("no-arch-game-free", ARCH_OK, {"a": HELD, "b": HELD, "stevedesktop": HELD, "stevedesktop.b": FREE}, ("stevedesktop", "b"))):
+        got, row = live_fixer(arch, bridge, STEVE_OK)
+        out[name] = (got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE"), row.get("host_why"))
+        if (out[name][0], out[name][1]) != want:
+            return False, out
+        if "## Your game" not in got["text"] or "game-repair" not in got["text"]:
+            return False, ("the brief does not name its Steve game and its game-repair", name, got["text"][:400])
+    return True, out
+
+
+def t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game():
+    got, row = live_fixer(ARCH_OK, {"a": FREE, "b": HELD, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK)
+    got2, row2 = live_fixer(None, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK)
+    return (got.get("host") is None and got2.get("host") is None and "RM_GAME_INSTANCE" not in got["env"]
+            and "Archmagi keeps it" in str(row.get("host_why"))), (got, row.get("host_why"), got2, row2.get("host_why"))
+
+
+def t_a_live_fixer_waits_when_no_steve_game_or_route_is_open():
+    """No SteveDesktop game free, SteveDesktop's own route refused, the rule off, the mod named in stage_hosts_not_for, a
+    refusal that is no capacity wait (a hold on the mod): the fixer is launched where it was, so the refusal stands."""
+    free = {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}
+    held = {"a": FREE, "b": FREE, "stevedesktop": HELD, "stevedesktop.b": HELD}
+    cases = {"both-steve-games-held": (ARCH_CLOSED, held, STEVE_OK, STEVE_CFG),
+             "steve-route-refused": (ARCH_CLOSED, free, {"ok": False, "why": "SteveDesktop: no free Claude slots"}, STEVE_CFG),
+             "rule-off": (ARCH_CLOSED, free, STEVE_OK, dict(STEVE_CFG, stage_hosts=False)),
+             "mod-not-for-a-host": (ARCH_CLOSED, free, STEVE_OK, dict(STEVE_CFG, stage_hosts_not_for={MOD: "no tool"})),
+             "no-steve-games-named": (ARCH_CLOSED, free, STEVE_OK, dict(STEVE_CFG, host_games=[])),
+             "a-hold-is-no-wait": ({"ok": False, "why": "%s is held: his hold" % MOD}, free, STEVE_OK, STEVE_CFG)}
+    out = {}
+    for name, (arch, bridge, steve, cfg) in cases.items():
+        got, row = live_fixer(arch, bridge, steve, cfg=cfg)
+        out[name] = (got.get("host"), "RM_GAME_INSTANCE" in got.get("env", {}), row.get("host_why"))
+    return all(v[0] is None and not v[1] for v in out.values()), out
+
+
+def t_a_test_pilot_sitting_stays_on_archmagi():
+    """A Test Pilot sitting keeps this machine's games (stage-host page): never placed, even when Archmagi refuses it."""
+    routes = []
+    got, row = live_fixer(ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK,
+                          pilot=True, routes=routes)
+    return got.get("host") is None and "RM_GAME_INSTANCE" not in got["env"] and not routes, (got, routes)
+
+
+def t_a_hand_route_names_the_steve_game_of_its_host():
+    """The launcher's router read a bare game letter as Archmagi's game: a run given --host stevedesktop and
+    RM_GAME_INSTANCE=b was refused "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop" (the item's
+    IN_GAME_VISIT name also pins game a). With a host and an explicit game, the letter is that host's game; with no host
+    the letter stays as it was."""
+    seen = []
+    out = {}
+    for host, letter, want in (("stevedesktop", "b", "Steve2"), ("stevedesktop", "a", "Steve1"), (None, "b", "b")):
+        seen.clear()
+        args = argparse.Namespace(host=host, item=LIVE_ITEMS[0], resume=None, model="opus", effort=None, despite_off=None,
+                                  ordered_fix=None, despite_load=None, by_program="maturation")
+        DH.route_hand_launch(args, {"RM_GAME_INSTANCE": letter}, model_stated=True,
+                             router_fx={"router_binds": True, "router_route": lambda req: (seen.append(req), {"provider": "Claude"})[1]})
+        out[(host, letter)] = (seen[0]["pins"].get("game") if seen else "no request", want)
+    return all(a == b for a, b in out.values()), out
+
+
+def mutants():
+    """Plant each fault in turn: the test named must go red, or the test would pass on a broken placement (exit 1)."""
+    import game_names as GN
+    show = GN.show
+    planted = (
+        ("a-live-fixer-never-placed", t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
+         (AUT, "live_fixer_elsewhere", lambda *a, **k: (None, "planted"))),
+        ("a-hold-read-as-a-wait", t_a_live_fixer_waits_when_no_steve_game_or_route_is_open,
+         (AUT, "wait_refusal", lambda text: True)),
+        ("steve-games-read-as-archmagis", t_a_hand_route_names_the_steve_game_of_its_host,
+         (GN, "show", lambda g, mach=None: show(g))),
+        ("pilot-placed-too", t_a_test_pilot_sitting_stays_on_archmagi,
+         (AUT, "live_fixer_elsewhere", lambda *a, **k: ({"host": "stevedesktop", "game": "stevedesktop", "letter": "a"}, "planted"))),
+    )
+    bad = 0
+    for name, test, trip in planted:
+        try:
+            with Patch(trip):
+                ok, _why = test()
+        except Exception:   # noqa: BLE001  a crash is red as well
+            ok = False
+        print("%s %s" % ("RED (as planted)" if not ok else "STILL GREEN: the test misses the fault", name))
+        bad += bool(ok)
+    return 1 if bad else 0
+
+
 def main():
+    if "--mutants" in sys.argv[1:]:
+        return mutants()
     tests = [t_an_offline_stage_goes_to_a_host_when_archmagi_is_at_its_line, t_a_stage_that_needs_a_game_stays_on_archmagi,
              t_archmagi_under_its_line_keeps_the_run, t_no_room_or_no_reading_keeps_the_run_here,
              t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too,
              t_a_fixer_on_an_in_game_item_stays_with_its_game, t_a_remote_run_keeps_its_mod_and_stage,
              t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host,
-             t_a_router_route_places_the_run_with_its_account, t_a_reused_route_binds_the_machines_live_login]
+             t_a_router_route_places_the_run_with_its_account, t_a_reused_route_binds_the_machines_live_login,
+             t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
+             t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game,
+             t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_test_pilot_sitting_stays_on_archmagi,
+             t_a_hand_route_names_the_steve_game_of_its_host]
     bad = 0
     for t in tests:
         try:

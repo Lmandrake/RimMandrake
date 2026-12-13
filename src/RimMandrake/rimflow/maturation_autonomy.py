@@ -37,6 +37,7 @@ Never: certify, lock (except the autolock above), loosen a bar, take the bridge 
 live unit. Convergent or Divergent is the Conductor's call. The steward brief says so, and a steward is opus (judging another agent's work, Agent_Policy.md).
 Selftest: selftest_maturation_autonomy.py.
 """
+import argparse
 import hashlib
 import json
 import os
@@ -3462,6 +3463,82 @@ def _execute_whole_one(root, cfg, st, row, now, do_file, known, do_publish=None,
         row.update(decision="launch_failed", why=stop_why, need="%s: %s" % (mod, stop_why))
 
 
+def _hand_route(item, model, env, host=None):
+    """-> the work router's answer to a launch of `item` (detached_helper.route_hand_launch, the launcher's own call): None
+    when the router does not bind, else {"ok", "why"|"route"}. host: where the run would start (None: here)."""
+    import detached_helper as DH
+    args = argparse.Namespace(item=item, host=host, resume=None, model=model, effort=None, despite_off=None,
+                              ordered_fix=None, despite_load=None, by_program="maturation")
+    return DH.route_hand_launch(args, dict(env), model_stated=True)
+
+
+def live_fixer_elsewhere(cfg, mod, item, row, fx, do_launch, model, env):
+    """-> (placing, why). A live fixer (its items need a game) that is not a Test Pilot sitting starts on a free
+    SteveDesktop game when Archmagi cannot take it: the work router refuses it a Claude slot (a wait), or no game of
+    Archmagi is free. placing: {"host", "game", "letter"}, or None (the fixer starts where it did: Archmagi keeps it).
+    Item RIMMANDRAKE_FIND_OUT_WHETHER_A_LIVE_FIXER_MUST_STAY_ON (2026-12-13: Pyrelands' fixer read launch_wait 315 min on
+    "pinned machine Archmagi is closed: no free Claude slots" while SteveDesktop had 3 free slots and a free game).
+    Page: design/specs/2026-11-29-stage-host/boundary.md, "A live fixer on a SteveDesktop game". Could not look is never
+    "free": a reading that fails keeps the fixer on Archmagi, and the why says so."""
+    import maturation_dispatch as MD
+    import game_names as GN
+    if row.get("pilot"):
+        return None, "Archmagi keeps it: it is a Test Pilot sitting"
+    if not MD._takes(do_launch, "host"):
+        return None, "Archmagi keeps it: the launcher takes no host"
+    if not cfg.get("stage_hosts", True):
+        return None, "Archmagi keeps it: maturation_dispatch.json stage_hosts is false"
+    if (cfg.get("stage_hosts_not_for") or {}).get(mod):
+        return None, "Archmagi keeps it: %s is not for a host: %s" % (mod, cfg["stage_hosts_not_for"][mod])
+    route = fx.get("hand_route")
+    if route is None:
+        import test_process
+        if test_process.under_test():
+            return None, "Archmagi keeps it: a test process reads no router (give fx hand_route)"
+        route = _hand_route
+    purpose = "%s live fix %s" % (mod, item)
+    try:
+        arch = route(item, model, env, None)
+        slot_wait = isinstance(arch, dict) and not arch.get("ok") and wait_refusal(arch.get("why"))
+        if isinstance(arch, dict) and not arch.get("ok") and not slot_wait:
+            return None, "Archmagi keeps it: its refusal is no wait for room: %s" % str(arch.get("why"))[:200]
+        arch_game = None
+        if not slot_wait:
+            arch_game, arch_whys = MD.pick_game(cfg, fx.get("bridge"), purpose)
+            if arch_game:
+                return None, "Archmagi keeps it: it has a Claude slot and %s is free" % GN.show(arch_game)
+        cause = str(arch.get("why"))[:200] if slot_wait else "no game of Archmagi is free (%s)" % "; ".join(arch_whys)
+        switched = {g: w for g, w in ((g, MD.host_switch_refusal(g)) for g in MD.host_games(cfg)) if w}
+        games = [g for g in MD.host_games(cfg) if g not in switched]
+        game, whys = (MD.pick_game(dict(cfg, game_instances=games), fx.get("bridge"), purpose, only=switched)
+                      if games else (None, ["no SteveDesktop game is named in host_games"] if not switched else
+                                     ["%s: %s" % (GN.show(g), w) for g, w in switched.items()]))
+        if not game:
+            return None, "Archmagi keeps it (%s); no SteveDesktop game is free: %s" % (cause, "; ".join(whys))
+        far = GN.elsewhere(game)
+        steve = route(item, model, dict(env, RM_GAME_INSTANCE=far[1]), far[0])
+        if isinstance(steve, dict) and not steve.get("ok"):
+            return None, "Archmagi keeps it (%s); SteveDesktop refused it: %s" % (cause, str(steve.get("why"))[:200])
+    except Exception as e:      # noqa: BLE001  could not look: the fixer starts where it did, and the row says why
+        return None, "Archmagi keeps it: the placement reading failed (%s: %s)" % (type(e).__name__, e)
+    return ({"host": far[0], "game": game, "letter": far[1]},
+            "Archmagi cannot take it (%s); %s is free on SteveDesktop" % (cause, GN.show(game)))
+
+
+def steve_fixer_brief(brief, mod, item, game):
+    """-> the live fixer's brief with the section that names its SteveDesktop game and the repair its run makes first."""
+    far = M._far_game(game)
+    return (brief.rstrip("\n") + "\n\n" + M.game_brief(game) + "\n" +
+            "This run starts on SteveDesktop, not Archmagi: %s is a game of this machine. A C# build here is `python3 "
+            "src/RimMandrake/Utils/winbuild.py <Mod>` (the net472 mods build here; there is no .NET 10 SDK, so the "
+            "companion DLL comes from the lane's staged copy), and VFE Factory and DefDump captures are not here.\n"
+            "- **Before your first live act**, run `python3 src/RimMandrake/rimflow/maturation.py game-repair %s --game %s "
+            "--kind visit --purpose \"%s live fix %s\"`. It reads, deploys and reads again %s's copy of each repo mod of "
+            "the small list and its companion. Its last line is the verdict: on `\"state\": \"ok\"` go on; on any other, "
+            "do the fix offline, record the in-game check UNRUN with its command, and end.\n" % (
+                M._gn(game), mod, M._gn(game), mod, item, M._gn(game))) if far else brief
+
+
 def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=None, fx=None):
     if row.get("whole_job"):
         return _execute_whole_one(root, cfg, st, row, now, do_file, known, do_publish, fx=fx)
@@ -3515,15 +3592,25 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
         brief = MM.with_fanout(brief, model)
     unit, led, full = None, None, None
     # a steward, and a fixer whose items need no game, may start on a host while Archmagi is at its load line
-    # (stage_host; design/specs/2026-11-29-stage-host/boundary.md); a Test Pilot sitting and a live fixer stay here
+    # (stage_host; design/specs/2026-11-29-stage-host/boundary.md); a Test Pilot sitting stays here, and a live fixer
+    # starts on a SteveDesktop game only when Archmagi cannot take it (live_fixer_elsewhere)
     # the game the launcher pins from the item's name (detached_helper.run_game) places the run with that game: placed
     # elsewhere, the router refused it, "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop"
     # (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN)
     hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=MD.DH.run_game(item, {})) if ok and not (
         row.get("pilot") or live) else {}
+    steve_env = {}
     if not hkw and ok and (row.get("pilot") or live):
-        row["host_why"] = "Archmagi keeps it: %s" % ("it is a Test Pilot sitting" if row.get("pilot") else
-                                                     "its items need a live game")
+        # a live fixer starts on a free SteveDesktop game when Archmagi cannot take it (the work router's wait for a
+        # Claude slot, or no free game); a Test Pilot sitting never does (RIMMANDRAKE_FIND_OUT_WHETHER_A_LIVE_FIXER_MUST_STAY_ON)
+        placing, row["host_why"] = live_fixer_elsewhere(
+            cfg, mod, item, row, fx or {}, do_launch, model,
+            dict(RM_CONTROL_MOD=mod, RM_CONTROL_ROLE="fixer", **({"RM_CONTROL_STAGE": row["stage"]} if row.get("stage") else {})))
+        if placing:
+            hkw = {"host": placing["host"]}
+            steve_env = {"RM_GAME_INSTANCE": placing["letter"]}
+            row.update(host=placing["host"], game=placing["game"])
+            brief = steve_fixer_brief(brief, mod, item, placing["game"])
     if ok and MD.pilot_ledger(root, mod):       # a pilot mod's run starts from its ledger packet (modledger.launch)
         led = MD.ledger_open(root, mod, row["aut"], brief, stage=row.get("stage"), now=now,
                              **({"remote": True} if hkw.get("host") else {}))
@@ -3534,6 +3621,7 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
                     **({"RM_CONTROL_STAGE": row["stage"]} if row.get("stage") else {}))
         if row.get("pilot") and row["aut"] == "fixer":
             cenv = pilot_env(cenv)
+        cenv = dict(cenv, **steve_env)
         rc, text2, unit = MD.booked_host(hkw, do_launch(item, brief, model, row["cap"], cfg.get("seat", "BENCH"),
                                                        env=cenv, **hkw))
         ok = rc == 0 and bool(unit)

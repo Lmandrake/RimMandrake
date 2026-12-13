@@ -1,6 +1,6 @@
 # Stage host: a Maturation run that needs no game starts on SteveDesktop while Archmagi is at its load line, boundary page
 
-Version 0.1.0.
+Version 0.2.0.
 
 Code: `src/RimMandrake/rimflow/stage_host.py` (the rule), with its seams in
 `src/RimMandrake/rimflow/maturation_dispatch.py` (`placed_kw`, `booked_host`, `execute`, `launch_stage`, `ledger_open`
@@ -32,8 +32,9 @@ Otherwise the run starts on Archmagi, as before. Archmagi keeps the run while it
 are on Archmagi only (lessons of 2026-11-12: no VFE Factory and no DefDump captures on SteveDesktop).
 
 The runs that may go: a Stage 3 builder, a blind judge, a steward, and a fixer whose items need no game. The runs that
-stay: an in-game visit on an Archmagi game, a share of a visit, a deploy, a road-back holder, a fixer whose items need
-the game, a Test Pilot sitting, and any run that resumes a session (its transcript is on Archmagi). A visit's driver
+stay: an in-game visit on an Archmagi game, a share of a visit, a deploy, a road-back holder, a Test Pilot sitting, and
+any run that resumes a session (its transcript is on Archmagi). A fixer whose items need the game stays on Archmagi
+while Archmagi can take it (0.2.0 below). A visit's driver
 given a SteveDesktop game (Steve1, Steve2) starts on SteveDesktop by its game, whatever the load (`placed_kw`;
 `design/specs/2026-11-23-tick-names-steve-games/boundary.md` 0.2.0). A holder session does not go with it: the driver starts there
 fresh from the packet, as a rotate does (`placed_kw` and `maturation.launch_mod`; test
@@ -45,6 +46,44 @@ work to its reason.
 Offline simulation: yes. The selftest runs the real `maturation_dispatch.tick` and `maturation_autonomy._execute_one`
 against stood-in readings of the load, the cores and the host's facts, and the real `launch_mod` against
 `selftest_maturation`'s blind fixture with a fake detached helper.
+
+## A live fixer on a SteveDesktop game (0.2.0)
+
+- **Measured 2026-12-13, 6:10 AM PST.** Pyrelands' road-back fixer (items `RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO`,
+  needs `game-up`, and `RIMMANDRAKE_WORD_FIRE_START_MARK_SHOWS_RAW_CAUSE_IDS`; not a Test Pilot sitting, no session)
+  read `launch_wait` for 315 minutes: "pinned machine Archmagi is closed: Archmagi: no free Claude slots" (both of
+  Archmagi's slots held by drivers that run for hours), while SteveDesktop read 3 free slots, 0.06 load per CPU and
+  Steve2 free from 5:50 AM. Two pins held it there: `_execute_one` gave a live fixer no host, and the launcher pinned game
+  ArchBig by the item's name (`detached_helper.run_game`: IN_GAME_VISIT), which the router resolves to Archmagi.
+- **The rule it lifts.** "A fixer whose items need the game stays on Archmagi" rested on "some tools are on Archmagi
+  only, and the games were on Archmagi". Checked on SteveDesktop 2026-12-13: Claude, git, python3, `./publish`, the
+  game locks over the WSL door, a Steve game's deploy (`maturation.py game-repair`, how every visit driver there starts)
+  and a C# build of a net472 mod (`winbuild.py` on `FireEcologyHook.csproj`: BUILT in 6 s, .NET SDK 8.0.428) all work.
+  Not there: the .NET 10 SDK (the companion DLL comes from the lane's staged copy, as for a driver) and, per the lessons
+  of 2026-11-12, VFE Factory and DefDump captures (`stage_hosts_not_for` names a mod that needs them).
+- **The rule.** A live fixer that is not a Test Pilot sitting starts on a SteveDesktop game (a game of `host_games`, free
+  by its lock read on SteveDesktop, its machine not closed or switched) when Archmagi cannot take it: the work router
+  refuses it a Claude slot with a wait (`maturation_autonomy.WAIT_REFUSAL`), or no game of Archmagi is free. The router
+  is asked once more for the host with the game's letter there; its refusal keeps the fixer on Archmagi. The run gets
+  `RM_GAME_INSTANCE=<letter>`, `--host`, a `## Your game` section and the `game-repair` it runs before its first live act.
+  The launcher's router reads a game letter beside `--host` as that host's game (`route_hand_launch`).
+- **Still not here.** A Test Pilot sitting and any run that resumes a session. A reading that cannot be made keeps the
+  fixer on Archmagi, with its cause in the row's `host_why`.
+- Offline simulation: yes (`selftest_stage_host.py`; `--mutants` plants four faults and each must go red).
+
+### Promises
+
+- **a-live-fixer-goes-to-a-free-steve-game-when-archmagi-cannot-take-it.** With the router's wait for Archmagi (no Claude
+  slot), or no free Archmagi game, and a free Steve game, the fixer launches with `host` stevedesktop,
+  `RM_GAME_INSTANCE` that game's letter, and a brief that names its game and its `game-repair`.
+- **a-live-fixer-stays-on-archmagi-while-it-has-a-slot-and-a-game.** With a slot and a free game on Archmagi, or with no
+  router reading, the fixer starts there with no host and no game variable.
+- **a-live-fixer-waits-when-no-steve-game-or-route-is-open.** With both Steve games held, SteveDesktop's route refused, the
+  rule off, the mod in `stage_hosts_not_for`, no Steve game named, or a refusal that is no wait for room (a hold on the
+  mod), the fixer is launched as before and the refusal stands.
+- **a-test-pilot-sitting-stays-on-archmagi.** A Test Pilot sitting is never placed and asks no router.
+- **a-hand-route-names-the-steve-game-of-its-host.** `route_hand_launch` with `--host stevedesktop` and
+  `RM_GAME_INSTANCE=b` pins Steve2 (letter `a`: Steve1); with no host the letter is unchanged.
 
 ## ACCEPTS
 
