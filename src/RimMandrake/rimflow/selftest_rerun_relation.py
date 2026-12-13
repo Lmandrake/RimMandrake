@@ -1207,16 +1207,23 @@ def t_entry_that_names_its_own_file_is_read_whole():
     tr = Tree()
     try:
         path = "src/RimMandrake/Planted/proof/flash.py"
-        tr.write(path, '"""Live check."""\n\ndef blasts(rb):\n    return 1\n\n\ndef main():\n    return blasts(None)\n')
-        tests = {"sc_flash": {"file": path, "entry": "flash.py", "reads": [path],
+        helper = "src/RimMandrake/Planted/proof/helper.py"
+        tr.write(helper, "def probe():\n    return 1\n\ndef sibling():\n    return 3\n")
+        tr.write(path, '"""Live check."""\n\nimport helper\n\ndef blasts(rb):\n    return helper.probe()\n\n\ndef main():\n    return blasts(None)\n')
+        tests = {"sc_flash": {"file": path, "entry": "flash.py", "reads": [path, helper],
                               "command": "python.exe src\\RimMandrake\\Planted\\proof\\flash.py --z 110"}}
         tr.set_table(tests)
         old = tr.commit("a check whose entry is its own file")
-        tr.edit(path, "return 1", "return 2")
-        tr.commit("edit the script's own blasts()")
+        tr.edit(path, "return helper.probe()", "return helper.probe() + 1")
+        script_edit = tr.commit("edit the script's own blasts()")
         res = relate(tr, all_rows(old, tests), tests)
         ok("entry-names-its-own-file: an edit of the script's own blasts() sends it back (state %s, want touched; "
            "1 case)" % res["rows"]["sc_flash"]["state"], res["rows"]["sc_flash"]["state"] == "touched", res["rows"])
+        tr.edit(helper, "return 3", "return 4")
+        tr.commit("edit an unrelated helper function")
+        res = relate(tr, all_rows(script_edit, tests), tests)
+        ok("entry-names-its-own-file: an unrelated function in a declared helper leaves the row untouched",
+           res["rows"]["sc_flash"]["state"] == "untouched", res["rows"])
     finally:
         tr.close()
 
