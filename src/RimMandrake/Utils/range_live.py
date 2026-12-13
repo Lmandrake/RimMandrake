@@ -562,7 +562,7 @@ class _SingleMapDriver:
         """Record the pins an arm read back: expected (time, temperature) and the range maps they were armed on."""
         ids = out.get('mapIds')
         if not (isinstance(ids, list) and ids and all(isinstance(i, int) for i in ids)):
-            raise R.RangeFault('SITE: range environment armed map ids unread: %s' % str(ids)[:200])
+            raise R.RangeFault('SITE: range environment armed map ids unread: %s' % str(ids)[:200])  # cut-ok: error message of a raised fault
         self.expected_pins, self.pinned_maps = expected, sorted(ids)
         self._pin_renewal_deadline(out)
         if self._pins(out) != expected:
@@ -574,7 +574,7 @@ class _SingleMapDriver:
         ArchBig 2026-12-13) read False there while the range map's pin stood, so the pin is read by the armed map ids."""
         held = status.get('temperaturePinnedMapIds')
         if not isinstance(held, list):
-            raise R.RangeFault('SITE: range environment pinned map ids unread: %s' % str(held)[:200])
+            raise R.RangeFault('SITE: range environment pinned map ids unread: %s' % str(held)[:200])  # cut-ok: error message of a raised fault
         return status.get('timePinned'), bool(self.pinned_maps) and set(self.pinned_maps) <= set(held)
 
     def _pin_renewal_deadline(self, status):
