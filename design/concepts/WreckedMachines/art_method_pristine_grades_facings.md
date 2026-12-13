@@ -45,7 +45,7 @@ the Pristine is turned, and each grade is worn down on all four Pristine facings
 
 Every machine in the register except the component has Wrecked and Kludged pictures today. The older lane of
 `MACHINES.md` ("How a picture is made") drew them one facing per call: the donor facing to Wrecked, the fitted Wrecked
-facing to Kludged, with the smelter's approved pictures as the style anchor. Refurbished draws the donor's own picture.
+facing to Kludged, with the smelter's approved pictures as the style anchor. The current redraw gives Refurbished its own competent wrong-technology repair; donor art on an unfinished line is a remaining redraw obligation.
 
 This method differs in four ways:
 
@@ -81,7 +81,7 @@ This method differs in four ways:
   grades use their lit picture as the working picture). Grades Kludged, Refurbished (files: Repaired) and Pristine.
   Wrecked has no layer: it is cold and dark (measured: no glowing blob). The tool: `lights.py`; the check: `check.json`.
 - Result page: `version/next_version/art_smelter_lights_2026-11-30.md`. The behaviour is on the next-version list
-  (`version/next_version/README.md` §The light of a machine is a layer). Nothing is installed; 0.1.0 does not change.
+  (`version/next_version/README.md` §The light of a machine is a layer). The approved cold Smelter bases are installed in 0.1.0. The animated fire layers remain next-version work.
 
 ## What is particular to this mod
 
@@ -94,7 +94,8 @@ This method differs in four ways:
 - **Mirrored facings:** the autofarmer ships no west file (the game mirrors east), and the power cell ships two files.
   A mirror puts the left end's wounds where the right end should show. Either draw a file for that facing, or keep the
   wounds on the machine's ends the same on both ends. Not tried (UNMEASURED).
-- **Count of pictures:** `plan.md` counts 8 new pictures per machine (Wrecked and Kludged, four facings). His order adds
-  a Pristine set and a Refurbished set for the smelter only. No order names them for another machine yet.
+- **Count of pictures:** the current redraw covers all four grades for every machine on walk stations 1 to 4, under
+  `RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE`. Multi-facing machines also get staged rotation grids;
+  the single-facing emanator owes no grid. The component icon is not a machine on those stations.
 - **The bars do not move.** Bar `levels_told_apart` (a player tells a Wrecked, a Kludged and a whole machine apart by
   eye) is what the blind level check reads. This page changes no bar of 0.1.0.

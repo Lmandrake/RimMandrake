@@ -1,0 +1,2358 @@
+[
+  {
+    "line": "alloyforge",
+    "key": "R1",
+    "rect": [
+      12,
+      8,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 16,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 24,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 32,
+        "z": 12
+      },
+      {
+        "def": "VFEFactory_AutomatedAlloyForge",
+        "grade": "original",
+        "rotation": "south",
+        "x": 40,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 16,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 24,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 32,
+        "z": 20
+      },
+      {
+        "def": "VFEFactory_AutomatedAlloyForge",
+        "grade": "original",
+        "rotation": "east",
+        "x": 40,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 16,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 24,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 32,
+        "z": 28
+      },
+      {
+        "def": "VFEFactory_AutomatedAlloyForge",
+        "grade": "original",
+        "rotation": "north",
+        "x": 40,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 16,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 24,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedAlloyForge_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 32,
+        "z": 36
+      },
+      {
+        "def": "VFEFactory_AutomatedAlloyForge",
+        "grade": "original",
+        "rotation": "west",
+        "x": 40,
+        "z": 36
+      }
+    ]
+  },
+  {
+    "line": "ammopress",
+    "key": "R2",
+    "rect": [
+      48,
+      8,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 52,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 60,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 68,
+        "z": 12
+      },
+      {
+        "def": "VFEFactory_AutomatedAmmunitionPress",
+        "grade": "original",
+        "rotation": "south",
+        "x": 76,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 52,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 60,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 68,
+        "z": 20
+      },
+      {
+        "def": "VFEFactory_AutomatedAmmunitionPress",
+        "grade": "original",
+        "rotation": "east",
+        "x": 76,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 52,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 60,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 68,
+        "z": 28
+      },
+      {
+        "def": "VFEFactory_AutomatedAmmunitionPress",
+        "grade": "original",
+        "rotation": "north",
+        "x": 76,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 52,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 60,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 68,
+        "z": 36
+      },
+      {
+        "def": "VFEFactory_AutomatedAmmunitionPress",
+        "grade": "original",
+        "rotation": "west",
+        "x": 76,
+        "z": 36
+      }
+    ]
+  },
+  {
+    "line": "assembler",
+    "key": "R3",
+    "rect": [
+      84,
+      8,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedAssembler_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 88,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 96,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 104,
+        "z": 12
+      },
+      {
+        "def": "VFEFactory_AutomatedAssembler",
+        "grade": "original",
+        "rotation": "south",
+        "x": 112,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 88,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 96,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 104,
+        "z": 20
+      },
+      {
+        "def": "VFEFactory_AutomatedAssembler",
+        "grade": "original",
+        "rotation": "east",
+        "x": 112,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 88,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 96,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 104,
+        "z": 28
+      },
+      {
+        "def": "VFEFactory_AutomatedAssembler",
+        "grade": "original",
+        "rotation": "north",
+        "x": 112,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 88,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 96,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedAssembler_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 104,
+        "z": 36
+      },
+      {
+        "def": "VFEFactory_AutomatedAssembler",
+        "grade": "original",
+        "rotation": "west",
+        "x": 112,
+        "z": 36
+      }
+    ]
+  },
+  {
+    "line": "autofarmer",
+    "key": "R4",
+    "rect": [
+      120,
+      8,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_Autofarmer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 124,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_Autofarmer_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 132,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_Autofarmer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 140,
+        "z": 12
+      },
+      {
+        "def": "VFEFactory_Autofarmer",
+        "grade": "original",
+        "rotation": "south",
+        "x": 148,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_Autofarmer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 124,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_Autofarmer_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 132,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_Autofarmer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 140,
+        "z": 20
+      },
+      {
+        "def": "VFEFactory_Autofarmer",
+        "grade": "original",
+        "rotation": "east",
+        "x": 148,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_Autofarmer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 124,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_Autofarmer_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 132,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_Autofarmer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 140,
+        "z": 28
+      },
+      {
+        "def": "VFEFactory_Autofarmer",
+        "grade": "original",
+        "rotation": "north",
+        "x": 148,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_Autofarmer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 124,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_Autofarmer_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 132,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_Autofarmer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 140,
+        "z": 36
+      },
+      {
+        "def": "VFEFactory_Autofarmer",
+        "grade": "original",
+        "rotation": "west",
+        "x": 148,
+        "z": 36
+      }
+    ]
+  },
+  {
+    "line": "autoloom",
+    "key": "R5",
+    "rect": [
+      156,
+      8,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_Autoloom_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 160,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_Autoloom_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 168,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_Autoloom_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 176,
+        "z": 12
+      },
+      {
+        "def": "VFEFactory_Autoloom",
+        "grade": "original",
+        "rotation": "south",
+        "x": 184,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_Autoloom_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 160,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_Autoloom_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 168,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_Autoloom_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 176,
+        "z": 20
+      },
+      {
+        "def": "VFEFactory_Autoloom",
+        "grade": "original",
+        "rotation": "east",
+        "x": 184,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_Autoloom_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 160,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_Autoloom_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 168,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_Autoloom_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 176,
+        "z": 28
+      },
+      {
+        "def": "VFEFactory_Autoloom",
+        "grade": "original",
+        "rotation": "north",
+        "x": 184,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_Autoloom_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 160,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_Autoloom_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 168,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_Autoloom_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 176,
+        "z": 36
+      },
+      {
+        "def": "VFEFactory_Autoloom",
+        "grade": "original",
+        "rotation": "west",
+        "x": 184,
+        "z": 36
+      }
+    ]
+  },
+  {
+    "line": "biofuelrefinery",
+    "key": "R6",
+    "rect": [
+      192,
+      8,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 196,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 204,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 212,
+        "z": 12
+      },
+      {
+        "def": "VFEFactory_AutomatedBiofuelRefinery",
+        "grade": "original",
+        "rotation": "south",
+        "x": 220,
+        "z": 12
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 196,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 204,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 212,
+        "z": 20
+      },
+      {
+        "def": "VFEFactory_AutomatedBiofuelRefinery",
+        "grade": "original",
+        "rotation": "east",
+        "x": 220,
+        "z": 20
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 196,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 204,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 212,
+        "z": 28
+      },
+      {
+        "def": "VFEFactory_AutomatedBiofuelRefinery",
+        "grade": "original",
+        "rotation": "north",
+        "x": 220,
+        "z": 28
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 196,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 204,
+        "z": 36
+      },
+      {
+        "def": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 212,
+        "z": 36
+      },
+      {
+        "def": "VFEFactory_AutomatedBiofuelRefinery",
+        "grade": "original",
+        "rotation": "west",
+        "x": 220,
+        "z": 36
+      }
+    ]
+  },
+  {
+    "line": "cannery",
+    "key": "R7",
+    "rect": [
+      12,
+      44,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedCannery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 16,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 24,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 32,
+        "z": 48
+      },
+      {
+        "def": "VFEFactory_AutomatedCannery",
+        "grade": "original",
+        "rotation": "south",
+        "x": 40,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 16,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 24,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 32,
+        "z": 56
+      },
+      {
+        "def": "VFEFactory_AutomatedCannery",
+        "grade": "original",
+        "rotation": "east",
+        "x": 40,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 16,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 24,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 32,
+        "z": 64
+      },
+      {
+        "def": "VFEFactory_AutomatedCannery",
+        "grade": "original",
+        "rotation": "north",
+        "x": 40,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 16,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 24,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedCannery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 32,
+        "z": 72
+      },
+      {
+        "def": "VFEFactory_AutomatedCannery",
+        "grade": "original",
+        "rotation": "west",
+        "x": 40,
+        "z": 72
+      }
+    ]
+  },
+  {
+    "line": "conveyoroven",
+    "key": "R8",
+    "rect": [
+      48,
+      44,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_ConveyorOven_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 52,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 60,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 68,
+        "z": 48
+      },
+      {
+        "def": "VFEFactory_ConveyorOven",
+        "grade": "original",
+        "rotation": "south",
+        "x": 76,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 52,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 60,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 68,
+        "z": 56
+      },
+      {
+        "def": "VFEFactory_ConveyorOven",
+        "grade": "original",
+        "rotation": "east",
+        "x": 76,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 52,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 60,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 68,
+        "z": 64
+      },
+      {
+        "def": "VFEFactory_ConveyorOven",
+        "grade": "original",
+        "rotation": "north",
+        "x": 76,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 52,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 60,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_ConveyorOven_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 68,
+        "z": 72
+      },
+      {
+        "def": "VFEFactory_ConveyorOven",
+        "grade": "original",
+        "rotation": "west",
+        "x": 76,
+        "z": 72
+      }
+    ]
+  },
+  {
+    "line": "crematorium",
+    "key": "R9",
+    "rect": [
+      84,
+      44,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedCrematorium_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 88,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 96,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 104,
+        "z": 48
+      },
+      {
+        "def": "VFEFactory_AutomatedCrematorium",
+        "grade": "original",
+        "rotation": "south",
+        "x": 112,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 88,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 96,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 104,
+        "z": 56
+      },
+      {
+        "def": "VFEFactory_AutomatedCrematorium",
+        "grade": "original",
+        "rotation": "east",
+        "x": 112,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 88,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 96,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 104,
+        "z": 64
+      },
+      {
+        "def": "VFEFactory_AutomatedCrematorium",
+        "grade": "original",
+        "rotation": "north",
+        "x": 112,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 88,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 96,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedCrematorium_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 104,
+        "z": 72
+      },
+      {
+        "def": "VFEFactory_AutomatedCrematorium",
+        "grade": "original",
+        "rotation": "west",
+        "x": 112,
+        "z": 72
+      }
+    ]
+  },
+  {
+    "line": "distillery",
+    "key": "R10",
+    "rect": [
+      120,
+      44,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedDistillery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 124,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 132,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 140,
+        "z": 48
+      },
+      {
+        "def": "VFEFactory_AutomatedDistillery",
+        "grade": "original",
+        "rotation": "south",
+        "x": 148,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 124,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 132,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 140,
+        "z": 56
+      },
+      {
+        "def": "VFEFactory_AutomatedDistillery",
+        "grade": "original",
+        "rotation": "east",
+        "x": 148,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 124,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 132,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 140,
+        "z": 64
+      },
+      {
+        "def": "VFEFactory_AutomatedDistillery",
+        "grade": "original",
+        "rotation": "north",
+        "x": 148,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 124,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 132,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedDistillery_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 140,
+        "z": 72
+      },
+      {
+        "def": "VFEFactory_AutomatedDistillery",
+        "grade": "original",
+        "rotation": "west",
+        "x": 148,
+        "z": 72
+      }
+    ]
+  },
+  {
+    "line": "drill",
+    "key": "R11",
+    "rect": [
+      156,
+      44,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 160,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 168,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 176,
+        "z": 48
+      },
+      {
+        "def": "VFEFactory_AutomatedDrillPlatform",
+        "grade": "original",
+        "rotation": "south",
+        "x": 184,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 160,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 168,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 176,
+        "z": 56
+      },
+      {
+        "def": "VFEFactory_AutomatedDrillPlatform",
+        "grade": "original",
+        "rotation": "east",
+        "x": 184,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 160,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 168,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 176,
+        "z": 64
+      },
+      {
+        "def": "VFEFactory_AutomatedDrillPlatform",
+        "grade": "original",
+        "rotation": "north",
+        "x": 184,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 160,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 168,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedDrillPlatform_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 176,
+        "z": 72
+      },
+      {
+        "def": "VFEFactory_AutomatedDrillPlatform",
+        "grade": "original",
+        "rotation": "west",
+        "x": 184,
+        "z": 72
+      }
+    ]
+  },
+  {
+    "line": "fishfarm",
+    "key": "R12",
+    "rect": [
+      192,
+      44,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedFishfarm_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 196,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 204,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 212,
+        "z": 48
+      },
+      {
+        "def": "VFEFactory_AutomatedFishfarm",
+        "grade": "original",
+        "rotation": "south",
+        "x": 220,
+        "z": 48
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 196,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 204,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 212,
+        "z": 56
+      },
+      {
+        "def": "VFEFactory_AutomatedFishfarm",
+        "grade": "original",
+        "rotation": "east",
+        "x": 220,
+        "z": 56
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 196,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 204,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 212,
+        "z": 64
+      },
+      {
+        "def": "VFEFactory_AutomatedFishfarm",
+        "grade": "original",
+        "rotation": "north",
+        "x": 220,
+        "z": 64
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 196,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 204,
+        "z": 72
+      },
+      {
+        "def": "RM_WM_AutomatedFishfarm_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 212,
+        "z": 72
+      },
+      {
+        "def": "VFEFactory_AutomatedFishfarm",
+        "grade": "original",
+        "rotation": "west",
+        "x": 220,
+        "z": 72
+      }
+    ]
+  },
+  {
+    "line": "granulator",
+    "key": "R13",
+    "rect": [
+      12,
+      180,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_MedicineGranulator_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 16,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 24,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 32,
+        "z": 184
+      },
+      {
+        "def": "VFEFactory_MedicineGranulator",
+        "grade": "original",
+        "rotation": "south",
+        "x": 40,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 16,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 24,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 32,
+        "z": 192
+      },
+      {
+        "def": "VFEFactory_MedicineGranulator",
+        "grade": "original",
+        "rotation": "east",
+        "x": 40,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 16,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 24,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 32,
+        "z": 200
+      },
+      {
+        "def": "VFEFactory_MedicineGranulator",
+        "grade": "original",
+        "rotation": "north",
+        "x": 40,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 16,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 24,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_MedicineGranulator_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 32,
+        "z": 208
+      },
+      {
+        "def": "VFEFactory_MedicineGranulator",
+        "grade": "original",
+        "rotation": "west",
+        "x": 40,
+        "z": 208
+      }
+    ]
+  },
+  {
+    "line": "machiningbay",
+    "key": "R14",
+    "rect": [
+      48,
+      180,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 52,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 60,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 68,
+        "z": 184
+      },
+      {
+        "def": "VFEFactory_AutomatedMachiningBay",
+        "grade": "original",
+        "rotation": "south",
+        "x": 76,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 52,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 60,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 68,
+        "z": 192
+      },
+      {
+        "def": "VFEFactory_AutomatedMachiningBay",
+        "grade": "original",
+        "rotation": "east",
+        "x": 76,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 52,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 60,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 68,
+        "z": 200
+      },
+      {
+        "def": "VFEFactory_AutomatedMachiningBay",
+        "grade": "original",
+        "rotation": "north",
+        "x": 76,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 52,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 60,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_AutomatedMachiningBay_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 68,
+        "z": 208
+      },
+      {
+        "def": "VFEFactory_AutomatedMachiningBay",
+        "grade": "original",
+        "rotation": "west",
+        "x": 76,
+        "z": 208
+      }
+    ]
+  },
+  {
+    "line": "masonrysaw",
+    "key": "R15",
+    "rect": [
+      84,
+      180,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 88,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 96,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 104,
+        "z": 184
+      },
+      {
+        "def": "VFEFactory_AutomatedMasonrySaw",
+        "grade": "original",
+        "rotation": "south",
+        "x": 112,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 88,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 96,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 104,
+        "z": 192
+      },
+      {
+        "def": "VFEFactory_AutomatedMasonrySaw",
+        "grade": "original",
+        "rotation": "east",
+        "x": 112,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 88,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 96,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 104,
+        "z": 200
+      },
+      {
+        "def": "VFEFactory_AutomatedMasonrySaw",
+        "grade": "original",
+        "rotation": "north",
+        "x": 112,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 88,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 96,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_AutomatedMasonrySaw_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 104,
+        "z": 208
+      },
+      {
+        "def": "VFEFactory_AutomatedMasonrySaw",
+        "grade": "original",
+        "rotation": "west",
+        "x": 112,
+        "z": 208
+      }
+    ]
+  },
+  {
+    "line": "mincer",
+    "key": "R16",
+    "rect": [
+      120,
+      180,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedMincer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 124,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 132,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 140,
+        "z": 184
+      },
+      {
+        "def": "VFEFactory_AutomatedMincer",
+        "grade": "original",
+        "rotation": "south",
+        "x": 148,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 124,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 132,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 140,
+        "z": 192
+      },
+      {
+        "def": "VFEFactory_AutomatedMincer",
+        "grade": "original",
+        "rotation": "east",
+        "x": 148,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 124,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 132,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 140,
+        "z": 200
+      },
+      {
+        "def": "VFEFactory_AutomatedMincer",
+        "grade": "original",
+        "rotation": "north",
+        "x": 148,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 124,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 132,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_AutomatedMincer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 140,
+        "z": 208
+      },
+      {
+        "def": "VFEFactory_AutomatedMincer",
+        "grade": "original",
+        "rotation": "west",
+        "x": 148,
+        "z": 208
+      }
+    ]
+  },
+  {
+    "line": "neutroamine",
+    "key": "R17",
+    "rect": [
+      156,
+      180,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 160,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 168,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 176,
+        "z": 184
+      },
+      {
+        "def": "VFEFactory_NeutroamineSynthesizer",
+        "grade": "original",
+        "rotation": "south",
+        "x": 184,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 160,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 168,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 176,
+        "z": 192
+      },
+      {
+        "def": "VFEFactory_NeutroamineSynthesizer",
+        "grade": "original",
+        "rotation": "east",
+        "x": 184,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 160,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 168,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 176,
+        "z": 200
+      },
+      {
+        "def": "VFEFactory_NeutroamineSynthesizer",
+        "grade": "original",
+        "rotation": "north",
+        "x": 184,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 160,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 168,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_NeutroamineSynthesizer_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 176,
+        "z": 208
+      },
+      {
+        "def": "VFEFactory_NeutroamineSynthesizer",
+        "grade": "original",
+        "rotation": "west",
+        "x": 184,
+        "z": 208
+      }
+    ]
+  },
+  {
+    "line": "powercell",
+    "key": "R18",
+    "rect": [
+      192,
+      180,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_PowerCell_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 196,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_PowerCell_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 204,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_PowerCell_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 212,
+        "z": 184
+      },
+      {
+        "def": "VanometricPowerCell",
+        "grade": "original",
+        "rotation": "south",
+        "x": 220,
+        "z": 184
+      },
+      {
+        "def": "RM_WM_PowerCell_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 196,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_PowerCell_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 204,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_PowerCell_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 212,
+        "z": 192
+      },
+      {
+        "def": "VanometricPowerCell",
+        "grade": "original",
+        "rotation": "east",
+        "x": 220,
+        "z": 192
+      },
+      {
+        "def": "RM_WM_PowerCell_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 196,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_PowerCell_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 204,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_PowerCell_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 212,
+        "z": 200
+      },
+      {
+        "def": "VanometricPowerCell",
+        "grade": "original",
+        "rotation": "north",
+        "x": 220,
+        "z": 200
+      },
+      {
+        "def": "RM_WM_PowerCell_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 196,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_PowerCell_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 204,
+        "z": 208
+      },
+      {
+        "def": "RM_WM_PowerCell_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 212,
+        "z": 208
+      },
+      {
+        "def": "VanometricPowerCell",
+        "grade": "original",
+        "rotation": "west",
+        "x": 220,
+        "z": 208
+      }
+    ]
+  },
+  {
+    "line": "smelter",
+    "key": "R19",
+    "rect": [
+      12,
+      216,
+      32,
+      32
+    ],
+    "cells": [
+      {
+        "def": "RM_WM_AutomatedSmelter_Wrecked",
+        "grade": "wrecked",
+        "rotation": "south",
+        "x": 16,
+        "z": 220
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Kludged",
+        "grade": "kludged",
+        "rotation": "south",
+        "x": 24,
+        "z": 220
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Refurbished",
+        "grade": "refurbished",
+        "rotation": "south",
+        "x": 32,
+        "z": 220
+      },
+      {
+        "def": "VFEFactory_AutomatedSmelter",
+        "grade": "original",
+        "rotation": "south",
+        "x": 40,
+        "z": 220
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Wrecked",
+        "grade": "wrecked",
+        "rotation": "east",
+        "x": 16,
+        "z": 228
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Kludged",
+        "grade": "kludged",
+        "rotation": "east",
+        "x": 24,
+        "z": 228
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Refurbished",
+        "grade": "refurbished",
+        "rotation": "east",
+        "x": 32,
+        "z": 228
+      },
+      {
+        "def": "VFEFactory_AutomatedSmelter",
+        "grade": "original",
+        "rotation": "east",
+        "x": 40,
+        "z": 228
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Wrecked",
+        "grade": "wrecked",
+        "rotation": "north",
+        "x": 16,
+        "z": 236
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Kludged",
+        "grade": "kludged",
+        "rotation": "north",
+        "x": 24,
+        "z": 236
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Refurbished",
+        "grade": "refurbished",
+        "rotation": "north",
+        "x": 32,
+        "z": 236
+      },
+      {
+        "def": "VFEFactory_AutomatedSmelter",
+        "grade": "original",
+        "rotation": "north",
+        "x": 40,
+        "z": 236
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Wrecked",
+        "grade": "wrecked",
+        "rotation": "west",
+        "x": 16,
+        "z": 244
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Kludged",
+        "grade": "kludged",
+        "rotation": "west",
+        "x": 24,
+        "z": 244
+      },
+      {
+        "def": "RM_WM_AutomatedSmelter_Refurbished",
+        "grade": "refurbished",
+        "rotation": "west",
+        "x": 32,
+        "z": 244
+      },
+      {
+        "def": "VFEFactory_AutomatedSmelter",
+        "grade": "original",
+        "rotation": "west",
+        "x": 40,
+        "z": 244
+      }
+    ]
+  }
+]

@@ -12,16 +12,21 @@ This file and those two tables must agree. `python3 Source/grab_source_art.py
 | Tier | Its picture |
 |---|---|
 | Wrecked | Its own picture, edited from the donor's. The machine is dead and broken open, and nothing on it is lit. The damage takes material away: plates and corners are missing and the dark inside shows through. Everything stays inside the donor's outline. |
-| Kludged | Its own picture, edited from this machine's fitted Wrecked picture, so every hole is the same hole. Patch plates of a different metal close the holes, hand-spliced cabling runs across the body, and one bodge is strapped on inside the outline. It is plainly working: lamps are lit, and the conveyor belts and the intake are clear. |
-| Refurbished | No picture of its own. It draws the donor's own picture. |
+| Kludged | A freshly drawn barely working repair with obviously wrong, precarious construction and unresolved damage in view. Broad scrap parts and temporary bindings stay legible at play scale; belts and intakes stay clear. Permanent art is cold and unlit. |
+| Refurbished | Its own new picture: a beautiful, competent permanent repair made with the wrong technology. No donor or Original picture is reused. Permanent art is cold and unlit. |
+| Original | A freshly drawn and improved factory machine, following the approved Smelter prototype. |
 
 The component (`RM_WM_AncientComponent`) is an item, so it gets one icon instead
 of the two tiers.
 
 The smelter's approved Wrecked and Kludged pictures are the style anchor for
 every other machine: `Textures/WreckedMachines/Factories/AutomatedSmelter/{Wrecked,Kludged}/AutomatedSmelter_<facing>.png`.
-The same folder also holds `Repaired/`, which the Defs still name. It is not
-made by this lane and nothing here writes to it.
+The Smelter also holds `Repaired/` (its Refurbished grade) and `Pristine/`.
+Its approved cold masters in `art_source/NextArt_2026-11-30/` are the prototype.
+The current all-machine redraw sources, prompts, fit evidence and independent
+judge records are in `art_source/Redraw_2026-12-13/<Short>/`.
+Unredrawn donor fallbacks remain unfinished work on
+`RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE`.
 
 ---
 
@@ -78,6 +83,12 @@ Open questions for the owner:
 ---
 
 ## How a picture is made
+
+The current redraw draws Original first, then the three grades, with full-resolution
+facings and a blind grade/facing read against Smelter. Refurbished gets its own
+wrong-technology repair. See `design/concepts/WreckedMachines/art_method_pristine_grades_facings.md`.
+The commands below describe the older two-grade lane and still extract donor references.
+They do not complete the current four-grade redraw.
 
 One image-model call per facing. A 2x2 sheet of four facings was tried on the
 smelter and rejected on measurement: each facing got about 393,000 px, 1.2x
