@@ -69,7 +69,7 @@ against stood-in readings of the load, the cores and the host's facts, and the r
   The launcher's router reads a game letter beside `--host` as that host's game (`route_hand_launch`).
 - **Still not here.** A Test Pilot sitting and any run that resumes a session. A reading that cannot be made keeps the
   fixer on Archmagi, with its cause in the row's `host_why`.
-- Offline simulation: yes (`selftest_stage_host.py`; `--mutants` plants four faults and each must go red).
+- Offline simulation: yes (`selftest_stage_host.py`; `--mutants` plants eight faults and each must go red).
 
 ## PROMISES (0.2.0)
 

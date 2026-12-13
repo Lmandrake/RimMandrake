@@ -153,12 +153,13 @@ def t_a_stage_that_needs_a_game_stays_on_archmagi():
 
 
 def t_archmagi_under_its_line_keeps_the_run():
-    w = World("offline_build", UNDER)
+    read_hosts = []     # the tick reads the host's facts (ssh) only at the line: a callable that counts its calls
+    w = World("offline_build", UNDER, lambda: read_hosts.append(1) or ROOM)
     row = w.tick()
     asked = []
     host, why = SH.place(LANE, MOD, UNDER, 14, lambda: asked.append(1) or ROOM)
     return (len(w.launched) == 1 and not w.launched[0].get("host") and host is None and "under its line" in why
-            and not asked), (said(w, row), host, why, asked)
+            and not asked and not read_hosts), (said(w, row), host, why, asked, read_hosts)
 
 
 def t_no_room_or_no_reading_keeps_the_run_here():
@@ -174,6 +175,14 @@ def t_no_room_or_no_reading_keeps_the_run_here():
              "rule off": SH.where(dict(CFG, stage_hosts=False), MOD, fx={"stage_host": reading(AT_LINE)}),
              "mod not for a host": SH.where(dict(CFG, stage_hosts_not_for={MOD: "needs VFE Factory"}), MOD,
                                             fx={"stage_host": reading(AT_LINE)}),
+             "account gate refuses": SH.where(CFG, MOD, fx={"stage_host": reading(AT_LINE, {"SteveDesktop": dict(
+                 ROOM["SteveDesktop"], gate=False, gate_why="account hold")})}),
+             "account gate unread": SH.where(CFG, MOD, fx={"stage_host": reading(AT_LINE, {"SteveDesktop": dict(
+                 ROOM["SteveDesktop"], gate=None, gate_why="no reading")})}),
+             "account under its line": SH.where(CFG, MOD, fx={"stage_host": reading(AT_LINE, {"SteveDesktop": dict(
+                 ROOM["SteveDesktop"], left=3.0)})}),
+             "disk holds no clone": SH.where(CFG, MOD, fx={"stage_host": reading(AT_LINE, {"SteveDesktop": dict(
+                 ROOM["SteveDesktop"], pool_more=0)})}),
              "no fx in a test": SH.where(CFG, MOD)}
     with open(os.environ["RM_HOST_SWITCH_FILE"], "w") as fh:
         json.dump({"switches": [{"host": "SteveDesktop", "mode": "pipeline", "date": "2026-11-24", "said": "x"}]}, fh)
@@ -627,7 +636,15 @@ def t_a_hand_route_names_the_steve_game_of_its_host():
 def mutants():
     """Plant each fault in turn: the test named must go red, or the test would pass on a broken placement (exit 1)."""
     import game_names as GN
-    show = GN.show
+    import list_dispatch as LD
+    show, host_room, place = GN.show, LD.host_room, SH.place
+
+    def room_blind_to(**blind):     # the real host_room, reading a host whose facts say `blind` instead of the truth
+        return lambda cfg, hosts, new=0: host_room(cfg, {h: dict(f, **blind) for h, f in (hosts or {}).items()}, new)
+
+    def place_reading_eagerly(lane, mod, load, cores, hosts, placed=None, not_for=None):
+        facts = hosts() if callable(hosts) else hosts       # the ssh reading, whatever the load
+        return place(lane, mod, load, cores, facts, placed, not_for)
     planted = (
         ("a-live-fixer-never-placed", t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
          (AUT, "live_fixer_elsewhere", lambda *a, **k: (None, "planted"))),
@@ -637,14 +654,29 @@ def mutants():
          (GN, "show", lambda g, mach=None: show(g))),
         ("pilot-placed-too", t_a_test_pilot_sitting_stays_on_archmagi,
          (AUT, "live_fixer_elsewhere", lambda *a, **k: ({"host": "stevedesktop", "game": "stevedesktop", "letter": "a"}, "planted"))),
+        ("room-ignores-the-account-gate", t_no_room_or_no_reading_keeps_the_run_here,
+         (LD, "host_room", room_blind_to(gate=True, gate_why="ok"))),
+        ("room-ignores-the-account-line", t_no_room_or_no_reading_keeps_the_run_here,
+         (LD, "host_room", room_blind_to(left=60.0))),
+        ("room-ignores-the-disk", t_no_room_or_no_reading_keeps_the_run_here,
+         (LD, "host_room", room_blind_to(pool_more=None))),
+        ("host-facts-read-under-the-line", t_archmagi_under_its_line_keeps_the_run, (SH, "place", place_reading_eagerly)),
     )
     bad = 0
     for name, test, trip in planted:
+        patch = Patch(trip)
         try:
-            with Patch(trip):
-                ok, _why = test()
+            patch.__enter__()
+        except AttributeError as e:     # a planted target that is gone plants no fault: the harness is broken, not red
+            print("ERROR planted target missing, no fault planted: %s (%s)" % (name, e))
+            bad += 1
+            continue
+        try:
+            ok, _why = test()
         except Exception:   # noqa: BLE001  a crash is red as well
             ok = False
+        finally:
+            patch.__exit__()
         print("%s %s" % ("RED (as planted)" if not ok else "STILL GREEN: the test misses the fault", name))
         bad += bool(ok)
     return 1 if bad else 0
