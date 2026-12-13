@@ -12911,3 +12911,13 @@ Outcome: CLEAN
 - what: Read `boundary.md` (90 lines) whole beside `overmeasure.py`, `selftest_overmeasure.py`, and `conductor_assert.py`. Reason 1 (`promise-not-kept`, `ledger-refused-pass-is-owed`): `rm-maturation-dispatch.timer` (`maturation_dispatch._tick` -> `overmeasure.observe` -> `judge_run`) and `overmeasure.py runs --mod <Mod>` checked `scene_verdicts.exit_veto` against the whole live `scene_runs.jsonl`. Because `live-run-waits` judges a visit after it finishes, a visit executing ledger-owed checks appends its clean ledger lines first. For example, ExplosiveKnockback visit 4 currently owes 9 checks against 150 tainted `scene_runs.jsonl` lines. Those new clean lines canceled the prior refusal, so `judge_run` falsely flagged owed checks as OVER. Symmetrically, a visit's own tainted ledger line hid an OVER rerun when no prior ledger line existed. Added both failing cases to `t_ledger_refused_pass_is_owed` in `selftest_overmeasure.py` and saw them fail. Fixed `overmeasure.py` (`c9e3584f89ff`) to evaluate `scene_verdicts` using ledger lines recorded before the judged run. Verified `selftest_overmeasure.py` (19/19 PASS standalone and foreign env), `selftest_live_look_input_reuse.py` (17/17), `selftest_phase_observation.py` (4/4), `code_review_status.py check` (CLEAN), and `style_door.py` (GREEN). Flagged `overmeasure.py` and marked `selftest_overmeasure.py` and `boundary.md` clean (`RESULT: 2 left of 2657 matched`).
 - landed: main c9e3584f89ff (code and test); main (flag record, 2 clean records, and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE stage-host (2 files)   Sun Dec 13 09:02:14 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stage_host.py, design/specs/2026-11-29-stage-host/boundary.md
+- result: CLEAN
+- what: Read both files whole beside `stage_host.py`, `maturation_autonomy.py` (`live_fixer_elsewhere`), `work_router.py` (`_check_start_game_lock`), `maturation.py` (`bridge_idle`, `remote_idle`), and `game_names.py` (`elsewhere`). `code_review_status.py check` reads `CLEAN` on `stage_host.py` with 17 of 17 promises covered. `style_door.py` reads `RESULT: GREEN`. `selftest_stage_host.py` passes all 20 tests standalone and under foreign seat, unit, bundle, and game variables. `--mutants` catches all 8 of 8 planted faults as `boundary.md` states. Confirmed `_check_start_game_lock` routes far games through `maturation.bridge_idle` and `remote_idle`. No broken promise, test gap, wrong test, live write, or waste found. Marked both clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
