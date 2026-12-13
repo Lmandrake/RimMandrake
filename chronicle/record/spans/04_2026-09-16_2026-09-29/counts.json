@@ -6,7 +6,7 @@
  "measured_until": "2026-09-30T07:00:00+00:00",
  "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
  "commits": {
-  "count": 3479,
+  "count": 3484,
   "from_old_history": 0,
   "by_hour_pacific": {
    "0": 108,
@@ -16,12 +16,12 @@
    "4": 42,
    "5": 23,
    "6": 79,
-   "7": 129,
+   "7": 130,
    "8": 178,
    "9": 171,
-   "10": 170,
+   "10": 171,
    "11": 117,
-   "12": 200,
+   "12": 203,
    "13": 142,
    "14": 172,
    "15": 150,
@@ -38,17 +38,17 @@
    "Mon": 259,
    "Tue": 238,
    "Wed": 298,
-   "Thu": 857,
-   "Fri": 672,
+   "Thu": 859,
+   "Fri": 675,
    "Sat": 540,
    "Sun": 615
   },
   "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
-  "total_to_span_end": 11175
+  "total_to_span_end": 11182
  },
  "files_changed": {
   "file_changes_by_top_folder": {
-   "infrastructure": 13129,
+   "infrastructure": 13130,
    "src": 9819,
    "Transient": 4113,
    "design": 942,
@@ -57,7 +57,7 @@
    ".claude": 40,
    "deployed": 20
   },
-  "file_changes": 28207,
+  "file_changes": 28208,
   "distinct_files": 17538,
   "rule": "one per file per commit; the re-init commit 69b6676f68 (2026-08-13, the import of the old tree) is left out"
  },
@@ -357,21 +357,6 @@
  },
  "sessions": {
   "conversation_records": "UNMEASURED: conversation records begin 2026-10-02; none fall in this span",
-  "work_laptop_records": {
-   "count": 9,
-   "paths": [
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-18-2014-e5cba9d1.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-23-0113-bac659e4.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-23-1257-a03ca72c.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-24-0138-1bec0de8.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-28-1747-146542f6.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-28-2031-43364eca.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-28-2056-0b2ff633.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-29-1831-ac3f7e11.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-29-2055-98d57bb6.md"
-   ],
-   "rule": "Lodestar conversation records from the Work Laptop that name this project (keyword match; they are mostly about Lodestar)"
-  },
   "transcripts": "UNMEASURED: Claude Code keeps transcripts about 30 days; the oldest indexed begins 2026-11-13",
   "count": "UNMEASURED: no conversation record or transcript survives from this span on the indexed machines; commits are the only trace of when work happened",
   "phone": {
@@ -380,12 +365,8 @@
   }
  },
  "machines": {
-  "measured": {
-   "worklaptop": [
-    "work_laptop_records"
-   ]
-  },
-  "count_measured": 1,
+  "measured": {},
+  "count_measured": 0,
   "inferred_by_turn_on": "INFERRED: kept once turned on; turn-on = the first commit subject naming the machine (Archmagi: the first commit)",
   "inferred": {
    "Archmagi": "first named 2026-08-05: Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)",

@@ -6,7 +6,7 @@
  "measured_until": "2026-09-16T07:00:00+00:00",
  "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
  "commits": {
-  "count": 3162,
+  "count": 3164,
   "from_old_history": 0,
   "by_hour_pacific": {
    "0": 179,
@@ -32,19 +32,19 @@
    "20": 207,
    "21": 172,
    "22": 218,
-   "23": 158
+   "23": 160
   },
   "by_weekday": {
    "Mon": 203,
    "Tue": 315,
    "Wed": 585,
    "Thu": 596,
-   "Fri": 525,
+   "Fri": 527,
    "Sat": 511,
    "Sun": 427
   },
   "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
-  "total_to_span_end": 7696
+  "total_to_span_end": 7698
  },
  "files_changed": {
   "file_changes_by_top_folder": {
@@ -337,13 +337,6 @@
  },
  "sessions": {
   "conversation_records": "UNMEASURED: conversation records begin 2026-10-02; none fall in this span",
-  "work_laptop_records": {
-   "count": 1,
-   "paths": [
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-09-1835-9cbd5a64.md"
-   ],
-   "rule": "Lodestar conversation records from the Work Laptop that name this project (keyword match; they are mostly about Lodestar)"
-  },
   "transcripts": "UNMEASURED: Claude Code keeps transcripts about 30 days; the oldest indexed begins 2026-11-13",
   "count": "UNMEASURED: no conversation record or transcript survives from this span on the indexed machines; commits are the only trace of when work happened",
   "phone": {
@@ -352,12 +345,8 @@
   }
  },
  "machines": {
-  "measured": {
-   "worklaptop": [
-    "work_laptop_records"
-   ]
-  },
-  "count_measured": 1,
+  "measured": {},
+  "count_measured": 0,
   "inferred_by_turn_on": "INFERRED: kept once turned on; turn-on = the first commit subject naming the machine (Archmagi: the first commit)",
   "inferred": {
    "Archmagi": "first named 2026-08-05: Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)",

@@ -6,7 +6,7 @@
  "measured_until": "2026-10-14T07:00:00+00:00",
  "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
  "commits": {
-  "count": 4717,
+  "count": 4751,
   "from_old_history": 0,
   "by_hour_pacific": {
    "0": 268,
@@ -18,33 +18,33 @@
    "6": 152,
    "7": 203,
    "8": 215,
-   "9": 184,
+   "9": 185,
    "10": 106,
    "11": 112,
    "12": 122,
    "13": 121,
    "14": 174,
    "15": 265,
-   "16": 147,
+   "16": 148,
    "17": 162,
    "18": 199,
-   "19": 229,
-   "20": 225,
-   "21": 197,
-   "22": 276,
-   "23": 460
+   "19": 230,
+   "20": 226,
+   "21": 198,
+   "22": 280,
+   "23": 485
   },
   "by_weekday": {
-   "Mon": 392,
+   "Mon": 394,
    "Tue": 367,
-   "Wed": 493,
-   "Thu": 728,
+   "Wed": 496,
+   "Thu": 755,
    "Fri": 676,
-   "Sat": 1334,
-   "Sun": 727
+   "Sat": 1335,
+   "Sun": 728
   },
   "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
-  "total_to_span_end": 15892
+  "total_to_span_end": 15933
  },
  "files_changed": {
   "file_changes_by_top_folder": {
@@ -386,14 +386,6 @@
    },
    "rule": "conversations/*.md, one per saved session of Archmagi, assigned by its Began time; window kind from the first prompt (count_spans.window_kind)"
   },
-  "work_laptop_records": {
-   "count": 2,
-   "paths": [
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-30-1334-792a00e6.md",
-    "chronicle/record/sources/work_laptop/ledgers/conversations/2026-09-30-2155-0f3eb089.md"
-   ],
-   "rule": "Lodestar conversation records from the Work Laptop that name this project (keyword match; they are mostly about Lodestar)"
-  },
   "transcripts": "UNMEASURED: Claude Code keeps transcripts about 30 days; the oldest indexed begins 2026-11-13",
   "count": 47,
   "phone": {
@@ -404,14 +396,11 @@
  },
  "machines": {
   "measured": {
-   "worklaptop": [
-    "work_laptop_records"
-   ],
    "archmagi": [
     "conversation_records"
    ]
   },
-  "count_measured": 2,
+  "count_measured": 1,
   "inferred_by_turn_on": "INFERRED: kept once turned on; turn-on = the first commit subject naming the machine (Archmagi: the first commit)",
   "inferred": {
    "Archmagi": "first named 2026-08-05: Initial commit: RimMaster campaign design corpus (docs, patches, streamer study)",

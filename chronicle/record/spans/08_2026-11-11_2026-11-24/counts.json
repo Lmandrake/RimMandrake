@@ -6,7 +6,7 @@
  "measured_until": "2026-11-25T08:00:00+00:00",
  "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
  "commits": {
-  "count": 18098,
+  "count": 18099,
   "from_old_history": 0,
   "by_hour_pacific": {
    "0": 711,
@@ -16,7 +16,7 @@
    "4": 576,
    "5": 647,
    "6": 778,
-   "7": 706,
+   "7": 707,
    "8": 731,
    "9": 624,
    "10": 670,
@@ -35,7 +35,7 @@
    "23": 661
   },
   "by_weekday": {
-   "Mon": 4150,
+   "Mon": 4151,
    "Tue": 3407,
    "Wed": 1758,
    "Thu": 1843,
@@ -44,7 +44,7 @@
    "Sun": 3277
   },
   "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
-  "total_to_span_end": 51317
+  "total_to_span_end": 51364
  },
  "files_changed": {
   "file_changes_by_top_folder": {
@@ -421,23 +421,23 @@
    "rule": "conversations/*.md, one per saved session of Archmagi, assigned by its Began time; window kind from the first prompt (count_spans.window_kind)"
   },
   "transcripts": {
-   "count": 2439,
+   "count": 2436,
    "by_host": {
-    "archmagi": 2373,
+    "archmagi": 2370,
     "stevedesktop": 66
    },
    "by_window_kind": {
-    "launched_brief": 1876,
+    "launched_brief": 1873,
     "dispatcher_run": 394,
     "seat_wake": 120,
     "interactive": 49
    },
    "interactive_sessions": 91,
-   "launched_sessions": 2307,
+   "launched_sessions": 2304,
    "length_minutes": {
     "median": 6.6,
     "p90": 90.9,
-    "total_hours": 1804.5
+    "total_hours": 1803.5
    },
    "human_turns": 783,
    "human_turns_by_hour_pacific": {
@@ -472,7 +472,7 @@
   },
   "count": {
    "conversation_records": 1843,
-   "transcripts": 2439,
+   "transcripts": 2436,
    "note": "two sources with different scope: records are Archmagi's rendered sessions; transcripts include every launched run on both machines"
   },
   "phone": {
@@ -515,12 +515,12 @@
    },
    "claude-fable-5-2": {
     "vendor": "Anthropic",
-    "messages": 14472,
-    "input": 29829,
-    "cache_write": 61339897,
-    "cache_read": 4004523396,
-    "output": 16022055,
-    "weighted_v2": 604741278
+    "messages": 14394,
+    "input": 29667,
+    "cache_write": 60455343,
+    "cache_read": 3981191753,
+    "output": 15666400,
+    "weighted_v2": 596479606
    },
    "claude-haiku-5-5": {
     "vendor": "Anthropic",
@@ -550,7 +550,7 @@
     "weighted_v2": 42363524
    }
   },
-  "weighted_v2_tokens_claude_transcripts": 2788934897,
+  "weighted_v2_tokens_claude_transcripts": 2780673225,
   "coverage": "partial span: transcripts begin 2026-11-13",
   "claude_accounts_seen_in_transcripts": 3,
   "model_words_in_commit_subjects": {

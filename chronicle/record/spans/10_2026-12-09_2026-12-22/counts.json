@@ -3,10 +3,10 @@
  "first_day": "2026-12-09",
  "last_day": "2026-12-22",
  "partial": true,
- "measured_until": "2026-12-13T21:10:46.278093+00:00",
+ "measured_until": "2026-12-13T21:45:13.372599+00:00",
  "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
  "commits": {
-  "count": 7866,
+  "count": 7973,
   "from_old_history": 0,
   "by_hour_pacific": {
    "0": 373,
@@ -21,15 +21,15 @@
    "9": 306,
    "10": 358,
    "11": 438,
-   "12": 538,
-   "13": 364,
+   "12": 560,
+   "13": 448,
    "14": 326,
    "15": 283,
    "16": 340,
    "17": 339,
    "18": 361,
    "19": 302,
-   "20": 381,
+   "20": 382,
    "21": 368,
    "22": 284,
    "23": 258
@@ -38,92 +38,92 @@
    "Mon": 0,
    "Tue": 0,
    "Wed": 1102,
-   "Thu": 1915,
+   "Thu": 1916,
    "Fri": 1770,
    "Sat": 2104,
-   "Sun": 975
+   "Sun": 1081
   },
   "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
-  "total_to_span_end": 84599
+  "total_to_span_end": 84754
  },
  "files_changed": {
   "file_changes_by_top_folder": {
-   "design": 7143,
-   "src": 6459,
-   "infrastructure": 5978,
-   "conversations": 404,
+   "design": 7159,
+   "src": 6661,
+   "infrastructure": 6064,
+   "conversations": 406,
+   "chronicle": 171,
    "observed": 120,
    "Transient": 34,
    "skills": 21,
-   "chronicle": 20,
    "(root)": 15,
    ".claude": 13,
    "docs": 11
   },
-  "file_changes": 20218,
-  "distinct_files": 7510,
+  "file_changes": 20675,
+  "distinct_files": 7809,
   "rule": "one per file per commit; the re-init commit 69b6676f68 (2026-08-13, the import of the old tree) is left out"
  },
  "lines": {
-  "added": 2946713,
-  "removed": 420053,
-  "binary_file_changes": 989,
+  "added": 3045268,
+  "removed": 428853,
+  "binary_file_changes": 1122,
   "added_removed_by_kind": {
    "csharp": [
-    29928,
-    11270
+    30077,
+    11355
    ],
    "defs_and_patches_xml": [
     57861,
     30814
    ],
    "design_and_docs_text": [
-    72428,
-    6112
+    143038,
+    14478
    ],
    "other": [
-    2266966,
-    127356
+    2291302,
+    127476
    ],
    "pipeline_code": [
-    25529,
-    4093
+    25565,
+    4118
    ],
    "python_other": [
-    72841,
-    16738
+    74758,
+    16849
    ],
    "state_and_records": [
-    94413,
+    94947,
     97
    ],
    "tests": [
-    326747,
-    223573
+    327720,
+    223666
    ]
   },
   "rule": "sum over the span's commits of git numstat, every path but infrastructure/state; binary files count no lines; the re-init commit is left out",
   "state_net": {
-   "added": 26811,
-   "removed": 822,
+   "added": 27012,
+   "removed": 819,
    "from": "a9a59e658c3a6388622c0cb3e3d1af83989157f4",
-   "to": "3061494d91eb0639993b81547b06e2a0f66660ee",
+   "to": "a46b69d29401e35987902db0dd5bb3612096a971",
    "rule": "git diff --numstat of infrastructure/state between the last commit before the span and its last commit (net, not per commit)"
   }
  },
  "repo_at_end": {
-  "sha": "3061494d91eb0639993b81547b06e2a0f66660ee",
-  "files": 76940,
+  "sha": "a46b69d29401e35987902db0dd5bb3612096a971",
+  "files": 77190,
   "by_kind": {
-   "art": 22528,
+   "art": 22633,
    "csharp": 3503,
    "defs_and_patches_xml": 3859,
-   "design_and_docs_text": 8049,
-   "other": 15354,
+   "design_and_docs_text": 8058,
+   "other": 15473,
    "pipeline_code": 382,
-   "python_other": 3796,
-   "state_and_records": 15860,
-   "tests": 3609
+   "python_other": 3802,
+   "state_and_records": 15866,
+   "tests": 3614
   },
   "mods": 137,
   "mod_folders": [
@@ -268,7 +268,7 @@
   "kind_rule": "one kind per file by first match: image extension -> art; infrastructure/state or conversations -> state_and_records; selftest_/test_ name or tests folder -> tests; .cs -> csharp; .py under rimflow -> pipeline_code; other .py -> python_other; .xml -> defs_and_patches_xml; .md/.txt -> design_and_docs_text; else other. A mod is a folder holding About/About.xml."
  },
  "agent_structure_at_end": {
-  "sha": "3061494d91eb0639993b81547b06e2a0f66660ee",
+  "sha": "a46b69d29401e35987902db0dd5bb3612096a971",
   "claude_md_lines": 425,
   "seats": [
    "CONDUCTOR"
@@ -392,11 +392,11 @@
  },
  "sessions": {
   "conversation_records": {
-   "count": 312,
+   "count": 314,
    "by_window_kind": {
-    "dispatcher_run": 160,
+    "dispatcher_run": 161,
     "launched_brief": 110,
-    "seat_wake": 41,
+    "seat_wake": 42,
     "interactive": 1
    },
    "began_by_hour_pacific": {
@@ -412,8 +412,8 @@
     "9": 16,
     "10": 9,
     "11": 18,
-    "12": 14,
-    "13": 11,
+    "12": 15,
+    "13": 12,
     "14": 9,
     "15": 15,
     "16": 13,
@@ -426,35 +426,35 @@
     "23": 6
    },
    "turns_from_user": {
-    "total": 1135,
+    "total": 1147,
     "median": 1
    },
    "bytes": {
-    "total": 8966961,
+    "total": 9005319,
     "median": 19234
    },
    "rule": "conversations/*.md, one per saved session of Archmagi, assigned by its Began time; window kind from the first prompt (count_spans.window_kind)"
   },
   "transcripts": {
-   "count": 1153,
+   "count": 1160,
    "by_host": {
-    "archmagi": 826,
-    "stevedesktop": 327
+    "archmagi": 829,
+    "stevedesktop": 331
    },
    "by_window_kind": {
-    "launched_brief": 943,
-    "dispatcher_run": 160,
+    "launched_brief": 949,
+    "dispatcher_run": 161,
     "seat_wake": 42,
     "interactive": 8
    },
    "interactive_sessions": 42,
-   "launched_sessions": 1103,
+   "launched_sessions": 1110,
    "length_minutes": {
-    "median": 6.5,
-    "p90": 166.5,
-    "total_hours": 1249.1
+    "median": 6.6,
+    "p90": 176.1,
+    "total_hours": 1255.3
    },
-   "human_turns": 208,
+   "human_turns": 210,
    "human_turns_by_hour_pacific": {
     "0": 22,
     "1": 7,
@@ -469,7 +469,7 @@
     "10": 19,
     "11": 5,
     "12": 11,
-    "13": 5,
+    "13": 7,
     "14": 10,
     "15": 7,
     "16": 7,
@@ -481,18 +481,18 @@
     "22": 8,
     "23": 9
    },
-   "hours_with_a_human_turn": 71,
+   "hours_with_a_human_turn": 72,
    "rule": "transcripts under ~/.claude/projects of archmagi, stevedesktop whose cwd is this project's (count_spans.RM_PATH), assigned by first timestamp; length is last minus first timestamp; a human turn is a user line count_spans.is_human_turn accepts"
   },
   "count": {
-   "conversation_records": 312,
-   "transcripts": 1153,
+   "conversation_records": 314,
+   "transcripts": 1160,
    "note": "two sources with different scope: records are Archmagi's rendered sessions; transcripts include every launched run on both machines"
   },
   "phone": {
    "sessions_with_remote_control_registered": 50,
    "sessions_driven_from_the_phone": "UNMEASURED: a transcript records that Remote Control was registered (a bridge-session line) but no line says which device typed a turn (checked 2026-12-13 over 1,500 Archmagi transcripts: no device field)",
-   "records_whose_user_turns_mention_the_phone": "INFERRED: 4 of 312 conversation records have a user turn naming the phone or Remote Control (PHONE_RE); a mention is weak evidence that the user was on the phone"
+   "records_whose_user_turns_mention_the_phone": "INFERRED: 4 of 314 conversation records have a user turn naming the phone or Remote Control (PHONE_RE); a mention is weak evidence that the user was on the phone"
   }
  },
  "machines": {
@@ -520,38 +520,39 @@
   "claude_models_from_transcripts": {
    "claude-fable-5-2": {
     "vendor": "Anthropic",
-    "messages": 7277,
-    "input": 14602,
-    "cache_write": 16772041,
-    "cache_read": 1744815293,
-    "output": 5653545,
-    "weighted_v2": 210893583
+    "messages": 7327,
+    "input": 14702,
+    "cache_write": 16837822,
+    "cache_read": 1756944102,
+    "output": 5682910,
+    "weighted_v2": 212056998
    },
    "claude-opus-5-5": {
     "vendor": "Anthropic",
-    "messages": 39744,
-    "input": 80041,
-    "cache_write": 105581626,
-    "cache_read": 6963180811,
-    "output": 30500940,
-    "weighted_v2": 708039795
+    "messages": 39982,
+    "input": 80517,
+    "cache_write": 106155551,
+    "cache_read": 7009423086,
+    "output": 30672796,
+    "weighted_v2": 712359515
    },
    "claude-sonnet-5-5": {
     "vendor": "Anthropic",
-    "messages": 10063,
-    "input": 20317,
-    "cache_write": 31174539,
-    "cache_read": 1463617859,
-    "output": 7139205,
-    "weighted_v2": 85338867
+    "messages": 10176,
+    "input": 20543,
+    "cache_write": 31726273,
+    "cache_read": 1479483800,
+    "output": 7243196,
+    "weighted_v2": 86547340
    }
   },
-  "weighted_v2_tokens_claude_transcripts": 1004272245,
+  "weighted_v2_tokens_claude_transcripts": 1010963853,
   "claude_accounts_seen_in_transcripts": 3,
   "model_words_in_commit_subjects": {
    "codex": 61,
    "gemini": 59,
    "opus": 3,
+   "sonnet": 1,
    "fable": 1
   },
   "accounts_inferred": {
@@ -572,9 +573,9 @@
   "codex_and_gemini_tokens": "UNMEASURED: Augur's account history keeps only percent left, not tokens"
  },
  "pictures": {
-  "in_git": 527,
+  "in_git": 659,
   "by_top_folder": {
-   "src": 402,
+   "src": 534,
    "design": 109,
    "observed": 16
   },

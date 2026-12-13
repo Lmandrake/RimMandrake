@@ -99,6 +99,12 @@ def main():
         with open(os.path.join(other, "s2.jsonl"), "w") as fh:
             fh.write(line(type="user", timestamp="2026-08-20T21:00:00Z", cwd="/home/mandrake/dev/Other",
                           entrypoint="cli", message={"role": "user", "content": "hi"}))
+        # a home-folder scratch session of another project is not this project's; the storage root's is
+        home_scratch = os.path.join(proj, "-home-mandrake-ClaudeWork-scratch-deck-review")
+        os.makedirs(home_scratch)
+        with open(os.path.join(home_scratch, "s3.jsonl"), "w") as fh:
+            fh.write(line(type="user", timestamp="2026-08-20T21:00:00Z", cwd="/home/mandrake/ClaudeWork/scratch/deck",
+                          entrypoint="sdk-cli", message={"role": "user", "content": "review a deck"}))
 
         idx = os.path.join(tmp, "sessions_t.jsonl")
         out = sh(tmp, sys.executable, TOOL, "index-sessions", "--projects", proj, "--host", "testhost")
@@ -107,7 +113,7 @@ def main():
         recs = [json.loads(x) for x in out.splitlines()]
         summ = [r for r in recs if r.get("_summary")][0]
         sess = [r for r in recs if not r.get("_summary")]
-        check(len(sess) == 1 and summ["sessions_of_other_projects"] == 1, "another project's session is left out")
+        check(len(sess) == 1 and summ["sessions_of_other_projects"] == 2, "other projects' sessions are left out (%r)" % summ)
         s = sess[0]
         check(len(s["human"]) == 1, "one human turn, the wake prompt and tool result are not (%r)" % s["human"])
         row = s["tok"]["2026-08-20"]["claude-opus-5-5"]

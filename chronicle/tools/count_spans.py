@@ -97,7 +97,10 @@ def inf(rule):
 
 # ------------------------------------------------------------------------------------------------ session indexing
 
-RM_PATH = re.compile(r"rimmandrake|rimworld|rimmaster|/rm/|/rm$|/rmbig/|/\.seat-tmp/|/tmp/rm-|claudework/scratch|"
+# /mnt/d/ClaudeWork/scratch is this project's storage root on both machines (judges, art prompts, probes); a home
+# folder ~/ClaudeWork/scratch holds other projects' consults (measured 2026-12-13: 3 of 3 sessions there were not this
+# project's), so only the /mnt/d one counts.
+RM_PATH = re.compile(r"rimmandrake|rimworld|rimmaster|/rm/|/rm$|/rmbig/|/\.seat-tmp/|/tmp/rm-|/mnt/d/claudework/scratch|"
                      r"claudework/rimmandrake|jawa|utinni", re.I)
 HUMAN_SKIP = re.compile(r"^\s*(<|\[RimFlow|Caveat:|wake\. Fresh|CONTINUED BY ITSELF)|nobody typed this", re.I)
 MSG_ID = re.compile(r'"id":\s?"(msg_[^"]+)"')

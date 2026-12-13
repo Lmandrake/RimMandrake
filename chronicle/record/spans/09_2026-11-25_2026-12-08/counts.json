@@ -6,7 +6,7 @@
  "measured_until": "2026-12-09T08:00:00+00:00",
  "time_zone": "America/Los_Angeles (Pacific; PDT to 2026-11-01, PST after)",
  "commits": {
-  "count": 25416,
+  "count": 25417,
   "from_old_history": 0,
   "by_hour_pacific": {
    "0": 1316,
@@ -16,7 +16,7 @@
    "4": 1201,
    "5": 847,
    "6": 1060,
-   "7": 1069,
+   "7": 1070,
    "8": 1041,
    "9": 992,
    "10": 1091,
@@ -35,7 +35,7 @@
    "23": 1091
   },
   "by_weekday": {
-   "Mon": 2881,
+   "Mon": 2882,
    "Tue": 2350,
    "Wed": 4451,
    "Thu": 4151,
@@ -44,7 +44,7 @@
    "Sun": 3294
   },
   "rule": "author time of every commit on main of the old history bundle (to 2026-08-13) and of the repo of now; the two histories do not overlap",
-  "total_to_span_end": 76733
+  "total_to_span_end": 76781
  },
  "files_changed": {
   "file_changes_by_top_folder": {
@@ -566,8 +566,8 @@
    "gemini": 441,
    "codex": 159,
    "gpt": 31,
-   "sonnet": 28,
    "opus": 28,
+   "sonnet": 28,
    "fable": 24
   },
   "accounts_inferred": {
