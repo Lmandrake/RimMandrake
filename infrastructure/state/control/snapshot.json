@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797185811.265297,
+ "last_act_at": 1797188247.3857114,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 992,
+ "rev": 993,
  "schema": 1,
- "sent_at": 1797186317.885083,
- "sent_at_utc": "2026-12-13T18:25:17Z",
+ "sent_at": 1797189018.5440378,
+ "sent_at_utc": "2026-12-13T19:10:18Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -825,7 +825,7 @@
   "ticket_lane.machine_load_per_core": 1.25,
   "ticket_lane.max_adopt_check_s": 120,
   "ticket_lane.max_chain_depth": 2,
-  "ticket_lane.max_live": 2,
+  "ticket_lane.max_live": 5,
   "ticket_lane.max_never_started": 2,
   "ticket_lane.max_runs_per_item": 2,
   "ticket_lane.narrowed": [],
