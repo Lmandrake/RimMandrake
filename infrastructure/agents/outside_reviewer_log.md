@@ -12422,3 +12422,13 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-10-quiet-range/boundary.md` (410 lines) and `src/RimMandrake/Utils/failure_counter_list.json` (345 lines) whole beside `stage_map.py` and `selftest_stage_map_terrain.py`. The `dry_sky` claims match `stage_map.py` (`DRY_STEP=250`, `DRY_STEPS=40`, `DRY_MARGIN=500`, unlock before empty). `boundary_check.py` covers 12 of 12 promises, and `style_door.py` is `GREEN`. `failure_counter_lint.py` passes whole-tree with 89 listed counters, `selftest_failure_counter_lint.py` passes, and `selftest_stage_map_terrain.py` passes 13 of 13. No broken promise, test gap, wrong claim, stale entry, or waste/rot found. Marked both files clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sun Dec 13 01:42:45 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2d7441f42`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 2 open: `RIMMANDRAKE_READ_VISIT_FIX_25EB28E4C2_BESIDE_VISIT` unnamed in log with `fresh_reader.py holds` RC=1 DIRTY on all 3 files, and `RIMMANDRAKE_READ_VISIT_FIX_CD60F4E342_BESIDE_VISIT` already named in log on 2026-12-13 01:14:31 PST; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` and `RIMMANDRAKE_READ_VISIT_FIX_25EB28E4C2_BESIDE_VISIT`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2657 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 1 `RIMMANDRAKE_READ_VISIT_FIX_25EB28E4C2_BESIDE_VISIT`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
