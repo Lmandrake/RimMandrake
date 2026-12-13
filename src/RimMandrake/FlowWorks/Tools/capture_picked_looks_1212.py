@@ -58,8 +58,8 @@ def run(out):
             save()
             print('CAPTURE ' + str(path), flush=True)
         info = call('rimworld/get_game_info')
-        if info.get('gameState') != 'Playing':
-            call('rimworld/start_debug_game_ready', readiness='mapData', pauseIfNeeded=True, timeoutMs=280000)
+        if info.get('state', {}).get('programState') != 'Playing':
+            call('rimworld/start_debug_game_ready', readiness='playable', pauseIfNeeded=True, timeoutMs=280000)
         call('rimworld/pause_game', pause=True)
         call('rimworld/set_god_mode', enabled=True)
         call('jawa/weather_set', weather='Clear', lockWeather=True)
