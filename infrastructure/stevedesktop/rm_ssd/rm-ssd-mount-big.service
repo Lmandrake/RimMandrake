@@ -1,0 +1,13 @@
+[Unit]
+Description=Mount SteveDesktop's second work disk (C:\WSL\rmssd\rmbig.vhdx on the NVMe) at /home/mandrake/rmbig
+After=local-fs.target
+
+[Service]
+Type=simple
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rm-ssd-mount-big.sh
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

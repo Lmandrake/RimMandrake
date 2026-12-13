@@ -56,7 +56,7 @@ export RM_POOL_FLOOR_GB=12
 # Undo (the setting before):  export RM_TREECHECK_SLOTS=1, and delete the RM_TREECHECK_KEPT_ROOT line.
 export RM_TREECHECK_SLOTS=2
 export PUBLISH_TEXT_IN_SLOT=1
-export RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept
+export RM_TREECHECK_KEPT_ROOT=/home/mandrake/rmbig/treecheck-kept
 # RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE (the owner, 2026-12-11: "large Linux disk, test it, then enable
 # only the job types on it that tolerate non-SSD placement"). work_disk.py is the one decider: a job kind named in
 # RM_BIG_KINDS puts its trees under RM_BIG_ROOT, on the 1 TB volume at / (the 14 TB hard disk); every other kind stays on
@@ -65,8 +65,17 @@ export RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept
 # 3.1-3.7 s on ~/rm. Switch a kind on or off here only; a clone already made on the volume stays seen either way.
 # Undo: delete these two lines.
 export RM_BIG_ROOT=/home/mandrake/rmbig
-export RM_BIG_KINDS=scratch,helper
+export RM_BIG_KINDS=scratch,helper,mod
 # The door's checks write their temp files on ~/rm, not in the seat temp on the hard disk (publish.door_env): one sqlite-heavy
 # check took 129-198 s with TMPDIR on the hard disk and 30-33 s on ~/rm (measurements.md above). Under ~/rm/scratch, so
 # rm-scratch-reap ages out what a killed check leaves. Undo: delete this line.
-export RM_CHECK_TMPDIR=/home/mandrake/rm/scratch/check-tmp
+export RM_CHECK_TMPDIR=/home/mandrake/rmbig/check-tmp
+# RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A, stage 2 (Pick A of design/specs/2026-12-12-machine-disk-layout/study.md):
+# /home/mandrake/rmbig is now its own 300 GB fixed disk on the NVMe (C:\WSL\rmssd\rmbig.vhdx, label rmbig, mounted by
+# rm-ssd-mount-big.service), not a folder on the hard disk. So the three lines above changed together: RM_BIG_KINDS adds `mod`
+# (a mod run's full clone: the cold-read cost that kept it off, 53-66 s, was the hard disk's), RM_TREECHECK_KEPT_ROOT and
+# RM_CHECK_TMPDIR sit on it, and a seat launched from now on keeps its temp folder there (claude_bounded.sh reads
+# SEAT_TMP_ROOT; claude-seat-tmp.conf ages it out like ~/.seat-tmp). A seat already running keeps ~/.seat-tmp.
+# Undo: RM_BIG_KINDS=scratch,helper; RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept;
+# RM_CHECK_TMPDIR=/home/mandrake/rm/scratch/check-tmp; delete the SEAT_TMP_ROOT line.
+export SEAT_TMP_ROOT=/home/mandrake/rmbig/seat-tmp
