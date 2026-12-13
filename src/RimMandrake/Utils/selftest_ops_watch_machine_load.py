@@ -257,11 +257,61 @@ def t_the_alarm_name_mints():
         check("target: its item name mints as filed (%s)" % n, not probs, probs)
 
 
+def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
+    """A host's Windows-side reading is one sample; the 5 and 15 minute loads smooth it across passes
+    (ops_watch._smooth_machine_reading). SteveDesktop 2026-12-13: one 36-45 sample rang MACHINE_LOAD three times."""
+    if not HOSTS:
+        check("spike: a host exists", False, HOSTS)
+        return
+    h = HOSTS[0]
+    old_dir = os.environ.get("RM_OPS_WATCH_DIR")
+    os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "spike_ops")
+
+    def win(busy, queue):
+        return "WIN\n%.2f %.2f 18\n0.10 0.10 0.10 1/1 1\n18\n" % (busy, queue)
+    try:
+        def at(t, busy, queue):
+            return in_process_at(dict(all_quiet(), **{h: win(busy, queue)}), t)
+        k = at(1000.0, 5.0, 0.0)
+        check("spike: a quiet first pass reads 0", (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
+        k = at(1600.0, 100.0, 22.0)
+        pt = k.get("disk.load5_%s" % h) or {}
+        check("spike: one sample far over the line rings nothing", (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
+        check("spike: the point keeps the instant sample as load1, over the alarm line",
+              (pt.get("x") or {}).get("load1", 0) >= (pt.get("x") or {}).get("alarm_line", 1e9), pt)
+        for t in (2200.0, 2800.0, 3400.0, 4000.0):
+            k = at(t, 100.0, 22.0)
+        check("spike: the same load held over several passes rings", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
+        k = at(9000.0, 100.0, 22.0)
+        check("spike: after a gap over 15 minutes the averages restart at the sample (a bare sample still rings only once held)",
+              (k.get(KEY) or {}).get("m") == "MEASURED", k.get(KEY))
+    finally:
+        if old_dir is None:
+            os.environ.pop("RM_OPS_WATCH_DIR", None)
+        else:
+            os.environ["RM_OPS_WATCH_DIR"] = old_dir
+
+
+def in_process_at(readings, now):
+    old = os.environ.get("RM_OPS_LOADAVG")
+    os.environ["RM_OPS_LOADAVG"] = json.dumps(readings)
+    socket.gethostname = lambda: "archmagi-selftest"
+    try:
+        return OW.load_reading(now)
+    finally:
+        socket.gethostname = _real_hostname
+        if old is None:
+            del os.environ["RM_OPS_LOADAVG"]
+        else:
+            os.environ["RM_OPS_LOADAVG"] = old
+
+
 def main():
     t_a_load_that_stays_over_the_line_rings_one_alarm()
     t_a_burst_that_has_not_stayed_rings_nothing()
     t_a_machine_that_cannot_be_read_is_unmeasured_never_zero()
     t_each_host_is_read_at_its_own_line()
+    t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does()
     t_a_pass_off_the_live_store_never_reaches_a_real_host()
     t_the_load_series_reaches_the_digest()
     t_the_line_is_the_lanes_own()

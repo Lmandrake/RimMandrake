@@ -2512,6 +2512,34 @@ def load_text(key, target, budget_s):
     return r.stdout, None
 
 
+def _smooth_machine_reading(key, r, now):
+    """A host's Windows-side reading (machine_line.parse, source "machine") is ONE 3 s sample copied into the 1, 5 and
+    15 minute slots, so a single spike read as a load held for 15 minutes (SteveDesktop 2026-12-13 00:30Z 41.8, 00:39Z
+    45.3, 03:46Z 36.4, each back under 5 by the next pass: three false MACHINE_LOAD alarms). Smooth it across passes with
+    machine_line.smooth (the local reader's own law) so 5 and 15 minute loads stay what they say; load1 stays the
+    instant sample. State: load_smooth.json in the ops dir; a gap over 15 min restarts the averages at the sample.
+    Changes r in place."""
+    ML = _machine_line()
+    path = ops_dir() / "load_smooth.json"
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+        state = state if isinstance(state, dict) else {}
+    except (OSError, ValueError):
+        state = {}
+    rec = state.get(key)
+    prev, dt = None, None
+    if isinstance(rec, dict) and isinstance(rec.get("at"), (int, float)) and isinstance(rec.get("avg"), list) \
+            and len(rec["avg"]) == 3 and all(isinstance(v, (int, float)) for v in rec["avg"]):
+        prev, dt = tuple(float(v) for v in rec["avg"]), now - rec["at"]
+    avg = ML.smooth(prev, r["load1"], dt)
+    state[key] = {"at": now, "avg": list(avg), "sample": r["load1"]}
+    try:
+        atomic_json(path, state)
+    except OSError:
+        pass        # the averages then restart at the next sample: a spike alone never rings, but may ring once more
+    r["load5"], r["load15"] = avg[1], avg[2]
+
+
 def load_reading(now):
     """disk.load5_<machine> (the 5 minute load average, with the 1 and 15 minute ones, the cores and the line beside it)
     for this machine and each host, and LOAD_KEY: how many machines have their 5 and 15 minute loads at or over their
@@ -2524,6 +2552,8 @@ def load_reading(now):
     for key, name, target in load_hosts():
         text, why = load_text(key, target, budget)
         r = ML.parse(text) if text is not None else {"could_not_look": why}
+        if r.get("source") == "machine":
+            _smooth_machine_reading(key, r, now)
         hit, said = ML.sustained_over(r)
         if hit is None:
             out["disk.load5_%s" % key] = U("%s: %s" % (name, said), "load")
