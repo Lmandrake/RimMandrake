@@ -28,6 +28,48 @@
       "sha": "9cb6c85e4d429df9502c5c9960d1ffe2b6705639",
       "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_failed_bundle_members_wait",
       "evidence": "04 t_scan_failed_bundle_members_wait: RED bundled members remained bundled in six refusal/failure branches; GREEN members share bundle_live, host_wait, launch_failed or router_waits; successful and unrelated members remain bundled."
+    },
+    "per-ticket-pause-settings-and-json-reparse": {
+      "verdict": "fixed",
+      "sha": "2fc2bd172eaaf646050a6b703e61078c4e514358",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_pause_reads_once_per_gather",
+      "evidence": "Fixed by the Codex run of 2026-12-12 (rm-codex-job-c09c6d5f...), which did not record it. t_scan_pause_reads_once_per_gather reads _pause_setting and _game_pause_setting once per gather and compiles review patterns once; green on 2026-12-13."
+    },
+    "game-paused-duplicates-intake-pause-and-hides-blind": {
+      "verdict": "fixed",
+      "sha": "022e28f76fc20cd42a46e49d6cb84d4a92c2b0c1",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_game_pause_has_one_decider",
+      "evidence": "RED: an intake ticket with an unreadable mod reading read off (slot 0), not blind; a non-game intake ticket ran game_work 2 times. GREEN: (None, could-not-look); 1 call; a waiting mod's intake ticket still held. selftest_one_mod_rule green."
+    },
+    "duplicate-ledger-event-scans-and-quadratic-read-next": {
+      "verdict": "fixed",
+      "sha": "b0cf84d992a4253cdf06566f1aa5fb3507f88ec0",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_gather_scans_the_ledger_once_per_question",
+      "evidence": "Fails Test 1 (measured on Archmagi 2026-12-13, 115,271 events: the second WB.refusals + WB.ended_runs cost 0.15 s a 10-min tick), done under the polish rule since the run changed the file. RED (2, 2) calls and 50 set builds for 50 events; GREEN (1, 1) and 0."
+    },
+    "eager-shipped-cfg-reload-in-loops": {
+      "verdict": "fixed",
+      "sha": "aead6289683e0971c7d46cbf3207e3b0030886fe",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_a_full_cfg_reads_no_shipped_settings",
+      "evidence": "Fails Test 1 (load_cfg 3.4 ms on Archmagi; 5 calls, 0.049 s in a 314 s dry tick), done under the polish rule. RED: a decide with a full cfg read load_cfg 6 times; GREEN 0, and a key the cfg leaves out still reads it once. ready_bundles drops the always-truthy check_gate call (check_gate returns a tuple on every path)."
+    },
+    "repeated-mw-reading-across-gather": {
+      "verdict": "fixed",
+      "sha": "2d5f9da39305c775eff76d3bdae52bf0149b2afc",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_gather_reads_each_mod_reading_once",
+      "evidence": "Fails Test 1 (3,791 mod_work.reading calls, 0.44 s in a 314 s dry tick of the live ledger), done under the polish rule. RED: 6 tickets read 5 times each in one fixture gather; GREEN: each read once. The scan's second part (skip opening <ITEMS>/<iid>.md for effectless items that cannot adopt) is not done: it changes adoption logic to save one small file open per such ticket."
+    },
+    "repeated-deepcopy-and-decide-passes": {
+      "verdict": "not_worth_it",
+      "why": "Measured 2026-12-13 on Archmagi's live state.json (4,244,233 bytes, 1,299 item entries): copy.deepcopy(st) 0.011 s; decide() with both _decide passes 0.12 s on a dry tick of the live ledger. Up to 2H+2 copies plus passes stay under 0.5 s CPU a 10-minute tick whose wall is ~300 s of check subprocesses. The fix (a mutate=False probe mode through _decide, void_by_system and _clear_alarm_stop) touches the lane's central decider for that saving."
+    },
+    "sequential-ssh-probes-in-host-facts": {
+      "verdict": "not_worth_it",
+      "why": "Measured 2026-12-13 on Archmagi: host_facts 9.21 s wall for SteveDesktop (live_units 0.39, pool_room 2.00, read_account 2.24, host_load 5.12, host_gate 0.70 s), idle waiting with no CPU. host_load's 5.1 s is machine_line.REMOTE_CMD's PowerShell read of Windows load, not ssh setup, so folding the probes into one ssh does not remove it; running them concurrently would save ~4 s of idle wall in a 10-minute tick whose wall is ~300 s of check runs, at the cost of threads around five could-not-look fallbacks in the live lane."
+    },
+    "onboard-step-skips-cap-validation": {
+      "verdict": "not_reproduced",
+      "why": "Ran role_models.pair_fault('builder', m, None): 'fable' refused (must be opus or sonnet), 'claude-opus-5-5' refused (must be a tier); only opus and sonnet are accepted, and the store holds ticket_lane.opus_cap_usd 120.0 and sonnet_cap_usd 50.0 (load_cfg on 2026-12-13). _role_model('builder') reads 'opus'. So cap is never None in onboard_step in ordinary operation; no code changed."
     }
   }
 }
