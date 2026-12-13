@@ -323,6 +323,12 @@ def t_a_free_game_goes_first_to_a_waiting_visit():
     check(r["decision"] == "waits_game" and launches == [] and "Pyrelands" in r["why"],
           "a-free-game-goes-first-to-a-waiting-visit: the ticket's live check leaves ArchBig to Pyrelands' visit (%s: "
           "%s)" % (r["decision"], r["why"]))
+    busy = {"at": NOW, "mods": {"Pyrelands": {"decision": "driver_busy", "visit": 2, "stage": "in_game"}}}
+    rows, launches, _ = SL.run({"A": live}, games=free, visit_games=MD.visit_games(busy))
+    r = rows["A"]
+    check(r["decision"] == "waits_game" and launches == [] and "Pyrelands's in-game visit 2" in r["why"],
+          "a-free-game-goes-first-to-a-waiting-visit: when a driver_busy reading names Pyrelands visit 2, "
+          "the ticket leaves the newly free ArchBig to it (%s: %s)" % (r["decision"], r["why"]))
     rows, launches, _ = SL.run({"A": live}, games=free, visit_games={"games": {}})
     check(launches == ["A"] and rows["A"].get("game") == "ArchBig",
           "a-free-game-goes-first-to-a-waiting-visit: with no visit waiting the ticket takes the free game (%s)"
