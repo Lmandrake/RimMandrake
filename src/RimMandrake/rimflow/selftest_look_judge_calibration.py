@@ -265,7 +265,8 @@ def t_a_case_the_judge_could_not_run_leaves_it_untested():
         st, why, res, _f, lines, code = run_family(fam, lambda bad: "right" if bad else "dies")
         check("%s: a judge process that dies on the pass case -> UNTESTED (did not run), exit 0" % fam,
               st == "UNTESTED" and "did not run" in why and code == 0 and len(res["cases"]) == 1, (st, why, lines))
-        check("%s: the run says why the case did not run" % fam, any("DID NOT RUN" in x for x in lines), lines)
+        check("%s: the run says why the case did not run, on its last line (refusal_contract keeps only the last "
+              "line as last_attempt.out)" % fam, bool(lines) and "DID NOT RUN" in lines[-1], lines)
         st, why, res, _f, lines, _c = run_family(fam, lambda bad: "malformed")
         check("%s: a verdict malformed after the one re-ask -> got malformed -> FAILED" % fam,
               st == "FAILED" and {r["got"] for r in res["cases"]} == {"malformed"}, (st, why, res))

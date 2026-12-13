@@ -492,11 +492,12 @@ def run(family, runner=None, out=print, pins=None):
     if path:
         with open(path, "w", encoding="utf-8") as f:
             json.dump({"cases": rows}, f, indent=1)
-    for c, why in missed:
-        out("%-46s expect %-7s DID NOT RUN: %s" % (c["id"], c["expect"], why))
     for r in rows:
         said = "; ".join(x["observed"] for x in r.get("refusals") or []) or r.get("why") or ""
         out("%-46s expect %-7s got %-9s %s" % (r["id"], r["expect"], r["got"], said))
+    # The causes go last: refusal_contract.run_check keeps only the last line as last_attempt.out.
+    for c, why in missed:
+        out("%-46s expect %-7s DID NOT RUN: %s" % (c["id"], c["expect"], why))
     return 0
 
 
