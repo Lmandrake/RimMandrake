@@ -36,7 +36,8 @@ Tests: `src/RimMandrake/rimflow/selftest_demand_line.py` (unit promises),
 - **demand_line_lists_each_wait_with_its_end_event.** Every waiting job in the router snapshot (unplaced plan rows,
   recorded lane waits, and queued whole jobs) appears in the demand line with its job id, `reason`, `age_s`,
   `end_event`, and `exclusive_account` (set only when one single account can take the job). Per-account
-  `waiting_exclusive` counts only waiting jobs exclusive to that account.
+  `waiting_exclusive` counts only waiting jobs exclusive to that account. A provider mark without the user's words that
+  the router places on another provider (`work_router.stale_order`) is not waiting and is not counted.
 - **expiring_allowance_is_computed_from_rate_and_reset.** For each account with a measured remaining percentage, a
   measured future reset time, and a measured burn rate, `expiring_unused_pts` equals
   `max(0.0, max(0.0, left - line_at_reset) - rate_pct_h * hours_to_reset)` rounded to one decimal place (never

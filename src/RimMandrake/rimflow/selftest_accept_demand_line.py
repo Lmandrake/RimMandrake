@@ -204,19 +204,39 @@ def scenario_probe_empty():
         assert "codex" in out and "180" in out, out
 
 
-def scenario_seven_jobs_wait_for_one_account():
-    """Seven jobs wait for Codex above its line -> the demand line shows 7 for Codex."""
+def _codex_offers(*, provider_user):
+    return [
+        {
+            "item": f"RIMMANDRAKE_CODEX_WAIT_{i}",
+            "provider_order": "codex",
+            "provider_user": provider_user,
+            "codex_only": True,
+            "needs": "offline",
+            "since": NOW - 600 * i,
+        }
+        for i in range(1, 8)
+    ]
+
+
+def scenario_codex_preferences_are_not_counted_as_waiting():
+    """Seven bare Codex marks (no words of the user) while Codex is under its line for 48 hours: the router hands them to
+    a provider with room, so the demand line counts none of them as waiting for Codex."""
     with sandbox(codex_left=20.0, codex_reset=RESET_48H, codex_burn=1.0) as ctx:
-        offers = [
-            {
-                "item": f"RIMMANDRAKE_CODEX_WAIT_{i}",
-                "provider_order": "codex",
-                "codex_only": True,
-                "needs": "offline",
-                "since": NOW - 600 * i,
-            }
-            for i in range(1, 8)
-        ]
+        snap = ctx["make_snapshot"](offers=_codex_offers(provider_user=False), codex_line=25.0)
+        reading = DL.timed_pass(
+            plan=ctx["plan"], frame=ctx["frame"], snapshot=snap, out_dir=ctx["plan_dir"], now=NOW, refreshers={},
+        )
+        assert reading["waits_status"] == "MEASURED", reading
+        assert reading["accounts"]["codex"]["waiting_exclusive"] == 0, reading["accounts"]["codex"]
+        assert reading["waits"] == [], reading["waits"]
+
+
+def scenario_seven_jobs_wait_for_one_account():
+    """Seven jobs ordered to Codex with the user's words wait for Codex above its line -> the demand line shows 7 for Codex.
+    The order carries his words (provider_user): a bare mark is a preference that the router hands away while Codex is
+    out for over a day (work_router.stale_order; scenario_codex_preferences_are_not_counted_as_waiting)."""
+    with sandbox(codex_left=20.0, codex_reset=RESET_48H, codex_burn=1.0) as ctx:
+        offers = _codex_offers(provider_user=True)
         snap = ctx["make_snapshot"](offers=offers, codex_line=25.0)
         reading = DL.timed_pass(
             plan=ctx["plan"], frame=ctx["frame"], snapshot=snap, out_dir=ctx["plan_dir"], now=NOW, refreshers={},
@@ -327,6 +347,7 @@ def main():
     scenarios = [
         scenario_probe_empty,
         scenario_seven_jobs_wait_for_one_account,
+        scenario_codex_preferences_are_not_counted_as_waiting,
         scenario_allowance_about_to_expire_is_shown,
         scenario_demand_never_switches,
         scenario_unreadable_meter_reads_could_not_look,
