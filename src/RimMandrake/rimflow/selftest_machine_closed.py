@@ -84,12 +84,18 @@ def _fresh_reader_steve_only():
     return snap, req, provider
 
 
+def _judge_look_steve_only():
+    return T3._snapshot(claude_arch=False), dict(kind="judge_look", model="opus", keep_model=True, needs="offline",
+                                                 read_only=True, blind_judge=True), "Claude"
+
+
 def t_a_closed_machine_takes_no_new_launch():
     """With SteveDesktop closed a request with room there only is refused with the reason; room on Archmagi goes to
     Archmagi; with the list empty the same requests place as today. Every provider and class."""
     _clean()
     try:
-        cases = (_claude_steve_only, _codex_steve_only, _gemini_steve_only, _fresh_reader_steve_only)
+        cases = (_claude_steve_only, _codex_steve_only, _gemini_steve_only, _fresh_reader_steve_only,
+                 _judge_look_steve_only)
         for make in cases:
             snap, req, provider = make()
             before = _route(copy.deepcopy(snap), **req)
@@ -101,6 +107,14 @@ def t_a_closed_machine_takes_no_new_launch():
             assert got["provider"] is None and got["machine"] is None, (provider, got)
             for word in (STEVE, REASON, ENDS, MC.CLOSED_MARK):
                 assert word in got["why"], (provider, word, got["why"])
+        with patch.object(JB, "_local_machine", return_value=ARCH):
+            try:
+                JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="Steve1", binds=True,
+                                    snapshot=T3._snapshot(claude_arch=False), holds={}, stops="", game_lock={})
+                raise AssertionError("judge look with room on closed SteveDesktop only must wait")
+            except JB.RouteWait as exc:
+                for word in (STEVE, REASON, ENDS, MC.CLOSED_MARK):
+                    assert word in str(exc), (word, str(exc))
         # room on Archmagi: an unpinned offline request goes there, though it prefers SteveDesktop when both are open
         both = _route(T3._snapshot(), model="opus", keep_model=True)
         assert (both["provider"], both["machine"]) == ("Claude", ARCH), both
@@ -129,9 +143,10 @@ def t_a_pin_on_a_closed_machine_waits():
         assert pinned["provider"] is None and pinned["machine"] is None, pinned
         for word in (STEVE, REASON, ENDS):
             assert word in pinned["why"], (word, pinned["why"])
-        game = _route(snap, kind="mod_stage", mod="Pyrelands", needs="bridge", pins={"game": "Steve1"})
-        assert game["provider"] is None and game["machine"] is None, game
-        assert STEVE in game["why"] and MC.CLOSED_MARK in game["why"], game
+        for steve_game in ("Steve1", "Steve2"):
+            game = _route(snap, kind="mod_stage", mod="Pyrelands", needs="bridge", pins={"game": steve_game})
+            assert game["provider"] is None and game["machine"] is None, (steve_game, game)
+            assert STEVE in game["why"] and MC.CLOSED_MARK in game["why"], (steve_game, game)
         arch_game = _route(snap, kind="mod_stage", mod="Pyrelands", needs="bridge", pins={"game": "ArchSmall"})
         assert arch_game["machine"] == ARCH and arch_game["provider"], arch_game
         with patch.object(JB, "_local_machine", return_value=ARCH):
@@ -312,7 +327,7 @@ def t_a_closed_machine_shows_in_pipe_show():
         _close()
         got = lines()
         assert len(got) == 1, got
-        for word in (STEVE, REASON, ENDS, "open SteveDesktop"):
+        for word in (STEVE, REASON, ENDS, HIS, "open SteveDesktop"):
             assert word in got[0], (word, got[0])
         _open()
         assert lines() == [], lines()
@@ -394,8 +409,19 @@ def t_the_closure_has_one_door():
         assert _slots() == 4, "the lift puts the slot count back: %s" % _slots()
         _slots(0)                      # the machine is open and the count stands at 0: a closure nobody sees
         got = [x for x in C.show() if MC.SLOTS in x]
-        assert len(got) == 1 and "0" in got[0] and STEVE in got[0] and "pipe set" in got[0], got
+        assert len(got) == 1 and "0" in got[0] and STEVE in got[0] and "pipe set" in got[0] and "6" in got[0], got
         assert not [x for x in got if MC.CLOSED_MARK in x], "it is not worded as the user's closure: %s" % got
+        # The 2026-12-12 case: slots were ALREADY 0 before close -> slots_before is not saved, and open restores 6.
+        row0 = _close()
+        assert "slots_before" not in row0, "a 0 count is not kept in slots_before: %s" % row0
+        _open()
+        assert _slots() == 6, "with no slots_before, lift puts 0 back to 6 (the declared usual count): %s" % _slots()
+        # Non-zero slots at lift time are left alone (open restores only when the count stands at 0).
+        _slots(4)
+        _close()
+        _slots(2)
+        _open()
+        assert _slots() == 2, "lift leaves a non-zero slot count alone: %s" % _slots()
         _slots(4)
         assert [x for x in C.show() if MC.SLOTS in x] == [], "no line when the machine has slots"
         _close()
