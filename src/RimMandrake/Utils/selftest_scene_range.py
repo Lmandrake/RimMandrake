@@ -1250,14 +1250,14 @@ class RangeTests(unittest.TestCase):
                 self.assertEqual(result, 'read')
                 self.assertEqual((driver.control_renewals, session.renewed_at), (1, [310.0]),
                                  'the due renewal follows the reload')
-        due[0] = 'leave'
-
         def save_only(s, _):
             scene_modcheck.RangeBridge(s, 'live').call('rimworld/save_game', saveName='ds_never_loaded')
             return 'read'
 
-        with self.assertRaisesRegex(R.RangeFault, 'SITE: .*ds_never_loaded.*never loaded back'):
-            drive(save_only)
+        for due[0] in ('none', 'leave'):
+            with self.subTest(save_only_due=due[0]):
+                with self.assertRaisesRegex(R.RangeFault, 'SITE: .*ds_never_loaded.*never loaded back'):
+                    drive(save_only)
 
         def lost(s, _):
             s.armed = False  # the profile went down and no adapter says why: a lost driver

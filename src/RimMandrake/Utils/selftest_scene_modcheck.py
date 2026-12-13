@@ -284,6 +284,8 @@ def test_a_scene_save_marks_the_quiet_profile_down_until_its_reload_arms_it():
     assert s.range_quiet_down is None, "the reload's re-arm takes the mark down"
     down = [row for row in seen if row[0] in ("rimworld/save_game", "load", "jawa/static_call", "jawa/list_pawns")]
     assert down and all(row[2] == "mid" for row in down), down
+    assert ("jawa/range_environment", "arm", "mid") in seen, seen
+    assert ("jawa/calm_profile", "arm", "mid") in seen, seen
     leave = seen.index(("jawa/calm_profile", "leave", "mid"))
     assert seen[leave + 1][0] == "rimworld/save_game", "the mark is up before the profile leaves"
     # a load with no save before it (an older save) is marked too
@@ -291,6 +293,29 @@ def test_a_scene_save_marks_the_quiet_profile_down_until_its_reload_arms_it():
     del seen[:]
     M.RangeBridge(s2, "live").call("rimworld/load_game_ready", saveName="old", timeoutMs=240000)
     assert ("load", None, "old") in seen and s2.range_quiet_down is None, seen
+    # a reload whose calm re-arm fails must leave the mark up so the driver flags SITE
+    class FailingArm(Watch):
+        def _look(self, tool, **args):
+            if tool == "jawa/calm_profile" and args.get("action") == "arm":
+                return {"success": False}
+            return Watch._look(self, tool, **args)
+    s3 = FailingArm()
+    b3 = M.RangeBridge(s3, "live")
+    b3.call("rimworld/save_game", saveName="mid")
+    try:
+        b3.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+        raise AssertionError("expected failed calm re-arm to raise")
+    except M.Diverged:
+        pass
+    assert s3.range_quiet_down == "mid", "failed reload must leave range_quiet_down set"
+    # multi-map range_restore_scene branch keeps the mark up during restore and clears it after
+    s4 = Watch()
+    restore_seen = []
+    s4.range_restore_scene = lambda: restore_seen.append(getattr(s4, "range_quiet_down", None))
+    b4 = M.RangeBridge(s4, "live")
+    b4.call("rimworld/save_game", saveName="mid")
+    b4.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+    assert restore_seen == ["mid"] and s4.range_quiet_down is None, (restore_seen, s4.range_quiet_down)
 
 
 def test_reload_rearms_the_scene_own_pins_not_all():
