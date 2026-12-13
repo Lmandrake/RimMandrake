@@ -275,7 +275,7 @@
   "test_blob": "e6944721861b142773dbe8eaf09cca211a8a14ca"
  },
  "T_SETTINGS_SCREENS": {
-  "at": "2026-12-12T06:33:26Z",
+  "at": "2026-12-13T04:16:48Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod Pyrelands",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
   "last": "settings screens selftest: 14/15 ok (mods: Pyrelands)",
@@ -285,7 +285,7 @@
   ],
   "patch_sha": "227fdc0129dc5e0d",
   "rc": 1,
-  "test_blob": "3bf8c97d1412bd86c7bc3f86ed5bb5f1241b48c0"
+  "test_blob": "444feecf67bc4b96487a2c4878b24cc9b836d06a"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
   "at": "2026-12-12T06:33:35Z",
@@ -301,7 +301,7 @@
   "test_blob": "f7beb8db34e5a5bcb33412850a6d56b6d56e748c"
  },
  "T_SITE": {
-  "at": "2026-12-12T07:08:47Z",
+  "at": "2026-12-13T04:17:09Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
@@ -311,7 +311,7 @@
   ],
   "patch_sha": "832000d1aecccda1",
   "rc": 1,
-  "test_blob": "c45c774b56c8052e19d5219833a18e6aa5092d57"
+  "test_blob": "71e8e75580ea13fb50a47ea3b5953b431a271f50"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
