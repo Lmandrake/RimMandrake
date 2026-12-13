@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-13-steve-worker-wsl-interop/boundary.md",
+  "tests": "infrastructure/stevedesktop/selftest_steve_worker_wsl_interop.py"
+}
