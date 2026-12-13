@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "410dfb64b891243651cb8f7bc5b78417b926bc2196b73471a6ea97998c3bdd97",
+  "body_sha256": "d7208752d855b1fd7517c475ec3e91f2224baea5effc0e034b06e20cf33a3d4e",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
-   "DISPATCH": 71253,
+   "DISPATCH": 71595,
    "HOLDER.run-1794813483": 1382,
    "HOLDER.run-1794824768": 1788,
    "HOLDER.run-1794830532": 2304,
@@ -32,6 +32,7 @@
    "HOLDER.run-1797058849": 4823,
    "HOLDER.run-1797074301": 1934,
    "HOLDER.run-1797148551": 5362,
+   "HOLDER.run-1797157120": 1022,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -791,11 +792,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797148551",
-   "done": "visit 2: 3 mod fixes shown (cd60f4e342, 25eb28e4c2, 40363143ed), 2 new checks PASS; record dca057728c",
-   "next": "hunt the first-pad grey cells of sc_blast_show (note on the item); run sc_barrage_perf on a free Archmagi game",
-   "ruled_out": "capture instrument; ripple; terrain paint (0 of 6); dust alone (cell squares stay after the layer fix)",
-   "ts": "2026-12-13T10:06:13Z"
+   "by": "HOLDER.run-1797157120",
+   "done": "visit 2 stewarded to visit 3; maturation.py mod_fix rerun bug fixed (55d2c40ee09b); hunt RAISE FIRST written to conductor/log.md",
+   "next": "finish live hunt and class visit_2 sc_blast_show Row 11 UNRESOLVED, rerun sc_barrage_perf on Archmagi, and port scenes to quiet range",
+   "ruled_out": "sc_scar_section_corner and sc_ied_flash_dust MOD fails (maturation.py bug); fix reviews owed (all 3 sound); c1dc964b3d assertion weakening",
+   "ts": "2026-12-13T10:40:24Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -991,7 +992,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 893,
+  "events": 896,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2630,7 +2631,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-13T10:20:51Z",
+   "last": "2026-12-13T10:40:24Z",
    "lease": "run-1797157120",
    "released": false,
    "token": 44
@@ -2686,6 +2687,7 @@
    "HOLDER.run-1797058849",
    "HOLDER.run-1797074301",
    "HOLDER.run-1797148551",
+   "HOLDER.run-1797157120",
    "JUDGE.judge-1794890427",
    "JUDGE.judge-1795437145",
    "JUDGE.judge-1795662842",

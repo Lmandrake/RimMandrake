@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":71253,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=57152877fcde99eb57d68ffc09081e76856033dac2a94c04bf5354d6ef81174a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":71595,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=9bfb2ff697d329211befd228e77bcc04240092b489df3dd223492746fdc471bb -->
 # ExplosiveKnockback — mod ledger packet
-version 0.3.0 · stage in_game · 893 events in 33 shards · reducer 1
-holder lease run-1797157120, token 44, last active 2026-12-13T10:20:51Z
+version 0.3.0 · stage in_game · 896 events in 34 shards · reducer 1
+holder lease run-1797157120, token 44, last active 2026-12-13T10:40:24Z
 holder session be5f754f-6cd8-46c9-8f26-a103aae3f163, context 499805 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797148551, 2026-12-13T10:06:13Z)
-- done: visit 2: 3 mod fixes shown (cd60f4e342, 25eb28e4c2, 40363143ed), 2 new checks PASS; record dca057728c
-- next: hunt the first-pad grey cells of sc_blast_show (note on the item); run sc_barrage_perf on a free Archmagi game
-- ruled out: capture instrument; ripple; terrain paint (0 of 6); dust alone (cell squares stay after the layer fix)
+## Last checkpoint (HOLDER.run-1797157120, 2026-12-13T10:40:24Z)
+- done: visit 2 stewarded to visit 3; maturation.py mod_fix rerun bug fixed (55d2c40ee09b); hunt RAISE FIRST written to conductor/log.md
+- next: finish live hunt and class visit_2 sc_blast_show Row 11 UNRESOLVED, rerun sc_barrage_perf on Archmagi, and port scenes to quiet range
+- ruled out: sc_scar_section_corner and sc_ied_flash_dust MOD fails (maturation.py bug); fix reviews owed (all 3 sound); c1dc964b3d assertion weakening
 
 ## Open findings (43)
 (claimed fixes, awaiting a judge, on one line each with the oldest 41 open findings, named without their 'finding:': `modledger.py show --mod ExplosiveKnockback finding:<NAME>`)
@@ -247,6 +247,6 @@ spend recorded: USD 178.61, 171672717 tokens
 - claimed fixes in brief: 2 on one line (name and sha), their claim, test and fix by `show`
 - open findings in brief: the oldest 41 on one line, their fix and accept by `modledger.py show --mod ExplosiveKnockback <subject>`
 - his answers and the bars' texts in brief (cut at 160 and 60 chars)
-- the full history: 893 events (views/history.md; never read whole)
+- the full history: 896 events (views/history.md; never read whole)
 
-cursor: t=2026-12-13T10:20:55Z.1797157255892368339 (modledger.py since --mod ExplosiveKnockback t=2026-12-13T10:20:55Z.1797157255892368339 prints what changed after this packet)
+cursor: t=2026-12-13T10:40:24Z.1797158424525509542 (modledger.py since --mod ExplosiveKnockback t=2026-12-13T10:40:24Z.1797158424525509542 prints what changed after this packet)
