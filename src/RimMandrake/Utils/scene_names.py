@@ -21,6 +21,7 @@ READ_PATHS, ACT_BATCH, CAPTURE = "jawa/read_paths", "jawa/act_batch", "jawa/artb
 SPAWN, BUILD, TERRAIN, CLEAN = "jawa/spawn_pawn", "jawa/build_batch", "jawa/set_terrain_batch", "jawa/destroy_batch"
 SPAWN_BATCH = "jawa/spawn_batch"
 SCREEN_CAM, SCREEN_SHOT = "rimworld/get_camera_state", "jawa/take_screenshot"
+# budget: danger=a missed engine screenshot write hangs the capture wait; evidence=scene_blast_show.py on-screen shots; longest=1s (2026-12-13)
 SCREEN_WAIT = 10.0
 VENT_GAS_TYPE = "RimMandrake.Cauldron.RM_MapComponent_VentGas"
 ROOF = "jawa/set_roof_batch"
