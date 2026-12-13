@@ -12682,3 +12682,12 @@ Outcome: CLEAN
 - what: Read both files whole against ExplosiveKnockback 0.3.0 bar `blast_show_fire_and_flash` and `test_table.json`. All 8 light graphics set `renderQueue` `3171` above sun shadow (`3170`). All 8 debris graphics set `renderQueue` `3172`, above light and below fog (`3175`). `selftest_explosiveknockback_debris_over_fire.py`, `selftest_explosiveknockback_flash_layer.py`, and `lint_explosiveknockback_defs.py` all pass (0 faults, 6 of 6 mutants caught). Marked both files clean; `build_state.md` and `fix_reviews.jsonl` landed concurrently from `rm-gemini-job-bff531b87c4442e3a60b77779dad68e0` (`visit_fix_reads.py holds` is `SOUND`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_AE9E7BA417_BESIDE_VISIT   Sun Dec 13 05:05:37 PST 2026
+- files: src/RimMandrake/ExplosiveKnockback/Defs/FleckDefs/RM_KnockbackBlast_Flecks.xml, src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_debris_over_fire.py
+- result: SKIPPED
+- what: SKIPPED: has its records. Both files are already marked clean at current bytes (`fresh_reader.py holds` RC=0). `visit_fix_reads.py holds ExplosiveKnockback 2 ae9e7ba417` returns `SOUND` (RC=0) after `098f5904a5` and `fix_reviews.jsonl`.
+- landed: main (this log entry)
+- machine: nothing
