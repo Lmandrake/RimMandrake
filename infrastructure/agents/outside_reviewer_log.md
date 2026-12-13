@@ -11998,3 +11998,12 @@ Outcome: CLEAN
 - what: Read `art.json`, `blind_round.json`, and `code_fix.json` whole against `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, `design/specs/2026-12-05-art-walk-look-calibration/boundary.md`, `design/specs/2026-12-02-look-judge-calibration/boundary.md`, and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. Verified all three rows carry narrowed prompt-root briefs (`judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`), two-way `planted` cases matching their `model_check` programs, documented `timeout_s` limits, and valid calibration state (`art` and `code_fix` `CALIBRATED`/`stale=False` at `518942f227cdca01` with sealed `opus` `--effort high` `fork` runs; `blind_round` keeps `CALIBRATED` at `8d6109f3af30b69c`/`stale=True` with partial-run `last_attempt` recorded per `a-run-with-no-verdict-removes-nothing`). Ran `selftest_art_walk_look_calibration.py`, `selftest_look_judge_calibration.py`, `selftest_judge_authority.py`, `selftest_judge_calibration.py`, and `selftest_calibration_rows_current.py` (all PASS, 0 failures); stale pre-2026-12-07 `note` prose on all three rows is already recorded in `polish.md`. Marked all three clean (`RESULT: 0 left of 2631 matched`).
 - landed: main (clean marks and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge_calibration/live_game.json (1 file)   Sat Dec 12 18:47:32 PST 2026
+- files: infrastructure/state/judge_calibration/live_game.json
+- result: CLEAN
+- what: Read `live_game.json` whole against `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, `design/specs/2026-12-02-look-judge-calibration/boundary.md`, and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. Verified narrowed prompt-root brief (`judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`), two-way `planted` cases (`brim_pit_north_ladder_hidden` refuse / `one_m_pit_north_ladder_drawn` pass) matching `look_judge_calibration.py`, documented `timeout_s: 10800`, and fresh `CALIBRATED`/`stale=False` state at `518942f227cdca01` from sealed `opus` `--effort high` `fork` runs (`2026-12-13T02:42:50Z`). Ran `selftest_look_judge_calibration.py`, `selftest_judge_authority.py`, and `selftest_judge_calibration.py` (all PASS, 0 failures); stale pre-2026-12-07 `note` prose is already recorded in `polish.md`. Marked clean (`RESULT: 0 left of 2631 matched`).
+- landed: main (clean mark and this log entry)
+- machine: nothing
