@@ -36,10 +36,14 @@ The checks (each prints PASS or FAIL with what it read):
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_pawn_arc_carried_thing.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_pawn_arc_carried_thing.py --plant light_limit_5
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_pawn_arc_carried_thing.py --plant light_limit_500
 
 UNRUN until Stage 6: written 2026-11-24 by RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_SIX_BARS_LEFT and never run live.
 The plant `light_limit_5` sets lightMassLimit to 5 kg (the slider's floor) for the scene: the 10 kg Steel is then too
 heavy, so V_HANDS, V_APART and V_STACK_LAND must FAIL (the stack drops on the start cell), which shows the checks can see.
+The plant `light_limit_500` sets lightMassLimit to 500 kg: the Muffalo corpse is then light enough to throw, so V_HEAVY
+must FAIL. V_HEAVY reads the corpse and the hands on the drop tick: on landing the colonist resumes its ordered haul and
+can carry the corpse off before the lane settles.
 Open points for the first run:
   - `explode` is NOT_BUILT: the blast is s.raw jawa/explosion_at; the settings write is s.raw jawa/mod_settings_field;
     the 20-stack is s.raw jawa/spawn_batch (s.stage makes stacks of 1); the haul is s.raw jawa/ordered_job (s.act.job
@@ -214,6 +218,12 @@ def lane(s, name, rows):
             launched = True
             break
     row["launched"] = launched
+    if name == "heavy" and row["load"]:
+        # read the drop on its own tick: on landing the colonist resumes its ordered haul and may carry the corpse
+        # off again before the lane settles (visit 4, trace: HaulToCell restarted at landing, corpse re-picked)
+        row["load_pos_drop"] = s.read_many(reads=[("thing:" + row["load"], "positionInt.x"), ("thing:" + row["load"], "positionInt.z"),
+                                                  ("thing:" + row["load"], "Spawned")])
+        row["hands_drop"] = s.read(col, "carryTracker.innerContainer.innerList._size")
     pflyer = [v.of for v in s.read_many(rect=rect, path="def.defName") if v.state == "ok" and str(v.v) == "RM_PawnFlyer_Knockback"]
     pf = pflyer[0] if pflyer else None
     ct = [r for r in journal(s, t0) if r.get("type") == "carried_throw" and row["load"] and r.get("thing") == row["load"]]
@@ -263,12 +273,13 @@ def lane(s, name, rows):
 
 cast = {"colonist_" + n: dict(kind="Colonist", at=(8, z), faction="player") for n, z in LANES.items()}
 cast["muffalo_heavy"] = dict(kind="Muffalo", at=(9, LANES["heavy"]), faction="player")
-planted = scene.plant() == "light_limit_5"
+PLANTS = {"light_limit_5": "5", "light_limit_500": "500"}
+planted = scene.plant() if scene.plant() in PLANTS else None
 
 entries = [{"typeName": SETTINGS, "field": "blastPowerFromDamage", "value": "False"}]
 if planted:
-    entries.append({"typeName": SETTINGS, "field": "lightMassLimit", "value": "5"})
-overlay = {"name": "ek_plant_light_limit_5" if planted else "ek_unit_power", "entries": entries}
+    entries.append({"typeName": SETTINGS, "field": "lightMassLimit", "value": PLANTS[planted]})
+overlay = {"name": "ek_plant_" + planted if planted else "ek_unit_power", "entries": entries}
 
 with scene.open(GAME, contract=carried, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard", "overlay": overlay}) as s:
     mark_journal(s)
@@ -336,10 +347,11 @@ for name in ("light", "empty"):
 H = rows["heavy"]
 hc = recs("heavy", "carried_throw", H.get("load")) if H.get("load") else []
 h0 = hc[0] if len(hc) == 1 else {}
-lp = H.get("load_pos") or []
+lp = H.get("load_pos_drop") or []
 lpos = (num(lp[0]), num(lp[1])) if len(lp) == 3 else None
 spawned = len(lp) == 3 and lp[2].state == "ok" and str(lp[2].v) == "True"
-hh = H.get("hands_after")
+hh = H.get("hands_drop")
+la_ = H.get("load_pos") or []
 hands_empty = hh is not None and hh.state == "ok" and int(hh.v) == 0
 frm = cell(h0, "from")
 try:
@@ -348,10 +360,11 @@ except (TypeError, ValueError):
     hm = None
 row(h0.get("act") == "dropped" and h0.get("reason") == "too_heavy" and hm is not None and lim is not None and hm > lim
     and frm is not None and lpos == (float(frm[0]), float(frm[1])) and spawned and hands_empty, "V_HEAVY heavy",
-    "carried_throw %s; the corpse lies at %s (spawned %s, hands after %s, picked up: %s%s)" % (
+    "carried_throw %s; on the drop tick the corpse lies at %s (spawned %s, hands %s; at the lane's end %s), picked up: %s%s" % (
         {k: h0.get(k) for k in ("act", "reason", "mass", "from", "flyer")}, lpos,
         (lp[2].state, lp[2].v if lp[2].state == "ok" else None) if len(lp) == 3 else None,
         (hh.state, hh.v if hh.state == "ok" else None) if hh is not None else None,
+        (num(la_[0]), num(la_[1])) if len(la_) == 3 else None,
         H.get("picked"), "; " + H["err"] if H.get("err") else ""))
 E = rows["empty"]
 ea = recs("empty", "launch", E["cid"])
