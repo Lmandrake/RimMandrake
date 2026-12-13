@@ -42,8 +42,10 @@ Record form repaired: the visit-1 rows of sc_statics_new_game and sc_battery_tak
 ```
 ingame_rows: {sc_true_to_grid: pass, sc_cords_under_items: pass, sc_shock_reach: pass, sc_save_reload_wire_down: pass, P_SC_shock_reach_deck_cord_per_value: pass, P_SC_under_liquid_pit: pass, P_Z_log_budget: pass, P_GS2_prelaunch_cords_fail_on_landed_map: pass, sc_fallen_wire_curve_look: pass, sc_shock_floor_live: pass, sc_wire_jobs_live: pass, sc_zap_bodies_live: pass, sc_zero_four_switches_live: pass}
 strange_open: 0
-savegame: C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\GSS_040_GROUPED_WALK_20261213_011509.rws
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\GSS_040_GROUPED_WALK_20261213_011509.rws
 exit_met: true
 ```
 
 `maturation.py next GimmeSomeSlack` at 02:14 AM PST (stevedesktop): refused exit_met only because the walk build is read on Archmagi, where he walks; build_match 0 to run, 0 strange open; steward_confirms none (the steward's act). The walk save and its sidecar are on ArchBig's Saves folder (md5 equal), so the steward's reading there decides.
+
+Steward record repairs (`RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_THREE_FAILURES_RUN_TWO`, 2026-12-13 04:03 AM PST, Archmagi): updated `savegame:` from Steve1's local path (`sjlewis`) to ArchBig's path (`Mandrake`, where the copied `.rws` and `JawaBenchReviewSigns` sidecar sit on disk), and stripped the 173 post-exit `testq/visit_rows.py` rows appended by commits `8907fa86ce` and `1017cbef75` after this Exit block was written (pipeline bug fixed test-first at `77c0c4607277`).
