@@ -1,0 +1,2 @@
+A Dispatcher outcome-check close (mod_built check holds) can close a builder item whose last note said 'state saved, restart me' with dirty work in its clone; the restart then keeps the clone but nothing owns it (seats-20261212235738). Before trusting such a close, read the item's last PROGRESS note and the clone's git status; salvage to clone_salvage/<clone>/ with a patch checked on its base.
+home: infrastructure/state/facts/distress_signals.md
