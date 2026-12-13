@@ -13169,3 +13169,12 @@ Outcome: CLEAN
 - what: Read updated bytes of `selftest_list_dispatch.py` (4,310 lines) at `74287d791f` beside `design/specs/2026-11-23-list-dispatch/boundary.md`. Verified all 109 `t_*` tests are wired in `main()`. `boundary_check.py` covers 97 of 97 promises, and `style_door.py` reads `RESULT: GREEN`. `selftest_list_dispatch.py` passed `PASS (0 fail)`. No broken promise, test gap, wrong claim, live write, or waste found. Marked clean (`RESULT: 0 left of 2671 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec 13 12:58:17 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `f48c467b5 -> f48c467b5`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 1 open: `RIMMANDRAKE_READ_VISIT_FIX_B63CE3F3E8_BESIDE_VISIT`, already logged at 12:09:36 and `fresh_reader.py holds` RC=0), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2674 matched`: `design/specs/2026-12-13-art-owner-redraw/boundary.md`, `design/specs/art-install-authority/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-13-art-owner-redraw.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.art.selftest_art_owner_redraw.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
