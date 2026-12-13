@@ -254,11 +254,13 @@ def t_an_aged_unmarked_check_tree_is_swept():
         (d / "sub" / "f.txt").write_text("x")
         made[k] = d
     subprocess.run(["git", "init", "-q", str(made["pub"] / "sub")], check=True)   # a check's git fixture inside
+    R._reset_walk_cache()               # each sweep is a reap run of its own: the earlier case's cached fixture list is gone
     young = R.sweep_fixtures(fake_ctx(time.time()), True, 0)
     ck(all(d.is_dir() for d in made.values()), "an-aged-unmarked-check-tree-is-swept: a young one is kept (%r)" % young)
     later = time.time() + 3 * 86400
     # Move only the nested file's mtime up to the simulated sweep time.
     os.utime(made["touched"] / "sub" / "f.txt", (later, later))
+    R._reset_walk_cache()
     out = R.sweep_fixtures(fake_ctx(later, users=(made["used"],)), True, 0)
     ck(not made["pub"].exists(), "an-aged-unmarked-check-tree-is-swept: an aged publish_check_ tree goes, a git "
        "fixture inside it too (%r)" % out)
