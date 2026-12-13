@@ -359,6 +359,12 @@ def _shipped():
     return load_cfg()
 
 
+def _setting(cfg, key):
+    """-> cfg's value of `key`, or the shipped one when cfg leaves the key out: the shipped settings are read only then
+    (`cfg.get(key, _shipped().get(key))` read them on every call, 3.4 ms each on Archmagi, 2026-12-13)."""
+    return cfg[key] if key in cfg else _shipped().get(key)
+
+
 def _role_model(role):
     """-> a Workshop role's model (builder: a judgement; fixer: a ticket whose check is a test), read from the control
     store at launch (./pipe model builder|fixer; role_models.py)."""
@@ -370,7 +376,7 @@ FIXER_WHY = "the check runs a selftest or an acceptance script, which proves the
 
 
 def pick_model(cfg, effect):
-    rx = cfg.get("sonnet_if_check_regex", _shipped().get("sonnet_if_check_regex"))
+    rx = _setting(cfg, "sonnet_if_check_regex")
     if rx and re.search(rx, effect or ""):
         return _role_model("fixer"), FIXER_WHY
     return _role_model("builder"), "the check is not a test of code"
@@ -1264,7 +1270,7 @@ def route_word(it, take, close_handoff):
 
 
 def check_gate(cfg, it, s, run):
-    """-> None, or (word, n) for a ticket whose check cannot say fails: "in_bundle" or "live" (a run works it), "pointer"
+    """-> (word, n), always, for a ticket whose check cannot say fails: "in_bundle" or "live" (a run works it), "pointer"
     (the runner clone lacks the file the check names), "blind" (the first ticks that the check cannot look), "repair"
     (n ticks in a row: a Work run repairs the check) or "live_game" (no game runs what the live check reads). Each holds
     the ticket back from a bundle."""
@@ -1277,7 +1283,7 @@ def check_gate(cfg, it, s, run):
         return "live_game", None
     # one item's check that cannot look: blind for its first ticks (a file or an event that lands minutes later clears
     # it), then a Work run that repairs the check (RELAPSE_MATURATION_FIX_DIED_TWICE)
-    rp = cfg.get("blind_repair_passes", _shipped().get("blind_repair_passes"))
+    rp = _setting(cfg, "blind_repair_passes")
     n = int(s.get("blind_n") or 0) + 1      # this tick is the n-th in a row
     if not (isinstance(rp, int) and not isinstance(rp, bool) and rp > 0) or n < rp:
         return "blind", n
@@ -1507,8 +1513,8 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         verdict = it.get("verdict")
         if not shape and not judge and (verdict == "holds" or (close_handoff and not it.get("effect"))):
             continue
-        if not shape and not judge and not offer and not take and verdict != "fails" and check_gate(cfg, it, s, run):
-            continue
+        if not shape and not judge and not offer and not take and verdict != "fails":
+            continue    # check_gate gives every such ticket a word that holds it back from a bundle
         if busy_word(run, claimed):
             continue
         refusal, look, _work, _tail = park_gate(cfg, iid, it, s, att, run, done, now, bound=True, shape=shape, judge=judge,
@@ -2342,8 +2348,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("adopt_too_heavy", "its ## verify runs %s: %s; a check runs on every beat of two timers, so it is "
                                        "not attached (a Work run can give it a lighter check after `rimflow "
                                        "shape %s --enter`)"
-                    % (acc, it.get("accept_why") or "it did not end inside %ss" % cfg.get(
-                        "max_adopt_check_s", _shipped().get("max_adopt_check_s")), iid))
+                    % (acc, it.get("accept_why") or "it did not end inside %ss" % _setting(
+                        cfg, "max_adopt_check_s"), iid))
             elif iw == "adopt":
                 put("adopt", "no outcome check; its ## verify runs %s, attached as its check this tick" % acc)
                 row["accept"] = acc
@@ -2880,16 +2886,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                      "repair the cause the refusal names, change the ticket or route, or `list_dispatch.py clear %s --why ...`"
                      % iid, reason="launch-failed", unit=att[-1].get("unit"))
                 continue
-        cap = cfg.get("%s_cap_usd" % model, _shipped().get("%s_cap_usd" % model))   # a partial cfg keeps the shipped cap
+        cap = _setting(cfg, "%s_cap_usd" % model)   # a partial cfg keeps the shipped cap
         if cap is None and (cs["pending"] or row.get("router_route")):
             import effort as EF
             mtier = EF.tier(model)
             if mtier:
-                cap = cfg.get("%s_cap_usd" % mtier, _shipped().get("%s_cap_usd" % mtier))
+                cap = _setting(cfg, "%s_cap_usd" % mtier)
             if cap is None:
-                cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
+                cap = _setting(cfg, "opus_cap_usd")
         if solo and recovery["route_row"] == "fix-unknown-pilot" and cap is None:
-            cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
+            cap = _setting(cfg, "opus_cap_usd")
         if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
             put("no_cap", "list_dispatch.json has no positive %s_cap_usd; nothing launches without a cap" % model)
             continue
@@ -3055,7 +3061,7 @@ def launch_kinds(cfg, state, now, items, ready, launches, room):
             row.update(decision="blind", why=str(e), could_not_look=str(e))
         return
     bmodel = _role_model("builder")     # a bundle's run is the builder role's (./pipe model builder)
-    cap = cfg.get("%s_cap_usd" % bmodel, _shipped().get("%s_cap_usd" % bmodel))
+    cap = _setting(cfg, "%s_cap_usd" % bmodel)
     for kind, members in packed:
         lead = members[0]
         system = KB.system(kind, lead)
@@ -3113,7 +3119,7 @@ def onboard_step(cfg, rows, launches, ob, live, room, router_routes=None):
     }
     go, no = WB.onboard_pick(homes, live, classes)
     bmodel = _role_model("builder")     # a bundle's run is the builder role's (./pipe model builder)
-    cap = cfg.get("%s_cap_usd" % bmodel, _shipped().get("%s_cap_usd" % bmodel))
+    cap = _setting(cfg, "%s_cap_usd" % bmodel)
     leads = {r["bundle"]["system"]: r for r in rows if r.get("bundle") and r["item"] in launches}
     started = []
     # A home with a lead already has room. Attach its old tickets before taking any new slots.
@@ -4682,7 +4688,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         if acc:
             d["accept"] = acc
             if not d.get("claimed") and not (mw.get("mod") or mw.get("unreadable")):   # a mod's script is not timed
-                d["accept_s"] = timed_accept(iid, acc, d["events"], st, float(_shipped().get("max_adopt_check_s")))
+                d["accept_s"] = timed_accept(iid, acc, d["events"], st, float(cfg.get("max_adopt_check_s")))
                 d["accept_why"] = ((st.get("items") or {}).get(iid) or {}).get("accept_timed", {}).get("why")
         items[iid] = d
     ordered = {i: items[i] for i in order_ids(items)}
@@ -5969,7 +5975,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     import work_bundle as WB
     b = row["bundle"]
     model = row["model"] if len(b["members"]) == 1 and not b.get("host") else _role_model("builder")
-    cap = row["cap"] if model == row["model"] else cfg.get("%s_cap_usd" % model, _shipped().get("%s_cap_usd" % model))
+    cap = row["cap"] if model == row["model"] else _setting(cfg, "%s_cap_usd" % model)
     mod = run_mod(items.get(b["members"][0]))
     why = "the Workshop Pipeline's ready tickets of %s (list_dispatch tick, %s)" % (b["system"], UNIT)
     intake = any(not items.get(i, {}).get("effect") for i in b["members"])

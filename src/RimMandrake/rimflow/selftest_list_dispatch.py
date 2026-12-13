@@ -4142,13 +4142,34 @@ def t_scan_gather_scans_the_ledger_once_per_question():
 
 
 
+def t_scan_a_full_cfg_reads_no_shipped_settings():
+    """A cfg that holds a key is not backed by a fresh read of the shipped settings (load_cfg: the settings file and
+    five control-store reads, 3.4 ms on Archmagi, 2026-12-13); only a key the cfg leaves out reads them."""
+    ld = LD()
+    full = dict(ld._shipped(), **CFG)
+    items = {"A": it(), "B": it(verdict="unmeasured"), "C": it(effect="cmd:python3 selftest_x.py")}
+    with patch.object(ld, 'load_cfg', wraps=ld.load_cfg) as lc:
+        rows, launches, _ = run(items, cfg=full)
+        ld.pick_model(full, "cmd:python3 selftest_x.py")
+        n = lc.call_count
+    chk(lambda: launches and n == 0, 'a decide with a full cfg reads the shipped settings 0 times (read %d; launches %s)'
+        % (n, launches))
+    with patch.object(ld, 'load_cfg', wraps=ld.load_cfg) as lc:
+        part = dict(full)
+        part.pop("blind_repair_passes")
+        ld.check_gate(part, {}, {}, {})
+        chk(lambda: lc.call_count == 1, 'a key the cfg leaves out still reads the shipped value (%d)' % lc.call_count)
+
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_gather_scans_the_ledger_once_per_question,
+    for t in (t_scan_a_full_cfg_reads_no_shipped_settings,
+              t_scan_gather_scans_the_ledger_once_per_question,
               t_scan_game_pause_has_one_decider,
               t_scan_pause_reads_once_per_gather,
               t_scan_failed_bundle_members_wait,
