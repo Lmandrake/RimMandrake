@@ -5,7 +5,7 @@
 the look's rope winch before the material's (the Scrapper look hauls with rope); a TIMBER drawbridge asks only its
 material's pictures, whatever look its record carries). Multi pictures need their facing files: winch _south/_east/_north,
 gate _south/_east (north reuses south). A steel drawbridge in each look must resolve to that look's OWN picture for every
-part, its frame (the look's open gate, both facings) and its pegs (the look's anchor) included ("the art resolver returns
+part, its frame (the look's open gate, both facings) and its pegs (the dedicated ring-peg picture) included ("the art resolver returns
 each look's own installed picture", README "The steel drawbridge draws its look"); each look's post top
 (DrawbridgeArtPaths.PostTopPx) is re-measured from the installed picture. Also: every Drawbridge/ texPath a def names
 exists, and the laid raid plank's two pieces exist.
@@ -48,7 +48,7 @@ CS_FORMULAS = [
     'return new[] { c[0], Dir + "RM_DrawbridgeWinch_Timber_" + look, c[1] };',
     'face = Dir + "RM_DrawbridgeGate_Open_" + look + "_south";',
     'edge = Dir + "RM_DrawbridgeGate_Open_" + look + "_east";',
-    'art.Moor = new Cut("RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190);',
+    'Moor = new Cut(Dir + "RM_DrawbridgePeg_" + peg, 256, 384, 0, 0, 256, 384),',
     'public const string RaidPlankLaid = Dir + "RM_RaidPlank_Laid";',
     'public const string RaidPlankLaidEnd = Dir + "RM_RaidPlank_LaidEnd";',
 ]
@@ -76,7 +76,8 @@ def parts(m, look):
         out.append(("Gate" + state, cands(m, look, DIR + "RM_DrawbridgeGate_" + state + "_" + str(look), DIR + "RM_DrawbridgeGate_" + m + "_" + state), ["_south", "_east"]))
     if look_for(m, look) is not None:
         out.append(("FrameFace", [DIR + "RM_DrawbridgeGate_Open_" + look], ["_south", "_east"]))
-        out.append(("Pegs", ["RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north"], [""]))
+    peg = "Timber" if m == "Timber" else (look or "Industrial")
+    out.append(("Pegs", [DIR + "RM_DrawbridgePeg_" + peg], [""]))
     return out
 
 
@@ -129,7 +130,8 @@ def run(tex):
                 elif hit is not None and hit != cs[0]:
                     fallbacks += 1
                     lines.append("  fallback %-14s %-6s %-10s -> %s" % (part, m, look, hit.split("/")[-1]))
-    table = dict(re.findall(r'case "(\w+)": return (\d+)f;', src))
+    post_method = re.search(r"public static float PostTopPx\([^)]*\)\s*\{(.*?)\}\s*\}", src)
+    table = dict(re.findall(r'case "(\w+)": return (\d+)f;', post_method.group(1) if post_method else ""))
     for look in LOOKS:
         measured = post_top_px(tex, look)
         if measured is None:

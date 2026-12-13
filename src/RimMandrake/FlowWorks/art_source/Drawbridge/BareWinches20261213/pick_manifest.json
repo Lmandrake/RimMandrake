@@ -1,0 +1,931 @@
+{
+  "schema": 1,
+  "ground_terrain": "Soil",
+  "rows": [
+    {
+      "key": "DB_BareWinch_Timber",
+      "part": "Winch",
+      "look": "Timber",
+      "section": "Bare winch drums",
+      "label": "Timber winch",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Timber_Scrapper",
+      "part": "Winch",
+      "look": "Timber_Scrapper",
+      "section": "Bare winch drums",
+      "label": "Timber Scrapper winch",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Scrapper"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Scrapper_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Scrapper_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Scrapper_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Scrapper_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Timber_Industrial",
+      "part": "Winch",
+      "look": "Timber_Industrial",
+      "section": "Bare winch drums",
+      "label": "Timber Industrial winch (spare texture slot)",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Industrial"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Industrial_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Industrial_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Industrial_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Industrial_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Timber_Modern",
+      "part": "Winch",
+      "look": "Timber_Modern",
+      "section": "Bare winch drums",
+      "label": "Timber Modern winch (spare texture slot)",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Modern"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Modern_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Modern_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Modern_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Modern_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Timber_Futuristic",
+      "part": "Winch",
+      "look": "Timber_Futuristic",
+      "section": "Bare winch drums",
+      "label": "Timber Futuristic winch (spare texture slot)",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Futuristic"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Futuristic_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Futuristic_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Futuristic_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Futuristic_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Steel",
+      "part": "Winch",
+      "look": "Steel",
+      "section": "Bare winch drums",
+      "label": "Steel winch",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Steel_Industrial",
+      "part": "Winch",
+      "look": "Steel_Industrial",
+      "section": "Bare winch drums",
+      "label": "Steel Industrial winch",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Industrial"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Industrial_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Industrial_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Industrial_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Industrial_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Steel_Modern",
+      "part": "Winch",
+      "look": "Steel_Modern",
+      "section": "Bare winch drums",
+      "label": "Steel Modern winch",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Modern"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Modern_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Modern_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Modern_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Modern_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_BareWinch_Steel_Futuristic",
+      "part": "Winch",
+      "look": "Steel_Futuristic",
+      "section": "Bare winch drums",
+      "label": "Steel Futuristic winch",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Futuristic"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          1.5,
+          1.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Futuristic_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Futuristic_E.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Futuristic_N.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        },
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Futuristic_W.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_RingPeg_Timber",
+      "part": "Grounding peg",
+      "look": "Timber",
+      "section": "Far-bank ring pegs",
+      "label": "Timber grounding peg: the far-bank line ends at its open ring",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Timber"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          0.225,
+          0.3375
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "dedicated peg quad .225x.3375 cells, 256x384 canvas; RM_DrawbridgeMath.Frame"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_RingPeg_Scrapper",
+      "part": "Grounding peg",
+      "look": "Scrapper",
+      "section": "Far-bank ring pegs",
+      "label": "Scrapper grounding peg: the far-bank line ends at its open ring",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Scrapper"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          0.225,
+          0.3375
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "dedicated peg quad .225x.3375 cells, 256x384 canvas; RM_DrawbridgeMath.Frame"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Timber_Scrapper_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_RingPeg_Industrial",
+      "part": "Grounding peg",
+      "look": "Industrial",
+      "section": "Far-bank ring pegs",
+      "label": "Industrial grounding peg: the far-bank line ends at its open ring",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Industrial"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          0.225,
+          0.3375
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "dedicated peg quad .225x.3375 cells, 256x384 canvas; RM_DrawbridgeMath.Frame"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Industrial_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_RingPeg_Modern",
+      "part": "Grounding peg",
+      "look": "Modern",
+      "section": "Far-bank ring pegs",
+      "label": "Modern grounding peg: the far-bank line ends at its open ring",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Modern"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          0.225,
+          0.3375
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "dedicated peg quad .225x.3375 cells, 256x384 canvas; RM_DrawbridgeMath.Frame"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Modern_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    },
+    {
+      "key": "DB_RingPeg_Futuristic",
+      "part": "Grounding peg",
+      "look": "Futuristic",
+      "section": "Far-bank ring pegs",
+      "label": "Futuristic grounding peg: the far-bank line ends at its open ring",
+      "resources": [
+        "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Futuristic"
+      ],
+      "render_match": "^no_extra_render$",
+      "size": {
+        "drawSize": [
+          0.225,
+          0.3375
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "dedicated peg quad .225x.3375 cells, 256x384 canvas; RM_DrawbridgeMath.Frame"
+      },
+      "reference_textures": [
+        {
+          "path": "src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/scenes/Steel_Futuristic_S.png",
+          "size": {
+            "drawSize": [
+              8,
+              8
+            ],
+            "footprint": [
+              1,
+              1
+            ],
+            "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"
+          }
+        }
+      ],
+      "reopen": true
+    }
+  ],
+  "lead_html": "<p>Use the new bare-drum winches and the five matching ring pegs, or leave a note on the part to redraw. Each winch row shows south, east and north; west mirrors east. The bridge context panels show all four facings at the same scale as a vanilla colonist. One grid square is one cell. The context is an offline art composite; game-drawn lines are omitted so the bare drums and open rings remain visible.</p><p>These are material and style variants of one redesign: you may accept all looks together. The timber Industrial, Modern and Futuristic slots are spare textures; their context uses the actual timber bridge and timber peg. The 14 rows cover nine winch sets and five ring pegs. An untouched row on a returned sheet accepts its current art; redo asks for another drawing, hold leaves that row for later, and a note can name a single facing.</p>"
+}

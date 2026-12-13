@@ -642,7 +642,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             // sides, lowered, part way and at the hold.
             Case("Drawbridge_Ends_drum_pulley_ring_every_look_facing_and_state", () =>
             {
-                var pictures = new[] { "Timber", "Timber_Scrapper", "Steel", "Steel_Futuristic", "Steel_Industrial", "Steel_Modern" };
+                var pictures = new[] { "Timber", "Timber_Scrapper", "Timber_Industrial", "Timber_Modern", "Timber_Futuristic", "Steel", "Steel_Futuristic", "Steel_Industrial", "Steel_Modern" };
                 double worstBend = 0, oldBend = 0;
                 int n = 0;
                 foreach (string pic in pictures)
@@ -667,16 +667,23 @@ namespace RimMandrake.FlowWorks.SelfTest
                                         DrawbridgeFrameMath.P a = DrawbridgeWinchDrums.Anchor(drum, flip, centre, pulley);
                                         DrawbridgeFrameMath.P c = DrawbridgeWinchDrums.Centre(drum, flip, centre);
                                         double r = drum.R * DrawbridgeWinchDrums.DrawSize;
-                                        Assert(Math.Abs(Dist(a, c) - r) < 1e-6, "can-fail: the line meets the drum's rim, not the winch's middle (" + pic + ")");
-                                        if (drum.EndOn && Dist(pulley, c) > r)
+                                        if (drum.FixedAnchor)
                                         {
-                                            double dot = (a.X - c.X) * (pulley.X - a.X) + (a.Z - c.Z) * (pulley.Z - a.Z);
-                                            Assert(Math.Abs(dot) < 1e-6, "an end-on drum lets the line go along its own direction (tangent): " + pic + " rot " + rot);
-                                            Assert(a.Z >= c.Z - 1e-6 || pulley.Z < c.Z, "it leaves over the top");
+                                            DrawbridgeFrameMath.P expected = new DrawbridgeFrameMath.P {
+                                                X = centre.X + (flip ? -1 : 1) * (drum.AttachU - 0.5) * DrawbridgeWinchDrums.DrawSize,
+                                                Z = centre.Z + (drum.AttachV - 0.5) * DrawbridgeWinchDrums.DrawSize };
+                                            Assert(Dist(a, expected) < 1e-9, "the line meets the measured visible surface, mirrored with the picture: " + pic);
                                         }
                                         else
                                         {
-                                            Assert(Math.Abs(a.X - c.X) < 1e-9 && a.Z > c.Z, "a drum seen across its axis gives the line its top");
+                                            Assert(Math.Abs(Dist(a, c) - r) < 1e-6, "the line meets the clear drum rim: " + pic);
+                                            if (drum.EndOn && Dist(pulley, c) > r)
+                                            {
+                                                double dot = (a.X - c.X) * (pulley.X - a.X) + (a.Z - c.Z) * (pulley.Z - a.Z);
+                                                Assert(Math.Abs(dot) < 1e-6, "an end-on drum lets the line leave tangentially: " + pic + " rot " + rot);
+                                                Assert(a.Z >= c.Z - 1e-6 || pulley.Z < c.Z, "it leaves over the top");
+                                            }
+                                            else Assert(Math.Abs(a.X - c.X) < 1e-9 && a.Z > c.Z, "a drum seen across its axis gives the line its top");
                                         }
                                         foreach (double deg in new[] { 0.0, hold / 2, hold })
                                         {
@@ -699,11 +706,12 @@ namespace RimMandrake.FlowWorks.SelfTest
                                         DrawbridgeFrameMath.P old = DrawbridgeFrameMath.At(fx, fz, sx, sz, len + DrawbridgeFrameMath.MoorU, sgn * (w / 2.0 - 0.1), 0.12);
                                         oldBend = Math.Max(oldBend, Bend(sheave, eye, old));
                                         Assert(!DrawbridgeFrameMath.Hitch(fx, fz, sx, sz, w, len, sgn, hold, out _, out _), "at the hold the far bank draws no line");
-                                        foreach (bool bollard in new[] { true, false })
+                                        foreach (string peg in new[] { "Timber", "Scrapper", "Industrial", "Modern", "Futuristic" })
                                         {
-                                            double up = (bollard ? 0.335 : 0.42) * DrawbridgeArtPaths.BollardOrClevisRing(bollard);
+                                            DrawbridgeArtPaths.FrameArt pegArt = DrawbridgeArtPaths.Frame(peg == "Timber" ? SuspensionTier.Timber : SuspensionTier.Steel, peg);
+                                            double up = pegArt.RingUp;
                                             DrawbridgeFrameMath.P foot = DrawbridgeFrameMath.PegFoot(ring, up);
-                                            Assert(Math.Abs(foot.X - ring.X) < 1e-9 && Math.Abs(ring.Z - foot.Z - up) < 1e-9, "the peg stands under its ring");
+                                            Assert(Math.Abs(foot.X - ring.X) < 1e-9 && Math.Abs(ring.Z - foot.Z - up) < 1e-9, "the peg canvas stands under its measured ring");
                                         }
                                     }
                                 }
@@ -714,6 +722,41 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(worstBend < 0.01, "can-fail: lowered, the line runs pulley, tip, peg with no bend (worst " + worstBend.ToString("0.00000") + " deg)");
                 Assert(oldBend > 5, "can-fail: the peg point before his walk bent the line (worst " + oldBend.ToString("0.0") + " deg), so this sweep can see a bend");
                 Assert(n > 10000, "the sweep ran (" + n + " lines)");
+            });
+
+            Case("Drawbridge_Ends_styled_peg_rings_use_the_measured_pixels", () =>
+            {
+                // The new files are whole 256x384 peg pictures, not suspension-anchor crops.
+                var points = new[] { ("Timber", 128.0, 183.0), ("Scrapper", 125.0, 192.0),
+                    ("Industrial", 128.0, 177.0), ("Modern", 128.0, 182.0), ("Futuristic", 128.0, 164.0) };
+                var rightField = typeof(DrawbridgeArtPaths.FrameArt).GetField("RingRight");
+                foreach (var point in points)
+                {
+                    bool timber = point.Item1 == "Timber";
+                    DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(timber ? SuspensionTier.Timber : SuspensionTier.Steel, timber ? "Modern" : point.Item1);
+                    Assert(art.Moor.Path == DrawbridgeArtPaths.Dir + "RM_DrawbridgePeg_" + point.Item1,
+                        "the far bank uses its own material/style ring peg: " + point.Item1);
+                    Assert(Math.Abs(art.MoorW - 0.225) < 1e-6 && Math.Abs(art.MoorH - 0.3375) < 1e-6,
+                        "the whole peg canvas has uniform scale");
+                    Assert(art.Moor.U0 == 0 && art.Moor.V0 == 0 && art.Moor.U1 == 1 && art.Moor.V1 == 1,
+                        "the full dedicated peg picture is drawn");
+                    Assert(rightField != null, "the off-centre Scrapper ring needs a horizontal print offset");
+                    double right = Convert.ToDouble(rightField.GetValue(art));
+                    double ringUp = (1 - point.Item3 / 384) * 0.3375;
+                    double ringRight = (point.Item2 / 256 - 0.5) * 0.225;
+                    Assert(Math.Abs(art.RingUp - ringUp) < 1e-6 && Math.Abs(right - ringRight) < 1e-6,
+                        "the peg print uses its measured ring, including horizontal offset: " + point.Item1);
+                    foreach (var ring in new[] { new DrawbridgeFrameMath.P { X = -3, Z = 7 }, new DrawbridgeFrameMath.P { X = 12, Z = -4 } })
+                    {
+                        DrawbridgeFrameMath.P foot = DrawbridgeFrameMath.PegFoot(ring, art.RingUp);
+                        double centreX = foot.X - right, centreZ = foot.Z + art.MoorH / 2;
+                        Assert(Math.Abs(centreX + ringRight - ring.X) < 1e-6
+                            && Math.Abs(centreZ + (0.5 - point.Item3 / 384) * art.MoorH - ring.Z) < 1e-6,
+                            "the painted ring lands exactly on the line endpoint");
+                    }
+                }
+                Assert(DrawbridgeArtPaths.Frame(SuspensionTier.Steel, null).Moor.Path.EndsWith("RM_DrawbridgePeg_Industrial"),
+                    "unstyled steel uses the steel Industrial peg");
             });
 
             Case("Drawbridge_Ends_every_winch_picture_has_its_drum_inside_the_picture", () =>
@@ -742,6 +785,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 {
                     DrawbridgeWinchDrums.Drum dr = kv.Value;
                     Assert(dr.R > 0.05 && dr.U - dr.R >= 0 && dr.U + dr.R <= 1 && dr.V - dr.R >= 0 && dr.V + dr.R <= 1, "the drum lies inside its picture: " + kv.Key);
+                    Assert(!dr.FixedAnchor || (dr.AttachU >= 0 && dr.AttachU <= 1 && dr.AttachV >= 0 && dr.AttachV <= 1), "the explicit contact lies inside its picture: " + kv.Key);
                     Assert(dr.EndOn == kv.Key.EndsWith("/east"), "the side picture shows the drum end on: " + kv.Key);
                     string pic = kv.Key.Substring(0, kv.Key.IndexOf('/'));
                     foreach (string facing in new[] { "south", "north", "east" })
@@ -755,7 +799,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string art = Src("Pits", "Drawbridge", "RM_DrawbridgeArt.cs");
                 Assert(Body(art, "public static void DrawLines(").Contains("DrumAnchor(w,") && Body(art, "public static DrawbridgeFrameMath.P DrumAnchor(").Contains("DrawbridgeWinchDrums.Anchor(d, flip, centre, pulley)"),
                     "can-fail: the drawn line ends at the drum of the picture shown");
-                Assert(art.Contains("DrawbridgeFrameMath.PegFoot(DrawbridgeFrameMath.Ring("), "the peg is printed under its ring");
+                Assert(art.Contains("DrawbridgeFrameMath.PegFoot(DrawbridgeFrameMath.Ring(") && art.Contains("(float)p.X - art.RingRight"), "the peg is printed with both offsets of its measured ring");
             });
 
             // DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD (owner 2026-11-03: "When I clicked on a button to raise/lower it, nothing happened";

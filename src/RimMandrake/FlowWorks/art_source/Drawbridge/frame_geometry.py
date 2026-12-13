@@ -25,26 +25,58 @@ HOLD = {"N": 85.0, "S": 55.0, "E": 75.0, "W": 75.0}
 F = {"N": (0, 1), "S": (0, -1), "E": (1, 0), "W": (-1, 0)}
 
 
-# DrawbridgeWinchDrums in RM_DrawbridgeMath.cs. Coordinates are on a 12-unit grid from the top left.
+# DrawbridgeWinchDrums in RM_DrawbridgeMath.cs: top-left pixels on the 384-square final pictures.
 WINCH_DRUMS = {
-    ("Timber", "south"): (5.4, 5.05, 1.9),
-    ("Timber", "north"): (6.6, 5.05, 1.9),
-    ("Timber", "east"): (5.8, 5.0, 1.9),  # end-on
-    ("Timber_Scrapper", "south"): (5.0, 5.0, 1.6),
-    ("Timber_Scrapper", "north"): (7.0, 4.95, 1.65),
-    ("Timber_Scrapper", "east"): (6.0, 4.9, 2.1),  # end-on
-    ("Steel", "south"): (6.0, 6.0, 2.0),
-    ("Steel", "north"): (6.0, 4.2, 2.0),
-    ("Steel", "east"): (5.0, 6.2, 2.4),  # end-on
-    ("Steel_Futuristic", "south"): (5.9, 6.2, 2.3),
-    ("Steel_Futuristic", "north"): (6.0, 3.0, 1.2),
-    ("Steel_Futuristic", "east"): (6.4, 6.7, 2.9),  # end-on
-    ("Steel_Industrial", "south"): (5.7, 7.3, 1.9),
-    ("Steel_Industrial", "north"): (6.0, 2.4, 1.8),
-    ("Steel_Industrial", "east"): (6.5, 7.0, 2.4),  # end-on
-    ("Steel_Modern", "south"): (4.3, 4.8, 2.4),
-    ("Steel_Modern", "north"): (7.7, 4.8, 2.4),
-    ("Steel_Modern", "east"): (6.75, 6.15, 2.1),  # end-on
+    ('Timber', 'south'): (176, 171.0, 54.0),
+    ('Timber', 'east'): (192, 174, 60),
+    ('Timber', 'north'): (212, 167.0, 49.0),
+    ('Timber_Scrapper', 'south'): (174, 171.0, 49.0),
+    ('Timber_Scrapper', 'east'): (192, 194, 51),
+    ('Timber_Scrapper', 'north'): (208, 164.0, 44.0),
+    ('Timber_Industrial', 'south'): (174, 163.5, 44.5),
+    ('Timber_Industrial', 'east'): (192, 151, 54),
+    ('Timber_Industrial', 'north'): (218, 163.5, 44.5),
+    ('Timber_Modern', 'south'): (175, 194.0, 46.0),
+    ('Timber_Modern', 'east'): (176, 159, 59),
+    ('Timber_Modern', 'north'): (219, 186.5, 43.5),
+    ('Timber_Futuristic', 'south'): (176, 168.0, 44.0),
+    ('Timber_Futuristic', 'east'): (168, 149, 61),
+    ('Timber_Futuristic', 'north'): (218, 161.0, 40.0),
+    ('Steel', 'south'): (192, 212.5, 46.5),
+    ('Steel', 'east'): (158, 182, 63),
+    ('Steel', 'north'): (189, 156.0, 61.0),
+    ('Steel_Industrial', 'south'): (160, 240, 49),
+    ('Steel_Industrial', 'east'): (216, 245, 77),
+    ('Steel_Industrial', 'north'): (189, 98.5, 46.5),
+    ('Steel_Modern', 'south'): (148, 159, 58),
+    ('Steel_Modern', 'east'): (192, 148, 72),
+    ('Steel_Modern', 'north'): (232, 158, 58),
+    ('Steel_Futuristic', 'south'): (194, 204.0, 52.0),
+    ('Steel_Futuristic', 'east'): (224, 153, 58),
+    ('Steel_Futuristic', 'north'): (197, 98.0, 34.0),
+}
+WINCH_ATTACH = {
+    ('Timber', 'south'): (176, 119),
+    ('Timber', 'north'): (212, 120),
+    ('Timber_Scrapper', 'south'): (174, 124),
+    ('Timber_Scrapper', 'north'): (208, 122),
+    ('Timber_Industrial', 'south'): (174, 121),
+    ('Timber_Industrial', 'east'): (151, 116),
+    ('Timber_Industrial', 'north'): (218, 121),
+    ('Timber_Modern', 'south'): (175, 150),
+    ('Timber_Modern', 'east'): (139, 119),
+    ('Timber_Modern', 'north'): (219, 145),
+    ('Timber_Futuristic', 'south'): (176, 126),
+    ('Timber_Futuristic', 'east'): (129, 111),
+    ('Timber_Futuristic', 'north'): (218, 123),
+    ('Steel', 'south'): (192, 168),
+    ('Steel', 'north'): (189, 97),
+    ('Steel_Industrial', 'south'): (160, 193),
+    ('Steel_Industrial', 'north'): (189, 54),
+    ('Steel_Modern', 'south'): (148, 103),
+    ('Steel_Modern', 'north'): (232, 102),
+    ('Steel_Futuristic', 'south'): (194, 154),
+    ('Steel_Futuristic', 'north'): (197, 66),
 }
 WINCH_FACING = {"N": "north", "S": "south", "E": "east", "W": "east"}
 
@@ -55,10 +87,15 @@ def drum_anchor(picture, direction, centre, pulley):
     drum = WINCH_DRUMS.get((picture, facing))
     if drum is None:
         return centre[0], centre[1] + DRUM_Z
+    attach = WINCH_ATTACH.get((picture, facing))
+    if attach is not None:
+        ax, ay = attach
+        return (centre[0] + (-1 if direction == "W" else 1) * (ax - 192) * 1.5 / 384,
+                centre[1] + (192 - ay) * 1.5 / 384)
     x, y, radius = drum
-    scale = 1.5 / 12
-    cx = centre[0] + (-1 if direction == "W" else 1) * (x - 6) * scale
-    cz = centre[1] + (6 - y) * scale
+    scale = 1.5 / 384
+    cx = centre[0] + (-1 if direction == "W" else 1) * (x - 192) * scale
+    cz = centre[1] + (192 - y) * scale
     r = radius * scale
     dx, dz = pulley[0] - cx, pulley[1] - cz
     dist = math.hypot(dx, dz)

@@ -721,15 +721,14 @@ namespace RimMandrake.FlowWorks
 			}
 		}
 
-		/// <summary>The pieces the gate frame, its threshold and the far bank's mooring are cut from. Every piece is a rectangle of a
-		/// picture the owner already picked (the open gate, the deck tile, the anchor posts): no picture is painted for the frame.</summary>
+		/// <summary>The gate frame and threshold cuts, and the dedicated material/style ring peg on the far bank.</summary>
 		public struct FrameArt
 		{
 			public Cut PostLeft, PostRight, PostEdge, Beam, BeamTop, Pad, Moor;
 			public float BeamDrop, BeamDepth, MoorW, MoorH, PadTurn;
-			/// <summary>How far above its foot, up the screen, a peg holds the ring its line ties to (DrawbridgeFrameMath.PegFoot):
-			/// the rope lashing of a bollard peg, the pin of the steel clevis.</summary>
-			public float RingUp;
+			/// <summary>The ring's offsets from the peg canvas bottom and centre, in drawn cells. The print places that pixel on
+			/// the game's line endpoint; the physical foot can sit above the transparent canvas margin.</summary>
+			public float RingUp, RingRight;
 			/// <summary>The posts' drawn height over PostH (1 = the 300 px of the material pictures).</summary>
 			public float PostScale;
 		}
@@ -761,9 +760,8 @@ namespace RimMandrake.FlowWorks
 			return Frame(t, null);
 		}
 
-		/// <summary>The frame of a drawbridge of this material in its bridge's look: a steel drawbridge in a look cuts its posts,
-		/// lintel and edge from that look's open gate and its pegs from that look's anchor (README L385, "draws that look's leaf,
-		/// winch, frame and pegs"); a timber one (or no look loaded) from the material's pictures.</summary>
+		/// <summary>The frame uses the bridge's open-gate art. The far bank uses a whole dedicated ring-peg picture in the
+		/// bridge's own material/style; unstyled steel uses the Industrial steel peg.</summary>
 		public static FrameArt Frame(SuspensionTier t, string look)
 		{
 			bool steel = t == SuspensionTier.Steel;
@@ -779,6 +777,7 @@ namespace RimMandrake.FlowWorks
 				edge = Dir + "RM_DrawbridgeGate_Open_" + look + "_east";
 				top = PostTopPx(look) < 72f ? PostTopPx(look) : 72f;
 			}
+			string peg = PegStyle(t, look);
 			FrameArt art = new FrameArt
 			{
 				PostLeft = new Cut(face, 256, 384, 11, top, 66, 372),
@@ -791,32 +790,37 @@ namespace RimMandrake.FlowWorks
 				Pad = steel ? new Cut(Dir + "RM_DrawbridgeLeafUp_Steel_Face", 256, 1024, 31, 256, 241, 512)
 					: new Cut(susp + "RM_SuspensionDeck_Timber", 256, 256, 26, 0, 230, 256),
 				PadTurn = steel ? 90f : 0f,
-				Moor = steel ? new Cut(susp + "RM_SuspensionAnchor_Steel", 256, 256, 42, 134, 100, 242)
-					: new Cut(susp + "RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190),
-				MoorW = steel ? 0.225f : 0.21f,
-				MoorH = steel ? 0.42f : 0.335f,
-				// measured on the cuts (2026-12-12): the bollard's rope lashing 0.35 of its height up, the clevis pin 0.80 up
-				RingUp = steel ? 0.42f * BollardOrClevisRing(false) : 0.335f * BollardOrClevisRing(true),
+				Moor = new Cut(Dir + "RM_DrawbridgePeg_" + peg, 256, 384, 0, 0, 256, 384),
+				MoorW = 0.225f,
+				MoorH = 0.3375f,
+				RingUp = (1f - PegRingYPx(peg) / 384f) * 0.3375f,
+				RingRight = (PegRingXPx(peg) / 256f - 0.5f) * 0.225f,
 				// the material posts' 300 px (72..372) stand PostH; a taller look post is drawn whole at the same px scale
 				PostScale = (372f - top) / 300f,
 			};
-			if (look != null)
-			{
-				// the look's pegs: its anchor post, the timber peg cut (each look's post fills that cut, measured 0.60..0.67 of
-				// its width against the timber picture's 0.64), at the timber peg's size
-				art.Moor = new Cut("RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190);
-				art.MoorW = 0.21f;
-				art.MoorH = 0.335f;
-				art.RingUp = 0.335f * BollardOrClevisRing(true);
-			}
 			return art;
 		}
 
-		/// <summary>The share of a peg's drawn height its ring stands at: a bollard's rope lashing (0.35, the timber and every look's
-		/// peg) or the steel clevis's pin (0.80).</summary>
-		public static float BollardOrClevisRing(bool bollard)
+		/// <summary>The five ring pegs, independent of the suspension anchors' painted ropes.</summary>
+		public static string PegStyle(SuspensionTier t, string look)
 		{
-			return bollard ? 0.35f : 0.80f;
+			if (t != SuspensionTier.Steel) return "Timber";
+			return System.Array.IndexOf(Looks, look) >= 0 ? look : "Industrial";
+		}
+
+		/// <summary>The ring centre measured in each whole 256 x 384 picture (BareWinches20261213/pixel_points.json).</summary>
+		public static float PegRingXPx(string peg) => peg == "Scrapper" ? 125f : 128f;
+
+		public static float PegRingYPx(string peg)
+		{
+			switch (peg)
+			{
+				case "Timber": return 183f;
+				case "Scrapper": return 192f;
+				case "Modern": return 182f;
+				case "Futuristic": return 164f;
+				default: return 177f;
+			}
 		}
 
 		/// <summary>The gate square's panel: half a lane of the shut gate's planks face on; a lane of the gate's edge side on.</summary>
@@ -1421,60 +1425,64 @@ namespace RimMandrake.FlowWorks
 		}
 	}
 
-	/// <summary>
-	/// His walk of 2026-12-12 ("More thought needs to be given to where the drawn rope or cables or chains actually connect to the
-	/// winch"): where a hauling line meets each winch picture's drum, per picture and facing. Measured by eye on the installed
-	/// RM_DrawbridgeWinch_&lt;picture&gt;_&lt;facing&gt; (384 px, drawn 1.5 cells; the 12-part grid of
-	/// art_source/Drawbridge/winch_drums.md), as the drum's centre (u right, v up, 0..1 of the picture) and radius (a share
-	/// of the picture's height). A drum seen across its axis (the _south and _north pictures) gives the line its top; a drum seen
-	/// end on (the _east picture, and _west, which is _east mirrored) gives the line the point where it leaves the drum's rim
-	/// tangentially, over the top, toward its pulley. The points hold for a bare drum (no rope or chain painted coming off it:
-	/// RIMMANDRAKE_REDRAW_DRAWBRIDGE_WINCHES_BARE_AND_PEGS_BY_STYLE redraws the pictures with the drums where they are).
-	/// Pure: swept offline by DrawbridgeChecks (Drawbridge_Ends_*).
-	/// </summary>
+	/// <summary>The new bare winch pictures' measured drums and visible line contacts. Coordinates are top-left pixels of
+	/// their 384 x 384 canvas (drawn 1.5 cells), recorded with image hashes in BareWinches20261213/pixel_points.json.
+	/// Across-axis barrels use their measured upper surface. Clear end-on rims use the higher tangent toward the pulley.
+	/// Three timber end views use an explicit visible upper-rim point where their bearing post covers the centre-top.</summary>
 	public static class DrawbridgeWinchDrums
 	{
 		public struct Drum
 		{
-			public double U, V, R;
+			public double U, V, R, AttachU, AttachV;
+			public bool FixedAnchor;
 			/// <summary>Seen end on (a circle): the line leaves its rim tangentially. Else seen across its axis: the line leaves its top.</summary>
 			public bool EndOn;
 
-			public Drum(double gridX, double gridY, double gridR, bool endOn)
+			public Drum(double pixelX, double pixelY, double pixelR, bool endOn, double attachX = double.NaN, double attachY = double.NaN)
 			{
-				U = gridX / 12.0;
-				V = 1.0 - gridY / 12.0;
-				R = gridR / 12.0;
+				U = pixelX / 384.0;
+				V = 1.0 - pixelY / 384.0;
+				R = pixelR / 384.0;
 				EndOn = endOn;
+				FixedAnchor = !double.IsNaN(attachX) && !double.IsNaN(attachY);
+				AttachU = attachX / 384.0;
+				AttachV = 1.0 - attachY / 384.0;
 			}
 		}
 
 		/// <summary>The winch picture's drawn size in cells (RM_DrawbridgeArt.Winch: Graphic_Multi at 1.5 x 1.5).</summary>
 		public const double DrawSize = 1.5;
 
-		/// <summary>Key "&lt;picture&gt;/&lt;facing&gt;": the picture is the file name after "RM_DrawbridgeWinch_" (the materials, and each
-		/// look a drawbridge can draw: the steel looks and the Scrapper look's rope winch). Grid units: 12 to the picture's side,
-		/// x right from its left edge, y down from its top.</summary>
+		/// <summary>Every material/look picture, including spare timber looks. West mirrors the east picture.</summary>
 		public static readonly Dictionary<string, Drum> Table = new Dictionary<string, Drum>
 		{
-			{ "Timber/south", new Drum(5.4, 5.05, 1.9, false) },
-			{ "Timber/north", new Drum(6.6, 5.05, 1.9, false) },
-			{ "Timber/east", new Drum(5.8, 5.0, 1.9, true) },
-			{ "Timber_Scrapper/south", new Drum(5.0, 5.0, 1.6, false) },
-			{ "Timber_Scrapper/north", new Drum(7.0, 4.95, 1.65, false) },
-			{ "Timber_Scrapper/east", new Drum(6.0, 4.9, 2.1, true) },
-			{ "Steel/south", new Drum(6.0, 6.0, 2.0, false) },
-			{ "Steel/north", new Drum(6.0, 4.2, 2.0, false) },
-			{ "Steel/east", new Drum(5.0, 6.2, 2.4, true) },
-			{ "Steel_Futuristic/south", new Drum(5.9, 6.2, 2.3, false) },
-			{ "Steel_Futuristic/north", new Drum(6.0, 3.0, 1.2, false) },
-			{ "Steel_Futuristic/east", new Drum(6.4, 6.7, 2.9, true) },
-			{ "Steel_Industrial/south", new Drum(5.7, 7.3, 1.9, false) },
-			{ "Steel_Industrial/north", new Drum(6.0, 2.4, 1.8, false) },
-			{ "Steel_Industrial/east", new Drum(6.5, 7.0, 2.4, true) },
-			{ "Steel_Modern/south", new Drum(4.3, 4.8, 2.4, false) },
-			{ "Steel_Modern/north", new Drum(7.7, 4.8, 2.4, false) },
-			{ "Steel_Modern/east", new Drum(6.75, 6.15, 2.1, true) },
+			{ "Timber/south", new Drum(176, 171, 54, false, 176, 119) },
+			{ "Timber/east", new Drum(192, 174, 60, true) },
+			{ "Timber/north", new Drum(212, 167, 49, false, 212, 120) },
+			{ "Timber_Scrapper/south", new Drum(174, 171, 49, false, 174, 124) },
+			{ "Timber_Scrapper/east", new Drum(192, 194, 51, true) },
+			{ "Timber_Scrapper/north", new Drum(208, 164, 44, false, 208, 122) },
+			{ "Timber_Industrial/south", new Drum(174, 163.5, 44.5, false, 174, 121) },
+			{ "Timber_Industrial/east", new Drum(192, 151, 54, true, 151, 116) },
+			{ "Timber_Industrial/north", new Drum(218, 163.5, 44.5, false, 218, 121) },
+			{ "Timber_Modern/south", new Drum(175, 194, 46, false, 175, 150) },
+			{ "Timber_Modern/east", new Drum(176, 159, 59, true, 139, 119) },
+			{ "Timber_Modern/north", new Drum(219, 186.5, 43.5, false, 219, 145) },
+			{ "Timber_Futuristic/south", new Drum(176, 168, 44, false, 176, 126) },
+			{ "Timber_Futuristic/east", new Drum(168, 149, 61, true, 129, 111) },
+			{ "Timber_Futuristic/north", new Drum(218, 161, 40, false, 218, 123) },
+			{ "Steel/south", new Drum(192, 212.5, 46.5, false, 192, 168) },
+			{ "Steel/east", new Drum(158, 182, 63, true) },
+			{ "Steel/north", new Drum(189, 156, 61, false, 189, 97) },
+			{ "Steel_Industrial/south", new Drum(160, 240, 49, false, 160, 193) },
+			{ "Steel_Industrial/east", new Drum(216, 245, 77, true) },
+			{ "Steel_Industrial/north", new Drum(189, 98.5, 46.5, false, 189, 54) },
+			{ "Steel_Modern/south", new Drum(148, 159, 58, false, 148, 103) },
+			{ "Steel_Modern/east", new Drum(192, 148, 72, true) },
+			{ "Steel_Modern/north", new Drum(232, 158, 58, false, 232, 102) },
+			{ "Steel_Futuristic/south", new Drum(194, 204, 52, false, 194, 154) },
+			{ "Steel_Futuristic/east", new Drum(224, 153, 58, true) },
+			{ "Steel_Futuristic/north", new Drum(197, 98, 34, false, 197, 66) },
 		};
 
 		/// <summary>The picture name of a winch texture path ("…/RM_DrawbridgeWinch_Steel_Modern" → "Steel_Modern"), or null.</summary>
@@ -1506,11 +1514,15 @@ namespace RimMandrake.FlowWorks
 			return new DrawbridgeFrameMath.P { X = centre.X + (flip ? -1 : 1) * (d.U - 0.5) * DrawSize, Z = centre.Z + (d.V - 0.5) * DrawSize };
 		}
 
-		/// <summary>Where the line toward `toward` (its pulley) leaves the drum: the top of a drum seen across its axis; on a drum
-		/// seen end on, the tangent point on the rim that lies higher on screen (the line leaves over the top), or the top when the
-		/// pulley stands inside the rim.</summary>
+		/// <summary>Use a measured visible surface point when supplied. Otherwise, the line toward its pulley leaves a clear
+		/// end-on rim at its higher tangent, or at the top if the pulley stands inside the rim.</summary>
 		public static DrawbridgeFrameMath.P Anchor(Drum d, bool flip, DrawbridgeFrameMath.P centre, DrawbridgeFrameMath.P toward)
 		{
+			if (d.FixedAnchor)
+			{
+				return new DrawbridgeFrameMath.P { X = centre.X + (flip ? -1 : 1) * (d.AttachU - 0.5) * DrawSize,
+					Z = centre.Z + (d.AttachV - 0.5) * DrawSize };
+			}
 			DrawbridgeFrameMath.P c = Centre(d, flip, centre);
 			double r = d.R * DrawSize;
 			DrawbridgeFrameMath.P top = new DrawbridgeFrameMath.P { X = c.X, Z = c.Z + r };

@@ -604,7 +604,7 @@ namespace RimMandrake.FlowWorks.Pits
 				int sgn = k == 0 ? -1 : 1;
 				// the peg stands under the ring its line reaches straight on from the pulley (his walk of 2026-12-12: no bend at the peg)
 				DrawbridgeFrameMath.P p = DrawbridgeFrameMath.PegFoot(DrawbridgeFrameMath.Ring(step.x, step.z, side.x, side.z, r.width, length, sgn), art.RingUp);
-				Vector3 at = o + new Vector3((float)p.X, 0f, (float)p.Z + art.MoorH * 0.5f);
+				Vector3 at = o + new Vector3((float)p.X - art.RingRight, 0f, (float)p.Z + art.MoorH * 0.5f);
 				at.y = y - at.z * 0.0005f;   // the southern post over the northern one
 				PrintRect(layer, art.Moor, at, art.MoorW, art.MoorH, 0f);
 			}

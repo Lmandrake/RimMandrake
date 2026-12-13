@@ -1,0 +1,137 @@
+{
+  "engine": "built-in image_gen",
+  "records": [
+    {
+      "file": "RM_DrawbridgeWinch_Steel_east.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_east. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-117a0323-4bb4-4aaf-a8e2-5f38f950b520.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_east.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "dc8ee5d581352e6c00c08bd87da5ea96319eb95be6d0bbf0ee73b8d0b8daee14"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_south.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_south. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-e98859b2-b7b5-4148-8a1d-ea6779076d84.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_south.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "300a4f5a8c8cc75985b6a6feffea26a96ca1e816e22e07cb21eb5bf0e0978a5d"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_north.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_north. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-a8033990-1fd6-41be-a549-f852431db2a1.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_north.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "26bf5fbc21b654c1417c0ece445abdec246c679febd3b44d0e27dfd903894ad9"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Industrial_east.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_Industrial_east. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-1df60bf5-cb64-47b5-88be-636aaea443c4.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Industrial_east.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "d07ffa00243972ce99d535de1efd657f8899608eec6baf76ba28b2c71aabf95f"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Industrial_south.png",
+      "prompt": "Edit target: the attached stationary mechanical winch for a building game, Steel_Industrial_south. Change only the rendering style: paint every dark drawn contour in its own material colour with soft natural shading. Realistic painterly steel surfaces and softly painted edges, without ink outlines or cel shading. Preserve exact machinery shapes, every part position, bare empty steel drum, electric motor, indicator, base, palette, orthographic camera and square canvas registration. The drum remains empty, all metal bare; zero rope/cable/chain/cord. One isolated mechanical equipment sprite on transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-dc2aefaf-2028-4e68-9bc3-7524f8e5c327.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Industrial_south.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "823e83eb03c3f620c4a772342874c493d3a9bd3b14a4cc78c096c09c9595478f"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Industrial_north.png",
+      "prompt": "Edit target: the attached stationary mechanical winch for a building game, Steel_Industrial_north. Change only the rendering style: paint every dark drawn contour in its own material colour with soft natural shading. Realistic painterly steel surfaces and softly painted edges, without ink outlines or cel shading. Preserve exact machinery shapes, every part position, bare empty steel drum, electric motor, indicator, base, palette, orthographic camera and square canvas registration. The drum remains empty, all metal bare; zero rope/cable/chain/cord. One isolated mechanical equipment sprite on transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-d3eb723f-fa3f-4ce6-a065-5162ce9d6404.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Industrial_north.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "d3f06567d7a0f98fdf6c148d019ed276c6cfd973838001c6259398c2e1ebbd63"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Modern_south.png",
+      "prompt": "Edit target: the attached stationary mechanical winch for a building game, Steel_Modern_south. Change only the rendering style: paint every dark drawn contour in its own material colour with soft natural shading. Realistic painterly steel surfaces and softly painted edges, without ink outlines or cel shading. Preserve exact machinery shapes, every part position, bare empty steel drum, electric motor, indicator, base, palette, orthographic camera and square canvas registration. The drum remains empty, all metal bare; zero rope/cable/chain/cord. One isolated mechanical equipment sprite on transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-1168ca2c-4fa7-4d4d-8ab1-7e92d7065a56.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Modern_south.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "b3802c8e59b0e510a5ec6206fcdbcba9316b36f4894fc83816f1fa011d0a1a73"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Futuristic_south.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_Futuristic_south. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-764a6940-b780-44f0-a0d6-f5861f1cc40c.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Futuristic_south.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "11a4226fcc246fdab1469b5feda0dcfc02ae2d52a4ab086cc996cd6c54d3b159"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Modern_north.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_Modern_north. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-da62569d-7091-4d59-86ec-cc9fb4efb804.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Modern_north.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "15739a35745457aca96ceba514e360afc373fd18b71bc8548231614171305b56"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Futuristic_east.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_Futuristic_east. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-a7420e4f-e7e6-482f-b2e5-0b1b8e9d1690.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Futuristic_east.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "c1b42aae11fa642160d64b5d1ae577306eca674f54318d2c79f69415e8c054c6"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Futuristic_north.png",
+      "prompt": "Precise style edit of the attached bare steel winch Steel_Futuristic_north. Replace every drawn black contour and keyline around silhouettes and parts with that material's own painted colour and soft natural light-dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette; NO black outlines, NO ink keylines, NO cel shading. Preserve exact shapes, every part position, bare empty steel drum, motor, palette, orthographic camera and canvas registration. Keep all original steel flanges, fasteners, supports, motor and indicator. Zero rope, cable, chain or cord anywhere. One isolated sprite, real transparent alpha background, no text.",
+      "source": "/home/mandrake/.codex/generated_images/01a27117-1ed4-79d1-abe2-ac56c4aea8d4/exec-4dc22538-4658-4f3b-a6e8-c9b2ea202dbf.png",
+      "output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Steel_Futuristic_north.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "16379301afcfe60666b968d0589f875be8ca4abfb610caab5860e4262475dd21"
+    }
+  ]
+}

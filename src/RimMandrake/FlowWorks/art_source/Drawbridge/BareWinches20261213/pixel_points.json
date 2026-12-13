@@ -1,0 +1,728 @@
+{
+  "coordinate_system": "Top-left canvas origin, x right, y down; coordinates on conformed final files. Read by eye; estimate within 4 pixels. Hashes bind measurements to pictures. West uses x = width - x in continuous texture coordinates.",
+  "pegs": {
+    "Timber": {
+      "file": "RM_DrawbridgePeg_Timber.png",
+      "canvas_px": [
+        256,
+        384
+      ],
+      "quad_cells": [
+        0.225,
+        0.3375
+      ],
+      "ring_px": [
+        128,
+        183
+      ],
+      "foot_px": [
+        128,
+        368
+      ],
+      "sha256": "7fa1e2ddac38a1c131d7d38c31958db7275d9f7c96187ae47841c4935536db7b"
+    },
+    "Scrapper": {
+      "file": "RM_DrawbridgePeg_Scrapper.png",
+      "canvas_px": [
+        256,
+        384
+      ],
+      "quad_cells": [
+        0.225,
+        0.3375
+      ],
+      "ring_px": [
+        125,
+        192
+      ],
+      "foot_px": [
+        128,
+        368
+      ],
+      "sha256": "c93624b1f62de6f774f5d32a0c9c9f921e97c4bb8b546b0e62e7c7c47574ad2f"
+    },
+    "Industrial": {
+      "file": "RM_DrawbridgePeg_Industrial.png",
+      "canvas_px": [
+        256,
+        384
+      ],
+      "quad_cells": [
+        0.225,
+        0.3375
+      ],
+      "ring_px": [
+        128,
+        177
+      ],
+      "foot_px": [
+        128,
+        368
+      ],
+      "sha256": "a3541ed48372b62a35430888b5f8db3d25d44b2bc790f78a2fed546e8f9a9e29"
+    },
+    "Modern": {
+      "file": "RM_DrawbridgePeg_Modern.png",
+      "canvas_px": [
+        256,
+        384
+      ],
+      "quad_cells": [
+        0.225,
+        0.3375
+      ],
+      "ring_px": [
+        128,
+        182
+      ],
+      "foot_px": [
+        128,
+        368
+      ],
+      "sha256": "16cac291c22d721bb4803df3c02d0a0c13ce97e1e16ead9e7abd229def691a72"
+    },
+    "Futuristic": {
+      "file": "RM_DrawbridgePeg_Futuristic.png",
+      "canvas_px": [
+        256,
+        384
+      ],
+      "quad_cells": [
+        0.225,
+        0.3375
+      ],
+      "ring_px": [
+        128,
+        164
+      ],
+      "foot_px": [
+        128,
+        368
+      ],
+      "sha256": "9fad3ce84c3e1b3800363f76555bdef708dadd94c82c886acbe3d86cebbcea98"
+    }
+  },
+  "winches": {
+    "Timber/south": {
+      "file": "RM_DrawbridgeWinch_Timber_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        176,
+        171.0
+      ],
+      "radius_px": 54.0,
+      "upper_surface_px": [
+        176,
+        119
+      ],
+      "end_on": false,
+      "sha256": "f501b797dc42f1ff4ebd65bb8de0b200595bf81d35c4c921ae621a9ffd486eff",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber/east": {
+      "file": "RM_DrawbridgeWinch_Timber_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        192,
+        174
+      ],
+      "radius_px": 60,
+      "upper_surface_px": [
+        192,
+        114
+      ],
+      "end_on": true,
+      "sha256": "7cb9ec12eb24dc93e245c0b6c30c71917707f9b99af00d78c1d555733caf1925",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber/north": {
+      "file": "RM_DrawbridgeWinch_Timber_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        212,
+        167.0
+      ],
+      "radius_px": 49.0,
+      "upper_surface_px": [
+        212,
+        120
+      ],
+      "end_on": false,
+      "sha256": "10542e2a82b0b06338dffd8179c07057e1f1a21d90658700769be93625f42d3e",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Scrapper/south": {
+      "file": "RM_DrawbridgeWinch_Timber_Scrapper_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        174,
+        171.0
+      ],
+      "radius_px": 49.0,
+      "upper_surface_px": [
+        174,
+        124
+      ],
+      "end_on": false,
+      "sha256": "049145fc42a76f26150a120b3abbf2559ee1af1f176109a851c5f1589fb46d4c",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Scrapper/east": {
+      "file": "RM_DrawbridgeWinch_Timber_Scrapper_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        192,
+        194
+      ],
+      "radius_px": 51,
+      "upper_surface_px": [
+        192,
+        145
+      ],
+      "end_on": true,
+      "sha256": "3dc464ff8390dd0fbaace56bf705b14aaa814625994552af2554af163fb9f11d",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Scrapper/north": {
+      "file": "RM_DrawbridgeWinch_Timber_Scrapper_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        208,
+        164.0
+      ],
+      "radius_px": 44.0,
+      "upper_surface_px": [
+        208,
+        122
+      ],
+      "end_on": false,
+      "sha256": "1abfcfa946ce83a0acecfd3e218065fb0beb7af317b827492c95b49fa364e352",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Industrial/south": {
+      "file": "RM_DrawbridgeWinch_Timber_Industrial_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        174,
+        163.5
+      ],
+      "radius_px": 44.5,
+      "upper_surface_px": [
+        174,
+        121
+      ],
+      "end_on": false,
+      "sha256": "9c382fdf6abb6a94f753df44bb917b88d2618135f4033831fae30235880910a5",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Industrial/east": {
+      "file": "RM_DrawbridgeWinch_Timber_Industrial_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        192,
+        151
+      ],
+      "radius_px": 54,
+      "upper_surface_px": [
+        151,
+        116
+      ],
+      "end_on": true,
+      "sha256": "1cb9ac8e56f256cea39b9fe380fcd3e7b23d903911bcf17b774bb2cd6d50dc61",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Industrial/north": {
+      "file": "RM_DrawbridgeWinch_Timber_Industrial_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        218,
+        163.5
+      ],
+      "radius_px": 44.5,
+      "upper_surface_px": [
+        218,
+        121
+      ],
+      "end_on": false,
+      "sha256": "7b5aa966488633ebb061dfbe68eed27b358798b6d90cf4502089847ba3cdc882",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Modern/south": {
+      "file": "RM_DrawbridgeWinch_Timber_Modern_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        175,
+        194.0
+      ],
+      "radius_px": 46.0,
+      "upper_surface_px": [
+        175,
+        150
+      ],
+      "end_on": false,
+      "sha256": "6d26a7f5816d1c312f457edb6814241161acaab7ea8286511307e7809164a0c8",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Modern/east": {
+      "file": "RM_DrawbridgeWinch_Timber_Modern_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        176,
+        159
+      ],
+      "radius_px": 59,
+      "upper_surface_px": [
+        139,
+        119
+      ],
+      "end_on": true,
+      "sha256": "082c25990f8b0185bdfd37aa4d7ee16f8b59851865c837f26081f44658bfebd2",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Modern/north": {
+      "file": "RM_DrawbridgeWinch_Timber_Modern_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        219,
+        186.5
+      ],
+      "radius_px": 43.5,
+      "upper_surface_px": [
+        219,
+        145
+      ],
+      "end_on": false,
+      "sha256": "9a0b865695690e3384665e045e924bf40b6c777a592798d2e427607e3d7b5203",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Futuristic/south": {
+      "file": "RM_DrawbridgeWinch_Timber_Futuristic_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        176,
+        168.0
+      ],
+      "radius_px": 44.0,
+      "upper_surface_px": [
+        176,
+        126
+      ],
+      "end_on": false,
+      "sha256": "cda284dd86d38646014eaaa508593bb3b51bed1d6607e9538aa3d87cf79a6544",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Futuristic/east": {
+      "file": "RM_DrawbridgeWinch_Timber_Futuristic_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        168,
+        149
+      ],
+      "radius_px": 61,
+      "upper_surface_px": [
+        129,
+        111
+      ],
+      "end_on": true,
+      "sha256": "8f67468dd86773fb4476e2ce8032762f85b6e8768d13d060f497fbb97a2ade02",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Timber_Futuristic/north": {
+      "file": "RM_DrawbridgeWinch_Timber_Futuristic_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        218,
+        161.0
+      ],
+      "radius_px": 40.0,
+      "upper_surface_px": [
+        218,
+        123
+      ],
+      "end_on": false,
+      "sha256": "e9daa3ad17ff9679d5de0249ce81ee7cba67d8da58fd7ac8f61ef328c46af899",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel/south": {
+      "file": "RM_DrawbridgeWinch_Steel_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        192,
+        212.5
+      ],
+      "radius_px": 46.5,
+      "upper_surface_px": [
+        192,
+        168
+      ],
+      "end_on": false,
+      "sha256": "00afe41a88b2f512daf2200f10dc446ed6d4d20237a3a88849f0ee9d1eb77cae",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel/east": {
+      "file": "RM_DrawbridgeWinch_Steel_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        158,
+        182
+      ],
+      "radius_px": 63,
+      "upper_surface_px": [
+        158,
+        121
+      ],
+      "end_on": true,
+      "sha256": "8b96e7b241f586e5562e881f7971b049713ca95adb77053e487cd094260ea222",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel/north": {
+      "file": "RM_DrawbridgeWinch_Steel_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        189,
+        156.0
+      ],
+      "radius_px": 61.0,
+      "upper_surface_px": [
+        189,
+        97
+      ],
+      "end_on": false,
+      "sha256": "c3104c860f8b04c2076aaaf84a2f2e1dd34e1c2fe4227d5c38b70f9018ee5ce9",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Industrial/south": {
+      "file": "RM_DrawbridgeWinch_Steel_Industrial_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        160,
+        240
+      ],
+      "radius_px": 49,
+      "upper_surface_px": [
+        160,
+        193
+      ],
+      "end_on": false,
+      "sha256": "1336bc27e84eab88a6dc5bb829d5836ba6f4c0c88fd343601d34ded9a9a82f3a",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Industrial/east": {
+      "file": "RM_DrawbridgeWinch_Steel_Industrial_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        216,
+        245
+      ],
+      "radius_px": 77,
+      "upper_surface_px": [
+        216,
+        170
+      ],
+      "end_on": true,
+      "sha256": "177e564e908672737912a644bd548482feff8f48459a9d7752bb86744a3fcaed",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Industrial/north": {
+      "file": "RM_DrawbridgeWinch_Steel_Industrial_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        189,
+        98.5
+      ],
+      "radius_px": 46.5,
+      "upper_surface_px": [
+        189,
+        54
+      ],
+      "end_on": false,
+      "sha256": "659236918d33c328aa4315161221d0bcd86df46693cac2eb972e0e89e0934fd5",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Modern/south": {
+      "file": "RM_DrawbridgeWinch_Steel_Modern_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        148,
+        159
+      ],
+      "radius_px": 58,
+      "upper_surface_px": [
+        148,
+        103
+      ],
+      "end_on": false,
+      "sha256": "a0ae20b64d36f44e116c6daf3ace6631f1125de0d6c53e190a8a0a09265c1429",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Modern/east": {
+      "file": "RM_DrawbridgeWinch_Steel_Modern_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        192,
+        148
+      ],
+      "radius_px": 72,
+      "upper_surface_px": [
+        192,
+        76
+      ],
+      "end_on": true,
+      "sha256": "cdc9bda7dd00b45827bddfd0dba88cbbaba26d5a834574af74159c27b911f074",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Modern/north": {
+      "file": "RM_DrawbridgeWinch_Steel_Modern_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        232,
+        158
+      ],
+      "radius_px": 58,
+      "upper_surface_px": [
+        232,
+        102
+      ],
+      "end_on": false,
+      "sha256": "4e539e7028e17b0fd555b442b1ba549b396ea7e8ccbaf79a0196867f27f81d86",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Futuristic/south": {
+      "file": "RM_DrawbridgeWinch_Steel_Futuristic_south.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        194,
+        204.0
+      ],
+      "radius_px": 52.0,
+      "upper_surface_px": [
+        194,
+        154
+      ],
+      "end_on": false,
+      "sha256": "8eccda345c7c0c93853f055739089b1c62732f689e9e272225af3438c4dfdec1",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Futuristic/east": {
+      "file": "RM_DrawbridgeWinch_Steel_Futuristic_east.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        224,
+        153
+      ],
+      "radius_px": 58,
+      "upper_surface_px": [
+        224,
+        97
+      ],
+      "end_on": true,
+      "sha256": "9fc4d991d0d8d7ec8ee5d727317228434651a9ee59296ae16b310c365e859b7b",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    },
+    "Steel_Futuristic/north": {
+      "file": "RM_DrawbridgeWinch_Steel_Futuristic_north.png",
+      "canvas_px": [
+        384,
+        384
+      ],
+      "quad_cells": [
+        1.5,
+        1.5
+      ],
+      "drum_centre_px": [
+        197,
+        98.0
+      ],
+      "radius_px": 34.0,
+      "upper_surface_px": [
+        197,
+        66
+      ],
+      "end_on": false,
+      "sha256": "51c0518bfd0f9aae1e47ed6031a5a9204e53c776ca1976f2bca61631bf0a6bf3",
+      "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
+    }
+  }
+}

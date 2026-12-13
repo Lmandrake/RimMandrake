@@ -1,0 +1,218 @@
+[
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Scrapper_south.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Scrapper_south.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-28e7c463-fae9-4f5b-9890-d60f8b09e127.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-28e7c463-fae9-4f5b-9890-d60f8b09e127.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Scrapper_south.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "81bb8b5399a0c455e8545dfef828b05f40e511ab68bd1d98eb3a25cd0f2305e1",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Scrapper_east.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Scrapper_east.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-5fa40fdc-b655-4bbf-8656-fececf83dab6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-5fa40fdc-b655-4bbf-8656-fececf83dab6.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Scrapper_east.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "81e4d0544715b950d7e7912a60d1274f048fb57a52408ad7f3528707a543ebbc",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Scrapper_north.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Scrapper_north.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-582c796e-4d95-4c9d-bdcf-244dce2dc2e7.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-582c796e-4d95-4c9d-bdcf-244dce2dc2e7.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Scrapper_north.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "a160aaeaa14bed331400f991636503d4b8bcf5deea3174bf128f638eef2ec27e",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Industrial_south.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Industrial_south.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-2da0646b-6b4f-41d2-80ba-e81d589dd460.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-2da0646b-6b4f-41d2-80ba-e81d589dd460.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Industrial_south.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "6e07229e19a16567b96e1e193b9cd08e4b939f679cb23dd8e9a46b2921edc99e",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Industrial_east.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Industrial_east.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-739ee6ce-08d9-43bb-b8c3-0f8107c75040.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-739ee6ce-08d9-43bb-b8c3-0f8107c75040.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Industrial_east.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "7f5fe6f5f91b0ff92f16671cd1e1edb99e8deb235027cbdfeb40a957d480388c",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Industrial_north.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Industrial_north.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-954907ac-8b08-4c1e-a473-8c380c265ffc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-954907ac-8b08-4c1e-a473-8c380c265ffc.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Industrial_north.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "38d726b542d88a52c53b603cd10920707ecb485f0386178e847e7f8f2773b67d",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Modern_south.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Modern_south.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-5007a5a4-0c3f-4877-9bcb-d388e699f77b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-5007a5a4-0c3f-4877-9bcb-d388e699f77b.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Modern_south.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "43c6ed913be6ce055e7b6317fd564c37a4849a93a45618a79153a5b127a4dfc6",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Modern_east.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Modern_east.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-d4d79ca4-f964-4baa-8f28-5bf8e0aaa687.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-d4d79ca4-f964-4baa-8f28-5bf8e0aaa687.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Modern_east.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "e5567141d5f271783e23b8fc4217545f6287e9c573e74e1f3c552f0f550a89dd",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Modern_north.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Modern_north.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-4eab0a68-0fe4-4b00-b1e5-103172f332fb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-4eab0a68-0fe4-4b00-b1e5-103172f332fb.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Modern_north.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "e0a22b87025933f78f751b14fdefb5c4ec1f7017b02f8d0166553fbcdb7e5799",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Futuristic_south.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Futuristic_south.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-06b6a5b9-94a3-49c0-ba7b-441019f5b7af.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-06b6a5b9-94a3-49c0-ba7b-441019f5b7af.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Futuristic_south.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "8a288f35b68047fc2b42644598d8be434a7b0b2481a51fb40aa9cc26e40954c5",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Futuristic_east.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Futuristic_east.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-ef09e530-364e-4def-a8c4-2722536d8489.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-ef09e530-364e-4def-a8c4-2722536d8489.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Futuristic_east.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "e7cc9e7c2a17754ffcc92f4eec9c79a13b329918872fc6d8dc61662556291613",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "RM_DrawbridgeWinch_Timber_Futuristic_north.png",
+    "input": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/final/RM_DrawbridgeWinch_Timber_Futuristic_north.png",
+    "prompt": "Edit ONLY the painted edge treatment of this RimWorld timber drawbridge winch sprite. Replace every black ink outline, drawn keyline and dark cartoon border with softly shaded edges in the local material colour. Natural realistic painterly wood grain, rusty iron and metal; soft painted edges, believable lighting, no black outlines and no cel shading. Preserve EXACT object silhouette, every part's shape and position, bare completely empty wooden drum, crank, wood and metal palette, facing camera, canvas framing and registration. Absolutely zero rope, cable, chain, cord or wound turns. Preserve genuinely transparent alpha background. This is the exact same object, with only its black linework repainted as natural material edges.",
+    "output_hint": "Generated images are saved to /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343 as /home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-d2e1bc9e-6794-4580-b91f-49bbb9e27901.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generator_output": "/home/mandrake/.codex/generated_images/01a27101-037c-7de1-a6d7-978233878343/exec-d2e1bc9e-6794-4580-b91f-49bbb9e27901.png",
+    "saved_output": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-drawbridge-f8fd6074-1797191825/src/RimMandrake/FlowWorks/art_source/Drawbridge/BareWinches20261213/round2/RM_DrawbridgeWinch_Timber_Futuristic_north.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "ff50cfb94f926b109f832adb7b903515e57b118a3d4502fa3749021fd3370d91",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  }
+]

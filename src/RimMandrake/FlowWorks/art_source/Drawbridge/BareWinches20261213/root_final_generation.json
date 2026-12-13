@@ -1,0 +1,59 @@
+{
+  "engine": "built-in image_gen",
+  "rows": [
+    {
+      "file": "RM_DrawbridgeWinch_Timber_south.png",
+      "prompt": "Precise style edit of the attached bare timber winch. Erase the drawn black contour ink around every outer silhouette and part. Replace every inked edge with the material's own painted colour and softly blended natural light/dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette, NO black outlines, NO cartoon keylines, NO cel shading. Preserve exact shape, every part position, empty bare wooden drum, crank, golden wood and iron palette, orthographic camera and registration. The drum stays completely bare; zero rope/chain/cable/cord. One isolated sprite, real transparent alpha.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-a19c9d1f-7c24-423a-97bb-49cf13ac6529.png",
+      "saved_in": "round2"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Timber_east.png",
+      "prompt": "Precise style edit of attached bare timber winch. Erase the drawn black contour ink around every outer silhouette and part. Replace every inked edge with that material's own painted colour and softly blended natural light/dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette, NO black outlines, NO cartoon keylines, NO cel shading. Preserve EXACT shape, every part position, empty bare wooden drum and crank, golden wood and iron palette, orthographic camera, square canvas registration. Zero rope/chain/cable/cord. One isolated clean cutout, background entirely transparent alpha, crisp object silhouette without haze or ground shadows.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-1e92ce44-53a4-4dd2-b36b-8662e9d4ba59.png",
+      "saved_in": "round2"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Timber_north.png",
+      "prompt": "Precise style edit of attached bare timber winch. Erase the drawn black contour ink around every outer silhouette and part. Replace every inked edge with that material's own painted colour and softly blended natural light/dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette, NO black outlines, NO cartoon keylines, NO cel shading. Preserve EXACT shape, every part position, empty bare wooden drum and crank, golden wood and iron palette, orthographic camera, square canvas registration. Zero rope/chain/cable/cord. One isolated clean cutout, background entirely transparent alpha, crisp object silhouette without haze or ground shadows.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-b39ae576-703c-4c2a-8d33-b7833f9e9374.png",
+      "saved_in": "round2"
+    },
+    {
+      "file": "RM_DrawbridgePeg_Timber.png",
+      "prompt": "Precise style edit of attached bare wooden grounding ring peg. Erase the drawn black contour ink around every outer silhouette and part. Replace every inked edge with that material's own painted colour and softly blended natural light/dark shading. Painterly realistic RimWorld rendering: material values alone carry silhouette, NO black outlines, NO cartoon keylines, NO cel shading. Preserve EXACT shape, every part position, open metal ring and visible bare timber post, golden wood and iron palette, orthographic camera, square canvas registration. Zero rope/chain/cable/cord. One isolated clean cutout, background entirely transparent alpha, crisp object silhouette without haze or ground shadows.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-0eb685d9-b0d0-46c8-b09b-1d39275c03fa.png",
+      "saved_in": "round2"
+    },
+    {
+      "file": "RM_DrawbridgeWinch_Steel_Modern_east.png",
+      "prompt": "TRUE EAST FACING of the attached winch, square 1:1 sprite canvas with generous fully TRANSPARENT margins. Same large steel windlass as reference seen END ON. Drum end is a CIRCLE centred in picture, diameter35%of canvas height, not enlarged. Same dark blue-grey A-frame cradles and rectangular steel base, motor beside the drum on far side. Whole machine fills80%of square canvas. Upper circular rim unobstructed, supports finish below axle. Bare smooth empty steel drum, zero rope/chain/cable/cord. Painterly brushed steel material values and soft painted edges carry silhouette, no black outlines or keylines. Orthographic RimWorld camera looking35degrees down, visible top surfaces. CLEAN HARD CUTOUT: object pixels only, outside silhouette is transparent alpha, no haze, glow, halo, shadow, fog, floor or backdrop. One sprite, no text.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-c415313a-eb50-44d1-9c9d-9f5b598bf314.png",
+      "saved_in": "round2"
+    },
+    {
+      "file": "RM_DrawbridgePeg_Scrapper.png",
+      "prompt": "Style reference only: attached machinery. Draw a NEW single short far-shore grounding PEG for a RimWorld drawbridge: repurposed short riveted rust-orange scrap steel I-beam, a broad mismatched iron foot plate, dark oxidized metal ring. A large thick OPEN CIRCULAR EYE RING mounted to upper front, ring facing viewer and visibly empty inside, usable attachment for the game line. The post is bare material with rigid metal fittings only, absolutely zero rope, chain, cable, cord or loose strands. Orthographic square-on camera 35 degrees above horizontal, visible top surfaces. Painterly natural material shading; silhouette carried by material values with softened painted edges, without a drawn black outline. Stout short post, whole isolated object centred with generous margins, real transparent alpha background, no ground or shadow, no text. One peg only.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-9ed656c3-3ff5-46e0-a220-92853b4bbca7.png",
+      "saved_in": "raw"
+    },
+    {
+      "file": "RM_DrawbridgePeg_Industrial.png",
+      "prompt": "Style reference only: attached machinery. Draw a NEW single short far-shore grounding PEG for a RimWorld drawbridge: heavy dark gunmetal steel square post, thick bolted steel foot plate, a small worn yellow hazard band at base, bright steel ring. A large thick OPEN CIRCULAR EYE RING mounted to upper front, ring facing viewer and visibly empty inside, usable attachment for the game line. The post is bare material with rigid metal fittings only, absolutely zero rope, chain, cable, cord or loose strands. Orthographic square-on camera 35 degrees above horizontal, visible top surfaces. Painterly natural material shading; silhouette carried by material values with softened painted edges, without a drawn black outline. Stout short post, whole isolated object centred with generous margins, real transparent alpha background, no ground or shadow, no text. One peg only.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-33d8c32d-ab9e-43d1-8e1a-f70c50e35e62.png",
+      "saved_in": "raw"
+    },
+    {
+      "file": "RM_DrawbridgePeg_Modern.png",
+      "prompt": "Style reference only: attached machinery. Draw a NEW single short far-shore grounding PEG for a RimWorld drawbridge: clean blue-grey stainless steel square post, neat rectangular four-bolt base plate, brushed steel ring. A large thick OPEN CIRCULAR EYE RING mounted to upper front, ring facing viewer and visibly empty inside, usable attachment for the game line. The post is bare material with rigid metal fittings only, absolutely zero rope, chain, cable, cord or loose strands. Orthographic square-on camera 35 degrees above horizontal, visible top surfaces. Painterly natural material shading; silhouette carried by material values with softened painted edges, without a drawn black outline. Stout short post, whole isolated object centred with generous margins, real transparent alpha background, no ground or shadow, no text. One peg only.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-ad1f9b56-f34c-4b49-be9c-7bc46de52cca.png",
+      "saved_in": "raw"
+    },
+    {
+      "file": "RM_DrawbridgePeg_Futuristic.png",
+      "prompt": "Style reference only. New single short grounding PEG for futuristic RimWorld drawbridge: stout ivory ceramic-armoured metal post, dark brushed metal foot plate, narrow teal inset stripe, a LARGE thick OPEN steel CIRCULAR EYE RING fixed on upper front facing viewer. Empty ring hole clear and bold, usable attachment for game's line. Bare rigid materials only, zero rope/cable/chain/cord/strands. Natural painterly material shading with soft painted edges; no drawn black outline or ink keyline, no cel shading. Orthographic square-on camera35degrees above horizontal showing top faces. Isolated small post with whole foot visible and generous margin, transparent alpha, no ground, no shadow, no text.",
+      "generated_path": "/home/mandrake/.codex/generated_images/01a270fb-6c40-7542-bd0f-0348689e5810/exec-697eba2a-b51f-4379-8d8f-e55dfb4c21fb.png",
+      "saved_in": "raw"
+    }
+  ]
+}

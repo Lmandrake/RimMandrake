@@ -14,6 +14,7 @@ Can-fail: --canfail NAME plants one fault and must FAIL: near_slack, steel_far_t
 """
 from __future__ import annotations
 
+import json
 import contextlib
 import io
 import math
@@ -192,19 +193,42 @@ def run(fault=None):
               rel + ": the rendered hauling line must end at the measured drum")
     if hasattr(G, "drum_anchor"):
         drums = body(src, "public static class DrawbridgeWinchDrums")
+        rows = re.findall(r'"(\w+)/(\w+)", new Drum\(([0-9., ]+), (true|false)(?:, ([0-9., ]+))?\)', drums)
         table = {(picture, facing): tuple(float(v) for v in coords.split(", "))
-                 for picture, facing, coords in re.findall(r'"(\w+)/(\w+)", new Drum\(([0-9., ]+), (?:true|false)\)', drums)}
-        check(len(table) == 18 and table == G.WINCH_DRUMS, "the art preview and game must use the same 18 measured drums")
+                 for picture, facing, coords, end_on, attach in rows}
+        attachments = {(picture, facing): tuple(float(v) for v in attach.split(", "))
+                       for picture, facing, coords, end_on, attach in rows if attach}
+        check(len(table) == 27 and table == G.WINCH_DRUMS, "the art preview and game must use the same 27 measured drums")
+        check(attachments == G.WINCH_ATTACH, "the art preview and game must use the same visible surface attachments")
         centre = (0, 0)
         for direction, sign in (("E", -1), ("W", 1)):
             pulley = (1, 2)
             anchor = G.drum_anchor("Timber", direction, centre, pulley)
-            rim_x, rim_z, radius = sign * 0.025, 0.125, 0.2375
+            rim_x, rim_z, radius = 0, (192 - 174) * 1.5 / 384, 60 * 1.5 / 384
             dx, dz = anchor[0] - rim_x, anchor[1] - rim_z
             check(abs(math.hypot(dx, dz) - radius) < 1e-9 and dz > 0
                   and abs(dx * (pulley[0] - anchor[0]) + dz * (pulley[1] - anchor[1])) < 1e-9,
                   direction + ": line must leave the mirrored Timber drum tangentially over the top")
         check(G.drum_anchor("unknown", "E", centre, (1, 2)) == (0, G.DRUM_Z), "unknown drum fallback")
+    # Pixel measurements are the art/code boundary: stale tables visibly miss the new bare drums.
+    points_path = os.path.join(HERE, "art_source", "Drawbridge", "BareWinches20261213", "pixel_points.json")
+    with open(points_path, encoding="utf-8") as points_file:
+        measured = json.load(points_file)["winches"]
+    rows = re.findall(r'"(\w+/\w+)", new Drum\(([0-9., ]+), (true|false)(?:, ([0-9., ]+))?\)', drums)
+    pixel_rows = {key: (tuple(float(v) for v in values.split(", ")), end_on == "true", attach)
+                  for key, values, end_on, attach in rows}
+    check(set(pixel_rows) == set(measured), "every one of the 27 new winch pictures needs its own measured drum")
+    for key, point in measured.items():
+        row = pixel_rows.get(key)
+        want = tuple(point["drum_centre_px"] + [point["radius_px"]])
+        check(row is not None and row[0] == want and row[1] == point["end_on"],
+              "runtime drum differs from the final picture measurement: " + key)
+        fixed_east = {"Timber_Industrial/east", "Timber_Modern/east", "Timber_Futuristic/east"}
+        want_attach = tuple(point["upper_surface_px"]) if not point["end_on"] or key in fixed_east else None
+        actual_attach = tuple(float(v) for v in row[2].split(", ")) if row and row[2] else None
+        check(actual_attach == want_attach, "runtime attachment differs from the measured visible surface: " + key)
+    check("U = pixelX / 384.0" in drums and "V = 1.0 - pixelY / 384.0" in drums,
+          "the runtime converts the measured 384-pixel canvas to normalized image coordinates")
     stage = os.path.join(HERE, "northstar", "drawbridge_look_stage.py")
     stderr = io.StringIO()
     with patch.object(sys, "argv", [stage]), patch.dict(sys.modules, {"water_scenes_walk": None}), contextlib.redirect_stderr(stderr):

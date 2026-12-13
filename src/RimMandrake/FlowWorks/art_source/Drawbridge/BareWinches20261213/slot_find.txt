@@ -1,0 +1,127 @@
+searched 35349 entries under /mnt/d/ClaudeWork/rimmandrake/artpipe + legacy /mnt/d/Luke/dev/RimMandrake/infrastructure/artpipe
+rm_drawbridgewinch_timber_south: 5 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_rd1a_north.json (content)
+  done/RM_DrawbridgeWinch_Timber_south.json
+  done/RM_DrawbridgeWinch_Timber_south.manifest.json
+  registry.jsonl: 13 line(s)
+rm_drawbridgewinch_timber_east: 7 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_east.json
+  done/RM_DrawbridgeWinch_Timber_east.manifest.json
+  done/RM_DrawbridgeWinch_Timber_Industrial_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_north.json (content)
+  done/RM_DrawbridgeWinch_Timber_Scrapper_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_south.json (content)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_north: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_north.json
+  done/RM_DrawbridgeWinch_Timber_north.manifest.json
+  done/RM_DrawbridgeWinch_Timber_Scrapper_north.json (content)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_scrapper_south: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Scrapper_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_Scrapper_rd1a_north.json (content)
+  _artsrc/RM_DrawbridgeWinch_Timber_Scrapper_south/
+  registry.jsonl: 9 line(s)
+rm_drawbridgewinch_timber_scrapper_east: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Scrapper_east.json
+  done/RM_DrawbridgeWinch_Timber_Scrapper_east.manifest.json
+  done/RM_DrawbridgeWinch_Timber_Scrapper_north.json (content)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_scrapper_north: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Scrapper_north.json
+  done/RM_DrawbridgeWinch_Timber_Scrapper_north.manifest.json
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_timber_industrial_south: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Industrial_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_Industrial_rd1a_north.json (content)
+  _artsrc/RM_DrawbridgeWinch_Timber_Industrial_south/
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_timber_industrial_east: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Industrial_east.json
+  done/RM_DrawbridgeWinch_Timber_Industrial_east.manifest.json
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_timber_industrial_north: 2 raw text hit(s) (substring of names/bodies; may include false hits)
+  _artsrc/RM_DrawbridgeWinch_Timber_Industrial_north/
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_timber_modern_south: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Modern_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_Modern_rd1a_north.json (content)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_modern_east: 2 raw text hit(s) (substring of names/bodies; may include false hits)
+  _artsrc/RM_DrawbridgeWinch_Timber_Modern_east/
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_modern_north: 1 raw text hit(s) (substring of names/bodies; may include false hits)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_futuristic_south: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Timber_Futuristic_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Timber_Futuristic_rd1a_north.json (content)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_futuristic_east: 2 raw text hit(s) (substring of names/bodies; may include false hits)
+  _artsrc/RM_DrawbridgeWinch_Timber_Futuristic_east/
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_timber_futuristic_north: 1 raw text hit(s) (substring of names/bodies; may include false hits)
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_steel_south: 6 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_rd1a_north.json (content)
+  done/RM_DrawbridgeWinch_Steel_Scrapper_south.json (content)
+  done/RM_DrawbridgeWinch_Steel_south.json
+  done/RM_DrawbridgeWinch_Steel_south.manifest.json
+  registry.jsonl: 17 line(s)
+rm_drawbridgewinch_steel_east: 9 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_east.json
+  done/RM_DrawbridgeWinch_Steel_east.manifest.json
+  done/RM_DrawbridgeWinch_Steel_Futuristic_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_Industrial_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_Modern_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_north.json (content)
+  done/RM_DrawbridgeWinch_Steel_Scrapper_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_south.json (content)
+  … 1 more
+rm_drawbridgewinch_steel_north: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_north.json
+  done/RM_DrawbridgeWinch_Steel_north.manifest.json
+  registry.jsonl: 17 line(s)
+rm_drawbridgewinch_steel_industrial_south: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_Industrial_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_Industrial_rd1a_north.json (content)
+  _artsrc/RM_DrawbridgeWinch_Steel_Industrial_south/
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_steel_industrial_east: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_Industrial_east.json
+  done/RM_DrawbridgeWinch_Steel_Industrial_east.manifest.json
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_steel_industrial_north: 2 raw text hit(s) (substring of names/bodies; may include false hits)
+  _artsrc/RM_DrawbridgeWinch_Steel_Industrial_north/
+  registry.jsonl: 5 line(s)
+rm_drawbridgewinch_steel_modern_south: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_Modern_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_Modern_rd1a_north.json (content)
+  _artsrc/RM_DrawbridgeWinch_Steel_Modern_south/
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_steel_modern_east: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_Modern_east.json
+  done/RM_DrawbridgeWinch_Steel_Modern_east.manifest.json
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_steel_modern_north: 2 raw text hit(s) (substring of names/bodies; may include false hits)
+  _artsrc/RM_DrawbridgeWinch_Steel_Modern_north/
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_steel_futuristic_south: 4 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_Futuristic_rd1a_east.json (content)
+  done/RM_DrawbridgeWinch_Steel_Futuristic_rd1a_north.json (content)
+  _artsrc/RM_DrawbridgeWinch_Steel_Futuristic_south/
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_steel_futuristic_east: 3 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/RM_DrawbridgeWinch_Steel_Futuristic_east.json
+  done/RM_DrawbridgeWinch_Steel_Futuristic_east.manifest.json
+  registry.jsonl: 3 line(s)
+rm_drawbridgewinch_steel_futuristic_north: 2 raw text hit(s) (substring of names/bodies; may include false hits)
+  _artsrc/RM_DrawbridgeWinch_Steel_Futuristic_north/
+  registry.jsonl: 3 line(s)
+rm_drawbridgepeg_timber: 0 raw text hit(s) (substring of names/bodies; may include false hits)
+rm_drawbridgepeg_scrapper: 0 raw text hit(s) (substring of names/bodies; may include false hits)
+rm_drawbridgepeg_industrial: 0 raw text hit(s) (substring of names/bodies; may include false hits)
+rm_drawbridgepeg_modern: 0 raw text hit(s) (substring of names/bodies; may include false hits)
+rm_drawbridgepeg_futuristic: 0 raw text hit(s) (substring of names/bodies; may include false hits)
+also check Transient/*.decisions.json in the repo for owner rulings on that art

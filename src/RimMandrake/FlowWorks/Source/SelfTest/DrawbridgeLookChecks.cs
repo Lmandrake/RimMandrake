@@ -85,7 +85,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                                 else if (cands.Length > 1 && NamesAnyLook(cands[cands.Length - 1]) && part != "Pegs")
                                     why = "steel " + look + " " + part + " has no material stand-in last";
                             }
-                            else if (cands.Any(NamesAnyLook))
+                            else if (cands.Any(NamesAnyLook) && part != "Pegs")
                             {
                                 // timber has its own look (README L319); no look loaded: the material pictures
                                 why = t + " " + (look ?? "none") + " " + part + " asks a look picture " + string.Join(",", cands);
