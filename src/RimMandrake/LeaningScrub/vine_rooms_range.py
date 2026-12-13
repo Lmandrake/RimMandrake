@@ -702,13 +702,19 @@ def _stage_hoard(session,p,room,tag,lane_name='mature'):
     loose=_ids(made[tag+'_loose'])[0]
     made=session.stage(cast={tag+'_dead_input':dict(kind='Colonist',at=(x+1,z),faction='none')})
     dead=_ids(made[tag+'_dead_input'])[0]
-    p.call('jawa/pawn_gear',pawn=dead,action='clear',clearWhat='all')
-    p.call('jawa/pawn_gear',pawn=dead,action='equip',stuff='Steel',quality='Normal',**{'def':'MeleeWeapon_Knife'})
-    p.call('jawa/pawn_gear',pawn=dead,action='wear',stuff='Cloth',quality='Normal',**{'def':'Apparel_Parka'})
+    replies=[p.call('jawa/pawn_gear',pawn=dead,action='clear',clearWhat='all'),
+        p.call('jawa/pawn_gear',pawn=dead,action='equip',stuff='Steel',quality='Normal',**{'def':'MeleeWeapon_Knife'}),
+        p.call('jawa/pawn_gear',pawn=dead,action='wear',stuff='Cloth',quality='Normal',**{'def':'Apparel_Parka'})]
     p.call('jawa/pawn_force_incapacitate',pawn=dead,action='kill')
     frame=forms(p);corpses=[t for t in frame['things'] if t.get('corpse_pawn')==dead]
     need(len(corpses)==1,'original Hoard corpse identity absent/ambiguous')
-    corpse=corpses[0];gear=corpse['equipment']+corpse['apparel'];need(len(gear)==2 and len(set(gear))==2,'actual corpse did not retain two distinct original gear inputs')
+    corpse=corpses[0]
+    # Vanilla drops a dead pawn's weapon beside the corpse and leaves the apparel worn (Steve1, 2026-12-13): the
+    # dropped knife (Pawn.DropAndForbidEverything) is the same original gear input: the spawned knife beside the corpse
+    # that is not the loose one.
+    near=lambda t:isinstance(t.get('at'),list) and max(abs(t['at'][0]-corpse['at'][0]),abs(t['at'][1]-corpse['at'][1]))<=2
+    dropped=[t['id'] for t in frame['things'] if t['id']!=loose and t.get('def')=='MeleeWeapon_Knife' and t.get('spawned') is not False and near(t)]
+    gear=corpse['equipment']+[i for i in dropped if i not in corpse['equipment']]+corpse['apparel'];need(len(gear)==2 and len(set(gear))==2,'actual corpse did not retain two distinct original gear inputs: corpse %s; dropped %s; knives %s; gear replies %s'%({k:corpse.get(k) for k in ('id','at','equipment','apparel')},dropped,[(t['id'],t.get('at'),t.get('spawned')) for t in frame['things'] if t.get('def')=='MeleeWeapon_Knife'],[{k:r.get(k) for k in ('success','message','thingId','equipped','worn','apparel','equipment')} if isinstance(r,dict) else r for r in replies]))
     for identity in [loose]+gear:
         original=one(frame,'things',identity)
         need(original.get('present') is True and original.get('compressible') is False and original.get('count')==1,'unique Hoard input cannot retain actual saved identity')
@@ -814,10 +820,12 @@ def _stage_crown_variant(session,p,room,tag):
     cast[tag+'_flyer_busy']=dict(kind=data['mobber_def'],at=(x+46,z+48),faction='none');identities=[];seal=None;path=None
     try:
         made=session.stage(cast=cast);residents=_ids(made[tag+'_flyer_residents']);idle=[_ids(made[tag+'_flyer_idle_'+str(i)])[0] for i in range(4)];busy=_ids(made[tag+'_flyer_busy'])[0];identities=residents+idle+[busy]
-        p.call('jawa/pen_pin',pawns=','.join(identities),restore=False,ticks=600000)
+        # The busy mobber is not pinned: vanilla TryTakeOrderedJob keeps a current Wait that JobIsSameAs the ordered
+        # Wait and answers true, so a pinned mobber never takes the forced Wait (Steve1, 2026-12-13).
+        p.call('jawa/pen_pin',pawns=','.join(residents+idle),restore=False,ticks=600000)
         reply=p.call('jawa/ordered_job',pawnId=busy,jobDef='Wait',waitTicks=0);need(reply.get('accepted') is True,'actual forced grounded Wait was refused')
         with capture(p,'vine_crown_ground_inputs',[plant]+identities):
-            row=dict(plant=plant,residents=residents,idle=idle,busy=busy,frame=forms(p));need(not crown_ground_faults(row),'native original Crown ground inputs are invalid')
+            row=dict(plant=plant,residents=residents,idle=idle,busy=busy,frame=forms(p));faults=crown_ground_faults(row);need(not faults,'native original Crown ground inputs are invalid: %s; members %s; busy reply job %s'%(faults,[{k:m.get(k) for k in ('id','grounded','member','resident','heading','idle')} for m in one(row['frame'],'plants',plant)['crown']['members']],reply.get('afterJobDef')))
         measured=F.census(p);need(set(F.unsafe(measured))=={(frame['map'],identity) for identity in identities},'Crown sidecar contains another uncontracted loaded flyer')
         p.call('jawa/map_commit');name='RM_Crown_ground_variant_'+str(frame['map']);sha=p.save(name)
         seal=dict(row,save=name,sha=sha,map=frame['map'],tick=frame['tick'],rect=room['rect'],capture_stopped=True,stage_flight_before=clear,stage_flight_cast=measured,published_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE.parents[2],text=True).strip())
@@ -858,9 +866,10 @@ def stage(session,bay):
             lz=rz+8+j*16
             pid=reference if j==0 else plant(form,[rx+20,lz],growth)
             if j==0:
-                # The reference identity stays fixed; its initial requested
-                # growth is set before any baseline or observation exists.
-                p.call('jawa/set_plants',ops=f'{form}:{rx+20},{lz},1,1',growth=growth,density=1.,clearFirst=False)
+                # The young lane plant replaces the reference on its cell before any baseline or observation exists.
+                # set_plants refuses an occupied cell without clearFirst (Steve1, 2026-12-13), so the reference is
+                # cleared and the young plant's own identity is read back below.
+                p.call('jawa/set_plants',ops=f'{form}:{rx+20},{lz},1,1',growth=growth,density=1.,clearFirst=True)
                 rows=p.call('jawa/list_things',defName=form,rect=f'{rx+20},{lz},1,1').get('things',[])
                 need(len(rows)==1,'young native plant readback ambiguous');pid=rows[0]['id']
             resident=plant(form,[rx+36,lz],growth);immune_plant=plant(form,[rx+43,lz],growth)
@@ -875,6 +884,12 @@ def stage(session,bay):
             cast[tag+'_'+name+'_immune']=dict(kind='RM_Thornhold',at=(rx+43,lz),faction='none')
             made=session.stage(cast=cast);ids={key:_ids(value)[0] for key,value in made.items()}
             cohort={key:ids[tag+'_'+name+'_'+key] for key in ('small','thread','large','resident','immune')}
+            # A cast Colonist can generate as a teenager, whose body (0.8 on Steve1, 2026-12-13) equals the free threshold
+            # and reads 'free'. The cohort's humans are adults, so each is aged to 30 before the bands are read.
+            for key in ('thread','resident'):
+                aged=session._look('jawa/set_pawn_age',pawn=cohort[key],biologicalYears=30.)
+                # An older adult answers FORWARD-ONLY (DebugSetAge never ages down): already an adult, nothing to change.
+                need(aged.get('success') is True or 'FORWARD-ONLY' in str(aged.get('message','')),'cohort adult age refused: '+str(aged)[:300])
             for pawn in cohort.values():
                 for need_name in ('Food','Rest'):p.call('jawa/pawn_need',pawn=pawn,action='need',need=need_name,level=1.)
                 p.call('jawa/pawn_gear',pawn=pawn,action='clear',clearWhat='all')
@@ -930,7 +945,7 @@ def stage(session,bay):
                     # Hollow's effective free threshold may put a human in
                     # the free band; record its actual band instead of lying.
                     actual_band=band(actual['body'],props['free'],props['block'],True)
-                    need(actual_band==want or key=='thread' and room['form']=='RM_HollowVenomvine','staged native size cohort misses declared band')
+                    need(actual_band==want or key=='thread' and room['form']=='RM_HollowVenomvine','staged native size cohort misses declared band: form %s lane %s actor %s %s body %s free %s block %s band %s want %s'%(room['form'],lane['name'],key,actual.get('id'),actual['body'],props['free'],props['block'],actual_band,want))
     return dict(name=bay['name'],rect=list(bay['rect']),map=frame['map'],rooms=rooms,bay_pawns=pawns)
 
 

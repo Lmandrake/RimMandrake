@@ -122,7 +122,7 @@ def stage(session,bay):
         things={prefix+'walls':dict(thing='Wall',stuff='Steel',at=g['walls']),
                 prefix+'source':dict(thing='WoodLog',at=g['source_cells']),
                 prefix+'craft':dict(thing='HandTailoringBench',stuff='Steel',at=g['craft_at'])},
-        terrain=dict(soil=dict(terrain='Soil',rect=(x+1,z+1,w-2,h-2)),developed=dict(terrain='WoodPlankFloor',rect=g['a_rect'])))
+        terrain=dict(soil=dict(terrain='Soil',rect=(x+1,z+1,w-2,h-2)),developed=dict(terrain='WoodPlankFloor',rect=tuple(g['a_rect']))))
     crew=_ids(made[prefix+'crew']);sources=_ids(made[prefix+'source']);craft=_ids(made[prefix+'craft'])[0]
     G.need(len(crew)==40 and len(set(crew))==40 and len(sources)==20 and len(set(sources))==20,'home fixture did not read forty original actors/twenty distinct inputs')
     p.call('jawa/set_roof_batch',ops='RoofConstructed:'+','.join(map(str,g['a_rect'])))

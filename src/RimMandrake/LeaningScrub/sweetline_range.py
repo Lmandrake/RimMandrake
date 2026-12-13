@@ -147,13 +147,25 @@ def _native_metadata(p,roles,label):
     finally:COMMON.edge(p,'Stop')
 
 
+def _stack_op(kind,cell,count):return E._stack_op(kind,cell,count)
+
+
+def _age_adult(p,identity,years):
+    # DebugSetAge never ages down: an animal already older than the adult age answers FORWARD-ONLY and is already
+    # adult (Steve1, 2026-12-13: a 9-year-old asked for 1.33). Any other refusal stays a fault.
+    reply=p.s._look('jawa/set_pawn_age',pawn=identity,biologicalYears=years)
+    if isinstance(reply,dict) and reply.get('success') is True:return 'aged'
+    G.need(isinstance(reply,dict) and 'FORWARD-ONLY' in str(reply.get('message','')),'adult age refused: '+str(reply)[:300])
+    return 'already older'
+
+
 def stage(session,bay):
     rect=list(bay['rect']);G.need(rect[2]>=224 and rect[3]>=224,'Sweetline needs declared224x224 bay')
     p=Port(session,rect);first=p.native();prefix='ls_sweet_'+str(rect[0])+'_'+str(rect[1])+'_'
     G.need(isinstance(first.get('manifest'),list) and 0<len(first['manifest'])<=64,'loaded native disease manifest must contain1..64original matched conditions')
     m=dict(rect=rect,map=first['map'],home=first['map'],name=bay['name'],game=session.game,
         published_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE.parents[2],text=True).strip(),ids={},aliases={},scratch={},healing=[],graphics=[],bay_pawns=[])
-    E._shell(session,prefix+'outer_shell',rect)
+    # The range walls the bay rect itself (scene_range.wall_cells); a second shell on that ring makes nothing.
     session.stage(terrain={prefix+'soil':dict(terrain='Soil',rect=(rect[0]+1,rect[1]+1,rect[2]-2,rect[3]-2))})
     def cast(role,kind,at,faction='player'):
         alias=prefix+role;made=session.stage(cast={alias:dict(kind=kind,at=at,faction=faction)})
@@ -216,7 +228,7 @@ def stage(session,bay):
     for role,identity in roles.items():
         info=_detail(initial,identity);coat=info.get('coat')
         if coat is None:continue
-        p.call('jawa/set_pawn_age',pawn=identity,biologicalYears=info['adult_age']+1)
+        _age_adult(p,identity,info['adult_age']+1)
     adult=_native_metadata(p,roles,prefix+'adult_inputs')
     ready=adult['settings']['sweetlineCoatReady'];m['ready']=ready
     treated={r['actor'] for r in m['healing']}|{r['actor'] for r in m['bank_challenges']}|{m['healthy'],m['bank_actor']}
@@ -239,7 +251,7 @@ def stage(session,bay):
     for row in m['healing']:
         # Native food input, one full loaded stack per matched cage.
         values=p.call('jawa/read_paths',of='def:ThingDef/Kibble',path='stackLimit')['values'];G.need(len(values)==1 and values[0]['state']=='ok','loaded native food stack unread')
-        p.call('jawa/spawn_batch',ops='Kibble:'+','.join(map(str,_at(row['rect'],7,7)))+','+str(values[0]['v']))
+        p.call('jawa/spawn_batch',ops=_stack_op('Kibble',_at(row['rect'],7,7),values[0]['v']))
     p.call('jawa/set_forbidden',rect=_rect(rect),forbidden=False);p.call('jawa/map_commit')
     m['native_inputs']=_native_metadata(p,roles,prefix+'ready_inputs')
     saturated=_tree(m['native_inputs'],m['saturated_tree']);p.call('jawa/spawn_batch',ops=saturated['token_def']+':'+','.join(map(str,_at(rect,159,204)))+','+str(saturated['token_cap']))

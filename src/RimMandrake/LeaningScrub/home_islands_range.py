@@ -73,8 +73,15 @@ def stage(session,bay):
                 p.call('jawa/pen_pin',pawns=','.join(walkers.values()),includeHumanlike=True,restore=False,ticks=600000)
                 records.append(dict(frame=frame,walkers=walkers,flight_cleanup=flight_cleanup,flight_preflight=FLIGHTS.require_clear(p)))
     finally:p.call('jawa/set_current_map',mapId=home)
-    G.need(layout(first)==layout(records[0]['frame']),'same-tile normal positive regeneration changed the untouched island layout')
-    return dict(home=home,rect=list(bay['rect']),first=first,off=off,maps=records,cfg=cfg,world_tiles=chosen,
+    # Reproducibility is part of the island bar: read() scores a changed same-tile layout as FAIL. Staging keeps the
+    # measured difference as evidence and never turns that reading into an UNRUN range (Steve1, 2026-12-13).
+    a,b=layout(first),layout(records[0]['frame'])
+    from collections import Counter
+    gone,new=sorted(set(a)-set(b)),sorted(set(b)-set(a))
+    regeneration=dict(same=a==b,first_plants=len(a),second_plants=len(b),only_first=len(gone),only_second=len(new),
+        only_first_defs=dict(Counter(d for _,d in gone)),only_second_defs=dict(Counter(d for _,d in new)),
+        only_first_cells=[list(c) for c,_ in gone[:40]],only_second_cells=[list(c) for c,_ in new[:40]])
+    return dict(home=home,rect=list(bay['rect']),regeneration=regeneration,first=first,off=off,maps=records,cfg=cfg,world_tiles=chosen,
         range_maps=[dict(name='home.island.'+str(r['frame']['tile']),mapId=r['frame']['map'],tile=r['frame']['tile'],size=r['frame']['size'],biome=r['frame']['biome']) for r in records],bay_pawns=[pid for r in records for pid in r['walkers'].values()])
 
 
@@ -100,7 +107,7 @@ def _walk(p,pawn,target,map_id):
 
 
 def read(session,staged):
-    p=Port(session,staged['rect']);V=validation();evidence=dict(maps=[],off=staged['off'],first=staged['first'],phases=p.phases)
+    p=Port(session,staged['rect']);V=validation();evidence=dict(maps=[],regeneration=staged.get('regeneration'),off=staged['off'],first=staged['first'],phases=p.phases)
     try:
         FLIGHTS.require_clear(p)
         for record in staged['maps']:

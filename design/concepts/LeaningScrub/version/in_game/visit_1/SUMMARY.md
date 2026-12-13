@@ -1,0 +1,77 @@
+# LeaningScrub 0.1.0 — in-game acceptance visit 1 (Stage 6)
+
+Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE, seat BENCH, game Steve1 (SteveDesktop).
+
+## Progress
+
+- 2026-12-13 02:45 PST: item claimed (a157cec41b); Steve1 bridge taken by BENCH.
+- 02:55: no range rehearsal exists for LeaningScrub (`range_live.py check`: COULD NOT LOOK, tile inputs unset). A visit needs a
+  FIXTURE_READY saved range, so the rehearsal runs first; it needs 7 map-slot tiles and 6 auxiliary tile inputs, measured
+  map-free on the stage world.
+
+- 03:00-03:15: range rehearsal preparation (the prior base save addition) refused four times; each traced and repaired, test first:
+  - HARNESS `prior_save_acquisition._call`: `rimworld/get_game_info` carries no payload `success` (only the envelope) [measured]; now judged by its envelope.
+  - HARNESS clock check: a bridge load reads the saved `ticksGame` + 1 (1->2, 4503->4504 on Steve1) [measured]; check now requires exactly +1 (`LOAD_TICKS`).
+  - HARNESS identity census: vanilla `Map.FinalizeLoading` spawns chunks/buildings after full-saved filth with `WipeMode.FullRefund` and
+    `GenSpawn.SpawningWipes` wipes filth under non-Standable things: 1058 filth gone on every load [measured]. `load_wiped_filth` excuses only filth
+    whose live cell holds a non-Standable thing; any other loss stays a fault.
+  - HARNESS payload manifest: `jawa/get_defs` answers `(no such field)` for `hidden` on all 136 shipped defs [measured]; `hidden()` reads that as shown.
+  - MOD (bars bark_wardens_removed, cuts): About.xml and RM_SweetlineWool's description still promised the cut bark-wardens. New offline check
+    `selftest_shipped_text_cuts.py` red on the parent (2 promises of 343 texts), green after the text fix; deployed to Steve1 by game-repair.
+
+- 03:20-04:40: rehearsals 6-19 on Steve1 stopped on staging faults of the scene modules, never on a mod reading; each repaired red->green offline:
+  - SITE weather_plain: RM_Grellspine is PollutedOnly and RM_Grellbush needs fertility 0.7; each lean plot is polluted/soiled first.
+  - HARNESS weather_plain: a mech cast member has MechEnergy, not Food/Rest.
+  - SITE geometry maps: generated Scrub maps bring flight-capable wildlife (RM_Shirrel, RSW_Strill); `prune_current` clears them.
+  - HARNESS home_workload/home_growth: the scene library takes cells and rects only as tuples, aliases only letters, digits and _.
+  - HARNESS cast capability: a random cast colonist's backstory can disable Hauling or Plants (ChildStar74); `colony_walk_range.Port.call`
+    swaps such a pawn to two vanilla backstories that disable no work, retries once and keeps the swap as `capability_fixes`.
+  - HARNESS home_wind: the battery power row has `isPowerTrader:false` and no output field.
+  - SITE home_growth: the edge arm's map-edge cells are natural granite; the claimed edge footprint gets Soil.
+  - HARNESS home_growth: an ordered Sow answers success:false with accepted:true when the pawn's job at tick 0 differs; the sown cell decides,
+    and the cell is sown before the oak guard beside it (vanilla adjacent-sow blocker failed every order at once).
+
+- 04:45-06:40: rehearsals 20-33; every stop again a staging fault, each repaired red->green offline:
+  - HARNESS vine_rooms: the young reference plant is re-planted with clearFirst (live set_plants refuses an occupied cell).
+  - HARNESS vine_rooms hoard: vanilla `Pawn.DropAndForbidEverything` drops a dead pawn's knife beside the corpse; that knife is the gear input.
+  - HARNESS vine_rooms crown: vanilla `TryTakeOrderedJob` keeps a current Wait that `JobIsSameAs` the ordered Wait and answers true;
+    the busy mobber is no longer pen-pinned before its forced Wait.
+  - HARNESS vine_rooms cohort: a cast Colonist can be a teenager (body 0.8 = the free threshold); thread/resident actors are aged to 30.
+  - HARNESS sweetline: the range already walls each bay rect (`scene_range.wall_cells`); the duplicate outer shell made 0 of 890 walls.
+  - HARNESS all scenes: `saved_range.stage` converts list cells/rects to the tuples the scene library takes (one place, every scene).
+  - HARNESS selftest_saved_range: `main()` printed 24 cases and ran none of the TestCase methods; it now runs them (all green).
+  - HARNESS ecology: pen_pin ticks 2,000,000 exceed the tool's 1..600,000.
+  - Reading kept, not a stage gate: venomvine island same-tile regeneration differs. A direct probe (two generations of tile 112483 at
+    tick 27049, no ticks between) gave 8196 vs 8243 venomvine with 59/106 cells unique while all other flora matched; the island
+    bar's read scores it.
+
+## Exit
+
+(not yet written)
+
+## Progress 08:18
+
+- Rehearsal 38 stopped on "actual forty food budgets unread": `jawa/thing_read` read only direct members. HARNESS (instrument): the companion's `jawa/thing_read` now walks dotted members (`JawaBenchCompanionProbeTools.cs`); Steve1 rebuilt and relaunched 07:51 on the same 24-mod list (md5 b5502f6c). Rehearsal 39 passed that read.
+- Rehearsal 39 stopped on "actual arm-eater roster exceeds declared fixture footprint". The Scrub list loads 29 arm-eaters (measured live: 10 RM_ and 19 RSW_ kinds); the vissler station held 18 cages. HARNESS: `ecology_range._eater_cells` lays 30 cages in five rows clear of the fuzz strip; selftest red then green.
+- Rehearsal 40 running.
+
+## Progress 08:43
+
+- Rehearsal 40 stopped on 390 RM_Fuzz cells refused on Sand in the surrik bloom arms. SITE: the bloom arms now lie on Soil, a surrik swim terrain that fuzz grows on (`ecology_range._arm_terrain`); selftest red then green.
+- Rehearsal 41 has run past staging for 15+ minutes (reading).
+
+## Progress 08:57
+
+- Rehearsal 41 stopped: `jawa/pawn_gear wear Apparel_PowerArmor` left every pawn unarmored with no log line. Cause measured: Cherry Picker (`Owlchemist.CherryPicker`, prefix on `Pawn_ApparelTracker.Wear`) blocks defs cut on the SHIP list (`infrastructure/state/cherrypicker/CherryPicker.SHIP.xml`), which cuts all power-class armor. SITE: the thorn blocked victim wears legendary plasteel plate armor. A new selftest scans every literal def name in `*_range.py` against the SHIP list; it also found the cut `Cat` (thorn ordinary control, now `RSW_Lothcat`) and `Gun_BoltActionRifle` (ripple observer, now `Gun_HuntingRifle`). Red then green.
+- Rehearsal 42 running.
+
+## Progress 09:24
+
+- Rehearsal 42 stopped: `Gun_HuntingRifle` is no ThingDef (a guessed replacement). The ripple hunter now carries `Bow_Recurve` (IN_GAME per `game_defs.py`); the range selftest requires every `pawn_gear` def to read IN_GAME. Red then green.
+- Rehearsal 43 running 17 minutes (past staging). Lesson filed: cut defs fail silently in scenes.
+
+## Progress 09:52
+
+- Rehearsal 43 stopped on alias `ls_hunt_10_10_cage_-1_-1` (stall-forms cage walls named by negative offsets). HARNESS: offsets named 0..2; a range-wide AST scan refuses aliases built from negative literals. Red then green.
+- Rehearsal 44 stopped: the ripple observer backstory disabled Hunting, and ripple's Port chain (fire_accountability_range.Port) lacked the backstory swap. HARNESS: the swap moved to one helper, `cast_capability.py`, now used by the colony_walk, fire_accountability (and so loaded_payload and ripple) and weather_plain Ports. Red then green on all four Ports.
+- Rehearsal 45 running.

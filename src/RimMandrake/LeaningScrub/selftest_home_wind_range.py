@@ -16,11 +16,15 @@ class Wind(unittest.TestCase):
         for key,value in [('clear_ratio',1.3),('gale_ratio',1.1),('battery_delta',0.),('broken_power',1.),('mtb0_broken',True),('seeded_broken',False),('unowned_broken',True),('repaired',False)]:
             bad=copy.deepcopy(good);bad[key]=value;self.assertTrue(self.M.wind_faults(bad),key)
     def test_power_never_defaults_absent_fields_to_zero(self):
-        rows=[dict(query='t',ok=True,thing=dict(id='t'),connected=True,netIndex=0,net=dict(currentStoredEnergy=10.),energyOutputPerTick=.01)]
-        self.assertEqual(self.M.power_rows(dict(rows=rows),['t'])[0]['energyOutputPerTick'],.01)
-        for key in ('energyOutputPerTick','thing','net','connected'):
+        # A battery is no power trader: the live row carries isPowerTrader false and no energyOutputPerTick (Steve1, 2026-12-13).
+        rows=[dict(query='t',ok=True,thing=dict(id='t'),connected=True,netIndex=0,net=dict(currentStoredEnergy=10.),isPowerTrader=True,energyOutputPerTick=.01),
+              dict(query='b',ok=True,thing=dict(id='b'),connected=True,netIndex=0,net=dict(currentStoredEnergy=10.),isPowerTrader=False)]
+        self.assertEqual(self.M.power_rows(dict(rows=rows),['t','b'])[0]['energyOutputPerTick'],.01)
+        for key in ('energyOutputPerTick','thing','net','connected','isPowerTrader'):
             bad=copy.deepcopy(rows);bad[0].pop(key)
-            with self.subTest(key=key),self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t'])
+            with self.subTest(key=key),self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t','b'])
+        bad=copy.deepcopy(rows);bad[1].pop('isPowerTrader')
+        with self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t','b'])
     def test_reader_never_manufactures_breakdown_or_repair(self):
         import ast
         tree=ast.parse(self.M.__loader__.get_source(self.M.__name__));reader=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read')

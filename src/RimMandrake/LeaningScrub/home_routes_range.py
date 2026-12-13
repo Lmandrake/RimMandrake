@@ -84,8 +84,10 @@ def stage(session,bay):
     for key,pawn in actors.items():
         for need in ('Food','Rest'):P.checked(port,'jawa/pawn_need',pawn=pawn,action='need',need=need,level=1.)
         if key!='large':
-            priority=P.checked(port,'jawa/set_work_priority',pawnId=pawn,workType='Hauling',priority=1,manualPriorities=True)
-            P.require(priority.get('readBack')==1,'generated colonist cannot do ordinary Hauling')
+            # Port.call gives a backstory-disabled hauler an ordinary backstory (colony_walk_range.Port.ABLE).
+            priority=port.call('jawa/set_work_priority',pawnId=pawn,workType='Hauling',priority=1,manualPriorities=True)
+            P.require(priority.get('success') is True and priority.get('readBack')==1,'generated colonist cannot do ordinary Hauling')
+    capability_fixes=list(getattr(port,'capability_fixes',[]))
     P.checked(port,'jawa/pen_pin',pawns=','.join(actors.values()),includeHumanlike=True,restore=False,ticks=600000)
     P.checked(port,'jawa/set_forbidden',rect=f'{gate[0]},{gate[1]},1,1',forbidden=False)
     P.checked(port,'jawa/set_forbidden',rect=f'{x+48},{z+14},1,1',forbidden=False)
@@ -119,7 +121,7 @@ def stage(session,bay):
     for field in ('contactVenomScratchMultiplier','hazardDamageMultiplier'):
         scalar=P.checked(port,'jawa/mod_settings_field',typeName='RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings',action='get',field=field)
         P.require(float(scalar.get('value',0))>0,'actual armed-contact multiplier must be positive')
-    manifest=dict(actors=actors,alias={k:prefix+k for k in actors},hazards=hazards,rect=list(bay['rect']),source=source,
+    manifest=dict(capability_fixes=capability_fixes,actors=actors,alias={k:prefix+k for k in actors},hazards=hazards,rect=list(bay['rect']),source=source,
         source_cell=list(at(48,14)),count=stacks[0]['stackCount'],home=list(at(8,14)),gate=list(gate),stockpile=list(stockpile),
         destination=list(at(44,14)),free_large=list(at(12,24)),threshold=threshold)
     return dict(name=bay['name'],manifest=manifest,bay_pawns=list(actors.values()),rect=list(bay['rect']))

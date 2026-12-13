@@ -1,5 +1,6 @@
 """Offline producer protocol, never a simulated game acceptance result."""
 import importlib
+import re
 import unittest
 
 class Growth(unittest.TestCase):
@@ -52,22 +53,41 @@ class Growth(unittest.TestCase):
         s=math.sqrt(0.5)
         for wind in ([1.,0.],[-1.,0.],[0.,1.],[0.,-1.],[s,s],[-s,s],[s,-s],[-s,-s]):
             with self.subTest(wind=wind):
-                plants=[];claimed=[]
+                plants=[];claimed=[];soil=[]
                 class Session:
                     id='growth.protocol'
                     def range_claim_aux(self,rects):claimed.extend(rects)
+                    def _look(self,tool,**kw):
+                        if tool=='jawa/ordered_job' and kw.get('jobDef')=='Sow':
+                            # Vanilla PlantUtility.AdjacentSowBlocker: a tree beside the cell fails the Sow at once (Steve1).
+                            c=[kw['targetAX'],kw['targetAZ']]
+                            near=[q for q in plants if q['def']=='Plant_TreeOak' and max(abs(q['at'][0]-c[0]),abs(q['at'][1]-c[1]))==1]
+                            assert not near,f'oak {near} blocks the ordered Sow at {c}'
+                        return dict(success=True,accepted=True,afterJobDef='Sow')
                     def stage(self,**kw):
                         out={}
+                        for t in (kw.get('terrain') or {}).values():
+                            if t.get('terrain')=='Soil':soil.append(list(t['rect']))
                         for group in ('cast','things'):
-                            for k,v in kw.get(group,{}).items():out[k]=SimpleNamespace(id='id_'+k,state='ok')
+                            for k,v in kw.get(group,{}).items():
+                                # The live scene library refuses any alias that is not letters, digits and _.
+                                assert re.match(r'^[A-Za-z_]\w*$',k),f'alias {k!r} is not letters, digits and _'
+                                # The live library reads a cell only as a tuple (x, z) or a list of tuples.
+                                at=v.get('at');assert (isinstance(at,tuple) and len(at)==2) or (isinstance(at,list) and at and all(isinstance(c,tuple) and len(c)==2 for c in at)),f'at {at!r} is not a cell (x, z)'
+                                out[k]=SimpleNamespace(id='id_'+k,state='ok')
                         return out
                 class FakePort:
                     def __init__(self,session,rect):self.s=session
                     def native(self):return dict(map=7,size=[250,250],wind=list(wind),plants=list(plants))
                     def advance(self,ticks):pass
                     def call(self,tool,**kw):
+                        if tool=='jawa/set_terrain_batch':
+                            kind,rest=kw['ops'].split(':')
+                            if kind=='Soil':soil.append(list(map(int,rest.split(','))))
                         if tool=='jawa/set_plants':
                             kind,rest=kw['ops'].split(':');px,pz,_,_=map(int,rest.split(','))
+                            # Outside the bay the map keeps its natural granite (Steve1: RM_WalkingVenomvine refused at 230,0).
+                            if not any(M._inside([px,pz],r) for r in soil):return dict(success=False,rejected=1,message='Need more fertile terrain.')
                             plants.append(dict(id='p_'+str(len(plants)),**{'def':kind},at=[px,pz],growth=kw['growth']))
                         elif tool=='jawa/list_things':
                             px,pz,_,_=map(int,kw['rect'].split(','))
@@ -93,6 +113,31 @@ class Growth(unittest.TestCase):
                 for r in arm['regions']:
                     self.assertTrue(10<=r[0] and r[0]+r[2]<=106 and 10<=r[1] and r[1]+r[3]<=106)
 
+    def test_sown_neighbor_survives_a_displaced_first_order(self):
+        """Steve1, 2026-12-13: ordered_job Sow answered success:false, accepted:true, curJob RemoveApparel. The order
+        is the order's own answer; the sown cell is the reading. A strict port must not turn that into UNRUN."""
+        M=self.M;orders=[];state=dict(sown=False,ticks=0)
+        class Session:
+            def _look(self,tool,**kw):
+                assert tool=='jawa/ordered_job'
+                orders.append(state['ticks'])
+                if len(orders)>=2:state['due']=state['ticks']+300
+                return dict(success=len(orders)>=2,accepted=True,afterJobDef='RemoveApparel' if len(orders)<2 else 'Sow')
+        class StrictPort:
+            s=Session()
+            def call(self,tool,**kw):raise AssertionError('strict port refuses success:false: '+tool)
+            def advance(self,ticks):
+                state['ticks']+=ticks
+                if state.get('due') is not None and state['ticks']>=state['due']:state['sown']=True
+        from unittest.mock import patch
+        with patch.object(M,'_facts',lambda p,cells:[dict(at=cells[0],sown=state['sown'])]):
+            got=M._sow_neighbor(StrictPort(),'w1',[5,5])
+        self.assertTrue(state['sown']);self.assertGreaterEqual(len(orders),2);self.assertEqual(len(got),len(orders))
+        class Never(Session):
+            def _look(self,tool,**kw):return dict(success=False,accepted=False)
+        StrictPort.s=Never()
+        with patch.object(M,'_facts',lambda p,cells:[dict(at=cells[0],sown=False)]):
+            with self.assertRaises(Exception):M._sow_neighbor(StrictPort(),'w1',[5,5])
     def test_dynamic_native_cap_restores_prior_on_every_actual_interruption(self):
         """Native protocol range: two measured onsets2/5, cancelled write/read/onset1/onset2; no game behavior modeled."""
         import copy

@@ -100,6 +100,7 @@ def argument(fixture):
     return ';'.join((fixture['thing'],fixture['actor'],str(fixture['bound']),','.join(fixture['observers'])))
 
 
+import cast_capability as CAP
 class Port:
     def __init__(self,session):self.s=session;self.phases=[]
     def run(self,**kwargs):
@@ -107,7 +108,7 @@ class Port:
         return loaded_map_flights.run(self,self.s,**kwargs)
     def call(self,tool,**args):
         if tool=='jawa/mod_settings_field' and args.get('action')=='set':args['driver']=self.s.id
-        reply=self.s._look(tool,**args)
+        reply=CAP.look(self,self.s,tool,args) # a backstory-disabled skill or work type is repaired once, with evidence
         need(isinstance(reply,dict) and reply.get('success') is True,tool+' refused: '+str(reply))
         return reply
     def get(self,type_,field):

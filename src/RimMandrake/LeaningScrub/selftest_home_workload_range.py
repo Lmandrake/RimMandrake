@@ -5,6 +5,24 @@ import unittest
 from unittest.mock import patch
 
 class Workload(unittest.TestCase):
+    def test_stage_hands_the_scene_library_tuple_terrain_rects(self):
+        # scene_names refuses a list rect: "terrain.developed rect is (x, z, w, h) ..." (Steve1 rehearsal, 2026-12-13).
+        import home_workload_range as H
+        seen={}
+        class Stop(Exception):pass
+        class Session:
+            def stage(self,**a):
+                for alias,d in (a.get('terrain') or {}).items():
+                    r=d['rect'];seen[alias]=r
+                    if not (isinstance(r,tuple) and len(r)==4 and r[2]>0 and r[3]>0):raise ValueError('BAD_ARGS terrain.'+alias)
+                raise Stop()
+        class FakePort:
+            def __init__(self,*a):pass
+            def native(self):return dict(size=[250,250],wind=[1.,0.])
+        with patch.object(H,'Port',FakePort):
+            with self.assertRaises(Stop):H.stage(Session(),dict(rect=[10,10,*H.SIZE],name='home_workload'))
+        self.assertEqual(set(seen),{'soil','developed'})
+
     @classmethod
     def setUpClass(cls):cls.W=importlib.import_module('home_workload_range')
     def test_geometry_keeps_two_routes_for_all_heading_quadrants(self):

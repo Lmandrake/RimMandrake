@@ -87,7 +87,8 @@ def _stage_hunter_variant(session,bay,m,state):
     for identity in ids.values():
         for need in ('Food','Rest'):P.checked(port,'jawa/pawn_need',pawn=identity,action='need',need=need,level=1.)
         P.checked(port,'jawa/ordered_job',pawnId=identity,jobDef='Wait_Wander',jobTag='Misc',waitTicks=0)
-    cage={prefix+'cage_'+str(dx)+'_'+str(dz):dict(thing='Wall',stuff='Steel',at=at(70+dx,28+dz)) for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0)}
+    # Scene aliases take letters, digits and _ only: the cage offsets are named 0..2, not -1..1.
+    cage={prefix+'cage_'+str(dx+1)+'_'+str(dz+1):dict(thing='Wall',stuff='Steel',at=at(70+dx,28+dz)) for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0)}
     session.stage(things=cage)
     roles=dict(actor=ids['hunter'],prey=ids['free_prey'],free_prey=ids['free_prey'],caged_prey=ids['caged_prey'])
     request=prefix+'prerequisite,'+str(m['event_limit'])+','+str(m['object_limit'])+';'+','.join(k+'='+v for k,v in roles.items())
@@ -186,11 +187,12 @@ def stage(session,bay):
         for need in ('Food','Rest'):
             P.checked(port,'jawa/pawn_need',pawn=m[key],action='need',need=need,level=.05 if key=='feed' and need=='Food' else 1.)
     for key in ('coat_a','coat_b'):P.checked(port,'jawa/comp_set',thing=m[key],comp='CompShearable',member='fullness',value='1')
+    # The skill writes go first: the Port swaps a backstory that disables Plants or Crafting, then the census confirms.
+    for skill in ('Plants','Crafting'):P.checked(port,'jawa/set_pawn_skill',pawn=m['worker'],skill=skill,level=20)
     skills=P.checked(port,'jawa/get_pawns_batch',pawns=m['worker']).get('rows',[])
     P.require(len(skills)==1 and skills[0].get('ok'),'real worker skill census absent')
     actual={s.get('skill'):s for s in skills[0]['pawn'].get('skills',[])}
     P.require(all(s in actual and not actual[s].get('disabled') for s in ('Plants','Crafting')),'generated worker cannot perform real harvesting/tailoring')
-    for skill in ('Plants','Crafting'):P.checked(port,'jawa/set_pawn_skill',pawn=m['worker'],skill=skill,level=20)
     for key in ('worker','visitor','threat'):
         priority=P.checked(port,'jawa/set_work_priority',pawnId=m[key],workType='Handling',priority=0)
         P.require(priority.get('readBack')==0,'ordinary Handling policy did not read back')

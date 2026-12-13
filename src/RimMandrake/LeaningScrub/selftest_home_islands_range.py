@@ -69,6 +69,19 @@ class Islands(unittest.TestCase):
         session=Session()
         with patch.object(self.M,'validation',return_value=SimpleNamespace(_island_defs=lambda:('RM_VenomvineThicket',[],[]),ISLAND_MIN_CELLS=10)):
             staged=self.M.stage(session,dict(name='home.islands',rect=[0,0,64,56],world_tiles=[11,22,33]))
+        self.assertTrue(staged['regeneration']['same'])
+        # Steve1, 2026-12-13: two generations of one tile differed in ~165 venomvine cells. Reproducibility is scored by
+        # read() as a FAIL of the island bar; staging must record the difference, never stop the whole range UNRUN.
+        varied=Session();plain=varied._look
+        def look(tool,**args):
+            out=plain(tool,**args)
+            if tool=='jawa/static_call' and args.get('type')!=M.FLIGHTS.EDGE:
+                row=json.loads(out['result']);row['plants']=[dict(id='v'+str(varied.map),at=[varied.map,1],growth=1.,**{'def':'RM_VenomvineThicket'})];out=dict(out,result=json.dumps(row))
+            return out
+        varied._look=look
+        with patch.object(self.M,'validation',return_value=SimpleNamespace(_island_defs=lambda:('RM_VenomvineThicket',[],[]),ISLAND_MIN_CELLS=10)):
+            moved=self.M.stage(varied,dict(name='home.islands',rect=[0,0,64,56],world_tiles=[11,22,33]))
+        self.assertFalse(moved['regeneration']['same']);self.assertEqual(moved['regeneration']['only_first'],1)
         self.assertEqual(len(staged['bay_pawns']),12)
         self.assertEqual(set(staged['bay_pawns']),session.drafted)
         # An undrafted colonist arriving mid-step wanders off target before the

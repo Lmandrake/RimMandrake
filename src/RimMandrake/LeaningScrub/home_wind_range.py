@@ -30,7 +30,9 @@ def power_rows(reply,identities):
     rows=reply.get('rows');G.need(isinstance(rows,list) and len(rows)==len(identities),'native power census incomplete')
     for row,identity in zip(rows,identities):
         G.need(row.get('ok') is True and row.get('connected') is True and row.get('thing',{}).get('id')==identity,'native power identity/network unread')
-        G.need(isinstance(row.get('net'),dict) and 'energyOutputPerTick' in row,'native power output/net channel absent')
+        G.need(isinstance(row.get('net'),dict) and type(row.get('isPowerTrader')) is bool,'native power net/trader channel absent')
+        # Only a power trader (the turbine) carries energyOutputPerTick; a battery row has none (measured, Steve1 2026-12-13).
+        G.need(not row['isPowerTrader'] or 'energyOutputPerTick' in row,'native power output channel absent')
     return rows
 
 

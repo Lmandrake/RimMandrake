@@ -4,6 +4,60 @@ import importlib
 import unittest
 
 class Ecology(unittest.TestCase):
+    def test_every_range_pin_is_inside_the_native_pen_pin_limit(self):
+        """Steve1, 2026-12-13: jawa/pen_pin refuses 'ticks must be 1-600000, got 2000000.' A scene module that pins
+        beyond the tool's limit stops the whole range UNRUN."""
+        import ast,glob,os
+        here=os.path.dirname(os.path.abspath(__file__))
+        for path in sorted(glob.glob(os.path.join(here,'*_range.py'))):
+            for node in ast.walk(ast.parse(open(path).read())):
+                if isinstance(node,ast.Call) and node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value=='jawa/pen_pin':
+                    ticks=[k.value for k in node.keywords if k.arg=='ticks']
+                    for t in ticks:
+                        if isinstance(t,ast.Constant):self.assertTrue(1<=t.value<=600000,'%s:%d pen_pin ticks=%r'%(os.path.basename(path),node.lineno,t.value))
+    def test_every_range_def_name_is_kept_by_the_shipped_cut_list(self):
+        """Steve1, 2026-12-13: Cherry Picker's Pawn_ApparelTracker.Wear prefix refused Apparel_PowerArmor (cut on the SHIP
+        list) on every pawn with no log line, and the thorn stage stopped UNRUN. The same scan found the cut Cat and
+        Gun_BoltActionRifle. A range stages only what the shipped game keeps."""
+        import ast,glob,os,re,sys
+        here=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.join(here,'..','Utils'))
+        import cherrypicker;cuts=cherrypicker.load('ship');seen=set();bad=[]
+        for path in sorted(glob.glob(os.path.join(here,'*_range.py'))):
+            for node in ast.walk(ast.parse(open(path).read())):
+                if isinstance(node,ast.Constant) and isinstance(node.value,str) and re.fullmatch(r'[A-Z][A-Za-z0-9_]{2,}',node.value):
+                    seen.add(node.value)
+                    bad+=['%s:%d %s/%s'%(os.path.basename(path),node.lineno,t,node.value) for t in ('ThingDef','PawnKindDef') if cuts.cut(t,node.value)]
+        self.assertTrue({'Apparel_PlateArmor','Muffalo'}<=seen,'scan is blind: known staged defs not seen')
+        self.assertEqual(bad,[],'range stages defs the shipped list cuts')
+        # "Not cut" is not "in the game" (Steve1, 2026-12-13: Gun_HuntingRifle, a guessed name, was refused as no ThingDef).
+        import game_defs;absent=[]
+        for path in sorted(glob.glob(os.path.join(here,'*_range.py'))):
+            for node in ast.walk(ast.parse(open(path).read())):
+                if not(isinstance(node,ast.Call) and node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value=='jawa/pawn_gear'):continue
+                pairs=[(k.arg,k.value) for k in node.keywords if k.arg]
+                for k in node.keywords:
+                    if k.arg is None and isinstance(k.value,ast.Dict):pairs+=[(a.value,b) for a,b in zip(k.value.keys,k.value.values) if isinstance(a,ast.Constant)]
+                for key,value in pairs:
+                    if key in('def','stuff') and isinstance(value,ast.Constant):
+                        answer=game_defs.in_game('ThingDef',value.value)
+                        if not answer.yes:absent.append('%s:%d %s=%s %s'%(os.path.basename(path),node.lineno,key,value.value,answer.verdict))
+        self.assertEqual(absent,[],'pawn_gear names defs the game does not have')
+    def test_no_range_alias_is_built_from_a_negative_offset(self):
+        """Steve1, 2026-12-13: stall_forms_range named its cage walls 'cage_'+str(dx) over dx in (-1,0,1), and the scene
+        library refused alias 'ls_hunt_10_10_cage_-1_-1' (aliases are letters, digits and _), stopping the range UNRUN."""
+        import ast,glob,os
+        here=os.path.dirname(os.path.abspath(__file__));bad=[]
+        for path in sorted(glob.glob(os.path.join(here,'*_range.py'))):
+            for node in ast.walk(ast.parse(open(path).read())):
+                if not isinstance(node,ast.DictComp):continue
+                negative=set()
+                for gen in node.generators:
+                    if isinstance(gen.target,ast.Name) and isinstance(gen.iter,(ast.Tuple,ast.List)):
+                        if any(isinstance(e,ast.UnaryOp) and isinstance(e.op,ast.USub) for e in gen.iter.elts):negative.add(gen.target.id)
+                for call in ast.walk(node.key):
+                    if isinstance(call,ast.Call) and getattr(call.func,'id',None)=='str' and call.args and isinstance(call.args[0],ast.Name) and call.args[0].id in negative:
+                        bad.append('%s:%d str(%s)'%(os.path.basename(path),node.lineno,call.args[0].id))
+        self.assertEqual(bad,[])
     @classmethod
     def setUpClass(cls):cls.M=importlib.import_module('ecology_range')
     def test_native_station_footprints_fit_one_real_map(self):
@@ -12,6 +66,26 @@ class Ecology(unittest.TestCase):
             self.assertTrue(0<x<x+w<self.M.SIZE[0] and 0<z<z+h<self.M.SIZE[1])
             for a,b,c,d in rects[i+1:]:self.assertTrue(x+w<=a or a+c<=x or z+h<=b or b+d<=z)
         self.assertLessEqual(max(self.M.SIZE),250)
+    def test_loaded_arm_eater_roster_fits_disjoint_cages_inside_the_vissler_station(self):
+        """Steve1, 2026-12-13: the 24-mod Scrub list loads 29 arm-eaters (RM_ and RSW_ wildlife); three rows of six held
+        18 and the rehearsal stopped UNRUN 'actual arm-eater roster exceeds declared fixture footprint'."""
+        w,h=self.M.STATIONS['vissler'][2:];strip=(4,18,36,10);fixed={(22,22),(6,22)}
+        cells=self.M._eater_cells(29);self.assertEqual(len(cells),29)
+        cages=[{(a,b) for a in range(x-2,x+3) for b in range(z-2,z+3)} for x,z in cells]
+        for i,cage in enumerate(cages):
+            self.assertTrue(all(0<a<w-1 and 0<b<h-1 for a,b in cage),cells[i])
+            self.assertFalse(any(strip[0]<=a<strip[0]+strip[2] and strip[1]<=b<strip[1]+strip[3] for a,b in cage),cells[i])
+            self.assertFalse(cage&fixed,cells[i])
+            for other in cages[i+1:]:self.assertFalse(cage&other)
+        with self.assertRaises(Exception):self.M._eater_cells(len(self.M.EATER_ROWS)*6+1)
+    def test_bloom_arms_lie_on_swim_ground_that_fuzz_grows_on(self):
+        """Steve1, 2026-12-13: the bloom arms took the first swim terrain, Sand (fertility 0.1), and jawa/set_plants
+        refused all 390 RM_Fuzz cells (fertilityMin 0.25). A bloom needs a disturber standing in fuzz."""
+        terrains=['Sand','Soil','SoilRich']
+        for name in ('bloom_under','bloom_up'):self.assertEqual(self.M._arm_terrain(name,terrains),'Soil')
+        self.assertEqual(self.M._arm_terrain('Sand',terrains),'Sand');self.assertEqual(self.M._arm_terrain('invalid',terrains),'Concrete')
+        self.assertEqual(self.M._arm_terrain('off',terrains),'Sand')
+        with self.assertRaises(Exception):self.M._arm_terrain('bloom_up',['Sand'])
     def test_snapshot_keeps_independent_common_channel(self):
         frame=dict(schema=1,source='native_ecology',tick=10,map=7,size=[250,250],biome='RM_LeaningScrub',install_errors=[],
             base=dict(tick=10,map=7,objects=[dict(id='original',present=True)]),objects=[dict(id='original')],flight_capable=[])

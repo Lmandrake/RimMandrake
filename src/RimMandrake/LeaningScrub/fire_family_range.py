@@ -134,7 +134,7 @@ def stage(session,bay):
     need(filled.get('hasFuel') is True,'native fueled overlay did not retain prepared fuel')
     prop=P.stage(session,dict(bay,rect=[x,z,96,96]))
     made=session.stage(cast=dict(fire_innocent=dict(kind='Colonist',at=at(129,121),faction='player'),
-        fire_herd=dict(kind='RM_Thunderstep',at=[at(115,117+4*i) for i in range(3)])))
+        fire_herd=dict(kind='RM_Thunderstep',at=[at(115,117+4*i) for i in range(3)],faction='none')))
     initial=[_id(made['fire_innocent'])]+[_id(p) for p in made['fire_herd']]
     p=P.Port(session);batch=p.call('jawa/get_pawns_batch',pawns=','.join(initial)).get('rows',[])
     need(len(batch)==4 and all(r.get('ok') is True for r in batch),'actual original herd/innocent unread')
@@ -172,7 +172,7 @@ def stage(session,bay):
     need(source.get('truncated') is False and len(source.get('rows',[]))==1,'original burning source identity lost during stage')
     m['source_numeric']=str(source['rows'][0]['values']['thingIDNumber'])
     port=Port(session,m);native=port.snapshot()
-    need(len(native['pawns'])==5 and all(p['kind']=='RM_Thunderstep' and p['marker'] and p['wild'] and p['awake'] and p['alive'] for p in native['pawns'] if p['id'] in herd),'actual saved native herd not marker-bound/available')
+    need(len(native['pawns'])==5 and all(p['kind']=='RM_Thunderstep' and p['marker'] and p['wild'] and p['awake'] and p['alive'] for p in native['pawns'] if p['id'] in herd),'actual saved native herd not marker-bound/available: %d pawns %s'%(len(native['pawns']),[{k:q.get(k) for k in ('id','kind','marker','wild','awake','alive')} for q in native['pawns']]))
     p.call('jawa/map_commit')
     return dict(name=bay['name'],rect=list(bay['rect']),manifest=dict(maker=m,property=prop),bay_pawns=list(prop['ids'].values())+[innocent]+herd)
 

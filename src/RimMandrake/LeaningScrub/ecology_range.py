@@ -29,7 +29,8 @@ EDGE='RimMandrake.LeaningScrub.RM_EcologyObservation'
 CB='RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings'
 STATIONS=dict(shokka=(4,4,52,48),fuzzviper=(60,4,52,48),ribbon=(116,4,104,48),pillow=(4,60,40,40),
  tangle=(48,60,76,40),crust=(128,60,44,40),vissler=(176,60,44,40),surrik=(4,108,104,108),thorn=(116,108,52,108),roll=(176,108,44,108))
-KINDS=('RM_Shokka','RM_Fuzzviper','RM_Ribbonwhip','RM_Fuzzrunner','RM_Vissler','RM_Tikkit','RM_Crustweevil','RM_Surrik','RM_Thornhold','RM_Rollbug','Hare','Muffalo','Cat','Colonist')
+# Ordinary-animal controls use kept defs: Cat is cut on the shipped Cherry Picker list; RSW_Lothcat is on the Scrub roster.
+KINDS=('RM_Shokka','RM_Fuzzviper','RM_Ribbonwhip','RM_Fuzzrunner','RM_Vissler','RM_Tikkit','RM_Crustweevil','RM_Surrik','RM_Thornhold','RM_Rollbug','Hare','Muffalo','RSW_Lothcat','Colonist')
 FAMILIES=dict(shokka=('shokka_ambush','shokka'),fuzzviper=('fuzzviper_ambush','fuzzviper'),ribbon=('ribbonwhip_canopy_route','ribbon_route'),
  pillow=('pillowmoss_wet_spot','pillowmoss'),tangle=('tanglefuzz_den_ecology','tanglefuzz'),crust=('cruststar_grazing_ecology','cruststar'),
  arms=('vissler_finite_arm_regrowth','arm_regrowth'),food=('vissler_arm_food','arm_food'),surrik=('surrik_crustswim','surrik'),
@@ -119,6 +120,31 @@ def _cells(p,points):
     G.need(isinstance(value,list) and [r.get('cell') for r in value]==points,'original native cell facts unread')
     return value
 
+def _stack_op(kind,cell,count):
+    # read_paths answers a stack limit as a float (75.0 on Steve1, 2026-12-13); spawn_batch takes only an integer count.
+    G.need(isinstance(count,(int,float)) and not isinstance(count,bool) and count>0 and float(count).is_integer(),'loaded native stack count is not a positive whole number: '+repr(count))
+    return kind+':'+','.join(map(str,cell))+','+str(int(count))
+
+
+# Cage centres in the vissler station: six columns, three rows below the fuzz strip (z 18-27) and two above it.
+# Steve1's 24-mod Scrub list loads 29 arm-eaters (2026-12-13); three rows held only 18.
+EATER_ROWS=(5,10,15,31,36)
+def _eater_cells(count):
+    G.need(0<count<=len(EATER_ROWS)*6,'actual arm-eater roster (%d) exceeds the %d declared vissler cages'%(count,len(EATER_ROWS)*6))
+    return [(5+i%6*6,EATER_ROWS[i//6]) for i in range(count)]
+
+
+# A runway bloom needs a disturber standing in fuzz. RM_Fuzz needs fertility 0.25; Sand gives 0.1, so the bloom arms
+# lie on Soil, a surrik swim terrain that fuzz grows on (Steve1, 2026-12-13: 390 of 390 fuzz cells refused on Sand).
+BLOOM_GROUND='Soil'
+def _arm_terrain(name,terrains):
+    if name in terrains:return name
+    if name=='invalid':return 'Concrete'
+    if name.startswith('bloom'):
+        G.need(BLOOM_GROUND in terrains,'loaded surrik swim terrains lack fuzz-bearing '+BLOOM_GROUND);return BLOOM_GROUND
+    return terrains[0]
+
+
 def _shell(session,name,rect):
     x,z,w,h=rect;cells=sorted({(a,b) for a in range(x,x+w) for b in (z,z+h-1)}|{(a,b) for a in (x,x+w-1) for b in range(z,z+h)})
     session.stage(things={name:dict(thing='Wall',stuff='BlocksGranite',at=cells)})
@@ -143,7 +169,7 @@ def stage(session,bay):
             pid=m['ids'][role]
             for need in ('Food','Rest'):p.call('jawa/pawn_need',pawn=pid,action='need',need=need,level=.05 if role.startswith('hungry') and need=='Food' else 1.)
             result['bay_pawns'].append(pid)
-        if cast:p.call('jawa/pen_pin',pawns=','.join(m['ids'][role] for role in cast),includeHumanlike=True,restore=False,ticks=2000000)
+        if cast:p.call('jawa/pen_pin',pawns=','.join(m['ids'][role] for role in cast),includeHumanlike=True,restore=False,ticks=600000) # jawa/pen_pin accepts 1..600000.
         p.call('jawa/set_forbidden',rect=_rect_text(r),forbidden=False)
         result['parts'][name]=m;return m
     for name,kind in [('shokka','RM_Shokka'),('fuzzviper','RM_Fuzzviper')]:
@@ -158,8 +184,8 @@ def stage(session,bay):
     m=seed('tangle',{role:(kind,(10+i*20,12),'none') for i,(role,kind) in enumerate([('runner','RM_Fuzzrunner'),('vissler','RM_Vissler'),('tikkit','RM_Tikkit')])},[(role+'_den','RM_Tanglefuzz',(10+i*20,14)) for i,role in enumerate(('runner','vissler','tikkit'))])
     for i,role in enumerate(('runner','vissler','tikkit')):
         food=_at(m['rect'],22+i*20,12);loaded=p.call('jawa/read_paths',of='def:ThingDef/Kibble',path='stackLimit').get('values',[])
-        G.need(len(loaded)==1 and loaded[0].get('state')=='ok' and type(loaded[0].get('v')) is int and loaded[0]['v']>0,'native Kibble stack limit unread')
-        p.call('jawa/spawn_batch',ops='Kibble:'+','.join(map(str,food))+','+str(loaded[0]['v']));m['ids'][role+'_food']=_thing(p,'Kibble',food)['id']
+        G.need(len(loaded)==1 and loaded[0].get('state')=='ok','native Kibble stack limit unread')
+        p.call('jawa/spawn_batch',ops=_stack_op('Kibble',food,loaded[0].get('v')));m['ids'][role+'_food']=_thing(p,'Kibble',food)['id']
     m['ids']['blocked_den']=None
     c=_at(m['rect'],66,30);_shell(session,prefix+'tangle_blocked_candidate',[c[0]-2,c[1]-2,5,5]);p.call('jawa/set_plants',ops='RM_Tanglefuzz:'+_rect_text(c+[1,1]),growth=1.,density=1.,clearFirst=False);m['ids']['blocked_den']=_thing(p,'RM_Tanglefuzz',c)['id']
     seed('crust',dict(hungry_actor=('RM_Crustweevil',(20,20),'none'),blocked=('RM_Crustweevil',(35,35),'none')),
@@ -167,11 +193,11 @@ def stage(session,bay):
     m=result['parts']['crust'];_shell(session,prefix+'crust_control_shell',[_at(m['rect'],32,32)[0],_at(m['rect'],32,32)[1],7,7])
     eaters=frame.get('arm_eaters');G.need(isinstance(eaters,list) and eaters,'loaded ground arm-eater roster absent')
     cast=dict(actor=('RM_Vissler',(22,22),'none'),walker=('Colonist',(6,22),'player'))
-    for i,row in enumerate(eaters):cast['hungry_eater'+str(i)]=(row['kind'],(5+i%6*6,5+i//6*5),'none')
+    cells=_eater_cells(len(eaters))
+    for i,row in enumerate(eaters):cast['hungry_eater'+str(i)]=(row['kind'],cells[i],'none')
     m=seed('vissler',cast);m['eaters']=[dict(row,role='hungry_eater'+str(i),id=m['ids']['hungry_eater'+str(i)]) for i,row in enumerate(eaters)]
     for i,row in enumerate(m['eaters']):
-        center=_at(m['rect'],5+i%6*6,5+i//6*5);_shell(session,prefix+'arm_food_cage'+str(i),[center[0]-2,center[1]-2,5,5]);row['gate']=_thing(p,'Wall',[center[0]+2,center[1]])['id']
-    G.need(all(4<=5+i//6*5<16 for i in range(len(eaters))),'actual arm-eater roster exceeds declared fixture footprint')
+        center=_at(m['rect'],*cells[i]);_shell(session,prefix+'arm_food_cage'+str(i),[center[0]-2,center[1]-2,5,5]);row['gate']=_thing(p,'Wall',[center[0]+2,center[1]])['id']
     p.call('jawa/set_plants',ops='RM_Fuzz:'+_rect_text([m['rect'][0]+4,m['rect'][1]+18,36,10]),growth=1.,density=1.,clearFirst=False)
     terrains=ECOLOGY.terrains();cast={};plant=[]
     for i,name in enumerate(ECOLOGY.ARMS['surrik']):
@@ -180,16 +206,17 @@ def stage(session,bay):
         cast['swim'+str(i)]=('RM_Surrik',at,'none');cast['prey'+str(i)]=('Hare',(at[0]+12,at[1]),'none')
     cast['walker']=('Colonist',(80,80),'player');m=seed('surrik',cast);m['arms']={}
     for i,name in enumerate(ECOLOGY.ARMS['surrik']):
-        c=_at(m['rect'],12+(i%3)*30,12+(i//3)*30);terrain=name if name in terrains else 'Concrete' if name=='invalid' else terrains[0]
+        c=_at(m['rect'],12+(i%3)*30,12+(i//3)*30);terrain=_arm_terrain(name,terrains)
         rr=[c[0]-8,c[1]-7,26,15];p.call('jawa/set_terrain_batch',ops=terrain+':'+_rect_text(rr),layer='top');m['arms'][name]=dict(actor='swim'+str(i),prey='prey'+str(i),rect=rr,terrain=terrain,walker='walker'+str(i) if name.startswith('bloom') else 'walker')
         if name in terrains:p.call('jawa/pawn_need',pawn=m['ids']['swim'+str(i)],action='need',need='Food',level=.05)
         if name.startswith('bloom'):p.call('jawa/set_plants',ops='RM_Fuzz:'+_rect_text(rr),growth=1.,density=1.,clearFirst=False)
     m=seed('thorn',dict(actor=('RM_Thornhold',(18,20),'none'),boundary=('RM_Thornhold',(22,20),'none'),far=('RM_Thornhold',(22,21),'none'),
         attacker=('Colonist',(19,20),'player'),passer=('Colonist',(18,26),'player'),quill=('RM_Thornhold',(18,60),'none'),
-        victim=('Muffalo',(19,60),'none'),ordinary=('Cat',(18,82),'none'),ordinary_victim=('Muffalo',(19,82),'none'),blocked_victim=('Colonist',(25,60),'player')),
+        victim=('Muffalo',(19,60),'none'),ordinary=('RSW_Lothcat',(18,82),'none'),ordinary_victim=('Muffalo',(19,82),'none'),blocked_victim=('Colonist',(25,60),'player')),
         [('den','RM_VenomvineThicket',(16,20)),('blocked_den','RM_VenomvineThicket',(40,20))])
     c=_at(m['rect'],40,20);_shell(session,prefix+'thorn_blocked_den',[c[0]-2,c[1]-2,5,5])
-    p.call('jawa/pawn_gear',pawn=m['ids']['blocked_victim'],action='wear',quality='Legendary',**{'def':'Apparel_PowerArmor'})
+    # Marine armor is cut on the shipped Cherry Picker list; legendary plasteel plate is kept and at least as hard to a quill.
+    p.call('jawa/pawn_gear',pawn=m['ids']['blocked_victim'],action='wear',quality='Legendary',stuff='Plasteel',**{'def':'Apparel_PlateArmor'})
     m=seed('roll',dict(hungry_actor=('RM_Rollbug',(12,20),'none'),body=('Colonist',(21,20),'player'),blocked_body=('Colonist',(32,80),'player')))
     _shell(session,prefix+'roll_inaccessible',[_at(m['rect'],29,77)[0],_at(m['rect'],29,77)[1],7,7])
     m['ids']['actor']=m['ids']['hungry_actor'];m['aliases']['actor']=m['aliases'].pop('hungry_actor')
@@ -252,7 +279,7 @@ def _order(p,pawn,job,**target):
 
 def _release(p,ids):p.call('jawa/pen_release',pawns=','.join(ids),includeHumanlike=True)
 
-def _pin(p,ids):p.call('jawa/pen_pin',pawns=','.join(ids),includeHumanlike=True,restore=False,ticks=2000000)
+def _pin(p,ids):p.call('jawa/pen_pin',pawns=','.join(ids),includeHumanlike=True,restore=False,ticks=600000) # jawa/pen_pin accepts 1..600000.
 
 
 def _branch(session,whole,family,baseline):

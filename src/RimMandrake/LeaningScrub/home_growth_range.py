@@ -60,6 +60,21 @@ def _plant(p,kind,at,growth=1):
     return _thing(p,kind,at)['id']
 
 
+def _sow_neighbor(p,worker,c):
+    # ordered_job answers success:false when the pawn's job at tick 0 is not yet Sow (an apparel change ran first on
+    # Steve1, 2026-12-13). The order's own answer is accepted; the sown cell is the reading. Re-order each round
+    # until the cell reads sown, so a displaced order is given again rather than lost.
+    orders=[]
+    for _ in range(20):
+        reply=p.s._look('jawa/ordered_job',pawnId=worker,jobDef='Sow',targetAX=c[0],targetAZ=c[1],plantDef='Plant_Rice',waitTicks=0)
+        G.need(isinstance(reply,dict) and reply.get('accepted') is True,'actual sown-neighbor order refused: '+str(reply))
+        orders.append(reply.get('afterJobDef'));p.advance(300)
+        fact=_facts(p,[c])[0]
+        if fact['sown'] is True:return orders
+    rows=[r for r in (p.s._look('jawa/list_pawns',limit=10000) or {}).get('pawns',[]) if r.get('id')==worker]
+    raise G.Unmeasured('original worker did not actually sow protected neighbor: cell %s fact %s; jobs after each order %s; worker %s; last reply %s'%(c,fact,orders,rows[:1],str(reply)[:600]))
+
+
 def stage(session,bay):
     x,z,w,h=bay['rect'];G.need(w>=96 and h>=96,'growth bay below declared96x96 footprint')
     p=Port(session,bay['rect']);base=p.native();wind=base['wind'];edge=edge_geometry(base['size'],wind)
@@ -68,6 +83,9 @@ def stage(session,bay):
     G.need(bay.get('allow_map_edge') is True,'Walking actual-edge auxiliary footprint not authorized by range contract')
     claim=getattr(session,'range_claim_aux',None);G.need(callable(claim),'range auxiliary ownership API absent')
     claim([edge['rect']])
+    # The edge arm stands on the map's own edge, outside the bay's Soil: the natural ground there can be infertile
+    # (Granite_Rough at 230,0 on Steve1), so the claimed edge footprint gets the same Soil as the bay.
+    p.call('jawa/set_terrain_batch',ops='Soil:'+','.join(map(str,edge['rect'])),layer='top')
     session.stage(terrain=dict(soil=dict(terrain='Soil',rect=(x+1,z+1,w-2,h-2))))
     prefix=f'ls_home_growth_{x}_{z}_';made=session.stage(cast={prefix+'worker':dict(kind='Colonist',faction='player',at=(x+5,z+5))},things={prefix+'blanket':dict(thing='RM_SmotherBlanket',at=(x+6,z+5))})
     worker=_ids(made[prefix+'worker'])[0];blanket=_ids(made[prefix+'blanket'])[0]
@@ -93,7 +111,7 @@ def stage(session,bay):
                 if name=='roof':p.call('jawa/set_roof_batch',ops='RoofConstructed:'+cell)
                 elif name=='zone':p.call('jawa/map_zones',action='createZone',zoneType='stockpile',rect=cell)
                 elif name=='floor':p.call('jawa/set_terrain_batch',ops='WoodPlankFloor:'+cell,layer='top')
-                elif name=='building':session.stage(things={prefix+name+str(c):dict(thing='Wall',stuff='Steel',at=c)})
+                elif name=='building':session.stage(things={prefix+name+'_%d_%d'%tuple(c):dict(thing='Wall',stuff='Steel',at=tuple(c))})
                 else:_plant(p,'Plant_TreeOak',c)
         else:
             # Independent nonempty developed-ground sentinel for each arm.
@@ -103,19 +121,16 @@ def stage(session,bay):
     emitters=[[x+8+4*k,z+90] for k in range(12)];protected_center=[x+82,z+89]
     emitters.append(protected_center);creepids=[_plant(p,THICKET,c) for c in emitters]
     guards=[_shift(protected_center,[dx,dz]) for dx,dz in zip(validation().CREEP_DX,validation().CREEP_DZ)]
-    for c,kind in zip(guards,validation().CREEP_GUARDS[:5]+('sown',)+validation().CREEP_GUARDS[6:]):
+    kinds=validation().CREEP_GUARDS[:5]+('sown',)+validation().CREEP_GUARDS[6:]
+    # The sown neighbour is sown before the oak guard beside it is planted: vanilla's adjacent-sow blocker fails an
+    # ordered Sow next to a tree at once (Steve1, 2026-12-13). The order of staging changes no guard's reading.
+    for c,kind in sorted(zip(guards,kinds),key=lambda pair:pair[1]!='sown'):
         rect=','.join(map(str,c+[1,1]))
         if kind=='roof':p.call('jawa/set_roof_batch',ops='RoofConstructed:'+rect)
-        elif kind=='wall':session.stage(things={prefix+'creepwall'+str(c):dict(thing='Wall',stuff='Steel',at=c)})
+        elif kind=='wall':session.stage(things={prefix+'creepwall_%d_%d'%tuple(c):dict(thing='Wall',stuff='Steel',at=tuple(c))})
         elif kind=='zone':p.call('jawa/map_zones',action='createZone',zoneType='stockpile',rect=rect)
         elif kind=='floor':p.call('jawa/set_terrain_batch',ops='WoodPlankFloor:'+rect,layer='top')
-        elif kind=='sown':
-            reply=p.call('jawa/ordered_job',pawnId=worker,jobDef='Sow',targetAX=c[0],targetAZ=c[1],plantDef='Plant_Rice',waitTicks=0)
-            G.need(reply.get('accepted') is True,'actual sown-neighbor order refused')
-            for _ in range(20):
-                p.advance(300)
-                if _facts(p,[c])[0]['sown'] is True:break
-            else:raise G.Unmeasured('original worker did not actually sow protected neighbor')
+        elif kind=='sown':_sow_neighbor(p,worker,c)
         else:_plant(p,'Plant_TreeOak',c)
     p.call('jawa/set_forbidden',rect=','.join(map(str,bay['rect'])),forbidden=False);p.call('jawa/map_commit')
     return dict(name=bay['name'],rect=list(bay['rect']),map=base['map'],wind=wind,arms=arms,emitters=emitters,creep_ids=creepids,creep_guards=guards,

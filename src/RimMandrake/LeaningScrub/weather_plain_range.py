@@ -102,11 +102,12 @@ def audio(path):
     return reading(r['outcome'],r)
 
 
+import cast_capability as CAP
 class Port:
     def __init__(self,session):self.s=session;self.phases=[]
     def call(self,tool,**args):
         if tool=='jawa/mod_settings_field' and args.get('action') in ('set','revert'):args['driver']=self.s.id
-        r=self.s._look(tool,**args)
+        r=CAP.look(self,self.s,tool,args) # a backstory-disabled skill or work type is repaired once, with evidence
         need(isinstance(r,dict) and r.get('success') is True,tool+' refused: '+str(r))
         return r
     def native(self,ids=(),map_id=None):
@@ -161,6 +162,25 @@ def _lean_defs():
     return [x.text for x in ext.find('leanPlants')]
 
 
+def _polluted_only(name):
+    """True when the mod's plant def `name` grows only on polluted ground (<pollution>PollutedOnly</pollution>)."""
+    for path in sorted((HERE/'Defs').rglob('*.xml')):
+        for node in ET.parse(path).getroot().iter('ThingDef'):
+            if node.findtext('defName')==name:return (node.findtext('plant/pollution') or '').strip()=='PollutedOnly'
+    return False
+
+
+def _plant_lean(port,x,z):
+    """One 3x3 plot per lean plant along +x from (x,z). A generated map can put a plot on Sand (fertility 0.1;
+    RM_Grellbush needs 0.7), so every plot is Soil first; a polluted-only plant (RM_Grellspine) refuses clean soil, so
+    its own plot is polluted too (both refusals seen on Steve1, 2026-12-13)."""
+    for i,name in enumerate(_lean_defs()):
+        rect=f'{x+i*4},{z},3,3'
+        port.call('jawa/set_terrain_batch',ops='Soil:'+rect,layer='top')
+        if _polluted_only(name):port.call('jawa/set_pollution',rect=rect,polluted=True)
+        port.call('jawa/set_plants',ops=f'{name}:{rect}',growth=1.,density=1.,clearFirst=False)
+
+
 def _geometry_stage(port):
     """Create geometry maps before the range save, never during a reader.
 
@@ -177,13 +197,16 @@ def _geometry_stage(port):
             r=port.call('jawa/world_tile_map_generate',tile=tile,biome='RM_LeaningScrub',sizeX=100,sizeZ=100,_rimBridgeTimeoutMs=600000)
             need(r.get('wasAlreadyGenerated') is False and type(r.get('mapId')) is int,'geometry tile already has a map or identity unread')
             port.call('jawa/set_current_map',mapId=r['mapId'])
-            for i,name in enumerate(_lean_defs()):port.call('jawa/set_plants',ops=f'{name}:{20+i*4},50,3,3',growth=1.,density=1.,clearFirst=False)
+            # A generated Scrub map brings native flight-capable wildlife (RM_Shirrel, RSW_Strill on Steve1, 2026-12-13);
+            # no range clock may run beside a flyer, so the stage removes them from its own new map, as Sweetline's does.
+            cleanup=FLIGHTS.prune_current(port,r['mapId'])
+            _plant_lean(port,20,50)
             actual=port.native();need(actual['tile']==tile,'generated geometry map tile differs')
             import range_maps
             try:map_record=range_maps.identity('wind_'+str(tile)+'_'+label,port.call('jawa/map_info'))
             except ValueError as ex:raise Unmeasured(str(ex)) from ex
             need(map_record['mapId']==actual['map'] and map_record['tile']==tile,'native geometry map identity channels disagree')
-            rec=dict(actual,map_label=label,range_map=map_record)
+            rec=dict(actual,map_label=label,range_map=map_record,flight_cleanup=cleanup)
             # The first map of tile A is read before being dropped; its independent
             # second generation survives inside the single subsequently saved world.
             if tile==tiles[0] and label=='first':
@@ -226,15 +249,17 @@ def stage(session,bay):
     p.call('jawa/set_roof_batch',ops=f'RoofConstructed:{x+17},{z+127},7,7')
     made=session.stage(cast=cast,terrain=dict(weather_soil=dict(terrain='Soil',rect=(x+1,z+1,w-2,h-2))))
     ids={k:_one(v) for k,v in made.items() if k in cast}
-    for pid in ids.values():
-        for need_name in ('Food','Rest'):p.call('jawa/pawn_need',pawn=pid,action='need',need=need_name,level=1.)
+    for k,pid in ids.items():
+        # A mechanoid has no Food or Rest need, only MechEnergy (jawa/pawn_need refused Food on Mech_Lancer, Steve1 2026-12-13).
+        for need_name in (('MechEnergy',) if cast[k]['kind'].startswith('Mech_') else ('Food','Rest')):
+            p.call('jawa/pawn_need',pawn=pid,action='need',need=need_name,level=1.)
     for k,pid in ids.items():
         if k=='weather_person' or k in ('weather_inside','weather_outside'):p.call('jawa/set_draft',pawnId=pid,drafted=True)
     p.call('jawa/pen_pin',pawns=','.join(ids.values()),includeHumanlike=True,restore=False,ticks=600000)
     # Explicit identity persistence preconditions, not an assumed native ThingID promise.
     defs=p.call('jawa/get_defs',defs=';'.join('ThingDef/'+n for n in ('RM_Fuzzrunner','RM_Fuzzviper','Human','Mech_Lancer')),fields='saveCompressible',limit=4)
     need(len(defs.get('defs',[]))==4 and all(r.get('found') is True and r.get('fields',{}).get('saveCompressible') is False for r in defs['defs']),'identity-bearing fixture defs not proven noncompressible')
-    for i,name in enumerate(_lean_defs()):p.call('jawa/set_plants',ops=f'{name}:{x+90+i*4},{z+130},3,3',growth=1.,density=1.,clearFirst=False)
+    _plant_lean(p,x+90,z+130)
     p.call('jawa/map_commit')
     return dict(name=bay['name'],rect=list(bay['rect']),map=native['map'],tile=native['tile'],ids=ids,arms=arms,geometry=geometry,
                 range_maps=[row['range_map'] for row in geometry if not row.get('dropped_before_save')],

@@ -80,6 +80,32 @@ class Sweetline(unittest.TestCase):
         with patch.object(self.M,'Port',return_value=port),patch.object(self.M.E,'_shell') as shell:
             with self.assertRaises(self.M.G.Unmeasured):self.M.stage(SimpleNamespace(game='offline'),dict(name='sweet',rect=[0,0,224,224]))
         shell.assert_not_called()
+    def test_adult_age_accepts_an_older_animal_and_refuses_other_faults(self):
+        """Steve1, 2026-12-13: set_pawn_age answered FORWARD-ONLY for a 9-year-old asked to be 1.33; that animal is already adult."""
+        from types import SimpleNamespace
+        replies=[]
+        session=SimpleNamespace(_look=lambda tool,**kw:replies.pop(0))
+        port=SimpleNamespace(s=session)
+        replies[:]=[dict(success=False,message='DebugSetAge is FORWARD-ONLY - ... Pawn is 9, you asked for 1.3333.')]
+        self.assertEqual(self.M._age_adult(port,'a',1.3333),'already older')
+        replies[:]=[dict(success=True)]
+        self.assertEqual(self.M._age_adult(port,'a',1.3333),'aged')
+        replies[:]=[dict(success=False,message='Age out of range')]
+        with self.assertRaises(self.M.G.Unmeasured):self.M._age_adult(port,'a',1.3333)
+    def test_food_stack_op_is_an_integer_count(self):
+        """Steve1, 2026-12-13: read_paths gave Kibble stackLimit 75.0 and spawn_batch refused 'Kibble:109,21,75.0'."""
+        self.assertEqual(self.M._stack_op('Kibble',[109,21],75.0),'Kibble:109,21,75')
+        for bad in (75.5,0,None,'75'):
+            with self.assertRaises(self.M.G.Unmeasured):self.M._stack_op('Kibble',[109,21],bad)
+    def test_stage_never_rebuilds_the_range_perimeter(self):
+        """Steve1, 2026-12-13: the range already walls every bay rect (scene_range.wall_cells); a second shell on the
+        same ring made 0 of 890 walls and stopped the range STAGING_FAULT."""
+        import ast
+        tree=ast.parse(self.M.__loader__.get_source(self.M.__name__))
+        stage=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='stage')
+        for call in ast.walk(stage):
+            if isinstance(call,ast.Call) and ast.unparse(call.func).endswith('_shell'):
+                self.assertNotEqual(ast.unparse(call.args[2]),'rect',ast.unparse(call))
     def test_stage_selects_open_bay_workers_outside_scratch_shells(self):
         from unittest.mock import patch
         from types import SimpleNamespace

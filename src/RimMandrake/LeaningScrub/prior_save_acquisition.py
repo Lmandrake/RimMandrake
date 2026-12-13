@@ -10,6 +10,9 @@ from loaded_payload_protocol import need
 OFFICIAL=frozenset(('ludeon.rimworld','ludeon.rimworld.royalty','ludeon.rimworld.ideology','ludeon.rimworld.biotech','ludeon.rimworld.anomaly','ludeon.rimworld.odyssey'))
 INSTRUMENTATION=frozenset(('brrainz.harmony','brrainz.rimbridgeserver','ray1203.simplecamerasetting','void.charactereditor','owlchemist.cherrypicker'))
 BASE=OFFICIAL|INSTRUMENTATION
+# A bridge load reads the saved ticksGame plus one engine load tick (saved 1 -> 2, 4503 -> 4504; Steve1, 2026-12-13).
+# Any other post-load clock means game time ran during the addition, or no load happened.
+LOAD_TICKS=1
 
 
 def digest(path):
@@ -92,12 +95,43 @@ def acquire_disposable(source,destination):
     return copied
 
 
-def source_identity_faults(original,current,rows):
+def _def_fields(session,names):
+    names=sorted(set(names));out={}
+    for start in range(0,len(names),200):
+        batch=names[start:start+200]
+        reply=_call(session,'jawa/get_defs',defs=';'.join('ThingDef/'+n for n in batch),fields='category,passability',limit=200)
+        rows=reply.get('defs') or [];need(not reply.get('malformed') and len(rows)==len(batch) and all(r.get('found') for r in rows),'native def fields unread: '+','.join(batch))
+        out.update({r['defName']:r['fields'] for r in rows})
+    return out
+
+
+def load_wiped_filth(session,original,rows):
+    """-> {ThingID: covering defs} of serialized filth the engine itself wiped on load.
+
+    Map.FinalizeLoading spawns compressed chunks and buildings after full-saved filth with WipeMode.FullRefund, and
+    GenSpawn.SpawningWipes wipes filth under any thing whose passability is not Standable. Only a filth whose live cell
+    now holds such a thing is excused; any other missing object stays a fault in source_identity_faults."""
+    present={r['id'] for r in rows};missing=[t for t in original['things'] if t['id'] not in present]
+    if not missing:return {}
+    fields=_def_fields(session,[t['def_'] for t in missing]);out={}
+    for thing in missing:
+        if fields[thing['def_']].get('category')!='Filth':continue
+        cell=_call(session,'rimworld/get_cell_info',x=thing['x'],z=thing['z']).get('cell') or {}
+        here=[t.get('defName') for t in cell.get('things') or [] if t.get('defName')]
+        need(cell.get('x')==thing['x'] and cell.get('z')==thing['z'],'native cell unread for missing filth '+thing['id'])
+        cover=_def_fields(session,here) if here else {}
+        blocking=sorted(n for n,f in cover.items() if f.get('category')!='Filth' and f.get('passability')!='Standable')
+        if blocking:out[thing['id']]=blocking
+    return out
+
+
+def source_identity_faults(original,current,rows,engine_wiped=()):
     bad=[]
     try:
         need(current['mapId']==original['mapId'] and [current['sizeX'],current['sizeZ']]==original['size'],'actual original source map identity/size changed')
         actual={r['id']:r for r in rows};need(len(actual)==len(rows),'duplicate actual native ThingID')
         for expected in original['things']:
+            if expected['id'] in engine_wiped and expected['id'] not in actual:continue
             row=actual.get(expected['id']);need(row is not None,'original serialized native ThingID missing: '+expected['id'])
             need(row.get('def')==expected['def_'] and row.get('x')==expected['x'] and row.get('z')==expected['z'] and row.get('stackCount',1)==expected['stackCount'],'original native object changed: '+expected['id'])
     except (KeyError,ValueError,TypeError) as error:bad.append(str(error))
@@ -134,7 +168,9 @@ def preparation_plan(game,output):
 
 def _call(session,tool,**args):
     reply=session._look(tool,**args)
-    need(isinstance(reply,dict) and reply.get('success') is True,'native prior-save transport refused '+tool+': '+str(reply));return reply
+    # A tool with no payload `success` (rimworld/get_game_info) is judged by its completed envelope alone.
+    ok=isinstance(reply,dict) and (reply.get('success') is True or ('success' not in reply and (reply.get('operation') or {}).get('Success') is True))
+    need(ok,'native prior-save transport refused '+tool+': '+str(reply));return reply
 
 
 def _native_file(session,name):
@@ -233,7 +269,7 @@ def add_to_loaded_small(session,record,output):
     guard=Guard(context,'prior_unmodded_addition');error=None
     try:
         reload_source(session,source['saveName'])
-        actual=_identities(session);source_original=source['original'];need(actual['game']['ticksGame']==source_original['tick'],'original source clock changed during actual LS addition')
+        actual=_identities(session);source_original=source['original'];need(actual['game']['ticksGame']==source_original['tick']+LOAD_TICKS,'original source clock changed during actual LS addition')
         original_map=actual['map']['mapId'];identity_rows=[]
         map_error=None
         try:
@@ -241,8 +277,9 @@ def add_to_loaded_small(session,record,output):
                 _call(session,'jawa/set_current_map',mapId=original['mapId'])
                 current=_call(session,'jawa/map_info');things=_call(session,'jawa/list_things',includePawns=True,limit=2147483647)
                 need(things.get('isCompleteList') is True,'actual original-map identity census truncated')
-                faults=source_identity_faults(original,current,things['things']);need(not faults,'; '.join(faults))
-                identity_rows.append(dict(original_map=original['mapId'],current=current,things=things))
+                wiped=load_wiped_filth(session,original,things['things'])
+                faults=source_identity_faults(original,current,things['things'],wiped);need(not faults,'; '.join(faults))
+                identity_rows.append(dict(original_map=original['mapId'],current=current,things=things,engine_load_wiped=wiped))
         except BaseException as ex:map_error=ex;raise
         finally:
             try:_call(session,'jawa/set_current_map',mapId=original_map)

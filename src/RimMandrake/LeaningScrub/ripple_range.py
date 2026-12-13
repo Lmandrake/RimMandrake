@@ -98,7 +98,7 @@ def stage(session,bay):
         ids={role:_id(made['ripple_'+role]) for role in ('observer',*centers)}
         m=dict(name=bay['name']+'.ripple',home=home,rect=[0,0,250,250],map=identity['mapId'],tile=tile,size=[250,250],ids=ids,max_body=roster['max_body'],roster=roster,chosen=chosen,swimmer=swimmer,centers=centers,flight_cleanup=flight,range_maps=[identity],bay_pawns=list(ids.values()))
         p=Port(session,m)
-        p.call('jawa/pawn_gear',pawn=ids['observer'],action='equip',**{'def':'Gun_BoltActionRifle'})
+        p.call('jawa/pawn_gear',pawn=ids['observer'],action='equip',**{'def':'Bow_Recurve'}) # The hunter's ranged weapon: every gun of the bolt-action class is cut on the shipped Cherry Picker list.
         for pid in ids.values():
             for field in ('Food','Rest'):p.call('jawa/pawn_need',pawn=pid,action='need',need=field,level=1.)
             p.pin(pid)

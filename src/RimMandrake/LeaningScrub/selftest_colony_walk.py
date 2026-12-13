@@ -549,6 +549,70 @@ class LockedEntry(unittest.TestCase):
         with self.assertRaises(RuntimeError):self.execute('omitted_reload')
 
 
+class CastCapability(unittest.TestCase):
+    """A random cast colonist's backstory can disable a skill or work type that a scene needs (Steve1, 2026-12-13:
+    ChildStar74 disabled Hauling; another cast pawn had Plants disabled). The port must give that pawn two vanilla
+    backstories that disable no work, retry once, and keep the swap as evidence; an unrelated refusal stays a refusal."""
+    def session(self,disabled):
+        calls=[]
+        class S:
+            id='cap.protocol'
+            def _look(self,tool,**kw):
+                calls.append((tool,kw))
+                if tool=='jawa/set_pawn_backstory':disabled.clear();return dict(success=True,childhood=kw['childhood'],adulthood=kw['adulthood'])
+                if tool=='jawa/set_pawn_skill':
+                    if kw['skill'] in disabled:return dict(success=False,message="Skill '%s' is TOTALLY DISABLED on this pawn by backstory, trait or gene."%kw['skill'])
+                    return dict(success=True,level=kw['level'])
+                if tool=='jawa/set_work_priority':
+                    if kw['workType'] in disabled:return dict(success=False,details=dict(disabledWorkTypes=[kw['workType']]))
+                    return dict(success=True,readBack=kw['priority'])
+                return dict(success=False,message='unknown')
+        return S(),calls
+    def test_disabled_skill_and_work_are_repaired_once_with_evidence(self):
+        for tool,args,word in (('jawa/set_pawn_skill',dict(pawn='p1',skill='Plants',level=20),'Plants'),
+                               ('jawa/set_work_priority',dict(pawnId='p1',workType='Hauling',priority=1),'Hauling')):
+            with self.subTest(tool=tool):
+                session,calls=self.session({word})
+                port=R.Port(session)
+                reply=port.call(tool,**args)
+                self.assertIs(reply.get('success'),True)
+                self.assertEqual([c[0] for c in calls],[tool,'jawa/set_pawn_backstory',tool])
+                self.assertEqual(len(port.capability_fixes),1)
+                self.assertEqual(port.capability_fixes[0]['pawn'],'p1')
+    def test_every_base_port_repairs_a_disabled_work_type(self):
+        """Steve1, 2026-12-13: the ripple observer's backstory disabled Hunting, and ripple's Port (via loaded_payload_range
+        and fire_accountability_range) lacked the swap, so the range stopped UNRUN. Every base scene Port repairs it."""
+        import importlib
+        for name in ('fire_accountability_range','weather_plain_range','loaded_payload_range','ripple_range'):
+            with self.subTest(port=name):
+                module=importlib.import_module(name);session,calls=self.session({'Hunting'})
+                port=module.Port(session,dict(rect=[0,0,1,1])) if name=='ripple_range' else module.Port(session,[0,0,1,1]) if name=='loaded_payload_range' else module.Port(session)
+                reply=port.call('jawa/set_work_priority',pawnId='p1',workType='Hunting',priority=1)
+                self.assertEqual(reply.get('readBack'),1)
+                self.assertEqual([c[0] for c in calls],['jawa/set_work_priority','jawa/set_pawn_backstory','jawa/set_work_priority'])
+                self.assertEqual(len(port.capability_fixes),1)
+    def test_stall_forms_worker_census_follows_the_repairing_skill_writes(self):
+        """Steve1, 2026-12-13: stall_forms_range read the worker's skills, found Plants or Crafting disabled and stopped
+        UNRUN before its set_pawn_skill writes (which repair the backstory through the Port) could run."""
+        import os
+        text=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stall_forms_range.py')).read()
+        write=text.index("P.checked(port,'jawa/set_pawn_skill',pawn=m['worker']");census=text.index("'generated worker cannot perform real harvesting/tailoring'")
+        self.assertLess(write,census)
+    def test_other_refusals_and_trait_locks_are_not_hidden(self):
+        session,calls=self.session(set())
+        port=R.Port(session)
+        self.assertIs(port.call('jawa/set_pawn_skill',pawn='p1',skill='Plants',level=99).get('success'),True)
+        class Locked:
+            id='cap.locked'
+            def _look(self,tool,**kw):
+                calls.append(tool)
+                if tool=='jawa/set_pawn_backstory':return dict(success=True)
+                return dict(success=False,message="Skill 'Plants' is TOTALLY DISABLED on this pawn by backstory, trait or gene.")
+        port=R.Port(Locked());calls.clear()
+        self.assertIs(port.call('jawa/set_pawn_skill',pawn='p2',skill='Plants',level=20).get('success'),False)
+        self.assertEqual(calls,['jawa/set_pawn_skill','jawa/set_pawn_backstory','jawa/set_pawn_skill'])
+
+
 def main():
     class Result(unittest.TextTestResult):
         def __init__(self,*args,**kwargs):super().__init__(*args,**kwargs);self.subcases=0

@@ -29,6 +29,12 @@ def boolean(value):
     need(str(value).lower() in ('true','false'),'actual boolean unread: '+str(value));return str(value).lower()=='true'
 
 
+def hidden(fields):
+    # jawa/get_defs answers '(no such field)' for a def type that has no `hidden` field: such a def cannot be hidden.
+    value=fields.get('hidden',False)
+    return False if value=='(no such field)' else boolean(value)
+
+
 class Port(P.Port):
     def __init__(self,session,rect):super().__init__(session);self.rect=rect
     def advance(self,ticks,until=None):
@@ -113,7 +119,7 @@ def loaded_manifest(port):
     need(loaded.get('packageIds'),'actual loaded composition absent')
     fields={r['defName']:r.get('fields',{}) for r in shipped if r.get('found') is True}
     missing=[r['defType']+'/'+r['defName'] for r in shipped if r.get('found') is not True]
-    model['texts']={n+'.description':str(r.get('description') or '') for n,r in fields.items() if not boolean(r.get('hidden',False))}
+    model['texts']={n+'.description':str(r.get('description') or '') for n,r in fields.items() if not hidden(r)}
     model['texts']['About.xml']=V._about_text()
     probes=list(dict.fromkeys([V.ALIAS_CONTROL]+preservation['aliases']+preservation['tombstones']+preservation['products']))
     bans=port.defs(probes,'label')
@@ -452,7 +458,7 @@ def cuts(port,manifest,baseline):
     V=validation();port.reload(baseline)
     tree=port.defs(['ThingDef/'+V.TREE],'comps,thingClass')[0];gen=port.defs(['GenStepDef/RM_ScrubInjections'],'genStep',deep=True)[0]
     need(tree.get('found') and gen.get('found'),'actual retained tree/genstep missing')
-    defs=port.defs(list(V.SHIPPED),'description,label,hidden');texts={r['defName']:r.get('fields',{}).get('description','') for r in defs if r.get('found') and not boolean(r.get('fields',{}).get('hidden',False))};texts['About.xml']=V._about_text()
+    defs=port.defs(list(V.SHIPPED),'description,label,hidden');texts={r['defName']:r.get('fields',{}).get('description','') for r in defs if r.get('found') and not hidden(r.get('fields',{}))};texts['About.xml']=V._about_text()
     thing=port.field(manifest['vaporator'],'Position');x,z,w,h=manifest['rect'];rect=f'{x+96},{z+12},9,9'
     before=port.call('jawa/get_terrain_batch',rects=rect);port.advance(LIMIT);after=port.call('jawa/get_terrain_batch',rects=rect)
     faults=V._cut_offences(tree['fields'],gen['fields'],texts,before.get('ops'),after.get('ops'))

@@ -410,9 +410,22 @@ def t_stage_once_restore_exactly():
     t.test_whole_reader_keeps_original_cancellation_when_baseline_restore_fails()
 
 
+def t_stamping_herd_is_cast_wild():
+    """Steve1, 2026-12-13: the scene library's cast faction defaults to 'player'; the herd came out tame (wild False) and
+    the stage stopped 'herd not marker-bound/available'. The stampers are cast with faction 'none'."""
+    import ast
+    src=open(__file__.replace('selftest_fire_family_range.py','fire_family_range.py')).read()
+    found=False
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node,ast.keyword) and node.arg=='fire_herd' and isinstance(node.value,ast.Call):
+            kw={k.arg:k.value for k in node.value.keywords};found=True
+            assert isinstance(kw.get('faction'),ast.Constant) and kw['faction'].value=='none','fire_herd faction: '+(ast.unparse(kw['faction']) if 'faction' in kw else 'default player')
+    assert found,'fire_herd cast not found'
+
+
 def main():
     try:
-        for test in (t_saved_native_maker_context,t_shared_property_consumer,t_native_bias_and_stamping,t_stage_once_restore_exactly):test()
+        for test in (t_saved_native_maker_context,t_shared_property_consumer,t_native_bias_and_stamping,t_stage_once_restore_exactly,t_stamping_herd_is_cast_wild):test()
     except Exception:
         import traceback
         traceback.print_exc()

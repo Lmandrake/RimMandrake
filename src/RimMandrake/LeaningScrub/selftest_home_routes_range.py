@@ -198,6 +198,15 @@ class Protocol(unittest.TestCase):
             with self.subTest(kind=kind),self.assertRaises(self.P.Unmeasured):
                 R.stage(StageSession(kind),dict(name='home_routes_expedition',rect=[50,50,*R.SIZE]))
 
+    def test_stage_gives_a_hauling_disabled_actor_a_neutral_backstory(self):
+        import home_routes_range as R
+        fake=StageSession('dumb_labor')
+        staged=R.stage(fake,dict(name='home_routes_expedition',rect=[50,50,*R.SIZE]))
+        stories=[a for t,a in fake.calls if t=='jawa/set_pawn_backstory']
+        self.assertEqual([(a['pawn'],a['childhood'],a['adulthood']) for a in stories],[('Colonist101','UrbworldUrchin61','Colonist97')])
+        self.assertEqual(staged['manifest']['capability_fixes'][0]['pawn'],'Colonist101')
+        self.assertEqual([],[a for t,a in StageSession().calls if t=='jawa/set_pawn_backstory'])
+
     def test_native_port_reads_the_actual_returned_trace(self):
         import home_routes_range as R
         import tempfile
@@ -235,7 +244,7 @@ class Protocol(unittest.TestCase):
 class StageSession:
     """Authored setup readbacks only: no job, movement or AI simulation."""
     id='offline_protocol'
-    def __init__(self,fault=None):self.calls=[];self.stages=0;self.fault=fault;self.plants={}
+    def __init__(self,fault=None):self.calls=[];self.stages=0;self.fault=fault;self.plants={};self.backstory=None
     def stage(self,**args):
         from types import SimpleNamespace
         self.stages+=1
@@ -252,7 +261,13 @@ class StageSession:
             else:reply.update(things=[dict(id='Thicket'+args['rect'],stackCount=1)])
         elif tool=='jawa/map_zones':reply.update(created='Stockpile1',refusedCount=0)
         elif tool=='jawa/storage_settings':reply.update(allowedCountAfter=0 if self.fault=='failed_storage' else 1,refused=[])
-        elif tool=='jawa/set_work_priority':reply['readBack']=1
+        elif tool=='jawa/set_work_priority':
+            # A child-star childhood disables dumb labor: the live bridge refuses Hauling (Steve1, 2026-12-13).
+            if self.fault=='dumb_labor' and args['pawnId']=='Colonist101' and not self.backstory:
+                return dict(success=False,message="SetPriority silently refuses: 'Hauling' is DISABLED for this pawn",details=dict(disabledWorkTypes=['Hauling','Cleaning']))
+            reply['readBack']=1
+        elif tool=='jawa/set_pawn_backstory':
+            self.backstory=args;reply.update(disabledWorkTypes=[])
         elif tool=='jawa/read_paths':
             value=(False if self.fault=='unarmed_loaded_thicket' else True) if args.get('path','').endswith('avoidRoutine') else .5 if args.get('path','').endswith('minGrowth') else 99 if self.fault=='wrong_loaded_threshold' else 1.5
             reply['values']=[dict(state='ok',v=value)]

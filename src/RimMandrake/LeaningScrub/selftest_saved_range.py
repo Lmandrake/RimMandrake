@@ -6,6 +6,30 @@ from unittest.mock import patch
 import saved_range as R
 
 class SavedRange(unittest.TestCase):
+    def test_stage_hands_the_scene_library_cells_as_tuples(self):
+        """Steve1, 2026-12-13: the library refuses a list cell ('at is a cell (x, z) ... not [20, 24]') and a list rect;
+        the scene modules build cells as lists. Every scene's staging goes through one tuple conversion."""
+        seen=[]
+        class Session:
+            def stage(self,**kw):seen.append(kw);return {}
+        session=Session()
+        class Module:
+            @staticmethod
+            def stage(session,bay):
+                session.stage(cast={'a':dict(kind='Colonist',at=[20,24])},things={'w':dict(thing='Wall',at=[[1,2],(3,4)]),'t':dict(thing='Wall',at=(5,6))},
+                    terrain={'soil':dict(terrain='Soil',rect=[1,2,3,4])})
+                return dict(bay_pawns=[])
+        class Port:
+            def __init__(self,*a):pass
+            def map(self):return dict(mapId=1)
+        with patch.object(R,'_module',return_value=Module),patch.object(R.PAYLOAD,'Port',Port),patch.object(R.PAYLOAD,'_identity',return_value={}),\
+             patch.object(R.FLIGHTS,'prune_owned',return_value={}),patch.object(R.FLIGHTS,'census',return_value={}),patch.object(R,'owned_records',return_value=[]),\
+             patch.dict('sys.modules',range_maps=type('M',(),{'inputs':staticmethod(lambda spec:{})})),patch.object(R,'_spec',return_value={}):
+            R.stage(session,dict(name='weather_plain',rect=[0,0,10,10]))
+        kw=seen[0]
+        self.assertEqual(kw['cast']['a']['at'],(20,24));self.assertEqual(kw['things']['w']['at'],[(1,2),(3,4)]);self.assertEqual(kw['things']['t']['at'],(5,6))
+        self.assertEqual(kw['terrain']['soil']['rect'],(1,2,3,4))
+        self.assertFalse('stage' in vars(session),'the conversion must not outlive the scene stage')
     def test_merge_keeps_every_independent_fault_and_missing_evidence(self):
         rows=R.merge(dict(b=dict(value='PASS',evidence={'original':1})),dict(b=dict(value='FAIL',evidence={'fault':'wrong native result'})))
         self.assertEqual(rows['b']['value'],'FAIL');self.assertEqual(len(rows['b']['evidence']),2)
@@ -86,6 +110,22 @@ class SavedRange(unittest.TestCase):
                 result=R.prepare(session,spec)
             self.assertEqual(order,['gate','install','actual add']);self.assertEqual(install.call_args.args[:2],(session,record));self.assertEqual(addition.call_args.args[:2],(session,installed))
             self.assertEqual(result['prior_addition'],raw)
+
+    def test_prior_transport_reads_the_real_get_game_info_shape_and_still_refuses_failures(self):
+        # rimworld/get_game_info carries no payload `success`; only its envelope says Completed (measured on Steve1, 2026-12-13).
+        import prior_save_acquisition as A
+        from types import SimpleNamespace
+        info=dict(status='game_loaded',ticksGame=2,mapCount=1,selectedPawns=[],operation=dict(Status='Completed',Success=True))
+        self.assertEqual(A._call(SimpleNamespace(_look=lambda tool,**k:info),'rimworld/get_game_info'),info)
+        for bad in (dict(success=False,operation=dict(Success=True)),dict(ticksGame=2),dict(ticksGame=2,operation=dict(Success=False)),None):
+            with self.assertRaises(ValueError):A._call(SimpleNamespace(_look=lambda tool,**k:bad),'rimworld/get_game_info')
+
+    def test_payload_hidden_reads_a_def_type_without_the_field_as_shown(self):
+        # jawa/get_defs answers '(no such field)' for `hidden` on all 136 shipped defs (Steve1, 2026-12-13).
+        import loaded_payload_range as L
+        self.assertFalse(L.hidden({'hidden':'(no such field)'}));self.assertFalse(L.hidden({}));self.assertTrue(L.hidden({'hidden':'True'}))
+        for bad in ({'hidden':'maybe'},{'hidden':None}):
+            with self.assertRaises(ValueError):L.hidden(bad)
 
     def test_payload_floors_and_raw_native_readings_survive_bar_binding(self):
         observations={k:dict(outcome='PASS',faults=[],original=k) for k in ('native_cast','cuts','settings','hatch','acoustic','persistence','runtime','visual','recovery','payload')}
@@ -286,10 +326,12 @@ def t_no_owner_flight_acceptance():
     t=SavedRange();t.test_deferred_scope_is_preserved_without_acceptance_or_guessed_authority();t.test_no_grounded_fact_can_become_a_prohibited_flight_pass();t.test_generator_excludes_remapped_owner_flights_but_retains_grounded_shared_bars()
 
 def main():
-    cases=len(unittest.defaultTestLoader.getTestCaseNames(SavedRange))
-    try:
-        for test in (t_composition_readings,t_original_map_and_lifecycle,t_grounded_native_bound,t_no_owner_flight_acceptance):test()
-    except BaseException:
-        import traceback;traceback.print_exc();print('saved range composition worst=1 faults; limit=0; cases='+str(cases));return 1
-    print('saved range composition worst=0 faults; limit=0; cases='+str(cases));return 0
+    # The count printed is the count run: the SavedRange cases ran nowhere before 2026-12-13 while main() printed their number.
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(SavedRange);cases=suite.countTestCases()+4
+    result=unittest.TextTestRunner().run(suite);worst=len(result.failures)+len(result.errors)
+    for test in (t_composition_readings,t_original_map_and_lifecycle,t_grounded_native_bound,t_no_owner_flight_acceptance):
+        try:test()
+        except BaseException:
+            import traceback;traceback.print_exc();worst+=1
+    print('saved range composition worst=%d faults; limit=0; cases=%d'%(worst,cases));return 1 if worst else 0
 if __name__=='__main__':raise SystemExit(main())

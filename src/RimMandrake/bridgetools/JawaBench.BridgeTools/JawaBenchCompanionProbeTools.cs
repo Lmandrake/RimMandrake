@@ -200,7 +200,8 @@ namespace JawaBench.BridgeTools
                 "INCLUDING private members and Harmony-patched instance getters (the getter runs, so a postfix is in the value), " +
                 "e.g. Plant.GrowthRateFactor_Temperature. Select by thingIds (comma ThingIDs), defName (comma list) and/or rect " +
                 "'x,z,w,h' on the CURRENT map; at least one is required (a whole-map read is refused). members = comma list, " +
-                "required. A member a thing does not have is listed under that row's missing[], never dropped; a getter that " +
+                "required; a dotted member (needs.food.FoodFallPerTick) walks one field or getter per segment, and a null part reads " +
+                "'null'. A member a thing does not have is listed under that row's missing[], never dropped; a getter that " +
                 "throws reads 'ERR <type>: <message>'. READ-ONLY.",
             ResultDescription = "success, rows[] (id, defName, x, z, className, values{name:text}, missing[]), matched, truncated, limit, ticksGame.")]
         // LIMIT (limit, 200): the danger is a reply that carries every thing on a map (inspect_string's note: a whole-map read
@@ -251,19 +252,31 @@ namespace JawaBench.BridgeTools
                     var missing = new List<string>();
                     foreach (string name in names)
                     {
-                        FieldInfo fi = null;
-                        for (Type tt = ty; tt != null && fi == null; tt = tt.BaseType) fi = tt.GetField(name, F | BindingFlags.DeclaredOnly);
-                        PropertyInfo pi = null;
-                        if (fi == null)
-                            for (Type tt = ty; tt != null && pi == null; tt = tt.BaseType)
-                            {
-                                PropertyInfo cand = tt.GetProperty(name, F | BindingFlags.DeclaredOnly);
-                                if (cand != null && cand.CanRead && cand.GetIndexParameters().Length == 0) pi = cand;
-                            }
+                        // A dotted member ('needs.food.FoodFallPerTick') walks one field or getter per segment from the
+                        // thing; a segment the current object's type lacks lists the whole name under missing[], and a
+                        // null part reads "null" (the rest of the path is not reached).
                         try
                         {
-                            if (fi != null) values[name] = ProbeRenderOwner(fi.GetValue(t));
-                            else if (pi != null) values[name] = ProbeRenderOwner(pi.GetValue(t, null));
+                            object cur = t;
+                            bool found = true;
+                            foreach (string seg in name.Split('.'))
+                            {
+                                if (cur == null) break;
+                                Type ct = cur.GetType();
+                                FieldInfo fi = null;
+                                for (Type tt = ct; tt != null && fi == null; tt = tt.BaseType) fi = tt.GetField(seg, F | BindingFlags.DeclaredOnly);
+                                PropertyInfo pi = null;
+                                if (fi == null)
+                                    for (Type tt = ct; tt != null && pi == null; tt = tt.BaseType)
+                                    {
+                                        PropertyInfo cand = tt.GetProperty(seg, F | BindingFlags.DeclaredOnly);
+                                        if (cand != null && cand.CanRead && cand.GetIndexParameters().Length == 0) pi = cand;
+                                    }
+                                if (fi != null) cur = fi.GetValue(cur);
+                                else if (pi != null) cur = pi.GetValue(cur, null);
+                                else { found = false; break; }
+                            }
+                            if (found) values[name] = ProbeRenderOwner(cur);
                             else missing.Add(name);
                         }
                         catch (Exception e)

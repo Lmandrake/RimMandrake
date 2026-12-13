@@ -75,12 +75,15 @@ def addition_faults(record):
         import prior_save_acquisition as A
         source=A.inspect_source(record['source']['path'])
         need(source['loadable'] and source['sha256']==record['source']['sha256'],'actual genuine prior source absent, changed or protected')
-        need(record['actual']['game']['ticksGame']==source['original']['tick'],'native original source clock changed during addition')
+        need(record['actual']['game']['ticksGame']==source['original']['tick']+A.LOAD_TICKS,'native original source clock changed during addition')
         expected={m['mapId']:m for m in source['original']['maps']};readings=record['original_identity_readings']
         need({r['original_map'] for r in readings}==set(expected) and len(readings)==len(expected),'one actual original source map was omitted/duplicated')
         for row in readings:
             need(row['things']['isCompleteList'] is True,'original native source census truncated')
-            bad+=A.source_identity_faults(expected[row['original_map']],row['current'],row['things']['things'])
+            wiped=row.get('engine_load_wiped') or {}
+            need(isinstance(wiped,dict) and all(isinstance(v,list) and v for v in wiped.values()),'engine load-wipe evidence unread')
+            need(all(t['def_'].startswith('Filth') for t in expected[row['original_map']]['things'] if t['id'] in wiped),'a non-filth object was excused as an engine load wipe')
+            bad+=A.source_identity_faults(expected[row['original_map']],row['current'],row['things']['things'],wiped)
         native=record['absent_field_defaults'];need(native['source']=='native_production_retention' and native['map']==record['actual']['map']['mapId'] and native['claim_refs']==[] and native['pending_refs']==[],'absent old LS claim fields did not initialize empty')
         need(native['economy']['active'] is False and native['economy']['events']==native['economy']['watched']==native['economy']['actors']==0 and native['economy']['transient_refs']==[],'new absent economy state did not initialize normally')
         need(native['native']['active'] is False and native['native']['events']==native['native']['watched']==native['native']['roles']==0,'new absent observation state did not initialize normally')

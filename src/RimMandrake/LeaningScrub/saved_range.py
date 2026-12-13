@@ -147,7 +147,40 @@ def prepare(session,spec):
     return dict(prior_addition=observed)
 
 
+def _cell(at):
+    if isinstance(at,list) and len(at)==2 and all(type(n) is int for n in at):return tuple(at)
+    if isinstance(at,list) and all(isinstance(c,(list,tuple)) and len(c)==2 for c in at):return [tuple(c) for c in at]
+    return at
+
+
+@contextlib.contextmanager
+def _tuple_cells(session):
+    # The scene library takes a cell only as a tuple (x, z) or a list of tuples, and a rect only as a tuple; the scene
+    # modules build cells as lists (Steve1, 2026-12-13: 'at is a cell (x, z) ... not [20, 24]'). One conversion here
+    # serves every scene; a value of any other shape is passed on for the library to refuse.
+    inner=getattr(session,'stage',None)
+    if inner is None:yield;return
+    own=vars(session).get('stage') if hasattr(session,'__dict__') else None
+    def stage(**kw):
+        for group in ('cast','things'):
+            if isinstance(kw.get(group),dict):kw[group]={k:(dict(v,at=_cell(v['at'])) if isinstance(v,dict) and 'at' in v else v) for k,v in kw[group].items()}
+        if isinstance(kw.get('terrain'),dict):
+            kw['terrain']={k:(dict(v,rect=tuple(v['rect'])) if isinstance(v,dict) and isinstance(v.get('rect'),list) else v) for k,v in kw['terrain'].items()}
+        return inner(**kw)
+    session.stage=stage
+    try:yield
+    finally:
+        if own is not None:session.stage=own
+        else:
+            try:del session.stage
+            except AttributeError:pass
+
+
 def stage(session,bay):
+    with _tuple_cells(session):return _stage(session,bay)
+
+
+def _stage(session,bay):
     name=bay['name'];module=_module(name)
     # Primary maps have already passed the driver's fresh-generation guard and
     # were emptied before the null. Validate exact native tile/size/ID again.

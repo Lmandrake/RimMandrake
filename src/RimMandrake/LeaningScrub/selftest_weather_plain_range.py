@@ -108,7 +108,7 @@ class StageSession:
     """Scripted bridge protocol, not simulated RimWorld decisions."""
     id='weather.stage.protocol'
     def __init__(self):
-        self.map=7;self.next_map=8;self.calls=[];self._aliases={};self.next_id=100;self.positions={}
+        self.map=7;self.next_map=8;self.calls=[];self._aliases={};self.next_id=100;self.positions={};self.flyers={}
         self.map_infos={7:dict(success=True,mapId=7,tile=18,tileValid=True,sizeX=250,sizeZ=250,mapBiome='RM_LeaningScrub')}
     def _look(self,tool,**args):
         self.calls.append((tool,copy.deepcopy(args)))
@@ -116,23 +116,36 @@ class StageSession:
         if tool=='jawa/world_tile_map_generate':
             self.map=self.next_map;self.next_map+=1
             self.map_infos[self.map]=dict(success=True,mapId=self.map,tile=args['tile'],tileValid=True,sizeX=args['sizeX'],sizeZ=args['sizeZ'],mapBiome=args['biome'])
+            self.flyers['Shirrel'+str(self.map)]=self.map
             return dict(success=True,wasAlreadyGenerated=False,mapId=self.map,mapIndex=self.map,tile=args['tile'])
         if tool=='jawa/set_current_map':self.map=args['mapId'];return dict(success=True)
         if tool=='jawa/static_call':
             if args['method']=='ProofLean':return dict(success=True,result='PASS east=0 west=20')
+            if args['type']=='RimMandrake.LeaningScrub.RM_LoadedMapFlights':
+                # A generated Scrub map brings native flight-capable wildlife (RM_Shirrel, RSW_Strill on Steve1, 2026-12-13).
+                maps=[dict(mapId=m,pawns=[dict(id=pid,flying=False,flight_capable=True) for pid,at in self.flyers.items() if at==m]) for m in self.map_infos]
+                return dict(success=True,result=json.dumps(dict(schema=1,source='native_loaded_map_flights',complete=True,tick=100,current_map=self.map,maps=maps)))
             r=native();r['map']=self.map;r['tile']=18 if self.map in (7,8,10) else 19
             r['lon']=40 if r['tile']==18 else -40
             r['pawns']=[dict(id=pid,x=self.positions[pid][0],z=self.positions[pid][1],roofed=pid==self._aliases.get('weather_inside'),dead=False,downed=False,mechanoid=pid==self._aliases.get('weather_mech'),hearing=1.,talking=1.,hediffs=[]) for pid in args['args'].split(',') if pid]
             return dict(success=True,result=json.dumps(r))
         if tool=='jawa/get_defs':
             return dict(success=True,defs=[dict(defName=d.split('/')[1],found=True,fields=dict(saveCompressible=False)) for d in args['defs'].split(';')])
+        if tool=='jawa/pawn_force_incapacitate' and args.get('action')=='vanish':
+            if self.flyers.pop(args['pawn'],None) is None:return dict(success=False,message='no such pawn')
+            return dict(success=True)
+        if tool=='jawa/map_drop':
+            self.flyers={pid:m for pid,m in self.flyers.items() if m!=args.get('mapIndex')};return dict(success=True)
         if tool=='jawa/make_empty_room':
             # Native make_empty_room calls GenDebug.ClearArea: every original
             # destroyable pawn already in this rectangle is actually destroyed.
             x,z,w,h=map(int,args['rect'].split(','))
             self.positions={pid:cell for pid,cell in self.positions.items() if not(x<=cell[0]<x+w and z<=cell[1]<z+h)}
             return dict(success=True)
-        if tool in {'jawa/set_plants','jawa/map_drop','jawa/make_empty_room','jawa/set_roof_batch','jawa/pawn_need','jawa/set_draft','jawa/pen_pin','jawa/map_commit'}:return dict(success=True)
+        if tool=='jawa/pawn_need' and args['pawn']==self._aliases.get('weather_mech') and args['need']!='MechEnergy':
+            # The live bridge refuses: "This pawn has no 'Food' need. It has: MechEnergy" (Steve1, 2026-12-13).
+            return dict(success=False,message="This pawn has no '%s' need. It has: MechEnergy"%args['need'])
+        if tool in {'jawa/set_plants','jawa/set_pollution','jawa/set_terrain_batch','jawa/map_drop','jawa/make_empty_room','jawa/set_roof_batch','jawa/pawn_need','jawa/set_draft','jawa/pen_pin','jawa/map_commit'}:return dict(success=True)
         raise AssertionError('unknown or undocumented stage tool: '+tool)
     def stage(self,**args):
         from types import SimpleNamespace
@@ -169,6 +182,19 @@ class StageProtocolTests(unittest.TestCase):
         self.assertEqual(1,sum(tool=='session.stage' for tool,args in session.calls))
         self.assertEqual([18,19,18],[args['tile'] for tool,args in session.calls if tool=='jawa/world_tile_map_generate'])
         self.assertEqual(7,session.map)
+    def test_main_bay_fills_only_needs_a_pawn_has_and_prepares_every_lean_plot(self):
+        session,data=self.staged()
+        needs=[(a['pawn'],a['need']) for t,a in session.calls if t=='jawa/pawn_need']
+        mech=data['ids']['weather_mech'];self.assertEqual([n for pid,n in needs if pid==mech],['MechEnergy'])
+        spine=W._lean_defs().index('RM_Grellspine');x=10+90+spine*4
+        rect='%d,%d,3,3'%(x,10+130)
+        self.assertIn(('jawa/set_pollution',rect),[(t,a.get('rect')) for t,a in session.calls])
+        self.assertIn(('jawa/set_terrain_batch','Soil:'+rect),[(t,a.get('ops')) for t,a in session.calls])
+    def test_geometry_maps_keep_no_flight_capable_wildlife(self):
+        session,data=self.staged()
+        self.assertEqual({},{pid:m for pid,m in session.flyers.items() if m in (9,10)})
+        vanished=[a['pawn'] for t,a in session.calls if t=='jawa/pawn_force_incapacitate']
+        self.assertEqual(sorted(vanished),['Shirrel10','Shirrel8','Shirrel9'])
     def test_scent_cases_reuse_originals_and_preserve_requested_geometry(self):
         session,data=self.staged()
         self.assertEqual(3,len({a['animal_alias'] for a in data['arms']}))
@@ -181,6 +207,32 @@ class StageProtocolTests(unittest.TestCase):
                 self.assertGreater(distance,0)
                 if arm['name'].startswith('upwind_'):self.assertLessEqual(distance,arm['range'])
                 if arm['name'] in ('beyond','beyond_4'):self.assertGreater(distance,arm['range'])
+    def test_geometry_pollutes_a_polluted_only_lean_plant_plot_before_planting(self):
+        # RM_Grellspine is PollutedOnly: jawa/set_plants refused all 9 clean-soil cells on Steve1 (2026-12-13).
+        self.assertTrue(W._polluted_only('RM_Grellspine'));self.assertFalse(W._polluted_only('RM_Fuzz'))
+        calls=[]
+        class Port:
+            def call(self,tool,**a):
+                calls.append((tool,a))
+                if tool=='jawa/map_info':return dict(success=True,mapId=1 if len(calls)<3 else 9,tile=5,sizeX=100,sizeZ=100,mapBiome='RM_LeaningScrub',tileValid=True)
+                if tool=='jawa/world_tile_map_generate':return dict(success=True,wasAlreadyGenerated=False,mapId=9,mapIndex=1)
+                if tool=='jawa/static_call' and a.get('type')=='RimMandrake.LeaningScrub.RM_LoadedMapFlights':
+                    return dict(success=True,result=json.dumps(dict(schema=1,source='native_loaded_map_flights',complete=True,tick=1,current_map=9,maps=[dict(mapId=9,pawns=[])])))
+                if tool=='jawa/static_call':return dict(success=True,result='{}')
+                return dict(success=True)
+            def native(self,map_id=None):return dict(tile=5,map=9)
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ,{'LSCRUB_WIND_TILES':'5,6'}),patch.object(W,'_lean_defs',return_value=['RM_Fuzz','RM_Grellspine']):
+            try:W._geometry_stage(Port())
+            except Exception:pass
+        # Each plot is painted Soil first: a generated map put RM_Grellbush (fertilityMin 0.7) on Sand (0.1) on Steve1.
+        tools=[(t,a.get('ops','')) for t,a in calls if t in ('jawa/set_pollution','jawa/set_plants','jawa/set_terrain_batch')]
+        first=tools[:5]
+        self.assertEqual([t for t,_ in first],['jawa/set_terrain_batch','jawa/set_plants','jawa/set_terrain_batch','jawa/set_pollution','jawa/set_plants'],tools)
+        self.assertEqual(first[0][1],'Soil:20,50,3,3');self.assertTrue(first[4][1].startswith('RM_Grellspine:24,50'),first)
+        pol=[a for t,a in calls if t=='jawa/set_pollution'][0];self.assertEqual((pol['rect'],pol['polluted']),('24,50,3,3',True))
+
     def test_missing_tile_pair_refuses_before_map_or_bay_mutation(self):
         from unittest.mock import patch
         for tiles in ('','18','18,18','not-a-tile,19'):

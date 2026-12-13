@@ -11,12 +11,16 @@ DISTURBS=['wind']
 INTERFERERS=['fire','hostile','downed','error','weather']
 READS_NEEDS=True
 
+import cast_capability as CAP
+
 
 class Port:
     def __init__(self,session,rect=None):self.session=session;self.rect=rect
+    ABLE=CAP.ABLE
     def call(self,tool,**args):
         if tool=='jawa/mod_settings_field' and args.get('action')=='set':args['driver']=self.session.id
-        return self.session._look(tool,**args)
+        return CAP.look(self,self.session,tool,args)
+    _disabled=staticmethod(CAP.disabled)
     def advance(self,ticks):
         W.require(0<ticks<=W.LIMIT,'invalid declared phase step')
         import loaded_map_flights

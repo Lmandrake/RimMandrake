@@ -75,9 +75,11 @@ class StageProtocol:
         if tool=='jawa/set_plants':
             kind,rect=args['ops'].split(':');x,z,_,_=map(int,rect.split(','));at=[x,z]
             old=next((r for r in self.plants.values() if r['at']==at),None)
-            if old:old['growth']=args['growth']
-            else:
-                identity='plant'+str(len(self.plants));path='none' if kind in ('RM_HollowVenomvine','RM_SleeperVenomvine') else 'marked' if kind in ('RM_WalkingVenomvine','RM_SwornVenomvine') else 'shared'
+            # Live set_plants refuses an occupied cell unless clearFirst (Steve1, 2026-12-13: 'blocked by venomvine thicket').
+            if old and not args.get('clearFirst'):return dict(success=False,planted=0,rejected=1,message='blocked by '+old['def_'])
+            if old:del self.plants[old['id']]
+            if True:
+                self.serial+=1;identity='plant'+str(self.serial);path='none' if kind in ('RM_HollowVenomvine','RM_SleeperVenomvine') else 'marked' if kind in ('RM_WalkingVenomvine','RM_SwornVenomvine') else 'shared'
                 self.plants[identity]=dict(id=identity,at=at,growth=args['growth'],def_=kind,properties=dict(free=1.2 if kind=='RM_HollowVenomvine' else None if kind=='RM_SleeperVenomvine' else .8,block=None if kind=='RM_SleeperVenomvine' else 1.5,min_growth=None if path=='none' else .2 if kind=='RM_SwornVenomvine' else .5,damage=None if path=='none' else 3.,path=path))
         if tool=='jawa/list_things':
             x,z,_,_=map(int,args['rect'].split(','));return dict(success=True,things=[r for r in self.plants.values() if r['at']==[x,z] and r['def_']==args['defName']])
@@ -188,12 +190,17 @@ class NativeContact(unittest.TestCase):
                         self._aliases[alias]=[r.id for r in rows] if many else rows[0].id;made[alias]=rows if many else rows[0]
                     return made
                 def run(self,**kw):raise AssertionError('never advance a flyer while staging')
-            session=Session();calls=[];forced=set()
+            session=Session();calls=[];forced=set();pinned=set()
             class Port:
                 def call(self,tool,**a):
                     calls.append((tool,a))
                     if tool=='jawa/pawn_force_incapacitate':session.pawns.pop(a['pawn'])
-                    if tool=='jawa/ordered_job':forced.add(a['pawnId']);return dict(success=True,accepted=True)
+                    if tool=='jawa/pen_pin':pinned.update(a['pawns'].split(','))
+                    if tool=='jawa/ordered_job':
+                        # Vanilla TryTakeOrderedJob answers true and keeps a pinned Wait that JobIsSameAs the ordered Wait
+                        # (Steve1, 2026-12-13): only an unpinned mobber takes the forced Wait.
+                        if a['pawnId'] not in pinned:forced.add(a['pawnId'])
+                        return dict(success=True,accepted=True)
                     if tool=='jawa/static_call' and a['type']==F.EDGE:
                         return dict(success=True,result=json.dumps(dict(schema=1,source='native_loaded_map_flights',complete=True,tick=0,current_map=1,maps=[dict(mapId=1,pawns=[dict(id=identity,flying=False,flight_capable=True) for identity in session.pawns])])))
                     return dict(success=True)
@@ -674,6 +681,12 @@ class NativeContact(unittest.TestCase):
         with patch.object(V,'_stage_hoard',return_value=dict(ready='separate native fixture census')),patch.object(V,'_stage_quench',return_value=dict(ready='separate cleaner policy census')),patch.object(V,'_stage_lure',return_value=dict(actors={})),patch.object(V,'_stage_weeper',return_value=dict(plots=[])),patch.object(V,'_stage_sworn',return_value=dict(worker='separate native capability test',foreign='independent_native_foreign')),patch.object(V,'_stage_crown_variant',return_value=dict(removed_from_main=True)):
             staged=V.stage(session,dict(name='vine_rooms',rect=[0,0,224,224]))
         self.assertEqual(len(staged['rooms']),16)
+        # Steve1, 2026-12-13: a cast Colonist can be a teenager (body 0.8 = the free threshold), which reads 'free', not
+        # 'thread'. Every human cohort actor is aged to an adult before the bands are read.
+        aged={a['pawn'] for t,a in session.calls if t=='jawa/set_pawn_age' and a.get('biologicalYears',0)>=18}
+        for room in staged['rooms']:
+            for lane in room['lanes']:
+                self.assertIn(lane['actors']['thread'],aged);self.assertIn(lane['actors']['resident'],aged)
         for room in staged['rooms']:
             for lane in room['lanes']:
                 immune=lane['actors']['immune'];plant=lane['immune_plant']
@@ -698,6 +711,15 @@ class NativeContact(unittest.TestCase):
         self.assertEqual([a['def'] for t,a in p.calls if t=='jawa/pawn_gear' and a['action']!='clear'],['MeleeWeapon_Knife','Apparel_Parka'])
         broken=copy.deepcopy(frame);broken['things'][1]['compressible']=True
         with patch.object(V,'forms',return_value=broken),self.assertRaises(V.Unmeasured):V._stage_hoard(StageProtocol(),p,room,'tag')
+        # Steve1, 2026-12-13: vanilla drops a dead pawn's weapon beside the corpse; only the apparel stays worn.
+        before=dict(things=[dict(id='native1',def_='MeleeWeapon_Knife',present=True,compressible=False,count=1)])
+        dropped=dict(things=[dict(corpse,equipment=[],at=[21,40]),dict(id='native1',present=True,compressible=False,count=1,at=[19,40],**{'def':'MeleeWeapon_Knife'}),
+            dict(id='far_knife',present=True,spawned=True,compressible=False,count=1,at=[40,40],**{'def':'MeleeWeapon_Knife'}),
+            dict(id='gear_weapon',present=True,spawned=True,compressible=False,count=1,at=[22,40],**{'def':'MeleeWeapon_Knife'}),dict(id='gear_parka',present=True,compressible=False,count=1,**{'def':'Apparel_Parka'})])
+        before['things'][0]['def']=before['things'][0].pop('def_')
+        session=StageProtocol();session._look=lambda tool,**args:dict(success=True,readBack=1)
+        with patch.object(V,'forms',return_value=dropped):made=V._stage_hoard(session,Port(),room,'tag')
+        self.assertEqual(made['gear'],['gear_weapon','gear_parka'])
 
     def test_raw_native_artifacts_are_absolute_hashed_and_immutable(self):
         import hashlib

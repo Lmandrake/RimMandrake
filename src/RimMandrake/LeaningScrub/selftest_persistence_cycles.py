@@ -88,6 +88,31 @@ class Persistence(unittest.TestCase):
             elif fault=='moved':r[0]['x']=8
             else:m['mapId']=5
             self.assertTrue(A.source_identity_faults(original,m,r),fault)
+    def test_load_wipe_excuses_only_filth_under_a_non_standable_thing(self):
+        # Map.FinalizeLoading spawns compressed chunks and buildings after full-saved filth with WipeMode.FullRefund;
+        # GenSpawn.SpawningWipes wipes filth under any non-Standable thing (1058 such on Steve1's prior base load, 2026-12-13).
+        import prior_save_acquisition as A
+        original=dict(mapId=4,size=[250,250],things=[dict(id='Filth_MachineBits1',def_='Filth_MachineBits',x=5,z=6,stackCount=1),
+                                                     dict(id='Filth_MachineBits2',def_='Filth_MachineBits',x=9,z=9,stackCount=1),
+                                                     dict(id='Steel3',def_='Steel',x=7,z=7,stackCount=1)])
+        current=dict(mapId=4,sizeX=250,sizeZ=250)
+        defs={'Filth_MachineBits':('Filth','Standable'),'Steel':('Item','Standable'),'ChunkSandstone':('Item','PassThroughOnly'),'Plant_Grass':('Plant','Standable')}
+        def session(cells):
+            def look(tool,**a):
+                if tool=='jawa/get_defs':
+                    names=[s.split('/',1)[1] for s in a['defs'].split(';')]
+                    return dict(success=True,malformed=[],defs=[dict(defName=n,found=True,fields=dict(category=defs[n][0],passability=defs[n][1])) for n in names])
+                if tool=='rimworld/get_cell_info':return dict(success=True,cell=dict(x=a['x'],z=a['z'],things=[dict(defName=d) for d in cells.get((a['x'],a['z']),[])]))
+                raise AssertionError(tool)
+            from types import SimpleNamespace
+            return SimpleNamespace(_look=look)
+        rows=[dict(id='Filth_MachineBits2',**{'def':'Filth_MachineBits'},x=9,z=9,stackCount=1),dict(id='Steel3',**{'def':'Steel'},x=7,z=7,stackCount=1)]
+        wiped=A.load_wiped_filth(session({(5,6):['ChunkSandstone']}),original,rows)
+        self.assertEqual(sorted(wiped),['Filth_MachineBits1']);self.assertEqual(A.source_identity_faults(original,current,rows,wiped),[])
+        # the same miss on open ground, under a standable plant, or a missing non-filth object stays a fault
+        for cells,kept in (({},rows),({(5,6):['Plant_Grass']},rows),({(5,6):['ChunkSandstone'],(7,7):['ChunkSandstone']},rows[:1])):
+            wiped=A.load_wiped_filth(session(cells),original,kept)
+            self.assertTrue(A.source_identity_faults(original,current,kept,wiped),(cells,kept))
     def test_actual_cycle_transport_orders_native_jobs_and_collects_real_channels(self):
         import persistence_cycles as C
         from unittest.mock import patch
@@ -212,12 +237,13 @@ class Persistence(unittest.TestCase):
             shipped=[dict(defType=k.split('/')[0],defName=k.rsplit('/',1)[-1],found=True) for k in V.SHIPPED]
             probes=list(dict.fromkeys([V.ALIAS_CONTROL]+pres['aliases']+pres['tombstones']+pres['products']));found=set([V.ALIAS_CONTROL]+pres['products'])
             negative=[dict(defType=k.split('/')[0],defName=k.rsplit('/',1)[-1],found=k in found) for k in probes]
-            row=dict(state='wordPASSisIgnored',source=source,loaded=dict(packageIds=mods),actual=dict(game=dict(ticksGame=1),map=dict(mapId=4)),original_identity_readings=[dict(original_map=4,current=dict(mapId=4,sizeX=250,sizeZ=250),things=dict(isCompleteList=True,things=[dict(id='Human1',**{'def':'Human'},x=5,z=6,stackCount=1)]))],absent_field_defaults=dict(source='native_production_retention',map=4,claim_refs=[],pending_refs=[],economy=dict(active=False,events=0,watched=0,actors=0,transient_refs=[]),native=dict(active=False,events=0,watched=0,roles=0)),loaded_payload=dict(shipped=shipped,loaded=dict(packageIds=mods),manifest=model,negative_probes=negative),log_records=[dict(name='whole-scene log window and same-list control',data=dict(scene='prior_unmodded_addition',tap_loss=0,owned_errors=[]))])
+            row=dict(state='wordPASSisIgnored',source=source,loaded=dict(packageIds=mods),actual=dict(game=dict(ticksGame=2),map=dict(mapId=4)),original_identity_readings=[dict(original_map=4,current=dict(mapId=4,sizeX=250,sizeZ=250),things=dict(isCompleteList=True,things=[dict(id='Human1',**{'def':'Human'},x=5,z=6,stackCount=1)]))],absent_field_defaults=dict(source='native_production_retention',map=4,claim_refs=[],pending_refs=[],economy=dict(active=False,events=0,watched=0,actors=0,transient_refs=[]),native=dict(active=False,events=0,watched=0,roles=0)),loaded_payload=dict(shipped=shipped,loaded=dict(packageIds=mods),manifest=model,negative_probes=negative),log_records=[dict(name='whole-scene log window and same-list control',data=dict(scene='prior_unmodded_addition',tap_loss=0,owned_errors=[]))])
             # The existing policy resolver has separate installed-mod tests;
             # this protocol fixture isolates the actual source/native boundary.
             with patch.object(small_list,'walk_save_why',return_value=None):
                 self.assertEqual(Q.addition_faults(row),[])
-                for fault in ('identity','defaults','log','hash','shipped','probe','sourceclock'):
+                # A load reads the saved tick plus one engine load tick (saved 1 -> 2, 4503 -> 4504, measured on Steve1 2026-12-13).
+                for fault in ('identity','defaults','log','hash','shipped','probe','sourceclock','noloadtick'):
                     r=copy.deepcopy(row)
                     if fault=='identity':r['original_identity_readings'][0]['things']['things'][0]['id']='replacement'
                     elif fault=='defaults':r['absent_field_defaults']['claim_refs']=[dict(id='oldclaim')]
@@ -225,7 +251,8 @@ class Persistence(unittest.TestCase):
                     elif fault=='hash':r['source']['sha256']='wrong'
                     elif fault=='shipped':r['loaded_payload']['shipped']=[]
                     elif fault=='probe':r['loaded_payload']['negative_probes']=[]
-                    else:r['actual']['game']['ticksGame']=2
+                    elif fault=='noloadtick':r['actual']['game']['ticksGame']=1
+                    else:r['actual']['game']['ticksGame']=3
                     self.assertTrue(Q.addition_faults(r),fault)
             with patch.object(small_list,'walk_save_why',return_value='wrong actual tier'):self.assertTrue(Q.addition_faults(row))
             class Port:

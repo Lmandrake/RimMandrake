@@ -19,7 +19,7 @@
   <ThingDef ParentName="WoolBase">
     <defName>RM_SweetlineWool</defName>
     <label>sweetline felt</label>
-    <description>The coats of every woolly beast that scratches against a sweetline tree, matted and cured in the bark's resin into a dense, soft, silver-grey felt. Warmer than fleece and softer against the skin than anything sheared. A grown tree lets a little go on its own; the rest comes out only when someone strips the bark, under the bark-wardens.</description>
+    <description>The coats of every woolly beast that scratches against a sweetline tree, matted and cured in the bark's resin into a dense, soft, silver-grey felt. Warmer than fleece and softer against the skin than anything sheared. A grown tree lets a little go on its own; the rest comes out only when someone strips the bark.</description>
     <graphicData>
       <texPath>Things/Item/Resource/RM_SweetlineWool</texPath>
       <graphicClass>Graphic_Single</graphicClass>
