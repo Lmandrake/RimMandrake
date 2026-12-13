@@ -1,0 +1,199 @@
+{
+  "mod": "WreckedMachines",
+  "version": "0.1.0",
+  "passed_on": "2026-12-13T15:23:14-08:00",
+  "commit": "092ab5896f15adb0e58952adbcadab5b0e820a3b",
+  "owner_said": {
+    "event": "OWNER:1797204171928281588",
+    "tsn": "1797204171928281588",
+    "words": "When does WreckedMachines 0.1.0 pass? → Pass now, art is the next version"
+  },
+  "bars": {
+    "locked": [
+      "inv_grade_ladder",
+      "inv_smelter_line",
+      "inv_power_cell_line",
+      "inv_emanator_line",
+      "inv_study_the_wreck",
+      "inv_ancient_component",
+      "inv_donor_smelter_hidden",
+      "inv_mod_settings",
+      "inv_wrecks_draw_links",
+      "inv_alloy_forge_gates",
+      "inv_one_salvage_rule",
+      "inv_distillation_module",
+      "inv_wreck_found_in_world",
+      "inv_ancient_component_source",
+      "inv_wealth_exclusion",
+      "inv_grade_changed_signal",
+      "inv_turret_line",
+      "inv_more_factory_machines",
+      "only_by_repair",
+      "wreck_is_found",
+      "wreck_comes_home",
+      "study_opens_research",
+      "repair_on_the_machine",
+      "levels_of_function",
+      "last_repair_needs_component",
+      "levels_told_apart",
+      "switch_gives_machine_back",
+      "no_setting_named",
+      "wrecks_join_lines",
+      "whole_journey"
+    ],
+    "read": null,
+    "record": "design/concepts/WreckedMachines/version/locked_bars.json"
+  },
+  "evidence": [
+    "design/concepts/WreckedMachines/version/stage_record.json",
+    "design/concepts/WreckedMachines/version/in_game/visit_1",
+    "design/concepts/WreckedMachines/version/walk_brief/arrival_1.md",
+    "design/concepts/WreckedMachines/version/test_table.json"
+  ],
+  "cost": {
+    "weighted_tokens": 84381932,
+    "tokens_other": {
+      "unstated": 0
+    },
+    "entries": 17,
+    "tokens_unmeasured": 0,
+    "by_stage": {
+      "designer": {
+        "tokens": 1695192,
+        "tokens_other": {
+          "unstated": 0
+        },
+        "unit": "weighted_v2",
+        "usd": 6.780766800000001,
+        "wall_s": 3018,
+        "entries": 2,
+        "estimates": 0,
+        "unmeasured": 2
+      },
+      "preflight": {
+        "tokens": 2761747,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 11.046986599999997,
+        "wall_s": 3140,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "offline_build": {
+        "tokens": 55569502,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 222.27798570000002,
+        "wall_s": 76691,
+        "entries": 8,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "in_game": {
+        "tokens": 24355491,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 97.42195320000002,
+        "wall_s": 48302,
+        "entries": 6,
+        "estimates": 0,
+        "unmeasured": 0
+      }
+    },
+    "unit": "weighted_v2"
+  },
+  "cycles": {
+    "visit": 1,
+    "total": 1,
+    "pre_human_arrivals": 1
+  },
+  "build": {
+    "visit": 1,
+    "visit_record": "design/concepts/WreckedMachines/version/in_game/visit_1",
+    "savegame": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\WRECKEDMACHINES_0.1.0_WALK_REBUILT_20261213_111405.rws",
+    "mod_sha": "80c78818b3",
+    "mod_hash": "sha256:c7aeacb86e06a672ad0a2d1252d4c06b720473dec95c54575a402c4e7e4b8f11",
+    "game_build": "1.7.5028 rev893",
+    "active_mods": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "oskarpotocki.vanillafactionsexpanded.core",
+      "petetimessix.researchreinvented",
+      "ray1203.simplecamerasetting",
+      "vanillaexpanded.gravship",
+      "vanillaexpanded.vbrewe",
+      "vanillaexpanded.vchemfuele",
+      "vanillaexpanded.vcooke",
+      "vanillaexpanded.vfefactory",
+      "vanillaexpanded.vgeneticse",
+      "vanillaracesexpanded.genie",
+      "void.charactereditor",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.wreckedmachines"
+    ],
+    "game": "archmagi"
+  },
+  "unchecked": {
+    "checks": [
+      "T_DISTILLATION_LOADS",
+      "sc_all_switches_off",
+      "sc_cannery_tier",
+      "sc_caravan_wreck_home",
+      "sc_carry_wreck_home",
+      "sc_cell_and_emanator",
+      "sc_component_gate",
+      "sc_every_machine_onboarded",
+      "sc_first_look_built_mod",
+      "sc_forge_plasteel",
+      "sc_levels_do_their_work",
+      "sc_levels_under_settings",
+      "sc_marks_agree",
+      "sc_menu_and_research",
+      "sc_no_handouts",
+      "sc_old_save",
+      "sc_rare_wreck_ordinary_map",
+      "sc_repair_cancelled",
+      "sc_repair_needs_ground",
+      "sc_repair_on_machine",
+      "sc_rider_distillation",
+      "sc_rider_salvage_rule",
+      "sc_ruin_holds_wrecks",
+      "sc_second_study",
+      "sc_study_opens_first_project",
+      "sc_study_spike",
+      "sc_study_without_research_reinvented",
+      "sc_switch_machine_off",
+      "sc_three_looks_rows",
+      "sc_uninstall_during_repair",
+      "sc_whole_journey",
+      "sc_whole_second_order"
+    ],
+    "bars_without_certificate": [
+      "inv_alloy_forge_gates",
+      "inv_ancient_component",
+      "inv_ancient_component_source",
+      "inv_distillation_module",
+      "inv_emanator_line",
+      "inv_grade_ladder",
+      "inv_mod_settings",
+      "inv_power_cell_line",
+      "inv_study_the_wreck",
+      "inv_wreck_found_in_world",
+      "last_repair_needs_component",
+      "only_by_repair",
+      "switch_gives_machine_back",
+      "whole_journey",
+      "wreck_comes_home",
+      "wreck_is_found"
+    ],
+    "notes": []
+  }
+}

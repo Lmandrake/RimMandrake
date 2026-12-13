@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "WreckedMachines",
   "version": "0.1.0",
-  "stage": "his_walk",
-  "stage_label": "His live walk (Stage 8)",
-  "since": "2026-12-13T12:54:53-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-12-13T15:23:14-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-26T16:58:30-08:00",
@@ -180,6 +180,20 @@
         "walk_stage",
         "walk_items_closed"
       ]
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-12-13T15:23:14-08:00",
+      "by": "CONDUCTOR",
+      "why": "His pass of this version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1797204171928281588",
+        "pass_note": "design/concepts/WreckedMachines/version/passes/0.1.0.json"
+      },
+      "checks_passed": []
     }
   ],
   "spend": [
