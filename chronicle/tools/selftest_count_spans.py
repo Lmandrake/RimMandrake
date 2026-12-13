@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest of count_spans.py on a small fixed sample: a five-commit git repo over two spans, two transcripts (one
+"""Selftest of count_spans.py on a small fixed sample: a git repo over two spans, two transcripts (one
 of this project, one not) and one conversation record. Promises checked:
   - commits are counted per span by Pacific hour and weekday; lines leave out infrastructure/state and the root;
   - the state folder's lines are the span's net diff; pictures and mods are listed;
@@ -62,6 +62,14 @@ def main():
         commit(repo, "2026-08-20T14:00:00-07:00", "code with codex", {"src/Mod/x.cs": "1\n2\n", "README.md": "a\n"})
         commit(repo, "2026-08-21T08:00:00-07:00", "steven account turned on", {
             "infrastructure/state/ledger/events/BENCH.jsonl": "1\n2\n3\n4\n"})
+        commit(repo, "2026-08-22T08:00:00-07:00", "restore ledger", {
+            "infrastructure/state/ledger/events/BENCH.jsonl": "1\n2\n3\n"})
+        sh(repo, "git", "switch", "-qc", "feature")
+        commit(repo, "2026-08-23T08:00:00-07:00", "add feature", {"src/Mod/Feature.cs": "feature\n"})
+        sh(repo, "git", "switch", "-q", "main")
+        merge_time = "2026-08-24T08:00:00-07:00"
+        sh(repo, "git", "-c", "user.name=t", "-c", "user.email=t@t", "merge", "-q", "--no-ff", "-m",
+           "merge feature", "feature", env=dict(os.environ, GIT_AUTHOR_DATE=merge_time, GIT_COMMITTER_DATE=merge_time))
         os.makedirs(os.path.join(repo, "conversations"))
         with open(os.path.join(repo, "conversations", "2026-08-20-1500-aaaa.md"), "w") as fh:
             fh.write("# Conversation — 2026-08-20\n\n- Session: `aaaa-1`\n- Began: 2026-08-20T22:00:00.000Z\n"
@@ -113,16 +121,20 @@ def main():
         check(spans[:2] == ["01_2026-08-05_2026-08-18", "02_2026-08-19_2026-09-01"], "span folders %r" % spans)
         c1 = json.load(open(os.path.join(outdir, spans[0], "counts.json")))
         c2 = json.load(open(os.path.join(outdir, spans[1], "counts.json")))
-        check(c1["commits"]["count"] == 3 and c2["commits"]["count"] == 2, "commits per span")
+        check(c1["commits"]["count"] == 3 and c2["commits"]["count"] == 5,
+              "commits per span include the merge (span 2: %d)" % c2["commits"]["count"])
+        check(c2["commits"]["total_to_span_end"] == 8, "cumulative commits include the merge")
         check(c1["commits"]["by_hour_pacific"]["23"] == 1 and c1["commits"]["by_hour_pacific"]["10"] == 1,
               "Pacific hours %r" % c1["commits"]["by_hour_pacific"])
         check(c1["commits"]["by_weekday"]["Thu"] == 2, "weekday (2026-08-06 is a Thursday)")
         # span 1 lines: commit 2 adds 1+2+1+1+1 = 6 text lines (png counts as text here since it holds text); the
         # root commit and the state commit add none
         check(c1["lines"]["added"] == 7, "span-1 lines leave out root and state (%r)" % c1["lines"])
-        check(c2["lines"]["added"] == 2 and c2["lines"]["removed"] == 1, "span-2 lines %r" % c2["lines"])
-        check(c2["lines"]["added_removed_by_kind"]["csharp"] == [2, 0], "lines by kind %r" % c2["lines"])
-        check(c2["lines"]["state_net"]["added"] == 1, "state net diff over span 2 %r" % c2["lines"]["state_net"])
+        check(c2["lines"]["added"] == 3 and c2["lines"]["removed"] == 1, "span-2 lines %r" % c2["lines"])
+        check(c2["lines"]["added_removed_by_kind"]["csharp"] == [3, 0], "lines by kind %r" % c2["lines"])
+        state1, state2 = c1["lines"]["state_net"], c2["lines"]["state_net"]
+        check(state1["added"] == 3 and state1["removed"] == 0, "state net diff over span 1 %r" % state1)
+        check(state2["added"] == 0 and state2["removed"] == 0, "state edits cancel over span 2 %r" % state2)
         check(c1["repo_at_end"]["mods"] == 1 and c1["repo_at_end"]["by_kind"].get("art") == 1, "repo kinds")
         ag = c1["agent_structure_at_end"]
         check(ag["seats"] == ["BENCH"] and ag["skills"] == ["alpha"], "seats and skills %r" % ag)

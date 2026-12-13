@@ -285,42 +285,38 @@ def git(repo, *args):
 def commits_with_numstat(repo, ref, exclude_state):
     """-> list of {sha, t, subject, files:[(added|None, removed|None, path)]}. Lines of paths under STATE_PREFIX are
     not read here when exclude_state (see STATE_PREFIX); their file names come from a name-only pass."""
-    spec = ["--", ".", ":(exclude)%s" % STATE_PREFIX] if exclude_state else []
-    out = git(repo, "log", ref, "--no-renames", "--format=\x01%H %at %P\x02%s", "--numstat", *spec)
+    fmt = "--format=\x01%H %at %P\x02%s"
+    if exclude_state:
+        # A path-limited log can skip commits. Use the unfiltered history for commit counts and parents.
+        out = git(repo, "log", ref, fmt)
+        stats = git(repo, "log", ref, "--full-history", "--no-renames", "--format=\x01%H", "--numstat",
+                    "--", ".", ":(exclude)%s" % STATE_PREFIX)
+        stats_by_sha = {}
+        for chunk in stats.split("\x01")[1:]:
+            sha, _, rows = chunk.partition("\n")
+            stats_by_sha[sha] = rows.split("\n")
+        names = git(repo, "log", ref, "--full-history", "--no-renames", "--format=\x01%H", "--name-only",
+                    "--", STATE_PREFIX)
+        state_by_sha = {}
+        for chunk in names.split("\x01")[1:]:
+            sha, _, rows = chunk.partition("\n")
+            state_by_sha[sha] = [p for p in rows.split("\n") if p]
+    else:
+        out = git(repo, "log", ref, "--no-renames", fmt, "--numstat")
     commits = []
     for chunk in out.split("\x01")[1:]:
         head, _, rest = chunk.partition("\x02")
         parts = head.split()
         sha, t = parts[0], int(parts[1])
-        lines = rest.split("\n")
-        subject = lines[0]
+        subject, _, rows = rest.partition("\n")
         files = []
-        for ln in lines[1:]:
+        for ln in stats_by_sha.get(sha, []) if exclude_state else rows.split("\n"):
             p = ln.split("\t")
             if len(p) == 3:
                 files.append((None if p[0] == "-" else int(p[0]), None if p[1] == "-" else int(p[1]), p[2]))
+        if exclude_state:
+            files.extend((None, None, p) for p in state_by_sha.get(sha, []))
         commits.append({"sha": sha, "t": t, "subject": subject, "parents": parts[2:], "files": files})
-    if exclude_state:
-        names = git(repo, "log", ref, "--no-renames", "--format=\x01%H", "--name-only", "--", STATE_PREFIX)
-        by = {}
-        for chunk in names.split("\x01")[1:]:
-            ls = [x for x in chunk.split("\n") if x]
-            if ls:
-                by[ls[0]] = ls[1:]
-        for c in commits:
-            for p in by.pop(c["sha"], []):
-                c["files"].append((None, None, p))
-        # commits that touched only state paths are absent from the path-limited log
-        if by:
-            meta = git(repo, "log", ref, "--format=%H %at %P\x02%s")
-            for ln in meta.split("\n"):
-                if not ln:
-                    continue
-                head, _, subject = ln.partition("\x02")
-                parts = head.split()
-                if parts[0] in by:
-                    commits.append({"sha": parts[0], "t": int(parts[1]), "subject": subject, "parents": parts[2:],
-                                    "files": [(None, None, p) for p in by[parts[0]]]})
     return commits
 
 
