@@ -89,12 +89,16 @@ NEVER_TRANSIENT = re.compile(r"finish step never ran")
 # the switch is lifted or a slot frees. Read as faults of form they owed a repair run that had nothing to repair:
 # ExplosiveKnockback sat 85 min at `repairing` on 2026-12-11, its Codex send refused by the ticket lane switch, then the
 # repair run of that refusal refused three times for a Claude slot, after a50812467b93 had removed the refusal
-# ... and the work router's refusal of a pinned machine at its load line ("... is at or over the machine's line"): a
-# machine brake, which ends when the load falls. Pyrelands read `repairing` on it, 2026-12-12 4:39 AM PST (1.40 per CPU)
+# ... and the work router's refusal of a pinned machine whose host wait holds ("pinned machine <host> is closed: ..."),
+# or any Claude slot wait (": no free Claude slots"), or a machine at its load line ("... is at or over the machine's
+# line"): each comes from _claude_wait_reason (slots, load, account line, disk floor, pause, route mark) and ends when
+# room returns. Pyrelands read `repairing` on load line (2026-12-12 4:39 AM PST) and on "pinned machine Archmagi is
+# closed: Archmagi: no free Claude slots" (2026-12-13 12:04 AM PST, RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_FOURTEEN)
 # ... and the user's hold on a machine ("<machine> is closed to new launches by ...", machine_closed.CLOSED_MARK): it ends
 # when he lifts it, and a repair run has nothing to repair (design/specs/2026-12-12-machine-closed/boundary.md)
 WAIT_REFUSAL = re.compile(r"ACCOUNT GATE \(|is (?:draining|out) \(switching plan notice|REFUSED \S+ by control:|POOL REFUSED: pool (?:full|at )"
-                          r"|\bOFF \([^()]*\bact ct_\d+ at |\bstated model \S+ waits: |is at or over the machine's line"
+                          r"|\bOFF \([^()]*\bact ct_\d+ at |\bstated model \S+ waits: |\bpinned machine \S+ is closed: "
+                          r"|: no free Claude slots\b|is at or over the machine's line"
                           r"|is closed to new launches by|%s"
                           % re.escape(M.WAIT_MARK))
 
