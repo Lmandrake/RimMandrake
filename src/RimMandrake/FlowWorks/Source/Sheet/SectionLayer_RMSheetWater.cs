@@ -10,6 +10,7 @@ namespace RimMandrake.FlowWorks.Sheet
 	/// wet square, its strength by tier (film, sheet, pool) and a pale ice tint for a frozen sheet (D10). PROVISIONAL look:
 	/// plain tints, no art yet (a cosmetic pass needs the owner's permission and comes after Stage 4).
 	/// Redrawn only on a tier change (the kernel's hysteresis bounds mesh churn) or a spill.</summary>
+	[StaticConstructorOnStartup]
 	public class SectionLayer_RMSheetWater : SectionLayer
 	{
 		private static Material film, sheet, pool, ice;

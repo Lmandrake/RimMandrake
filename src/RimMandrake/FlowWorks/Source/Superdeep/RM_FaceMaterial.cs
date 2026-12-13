@@ -19,6 +19,7 @@ namespace RimMandrake.FlowWorks
 	/// Also owns the procedural strata/joint textures (generated, not art: nothing to install, nothing to queue)
 	/// and the render-queue clones of terrain materials the faces and the near-lip occluder draw with.
 	/// </summary>
+	[StaticConstructorOnStartup]
 	public static class RM_FaceMaterial
 	{
 		private static HashSet<TerrainDef> stoneTerrains;

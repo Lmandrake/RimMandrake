@@ -34,6 +34,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
     /// sub-tanks, no C# per liquid -- the same "one property block, read
     /// generically" discipline <see cref="LiquidDef"/> itself follows.
     /// </summary>
+    [StaticConstructorOnStartup]
     public class Building_LiquidTank : Building
     {
         public LiquidDef storedLiquid;

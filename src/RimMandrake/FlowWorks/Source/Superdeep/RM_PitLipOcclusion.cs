@@ -22,6 +22,7 @@ namespace RimMandrake.FlowWorks
 	/// Render only: it changes no sight, shot or cover (trench cover is RM_TrenchCover).
 	/// Known trade (recorded): an item or pawn standing on the lip cell inside that band is drawn under the lip too.
 	/// </summary>
+	[StaticConstructorOnStartup]
 	public class RM_PitLipOcclusion : MapComponent
 	{
 		private static Mesh quad;

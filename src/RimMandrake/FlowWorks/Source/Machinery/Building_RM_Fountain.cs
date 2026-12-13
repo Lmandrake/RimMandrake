@@ -20,6 +20,7 @@ namespace RimMandrake.FlowWorks.Machinery
 	/// + pump) or ground; motion profiles distinguish water, chemfuel, mucus/slime, and tar; freezing follows each
 	/// liquid's freezing point; motion off renders the painted fallback.
 	/// </summary>
+	[StaticConstructorOnStartup]
 	public class Building_RM_Fountain : Building
 	{
 		public LiquidDef chosenLiquid;

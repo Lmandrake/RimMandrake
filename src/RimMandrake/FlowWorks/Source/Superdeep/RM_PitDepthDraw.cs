@@ -371,6 +371,7 @@ namespace RimMandrake.FlowWorks
 	/// (RM_Patch_PitDepthDrawOffset.RestingSinkAt); vanilla's own draw when no destination is sunk.</summary>
 	[HarmonyPatch(typeof(RimWorld.MultiPawnGotoController), nameof(RimWorld.MultiPawnGotoController.Draw))]
 	[RimMandrake.Shared.PatchFeature("Pawns sink into dug channels (drafted move)", typeof(RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings), "pitDepthDrawOffsetEnabled")]
+	[StaticConstructorOnStartup]
 	public static class RM_Patch_PitGotoGhostSunk
 	{
 		private static readonly AccessTools.FieldRef<RimWorld.MultiPawnGotoController, IntVec3> StartRef =

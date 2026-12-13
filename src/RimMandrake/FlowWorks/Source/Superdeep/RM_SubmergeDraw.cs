@@ -28,6 +28,7 @@ namespace RimMandrake.FlowWorks
 	/// moved (<see cref="FillPictured"/>), and the re-print notes it again. Prints run only on a section rebuild; the split
 	/// uses static buffers and cached cover materials.
 	/// </summary>
+	[StaticConstructorOnStartup]
 	public static class RM_SubmergeDraw
 	{
 		public static bool On => RimMandrakeFlowWorksSettings.pitSubmergeCutEnabled;

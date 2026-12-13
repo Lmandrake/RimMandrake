@@ -110,6 +110,7 @@ namespace RimMandrake.FlowWorks
 	/// current (assumption A4). The face band of a cut is left uncovered (liquid only shows below it).
 	/// Mod Settings: liquidSurfaceMotionEnabled (off: no overlay film; the shader look stays), liquidWakesEnabled.
 	/// </summary>
+	[StaticConstructorOnStartup]
 	public class RM_LiquidSurface : MapComponent
 	{
 		private static Dictionary<TerrainDef, RM_LiquidSurfaceLook> lookOf;

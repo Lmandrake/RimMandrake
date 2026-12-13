@@ -95,6 +95,7 @@ namespace RimMandrake.FlowWorks.Rivers
 	/// the rope; undrafted ones do too while ferryRopeGuidesColonists is on (RM_RopePathing zeroes
 	/// the water's undrafted perceived cost on rope cells, so the rope reads as a crossing).
 	/// </summary>
+	[StaticConstructorOnStartup]
 	public class RM_Building_FerryPost : Building
 	{
 		private RM_Building_FerryPost partner;
