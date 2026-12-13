@@ -585,14 +585,24 @@ def record_units(root=None, *, create=True):
     return sorted(u for u in map(record_unit, retry_read(os.listdir, d)) if u)
 
 
+# budget: danger=a tick's decision reads a run record's status up to ALL_RECORDS_KEEP_S old: a run that ended is still read
+# budget: as live for that long, so a launch that waits on its item waits one more tick; a new record is never missed (the
+# budget: key holds the listing of records); evidence=a tick runs 55 to 75 s and reads each record 3.7 times, 8,523 reads
+# budget: (Archmagi, 2026-12-13 1:47 AM PST); 5 s is under a tenth of that tick
+ALL_RECORDS_KEEP_S = 5
+
+
 def all_records(root=None, unreadable=None, *, create=True):
     """Each run record in the folder. A file named as a record that cannot be read or parsed goes to
     `unreadable(name)`; one that parses but does not name its unit is not a record, and is not looked at, like every
     other writer's file. An OSError when the folder cannot be listed.
     Inside a tick scope (tick_scope.py) the folder is read once while it stands: the maturation tick asks for every record
     about 3.7 times (8,523 record reads, each a stat on /mnt/d, 5.7 s of a 54 s tick, Archmagi 2026-12-13). The snapshot is
-    kept while the folder's listing of records and its modification time stand: a writer's replace, create or delete of a
-    record changes one of them. A caller gets its own copy of each record. Outside a scope every pass reads every record."""
+    kept for ALL_RECORDS_KEEP_S while the folder's listing of records stands: a new or deleted record is seen at once. A
+    record rewritten under its own name is seen after the window (the folder's modification time is no sign of it: each live
+    run renews its <unit>.alive.json every few seconds, and the first version of this keep read the folder again after
+    each renewal, 2.5 reads of 2,300 records a tick). A caller gets its own copy of each record. Outside a scope every
+    pass reads every record."""
     kw = {} if create else {"create": False}
     units = record_units(root, **kw)
     if not tick_scope.active():
@@ -614,7 +624,14 @@ def all_records(root=None, unreadable=None, *, create=True):
                 bad.append(u + ".json")
         return recs, bad
     folder = runs_dir(root) if create else runs_dir(root, create=False)
-    recs, bad = tick_scope.kept(("all_records", folder, tuple(units)), [folder], make)
+    slot = tick_scope.kept(("all_records", folder), [], dict)      # one dict for the scope
+    now, listing = time.monotonic(), tuple(units)
+    held = slot.get("snapshot")
+    if held and held[0] == listing and now - held[1] < ALL_RECORDS_KEEP_S:
+        recs, bad = held[2], held[3]
+    else:
+        recs, bad = make()
+        slot["snapshot"] = (listing, now, recs, bad)
     if unreadable is not None:
         for name in bad:
             unreadable(name)

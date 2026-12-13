@@ -139,6 +139,7 @@ def t_all_records_in_a_tick_scope_reads_each_record_once():
     import detached_helper as DH
     import tick_scope as TS
     import time
+    real_mono = time.monotonic
     reads = []
     real = DH.read_record
 
@@ -167,6 +168,20 @@ def t_all_records_in_a_tick_scope_reads_each_record_once():
         list(DH.all_records())
         list(DH.all_records())
         n_out = len(reads) - n_scope
+    # a record rewritten under its own name (a run's status flips) is read again once the keep window is over; a heartbeat
+    # file's replace beside it (each unit renews <unit>.alive.json every few seconds) must not end the window
+    with TS.scope():
+        list(DH.all_records())
+        time.sleep(0.05)
+        recs = [r for r in DH.all_records() if r["unit"] == REAL]
+        recs[0]["status"] = "ended"
+        DH.write_record(recs[0])
+        _put(REAL + ".alive.json", {"act": "renewed", "line": "ALIVE: again"})
+        inside = [r["status"] for r in DH.all_records() if r["unit"] == REAL]
+        with patch.object(time, "monotonic", lambda: real_mono() + DH.ALL_RECORDS_KEEP_S + 1):
+            outside = [r["status"] for r in DH.all_records() if r["unit"] == REAL]
+    chk(lambda: inside == ["finished"] and outside == ["ended"],
+        "a record rewritten under its name is read again once the keep window is over, not before (%s then %s)" % (inside, outside))
     chk(lambda: first == second == [REAL] and n1 >= 1 and n2 == n1,
         "a second all_records pass in a tick scope reads no record again (%d then %d reads)" % (n1, n2 - n1))
     chk(lambda: theirs == ["finished"], "a caller that changes a record it was given changes no other caller's (%s)" % theirs)
