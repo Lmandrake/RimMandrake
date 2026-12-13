@@ -359,6 +359,27 @@ def _slots(n=None):
     S.set_values({MC.SLOTS: n}, "test: the slot count", per_ruling=HWS.CONDUCTOR_ACT)
 
 
+def t_a_closed_machine_refuses_a_new_claim():
+    """The game lock asks the closure for its own machine before a new take (the claim and run cases with a real lock
+    are in selftest_game_lock.py, t_a_closed_machine_refuses_a_new_claim)."""
+    import game_lock as GL
+    _clean()
+    was = os.environ.get("RM_HOST")
+    try:
+        _close()
+        os.environ["RM_HOST"] = "stevedesktop"
+        got = GL.machine_closed_text()
+        assert got and MC.CLOSED_MARK in got and HIS in got, got
+        os.environ["RM_HOST"] = "archmagi"
+        assert GL.machine_closed_text() is None, "Archmagi is never asked"
+        os.environ["RM_HOST"] = "stevedesktop"
+        _open()
+        assert GL.machine_closed_text() is None, "after the lift the lock takes a claim again"
+    finally:
+        os.environ.pop("RM_HOST", None) if was is None else os.environ.__setitem__("RM_HOST", was)
+        _clean()
+
+
 def t_the_closure_has_one_door():
     """The danger: 2026-12-12. A Conductor closed SteveDesktop by hand with ticket_lane.steve_slots 0 at 2:44 PM, the
     switch machine_closed.machines closed it again that evening, and the lift at 11:43 PM opened only the switch: a hand
@@ -398,6 +419,7 @@ def main():
         t_a_closed_machine_shows_in_pipe_show,
         t_a_store_that_cannot_be_read_closes_it,
         t_the_closure_has_one_door,
+        t_a_closed_machine_refuses_a_new_claim,
     ]
     failed = 0
     for fn in tests:
