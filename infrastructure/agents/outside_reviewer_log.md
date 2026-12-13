@@ -12772,3 +12772,12 @@ Outcome: CLEAN
 - what: Read all five files whole beside `rerun_relation.py`, `build_match.py`, `visit_rows.py`, `maturation.py`, `owner_door.py`, and their selftests. `boundary_check.py` covers 60/60, 17/17, 17/17, and 9/9 promises. `style_door.py` reads `RESULT: GREEN`. `selftest_rerun_relation.py` passes standalone and under foreign seat/unit/bundle env (0 of 254 failed), and 5 in-memory mutants fail. `selftest_stage6_checks.py` passes, `selftest_walk_owes_checks.py` passes (0 of 26 failed), and `selftest_owner_door.py` passes with 12/12 `--mutants`. Verified `code_review_status.py check` is `CLEAN` on `rerun_relation.py`, `build_match.py`, `visit_rows.py`, and `owner_door.py`. No broken promise, false page claim, test gap, live write, or waste found. Marked all five files clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-rerun-relation (1 file)   Sun Dec 13 06:25:25 PST 2026
+- files: src/RimMandrake/rimflow/selftest_rerun_relation.py
+- result: CLEAN
+- what: Read `selftest_rerun_relation.py` (3230 lines) whole at updated bytes beside `design/specs/2026-11-21-rerun-only-related/boundary.md` and `rerun_relation.py`. `boundary_check.py` covers 60 of 60 promises, and `style_door.py` reads `RESULT: GREEN`. Full run passes with 0 of 255 checks failed and leaves `infrastructure/state/ledger/events/` unchanged. Three targeted in-memory mutants (`own_scripts` returning all `.py` files, `own_scripts` returning empty, and `Git.revs` no-op) each fail as expected. No broken promise, test gap, wrong test, live write, or waste found. Marked clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
