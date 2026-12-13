@@ -373,19 +373,64 @@ def t_blind_review_independence_and_sealed_steward_section():
            and SEALED_SECRET in sealed_sent and M.SEAL_MARK in sealed_sent,
            "whole-job blind brief strips sealed Steward's decisions and passes sealed_steward separately")
 
-        # Verify whole_jobs.job_prompt never includes sealed_steward text in prompt.md.
+        # Verify codex_lane.queue_routed preserves sealed_steward and whole_jobs.run writes it
+        # into {job}/steward_decisions.sealed.md outside prompt.md.
+        import codex_lane as CL
+        import route_journal as RJ
+        import run_gemini_job
+        item_id = sent.get("item") or "RIMMANDRAKE_JUDGE_FLOWWORKS_BLIND_CYCLE_ONE_TESTS_FIRST"
+        cst = {"items": {}}
+        qrec = CL.queue_routed(
+            cst, item_id, "gemini", None, None, CLOCK,
+            brief=brief_sent, build_mod="FlowWorks", sealed_steward=sealed_sent,
+        )
+        ok(qrec["request"].get("sealed_steward") == sealed_sent
+           and SEALED_SECRET not in (qrec["request"].get("brief") or ""),
+           "codex_lane.queue_routed keeps sealed_steward separate from brief")
+
         pkt = {
-            "item": sent.get("item") or "RIMMANDRAKE_JUDGE_FLOWWORKS_BLIND_CYCLE_ONE_TESTS_FIRST",
+            "item": item_id,
             "title": "FlowWorks Stages 4 and 5: blind challenge cycle 1",
             "effect": "",
             "brief": brief_sent,
             "provider": "gemini",
+            "build_mod": "FlowWorks",
+            "attempt": item_id + "-00000000000000000000000000000001",
             "sealed_steward": sealed_sent,
         }
         prompt_text = WJ.job_prompt(pkt)
         ok(SEALED_SECRET not in prompt_text and M.SEAL_MARK not in prompt_text
            and "{job}/steward_decisions.sealed.md" in prompt_text,
            "whole_jobs.job_prompt never leaks sealed_steward into prompt.md")
+
+        jobs_dir = Path(root) / "whole_jobs_run"
+        seen_job = {}
+
+        def fake_gemini_run(job_dir):
+            seen_job["dir"] = Path(job_dir)
+            seen_job["prompt"] = (Path(job_dir) / "prompt.md").read_text(encoding="utf-8")
+            sfile = Path(job_dir) / "steward_decisions.sealed.md"
+            seen_job["sealed_exists"] = sfile.is_file()
+            seen_job["sealed_text"] = sfile.read_text(encoding="utf-8") if sfile.is_file() else ""
+            (Path(job_dir) / "done.json").write_text('{"ok": true}', encoding="utf-8")
+            return {"ok": True}
+
+        with patch.dict(os.environ, {}, clear=False), \
+                patch.object(CL, "mod_facts", return_value={"items": {item_id: {"needs": "offline"}}, "runs": {}}), \
+                patch.object(WJ, "refusal", return_value=None), \
+                patch.object(WJ, "local_room", return_value={"load": 1.0, "cores": 14}), \
+                patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+                patch.object(WJ, "job_root", return_value=jobs_dir), \
+                patch.object(RJ, "safe_record_start", lambda **kw: None), \
+                patch.object(run_gemini_job, "run", fake_gemini_run):
+            WJ.run(pkt)
+        ok(seen_job.get("sealed_exists") is True
+           and SEALED_SECRET in seen_job.get("sealed_text", "")
+           and M.SEAL_MARK in seen_job.get("sealed_text", "")
+           and SEALED_SECRET not in seen_job.get("prompt", "")
+           and M.SEAL_MARK not in seen_job.get("prompt", "")
+           and "{job}/steward_decisions.sealed.md" in seen_job.get("prompt", ""),
+           "whole_jobs.run writes sealed_steward to {job}/steward_decisions.sealed.md outside prompt.md")
 
         # 2) Legacy whole_send without sealed_steward kwarg still seals via brief_dir() file!
         os.remove(os.path.join(sd, "state.json"))
@@ -453,6 +498,27 @@ def t_blind_review_independence_and_sealed_steward_section():
            and len(world["claude_launches"]) == 1 and len(world["whole_sends"]) == 0,
            "voided Claude judge with resumable Claude session stays Claude even under blind_provider=gemini "
            "(claude=%d whole=%d)" % (len(world["claude_launches"]), len(world["whole_sends"])))
+
+        # 6) Voided judge with no resumable session opens fresh on blind_provider (not Claude).
+        os.remove(os.path.join(sd, "state.json"))
+        world["whole_sends"].clear()
+        world["whole_lane"].clear()
+        world["claude_launches"].clear()
+        world["override_facts"]["FlowWorks"] = {
+            **blind_facts_owed("FlowWorks", cycle=1),
+            "owed": "resume",
+            "void_run": {"unit": "rm-detached-bench-voided-2", "run": "judge-101",
+                         "entry": {"cycle": 1, "unit": "rm-detached-bench-voided-2", "at": CLOCK - 500},
+                         "void": "killed by switch"},
+            "void_session": (None, None, "no session reading"),
+        }
+        rd_fresh = run_tick(apply=True, at=300)
+        ok(rd_fresh["mods"]["FlowWorks"]["decision"] == "launched"
+           and len(world["whole_sends"]) == 1 and world["whole_sends"][0]["provider"] == "gemini"
+           and len(world["claude_launches"]) == 0,
+           "voided judge with no resumable session routes fresh to blind_provider=gemini "
+           "(dec=%r whole=%d claude=%d)"
+           % (rd_fresh["mods"]["FlowWorks"]["decision"], len(world["whole_sends"]), len(world["claude_launches"])))
     finally:
         cleanup_env(root, saved)
 
