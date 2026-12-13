@@ -15,6 +15,48 @@
       "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_later_card_segments_use_acts_with_empty_refusals",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/93660586f47642cfbf7749111c11782a/evidence.log"
+    },
+    "observe-reads-acts-on-every-tick-when-unused": {
+      "verdict": "fixed",
+      "sha": "8eb2556d2f39824454f6667d4b8ea0889fa12b51",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_ordinary_ticks_read_no_acts",
+      "red_first": true,
+      "evidence": "Landed by prior Codex round in 8eb2556d2f39824454f6667d4b8ea0889fa12b51; verified PASS on selftest_report_cards.py::t_ordinary_ticks_read_no_acts (3 ordinary ticks read 0 acts; hour, reload, stop and cut keep their effects)."
+    },
+    "run-acts-prefilter-drops-non-holder-writer": {
+      "verdict": "fixed",
+      "sha": "75d02e3c2eee7e119c8ce4ad88a052248a77df1f",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_run_acts_reads_non_holder_writer",
+      "red_first": true,
+      "evidence": "RED before fix: drv=[]; jdg=[]; hld=[1800000030.0]. GREEN after fix: drv=[1800000010.0]; jdg=[1800000025.0]; hld=[1800000030.0] (bookkeeping and other writers excluded)."
+    },
+    "states-with-rereads-redundant-loads-and-unused-ingame-reread": {
+      "verdict": "fixed",
+      "sha": "ec4e034338475cf40586451ceb5ac32d34506b8d",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_states_with_rereads_and_live_gate_avoid_redundant_reads",
+      "red_first": true,
+      "evidence": "RED before fix: loads_rereads=5, loads_gate=5, in_game_gate=True, lp_reads=3. GREEN after fix: loads_rereads=1, in_game_default=True, loads_gate=1, in_game_gate=False, lp_reads=1, fa=(True,False), gate=REFUSED."
+    },
+    "read-states-per-card-git-diff-subprocesses": {
+      "verdict": "fixed",
+      "sha": "2a7beff8b03f61cc737b93dae7059ef4ef65a51d",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_read_states_caches_git_diff_per_commit",
+      "red_first": true,
+      "evidence": "RED before fix: same_diffs=4, ren_diffs=4, two_diffs=4. GREEN after fix: same_diffs=1, ren_diffs=1, two_diffs=2 with identical per-card states including rename detection (--no-renames)."
+    },
+    "split-spend-by-cards-recomputes-interval-acts-in-usage-loop": {
+      "verdict": "fixed",
+      "sha": "6eb1eb66683dcf1a97d34d9e37a745eef1ae83dc",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_split_spend_by_cards_precomputes_intervals",
+      "red_first": true,
+      "evidence": "RED before fix: at_reads=107398 for U=500, A=200. GREEN after fix: at_reads=400 (<=400) with identical output {'offline_build': 1110, 'blind_challenge': 1030, 'in_game': 1890, 'pre_human': 970} and all edge cases preserved."
+    },
+    "completion-of-accepts-backward-move-as-legacy-completion": {
+      "verdict": "fixed",
+      "sha": "0569f14ff85d09d9fe0100bd378357f688b1b36c",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_completion_of_ignores_backward_moves",
+      "red_first": true,
+      "evidence": "RED before fix: backward moves (in_game->offline_build, pre_human->in_game) returned legacy completions and ig_state=complete. GREEN after fix: ig_back=None, ph_back=None, ig_state=open, forward moves keep legacy completion."
     }
   }
 }
