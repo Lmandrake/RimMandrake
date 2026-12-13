@@ -81,6 +81,12 @@ against stood-in readings of the load, the cores and the host's facts, and the r
 - **a-live-fixer-waits-when-no-steve-game-or-route-is-open.** With both Steve games held, SteveDesktop's route refused, the
   rule off, the mod in `stage_hosts_not_for`, no Steve game named, or a refusal that is no wait for room (a hold on the
   mod), the fixer is launched as before and the refusal stands.
+- **a-live-fixer-of-a-mod-with-no-pilot-ledger-goes-too.** A fixer whose items need the game (`fixer_needs_game`) is
+  placed by the live rule whether or not its mod has a pilot ledger: with the router's wait for Archmagi it launches with
+  `host` SteveDesktop and the game's letter, and with a slot and a free game on Archmagi it stays. (Pyrelands, no pilot
+  ledger, read "Archmagi keeps it: it drives a, a game of Archmagi" and was never offered a SteveDesktop game.)
+- **a-waiting-live-fixer-says-why-it-was-not-placed.** A fixer launch that waits prints the placement's reason at the
+  end of its line (`; placement: ...`), and the refusal's own text stays in the line.
 - **a-test-pilot-sitting-stays-on-archmagi.** A Test Pilot sitting is never placed and asks no router.
 - **a-hand-route-names-the-steve-game-of-its-host.** `route_hand_launch` with `--host stevedesktop` and
   `RM_GAME_INSTANCE=b` pins Steve2 (letter `a`: Steve1); with no host the letter is unchanged.

@@ -447,7 +447,8 @@ CLOSED = "pinned machine Archmagi is closed: Archmagi: no free Claude slots"
 STEVE_CFG = dict(CFG, host_games=["Steve1", "Steve2"], game_instances=["a", "b"])
 
 
-def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG, routes=None, refused=None):
+def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG, routes=None, refused=None,
+               ledger=True):
     """One live road-back fixer (an item that needs game-up; the mod's ledger is a pilot ledger) through the real
     `_execute_one`, with the work router's answer for Archmagi and for the host, and each game's lock, stood in.
     -> (what the launcher got, the row)."""
@@ -472,7 +473,7 @@ def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG,
            "fix_items": list(LIVE_ITEMS), "fix_for": "exit", "pilot": pilot}
     with Patch((AUT, "fixer_brief", lambda *a, **k: "# fixer"), (AUT, "pilot_brief", lambda *a, **k: "# pilot"),
                (AUT, "pilot_run_model", lambda r, m: m), (AUT, "open_road_back", lambda *a, **k: {}),
-               (MD, "pilot_ledger", lambda root, mod: True),
+               (MD, "pilot_ledger", lambda root, mod: ledger),
                (MD, "ledger_open", ledger_open),
                (MD, "ledger_after", lambda *a, **k: "ledger"),
                (M, "ledger_needs", lambda root, ids: {i: "game-up" for i in ids}),
@@ -539,6 +540,20 @@ def t_a_live_fixer_waits_when_no_steve_game_or_route_is_open():
         got, row = live_fixer(arch, bridge, steve, cfg=cfg)
         out[name] = (got.get("item"), got.get("host"), "RM_GAME_INSTANCE" in got.get("env", {}), row.get("host_why"))
     return all(v[:3] == (LIVE_ITEMS[0], None, False) for v in out.values()), out
+
+
+def t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too():
+    """2026-12-13 7:24 AM PST: with the placement code live, Pyrelands' line read "placement: Archmagi keeps it: it
+    drives a, a game of Archmagi". Pyrelands is no pilot-ledger mod, so `_execute_one` read its fixer as not live and
+    never asked for a SteveDesktop game, while `_gate` (fixer_needs_game) and the launcher (the game pinned from the
+    item's name) both treated it as a run on a game. One fact, one answer: a fixer whose items need the game is placed
+    by the live rule, with a pilot ledger or without."""
+    free = {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}
+    got, row = live_fixer(ARCH_CLOSED, free, STEVE_OK, ledger=False)
+    got2, row2 = live_fixer(ARCH_OK, free, STEVE_OK, ledger=False)
+    return ((got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE")) == ("stevedesktop", "a")
+            and got2.get("host") is None and "RM_GAME_INSTANCE" not in got2.get("env", {})), (
+        got.get("host"), got.get("env"), row.get("host_why"), got2.get("host"), row2.get("host_why"))
 
 
 def t_a_waiting_live_fixer_says_why_it_was_not_placed():
@@ -615,6 +630,7 @@ def main():
                  t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
                  t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game,
                  t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_waiting_live_fixer_says_why_it_was_not_placed,
+                 t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too,
                  t_a_test_pilot_sitting_stays_on_archmagi,
                  t_a_hand_route_names_the_steve_game_of_its_host]
         bad = 0
