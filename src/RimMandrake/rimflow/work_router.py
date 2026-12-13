@@ -1893,14 +1893,34 @@ def _check_start_stop(request, pin_game=None, stops=None):
     return str(blocked) if blocked else None
 
 
-def _check_start_game_lock(pin_game, game_lock=None):
-    """-> wait text when `pin_game` is locked/unavailable, else None."""
+def _check_start_game_lock(pin_game, game_lock=None, far_idle=None, mach=None):
+    """-> wait text when `pin_game` is locked/unavailable, else None.
+    A game of another machine (Steve1, Steve2 read on Archmagi) is read from its lock on that machine, over its door,
+    as the tick reads it (maturation.bridge_idle): this check read only this machine's locks and refused a live fixer
+    placed beside a free Steve2, "COULD NOT LOOK: ... Steve2 is a game on stevedesktop, not on this machine"
+    (2026-12-13 8:40 AM PST, Pyrelands). far_idle: a stand-in for that reading; mach: the machine that asks (tests)."""
     if not pin_game:
         return None
     if game_lock is not None:
         got = game_lock(pin_game) if callable(game_lock) else (game_lock.get(pin_game) if isinstance(game_lock, dict) else game_lock)
         return str(got) if got else None
     from test_process import under_test
+    import game_names as _GN
+    try:
+        far = _GN.elsewhere(pin_game, mach)
+    except Exception:  # noqa: BLE001 - a name that is no game is refused by the local reader below, by name
+        far = None
+    if far:
+        if far_idle is None:
+            if under_test():
+                return None
+            import maturation as _M
+            far_idle = lambda g: _M.bridge_idle("the work router's start check", game=g)  # noqa: E731
+        try:
+            ok, text = far_idle(pin_game)
+        except Exception as exc:  # noqa: BLE001 - a reading that fails is could not look, never free
+            return f"{CNL}: game lock for {pin_game}: {exc}"
+        return None if ok else str(text)
     if under_test():
         return None
     import game_lock as GL

@@ -571,6 +571,24 @@ def t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too():
         got5.get("host"), row5.get("host_why"))
 
 
+def t_the_router_reads_a_far_games_lock_over_its_door():
+    """2026-12-13 8:40 AM PST: Steve2 was free, the tick placed Pyrelands' fixer beside it, and the work router refused:
+    "pinned game Steve2 waits: COULD NOT LOOK: game lock for Steve2: Steve2 is a game on stevedesktop, not on this
+    machine (archmagi ...)". The router's start check read a pinned game's lock on this machine only. A game of another
+    machine is read over its door, as the tick reads it: free gives no wait, held gives the holder's line, and a reading
+    that fails is could not look, never free."""
+    import work_router as WR
+
+    def boom(g):
+        raise OSError("door closed")
+    free = WR._check_start_game_lock("Steve2", far_idle=lambda g: (True, "TAKEABLE  Steve2: FREE"), mach="archmagi")
+    held = WR._check_start_game_lock("Steve2", far_idle=lambda g: (False, "NOT TAKEABLE  Steve2: HELD by RUNNER"),
+                                     mach="archmagi")
+    blind = WR._check_start_game_lock("Steve2", far_idle=boom, mach="archmagi")
+    return (free is None and "HELD by RUNNER" in str(held) and "door closed" in str(blind)
+            and "not on this machine" not in str(held) + str(blind)), (free, held, blind)
+
+
 def t_a_waiting_live_fixer_says_why_it_was_not_placed():
     """2026-12-13 7:10 AM PST: with the placement code live and both SteveDesktop games held, the tick's line for
     Pyrelands still read only "pinned machine Archmagi is closed: Archmagi: no free Claude slots": nobody could tell
@@ -645,6 +663,7 @@ def main():
                  t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
                  t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game,
                  t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_waiting_live_fixer_says_why_it_was_not_placed,
+                 t_the_router_reads_a_far_games_lock_over_its_door,
                  t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too,
                  t_a_test_pilot_sitting_stays_on_archmagi,
                  t_a_hand_route_names_the_steve_game_of_its_host]
