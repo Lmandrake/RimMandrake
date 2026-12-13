@@ -82,7 +82,7 @@ def t_hand_launch_request_orders_claude():
         seen.append(req)
         return R.route_start(req, snapshot=_gemini_world(), binds=True, holds=lambda _m: None, stops=lambda _s: None)
 
-    with patch.object(DH, "HAND_ROUTER_FX", {"router_binds": lambda: True, "router_route": ask}):
+    with patch.object(DH, "HAND_ROUTER_FX", {"router_binds": lambda: True, "on_stevedesktop": False, "router_route": ask}):
         args = DH.argparse.Namespace(item="X", host=None, resume=None, model=None, effort=None, despite_off=None,
                                      ordered_fix=None, despite_load=None, by_program=None)
         out = DH.route_hand_launch(args, {}, model_stated=False)

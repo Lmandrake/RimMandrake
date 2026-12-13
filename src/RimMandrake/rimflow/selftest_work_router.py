@@ -1470,6 +1470,44 @@ def t_lane_off_does_not_close_a_host_to_a_hand_launch():
     check.assertIsNone(machines[R.STEVE]["gate"], machines[R.STEVE])
 
 
+def t_hand_launch_is_offered_only_claude():
+    """The promise's own test in this file; the launch itself (no --model, a router world that names Gemini) is in
+    selftest_hand_launch_routes_claude_only.py. The request detached_helper sends orders Claude, so the router names
+    no model that the Claude-only launcher refuses."""
+    import argparse
+    import detached_helper as DH
+
+    s = snapshot(offers=[])
+    s["accounts"]["agy"] = dict(meter(71.0), provider="Gemini", stale=False, periods=[], session={})
+    plain = R.route_start({"item": "X", "kind": "hand_launch", "needs": "offline"}, snapshot=s, binds=True,
+                          holds=lambda _m: None, stops=lambda _s: None)
+    check.assertEqual(plain["provider"], "Gemini", plain)
+    seen = []
+    fx = {"router_binds": lambda: True, "on_stevedesktop": False,
+          "router_route": lambda req: seen.append(req) or R.route_start(req, snapshot=s, binds=True,
+                                                                        holds=lambda _m: None, stops=lambda _s: None)}
+    args = argparse.Namespace(item="X", host=None, resume=None, model=None, effort=None, despite_off=None,
+                              ordered_fix=None, despite_load=None, by_program=None)
+    out = DH.route_hand_launch(args, {}, model_stated=False, router_fx=fx)
+    check.assertEqual(seen[0]["provider_order"], "claude")
+    check.assertTrue(out["ok"], out)
+    check.assertEqual(out["route"]["provider"], "Claude", out)
+
+
+def t_a_codex_burst_goes_to_the_machine_with_more_room():
+    """The promise's own test in this file; the lane tick with 21 offers is
+    selftest_codex_lane.py::t_a_burst_of_codex_sends_spreads_over_both_machines."""
+    cfg = {"hosts": {R.STEVE: {}}, "machine_load_per_core": 1.25}
+    facts = {"load": 2.0, "cores": 14, "hosts": {R.STEVE: {"codex": {"tools": True, "load": 3.0, "cores": 18,
+                                                                       "pool": True}}}}
+    placed = {}
+    for _ in range(21):
+        host, _why = R.workshop_host("codex", cfg, facts, {"needs": "offline"}, placed)
+        placed[host or R.ARCH] = placed.get(host or R.ARCH, 0) + 1
+    check.assertTrue(placed.get(R.STEVE) and placed.get(R.ARCH), placed)
+    check.assertLessEqual(abs(placed[R.STEVE] - placed[R.ARCH]), 4, placed)
+
+
 def t_reachable_machine_carries_load_and_line():
     """RIMMANDRAKE_FIND_WHY_ROUTER_READS_NO_LOAD_ON_STEVEDESKTOP: SteveDesktop's machine row carries numeric load and
     load_line (from live host_load when not under test, or from dispatch machine_reading / codex fallback), so a pinned
@@ -1838,6 +1876,8 @@ def main():
         t_whole_job_screen_shows_queue_start_and_end_evidence,
         t_dec1_morning_shows_why_codex_is_idle,
         t_a_preference_leaves_a_provider_that_is_out_over_a_day,
+        t_hand_launch_is_offered_only_claude,
+        t_a_codex_burst_goes_to_the_machine_with_more_room,
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
         t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time,
