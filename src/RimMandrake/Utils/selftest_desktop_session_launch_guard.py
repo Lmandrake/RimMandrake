@@ -5,6 +5,7 @@ Exercises game_instance.py launch / session-check / games / procs and infrastruc
 fake_two_games.py (real Linux processes, shimmed powershell.exe, no Windows touched).
 """
 import os
+import shutil
 import sys
 from types import SimpleNamespace
 
@@ -28,15 +29,19 @@ def t_launch_refuses_session_zero(w):
     for label, sess in (("session0-admin", "0|True"), ("session0-nonadmin", "0|False")):
         for game in ("a", "b"):
             w.clear()
+            if game == "b" and os.path.exists(w.b_dir):
+                shutil.rmtree(w.b_dir)
             r = w.gi("launch", game, FAKE_NO_STEAM="1", FAKE_PS_SESSION=sess)
             err = r.stderr
             starts = w.log_lines("START")
+            copies = w.log_lines("robocopy")
+            prepared = (game == "b" and os.path.exists(w.b_dir))
             check(r.returncode == G.EX_REFUSED and "session 0" in err.lower()
                   and "stevedesktop-wsl" in err and "steam is not running" not in err.lower()
                   and "steam not running" not in err.lower()
-                  and not starts and w.gi("pid", game).stdout.strip() == "",
-                  "launch-refuses-session-zero (%s, game %s): rc=%s starts=%d err=%r"
-                  % (label, game, r.returncode, len(starts), err.strip()[-200:]))
+                  and not starts and not copies and not prepared and w.gi("pid", game).stdout.strip() == "",
+                  "launch-refuses-session-zero (%s, game %s): rc=%s starts=%d copies=%d prepared=%s err=%r"
+                  % (label, game, r.returncode, len(starts), len(copies), prepared, err.strip()[-200:]))
 
 
 def t_launch_refuses_elevated_desktop_session(w):
@@ -79,7 +84,7 @@ def t_rw_game_up_refuses_session_zero_and_elevated(w):
             out = r.stdout + r.stderr
             starts = w.log_lines("START")
             check(r.returncode == G.EX_REFUSED and "REFUSED:" in out and "Steam not running" not in out
-                  and not starts and w.gi("pid", inst or "a").stdout.strip() == "",
+                  and "audio route:" not in out and not starts and w.gi("pid", inst or "a").stdout.strip() == "",
                   "rw-game-up-refuses-session-zero-and-elevated (inst=%s, sess=%s): rc=%s starts=%d out=%r"
                   % (inst or "a", sess, r.returncode, len(starts), out.strip()[-200:]))
     # stays-green: non-elevated Session 1 still launches through rw_game.sh up
