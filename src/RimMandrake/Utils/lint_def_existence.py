@@ -6,10 +6,12 @@ account so that nobody gets confused again." The dump holds a cut ThingDef (infr
 dump-is-pre-cherrypicker.md), so a lookup against it answers "is it in the game" wrong. The accessor is game_defs.py.
 Page: design/specs/2026-12-03-one-def-list-after-cherry-picker/boundary.md.
 
-A file READS THE DUMP when its text names one of READS (the dump's path constants, its sqlite file, its folder, its
-stream reader, defindex). Such a file passes when it is in the baseline (lint_def_existence.baseline.json: each file
-that read the dump on 2026-12-03, with why), or when it imports game_defs and calls the accessor (it may still read the
-dump's fields). Any other such file is refused, with the repair.
+A file READS THE DUMP when its parsed code imports or references a dump symbol (DEF_DUMP, DUMP_ROOT, iter_live_defs,
+defindex) or constructs a DefDump / defs.sqlite path; comments, docstrings and non-path prose strings that merely
+mention the dump are ignored. A file that mentions one of READS and fails to parse is still refused for not parsing.
+Such a file passes when it is in the baseline (lint_def_existence.baseline.json: each file that read the dump on
+2026-12-03, with why), or when it imports game_defs and calls the accessor (it may still read the dump's fields). Any
+other such file is refused, with the repair.
 
     python3 lint_def_existence.py [--root DIR]      one line per refused file; exit 0 none, 1 refused, 2 could not look
 """
@@ -25,8 +27,11 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 BASELINE = os.path.join(HERE, "lint_def_existence.baseline.json")
 SCAN = ("src", "skills")
 SKIP_DIRS = {".git", "__pycache__", "bin", "obj", "Transient", "node_modules"}
-READS = re.compile(r"\bDEF_DUMP\b|\bDUMP_ROOT\b|defs\.sqlite|DefDump|\biter_live_defs\b|\bimport defindex\b|"
-                   r"\bfrom defindex\b")
+# Fast pre-filter before ast.parse; _reads_dump_tree decides whether parsed code actually reads the dump.
+READS = re.compile(r"\bDEF_DUMP\b|\bDUMP_ROOT\b|defs\.sqlite|DefDump|\biter_live_defs\b|\bdefindex\b")
+DUMP_NAMES = {"DEF_DUMP", "DUMP_ROOT", "iter_live_defs"}
+DUMP_STRINGS = DUMP_NAMES | {"defindex"}
+DUMP_PATH = re.compile(r"(?:^|[/\\])DefDump(?:[/\\_]|$)|(?<![A-Za-z0-9_])DefDump[/\\_]|(?:^|[/\\:])defs\.sqlite\b")
 ACCESSOR_METHODS = {"in_game", "ask", "defined", "census"}
 # The accessor, its builder and this lint name the dump on purpose.
 OWN = {"src/RimMandrake/Utils/game_defs.py", "src/RimMandrake/Utils/def_index_build.py",
@@ -42,13 +47,42 @@ def load_baseline(path=BASELINE):
     return files
 
 
-def asks_accessor(source):
-    """-> True when the code calls the accessor, False when it does not, None when it does not parse (so whether it
-    asks cannot be read; lint() refuses it for that, never for asking nothing)."""
-    try:
-        nodes = list(ast.walk(ast.parse(source)))
-    except SyntaxError:
-        return None
+def _docstrings(tree):
+    """-> ids of ast.Constant string nodes that are module, class or function docstrings."""
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+            first = node.body[0]
+            if (isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant)
+                    and isinstance(first.value.value, str)):
+                out.add(id(first.value))
+    return out
+
+
+def _reads_dump_tree(tree, nodes):
+    """-> True when parsed code imports/references a dump symbol or constructs a DefDump / defs.sqlite path."""
+    docs = _docstrings(tree)
+    for node in nodes:
+        if isinstance(node, ast.Import):
+            if any(alias.name == "defindex" or alias.name.endswith(".defindex") for alias in node.names):
+                return True
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            if mod == "defindex" or mod.endswith(".defindex"):
+                return True
+            if any(alias.name == "defindex" or alias.name in DUMP_NAMES for alias in node.names):
+                return True
+        elif isinstance(node, ast.Name) and node.id in DUMP_NAMES:
+            return True
+        elif isinstance(node, ast.Attribute) and node.attr in DUMP_NAMES:
+            return True
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs:
+            if node.value in DUMP_STRINGS or DUMP_PATH.search(node.value):
+                return True
+    return False
+
+
+def _asks_accessor_nodes(nodes):
     imports_module = any(isinstance(node, ast.Import) and any(alias.name == "game_defs" for alias in node.names)
                          for node in nodes)
     imports_from = [node for node in nodes if isinstance(node, ast.ImportFrom) and node.module == "game_defs"]
@@ -66,6 +100,28 @@ def asks_accessor(source):
     return False
 
 
+def asks_accessor(source):
+    """-> True when the code calls the accessor, False when it does not, None when it does not parse (so whether it
+    asks cannot be read; lint() refuses it for that, never for asking nothing)."""
+    try:
+        nodes = list(ast.walk(ast.parse(source)))
+    except SyntaxError:
+        return None
+    return _asks_accessor_nodes(nodes)
+
+
+def _inspect(source):
+    """-> (reads_dump, asks_accessor). Unparseable code returns (True, None) so lint() refuses it for not parsing."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return True, None
+    nodes = list(ast.walk(tree))
+    if not _reads_dump_tree(tree, nodes):
+        return False, False
+    return True, _asks_accessor_nodes(nodes)
+
+
 def readers(root):
     """-> sorted repo-relative paths of the .py files under SCAN that read the dump, each with whether it asks game_defs."""
     out = []
@@ -79,7 +135,9 @@ def readers(root):
                 with open(p, encoding="utf-8", errors="replace") as fh:     # unreadable: OSError, main() exit 2
                     text = fh.read()
                 if READS.search(text):
-                    out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks_accessor(text)))
+                    reads, asks = _inspect(text)
+                    if reads:
+                        out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks))
     return out
 
 

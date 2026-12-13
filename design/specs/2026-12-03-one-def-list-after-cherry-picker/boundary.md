@@ -96,6 +96,9 @@ planted index files, cut lists and source trees, and on the committed index and 
   that names the def and Cherry Picker.
 - **the-lint-refuses-a-new-direct-lookup.** A Python file that reads the def dump, is not in the baseline and does not
   ask `game_defs` is refused, with the repair.
+- **the-lint-ignores-prose-mentions-of-the-dump.** A Python file that mentions `DefDump`, `DEF_DUMP`, or `defs.sqlite`
+  only in a comment, docstring, or non-path prose string is not refused as a direct dump reader; a file that constructs
+  a `DefDump` or `defs.sqlite` path or imports a dump symbol still is.
 - **the-lint-passes-the-tree.** The lint is green on the repository.
 
 ## LIMITS

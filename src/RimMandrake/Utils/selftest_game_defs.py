@@ -335,6 +335,47 @@ def t_the_lint_refuses_a_new_direct_lookup():
           "the-lint-refuses-a-new-direct-lookup, with the repair; a file that does not parse is refused for that (%s)" % bad)
 
 
+def t_the_lint_ignores_prose_mentions_of_the_dump():
+    import lint_def_existence as L
+    with tempfile.TemporaryDirectory(prefix="lint_de_prose_") as d:
+        # Cases that only mention the dump in comments, docstrings, mod source paths, or prose must stay green.
+        write(os.path.join(d, "src", "RimMandrake", "rimflow", "prose_brief.py"),
+              'MSG = "and VFE Factory and DefDump captures are not here.\\n"\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "comment_only.py"),
+              "# reads DefDump/captures and defs.sqlite and DEF_DUMP\nx = 1\n")
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "docstring_only.py"),
+              '"""Mentions DefDump/captures, defs.sqlite, DEF_DUMP, DUMP_ROOT, iter_live_defs, import defindex."""\n'
+              'def f():\n    """DefDump/defs"""\n    return 1\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "mod_source.py"),
+              'SRC = "RimDefDump/Source/DefDumper.cs"\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "prose_sqlite.py"),
+              'MSG = "do not query defs.sqlite or DEF_DUMP directly"\n')
+        # Cases that construct a dump path or import/read a dump symbol must still be refused.
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "path_join.py"),
+              'import os\np = os.path.join("/tmp", "DefDump", "captures")\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "path_fstring.py"),
+              'root = "/tmp"\np = f"{root}/DefDump/defs/ThingDef.json"\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "path_official.py"),
+              'p = "observed/inventory/DefDump_OFFICIAL"\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "sqlite_uri.py"),
+              'root = "/tmp"\np = f"file:{root}/defs.sqlite?mode=ro"\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "from_defindex.py"),
+              'from Utils import defindex\n')
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "attr_dump.py"),
+              'import game_paths\np = game_paths.DUMP_ROOT\n')
+        bl = write(os.path.join(d, "baseline.json"), json.dumps({"files": {}}))
+        bad = sorted(rel for rel, _why in L.lint(d, baseline=bl))
+    want = [
+        "src/RimMandrake/Utils/attr_dump.py",
+        "src/RimMandrake/Utils/from_defindex.py",
+        "src/RimMandrake/Utils/path_fstring.py",
+        "src/RimMandrake/Utils/path_join.py",
+        "src/RimMandrake/Utils/path_official.py",
+        "src/RimMandrake/Utils/sqlite_uri.py",
+    ]
+    check(bad == want, "the-lint-ignores-prose-mentions-of-the-dump (got %s, want %s)" % (bad, want))
+
+
 def t_the_lint_passes_the_tree():
     import lint_def_existence as L
     bad = L.lint(REPO)
@@ -409,7 +450,8 @@ def main():
               t_the_census_reads_zero_orphans, t_the_census_counts_a_planted_orphan, t_the_three_sources_agree,
               t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_small_list_entry_points_refuse_missing_cherry, t_the_scene_library_asks_the_accessor,
               t_one_scene_process_reads_our_source_once, t_our_source_reads_past_the_windows_path_limit,
-              t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup, t_the_lint_passes_the_tree]:
+              t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup,
+              t_the_lint_ignores_prose_mentions_of_the_dump, t_the_lint_passes_the_tree]:
         try:
             t()
         except Exception as e:                    # a test that raises is a failure with its cause, never a silent skip
