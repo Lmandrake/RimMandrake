@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797131465.8248212,
+ "last_act_at": 1797136967.9609623,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 978,
+ "rev": 979,
  "schema": 1,
- "sent_at": 1797132307.843207,
- "sent_at_utc": "2026-12-13T03:25:07Z",
+ "sent_at": 1797137708.5461872,
+ "sent_at_utc": "2026-12-13T04:55:08Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -847,16 +847,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000972",
-   "at_pacific": "2026-12-12 02:41:12 PM PST",
-   "date": "2026-12-12",
-   "layer": "control",
-   "said": "do NOT launch anything else on SteveDesktop",
-   "scope": "family:list_dispatch",
-   "until": null,
-   "why": "Conductor 2:42 PM PST 2026-12-12: the ticket lane stays off after its first end (the dispatcher item closed) because the lane launches Codex and Claude jobs on SteveDesktop, and the user ordered no new launch there until its disks are reconfigured. No switch closes one machine yet (worker rm-detached-bench-rimmandrake-reconfigure-stevedesktop-dis-1797115055 builds it). The Conductor puts the lane back on by hand as soon as SteveDesktop is closed by that switch; cost until then: no ticket-lane work on Archmagi"
-  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
