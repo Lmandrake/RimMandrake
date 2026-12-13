@@ -637,3 +637,11 @@ Later lists beside this page: `polish.md`.
 - **scan-failed-bundle-members-wait.** When a bundle lead waits or fails before starting, its still-bundled members report the same wait or failure; unrelated rows and individual live or left-out readings retain their decisions. Successful starts preserve bundled members. Tested by `selftest_list_dispatch.py::t_scan_failed_bundle_members_wait`.
 
 - **scan-pause-reads-once-per-gather.** Each gather shares one reading of each pause across ticket routes and the published pause counts, including unreadable settings. Review patterns compile once for the shared reading. The next gather refreshes both settings. Ticket holds and pipeline exemptions retain their meaning. Tested by `selftest_list_dispatch.py::t_scan_pause_reads_once_per_gather`.
+
+- **scan-game-pause-has-one-decider.** `_game_paused` classes a ticket's game work once, by `game_work`, for intake tickets too: an unreadable mod reading holds the ticket blind (the could-not-look slot), never as a plain off, and a ticket that is not game work runs `game_work` once. Tested by `selftest_list_dispatch.py::t_scan_game_pause_has_one_decider`.
+
+- **scan-gather-scans-the-ledger-once-per-question.** One gather asks the ledger for the bundle refusals and the ended runs at most once each (`onboard_facts` takes gather's answers), and `_read_next` builds its id set once. Tested by `selftest_list_dispatch.py::t_scan_gather_scans_the_ledger_once_per_question`.
+
+- **scan-a-full-cfg-reads-no-shipped-settings.** A setting that the cfg holds is read from the cfg; the shipped settings (`load_cfg`) are read only for a key the cfg leaves out. Tested by `selftest_list_dispatch.py::t_scan_a_full_cfg_reads_no_shipped_settings`.
+
+- **scan-gather-reads-each-mod-reading-once.** One gather reads each ticket's mod reading (`mod_work.reading`) once, whichever route asks: the ticket loop, a block's age, a parent, the join candidates, `old_facts` and `onboard_facts`. Tested by `selftest_list_dispatch.py::t_scan_gather_reads_each_mod_reading_once`.
