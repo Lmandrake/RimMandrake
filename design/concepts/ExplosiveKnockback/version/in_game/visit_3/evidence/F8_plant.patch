@@ -1,0 +1,19 @@
+diff --git a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs
+index 4fe6261eac..a23d6690da 100644
+--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs
++++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs
+@@ -30,12 +30,12 @@ namespace RimMandrake.ExplosiveKnockback
+         public float force = 1f;
+         public int maxThrowCells = 0;
+         public float impactFactor = 1f;
+-        public float creatureMassLimitOverride = 0f;
++        public float massOverride = 0f;
+         public float refDamage = 0f;
+ 
+         public KbConfig ToConfig()
+         {
+-            return new KbConfig { force = force, ownCap = maxThrowCells, impactFactor = impactFactor, massLimitOverride = creatureMassLimitOverride };
++            return new KbConfig { force = force, ownCap = maxThrowCells, impactFactor = impactFactor, massLimitOverride = massOverride };
+         }
+     }
+ 
