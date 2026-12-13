@@ -63,7 +63,16 @@ namespace RimMandrake.EnvironmentalHazards
             }
 
             RM_MapComponent_BodySizeBarrier barrier = map.GetComponent<RM_MapComponent_BodySizeBarrier>();
-            if (barrier == null || (!barrier.AnyBarriers && !routine && !filtered))
+            if (barrier == null)
+            {
+                return;
+            }
+            // The slot stays empty when this kit has no cell to mark: a routine colonist on a map with no armed
+            // hazard got an all-zero grid, and with the slot filled Direct Sun's sun-cost pathing stepped aside, so
+            // every colonist walked through open sun beside a shaded way (measured 2026-12-12 on ArchSmall: 0 % of
+            // the walk in shade with this row on, 100 % with it off, 0 % with it on again).
+            MapComponent_ContactVenom venom = routine ? map.GetComponent<MapComponent_ContactVenom>() : null;
+            if (!RM_RoutePermissionKernel.FillsPathSlot(barrier.AnyBarriers, routine, venom != null && venom.AnyRoutineHazard(), filtered))
             {
                 return;
             }

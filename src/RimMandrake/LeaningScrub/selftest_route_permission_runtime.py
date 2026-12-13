@@ -31,6 +31,12 @@ class Program {
    Check(RM_RoutePermissionKernel.Matches(1,2,3,p,m,j,phase)==(p==1&&m==2&&j==3&&(phase==0||phase==1)));
   foreach(float size in new[]{0f,0.8f,1.4999f,1.5f,1.5001f,100f})
    Check(RM_RoutePermissionKernel.PhysicallyBlocked(size,1.5f)==(size>1.5f));
+  // the path request's one customizer slot is filled only when this kit has a cell to mark (2^4 combinations):
+  // a routine colonist on a map with no armed hazard leaves it to the other mechanics (Direct Sun's sun-cost pathing)
+  for(int bits=0;bits<16;bits++) {
+   bool barriers=(bits&1)!=0, routine=(bits&2)!=0, hazard=(bits&4)!=0, filtered=(bits&8)!=0;
+   Check(RM_RoutePermissionKernel.FillsPathSlot(barriers,routine,hazard,filtered)==(barriers||(routine&&hazard)||filtered));
+  }
   Console.WriteLine("route permission worst="+faults+" forbidden decisions; limit=0; cases="+cases);
   Environment.Exit(faults==0?0:1);
  }
@@ -64,6 +70,11 @@ def main():
         print("route metadata worst=1 unsafe/misdirected policy; limit=0; cases=1; "+str(error));return 1
     if not SOURCE.exists():
         print('route permission worst=1 missing shipped decision; limit=0; cases=1')
+        return 1
+    # the shipped prefix takes the slot decision from the kernel that the cases above read
+    prefix=(ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_BodySizeBarrierPatches.cs').read_text(encoding='utf-8')
+    if prefix.count('RM_RoutePermissionKernel.FillsPathSlot(')!=1 or '!barrier.AnyBarriers && !routine' in prefix:
+        print('route permission worst=1 path slot decided outside the kernel; limit=0; cases=1')
         return 1
     with tempfile.TemporaryDirectory(prefix='scrub-route-') as tmp:
         p=Path(tmp)

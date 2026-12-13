@@ -70,7 +70,11 @@ RESULT = os.path.join(ROOT, "design", "specs", "2026-11-26-direct-sun", "live_an
 ROWS = ("L1a", "L1b", "L1c")
 
 HALF = 10              # the staged square is (2 HALF + 1) cells wide
-RECOMPUTE = 2001       # the shade grid rebuilds every 2000 ticks
+# A whole rebuild of the shade grid: it begins at each tick that is a multiple of 2000 (RM_MapComponent_ShadeGrid.
+# RecomputeIntervalTicks), runs one slice a tick for 64 ticks (RM_ShadeSweepKernel.DefaultSlices) and swaps the live arrays
+# on the last slice. A wait of 2001 read the grid before the swap when the build came 1 to 61 ticks after a multiple
+# (DirectSun on ArchSmall 2026-12-12: built at tick 20012, read at 22013, 'the strip beside it is not all shade').
+RECOMPUTE = 2000 + 64 + 6
 WEATHER_SETTLE = 4200  # a weather transition lerps over about 4000 ticks
 SYNC = 2500            # RM_MapComponent_AirHeat syncs at TicksGame % 2500 == 41
 OUTDOOR_LAG = 120      # MapTemperature's outdoor value follows a condition change within this many ticks

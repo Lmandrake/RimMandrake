@@ -9,5 +9,11 @@ namespace RimMandrake.EnvironmentalHazards
         public static bool PhysicallyBlocked(float size, float threshold) => size > threshold;
         public static bool MayEnter(bool enabled, bool player, bool flying, bool armed, bool physical, bool permission)
             => !physical && !(enabled && player && !flying && armed && !permission);
+        // The engine takes one customizer per path request, and a mechanic that finds the slot filled steps aside
+        // (Direct Sun's sun-cost pathing, RM_SunHeatPatches.Postfix_GenerateNewPathRequest). This kit fills the slot
+        // only when it has a cell to mark for the pawn: a body-size barrier on the map, a routine hazard armed on
+        // the map, or a cell filter of the pawn.
+        public static bool FillsPathSlot(bool anyBarriers, bool routine, bool anyRoutineHazard, bool filtered)
+            => anyBarriers || (routine && anyRoutineHazard) || filtered;
     }
 }

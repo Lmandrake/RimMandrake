@@ -82,6 +82,14 @@ namespace RimMandrake.EnvironmentalHazards
                 if (ArmedForRoutine(cell)) yield return cell;
         }
 
+        /// <summary>True when one cell at least is armed for routine work on this map.</summary>
+        public bool AnyRoutineHazard()
+        {
+            foreach (IntVec3 cell in armedCells.Keys)
+                if (ArmedForRoutine(cell)) return true;
+            return false;
+        }
+
         public void RegisterCell(IntVec3 cell, CompContactVenom comp)
         {
             if (!cell.IsValid || comp == null)

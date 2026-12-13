@@ -865,6 +865,72 @@ def glow_is_compared_where_no_lamp_shines():
     assert not bad, "crops: %s" % (bad,)
 
 
+def reading_at_noon_keeps_the_season():
+    """Each jump to local noon after the day's window moved the calendar a day on; the settings scene reads its parts
+    31 times, the season turned, and the camp's tile froze: the rice stopped growing, so 'light' read gone under four
+    quiet rows, and a month on no rice stood (DirectSun on ArchSmall 2026-12-12: ticksGame 1,952,001, Fall, -7.5 C; in
+    the rehearsal the open colonist's heat part went under the tree row). A jump past noon lands on the same day of the
+    next year, so only the ticks the scene plays move the calendar."""
+    import re as _re
+    class SeasonTurns(Fake):
+        def drift_days(s):
+            if not hasattr(s, 'doy0'): s.doy0 = (s.clock // 60000) % 60
+            d = abs((s.clock // 60000) % 60 - s.doy0)
+            return min(d, 60 - d)
+        def call(s, tool, **kw):
+            s.drift_days()
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/inspect_string' and s.drift_days() >= 8:       # the season has turned: too cold to grow
+                for th in r.get('things') or []:
+                    th['inspect'] = [_re.sub(r'Growth rate: \d+%', 'Growth rate: 0%', ln) for ln in th.get('inspect') or []]
+            return r
+    chain = dict(M.suite.chains)["scene_settings_each_off"]
+    g = SeasonTurns()
+    t = TestContext(g)
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "settings: %s" % (bad[:3],)
+    assert g.drift_days() < 8, "the scene moved the calendar %d days" % g.drift_days()
+
+
+def a_part_that_cannot_be_read_is_not_a_part_gone():
+    """With the open crop at rest (cold, or night) the lee crop cannot be seen to grow slower: 'light' is unread, and a
+    row is not said to have taken it (UNMEASURED, the site), where it read FAIL 'changed the shade grid's parts'."""
+    import re as _re
+    class OpenCropRests(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/inspect_string' and s.set.get('glareBlindEnabled') == 'false':   # rests while one quiet row is off
+                for th in r.get('things') or []:
+                    th['inspect'] = [_re.sub(r'Growth rate: \d+%', 'Growth rate: 0%', ln) for ln in th.get('inspect') or []]
+            return r
+    chain = dict(M.suite.chains)["scene_settings_each_off"]
+    t = TestContext(OpenCropRests())
+    with SE._VirtualClock():
+        chain(t)
+    rows = {c.name: c for c in t.components}
+    q = rows.get("quiet_rows_change_no_part")
+    assert q is not None and q.verdict == "UNMEASURED" and "light" in str(q.detail), "quiet rows: %s" % str(q and (q.verdict, q.detail))[:300]
+
+
+def a_wait_for_the_shade_grid_covers_a_whole_rebuild():
+    """The shade grid begins a rebuild at each tick that is a multiple of its interval and spreads it over its slices, one
+    a tick, swapping the live arrays on the last; a scene that waited the interval and one tick read the grid before the
+    swap whenever it built 1 to 61 ticks after a multiple ('the strip beside it is not all shade', built at tick 20012 and
+    read at 22013, DirectSun on ArchSmall 2026-12-12). The wait is the interval and the slices, read from the mod's source."""
+    import re as _re
+    src = os.path.join(os.path.dirname(os.path.abspath(M.__file__)), "Source")
+    grid = open(os.path.join(src, "RM_MapComponent_ShadeGrid.cs"), encoding="utf-8").read()
+    kern = open(os.path.join(src, "RM_MountainShadeMath.cs"), encoding="utf-8").read()
+    interval = _re.search(r"const int RecomputeIntervalTicks = (\d+);", grid)
+    slices = _re.search(r"const int DefaultSlices = (\d+);", kern)
+    assert interval and slices, "the mod's rebuild interval or slice count is not where this test reads it"
+    whole = int(interval.group(1)) + int(slices.group(1))
+    assert M.RECOMPUTE >= whole, "the scenes wait %d ticks for a rebuild that takes up to %d" % (M.RECOMPUTE, whole)
+    assert M.RECOMPUTE <= whole + 60, "the wait %d is far past a whole rebuild (%d): a second rebuild would start in it" % (M.RECOMPUTE, whole)
+
+
 def crops_take_no_band_where_the_high_sun_throws_none():
     """The mod's mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under a sun near E 74 its
     band past the edge is empty, as a wall's lee is: the high tile's crops read their shaded rows in the mast's lee, and
@@ -1046,6 +1112,8 @@ def main():
                   massif_and_ridge_stand_clear_under_every_sun,
                   camp_shade_stands_within_the_herds_reach,
                   glow_is_compared_where_no_lamp_shines,
+                  reading_at_noon_keeps_the_season, a_part_that_cannot_be_read_is_not_a_part_gone,
+                  a_wait_for_the_shade_grid_covers_a_whole_rebuild,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,

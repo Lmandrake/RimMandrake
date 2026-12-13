@@ -360,6 +360,7 @@ def site(s, size):
 # a map's local hours when vanilla's sky glow is full: crops grow, panels run. Noon, not the morning: at local hour 10
 # the camp's open rice read 'Growth rate: 0% (needs light level 51%)' (DirectSun rehearsal on Steve1 2026-12-12)
 DAY = (11.0, 13.0)
+DAY_TICKS, YEAR_TICKS = 60000, 60 * 60000      # GenDate.TicksPerDay, TicksPerYear
 
 
 def at_local_day(s):
@@ -376,6 +377,12 @@ def at_local_day(s):
     t0 = num(call(s, "jawa/time_clock").get("ticksGame"))
     need(t0 is not None, "the game's tick count is unreadable")
     ahead = int(round(((12.0 - h) % 24.0) * 2500))
+    if h > DAY[1]:
+        # past the day's window the next noon is tomorrow's, and a scene that reads at noon 31 times (the settings camp)
+        # moved the calendar a month on: the season turned and the camp's tile froze (DirectSun on ArchSmall 2026-12-12:
+        # Fall, -7.5 C, the rice at rest and then gone). The jump lands on today's date a year on (60 days of 60,000
+        # ticks), so only the ticks a scene plays move the calendar.
+        ahead += YEAR_TICKS - DAY_TICKS
     r = call(s, "jawa/time_set_ticks", ticks=int(t0) + ahead, timeException=True,
              why="DirectSun scene: the test map stands at local night (hour %.1f); the light scenes read crops and "
                  "panels at local day" % h)
@@ -693,7 +700,8 @@ if Suite is not None:
             "oneway": not (r(camp["upsun"]).get("shade") or 0) > 0,
             "crown": (r(camp["disc"]).get("canopy") or 0) > 0,
             "band": None if not camp["band"] else "mountain" in str(r(camp["band"]).get("cause") or "").lower(),
-            "light": None if gl is None or go is None else gl < go,
+            # unread when the open crop rests (night, or a cold tile): the lee crop cannot then be seen to grow slower
+            "light": None if gl is None or go is None or go <= 0.0 else gl < go,
             # sand glare: the sand cell in the lee keeps more sun than the soil cell beside it in the same lee
             "glare": None if r(camp["sand"]).get("exposure") is None or r(camp["lee"]).get("exposure") is None
             else r(camp["sand"]).get("exposure") > r(camp["lee"]).get("exposure") + 0.01,
@@ -739,7 +747,7 @@ if Suite is not None:
         for name, owns, keeps in ROWS:
             with t.component("row_off_%s" % name):
                 need(camp is not None, "the camp was not staged")
-                pre, _ = parts(s, camp)
+                pre, ev0 = parts(s, camp)
                 set_rows(t, **{name: False})
                 looked(A.advance, s, RECOMPUTE)
                 post, ev = parts(s, camp)
@@ -750,10 +758,16 @@ if Suite is not None:
                 need(not unread, "%s: its part(s) %s could not be read" % (name, unread))
                 never = [k for k in owns if pre[k] is not True]
                 stayed = [k for k in owns if post[k] is not False]
-                took = [k for k in keeps if pre[k] is True and post[k] is not True]   # judged where present before
+                lost = [k for k in keeps if pre[k] is True and post[k] is None]
+                need(not lost, "%s: other rows' part(s) %s could not be read after the row moved (the site, not the row): "
+                               "offset %s, crop rates %s" % (name, lost, ev.get("offsetC"), ev.get("growth")))
+                took = [k for k in keeps if pre[k] is True and post[k] is False]      # judged where present before
                 if never or stayed or took:
+                    # the refusal carries what was read: the open colonist's sun offset and place, the crops' rates
+                    seen = {"offsetC": [ev0.get("offsetC"), ev.get("offsetC")], "growth": [ev0.get("growth"), ev.get("growth")],
+                            "colonist": [where(s, camp["pid"]), call(s, "jawa/pawn_census", ids=camp["pid"], limit=2).get("pawns")]}
                     fail("%s: own part(s) %s absent with the row on; own part(s) %s still present with it off; other "
-                         "rows' part(s) %s gone" % (name, never, stayed, took))
+                         "rows' part(s) %s gone; read before and after: %s" % (name, never, stayed, took, json.dumps(seen)[:700]))
         with t.component("quiet_rows_change_no_part"):
             need(camp is not None, "the camp was not staged")
             pre, _ = parts(s, camp)
@@ -762,8 +776,11 @@ if Suite is not None:
                 on_now = name not in OFF_AS_SHIPPED
                 set_rows(t, **{name: not on_now})
                 looked(A.advance, s, RECOMPUTE)
-                post, _ = parts(s, camp)
+                post, ev = parts(s, camp)
                 set_rows(t, **{name: on_now})
+                lost = [k for k in post if pre[k] is not None and post[k] is None]
+                need(not lost, "%s: part(s) %s could not be read (the site, not the row): offset %s, crop rates %s" % (
+                    name, lost, ev.get("offsetC"), ev.get("growth")))
                 if post != pre:
                     moved.append("%s: %s -> %s" % (name, pre, post))
             looked(A.advance, s, RECOMPUTE)
