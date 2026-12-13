@@ -343,6 +343,7 @@ namespace RimMandrake.WreckedMachines.SelfTest
                 ("handout", () => PlacementFuzz.Handout(N(2000), S(1))),
                 ("autofarmer", () => AutofarmerLiftFuzz.Autofarmer(N(1500), S(1))),
                 ("lift", () => AutofarmerLiftFuzz.Lift(N(2000), S(1))),
+                ("picture", AutofarmerPictureFixture.Picture),
             };
             foreach (var f in fam)
             {

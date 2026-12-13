@@ -92,6 +92,8 @@ namespace VanillaFurnitureExpandedFactory
 {
     internal sealed class Building_Autofarmer : Verse.Thing
     {
+        public static Verse.Graphic AutofarmerBaseGraphic;
+        public static Verse.Graphic AutofarmerMachineGraphic;
         public float currentOffset;
         public bool returning;
         public int finalRowWork;
@@ -108,8 +110,10 @@ namespace HarmonyLib
 {
     internal sealed class HarmonyPatch : Attribute
     {
+        public readonly Type type;
+        public readonly string method;
         public HarmonyPatch() { }
-        public HarmonyPatch(Type type, string method) { }
+        public HarmonyPatch(Type type, string method) { this.type = type; this.method = method; }
     }
 
     public sealed class CodeInstruction
@@ -137,8 +141,13 @@ namespace HarmonyLib
 
 namespace Verse
 {
+    public class Graphic
+    {
+        public string path;
+    }
     public class ThingDef
     {
+        public Graphic graphic;
         public T GetCompProperties<T>() where T : class => null;
     }
     public class Thing

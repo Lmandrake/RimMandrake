@@ -30,7 +30,9 @@
     <Compile Include="PlacementFuzz.cs" />
     <Compile Include="AutofarmerLiftFuzz.cs" />
     <Compile Include="AutofarmerTickFixture.cs" />
+    <Compile Include="AutofarmerPictureFixture.cs" />
     <Compile Include="..\RM_ProcessLists.cs" />
+    <Compile Include="..\RM_LevelPictures.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 
