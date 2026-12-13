@@ -183,6 +183,10 @@ def blasts(s, rows):
         t0 = static(s, "lastShakeTick")
         j0 = journal_lines(s)
         hp = s.read(pad + "_x", "hitPointsInt")
+        # a prior scene on the same stage save can leave static lastShakeTick equal to this map's current tick; step 1
+        # tick before firing so a real shake of this blast writes a distinct tick while a suppressed shake leaves t0
+        if t0 is not None and hp.tick is not None and int(t0) == int(hp.tick):
+            s.run(until=1, limit=5)
         s.act.damage(pad + "_x", (hp.v if hp.state == "ok" else 100) + 60, kind="Crush", name=pad)
         s.shot(rect(pad), name=pad + "_fire")
         t1, kick = static(s, "lastShakeTick"), static(s, "lastShakeKick")

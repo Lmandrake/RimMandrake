@@ -1555,6 +1555,17 @@ def t_act_draft_fire_excavate_vent_gas_and_counts():
     refused("BAD_ARGS", s.act.place, "Steel", at=(28, 26), count=0)
 
 
+def t_act_damage_allows_explicit_player_target():
+    """s.act.damage targets one explicit thingId and sends allowColonists=True so player animals/pawns are not skipped."""
+    W, s = opened(world(run_until=True))
+    s.stage(cast={"muff": dict(kind="Muffalo", at=(28, 26), faction="player")})
+    s.act.damage("muff", 1000, kind="ExecutionCut")
+    batches = [json.loads(a["acts"])[0] for t, a in W.game.log if t == "jawa/act_batch"]
+    dmg = [b for b in batches if b["tool"] == "jawa/damage"]
+    must(len(dmg) == 1 and dmg[0]["args"].get("allowColonists") is True and dmg[0]["args"].get("damageDef") == "ExecutionCut",
+         "damage act: %s" % dmg)
+
+
 def t_focus_and_screen_shot_capture_without_explored():
     """s.focus jumps the camera and s.shot(..., screen=True) captures the game screen without stamping EXPLORED."""
     from PIL import Image
@@ -1606,7 +1617,8 @@ def main():
             t_trace_append_does_not_read_completed_history_again, t_trace_poll_keeps_partial_rows_and_follows_rotation,
             t_trace_scene_breach_keeps_its_payload_kind,
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
-            t_act_draft_fire_excavate_vent_gas_and_counts, t_focus_and_screen_shot_capture_without_explored]
+            t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
+            t_focus_and_screen_shot_capture_without_explored]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

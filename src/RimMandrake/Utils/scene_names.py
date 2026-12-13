@@ -831,7 +831,8 @@ class Act(object):
         if not isinstance(amount, (int, float)) or isinstance(amount, bool) or amount <= 0:
             raise Refused("BAD_ARGS", "amount is a positive number, not %r" % (amount,))
         thing = self._thing(target)
-        return self._do("damage", name, "jawa/damage", {"thingId": thing[6:], "damageDef": kind, "amount": float(amount)},
+        return self._do("damage", name, "jawa/damage",
+                        {"thingId": thing[6:], "damageDef": kind, "amount": float(amount), "allowColonists": True},
                         target, before=(target, "hitPointsInt"))
 
     def job(self, pawn, job, target=None, cell=None, count=None, name=None):

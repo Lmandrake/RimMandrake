@@ -62,6 +62,7 @@ LANES = {"small": ("Squirrel", 6), "large": ("Elephant", 16), "colonist": ("Colo
 ORDER = ["small", "large", "colonist", "empty"]
 SETTLE = 240                    # ticks after each blast: a 6-cell throw lands well inside it
 HURT = ("Bruise", "Crush")      # Blunt's hediffSkin and hediff (Damages_MeleeWeapon.xml); the blast's Bomb gives Shredded/Crack
+OTHER_HURT = ("Bruise", "Crush", "Crack")   # standing pawn at x=9 is 3.0 cells > RADIUS 2.9 (never hit by Bomb); Blunt's hediffSolid is Crack (e.g. Elephant tusk/bone)
 
 bruise_sizes = scene.contract(
     claim="a thrown colonist that meets a standing pawn bruises both, the lighter one harder, and downs nobody",
@@ -127,8 +128,8 @@ def thing_id(s, alias):
     return "%s%d" % (d.v, int(float(n.v))) if d.state == "ok" and n.state == "ok" else None   # an id reads back as a float
 
 
-def hurt(s, alias):
-    """-> (new-injury severity of Bruise+Crush, hediff count, dead) or None when the pawn cannot be read."""
+def hurt(s, alias, kinds=HURT):
+    """-> (new-injury severity of `kinds`, hediff count, dead) or None when the pawn cannot be read."""
     n = s.read(alias, "health.hediffSet.hediffs._size")
     dead = s.read(alias, "Dead")
     if n.state != "ok":
@@ -139,7 +140,7 @@ def hurt(s, alias):
     vals = s.read_many(reads=reads) if reads else []
     sev = 0.0
     for i in range(0, len(vals), 2):
-        if vals[i].state == "ok" and str(vals[i].v) in HURT and vals[i + 1].state == "ok":
+        if vals[i].state == "ok" and str(vals[i].v) in kinds and vals[i + 1].state == "ok":
             sev += float(vals[i + 1].v)
     return sev, int(n.v), dead.state == "ok" and str(dead.v) == "True"
 
@@ -149,7 +150,7 @@ def lane_fire(s, name, rows):
     _kind, z = LANES[name]
     thrower, other = "thrower_" + name, ("other_" + name if LANES[name][0] else None)
     ids = {"thrower": thing_id(s, thrower), "other": thing_id(s, other) if other else None}
-    before = {"thrower": hurt(s, thrower), "other": hurt(s, other) if other else None}
+    before = {"thrower": hurt(s, thrower), "other": hurt(s, other, OTHER_HURT) if other else None}
     start = s.read(thrower, "positionInt")
     bx, bz = at(6, z)
     s.act.explode((bx, bz), radius=RADIUS, kind="Bomb", amount=1)
@@ -163,7 +164,7 @@ def lane_read(s, name, rows):
     recs, err = journal(s)
     mine = [x for x in (recs or []) if isinstance(x.get("tick"), (int, float)) and x["tick"] >= (r["t0"] or 0)
             and x.get("def") == "Human" and x.get("type") in ("bruise", "launch", "blocked")]
-    after = {"thrower": hurt(s, thrower), "other": hurt(s, other) if other else None}
+    after = {"thrower": hurt(s, thrower), "other": hurt(s, other, OTHER_HURT) if other else None}
     downed = {k: s.read(a, "Downed") for k, a in (("thrower", thrower), ("other", other)) if a}
     # a standing pawn the bruise killed is a corpse, and its hediffs no longer read through its alias (visit 3 of 0.2.0,
     # ArchBig: the squirrel took 6.68 and died, and V_HEDIFF small read None): find its corpse in the lane by def
