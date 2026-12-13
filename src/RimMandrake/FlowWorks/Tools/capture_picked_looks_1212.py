@@ -42,6 +42,9 @@ def run(out):
                 raise RuntimeError(text)
             return text
         def stage(rect, ops=None, ground=True):
+            reset = sc('RimMandrake.FlowWorks.RM_NorthstarProofs', 'ProofResetRect', ';'.join(map(str, rect)))
+            if not reset.endswith('left=0'):
+                raise RuntimeError('staging rect did not reset: ' + reset)
             return call('jawa/artboard_stage', phase='all' if ops else 'ground', clearRect=','.join(map(str, rect)),
                         ground='Sand' if ground else '', ops='\n'.join(ops or []), killHostiles=False, pause=True)
         def pawns(points):
@@ -69,7 +72,7 @@ def run(out):
             for level in ['Wrecked', 'Kludged', 'Repaired']:
                 boards.append((kind + '_' + level, [('RM_' + kind + '_' + level, rot) for _, rot in SIDES]))
         for row, (name, subjects) in enumerate(boards):
-            z = 25 + row * 11
+            z = 130 if name == 'TarRefinery_Repaired' else 25 + row * 11
             rect = (22, z - 4, 38, 10)
             stage(rect)
             positions = [(28 + i * 8, z) for i in range(len(subjects))]
@@ -77,7 +80,7 @@ def run(out):
             result = call('jawa/build_batch', ops=ops, faction='player', wipeExisting=False)
             if result.get('placed') != len(subjects):
                 raise RuntimeError('build cardinality: ' + str(result))
-            footprint = sc(WORKS, 'ProofWorksFootprint', '')
+            footprint = sc(WORKS, 'ProofWorksFootprint', '-')
             record[name + '_footprints'] = footprint
             marks = []
             for (definition, rot), (x, pz) in zip(subjects, positions):
@@ -134,6 +137,7 @@ def run(out):
                 raise RuntimeError(text)
             call('jawa/build_batch', ops='RM_UniversalPipe:%d,%d;RM_UniversalPipe:%d,%d' % (x - 1, z, x - 2, z), faction='player', wipeExisting=False)
             pawns([(x + 3, z)])
+        sc('RimMandrake.FlowWorks.Hose.HoseProbe', 'Now', 'census')
         shot('Reel_feeds', rect, 'Scrapper, Industrial, Modern, Futuristic; pipe feed continues beneath the body toward its base centre')
         record['outcome'] = 'CAPTURED; visual verdict is owed from a fresh judge'
         save()
