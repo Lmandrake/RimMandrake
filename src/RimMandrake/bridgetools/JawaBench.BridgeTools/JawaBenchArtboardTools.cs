@@ -54,6 +54,7 @@ namespace JawaBench.BridgeTools
         internal static bool Installed;
         internal static string InstallError;
         internal static int Token;
+        internal static bool ToFrame;      // target "frame": read the game's own end-of-frame render (an experiment)
         private static bool _attempted;
 
         internal static void Install()
@@ -512,8 +513,12 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Absolute output PNG path (Windows).")] string path = null,
             [ToolParameter(Description = "Frames to run with the rect armed before rendering (clamped 2..600). Default 2.")] int frames = 2,
             [ToolParameter(Description = "Clear the selection first so no selection brackets are drawn.")] bool clearSelection = true,
-            [ToolParameter(Description = "Give up after this many ms of real time (clamped 1000..120000).")] int timeoutMs = 15000)
+            [ToolParameter(Description = "Give up after this many ms of real time (clamped 1000..120000).")] int timeoutMs = 15000,
+            [ToolParameter(Description = "'texture' (default): a manual render into a RenderTexture. 'frame': the main camera " +
+                "is moved onto the rect for one frame and the game's own render of that frame is read at end of frame " +
+                "(the user's view moves for that frame; IMGUI is in it; the frame must fit the screen).")] string target = "texture")
         {
+            if (target != "texture" && target != "frame") return Fail("target is 'texture' or 'frame'.");
             if (string.IsNullOrWhiteSpace(path)) return Fail("Give an absolute output PNG path in 'path'.");
             if (w <= 0 || h <= 0) return Fail("w and h must be positive.");
             if (ppc < 8 || ppc > 256) return Fail("ppc must be 8..256.");
@@ -553,6 +558,13 @@ namespace JawaBench.BridgeTools
                     int token = ++JawaArtboardCapture.Token;
                     JawaArtboardCapture.Rect = rect;
                     JawaArtboardCapture.Armed = true;
+                    JawaArtboardCapture.ToFrame = target == "frame";
+                    if (JawaArtboardCapture.ToFrame && (W > Screen.width || H > Screen.height))
+                    {
+                        JawaArtboardCapture.Armed = false;
+                        artboardBusy = false;
+                        return Fail("target frame: the frame " + W + "x" + H + " does not fit the screen " + Screen.width + "x" + Screen.height + ".");
+                    }
                     Find.CameraDriver.StartCoroutine(ArtboardRenderCo(token, map, rect, W, H, ppc, path, frames, tcs));
                     return null;
                 }, armTok).ConfigureAwait(false);
@@ -594,6 +606,34 @@ namespace JawaBench.BridgeTools
                 if (token != JawaArtboardCapture.Token) yield break;
             }
             object result;
+            if (JawaArtboardCapture.ToFrame)
+            {
+                Camera fc = Find.Camera;
+                Vector3 fPos = fc.transform.position;
+                float fSize = fc.orthographicSize;
+                fc.transform.position = new Vector3(rect.minX + rect.Width / 2f, fPos.y, rect.minZ + rect.Height / 2f);
+                fc.orthographicSize = rect.Height / 2f * Screen.height / H;
+                yield return new WaitForEndOfFrame();
+                try
+                {
+                    var ft = new Texture2D(W, H, TextureFormat.RGB24, false);
+                    RenderTexture.active = null;
+                    ft.ReadPixels(new Rect((Screen.width - W) / 2, (Screen.height - H) / 2, W, H), 0, 0);
+                    ft.Apply(false);
+                    File.WriteAllBytes(path, ft.EncodeToPNG());
+                    UnityEngine.Object.Destroy(ft);
+                    result = new { success = true, path, target = "frame", frameRendered = Time.frameCount, screen = new[] { Screen.width, Screen.height } };
+                }
+                catch (Exception e) { result = Fail("frame read threw " + Inner(e)); }
+                finally
+                {
+                    fc.transform.position = fPos;
+                    fc.orthographicSize = fSize;
+                    if (token == JawaArtboardCapture.Token) { JawaArtboardCapture.Armed = false; artboardBusy = false; }
+                }
+                tcs.TrySetResult(result);
+                yield break;
+            }
             try { result = ArtboardRenderNow(map, rect, W, H, ppc, path, armed); }
             catch (Exception e) { result = Fail("render threw " + Inner(e)); }
             finally
