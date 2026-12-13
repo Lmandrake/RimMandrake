@@ -206,6 +206,9 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - **MEASURING SURPRISE.** Use both the bridge and the screen. Take the latitude to gather context.
 - LOOK at these times:
   - at the start, once the game is yours and your state file exists. Arm the monitor then: `jawa/vitals action=arm`;
+    an explicit arm lives 30 minutes and `jawa/safe_advance` does not renew it, so a scripted chain that is still
+    advancing the clock when it lapses is aborted ("monitor disarmed mid-advance"). Before each scripted chain, run
+    `jawa/vitals action=disarm`: the chain's first advance arms the monitor for itself and renews it at every advance;
   - after every experiment;
   - at least every ~10 minutes.
 - A look is `jawa/vitals action=status`, then `jawa/window_list_close action=list`, then capture, BEFORE any `jawa/clear_ui`. A stale modal blocks every later call. `jawa/clear_ui` hides the modal that you look for.

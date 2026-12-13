@@ -1,1 +1,3 @@
 A lease a tool takes for itself (safe_advance's 60 min monitor auto-arm) must restart at each use and never lapse mid-use; counted from the first arm it disarmed the monitor mid-advance one TTL into any chain (Pyrelands visit 2, 2026-11-21).
+
+Visit 2 of Pyrelands 0.3.0 (burn_line_t3, 2026-12-12): an explicit jawa/vitals action=arm lives 30 minutes (ttlMin default 30, max 240) and jawa/safe_advance KEEPS it without renewing (JawaBenchVitalsCore.AdvanceArmAction); it lapsed mid-advance and the chain read UNMEASURED 'monitor disarmed mid-advance (coverage lost)'. Before a scripted chain run jawa/vitals action=disarm so the chain's auto-arm (renewed at every advance) takes over; builder.md now says so.

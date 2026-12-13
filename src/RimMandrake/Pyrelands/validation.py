@@ -7123,6 +7123,21 @@ def _r6_model(t, fn, *args):
         _unmeasured(t, "pyre_burn_rain_sim could not run here (%s): no model value to compare the watch with" % ex)
 
 
+# ## anti-guessing notes (Test Pilot sitting on sc_burn_line_walks, visit 2 of 0.3.0, 2026-12-12; record:
+# design/concepts/Pyrelands/version/in_game/visit_2/evidence/sitting/README.md)
+# RULED OUT: "the fire ran 200 cells in an hour" (burn_line_t2, head 200.8). The hour-1 capture shows a ring 16 cells wide
+#   round the lit cell; the far fires stood on scars of their own with Ignition fire-start marks reading pyrelands_firehawk.
+# RULED OUT: "the head's projection uses the wrong bearing convention". Ignition's BearingDegrees is 0 = +x, 90 = +z
+#   (Atan2(vy, vx)); the Burn lit on the west edge at bearing 342 ran east-south-east, as watch_reads projects it.
+# RULED OUT: "the mod's Burn does not take on a calm wind" (burn_line_t4, no fire at hours 1 to 3). Its lit cell stood in
+#   ground the relight arm had burned minutes before (0.855 of the 10-cell box); on fresh ground the calm Burn of
+#   burn_line_t5 read 119, 240 and 485 fires.
+# RULED OUT: "the watch aborts because the colony is in danger" (burn_line_t3). An explicit jawa/vitals arm lives 30
+#   minutes and jawa/safe_advance does not renew it; the chain's own auto-arm is renewed at every advance.
+# TRUE CAUSES, each a check here: burn_own (other fire is not the watched Burn), the relight arm's early end and
+#   lit_site (the watch's site), model_watch(scars) and living_runs (the model on the game's own map).
+# OPEN, the Conductor's call: on a strong wind at the light the game's Burn walks about 40 cells in three hours where the
+#   model says 75 to 131; the game's wind moves in strength and bearing inside the watch, and the model has no fire-hawk.
 def _r6_burn_line(t, control=True):
     """sc_burn_line_walks' live watch (Conductor's call 2, 2026-12-11): it calibrates the offline model, which decides the
     flood and "never out for long" (T_BURN_ECOLOGY section 4); its length decides nothing.

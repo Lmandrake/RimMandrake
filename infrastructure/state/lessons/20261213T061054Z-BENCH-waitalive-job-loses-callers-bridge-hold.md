@@ -1,0 +1,2 @@
+waitalive.py run detaches its job from the caller's process tree (setsid), so a game tool under it (maturation.py game-repair, runner scripts) reads the caller's own bridge hold as another run's and refuses 'held by another run'. Pass the owner on the command: RM_DRIVER_PID=$PPID python3 src/RimMandrake/Utils/waitalive.py run ... (driver_lock.owner_pid reads RM_DRIVER_PID first). Measured 2026-12-12 on ArchBig: refused without it, state ok with it.
+item: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO
