@@ -1584,7 +1584,8 @@ def free_game_for(mod, query_all=None):
     for r in rows or []:
         kept = r.get("kept_for") or {}
         if r.get("state") == "FREE" and not r.get("pipe_hold") and (not kept or kept.get("mod") == mod):
-            return "game %s reads FREE for %s" % (r.get("game"), mod or "this run")
+            import game_names       # the name a run takes the game by (ArchBig), not the instance letter
+            return "game %s reads FREE for %s" % (game_names.show(r.get("game")), mod or "this run")
     return None
 
 
