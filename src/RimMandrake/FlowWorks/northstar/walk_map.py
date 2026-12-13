@@ -535,24 +535,35 @@ def row_liquids(s, o):
 
 
 DAMP_FLUIDS = (("water", WATER), ("green slime", SLIME), ("chemfuel", "RM_Fluid_Chemfuel"))
+# the pits' spacing: 3 squares of pit and 4 of ground, so the damp film of one pit (RM_FilmMath.FullReachSquares = 2) stops 2
+# squares short of the next (at 5, the slime's film lay against the chemfuel pit's west edge)
+DAMP_PITCH = 7
+# the clock after the fills: the film forms at a flow pulse (pulseIntervalTicks, 250 by default); three pulses leave it standing
+# round the water and slime pits (the row filled last and saved with no pulse after: station 98 showed dry ground round every
+# pit, live look LOOK-FlowWorks-live_game-1-429df1)
+DAMP_SETTLE_TICKS = 750
 
 
 def row_damp(s, o):
     """RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (owner, walk 2026-12-12, station 25: "We should indicate which of
     the fluids dampens ground. The slimes should also do so, but oil, chemfuel, astrofuel should not. Only water-based
-    things."): three 1 m holes side by side, each full (brim: the damp band lies on the bank), water, green slime and
-    chemfuel, and a colonist south of them. No step changes a Mod Setting."""
+    things."): three 1 m holes in a row, each full, water, green slime and chemfuel, then the clock runs until the damp
+    ground (the film) stands round the water and the slime, and a colonist south of them. No step changes a Mod Setting.
+    The row advances the clock, so it is one of TICK_ROWS (staged before any swimmer)."""
     ox, oz = o
     s.say("ROW damp: water, green slime and chemfuel, 1 m each, full; a colonist beside them")
     for k, (name, fluid) in enumerate(DAMP_FLUIDS):
-        pit = (ox + k * 5, oz + 2)
+        pit = (ox + k * DAMP_PITCH, oz + 2)
         s.pit(pit, 3, 2)
         for i in range(3):
             for j in range(3):
                 s.fluid((pit[0] + i, pit[1] + j), 1.0, fluid)
+    s.ticks(DAMP_SETTLE_TICKS)
     s.pawn((ox + 6, oz), "beside the three holes")
     names = ", ".join(n for n, _ in DAMP_FLUIDS)
-    s.station("damp", (ox, oz, 5 * len(DAMP_FLUIDS) - 2, 5), "Three 1 m holes, each full of one liquid, west to east: %s; a "
+    # the station takes in the film's 2 squares round every pit
+    s.station("damp", (ox - 2, oz, DAMP_PITCH * (len(DAMP_FLUIDS) - 1) + 3 + 4, 8), "Three 1 m holes, each full of one "
+              "liquid, west to east: %s; a "
               "colonist south of them." % names, short="which liquids dampen the ground", shows="water_based_damp",
               do="Look at the ground round each hole. Then put the mouse over each hole and read the line at the bottom left: "
                  "water and slime dampen the ground, chemfuel does not.")
@@ -982,7 +993,7 @@ ROWS = [
 ]
 
 
-TICK_ROWS = ("shallows", "sprinklers", "hose", "pipe_pit", "fountains")     # the rows that advance the clock (a flow pulse, a sprinkler pulse, a hose settle)
+TICK_ROWS = ("shallows", "sprinklers", "hose", "pipe_pit", "fountains", "damp")     # the rows that advance the clock (a flow pulse, a sprinkler pulse, a hose settle, the damp film)
 
 
 def staging_order(rows):

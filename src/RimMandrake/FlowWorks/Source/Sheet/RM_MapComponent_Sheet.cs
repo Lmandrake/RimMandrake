@@ -813,7 +813,11 @@ namespace RimMandrake.FlowWorks.Sheet
 			{
 				foreach (IntVec3 c in e.ExcavatedCells)
 				{
-					if (e.FluidAt(c) == Water && e.WaterDlAt(c) > 0)
+					// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: every water-based liquid (RM_GroundSoak, the one
+					// decider) soaks the ground round its pit into the film, the slimes too; oil and the fuels never do. The film is
+					// the ground's moisture (the map's water), debited from the pit's own liquid. It fed from the map's water only,
+					// so a slime pit stood in dry ground (live look LOOK-FlowWorks-live_game-1-429df1, walk station 98)
+					if (RM_GroundSoak.Dampens(e.FluidAt(c)) && e.WaterDlAt(c) > 0)
 					{
 						filmCanalCells.Add(map.cellIndices.CellToIndex(c));
 					}

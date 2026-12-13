@@ -5,8 +5,8 @@
     python3 src/RimMandrake/FlowWorks/northstar/scene_water_based_damp_stage.py [--save-name NAME]
 
 On a fresh debug quicktest map (250 x 250): walk station 98 staged at (X0, Z0) by the walk map's own row (walk_map.row_damp):
-three 1 m holes 3 x 3, 5 squares apart, each full (brim) of one liquid, west to east water, green slime, chemfuel, and a
-colonist south of them. Hostiles killed, clear weather locked, paused, one save. The staging uses raw bridge calls, so the
+three 1 m holes 3 x 3, walk_map.DAMP_PITCH squares apart, each full (brim) of one liquid, west to east water, green slime,
+chemfuel, the clock run until the damp film stands, and a colonist south of them. Hostiles killed, clear weather locked, paused, one save. The staging uses raw bridge calls, so the
 process that stages is marked EXPLORED: restart the game before `scene.py accept` loads the save. Prints the centre square of
 each hole (FIXTURE ...), exit 0 when nothing failed.
 """
@@ -28,7 +28,7 @@ SAVE = "FLOWWORKS_WATER_BASED_DAMP_FIXTURE"
 
 def centres():
     """[(liquid name, fluid defName, (x, z))] the centre square of each hole of walk_map.row_damp staged at (X0, Z0) (pure)."""
-    return [(name, fluid, (X0 + 5 * k + 1, Z0 + 3)) for k, (name, fluid) in enumerate(WM.DAMP_FLUIDS)]
+    return [(name, fluid, (X0 + WM.DAMP_PITCH * k + 1, Z0 + 3)) for k, (name, fluid) in enumerate(WM.DAMP_FLUIDS)]
 
 
 def main(argv=None):
@@ -51,7 +51,7 @@ def main(argv=None):
         w.call("jawa/clear_ui", all=True)
     s.chk("kill_hostiles", w.call("jawa/kill_hostiles"))
     s.chk("weather_set Clear", w.call("jawa/weather_set", weather="Clear", lockWeather=True))
-    w.clear_site((X0 - 3, Z0 - 3, 5 * len(WM.DAMP_FLUIDS) + 4, 11))
+    w.clear_site((X0 - 3, Z0 - 3, WM.DAMP_PITCH * (len(WM.DAMP_FLUIDS) - 1) + 3 + 6, 11))
     WM.row_damp(s, (X0, Z0))
     s.chk("kill_hostiles (final)", w.call("jawa/kill_hostiles"))
     r = w.call("rimworld/save_game", saveName=a.save_name) or {}

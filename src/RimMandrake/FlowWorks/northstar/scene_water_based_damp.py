@@ -9,7 +9,7 @@ Contract, before the first run:
 - claim: a player who fills one pit with water, one with a slime and one with chemfuel sees damp, darker ground round the first
   two and dry ground round the third, and the readout of each says whether that liquid dampens the ground.
 - entry point: the fixture save FLOWWORKS_WATER_BASED_DAMP_FIXTURE that scene_water_based_damp_stage.py makes (walk station 98,
-  walk_map.row_damp, at x 100, z 100: three 1 m holes 3 x 3, full, west to east water, green slime, chemfuel). The walls layer
+  walk_map.row_damp, at x 100, z 100: three 1 m holes 3 x 3, 7 apart, full, west to east water, green slime, chemfuel). The walls layer
   traces what it drew round each dug square (RM_MapComponent_Excavation.dampDrawn[x,z]: 1 the damp band, 2 a liquid with no
   band, 0 dry or not meshed), read by path on the centre square of each hole, on every tick.
 - valid opportunity: all three centre squares are meshed holding their liquid (each trace reads 1 or 2).
@@ -30,7 +30,8 @@ from scene import cond as c
 
 GAME, SAVE = "ArchSmall", "FLOWWORKS_WATER_BASED_DAMP_FIXTURE"
 X0, Z0 = 100, 100                                   # scene_water_based_damp_stage.X0, Z0
-CENTRES = {"water": (X0 + 1, Z0 + 3), "slime": (X0 + 6, Z0 + 3), "chemfuel": (X0 + 11, Z0 + 3)}
+PITCH = 7                                           # walk_map.DAMP_PITCH
+CENTRES = {"water": (X0 + 1, Z0 + 3), "slime": (X0 + PITCH + 1, Z0 + 3), "chemfuel": (X0 + 2 * PITCH + 1, Z0 + 3)}
 FLUIDS = {"water": "RM_Fluid_Water", "slime": "RM_Fluid_SlimeGreen", "chemfuel": "RM_Fluid_Chemfuel"}
 SETTINGS = "RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings"
 BAND, NO_BAND = 1, 2
@@ -85,7 +86,7 @@ if __name__ == "__main__":
 
     with scene.open(GAME, contract=damp, needs={"mods": ["FlowWorks"], "map": SAVE, "calm": "standard", "overlay": overlay}) as s:
         # the station in view: its sections mesh now, and the judge gets the picture beside the state reads
-        s.shot((X0 - 2, Z0 - 1, 17, 9), name="station_98_three_holes")
+        s.shot((X0 - 3, Z0 - 1, 2 * PITCH + 3 + 6, 10), name="station_98_three_holes")
         run = s.run(until=damp.end, limit=damp.limit)
         print(run, run.receipt)
         reads = s.read_many(reads=[("def:RimMandrake.FlowWorks.FluidDef/%s" % FLUIDS[n], "dampensGround") for n in CENTRES]

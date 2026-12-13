@@ -3,7 +3,8 @@ namespace RimMandrake.FlowWorks
 	/// <summary>RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (owner, FlowWorks 0.2.0 walk 2026-12-12, station 25: "Ooh! I
 	/// see damp ground around station 25 pit. Nice! We should indicate which of the fluids dampens ground. The slimes should also
 	/// do so, but oil, chemfuel, astrofuel should not. Only water-based things."): the ONE decider of whether a liquid dampens the
-	/// ground. The pit's damp band (SectionLayer_RMExcavationWalls, clear and opaque liquids alike), the spilled sheet's damp look
+	/// ground. The pit's damp band (SectionLayer_RMExcavationWalls, clear and opaque liquids alike), the damp ground the film lays
+	/// round a pit (RM_MapComponent_Sheet.FilmPass: which dug squares feed it), the spilled sheet's damp look
 	/// (SectionLayer_RMSheetWater) and the line in the pit readout, the wet-square readout and a tank's inspect text all ask it;
 	/// nothing else reads <see cref="FluidDef.dampensGround"/> (selftest_flowworks_water_based_damp.py). Mod Setting
 	/// waterBasedDampOnlyEnabled: off, every liquid dampens the ground alike and the line is not shown.</summary>

@@ -7105,6 +7105,27 @@
     },
     "by": "testq_blocks.py"
    }
+  },
+  "T_DAMP_FILM_FEED_OFFLINE": {
+   "id": "T_DAMP_FILM_FEED_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/FlowWorks/selftest_flowworks_damp_film_feed.py",
+   "observes": "the damp ground round a pit is fed by the one decider: RM_MapComponent_Sheet.FilmPass takes a dug square into the film only when RM_GroundSoak.Dampens its own liquid (a slime pit makes damp ground, a chemfuel or oil pit none; it took the map's water only); walk_map.row_damp advances at least two flow pulses after its fills and is one of TICK_ROWS, so walk station 98 shows the film; the pits stand DAMP_PITCH apart so the slime's film (RM_FilmMath.FullReachSquares) leaves two dry squares at the chemfuel pit, and scene_water_based_damp reads the pits at that pitch; a planted copy of the source before the fix fails every check (sealed refusal of LOOK-FlowWorks-live_game-1-429df1)",
+   "reads": [
+    "src/RimMandrake/FlowWorks/selftest_flowworks_damp_film_feed.py",
+    "src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs::RM_MapComponent_Sheet,FilmPass",
+    "src/RimMandrake/FlowWorks/Source/RM_GroundSoak.cs::~",
+    "src/RimMandrake/FlowWorks/Source/RM_FilmMath.cs::RM_FilmMath,FullReachSquares",
+    "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs::RimMandrakeFlowWorksSettings,pulseIntervalTicks",
+    "src/RimMandrake/FlowWorks/northstar/walk_map.py",
+    "src/RimMandrake/FlowWorks/northstar/scene_water_based_damp.py"
+   ],
+   "new": true,
+   "fast_add": "RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND",
+   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_damp_film_feed.py",
+   "built_in_stage": "6",
+   "for_bar": "water_based_liquids_dampen_ground"
   }
  },
  "bars": [
@@ -9230,6 +9251,7 @@
    "proves_at": "6",
    "decides": [
     "T_WATER_BASED_DAMP_OFFLINE",
+    "T_DAMP_FILM_FEED_OFFLINE",
     "sc_water_based_damp"
    ],
    "supports": [],
@@ -9237,7 +9259,8 @@
     "OWNER.jsonl#OWNER:1797102964798538655"
    ],
    "offline_decides": [
-    "T_WATER_BASED_DAMP_OFFLINE"
+    "T_WATER_BASED_DAMP_OFFLINE",
+    "T_DAMP_FILM_FEED_OFFLINE"
    ],
    "offline_green_today": true,
    "new_in": "0.2.0",
