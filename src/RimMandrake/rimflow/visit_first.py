@@ -626,9 +626,12 @@ def replay(mod, bundle_id=None, settle_s=None, records=None, ledger_fn=None, roo
     items, by = (ledger_fn or ledger)()
     recs = DH.all_records() if records is None else records
     if bundle is None:
-        bs = [b for b in WB.all_bundles().values() if isinstance(b, dict) and b.get("system") == "mod:%s" % mod
-              and isinstance(b.get("at"), (int, float)) and b["at"] >= t0 - 86400]
-        bundle = WB.store_read(bundle_id) if bundle_id else max(bs, key=lambda b: b["at"]) if bs else None
+        if bundle_id:
+            bundle = WB.store_read(bundle_id)
+        else:
+            bs = [b for b in WB.all_bundles().values() if isinstance(b, dict) and b.get("system") == "mod:%s" % mod
+                  and isinstance(b.get("at"), (int, float)) and b["at"] >= t0 - 86400]
+            bundle = max(bs, key=lambda b: b["at"]) if bs else None
     steps, cut = [], None
     rb = road_back(mod)
     if bundle:
@@ -637,15 +640,28 @@ def replay(mod, bundle_id=None, settle_s=None, records=None, ledger_fn=None, roo
         for m in bundle["members"]:
             ts = [x for x in (_ended_at(e, bundle.get("at") or 0, bundle["system"]) for e in by.get(m, [])) if x]
             done[m] = min(ts) if ts else None
+        driver_rx = st.get("driver_rx")
+        relevant = set(bundle["members"]) | {i for i in by if driver_rx and driver_rx.search(str(i))}
+        timed = {i: [(e, _epoch(e.get("ts"))) for e in by.get(i) or []] for i in relevant if i in by}
+        read_prose, prose_cache = None, {}
+
+        def cached_prose(iid):
+            nonlocal read_prose
+            if iid not in prose_cache:
+                if read_prose is None:
+                    read_prose = prose_reader()
+                prose_cache[iid] = read_prose(iid)
+            return prose_cache[iid]
+
         holder = str(bundle.get("launched_by") or "").startswith("maturation_dispatch holder")
         for u in units:
             if u.get("kind") != "restart" and not (u.get("kind") == "launch" and holder):
                 continue
             t = u.get("at") or 0
             opened = [m for m in bundle["members"] if done[m] is None or done[m] > t]
-            then = {i: [e for e in by.get(i, []) if _before(e, t)] for i in by}     # no word written later
+            then = {i: [e for e, ts in evs if ts is not None and ts <= t] for i, evs in timed.items()}  # no word written later
             then_items = dict(items, **{m: _OpenAt(items.get(m)) for m in opened})   # open then, whatever its state now
-            g = gate(opened, st, then_items, then, prose_reader(), rb, now=t)
+            g = gate(opened, st, then_items, then, cached_prose, rb, now=t)
             step = {"at": t, "unit": u.get("unit"), "open": len(opened), "on": g["on"], "hold": g["hold"],
                     "kind": u.get("kind")}
             if u.get("kind") == "launch":

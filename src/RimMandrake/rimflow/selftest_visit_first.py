@@ -1019,7 +1019,8 @@ def t_side_classification_rules_detect_planted_faults():
 
 
 REPLAY_PLANTS = (
-    ("future ledger events", 'then = {i: [e for e in by.get(i, []) if _before(e, t)] for i in by}', 'then = by'),
+    ("future ledger events",
+     'then = {i: [e for e, ts in evs if ts is not None and ts <= t] for i, evs in timed.items()}', 'then = by'),
     ("closed members", 'opened = [m for m in bundle["members"] if done[m] is None or done[m] > t]',
      'opened = list(bundle["members"])'),
 )
@@ -1029,8 +1030,98 @@ def t_replay_time_filters_detect_planted_faults():
     _check_plants(REPLAY_PLANTS, t_the_replay_reads_each_restart_at_its_time)
 
 
+def t_replay_avoids_repeated_scans():
+    """Replay skips all_bundles when bundle_id is given, caches prose reads, and pre-parses only relevant events."""
+    from unittest import mock
+    import work_bundle as WB
+    root = fake_root()
+    try:
+        fix = It("FAKE_FIX_OF_VISIT_FAULT", state="done", caused_by="RIMMANDRAKE_CONFIRM_FAKEMOD_CYCLE_FIVE")
+        prose_plain = It("OLD_TICKET_PROSE_CACHED")
+        prose_missing = It("OLD_TICKET_PROSE_MISSING")
+        walk_t = It("FAKE_WALK_UNCHECKED_ITEM", caused_by="FAKE_WALK_FAULT_ONE_FILED")
+        old = It("OLD_TICKET_ONE_HARNESS")
+        drv = It("RIMMANDRAKE_DRIVE_FAKEMOD_IN_GAME_ACCEPTANCE_VISIT_TWO")
+        items = {x.id: x for x in (fix, prose_plain, prose_missing, walk_t, old, drv)}
+        t_r, t_after, t_later = NOW - 3600, NOW + 600, NOW + 7200
+        b = {"id": "WB-mod-FakeMod-9", "system": "mod:%s" % MOD,
+             "members": [prose_plain.id, prose_missing.id, walk_t.id, old.id, fix.id],
+             "at": NOW - 7200,
+             "units": [{"unit": "u1", "at": NOW - 7200, "kind": "launch"},
+                       {"unit": "u2", "at": t_r, "kind": "restart"},
+                       {"unit": "u3", "at": t_after, "kind": "restart"},
+                       {"unit": "u4", "at": t_later, "kind": "restart"}]}
+        unrelated_ts = "2026-11-28T01:02:03Z"
+        plain_note_ts = "2026-11-28T18:00:00Z"
+        by = {fix.id: [{"id": fix.id, "event": "close", "ts": "2026-11-28T19:30:00Z"}],
+              prose_plain.id: [],
+              prose_missing.id: [],
+              walk_t.id: [],
+              old.id: [{"id": old.id, "event": "note", "text": "status check", "ts": plain_note_ts},
+                       {"id": old.id, "event": "note", "text": "ON PATH: later repair", "ts": "2026-11-28T20:30:00Z"}],
+              drv.id: [{"id": drv.id, "event": "file", "ts": "2026-11-28T20:00:00Z"}]}
+        for k in range(200):
+            uid = "UNRELATED_LEDGER_ITEM_%03d" % k
+            by[uid] = [{"id": uid, "event": "note", "text": "noise", "ts": unrelated_ts}]
+
+        prose_factory_calls, prose_item_calls = [0], {}
+
+        def counting_prose_reader():
+            prose_factory_calls[0] += 1
+
+            def read(iid):
+                prose_item_calls[iid] = prose_item_calls.get(iid, 0) + 1
+                return None if iid == prose_missing.id else "no decider named"
+            return read
+
+        real_epoch = VF._epoch
+        epoch_counts = {"unrelated": 0, "plain_note": 0}
+
+        def counting_epoch(v):
+            if v == unrelated_ts:
+                epoch_counts["unrelated"] += 1
+            elif v == plain_note_ts:
+                epoch_counts["plain_note"] += 1
+            return real_epoch(v)
+
+        with mock.patch.object(WB, "all_bundles", return_value={b["id"]: b}) as all_b, \
+                mock.patch.object(WB, "store_read", return_value=b) as one_b, \
+                mock.patch.object(VF, "road_back", lambda m: set()), \
+                mock.patch.object(VF, "prose_reader", counting_prose_reader), \
+                mock.patch.object(VF, "_epoch", counting_epoch):
+            r = VF.replay(MOD, bundle_id=b["id"], settle_s=0, records=[], ledger_fn=lambda: (items, by), root=root)
+        steps = r.get("steps") or []
+        check("replay keeps exact classifications across restarts (closed, walk driver, later ON PATH, unread prose)",
+              len(steps) == 3 and r.get("bundle") == b["id"]
+              and steps[0].get("on") == [fix.id] and not steps[0].get("hold")
+              and steps[1].get("on") == [] and steps[1].get("hold") is True
+              and (r.get("cut") or {}).get("unit") == "u3"
+              and sorted(steps[2].get("on") or []) == sorted([old.id, walk_t.id]) and not steps[2].get("hold"), r)
+        check("replay skips WB.all_bundles when bundle_id is supplied",
+              all_b.call_count == 0 and one_b.call_count == 1,
+              "all_bundles=%d store_read=%d" % (all_b.call_count, one_b.call_count))
+        check("replay instantiates prose_reader once and reads each item's prose at most once (including None)",
+              prose_factory_calls[0] == 1 and prose_item_calls.get(prose_plain.id) == 1
+              and prose_item_calls.get(prose_missing.id) == 1,
+              "factory=%d calls=%r" % (prose_factory_calls[0], prose_item_calls))
+        check("replay does not parse unrelated ledger items or re-parse member timestamps per restart",
+              epoch_counts["unrelated"] == 0 and epoch_counts["plain_note"] <= 2, epoch_counts)
+
+        # Control: when bundle_id is omitted, replay still reads WB.all_bundles once to pick the latest mod bundle.
+        with mock.patch.object(WB, "all_bundles", return_value={b["id"]: b}) as all_b2, \
+                mock.patch.object(WB, "store_read", return_value=b) as one_b2, \
+                mock.patch.object(VF, "road_back", lambda m: set()), \
+                mock.patch.object(VF, "prose_reader", prose):
+            r2 = VF.replay(MOD, settle_s=0, records=[], ledger_fn=lambda: (items, by), root=root)
+        check("replay without bundle_id still selects the latest mod bundle from WB.all_bundles",
+              all_b2.call_count == 1 and one_b2.call_count == 0 and r2.get("bundle") == b["id"],
+              (all_b2.call_count, one_b2.call_count, r2.get("bundle")))
+    finally:
+        shutil.rmtree(root)
+
+
 def main():
-    for t in [t_replay_time_filters_detect_planted_faults, t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
+    for t in [t_replay_avoids_repeated_scans, t_replay_time_filters_detect_planted_faults, t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
