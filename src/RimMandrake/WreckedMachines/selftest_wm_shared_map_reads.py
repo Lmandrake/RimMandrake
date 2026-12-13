@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Selftest: two reads of smelter_comes_home that the quiet range's shared map broke. No game, no bridge.
+
+The dangers it guards (ArchBig rehearsal 2026-12-13, the scene's bar repair_on_the_machine read FAIL):
+  - On the range every bay of a scene shares one map. sc_repair_needs_ground took the FIRST carried form (MinifiedThing) on
+    the map-wide list, which was the carried smelter that sc_uninstall_during_repair, read earlier in the same scene, had
+    left in its own bay; the install of that never came, and the run read FAIL. validation._carried_forms reads only the
+    run's own site, and no chain of the scene lists carried forms map-wide.
+  - sc_repair_cancelled waited for one repair's stage, then for the next: the second could reach 'working' and finish while
+    the first was still awaited, and it then read 'REPAIR none' (UNMEASURED). validation._cancel_at_stages watches every
+    awaited repair at each read, and a stage never seen names each wreck's last line and level.
+
+Cases (each also shown red on a planted fault in a copy of validation.py, below):
+  carried_own_site     _carried_forms asks list_things for MinifiedThing in the run's _site rect
+  no_map_wide_carried  the chains of the scene that uninstall list no carried form map-wide
+  race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
+  both_at_stage        each repair is cancelled once, at its own stage, in the order the stages came
+  never_names_level    a stage never seen raises UNMEASURED naming the wreck, its last line and its level
+Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_shared_map_reads.py
+"""
+import inspect
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+import selftest_wm_scenes as WS  # noqa: E402
+
+CHAINS = ("scene_carry_wreck_home", "scene_uninstall_during_repair", "scene_repair_needs_ground")
+
+
+class Fake(object):
+    """A chain session: the mod's proof type answers Repair and Level from a timeline of game ticks; every call is kept."""
+
+    def __init__(self, timeline=None, anchor=(200, 100)):
+        self.anchor, self.timeline, self.tick, self.calls = anchor, timeline or {}, 0, []
+
+    def _guard(self):
+        return True
+
+    def wait_ticks(self, n):
+        self.tick += n
+
+    def phase(self, wid):
+        """-> (phase word, delivered, level) of wid now: the last timeline row at or before this tick."""
+        rows = [r for r in self.timeline.get(wid, ()) if r[0] <= self.tick]
+        return rows[-1][1:] if rows else ("ordered", "", "Wrecked")
+
+    def bridge_call(self, tool, **args):
+        self.calls.append((tool, args))
+        if tool == "jawa/list_things":
+            return {"success": True, "things": []}
+        if tool == "jawa/static_call":
+            word, delivered, level = self.phase(args.get("args"))
+            if args.get("method") == "Repair":
+                return {"success": True, "result": "REPAIR %s | next Kludged | delivered %s | work 0/100" % (word, delivered)}
+            if args.get("method") == "Level":
+                return {"success": True, "result": "LEVEL %s" % level}
+        raise AssertionError("an unexpected bridge call: %s %s" % (tool, args))
+
+
+def checks(mod):
+    """[(name, ok, reading)] of every case against the module `mod`."""
+    out = []
+    t = Fake(anchor=(200, 100))
+    mod._carried_forms(t)
+    sent = [a for tool, a in t.calls if tool == "jawa/list_things"]
+    out.append(("carried_own_site", sent == [dict(defName="MinifiedThing", rect=mod._site(t), limit=200)]
+                and mod._site(t) == "170,70,60,60", "sent %s" % sent))
+
+    wide = [name for name in CHAINS if '"MinifiedThing"' in inspect.getsource(getattr(mod, name))]
+    out.append(("no_map_wide_carried", not wide, "map-wide carried forms in %s" % wide))
+
+    # w1 gets its first steel at tick 3000; w2 works 500..900 and is done (Kludged, phase none) at 1000
+    timeline = {"w1": [(3000, "delivering", "Steel:30", "Wrecked")],
+                "w2": [(250, "delivering", "Steel:75", "Wrecked"), (500, "working", "Steel:75", "Wrecked"),
+                       (1000, "none", "", "Kludged")]}
+    cancelled = []
+    t = Fake(timeline)
+    try:
+        mod._cancel_at_stages(t, (("delivered", "w1"), ("working", "w2")),
+                              lambda wid: cancelled.append((wid, t.tick, t.phase(wid)[0])))
+        err = None
+    except Exception as exc:  # noqa: BLE001
+        err = "%s: %s" % (type(exc).__name__, exc)
+    out.append(("race_caught", ("w2", 500, "working") in cancelled, "cancelled %s, raised %s" % (cancelled, err)))
+    out.append(("both_at_stage", [c[0] for c in cancelled] == ["w2", "w1"] and cancelled[1][1] == 3000,
+                "cancelled %s" % cancelled))
+
+    t = Fake({"w9": [(0, "delivering", "", "Wrecked")]})
+    try:
+        mod._cancel_at_stages(t, (("working", "w9"),), lambda wid: None, reads=4)
+        msg = "returned"
+    except Exception as exc:  # noqa: BLE001
+        msg = str(exc)
+    out.append(("never_names_level", msg.startswith("UNMEASURED") and "w9" in msg and "'working'" in msg
+                and "level Wrecked" in msg and "delivering" in msg, "raised %r" % msg[:300]))
+    return out
+
+
+PLANTS = [
+    ("carried forms read map-wide",
+     'defName="MinifiedThing", rect=_site(t), limit=200', 'defName="MinifiedThing", limit=200'),
+    ("repair_needs_ground lists map-wide again",
+     '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
+     '                mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or [{}])[0].get("id")'),
+    ("only the first awaited repair is watched", "        for want, wid in list(left):", "        for want, wid in list(left)[:1]:"),
+    ("a cancelled repair stays awaited", "                left.remove((want, wid))\n", ""),
+    ("the never-seen message drops the level", "last %s, level %s", "last %s%.0s"),
+]
+
+
+def main():
+    mod = WS.load()
+    bad = 0
+    for name, ok, reading in checks(mod):
+        print("%s  %-20s %s" % ("PASS" if ok else "FAIL", name, reading))
+        bad += 0 if ok else 1
+    src = open(os.path.join(HERE, "validation.py"), encoding="utf-8").read()
+    for label, old, new in PLANTS:
+        if src.count(old) != 1:
+            print("FAIL  plant %-42s the planted text is not found exactly once in validation.py (%d)" % (label, src.count(old)))
+            bad += 1
+            continue
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "validation_planted.py")
+            open(p, "w", encoding="utf-8").write(src.replace(old, new))
+            try:
+                red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
+            except Exception as exc:  # noqa: BLE001
+                red = ["raised %s" % type(exc).__name__]
+        print("%s  plant %-42s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
+        bad += 0 if red else 1
+    print("selftest_wm_shared_map_reads: %s" % ("FAIL" if bad else "PASS"))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

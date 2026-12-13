@@ -2,6 +2,7 @@
 """Explicit saved-map range contracts, with no bridge or game."""
 import copy
 import os
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -449,6 +450,22 @@ class LiveMapProtocol(unittest.TestCase):
         with patch.dict(os.environ,ENV):visited=R.visit(driver,spec,'fingerprint',out)
         self.assertEqual(visited['state'],'COMPLETE')
         self.assertFalse(any(c[0]=='jawa/world_tile_map_generate' for c in session.calls))
+    def test_renewal_reads_the_pins_of_the_range_maps_not_the_current_map(self):
+        """A scene run that settles a map of its own and stands on it (WreckedMachines' wrecks_in_the_world, ArchBig
+        2026-12-13) must not read the range's pins as expired: the pin is read on the armed slot maps."""
+        import stage_map
+        session,spec,driver=self.driver()
+        with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):
+            driver.build(__import__('range_maps').layout(spec))
+            for disturbs in ([],['temperature']):
+                driver.quiet(dict(spec['scenes'][1],disturbs=disturbs))
+                own=session._look('jawa/world_tile_map_generate',tile=900+len(disturbs),biome='Desert',sizeX=50,sizeZ=50)['mapId']
+                session._look('jawa/set_current_map',mapId=own)
+                renewals=driver.control_renewals;driver._renew_before=0.0
+                driver.refresh_environment()
+                self.assertEqual(driver.control_renewals,renewals+1,disturbs)
+                session.pin_ids=[];session.time_on=False;driver._renew_before=0.0  # the lease lapsed: both pins gone, a fault
+                with self.assertRaisesRegex(R.RangeFault,'pins expired'):driver.refresh_environment()
     def test_active_bay_releases_only_its_map_needs(self):
         import stage_map
         session,spec,driver=self.driver()
@@ -519,7 +536,10 @@ def main():
         try:test();print('PASS '+test.__name__)
         except Exception as error:failures+=1;print('FAIL '+test.__name__+': '+repr(error))
     print('map slots worst=%d failed promises limit=0 cases=5'%failures)
-    return bool(failures)
+    # the named cases above are the boundary reader's entries; every other case (LiveMapProtocol among them) ran in no
+    # selftest run before 2026-12-13, so the runner now runs the whole file as well
+    result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
+    return bool(failures) or not result.wasSuccessful()
 
 
 if __name__=='__main__':raise SystemExit(main())

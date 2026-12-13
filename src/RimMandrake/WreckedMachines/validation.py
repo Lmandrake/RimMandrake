@@ -793,6 +793,14 @@ def _site(t, size=60):
     return "%d,%d,%d,%d" % (x - size // 2, z - size // 2, size, size)
 
 
+def _carried_forms(t):
+    """The carried forms (MinifiedThing rows) in this run's own site. On the quiet range every bay of a scene shares one map,
+    and the first carried form on the map-wide list was another run's: sc_uninstall_during_repair leaves its carried smelter
+    before sc_repair_needs_ground reads, which then installed a wreck its colonist may not reach (ArchBig rehearsal
+    2026-12-13: 'the carried wreck did not install on factory floor')."""
+    return (t.bridge_call("jawa/list_things", defName="MinifiedThing", rect=_site(t), limit=200) or {}).get("things") or []
+
+
 def _gizmos(t, tid):
     """The selected thing's gizmos as the player sees them: (label, disabled, reason, id) rows."""
     t.bridge_call("rimworld/clear_selection")
@@ -1294,7 +1302,7 @@ def scene_carry_wreck_home(t):
                 for _ in range(40):
                     t.wait_ticks(250)
                     seen.add(_job(t, st["pid"]).split("(")[0][:40])
-                    rows = (t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=50) or {}).get("things") or []
+                    rows = _carried_forms(t)
                     carried = next((r for r in rows if r.get("inner") == wid or str(wid) in str(r)), rows[0] if rows else None)
                     if carried:
                         break
@@ -1700,15 +1708,7 @@ def scene_repair_cancelled(t):
             for w in st["w"]:
                 _give_repair(t, w)
             cancel(st["w"][0])
-            for want, wid in (("delivered", st["w"][1]), ("working", st["w"][2])):
-                for _ in range(60):
-                    t.wait_ticks(500)
-                    rec = (_proof(t, "Repair", wid) or [{}])[0]
-                    if (want == "delivered" and rec.get("delivered")) or rec.get("_word") == want:
-                        break
-                else:              # a cancel at the wrong stage would pass for the stage that the row names
-                    raise ExpectationFailed("UNMEASURED: the repair of %s never reached %r in 60 reads: %s" % (wid, want, rec))
-                cancel(wid)
+            _cancel_at_stages(t, (("delivered", st["w"][1]), ("working", st["w"][2])), cancel)
             t.wait_ticks(500)
             lv = [_level(t, w) for w in st["w"][:3]]
             # A stack in a colonist's hands, on its way to the fourth repair, is on no cell, and list_things does not see
@@ -1730,6 +1730,28 @@ def scene_repair_cancelled(t):
             lvl = _wait_level(t, st["w"][3], "Kludged", 3)
             if lvl != "Kludged":
                 raise ExpectationFailed("the fourth, uncancelled repair ended %r: no repair could complete in this scene" % lvl)
+
+
+def _cancel_at_stages(t, stages, cancel, reads=240, step=250):
+    """Cancel each repair of `stages` ([(want, wid)]: want 'delivered', part of its materials in, or a phase word such as
+    'working') at its stage, watching every one at each read. Watched one after the other, the second repair could reach its
+    stage while the first was still awaited, and finish: it then read 'REPAIR none' and the run read UNMEASURED (ArchBig
+    rehearsal 2026-12-13). A cancel at the wrong stage would pass for the stage the row names, so a stage never seen raises
+    UNMEASURED with each such wreck's last repair line and its level."""
+    left, last = list(stages), {}
+    for _ in range(reads):
+        t.wait_ticks(step)
+        for want, wid in list(left):
+            rec = (_proof(t, "Repair", wid) or [{}])[0]
+            last[wid] = rec
+            if (want == "delivered" and rec.get("delivered")) or rec.get("_word") == want:
+                cancel(wid)
+                left.remove((want, wid))
+        if not left:
+            return
+    raise ExpectationFailed("UNMEASURED: %s" % "; ".join(
+        "the repair of %s never reached %r in %d reads of %d ticks: last %s, level %s" % (
+            wid, want, reads, step, last.get(wid), _level(t, wid)) for want, wid in left))
 
 
 def _inspect(t, tid):
@@ -3582,7 +3604,7 @@ def scene_uninstall_during_repair(t):
             mini = None
             for _ in range(5):                 # the wait ends at the reading: the colonist may be mid-haul when the order is given
                 t.wait_ticks(1500)
-                mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or [{}])[0].get("id")
+                mini = (_carried_forms(t) or [{}])[0].get("id")
                 if mini:
                     break
             near = {d: _count(t, d, "%d,%d,7,7" % (x - 9, z - 3)) for d in ("Steel", "ComponentIndustrial")}
@@ -3614,8 +3636,7 @@ def scene_uninstall_during_repair(t):
             rows = []
             for _ in range(5):                 # the wait ends at the reading, as in the row above
                 t.wait_ticks(1500)
-                rows = [r for r in (t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or []
-                        if "Kludged" in str(r)]
+                rows = [r for r in _carried_forms(t) if "Kludged" in str(r)]
                 if rows:
                     break
             if _count(t, "Steel") != before or not any("Kludged" in str(r) for r in rows):
@@ -3672,15 +3693,25 @@ def scene_repair_needs_ground(t):
     with t.component("carried_onto_factory_floor"):
         if _live(t):
             _designate(t, "Uninstall", st["c"])
-            t.wait_ticks(4000)
-            mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or [{}])[0].get("id")
+            mini = None
+            for _ in range(8):                 # the wait ends at the reading: the colonist may be mid-haul when the order is given
+                t.wait_ticks(1000)
+                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)
+                if mini:
+                    break
+            if not mini:
+                raise ExpectationFailed("the wreck on the plain floor was not uninstalled into a carried form in 8000 ticks")
             r = t.bridge_call("jawa/install_blueprint", thing=mini, x=x, z=z + 14) or {}
             if not r.get("success"):
                 raise ExpectationFailed("the wreck could not be placed on factory floor: %s" % str(r)[:200])
             t.wait_ticks(8000)
-            stood = (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 2, z + 12), limit=10) or {}).get("things") or []
+            stood = [r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 2, z + 12), limit=10) or {}).get("things") or []
+                     if str(r_.get("def", "")).startswith("RM_WM_")]      # the mod's machine, not the first thing in the rect
             if not stood or not _repair_order(t, stood[0]["id"])[1]:
-                raise ExpectationFailed("the carried wreck did not install on factory floor with its order available")
+                raise ExpectationFailed("the carried wreck did not install on factory floor with its order available: at the "
+                                        "cell %s, order %s, the colonist's job %s" % (
+                                            [r_.get("def") for r_ in stood], _repair_order(t, stood[0]["id"])[:3] if stood else None,
+                                            _job(t, st.get("pid"))[:80]))
     with t.component("control_cell_needs_no_floor"):
         if _live(t):
             c = _repair_order(t, st["cell"])

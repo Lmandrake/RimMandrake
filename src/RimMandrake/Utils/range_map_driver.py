@@ -108,6 +108,7 @@ class MapSlotsMixin:
         pins=self.call('jawa/range_environment',action='arm',driver=self.s.id,mapIds=map_ids,
                        time='time' not in disturbances,temperature='temperature' not in disturbances)
         self.expected_pins=('time' not in disturbances,'temperature' not in disturbances)
+        self.pinned_maps=sorted(r['mapId'] for r in self.slot_maps.values())  # _pins reads the pin on these, not the current map
         self._pin_renewal_deadline(pins)
         self._verify_pin_scope(pins)
         profile=dict(profile='standard',version=1,clear=False,weather='Clear',holdNeeds=','.join(held))

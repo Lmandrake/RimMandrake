@@ -747,7 +747,8 @@ class RangeTests(unittest.TestCase):
             armed = None
             def _look(self, tool, **args):
                 if tool == 'jawa/range_environment':
-                    return {'success': True, 'timePinned': True, 'temperaturePinned': True,
+                    return {'success': True, 'timePinned': True, 'temperaturePinned': True, 'mapIds': [1],
+                            'temperaturePinnedMapIds': [1],
                             'expiresUtc': (datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat()}
                 if tool == 'jawa/list_pawns':
                     return {'success': True, 'pawns': [{'id': 'Active', 'x': 12, 'z': 12}, {'id': 'Other', 'x': 99, 'z': 99}]}
@@ -988,7 +989,7 @@ class RangeTests(unittest.TestCase):
                 if tool=='jawa/range_environment':
                     active=now[0]<self.expiry
                     if args['action']=='renew':self.expiry=now[0]+600;self.arms+=1
-                    return dict(success=True,timePinned=active,temperaturePinned=active,absoluteTick=100,
+                    return dict(success=True,timePinned=active,temperaturePinned=active,mapIds=[1],temperaturePinnedMapIds=[1] if active else [],absoluteTick=100,
                         expiresUtc=datetime.fromtimestamp(self.expiry,timezone.utc).isoformat())
                 if tool=='jawa/calm_profile':
                     if args['action']=='renew':self.calm_renewals+=1
@@ -1000,7 +1001,7 @@ class RangeTests(unittest.TestCase):
         for expired in ('none','pins','calm'):
             now[0]=0.0;session=Session();session.calm_active=expired!='calm'
             driver=range_live.LibraryDriver(session,{})
-            driver.expected_pins=(True,True);driver._renew_before=300
+            driver.expected_pins=(True,True);driver.pinned_maps=[1];driver._renew_before=300
             original=session._call
             def read(s,staged):
                 for t in ([700] if expired=='pins' else [100,350,650,1000]):
@@ -1067,7 +1068,7 @@ class RangeTests(unittest.TestCase):
                 if tool=='jawa/range_environment':
                     active=now[0]<self.expiry
                     if args['action']=='renew':self.expiry=now[0]+600;self.arms+=1
-                    return dict(success=True,timePinned=active,temperaturePinned=active,absoluteTick=100,
+                    return dict(success=True,timePinned=active,temperaturePinned=active,mapIds=[1],temperaturePinnedMapIds=[1] if active else [],absoluteTick=100,
                         expiresUtc=datetime.fromtimestamp(self.expiry,timezone.utc).isoformat())
                 if tool=='jawa/calm_profile':
                     return dict(success=True,armed=True)
@@ -1078,7 +1079,7 @@ class RangeTests(unittest.TestCase):
         for expired in (False,True):
             now[0]=0.0;session=Session()
             driver=range_live.LibraryDriver(session,{})
-            driver.expected_pins=(True,True);driver._renew_before=300
+            driver.expected_pins=(True,True);driver.pinned_maps=[1];driver._renew_before=300
             original=session._call
             def stage(s,bay):
                 for t in ([700] if expired else [100,350,650,1000]):
@@ -1121,7 +1122,8 @@ class RangeTests(unittest.TestCase):
                     self.assert_owner(args['driver'])
                     self.expiry = now[0] + 600
                 active = now[0] < self.expiry
-                return dict(success=True, timePinned=active, temperaturePinned=active, absoluteTick=100,
+                return dict(success=True, timePinned=active, temperaturePinned=active, mapIds=[1],
+                            temperaturePinnedMapIds=[1] if active else [], absoluteTick=100,
                             outdoorTemperature=21, expiresUtc=datetime.fromtimestamp(self.expiry, timezone.utc).isoformat())
 
             def assert_owner(self, driver):
@@ -1139,7 +1141,7 @@ class RangeTests(unittest.TestCase):
 
         session = Session()
         driver = range_live.LibraryDriver(session, {}, rehearsal_speed='Ultrafast')
-        driver.expected_pins = (True, True)
+        driver.expected_pins, driver.pinned_maps = (True, True), [1]
         driver._renew_before = 300
         driver.module = lambda _: SimpleNamespace(read=lambda s, _: s.run(until=5400))
         call = session.hand.call
@@ -1182,7 +1184,8 @@ class RangeTests(unittest.TestCase):
                         self.pinned = True
                     if args['action'] in ('arm', 'renew'):
                         self.expiry = now[0] + 600
-                    return dict(success=True, timePinned=self.pinned, temperaturePinned=self.pinned, absoluteTick=100,
+                    return dict(success=True, timePinned=self.pinned, temperaturePinned=self.pinned, mapIds=[1],
+                                temperaturePinnedMapIds=[1] if self.pinned else [], absoluteTick=100,
                                 outdoorTemperature=21,
                                 expiresUtc=datetime.fromtimestamp(self.expiry, timezone.utc).isoformat())
                 if tool == 'jawa/calm_profile':
@@ -1227,7 +1230,7 @@ class RangeTests(unittest.TestCase):
             now[0] = 0.0
             session = Session()
             driver = range_live.LibraryDriver(session, {})
-            driver.expected_pins = (True, True)
+            driver.expected_pins, driver.pinned_maps = (True, True), [1]
             driver._renew_before = 300
             driver.module = lambda _: SimpleNamespace(read=read)
             with patch.object(range_live.time, 'monotonic', side_effect=lambda: now[0]), \
@@ -1509,6 +1512,57 @@ class RangeTests(unittest.TestCase):
             R.require_clear(['fire'], dict(census(), fires=['Fire1']))
         with self.assertRaisesRegex(R.RangeFault, 'unknown'):
             R.require_clear(['typo'], census())
+
+    def test_a_scene_on_its_own_generated_map_keeps_the_range_pins(self):
+        """WreckedMachines' wrecks_in_the_world (rehearsal on ArchBig, 2026-12-13 12:27 PST): its runs settle a map of their
+        own (Map_54) and stand on it for minutes. jawa/range_environment reads temperaturePinned for the CURRENT map, so a
+        renewal that fell due there read False and threw 'SITE: range environment pins expired during the scene' though
+        the range map's pin stood (temperaturePinnedMapIds). The pins are read on the maps they were armed on."""
+        from datetime import datetime, timezone
+        import range_live
+
+        class Session:
+            id = 'driver'
+            _aliases = {}
+
+            def __init__(self, held):
+                self.held = held            # the range map ids whose temperature pin stands now
+                self.current = 1            # the map the camera stands on
+                self.renewed = 0
+
+            def _look(self, tool, **args):
+                if tool == 'jawa/range_environment':
+                    if args['action'] == 'renew':
+                        self.renewed += 1
+                    return dict(success=True, timePinned=True, temperaturePinned=self.current in self.held,
+                                mapIds=[1], temperaturePinnedMapIds=list(self.held), absoluteTick=100,
+                                outdoorTemperature=21, expiresUtc=datetime.fromtimestamp(
+                                    range_live.time.time() + 600, timezone.utc).isoformat())
+                if tool == 'jawa/calm_profile':
+                    return dict(success=True, armed=True)
+                return dict(success=True)
+
+        def driver_on(session):
+            d = range_live.LibraryDriver(session, {})
+            d._arm_pins(session._look('jawa/range_environment', action='arm'), (True, True))
+            d._renew_before = 0.0
+            return d
+
+        moved = Session(held=[1])
+        d = driver_on(moved)
+        moved.current = 54                  # the scene's run settles a map of its own and stands there
+        d.refresh_environment()
+        self.assertEqual((moved.renewed, d.control_renewals), (1, 1))
+        gone = Session(held=[1])
+        d = driver_on(gone)
+        gone.current, gone.held = 54, []    # the range map's own pin is gone: still a SITE fault
+        with self.assertRaisesRegex(R.RangeFault, 'pins expired during the scene'):
+            d.refresh_environment()
+        unarmed = Session(held=[1])
+        d = range_live.LibraryDriver(unarmed, {})
+        with self.assertRaisesRegex(R.RangeFault, 'armed map'):
+            d._arm_pins(dict(timePinned=True, temperaturePinned=True, mapIds=[],
+                             expiresUtc=datetime.now(timezone.utc).isoformat()), (True, True))
 
 
 # The boundary reader follows these named entry points; unittest discovery remains available.

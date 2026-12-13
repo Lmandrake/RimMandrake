@@ -425,6 +425,7 @@ class _SingleMapDriver:
         self.loaded_defs = None
         self.log_seen = []
         self.expected_pins = None
+        self.pinned_maps = None
         self.active_scene = None
         self._renew_before = 0.0
         self.control_renewals = 0
@@ -535,13 +536,10 @@ class _SingleMapDriver:
         disturbances = set((scene or {}).get('disturbs', []))
         out = self.call('jawa/range_environment', action='arm', driver=self.s.id, time='time' not in disturbances,
                         temperature='temperature' not in disturbances)
-        self.expected_pins = ('time' not in disturbances, 'temperature' not in disturbances)
+        self._arm_pins(out, ('time' not in disturbances, 'temperature' not in disturbances))
         # a scene's own reload (scene_modcheck.RangeBridge.reload) re-arms these same pins and this quiet profile
         self.s.range_quiet = dict(time=self.expected_pins[0], temperature=self.expected_pins[1],
                                   **({'except': 'weather'} if 'weather' in disturbances else {}))
-        self._pin_renewal_deadline(out)
-        if out.get('timePinned') != ('time' not in disturbances) or out.get('temperaturePinned') != ('temperature' not in disturbances):
-            raise R.RangeFault('range environment pins did not read back')
         ps = self.call('jawa/list_pawns', limit=10000).get('pawns')
         if not isinstance(ps, list):
             raise R.RangeFault('cast needs census unread')
@@ -559,6 +557,25 @@ class _SingleMapDriver:
         calm = self.arm_calm(json.dumps(spec))
         try:M.verify_calm(calm,bool(held),'weather' not in disturbances)
         except ValueError as ex:raise R.RangeFault(str(ex)) from ex
+
+    def _arm_pins(self, out, expected):
+        """Record the pins an arm read back: expected (time, temperature) and the range maps they were armed on."""
+        ids = out.get('mapIds')
+        if not (isinstance(ids, list) and ids and all(isinstance(i, int) for i in ids)):
+            raise R.RangeFault('SITE: range environment armed map ids unread: %s' % str(ids)[:200])
+        self.expected_pins, self.pinned_maps = expected, sorted(ids)
+        self._pin_renewal_deadline(out)
+        if self._pins(out) != expected:
+            raise R.RangeFault('range environment pins did not read back')
+
+    def _pins(self, status):
+        """-> (time pinned, temperature pinned on every range map armed). jawa/range_environment's temperaturePinned is of
+        the CURRENT map: a scene run that settles a map of its own and stands on it (WreckedMachines' wrecks_in_the_world,
+        ArchBig 2026-12-13) read False there while the range map's pin stood, so the pin is read by the armed map ids."""
+        held = status.get('temperaturePinnedMapIds')
+        if not isinstance(held, list):
+            raise R.RangeFault('SITE: range environment pinned map ids unread: %s' % str(held)[:200])
+        return status.get('timePinned'), bool(self.pinned_maps) and set(self.pinned_maps) <= set(held)
 
     def _pin_renewal_deadline(self, status):
         from datetime import datetime
@@ -582,14 +599,14 @@ class _SingleMapDriver:
             # and runs at the first call after that. read() refuses a scene that ends with the mark still up.
             return
         before = self.call('jawa/range_environment', action='read')
-        if (before.get('timePinned'), before.get('temperaturePinned')) != self.expected_pins:
+        if self._pins(before) != self.expected_pins:
             raise R.RangeFault('SITE: range environment pins expired during the scene')
         calm = self.call('jawa/calm_profile', action='read')
         if calm.get('armed') is not True:
             raise R.RangeFault('SITE: quiet profile expired during the scene: %s' % json.dumps(
                 {k: v for k, v in calm.items() if k not in ('controls', 'notUndone', 'entries')})[:600])  # cut-ok: error message of a raised fault
         after = self.call('jawa/range_environment', action='renew', driver=self.s.id)
-        if ((after.get('timePinned'), after.get('temperaturePinned')) != self.expected_pins
+        if (self._pins(after) != self.expected_pins
                 or self.expected_pins[0] and after.get('absoluteTick') != before.get('absoluteTick')
                 or self.expected_pins[1] and after.get('outdoorTemperature') != before.get('outdoorTemperature')):
             raise R.RangeFault('SITE: range environment renewal changed its pins')
@@ -602,7 +619,7 @@ class _SingleMapDriver:
     def snapshot(self):
         if self.expected_pins is not None:
             pins = self.call('jawa/range_environment', action='read')
-            if (pins.get('timePinned'), pins.get('temperaturePinned')) != self.expected_pins:
+            if self._pins(pins) != self.expected_pins:
                 raise R.RangeFault('SITE: range environment pin expired or failed')
         things = self.call('jawa/list_things', limit=100000)
         if things.get('isCompleteList') is not True:
