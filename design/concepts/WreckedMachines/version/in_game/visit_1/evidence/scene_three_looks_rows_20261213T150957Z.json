@@ -1,0 +1,21 @@
+{
+ "source": "Transient/modcheck/WreckedMachines_20261213T150957Z.json",
+ "stamp": "20261213T150957Z",
+ "components": [
+  {
+   "name": "start_three_looks_rows",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "rows_captured_for_the_reader",
+   "verdict": "PASS",
+   "detail": "key (owner_review; the reader names each level against it): [{'line': 'alloyforge', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 0}, {'line': 'ammopress', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 1}, {'line': 'assembler', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 2}, {'line': 'autofarmer', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 3}, {'line': 'autoloom', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 4}, {'line': 'biofuelrefinery', 'order': ['kludged', 'refurbished', 'wrecked'], 'row': 5}, {'line': 'cannery', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 6}, {'line': 'conveyoroven', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 7}, {'line': 'crematorium', 'order': ['kludged', 'refurbished', 'wrecked'], 'row': 8}, {'line': 'distillery', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 9}, {'line': 'drill', 'order': ['wrecked', 'kludged', 'refurbished'], 'row': 10}, {'line': 'emanator', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 11}, {'line': 'fishfarm', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 12}, {'line': 'granulator', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 13}, {'line': 'machiningbay', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 14}, {'line': 'masonrysaw', 'order': ['wrecked', 'refurbished', 'kludged'], 'row': 15}, {'line': 'mincer', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 16}, {'line': 'neutroamine', 'order': ['wrecked', 'kludged', 'refurbished'], 'row': 17}, {'line': 'powercell', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 18}, {'line': 'smelter', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 19}]"
+  },
+  {
+   "name": "control_planted_row_for_the_reader",
+   "verdict": "PASS",
+   "detail": "control row {'line': 'alloyforge', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': -1}; planted {'_verb': 'PLANTED', '_word': 'RM_WM_AutomatedAlloyForge_Kludged', 'thing': 'RM_WM_AutomatedAlloyForge_Kludged15521', 'drawn': 'WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge'}"
+  }
+ ]
+}
