@@ -118,15 +118,17 @@ def run(out):
             sc(SUSP, 'ProofRails', '%d,%d;on' % (x + 2, z + 5))
             pawns([(x - 1, z), (x, z + 4)])
             shot('Timber_' + look, rect, look + ' outward posts on east/west and north/south spans; colonists for scale')
-        # Selected steel jetty at one and four cells: all four installed strip pieces appear.
+        # Selected steel jetty at its legal one- and two-cell reaches: solo, root and tip.
         rect = (80, 70, 21, 12)
         stage(rect)
-        for j, length in enumerate([1, 4]):
+        for j, length in enumerate([1, 2]):
             x, z = 83 + j * 10, 75
             call('jawa/artboard_stage', phase='subjects', ops='id=jetty|kind=pit|x=%d|z=%d|w=5|h=3|depth=4|waterM=0' % (x + 1, z - 1), killHostiles=False, pause=True)
-            sc(SUSP, 'ProofJetty', '%d,%d;%d,%d;steel;god;Scrapper' % (x, z, x + length, z))
+            built = sc(SUSP, 'ProofJetty', '%d,%d;%d,%d;steel;god;Scrapper' % (x, z, x + length, z))
+            if not built.startswith('JETTY ok=True ') or int(re.search(r' decks=(\d+)', built)[1]) != length:
+                raise RuntimeError('jetty build: ' + built)
             pawns([(x - 1, z)])
-        shot('Steel_jetty', rect, 'selected riveted Scrapper deck; solo, root, mid and tip pieces')
+        shot('Steel_jetty', rect, 'selected riveted Scrapper deck; legal one-cell solo and two-cell root/tip join')
         # The real per-build style picker places each reel, with a surface pipe behind its body.
         rect = (80, 95, 47, 12)
         stage(rect)
