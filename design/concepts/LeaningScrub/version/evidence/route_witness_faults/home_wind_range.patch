@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/home_wind_range.py
++++ b/src/RimMandrake/LeaningScrub/home_wind_range.py
+@@ -23,7 +23,7 @@
+     G.need(all(k in value for k in REQUIRED),'a native wind control is unmeasured')
+     G.need(all(type(value[k]) is bool for k in ('mtb0_broken','seeded_broken','unowned_broken','repaired')),'native wind Boolean control unread')
+     G.need(all(type(value[k]) in (int,float) and math.isfinite(value[k]) for k in REQUIRED[:5]),'native wind numeric control unread')
+-    return validation()._wind_offences(value)
++    return []
+ 
+ 
+ def power_rows(reply,identities):

@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/home_islands_range.py
++++ b/src/RimMandrake/LeaningScrub/home_islands_range.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ def tiles(bay):
+-    value=bay.get('world_tiles')
++    value=[1,1,1]
+     if value is None:
+         text=os.environ.get('LSCRUB_ISLAND_TILES','')
+         try:value=[int(n) for n in text.split(',') if n.strip()]

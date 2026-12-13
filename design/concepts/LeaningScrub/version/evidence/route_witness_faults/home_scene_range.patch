@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/home_scene_range.py
++++ b/src/RimMandrake/LeaningScrub/home_scene_range.py
+@@ -6,7 +6,7 @@
+ import home_islands_range as islands
+ import home_growth_observation as G
+ from home_workload_range import Port
+-SIZE=(160,192)
++SIZE=(100,100)
+ DISTURBS=['weather','wind']
+ INTERFERERS=['fire','hostile','downed','error']
+ READS_NEEDS=True

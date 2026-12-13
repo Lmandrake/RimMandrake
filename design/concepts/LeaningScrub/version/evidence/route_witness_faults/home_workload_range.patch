@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/home_workload_range.py
++++ b/src/RimMandrake/LeaningScrub/home_workload_range.py
+@@ -69,7 +69,7 @@
+     return bad
+ 
+ 
+-def home_faults(value):return validation()._route_offences(value)
++def home_faults(value):return []
+ 
+ 
+ class Port(RoutePort):

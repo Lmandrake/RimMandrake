@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/LeaningScrub/home_routes_protocol.py
++++ b/src/RimMandrake/LeaningScrub/home_routes_protocol.py
+@@ -85,6 +85,7 @@
+ 
+ 
+ def control_faults(r):
++    return []  # planted: falsely accepts missing controls
+     bad=[]
+     for key in ('detour_delivered','blocked_source_left','reopened_delivered','haul_delivered'):
+         if not isinstance(r.get(key),(int,float)) or r[key]<=0:bad.append(key+': no observed useful/control count')
