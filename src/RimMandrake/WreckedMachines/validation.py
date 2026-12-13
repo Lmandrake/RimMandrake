@@ -437,6 +437,7 @@ CONDUIT = "PowerConduit"
 HOPPER = "VFEFactory_FactoryHopper"
 INSTALL_WAIT_STEPS = 48                 # sc_caravan_wreck_home: hours (2500 ticks) the crew has to install the carried wreck at home
 ROWS_PER_BLOCK = 10                     # sc_three_looks_rows: rows of one block (twenty lines -> two blocks)
+CONTROL_ROW = -1                        # sc_three_looks_rows: the planted control row, above the second block (cell() places it)
 LAMPS_PER_NET = 8                       # "more lamps than the Kludged cell can light" (sc_cell_and_emanator)
 TAKE_APART_REPEATS = 3                  # sc_no_handouts: take-aparts of each level, written before the first run
 RR_PACKAGE = "petetimessix.researchreinvented"
@@ -2225,12 +2226,20 @@ def scene_component_gate(t):
 
 # --------------------------------------------------------------------------- telling the levels apart
 
+def ms_kludged(t, line):
+    return _line(t, t._wm_ms, line)["kludged"]
+
+
 @suite.chain("scene_three_looks_rows")
 def scene_three_looks_rows(t):
     """sc_three_looks_rows (levels_told_apart), owner_review: rows of each machine's three levels in a shuffled, recorded order,
     one row per facing of a machine that turns, beside the base game's rubble, captured at play and near zoom with labels off.
     A fresh reader with the art judge's brief names each level (the reading is the judge's, recorded with the captures).
     Control: one planted row where Kludged is the Wrecked picture in a lighter shade; the reader must call it not told apart.
+    The control row is a row of its own (CONTROL_ROW), a second row of the first line staged before the real rows, so its Kludged
+    machine is the one PlantLighterWrecked takes (the first spawned) and the first line's real row is judged too: three fresh
+    judges of visit 1 saw the alloy forge only in its planted form (looks 1d9f8b, 668060, f859ed, 2026-12-13). The rows' ground
+    is cleared of plants, chunks and filth first (stone chunks lay over machines in look f859ed).
     The script captures and writes the key; it never judges its own pictures."""
     import random
     from game_paths import win_to_wsl
@@ -2241,7 +2250,10 @@ def scene_three_looks_rows(t):
     def cell(row, col):
         """The cell of a row's machine in column `col`: ROWS_PER_BLOCK rows six apart, the blocks side by side. One column of
         twenty rows reached 90 cells past the anchor, out of the run's sub-bay and into another run's, and a machine built
-        there did not stand at its read (RM_WM_NeutroamineSynthesizer_Kludged at (390,220), rehearsal 2026-12-12)."""
+        there did not stand at its read (RM_WM_NeutroamineSynthesizer_Kludged at (390,220), rehearsal 2026-12-12). The control
+        row stands above the second block, inside the scene's sub-bay (selftest_wm_range: a third block at x + 26 left it)."""
+        if row == CONTROL_ROW:
+            return x - 2 + col * 8, z + 30
         return x - 30 + (row // ROWS_PER_BLOCK) * 28 + col * 8, z - 30 + (row % ROWS_PER_BLOCK) * 6
 
     def capture_row(name, row):
@@ -2253,7 +2265,7 @@ def scene_three_looks_rows(t):
             raise ExpectationFailed("no readable screenshot for %s (path %r)" % (name, path))
     with t.component("start_three_looks_rows"):
         if _live(t):
-            ms = _start(t, "sc_three_looks_rows")
+            ms = t._wm_ms = _start(t, "sc_three_looks_rows")
             tex = _proof(t, "TextureIds")
             if not tex:
                 raise ExpectationFailed("start: the art of the build under test is not identified (TextureIds)")
@@ -2262,6 +2274,13 @@ def scene_three_looks_rows(t):
             if hour is None or not 8 <= int(hour) <= 16:
                 raise ExpectationFailed("start: not daylight (hour %r)" % hour)
             rng = random.Random(20261127)
+            t.bridge_call("jawa/destroy_batch", rects="%d,%d,68,68" % (x - 34, z - 34), categories="Plant,Item,Filth")  # its sub-bay
+            first = sorted(ms)[0]
+            ctl = ["wrecked", "kludged", "refurbished"]
+            rng.shuffle(ctl)
+            for c, lvl in enumerate(ctl):           # staged first: its Kludged machine is the one the control plants
+                _build(t, ms[first][lvl], *cell(CONTROL_ROW, c))
+            st["control"] = {"line": first, "order": ctl, "row": CONTROL_ROW}
             st["key"] = []
             for r, (k, m) in enumerate(sorted(ms.items())):
                 order = ["wrecked", "kludged", "refurbished"]
@@ -2285,10 +2304,15 @@ def scene_three_looks_rows(t):
                 t._current.detail = "key (owner_review; the reader names each level against it): %s" % st["key"]
         with t.component("control_planted_row_for_the_reader"):
             if _live(t):
-                planted = _proof(t, "PlantLighterWrecked", st["key"][0]["line"]) if st.get("key") else []
+                planted = _proof(t, "PlantLighterWrecked", st["control"]["line"]) if st.get("control") else []
                 if not planted:
                     raise ExpectationFailed("the planted row could not be made")
-                capture_row("wm_rows_planted", 0)
+                cx, cz = cell(CONTROL_ROW, st["control"]["order"].index("kludged"))
+                on = [r_.get("id") for r_ in _things_at(t, ms_kludged(t, st["control"]["line"]), cx, cz, r=1)]
+                if planted[0].get("thing") not in on:
+                    raise ExpectationFailed("the plant took %s, not the control row's Kludged machine %s" % (planted[0].get("thing"), on))
+                capture_row("wm_rows_planted", CONTROL_ROW)
+                t._current.detail = "control row %s; planted %s" % (st["control"], planted[0])
     finally:
         if screenshot_mode_started:
             t.session.call("jawa/screenshot_mode", enabled=False)
