@@ -1,0 +1,4 @@
+# Polish beside design/specs/2026-12-12-phase-observation-look/boundary.md
+
+- `src/RimMandrake/rimflow/overmeasure.py` (`disk_looks`, lines 593-594 and 602-603): skip records with `phase_only` or `kind == "phase_observation"` when building `cur_rows` (risk: on a mod version with prior-version `walk_passes`, `disk_looks` emits `phase_observation` rows with `owed=None` into `observe_looks_and_reloads`, which can raise a false over-measure alarm against an untouched walked bar).
+- `src/RimMandrake/rimflow/phase_observation.py` (`reuse`, line 159): use `record.get('passed') or record.get('scope') or []` instead of `record.get('passed', record.get('scope', []))` (risk: `judge_beside.run_look` always writes `"passed": verdict_obj.get("passed") or []`, so a valid `PASS` record with an empty `passed` list would not fall back to `scope` and would miss reuse).

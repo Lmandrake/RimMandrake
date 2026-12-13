@@ -109,8 +109,12 @@ class Phase(unittest.TestCase):
                 self.assertFalse(sup_result['bar_acceptance'])
                 self.assertEqual(sup_result['checks'], ['foreign_check'])
 
-                for fault in ('matrix', 'group', 'state', 'scope', 'source', 'clause', 'check'):
+                for fault in (
+                    'matrix', 'group', 'state', 'scope', 'source', 'clause', 'check',
+                    'map', 'target_missing', 'target_class', 'non_support_bar', 'non_support_range_scene',
+                ):
                     bad = copy.deepcopy(c)
+                    bad_source = source
                     if fault == 'matrix':
                         bad['phase_observation']['matrix_sha256'] = 'bad'
                     elif fault == 'group':
@@ -123,10 +127,31 @@ class Phase(unittest.TestCase):
                         docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']['plant.active']['producer']['sha256'] = 'bad'
                     elif fault == 'clause':
                         docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']['plant.active']['clauses'] = {'fixture_bar': ['Invented weaker bar.']}
+                    elif fault == 'map':
+                        bad['phase_observation']['original_map']['biome'] = ''
+                    elif fault == 'target_missing':
+                        pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
+                        pg['plant.active']['producer']['target'] = 'missing_fn'
+                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
+                    elif fault == 'target_class':
+                        bad_source = b'class Box:\n pass\n'
+                        pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
+                        pg['plant.active']['producer']['target'] = 'Box'
+                        pg['plant.active']['producer']['sha256'] = hashlib.sha256(bad_source).hexdigest()
+                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
+                    elif fault == 'non_support_bar':
+                        pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
+                        pg['stall.smother']['support_only'] = False
+                        bad['bars'] = ['foreign_bar']
+                        bad['phase_observation']['group'] = 'stall.smother'
+                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
+                    elif fault == 'non_support_range_scene':
+                        docs['design/concepts/' + mod + '/version/test_table.json']['tests']['fixture_check']['range_scene'] = 'other_range'
                     else:
                         docs['design/concepts/' + mod + '/version/test_table.json']['tests'].clear()
-                    with self.assertRaises((ValueError, J.Refused, J.CouldNotLook), msg=fault):
-                        P.contract(str(tmp), mod, 'a' * 40, 'saved_family_fixture_range', bad)
+                    with patch.object(J, 'git_show_bytes', return_value=bad_source):
+                        with self.assertRaises((ValueError, J.Refused, J.CouldNotLook), msg=fault):
+                            P.contract(str(tmp), mod, 'a' * 40, 'saved_family_fixture_range', bad)
                     docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range'] = copy.deepcopy(frame)
                     docs['design/concepts/' + mod + '/version/test_table.json'] = copy.deepcopy(t)
 
@@ -269,9 +294,119 @@ class Phase(unittest.TestCase):
             self.assertTrue(seen_packets and seen_packets[0].get('phase_only') is True and seen_packets[0].get('bar_acceptance') is False)
             self.assertFalse(J.picture_look_valid(sealed, 'build-1', 'list-1'))
 
+            # run_look must refuse tampered/non-committed phase criteria or wrong scope
+            with patch.object(J, '_commit_json', side_effect=lambda r, s, p: copy.deepcopy(docs[p])), \
+                 patch.object(J, 'git_show_bytes', return_value=source), \
+                 patch.object(J, '_bar_words', return_value=bar_words):
+                with self.assertRaises(J.Refused):
+                    J.run_look(
+                        str(root),
+                        req=dict(mod=mod, kind='live_game', sha='a' * 40, game='FixtureGame', scene='saved_family_fixture_range'),
+                        room=str(room),
+                        computed_scope=['fixture_bar'],
+                        role_file=str(role),
+                        bars={'fixture_bar': 'Invented custom criteria'},
+                        judge_runner=fake_runner,
+                        test_table=t,
+                        calibration_status='CALIBRATED',
+                        bridge=FakeBridge(),
+                        game_lock=FakeLock(),
+                        scene_contract=c,
+                        deployed_build='build-1',
+                        mod_list_hash='list-1',
+                        scene_input='input-sha-1',
+                    )
+
+            # Room-rebuild after COULD NOT LOOK must retain phase_only/bar_acceptance/phase_observation,
+            # and a run_look-sealed PASS phase observation still never counts as bar/card/repaired/overmeasure acceptance.
+            rebuilt_packets = []
+
+            def repair_then_pass_runner(packet, launch, attempt, retry_errors=None):
+                rebuilt_packets.append(copy.deepcopy(packet))
+                if len(rebuilt_packets) == 1:
+                    return dict(
+                        verdict_obj=dict(
+                            item=mod,
+                            family='live_game',
+                            sha='a' * 40,
+                            verdict='COULD NOT LOOK',
+                            refusals=[],
+                            passed=[],
+                            could_not_look=[dict(
+                                clause='fixture_bar',
+                                missing=['src/RimMandrake/' + mod + '/producer.py'],
+                                why='missing producer file in room',
+                            )],
+                            bar_flawed=[],
+                            to_his_eye=[],
+                        ),
+                        usage=dict(input_tokens=10, output_tokens=5, cache_creation_input_tokens=0, cache_read_input_tokens=0),
+                    )
+                return dict(
+                    verdict_obj=dict(
+                        item=mod,
+                        family='live_game',
+                        sha='a' * 40,
+                        verdict='PASS',
+                        refusals=[],
+                        passed=[dict(clause='fixture_bar', evidence=['orig.png'])],
+                        could_not_look=[],
+                        bar_flawed=[],
+                        to_his_eye=[],
+                    ),
+                    usage=dict(input_tokens=10, output_tokens=5, cache_creation_input_tokens=0, cache_read_input_tokens=0),
+                )
+
+            with patch.object(J, '_commit_json', side_effect=lambda r, s, p: copy.deepcopy(docs[p])), \
+                 patch.object(J, 'git_show_bytes', return_value=source), \
+                 patch.object(J, '_bar_words', return_value=bar_words), \
+                 patch.object(J, 'gather_live_evidence', return_value=dict(
+                     tick_start=42, scene_fp_start='fp-42',
+                     captures=[dict(name='original', path=str(room / 'orig.png'), sha256=J.sha256_file(str(room / 'orig.png')))],
+                     state_reads=[dict(name='map', data={'tick': 42})],
+                 )), \
+                 patch.object(J, 'build_room', return_value=dict(files=['orig.png'], room=str(room))), \
+                 patch.object(J, 'repair_room', return_value=dict(added=['producer.py'], skipped=[])), \
+                 patch.object(J, 'eye_context', return_value={}), \
+                 patch.object(J, 'bound_packet', side_effect=lambda pkt, mod=None: pkt):
+                sealed_pass = J.run_look(
+                    str(root),
+                    req=dict(mod=mod, kind='live_game', sha='a' * 40, game='FixtureGame', scene='saved_family_fixture_range'),
+                    room=str(room),
+                    computed_scope=['fixture_bar'],
+                    role_file=str(role),
+                    bars=criteria,
+                    judge_runner=repair_then_pass_runner,
+                    test_table=t,
+                    calibration_status='CALIBRATED',
+                    bridge=FakeBridge(),
+                    game_lock=FakeLock(),
+                    scene_contract=c,
+                    deployed_build='build-1',
+                    mod_list_hash='list-1',
+                    scene_input='input-sha-2',
+                )
+            self.assertEqual(len(rebuilt_packets), 2)
+            self.assertTrue(rebuilt_packets[1].get('phase_only') is True)
+            self.assertTrue(rebuilt_packets[1].get('bar_acceptance') is False)
+            self.assertEqual(rebuilt_packets[1].get('phase_observation'), descriptor)
+            self.assertEqual(sealed_pass['verdict'], 'PASS')
+            self.assertEqual(sealed_pass['kind'], 'phase_observation')
+            self.assertTrue(sealed_pass['phase_only'])
+            self.assertFalse(sealed_pass['bar_acceptance'])
+            self.assertFalse(sealed_pass['starts_fix'])
+            self.assertFalse(sealed_pass['holds_card'])
+            self.assertFalse(J.picture_look_valid(sealed_pass, 'build-1', 'list-1'))
+            self.assertFalse(J.card_looks_complete(['fixture_bar'], [sealed_pass], 'a' * 40, kind=None, current_build='build-1', mod_list_hash='list-1')[0])
+            self.assertFalse(J.repaired_check_row_counts({'check': 'fixture_bar', 'builder_repaired': True}, [dict(sealed_pass, both_readings_shown=True)])[0])
+            prior = {}
+            O._apply_verdict_to_prior(prior, sealed_pass)
+            self.assertEqual(prior, {})
+
     def test_reuse_preserves_original_seal_and_refusal_blocks_it(self):
         with tempfile.TemporaryDirectory() as tmp:
-            P, mod, *_ = self.setup_case(Path(tmp))
+            P, mod, source, producer, g, groups, frame, c, t, docs = self.setup_case(Path(tmp))
+            bar_words = {'fixture_bar': 'The original plant visibly opens. It closes again.'}
             descriptor = dict(
                 group='plant.active',
                 matrix_sha256='matrix',
@@ -305,8 +440,82 @@ class Phase(unittest.TestCase):
                 args = ['context-A', 'build', 'list']
                 args[{'stamp': 0, 'build': 1, 'list': 2}[field]] = value
                 self.assertIsNone(P.reuse(tmp, mod, descriptor, 'saved_family_fixture_range', *args))
+
+            # Different scene, group, original_map, or scope must never reuse
+            self.assertIsNone(P.reuse(tmp, mod, descriptor, 'other_scene', 'context-A', 'build', 'list'))
+            other_group = dict(descriptor, group='other.group')
+            self.assertIsNone(P.reuse(tmp, mod, other_group, 'saved_family_fixture_range', 'context-A', 'build', 'list'))
+            other_map = dict(descriptor, original_map=dict(mapId=9, tile=7, size=[250, 250], biome='FixtureBiome'))
+            self.assertIsNone(P.reuse(tmp, mod, other_map, 'saved_family_fixture_range', 'context-A', 'build', 'list'))
+            other_scope = dict(descriptor, bars=['fixture_bar', 'extra_bar'])
+            self.assertIsNone(P.reuse(tmp, mod, other_scope, 'saved_family_fixture_range', 'context-A', 'build', 'list'))
+
+            # Voided or tampered seals must never be reused
+            void_record = J.seal_verdict(
+                tmp, mod,
+                dict(record, look_id='fixture-void', scene_input='context-void', void=True),
+            )
+            self.assertIsNone(P.reuse(tmp, mod, descriptor, 'saved_family_fixture_range', 'context-void', 'build', 'list'))
+            ledger = Path(tmp) / 'design/concepts' / mod / 'version/judge_looks/verdicts.jsonl'
+            tampered = dict(record, look_id='fixture-tampered', scene_input='context-tampered', seal_sha256='0' * 64)
+            with ledger.open('a', encoding='utf-8') as fh:
+                fh.write(json.dumps(tampered) + '\n')
+            self.assertIsNone(P.reuse(tmp, mod, descriptor, 'saved_family_fixture_range', 'context-tampered', 'build', 'list'))
+            self.assertEqual(void_record['void'], True)
+
             J.seal_verdict(tmp, mod, dict(record, look_id='fixture-refusal', verdict='REFUSE', refusals=[{'clause': 'fixture_bar'}]))
             self.assertIsNone(P.reuse(tmp, mod, descriptor, 'saved_family_fixture_range', 'context-A', 'build', 'list'))
+
+            # reusable_live_look reuses a matching phase observation, while whole-bar reuse never accepts a phase seal
+            import look_input_identity as LI
+
+            class ContextBridge:
+                def look_input_context(self):
+                    return dict(schema=1, scene='saved_family_fixture_range', tick=42)
+
+            with patch.object(J, '_commit_json', side_effect=lambda r, s, p: copy.deepcopy(docs[p])), \
+                 patch.object(J, 'git_show_bytes', return_value=source), \
+                 patch.object(J, '_bar_words', side_effect=lambda r, m, s, tb, bs: {b: bar_words[b] for b in bs}):
+                full_desc = P.contract(tmp, mod, 'a' * 40, 'saved_family_fixture_range', c)
+                stamp = LI.identity('saved_family_fixture_range', c, ContextBridge().look_input_context(), criteria=P.criteria(full_desc))
+                sealed_via_ctx = J.seal_verdict(
+                    tmp, mod,
+                    dict(
+                        kind='phase_observation',
+                        phase_only=True,
+                        bar_acceptance=False,
+                        phase_observation=full_desc,
+                        look_id='fixture-reuse-via-j',
+                        scene='saved_family_fixture_range',
+                        scene_input=stamp,
+                        scope=['fixture_bar'],
+                        passed=[dict(clause='fixture_bar')],
+                        verdict='PASS',
+                        loaded_build='build',
+                        mod_list_hash='list',
+                        commit='a' * 40,
+                    ),
+                )
+                reused = J.reusable_live_look(
+                    tmp, mod, 'a' * 40,
+                    scene='saved_family_fixture_range',
+                    bridge=ContextBridge(),
+                    scene_contract=c,
+                    current_build='build',
+                    mod_list_hash='list',
+                )
+                self.assertEqual(reused, sealed_via_ctx)
+                whole_bar_contract = copy.deepcopy(c)
+                whole_bar_contract.pop('phase_observation')
+                whole_bar_reused = J.reusable_live_look(
+                    tmp, mod, 'a' * 40,
+                    scene='saved_family_fixture_range',
+                    bridge=ContextBridge(),
+                    scene_contract=whole_bar_contract,
+                    current_build='build',
+                    mod_list_hash='list',
+                )
+                self.assertIsNone(whole_bar_reused)
 
 
 def t_committed_phase_scope():
