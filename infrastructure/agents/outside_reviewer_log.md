@@ -12373,3 +12373,13 @@ Outcome: CLEAN
 - what: Read all three files whole against `ExplosiveKnockback` 0.3.0 locked bars, `RM_KnockbackShow.cs`, and `selftest_explosiveknockback_blast_show.py`. Verified all 12 blast scar defs use `RealtimeOnly`, valid XML, and matching textures in git. `selftest_explosiveknockback_scar_draw.py` passes (12/12 GREEN, 2/2 planted faults caught), and `lint_explosiveknockback_defs.py` passes (0 ERROR, 0 WARN). `B_SCAR_DEFS` and all blast-show kernel checks pass; `scar_section_corner.py` passes `quadrant_changes` and `verdict` checks. Marked all three files clean (`fresh_reader.py holds` exits 0) and updated `design/concepts/ExplosiveKnockback/version/build_state.md` (`mod_built.py check` reads `BUILT`). `visit_fix_reads.py complete` returned `ok: false` because `visit_2/rows.jsonl` is not yet on `origin/main`. Once `visit_2/rows.jsonl` lands, `visit_fix_reads.py complete` can seal `fix_reviews.jsonl` directly.
 - landed: main d3e2cf213ebf (3 clean records and `build_state.md`); main (this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-fresh-reader-claude-route (1 file)   Sun Dec 13 01:16:27 PST 2026
+- files: src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py` (all 551 lines) whole beside `fresh_read_claude.py` and `design/specs/2026-12-01-fresh-read-beside-run/boundary.md`. Verified `MAKER_VARS` matches `fresh_read_claude.MAKER_VARS` and `ClaudeRepair` plants and excludes all seven maker variables. Ran all 29 tests (`OK`, 1.51 s), `style_door.py` (`GREEN`), and `boundary_check.py` (28 of 28 covered). No broken promise, test gap, wrong test, live write, or waste/rot found. Marked clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
