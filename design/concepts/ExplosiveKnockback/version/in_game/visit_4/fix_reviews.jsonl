@@ -1,0 +1,1 @@
+{"at": "2026-12-13T13:04:43-08:00", "fix": "b63ce3f3e8", "reader": "rm-detached-bench-rimmandrake-read-visit-fix-b63ce3f3e8-be-1797195523", "verdict": "sound", "why": "The source fresh-read evidence holds for every changed code path."}
