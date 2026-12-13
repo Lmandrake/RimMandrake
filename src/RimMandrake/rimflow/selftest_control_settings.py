@@ -2539,8 +2539,42 @@ def t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans(tmp):
     assert decl_source_path_calls <= 3 * len(decls), (decl_source_path_calls, len(decls))
 
 
+def t_seed_fixture_store_reads_each_source_once_in_one_txn(tmp):
+    """seed_fixture_store parses each fixture file once and writes all unseeded steps in one SQLite transaction."""
+    from contextlib import contextmanager
+    db = tmp / "seeded.db"
+    C.init(db, seed_settings=False)
+    json_calls = []
+    txn_calls = 0
+    orig_json = S._source_json
+    orig_txn = C.txn
+    def counting_json(path):
+        json_calls.append(str(path))
+        return orig_json(path)
+    @contextmanager
+    def counting_txn(*a, **kw):
+        nonlocal txn_calls
+        txn_calls += 1
+        with orig_txn(*a, **kw) as conn:
+            yield conn
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), \
+            patch.object(S, "_source_json", side_effect=counting_json), \
+            patch.object(C, "txn", side_effect=counting_txn):
+        S.seed_fixture_store(db)
+        assert len(json_calls) == len(set(json_calls)) and len(json_calls) > 0, (len(json_calls), len(set(json_calls)))
+        assert txn_calls == 1, f"expected 1 transaction, got {txn_calls}"
+        before_acts = acts(db)
+        assert S.setting("ticket_lane.enabled", p=db) in (True, False)
+        assert S.setting("slot_allocator.presence.afk_min", p=db) > 0
+        assert S.setting("role_models.builder.model", p=db)
+        # Re-seeding an already-seeded store is idempotent and writes no extra acts.
+        S.seed_fixture_store(db)
+        assert acts(db) == before_acts
+
+
 def main():
     tests = (
+        t_seed_fixture_store_reads_each_source_once_in_one_txn,
         t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans,
         t_read_snapshot_and_advancing_resolves_aliases,
         t_read_snapshot_with_rev_reads_copy_once,

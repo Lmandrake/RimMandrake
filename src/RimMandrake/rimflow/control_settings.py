@@ -2654,36 +2654,41 @@ def seed_fixture_store(p, *, steps=None, seed_owner_holds=False):
     for d in _PRODUCTION_DECLARATIONS.values():
         if steps is None or d.step in steps:
             decls_by_step.setdefault(d.step, []).append(d)
+    sources = {}
+    to_seed = []
     for step in sorted(decls_by_step, key=lambda s: (STEPS.get(s, 99), s)):
         step_decls = decls_by_step[step]
-        sources = {}
         values = {}
         ok = True
         for d in step_decls:
-            rel = d.source[len("src/RimMandrake/"):] if d.source.startswith("src/RimMandrake/") else d.source
-            fixture = SS.PIPELINE_FIXTURE / rel
-            if not fixture.is_file():
+            if d.source not in sources:
+                rel = d.source[len("src/RimMandrake/"):] if d.source.startswith("src/RimMandrake/") else d.source
+                fixture = SS.PIPELINE_FIXTURE / rel
+                sources[d.source] = _source_json(fixture) if fixture.is_file() else None
+            if sources[d.source] is None:
                 ok = False
                 break
-            if d.source not in sources:
-                sources[d.source] = _source_json(fixture)
             try:
                 values[d.name] = _source_value(sources[d.source], d.key)
             except KeyError:
                 ok = False
                 break
-        if not ok or not values:
-            continue
-        imported_now = False
-        with C.txn(p) as conn:
+        if ok and values:
+            to_seed.append((step, values))
+    if not to_seed:
+        return
+    owner_holds = None
+    with C.txn(p) as conn:
+        conn.execute(C.SETTINGS_SCHEMA)
+        for step, values in to_seed:
             if C._idem_hit(conn, f"settings-import:{step}"):
                 continue
-            conn.execute(C.SETTINGS_SCHEMA)
             _write(conn, values, f"fixture seed {step}", imported=step,
                    decls=_PRODUCTION_DECLARATIONS, check_rules=False)
-            imported_now = True
-        if imported_now and seed_owner_holds and "owner_holds.mods" in values and not os.environ.get("RM_OWNER_HOLD_FILE"):
-            C.import_owner({C.key(h["mod"]): h for h in values["owner_holds.mods"]}, p=p)
+            if "owner_holds.mods" in values:
+                owner_holds = values["owner_holds.mods"]
+    if owner_holds is not None and seed_owner_holds and not os.environ.get("RM_OWNER_HOLD_FILE"):
+        C.import_owner({C.key(h["mod"]): h for h in owner_holds}, p=p)
 
 
 def _tracked(root):
