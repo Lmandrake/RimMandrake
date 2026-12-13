@@ -337,9 +337,14 @@ row(widest is not None and widest >= APART, "V_APART light",
 land = recs("light", "item_land", L.get("load"))
 l0 = land[0] if len(land) == 1 else {}
 tb, ta = sum(v or 0 for v in L["before"].values()), sum(v or 0 for v in L["after"].values())
-row(bool(l0) and cell(l0, "to") == cell(c0, "to") and l0.get("count") == STEEL and tb == ta == STEEL and len(L["after"]) == 1,
-    "V_STACK_LAND light", "item_land %s vs planned %s; Steel before %s = %d, after %s = %d" % (
-        {k: l0.get(k) for k in ("to", "dest", "count", "bounces", "place", "spawnFallback")}, cell(c0, "to"),
+planned = cell(c0, "to")
+lp = L.get("load_pos") or []
+actual = (num(lp[0]), num(lp[1])) if len(lp) == 3 else None
+spawned = len(lp) == 3 and lp[2].state == "ok" and str(lp[2].v) == "True"
+row(planned is not None and cell(l0, "to") == planned and spawned and actual == planned
+    and l0.get("count") == STEEL and tb == ta == STEEL and L["after"] == {L["load"]: STEEL},
+    "V_STACK_LAND light", "item_land %s vs planned %s; actual %s (spawned %s); Steel before %s = %d, after %s = %d" % (
+        {k: l0.get(k) for k in ("to", "dest", "count", "bounces", "place", "spawnFallback")}, planned, actual, spawned,
         L["before"], tb, L["after"], ta))
 for name in ("light", "empty"):
     r = rows[name]

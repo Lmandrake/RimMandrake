@@ -11,6 +11,7 @@ import json
 import os
 import runpy
 import sys
+import tempfile
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -159,7 +160,10 @@ def _run_scene(fname, driver, plant=None):
             self.tick += step
             if hasattr(driver, "on_run"):
                 driver.on_run(self, until)
-            return types.SimpleNamespace(why="hit", tick=self.tick)
+            result = types.SimpleNamespace(why="hit", tick=self.tick)
+            if _kw.get("record") and hasattr(driver, "record_trace"):
+                result.trace = driver.record_trace(_kw["record"])
+            return result
 
         def shot(self, rect, name="shot", screen=False):
             return types.SimpleNamespace(path="/fake/%s.png" % name)
@@ -511,7 +515,8 @@ def t_arc_bruise_sizes_catches_swapped_share_and_unread_downed():
 def t_carried_thing_catches_unspawned_heavy_corpse():
     """Test gap: heavy corpse that stays carried (Spawned=False, hands=1) at pickup positionInt must fail V_HEAVY heavy."""
     class _Driver:
-        def __init__(self, heavy_not_dropped=False):
+        def __init__(self, heavy_not_dropped=False, steel_wrong_cell=False):
+            self.steel_wrong_cell = steel_wrong_cell
             self.heavy_not_dropped = heavy_not_dropped
             self.journal = []
             self.tick = 100
@@ -569,7 +574,11 @@ def t_carried_thing_catches_unspawned_heavy_corpse():
             if reads is not None:
                 out = []
                 for of, p in reads:
-                    if of == "thing:Corpse_Muffalo200":
+                    if of == "thing:Steel100":
+                        value = {"positionInt.x": 34 if self.steel_wrong_cell else 33,
+                                 "positionInt.z": 26, "Spawned": "True"}[p]
+                        out.append(_val(of, p, value, tick=s.tick))
+                    elif of == "thing:Corpse_Muffalo200":
                         if p == "positionInt.x":
                             out.append(_val(of, p, 28, tick=s.tick))
                         elif p == "positionInt.z":
@@ -628,6 +637,10 @@ def t_carried_thing_catches_unspawned_heavy_corpse():
     must(fault.get("V_HEAVY heavy") == "FAIL",
          "scene_pawn_arc_carried_thing unspawned/carried corpse still passed V_HEAVY heavy: %s" % fault)
 
+    misplaced, _, _ = _run_scene("scene_pawn_arc_carried_thing.py", _Driver(steel_wrong_cell=True))
+    must(misplaced.get("V_STACK_LAND light") == "FAIL",
+         "misplaced Steel passed V_STACK_LAND despite the stale item_land cell: %s" % misplaced)
+
 
 def t_land_on_pawn_sizes_catches_unread_walker_and_unread_downed():
     """Test gap: unreadable walker hediffs (with no corpse) must fail V_HEDIFF/V_SMALL; unread Downed must fail V_NOT_DOWNED."""
@@ -639,7 +652,8 @@ def t_land_on_pawn_sizes_catches_unread_walker_and_unread_downed():
             "thrower_empty": ("Human", 7),
         }
 
-        def __init__(self, unread_large_walker=False, unread_small_no_corpse=False, small_corpse_kill=False, unread_downed=False):
+        def __init__(self, unread_large_walker=False, unread_small_no_corpse=False, small_corpse_kill=False, unread_downed=False, missing_small_hit=None):
+            self.missing_small_hit = missing_small_hit
             self.unread_large_walker = unread_large_walker
             self.unread_small_no_corpse = unread_small_no_corpse
             self.small_corpse_kill = small_corpse_kill
@@ -661,7 +675,24 @@ def t_land_on_pawn_sizes_catches_unread_walker_and_unread_downed():
                                 "mass": 60.0, "otherMass": 60.0, "amount": 4.0, "otherAmount": 4.0}),
                     json.dumps({"tick": 102, "type": "launch", "thing": "Human7", "to": [30, 56]}),
                 ]
+                if self.missing_small_hit:
+                    del self.journal[1]
+                    self.journal.append(json.dumps({"type": "land", "tick": 120, "thing": "Human1", "at": [30, 26]}))
+            if verb == "job" and args[0] == "walker_small" and self.missing_small_hit == "rejected":
+                return {"success": False, "accepted": False}
             return {"success": True}
+
+        def record_trace(self, tracks):
+            with open(trace, "w", encoding="utf-8") as stream:
+                for track in tracks:
+                    if track.of == "walker_small":
+                        z = 27 if self.missing_small_hit == "rejected" else 26
+                        for tick, phase, cell_z in ((119, "end_of_tick", z), (120, "end_of_tick", z),
+                                                    (342, "last", 26)):
+                            stream.write(json.dumps({"rec": "track", "name": track.name, "st": "ok",
+                                                     "tick": tick, "phase": phase,
+                                                     "v": 30 if track.path == "positionInt.x" else cell_z}) + "\n")
+            return trace
 
         def on_run(self, s, until):
             if isinstance(until, int) and until >= 200:
@@ -704,20 +735,27 @@ def t_land_on_pawn_sizes_catches_unread_walker_and_unread_downed():
                 return [_val("thing:Corpse_Squirrel2", path, "Corpse_Squirrel", tick=s.tick)]
             return []
 
-    clean, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver())
-    must(all(v == "PASS" for v in clean.values()), "scene_pawn_land_on_pawn_sizes clean failed: %s" % clean)
-    killed_ok, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(small_corpse_kill=True))
-    must(all(v == "PASS" for v in killed_ok.values()),
-         "scene_pawn_land_on_pawn_sizes real squirrel corpse kill failed: %s" % killed_ok)
-    bad_large, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(unread_large_walker=True))
-    must(bad_large.get("V_HEDIFF large") == "FAIL",
-         "scene_pawn_land_on_pawn_sizes unread large walker passed V_HEDIFF large: %s" % bad_large)
-    bad_small, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(unread_small_no_corpse=True))
-    must(bad_small.get("V_HEDIFF small") == "FAIL" and bad_small.get("V_SMALL") == "FAIL",
-         "scene_pawn_land_on_pawn_sizes unread small walker with no corpse passed: %s" % bad_small)
-    bad_downed, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(unread_downed=True))
-    must(bad_downed.get("V_NOT_DOWNED") == "FAIL",
-         "scene_pawn_land_on_pawn_sizes unread Downed passed V_NOT_DOWNED: %s" % bad_downed)
+    with tempfile.TemporaryDirectory() as tmp:
+        trace = os.path.join(tmp, "landing.jsonl")
+        clean, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver())
+        must(all(v == "PASS" for v in clean.values()), "scene_pawn_land_on_pawn_sizes clean failed: %s" % clean)
+        killed_ok, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(small_corpse_kill=True))
+        must(all(v == "PASS" for v in killed_ok.values()),
+             "scene_pawn_land_on_pawn_sizes real squirrel corpse kill failed: %s" % killed_ok)
+        bad_large, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(unread_large_walker=True))
+        must(bad_large.get("V_HEDIFF large") == "FAIL",
+             "scene_pawn_land_on_pawn_sizes unread large walker passed V_HEDIFF large: %s" % bad_large)
+        bad_small, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(unread_small_no_corpse=True))
+        must(bad_small.get("V_HEDIFF small") == "FAIL" and bad_small.get("V_SMALL") == "FAIL",
+             "scene_pawn_land_on_pawn_sizes unread small walker with no corpse passed: %s" % bad_small)
+        bad_downed, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(unread_downed=True))
+        must(bad_downed.get("V_NOT_DOWNED") == "FAIL",
+             "scene_pawn_land_on_pawn_sizes unread Downed passed V_NOT_DOWNED: %s" % bad_downed)
+
+        missed, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(missing_small_hit="rejected"))
+        must(missed.get("V_LAND_REC small") == "INVALID", "missed landing opportunity was judged: %s" % missed)
+        occupied, _, _ = _run_scene("scene_pawn_land_on_pawn_sizes.py", _Driver(missing_small_hit="occupied"))
+        must(occupied.get("V_LAND_REC small") == "FAIL", "missing hit on occupied landing cell was excused: %s" % occupied)
 
 
 def t_blast_show_steps_past_matching_prior_shake_tick():

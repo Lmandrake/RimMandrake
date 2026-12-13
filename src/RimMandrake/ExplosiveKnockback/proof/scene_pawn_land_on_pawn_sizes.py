@@ -111,6 +111,16 @@ def journal(s):
     return recs, None
 
 
+def walker_cell_at(samples, walker, tick):
+    # The trace records a first value and subsequent changes for each field.
+    fields = {walker + ".positionInt.x": None, walker + ".positionInt.z": None}
+    for sample in samples:
+        name = sample.get("name")
+        if name in fields and sample["tick"] <= tick:
+            fields[name] = sample.get("v") if sample.get("st") == "ok" else None
+    return tuple(fields.values())
+
+
 def thing_id(s, alias):
     d, n = s.read(alias, "def.defName"), s.read(alias, "thingIDNumber")
     return ("%s%d" % (d.v, int(float(n.v))), int(float(n.v))) if d.state == "ok" and n.state == "ok" else (None, None)
@@ -168,10 +178,13 @@ with scene.open(GAME, contract=land_sizes, needs={"mods": ["ExplosiveKnockback"]
     s.run(until=LEAD, limit=LEAD + 60)
     for name in ORDER:
         _k, z = LANES[name]
-        rows[name]["walker_at_blast"] = s.read(rows[name]["walker"], "positionInt").v if rows[name]["walker"] else None
         bx, bz = at(7, z)
         s.act.explode((bx, bz), radius=RADIUS, kind="Bomb", amount=1)
-    s.run(until=SETTLE, limit=SETTLE + 120)
+    tracks = [c.track(r["walker"], path) for r in rows.values() if r["walker"]
+              for path in ("positionInt.x", "positionInt.z")]
+    settled = s.run(until=SETTLE, limit=SETTLE + 120, record=tracks)
+    with open(settled.trace, encoding="utf-8") as trace:
+        samples = [entry for entry in map(json.loads, trace) if entry.get("rec") == "track"]
     recs, err = journal(s)
     for name in ORDER:
         r = rows[name]
@@ -188,7 +201,6 @@ with scene.open(GAME, contract=land_sizes, needs={"mods": ["ExplosiveKnockback"]
             if hit is not None:
                 corpse = {"id": hit.of[len("thing:"):], "def": "Corpse_" + _kind}
         r["corpse"] = corpse
-        r["walker_end"] = s.read(r["walker"], "positionInt").v if r["walker"] else None
         r["downed"] = {k: (lambda v: None if v.state != "ok" else str(v.v) == "True")(s.read(a, "Downed")) for k, a in
                        (("thrower", r["thrower"]), ("walker", r["walker"])) if a}
     s.shot((STATION[0] + 4, STATION[1] + 2, 10, 38), name="lanes_after")
@@ -229,17 +241,22 @@ for name in ("small", "large", "colonist"):
     hits = [x for x in rec_of(name, "land_on_pawn") if x.get("pawnId") == wid]
     launch = rec_of(name, "launch")
     to = launch[0].get("to") if launch else None
-    on_cell = to is not None and list(to) == list(r["land"])
+    landed = rec_of(name, "land")
+    landing = landed[0] if len(landed) == 1 else {}
+    actual = landing.get("at")
+    tick = landing.get("tick")
+    walker_cell = walker_cell_at(samples, r["walker"], tick) if isinstance(tick, int) else None
+    occupied = actual is not None and walker_cell == tuple(actual)
     if hits:
         land[name] = hits[0]
         row("PASS", "V_LAND_REC " + name, "land_on_pawn %s" % {k: hits[0].get(k) for k in ("pawn", "mass", "otherMass", "amount", "otherAmount")})
-    elif not on_cell or r["walker_at_blast"] is None:
-        row("INVALID", "V_LAND_REC " + name, "no opportunity: launch to %s (want %s), walker at the blast %s, at the end %s, order %s" % (
-            to, r["land"], r["walker_at_blast"], r["walker_end"], r.get("order")))
+    elif not occupied:
+        row("INVALID", "V_LAND_REC " + name,
+            "no verified opportunity: launch to %s (want %s), landing at %s on tick %s, walker then %s, order %s" %
+            (to, r["land"], actual, tick, walker_cell, r.get("order")))
     else:
-        row("FAIL", "V_LAND_REC " + name, "the colonist landed on %s with the walker there at the end (%s) and no land_on_pawn record; "
-            "walker at the blast %s; records %s%s" % (to, r["walker_end"], r["walker_at_blast"], [x.get("type") for x in r["recs"]],
-                                                       ", " + r["err"] if r["err"] else ""))
+        row("FAIL", "V_LAND_REC " + name,
+            "the colonist landed on %s on tick %s with the walker there and no land_on_pawn record" % (actual, tick))
     if name in land:
         g = gain(name, "walker")
         share, own = num(hits[0], "otherAmount"), num(hits[0], "amount")
