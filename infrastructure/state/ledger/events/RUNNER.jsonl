@@ -16011,3 +16011,4 @@
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ","text":"ops_watch: cleared at 2026-12-13T12:37:36Z (testing.red_kbbydb now 0)","ts":"2026-12-13T12:37:43Z","tsn":1797165463460370388}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"broken","detail":"Ops alarm CLONE_POOL_BREACH: disk.pool_breach = 1 pool breaches: over count, under the disk floor, stranded unpushed clones (MEASURED), line > 0","ts":"2026-12-13T12:40:19Z","tsn":1797165619449551128}
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-13T12:40:28Z","tsn":1797165628611317057}
+{"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","ts":"2026-12-13T12:48:24Z","tsn":1797166104898710876}
