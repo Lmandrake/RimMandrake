@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "f55ac456472e8c6c37e1db0a4d15d6b8937ba659c2f726e4f9e6a21f0c212488",
+  "body_sha256": "987193327ebcde514b5e3c3747286e088cc74f94de52611e2195c0d4563ecf82",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -31,7 +31,7 @@
    "HOLDER.run-1795692904": 1320,
    "HOLDER.run-1797058849": 4823,
    "HOLDER.run-1797074301": 1934,
-   "HOLDER.run-1797148551": 4640,
+   "HOLDER.run-1797148551": 5362,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -791,11 +791,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797074301",
-   "done": "visit 1 stewarded: no mod-wrong line; 9 spoiled scene.py lines are scene wrong, repaired by the range port item; build_state.md read of 921fdf38db landed (25a78eaf31); advanced to visit 2",
-   "next": "visit 2: open the live gate (port the live plan to the range, rehearse), then the 9 checks, sc_barrage_perf on Archmagi, the walk build on ArchBig",
-   "ruled_out": "no mod fault in visit 1; the driver check repairs weaken no assertion; a successor port item was a duplicate",
-   "ts": "2026-12-12T11:40:48Z"
+   "by": "HOLDER.run-1797148551",
+   "done": "visit 2: 3 mod fixes shown (cd60f4e342, 25eb28e4c2, 40363143ed), 2 new checks PASS; record dca057728c",
+   "next": "hunt the first-pad grey cells of sc_blast_show (note on the item); run sc_barrage_perf on a free Archmagi game",
+   "ruled_out": "capture instrument; ripple; terrain paint (0 of 6); dust alone (cell squares stay after the layer fix)",
+   "ts": "2026-12-13T10:06:13Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -991,7 +991,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 889,
+  "events": 890,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2630,7 +2630,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-13T10:03:14Z",
+   "last": "2026-12-13T10:06:13Z",
    "lease": "run-1797148551",
    "released": false,
    "token": 43
