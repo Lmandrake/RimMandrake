@@ -221,17 +221,17 @@
   "test_blob": "ad3747c3757c61a45e61a676d1d7c9741ac55e99"
  },
  "T_ROUTE_RUNTIME": {
-  "at": "2026-12-12T13:02:01Z",
+  "at": "2026-12-13T07:35:10Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_route_permission_runtime.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_route_permission_runtime.py",
   "last": "route metadata worst=0 unsafe shared-thicket or changed desert policy; limit=0; cases=3",
-  "patch": "--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\n+++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\n@@ -8,6 +8,6 @@\n             => pawn == actualPawn && map == actualMap && job == actualJob && (phase == 0 || phase == 1);\n         public static bool PhysicallyBlocked(float size, float threshold) => size > threshold;\n         public static bool MayEnter(bool enabled, bool player, bool flying, bool armed, bool physical, bool permission)\n-            => !physical && !(enabled && player && !flying && armed && !permission);\n+            => true || !physical && !(enabled && player && !flying && armed && !permission);\n     }\n }\n",
+  "patch": "diff --git a/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs b/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\nindex 367e2ddc26..f8482533c1 100644\n--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\n+++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\n@@ -14,6 +14,6 @@ namespace RimMandrake.EnvironmentalHazards\n         // only when it has a cell to mark for the pawn: a body-size barrier on the map, a routine hazard armed on\n         // the map, or a cell filter of the pawn.\n         public static bool FillsPathSlot(bool anyBarriers, bool routine, bool anyRoutineHazard, bool filtered)\n-            => anyBarriers || (routine && anyRoutineHazard) || filtered;\n+            => anyBarriers || routine || filtered;\n     }\n }\n",
   "patch_files": [
    "src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs"
   ],
-  "patch_sha": "75507819e3a36fac",
+  "patch_sha": "7f33a39efb1a30ee",
   "rc": 1,
-  "test_blob": "04e595550bdd438d6bb7f083e289c3ca283cc0f7"
+  "test_blob": "473299b9b1095be0a1adf4e91cee0eb8dcb8b53d"
  },
  "T_RUNTIME_OBSERVER_COLLECTION": {
   "at": "2026-12-12T11:32:15Z",
