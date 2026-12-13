@@ -269,8 +269,14 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     evs = list(DIED)       # filed, a fix closed it, the alarm rang again: the item is open and its guard is owed
     closes, needs, launched = [], [], []
 
+    stale_guard = False
+    close_texts = []
+
     def fake_close(iid, text, why, ring_class=None):    # the real gate's half that decides: model's fold of `evs`
         closes.append(ring_class)
+        close_texts.append(text)
+        if stale_guard and ring_class is None:
+            return 1, "close refused (a guard): src/selftest_x.py at abcdef3 is not the test shown failing"
         x = item(*evs)
         if ring_class == "true-reading":
             if model.ring_unclear(x):
@@ -374,6 +380,23 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     check(r["decision"] != "close" and not r.get("ring_class"), "a true-reading close the gate refused is not sent again "
           "unchanged on the next tick (%s)" % r["decision"])
     evs.pop()
+    # A repeat ring can meet a stale guard even though its earlier close settled it by its reading.
+    evs[:] = [*DIED, CLEARED, PASS3, TRUE, BROKEN]
+    st = fresh()
+    closes.clear()
+    needs.clear()
+    launched.clear()
+    stale_guard = True
+    r = tick(st, t0)
+    check(r["decision"] == "close_refused" and closes == [None], "the repeat ring's plain close meets a stale guard")
+    r = tick(st, t0 + 600)
+    check(r["decision"] == "alarm_clear_wait" and closes == [None] and not needs and not launched,
+          "a stale guard on a reading-settled alarm waits silently (%s)" % r["decision"])
+    evs.append(CLEARED)
+    r = tick(st, t0 + 1200)
+    check(r["decision"] == "closed_by_check" and closes == [None, "true-reading"]
+          and CLEARED["text"] in close_texts[-1] and not needs and not launched,
+          "after the stale guard, the clear note earns a true-reading close with its evidence (%s)" % r["decision"])
     import list_effect as LE
     from unittest import mock
     seen = []

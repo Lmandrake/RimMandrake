@@ -281,14 +281,26 @@ def t_end_to_end_real_cli_closes_a_spawned_alarm_and_reads_a_sweep_ring():
                                                                                 REPO=repo):
             return LE.close_item(item_id, text, why, publish=False, ring_class=ring_class, live=live)
 
-    x = world().items[iid]
-    f = {"state": x.state, "blocked": False, "effect": None, "depth": 0, "waits_on": [], "title": x.title,
-         "events": len(x.history)}
-    f.update(LD.alarm_facts(x))
-    facts = {"items": {iid: f}, "runs": {iid: {"ended": []}}, "other_live": 0}
+    st = {"items": {}}
+    # The fresh CLI fixture would otherwise qualify for Shape intake on its filing date.
+    gather_cfg = dict(LD._shipped(), shape_from=None)
+    with mock.patch.dict(os.environ, env, clear=True), mock.patch.multiple(
+        model, EVENTS=led, ITEMS=env["RIMFLOW_ITEMS"], CLOSED=os.path.join(env["RIMFLOW_ITEMS"], "closed"),
+    ), mock.patch.multiple(
+        LD, _shipped=lambda: gather_cfg, safe_bundle_inbox=lambda now: {}, safe_close_inbox=lambda now: ({}, {}),
+        filing_handoffs=lambda items: {}, _runs_kept=lambda *a, **k: ({}, None),
+        load_now=lambda: mock.Mock(ok=True, value=1.0), host_facts=lambda *a: {},
+        old_facts=lambda *a, **k: {}, _paused=lambda now: None, _mods=lambda: [],
+        pause_reading=lambda *a: {"on": False, "held": 0}, game_pause_reading=lambda *a: {"on": False, "held": 0},
+    ):
+        facts = LD.gather(st, now=T0, root=repo, run_many=lambda *a, **k: ({}, {}))
+    listed = iid in (facts.get("items") or {})
+    check(listed, "e2e: gather lists a cleared alarm with no outcome check or split")
+    if not listed:
+        return
     needs = []
-    rows, launches = LD.decide(dict(CFG), {"items": {}}, facts, T0)
-    LD.execute(dict(CFG), {"items": {}}, rows, launches, facts, T0,
+    rows, launches = LD.decide(dict(CFG), st, facts, T0)
+    LD.execute(dict(CFG), st, rows, launches, facts, T0,
                fx={"close": real_close, "need": lambda text, now: needs.append(text) or "log"})
     x = world().items[iid]
     old = model.EVENTS
