@@ -156,6 +156,7 @@ def t_a_hand_run_that_kept_a_game_pauses():
 def t_a_hand_run_whose_item_is_open_pauses():
     for name, ev in (("no_close", [e for e in EVENTS if e["event"] != "close"]),
                      ("no_verify", [e for e in EVENTS if e["event"] != "verify"]),
+                     ("failed_verify", [dict(e, result="fail") if e["event"] == "verify" else e for e in EVENTS]),
                      ("dropped", [dict(e, event="drop") if e["event"] == "close" else e for e in EVENTS]),
                      ("closed_before", [dict(e, tsn=1797100000000000000) if e["event"] in ("close", "verify") else e
                                         for e in EVENTS])):
