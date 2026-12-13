@@ -81,3 +81,8 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 - Rehearsal 47 attempts 1-3 stopped: gate stale (fixed by the plant run), an orphan scene session (ended), then a 99.7 s tick in the null run.
 - The 99.7 s tick: MOD perf in EnvironmentalHazards route filters (785M per-cell calls, 108 GB in one venom sample). Fixed test first at 3192edab8c, deployed to Steve1; the tick reads 1.9 s. Instruments added on the way: map_comp_timing allMaps (d8b58a0189, d51a7715c0), alloc_probe thread counter (5dcd294fbd).
 - Rehearsal 47 attempt 4 next.
+
+## Progress 15:58
+
+- Attempt 4 refused at the stall-forms preflight (healthy-cast check) with no reading; the refusal now names the pawn and hediffs (4e362b81a7). Attempt 5 passed that point.
+- Attempt 5 staged all seven scenes, then lost the sweetline nonhome Camp map (vanilla removal of a Camp with no colonist). Fixed ef999f1952. Attempt 6 next.
