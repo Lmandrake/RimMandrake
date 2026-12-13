@@ -331,12 +331,26 @@ def t_page_trigger_ignores_a_game_lock_clock():
 
 
 def t_codebase_now_daily_cadence_and_promises():
-    tmr_lines = [ln.strip() for ln in open(os.path.join(SYSTEMD, "rm-codebase-now.timer"), encoding="utf-8")
-                 if ln.strip() and not ln.strip().startswith("#")]
-    tmr = "\n".join(tmr_lines)
-    ok("rm-codebase-now.timer is daily, not 15min",
-       "OnUnitActiveSec=15min" not in tmr and ("OnCalendar=" in tmr or "OnUnitActiveSec=24h" in tmr or "OnUnitActiveSec=1d" in tmr),
-       tmr)
+    section = None
+    triggers = []
+    with open(os.path.join(SYSTEMD, "rm-codebase-now.timer"), encoding="utf-8") as timer:
+        for line in timer:
+            line = line.strip()
+            if line.startswith("[") and line.endswith("]"):
+                section = line
+            key, sep, value = line.partition("=")
+            if section == "[Timer]" and sep and key.strip().startswith("On"):
+                triggers.append((key.strip(), value.strip()))
+
+    daily = False
+    if len(triggers) == 1:
+        key, value = triggers[0]
+        if key == "OnCalendar":
+            daily = value == "daily" or bool(re.fullmatch(
+                r"\*-\*-\* +(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d", value))
+        elif key in ("OnUnitActiveSec", "OnUnitInactiveSec"):
+            daily = value in ("24h", "1d")
+    ok("rm-codebase-now.timer has one daily trigger", daily, triggers)
     ok("codebase_now.STALE_S is over one day (> 86400 s)", CN.STALE_S > 86400, CN.STALE_S)
     old_line = "unit=rm-codebase-now.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/CODEBASE_NOW.html max_age=1h"
     moved_line = DM.moved(old_line)
