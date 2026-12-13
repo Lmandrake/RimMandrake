@@ -1447,12 +1447,28 @@ def test_windows_path():
     p3 = DH.unit_path("/usr/bin:/bin", "/usr/local/bin/claude", exists=lambda x: False, isdir=lambda x: True,
                       globber=lambda pat: [apps])
     check(p3 == "/usr/local/bin:/usr/bin:/bin", "winpath: off WSL the PATH is unchanged (%s)" % p3)
-    check(DH.unit_interop({}, exists=lambda x: x == DH.WSL_SOCKET) == DH.WSL_SOCKET,
+    check(DH.unit_interop({}, exists=lambda x: x == DH.WSL_SOCKET, works=lambda s: True, globber=lambda pat: []) == DH.WSL_SOCKET,
           "interop: a launcher without WSL_INTEROP gives the unit the machine's socket")
-    check(DH.unit_interop({"WSL_INTEROP": "/run/WSL/9_interop"}, exists=lambda x: True) == "/run/WSL/9_interop",
+    check(DH.unit_interop({"WSL_INTEROP": "/run/WSL/9_interop"}, exists=lambda x: True, works=lambda s: True,
+                            globber=lambda pat: []) == "/run/WSL/9_interop",
           "interop: a live inherited socket is kept")
-    check(DH.unit_interop({"WSL_INTEROP": "/run/WSL/9_interop"}, exists=lambda x: False) is None,
+    check(DH.unit_interop({"WSL_INTEROP": "/run/WSL/9_interop"}, exists=lambda x: False, works=lambda s: True,
+                            globber=lambda pat: ["/run/WSL/3_interop"]) is None,
           "interop: nothing alive, nothing set")
+    # RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_THREE_RUN_FOUR (2026-12-13): after a WSL restart the machine's
+    # socket /run/WSL/1_interop existed and took a connect, but every Windows exe through it failed "Invalid
+    # argument", while /run/WSL/1952_interop ran them; a unit given 1_interop could run no python.exe or game.
+    dead = {"/run/WSL/1_interop", "/run/WSL/2_interop"}
+    socks = ["/run/WSL/1952_interop", "/run/WSL/1_interop", "/run/WSL/2_interop", "/run/WSL/597_interop"]
+    got = DH.unit_interop({}, exists=lambda x: True, works=lambda s: s not in dead, globber=lambda pat: list(socks))
+    check(got in ("/run/WSL/1952_interop", "/run/WSL/597_interop"),
+          "interop: a socket that exists but runs no Windows exe is passed over for one that does (%s)" % got)
+    got = DH.unit_interop({"WSL_INTEROP": "/run/WSL/1_interop"}, exists=lambda x: True,
+                          works=lambda s: s not in dead, globber=lambda pat: list(socks))
+    check(got in ("/run/WSL/1952_interop", "/run/WSL/597_interop"),
+          "interop: a dead inherited socket is passed over too (%s)" % got)
+    check(DH.unit_interop({}, exists=lambda x: True, works=lambda s: False, globber=lambda pat: list(socks)) is None,
+          "interop: no socket runs a Windows exe, nothing set")
     calls, run = recorder()
     rc, _ = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "Build the thing.", "opus", 600, 5, now=T0, runner=run,
                       known=KNOWN, clone=CLONE)

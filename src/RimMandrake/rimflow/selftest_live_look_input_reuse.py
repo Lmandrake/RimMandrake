@@ -174,6 +174,32 @@ class Cases(unittest.TestCase):
             with patch.object(J,'look_inputs',return_value=({},['bar'],{'bar':'locked words'})),patch.object(J,'_commit_json',return_value={'bars':[]}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}),patch.object(J,'look_store',return_value=t),patch.object(J,'_room_parent',return_value=t),patch.object(J,'run_look',side_effect=runlook),patch.object(J,'_judge_process',side_effect=AssertionError('model must not launch')):
                 with self.assertRaisesRegex(J.CouldNotLook,'changed after scope'):
                     J.look(t,'InputFixture','live_game','a'*40,'opus',None,scene='scene-A',router_fx={'binds':False},look_options={'bridge':Bridge(),'scene_contract':contract,'deployed_build':'same-build','mod_list_hash':'same-list'})
+    def test_declared_animated_read_field_between_two_reads_is_not_a_scene_change(self):
+        """GSS visit 3 (Steve1, 2026-12-13): a live fallen wire's writhing end (fallen_lays TipNow/OutNow) moves in real time on
+        a paused map, so every look at sc_fallen_wire_curve_look stopped as 'changed after scope'. A field the committed
+        contract declares animated is masked in the in-run recheck; an undeclared field, or any other change, still refuses."""
+        def ctx(tip_now,tip='(99.74,179.86)'):
+            lays='{seed=1} => [Pts=[(1,2)], Tip=%s, TipNow=%s, OutNow=(0.99,-0.16)]' % (tip,tip_now)
+            return dict(self.context(),state_reads=[{'name':'fallen_lays','state':None,'data':{'values':{'lays':lays}}}])
+        animated={'bars':['bar'],'captures':{'original':[1,1,3,3]},'animated_reads':{'fallen_lays':['TipNow','OutNow']}}
+        for bad in ({'fallen_lays':['TipNow']},{'map':'TipNow'},{'map':['Tip Now']}):     # an unread state, not a list, not a name
+            with self.assertRaisesRegex(J.Refused,'animated_reads'):
+                J.check_scene_contract({'bars':['bar'],'captures':{'original':[1,1,3,3]},'state_reads':['map'],'animated_reads':bad})
+        J.check_scene_contract({'bars':['bar'],'captures':{'original':[1,1,3,3]},'state_reads':['map'],'animated_reads':{'map':['TipNow']}})
+        plain={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+        for contract,second,refuses in ((animated,ctx('(99.70,179.71)'),False),(animated,ctx('(99.70,179.71)',tip='(98.00,179.86)'),True),
+                                        (plain,ctx('(99.70,179.71)'),True)):
+            calls=[]
+            class Bridge:
+                def look_input_context(self):
+                    calls.append(1);return copy.deepcopy(ctx('(99.73,179.83)') if len(calls)==1 else second)
+            with tempfile.TemporaryDirectory() as t:
+                def runlook(root,req,room,scope,role,bars,judge,**kw):
+                    launch=J.judge_launch_spec(room,'live_game',model='opus')
+                    return judge({'bars':bars,'look_id':'fixture','files':[]},launch,None)
+                with patch.object(J,'look_inputs',return_value=({},['bar'],{'bar':'locked words'})),patch.object(J,'_commit_json',return_value={'bars':[]}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}),patch.object(J,'look_store',return_value=t),patch.object(J,'_room_parent',return_value=t),patch.object(J,'run_look',side_effect=runlook),patch.object(J,'_judge_process',side_effect=StopIteration('reached the judge')):
+                    with self.assertRaisesRegex(J.CouldNotLook if refuses else StopIteration,'changed after scope' if refuses else 'reached the judge'):
+                        J.look(t,'InputFixture','live_game','a'*40,'opus',None,scene='scene-A',router_fx={'binds':False},look_options={'bridge':Bridge(),'scene_contract':contract,'deployed_build':'same-build','mod_list_hash':'same-list'})
     def test_water_shimmer_between_two_captures_is_not_a_scene_change(self):
         def ctx(h,size=(2,2),health=100):
             return dict(self.context(),native={'health':health},captures=[{'name':'water','state':None,'pixels':{'size':list(size),'rgba_sha256':h}}])
@@ -233,7 +259,7 @@ class Cases(unittest.TestCase):
 def t_changed_native_inputs_owe_a_look():return unittest.TestSuite([Cases('test_changed_native_inputs_owe_a_look')])
 def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs'),Cases('test_reuse_retains_the_original_archived_seal'),Cases('test_reuse_rejects_distinct_partial_seals_and_writes_no_verdict')])
 def t_scope_and_overmeasure_agree():return unittest.TestSuite([Cases('test_scope_and_overmeasure_agree'),Cases('test_disk_overmeasure_keeps_intervening_scene_histories_separate')])
-def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_scene_change_after_scope_refuses_before_model'),Cases('test_water_shimmer_between_two_captures_is_not_a_scene_change'),Cases('test_ordinary_native_producer_context_contains_pixels_and_reads'),Cases('test_native_context_is_preserved_in_the_official_seal')])
+def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_scene_change_after_scope_refuses_before_model'),Cases('test_water_shimmer_between_two_captures_is_not_a_scene_change'),Cases('test_declared_animated_read_field_between_two_reads_is_not_a_scene_change'),Cases('test_ordinary_native_producer_context_contains_pixels_and_reads'),Cases('test_native_context_is_preserved_in_the_official_seal')])
 def main():
     r=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite([t_changed_native_inputs_owe_a_look(),t_same_inputs_keep_their_pass(),t_scope_and_overmeasure_agree(),t_producer_context_is_checked()]))
     print('live look inputs worst=%d limit=0 cases=%d'%(len(r.failures)+len(r.errors),r.testsRun));return int(not r.wasSuccessful())

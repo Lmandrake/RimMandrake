@@ -1648,12 +1648,36 @@ def unit_path(base, claude, exists=os.path.exists, isdir=os.path.isdir, globber=
     return ":".join(out)
 
 
-def unit_interop(environ=os.environ, exists=os.path.exists):
-    """-> the WSL interop socket the unit gets: the launcher's when it is alive, else the machine's; None off WSL."""
-    v = environ.get("WSL_INTEROP")
-    if v and exists(v):
-        return v
-    return WSL_SOCKET if exists(WSL_SOCKET) else None
+WIN_PROBE = "/mnt/c/Windows/System32/cmd.exe"
+
+
+def interop_works(sock, timeout=15):
+    """True when a Windows exe runs through this interop socket. A socket can exist and take a connect while every
+    exe through it fails "Invalid argument" (/run/WSL/1_interop after a WSL restart, 2026-12-13)."""
+    try:
+        r = subprocess.run([WIN_PROBE, "/c", "exit 0"], env=dict(os.environ, WSL_INTEROP=sock), cwd="/",
+                           capture_output=True, timeout=timeout)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def unit_interop(environ=os.environ, exists=os.path.exists, works=interop_works, globber=glob.glob):
+    """-> the WSL interop socket the unit gets: the first that runs a Windows exe of the launcher's, the machine's,
+    then the other /run/WSL sockets (oldest first: the longest-lived so far); None off WSL or when none works."""
+    cands, seen = [environ.get("WSL_INTEROP"), WSL_SOCKET], set()
+    others = [p for p in globber("/run/WSL/*_interop") if p not in cands]
+    try:
+        others.sort(key=os.path.getmtime)
+    except OSError:
+        others.sort()
+    for v in cands + others:
+        if not v or v in seen:
+            continue
+        seen.add(v)
+        if exists(v) and works(v):
+            return v
+    return None
 
 
 PROJECTS = os.path.expanduser("~/.claude/projects")

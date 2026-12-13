@@ -4050,7 +4050,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             criteria = PO.criteria(phase_descriptor) if phase_descriptor is not None else _bar_words(root,mod,commit,table_at,contract["bars"])
             native_at_scope = context_read()
             scene_input = LI.identity(scene,contract,native_at_scope,criteria=criteria)
-            settled_at_scope = LI.identity(scene,contract,LI.settled_context(native_at_scope),criteria=criteria)
+            settled_at_scope = LI.identity(scene,contract,LI.settled_context(native_at_scope,contract.get("animated_reads")),criteria=criteria)
         except (OSError,ValueError,TypeError) as exc:
             raise CouldNotLook("the live scene inputs could not be identified: %s" % exc) from exc
     if phase_descriptor is not None:
@@ -4105,7 +4105,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     def judge(packet, launch, retry_errors, **_):
         if scene_input is not None:
             try:
-                if LI.identity(scene,contract,LI.settled_context(context_read()),criteria=criteria) != settled_at_scope:
+                if LI.identity(scene,contract,LI.settled_context(context_read(),contract.get("animated_reads")),criteria=criteria) != settled_at_scope:
                     raise CouldNotLook("the native scene inputs changed after scope was computed")
             except (OSError,ValueError,TypeError) as exc:
                 raise CouldNotLook("the live scene inputs became unreadable: %s" % exc) from exc
@@ -5495,7 +5495,8 @@ def check_scene_contract(contract):
     property names], depth: 1 to 4, default 1}: one read-only jawa/map_comp_read of every entry of those members), and states
     (name -> {captures: [capture names], state_reads: [...]}: an earlier
     state of the scene whose evidence `judge_beside.py capture` seals before the look, for a bar that one frozen look
-    cannot show, such as a switch flipped and back)."""
+    cannot show, such as a switch flipped and back), and animated_reads (state read name -> [field names]: fields that move in
+    real time on a paused map, such as a live wire's writhing end, masked in the recheck between scope and judge only)."""
     if not isinstance(contract, dict) or not contract.get("bars") or not isinstance(contract.get("captures"), dict) \
             or not contract["captures"]:
         raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
@@ -5536,6 +5537,12 @@ def check_scene_contract(contract):
     unreadable = [r for r in contract.get("state_reads") or () if r not in readable]
     if unreadable:
         raise Refused("the committed scene names state reads it cannot take: %s" % ", ".join(map(str, unreadable)))
+    animated = contract.get("animated_reads") or {}
+    if not (isinstance(animated, dict) and all(
+            name in (contract.get("state_reads") or ()) and isinstance(fs, list) and fs
+            and all(isinstance(f, str) and re.fullmatch(_THING_MEMBER, f) for f in fs) for name, fs in animated.items())):
+        raise Refused("the committed scene's animated_reads is a map of one of its state reads to the field names that move "
+                      "on a paused map")
     states = contract.get("states") or {}
     if not isinstance(states, dict):
         raise Refused("the committed scene's states is a map of name to {captures, state_reads}")
