@@ -818,7 +818,7 @@ def ticket_runs(item):
     SteveDesktop held it (RIMMANDRAKE_STOP_SECOND_LAUNCH_ON_A_LEASED_ITEM_ROAD_BACK; selftest_ticket_runs_bundle.py). A
     bundle store that cannot be read adds nothing; the local records still answer."""
     import detached_helper as DH
-    out = [(r.get("unit"), r.get("status")) for r in DH.all_records() if r.get("item") == item]
+    out = [(r.get("unit"), r.get("status")) for r in DH.all_records(shared=True) if r.get("item") == item]
     try:
         import work_bundle as WB
         bundles = list(WB.all_bundles().values())

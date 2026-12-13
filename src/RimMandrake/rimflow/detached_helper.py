@@ -585,27 +585,27 @@ def record_units(root=None, *, create=True):
     return sorted(u for u in map(record_unit, retry_read(os.listdir, d)) if u)
 
 
-# budget: danger=a tick's decision reads a run record's status up to ALL_RECORDS_KEEP_S old: a run that ended is still read
-# budget: as live for that long, so a launch that waits on its item waits one more tick; a new record is never missed (the
-# budget: key holds the listing of records); evidence=a tick runs 55 to 75 s and reads each record 3.7 times, 8,523 reads
-# budget: (Archmagi, 2026-12-13 1:47 AM PST); 5 s is under a tenth of that tick
-ALL_RECORDS_KEEP_S = 5
+# budget: danger=a tick's fact read (maturation_now.live_facts, maturation_autonomy.ticket_runs) sees a run record's status up
+# budget: to ALL_RECORDS_KEEP_S old: a run that ended reads live that long, so a road back that waits on its item waits one
+# budget: more tick; a new or deleted record is never missed (the snapshot is made again when the listing changes);
+# budget: evidence=a tick of 37 to 76 s read every record 3 times, 8,523 reads, each a stat on /mnt/d (cProfile, Archmagi
+# budget: 2026-12-13 1:47 and 3:45 AM PST); one snapshot must outlast the gap between its readers (about 10 s), 30 s does
+ALL_RECORDS_KEEP_S = 30
 
 
-def all_records(root=None, unreadable=None, *, create=True):
+def all_records(root=None, unreadable=None, *, create=True, shared=False):
     """Each run record in the folder. A file named as a record that cannot be read or parsed goes to
     `unreadable(name)`; one that parses but does not name its unit is not a record, and is not looked at, like every
     other writer's file. An OSError when the folder cannot be listed.
-    Inside a tick scope (tick_scope.py) the folder is read once while it stands: the maturation tick asks for every record
-    about 3.7 times (8,523 record reads, each a stat on /mnt/d, 5.7 s of a 54 s tick, Archmagi 2026-12-13). The snapshot is
-    kept for ALL_RECORDS_KEEP_S while the folder's listing of records stands: a new or deleted record is seen at once. A
-    record rewritten under its own name is seen after the window (the folder's modification time is no sign of it: each live
-    run renews its <unit>.alive.json every few seconds, and the first version of this keep read the folder again after
-    each renewal, 2.5 reads of 2,300 records a tick). A caller gets its own copy of each record. Outside a scope every
-    pass reads every record."""
+    shared=True, inside a tick scope (tick_scope.py): the tick's fact readers share one snapshot of the folder for
+    ALL_RECORDS_KEEP_S while the listing of records stands (a new or deleted record is seen at once, a record rewritten under
+    its name after the window). The tick read each record 3 times (8,523 reads, 5.7 s of a 54 s tick, Archmagi 2026-12-13).
+    The folder's modification time is no sign for the keep: each live run renews its <unit>.alive.json every few seconds.
+    A caller gets its own copy of each record. Every other call, a launch gate above all, and every call outside a scope
+    reads every record."""
     kw = {} if create else {"create": False}
     units = record_units(root, **kw)
-    if not tick_scope.active():
+    if not (shared and tick_scope.active()):
         for u in units:
             rec = read_record(u, root, **kw)
             if is_record(rec, u):

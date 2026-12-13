@@ -39,7 +39,7 @@ def with_stores(records, bundles):
     def run():
         return MA.ticket_runs(ITEM)
     old_r, old_b = DH.all_records, WB.all_bundles
-    DH.all_records = lambda: iter(records)
+    DH.all_records = lambda **k: iter(records)
     if isinstance(bundles, Exception):
         def boom():
             raise bundles

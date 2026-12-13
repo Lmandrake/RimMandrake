@@ -679,7 +679,7 @@ def live_facts(mods, tick=False, *, readonly=False):
     try:
         import detached_helper as DH  # noqa: E402
         recs, raw = [], []
-        for rec in DH.all_records():
+        for rec in DH.all_records(shared=True):
             raw.append(rec)
             rec = dict(rec)
             rec["live_state"] = DH.live_status(rec) if rec.get("status") in ("running", "launching") else rec.get("status")

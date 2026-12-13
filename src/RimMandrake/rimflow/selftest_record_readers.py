@@ -148,38 +148,38 @@ def t_all_records_in_a_tick_scope_reads_each_record_once():
         return real(u, root, **kw)
     with patch.object(DH, "read_record", counting):
         with TS.scope():
-            first = [r["unit"] for r in DH.all_records()]
+            first = [r["unit"] for r in DH.all_records(shared=True)]
             n1 = len(reads)
-            second = [r["unit"] for r in DH.all_records()]
+            second = [r["unit"] for r in DH.all_records(shared=True)]
             n2 = len(reads)
-            mine = list(DH.all_records())
+            mine = list(DH.all_records(shared=True))
             mine[0]["status"] = "changed by a caller"
-            theirs = [r["status"] for r in DH.all_records()]
+            theirs = [r["status"] for r in DH.all_records(shared=True)]
             time.sleep(0.05)
             DH.write_record({"unit": "rm-detached-bench-late-1799999800", "item": "ITEM_LATE", "status": "running",
                              "at": NOW - 10})
-            after = sorted(r["unit"] for r in DH.all_records())
+            after = sorted(r["unit"] for r in DH.all_records(shared=True))
             bad = []
             _put("rm-detached-bench-torn-1799999901.json", "{")
-            list(DH.all_records(unreadable=bad.append))
-            list(DH.all_records(unreadable=bad.append))
+            list(DH.all_records(unreadable=bad.append, shared=True))
+            list(DH.all_records(unreadable=bad.append, shared=True))
             os.remove(os.path.join(DH.runs_dir(), "rm-detached-bench-torn-1799999901.json"))
         n_scope = len(reads)
-        list(DH.all_records())
-        list(DH.all_records())
+        list(DH.all_records(shared=True))
+        list(DH.all_records(shared=True))
         n_out = len(reads) - n_scope
     # a record rewritten under its own name (a run's status flips) is read again once the keep window is over; a heartbeat
     # file's replace beside it (each unit renews <unit>.alive.json every few seconds) must not end the window
     with TS.scope():
-        list(DH.all_records())
+        list(DH.all_records(shared=True))
         time.sleep(0.05)
-        recs = [r for r in DH.all_records() if r["unit"] == REAL]
+        recs = [r for r in DH.all_records(shared=True) if r["unit"] == REAL]
         recs[0]["status"] = "ended"
         DH.write_record(recs[0])
         _put(REAL + ".alive.json", {"act": "renewed", "line": "ALIVE: again"})
-        inside = [r["status"] for r in DH.all_records() if r["unit"] == REAL]
+        inside = [r["status"] for r in DH.all_records(shared=True) if r["unit"] == REAL]
         with patch.object(time, "monotonic", lambda: real_mono() + DH.ALL_RECORDS_KEEP_S + 1):
-            outside = [r["status"] for r in DH.all_records() if r["unit"] == REAL]
+            outside = [r["status"] for r in DH.all_records(shared=True) if r["unit"] == REAL]
     chk(lambda: inside == ["finished"] and outside == ["ended"],
         "a record rewritten under its name is read again once the keep window is over, not before (%s then %s)" % (inside, outside))
     chk(lambda: first == second == [REAL] and n1 >= 1 and n2 == n1,
@@ -190,6 +190,13 @@ def t_all_records_in_a_tick_scope_reads_each_record_once():
     chk(lambda: bad == ["rm-detached-bench-torn-1799999901.json"] * 2,
         "an unreadable record is named on every pass, kept or not (%s)" % bad)
     units = len(DH.record_units())
+    with patch.object(DH, "read_record", counting), TS.scope():
+        list(DH.all_records())
+        list(DH.all_records())
+        n_default = len(reads) - n_scope - n_out
+    chk(lambda: n_default == 2 * units,
+        "a call that does not ask to share (a launch gate) reads every record, in a scope too (%d reads for two passes of %d)"
+        % (n_default, units))
     chk(lambda: n_out == 2 * units,
         "outside a tick scope each pass reads every record (%d reads for two passes of %d)" % (n_out, units))
 

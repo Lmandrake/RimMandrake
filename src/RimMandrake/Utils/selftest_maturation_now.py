@@ -904,7 +904,7 @@ def p17_owed_close():
            "at": 1794775111.0, "owed_close": "flagged"}
     was = DH.all_records
     try:
-        DH.all_records = lambda root=None: [rec, dict(rec, unit="rm-detached-fixture-clean", owed_close="")]
+        DH.all_records = lambda root=None, **k: [rec, dict(rec, unit="rm-detached-fixture-clean", owed_close="")]
         lf = mn.live_facts([])
     finally:
         DH.all_records = was
@@ -1467,7 +1467,7 @@ def t_stdout_modes_write_nothing():
              patch.object(fleet_mods, "run_store_states", return_value={}), \
              patch.multiple(owner_queue, needs_you=lambda *a, **k: {"awaiting_designer": [], "lines": [], "phase": []},
                             designer_turns=lambda: [], ours=lambda *a: []), \
-             patch.multiple(detached_helper, all_records=lambda: [], owed_lines=lambda *a: []), \
+             patch.multiple(detached_helper, all_records=lambda **k: [], owed_lines=lambda *a: []), \
              patch.object(no_home, "sources", return_value={"fixture": lambda: ["one"]}), \
              patch.object(M, "read_dispatch", side_effect=lambda now, errors: (M.read_json(fixture)[0], [])), \
              patch.object(M, "dispatch_pipeline", return_value=[]), \
