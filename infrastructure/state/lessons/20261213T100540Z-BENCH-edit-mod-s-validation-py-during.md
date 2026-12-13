@@ -1,0 +1,3 @@
+An edit to a mod's validation.py during an in-game visit stales every row of a check whose test-table reads name the whole mod folder (build_match.py check: 'a whole-mod check: 1 changed file(s) under the mod'): WreckedMachines visit 1 repaired two scenes in validation.py after 24 PASS rows and build match then counted 0 of 27. Land scene and harness repairs as one batch, then run every whole-mod check again on that build (rerun_relation.py --mod <Mod> names them), with the walk save made first, since the build match also waits on it.
+item: RIMMANDRAKE_DRIVE_WRECKEDMACHINES_IN_GAME_VISIT_ONE_RUN_TWO
+home: skills/live-debugging-proof-harness
