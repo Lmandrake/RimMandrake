@@ -30,12 +30,12 @@
     <repairEffect>Repair</repairEffect>
     <drawStyleCategory>Floors</drawStyleCategory>
     <graphicData>
-      <texPath>RimMandrake/GimmeSomeSlack/EndFrayed_Dead</texPath>
+      <texPath>RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Scrapper</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
       <damageData><enabled>false</enabled></damageData>
     </graphicData>
-    <uiIconPath>RimMandrake/GimmeSomeSlack/EndFrayed_Live</uiIconPath>
+    <uiIconPath>RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Scrapper</uiIconPath>
     <building>
       <isEdifice>false</isEdifice>
       <isInert>false</isInert>
@@ -68,7 +68,7 @@
     <defName>RM_ShockFloor_Scrapper</defName>
     <label>scrapper</label>
     <graphicData>
-      <texPath>RimMandrake/GimmeSomeSlack/EndFrayed_Dead</texPath>
+      <texPath>RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Scrapper</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -78,7 +78,7 @@
     <defName>RM_ShockFloor_Industrial</defName>
     <label>industrial</label>
     <graphicData>
-      <texPath>RimMandrake/GimmeSomeSlack/Styles/StarWars/EndFrayed_Dead</texPath>
+      <texPath>RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Industrial</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -88,7 +88,7 @@
     <defName>RM_ShockFloor_Modern</defName>
     <label>modern</label>
     <graphicData>
-      <texPath>RimMandrake/GimmeSomeSlack/Styles/ExtCord/EndFrayed_Dead</texPath>
+      <texPath>RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Modern</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -98,7 +98,7 @@
     <defName>RM_ShockFloor_Futuristic</defName>
     <label>futuristic</label>
     <graphicData>
-      <texPath>RimMandrake/GimmeSomeSlack/Styles/Cybertek/EndFrayed_Dead</texPath>
+      <texPath>RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Futuristic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>

@@ -12,7 +12,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             var d = new Dictionary<string, Vector2>();
             d["Scrapper/RM_AerialMast"] = new Vector2(3.223f, 3.000f);   // insulator tip row 35.5 of 512
             d["Scrapper/RM_AerialLampMast"] = new Vector2(3.281f, 3.000f);   // insulator tip row 28.0 of 512
-            d["Industrial/RM_AerialMast"] = new Vector2(3.242f, 3.000f);   // insulator tip row 33.0 of 512
+            d["Industrial/RM_AerialMast"] = new Vector2(3.266f, 3.000f);   // insulator tip row 30.0 of 512
             d["Industrial/RM_AerialLampMast"] = new Vector2(3.203f, 3.000f);   // insulator tip row 38.0 of 512
             d["Modern/RM_AerialMast"] = new Vector2(3.242f, 3.000f);   // insulator tip row 33.0 of 512
             d["Modern/RM_AerialLampMast"] = new Vector2(3.320f, 3.000f);   // insulator tip row 23.0 of 512
@@ -27,7 +27,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             var d = new Dictionary<string, Vector2[]>();
             d["Scrapper/RM_AerialMast"] = new[] { new Vector2(-0.535f, 3.297f), new Vector2(0.158f, 3.172f), new Vector2(0.613f, 3.148f) };
             d["Scrapper/RM_AerialLampMast"] = new[] { new Vector2(-0.688f, 3.336f), new Vector2(0.051f, 3.305f), new Vector2(0.734f, 3.227f) };
-            d["Industrial/RM_AerialMast"] = new[] { new Vector2(-0.652f, 3.242f), new Vector2(0.000f, 3.359f), new Vector2(0.652f, 3.242f) };
+            d["Industrial/RM_AerialMast"] = new[] { new Vector2(-0.652f, 3.266f), new Vector2(0.000f, 3.375f), new Vector2(0.652f, 3.266f) };
             d["Industrial/RM_AerialLampMast"] = new[] { new Vector2(-0.648f, 3.203f), new Vector2(0.000f, 3.375f), new Vector2(0.652f, 3.203f) };
             d["Modern/RM_AerialMast"] = new[] { new Vector2(-0.629f, 3.242f), new Vector2(0.000f, 3.367f), new Vector2(0.637f, 3.242f) };
             d["Modern/RM_AerialLampMast"] = new[] { new Vector2(-0.605f, 3.320f), new Vector2(-0.008f, 3.438f), new Vector2(0.605f, 3.320f) };

@@ -238,10 +238,24 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// point drawn from the edge's stream between the pins, on either side. A lobe alone leaves a short lead one free shape, its length, so two equal runs drew
         /// twins by chance; where the loop lies along the cord parts them. Kept only on clear floor, off every other fitting, with no new bend or corner the bars
         /// count; null when the draw skips the loop or none passes. <paramref name="ties"/> is moved in place as <see cref="Slacken"/>'s is: only when a lay is returned.</summary>
+        private static double TotalAbsTurn(List<V2> P)
+        {
+            double sum = 0;
+            for (int i = 1; i + 1 < P.Count; i++)
+            {
+                V2 u = P[i] - P[i - 1], v = P[i + 1] - P[i];
+                if (u.Len < 1e-6 || v.Len < 1e-6) continue;
+                sum += Math.Abs(Math.Atan2(u.X * v.Z - u.Z * v.X, u.X * v.X + u.Z * v.Z));
+            }
+            return sum;
+        }
+
         internal static List<V2> VaryLoop(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, CordRng r,
                                           double chance, double maxLen)
         {
             if (Off || P == null || P.Count < 12 || r.Value() >= chance) return null;
+            // Never stack another loop onto a strand that already carries a loop (Station 4 triple loop).
+            if (TotalAbsTurn(P) >= 3.2 * Math.PI) return null;
             double[] cum = Geo.CumLen(P);
             double L = cum[cum.Length - 1];
             double at0 = r.Range(0.25, 0.75) * L, rad = r.Range(VaryLoopR0, VaryLoopR1);

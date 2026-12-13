@@ -710,7 +710,7 @@ namespace RimMandrake.GimmeSomeSlack
         // MapComponentUpdate with a dynamic mesh rebuilt per frame for what is on screen; nothing here touches the
         // static section meshes. Wind moves no ground cord (owner 2026-11-16: wind sway is for pole wires only).
         private bool motionErrorLogged;
-        private Mesh hiMesh;
+        private Mesh hiMesh, frayCropMesh;
         /// <summary>Per strand variant (lane C): one whip mesh each, drawn with that variant's material.</summary>
         private readonly Mesh[] floorMeshes = new Mesh[16];
         private readonly List<Vector3> mv = new List<Vector3>();
@@ -748,6 +748,7 @@ namespace RimMandrake.GimmeSomeSlack
             pendingPrints.Clear();
             void Kill(ref Mesh m) { if (m != null) { UnityEngine.Object.Destroy(m); m = null; } }
             Kill(ref hiMesh);
+            Kill(ref frayCropMesh);
             for (int i = 0; i < floorMeshes.Length; i++) Kill(ref floorMeshes[i]);
         }
 
@@ -875,11 +876,15 @@ namespace RimMandrake.GimmeSomeSlack
                             Material fray = CordMaterials.DecalG(DecalKind.FrayLive, v);
                             if (fray != null)
                             {
-                                V2 d = bent[bent.Count - 1] - bent[Math.Max(0, bent.Count - 3)];
-                                float ang = (float)Math.Atan2(d.Z, d.X);
-                                var pos = new Vector3((float)bent[bent.Count - 1].X, baseY + 0.009f, (float)bent[bent.Count - 1].Z);
-                                // decal +X along the cord: rotate the plane so its +X maps to the angle
-                                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.Euler(0f, -ang * Mathf.Rad2Deg, 0f), new Vector3(0.5f, 1f, 0.5f)), fray, 0);
+                                V2 dir = CordBuilder.TipDir(bent, false);
+                                float ang = (float)Math.Atan2(dir.Z, dir.X);
+                                float span = (float)(1.0 - CordBuilder.FrayU0);
+                                float sx = (float)(CordBuilder.FrayScale * span);
+                                float sz = (float)CordBuilder.FrayScale;
+                                double fwd = sx * 0.5 - CordBuilder.FrayOverlap;
+                                V2 tip = bent[bent.Count - 1];
+                                var pos = new Vector3((float)(tip.X + dir.X * fwd), baseY + 0.009f, (float)(tip.Z + dir.Z * fwd));
+                                Graphics.DrawMesh(FrayCropMesh(), Matrix4x4.TRS(pos, Quaternion.Euler(0f, -ang * Mathf.Rad2Deg, 0f), new Vector3(sx, 1f, sz)), fray, 0);
                             }
                         }
                     }
@@ -887,6 +892,21 @@ namespace RimMandrake.GimmeSomeSlack
             Flush(ref floorMeshes[v], CordMaterials.StrandG(v));
             }
             DrawEffects(now, baseY);
+        }
+
+        private Mesh FrayCropMesh()
+        {
+            if (frayCropMesh != null) return frayCropMesh;
+            float u0 = (float)CordBuilder.FrayU0;
+            frayCropMesh = new Mesh
+            {
+                name = "RM_FrayCropQuad",
+                vertices = new[] { new Vector3(-0.5f, 0f, -0.5f), new Vector3(-0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, -0.5f) },
+                uv = new[] { new Vector2(u0, 0f), new Vector2(u0, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f) },
+                triangles = new[] { 0, 1, 2, 0, 2, 3 }
+            };
+            frayCropMesh.RecalculateBounds();
+            return frayCropMesh;
         }
 
         private void DrawEffects(float now, float baseY)

@@ -86,6 +86,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 return 0;
             }
             if (args.Contains("--switchexit-only")) { SwitchExitChecks.Run(6); Console.WriteLine($"{checks - fails}/{checks} checks passed (switch exit only)"); return fails == 0 ? 0 : 1; }
+            if (args.Contains("--walkfaults-only")) { WalkFaultChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (walk faults only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--kinks-only")) { KinkChecks.Run(6); KinkChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (no kink only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--slack-ties-only")) { SlackTieChecks.Plant(); SlackTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (slack ties only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--unbend-ties-only")) { UnbendTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (unbend ties only)"); return fails == 0 ? 0 : 1; }
@@ -188,6 +189,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             DripLoopChecks.Run();          // design 2.5 drip loops (TheftChecks.cs)
             SwitchFlipChecks.Run();        // GSS_SWITCHES_PROVE_TWENTY_UNFLIPPED aerial half: SwitchFlipChecks.cs
             ShockRuleChecks.Run();         // T_SHOCK_RULE_OFFLINE, floor-end shock + the three-value setting: ShockRuleChecks.cs + ../Aerial/ShockRule.cs
+            WalkFaultChecks.Run();         // RIMMANDRAKE_FIX_GIMMESOMESLACK_WALK_FAULTS_HE_SAW_AT_FIRST_GLANCE
             ShockSwitchChecks.Run();       // T_SHOCK_SWITCH_OFFLINE (0.3.0), the plain "Live wires can shock" switch: ShockSwitchChecks.cs + ../Aerial/ShockRule.cs
             MotionBucketChecks.SparkRidesTail();
             MotionBucketChecks.Run();      // CORD_GRAPH_TOPOLOGY_REVISION_1 perf half: MotionBucketChecks.cs

@@ -98,7 +98,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Texture2D glow = RimMandrake.GimmeSomeSlack.SafeTex.Get(Dir + "SparkGlow", false);
             Glow = glow != null ? MaterialPool.MatFrom(new MaterialRequest(glow, ShaderDatabase.MoteGlow)) : null;
             FrayLive = CordMaterials.Decal(RimMandrake.GimmeSomeSlack.Core.DecalKind.FrayLive) ?? Plain(Dir + "EndFrayed_Live", Color.white);
-            FrayDead = CordMaterials.Decal(RimMandrake.GimmeSomeSlack.Core.DecalKind.FrayDead) ?? Plain(Dir + "EndFrayed_Dead", new Color(0.62f, 0.58f, 0.55f, 1f));
+            FrayDead = CordMaterials.Decal(RimMandrake.GimmeSomeSlack.Core.DecalKind.FrayDead) ?? Plain(Dir + "EndFrayed_Dead", Color.white);
             RecordPoleTex();
             BuiltKey = CordMaterials.BuiltKey;
             if (Current.ProgramState == ProgramState.Playing && Find.Maps != null)

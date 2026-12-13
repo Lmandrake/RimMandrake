@@ -1007,12 +1007,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // it has left in more of them, in front of what stopped it
             double spare = Math.Max(0, cable - reach * 1.15);
             var coilsAt = new List<double>();
-            if (want >= 3) coilsAt.Add(want * (0.3 + 0.35 * U(seed, 16)));
-            if (want >= 7 && U(seed, 17) < 0.65) coilsAt.Add(want * (0.68 + 0.14 * U(seed, 18)));
             double lo = Math.Max(s0 + 0.2, 0.3 * reach), hi = reach - 1.85;
             if (lay.Blocked && hi > lo)
             {
-                int more = Math.Min(3, (int)Math.Round(spare / 2.2)) - coilsAt.Count;
+                int more = Math.Min(3, (int)Math.Round(spare / 2.2));
                 for (int c = 0; c < more; c++) coilsAt.Add(lo + (hi - lo) * (c + U(seed, 90 + c)) / more);
                 coilsAt.Sort();
             }
@@ -1033,7 +1031,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     if (sPos <= reach - 1.8 && (slack != 0 || piling))
                     {
                         double drift = 0.1 + 0.25 * U(seed, 80 + coilIdx);
-                        if (AddCoil(lay.Pts, ground(sPos + 0.05, slack), seed + 1009 * coilIdx, Math.Max(piling ? 0.8 : 0, Math.Abs(slack)), drift, want >= 5 || piling, open))
+                        if (AddCoil(lay.Pts, ground(sPos + 0.05, slack), seed + 1009 * coilIdx, Math.Max(piling ? 0.8 : 0, Math.Abs(slack)), drift, piling, open))
                             sPos = Math.Min(reach - 1.5, sPos + drift);
                     }
                     coilIdx++;

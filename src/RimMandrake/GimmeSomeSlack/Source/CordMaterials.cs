@@ -204,8 +204,8 @@ namespace RimMandrake.GimmeSomeSlack
             d[DecalKind.StubWall] = SlotMat(style, "StubWall", FaceQueue);
             d[DecalKind.StubRock] = SlotMat(style, "StubRock", FaceQueue);
             d[DecalKind.PowerStrip] = SlotMat(style, "PowerStrip", PieceQueue);
-            // a dead end's fray is dulled further so it reads cold beside the live one
-            d[DecalKind.FrayDead] = SlotMat(style, "EndFrayed_Dead", PieceQueue, new Color(0.62f, 0.58f, 0.55f, 1f));
+            // Keep the dead fray's jacket untinted so it matches the cord it came from; the unsparking dark copper strands already read cold.
+            d[DecalKind.FrayDead] = SlotMat(style, "EndFrayed_Dead", PieceQueue);
             d[DecalKind.FrayLive] = SlotMat(style, "EndFrayed_Live", PieceQueue);
             // phase 1b B6: LEDs dark when the net is dead. Until PowerStrip_Lit/_Dark art lands (artpipe), the
             // dark strip is the strip tinted down.
@@ -233,9 +233,8 @@ namespace RimMandrake.GimmeSomeSlack
                             string vp = StyleDir + "ExtCord/" + colour + "/" + kv.Value;
                             Texture2D vt = Tex(vp);
                             if (vt == null) { Missing.Add(vp); continue; }
-                            Color? tint = kv.Key == DecalKind.FrayDead ? new Color(0.62f, 0.58f, 0.55f, 1f) : (Color?)null;
                             int q = IsFace(kv.Key) ? FaceQueue : PieceQueue;
-                            dv[kv.Key] = MaterialPool.MatFrom(new MaterialRequest(vt, ShaderDatabase.Transparent, tint ?? Color.white) { renderQueue = q });
+                            dv[kv.Key] = MaterialPool.MatFrom(new MaterialRequest(vt, ShaderDatabase.Transparent, Color.white) { renderQueue = q });
                         }
                         // Polish (2026-12-04): Modern live cut end per cord colour (own EndFrayed_Live if present, else bright EndFrayed_Dead)
                         Texture2D liveCol = Tex(StyleDir + "ExtCord/" + colour + "/EndFrayed_Live") ?? Tex(StyleDir + "ExtCord/" + colour + "/EndFrayed_Dead");
@@ -335,20 +334,25 @@ namespace RimMandrake.GimmeSomeSlack
                 d[DecalKind.StubWall] = SlotMat(style, "StubWall", FaceQueue, null, null, false);
                 d[DecalKind.StubRock] = SlotMat(style, "StubRock", FaceQueue, null, null, false);
                 d[DecalKind.PowerStrip] = SlotMat(style, "PowerStrip", PieceQueue, null, null, false);
-                d[DecalKind.FrayDead] = SlotMat(style, "EndFrayed_Dead", PieceQueue, new Color(0.62f, 0.58f, 0.55f, 1f), null, false);
+                d[DecalKind.FrayDead] = SlotMat(style, "EndFrayed_Dead", PieceQueue, null, null, false);
                 d[DecalKind.FrayLive] = SlotMat(style, "EndFrayed_Live", PieceQueue, null, null, false);
                 d[DecalKind.PowerStripDark] = StripDarkMat(style, false);
                 d[DecalKind.CableTie] = SlotMat(style, "CableTie", PieceQueue, null, null, false);
                 AddRound3(d);
                 if (look == "Modern" && ExtCordColors[v] != "Orange")
+                {
                     foreach (var kv in ColourSlots)
                     {
                         string vp = StyleDir + "ExtCord/" + ExtCordColors[v] + "/" + kv.Value;
                         Texture2D vt = Tex(vp);
                         if (vt == null) { GlobalMissing.Add(vp); continue; }
-                        Color? tint = kv.Key == DecalKind.FrayDead ? new Color(0.62f, 0.58f, 0.55f, 1f) : (Color?)null;
-                        d[kv.Key] = MaterialPool.MatFrom(new MaterialRequest(vt, ShaderDatabase.Transparent, tint ?? Color.white) { renderQueue = IsFace(kv.Key) ? FaceQueue : PieceQueue });
+                        d[kv.Key] = MaterialPool.MatFrom(new MaterialRequest(vt, ShaderDatabase.Transparent, Color.white) { renderQueue = IsFace(kv.Key) ? FaceQueue : PieceQueue });
                     }
+                    // Polish (2026-12-04): Modern live cut end per cord colour in global styled materials too
+                    Texture2D liveCol = Tex(StyleDir + "ExtCord/" + ExtCordColors[v] + "/EndFrayed_Live") ?? Tex(StyleDir + "ExtCord/" + ExtCordColors[v] + "/EndFrayed_Dead");
+                    if (liveCol != null)
+                        d[DecalKind.FrayLive] = MaterialPool.MatFrom(new MaterialRequest(liveCol, ShaderDatabase.Transparent, new Color(1f, 0.96f, 0.88f, 1f)) { renderQueue = PieceQueue });
+                }
                 gDecals[g] = d;
             }
         }

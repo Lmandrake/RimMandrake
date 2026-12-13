@@ -88,8 +88,8 @@ namespace RimMandrake.GimmeSomeSlack
         {
             if (parent == null) return HookupDraw.PatchCable;
             if (IsTarget(parent.def)) return HookupDraw.ConduitCell;
-            // hidden / untagged conduit (never drawn) and aerial anchors (drop wires) keep what they had
-            if (IsOtherConduit(parent.def) || Aerial.CompAerialAnchor.Of(parent) != null) return HookupDraw.PatchCable;
+            // hidden / untagged conduit (never drawn), shock floor (laid cell-by-cell like a floor), and aerial anchors (drop wires) keep what they had
+            if (IsOtherConduit(parent.def) || IsShockFloor(parent.def) || Aerial.CompAerialAnchor.Of(parent) != null) return HookupDraw.PatchCable;
             CompPower pc = parent.TryGetComp<CompPower>();
             return pc != null && pc.TransmitsPowerNow ? HookupDraw.MachineLink : HookupDraw.PatchCable;
         }
@@ -105,6 +105,10 @@ namespace RimMandrake.GimmeSomeSlack
 
         /// <summary>Every def carrying the tag, read once: the defs never change after load.</summary>
         internal static List<ThingDef> ConduitRuinDefs => conduitRuinDefs ??= DefDatabase<ThingDef>.AllDefsListForReading.FindAll(IsConduitRuin);
+
+        /// <summary>Shock floor tiles carry power like a floor conduit without spawning looping floor cords between adjacent tiles.</summary>
+        public static bool IsShockFloor(ThingDef d) =>
+            d != null && d.defName == Aerial.ShockFloorRule.DefName;
 
         /// <summary>Hidden or untagged conduit: carries connectivity, never drawn.</summary>
         public static bool IsOtherConduit(ThingDef d) =>

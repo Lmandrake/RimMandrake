@@ -71,6 +71,7 @@ PARTS = {
     "LookIcon":        ("look icon (menu picture, never drawn on the map)", [1.0, 1.0], "ConduitStyles.LookIconPath, a float-menu icon: it has no size in cells; shown at 1 cell"),
     "Battery":         ("battery in a look", [2.0, 3.0], "Defs/Aerial/RM_ConduitStyles.xml Battery_<Look>: Graphic_Multi, drawSize (2,3) as vanilla's battery; the east picture is drawn turned"),
     "PowerSwitch_Unlit": ("power switch, on, its glow out (no power)", [1.0, 1.0], "SwitchLightDraw.DrawGlowOut: drawn over the Futuristic closed switch at the switch's own size"),
+    "ShockFloor":      ("shock floor mat", [1.0, 1.0], "Defs/Aerial/RM_ShockFloor.xml: drawSize (1,1), Graphic_Single per look"),
 }
 # FlowWorks hoses (moved there 2026-10-11): HoseMath / RM_MapComponent_Hoses constants (selftest_gss_art_manifest_sizes.py
 # re-reads the width, wrap, lip and fitting constants from the C#, so a retune there fails the test instead of silently
@@ -147,6 +148,8 @@ def classify_gss(rel: str):
         return name, look, variant, res
     if p[:2] == ["UI", "Looks"] and len(p) == 3 and p[2] in LOOKS:
         return "LookIcon", p[2], "", res          # UI/Looks/<Look>: that look's icon in every look menu
+    if p[0] == "ShockFloor" and len(p) == 2 and p[1].startswith("ShockFloor_"):
+        return "ShockFloor", p[1][len("ShockFloor_"):], "", res
     name = re.sub(r"_p\d+$", "", p[0])          # Junction_X_p1..p14, PowerSwitch_p1..: pile-variant copies of one part
     alias = {"Strand_Jawa": ("Strand", "Jawa"), "Strand_ScrapTaped": ("Strand", "ScrapTaped"), "Junction_Tape": ("Junction_T", ""), "Junction_Tin": ("Junction_X", "")}
     if name in alias:

@@ -68,7 +68,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                             if (fray != null)
                             {
                                 P2 p0 = lay.Pts[lay.Pts.Count - 2], p1 = lay.Tip;
-                                verts += Quad(fray, p1, (float)Math.Atan2(p1.Z - p0.Z, p1.X - p0.X), 0.55f, 0.55f, cordY + 0.002f);
+                                double dx = p1.X - p0.X, dz = p1.Z - p0.Z, dl = Math.Sqrt(dx * dx + dz * dz);
+                                if (dl < 1e-6) { dx = 1; dz = 0; dl = 1; }
+                                double ux = dx / dl, uz = dz / dl;
+                                float u0 = (float)RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayU0;
+                                float sx = (float)(RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayScale * (1.0 - u0));
+                                float sz = (float)RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayScale;
+                                double fwd = sx * 0.5 - RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayOverlap;
+                                var pos = new P2(p1.X + ux * fwd, p1.Z + uz * fwd);
+                                verts += Quad(fray, pos, (float)Math.Atan2(uz, ux), sx, sz, cordY + 0.002f, u0);
                             }
                         }
                         fallenN++;
@@ -114,13 +122,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return 2 * pts.Count;
         }
 
-        private int Quad(Material mat, P2 p, float angle, float sx, float sz, float y)
+        private int Quad(Material mat, P2 p, float angle, float sx, float sz, float y, float u0 = 0f)
         {
             LayerSubMesh sm = GetSubMesh(mat);
             int start = sm.verts.Count;
             float ca = Mathf.Cos(angle), sa = Mathf.Sin(angle);
             Vector2[] corners = { new Vector2(-sx, -sz), new Vector2(-sx, sz), new Vector2(sx, sz), new Vector2(sx, -sz) };
-            Vector2[] uv = { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) };
+            Vector2[] uv = { new Vector2(u0, 0), new Vector2(u0, 1), new Vector2(1, 1), new Vector2(1, 0) };
             for (int i = 0; i < 4; i++)
             {
                 float x = corners[i].x / 2f, z = corners[i].y / 2f;

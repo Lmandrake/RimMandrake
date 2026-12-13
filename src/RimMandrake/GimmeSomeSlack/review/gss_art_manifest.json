@@ -3841,6 +3841,110 @@
    "render_match": "Cybertek|futuristic"
   },
   {
+   "key": "GSS_33_ShockFloor_0Scrapper",
+   "part": "ShockFloor",
+   "look": "Scrapper",
+   "variant": "",
+   "section": "GSS",
+   "label": "shock floor mat \u2014 Scrapper",
+   "resources": [
+    "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Scrapper"
+   ],
+   "size": {
+    "drawSize": [
+     1.0,
+     1.0
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "Defs/Aerial/RM_ShockFloor.xml: drawSize (1,1), Graphic_Single per look"
+   },
+   "former": [
+    "RimMandrake/MessyConduit/ShockFloor/ShockFloor_Scrapper"
+   ],
+   "render_match": "Jawa|scrapper"
+  },
+  {
+   "key": "GSS_33_ShockFloor_1Industrial",
+   "part": "ShockFloor",
+   "look": "Industrial",
+   "variant": "",
+   "section": "GSS",
+   "label": "shock floor mat \u2014 Industrial",
+   "resources": [
+    "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Industrial"
+   ],
+   "size": {
+    "drawSize": [
+     1.0,
+     1.0
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "Defs/Aerial/RM_ShockFloor.xml: drawSize (1,1), Graphic_Single per look"
+   },
+   "former": [
+    "RimMandrake/MessyConduit/ShockFloor/ShockFloor_Industrial"
+   ],
+   "render_match": "StarWars|industrial"
+  },
+  {
+   "key": "GSS_33_ShockFloor_2Modern",
+   "part": "ShockFloor",
+   "look": "Modern",
+   "variant": "",
+   "section": "GSS",
+   "label": "shock floor mat \u2014 Modern",
+   "resources": [
+    "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Modern"
+   ],
+   "size": {
+    "drawSize": [
+     1.0,
+     1.0
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "Defs/Aerial/RM_ShockFloor.xml: drawSize (1,1), Graphic_Single per look"
+   },
+   "former": [
+    "RimMandrake/MessyConduit/ShockFloor/ShockFloor_Modern"
+   ],
+   "render_match": "ExtCord|modern"
+  },
+  {
+   "key": "GSS_33_ShockFloor_3Futuristic",
+   "part": "ShockFloor",
+   "look": "Futuristic",
+   "variant": "",
+   "section": "GSS",
+   "label": "shock floor mat \u2014 Futuristic",
+   "resources": [
+    "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Futuristic"
+   ],
+   "size": {
+    "drawSize": [
+     1.0,
+     1.0
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "Defs/Aerial/RM_ShockFloor.xml: drawSize (1,1), Graphic_Single per look"
+   },
+   "former": [
+    "RimMandrake/MessyConduit/ShockFloor/ShockFloor_Futuristic"
+   ],
+   "render_match": "Cybertek|futuristic"
+  },
+  {
    "key": "ZFW_00_Strand_Flat_0Scrapper",
    "part": "Strand_Flat",
    "look": "Scrapper",
@@ -4761,6 +4865,6 @@
    "render_match": "Cybertek|futuristic"
   }
  ],
- "textures_seen": 444,
- "lead_html": "<div style='border:2px solid #c9a227;padding:10px 14px;margin:0 0 12px;font-size:15px;line-height:1.5'><b>1. What this is:</b> every picture Gimme Some Slack draws in the game \u2014 129 rows, one per part per look (Scrapper, Industrial, Modern, Futuristic; Modern cords also per colour), each at its true in-game size beside a human, the same part's looks banded together. The power-tap clamp is first; the last 40 rows are hose art that <b>moved to FlowWorks</b>.<br><b>2. What you rule on:</b> for each picture in each look, keep it or redo it (say why in the note). The clamp rows also hold the new clamp candidates \u2014 pick one per look.<br><b>3. Your clicks save automatically.</b> The blue IN GAME frame is only the agent's starting point (a prefill, counted separately), never your choice; nothing installs until you say the sheet is done.</div>"
+ "textures_seen": 448,
+ "lead_html": "<div style='border:2px solid #c9a227;padding:10px 14px;margin:0 0 12px;font-size:15px;line-height:1.5'><b>1. What this is:</b> every picture Gimme Some Slack draws in the game \u2014 133 rows, one per part per look (Scrapper, Industrial, Modern, Futuristic; Modern cords also per colour), each at its true in-game size beside a human, the same part's looks banded together. The power-tap clamp is first; the last 40 rows are hose art that <b>moved to FlowWorks</b>.<br><b>2. What you rule on:</b> for each picture in each look, keep it or redo it (say why in the note). The clamp rows also hold the new clamp candidates \u2014 pick one per look.<br><b>3. Your clicks save automatically.</b> The blue IN GAME frame is only the agent's starting point (a prefill, counted separately), never your choice; nothing installs until you say the sheet is done.</div>"
 }

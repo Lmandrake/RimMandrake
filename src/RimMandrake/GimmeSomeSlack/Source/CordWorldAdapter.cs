@@ -24,7 +24,7 @@ namespace RimMandrake.GimmeSomeSlack
         /// Conduits themselves are cells, not machine nodes.</summary>
         internal static IEnumerable<CompPower> MachinePowerComps(Map map) =>
             map.listerThings.AllThings.OfType<ThingWithComps>()
-                .Where(th => th.Spawned && !ConduitVisuals.IsTarget(th.def) && !ConduitVisuals.IsOtherConduit(th.def))
+                .Where(th => th.Spawned && !ConduitVisuals.IsTarget(th.def) && !ConduitVisuals.IsOtherConduit(th.def) && !ConduitVisuals.IsShockFloor(th.def))
                 .SelectMany(th => th.AllComps.OfType<CompPower>());
 
         internal static CordWorld Snapshot(Map map) => Snapshot(map, null);
@@ -169,7 +169,7 @@ namespace RimMandrake.GimmeSomeSlack
                     {
                         if (!fog.IsFogged(t.parent.Position)) world.SetConduit(C(t.parent.Position));
                     }
-                    else if (ConduitVisuals.IsOtherConduit(d))
+                    else if (ConduitVisuals.IsOtherConduit(d) || ConduitVisuals.IsShockFloor(d))
                     {
                         world.SetConduit(C(t.parent.Position));
                         world.SetForcedBuried(C(t.parent.Position));
@@ -279,7 +279,7 @@ namespace RimMandrake.GimmeSomeSlack
                 foreach (Thing t in at.GetThingList(map))
                 {
                     if (!t.Spawned || t.Position != at) continue;
-                    if (!ConduitVisuals.IsOtherConduit(t.def) &&
+                    if (!ConduitVisuals.IsOtherConduit(t.def) && !ConduitVisuals.IsShockFloor(t.def) &&
                         (!ConduitVisuals.IsTarget(t.def) || map.fogGrid.IsFogged(at))) continue;
                     CompPower transmitter = t.TryGetComp<CompPower>();
                     if (transmitter?.PowerNet?.transmitters.Contains(transmitter) == true) return t;

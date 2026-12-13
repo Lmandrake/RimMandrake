@@ -39,7 +39,7 @@ W_RECT = (WX - 1, WZ, 32, 21)
 POND_Z, SEA_Z = WZ + 4, WZ + 14
 JX, JZ = 148, 106                                # station 51: masts on row JZ + 5
 J_RECT = (JX - 1, JZ, 26, 12)
-J_MASTS = [(JX + 2, JZ + 5), (JX + 12, JZ + 5), (JX + 22, JZ + 5)]
+J_MASTS = [(JX + 2, JZ + 2), (JX + 12, JZ + 2), (JX + 22, JZ + 2)]
 RETRACT_MASTS = [(JX + 2, JZ + 9), (JX + 18, JZ + 9)]
 RECTS = {"49_shock_floor_zaps_crossers": F_RECT, "50_live_wire_electrifies_water": W_RECT, "51_wire_work_is_a_colonist_job": J_RECT}
 rows = []
@@ -58,7 +58,7 @@ def configure_walk(stations):
     POND_Z, SEA_Z = WZ + 4, WZ + 14
     J_RECT = tuple(by_source[51]["rect"])
     JX, JZ = J_RECT[0] + 1, J_RECT[1]
-    J_MASTS = [(JX + 2, JZ + 5), (JX + 12, JZ + 5), (JX + 22, JZ + 5)]
+    J_MASTS = [(JX + 2, JZ + 2), (JX + 12, JZ + 2), (JX + 22, JZ + 2)]
     RETRACT_MASTS = [(JX + 2, JZ + 9), (JX + 18, JZ + 9)]
     RECTS = {by_source[n]["name"]: by_source[n]["rect"] for n in (49, 50, 51)}
 
@@ -143,7 +143,7 @@ def stage(B):
             row("50 masts", "COULD NOT LOOK", {"anchors": sorted(ab)})
     if plot_free(B, "51", J_RECT):
         clear(B, J_RECT)
-        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (JX + 1, JZ + 5), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (JX + 1, JZ + 2), faction="player", wipeExisting=False)
         B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", J_MASTS + RETRACT_MASTS), faction="player", wipeExisting=False)
         B.call("jawa/map_commit")
         charge(B, J_RECT)

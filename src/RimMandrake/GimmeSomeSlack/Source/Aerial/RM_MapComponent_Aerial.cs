@@ -173,6 +173,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             dropMeshes.Clear();
             foreach (Mesh m in tailMeshes.Values) if (m != null) UnityEngine.Object.Destroy(m);
             tailMeshes.Clear();
+            if (frayCropMesh != null) { UnityEngine.Object.Destroy(frayCropMesh); frayCropMesh = null; }
             tailCursors.Clear();
             lays.Clear();
             laySig.Clear();
@@ -1112,7 +1113,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                             tailT.Add(q); tailT.Add(q + 3); tailT.Add(q + 1);
                         }
                         float ang = (float)Math.Atan2(way.Z, way.X) * Mathf.Rad2Deg;
-                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3((float)tip.X, y + 0.002f, (float)tip.Z), Quaternion.Euler(0f, -ang, 0f), new Vector3(0.55f, 1f, 0.55f)), AerialMaterials.FrayLive, 0);
+                        float sx = (float)(CordBuilder.FrayScale * (1.0 - CordBuilder.FrayU0));
+                        float sz = (float)CordBuilder.FrayScale;
+                        double fwd = sx * 0.5 - CordBuilder.FrayOverlap;
+                        var frayPos = new Vector3((float)(tip.X + way.X * fwd), y + 0.002f, (float)(tip.Z + way.Z * fwd));
+                        Graphics.DrawMesh(FrayCropMesh(), Matrix4x4.TRS(frayPos, Quaternion.Euler(0f, -ang, 0f), new Vector3(sx, 1f, sz)), AerialMaterials.FrayLive, 0);
                     }
                     if (!seen || lm.Span == null) continue;
                     if (!tailMeshes.TryGetValue(f, out Mesh m) || m == null) tailMeshes[f] = m = new Mesh { name = "RM_AerialFallenTail" };
@@ -1121,6 +1126,23 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     Graphics.DrawMesh(m, Matrix4x4.identity, lm.Span, 0);
                 }
             }
+        }
+
+        private Mesh frayCropMesh;
+
+        private Mesh FrayCropMesh()
+        {
+            if (frayCropMesh != null) return frayCropMesh;
+            float u0 = (float)CordBuilder.FrayU0;
+            frayCropMesh = new Mesh
+            {
+                name = "RM_AerialFrayCropQuad",
+                vertices = new[] { new Vector3(-0.5f, 0f, -0.5f), new Vector3(-0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, -0.5f) },
+                uv = new[] { new Vector2(u0, 0f), new Vector2(u0, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f) },
+                triangles = new[] { 0, 1, 2, 0, 2, 3 }
+            };
+            frayCropMesh.RecalculateBounds();
+            return frayCropMesh;
         }
 
         public int SpanMeshCount => meshes.Count;

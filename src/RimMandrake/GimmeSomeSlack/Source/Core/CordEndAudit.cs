@@ -30,6 +30,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         internal static readonly DecalKind[] Fitting = { DecalKind.Plug, DecalKind.PlugTop, DecalKind.WallOutlet, DecalKind.StubWall, DecalKind.StubRock,
                                                           DecalKind.PowerStrip, DecalKind.PowerStripDark, DecalKind.JunctionTin, DecalKind.JunctionTape };
         internal static readonly DecalKind[] Loose = { DecalKind.FrayLive, DecalKind.FrayDead };
+        private static V2 LooseAnchor(CordDecal d) => d.Cropped ? d.Pos - new V2(Math.Cos(d.Angle), Math.Sin(d.Angle)) * (d.ScaleX * 0.5) : d.Pos;
 
         // ------------------------------------------------------------------ the ends rule
         internal sealed class EndRead
@@ -54,7 +55,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 if (mine.Count == 0) continue;
                 r.Ends++;
                 int fit = mine.Sum(p => p.Decals.Count(d => Fitting.Contains(d.Kind) && V2.Dist(d.Pos, at) <= EndRadius));
-                int loose = mine.Sum(p => p.Decals.Count(d => Loose.Contains(d.Kind) && V2.Dist(d.Pos, at) <= EndRadius));
+                int loose = mine.Sum(p => p.Decals.Count(d => Loose.Contains(d.Kind) && V2.Dist(LooseAnchor(d), at) <= EndRadius));
                 int tails = mine.Sum(p => p.Strands.Count(s => s.OverFace && s.Lifted && s.Pts != null && s.Pts.Count > 0 && V2.Dist(s.Pts[0], at) <= EndRadius));
                 int sparks = mine.Sum(p => p.Ends.Count(e => V2.Dist(e.Tip, at) <= EndRadius));
                 string where = $"{scene} {nd.Type}{(nd.WallTerminal ? "(ends in wall)" : "")}@{nd.Cell}";

@@ -28,10 +28,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             switch (look)
             {
-                case "Industrial": return "RimMandrake/GimmeSomeSlack/Styles/StarWars/EndFrayed_Dead";
-                case "Modern": return "RimMandrake/GimmeSomeSlack/Styles/ExtCord/EndFrayed_Dead";
-                case "Futuristic": return "RimMandrake/GimmeSomeSlack/Styles/Cybertek/EndFrayed_Dead";
-                default: return "RimMandrake/GimmeSomeSlack/EndFrayed_Dead";
+                case "Industrial": return "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Industrial";
+                case "Modern": return "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Modern";
+                case "Futuristic": return "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Futuristic";
+                default: return "RimMandrake/GimmeSomeSlack/ShockFloor/ShockFloor_Scrapper";
             }
         }
 

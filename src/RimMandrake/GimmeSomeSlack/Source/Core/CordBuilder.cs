@@ -1756,6 +1756,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             FitEnds(w, g, e, piece, na, nb, isLive, opt, SlackClear(g, e, opt));
             StepTrace?.Invoke("fit", piece.EndA, piece.EndB, piece.Strands.Count > 0 ? piece.Strands[0].Pts : null);
             UnkinkPiece(w, g, e, piece, na, nb, opt, isLive);
+            AlignFrayDecals(piece, na, nb, isLive);
             StepTrace?.Invoke("unkink", piece.EndA, piece.EndB, piece.Strands.Count > 0 ? piece.Strands[0].Pts : null);
             // corridor: path bounding box expanded by 3 cells (§8.2.7)
             double x0 = double.MaxValue, z0 = double.MaxValue, x1 = double.MinValue, z1 = double.MinValue;
@@ -2671,7 +2672,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             if (!EndPose(w, g, e, atA, C, 0, 1, opt, out V2 target, out V2 arrive, out double straight, out _, out int swing) || swing != 0) return o;
             MachineInfo m = nd.IsMachine ? nd.Machine : null;
             o.Add(new HopEnd { T = target, Arrive = arrive.Norm(), Straight = straight, Clear = ArriveClear(w, C, target, m) });
-            if (m != null && m.W == 1 && m.H == 1 && !m.HasHome && !m.Foot)
+            if (m != null && m.W == 1 && m.H == 1 && !m.HasHome && !m.Foot && !m.SidePorts && !CordEntry.AtCorners(m.DefName))
                 foreach (Cell side in new[] { new Cell(m.X0, m.Z0 + 1), new Cell(m.X0 + 1, m.Z0), new Cell(m.X0, m.Z0 - 1), new Cell(m.X0 - 1, m.Z0) })
                 {
                     V2 t2 = m.Kind == MachineKind.Lamp ? LampEntry(m, side.Centre) : CordGraph.PlugPoint(m, side, g.Slides(m));
@@ -3137,6 +3138,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             FitEnds(w, g, e, piece, na, nb, isLive, opt, SlackClear(g, e, opt));
             StepTrace?.Invoke("fit", piece.EndA, piece.EndB, piece.Strands.Count > 0 ? piece.Strands[0].Pts : null);
             UnkinkPiece(w, g, e, piece, na, nb, opt, isLive);
+            AlignFrayDecals(piece, na, nb, isLive);
             StepTrace?.Invoke("unkink", piece.EndA, piece.EndB, piece.Strands.Count > 0 ? piece.Strands[0].Pts : null);
             // a dived cord's route depends on walls anywhere (a door opened far off may give it a surface route): its corridor
             // is the whole map, so any walkability change re-plans it
@@ -4072,14 +4074,12 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     }
                     // the frayed end rides the tail when there is one, and stays on the tip
                     V2 newTip = r.Pts[r.Pts.Count - 1];
+                    V2 newDir = TipDir(s.Pts, atStart);
                     for (int k = 0; k < piece.Decals.Count; k++)
                     {
                         CordDecal d = piece.Decals[k];
-                        if (d.Kind != DecalKind.FrayLive || V2.Dist(d.Pos, oldTip) > 1e-6) continue;
-                        d.OnWhip = r.Count > 0;
-                        d.Pos = newTip;
-                        d.Angle = EndAngle(s.Pts, atStart);
-                        piece.Decals[k] = d;
+                        if (d.Kind != DecalKind.FrayLive || V2.Dist(d.Pos, oldTip) > 0.25) continue;
+                        piece.Decals[k] = MakeFray(DecalKind.FrayLive, newTip, newDir, r.Count > 0);
                     }
                     if (atStart) s.LiveLaidA = r; else s.LiveLaidB = r;
                 }
@@ -4517,7 +4517,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 // a one-cell machine takes its plug on whichever side the cord comes round to with the least turn (the side that faces vanilla's hookup cell
                 // made a cord laid in from beside or below run past a standing lamp and hook back over its top: blind judge p15a, every look)
                 MachineInfo m = nd.IsMachine ? nd.Machine : null;
-                if (m != null && m.W == 1 && m.H == 1 && !m.HasHome && !m.Foot)
+                if (m != null && m.W == 1 && m.H == 1 && !m.HasHome && !m.Foot && !m.SidePorts && !CordEntry.AtCorners(m.DefName))
                     foreach (Cell side in new[] { new Cell(m.X0, m.Z0 + 1), new Cell(m.X0 + 1, m.Z0), new Cell(m.X0, m.Z0 - 1), new Cell(m.X0 - 1, m.Z0) })
                     {
                         V2 t2 = m.Kind == MachineKind.Lamp ? LampEntry(m, side.Centre) : CordGraph.PlugPoint(m, side, g.Slides(m));
@@ -5071,6 +5071,82 @@ namespace RimMandrake.GimmeSomeSlack.Core
             return c >= 3 ? c : 0;
         }
 
+        /// <summary>Cut-end fray geometry: matches the drawn strand width (0.08 * 27/32 = 0.0675 cells vs 11/64 jacket stem),
+        /// crops off the long rigid jacket sleeve (u &lt; FrayU0) and places the cut rim right at the cord's tip extending forward
+        /// along its exact last-segment tangent (RIMMANDRAKE_FIX_GIMMESOMESLACK_WALK_FAULTS_HE_SAW_AT_FIRST_GLANCE).</summary>
+        public const double FrayScale = 0.39, FrayU0 = 0.56, FrayOverlap = 0.015;
+
+        internal static V2 TipDir(List<V2> P, bool atStart)
+        {
+            if (P == null || P.Count < 2) return new V2(1, 0);
+            if (atStart)
+            {
+                for (int i = 1; i < P.Count; i++)
+                {
+                    V2 d = P[0] - P[i];
+                    if (d.Len > 1e-6) return d.Norm();
+                }
+                return new V2(1, 0);
+            }
+            for (int i = P.Count - 2; i >= 0; i--)
+            {
+                V2 d = P[P.Count - 1] - P[i];
+                if (d.Len > 1e-6) return d.Norm();
+            }
+            return new V2(1, 0);
+        }
+
+        internal static CordDecal MakeFray(DecalKind kind, V2 tip, V2 dir, bool onWhip)
+        {
+            V2 u = dir.Len > 1e-6 ? dir.Norm() : new V2(1, 0);
+            double span = 1.0 - FrayU0;
+            double sx = FrayScale * span;
+            V2 pos = tip + u * (sx * 0.5 - FrayOverlap);
+            return new CordDecal(kind, pos, Math.Atan2(u.Z, u.X), FrayScale)
+            {
+                OnWhip = onWhip,
+                Squash = span,
+                U0 = FrayU0,
+                U1 = 1.0,
+                V0 = 0.0,
+                V1 = 1.0,
+            };
+        }
+
+        private static void AlignFrayDecals(LaidPiece piece, CordNode na, CordNode nb, Func<Cell, bool> isLive)
+        {
+            if (piece.Strands.Count == 0 || piece.Decals.Count == 0) return;
+            for (int k = 0; k < piece.Decals.Count; k++)
+            {
+                CordDecal d = piece.Decals[k];
+                if (d.Kind != DecalKind.FrayDead && d.Kind != DecalKind.FrayLive) continue;
+                double best = double.MaxValue;
+                V2 bestTip = d.Pos, bestDir = new V2(Math.Cos(d.Angle), Math.Sin(d.Angle));
+                bool bestWhip = d.OnWhip;
+                foreach (CordStrand s in piece.Strands)
+                {
+                    if (s.Pts == null || s.Pts.Count < 2) continue;
+                    foreach (bool atStart in new[] { true, false })
+                    {
+                        CordNode nd = atStart ? na : nb;
+                        if (nd.Type != NodeType.Terminal || nd.Seam) continue;
+                        if (atStart ? s.DiveA : s.DiveB) continue;
+                        V2 t = atStart ? s.Pts[0] : s.Pts[s.Pts.Count - 1];
+                        double dist = V2.Dist(t, d.Pos);
+                        if (dist < best)
+                        {
+                            best = dist;
+                            bestTip = t;
+                            bestDir = TipDir(s.Pts, atStart);
+                            bestWhip = d.Kind == DecalKind.FrayLive && (atStart ? s.WhipA > 0 : s.WhipB > 0);
+                        }
+                    }
+                }
+                if (best < 1.0)
+                    piece.Decals[k] = MakeFray(d.Kind, bestTip, bestDir, bestWhip);
+            }
+        }
+
         private static double EndAngle(List<V2> P, bool atStart)
         {
             V2 a, b;
@@ -5142,7 +5218,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 // the piece's a->b, and its plug was drawn at the strip pointing into the strip's end, a doubled lead)
                 MachineInfo mi = nd.Machine;
                 // The cord already runs into the lamp base through IntoArt; its connector is hidden by the lamp.
-                if (mi != null && mi.Kind == MachineKind.Lamp) return;
+                if (mi != null && (mi.Kind == MachineKind.Lamp || CordGraph.BaseLampApproach(mi))) return;
                 // a power switch's own stub is the connector the cord goes into (owner 2026-11-16): no plug of ours beside it
                 if (mi != null && mi.SidePorts) return;
                 bool atS = atStart;
@@ -5210,14 +5286,14 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 {
                     if (atStart ? s.DiveA : s.DiveB) continue;
                     V2 t = atStart ? s.Pts[0] : s.Pts[s.Pts.Count - 1];
-                    var fd = new CordDecal(liveEnd ? DecalKind.FrayLive : DecalKind.FrayDead, t, EndAngle(s.Pts, atStart), 0.5);
+                    bool onWhip = false;
                     if (liveEnd && !s.OverFace)
                     {
                         int cnt = TailCount(s.Pts, atStart, CordMotion.WhipLen);
                         if (atStart) s.WhipA = cnt; else s.WhipB = cnt;
-                        fd.OnWhip = cnt > 0;
+                        onWhip = cnt > 0;
                     }
-                    piece.Decals.Add(fd);
+                    piece.Decals.Add(MakeFray(liveEnd ? DecalKind.FrayLive : DecalKind.FrayDead, t, TipDir(s.Pts, atStart), onWhip));
                 }
                 piece.Ends.Add(new CordEnd { Tip = tip, Dir = new V2(nd.Out.X, nd.Out.Z), NetCell = nd.Cell, Wall = false });
             }

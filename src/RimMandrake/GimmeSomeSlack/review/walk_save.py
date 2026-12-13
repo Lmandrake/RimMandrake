@@ -54,7 +54,7 @@ def build(bridge, cfg, *, fresh=True):
     review.calm()
     # Clear the new disposable map, including historical random buildings and vegetation between the bays.
     for tool, params in (
-        ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="Plant,Item,Filth,Building")),
+        ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="All")),
         ("jawa/set_terrain_batch", dict(ops="Soil:0,0,250,250", clearOverlays=True)),
         ("jawa/set_roof_batch", dict(ops="None:0,0,250,250")),
         ("jawa/set_fog", dict(action="unfog", rect="0,0,250,250")),
@@ -69,12 +69,17 @@ def build(bridge, cfg, *, fresh=True):
             dx = station["rect"][0] - station["source_rect"][0]
             dz = station["rect"][1] - station["source_rect"][1]
             recipe["origin"] = (recipe["origin"][0] + dx, recipe["origin"][1] + dz)
+            recipe["styled"] = [
+                (k, d, "Modern_Blue" if (k == "C" and s == "Modern_Multi" and c[0] <= 11) else s, c)
+                for k, d, s, c in recipe.get("styled", [])
+            ]
             review.build([recipe], "StarWarsJawa")
     # The current visit still has an unmeasured wall-lamp look. Keep the existing four-look/four-facing scene.
     lamp_rows = []
     L.wall_lamp_looks(bridge, F.V, lamp_rows, [], phase="stage")
     x, z = L.SC0
-    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0" % (x + 1, z + 6),
+    matrix_hidden = ";".join("HiddenConduit:%d,%d,0" % (mx, z + 4) for mx in range(x + 35, x + 54))
+    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s" % (x + 1, z + 6, x + 54, z + 4, matrix_hidden),
                 faction="player", wipeExisting=False)
     bridge.call("jawa/map_commit")
     T.charge(bridge, L.SITE)
@@ -84,6 +89,11 @@ def build(bridge, cfg, *, fresh=True):
     bridge.ap("set:autoLink=false")
     T.rows.clear()
     T.stage_ship(bridge)
+    # Station 2 checks Industrial overhead spans meeting insulators; keep the east span linked cleanly instead of cut north over its crossarm.
+    ship_pos = T.anchors(bridge)
+    if T.SHIP_CUT in ship_pos and T.GROUND_CUT in ship_pos:
+        bridge.ap("link:%d,%d" % (ship_pos[T.SHIP_CUT]["id"], ship_pos[T.GROUND_CUT]["id"]))
+        bridge.ticks(2)
     T.stage_pump(bridge)
     T.stage_fallen(bridge)
     bridge.ap("set:wireWorkIsJob=false")
