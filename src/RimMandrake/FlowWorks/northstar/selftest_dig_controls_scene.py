@@ -147,11 +147,6 @@ def main():
         if not cond:
             fails.append(name)
 
-    st, by, con, shots = run(None)
-    check('clean fake PASSes every row with no contract fault and takes capture',
-          st == 'PASS' and not con and shots >= 1 and all(v == 'PASS' for v in by.values()),
-          (st, by, con, shots))
-
     planted = [
         ('SEPARATE_BUTTONS', 'DC_orders_in_one_place', 'FAIL'),
         ('LABEL_DRIFT', 'DC_orders_label_stays_dig_fill', 'FAIL'),
@@ -165,6 +160,14 @@ def main():
         ('BLIND_PREVIEW', 'DC_preview_matches_jobs', 'UNMEASURED'),
         ('BLIND_LOG', 'DC_no_new_error_line', 'UNMEASURED'),
     ]
+
+    st, by, con, shots = run(None)
+    missing = sorted({rid for _, rid, _ in planted} - by.keys())
+    check('clean fake PASSes every row with no contract fault and takes capture',
+          st == 'PASS' and not con and shots >= 1 and not missing
+          and all(v == 'PASS' for v in by.values()),
+          (st, by, con, shots, {'missing_rows': missing}))
+
     for fault, rid, want in planted:
         st, by, con, _ = run(fault)
         check('fault %s -> %s=%s (overall FAIL)' % (fault, rid, want),
