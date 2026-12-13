@@ -4086,13 +4086,38 @@ def t_scan_pause_reads_once_per_gather():
             'unreadable pauses still hold work blind and publish could_not_look')
 
 
+def t_scan_game_pause_has_one_decider():
+    """_game_paused decides game work once for an intake ticket: an unreadable mod reading holds it blind (slot 1, the
+    could-not-look text), never as a plain off; a ticket that is not game work runs game_work once, not twice."""
+    ld = LD()
+    pause = {'on': True, 'reason': 'fixture pause', 'advancing_mods': ['Ignition']}
+
+    def work(mw):
+        return {'home': None, 'group': None, 'live': False, 'mod_work': mw, 'kind': 'task', 'title': 't',
+                'effect': None, 'intake': True}
+    with patch.object(ld, '_game_pause_setting', return_value=pause):
+        why, cnl = ld._game_paused('RIMMANDRAKE_X', work({'unreadable': 'fixture: no mod reading'}))
+        chk(lambda: why is None and str(cnl or '').startswith('could not look whether it is game work'),
+            'an intake ticket whose mod reading is unreadable is held blind, not off (read %r / %r)' % (why, cnl))
+        with patch.object(ld, 'game_work', wraps=ld.game_work) as gw:
+            why, cnl = ld._game_paused('RIMMANDRAKE_X', work({'mod': None, 'names': [], 'heading': []}))
+            n = gw.call_count
+        chk(lambda: (why, cnl, n) == (None, None, 1),
+            'a non-game intake ticket is not held and game_work runs once (read %r / %r, %d calls)' % (why, cnl, n))
+        why, cnl = ld._game_paused('RIMMANDRAKE_X', work({'mod': 'GimmeSomeSlack', 'names': [], 'heading': []}))
+        chk(lambda: str(why or '').startswith(ld.GAME_PAUSE_PREFIX) and 'GimmeSomeSlack' in why and cnl is None,
+            'an intake ticket of a waiting mod stays held (read %r / %r)' % (why, cnl))
+
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_pause_reads_once_per_gather,
+    for t in (t_scan_game_pause_has_one_decider,
+              t_scan_pause_reads_once_per_gather,
               t_scan_failed_bundle_members_wait,
               t_scan_judge_word_boundaries,
               t_scan_live_lane_cause_reads_work,

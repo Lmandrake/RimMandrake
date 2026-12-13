@@ -29,8 +29,8 @@ def main():
         asked.append(spec["family"])
         return "OFF (family:list_dispatch, test)" if spec["family"] == LD.FAMILY else None
 
-    with patch.object(C, "blocked", blocked), patch.object(LD, "_game_paused", lambda i, w: (None, None)), \
-            patch.object(LD, "_paused_class", lambda i, w: (None, None)):
+    with patch.object(C, "blocked", blocked), patch.object(LD, "_game_paused", lambda i, w, p=None: (None, None)), \
+            patch.object(LD, "_paused_class", lambda i, w, p=None: (None, None)):
         why, cnl = LD._off("X_ITEM", "SomeMod", {})
         check(bool(why) and "family:list_dispatch" in why and cnl is None, "the default asks the lane's family: a ticket reads off (%r)" % why)
         del asked[:]

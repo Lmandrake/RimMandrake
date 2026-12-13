@@ -3520,10 +3520,6 @@ def _game_paused(iid, work, pauses=None):
             os.path.basename(CFG_PATH), type(e).__name__, _one(e, 200))
     if not s or not s["on"]:
         return None, None
-    if w.get("intake") and not w.get("effect"):
-        why = intake_pause(iid, w, s)
-        if why:
-            return why, None
     try:
         if work is None:
             raise ValueError("its home and mod reading were not read")
