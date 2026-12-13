@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797149589.3434572,
+ "last_act_at": 1797152219.7113175,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 986,
+ "rev": 987,
  "schema": 1,
- "sent_at": 1797150311.9613748,
- "sent_at_utc": "2026-12-13T08:25:11Z",
+ "sent_at": 1797153012.0968542,
+ "sent_at_utc": "2026-12-13T09:10:12Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -428,6 +428,8 @@
   "role_models.fixer.model": "sonnet",
   "role_models.fresh_reader.effort": null,
   "role_models.fresh_reader.model": "gpt-6.2-sol",
+  "role_models.fresh_reader_claude.effort": "high",
+  "role_models.fresh_reader_claude.model": "sonnet",
   "role_models.gemini_lane.effort": null,
   "role_models.gemini_lane.model": "gemini-4-neon-high",
   "role_models.guiding_prose_reader.effort": "high",
