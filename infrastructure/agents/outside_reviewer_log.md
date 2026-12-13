@@ -13055,3 +13055,13 @@ Outcome: CLEAN
 - what: Read all three unread files whole beside `selftest_stage_six_pauses.py`, `maturation_dispatch.py`, `maturation.py`, `ledger_index.py`, `report_cards.py`, and `control.py`. `boundary_check.py` covers 8 of 8 promises, and `style_door.py` reads `RESULT: GREEN`. Found three Reason 2 test gaps in `selftest_stage_six_pauses.py`. First, `t_an_unread_ledger_pauses` missed an undecodable UTF-8 shard (`an-unread-ledger-pauses`). Second, `t_a_hand_run_whose_item_is_open_pauses` missed a `live` broken reopen and `supersede` (`a-hand-run-whose-item-is-open-pauses`). Third, `t_a_hand_launch_places_like_the_tick` missed `full_list_only` visits and asserting `--game` reads only one game. Also added `atexit` temp cleanup, added `tick_scope.py` to `inputs`, and fixed `hand_runs` to `ingame_runs` in `boundary.md`. Verified all 4 planted faults fail and real code passes standalone and under foreign env. Landed fixes as `2ae06aa2dc82` and marked all four files clean (`RESULT: 0 left of 2665 matched`).
 - landed: main 2ae06aa2dc82 (test-gap and wiring fixes); main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sun Dec 13 11:57:42 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `4b5e3c67d -> 147fbb8fd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 6 left of 2668 matched`: `src/RimMandrake/rimflow/selftest_fresh_reader.py`, `design/specs/2026-11-26-fresh-reader-ticket/boundary.md`, `design/specs/2026-12-01-work-router/boundary.md`, `design/specs/2026-12-13-reap-mount-lost-found/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-13-reap-mount-lost-found.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scratch_reap_mount_lost_found.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
