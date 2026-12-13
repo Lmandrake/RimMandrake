@@ -1182,6 +1182,16 @@ def t_claude_start_pause_is_a_plan_wait():
     row, = R.plan(snap)
     check.assertIsNone(row["provider"], row)
     check.assertIn("Claude start pause", row["why"], row)
+    closed_snap = copy.deepcopy(snap)
+    for name in ("Archmagi", "SteveDesktop"):
+        closed_snap["machines"][name].update(gate=False, gate_why="account plan closed")
+    closed_row, = R.plan(closed_snap)
+    check.assertIsNone(closed_row["provider"], closed_row)
+    check.assertIn("Claude start pause", closed_row["why"], closed_row)
+    check.assertNotIn("account plan closed", closed_row["why"], closed_row)
+    for bad_on in ("", 0, None, "false"):
+        bad_why = R.claude_pause_of({"claude_pause": {"on": bad_on}})
+        check.assertTrue(bad_why and "Claude start pause" in bad_why, (bad_on, bad_why))
     check.assertIsNone(R.claude_pause_of({"claude_pause": {"on": False}}))
     check.assertEqual(R.plan(snapshot(offers=[offer]))[0]["provider"], "Claude")
 
@@ -1683,6 +1693,11 @@ def t_collection_shares_one_codex_lane_reading():
         check.assertIn("Codex", s["lanes"])
         check.assertEqual(reads[R.CL, "saved_status"].call_count, 1)
     with fixture_collection() as reads:
+        reads[R.CL, "saved_status"].side_effect = PermissionError("fixture codex lane denied")
+        s = R.collect()
+        check.assertEqual(reads[R.CL, "saved_status"].call_count, 1)
+        check.assertIn("fixture codex lane denied", s["errors"].get("Codex lane", ""))
+    with fixture_collection() as reads:
         R.machines_of({}, {}, {}, None, NOW, {})
         reads[R.CL, "saved_status"].assert_called_once()
 
@@ -1748,9 +1763,10 @@ def t_load_only_collection_keeps_published_core_counts():
     with fixture_collection(), patch.object(R.os, "cpu_count", return_value=64):
         full = R.machines_of(dispatch, cfg, {}, None, NOW, {})
         loads = R.machines_of(dispatch, cfg, {}, None, NOW, {}, loads_only=True)
-    for name in (R.ARCH, R.STEVE):
+    for name, expected_line in ((R.ARCH, 4), (R.STEVE, 3)):
         check.assertEqual(loads[name]["load"], full[name]["load"])
         check.assertEqual(loads[name]["load_line"], full[name]["load_line"], name)
+        check.assertEqual(loads[name]["load_line"], expected_line, name)
 
 
 def main():
