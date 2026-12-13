@@ -140,7 +140,7 @@ class _FakeComp:
 class _FakeRunner:
     """Minimal fake runner exercising validation._things, _sky, _sky_windows, _sky_lightning, _ten_cinderfall."""
 
-    def __init__(self, handler, start_hour=18.0):
+    def __init__(self, handler, start_hour=18.0, refuse_save=None):
         self.handler = handler
         self.session = None
         self.watch = None
@@ -152,6 +152,7 @@ class _FakeRunner:
         self.weather = "RM_FE_Weather_Cinderfall"
         self._why = None
         self.saved = set()
+        self.refuse_save = refuse_save
 
     def bridge_call(self, tool, **kw):
         self.calls.append((tool, dict(kw)))
@@ -162,6 +163,8 @@ class _FakeRunner:
                 self.weather = "Clear"
             return {"success": True}
         if tool == "rimworld/save_game":
+            if kw.get("saveName") == self.refuse_save:
+                return {"success": False, "error": "fixture refused save"}
             self.saved.add(kw.get("saveName"))
             return {"success": True}
         if tool == "jawa/map_info":
@@ -393,6 +396,25 @@ def test_ten_cinderfall_clears_before_noon_and_guards_missing_save():
     check("blackrain_wash_vs_clear_patch skips _load_site_save('skies_noon') and marks UNMEASURED when unsaved",
           not load_calls and wash_comp and wash_comp[0].verdict == "UNMEASURED",
           (load_calls, [(c.name, c.verdict, c.detail) for c in t2.components]))
+
+
+    # Case C: the save call is reached, but the bridge refuses it.
+    t3 = _FakeRunner(lambda tool, kw: {"success": True}, start_hour=10.5, refuse_save="skies_noon")
+    load_calls.clear()
+    patched2["_ten_noon_hour"] = lambda r: None
+    try:
+        for k, fn in patched2.items():
+            setattr(v2, k, fn)
+        v2._ten_cinderfall(t3)
+    finally:
+        for k, fn in saved2.items():
+            setattr(v2, k, fn)
+    verdicts = {c.name: c.verdict for c in t3.components}
+    check("a refused skies_noon save leaves both legs UNMEASURED without a reload",
+          ("rimworld/save_game", {"saveName": "skies_noon"}) in t3.calls
+          and not load_calls and verdicts.get("three_skies_from_noon") == "UNMEASURED"
+          and verdicts.get("blackrain_wash_vs_clear_patch") == "UNMEASURED",
+          (load_calls, verdicts))
 
 
 def test_negative_control_detector_intact():

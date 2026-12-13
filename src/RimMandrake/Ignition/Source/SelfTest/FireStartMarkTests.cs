@@ -89,8 +89,9 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual("Started from an unknown cause", raw, "undeclared id and a code-name actor: no raw text");
                 TestRunner.AssertEqual("Started from an unknown cause", rawNoActor, "undeclared id, no actor: no raw text");
                 TestRunner.AssertEqual("Lit by fire-hawk", rawPawn, "undeclared id with a player-word actor names the actor");
-                TestRunner.AssertTrue(!RM_BurnRecordKernel.FormatInspect("othermod_burn", "OtherModClock", 40).Contains("othermod"),
-                    "inspect text carries no raw id either");
+                TestRunner.AssertEqual("Fire started here. Started from an unknown cause. Spread across 40 cells.",
+                    RM_BurnRecordKernel.FormatInspect("othermod_burn", "OtherModClock", 40),
+                    "inspect text gives the unknown cause without the raw id or actor");
                 Console.WriteLine($"  fire_start_mark/a_caller_cause_id_never_reaches_the_label: '{raw}' | '{rawNoActor}' | '{rawPawn}'");
             });
 

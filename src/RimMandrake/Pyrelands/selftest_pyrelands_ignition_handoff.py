@@ -39,7 +39,7 @@ Range of situations tested:
 
   3. Fire-start words (`fire_start_mark`, Ignition's contract RM_BurnRecordKernel.DeclareCause; census mode):
      - every `"pyrelands_*"` cause id Pyrelands' Source passes to Ignition stands in RM_BurnKernel.FireCauseWords;
-     - Ignition's shipped kernel accepts each entry's words and its mark label reads "Lit by <words>" with no raw id,
+     - Pyrelands' startup constructor registers the words with Ignition, and its mark label reads "Lit by <words>" with no raw id,
        whatever actor the caller passes (Pyrelands 0.3.0 visit 2: "Lit by pyrelands_burn (PyrelandsClock)").
 
 Left out: live map rendering, Pawn hediff application in-engine, and multi-mod load order in RimWorld
@@ -385,6 +385,7 @@ FIXTURE_PROGRAM = r"""
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using RimMandrake.Ignition;
 using RimMandrake.Ignition.SelfTest;
 
@@ -593,17 +594,20 @@ namespace PyrelandsHandoffFixture
                 Console.WriteLine($"ok   one_smoke_stream: density={density:F4} limit > 0 | cases=1");
             }
 
+            #if FIRE_CAUSE_WORDS
             if (mode == "all" || mode == "census")
             {
-                // 8. Fire-start words: Ignition's DeclareCause takes each of Pyrelands' declared words, and the mark's label
-                //    reads them, never the raw id or the actor's code name (args 7.. are id=words pairs).
+                // Stand in for Verse's startup dispatch by running the shipped attributed constructor.
+                // The expected labels come from the census (args 7.. are id=words pairs).
+                var startup = typeof(RimMandrake.Pyrelands.PyrelandsFireCauseWords);
+                if (!startup.IsDefined(typeof(Verse.StaticConstructorOnStartup), false))
+                    return Fail("fire_start_words: registration is missing StaticConstructorOnStartup");
+                RuntimeHelpers.RunClassConstructor(startup.TypeHandle);
                 int wordCases = 0;
                 for (int i = 7; i < args.Length; i++)
                 {
                     int eq = args[i].IndexOf('=');
                     string id = args[i].Substring(0, eq), words = args[i].Substring(eq + 1);
-                    if (!RM_BurnRecordKernel.DeclareCause(id, words))
-                        return Fail($"fire_start_words: Ignition refused '{id}' = '{words}'");
                     foreach (string actor in new[] { "PyrelandsClock", "fire-hawk", "unknown", null })
                     {
                         string label = RM_BurnRecordKernel.FormatCauseLabel(id, actor);
@@ -617,6 +621,8 @@ namespace PyrelandsHandoffFixture
                 Console.WriteLine($"ok   fire_start_words: every Pyrelands cause reads its own words | cases={wordCases}");
             }
 
+            #endif
+
             Console.WriteLine("FIXTURE_PASS");
             return 0;
         }
@@ -625,7 +631,7 @@ namespace PyrelandsHandoffFixture
 """
 
 
-def run_csharp_fixture(mode: str, decls: dict, cause_words: list | None = None) -> tuple[bool, str]:
+def run_csharp_fixture(mode: str, decls: dict, cause_words: list | None = None, mod: Path = HERE) -> tuple[bool, str]:
     dotnet = find_dotnet()
     if not dotnet:
         return False, "COULD NOT LOOK: dotnet not found"
@@ -646,7 +652,25 @@ def run_csharp_fixture(mode: str, decls: dict, cause_words: list | None = None) 
         kdest = folder / "Kernel"
         shutil.copytree(kernel_dir, kdest)
         shutil.copyfile(fake_world, folder / "FakeWorld.cs")
-        (folder / "Program.cs").write_text(FIXTURE_PROGRAM, encoding="utf-8")
+        program = FIXTURE_PROGRAM
+        if mode in ("all", "census"):
+            bridge = strip_cs_comments((mod / "Source" / "PyrelandsIgnitionBridge.cs").read_text(encoding="utf-8-sig"))
+            registration = re.search(
+                r"(?m)^    (?:\[StaticConstructorOnStartup\]\s+)?public static class PyrelandsFireCauseWords\b"
+                r".*?^    }", bridge, re.S,
+            )
+            if registration is None:
+                return False, "FAIL fire_start_words: PyrelandsFireCauseWords startup class not found"
+            shutil.copyfile(mod / "Source" / "Kernel" / "RM_BurnKernel.cs", folder / "RM_BurnKernel.cs")
+            (folder / "FireCauseStartup.cs").write_text(
+                "using System; using System.Collections.Generic; using RimMandrake.Ignition; using Verse;\n"
+                "namespace RimMandrake.Pyrelands {\n" + registration.group() + "\n}\n"
+                "namespace Verse { public sealed class StaticConstructorOnStartup : Attribute {} "
+                "public static class Log { public static void Error(string message) => Console.Error.WriteLine(message); } }",
+                encoding="utf-8",
+            )
+            program = "#define FIRE_CAUSE_WORDS\n" + program
+        (folder / "Program.cs").write_text(program, encoding="utf-8")
         csproj = folder / "PyrelandsHandoffFixture.csproj"
         csproj.write_text(
             '<Project Sdk="Microsoft.NET.Sdk">'
@@ -703,7 +727,7 @@ def main(argv=None) -> int:
         print(f"PYRELANDS_IGNITION_HANDOFF: FAIL ({len(faults)} fault(s), worst={faults[0]})")
         return 1
 
-    ok, out = run_csharp_fixture(args.only, decls, cause_words)
+    ok, out = run_csharp_fixture(args.only, decls, cause_words, mod)
     print(out)
     if not ok:
         if "COULD NOT LOOK" in out:

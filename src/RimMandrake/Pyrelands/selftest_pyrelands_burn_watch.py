@@ -540,11 +540,13 @@ def chain_checks(V):
         def no_numpy():
             raise ImportError("No module named 'numpy'")
         V._sim = no_numpy
-        res, _ = run_fake(V, _Game(V, keys), V._r6_burn_line)
+        res, notes = run_fake(V, _Game(V, keys), V._r6_burn_line)
     finally:
         V._sim = saved
+    note = next((v for k, v in notes.items() if k.startswith("the Burn by the hour")), {})
+    model = note.get("model") or {}
     out.append(("a model that cannot run here changes no verdict: the game's readings decide, the note says the model is unread",
-                res.get("burn_line_walks_hourly") == "PASS"))
+                res.get("burn_line_walks_hourly") == "PASS" and "No module named 'numpy'" in model.get("unread", "")))
     return out
 
 
