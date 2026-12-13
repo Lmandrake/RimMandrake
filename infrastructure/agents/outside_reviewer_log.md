@@ -13065,3 +13065,13 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `4b5e3c67d -> 147fbb8fd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 6 left of 2668 matched`: `src/RimMandrake/rimflow/selftest_fresh_reader.py`, `design/specs/2026-11-26-fresh-reader-ticket/boundary.md`, `design/specs/2026-12-01-work-router/boundary.md`, `design/specs/2026-12-13-reap-mount-lost-found/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-13-reap-mount-lost-found.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scratch_reap_mount_lost_found.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE fresh-reader-ticket (2 files)   Sun Dec 13 12:05:44 PST 2026
+- files: src/RimMandrake/rimflow/selftest_fresh_reader.py, design/specs/2026-11-26-fresh-reader-ticket/boundary.md
+- result: TEST GAP
+- what: Read both files whole beside `fresh_reader.py`, `fresh_read_beside.py`, `fixer_rule.py`, `list_dispatch.py`, and `polish.md`. `boundary_check.py` covers 6 of 6 promises, and `style_door.py` reads `RESULT: GREEN`. Found a Reason 2 test gap in `t_a_read_with_wait_never_retries_a_packet_over_the_cap`. It mocked `read_published` directly and skipped both `fit_packet` and stderr checks for `"read the files in smaller sets"`. Updated the test to call real `fit_packet`, guard against retry loops, and assert the stderr guidance. Also added `atexit` cleanup for `fr_ld_` and `fr_wb_` and cleared that line from `polish.md`. Confirmed three planted faults fail and real code passes standalone, under `--mutants`, and under foreign env. Landed as `c5dcb5823374` and marked both files clean (`RESULT: 6 left of 2668 matched`).
+- landed: main c5dcb5823374 (test-gap and polish fix); main (2 clean records and this log entry)
+- machine: nothing
