@@ -233,6 +233,8 @@ def t_the_share_deploys_its_game_first():
           and gd.get("key") == "0.1.0#14@b",
           "the-share-deploys-its-game-first: one deploy unit on ArchSmall, booked kind share (%s, %s)" % (asked, gd))
     kind = asked[0][2] if asked else "?"
+    check(kind == "visit", "the-share-deploys-its-game-first: deploys the mod copy and companion with kind visit "
+                           "(got %r)" % kind)
     r = subprocess.run([sys.executable, os.path.join(HERE, "maturation.py"), "game-repair", F, "--game", "b", "--kind",
                         kind, "--purpose", "x", "--help"], capture_output=True, text=True, timeout=120)
     check(r.returncode == 0, "the-share-deploys-its-game-first: maturation.py game-repair accepts the unit's kind %r "
