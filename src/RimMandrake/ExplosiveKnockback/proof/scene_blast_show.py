@@ -82,6 +82,12 @@ JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
 # (RIMMANDRAKE_FIND_KNOCKBACK_IED_SCAR_MISSING_ONE_RUN_IN_THREE). The scene holds that other mod's mechanic still for
 # its run, so each row judges this mod alone; the setting is put back on every exit.
 ROT = ("RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings", "acceleratedRotEnabled")
+# Creature Behaviors (in Baroque Biomes) darkens each cell under a tree crown with a flat quad; its shade grid recomputes every
+# 2000 ticks, so the cells of the trees this scene clears keep the tint for the first pads. The game's own frame draws the tint
+# under the flash, but the off-screen capture (jawa/artboard_capture) draws it over the glow flecks as hard grey squares: the
+# first pad's grey cells of visit 2 of 0.3.0 (game frame 0.0% grey, capture 10.8% on one blast; visit_2/evidence/canopy_*).
+# The station's trees are gone, so the right look there is no tint: the scene holds it off for its run and puts it back.
+TINT = ("RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings", "canopyGroundTint")
 SCAR_NAME = re.compile(r"RM_KnockbackBlast(Crater|Scorch)_(\d+)Wide$")   # RM_KnockbackShow.ScarDefName
 CANOPY = 12             # cells round the station cleared of plants: a giant plant's canopy reaches this far over its trunk
 HALF = 4                # a pad's reading rect is its centre +-4 cells; the antigrain's reaches +-12 (its 20-cell scar)
@@ -201,6 +207,10 @@ with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map
     prior = {f: (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f) or {}).get("value") for f in SWITCHES} if planted else {}
     rot = s.raw("jawa/mod_settings_field", typeName=ROT[0], action="get", field=ROT[1]) or {}
     rot_prior = rot.get("value") if rot.get("success") is True else None
+    tint = s.raw("jawa/mod_settings_field", typeName=TINT[0], action="get", field=TINT[1]) or {}
+    tint_prior = tint.get("value") if tint.get("success") is True else None
+    print("INFO tint hold: %s" % ("the canopy ground tint was %s, held off for the run" % tint_prior if tint_prior is not None
+                                  else "not held, its setting could not be read (%s)" % tint.get("message")))
     print("INFO rot hold: %s" % ("The Rot's filth digestion was %s, held off for the run" % rot_prior if rot_prior is not None
                                  else "not held, its setting could not be read (%s)" % rot.get("message")))
     try:
@@ -208,6 +218,10 @@ with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map
             r = s.raw("jawa/mod_settings_field", typeName=ROT[0], action="set", field=ROT[1], value="False", driver=s.id) or {}
             if r.get("success") is not True:
                 raise RuntimeError("SETTING_REFUSED: %s=False was not written (%s)" % (ROT[1], r.get("message")))
+        if tint_prior is not None:
+            r = s.raw("jawa/mod_settings_field", typeName=TINT[0], action="set", field=TINT[1], value="False", driver=s.id) or {}
+            if r.get("success") is not True:
+                raise RuntimeError("SETTING_REFUSED: %s=False was not written (%s)" % (TINT[1], r.get("message")))
         if planted:
             for f in SWITCHES:
                 r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value="False", driver=s.id) or {}
@@ -219,6 +233,8 @@ with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map
             s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=str(v) if v is not None else "True", driver=s.id)
         if rot_prior is not None:
             s.raw("jawa/mod_settings_field", typeName=ROT[0], action="set", field=ROT[1], value=str(rot_prior), driver=s.id)
+        if tint_prior is not None:
+            s.raw("jawa/mod_settings_field", typeName=TINT[0], action="set", field=TINT[1], value=str(tint_prior), driver=s.id)
     folder = s.run_dir
 
 fails = 0
