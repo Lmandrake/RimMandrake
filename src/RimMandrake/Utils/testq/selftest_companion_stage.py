@@ -112,6 +112,9 @@ def t_a_build_tied_job_keeps_its_sha(e):
     finally:
         with open(e.game_dll, "wb") as f:
             f.write(kept)
+
+
+def t_each_game_is_judged_by_the_copies_it_deploys_from(e):
     # Steve2 deploys from the shared inbox or its own game copy, never Steve1's game copy: J20261213T105331Z-d6ef53 (and
     # J20261207T154015Z-2600a4) were admitted to Steve2 because Steve1's game held their companion, and died INVALID
     # DEPLOY `companion STALE` (OPS_STEVE_DIAGNOSE_INVALID_SHARE_UKDG, 2026-12-13)
@@ -523,6 +526,7 @@ def main():
     t_a_chains_job_follows_origin_main(e)
     sha_new = t_a_follower_waits_for_its_companion(e)
     t_a_build_tied_job_keeps_its_sha(e)
+    t_each_game_is_judged_by_the_copies_it_deploys_from(e)
     t_a_build_tied_job_whose_companion_left_origin_main_is_cancelled_unspent(e)
     started.clear()
     j = pending(sha_new, T.FILLER)
