@@ -149,10 +149,17 @@
     "ref": "rm-coverage-judge-1796898987-reader",
     "stage": 5,
     "tokens": 121825
+   },
+   {
+    "at": "2026-12-13T23:54:27Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1797205967",
+    "stage": 5,
+    "tokens": 307109
    }
   ],
   "reserve": 60000,
-  "spent": 4206054
+  "spent": 4513163
  },
  "coverage_releases": [
   {
@@ -394,6 +401,33 @@
    "unmeasured_calls": 0,
    "unplaced": 0,
    "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-12-13T23:52:47Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1797205967",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 307109,
+   "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
    "void_system": null
   }
  ],
@@ -805,6 +839,36 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 23 scenarios"
+  },
+  {
+   "at": "2026-12-13T23:52:44Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "4206054 of 4000000 spent; run rm-role-designercodex-1797205874 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-13T23:52:44Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1797205874, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-13T23:55:23Z",
+   "judge_look": {
+    "at": "2026-12-13T23:52:47Z",
+    "judge": "rm-coverage-judge-1797205967",
+    "next": "nothing chained: the advisory verdict waits for a calibrated coverage brief",
+    "verdict": "covered"
+   },
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1797205874 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-13T23:55:23Z",
+   "stage": 5,
+   "what": "judge_look",
+   "why": "run rm-role-designercodex-1797205874: the stage-5 coverage judge rm-coverage-judge-1797205967 answered covered; next: nothing chained: the advisory verdict waits for a calibrated coverage brief; its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -1156,6 +1220,21 @@
    "run": "rm-role-designercodex-1797205291",
    "stage": 4,
    "summary": "GelatinousSlime 0.1.0 passed the cold-reader exam. The Stage 3 scene repair left every tree and sheet section read by the exam unchanged. The retake tool carried all 23 independent Opus verdicts forward and regenerated the read map. Both Readers matched all 23 expectations, with zero core false accepts and no Challenger misses. The rain-water control missed e13, which both Readers rejected on the full design. Coverage judgment and runtime proof remain pending."
+  },
+  {
+   "at": "2026-12-13T23:55:23Z",
+   "judge_look": {
+    "at": "2026-12-13T23:52:47Z",
+    "judge": "rm-coverage-judge-1797205967",
+    "next": "nothing chained: the advisory verdict waits for a calibrated coverage brief",
+    "verdict": "covered"
+   },
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1797205874",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "codex",
@@ -1331,6 +1410,11 @@
     "input_tokens": 650124,
     "output_tokens": 3829
    }
+  },
+  {
+   "run": "rm-role-designercodex-1797205874",
+   "runner": "codex",
+   "usage": "UNMEASURED"
   }
  ],
  "running": null,
