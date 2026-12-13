@@ -59,7 +59,9 @@ def main():
             "skills/alpha/SKILL.md": "s\n", "art/pic.png": "notreallyapng"})
         commit(repo, "2026-08-08T09:00:00-07:00", "ledger: write", {
             "infrastructure/state/ledger/events/BENCH.jsonl": "1\n2\n3\n"})
-        commit(repo, "2026-08-20T14:00:00-07:00", "code with codex", {"src/Mod/x.cs": "1\n2\n", "README.md": "a\n"})
+        commit(repo, "2026-08-20T14:00:00-07:00", "code with codex", {
+            "src/Mod/x.cs": "1\n2\n", "README.md": "a\n",
+            "infrastructure/agents/RUNNER.md": "seat\n", "skills/beta/SKILL.md": "s\n"})
         commit(repo, "2026-08-21T08:00:00-07:00", "steven account turned on", {
             "infrastructure/state/ledger/events/BENCH.jsonl": "1\n2\n3\n4\n"})
         commit(repo, "2026-08-22T08:00:00-07:00", "restore ledger", {
@@ -136,7 +138,7 @@ def main():
         # span 1 lines: commit 2 adds 1+2+1+1+1 = 6 text lines (png counts as text here since it holds text); the
         # root commit and the state commit add none
         check(c1["lines"]["added"] == 7, "span-1 lines leave out root and state (%r)" % c1["lines"])
-        check(c2["lines"]["added"] == 3 and c2["lines"]["removed"] == 1, "span-2 lines %r" % c2["lines"])
+        check(c2["lines"]["added"] == 5 and c2["lines"]["removed"] == 1, "span-2 lines %r" % c2["lines"])
         check(c2["lines"]["added_removed_by_kind"]["csharp"] == [3, 0], "lines by kind %r" % c2["lines"])
         state1, state2 = c1["lines"]["state_net"], c2["lines"]["state_net"]
         check(state1["added"] == 3 and state1["removed"] == 0, "state net diff over span 1 %r" % state1)
@@ -144,6 +146,9 @@ def main():
         check(c1["repo_at_end"]["mods"] == 1 and c1["repo_at_end"]["by_kind"].get("art") == 1, "repo kinds")
         ag = c1["agent_structure_at_end"]
         check(ag["seats"] == ["BENCH"] and ag["skills"] == ["alpha"], "seats and skills %r" % ag)
+        ag2 = c2["agent_structure_at_end"]
+        check(ag2["seats"] == ["BENCH", "RUNNER"] and ag2["skills"] == ["alpha", "beta"],
+              "span-2 seats and skills %r" % ag2)
         check(ag["pipelines_named"] == ["Maturation Pipeline"], "pipelines %r" % ag["pipelines_named"])
         check(str(c1["sessions"]["conversation_records"]).startswith("UNMEASURED"), "span 1 has no record")
         check(c1["sessions"]["count"] != 0 and str(c1["sessions"]["count"]).startswith("UNMEASURED"),
