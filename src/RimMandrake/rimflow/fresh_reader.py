@@ -584,7 +584,7 @@ def main(argv=None):
             try:
                 return read_published(REPO, a.fix, a.paths, hand=a.ordered)
             except beside.CouldNotLook as e:
-                if not getattr(a, "wait", False) or isinstance(e, beside.PacketTooLarge):
+                if not getattr(a, "wait", False) or isinstance(e, (beside.PacketTooLarge, beside.UnstampedRepair)):
                     raise
                 print("WAITING %d s, then the read is tried again: COULD NOT LOOK: %s" % (WAIT_S, e), file=sys.stderr)
                 time.sleep(WAIT_S)

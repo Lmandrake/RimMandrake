@@ -273,12 +273,44 @@ def t_a_read_with_wait_never_retries_a_packet_over_the_cap():
         f.read_published, f.time.sleep = real
 
 
+def t_a_read_with_wait_never_retries_an_unstamped_repair():
+    """The danger: a reader that commits its repair by hand (git commit, then ./publish of that commit) lands it with no
+    Made-in-session trailer, the read can never prove the repair is the reader's, and a --wait read retried that
+    refusal every WAIT_S for ever: the read of ba83940a60 looped 55 minutes on 2026-12-13 (reader repair 4494a1cfe9).
+    The refusal ends the read at once (exit 2) and names the unstamped repair."""
+    import contextlib
+    import io
+
+    f = FR()
+    calls, naps = [], []
+
+    def fake(root, sha, paths, hand=None):
+        calls.append(sha)
+        if len(calls) > 1:
+            raise AssertionError("retried an unstamped repair")
+        raise f.beside.UnstampedRepair("the published repair 4494a1cfe9 carries no Made-in-session trailer")
+
+    real = f.read_published, f.time.sleep
+    f.read_published, f.time.sleep = fake, naps.append
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(buf):
+            rc = f.main(["read", "--fix", SHA, "--wait", PATH])
+        err = buf.getvalue()
+        assert rc == 2 and len(calls) == 1 and not naps, "an unstamped repair is one try, exit 2: %s" % ((rc, calls, naps),)
+        assert "4494a1cfe9" in err, "the refusal names the unstamped repair: %r" % err
+        assert issubclass(f.beside.UnstampedRepair, f.beside.CouldNotLook), "callers that catch CouldNotLook still catch it"
+    finally:
+        f.read_published, f.time.sleep = real
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
              t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
              t_a_read_with_wait_waits_for_a_reader_and_then_reads,
-             t_a_read_with_wait_never_retries_a_packet_over_the_cap]
+             t_a_read_with_wait_never_retries_a_packet_over_the_cap,
+             t_a_read_with_wait_never_retries_an_unstamped_repair]
     for t in tests:
         try:
             t()

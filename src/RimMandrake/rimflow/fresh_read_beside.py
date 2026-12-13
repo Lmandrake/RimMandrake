@@ -20,6 +20,12 @@ CouldNotLook = judge.CouldNotLook
 class PacketTooLarge(CouldNotLook):
     """The requested files and their pages alone pass the reader's input cap: no wait shrinks the packet, so a caller
     that retries a CouldNotLook does not retry this one; the read is split into smaller reads."""
+
+
+class UnstampedRepair(CouldNotLook):
+    """The repair the reader named is published with no Made-in-session trailer at all: a commit made by hand before
+    ./publish lands as it was, unstamped, so no try can prove it is the reader's. A caller that retries a CouldNotLook
+    does not retry this one (the read of ba83940a60 looped 55 minutes on it, 2026-12-13)."""
 BRIEF = """You are the independent fresh reader of a code fix. Read each requested file whole, once, against its
 boundary page or locked bars and tests. A significant finding is a measured failure or a concrete input and wrong
 result that breaks a promise or causes failure. Judge a test gap only if you can describe what broken behavior
@@ -749,7 +755,8 @@ def stop_rule(stops):
 
 
 LAND_BY_PUBLISH = ("""Fetch again, then publish the repair and
-its flags in one commit with ./publish and explicit paths.
+its flags in one commit with ./publish -m "<message>" and explicit paths. Never run git commit yourself: ./publish makes
+the commit and stamps it with your session, and a commit made by hand lands unstamped, so the read can never seal it.
 ./publish can wait a long time for a tree-check slot. Wait for it to print PUBLISHED or a refusal;
 never end your turn while ./publish is still running. Do not start or file another reader.""",
                    "Return the full published sha of your repair after tests pass, with no other words than the lines below.")
@@ -843,10 +850,15 @@ def finish_repair(root, branch, head, record, session, answer):
     landed = published_sha(root, said)
     from review_identity import parse_makers
     stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", landed)
-    if session not in parse_makers(stamps)["session"]:
+    named = parse_makers(stamps)["session"]
+    if session not in named:
         # The answer can name another run's head: a cut ./publish prints it on a rerun (2026-12-02). The repair is then
         # the one published commit after the read sha that carries this reader's stamp.
-        landed = stamped_repair(root, sha, session, parse_makers)
+        said_sha, landed = landed, stamped_repair(root, sha, session, parse_makers)
+        if landed is None and not named:
+            raise UnstampedRepair("the published repair %s carries no Made-in-session trailer (a commit made by hand, "
+                                  "then landed by ./publish as it was): it cannot be proven this reader's, and no try "
+                                  "changes that; read the repaired files again at %s" % (said_sha[:12], said_sha[:12]))
         if landed is None:
             raise CouldNotLook("the published repair is missing the reader's maker stamp")
     git(root, "merge-base", "--is-ancestor", sha, landed)

@@ -773,6 +773,27 @@ class ReaderTests(unittest.TestCase):
                       repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
         self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
 
+    def test_a_hand_committed_repair_with_no_stamp_is_unstamped_repair(self):
+        # 2026-12-13: the reader ran git commit itself (only a Co-Authored-By trailer), then ./publish landed that commit
+        # as it was; the read named it and was refused for "missing maker stamp" every 60 s for 55 minutes
+        code, test = self.paths
+        session = "independent-session"
+        verdict = {code: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"}, test: {"decision": "PASS"}}
+
+        def resume(_, prompt, *, resume, name=None):
+            (self.root / test).write_text("assert True, 'covered by hand'\n")
+            self.git("add", test)
+            self.git("commit", "-qm", "Cover the gap", "-m", "Co-Authored-By: a model <noreply@example.com>")
+            mine = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", mine)
+            return resume, mine
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            with self.assertRaises(self.module.UnstampedRepair):
+                self.read(lambda _: (session, verdict),
+                          repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+
     def test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished(self):
         code, test = self.paths
         session = "independent-session"
