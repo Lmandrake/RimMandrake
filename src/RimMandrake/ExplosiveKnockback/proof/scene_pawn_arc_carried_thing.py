@@ -76,6 +76,7 @@ PICKUP = 600                    # ticks a colonist may take to pick its load up
 FIRE = 30                       # ticks the blast may take to throw (an Explosion spreads over a few ticks)
 FLIGHT = 120                    # ticks stepped one by one while anything of the lane is in the air
 SETTLE = 120
+KILL_CUTS = 8                    # cuts the heavy lane's Muffalo may take to die (each lands on a random part)
 APART = 0.5                     # cells: under half a cell the two are drawn as one
 
 carried = scene.contract(
@@ -180,7 +181,12 @@ def stage_loads(s):
     """The light lane's 20 Steel on its colonist's cell; the heavy lane's Muffalo dies where it stands."""
     lx, lz = at(8, LANES["light"])
     s.act.place("Steel", at=(lx, lz), count=STEEL)
-    s.act.damage("muffalo_heavy", 1000, kind="ExecutionCut")
+    # one cut lands on a random part: a cut leg leaves the Muffalo alive (visit 4, Steve2: health 77, no corpse on the
+    # lane); cut again until its corpse lies on the lane, at most KILL_CUTS times
+    for _ in range(KILL_CUTS):
+        s.act.damage("muffalo_heavy", 1000, kind="ExecutionCut")
+        if things_of(s, lane_rect(LANES["heavy"]), "Corpse_Muffalo"):
+            break
     s.run(until=2, limit=10)
 
 
