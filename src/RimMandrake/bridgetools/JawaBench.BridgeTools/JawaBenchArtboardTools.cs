@@ -614,27 +614,68 @@ namespace JawaBench.BridgeTools
             object result;
             if (JawaArtboardCapture.ToFrame)
             {
+                if (Find.CurrentMap != map)
+                {
+                    if (token == JawaArtboardCapture.Token) { JawaArtboardCapture.Armed = false; artboardBusy = false; }
+                    tcs.TrySetResult(Fail("the current map changed during the capture."));
+                    yield break;
+                }
                 Camera fc = Find.Camera;
+                if (fc == null)
+                {
+                    if (token == JawaArtboardCapture.Token) { JawaArtboardCapture.Armed = false; artboardBusy = false; }
+                    tcs.TrySetResult(Fail("Find.Camera is null."));
+                    yield break;
+                }
+                Camera water = null;
+                try { water = Current.SubcameraDriver?.GetSubcamera(SubcameraDefOf.WaterDepth); } catch { }
                 Vector3 fPos = fc.transform.position;
                 float fSize = fc.orthographicSize;
-                fc.transform.position = new Vector3(rect.minX + rect.Width / 2f, fPos.y, rect.minZ + rect.Height / 2f);
-                fc.orthographicSize = rect.Height / 2f * Screen.height / H;
+                Vector3 wPos = water != null ? water.transform.position : Vector3.zero;
+                float wSize = water != null ? water.orthographicSize : 0f;
+                float cx = rect.minX + rect.Width / 2f, cz = rect.minZ + rect.Height / 2f;
+                float fTargetSize = rect.Height / 2f * Screen.height / H;
+                fc.transform.position = new Vector3(cx, fPos.y, cz);
+                fc.orthographicSize = fTargetSize;
+                if (water != null)
+                {
+                    water.transform.position = new Vector3(cx, wPos.y, cz);
+                    water.orthographicSize = fTargetSize;
+                }
                 yield return new WaitForEndOfFrame();
+                Texture2D ft = null;
+                RenderTexture prevActive = RenderTexture.active;
                 try
                 {
-                    var ft = new Texture2D(W, H, TextureFormat.RGB24, false);
-                    RenderTexture.active = null;
-                    ft.ReadPixels(new Rect((Screen.width - W) / 2, (Screen.height - H) / 2, W, H), 0, 0);
-                    ft.Apply(false);
-                    File.WriteAllBytes(path, ft.EncodeToPNG());
-                    UnityEngine.Object.Destroy(ft);
-                    result = new { success = true, path, target = "frame", frameRendered = Time.frameCount, screen = new[] { Screen.width, Screen.height } };
+                    if (token != JawaArtboardCapture.Token)
+                    {
+                        result = Fail("capture token superseded before frame read.");
+                    }
+                    else
+                    {
+                        ft = new Texture2D(W, H, TextureFormat.RGB24, false);
+                        RenderTexture.active = null;
+                        ft.ReadPixels(new Rect((Screen.width - W) / 2, (Screen.height - H) / 2, W, H), 0, 0);
+                        ft.Apply(false);
+                        File.WriteAllBytes(path, ft.EncodeToPNG());
+                        result = new { success = true, path, target = "frame", frameRendered = Time.frameCount, screen = new[] { Screen.width, Screen.height } };
+                    }
                 }
                 catch (Exception e) { result = Fail("frame read threw " + Inner(e)); }
                 finally
                 {
-                    fc.transform.position = fPos;
-                    fc.orthographicSize = fSize;
+                    RenderTexture.active = prevActive;
+                    if (ft != null) UnityEngine.Object.Destroy(ft);
+                    if (fc != null)
+                    {
+                        fc.transform.position = fPos;
+                        fc.orthographicSize = fSize;
+                    }
+                    if (water != null)
+                    {
+                        water.transform.position = wPos;
+                        water.orthographicSize = wSize;
+                    }
                     if (token == JawaArtboardCapture.Token) { JawaArtboardCapture.Armed = false; artboardBusy = false; }
                 }
                 tcs.TrySetResult(result);

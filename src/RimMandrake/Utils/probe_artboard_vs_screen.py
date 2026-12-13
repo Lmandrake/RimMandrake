@@ -14,7 +14,7 @@ grove of grown trees. After 2001 ticks (one shade recompute) each grove is clear
 at the centre (jawa/damage, Crush 200), and its 9 x 9 cells are read twice on the same paused tick: cut from the game's own
 screenshot (jawa/take_screenshot, the camera on the site) and captured (jawa/artboard_capture, 64 px a cell).
 Reading, per site: the share of flat light-grey pixels in each picture (each channel 195 to 225, within 6 of each other).
-A site whose capture shows under 20% near-white pixels showed no flash: could not look.
+A site where either picture shows under 20% near-white pixels showed no flash: could not look.
 Exit 0 when every site's capture is within 0.3 points of its game frame (the capture shows what a player sees); 1 when a
 capture reads 2% or more while its game frame reads under 0.3% (the fault); 2 could not look, or between.
 Readings on 2026-12-13 (Steve2): target texture, game frame 0.02, 0.04, 0.04% and capture 10.84, 10.89, 10.85% (exit 1);
@@ -108,16 +108,31 @@ def main(argv=None):
             if tid:
                 rb.call("jawa/damage", {"thingId": tid, "damageDef": "Crush", "amount": 200.0})
             screen = screen_cut(rb, cx, cz, "probe_artboard_vs_screen_%d" % cx, Image)
+            away_x = cx + 15 if cx < 100 else cx - 15
+            rb.call("rimworld/jump_camera_to_cell", {"x": away_x, "z": cz})
+            before = rb.call("rimworld/get_camera_state", {}) or {}
             path = "%s_%d.png" % (a.out, cx)
             shot = rb.call("jawa/artboard_capture", {"x": cx - 4, "z": cz - 4, "w": 9, "h": 9, "ppc": 64, "frames": 4,
                                                       "path": path, "timeoutMs": 60000, "target": a.target}) or {}
+            after = rb.call("rimworld/get_camera_state", {}) or {}
             rb.call("jawa/safe_advance", {"ticks": 300})
             if isinstance(screen, str) or not shot.get("success") or not os.path.exists(local(path)):
                 print("COULD NOT LOOK site %d,%d: %s" % (cx, cz, screen if isinstance(screen, str) else "capture refused"))
                 continue
+            bpos, apos = before.get("mapPosition") or {}, after.get("mapPosition") or {}
+            broot, aroot = before.get("rootSize"), after.get("rootSize")
+            if (bpos.get("x") != apos.get("x") or bpos.get("z") != apos.get("z")
+                    or broot is None or aroot is None or abs(float(broot) - float(aroot)) > 1e-3):
+                print("MISMATCH site %d,%d: camera not restored (before=%r root=%r, after=%r root=%r)"
+                      % (cx, cz, bpos, broot, apos, aroot))
+                return 1
             screen.save(local("%s_%d_screen.png" % (a.out, cx)))
-            sg, _sw = shares(screen)
-            cg, cw = shares(Image.open(local(path)))
+            sg, sw = shares(screen)
+            with Image.open(local(path)) as cap_img:
+                cg, cw = shares(cap_img)
+            if sw < WHITE_MIN:
+                print("COULD NOT LOOK site %d,%d: the game's frame shows no flash (near-white %.0f%%)" % (cx, cz, 100 * sw))
+                continue
             if cw < WHITE_MIN:
                 print("COULD NOT LOOK site %d,%d: the capture shows no flash (near-white %.0f%%)" % (cx, cz, 100 * cw))
                 continue

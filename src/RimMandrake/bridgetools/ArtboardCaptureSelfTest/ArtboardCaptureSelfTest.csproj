@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Offline regression test for JawaBenchArtboardTools.cs (target="frame" WaterDepth alignment,
+       map/camera guards, stale-token write guard, and texture/RenderTexture cleanup). Plain net10.0,
+       zero RimWorld/Unity references; compiles the production JawaBenchArtboardTools.cs directly. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>ArtboardCaptureSelfTest</AssemblyName>
+    <RootNamespace>JawaBench.BridgeTools</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchArtboardTools.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>
