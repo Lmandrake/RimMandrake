@@ -6,7 +6,8 @@ blocker (`blocked`), or by a dated wait (`rimflow wait`) whose date is ahead or 
 block holds is priority.block_holds, the one rule of blocks; this module adds no rule of its own. A block takes
 precedence over a wait.
 
-A ticket ordered to a provider (`rimflow provider <ID> --to codex`, `rimflow file ... --provider codex`) is parked
+A ticket marked to a provider (`rimflow provider <ID> --to codex`, `rimflow file ... --provider codex`; an ORDER when its
+event carries his words, else a preference that work_router.stale_order lifts when the provider is out over a day) is parked
 (`ordered`) for every starter that is not that provider, before any other park. A starter is "claude" unless it says
 otherwise: the Codex lane asks with starter="codex", and a Claude run that acts on a provider's route for one ticket (the
 Codex lane's lander) carries ROUTE_ENV. `--despite-park` never passes an order: the order is changed by its own verb.
@@ -145,14 +146,16 @@ def dependency_reading(world, it, now, *, block_end_fn=None):
 def facts(items, it, now):
     """-> the facts of a park, in the form of the ticket lane's tick facts: waits_on, blocked, blocked_reason,
     wait_until (epoch seconds or None), wait_reason, wait_unreadable (why the wait date cannot be read, or None),
-    provider (the provider the ticket is ordered to, or None), provider_reason."""
+    provider (the provider the ticket is marked to, or None), provider_reason, provider_user (True when the mark is the
+    user's order: his words on its event; else a preference the router may leave)."""
     if it is None:
         return {"waits_on": [], "blocked": False, "blocked_reason": None, "wait_until": None, "wait_reason": None,
-                "wait_unreadable": None, "provider": None, "provider_reason": None}
+                "wait_unreadable": None, "provider": None, "provider_reason": None, "provider_user": False}
     waits, blocked = block_facts(items, it, now)
     d = {"waits_on": waits, "blocked": blocked, "blocked_reason": getattr(it, "blocked_reason", None),
          "wait_until": None, "wait_reason": getattr(it, "wait_reason", None), "wait_unreadable": None,
-         "provider": getattr(it, "provider", None), "provider_reason": getattr(it, "provider_reason", None)}
+         "provider": getattr(it, "provider", None), "provider_reason": getattr(it, "provider_reason", None),
+         "provider_user": bool(getattr(it, "provider_user", False))}
     wu = getattr(it, "wait_until", None)
     if wu:
         e = _epoch(wu)

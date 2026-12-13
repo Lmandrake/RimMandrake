@@ -15,8 +15,10 @@ launch a worker for an act that costs less than its brief.
 - A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. Ladder:
   `infrastructure/agents/Agent_Policy.md`.
 - A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
-- A ticket that records the user's order for Codex or Gemini: file it with `--provider codex|gemini`, or a Claude run
-  starts on it within minutes.
+- A ticket that records the user's order for Codex or Gemini: file it with `--provider codex|gemini` and his words
+  (`--owner-said` or `--by-card`), or a Claude run starts on it within minutes. A `--provider` without his words is only a
+  preference: the router leaves it when that provider is out of room for over a day (a code ticket that nobody ordered to
+  Codex files with no `--provider`).
 - A load hold on a hand launch is a machine brake, no gate to repair: use `--host` for a machine under its line, or
   wait. `--despite-load` is only for a run that lowers the load or works on another machine. The user's order is no
   such reason; a subagent is no way past it.

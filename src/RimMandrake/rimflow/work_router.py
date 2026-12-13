@@ -779,6 +779,7 @@ def offer_rows(items, status, state, cfg, now, errors):
         sys_name = WB.system_of(it, lambda _x, m=mwd: m, items)
         offer = dict(item=iid, mod=mwd.get("mod"), kind="review" if NMR.is_review(it) else
                      "repair" if facts.get("verdict") == "fails" else "build", codex_only=order, provider_order=getattr(it, "provider", None),
+                     provider_user=bool(getattr(it, "provider_user", False)),
                      model=view.get("model"), blind_judge=blind_judge, art=CL.graphics(facts),
                      audio=_is_audio_job(facts), effect=it.effect,
                      has_check=bool(it.effect), home=(it.home or {}).get("home"),
@@ -1051,6 +1052,93 @@ def _effective_order(offer, reservations=None):
     return None
 
 
+# A provider mark that carries no words of the user is a preference (model._provider_is_order). The router leaves such a
+# mark when the provider's account is measured, has no room above its line, and resets more than this many hours away.
+# DANGER the limit guards: a code ticket waits behind an exhausted provider for days while other providers have room;
+# a limit that is too short would hand work away on the provider's short dips and churn marks (a Codex window that
+# reopens in a few hours should be waited for). EVIDENCE: 2026-12-13, 12 code tickets marked `codex` at filing waited
+# 5 days "for Codex room above its line" while two Claude accounts had over 95% left. A reservation (graphics, audio),
+# an order with his words, a ticket the lanes hold (Dispatch's own filing, a climb) and a launch refused for machine
+# load are never touched. The limit is not in the control store: it is one number of one rule and the user ruled
+# "a day" (card 2026-12-13); the store gets it when a second reader needs it.
+ORDER_OUT_HOURS = 24
+ORDER_PROVIDERS = ("codex", "gemini")
+
+
+def provider_out(snapshot, provider):
+    """-> {provider, left, line, reset, hours} when the account of `provider` (codex, gemini) is MEASURED, fresh, at or
+    under its line, and resets more than ORDER_OUT_HOURS ahead; else None. An unmeasured, stale or passed-reset meter is
+    not "out": a missing reading is no finding about the provider."""
+    from gemini_lane import POOL
+    row = (snapshot.get("accounts") or {}).get({"codex": "codex", "gemini": POOL}.get(provider) or "")
+    at = snapshot.get("at")
+    if not isinstance(row, dict) or not number(at):
+        return None
+    if row.get("stale") or row.get("state") != "MEASURED" or not number(row.get("left")) or not number(row.get("line")):
+        return None
+    if row["left"] > row["line"] or not number(row.get("reset")):
+        return None
+    hours = (row["reset"] - at) / 3600
+    if hours <= ORDER_OUT_HOURS:
+        return None
+    return dict(provider=provider, left=row["left"], line=row["line"], reset=row["reset"], hours=round(hours, 1))
+
+
+def stale_order(offer, snapshot, reservations=None):
+    """-> provider_out(...) plus `from` when `offer` carries a provider PREFERENCE that the router leaves now, else None.
+    Leaves: a mark with no words of the user, on codex or gemini, with no reservation, no lane hold, no climb and no
+    stated model, whose provider is out for over ORDER_OUT_HOURS. Pure."""
+    order = str(offer.get("provider_order") or "").strip().lower()
+    if order not in ORDER_PROVIDERS or offer.get("provider_user"):
+        return None
+    if (offer.get("lane_hold") or offer.get("climb") or offer.get("keep_model") or _is_art_job(offer)
+            or _is_audio_job(offer) or reservation_for(offer, reservations)):
+        return None
+    out = provider_out(snapshot, order)
+    return dict(out, **{"from": order}) if out else None
+
+
+def lift_argv(iid, frm, why):
+    """-> the argv of the ledger line that lifts a left preference: `rimflow provider <ID> --to none --from <provider>`.
+    The `why` starts `delegated:` so delegated_digest.py lists it; a program never speaks with his words."""
+    return [sys.executable, str(HERE / "cli.py"), "provider", iid, "--to", "none", "--from", frm, "--reason", why,
+            "--why", why, "--seat", "BENCH", "--publish"]
+
+
+def _lift_run(iid, frm, why):
+    r = subprocess.run(lift_argv(iid, frm, why), cwd=CL.REPO, capture_output=True, text=True,
+                       timeout=CL.GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def _still_a_preference(iid, provider):
+    w = model.replay_clone()
+    it = w.items.get(iid)
+    return it is not None and it.provider == provider and not getattr(it, "provider_user", False)
+
+
+def lift_left_orders(rows, *, lift=None, still_marked=None):
+    """Lift, in the ledger, the mark of each ticket of a plan row that carries `order_left` (stale_order's answer): one
+    `delegated:` line per ticket, shown by the daily digest. A ticket whose mark changed since the plan (lifted,
+    re-marked, or ordered with his words) is not touched. -> [{item, from, rc, text}]; a failed lift is a row with rc != 0
+    and the mark stays (the next plan finds it again)."""
+    lift, still_marked = lift or _lift_run, still_marked or _still_a_preference
+    done = []
+    for row in rows:
+        left = row.get("order_left")
+        if not left:
+            continue
+        for iid in row.get("members") or [row["item"]]:
+            if not still_marked(iid, left["from"]):
+                continue
+            why = ("delegated: technical: provider out: %s has no room above its line (%g%% left, line %g%%) and resets in %g hours, "
+                   "over %d; its mark here carried no word of the user, so the router places %s on its own merits"
+                   % (left["from"], left["left"], left["line"], left["hours"], ORDER_OUT_HOURS, iid))
+            rc, text = lift(iid, left["from"], why)
+            done.append(dict(item=iid, rc=rc, text=text, **{"from": left["from"]}))
+    return done
+
+
 def _strictest_model(models):
     """-> strictest model class among bundle members (fable > opus > first named > None)."""
     first = None
@@ -1094,6 +1182,7 @@ def merge_bundle_offer(system, members, *, lead=None):
         member_offers=[dict(m) for m in members],
         needs=strictest_needs(m.get("needs") for m in members),
         provider_order=provider_order,
+        provider_user=any(bool(m.get("provider_user")) for m in members if m.get("provider_order")),
         codex_only=codex_only,
         model=_strictest_model(m.get("model") for m in members),
         blind_judge=any(_is_blind_judge(m) for m in members),
@@ -1453,6 +1542,10 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     offer_effort = offer.get("effort")
     agy_claude = ordered == "gemini" and is_claude_model(offer_model) and usable_model(offer_model)
     res = reservation_for(offer, reservations)
+    order_left = stale_order(offer, snapshot, reservations)
+    if order_left:      # a preference whose provider is out: the ticket is placed as if it carried no mark
+        offer = dict(offer, provider_order=None, **({"codex_only": False} if "codex_only" in offer else {}))
+        ordered = None
 
     if offer.get("owner_hold"):
         route["held"] = True
@@ -1818,6 +1911,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         why = f"{why}; --despite-load passed {route['machine']}'s load line: {offer['despite_load']}"
     if route.get("provider") is None and closed:      # a wait that skipped a closed machine says so
         why = "; ".join([str(why)] + [t for t in closed.values() if t not in str(why)])
+    if order_left:
+        route["order_left"] = order_left
     return dict(route, why=why)
 
 
@@ -2932,6 +3027,11 @@ def main(argv=None):
             snapshot = dict(snapshot, bundles=bundles)
         result = snapshot if args.command == "snapshot" else dict(schema=snapshot["schema"], at=snapshot["at"],
                                                                  rows=plan(snapshot, apply_starts=getattr(args, "admit", False)), errors=snapshot["errors"])
+        if args.command == "plan" and getattr(args, "admit", False):
+            try:    # the live plan lifts the marks it left; a failed lift never fails the plan (the next plan finds it again)
+                result["lifted"] = lift_left_orders(result["rows"])
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                result["errors"] = dict(result["errors"], **{"Provider marks": f"{CNL}: lifting left marks: {exc}"})
         print(json.dumps(result, indent=2, allow_nan=False))
     return 0
 

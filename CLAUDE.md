@@ -107,7 +107,7 @@ These rules apply in every session, whatever the work.
 
 ### Any provider can do any pipeline job
 
-- Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`, recording any evidence-backed provider reservation where enforced. Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
+- Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`, recording any evidence-backed provider reservation where enforced. A provider mark without the user's words (`--owner-said`, `--by-card`) is a preference that the router leaves when its provider has been out of room for over a day. Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
 
 ### A record that a pipeline component writes stands alone
 

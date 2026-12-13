@@ -1948,7 +1948,7 @@ class Item(object):
     __slots__ = ("id", "title", "kind", "owner", "row", "target", "needs", "state",
                  "blocked", "blocked_reason", "blocked_on", "blocked_until", "blocked_kind", "blocked_also",
                  "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "wakes", "started_at",
-                 "provider", "provider_reason",
+                 "provider", "provider_reason", "provider_user",
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
@@ -1971,7 +1971,8 @@ class Item(object):
         self.blocked_kind = self.blocked_lift_at = None
         self.blocked_also = ()
         self.wait_until = self.wait_reason = None   # a dated wait (RO2)
-        self.provider = self.provider_reason = None  # the order "this runs on <provider>" (start_check: PROVIDERS)
+        self.provider = self.provider_reason = None  # the mark "this runs on <provider>" (start_check: PROVIDERS)
+        self.provider_user = False  # True: the mark's event carries his words (ownerSaid / byCard) = an ORDER; else a preference
         self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
         self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
         self.wakes = None           # an owed line's timer or class: `file --wakes`, then the newest WAKES: note (owed.py)
@@ -2416,6 +2417,7 @@ def _apply_file(ev, index, world):
     item.effect, item.effect_seen = ev.get("effect") or None, ev.get("effectSeen")
     item.file_set = ev.get("set") or None
     item.provider = ev.get("provider") or None
+    item.provider_user = _provider_is_order(ev, item.provider)
     item.wakes = ev.get("wakes") or None    # an owed line's timer or class (owed.filing_fault)
     if item.kind == DIRECT_KIND:
         item.direct = (ev["ts"], item.title, ev.get("mark") if ev.get("mark") in DIRECT_MARKS else "mine", None)
@@ -2467,6 +2469,7 @@ def _apply_spawn(ev, index, world):
     new.created_at, new.caused_by = ev["ts"], ev["from"]
     new.spawned_by = ev.get("seat")
     new.provider = ev.get("provider") or None
+    new.provider_user = _provider_is_order(ev, new.provider)
     # The spawn IS the new item's first history entry. Without this the item
     # renders with "history (0 events)" while plainly existing, which reads as a
     # gap in the record rather than as its beginning.
@@ -2601,6 +2604,14 @@ def as_true_reading(item):
     it = copy.copy(item)
     _take_back_true_rings(it)
     return it
+
+
+def _provider_is_order(ev, provider):
+    """-> True when a provider mark is an ORDER: its event carries his words (`ownerSaid`) or his card (`byCard`). Any
+    other mark (a filer's, a program's, a standing ruling's `perRuling`) is a preference that the router leaves when its
+    provider has been out of room for over a day (work_router.stale_order). Page: standing_rulings.md §Any provider can do
+    any pipeline job."""
+    return bool(provider) and bool(ev.get("ownerSaid") or ev.get("byCard"))
 
 
 def _owner_word(ev):
@@ -3018,6 +3029,7 @@ def _apply_item_verb(ev, index, item, seat, world):
     elif verb == "provider":
         item.provider = None if ev["to"] == "none" else ev["to"]
         item.provider_reason = None if ev["to"] == "none" else ev.get("reason")
+        item.provider_user = _provider_is_order(ev, item.provider)
     elif verb == "reassign":
         item.makers.append(item.owner)
         item.owner = ev["to"]

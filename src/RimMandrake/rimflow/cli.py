@@ -4128,7 +4128,11 @@ def cmd_provider(args, seat):
             die("%s no longer has the %s provider order; read its current route" % (args.id, args.from_provider))
     _emit({"seat": seat, "event": "provider", "id": args.id, "to": args.to, "reason": args.reason}, w, quiet=True)
     print("%s: %s" % (args.id, "no provider order: any starter may take it" if args.to == "none" else
-                      "ordered to %s: every other starter leaves it unstarted; it waits for %s" % (args.to, args.to)))
+                      "ordered to %s: every other starter leaves it unstarted; it waits for %s" % (args.to, args.to)
+                      if (model.OWNER_SAID or model.BY_CARD) else
+                      "marked to %s as a PREFERENCE (no words of the user): every other starter leaves it unstarted, and the "
+                      "router lifts the mark when %s has been out of room for over a day; pass --owner-said or --by-card "
+                      "to make it his order" % (args.to, args.to)))
     return 0
 
 
@@ -5746,7 +5750,9 @@ def build_parser():
                    help="v1|v2 — what this item targets (not the filter)")
     s.add_argument("--needs", choices=model.NEEDS)
     s.add_argument("--provider", choices=model.PROVIDERS,
-                   help="the order 'this runs on <provider>': every other starter leaves the ticket (start_check.py)")
+                   help="the mark 'this runs on <provider>': every other starter leaves the ticket (start_check.py). It is the user's "
+                        "ORDER only with --owner-said or --by-card; without his words it is a preference that the router leaves "
+                        "when that provider has been out of room for over a day (work_router.stale_order)")
     s.add_argument("--spec", help="path to a draft spec, recorded as provenance")
     s.add_argument("--caused-by", dest="caused_by")
     _filing_flags(s)
@@ -5937,7 +5943,9 @@ def build_parser():
     s.add_argument("--kind", default="task")
     s.add_argument("--needs", choices=model.NEEDS)
     s.add_argument("--provider", choices=model.PROVIDERS,
-                   help="the order 'this runs on <provider>': every other starter leaves the ticket (start_check.py)")
+                   help="the mark 'this runs on <provider>': every other starter leaves the ticket (start_check.py). It is the user's "
+                        "ORDER only with --owner-said or --by-card; without his words it is a preference that the router leaves "
+                        "when that provider has been out of room for over a day (work_router.stale_order)")
     s.add_argument("--spec")
     s.add_argument("--title", help="one line for the board (default: the name)")
     _filing_flags(s)

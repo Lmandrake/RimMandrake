@@ -1128,6 +1128,7 @@ def _member_offer(iid, it, cfg, now, *, system=None, host_no=None, codex_rec=Non
         system=system,
         needs=it.get("needs") or "offline",
         provider_order=it.get("provider"),
+        provider_user=bool(it.get("provider_user")),
         model=model,
         effect=it.get("effect"),
         art=CL.graphics(it),
