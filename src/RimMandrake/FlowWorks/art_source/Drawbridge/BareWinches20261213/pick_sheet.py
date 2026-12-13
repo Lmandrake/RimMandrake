@@ -148,7 +148,7 @@ def manifest(source):
                 "drawSize": [SCENE_CELLS, SCENE_CELLS], "footprint": [1, 1],
                 "source": "pick_sheet.py: bridge scene at 128 px/cell; RM_DrawbridgeArt winch 1.5 cells; peg quad .225x.3375"}})
         spare = picture.startswith("Timber_") and picture != "Timber_Scrapper"
-        rows.append({"key": f"DB_BareWinch_{picture}", "part": "Winch", "look": picture,
+        rows.append({"key": f"RM_DrawbridgeBareWinch_{picture}", "part": "Winch", "look": picture,
                      "section": "Bare winch drums", "label": picture.replace("_", " ") + " winch" + (" (spare texture slot)" if spare else ""),
                      "resources": [DRAW + "RM_DrawbridgeWinch_" + picture], "render_match": "^no_extra_render$",
                      "size": {"drawSize": [1.5, 1.5], "footprint": [1, 1], "source": "RM_DrawbridgeMath.cs DrawbridgeWinchDrums.DrawSize = 1.5"},
@@ -157,7 +157,7 @@ def manifest(source):
         representative = {"Timber": "Timber", "Scrapper": "Timber_Scrapper", "Industrial": "Steel_Industrial", "Modern": "Steel_Modern", "Futuristic": "Steel_Futuristic"}[look]
         candidates = [r for r in rows if r["look"] == representative]
         ref = candidates[0]["reference_textures"][0] if candidates else rows[0]["reference_textures"][0]
-        rows.append({"key": f"DB_RingPeg_{look}", "part": "Grounding peg", "look": look,
+        rows.append({"key": f"RM_DrawbridgeRingPeg_{look}", "part": "Grounding peg", "look": look,
                      "section": "Far-bank ring pegs", "label": look + " grounding peg: the far-bank line ends at its open ring",
                      "resources": [DRAW + "RM_DrawbridgePeg_" + look], "render_match": "^no_extra_render$",
                      "size": {"drawSize": PEG_SIZE, "footprint": [1, 1],
@@ -179,6 +179,8 @@ def manifest(source):
 
 def build(path):
     import art_sheet as A
+    # This folder holds bridge components, not variants of one creature.
+    A.GENERIC_DIRS.add("drawbridge")
     A.BIOME_OUT.mkdir(parents=True, exist_ok=True)
     census, key = A.textures_census("drawbridge_bare_winches_20261213", path, "Drawbridge winches and matching ring pegs")
     data = json.loads(census.read_text())

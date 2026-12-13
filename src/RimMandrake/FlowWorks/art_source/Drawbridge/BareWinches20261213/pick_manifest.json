@@ -3,7 +3,7 @@
   "ground_terrain": "Soil",
   "rows": [
     {
-      "key": "DB_BareWinch_Timber",
+      "key": "RM_DrawbridgeBareWinch_Timber",
       "part": "Winch",
       "look": "Timber",
       "section": "Bare winch drums",
@@ -84,7 +84,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Timber_Scrapper",
+      "key": "RM_DrawbridgeBareWinch_Timber_Scrapper",
       "part": "Winch",
       "look": "Timber_Scrapper",
       "section": "Bare winch drums",
@@ -165,7 +165,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Timber_Industrial",
+      "key": "RM_DrawbridgeBareWinch_Timber_Industrial",
       "part": "Winch",
       "look": "Timber_Industrial",
       "section": "Bare winch drums",
@@ -246,7 +246,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Timber_Modern",
+      "key": "RM_DrawbridgeBareWinch_Timber_Modern",
       "part": "Winch",
       "look": "Timber_Modern",
       "section": "Bare winch drums",
@@ -327,7 +327,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Timber_Futuristic",
+      "key": "RM_DrawbridgeBareWinch_Timber_Futuristic",
       "part": "Winch",
       "look": "Timber_Futuristic",
       "section": "Bare winch drums",
@@ -408,7 +408,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Steel",
+      "key": "RM_DrawbridgeBareWinch_Steel",
       "part": "Winch",
       "look": "Steel",
       "section": "Bare winch drums",
@@ -489,7 +489,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Steel_Industrial",
+      "key": "RM_DrawbridgeBareWinch_Steel_Industrial",
       "part": "Winch",
       "look": "Steel_Industrial",
       "section": "Bare winch drums",
@@ -570,7 +570,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Steel_Modern",
+      "key": "RM_DrawbridgeBareWinch_Steel_Modern",
       "part": "Winch",
       "look": "Steel_Modern",
       "section": "Bare winch drums",
@@ -651,7 +651,7 @@
       "reopen": true
     },
     {
-      "key": "DB_BareWinch_Steel_Futuristic",
+      "key": "RM_DrawbridgeBareWinch_Steel_Futuristic",
       "part": "Winch",
       "look": "Steel_Futuristic",
       "section": "Bare winch drums",
@@ -732,7 +732,7 @@
       "reopen": true
     },
     {
-      "key": "DB_RingPeg_Timber",
+      "key": "RM_DrawbridgeRingPeg_Timber",
       "part": "Grounding peg",
       "look": "Timber",
       "section": "Far-bank ring pegs",
@@ -771,7 +771,7 @@
       "reopen": true
     },
     {
-      "key": "DB_RingPeg_Scrapper",
+      "key": "RM_DrawbridgeRingPeg_Scrapper",
       "part": "Grounding peg",
       "look": "Scrapper",
       "section": "Far-bank ring pegs",
@@ -810,7 +810,7 @@
       "reopen": true
     },
     {
-      "key": "DB_RingPeg_Industrial",
+      "key": "RM_DrawbridgeRingPeg_Industrial",
       "part": "Grounding peg",
       "look": "Industrial",
       "section": "Far-bank ring pegs",
@@ -849,7 +849,7 @@
       "reopen": true
     },
     {
-      "key": "DB_RingPeg_Modern",
+      "key": "RM_DrawbridgeRingPeg_Modern",
       "part": "Grounding peg",
       "look": "Modern",
       "section": "Far-bank ring pegs",
@@ -888,7 +888,7 @@
       "reopen": true
     },
     {
-      "key": "DB_RingPeg_Futuristic",
+      "key": "RM_DrawbridgeRingPeg_Futuristic",
       "part": "Grounding peg",
       "look": "Futuristic",
       "section": "Far-bank ring pegs",
