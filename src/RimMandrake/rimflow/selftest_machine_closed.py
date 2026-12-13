@@ -429,6 +429,25 @@ def t_the_closure_has_one_door():
         assert [x for x in C.show() if MC.SLOTS in x] == [], "while the machine is closed the closure's own line says it"
         _open()
         assert _slots() == 4
+        # The Conductor's authority (--per-ruling, no --said) restores the count too, by both paths.
+        conductor_env = {k: v for k, v in os.environ.items() if k != "RM_ROLE_UNIT"}
+        conductor_env["AGENT_SEAT"] = "BENCH"
+        with patch.dict(os.environ, conductor_env, clear=True):
+            _slots(5)
+            MC.close(STEVE, reason=REASON, ends_when=ENDS, per_ruling=HWS.CONDUCTOR_ACT, why="conductor hold")
+            _slots(0)
+            MC.lift(STEVE, per_ruling=HWS.CONDUCTOR_ACT, why="conductor lift")
+            assert _slots() == 5, "a Conductor lift puts slots_before back: %s" % _slots()
+            _slots(0)
+            MC.close(STEVE, reason=REASON, ends_when=ENDS, per_ruling=HWS.CONDUCTOR_ACT, why="conductor hold")
+            assert "slots_before" not in MC.rows()[0][0], MC.rows()
+            MC.lift(STEVE, per_ruling=HWS.CONDUCTOR_ACT, why="conductor lift")
+            assert _slots() == MC.SLOTS_USUAL, "a Conductor lift with no slots_before puts back the usual count: %s" % _slots()
+            db = sqlite3.connect(str(DB))
+            last = db.execute("SELECT per_ruling, owner_said FROM acts WHERE scope LIKE ? ORDER BY rev DESC LIMIT 1",
+                              ("%settings%",)).fetchone()
+            db.close()
+            assert last == (HWS.CONDUCTOR_ACT, None), "the slot restore is recorded as the Conductor's act: %s" % (last,)
     finally:
         _clean()
         _slots(6)
