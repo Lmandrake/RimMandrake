@@ -373,24 +373,34 @@ def t_exit_reads_a_repaired_scene_at_its_repair_commit():
 def t_visit_plan_reowes_a_check_the_ledger_refuses():
     """The next visit's check list (maturation.ingame_to_run) agrees with read_ingame_exit on the scene verdict ledger:
     a check whose earlier PASS is refused by scene_verdicts.exit_veto goes into to_run (with the ledger's refusal as
-    its reason), not counted. A clean ledger PASS, a check with no ledger line, and a Conductor-asserted check stay in
-    counted."""
+    its reason), not counted. A clean ledger PASS, a check with no ledger line, a Conductor-asserted check, and a
+    repaired check whose rerun at its repair commit reads PASS stay in counted."""
     import selftest_wrong_check_fixed_in_sitting as S
     M = S.M
     real_relate = M.BM.RR.relate
-    M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}}
+
+    def relate(root, mod, tests, last, new=None, **k):
+        def state(t):
+            old = (last.get(t) or {}).get("mod_sha")
+            return "touched" if new is not None and old != new and "ced1234abc" in (old, new) else "untouched"
+        return {"rows": {t: {"state": state(t)} for t in tests}}
+
+    M.BM.RR.relate = relate
     out = {}
     try:
-        for name, lines, asserted in (
-                ("clean", [run(LK.SUCCESS, build=S.SHA)], False),
-                ("tuned", [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")], False),
-                ("tainted", [run(LK.SUCCESS, build=S.SHA, tainted=True)], False),
-                ("held", [run(LK.UNRESOLVED, build=S.SHA), run(LK.SUCCESS, build=S.SHA)], False),
-                ("none", None, False),
-                ("asserted", [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")], True)):
+        for name, rows, lines in (
+                ("clean", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA)]),
+                ("tuned", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")]),
+                ("tainted", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA, tainted=True)]),
+                ("held", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.UNRESOLVED, build=S.SHA), run(LK.SUCCESS, build=S.SHA)]),
+                ("none", [S.row("c1"), S.row("c2"), S.row("c3")], None),
+                ("asserted", [dict(S.row("c1"), asserted={"by": M.CA.BY, "at": "2026-12-13T00:00:00Z", "why": "test"}),
+                              S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")]),
+                ("repaired", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
+                 [run(LK.MOD_FAILURE, build=S.SHA), run(LK.SUCCESS, build="ced1234abc")]),
+                ("repaired old only", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
+                 [run(LK.SUCCESS, build=S.SHA)])):
             N[0] += 1
-            rows = [dict(S.row("c1"), asserted={"by": M.CA.BY, "at": "2026-12-13T00:00:00Z", "why": "test"}) if asserted else S.row("c1"),
-                    S.row("c2"), S.row("c3")]
             r = S.visit("svp%d" % N[0], rows)
             if lines is not None:
                 S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines(lines))
@@ -399,10 +409,12 @@ def t_visit_plan_reowes_a_check_the_ledger_refuses():
             out[name] = (to_run, counted, why.get("c1", ""))
     finally:
         M.BM.RR.relate = real_relate
-    return (out["clean"][:2] == out["none"][:2] == out["asserted"][:2] == ([], ["c1", "c2", "c3"])
+    return (out["clean"][:2] == out["none"][:2] == out["asserted"][:2] == out["repaired"][:2] == ([], ["c1", "c2", "c3"])
             and out["tuned"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads ZERO" in out["tuned"][2]
             and out["tainted"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads ZERO" in out["tainted"][2]
-            and out["held"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads HELD" in out["held"][2]), out
+            and out["held"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads HELD" in out["held"][2]
+            and out["repaired old only"][:2] == (["c1"], ["c2", "c3"])
+            and "scene verdict ledger reads ZERO" in out["repaired old only"][2]), out
 
 
 

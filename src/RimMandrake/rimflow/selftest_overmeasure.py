@@ -430,11 +430,16 @@ def t_reloaded_segment_raises():
 
 def t_ledger_refused_pass_is_owed():
     """A check whose earlier PASS is refused by scene_verdicts.exit_veto (not Conductor-asserted) is owed, not OVER:
-    a brief listing it and a run executing it raise nothing, while a clean ledger PASS still raises OVER."""
+    a brief listing it and a run executing it raise nothing, while a clean ledger PASS or a Conductor-asserted prior
+    PASS still raises OVER."""
+    import conductor_assert as CA
+    v = "design/concepts/%s/version" % MOD
+    tainted_marks = {"overlay": "settings abcdef123456", "tainted": True,
+                     "stamps": ["EXPLORED", "SAVE_DIRTY", "TUNED"]}
     with Repo() as r:
-        v = "design/concepts/%s/version" % MOD
         tt_path = os.path.join(r.root, v, "test_table.json")
-        tt = json.load(open(tt_path, encoding="utf-8"))
+        with open(tt_path, encoding="utf-8") as fh:
+            tt = json.load(fh)
         tt["tests"]["B"].update(test_kind="A", tag_evidence="deterministic check on fixed map")
         write(r.root, v + "/test_table.json", json.dumps(tt))
         st = _baselined(r)
@@ -442,8 +447,7 @@ def t_ledger_refused_pass_is_owed():
                     "outcome": "SUCCESS", "receipt": "rcpt_1", "arm": "reference", "build_kind": "RELEASE",
                     "map_kind": "settlement"}
         # 1) Tainted/stamped run in scene_runs.jsonl -> ledger reads ZERO -> B is owed, brief & run raise nothing
-        rows(r.root, v + "/scene_runs.jsonl", [dict(base_run, overlay="settings abcdef123456", tainted=True,
-                                                    stamps=["EXPLORED", "SAVE_DIRTY", "TUNED"])])
+        rows(r.root, v + "/scene_runs.jsonl", [dict(base_run, **tainted_marks)])
         _, got_brief, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 2, "to_run": ["B"], "live_units": []}})
         c3 = bump(r.root, 3)
         visit(r.root, 2, [row("A", c3), row("B", c3)])
@@ -452,10 +456,33 @@ def t_ledger_refused_pass_is_owed():
         rows(r.root, v + "/scene_runs.jsonl", [dict(base_run, run="scn_2:run_2", receipt="rcpt_2", build=c3,
                                                     overlay="none", tainted=False, stamps=[])])
         _, got_clean_over, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 3, "to_run": ["B"], "live_units": []}})
-        check("ledger-refused-pass-is-owed",
-              not got_brief and not got_run and len(got_clean_over) == 1 and got_clean_over[0][0] == "brief"
-              and ": B;" in got_clean_over[0][1],
-              {"brief": got_brief, "run": got_run, "clean_over": got_clean_over})
+    # 3) Conductor-asserted prior PASS -> not owed by ledger refusal; brief & run executing untouched B still raise OVER
+    with Repo() as r2:
+        tt_path = os.path.join(r2.root, v, "test_table.json")
+        with open(tt_path, encoding="utf-8") as fh:
+            tt = json.load(fh)
+        tt["tests"]["B"].update(test_kind="A", tag_evidence="deterministic check on fixed map")
+        write(r2.root, v + "/test_table.json", json.dumps(tt))
+        visit(r2.root, 1, [row("A", r2.c2[:10]),
+                           row("B", r2.c2[:10], asserted={"by": CA.BY, "at": "2026-12-13T00:00:00Z", "why": "test"})])
+        st2 = {}
+        tick(r2.root, st2)
+        rows(r2.root, v + "/scene_runs.jsonl", [{
+            "rec": "run", "run": "scn_3:run_1", "scene": "B", "claim": "claim_b", "build": r2.c2[:10],
+            "outcome": "SUCCESS", "receipt": "rcpt_3", "arm": "reference", "build_kind": "RELEASE",
+            "map_kind": "settlement", **tainted_marks,
+        }])
+        _, got_asserted_brief, _ = tick(r2.root, st2, {MOD: {"stage": "in_game", "visit": 2, "to_run": ["B"], "live_units": []}})
+        c3 = bump(r2.root, 3)
+        visit(r2.root, 2, [row("A", c3), row("B", c3)])
+        _, got_asserted_run, _ = tick(r2.root, st2)
+    check("ledger-refused-pass-is-owed",
+          not got_brief and not got_run and len(got_clean_over) == 1 and got_clean_over[0][0] == "brief"
+          and ": B;" in got_clean_over[0][1]
+          and len(got_asserted_brief) == 1 and got_asserted_brief[0][0] == "brief" and ": B;" in got_asserted_brief[0][1]
+          and len(got_asserted_run) == 1 and got_asserted_run[0][0] == "run" and ": B;" in got_asserted_run[0][1],
+          {"brief": got_brief, "run": got_run, "clean_over": got_clean_over,
+           "asserted_brief": got_asserted_brief, "asserted_run": got_asserted_run})
 
 
 def main():
