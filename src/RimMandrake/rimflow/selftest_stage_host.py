@@ -448,11 +448,12 @@ STEVE_CFG = dict(CFG, host_games=["Steve1", "Steve2"], game_instances=["a", "b"]
 
 
 def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG, routes=None, refused=None,
-               ledger=True):
+               ledger=True, load=UNDER, items=None):
     """One live road-back fixer (an item that needs game-up; the mod's ledger is a pilot ledger) through the real
     `_execute_one`, with the work router's answer for Archmagi and for the host, and each game's lock, stood in.
     -> (what the launcher got, the row)."""
     got = {}
+    fix_items = list(items if items is not None else LIVE_ITEMS)
 
     def launch_brief(item, text, model, cap, seat="BENCH", env=None, host=None, **kw):
         got.update(item=item, text=text, env=dict(env or {}), host=host)
@@ -469,8 +470,8 @@ def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG,
         return {"brief": brief, "env": {}, "remote": k.get("remote")}
 
     SH._placed.clear()
-    row = {"mod": MOD, "aut": "fixer", "stage": "in_game", "cap": 10, "why": "x", "fix_item": LIVE_ITEMS[0],
-           "fix_items": list(LIVE_ITEMS), "fix_for": "exit", "pilot": pilot}
+    row = {"mod": MOD, "aut": "fixer", "stage": "in_game", "cap": 10, "why": "x", "fix_item": fix_items[0],
+           "fix_items": fix_items, "fix_for": "exit", "pilot": pilot}
     with Patch((AUT, "fixer_brief", lambda *a, **k: "# fixer"), (AUT, "pilot_brief", lambda *a, **k: "# pilot"),
                (AUT, "pilot_run_model", lambda r, m: m), (AUT, "open_road_back", lambda *a, **k: {}),
                (MD, "pilot_ledger", lambda root, mod: ledger),
@@ -479,7 +480,7 @@ def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG,
                (M, "ledger_needs", lambda root, ids: {i: "game-up" for i in ids}),
                (M, "game_takeable", lambda stage: True)):
         AUT._execute_one(TMP, cfg, {"mods": {MOD: {}}}, row, NOW, lambda *a, **k: (True, "filed"), launch_brief, set(),
-                         lambda item: (True, "pushed"), fx={"stage_host": reading(UNDER), "hand_route": hand_route,
+                         lambda item: (True, "pushed"), fx={"stage_host": reading(load), "hand_route": hand_route,
                                                             "bridge": lambda p, game="a": bridge[game]})
     return got, row
 
@@ -547,13 +548,27 @@ def t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too():
     drives a, a game of Archmagi". Pyrelands is no pilot-ledger mod, so `_execute_one` read its fixer as not live and
     never asked for a SteveDesktop game, while `_gate` (fixer_needs_game) and the launcher (the game pinned from the
     item's name) both treated it as a run on a game. One fact, one answer: a fixer whose items need the game is placed
-    by the live rule, with a pilot ledger or without."""
+    by the live rule, with a pilot ledger or without, even when Archmagi is at its load line and the item name carries
+    no IN_GAME_VISIT token."""
     free = {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}
+    held = {"a": FREE, "b": FREE, "stevedesktop": HELD, "stevedesktop.b": HELD}
+    plain = ["RIMMANDRAKE_RUN_PYRE_FIRE_CATCHES_THIRD_ON_RAIN_BUILD"]
     got, row = live_fixer(ARCH_CLOSED, free, STEVE_OK, ledger=False)
     got2, row2 = live_fixer(ARCH_OK, free, STEVE_OK, ledger=False)
+    got3, row3 = live_fixer(ARCH_CLOSED, free, STEVE_OK, ledger=False, load=AT_LINE, items=plain)
+    got4, row4 = live_fixer(ARCH_OK, free, STEVE_OK, ledger=False, load=AT_LINE, items=plain)
+    got5, row5 = live_fixer(ARCH_CLOSED, held, STEVE_OK, ledger=False, load=AT_LINE, items=plain)
     return ((got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE")) == ("stevedesktop", "a")
-            and got2.get("host") is None and "RM_GAME_INSTANCE" not in got2.get("env", {})), (
-        got.get("host"), got.get("env"), row.get("host_why"), got2.get("host"), row2.get("host_why"))
+            and got2.get("host") is None and "RM_GAME_INSTANCE" not in got2.get("env", {})
+            and (got3.get("host"), got3.get("env", {}).get("RM_GAME_INSTANCE")) == ("stevedesktop", "a")
+            and "## Your game: Steve1" in got3.get("text", "").splitlines()
+            and got4.get("host") is None and "RM_GAME_INSTANCE" not in got4.get("env", {})
+            and got5.get("host") is None and "RM_GAME_INSTANCE" not in got5.get("env", {})), (
+        got.get("host"), got.get("env"), row.get("host_why"),
+        got2.get("host"), row2.get("host_why"),
+        got3.get("host"), got3.get("env"), row3.get("host_why"),
+        got4.get("host"), row4.get("host_why"),
+        got5.get("host"), row5.get("host_why"))
 
 
 def t_a_waiting_live_fixer_says_why_it_was_not_placed():

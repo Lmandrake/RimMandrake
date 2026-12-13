@@ -3601,13 +3601,14 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     # the game the launcher pins from the item's name (detached_helper.run_game) places the run with that game: placed
     # elsewhere, the router refused it, "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop"
     # (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN)
-    hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=MD.DH.run_game(item, {})) if ok and not (
-        row.get("pilot") or live) else {}
-    steve_env = {}
     # one answer to "this fixer runs on a game": `live` above holds only for a pilot-ledger mod, while `_gate`
     # (fixer_needs_game) and the launcher's pin from the item's name treat every fixer on a game-up item as a run on a
-    # game. Pyrelands (no pilot ledger) read "Archmagi keeps it: it drives a" and was never offered a SteveDesktop game.
+    # game. Pyrelands (no pilot ledger) read "Archmagi keeps it: it drives a" and was never offered a SteveDesktop game,
+    # and a non-IN_GAME_VISIT game-up fixer on a non-pilot mod at Archmagi's load line went through offline placed_kw
+    # without RM_GAME_INSTANCE, steve_fixer_brief, or game-lock/router checks.
     on_game = row.get("pilot") or live or (row.get("aut") == "fixer" and fixer_needs_game(root, row, fx))
+    hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=MD.DH.run_game(item, {})) if ok and not on_game else {}
+    steve_env = {}
     if not hkw and ok and on_game:
         # a live fixer starts on a free SteveDesktop game when Archmagi cannot take it (the work router's wait for a
         # Claude slot, or no free game); a Test Pilot sitting never does (RIMMANDRAKE_FIND_OUT_WHETHER_A_LIVE_FIXER_MUST_STAY_ON)
