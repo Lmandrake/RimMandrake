@@ -447,7 +447,7 @@ CLOSED = "pinned machine Archmagi is closed: Archmagi: no free Claude slots"
 STEVE_CFG = dict(CFG, host_games=["Steve1", "Steve2"], game_instances=["a", "b"])
 
 
-def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG, routes=None):
+def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG, routes=None, refused=None):
     """One live road-back fixer (an item that needs game-up; the mod's ledger is a pilot ledger) through the real
     `_execute_one`, with the work router's answer for Archmagi and for the host, and each game's lock, stood in.
     -> (what the launcher got, the row)."""
@@ -455,6 +455,8 @@ def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG,
 
     def launch_brief(item, text, model, cap, seat="BENCH", env=None, host=None, **kw):
         got.update(item=item, text=text, env=dict(env or {}), host=host)
+        if refused:
+            return 1, "REFUSED: " + refused, None
         return 0, "DETACHED rm-detached-bench-l", "rm-detached-bench-l"
 
     def hand_route(item, model, env, host=None):
@@ -533,6 +535,16 @@ def t_a_live_fixer_waits_when_no_steve_game_or_route_is_open():
     return all(v[:3] == (LIVE_ITEMS[0], None, False) for v in out.values()), out
 
 
+def t_a_waiting_live_fixer_says_why_it_was_not_placed():
+    """2026-12-13 7:10 AM PST: with the placement code live and both SteveDesktop games held, the tick's line for
+    Pyrelands still read only "pinned machine Archmagi is closed: Archmagi: no free Claude slots": nobody could tell
+    from the screen whether the placement was tried. The wait line carries the placement's reason."""
+    held = {"a": FREE, "b": FREE, "stevedesktop": HELD, "stevedesktop.b": HELD}
+    got, row = live_fixer(ARCH_CLOSED, held, STEVE_OK, refused=CLOSED)
+    return (row.get("decision") == "launch_wait" and CLOSED in str(row.get("why"))
+            and "no SteveDesktop game is free" in str(row.get("why"))), (row.get("decision"), row.get("why"))
+
+
 def t_a_test_pilot_sitting_stays_on_archmagi():
     """A Test Pilot sitting keeps this machine's games (stage-host page): never placed, even when Archmagi refuses it."""
     routes = []
@@ -596,7 +608,8 @@ def main():
                  t_a_router_route_places_the_run_with_its_account, t_a_reused_route_binds_the_machines_live_login,
                  t_a_live_fixer_goes_to_a_free_steve_game_when_archmagi_cannot_take_it,
                  t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game,
-                 t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_test_pilot_sitting_stays_on_archmagi,
+                 t_a_live_fixer_waits_when_no_steve_game_or_route_is_open, t_a_waiting_live_fixer_says_why_it_was_not_placed,
+                 t_a_test_pilot_sitting_stays_on_archmagi,
                  t_a_hand_route_names_the_steve_game_of_its_host]
         bad = 0
         for t in tests:

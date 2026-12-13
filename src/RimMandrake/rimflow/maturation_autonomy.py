@@ -3663,6 +3663,8 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
                    "defect: no fault, no try spent); the next tick names it again: %s" if name_refusal(full) else
                    "the %s launch waits on a cause that ends by itself (no fault, no try spent); the next tick tries it "
                    "again: %s") % (row["aut"], text))
+        if row.get("host_why"):     # a waiting live fixer says whether a SteveDesktop game was tried, and why not
+            row["why"] += "; placement: %s" % row["host_why"]
     elif transient(full) and tries_left(cfg, row["mod"], tries):
         row.update(decision="launch_retry", why="the %s launch failed on a transient fault (try %d of %d), the next "
                    "tick tries it again: %s" % (row["aut"], tries, tries_most(cfg, row["mod"]), text))
