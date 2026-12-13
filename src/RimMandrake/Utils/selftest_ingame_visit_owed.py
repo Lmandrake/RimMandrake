@@ -651,6 +651,84 @@ def t_far_whole_job_is_busy():
               % (how, host or "no host", expected, got, r.get("decision"), r.get("live"), r.get("far_live")))
 
 
+def t_game_queue_is_driven():
+    """2026-12-13 1:34 and 9:34 AM UTC: ExplosiveKnockback visit 2 (2 checks) and LeaningScrub visit 1 (80 checks) owed
+    bridge checks at decision `bridge_held`: no game was free (ArchBig held by the WreckedMachines driver, ArchSmall by the
+    DirectSun rehearsal, Steve1 and Steve2 by live visits), and INGAME_VISIT_NO_DRIVER rang "no driver" at 30 and 33 min,
+    reopening OPS_INGAME_VISIT_DRIVE_DPOF twice in a day on a capacity wait that two Operations runs found real and not
+    worth the touch. A visit the tick holds because every game it tried is taken has a driver, the tick, which launches it
+    when a game frees (the row's games_full names the games it tried). A bridge_held row with no games tried (a pinned
+    game that is not this machine's) still waits; a visit starved in the game queue stays the no-progress clock's."""
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="bridge_held", games_full=["ArchBig", "ArchSmall"],
+                                   why="no game is free: ArchBig: driven by rm-x; ArchSmall: NOT TAKEABLE")
+    p = waited(rd, 60)
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "queued"
+          and (p.get("x") or {}).get("queued") == "FlowWorks",
+          "game-queue-is-driven: a visit held with every tried game taken reads 0 queued naming FlowWorks (%s/%s/%r)"
+          % (state(p), p.get("v"), (p.get("x") or {}).get("queued")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="bridge_held", why="pinned game 'z' is not an Archmagi game for claude")
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "game-queue-is-driven: a bridge_held row that tried no game still waits (%s/%s)" % (state(p), p.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="bridge_held", games_full=["ArchBig"], visit=1)
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "game-queue-is-driven: a bridge_held row of another visit leaves this visit waiting (%s/%s)"
+          % (state(p), p.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="bridge_held", games_full=["ArchBig", "ArchSmall"])
+    (OW.ops_dir() / OW.VISIT_PROGRESS).unlink(missing_ok=True)
+    s0 = OW.ingame_visit_stuck(NOW, dict(rd, at=OW.iso(NOW)))
+    s = OW.ingame_visit_stuck(NOW + 7200, dict(rd, at=OW.iso(NOW + 7200)))
+    check(s0.get("v") == 0 and (s.get("x") or {}).get("state") == "owed" and abs(s.get("v", -1) - 2.0) < 0.01,
+          "game-queue-is-driven: the no-progress clock still counts a visit in the game queue (%s/%s)"
+          % ((s.get("x") or {}).get("state"), s.get("v")))
+
+
+def t_queued_whole_job_is_driven():
+    """2026-12-13 2:44 AM PST: GimmeSomeSlack visit 3 owed 13 bridge checks at decision `live`: its steward whole job
+    RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_THREE_FAILURES_RUN_TWO (Gemini) sat in codex_lane state `queued` (Archmagi load
+    20.6 over its 17.5 line, no Gemini sign-in on SteveDesktop). The tick booked it as the mod's ledger run
+    `whole-job:<item>` and counted it live; the alarm probed systemd for that name, read it not found, and called the
+    visit undriven. A whole job the lane holds queued is driven by the lane, which sends it when a machine has room: the
+    row's whole_queued names it, and the point reads 0 queued. Once the lane no longer holds it queued, the name is probed
+    as before."""
+    run = subprocess.run
+    real = MD.read_state
+    iid = "RIMMANDRAKE_ROUTE_FLOWWORKS_SELFTEST_QUEUED_WHOLE_JOB"
+    unit = "whole-job:" + iid
+
+    def probe(cmd, **kw):
+        if cmd[0] == "systemctl":
+            return subprocess.CompletedProcess(cmd, 4, "", "Unit %s.service could not be found.\n" % unit)
+        return run(cmd, **kw)
+
+    def with_run(p):
+        st = real(p)
+        st.setdefault("mods", {}).setdefault("FlowWorks", {})["ledger_runs"] = [
+            {"unit": unit, "item": iid, "at": NOW - 600}]
+        return st
+
+    for lane_state, expected in (("queued", "queued"), (None, "waiting")):
+        rec = {"state": lane_state, "direct": True, "whole": True, "mod": "FlowWorks", "provider": "gemini",
+               "queued_at": NOW - 600}
+        ws = {"items": {iid: rec} if lane_state else {}, "fleet": []}
+        with patch.object(MD, "read_state", side_effect=with_run):
+            rd = dispatch(fx={"whole_state": ws})
+        r = rd["mods"]["FlowWorks"]
+        with patch.object(subprocess, "run", side_effect=probe):
+            p = waited(rd, 60)
+        check(unit in (r.get("live") or []) and p.get("m") == "MEASURED" and state(p) == expected
+              and (expected != "queued" or (p.get("v") == 0 and (p.get("x") or {}).get("queued") == "FlowWorks"))
+              and (expected != "waiting" or p.get("v") == 60),
+              "queued-whole-job-is-driven: a whole job the lane reads %r: expected %s, got %s/%s (row %s, live %s, "
+              "whole_queued %s)" % (lane_state, expected, state(p) or p.get("m"), p.get("v"), r.get("decision"),
+                                    r.get("live"), r.get("whole_queued")))
+
+
 def main():
     t_only_owed_bridge_checks_wait()
     t_either_game_driving_the_mod_is_busy()
@@ -679,6 +757,11 @@ def main():
         t_far_whole_job_is_busy()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "t_far_whole_job_is_busy raised %s: %s" % (type(e).__name__, e))
+    for t in (t_game_queue_is_driven, t_queued_whole_job_is_driven):
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+            check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
     for t in (t_visit_stuck_clock, t_visit_stuck_quiet_resets, t_visit_stuck_unmeasured):

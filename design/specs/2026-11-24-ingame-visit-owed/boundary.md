@@ -1,6 +1,7 @@
 # BOUNDARY: an in-game visit owed a driver
 
-Code: `ingame_testq` and `far_live` in `src/RimMandrake/rimflow/maturation_dispatch.py`, `c_maturation`,
+Code: `ingame_testq`, `far_live`, `queued_whole_jobs` and the `games_full` of `decide_ingame` in
+`src/RimMandrake/rimflow/maturation_dispatch.py`, `c_maturation`,
 `far_run` and `ingame_visit_owed` in `src/RimMandrake/Utils/ops_watch.py`, and the target in
 `src/RimMandrake/Utils/ops_watch_rules.json`.
 Item: `RIMMANDRAKE_WATCH_INGAME_VISIT_OWED_NO_DRIVER_UNSEEN`.
@@ -63,6 +64,23 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   no-progress clock's (`visit-stuck-clock` still counts the visit). Why: ExplosiveKnockback visit 1 owed 12 bridge
   checks on 2026-12-11 while the tick waited for the pointer (55c637c1e37b, behind reds on main) to pass the repair's
   fix 1ab9430c639e; the ended repair unit read inactive, and the alarm rang "no driver" at 32 min.
+- **game-queue-is-driven.** A visit whose dispatch row reads decision `bridge_held` for that visit, with `games_full`
+  naming the games the tick tried and found taken (`decide_ingame` writes it only when it tried at least one game),
+  has a driver: the tick launches it when one of those games frees. With nothing else waiting the point reads measured
+  zero `queued`, naming the mod. A `bridge_held` row that tried no game (a pinned game that is not this machine's) still
+  waits. A game that never frees stays the no-progress clock's (`visit-stuck-clock` still counts the visit). Why:
+  ExplosiveKnockback visit 2 (2 checks) and LeaningScrub visit 1 (80 checks) rang "no driver" at 33 and 30 min on
+  2026-12-13 while ArchBig, ArchSmall, Steve1 and Steve2 were all held by live runs; two Operations runs found each ring
+  a true capacity wait that no Work run could move.
+- **queued-whole-job-is-driven.** A dispatch-named unit that is a whole job the lane holds `queued` for a machine with
+  room (the row's `whole_queued`, from `maturation_dispatch.queued_whole_jobs`: the codex_lane record reads `queued`,
+  and the tick booked the run as `whole-job:<item>` or the record's unit) is driven by the lane, which sends it when a
+  host has room; no systemd holds it yet, so it is not probed. With no other named unit the point reads measured zero
+  `queued`; another named unit is probed as before, and an active one reads `busy`. A whole job the lane no longer
+  holds queued is probed as in `live-pipeline-visit-is-busy`. Why: GimmeSomeSlack visit 3 owed 13 bridge checks on
+  2026-12-13 while its steward's Gemini job `RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_THREE_FAILURES_RUN_TWO` sat
+  queued (Archmagi load 20.6 over its 17.5 line, no Gemini sign-in on SteveDesktop); the alarm probed systemd for
+  `whole-job:<item>`, read it not found, and called the visit undriven.
 - **could-not-look-is-unmeasured.** An incomplete, stale or unreadable dispatch reading, or unreadable lock state
   when work is owed, reads UNMEASURED. The lock and unit queries share a 250 ms budget and use only the time left
   on the sense beat.

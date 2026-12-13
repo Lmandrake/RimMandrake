@@ -4254,8 +4254,10 @@ def ingame_visit_owed(now, rd, last, rules):
     """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
     planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
     by the tick: with nothing else waiting it reads 0 `queued`, and so does a visit it holds `repairing` until the
-    verified pointer holds its repair's fix (maturation_dispatch.landing_wait). A named unit that runs on another host (`far_run`,
-    or a whole job in the row's far_live: maturation_dispatch.far_live) is a driver."""
+    verified pointer holds its repair's fix (maturation_dispatch.landing_wait), one it holds `bridge_held` with every game it
+    tried taken (the row's games_full), and one whose named unit is a whole job the lane holds queued (the row's
+    whole_queued: maturation_dispatch.queued_whole_jobs). A named unit that runs on another host (`far_run`, or a whole job in
+    the row's far_live: maturation_dispatch.far_live) is a driver."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
     if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
@@ -4333,12 +4335,27 @@ def ingame_visit_owed(now, rd, last, rules):
             del waiting[mod]
             queued.append(mod)
             continue
+        if row.get("decision") == "bridge_held" and row.get("games_full"):
+            # every game the tick tried is held: it launches when one frees, so the tick is the driver. A game that
+            # never frees starves it: ingame_visit_stuck's (ExplosiveKnockback and LeaningScrub rang "no driver" on
+            # 2026-12-13 with ArchBig, ArchSmall, Steve1 and Steve2 all held by live runs)
+            del waiting[mod]
+            queued.append(mod)
+            continue
         if row.get("decision") == "launched" and _obj(row.get("launch")).get("rule") == "decide_ingame":
             live = live + [row.get("unit")]
         # a gate that waits on a run names that unit in waits_on, not in live: its zero-token rerun or deploy, or a run
         # that writes the mod's files and was placed on no mod (decide_ingame's visit_writers, a fast add). The unit is
         # the driver of the wait (a rerun ran 5325 s; the alarm called such a wait "no driver")
         live = live + re.findall(r"(?<![A-Za-z0-9._-])(rm-[A-Za-z0-9._-]+)", str(row.get("waits_on") or ""))
+        lane_queued = set(row.get("whole_queued") or ()) & set(live)
+        live = [name for name in live if name not in lane_queued]
+        if lane_queued and not live:
+            # a whole job the lane holds queued for a machine with room: the lane sends it, so it is the driver; no
+            # systemd holds it yet (GimmeSomeSlack visit 3's steward Gemini job, 2026-12-13, read "not found")
+            del waiting[mod]
+            queued.append(mod)
+            continue
         if live:
             import role_launch
             import run_alive
@@ -4348,6 +4365,9 @@ def ingame_visit_owed(now, rd, last, rules):
                      for name in live if isinstance(name, str) and name}
             if "active" in lives.values():
                 del waiting[mod]
+            elif lane_queued:
+                del waiting[mod]
+                queued.append(mod)
             elif "unknown" in lives.values() or any(not isinstance(name, str) or not name for name in live):
                 return U("%s: could not read the life of an in-game run (%s)" % (mod, live), unit)
     if not waiting:

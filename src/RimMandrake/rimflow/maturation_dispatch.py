@@ -1146,6 +1146,23 @@ def far_live(f):
             and e["unit"] in (f.get("live_units") or ()) and _GN.machine(e.get("host") or "Archmagi") != here]
 
 
+def queued_whole_jobs(f):
+    """-> the live units of facts `f` that are whole jobs the lane holds `queued` for a machine with room: the ledger run
+    booked as `whole-job:<item>` (own_live counts it live, as it has no run record) or the unit the record names. The lane
+    sends it when a host has room, so the in-game alarm reads a queue, not a missing driver (ops_watch
+    ingame_visit_owed; GimmeSomeSlack visit 3 rang "no driver" on 2026-12-13 while its steward's Gemini job sat queued
+    behind Archmagi's load line)."""
+    live = set(f.get("live_units") or ())
+    out = []
+    for e in f.get("whole_queued") or ():
+        if not isinstance(e, dict):
+            continue
+        for u in (e.get("unit"), "whole-job:%s" % e.get("item") if e.get("item") else None):
+            if u and u in live and u not in out:
+                out.append(u)
+    return out
+
+
 def live_unit_facts(runs, beside=()):
     """-> {"live_units", "lane_units", "id_units", "non_claude_units"} of a mod's placed runs
     (maturation_now.runs_for_mods). live_units: the live runs placed on the mod, but a lane run beside its files.
@@ -2773,6 +2790,9 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             far = far_live(f)
             if far:
                 row["far_live"] = far
+            queued = queued_whole_jobs(f)
+            if queued:
+                row["whole_queued"] = queued
         if f.get("version"):
             row["version"] = f["version"]
         rows.append(row)
@@ -6381,6 +6401,8 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         whys = left + whys + list(cfg.get("_unplaced") or [])
         if not game:
             pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
+            if games:
+                row["games_full"] = [_GN.show(g) for g in games]    # a game queue the tick drives (game-queue-is-driven)
             put("bridge_held", "%s%sno Archmagi game is free: %s" % (
                 pin_note, "WAITS FOR %s, full list (%s): " % (_GN.show("a"), ", ".join(full)) if full else "",
                 "; ".join(whys)))
@@ -6472,6 +6494,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     whys = left + whys + list(cfg.get("_unplaced") or [])   # a live driver that no lock places is said, never defaulted
     if not game:
         pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
+        if games:
+            # every game it tried is taken: the tick launches when one frees, so the in-game alarm reads a queue, not a
+            # missing driver (ops_watch.ingame_visit_owed; boundary 2026-11-24-ingame-visit-owed, game-queue-is-driven)
+            row["games_full"] = [_GN.show(g) for g in games]
         put("bridge_held", "%s%sno game is free: %s; %s" % (
             pin_note, "WAITS FOR %s, full list (%s): " % (_GN.show("a"), ", ".join(full)) if full else "",
             "; ".join(whys), steve_takes(f, mod, drv)))
@@ -9041,8 +9067,10 @@ def reading(cfg, rows, now):
                                                        "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
                                                        "launch", "pipeline_paused", "build_provider",
                                                        "steward_provider", "blind_provider", "in_game_provider",
-                                                       "stopped", "landing", "far_live")
-                                if k not in ("non_claude_live", "stopped", "landing", "far_live") or r.get(k)}
+                                                       "stopped", "landing", "far_live", "whole_queued",
+                                                       "games_full")
+                                if k not in ("non_claude_live", "stopped", "landing", "far_live", "whole_queued",
+                                             "games_full") or r.get(k)}
                      for r in rows}}
 
 

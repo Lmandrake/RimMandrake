@@ -266,6 +266,22 @@ def main():
                     and _GN.show("b") in why)
         chk(t_both_unavailable, "a driven by a live run and b held: nothing launches, and the line says why for each game")
 
+        def t_games_full_named():
+            """game-queue-is-driven (design/specs/2026-11-24-ingame-visit-owed/boundary.md): a visit held because every
+            game the tick tried is taken names those games in its row's games_full, which the in-game alarm reads as a
+            queue the tick drives (ExplosiveKnockback and LeaningScrub rang "no driver" on 2026-12-13 with all four
+            games held by live runs); a launched visit names none"""
+            reset()
+            world["held"].update(a="held by OTHER", b="held by OTHER")
+            rd[0] = tick(dict(two, advancing=["Pyrelands"]))
+            row = rd[0]["mods"]["Pyrelands"]
+            held = dec(rd[0]) == "bridge_held" and row.get("games_full") == [_GN.show("a"), _GN.show("b")]
+            reset()
+            rd[0] = tick(dict(two, advancing=["Pyrelands"]))
+            return held and dec(rd[0]) == "launched" and not rd[0]["mods"]["Pyrelands"].get("games_full")
+        chk(t_games_full_named, "every game taken: the bridge_held row names the games it tried in games_full; a "
+                                "launched row names none")
+
         def t_single_game_setting():
             reset()
             world["runs"]["PyrelandsTwin"] = other_live
