@@ -222,11 +222,12 @@ def t_a_fresh_deploy_keeps_its_game_for_one_tick(w):
     earlier in the list started a new deploy on the game where another mod's deploy had just ended, and that hold made
     the ended deploy stale: 13 deploy units in 17 minutes and no visit."""
     plant_fresh_deploy(w, F, "a")
-    rd, _ = w.tick(0, game_instances=["a"])
-    check(not [x for x in w.started if x["game"] == "a"],
-          "a-fresh-deploy-keeps-its-game-for-one-tick: the other mod starts no deploy on it (%s; units %s)" % (
-              dec(rd), w.started))
+    rd, _ = w.tick(0, game_instances=["a"], host_games=[])
     st = MD.read_state(os.path.join(w.sd, "state.json"))
+    check(not [x for x in w.started if x["game"] == "a"] and not w.launches()
+          and not st["mods"].get(P, {}).get("ingame_auto") and "goes first" in str(rd["mods"][P]),
+          "a-fresh-deploy-keeps-its-game-for-one-tick: the other mod waits with its cause and starts no deploy (%s; units %s)" % (
+              dec(rd), w.started))
     at = st["mods"][F]["game_deploy"].get("ended")
     check(at is not None and MD.game_deploy_first(st, at, [P, F]) == {"a": F}
           and MD.game_deploy_first(st, at + 60, [P, F]) == {} and MD.game_deploy_first(st, at, [P]) == {},
@@ -237,6 +238,10 @@ def t_a_fresh_deploy_keeps_its_game_for_one_tick(w):
     check(left[0] == ["b"] and len(left[1]) == 1 and "goes first" in left[1][0]
           and MD.deploy_first_games({"_deploy_first": {"a": F}}, F, ["a", "b"]) == (["a", "b"], []),
           "...the wait names the mod whose visit goes first, and that mod keeps the game (%s)" % (left,))
+    rd2, _ = w.tick(60, game_instances=["a"], host_games=[])
+    check(dec(rd2) == "live" and len(w.started) == 1 and w.started[0]["game"] == "a",
+          "...and on the next tick, if that mod did not launch, the game opens again (%s; units %s)" % (
+              dec(rd2), w.started))
 
 
 def t_a_fresh_deploy_leaves_the_other_games_open(w):
