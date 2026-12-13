@@ -14,8 +14,8 @@ already live there are not touched. Page: design/specs/2026-12-12-machine-closed
   python3 src/RimMandrake/rimflow/machine_closed.py open SteveDesktop --said "<his words>"
   ... close|open ... --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"   (Conductor window only)
 
-A store with no row yet closes nothing; the first `close` writes the row itself. A store that cannot be read closes the
-machine (COULD NOT LOOK): a hold that cannot be read is never read as open.
+A store with no row yet or a store that cannot be read closes the machine (COULD NOT LOOK: no reader falls back to a
+default); the first `close` writes the row itself. A hold that cannot be read is never read as open.
 """
 import argparse
 import datetime
@@ -79,7 +79,7 @@ def show_lines(p=None):
     return list(closed_texts(p).values())
 
 
-def _set(nxt, said, per_ruling, why, p, now_text):
+def _set(nxt, said, why, p, now_text):
     import control_settings as S
     S.set_values({NAME: nxt}, why.strip() if not (isinstance(said, str) and said.strip()) else now_text,
                  owner_said=said.strip() if isinstance(said, str) and said.strip() else None,
@@ -109,7 +109,7 @@ def close(machine, reason, ends_when, said=None, per_ruling=None, why=None, p=No
            "date": today or datetime.date.today().isoformat()}
     row.update({"said": said.strip()} if his else {"per_ruling": HWS.CONDUCTOR_ACT, "why": why.strip()})
     nxt = [r for r in _current(p) if r["machine"] != m] + [row]
-    _set(nxt, said, per_ruling, why or "", p, "machine_closed close %s: %s" % (m, (said or "").strip()))
+    _set(nxt, said, why or "", p, "machine_closed close %s: %s" % (m, (said or "").strip()))
     return row
 
 
@@ -121,7 +121,7 @@ def lift(machine, said=None, per_ruling=None, why=None, p=None, env=None):
     gone = [r for r in cur if r["machine"] == m]
     if not gone:
         raise KeyError("%s is not closed" % m)
-    _set([r for r in cur if r["machine"] != m], said, per_ruling, why or "", p,
+    _set([r for r in cur if r["machine"] != m], said, why or "", p,
          "machine_closed open %s: %s" % (m, (said or "").strip()))
     return gone[0]
 

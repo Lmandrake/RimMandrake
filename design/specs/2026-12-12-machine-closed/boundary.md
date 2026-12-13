@@ -29,7 +29,7 @@ control store; no machine is touched).
 
 - **a_closed_machine_takes_no_new_launch.** With SteveDesktop in `machine_closed.machines`, a route request that has
   room on SteveDesktop only is refused with the reason, and the refusal names the machine, the reason and the end
-  condition. A request with room on Archmagi goes to Archmagi. With the list empty (or no row yet) the same requests
+  condition. A request with room on Archmagi goes to Archmagi. With the list empty the same requests
   place as before. Every provider and class is closed: Claude, Codex and Gemini, a judge look, a fresh read and a hand
   launch.
 - **a_pin_on_a_closed_machine_waits.** A request pinned to SteveDesktop, and a request pinned to a game that lives on
@@ -50,8 +50,9 @@ control store; no machine is touched).
 - **a_closed_machine_shows_in_pipe_show.** `./pipe show` (and so `./now`, which prints it) carries one line while a
   machine is closed, naming the machine, the reason, who said it, the end condition and the lift command; with none
   closed it carries no line.
-- **a_store_that_cannot_be_read_closes_it.** An unreadable store closes SteveDesktop with a COULD NOT LOOK wording; a
-  store with no row yet closes nothing. A hold that cannot be read is never read as open.
+- **a_store_that_cannot_be_read_closes_it.** An unreadable store or a store with no row yet (`SettingMissing`, since no
+  reader falls back to a default) closes SteveDesktop with a COULD NOT LOOK wording. A hold that cannot be read is never
+  read as open.
 
 ## DOES NOT SURVIVE (not promised)
 
