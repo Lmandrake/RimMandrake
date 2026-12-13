@@ -13213,3 +13213,12 @@ Outcome: CLEAN
 - what: Read updated bytes of `selftest_visit_first.py` (1,157 lines) at `54f50370d0` beside `design/specs/2026-11-28-visit-first/boundary.md`. Verified all 24 `t_*` tests are wired in `main()`, including `t_dead_jsonl_helper_removed`. `boundary_check.py` covers 20 of 20 promises, and `style_door.py` reads `RESULT: GREEN`. `selftest_visit_first.py` passed `PASS (0 failed)` standalone and under foreign env. No broken promise, test gap, wrong claim, live write, or waste found. Marked clean (`RESULT: 0 left of 2674 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec 13 13:28:30 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `879c31d6c -> 074faaa71`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2674 matched`: `src/RimMandrake/rimflow/selftest_visit_first.py`, `design/specs/2026-12-01-stages-are-report-cards/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
