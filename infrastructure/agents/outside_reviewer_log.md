@@ -13151,3 +13151,12 @@ Outcome: CLEAN
 - what: Read both boundary pages and both registration JSON files whole beside `selftest_stage_six_pauses.py`, `selftest_carry_stopped_visit.py`, `maturation_dispatch.py`, `left_open_continue.py`, `detached_helper.py`, `maturation_now.py`, and `list_dispatch.py`. `boundary_check.py` covers 8 of 8 and 7 of 7 promises, and `style_door.py` reads `RESULT: GREEN`. `selftest_stage_six_pauses.py` and `selftest_carry_stopped_visit.py` both passed `ALL PASS` standalone and under foreign env. Verified both JSON registrations load cleanly through `shared_lists`. No broken promise, test gap, wrong claim, live write, or waste found. Marked all four clean (`RESULT: 0 left of 2671 matched`).
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE list-dispatch-and-updated-selftests (5 files)   Sun Dec 13 12:43:05 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py, src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/rimflow/selftest_fresh_reader.py, src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md
+- result: CLEAN
+- what: Read all five updated files at `c76f4fe6e9` beside their boundary pages. Verified every `t_*` test is wired in `main()` across all four selftests (`114`, `45`, `7`, and `109` tests). `boundary_check.py` covers 97 of 97, 6 of 6, 88 of 88, and 35 of 35 promises, and `style_door.py` reads `RESULT: GREEN` on all five files. `selftest_fresh_reader.py` passed `ALL PASS (7)` and `--mutants`, `selftest_account_plan.py` passed with `0 FAIL`, `selftest_control_settings.py` passed 45 settings promises, and `selftest_list_dispatch.py` passed `PASS (0 fail)`. No broken promise, test gap, wrong claim, live write, or waste found. Marked all five clean (`RESULT: 0 left of 2671 matched`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
