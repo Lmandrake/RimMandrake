@@ -238,6 +238,9 @@ def t_worker_attempt_heals_missing_wsl_interop():
 def t_testcentre_env_exports_live_wsl_interop_when_unset():
     tmp = tempfile.mkdtemp(prefix="steve_interop_env_")
     flag, wsl, proc, socks = _make_fake_wsl(tmp)
+    # Symlink with pid > 2 and live /proc/<pid> must be skipped in favor of non-symlink 597_interop
+    os.symlink(os.path.join(wsl, "2_interop"), os.path.join(wsl, "100_interop"))
+    os.makedirs(os.path.join(proc, "100"))
     script = os.path.join(REPO, "infrastructure", "stevedesktop", "testcentre_env.sh")
     try:
         base_env = {
@@ -251,7 +254,7 @@ def t_testcentre_env_exports_live_wsl_interop_when_unset():
         def run_env(extra):
             env = dict(base_env)
             env.update(extra)
-            r = subprocess.run(["bash", "-c", '. "%s"; printf "%%s" "${WSL_INTEROP:-}"' % script],
+            r = subprocess.run(["bash", "-c", '. "%s"; bash -c \'printf "%%s" "${WSL_INTEROP:-}"\'' % script],
                                env=env, capture_output=True, text=True, check=False)
             return r.returncode, r.stdout
 
@@ -315,9 +318,7 @@ def t_invalid_class_recognizes_wsl_interop_invalid_arg():
     load_res = {
         "outcome": "INVALID",
         "cause": "LOAD",
-        "note": ("exit 1): /mnt/c/Program Files/Python313/python.exe: Invalid argument): whole-list swap\n"
-                 "BLIND: the process list did not answer (exit 1): "
-                 "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe: Invalid argument"),
+        "note": "exit 1): /mnt/c/Program Files/Python313/python.exe: Invalid argument): whole-list swap",
         "rows": [],
     }
     done_res = {"outcome": "DONE", "cause": None, "note": "", "rows": []}
