@@ -3775,7 +3775,8 @@ def _read_next(st, iids, runs):
         return
     import left_open_continue as LOC
     import model as LM
-    evs = [e for e in LM.read() if e.get("id") in set(i for i, _ in need) and e.get("event") == "note"]
+    ids = {i for i, _ in need}
+    evs = [e for e in LM.read() if e.get("id") in ids and e.get("event") == "note"]
     for i, a in need:
         n = LOC.last_left_open(evs, i, a.get("at") or 0)
         a["next"] = str(n.get("text")) if n else None
@@ -4398,18 +4399,20 @@ def onboard_facts_safe(fn):
         return {"could_not_look": "%s: %s" % (type(e).__name__, _one(e, 300))}
 
 
-def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=None):
+def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=None, ref=None, ended=None):
     """-> work_bundle.onboard_homes over the open old tickets of the ledger, with `items` ({id: {"title", "state"}}) for
     the brief. A ticket is left out, with its reason, under a live lease or a launched run's lapsed one
     (work_bundle.lease_hold), with a wait ahead, blocked or waiting on an
-    open item, `pipe off`, held by the owner, refused by a bundle since its last other event, or in a live bundle."""
+    open item, `pipe off`, held by the owner, refused by a bundle since its last other event, or in a live bundle.
+    ref, ended: gather's own WB.refusals and WB.ended_runs of this tick's ledger, when it read them (else read here)."""
     import model as LM
     import mod_work as MW
     import work_bundle as WB
     old = {i: x for i, x in open_.items() if not (ordered.get(i) or {}).get("kind_bundle") and WB.is_old(x)}
-    evs = LM.read()
-    ref = WB.refusals(evs)
-    ended = WB.ended_runs(evs)
+    if ref is None or ended is None:
+        evs = LM.read()
+        ref = WB.refusals(evs) if ref is None else ref
+        ended = WB.ended_runs(evs) if ended is None else ended
     busy = {}
     for b in bundles.values():
         if b.get("state") in WB.LIVE_STATES:
@@ -4584,6 +4587,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
     vfw = None      # visit_first.Waits, made at the first mod ticket (the visit goes first)
     import work_bundle as WB_
     ended = None    # the units whose end note is on the ledger (work_bundle.ended_runs), read at the first doing item
+    ref = None      # the bundle refusals (work_bundle.refusals), read with the join candidates; onboard_facts reuses both
     for iid, x in open_.items():
         acc = None
         kf = kind_facts(x, op.owner_answer.get(iid), op.shape_stamp.get(iid))
@@ -4779,7 +4783,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         onboard = {"could_not_look": "the run records or the work-bundle store could not be read (%s)" % recent}
     else:
         onboard = onboard_facts_safe(lambda: onboard_facts(
-            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=pauses))
+            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=pauses, ref=ref, ended=ended))
     _read_next(st, ordered, runs or {})
     paused = _paused(now)
     go, extra_gates = [], []

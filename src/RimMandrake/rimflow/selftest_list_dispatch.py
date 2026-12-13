@@ -4110,13 +4110,46 @@ def t_scan_game_pause_has_one_decider():
 
 
 
+def t_scan_gather_scans_the_ledger_once_per_question():
+    """One gather asks the ledger's refusals and ended runs once each (onboard_facts takes gather's answers), and
+    _read_next builds its id set once, not once per ledger event. Measured 2026-12-13 on Archmagi's ledger (115,271
+    events): the second WB.refusals + WB.ended_runs cost 0.15 s a tick."""
+    import model as LM
+    import work_bundle as WB
+    ld = LD()
+    _, gather = _game_world(None, extra={'RIMMANDRAKE_SCAN_DOING_ONE': ('pipeline:list', 'a doing ticket', 'cmd:false',
+                                                                      '2026-11-01T00:00:00Z')})
+    with patch.object(WB, 'refusals', wraps=WB.refusals) as ref, \
+         patch.object(WB, 'ended_runs', wraps=WB.ended_runs) as ended, \
+         patch.object(ld, 'host_facts', return_value={}):
+        gather()
+        counts = (ref.call_count, ended.call_count)
+    chk(lambda: counts[0] <= 1 and counts[1] <= 1,
+        'one gather reads refusals and ended runs at most once each; observed %s' % (counts,))
+    need_ids = []
+    real_set = set
+
+    class CountingSet(set):
+        def __init__(self, *a):
+            need_ids.append(1)
+            real_set.__init__(self, *a)
+    st = {'items': {'A': {'attempts': [{'unit': 'u1', 'at': 1.0}]}}}
+    evs = [{'id': 'B', 'event': 'note', 'text': 'x', 'ts': '2026-11-01T00:00:00Z'}] * 50
+    with patch.object(LM, 'read', return_value=evs), patch('builtins.set', CountingSet):
+        ld._read_next(st, ['A'], {'A': {'ended': ['u1']}})
+    chk(lambda: len(need_ids) <= 2, '_read_next builds its id set once, not once per event (%d sets for 50 events)'
+        % len(need_ids))
+
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_game_pause_has_one_decider,
+    for t in (t_scan_gather_scans_the_ledger_once_per_question,
+              t_scan_game_pause_has_one_decider,
               t_scan_pause_reads_once_per_gather,
               t_scan_failed_bundle_members_wait,
               t_scan_judge_word_boundaries,
