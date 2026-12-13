@@ -1,3 +1,5 @@
 A modcheck run under waitalive needs its variables carried into the Windows python.exe by WSLENV inside the job (env WSLENV=$WSLENV:MODCHECK_KEEP_MODLIST MODCHECK_KEEP_MODLIST=1 python.exe ...): without it modcheck composed its own list and wrote ModsConfig under the running game (WreckedMachines visit 1, 2026-12-13). A game-repair or other lock-checked tool under waitalive is refused as 'held by another run' unless RM_DRIVER_PID names the run's own claude pid, because waitalive leaves the holder's process tree.
+
+The /u flag drops it: WSLENV=MODCHECK_KEEP_MODLIST/u (or no WSLENV entry) never reaches python.exe (measured 2026-12-13, python.exe -c print of os.environ), and a run without the variable rewrote ArchBig's ModsConfig.xml to modcheck's composed 29-mod list while the game ran the small list; only modset_builder with the game stopped put it back. Write the name with no flag.
 item: RIMMANDRAKE_DRIVE_WRECKEDMACHINES_IN_GAME_VISIT_ONE_RUN_TWO
 home: skills/live-debugging-proof-harness
