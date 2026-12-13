@@ -2287,7 +2287,7 @@ def launch_gate(now=None, carried=False):
 
 
 # ------------------------------------------------------------------ the machines on the plan's accounts
-def machine_notice(plan, f, account, now, name, prev=None, why_unread=None) -> dict:
+def machine_notice(plan, f, account, now, name, prev=None, why_unread=None, d=None) -> dict:
     """The notice for the machine `name`, which is on `account`: the plan's decision for that account from the same
     readings (pure). A decision under which no new run starts is a drain there (at the line: `account_end`, save and
     publish); the warning zone carries the warning text; an account that could not be read refuses new runs and says
@@ -2302,7 +2302,7 @@ def machine_notice(plan, f, account, now, name, prev=None, why_unread=None) -> d
                 else iso(now), "at": iso(now), "account": None, "line": None, "pct_left": None, "message": msg,
                 "why": msg, "drain": True, "account_end": False, "warning": None, "could_not_look": True, **tag}
     fm = machine_facts(f, account)
-    d = decide(plan, fm)
+    d = decide(plan, fm) if d is None else d
     if d["do"] in REFUSES:      # a last level that is not read now is no level at the line (no save order on it)
         under = is_num(d.get("pct_left")) and is_num(d.get("line")) and d["pct_left"] <= d["line"] and not d.get("unread")
         dm = {**d, "do": "soft", "drain": True, "account_end": under}
@@ -2356,7 +2356,7 @@ def machine_bound_s(plan, d):
         g(h) if is_num(h) else "null", g(cfg["save_need_min"])))
 
 
-def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order=None, stop=None):
+def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order=None, stop=None, d=None):
     """RIMMANDRAKE_AUTOMATE_STEVEDESKTOP_ACCOUNT_SWITCH_PLAN_SAYS_NEVER: a machine whose notice says its account is at
     its end is switched to the plan's next account when it lists no live helper run (the switch closes every Claude
     window there). Its account is at its end at its line (the notice's `account_end`), or above it when no step uses
@@ -2366,7 +2366,7 @@ def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, ord
     --write-now` there: no trial spent, carried on by left_open_continue), and the switch goes once the runs end or
     stop_grace_s() after the stop. -> the record of what was done ({to, at, ok, line, end}), or None when its account is
     not at its end. Pure but for the seams."""
-    d = decide(plan, machine_facts(f, account)) if account else {}
+    d = (decide(plan, machine_facts(f, account)) if account else {}) if d is None else d
     finished = d.get("under") and (d.get("do") == "switch" or d.get("drain_of") == "switch")
     if not (n.get("account_end") or finished):
         return None
@@ -2454,9 +2454,10 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
             keep = plan_dir() / ("machine.%s.json" % name)
             prev = read_json(keep, {})
             prev = prev if isinstance(prev, dict) else {}
-            n = machine_notice(plan, f, account, now, name, prev, why)
+            d = decide(plan, machine_facts(f, account)) if account else {}
+            n = machine_notice(plan, f, account, now, name, prev, why, d=d)
             ok, err = (send or MS.send_notice)(m["ssh"], n)
-            sw = machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order, stop) if ok else None
+            sw = machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, order, stop, d=d) if ok else None
             if ok:
                 rec = dict(n)
                 if sw and sw.get("at"):

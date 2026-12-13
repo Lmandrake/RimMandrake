@@ -3132,8 +3132,42 @@ def t_scan_gather_retains_entry_readings():
           frame.get("entry"))
 
 
+def t_scan_push_machines_reuses_decision():
+    n = "scan_push_machines_reuses_decision"
+    pm = copy.deepcopy(BASE)
+    pm["machines"] = {"box2": {"ssh": "box2-wsl"}, "box3": {"ssh": "box3-wsl"}, "box4": {"ssh": "box4-wsl"}}
+    fresh(pm)
+    rows = {"steven": R(50, 100), "system": R(80, 110), "lukas": R(60, 120)}
+    f = F("lukas", rows, burn_h=2.0)
+    accts = {"box2-wsl": ("lukas", None), "box3-wsl": ("steven", None), "box4-wsl": (None, "ssh timeout")}
+    sent, switched = {}, []
+    with patch.object(AP, "decide", wraps=AP.decide) as dec:
+        out = AP.push_machines(
+            pm, f, NOW,
+            account_of=lambda ssh: accts[ssh],
+            send=lambda ssh, nt: (sent.setdefault(ssh, nt) and False) or (True, ""),
+            runs_of=lambda ssh: ([], None),
+            switch=lambda ssh, name, nxt: (switched.append((ssh, name, nxt)) or (True, "ok")),
+            kick=lambda ssh: (True, "kicked"),
+        )
+    check(n + ": one decide call per readable remote machine (none for unreadable)",
+          dec.call_count == 2, dec.call_count)
+    check(n + ": normal machine stays unswitched, ended machine switches, unreadable machine reports could-not-look",
+          out["box2"]["ok"] and out["box2"]["state"] == "none" and "switch" not in out["box2"]
+          and out["box3"]["ok"] and out["box3"]["state"] == "soft"
+          and switched == [("box3-wsl", "box3", "system")]
+          and out["box4"]["ok"] and sent["box4-wsl"].get("could_not_look") is True,
+          (out, switched))
+    nt_direct = AP.machine_notice(pm, f, "steven", NOW, "box3")
+    sw_direct = AP.machine_switch(pm, f, NOW, "box3", pm["machines"]["box3"], "steven", nt_direct, {},
+                                  lambda ssh: ([], None), lambda ssh, name, nxt: (True, "ok"))
+    check(n + ": direct machine_notice and machine_switch callers still compute decide without d",
+          nt_direct.get("account_end") is True and sw_direct and sw_direct.get("ok") is True and sw_direct.get("to") == "system",
+          (nt_direct, sw_direct))
+
+
 def main():
-    for t in (t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
