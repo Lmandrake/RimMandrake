@@ -410,7 +410,10 @@ def gemini_account():
     except FileNotFoundError:
         # Without the marker there is no local sign-in evidence for this route.
         return PR.empty()
-    return PR.value("agy") if shutil.which("agy") else PR.empty()
+    # systemd's user PATH lacks ~/.local/bin: a unit there read "Gemini sign-in evidence is missing" while Gemini jobs
+    # ran beside it (2026-12-12 and 2026-12-13). agy_transport.local_agy looks on the PATH, then in ~/.local/bin.
+    import agy_transport
+    return PR.value("agy") if agy_transport.local_agy() else PR.empty()
 
 
 def claude_pause_of(cfg):

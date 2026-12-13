@@ -1476,6 +1476,24 @@ def t_reachable_machine_carries_load_and_line():
     check.assertNotIn(f"{R.STEVE} load", errors_live, errors_live)
 
 
+def t_gemini_sign_in_is_found_off_the_path():
+    # systemd's user PATH lacks ~/.local/bin; a unit started there read "Gemini sign-in evidence is missing" for
+    # hours while Gemini jobs ran beside it (2026-12-12, and again 2026-12-13 12:46 to 2:13 AM PST)
+    with tempfile.TemporaryDirectory() as home:
+        marker = Path(home) / ".gemini/antigravity-cli/antigravity-oauth-token"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("x")
+        with patch.dict(os.environ, {"HOME": home, "PATH": "/usr/bin:/bin"}):
+            none = R.gemini_account()
+            assert none.ok and not none.value, "no agy anywhere is no sign-in: %r" % (none,)
+            exe = Path(home) / ".local/bin/agy"
+            exe.parent.mkdir(parents=True)
+            exe.write_text("#!/bin/sh\n")
+            exe.chmod(0o755)
+            found = R.gemini_account()
+            assert found.ok and found.value == "agy", "agy in ~/.local/bin and off the PATH is still a sign-in: %r" % (found,)
+
+
 def t_reachable_machine_without_load_fails_check():
     """machine_load_check goes red whenever a reachable machine has no numeric load or load_line reading, and stays
     green when every reachable machine carries both readings (even over its line) or when an unreachable machine has none."""
@@ -1793,6 +1811,7 @@ def main():
         t_lane_off_does_not_close_a_host_to_a_hand_launch,
         t_reachable_machine_carries_load_and_line,
         t_reachable_machine_without_load_fails_check,
+        t_gemini_sign_in_is_found_off_the_path,
     )
     for test in tests:
         test()
