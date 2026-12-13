@@ -61,12 +61,14 @@ class MapContracts(unittest.TestCase):
         legacy=copy.deepcopy(spec);legacy.pop('maps')
         for row in legacy['scenes']:row.pop('map')
         self.assertEqual(M.layout(legacy),R.layout(legacy['scenes']))
-        for mutate in ('missing_slot','duplicate_name','unassigned','oversize','duplicate_tile','missing_tile'):
+        for mutate in ('missing_slot','duplicate_name','unassigned','oversize','oversize_map_x','oversize_map_z','duplicate_tile','missing_tile'):
             bad=copy.deepcopy(spec);env=dict(ENV)
             if mutate=='missing_slot':bad['scenes'][0]['map']='absent'
             elif mutate=='duplicate_name':bad['maps'][1]['name']='weather'
             elif mutate=='unassigned':bad['scenes'][0].pop('map')
             elif mutate=='oversize':bad['scenes'][0]['size']=[249,249]
+            elif mutate=='oversize_map_x':bad['maps'][0]['size']=[251,250]
+            elif mutate=='oversize_map_z':bad['maps'][0]['size']=[250,251]
             elif mutate=='duplicate_tile':env['RM_TEST_COLONY_TILE']=env['RM_TEST_WEATHER_TILE']
             else:env.pop('RM_TEST_COLONY_TILE')
             with self.subTest(mutation=mutate),self.assertRaises((ValueError,R.RangeFault)):
@@ -286,6 +288,16 @@ class LiveMapProtocol(unittest.TestCase):
         fresh.module=lambda scene:SimpleNamespace(read=forbidden)
         with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
         self.assertFalse(any(c[0]=='jawa/world_tile_map_generate' for c in session.calls))
+        session.calls=[]
+        def forbidden_drop(s,data):return s._look('jawa/map_drop',mapId=out['saved']['maps']['weather__heading']['mapId'])
+        fresh.module=lambda scene:SimpleNamespace(read=forbidden_drop)
+        with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
+        self.assertFalse(any(c[0]=='jawa/map_drop' for c in session.calls))
+        session.calls=[]
+        def forbidden_unowned(s,data):return s._look('jawa/set_current_map',mapId=0)
+        fresh.module=lambda scene:SimpleNamespace(read=forbidden_unowned)
+        with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
+        self.assertFalse(any(c[0]=='jawa/set_current_map' and c[1].get('mapId')==0 for c in session.calls))
         # Losing an inactive auxiliary original refuses before a scene reads.
         fresh.module=original_module
         session.calls=[];session.maps.pop(out['saved']['maps']['weather__heading']['mapId'])

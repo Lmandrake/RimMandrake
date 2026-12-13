@@ -373,23 +373,51 @@ def lost_next_step():
                     "reason": "waiting for reset", "ts": block_ts, "tsn": 6})
 
     # Chain-stop ticket (the original lost-next-step failure: 4 chain-limit tickets with no next step).
+    chain_root = "RIMMANDRAKE_CHAIN_LIMIT_ROOT_ONE"
+    env.append_raw({"seat": "BENCH", "event": "file", "id": chain_root, "for": "BENCH",
+                    "title": "Root of chain limit", "kind": "task", "needs": "offline",
+                    "ts": "2026-12-05T00:00:00Z", "tsn": 7})
+    env.append_raw({"seat": "BENCH", "event": "close", "id": chain_root, "sha": "0123456789ab",
+                    "noCode": "finished root", "reason": "done", "ts": "2026-12-05T12:00:00Z", "tsn": 8})
     env.append_raw({"seat": "BENCH", "event": "file", "id": chain_stuck, "for": "BENCH",
                     "title": "Stuck at chain limit", "kind": "task", "needs": "offline",
-                    "effect": "cmd:false", "ts": "2026-12-05T00:00:00Z", "tsn": 7})
+                    "effect": "cmd:false", "caused_by": chain_root, "role_unit": "rm-fake-root-2",
+                    "ts": "2026-12-05T13:00:00Z", "tsn": 9})
+
+    # Seed kind_since for chain_stuck at 35 hours before check_now and a depth>=2 parent chain in lane state.
+    with open(os.path.join(env.ld_dir, "state.json"), "w", encoding="utf-8") as f:
+        json.dump({
+            "items": {
+                chain_root: {
+                    "attempts": [
+                        {"unit": "rm-fake-root-1", "at": check_now - 40 * 3600},
+                        {"unit": "rm-fake-root-2", "at": check_now - 36 * 3600},
+                    ]
+                }
+            },
+            "kind_since": {
+                chain_stuck: ["chain_stop", check_now - 35 * 3600],
+            },
+        }, f)
 
     before_ids = set(env.world().items)
-    # Seed kind_since for chain_stuck at 35 hours before check_now and a depth>=2 parent chain via synthetic tick.
-    rd = env.run_tick(apply=True, now=check_now)
+    launches = []
+    rd = env.run_tick(apply=True, now=check_now, launches=launches)
 
-    # Check nothing was filed or refused on the ledger.
+    # Check nothing was filed or refused on the ledger, and chain_stuck was not launched.
     assert set(env.world().items) == before_ids, "pass must file nothing for waits with no end event"
+    assert not any(x["item"] == chain_stuck for x in launches), f"chain_stuck must not launch: {launches}"
+    assert rd["items"][chain_stuck]["decision"] == "chain_stop", rd["items"][chain_stuck]
 
     no_end = {e["item"]: e for e in (rd.get("no_end_waits") or [])}
     assert endless_block in no_end, f"{endless_block} missing from no_end_waits: {no_end}"
     assert bad_wait in no_end, f"{bad_wait} missing from no_end_waits: {no_end}"
+    assert chain_stuck in no_end, f"{chain_stuck} missing from no_end_waits: {no_end}"
     assert valid_wait not in no_end, f"valid future wait {valid_wait} must not be in no_end_waits: {no_end}"
     assert abs(no_end[endless_block]["age_s"] - 36 * 3600) < 5, no_end[endless_block]
     assert "36.0h" in no_end[endless_block]["age"], no_end[endless_block]
+    assert abs(no_end[chain_stuck]["age_s"] - 35 * 3600) < 5, no_end[chain_stuck]
+    assert "35.0h" in no_end[chain_stuck]["age"], no_end[chain_stuck]
 
     # Status output prints "no end event" and the age for each such ticket, and NOT for valid_wait.
     status_out = env.status_text()
@@ -398,6 +426,8 @@ def lost_next_step():
     assert endless_lines and "36.0h" in endless_lines[0], f"expected age on status line:\n{status_out}"
     bad_lines = [ln for ln in status_out.splitlines() if bad_wait in ln and "no end event" in ln]
     assert bad_lines and "36.0h" in bad_lines[0], f"expected bad_wait age on status line:\n{status_out}"
+    chain_lines = [ln for ln in status_out.splitlines() if chain_stuck in ln and "no end event" in ln]
+    assert chain_lines and "35.0h" in chain_lines[0], f"expected chain_stuck age on status line:\n{status_out}"
     assert not any(valid_wait in ln and "no end event" in ln for ln in status_out.splitlines()), status_out
 
 
