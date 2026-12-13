@@ -34,3 +34,14 @@ item and reads its state at each Troubleshooter wake until it is done.
 | 3.1 | the system image to the NVMe, only if the hard disk still reads over 30% busy after stage 2 | open |
 | note | the simple note of the new configuration; the `using-stevedesktop` skill and its neighbours | open |
 | done | one day of runs with the hard disk under 20% busy; then retire this item | open |
+
+## What the card said
+
+<!-- answered 2026-12-13T06:11:45Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** The old_computer folder (603 GB, an old PC copied whole in 2020) fills the SSD of SteveDesktop, which blocks its disk reconfiguration and keeps that machine closed. Every one of its 168,754 files has an identical copy on that machine's D: drive (SHA-256 check, today 5:35 PM). On Nov 2 you answered 'Save the 66, then delete', and the 66 unique files were saved, but the delete was never done. The folder lives inside OneDrive, which is signed out there since Nov 1. 'Unlink' means disconnecting OneDrive from that PC, so a local delete can never reach the cloud. (Hard to read? Type STE, Binding or Both for a rewrite.) How should old_computer leave the SSD of SteveDesktop?
+**Picked:** Unlink, then delete (Recommended)
+**Its description:** Why: frees the SSD tonight and leaves the cloud copy alone. Buys: reconfiguration goes on at once; copies stay on D: and in OneDrive. Costs: OneDrive stays disconnected on that PC until someone links it again. Recommended: it loses nothing and needs nobody at the console.
+**Other options:** Delete, no unlink · Keep it, sign OneDrive in
+
+**Owed by this card** (the close names where each was done or filed): needs nobody at the console
