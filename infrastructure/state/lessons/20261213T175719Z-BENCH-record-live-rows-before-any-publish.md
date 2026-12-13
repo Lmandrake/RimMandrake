@@ -1,0 +1,2 @@
+After a range visit, write every maturation.py live-row before any ./publish or rimflow write with --publish: a publish syncs the clone, a foreign commit to the scene library that the mod's range adapter imports makes the range fingerprint stale, and live-row then refuses every PASS row until a new rehearsal (DirectSun, ArchSmall, 2026-12-13: a note published after the last visit cost five visits' rows and a 2.5-hour rehearsal).
+item: RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE
