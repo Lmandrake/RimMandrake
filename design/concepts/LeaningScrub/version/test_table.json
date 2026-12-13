@@ -1120,11 +1120,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.7,
+    "seconds": 5.01,
     "last": "runtime observer collection worst=0 wrong decisions; limit=0; cases=41; faults=[]",
-    "at": "2026-12-13T07:40:35Z",
+    "at": "2026-12-13T08:49:17Z",
     "result": "PASS",
-    "build": "e8ecb42b82184ff22cf2",
+    "build": "ff838847ed276f18c6ce",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_runtime_observer_collection.py",
     "margins": []
    }
@@ -1513,11 +1513,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.96,
+    "seconds": 0.61,
     "last": "removals worst=0 limit=0 cases=343",
-    "at": "2026-12-13T07:40:38Z",
+    "at": "2026-12-13T08:49:18Z",
     "result": "PASS",
-    "build": "99032e83392975b4cbb1",
+    "build": "25661709b6220382d590",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_removals.py",
     "margins": []
    }
@@ -2119,11 +2119,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.11,
+    "seconds": 0.08,
     "last": "PASS worst=0 wiring faults; limit=0; cases=42; selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-13T08:27:09Z",
+    "at": "2026-12-13T08:49:18Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
     "margins": []
    }
@@ -2264,11 +2264,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.66,
+    "seconds": 0.62,
     "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 24 planted breaks)",
-    "at": "2026-12-13T08:27:31Z",
+    "at": "2026-12-13T08:49:19Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
     "margins": []
    }
@@ -2294,9 +2294,9 @@
     "rc": 0,
     "seconds": 0.2,
     "last": "OK selftest_leaningscrub_site",
-    "at": "2026-12-13T08:27:31Z",
+    "at": "2026-12-13T08:49:19Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
     "margins": []
    }
@@ -2320,11 +2320,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.23,
+    "seconds": 3.87,
     "last": "0 failure(s)",
-    "at": "2026-12-13T08:27:37Z",
+    "at": "2026-12-13T08:49:23Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
     "margins": []
    }
@@ -2348,11 +2348,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 8.33,
+    "seconds": 5.95,
     "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-13T08:27:45Z",
+    "at": "2026-12-13T08:49:29Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
     "margins": []
    }
@@ -2376,11 +2376,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.07,
+    "seconds": 2.51,
     "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-13T08:27:48Z",
+    "at": "2026-12-13T08:49:31Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
     "margins": []
    }
@@ -2404,11 +2404,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.04,
     "last": "0 failure(s)",
-    "at": "2026-12-13T08:27:48Z",
+    "at": "2026-12-13T08:49:31Z",
     "result": "PASS",
-    "build": "514dd4b330b6230cc668",
+    "build": "1258a207c26d2d3dcb95",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
     "margins": []
    }
@@ -2533,11 +2533,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.21,
+    "seconds": 1.63,
     "last": "stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders",
-    "at": "2026-12-13T08:27:49Z",
+    "at": "2026-12-13T08:49:33Z",
     "result": "PASS",
-    "build": "23a993f4b620e3327c1b",
+    "build": "5dad73310e5ea5999f18",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_batch.py",
     "margins": []
    }
@@ -2584,11 +2584,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.55,
+    "seconds": 0.72,
     "last": "saved family look worst=0 transport faults limit=0 cases=17",
-    "at": "2026-12-13T08:27:50Z",
+    "at": "2026-12-13T08:49:33Z",
     "result": "PASS",
-    "build": "962b62430e4d63f68995",
+    "build": "918c4be63186ad439e50",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_look.py",
     "margins": []
    }
@@ -2638,11 +2638,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.28,
+    "seconds": 0.41,
     "last": "family hooks worst=0 limit=0 cases=18",
-    "at": "2026-12-13T08:27:50Z",
+    "at": "2026-12-13T08:49:34Z",
     "result": "PASS",
-    "build": "9b0fe8f71fd0a12cbb60",
+    "build": "954e4e9f9828bd279022",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_hooks.py",
     "margins": []
    }
@@ -2911,11 +2911,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.35,
+    "seconds": 0.73,
     "last": "saved range composition worst=0 faults; limit=0; cases=21",
-    "at": "2026-12-13T08:27:50Z",
+    "at": "2026-12-13T08:49:35Z",
     "result": "PASS",
-    "build": "c15ec50b3f523357a5c7",
+    "build": "95af631913322be4b8ef",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_range.py",
     "margins": []
    }
@@ -3335,11 +3335,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.21,
+    "seconds": 0.34,
     "last": "loaded payload protocol worst=0 false accepts/refusals limit=0 cases=13",
-    "at": "2026-12-13T07:48:01Z",
+    "at": "2026-12-13T08:49:35Z",
     "result": "PASS",
-    "build": "53131716bbd024925a6f",
+    "build": "3c55ed15b11dc23e62a5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
     "margins": []
    }
@@ -3673,11 +3673,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.15,
+    "seconds": 0.22,
     "last": "home route protocol worst=0 failed promises; limit=0; cases=14",
-    "at": "2026-12-13T07:48:12Z",
+    "at": "2026-12-13T08:49:35Z",
     "result": "PASS",
-    "build": "917d401b8cd4f4e5bf01",
+    "build": "9676e5f39eaba6403160",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_routes_range.py",
     "margins": []
    }
@@ -7491,11 +7491,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.34,
+    "seconds": 0.36,
     "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS",
-    "at": "2026-12-13T08:27:51Z",
+    "at": "2026-12-13T08:49:36Z",
     "result": "PASS",
-    "build": "a15fb95c0c849d39a8e2",
+    "build": "b3dc88561dd3c6df0e5b",
     "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
     "margins": []
    }
