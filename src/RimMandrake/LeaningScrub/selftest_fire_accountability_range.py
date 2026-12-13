@@ -20,6 +20,17 @@ def packet():
 
 
 class TakingProtocol(unittest.TestCase):
+    def test_port_accepts_completed_envelope_without_payload_success_and_refuses_failures(self):
+        # rimworld/get_game_info carries no payload `success`; only its envelope says Completed (Steve1, 2026-12-13).
+        import fire_accountability_range as R
+        from types import SimpleNamespace
+        info=dict(status='game_loaded',ticksGame=2,mapCount=1,selectedPawns=[],operation=dict(Status='Completed',Success=True))
+        self.assertEqual(R.Port(SimpleNamespace(id='env.protocol',_look=lambda tool,**k:info)).call('rimworld/get_game_info'),info)
+        for bad in (dict(success=False,operation=dict(Success=True)),dict(ticksGame=2),
+                    dict(ticksGame=2,operation=dict(Success=False)),dict(ticksGame=2,operation='Completed'),None):
+            with self.subTest(reply=bad),self.assertRaises(R.Unmeasured):
+                R.Port(SimpleNamespace(id='env.protocol',_look=lambda tool,**k:bad)).call('rimworld/get_game_info')
+
     def test_actual_property_switch_restores_on_cancellation(self):
         import fire_accountability_range as R
         class Session:

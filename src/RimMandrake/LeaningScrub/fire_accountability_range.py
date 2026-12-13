@@ -109,7 +109,9 @@ class Port:
     def call(self,tool,**args):
         if tool=='jawa/mod_settings_field' and args.get('action')=='set':args['driver']=self.s.id
         reply=CAP.look(self,self.s,tool,args) # a backstory-disabled skill or work type is repaired once, with evidence
-        need(isinstance(reply,dict) and reply.get('success') is True,tool+' refused: '+str(reply))
+        # A tool with no payload `success` (rimworld/get_game_info) is judged by its completed envelope alone.
+        ok=isinstance(reply,dict) and (reply.get('success') is True or ('success' not in reply and isinstance(reply.get('operation'),dict) and reply['operation'].get('Success') is True))
+        need(ok,tool+' refused: '+str(reply))
         return reply
     def get(self,type_,field):
         reply=self.call('jawa/mod_settings_field',typeName=type_,action='get',field=field)

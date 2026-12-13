@@ -602,6 +602,19 @@ class CastCapability(unittest.TestCase):
         session,calls=self.session(set())
         port=R.Port(session)
         self.assertIs(port.call('jawa/set_pawn_skill',pawn='p1',skill='Plants',level=99).get('success'),True)
+        for tool,args,reply in (
+            ('jawa/set_pawn_skill',dict(pawn='p1',skill='Plants',level=20),dict(success=False,message='Pawn not found')),
+            ('jawa/set_work_priority',dict(pawnId='p1',workType='Hauling',priority=1),dict(success=False,message='Invalid priority',details=dict(disabledWorkTypes=['Cooking']))),
+        ):
+            with self.subTest(unrelated=tool):
+                seen=[]
+                class Unrelated:
+                    id='cap.unrelated'
+                    def _look(self,t,**kw):seen.append(t);return reply
+                port=R.Port(Unrelated())
+                self.assertEqual(port.call(tool,**args),reply)
+                self.assertEqual(seen,[tool])
+                self.assertEqual(getattr(port,'capability_fixes',[]),[])
         class Locked:
             id='cap.locked'
             def _look(self,tool,**kw):

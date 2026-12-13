@@ -233,10 +233,24 @@ class PayloadProtocol(unittest.TestCase):
         self.assertTrue(any('restore' in note for note in getattr(caught.exception,'__notes__',[])));self.assertNotEqual(port.native.settings,{'probe':'8.0'});self.assertGreater(port.restore_attempts,0)
 
 
+    def test_port_reads_real_get_game_info_envelope_and_refuses_failures(self):
+        # rimworld/get_game_info carries no payload `success`; only its envelope says Completed (Steve1, 2026-12-13).
+        import loaded_payload_range as L
+        from types import SimpleNamespace
+        info=dict(status='game_loaded',ticksGame=2,mapCount=1,selectedPawns=[],operation=dict(Status='Completed',Success=True))
+        port=L.Port(SimpleNamespace(id='payload.env',_look=lambda tool,**k:info),[0,0,112,112])
+        self.assertEqual(port.call('rimworld/get_game_info'),info)
+        for bad in (dict(success=False,operation=dict(Success=True)),dict(ticksGame=2),
+                    dict(ticksGame=2,operation=dict(Success=False)),dict(ticksGame=2,operation='Completed'),None):
+            with self.assertRaises(L.P.Unmeasured):
+                L.Port(SimpleNamespace(id='payload.env',_look=lambda tool,**k:bad),[0,0,112,112]).call('rimworld/get_game_info')
+
+
 def t_actual_native_payload_readings():
     t=PayloadProtocol();t.test_acoustic_actual_pulse_requires_new_native_letter_and_original_target()
     t.test_hatch_uses_original_eggs_native_growth_and_new_output_ids()
     t.test_visual_saved_original_captures_need_actual_external_readings()
+    t.test_port_reads_real_get_game_info_envelope_and_refuses_failures()
 
 
 def t_settings_file_exact_recovery():
@@ -260,8 +274,8 @@ def main():
         for test in (t_actual_native_payload_readings,t_settings_file_exact_recovery,t_native_clock_scope_and_cleanup,t_saved_identity_and_cancellation):test()
     except BaseException:
         import traceback;traceback.print_exc()
-        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=13');return 1
-    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=13');return 0
+        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=14');return 1
+    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=14');return 0
 
 
 if __name__=='__main__':raise SystemExit(main())
