@@ -23,7 +23,7 @@ Tests: `src/RimMandrake/Utils/selftest_role_models_from_store.py`.
 - **named-roles.** The roles of `role_models.ROLES`: the seat windows (`conductor`, `messenger`), the scheduled roles of
   `dispatcher_schedule.json` (`conductor-check`, `operations`, `operations-alarm`, `operations-revisit`, `designer`),
   the launched roles (`builder`, `fixer`, `mod-steward`, `in-game-driver`, `judge`, `scene-look-judge`,
-  `coverage-judge`, `set-down-judge`, `tweak-reader`, `codex-lander`, `guiding-prose-reader`, `fresh-reader`,
+  `coverage-judge`, `set-down-judge`, `tweak-reader`, `codex-lander`, `guiding-prose-reader`, `fresh-reader`, `fresh-reader-claude`,
   `gemini-lane`, `outside-reviewer`, `art-image`) and each `.claude/agents/rm-*.md` agent; with the aliases the registry
   names.
 - **a-model-the-role-can-run.** A Claude tier or versioned id for a Claude role (the tier only, for a role whose launcher

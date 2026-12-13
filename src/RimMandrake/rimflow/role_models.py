@@ -113,6 +113,8 @@ ROLES = {
     "codex-lander": _role("launched", "claude", "codex_lane.py's lander of a Codex job", tiers=True, models_ok=_CAPPED, models_why=_CAPPED_WHY),
     "guiding-prose-reader": _role("launched", "claude", "guiding_prose.py's reader",
                                   calibration="refusal_contract.status, row guiding_prose_reader"),
+    "fresh-reader-claude": _role("launched", "claude", "fresh_read_claude.py (the Claude fresh reader of a fix, asked after "
+                                 "Codex and Gemini)", tiers=True, models_ok=("opus", "sonnet"), models_why=_MODES_WHY),
     "fresh-reader": _role("launched", "codex", "fresh_read_beside.py (the fresh reader of a fix)", effort=False),
     "gemini-lane": _role("launched", "gemini", "gemini_lane.py's default model (whole jobs, tweak's Gemini reader)",
                          effort=False),

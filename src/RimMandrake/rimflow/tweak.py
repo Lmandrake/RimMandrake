@@ -766,6 +766,7 @@ def reviewed_commit(root, mod, sha, path=None):
 
 
 READERS = ("codex", "gemini", "claude")
+TWEAK_SEALED_READERS = ("codex", "gemini")    # Claude reads a tweak through its own call below (role tweak-reader), not the fresh reader's
 CLAUDE_READER_ROLE = "tweak-reader"    # the Claude reader's model and effort: ./pipe model tweak-reader (role_models.py)
 reader_process = subprocess.run
 
@@ -849,7 +850,7 @@ needed. If the patch needs a different lane return {"decision":"refuse","case":"
 def provider_read(provider, packet):
     if isinstance(packet, dict):
         brief = "Read only the fixed files in the snapshot against their promises and tests. No tools.\n" + REVIEW_RULE
-        if provider in FRB.SEALED_PROVIDERS:
+        if provider in TWEAK_SEALED_READERS:
             _, value = FRB.read_sealed(FRB.record_store(), packet, provider=provider, brief=brief,
                                        name=FRB.job_name("Tweak review", packet.get("requested") or ()))
             return review_value(provider, value)

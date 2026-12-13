@@ -345,7 +345,9 @@ def completed_paths(root, sha, paths):
                or covered_elsewhere(root, full, path) for path in normed)
 
 
-PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read
+NO_READER = "none of the three readers could look -- "
+PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read; Claude
+#                                         when neither can (a read with no reader left is COULD NOT LOOK with three causes)
 
 
 def provider_model(provider):
@@ -353,11 +355,14 @@ def provider_model(provider):
     if provider == "gemini":
         import fresh_read_gemini as G
         return G.reader_model()
+    if provider == "claude":
+        import fresh_read_claude as C
+        return C.reader_model()
     return beside.READER_MODEL
 
 
 def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=None, router_fx=None, provider="codex"):
-    """Ask the work router for a blind fresh-reader route of `provider` ("codex" or "gemini") when `router.binds` is on
+    """Ask the work router for a blind fresh-reader route of `provider` ("codex", "gemini" or "claude") when `router.binds` is on
     (Step 3).
 
     With `router.binds` off, returns the unbound reader route of that provider without calling the router.
@@ -399,7 +404,7 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
     if not on:
         return {
             "bound": False, "provider": provider.capitalize(), "model": model, "effort": None,
-            "machine": None, "account": "codex" if provider == "codex" else "agy", "session": None, "blind": True,
+            "machine": None, "account": {"codex": "codex", "gemini": "agy"}.get(provider), "session": None, "blind": True,
             "excluded_sessions": makers, "why": why,
         }
 
@@ -441,8 +446,10 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
 
 
 def reader_call(provider, packet, route, store, name):
-    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict)."""
-    return beside.read_sealed(store, packet, provider=provider, name=name, model=route.get("model"))
+    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict). The Claude reader runs
+    on the machine the router named."""
+    extra = {"machine": route.get("machine")} if provider == "claude" else {}
+    return beside.read_sealed(store, packet, provider=provider, name=name, model=route.get("model"), **extra)
 
 
 def repair_for(root, store, records, hand=None):
@@ -454,8 +461,8 @@ def repair_for(root, store, records, hand=None):
 def read_published(root, sha, paths, hand=None, router_fx=None):
     """Read the published bytes beside the caller. Both CLI spellings use this path. `hand`: the Conductor window's
     order WHY of a fix on a switched-off mod (check_stops; a launched run carries its order from its launch).
-    The reader is Codex or Gemini: Codex first; when its route is closed, or its call cannot look, the read goes to
-    Gemini at once, and when neither can look the read is COULD NOT LOOK naming both causes."""
+    The reader is Codex, Gemini or Claude: Codex first; when its route is closed, or its call cannot look, the read goes to
+    Gemini at once, then to Claude, and when none can look the read is COULD NOT LOOK naming the three causes."""
     root = Path(root)
     full = beside.published_sha(root, sha)
     store = beside.record_store()
@@ -482,7 +489,11 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
             return False
         return route
 
-    routes = {"codex": open_route("codex")}
+    routes = {}
+    for provider in PROVIDERS:          # ask in order and stop at the first open route: Claude is asked only when the others are closed
+        routes[provider] = open_route(provider)
+        if routes[provider] is not False:
+            break
 
     def reader_fn(packet):
         for provider in PROVIDERS:
@@ -500,12 +511,10 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
                 reasons.append("%s: %s" % (provider.capitalize(), error))
                 continue
             return session, verdict, {"provider": provider.capitalize(), "model": route.get("model")}
-        raise beside.CouldNotLook("neither reader could look -- " + "; ".join(reasons))
+        raise beside.CouldNotLook(NO_READER + "; ".join(reasons))
 
-    if routes["codex"] is False:
-        routes["gemini"] = open_route("gemini")
-        if routes["gemini"] is False:
-            raise beside.CouldNotLook("neither reader could look -- " + "; ".join(reasons))
+    if all(route is False for route in routes.values()) and len(routes) == len(PROVIDERS):
+        raise beside.CouldNotLook(NO_READER + "; ".join(reasons))
     repair_fn = rfx.get("repair") or (lambda records: repair_for(root, store, records, hand=hand))
     directory = beside.read_fix(root, store, full, owed, reader_fn, repair=repair_fn)
     print("Fresh read complete: %s" % directory)

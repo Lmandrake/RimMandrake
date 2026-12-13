@@ -66,7 +66,7 @@ def parse_reply(result, who="Gemini reader (agy)"):
     return parse(result, who, error_cls=CouldNotLook)
 
 
-def verdict_of(text):
+def verdict_of(text, who="the Gemini reader"):
     """-> the JSON object of the reader's answer: bare, in a code fence, or the one object inside other words."""
     text = (text or "").strip()
     if text.startswith("```") and text.endswith("```"):
@@ -78,7 +78,7 @@ def verdict_of(text):
             continue
         if isinstance(value, dict):
             return value
-    raise CouldNotLook("the Gemini reader's answer is no JSON verdict: " + text[:200])  # cut-ok: error preview
+    raise CouldNotLook("%s's answer is no JSON verdict: %s" % (who, text[:200]))  # cut-ok: error preview
 
 
 def run_agy(runner, argv, who, **kw):

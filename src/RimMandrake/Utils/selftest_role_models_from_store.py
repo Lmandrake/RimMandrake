@@ -45,6 +45,7 @@ BEFORE = {
     "judge": ("opus", "high"), "scene-look-judge": ("opus", "high"), "coverage-judge": ("opus", "high"),
     "set-down-judge": ("opus", "high"), "tweak-reader": ("opus", "high"), "codex-lander": ("sonnet", "high"),
     "guiding-prose-reader": ("opus", "high"), "fresh-reader": ("gpt-6.2-sol", None),
+    "fresh-reader-claude": ("sonnet", "high"),     # added 2026-12-13 (the third fresh reader): its launch value from the first
     "gemini-lane": ("gemini-4-neon-high", None), "outside-reviewer": ("gemini-4-neon-high", None),
     "art-image": ("gemini-3-pro-image", None), "rm-bridge": ("opus", None), "rm-builder": ("opus", None),
     "rm-consult": ("opus", None), "rm-fixer": ("sonnet", None), "rm-judge": ("opus", None),
@@ -128,7 +129,7 @@ def t_every_role_lives_in_one_table():
     check(set(RM.ROLES) - {"conductor", "messenger"} == set(CS.ROLE_SEEDS),
           "every-role-lives-in-one-table: the registry and the migration seed name the same roles",
           sorted(set(RM.ROLES) ^ (set(CS.ROLE_SEEDS) | {"conductor", "messenger"})))
-    check(all(CS.DECLARATIONS[n].step in ("role-models", "seat-window-models") for n in names),
+    check(all(CS.DECLARATIONS[n].step in ("role-models", "seat-window-models", *CS.ROLE_STEPS.values()) for n in names),
           "every-role-lives-in-one-table: each row is a declared setting of the control store's settings table")
     rows = RM.listing(p=db)
     check([r["role"] for r in rows] == list(RM.ROLES) and all(r["who"] and r["at"] for r in rows),
@@ -160,6 +161,8 @@ def t_listing_after_migration_equals_before():
         json.dump(sched, f)
     act1, _ = CS.migrate("seat-window-models", root=root, p=p)
     act2, _ = CS.migrate("role-models", root=root, p=p)
+    for later in CS.ROLE_STEPS.values():      # a role added after the first import has its own step
+        CS.migrate(later, root=root, p=p)
     after = {r["role"]: (r["model"], r["effort"]) for r in RM.listing(p=p)}
     check(after == BEFORE, "listing-after-migration-equals-before: the migration of the shipped files seeds today's "
           "values, role by role", {k: (after.get(k), BEFORE.get(k)) for k in set(after) | set(BEFORE)

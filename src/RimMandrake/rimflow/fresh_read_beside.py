@@ -616,7 +616,7 @@ def prepared_session(store, room, brief):
         return session
 
 
-SEALED_PROVIDERS = ("codex", "gemini")
+SEALED_PROVIDERS = ("codex", "gemini", "claude")
 
 
 def read_with_codex(store, packet, *, brief=BRIEF, name=None):
@@ -646,13 +646,25 @@ def read_with_gemini(store, packet, *, brief=BRIEF, name=None, model=None, runne
     return gemini.read_with_gemini(store, packet, **kw)
 
 
-def read_sealed(store, packet, *, provider="codex", brief=BRIEF, name=None, model=None, runner=None):
-    """Run one blind sealed read on `provider` ("codex" or "gemini"). -> (session, verdict dict)."""
+def read_with_claude(store, packet, *, brief=BRIEF, name=None, model=None, runner=None, machine=None):
+    """One blind sealed read on Claude (`claude -p`); delegates to fresh_read_claude so every caller of this module gets it."""
+    import fresh_read_claude as claude
+    kw = {"brief": brief, "name": name, "model": model, "machine": machine}
+    if runner is not None:
+        kw["runner"] = runner
+    return claude.read_with_claude(store, packet, **kw)
+
+
+def read_sealed(store, packet, *, provider="codex", brief=BRIEF, name=None, model=None, runner=None, machine=None):
+    """Run one blind sealed read on `provider` ("codex", "gemini" or "claude"). `machine`: the router's machine for the
+    Claude read. -> (session, verdict dict)."""
     who = str(provider or "codex").strip().lower()
     if who == "codex":
         return read_with_codex(store, packet, brief=brief, name=name)
     if who == "gemini":
         return read_with_gemini(store, packet, brief=brief, name=name, model=model, runner=runner)
+    if who == "claude":
+        return read_with_claude(store, packet, brief=brief, name=name, model=model, runner=runner, machine=machine)
     raise CouldNotLook("no sealed reader on provider %r" % (provider,))
 
 
@@ -779,6 +791,15 @@ def repair_with_gemini(root, store, records, hand=None, runner=None):
     return gemini.repair_with_gemini(root, store, records, **kw)
 
 
+def repair_with_claude(root, store, records, hand=None, runner=None):
+    """Continue a Claude sealed reader session into its repair; delegates to fresh_read_claude."""
+    import fresh_read_claude as claude
+    kw = {"hand": hand}
+    if runner is not None:
+        kw["runner"] = runner
+    return claude.repair_with_claude(root, store, records, **kw)
+
+
 def repair_sealed(root, store, records, hand=None, runner=None):
     """Continue a sealed reader session into its repair on the provider that sealed it (default Codex for records
     written before the Gemini route)."""
@@ -789,6 +810,8 @@ def repair_sealed(root, store, records, hand=None, runner=None):
         return repair_with_codex(root, store, records, hand=hand)
     if who == "gemini":
         return repair_with_gemini(root, store, records, hand=hand, runner=runner)
+    if who == "claude":
+        return repair_with_claude(root, store, records, hand=hand, runner=runner)
     raise CouldNotLook("no sealed repair on provider %r" % (who,))
 
 

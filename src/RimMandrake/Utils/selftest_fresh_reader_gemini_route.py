@@ -75,7 +75,7 @@ class Fixture(unittest.TestCase):
         the router], [providers whose reader ran])."""
         asked, ran = [], []
         closed, reader_errors = dict(closed), dict(reader_errors or {})
-        models = {"codex": B.READER_MODEL, "gemini": "gemini-4-neon-high"}
+        models = {"codex": B.READER_MODEL, "gemini": "gemini-4-neon-high", "claude": "sonnet"}
 
         def router(req):
             who = req["provider_order"]
@@ -125,7 +125,8 @@ class RouteCases(Fixture):
         self.assertEqual(record["reader"], {"provider": "Codex", "model": B.READER_MODEL})
 
     def test_with_both_spent_the_read_is_could_not_look_and_names_both(self):
-        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT})
+        # Claude, asked last, is closed too: this case is "no reader left" (the Claude cases: selftest_fresh_reader_claude_route.py)
+        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT, "claude": "Claude has no room"})
         self.assertIsInstance(out, B.CouldNotLook)
         text = str(out)
         self.assertIn(CODEX_SPENT, text)
@@ -143,7 +144,8 @@ class RouteCases(Fixture):
         self.assertEqual(record["reader"]["provider"], "Gemini")
 
     def test_both_readers_failing_after_open_routes_names_both_causes(self):
-        out, asked, ran = self.read(reader_errors={"codex": "usage limit of Codex", "gemini": "agy signed out"})
+        out, asked, ran = self.read(reader_errors={"codex": "usage limit of Codex", "gemini": "agy signed out",
+                                                   "claude": "Claude has no room"})
         self.assertIsInstance(out, B.CouldNotLook)
         self.assertIn("usage limit of Codex", str(out))
         self.assertIn("agy signed out", str(out))
@@ -761,7 +763,7 @@ class SealedCallers(Fixture):
     def test_fresh_read_beside_exposes_sealed_read_and_repair_for_codex_and_gemini(self):
         import fresh_read_gemini as G
 
-        self.assertEqual(B.SEALED_PROVIDERS, ("codex", "gemini"))
+        self.assertEqual(B.SEALED_PROVIDERS, ("codex", "gemini", "claude"))
         packet = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
 
         with patch.object(B, "read_with_codex", return_value=("cx-1", {"code.py": {"decision": "PASS"}})) as codex_r, \
@@ -770,7 +772,7 @@ class SealedCallers(Fixture):
             self.assertEqual(B.read_sealed(self.store, packet, provider="gemini", brief="B", name="N", model="m-1")[0],
                              "gm-1")
             with self.assertRaisesRegex(B.CouldNotLook, "no sealed reader"):
-                B.read_sealed(self.store, packet, provider="claude")
+                B.read_sealed(self.store, packet, provider="other")
         codex_r.assert_called_once_with(self.store, packet, brief="B", name="N")
         gemini_r.assert_called_once_with(self.store, packet, brief="B", name="N", model="m-1")
 

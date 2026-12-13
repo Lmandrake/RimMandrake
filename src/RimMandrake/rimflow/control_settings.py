@@ -59,6 +59,7 @@ STEPS = {
     "mod-auto-max-live": 2,
     "seat-window-models": 2,
     "role-models": 2,
+    "role-model-fresh-reader-claude": 2,
     "lane-flags": 2,
 }
 SCOPE = "settings"
@@ -368,6 +369,7 @@ ROLE_SEEDS = {
     "codex-lander": ("sonnet", "high"),
     "guiding-prose-reader": ("opus", "high"),
     "fresh-reader": ("gpt-6.2-sol", None),
+    "fresh-reader-claude": ("sonnet", "high"),
     "gemini-lane": ("gemini-4-neon-high", None),
     "outside-reviewer": ("gemini-4-neon-high", None),
     "art-image": ("gemini-3-pro-image", None),
@@ -379,6 +381,9 @@ ROLE_SEEDS = {
     "rm-testpilot": ("fable", None),
 }
 ROLE_MODEL_STEP = "role-models"
+# A role added after the `role-models` import has its own step: `migrate` imports a step once, so a row added to a step
+# that a store already imported would read MISSING there for good (the live store imported `role-models` on 2026-12-11).
+ROLE_STEPS = {"fresh-reader-claude": "role-model-fresh-reader-claude"}
 
 
 def role_setting(role, field):
@@ -1495,7 +1500,8 @@ DECLARATIONS = registry((
                   "Seeded from today's launch value (ROLE_SEEDS, commit c5a54c00b4); the owner, 2026-12-09: \"Please "
                   "capture all model role definitions into the control store along with the conductor one so switching "
                   "models and effort is trivial.\"",
-                  ROLE_MODEL_STEP, _SCHED, ("role_models", r, field), rules=("role_models.%s.valid" % r.replace("-", "_"),))
+                  ROLE_STEPS.get(r, ROLE_MODEL_STEP), _SCHED, ("role_models", r, field),
+                  rules=("role_models.%s.valid" % r.replace("-", "_"),))
       for r in ROLE_SEEDS
       for field, vt in (("model", ValueType("str", bounds=(1, 80))),
                         ("effort", ValueType("enum", choices=("low", "medium", "high", "xhigh", "max"), nullable=True)))),

@@ -1,6 +1,6 @@
 # Boundary for the fresh read beside the fixing run
 
-Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/fresh_reader.py` (the beside entry point), `src/RimMandrake/rimflow/fresh_read_gemini.py` (the Gemini reader), `src/RimMandrake/rimflow/selftest_fresh_read_beside.py` (the acceptance tests).
+Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/fresh_reader.py` (the beside entry point), `src/RimMandrake/rimflow/fresh_read_gemini.py` (the Gemini reader), `src/RimMandrake/rimflow/fresh_read_claude.py` (the Claude reader), `src/RimMandrake/rimflow/selftest_fresh_read_beside.py` (the acceptance tests), `src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py` (the Claude route's tests).
 
 ## ACCEPTS
 
@@ -101,14 +101,43 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 
 - **the-read-goes-to-the-other-reader-with-no-wait.** The router is asked for Codex first. When its route is closed (spent,
   an owner hold, a pipe stop) or its call cannot look (a usage limit, a refusal, no result), the read goes to Gemini at
-  once: no wait for the Codex reset. Gemini is asked only when Codex cannot read. When neither can look the read is
-  COULD NOT LOOK and names both causes (`neither reader could look -- Codex: <why>; Gemini: <why>`); nothing is sealed.
-  With `router.binds` off, the unbound routes are Codex, then Gemini. A route of another provider than the one asked, or
-  that names the maker's session, authorizes no read. Found 2026-12-09: Codex was spent from about 1:20 PM to 11:36 PM PST
-  and two fixes waited. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX;
-  `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py` checks each case.
+  once: no wait for the Codex reset. Gemini is asked only when Codex cannot read, and Claude only when Codex and Gemini both
+  cannot (the order of asking is `fresh_reader.PROVIDERS`: Codex, Gemini, Claude). When none of the three can look the read
+  is COULD NOT LOOK and names the three causes (`none of the three readers could look -- Codex: <why>; Gemini: <why>;
+  Claude: <why>`); nothing is sealed. With `router.binds` off, the unbound routes are Codex, then Gemini, then Claude. A
+  route of another provider than the one asked, or that names the maker's session, authorizes no read. Found 2026-12-09:
+  Codex was spent from about 1:20 PM to 11:36 PM PST and two fixes waited. Item
+  RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX; `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py`
+  checks each Codex and Gemini case, and `src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py` each Claude case.
+- **when-codex-and-gemini-cannot-look-claude-reads.** Found 2026-12-11 to 2026-12-13 (fixes 21bdf434f3, a6e5eb6f09,
+  3cae3ca28e, e2070c0d21, 1ff5e531bf, c5c5e43071): Codex over its leave line, Gemini with its four slots full or
+  Archmagi over its load line, and every read ended COULD NOT LOOK with the fix unread. Then the third reader, Claude
+  (`fresh_read_claude.py`, one whole call of the Claude Code CLI, `claude -p`, never an HTTP API), is asked with the same
+  packet and the same verdict contract as the other two, and its sealed verdict clears the debt as theirs does. Claude is
+  never asked while Codex or Gemini can read. Item RIMMANDRAKE_ADD_CLAUDE_AS_THE_THIRD_FRESH_READER_SO_A.
+- **the-claude-reader-keeps-the-read-blind.** The read is one tool-free call (`--tools ""`) with the packet on stdin, in an
+  empty room under the fresh-read store, a new session id, no resume, no project or user settings, no MCP server, no memory
+  and no git instructions, and the environment of `judge_beside.clean_env` (no builder or maker session variable). The
+  prompt is the reader brief and the packet and nothing of the maker's session, history or reasoning; the reader sees the
+  files, the page and the tests, never the diff. A session id equal to the maker's is refused as for the other readers.
+  Design choice (a question the page left open): Claude reads with no tools at all, as the Codex reader does, so the
+  blindness rests on the call's contents and not on a one-file rule in a prompt as it does for agy.
+- **the-claude-reader-runs-on-the-machine-the-router-names.** The router is asked for provider `claude` with the Claude
+  reader's model kept (`keep_model`, a blind read-only fresh reader that needs only offline work). It may name SteveDesktop
+  or Archmagi (SteveDesktop has Claude and no Gemini); a machine over its load line, a hold of the owner, a pipe stop
+  and the account plan bind as for every route, and the account is the host's live plan account that the router names
+  (`route["account"]`): no account, key or login is named in code, and the call runs with the machine's own login.
+  When the routed machine is another machine than the caller's, the read is carried there by `judge_remote.run` (the empty
+  room and the packet on stdin go over ssh, the transcript comes back to this machine so the repair resumes it here). The
+  model is the role `fresh-reader-claude` of the control store (`./pipe model fresh-reader-claude`): Sonnet class by seed.
+- **the-claude-repair-resumes-the-claude-session.** A record sealed with `reader.provider` Claude is repaired by
+  `fresh_read_claude.repair_with_claude`: it copies the sealed transcript into the caller's clone project folder
+  (`detached_helper.carry_session`), resumes that session (`claude -p --resume`, which keeps the session id) with tools in
+  the caller's clone, with the maker marker `CLAUDE_SESSION_ID` set to the reader's session so `./publish` stamps the
+  repair as the reader's, and gives the answer to `finish_repair` like the other two. A session with no transcript here is
+  COULD NOT LOOK and the finding stays sealed.
 - **a-sealed-record-names-the-provider-and-model-that-read.** The sealed decision carries `reader: {provider, model}`.
-  A decision sealed by Gemini clears the debt as one sealed by Codex does; a record with no reader name is Codex's.
+  A decision sealed by Gemini or Claude clears the debt as one sealed by Codex does; a record with no reader name is Codex's.
 - **the-repair-goes-back-to-the-reader-that-sealed.** The repair resumes the sealed session of the provider that read
   (`fresh_reader.repair_for`); the prompt, the maker-stamp check, the flag checks and the FLAGGED rule are the same code
   for both providers (`repair_prompt`, `finish_repair`). The Gemini conversation id is a maker session (`review_identity`
@@ -125,7 +154,7 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   the finding stays sealed. Only the contract lines of the reader's answer count (a full sha, `WITHDRAWN <path>:` lines):
   agy's reply holds the narration between its tool calls too. The model is `FRESH_READER_GEMINI_MODEL`, else the
   Gemini lane's default.
-- **every-sealed-caller-gets-the-gemini-route.** `fresh_read_beside.py` itself exposes both sealed providers (`SEALED_PROVIDERS = ("codex", "gemini")`) through `read_with_gemini`, `repair_with_gemini`, `read_sealed` and `repair_sealed`, so every caller gets Gemini for both the sealed read and the sealed repair. `fresh_reader.py` routes both reads and repairs through `read_sealed` and `repair_sealed`; `tweak.py` routes both Codex and Gemini snapshot rereads through `read_sealed` and seals the provider on its receipt; `fast_add.py` accepts a Gemini-sealed read (PASS or repaired FIX) to clear the fresh-reader requirement. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX (owner's widening order of 2026-12-09).
+- **every-sealed-caller-gets-the-gemini-route.** `fresh_read_beside.py` itself exposes the sealed providers (`SEALED_PROVIDERS = ("codex", "gemini", "claude")`) through `read_with_gemini`, `repair_with_gemini`, `read_with_claude`, `repair_with_claude`, `read_sealed` and `repair_sealed`, so every caller gets each provider for both the sealed read and the sealed repair. `tweak.py` keeps its own Claude reader (role `tweak-reader`) and sends only Codex and Gemini through `read_sealed`. `fresh_reader.py` routes both reads and repairs through `read_sealed` and `repair_sealed`; `tweak.py` routes both Codex and Gemini snapshot rereads through `read_sealed` and seals the provider on its receipt; `fast_add.py` accepts a Gemini-sealed read (PASS or repaired FIX) to clear the fresh-reader requirement. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX (owner's widening order of 2026-12-09).
 
 ## LIFE CYCLES
 
@@ -139,8 +168,8 @@ Yes. Use the real entry point and record store with a fixture git repository and
 
 ## Provider
 
-Claude, Codex and Gemini fixers are read by the same two readers, equal in what they promise: a prepared Codex reader and
-a Gemini (`agy`) reader. A Codex CLI without headless fork support uses one fresh tool-free call with the same rules and
+Claude, Codex and Gemini fixers are read by the same three readers, equal in what they promise: a prepared Codex reader, a
+Gemini (`agy`) reader and a Claude (`claude -p`) reader asked last. A Codex CLI without headless fork support uses one fresh tool-free call with the same rules and
 packet. The Gemini reader makes one blind turn in an empty room that holds only `packet.json` (agy takes no prompt on
 stdin and no argument of a megabyte); agy has no switch that turns its tools off, so the blindness of that turn rests
 on the empty room, the one-file rule in the prompt, and a packet that carries nothing of the fixer. agy's `--conversation`

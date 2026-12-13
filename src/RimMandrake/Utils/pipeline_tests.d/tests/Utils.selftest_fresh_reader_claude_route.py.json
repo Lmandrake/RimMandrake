@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_fresh_reader_claude_route.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/fresh_reader.py",
+    "src/RimMandrake/rimflow/fresh_read_beside.py",
+    "src/RimMandrake/rimflow/fresh_read_claude.py",
+    "src/RimMandrake/rimflow/fresh_read_gemini.py",
+    "src/RimMandrake/rimflow/judge_remote.py",
+    "src/RimMandrake/rimflow/role_models.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/tweak.py",
+    "design/specs/2026-12-01-fresh-read-beside-run/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_ADD_CLAUDE_AS_THE_THIRD_FRESH_READER_SO_A: Codex over its leave line and Gemini with no room left six fixes unread on 2026-12-11 to 2026-12-13"
+}
