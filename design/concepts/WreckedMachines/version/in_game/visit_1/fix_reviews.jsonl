@@ -1,0 +1,1 @@
+{"at": "2026-12-13T05:43:00-08:00", "fix": "96ae55b186b6152cb1646e3f1f71d0bb03ef279d", "reader": "rm-gemini-job-96976d504bd84567bd78bb813313f09a", "verdict": "sound", "why": "The source fresh-read evidence holds for every changed code path."}
