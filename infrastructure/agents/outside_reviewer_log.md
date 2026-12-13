@@ -12295,3 +12295,12 @@ Outcome: CLEAN
 - what: Read all six unread files plus `selftest_mod_in_game_provider.py`, `selftest_any_provider_launch_kinds.py`, and `launch_providers.py` whole. Verified every JSON registration path, `tests_name_their_part.py file` (0 refused), and all 81 fixture setting declarations (0 missing, 0 type errors). Found Reason 2 test gaps in `selftest_mod_in_game_provider.py` under Promises 3 and 6. Promise 3 lacked `whole_jobs.run` lock release on error, `visit_unfinished`, and clean no-record `stopped`. Promise 6 lacked `maturation.fixer_live`, `maturation.holder_live`, `list.live_check`, `list.judge`, `list.repair_check`, `list.close_fix`, `list.chain_take`, `list.lane_cause`, `list.bundle_recovery`, and `list_dispatch.execute` whole-job sends. Extended `selftest_mod_in_game_provider.py` for every gap and added two unchanged-file polish risks (`list_dispatch.py`, `gemini_lane.py`) in `polish.md`. Verified 10 of 10 planted faults fail, real code passes (`OK (0 failures)`), `boundary_check.py` covers 7 of 7, and `style_door.py` is GREEN. Landed the test-gap fix as `b8f814d41771` and marked all seven files clean (`RESULT: 3 left of 2649 matched` after new `reaper-work-bounds` files arrived).
 - landed: main b8f814d41771 (test-gap fix in `selftest_mod_in_game_provider.py` and `polish.md`); main (7 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE reaper-work-bounds (3 files)   Sun Dec 13 00:31:11 PST 2026
+- files: design/specs/2026-12-12-reaper-work-bounds/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-reaper-work-bounds.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scratch_reap_work_bounds.py.json
+- result: CLEAN
+- what: Read all three files plus `selftest_scratch_reap_work_bounds.py` (474 lines) whole beside `scratch_reap.py` and `orphan_bundles.py`. Verified `boundary_check.py` covers 4 of 4 promises, `selftest_scratch_reap_work_bounds.py` passes standalone (`PASS`, zero live state or `/proc` reads), `style_door.py` is `GREEN`, and `tests_name_their_part.py file` exits 0 (0 refused). All four promises test small-N vs large-N scaling bounds plus safety checks (mid-run ledger mention, aged dirty clone archive, landed orphan prune, unheld dirty clone archive). No broken promise, test gap, wrong page claim, live write, or waste/rot found. Marked all three files clean (`RESULT: 3 left of 2652 matched` after new `steve-worker-wsl-interop` files arrived).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
