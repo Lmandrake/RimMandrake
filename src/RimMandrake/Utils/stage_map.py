@@ -283,6 +283,68 @@ def drop_map_on(c, tile, home):
         raise Stop(1, "the map on tile %d is still loaded after the drop" % tile)
 
 
+# The end of a rain or a snow starts things: a mod answers it once (ExplosiveGrowth scatters RM_Filth_RainPuddle when the
+# rain stops). The range forces Clear at the start of its null run, so on a stage saved under rain that answer falls
+# inside the null window. Danger: the null run reads SITE on the range's own act. Evidence: DirectSun rehearsal,
+# ArchSmall, 2026-12-13, tile 24694 (RM_TheRot): 'new thing: RM_Filth_RainPuddle' x17, 250 ticks after the forced Clear.
+DRY_STEP = 250       # ticks between two reads of the sky; the null run's own interval
+DRY_STEPS = 40       # a forced Clear read dry within one step (measured above); 40 steps guard a sky that never dries
+DRY_MARGIN = 500     # the clock runs this long under the dry sky, so the answer to the end of the rain is on the map
+
+
+def _sky(c):
+    w = call(c, "jawa/weather_get")
+    cur = w.get("weather")
+    if w.get("success") is not True or not isinstance(cur, dict):
+        raise Stop(2, "the stage map's weather could not be read: %s" % str(w))
+    wet = float(cur.get("rainRate") or 0.0) > 0.0 or float(cur.get("snowRate") or 0.0) > 0.0
+    return cur.get("current"), cur.get("last"), wet
+
+
+def _run(c, ticks):
+    """Runs exactly `ticks` ticks of the game clock, or stops the make."""
+    left = int(ticks)
+    for _ in range(20):          # a stop splits an advance into parts; 20 parts guard a clock that will not run
+        if left <= 0:
+            return
+        r = must(call(c, "jawa/safe_advance", action="start", ticks=left, stopOn="modal_stuck,colony_loss",
+                      budgetTicks=max(left, 30000)), "safe_advance")
+        done = int(r.get("executed") or 0)
+        if done <= 0:
+            raise Stop(1, "the clock did not run under the stage: %s" % str(r))
+        left -= done
+    raise Stop(1, "the clock still owes %d tick(s) after 20 parts" % left)
+
+
+def dry_sky(c, say):
+    """Leaves the current map under a clear sky that has stood dry for DRY_MARGIN ticks, with no weather lock on it.
+    A sky that is already clear and dry costs no tick."""
+    cur, last, wet = _sky(c)
+    if cur == "Clear" and last == "Clear" and not wet:
+        return
+    must(call(c, "jawa/weather_set", weather="Clear", lockWeather=True), "weather_set Clear")
+    try:
+        for _ in range(DRY_STEPS):
+            _run(c, DRY_STEP)
+            now, _, wet = _sky(c)
+            if now == "Clear" and not wet:
+                break
+        else:
+            raise Stop(1, "the stage's sky (%s) did not read clear and dry in %d ticks under a forced Clear"
+                       % (cur, DRY_STEP * DRY_STEPS))
+        _run(c, DRY_MARGIN)
+    finally:
+        # the lock expires on the tick after the unlock, never while the game is paused (jawa/weather_set's lockCaveat;
+        # measured 2026-12-13, ArchSmall: WeatherController still listed after the unlock, gone two ticks later)
+        call(c, "jawa/weather_set", unlock=True)
+        _run(c, 2)
+    w = call(c, "jawa/weather_get")
+    if any(isinstance(x, dict) and x.get("def") == "WeatherController" for x in w.get("conditions") or []):
+        raise Stop(1, "the weather lock is still on the stage after the unlock: it would be saved into the fixture")
+    must(call(c, "rimworld/pause_game", pause=True), "pause")
+    say("the stage's sky was %s: forced Clear, dry, and %d ticks run under it before the empty" % (cur, DRY_MARGIN))
+
+
 def settle_stage(c, home, size, say):
     """Generates the settlement stage map and makes it current -> (tile, the generation's reply, the map's row).
     The first tile is beside the green room. A tile whose fresh map stands under a storm that never ends
@@ -407,6 +469,8 @@ def make(c, kind, size, save, say):
         raise Stop(1, 'generated map size %sx%s differs from requested %sx%s' % (sx, sz, size, size))
     made_s = time.time() - t0
     say("made the %s: map %s, %dx%d, %.1f s" % (what, mi.get("mapId"), sx, sz, made_s))
+    if kind == "settlement":
+        dry_sky(c, say)      # before the empty: what the end of a rain leaves on the map is cleared with the rest
     left = empty_map(c, sx, sz, say)
     if left:
         raise Stop(1, "the stage still holds %d pawn(s) after the empty: %s" % (len(left), left[:3]))

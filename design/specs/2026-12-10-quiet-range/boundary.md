@@ -187,6 +187,16 @@ stage record names the classes checked, and
 **test_empty_stage_with_no_proof_of_a_storm_free_tile_is_not_reused** checks that
 the range makes an empty stage again when its record lacks that proof.
 
+`selftest_stage_map_terrain.py::check_stage_sky_is_settled_clear_before_the_empty`
+checks the stage's sky: when it rains or snows on the new map, the make forces
+Clear, runs the clock until the sky reads dry and 500 ticks more, takes its
+weather lock off (the lock expires on the next tick), and only then empties the
+map. A clear, dry sky costs no tick. Danger: the range forces Clear at the start
+of its null run, and a mod answers the end of a rain once (ExplosiveGrowth
+scatters `RM_Filth_RainPuddle`), so on a stage saved under rain the null run
+reads SITE on the range's own act (DirectSun, ArchSmall, 2026-12-13, tile 24694:
+seventeen puddles in the null window).
+
 `check_large_empty_map_uses_complete_disjoint_chunks` checks the stage clear and
 terrain paint on large ranges. The 464-square clear exceeded the bridge await;
 each chunk uses the measured 100-square operation, without holes or overlaps.

@@ -278,7 +278,8 @@ class StormWorld(Fake):
             conds = [{"def": "Harmless_Lock", "affectsThisMap": True, "permanent": True}]
             if tile in self.storm:
                 conds.insert(0, {"def": "Mod_StandingFront", "affectsThisMap": True, "permanent": True})
-            return {"success": True, "conditions": conds}
+            return {"success": True, "conditions": conds,
+                    "weather": {"current": "Clear", "last": "Clear", "rainRate": 0.0, "snowRate": 0.0}}
         if tool == "jawa/read_paths":
             vals = []
             for rd in json.loads(args["reads"]):
@@ -376,6 +377,91 @@ def check_make_records_the_proof_of_a_storm_free_tile():
     return None
 
 
+class RainSky(Fake):
+    """A stage map on which it rains. A mod answers the end of the rain once, some ticks after the rain rate reaches 0
+    (ExplosiveGrowth leaves puddles): `left` holds what then lies on the map until a clear removes it."""
+    def __init__(self, raining=True, dries=True):
+        Fake.__init__(self)
+        self.rain, self.locked, self.dries, self.clock, self.dry_since, self.left = (0.8 if raining else 0.0), False, dries, 0, None, 0
+        self.weather = "Rain" if raining else "Clear"
+
+    def call(self, tool, args, check=False):
+        self.calls.append((tool, dict(args)))
+        if tool == "jawa/weather_get":
+            conds = [{"def": "WeatherController", "permanent": True}] if self.locked else []
+            return {"success": True, "weather": {"current": self.weather, "last": self.weather, "rainRate": self.rain, "snowRate": 0.0},
+                    "conditions": conds}
+        if tool == "jawa/weather_set":
+            if args.get("unlock"):
+                self.ending = True     # the real lock expires on the next tick, not while the game is paused
+            elif args.get("lockWeather"):
+                self.locked, self.weather = True, args.get("weather")
+            return {"success": True}
+        if tool == "jawa/safe_advance":
+            n = int(args["ticks"])
+            self.clock += n
+            if getattr(self, "ending", False):
+                self.locked, self.ending = False, False
+            if self.locked and self.weather == "Clear" and self.dries and self.rain > 0:
+                self.rain, self.dry_since = 0.0, self.clock
+            if self.dry_since is not None and self.clock - self.dry_since >= 250 and self.left == 0 and not getattr(self, "answered", False):
+                self.left, self.answered = 17, True
+            return {"success": True, "executed": n, "state": "done"}
+        if tool == "jawa/clear_area":
+            self.left = 0
+            return {"success": True}
+        return {"success": True}
+
+
+def check_stage_sky_is_settled_clear_before_the_empty():
+    """Danger: the range forces Clear at the start of its null run; on a stage where it rained, a mod answers the end of
+    the rain inside the null window and the null run reads SITE (DirectSun rehearsal, ArchSmall, 2026-12-13, tile 24694:
+    'new thing: RM_Filth_RainPuddle' x17, ExplosiveGrowth's LeavePuddles). The make ends the rain itself and lets the clock
+    run past the answer, then empties the map and saves it unlocked."""
+    c = RainSky()
+    try:
+        stage_map.dry_sky(c, lambda s: None)
+    except stage_map.Stop as e:
+        return "the rain was not ended: Stop(%s) %s" % (e.code, e.why)
+    if c.rain != 0.0 or c.weather != "Clear":
+        return "the sky is not dry and clear after dry_sky (rain %s, weather %s)" % (c.rain, c.weather)
+    if c.left != 17:
+        return "the clock did not run past the mod's answer to the end of the rain (ran %d ticks, dry since %s)" % (c.clock, c.dry_since)
+    if c.locked or any(cd.get("def") == "WeatherController" for cd in c.call("jawa/weather_get", {}).get("conditions")):
+        return "the weather lock was left on the stage: it would be saved into the fixture"
+    # a clear, dry sky costs no tick
+    c = RainSky(raining=False)
+    stage_map.dry_sky(c, lambda s: None)
+    if any(tl in ("jawa/safe_advance", "jawa/weather_set") for tl, a in c.calls):
+        return "a clear, dry sky was changed or the clock ran under it"
+    # a sky that never dries stops the make and still takes its lock off
+    c = RainSky(dries=False)
+    try:
+        stage_map.dry_sky(c, lambda s: None)
+        return "a sky that never dried passed"
+    except stage_map.Stop as e:
+        if e.code != 1:
+            return "a sky that never dried gave Stop(%s), not 1" % e.code
+    if c.locked:
+        return "the lock stayed on after the stop"
+    # the make dries the sky before it empties the stage, so what the end of the rain left is cleared
+    import scene_world
+    from unittest.mock import Mock
+    order = []
+    flat = {"hilliness": "Flat", "settleable": True}
+    w = StormWorld(storm=set(), tiles={50: dict(flat)})
+    w.game_info = {"success": True, "state": {"programState": "Playing"}}
+    world = Mock()
+    world.stage_made.return_value = "stage.json"
+    with patch.object(scene_world, "RealWorld", return_value=world), patch.object(stage_map, "provision"), \
+         patch.object(stage_map, "dry_sky", side_effect=lambda c2, say: order.append("dry")), \
+         patch.object(stage_map, "empty_map", side_effect=lambda c2, sx, sz, say: order.append("empty") or []):
+        stage_map.make(w, "settlement", 43, "RM_T_EMPTY", lambda s: None)
+    if order != ["dry", "empty"]:
+        return "the make's order is %r, not the sky dried and then the stage emptied" % (order,)
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
@@ -389,6 +475,7 @@ def main():
         ("pick_tile clamps at 0 and searches above home when needed", check_pick_tile_near_zero),
         ("the stage leaves a tile under a storm that never ends", check_stage_leaves_a_tile_under_a_standing_storm),
         ("the make records the proof of a storm-free tile", check_make_records_the_proof_of_a_storm_free_tile),
+        ("the stage sky is settled clear before the empty", check_stage_sky_is_settled_clear_before_the_empty),
         ("make treats unreadable game_info as exit 2 and stuck menu as exit 1", check_unreadable_game_info_exits_two),
     ]
     bad = 0
