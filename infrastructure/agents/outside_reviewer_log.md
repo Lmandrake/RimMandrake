@@ -13027,3 +13027,13 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `run_speed.py`, `work_disk.py`, `selftest_run_speed.py`, `polish.md`, and the hooks in `detached_helper.py`. `boundary_check.py` covers 12 of 12 promises, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `run_speed.py`. `selftest_run_speed.py` reads `ALL PASS` standalone and under foreign env. Confirmed `HOST_DISKS` cutoff, per-host comparisons, `two_readings` edges, `migrate`, `pending_slow` retry, and `ran_on` launch recording all match the page. Existing `polish.md` already covers `tree_wait_max_s` and `publishes` equal to 0. No broken promise, test gap, wrong page claim, or waste found. Marked clean (`RESULT: 2 left of 2662 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE stevedesktop-disk-tests (2 files)   Sun Dec 13 11:06:12 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_publish_tree_room.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/infrastructure.stevedesktop.selftest_rm_ssd_check_big.py.json
+- result: CLEAN
+- what: Read both `pipeline_tests.d` JSON files whole beside `selftest_publish_tree_room.py`, `selftest_rm_ssd_check_big.py`, `publish.py` (`tree_room`, `selection_tree`, `style_tree`), and `rm_ssd_check.py`. Both load cleanly via `shared_lists.read_pipeline_tests`, and `style_door.py` reads `RESULT: GREEN`. Confirmed each entry's `inputs` covers every repo module its test imports. `selftest_publish_tree_room.py` and `selftest_rm_ssd_check_big.py` both pass with `0 failure(s)` standalone and under foreign env. No broken promise, test gap, wrong input list, or waste found. Marked both clean (`RESULT: 0 left of 2662 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
