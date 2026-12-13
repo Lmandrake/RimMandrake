@@ -262,13 +262,14 @@ for pad in ORDER:
     row(kinds == ([want] if want else []), "V_SCAR_KIND " + pad, "scars %s, want %s; journal %s" % (r["scars"], want or "none", r.get("log")))
     row(r["vanilla"] == 0, "V_NO_VANILLA " + pad, "%d Filth_BlastMark" % r["vanilla"])
     if pad in HARMFUL:
-        row(r["shook"] is True, "V_SHAKE " + pad, "the show's kick tick moved: %s (kick %s)" % (r["shook"], r["kick"]))
+        row(r["shook"] is True and r["kick"] is not None and r["kick"] > 0, "V_SHAKE " + pad,
+            "the show's kick tick moved: %s (kick %s)" % (r["shook"], r["kick"]))
     else:
         row(r["shook"] is False, "V_NO_SHAKE " + pad, "harmless blast did not shake (shook %s, kick %s)" % (r["shook"], r["kick"]))
 ws = [max((w for _k, w in rows[p]["scars"]), default=0) for p in ("he_soil", "ied_soil", "anti_soil")]
 row(ws[0] < ws[1] < ws[2], "V_SCAR_SIZE", "drawn widths he_soil, ied_soil, anti_soil = %s, strictly rising" % ws)
 ka, kb = rows["he_soil"]["kick"], rows["anti_soil"]["kick"]
-row(ka is not None and kb is not None and kb > ka, "V_SHAKE_SIZE", "kick he_soil %s < anti_soil %s" % (ka, kb))
+row(ka is not None and kb is not None and ka > 0 and kb > ka, "V_SHAKE_SIZE", "kick he_soil %s < anti_soil %s" % (ka, kb))
 paint = rows["he_tile"].get("paint")
 row(paint is not None and not paint.startswith("unread") and "RM_FE_Charred" not in paint, "V_NO_SOOT_THING",
     "the wall by he_tile wears %s, want anything read but RM_FE_Charred" % paint)

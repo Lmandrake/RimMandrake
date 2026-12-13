@@ -990,6 +990,85 @@ def t_arc_bruise_sizes_catches_duplicate_bruise_record():
          "scene_pawn_arc_bruise_sizes duplicate bruise record passed V_BRUISE_REC large: %s" % dup)
 
 
+def t_blast_show_catches_zero_kick_shake():
+    """Fresh-read TEST GAP: a harmful blast that stamps lastShakeTick with kick <= 0 (or unread lastShakeKick) must
+    fail V_SHAKE and V_SHAKE_SIZE instead of passing on tick movement alone."""
+    class _Driver:
+        def __init__(self, zero_he_kick=False, unread_he_kick=False):
+            self.zero_he_kick = zero_he_kick
+            self.unread_he_kick = unread_he_kick
+            self.shake_tick = -1
+            self.shake_kick = 0.0
+            self.last_pad = None
+            self.scars = {}
+            self.cur_tick = 100
+
+        def on_run(self, s, _until):
+            self.cur_tick = s.tick
+
+        def act(self, verb, *args, **kwargs):
+            if verb == "damage":
+                pad = kwargs.get("name", "")
+                self.last_pad = pad
+                if pad != "emp_soil":
+                    self.shake_tick = self.cur_tick
+                    if pad == "he_soil" and self.zero_he_kick:
+                        self.shake_kick = 0.0
+                    else:
+                        self.shake_kick = 0.78 if pad == "anti_soil" else 0.15
+                if pad == "he_soil":
+                    self.scars[pad] = "RM_KnockbackBlastCrater_7Wide"
+                elif pad == "ied_soil":
+                    self.scars[pad] = "RM_KnockbackBlastCrater_10Wide"
+                elif pad == "anti_soil":
+                    self.scars[pad] = "RM_KnockbackBlastCrater_20Wide"
+                elif pad in ("he_rough", "he_tile", "fire_soil"):
+                    self.scars[pad] = "RM_KnockbackBlastScorch_7Wide"
+            return {"success": True}
+
+        def read(self, s, of, path):
+            self.cur_tick = s.tick
+            if of.startswith("static:") and path == "lines":
+                return _val(of, path, [], tick=s.tick)
+            if of.startswith("static:") and path == "lastShakeTick":
+                return _val(of, path, self.shake_tick, tick=s.tick)
+            if of.startswith("static:") and path == "lastShakeKick":
+                if self.unread_he_kick and self.last_pad == "he_soil":
+                    return _val(of, path, None, state="error", tick=s.tick)
+                return _val(of, path, self.shake_kick, tick=s.tick)
+            if path == "hitPointsInt":
+                return _val(of, path, 50, tick=s.tick)
+            if of == "soot_wall" and path == "PaintColorDef":
+                return _val(of, path, None, tick=s.tick)
+            if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
+                return _val(of, path, 0, tick=s.tick)
+            return _val(of, path, 0, tick=s.tick)
+
+        def read_many(self, s, rect=None, path=None, reads=None):
+            if reads is not None:
+                return []
+            cx = rect[0] + rect[2] // 2
+            cz = rect[1] + rect[3] // 2
+            coords = {
+                (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water",
+                (56, 26): "ied_soil", (8, 44): "fire_soil", (26, 44): "emp_soil", (82, 40): "anti_soil",
+            }
+            pad = coords.get((cx, cz))
+            if pad and pad in self.scars:
+                return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
+            return []
+
+    clean, _, _ = _run_scene("scene_blast_show.py", _Driver())
+    must(all(v == "PASS" for v in clean.values()),
+         "scene_blast_show clean failed: %s" % clean)
+    zero_kick, _, _ = _run_scene("scene_blast_show.py", _Driver(zero_he_kick=True))
+    must(zero_kick.get("V_SHAKE he_soil") == "FAIL" and zero_kick.get("V_SHAKE_SIZE") == "FAIL",
+         "scene_blast_show zero he_soil kick passed shake checks: %s" % zero_kick)
+    unread_kick, _, _ = _run_scene("scene_blast_show.py", _Driver(unread_he_kick=True))
+    must(unread_kick.get("V_SHAKE he_soil") == "FAIL" and unread_kick.get("V_SHAKE_SIZE") == "FAIL",
+         "scene_blast_show unread he_soil kick passed shake checks: %s" % unread_kick)
+
+
 def main():
     tests = [
         t_nine_scenes_call_no_raw,
@@ -1007,6 +1086,7 @@ def main():
         t_arc_bruise_sizes_counts_blunt_crack_on_standing_elephant,
         t_blast_show_catches_emp_shake_and_unread_shake_tick,
         t_arc_bruise_sizes_catches_duplicate_bruise_record,
+        t_blast_show_catches_zero_kick_shake,
     ]
     fails = 0
     for fn in tests:
