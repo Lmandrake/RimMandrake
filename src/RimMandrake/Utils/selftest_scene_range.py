@@ -827,7 +827,7 @@ class RangeTests(unittest.TestCase):
             meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
             import scene_stations
             meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[464,464],
-                                            no_standing_storm=list(stage_map.STORM_CLASSES))))
+                                            **stage_map.stage_proof())))
             self.assertFalse(range_live.stage_has_room(meta, save, 464))
             save.write_text('save exists')
             self.assertTrue(range_live.stage_has_room(meta, save, 464))
@@ -851,8 +851,13 @@ class RangeTests(unittest.TestCase):
             self.assertFalse(range_live.stage_has_room(meta, save, 43))
             meta.write_text(json.dumps(dict(rec, no_standing_storm=[])))
             self.assertFalse(range_live.stage_has_room(meta, save, 43))
+            # the proof of the storm-free tile alone is not the whole proof: a stage saved under rain was reused and the
+            # null run read SITE 'new thing: RM_Filth_RainPuddle' a second time (ArchSmall, 2026-12-13, tile 24694)
             meta.write_text(json.dumps(dict(rec, no_standing_storm=list(stage_map.STORM_CLASSES))))
+            self.assertFalse(range_live.stage_has_room(meta, save, 43))
+            meta.write_text(json.dumps(dict(rec, **stage_map.stage_proof())))
             self.assertTrue(range_live.stage_has_room(meta, save, 43))
+            self.assertEqual(sorted(stage_map.stage_proof()), ['no_standing_storm', 'settled_clear_sky'])
 
     def test_empty_fixture_made_on_another_mod_list_is_not_reused(self):
         # Measured 2026-12-12 on ArchSmall: RM_Range_DirectSun_EMPTY.rws was made under another mod list, the machine-wide
@@ -865,7 +870,7 @@ class RangeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
             meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[43,43],
-                                            no_standing_storm=list(stage_map.STORM_CLASSES))))
+                                            **stage_map.stage_proof())))
             save.write_text(head % '<li>Ludeon.RimWorld</li>\n<li>mandrake.rm.wreckedmachines</li>\n')
             active = ['ludeon.rimworld', 'mandrake.rm.biomes']
             self.assertFalse(range_live.stage_has_room(meta, save, 43, active=active))

@@ -242,10 +242,11 @@ def stage_has_room(meta, save, size, active=None):
         if not (Path(save).is_file() and stage.get('schema') == scene_stations.SCHEMA and stage.get('kind') == 'settlement'
                 and len(stage.get('size', [])) == 2 and all(type(n) is int and n >= size for n in stage['size'])):
             return False
-        # The make writes which storm classes it checked its tile against (stage_map.settle_stage). A record without that
-        # proof may stand under a lightning storm that never ends: it is made again (measured 2026-12-13, ArchSmall, tile
-        # 90022: the null run read SITE on such a stage and the next rehearsal would have loaded it again).
-        if stage.get('no_standing_storm') != list(stage_map.STORM_CLASSES):
+        # The make writes the proof of its site rules (stage_map.stage_proof: the storm classes its tile was checked
+        # against, the settled clear sky). A record without a part of it may stand under a lightning storm that never
+        # ends, or may have been saved under rain: it is made again (measured 2026-12-13, ArchSmall, tiles 90022 and
+        # 24694: the null run read SITE on such a stage, and the next rehearsal loaded the second one again).
+        if any(stage.get(key) != value for key, value in stage_map.stage_proof().items()):
             return False
         if active is None:
             return True

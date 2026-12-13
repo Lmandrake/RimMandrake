@@ -369,6 +369,8 @@ def check_make_records_the_proof_of_a_storm_free_tile():
     rec = json.loads(text)
     if name != "RM_T_EMPTY" or rec.get("no_standing_storm") != list(stage_map.STORM_CLASSES):
         return "the stage record carries no proof of a storm-free tile: %r" % (rec,)
+    if rec.get("settled_clear_sky") is not True or any(rec.get(k) != v for k, v in stage_map.stage_proof().items()):
+        return "the stage record carries no proof of a settled clear sky: %r" % (rec,)
     if rec.get("kind") != "settlement" or rec.get("size") != [43, 43]:
         return "the stage record lost its kind or size: %r" % (rec,)
     saves = [a for tl, a in c.calls if tl == "rimworld/save_game"]

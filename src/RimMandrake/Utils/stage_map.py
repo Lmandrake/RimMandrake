@@ -345,6 +345,14 @@ def dry_sky(c, say):
     say("the stage's sky was %s: forced Clear, dry, and %d ticks run under it before the empty" % (cur, DRY_MARGIN))
 
 
+def stage_proof():
+    """What a settlement stage's record says of its site, one key for each site rule of the make: the storm classes its
+    tile was checked against (settle_stage) and the settled clear sky it was emptied under (dry_sky).
+    range_live.stage_has_room reuses no empty stage whose record lacks a part of it: a stage saved before a rule
+    existed is made again (measured 2026-12-13, ArchSmall: a stage saved under rain was reused and read SITE again)."""
+    return {"no_standing_storm": list(STORM_CLASSES), "settled_clear_sky": True}
+
+
 def settle_stage(c, home, size, say):
     """Generates the settlement stage map and makes it current -> (tile, the generation's reply, the map's row).
     The first tile is beside the green room. A tile whose fresh map stands under a storm that never ends
@@ -478,7 +486,7 @@ def make(c, kind, size, save, say):
     must(call(c, "rimworld/save_game", saveName=save), "save_game")
     record = json.loads(ST.Stage(save, kind, (sx, sz)).to_json())
     if kind == "settlement":
-        record["no_standing_storm"] = list(STORM_CLASSES)   # the proof range_live.stage_has_room asks before a reuse
+        record.update(stage_proof())   # the proof range_live.stage_has_room asks before a reuse
     path = scene_world.RealWorld().stage_made(save, json.dumps(record, sort_keys=True, indent=1))
     say("MADE %s stage %s: %dx%d, map %s current, green room map %s; make %.1f s, total %.1f s; stage file %s"
         % (kind, save, sx, sz, mi.get("mapId"), green.get("mapId"), made_s, time.time() - t0, path))
