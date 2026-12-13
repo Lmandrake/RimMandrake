@@ -36,6 +36,27 @@ did not hold, a read came back empty, or the opportunity never came: COULD NOT L
 
 Numbers. Each number that decides says where it comes from beside it: a bar's words, a scene's row, or the shipped code.
 
+## anti-guessing notes
+
+Theories that the live game refuted (Test Pilot sitting on ArchSmall, 2026-12-12). Each true cause is a case of
+selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission_runtime.py, that reads red on the parent.
+- RULED OUT: 'low: band colonist offsets unreadable (0.0, 0.0)' is not a dark map nor a read made too early: a colonist
+  up-sun of the massif felt 13.3 C at once and after 300 ticks. The cell past the band was the ridge's rock.
+- RULED OUT: 'no hot-tile herd dash observed' is not a missed sample, a herd that is not hot, or chance: every deer was
+  sampled each 30 ticks, read hot and thought 2 to 6 times; no shade stood within the 24-cell dash cap of the band.
+- RULED OUT: 'glow grid differs in wall lee (0.500 vs open 0.303)' is not the mod writing the glow grid: read before
+  any sun lamp stands, the lee and the open cell read the same glow.
+- RULED OUT: the undrafted colonist's straight walk (0 % in shade) is not the range's session, not a stale sun cost layer
+  (path costs read 20 on open ground and 0 under the strip; two more rebuilds changed nothing), not the ordered Goto, and
+  not FlowWorks on that map (its route read 'Vanilla'). EnvironmentalHazards' routine route had filled the path
+  request's one customizer slot: with that row off the same order walked the strip.
+- RULED OUT: the tree row does not take the heat part, and the weather does not either: the clear-sky lock is a permanent
+  WeatherController and Clear held across a jump of a day and of a year. The game had undrafted the held colonist.
+- RULED OUT: 'the strip beside it is not all shade' after a restart is not a missing wall nor a fallen roof: both stood;
+  the grid was read 13 ticks into a rebuild that swaps on its 64th tick.
+- RULED OUT: a low-sun tile's resting crop is not only its dark season: in its lit season the tile nearest the band's
+  middle stood at 2.4 C (growth 40 %, then 0 %). On this world the air follows the sun.
+
 Run on the machine that hosts the game, with that game's environment, on the Direct Sun small list
 (design/concepts/DirectSun/version/small_list.json) and a fixed-sun world (tier direct_sun_fixed), a quicktest game loaded:
     eval "$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)"
@@ -346,6 +367,23 @@ def hold(s, *pids):
     for pid in pids:
         r = call(s, "jawa/set_draft", pawnId=pid, drafted=True)
         need(r.get("success") is not False, "%s could not be drafted: %s" % (pid, json.dumps(r)[:160]))
+
+
+def keep_held(s, pid, cell):
+    """Before a read of a colonist that a long scene holds on `cell`: drafts it anew and, when it has left the cell, walks
+    it back drafted. The game undrafts a drafted colonist that has only waited for 10,000 ticks (AutoUndrafter: TicksGame
+    less its last tick of doing anything), and a declared clock jump passes that at once; freed, the settings camp's
+    open colonist took an idle job and left for shade, and the heat part read gone under the row then being read
+    (offset 31.5 -> 0.0, job Meditate from JobGiver_IdleJoy at another cell: DirectSun rehearsal on ArchSmall
+    2026-12-12). Undrafting and drafting restarts that wait."""
+    for drafted in (False, True):
+        r = call(s, "jawa/set_draft", pawnId=pid, drafted=drafted)
+        need(r.get("success") is not False, "%s could not be %s: %s" % (pid, "drafted" if drafted else "undrafted", json.dumps(r)[:160]))
+    at = where(s, pid)
+    need(at is not None, "the held colonist %s is not on the map" % pid)
+    if at != tuple(cell):
+        back = walk_trace(s, pid, cell, drafted=True, ticks=3000)
+        need(back and back[-1] == tuple(cell), "the held colonist %s did not come back to %s from %s: %s" % (pid, cell, at, back[-3:]))
 
 
 def site(s, size):
@@ -688,7 +726,8 @@ if Suite is not None:
         looked(A.advance, s, RECOMPUTE)
         hc, cot = 0.5 * 3.0, 1.0 / math.tan(math.radians(e))     # pine drawn 3 cells, crown height 0.5 x drawn (T1)
         disc = (int(round(tree[0] + dx * min(16.0, hc * cot))), int(round(tree[1] + dz * min(16.0, hc * cot))))
-        pid = adult(s, (cx - 8, cz - 8))
+        cell = (cx - 8, cz - 8)
+        pid = adult(s, cell)
         # held: undrafted, it walked into the lee, the crown or the band between rows, so its heat part went (DirectSun
         # visit 1, Steve2 2026-12-11: 'heat' gone with mountainShadeEnabled off, and absent with shadeGridEnabled on)
         hold(s, pid)
@@ -698,7 +737,8 @@ if Suite is not None:
             c = (th.get("x"), th.get("z"))
             ids["lee" if c == crop_lee else "open" if c == crop_open else "?"] = th.get("id")
         need("lee" in ids and "open" in ids, "the two crops did not take: %s" % json.dumps(crops)[:200])
-        return {"pid": pid, "lee": lee, "upsun": upsun, "sand": sand, "disc": disc, "band": rect_exit((mx, mz, 16, 16), sdir)[1], "crops": ids,
+        return {"pid": pid, "cell": cell, "lee": lee, "upsun": upsun, "sand": sand, "disc": disc,
+                "band": rect_exit((mx, mz, 16, 16), sdir)[1], "crops": ids,
                 "E": e, "dir": sdir}
 
     def strip_heatstroke(s, pid):
@@ -717,6 +757,7 @@ if Suite is not None:
         # the rows' advances (about 2,000 ticks each, and a day) carry the camp past its local day: the crops are read
         # at day, or the light part reads the night, not the row
         at_local_day(s)
+        keep_held(s, camp["pid"], camp["cell"])     # after the clock moved: the game frees a colonist that only waits
         stroke = strip_heatstroke(s, camp["pid"])
         cells = [camp["lee"], camp["upsun"], camp["sand"], camp["disc"]] + ([camp["band"]] if camp["band"] else [])
         _, rows = sun(s, cells)

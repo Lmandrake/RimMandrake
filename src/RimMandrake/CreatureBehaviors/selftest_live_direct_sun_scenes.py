@@ -988,6 +988,33 @@ def crop_scenes_take_a_tile_where_crops_grow():
         assert not bad, "%s: %s" % (name, bad[:2])
 
 
+def a_held_colonist_stays_held_through_a_long_scene():
+    """The game undrafts a drafted colonist that has only waited for 10,000 ticks (AutoUndrafter), and a clock jump passes
+    that at once: the settings camp's open colonist took an idle job and left its cell, and where it stood in shade the
+    heat part read gone under whatever row was being read ('treeCanopyShadeEnabled: other rows' part(s) ['heat'] gone',
+    offset 31.5 -> 0.0, the colonist at another cell with job Meditate from JobGiver_IdleJoy: DirectSun rehearsal on
+    ArchSmall 2026-12-12). Each read drafts the colonist anew and walks it back to its cell."""
+    class AutoUndraft(Fake):
+        def call(s, tool, **kw):
+            if not hasattr(s, 'since'): s.since = {}
+            was = set(s.drafted)
+            r = Fake.call(s, tool, **kw)
+            for pid in s.drafted - was: s.since[pid] = s.clock              # drafted anew: the idle clock starts
+            if tool == 'jawa/order_pawn': s.since[kw.get('pawnId')] = s.clock
+            if tool in ('jawa/safe_advance', 'jawa/time_set_ticks'):
+                for pid in [p for p in s.drafted if p in s.colonists and s.clock - s.since.get(p, s.clock) >= 10000]:
+                    s.drafted.discard(pid)                                  # freed: it idles off under a roof
+                    x, z = s.pos[pid]
+                    s.pos[pid] = (x + 3, z + 3); s.roof.add(s.pos[pid])
+            return r
+    chain = dict(M.suite.chains)["scene_settings_each_off"]
+    t = TestContext(AutoUndraft())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:200]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "settings: %s" % (bad[:2],)
+
+
 def crops_take_no_band_where_the_high_sun_throws_none():
     """The mod's mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under a sun near E 74 its
     band past the edge is empty, as a wall's lee is: the high tile's crops read their shaded rows in the mast's lee, and
@@ -1173,6 +1200,7 @@ def main():
                   a_wait_for_the_shade_grid_covers_a_whole_rebuild,
                   a_dark_season_tile_is_read_in_its_lit_season,
                   crop_scenes_take_a_tile_where_crops_grow,
+                  a_held_colonist_stays_held_through_a_long_scene,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,
