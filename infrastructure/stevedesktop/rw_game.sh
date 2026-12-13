@@ -154,6 +154,9 @@ up() {
     # game a reads the RimWorld version our work expects, or starts not at all (a named game: game_instance.launch reads
     # it); design/specs/2026-12-03-game-version-guard/boundary.md
     if [ -z "$NAMED" ]; then python3 "$GV" refuse a || return 3; fi
+    # Refuse Session 0 or elevated/Administrator launches before touching Steam, audio routing, or RimWorld
+    # (design/specs/2026-12-13-desktop-session-launch-guard/boundary.md).
+    python3 "$GI" session-check "${NAMED:-a}" || return $?
     steam_up || return 2
     local armed=1
     if [ -n "$NAMED" ]; then

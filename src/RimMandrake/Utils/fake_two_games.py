@@ -125,10 +125,27 @@ if mode == "fail":
 if mode == "silent":
     sys.exit(0)
 m = re.search(r"Get-Process -Id (\d+)", script)
-if "Filter 'Name=''RimWorldWin64.exe'''" in script or "Filter 'Name=''" in script:
+if "SESSION-OK" in script:
+    sess = os.environ.get("FAKE_PS_SESSION", "1|False")
+    if sess == "fail":
+        sys.stderr.write("fake powershell: session query failed\n"); sys.exit(1)
+    elif sess == "no_marker":
+        print("SESSION|1|False")
+    elif sess == "bad_line":
+        print("GARBAGE")
+        print("SESSION-OK")
+    else:
+        print("SESSION|%s" % sess)
+        print("SESSION-OK")
+elif "Filter 'Name=''RimWorldWin64.exe'''" in script or "Filter 'Name=''" in script:
     for pid, argv in games():
-        cmd = '' if mode == "unreadable" else ' '.join(['"C:\\Game\\RimWorldWin64.exe"'] + [a for a in argv if a not in ("--ignore-term", "--linger")])
-        print("%d|%d|%s" % (pid, start_ms(pid), cmd))
+        if mode == "unreadable_session0":
+            print("%d|%d|s0|" % (pid, start_ms(pid)))
+        elif mode == "unreadable":
+            print("%d|%d|" % (pid, start_ms(pid)))
+        else:
+            cmd = ' '.join(['"C:\\Game\\RimWorldWin64.exe"'] + [a for a in argv if a not in ("--ignore-term", "--linger")])
+            print("%d|%d|s1|%s" % (pid, start_ms(pid), cmd))
     print("GAME-LIST-OK")
 elif "Get-NetTCPConnection" in script:
     wanted = re.search(r"LocalPort (\d+)", script).group(1)

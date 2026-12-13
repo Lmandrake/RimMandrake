@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_desktop_session_launch_guard.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/game_instance.py",
+    "src/RimMandrake/Utils/fake_two_games.py",
+    "infrastructure/stevedesktop/rw_game.sh",
+    "design/specs/2026-12-13-desktop-session-launch-guard/boundary.md"
+  ],
+  "_why": "desktop-session and non-elevated launch guard (HARNESS_REPAIR_CAUSE_FB21CC5D)"
+}

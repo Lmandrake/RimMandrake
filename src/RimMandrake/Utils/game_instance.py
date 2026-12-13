@@ -113,6 +113,7 @@ BASE_PORT = 5174
 INSTANCE_ENV = "RM_GAME_INSTANCE"
 ROOT_ENV = "RM_INSTANCES_ROOT"
 LIST_OK = "GAME-LIST-OK"            # the list's last line: without it an empty answer is a blind instrument, not "no game"
+SESSION_OK = "SESSION-OK"           # the session query's last line: without it a missing answer is Blind, not desktop session 1
 PORT_LINE = "GABP server connected to GABS on port"     # env mode's line; there is no "Bridge token:" line in that mode
 WINDOW = (1280, 720)
 INHERITED_FLAGS = ("-disable-compute-shaders",)  # Archmagi's Steam launch option for A; B is started like A on the same GPU
@@ -475,13 +476,67 @@ def _list_script(exes=GAME_EXES):
     # no double quotes: they do not survive the WSL interop command line
     names = " OR ".join("Name=''%s''" % x for x in ((exes,) if isinstance(exes, str) else exes))
     return ("$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; "
-            "Get-CimInstance Win32_Process -Filter '%s' | ForEach-Object { '{0}|{1}|{2}' -f $_.ProcessId, "
-            "([DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds(), $_.CommandLine }; '%s'" % (names, LIST_OK))
+            "Get-CimInstance Win32_Process -Filter '%s' | ForEach-Object { '{0}|{1}|s{2}|{3}' -f $_.ProcessId, "
+            "([DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds(), $_.SessionId, $_.CommandLine }; '%s'" % (names, LIST_OK))
+
+
+def _session_script():
+    # no double quotes: they do not survive the WSL interop command line
+    return ("$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; "
+            "$p=Get-Process -Id $PID; "
+            "$a=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())"
+            ".IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); "
+            "'SESSION|{0}|{1}' -f $p.SessionId, $a; '%s'" % SESSION_OK)
+
+
+def windows_session():
+    """-> {'session': int, 'admin': bool} for the Windows session PowerShell starts in from this shell.
+    Raises Blind when PowerShell fails or omits SESSION_OK."""
+    try:
+        r = _ps(_session_script())
+    except (OSError, subprocess.SubprocessError) as e:
+        raise Blind("the Windows session could not be read: %s: %s" % (type(e).__name__, e))
+    lines = (r.stdout or "").replace("\r", "").splitlines()
+    if r.returncode != 0 or SESSION_OK not in lines:
+        raise Blind("the Windows session could not be read (exit %s): %s" % (r.returncode, (r.stderr or r.stdout or "")))
+    for line in lines:
+        m = re.match(r"^SESSION\|(\d+)\|(True|False)$", line.strip(), re.I)
+        if m:
+            return {"session": int(m.group(1)), "admin": m.group(2).lower() == "true"}
+    raise Blind("the Windows session answer was malformed: %s" % " / ".join(lines[:5]))
+
+
+def session_refusal(name, info=None):
+    """-> why launching game `name` from this Windows session is refused, or None for a non-elevated desktop session
+    (SessionId != 0 and not Administrator). HARNESS_REPAIR_CAUSE_FB21CC5D (2026-12-13): launching Steve2 over Windows
+    OpenSSH (`ssh stevedesktop wsl.exe`) started RimWorld in Session 0 as Administrator, breaking SteamAPI.Init() and
+    hiding Win32_Process.CommandLine from non-elevated Session-1 callers (blinding game_instance.py pid and testq)."""
+    name = check_name(name or current())
+    got = windows_session() if info is None else info
+    bad = []
+    if got["session"] == 0:
+        bad.append("Windows session 0 (no desktop display)")
+    if got["admin"]:
+        bad.append("elevated/Administrator privileges")
+    if not bad:
+        return None
+    return ("%s cannot launch from %s: a game started here breaks SteamAPI and hides its command line from "
+            "desktop Session-1 callers, blinding game_instance and testq.\n"
+            "  what passes: connect through a non-elevated Session-1 desktop WSL shell "
+            "(for SteveDesktop: `ssh mandrake@stevedesktop-wsl`, never Windows OpenSSH `ssh stevedesktop wsl.exe`)"
+            % (_n(name), " with ".join(bad)))
+
+
+def session_guard(name):
+    """Raise Refused when this shell's Windows interop is Session 0 or elevated/Administrator."""
+    off = session_refusal(name)
+    if off:
+        raise Refused(off)
 
 
 def games(exe=GAME_EXES):
-    """-> [{pid, start (epoch s), cmd, instance}]; instance is None when the command line could not be read. Raises
-    Blind when the list did not answer: an empty list here is a measured "no game"."""
+    """-> [{pid, start (epoch s), session (int or None), cmd, instance}]; instance is None when the command line could
+    not be read. Raises Blind when the list did not answer: an empty list here is a measured "no game"."""
     try:
         r = _ps(_list_script(exe))
     except (OSError, subprocess.SubprocessError) as e:
@@ -491,11 +546,17 @@ def games(exe=GAME_EXES):
         raise Blind("the process list did not answer (exit %s): %s" % (r.returncode, (r.stderr or r.stdout or "")))
     rows = []
     for line in lines:
-        m = re.match(r"(\d+)\|(\d*)\|(.*)$", line)
-        if m:
-            cmd = m.group(3).strip()
-            rows.append({"pid": int(m.group(1)), "start": int(m.group(2)) / 1000.0 if m.group(2) else None, "cmd": cmd,
-                         "instance": owner(cmd) if cmd else None})
+        m4 = re.match(r"(\d+)\|(\d*)\|s(\d+)\|(.*)$", line)
+        if m4:
+            pid_s, start_s, sess_s, cmd_s = m4.group(1), m4.group(2), int(m4.group(3)), m4.group(4)
+        else:
+            m = re.match(r"(\d+)\|(\d*)\|(.*)$", line)
+            if not m:
+                continue
+            pid_s, start_s, sess_s, cmd_s = m.group(1), m.group(2), None, m.group(3)
+        cmd = cmd_s.strip()
+        rows.append({"pid": int(pid_s), "start": int(start_s) / 1000.0 if start_s else None, "session": sess_s,
+                     "cmd": cmd, "instance": owner(cmd) if cmd else None})
     return rows
 
 
@@ -503,9 +564,12 @@ def procs(name=None):
     """This instance's games as [{pid, start}], oldest pid first. Raises Blind if any game's owner cannot be read."""
     name = check_name(name or current())
     rows = games()
-    unread = [g["pid"] for g in rows if g["instance"] is None]
+    unread = [g for g in rows if g["instance"] is None]
     if unread:
-        raise Blind("cannot read the command line of game pid %s, so it cannot be told apart" % unread)
+        pids_u = [g["pid"] for g in unread]
+        s0 = [g["pid"] for g in unread if g.get("session") == 0]
+        extra = (" (pid %s in Windows session 0 — likely launched elevated via Windows OpenSSH instead of desktop session 1)" % s0) if s0 else ""
+        raise Blind("cannot read the command line of game pid %s, so it cannot be told apart%s" % (pids_u, extra))
     return [{"pid": g["pid"], "start": g["start"]} for g in sorted(rows, key=lambda g: g["pid"]) if g["instance"] == name]
 
 
@@ -1105,6 +1169,7 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
     held = hold_refusal(name, despite)
     if held:
         raise Refused(held)
+    session_guard(name)
     if not _steam_running():
         raise Refused("Steam is not running, and a game started now would have no Workshop mods (rw_game.sh up starts it)")
     if name == DEFAULT:
@@ -1323,7 +1388,7 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(prog="game_instance.py", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for verb in ("env", "pid", "prepare"):
+    for verb in ("env", "pid", "prepare", "session-check"):
         sub.add_parser(verb).add_argument("name", nargs="?")
     s = sub.add_parser("install")
     s.add_argument("name")
@@ -1362,6 +1427,9 @@ def main(argv=None):
                 print(mine)
         elif a.cmd == "prepare":
             print("prepared %s" % prepare(a.name))
+        elif a.cmd == "session-check":
+            session_guard(a.name or current())
+            print("ok")
         elif a.cmd == "install":
             where, done = install(a.name, a.refresh)
             print("%s install %s: %s" % (_n(check_name(a.name)), win_path(where),
