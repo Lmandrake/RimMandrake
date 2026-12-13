@@ -4265,7 +4265,7 @@ def no_home_cands(items, cfg, system, parked, off, held, leased, placed):
     return out
 
 
-def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=None):
+def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=None, mw_read=None):
     """-> {"homes": list_home.place_rows, "cands": no_home_cands}. Raises when it could not look."""
     import list_home as LH
     import model as LM
@@ -4279,6 +4279,8 @@ def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=None):
     cache = {}
 
     def reading(it):
+        if mw_read is not None:     # gather's reader: one read a gather, shared with its other routes
+            return mw_read(it)
         k = getattr(it, "id", None)
         if k not in cache:
             cache[k] = MW.reading(it, mw_mods, LM.ITEMS)
@@ -4405,12 +4407,14 @@ def onboard_facts_safe(fn):
         return {"could_not_look": "%s: %s" % (type(e).__name__, _one(e, 300))}
 
 
-def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=None, ref=None, ended=None):
+def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=None, ref=None, ended=None,
+                  mw_read=None):
     """-> work_bundle.onboard_homes over the open old tickets of the ledger, with `items` ({id: {"title", "state"}}) for
     the brief. A ticket is left out, with its reason, under a live lease or a launched run's lapsed one
     (work_bundle.lease_hold), with a wait ahead, blocked or waiting on an
     open item, `pipe off`, held by the owner, refused by a bundle since its last other event, or in a live bundle.
-    ref, ended: gather's own WB.refusals and WB.ended_runs of this tick's ledger, when it read them (else read here)."""
+    ref, ended: gather's own WB.refusals and WB.ended_runs of this tick's ledger, when it read them (else read here).
+    mw_read: gather's mod reading of an item, read once a gather (else mod_work.reading here)."""
     import model as LM
     import mod_work as MW
     import work_bundle as WB
@@ -4427,7 +4431,8 @@ def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, m
 
     def mw_of(i):
         return (ordered.get(i) or {}).get("mod_work") or (
-            {"mod": None, "unreadable": mw_cause} if mw_mods is None else MW.reading(old[i], mw_mods, LM.ITEMS))
+            {"mod": None, "unreadable": mw_cause} if mw_mods is None
+            else mw_read(old[i]) if mw_read is not None else MW.reading(old[i], mw_mods, LM.ITEMS))
 
     def system(i):
         if i in (systems or {}):
@@ -4587,6 +4592,13 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         mw_mods, mw_cause = MW.mods(), None
     except Exception as e:  # noqa: BLE001 - no mod list: every item reads "could not look", none is launched
         mw_mods, mw_cause = None, "the mod folders could not be read (%s: %s)" % (type(e).__name__, e)
+    mw_seen = {}    # each ledger item's mod_work.reading, read once a gather: every route of the tick shares it
+
+    def mw_read(x):
+        k = getattr(x, "id", None)
+        if k not in mw_seen:
+            mw_seen[k] = MW.reading(x, mw_mods, LM.ITEMS)
+        return mw_seen[k]
     adopt_ok = os.path.isdir(LM.ITEMS)
     cfg = _shipped()
     items, take_due = {}, set()
@@ -4603,8 +4615,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         stale = None
         pk0 = SC.check(w.items, x, now)
         if pk0 is not None and pk0.kind == "blocked":     # a block that holds, with no open predecessor
-            bmw = ({"mod": None, "why": mw_cause, "unreadable": mw_cause} if mw_mods is None else
-                   MW.reading(x, mw_mods, LM.ITEMS))
+            bmw = ({"mod": None, "why": mw_cause, "unreadable": mw_cause} if mw_mods is None else mw_read(x))
             import work_bundle as WB
             bdue, bwhy = block_age(x, op, now, cfg, system=WB.system_of(x, lambda it, m=bmw: m, w.items))
             if bdue:
@@ -4618,8 +4629,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
                 with open(p, encoding="utf-8", errors="replace") as f:
                     acc = accept_script(f.read())
         lane_cause = lane_cause_facts(x, op)
-        mw = ({"mod": None, "why": mw_cause, "unreadable": mw_cause} if mw_mods is None else
-              MW.reading(x, mw_mods, LM.ITEMS))
+        mw = {"mod": None, "why": mw_cause, "unreadable": mw_cause} if mw_mods is None else mw_read(x)
         ww = None
         if isinstance(mw, dict) and mw.get("mod") and not mw.get("unreadable"):
             try:
@@ -4712,7 +4722,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         if pid not in parent_mw:
             px = w.items.get(pid) if pid else None
             parent_mw[pid] = (None if px is None else {"mod": None, "unreadable": mw_cause} if mw_mods is None
-                              else MW.reading(px, mw_mods, LM.ITEMS))
+                              else mw_read(px))
         return parent_mw[pid]
     for iid, d in ordered.items():
         d["urgent"] = WB.urgent_why(iid, getattr(open_[iid], "live_broken", None), blocks)
@@ -4765,7 +4775,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
                 def mod_reading(i):
                     if i not in cand_mods:
                         cand_mods[i] = ({"mod": None, "unreadable": mw_cause} if mw_mods is None else
-                                        MW.reading(cands[i], mw_mods, LM.ITEMS))
+                                        mw_read(cands[i]))
                     return cand_mods[i]
 
                 def sys_of(i):
@@ -4789,7 +4799,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         onboard = {"could_not_look": "the run records or the work-bundle store could not be read (%s)" % recent}
     else:
         onboard = onboard_facts_safe(lambda: onboard_facts(
-            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=pauses, ref=ref, ended=ended))
+            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=pauses, ref=ref, ended=ended,
+            mw_read=mw_read))
     _read_next(st, ordered, runs or {})
     paused = _paused(now)
     go, extra_gates = [], []
@@ -4848,7 +4859,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
     live = None if runs is None else sum(len(r["live"]) for r in runs.values())
     load = load_now()
     block_wait = block_wait_scan(w, open_, op, now)
-    old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=pauses))
+    old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=pauses,
+                                                       mw_read=mw_read))
     # a lane that a family-wide switch holds off launches nothing, so its launch room is not read: no ssh to a host, no
     # clone pool walk (measured 2026-12-11: about 12 s of a 46 s tick)
     skipped = ("the ticket lane is switched off (%s): %s" % (_one(lane_off, 120), ROOM_NOT_READ)) if lane_off else None

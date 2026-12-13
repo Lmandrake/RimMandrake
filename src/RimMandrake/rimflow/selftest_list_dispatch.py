@@ -4162,13 +4162,40 @@ def t_scan_a_full_cfg_reads_no_shipped_settings():
 
 
 
+def t_scan_gather_reads_each_mod_reading_once():
+    """One gather reads each ticket's mod reading (mod_work.reading: its prose from disk) once, whichever of its
+    routes asks: the ticket loop, a block's age, old_facts, onboard_facts, the join candidates and the parents.
+    Measured 2026-12-13 on a dry tick of the live ledger: 3,791 reads, 0.44 s."""
+    import collections
+    import mod_work as MW
+    ld = LD()
+    blocked = {'RIMMANDRAKE_SCAN_BLOCKED_OLD': ('', 'an old blocked ticket', None, '2026-10-01T00:00:00Z'),
+               'RIMMANDRAKE_SCAN_PRED_OLD': ('', 'its predecessor', None, '2026-10-01T00:00:00Z')}
+    ev = [{'id': 'RIMMANDRAKE_SCAN_BLOCKED_OLD', 'event': 'block', 'on': 'RIMMANDRAKE_SCAN_PRED_OLD', 'kind': 'order',
+           'reason': 'fixture', 'seat': 'BENCH', 'ts': '2026-10-01T00:00:00Z'}]
+    _, gather = _game_world(None, extra=blocked, extra_events=ev)
+    seen = collections.Counter()
+    real = MW.reading
+
+    def counting(item, *a, **k):
+        seen[getattr(item, 'id', None)] += 1
+        return real(item, *a, **k)
+    with patch.object(MW, 'reading', side_effect=counting), patch.object(ld, 'host_facts', return_value={}):
+        gather()
+    twice = {i: n for i, n in seen.items() if n > 1}
+    chk(lambda: seen and not twice, 'one gather reads each mod reading once (%d tickets read; read again: %s)'
+        % (len(seen), twice))
+
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_a_full_cfg_reads_no_shipped_settings,
+    for t in (t_scan_gather_reads_each_mod_reading_once,
+              t_scan_a_full_cfg_reads_no_shipped_settings,
               t_scan_gather_scans_the_ledger_once_per_question,
               t_scan_game_pause_has_one_decider,
               t_scan_pause_reads_once_per_gather,
