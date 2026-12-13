@@ -63,13 +63,14 @@ def _bundle_fp(d: str) -> list:
 class Origin:
     """origin/main's tree, read lazily once: path -> blob id, plus a temp index seeded from it for reverse-apply checks."""
 
-    def __init__(self, ref="origin/main"):
+    def __init__(self, ref="origin/main", path_hist=None):
         self.ref = ref
         self.tip = git("rev-parse", "-q", "--verify", ref + "^{commit}").stdout.strip()
         self._loaded = False
         self._blobs = {}
         self._modes = {}
         self._hist = {}
+        self._persisted_hist = path_hist if isinstance(path_hist, dict) else None
         self._changed_cache: dict[str, set[str] | None] = {}
         self._tmp = None
         self._idx = None
@@ -128,16 +129,10 @@ class Origin:
                     self._changed_cache[old_tip] = {ln for ln in r.stdout.splitlines() if ln}
         return self._changed_cache[old_tip]
 
-    def history_batch(self, paths):
-        """Populate self._hist[path] for all missing paths in one (or few chunked) git log calls."""
-        need = sorted({p for p in paths if p and p not in self._hist})
-        if not need:
-            return
-        for p in need:
-            self._hist[p] = set()
-        for i in range(0, len(need), 200):
-            chunk = need[i:i + 200]
-            out = git("log", self.ref, "--format=", "--raw", "--no-abbrev", "--no-renames", "--", *chunk).stdout
+    def _scan_history_range(self, rev_spec: str, paths: list[str]):
+        for i in range(0, len(paths), 200):
+            chunk = paths[i:i + 200]
+            out = git("log", rev_spec, "--format=", "--raw", "--no-abbrev", "--no-renames", "--", *chunk).stdout
             for ln in out.splitlines():
                 if not ln.startswith(":") or "\t" not in ln:
                     continue
@@ -145,6 +140,41 @@ class Origin:
                 parts = meta.split()
                 if len(parts) >= 4 and path in self._hist:
                     self._hist[path].add(parts[3])
+
+    def history_batch(self, paths):
+        """Populate self._hist[path] for all missing paths using incremental persisted history when available."""
+        need = sorted({p for p in paths if p and p not in self._hist})
+        if not need:
+            return
+        full_need: list[str] = []
+        inc_groups: dict[str, list[str]] = {}
+        for p in need:
+            ent = self._persisted_hist.get(p) if self._persisted_hist is not None and self.tip else None
+            if isinstance(ent, list) and len(ent) == 2 and isinstance(ent[0], str) and isinstance(ent[1], list):
+                old_tip, old_blobs = ent[0], set(ent[1])
+                if old_tip == self.tip:
+                    self._hist[p] = old_blobs
+                    continue
+                changed = self.paths_changed_since(old_tip)
+                if changed is not None:
+                    self._hist[p] = old_blobs
+                    if p in changed:
+                        inc_groups.setdefault(old_tip, []).append(p)
+                    else:
+                        ent[0] = self.tip
+                    continue
+            self._hist[p] = set()
+            full_need.append(p)
+        for old_tip, inc_paths in inc_groups.items():
+            self._scan_history_range(f"{old_tip}..{self.tip}", inc_paths)
+            if self._persisted_hist is not None and self.tip:
+                for p in inc_paths:
+                    self._persisted_hist[p] = [self.tip, sorted(self._hist[p])]
+        if full_need:
+            self._scan_history_range(self.ref, full_need)
+            if self._persisted_hist is not None and self.tip:
+                for p in full_need:
+                    self._persisted_hist[p] = [self.tip, sorted(self._hist[p])]
 
     def history(self, path):
         """-> every blob id origin's history ever held at path (the work landed, maybe edited later)."""
@@ -361,7 +391,7 @@ def _save_cache(path: str | None, data: dict):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         tmp = f"{path}.{os.getpid()}.tmp"
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=1)
+            json.dump(data, f, separators=(",", ":"))
         os.replace(tmp, path)
     except OSError:
         pass
@@ -408,8 +438,16 @@ def main(argv=None):
     store_cache = cache_all["stores"].get(store_key)
     if not isinstance(store_cache, dict):
         store_cache = {}
+    path_hist_all = cache_all.get("path_hist")
+    if not isinstance(path_hist_all, dict):
+        path_hist_all = {}
+        cache_all["path_hist"] = path_hist_all
+    repo_hist = path_hist_all.get(os.path.realpath(REPO))
+    if not isinstance(repo_hist, dict):
+        repo_hist = {}
+        path_hist_all[os.path.realpath(REPO)] = repo_hist
     new_store_cache = {}
-    o = Origin()
+    o = Origin(path_hist=repo_hist)
     rows = []
     try:
         for name in sorted(os.listdir(a.store)):

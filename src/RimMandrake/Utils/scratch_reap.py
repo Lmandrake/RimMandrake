@@ -354,6 +354,13 @@ def _walk_cache() -> dict:
     return _WALK_CACHE
 
 
+def _write_compact_json(p: Path, obj):
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, separators=(",", ":"))
+    os.replace(tmp, p)
+
+
 def _save_walk_cache(sd: Path, prune: bool = False):
     global _WALK_CACHE_DIRTY
     if _WALK_CACHE is None or _WALK_CACHE_DIR != str(sd):
@@ -369,7 +376,7 @@ def _save_walk_cache(sd: Path, prune: bool = False):
             _WALK_CACHE["tmp_work"] = {k: v for k, v in _WALK_CACHE["tmp_work"].items() if k in _WALK_CACHE_SEEN_TMP_WORK}
     try:
         sd.mkdir(parents=True, exist_ok=True)
-        write_json(sd / "walk_cache.json", _WALK_CACHE)
+        _write_compact_json(sd / "walk_cache.json", _WALK_CACHE)
         _WALK_CACHE_DIRTY = False
     except OSError:
         pass
@@ -608,6 +615,11 @@ def candidates() -> list[tuple[str, Path]]:
                     return True
                 return False
             if tr_str is not None and _r_str == tr_str and d_rel == 1:
+                try:
+                    if _tmp_empty_hit(s, os.lstat(s)):
+                        return True
+                except OSError:
+                    pass
                 p = Path(s)
                 if owner_marked(p) or _is_litter_dir(p):
                     return True
@@ -1691,27 +1703,41 @@ def commit_digests(repo: Path, *args, stdin: str | None = None) -> dict[str, tup
 MAIN_KEYS_CACHE_VERSION = 1
 
 
-def _load_main_keys_cache(cache_path: Path, mirror_abs: str) -> tuple[str | None, dict[str, set[str]]]:
+def _add_main_key(keys: dict[str, tuple[str, ...]], key: str, dig: str):
+    cur = keys.get(key)
+    if cur is None:
+        keys[key] = (dig,)
+    elif dig not in cur:
+        keys[key] = (*cur, dig)
+
+
+def _load_main_keys_cache(cache_path: Path, mirror_abs: str) -> tuple[str | None, dict[str, tuple[str, ...]]]:
     try:
         d = json.loads(cache_path.read_text(encoding="utf-8"))
         if (isinstance(d, dict) and d.get("version") == MAIN_KEYS_CACHE_VERSION
                 and d.get("mirror") == mirror_abs and isinstance(d.get("tip"), str) and isinstance(d.get("keys"), dict)):
-            return d["tip"], {k: set(v) for k, v in d["keys"].items() if isinstance(v, list)}
+            out: dict[str, tuple[str, ...]] = {}
+            for k, v in d["keys"].items():
+                if isinstance(v, str):
+                    out[k] = (v,)
+                elif isinstance(v, list):
+                    out[k] = tuple(v)
+            return d["tip"], out
     except (OSError, ValueError):
         pass
     return None, {}
 
 
-def _save_main_keys_cache(cache_path: Path, mirror_abs: str, tip: str, keys: dict[str, set[str]]):
+def _save_main_keys_cache(cache_path: Path, mirror_abs: str, tip: str, keys: dict[str, tuple[str, ...]]):
     try:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
-        write_json(cache_path, {"version": MAIN_KEYS_CACHE_VERSION, "mirror": mirror_abs, "tip": tip,
-                                "keys": {k: sorted(v) for k, v in keys.items()}})
+        ser = {k: (v[0] if len(v) == 1 else sorted(v)) for k, v in keys.items()}
+        _write_compact_json(cache_path, {"version": MAIN_KEYS_CACHE_VERSION, "mirror": mirror_abs, "tip": tip, "keys": ser})
     except OSError:
         pass
 
 
-def main_keys() -> dict[str, set[str]]:
+def main_keys() -> dict[str, tuple[str, ...]]:
     """A rewrite of main left old clones holding every commit under another hash. {key: digests on main}: a commit
     with main's key and digest is that commit, on main. An unreadable mirror yields nothing, so nothing is excused.
     A rewrite that also changed author email misses this key; a big clone from one is settled by make_residual."""
@@ -1732,14 +1758,14 @@ def main_keys() -> dict[str, set[str]]:
             delta = commit_digests(mirror, f"{cached_tip}..{tip}")
             if delta is not None:
                 for key, dig in delta.values():
-                    cached_keys.setdefault(key, set()).add(dig)
+                    _add_main_key(cached_keys, key, dig)
                 _MAIN_KEYS = cached_keys
                 _save_main_keys_cache(cache_path, mirror_abs, tip, _MAIN_KEYS)
                 return _MAIN_KEYS
         d = commit_digests(mirror, tip)
         if d is not None:
             for key, dig in d.values():
-                _MAIN_KEYS.setdefault(key, set()).add(dig)
+                _add_main_key(_MAIN_KEYS, key, dig)
             _save_main_keys_cache(cache_path, mirror_abs, tip, _MAIN_KEYS)
     return _MAIN_KEYS
 
@@ -3531,50 +3557,92 @@ def committed_saves() -> dict[int, set[str]]:
     global _COMMITTED_SAVES, _WALK_CACHE_DIRTY
     if _COMMITTED_SAVES is None:
         repo = os.environ.get("SCRATCH_REAP_SAVE_REPO") or str(Path(__file__).resolve().parents[3])
+        repo_abs = os.path.abspath(repo)
         _COMMITTED_SAVES = {}
         try:
+            with child_time("git rev-parse"):
+                rt = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", "origin/main^{commit}"],
+                                    # budget: danger=a hung git holds the hourly reaper; evidence=rev-parse origin/main; longest=0.05s (measured 2026-12-13)
+                                    capture_output=True, text=True, timeout=60)
+            tip = rt.stdout.strip() if rt.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            tip = ""
+        wc = _walk_cache()
+        cs_cache = wc.get("committed_saves")
+        if tip and isinstance(cs_cache, dict) and cs_cache.get("repo") == repo_abs and isinstance(cs_cache.get("saves"), dict):
+            old_tip = cs_cache.get("tip") or ""
+            reuse = old_tip == tip
+            if not reuse and old_tip:
+                try:
+                    anc = subprocess.run(["git", "-C", repo, "merge-base", "--is-ancestor", old_tip, tip],
+                                         # budget: danger=a hung git holds the hourly reaper; evidence=merge-base on hourly delta; longest=0.2s (measured 2026-12-13)
+                                         capture_output=True, text=True, timeout=60)
+                    if anc.returncode == 0:
+                        df = subprocess.run(["git", "-C", repo, *GIT_PACK_LIMITS, "diff", "--name-only", f"{old_tip}..{tip}"],
+                                            # budget: danger=a hung git holds the hourly reaper; evidence=diff --name-only on hourly delta; longest=0.2s (measured 2026-12-13)
+                                            capture_output=True, text=True, timeout=60)
+                        if df.returncode == 0 and not any(ln.endswith(".rws") for ln in df.stdout.splitlines()):
+                            reuse = True
+                            cs_cache["tip"] = tip
+                            _WALK_CACHE_DIRTY = True
+                except (OSError, subprocess.SubprocessError):
+                    pass
+            if reuse:
+                for sz_s, shas in cs_cache["saves"].items():
+                    if sz_s.isdigit() and isinstance(shas, list):
+                        _COMMITTED_SAVES[int(sz_s)] = set(shas)
+                return _COMMITTED_SAVES
+        try:
             # Never pass -l to ls-tree: reading every blob header maps the multi-GB packfile into cgroup page cache.
-            # Walk only tree objects (~8 MB), then look up cached .rws blob sizes (content-addressed, immutable).
+            # Walk only tree objects, then look up cached .rws blob sizes (content-addressed, immutable).
             with child_time("git ls-tree"):
                 r = subprocess.run(["git", "-C", repo, *GIT_PACK_LIMITS, "ls-tree", "-r", "origin/main"], capture_output=True,
                                    text=True, timeout=60)
         except (OSError, subprocess.SubprocessError):
             return _COMMITTED_SAVES
+        if r.returncode != 0:
+            return _COMMITTED_SAVES
         blobs: list[str] = []
-        for line in r.stdout.splitlines() if r.returncode == 0 else []:
+        for line in r.stdout.splitlines():
             meta, _, path = line.partition("\t")
             f = meta.split()
             if path.endswith(".rws") and len(f) == 3 and f[1] == "blob":
                 blobs.append(f[2])
-        if not blobs:
-            return _COMMITTED_SAVES
-        wc = _walk_cache()
-        size_cache = wc.get("save_sizes")
-        if not isinstance(size_cache, dict):
-            size_cache = {}
-            wc["save_sizes"] = size_cache
-        missing = []
-        for sha in dict.fromkeys(blobs):
-            sz = size_cache.get(sha)
-            if isinstance(sz, int):
-                _COMMITTED_SAVES.setdefault(sz, set()).add(sha)
-            else:
-                missing.append(sha)
-        if missing:
-            try:
-                with child_time("git cat-file"):
-                    r2 = subprocess.run(["git", "-C", repo, *GIT_PACK_LIMITS, "cat-file", "--batch-check=%(objectname) %(objectsize)"],
-                                        # budget: danger=a hung git holds the hourly reaper; evidence=cat-file batch-check on 8 .rws blobs; longest=0.2s (measured 2026-12-13)
-                                        input="\n".join(missing) + "\n", capture_output=True, text=True, timeout=60)
-            except (OSError, subprocess.SubprocessError):
-                return _COMMITTED_SAVES
-            for line in r2.stdout.splitlines() if r2.returncode == 0 else []:
-                parts = line.split()
-                if len(parts) == 2 and parts[1].isdigit():
-                    sz = int(parts[1])
-                    _COMMITTED_SAVES.setdefault(sz, set()).add(parts[0])
-                    size_cache[parts[0]] = sz
-                    _WALK_CACHE_DIRTY = True
+        if blobs:
+            size_cache = wc.get("save_sizes")
+            if not isinstance(size_cache, dict):
+                size_cache = {}
+                wc["save_sizes"] = size_cache
+            missing = []
+            for sha in dict.fromkeys(blobs):
+                sz = size_cache.get(sha)
+                if isinstance(sz, int):
+                    _COMMITTED_SAVES.setdefault(sz, set()).add(sha)
+                else:
+                    missing.append(sha)
+            if missing:
+                try:
+                    with child_time("git cat-file"):
+                        r2 = subprocess.run(["git", "-C", repo, *GIT_PACK_LIMITS, "cat-file", "--batch-check=%(objectname) %(objectsize)"],
+                                            # budget: danger=a hung git holds the hourly reaper; evidence=cat-file batch-check on 8 .rws blobs; longest=0.2s (measured 2026-12-13)
+                                            input="\n".join(missing) + "\n", capture_output=True, text=True, timeout=60)
+                except (OSError, subprocess.SubprocessError):
+                    return _COMMITTED_SAVES
+                if r2.returncode != 0:
+                    return _COMMITTED_SAVES
+                for line in r2.stdout.splitlines():
+                    parts = line.split()
+                    if len(parts) == 2 and parts[1].isdigit():
+                        sz = int(parts[1])
+                        _COMMITTED_SAVES.setdefault(sz, set()).add(parts[0])
+                        size_cache[parts[0]] = sz
+                        _WALK_CACHE_DIRTY = True
+        if tip:
+            wc["committed_saves"] = {
+                "repo": repo_abs, "tip": tip,
+                "saves": {str(sz): sorted(shas) for sz, shas in _COMMITTED_SAVES.items()},
+            }
+            _WALK_CACHE_DIRTY = True
     return _COMMITTED_SAVES
 
 

@@ -492,15 +492,36 @@ def check_git_and_tmp_memory_bounds():
 
             with env_override(SCRATCH_REAP_SAVE_REPO=str(seed), SCRATCH_REAP_STATE=str(state_dir)):
                 R._COMMITTED_SAVES = None
+                R._reset_walk_cache()
                 subprocess.run = spying_run
                 try:
                     cs = R.committed_saves()
+                    R._save_walk_cache(state_dir, prune=False)
+                    # Pass 2 (same tip) -> 0 ls-tree calls
+                    R._COMMITTED_SAVES = None
+                    R._reset_walk_cache()
+                    n_before_p2 = len(ls_tree_cmds)
+                    cs2 = R.committed_saves()
+                    ls_p2 = len(ls_tree_cmds) - n_before_p2
+                    # Pass 3 (non-.rws commit pushed) -> 0 ls-tree calls
+                    (seed / "non_rws.txt").write_text("hi\n")
+                    git(seed, "add", "non_rws.txt")
+                    git(seed, "commit", "-q", "-m", "non rws")
+                    git(seed, "push", "-q", "origin", "HEAD:main")
+                    git(seed, "fetch", "-q", "origin")
+                    R._COMMITTED_SAVES = None
+                    n_before_p3 = len(ls_tree_cmds)
+                    cs3 = R.committed_saves()
+                    ls_p3 = len(ls_tree_cmds) - n_before_p3
                 finally:
                     subprocess.run = real_sub_run
                     R._COMMITTED_SAVES = None
+                    R._reset_walk_cache()
             check(rws_sha in cs.get(rws_size, set()) and bool(ls_tree_cmds)
-                  and all("-l" not in c and "--long" not in c for c in ls_tree_cmds),
-                  f"committed_saves finds .rws blob without git ls-tree -l (cmds={ls_tree_cmds}, cs={cs})")
+                  and all("-l" not in c and "--long" not in c for c in ls_tree_cmds)
+                  and ls_p2 == 0 and ls_p3 == 0 and cs2 == cs and cs3 == cs,
+                  f"committed_saves caches .rws blobs across unchanged & non-.rws tips without ls-tree -l "
+                  f"(ls_p2={ls_p2}, ls_p3={ls_p3}, cmds={ls_tree_cmds})")
 
             # 2. main_keys() caches across passes, updates incrementally on fast-forward, and rebuilds on rewrite
             log_args: list[tuple] = []
@@ -605,6 +626,8 @@ def check_git_and_tmp_memory_bounds():
                     os.scandir = counting_scandir
                     try:
                         ctx2 = R.Ctx(now)
+                        with env_override(SCRATCH_REAP_ROOTS=str(tmp_dir)):
+                            R.candidates()
                     finally:
                         os.scandir = orig_scandir
                     R.Tree.__init__ = counting_tree_init
