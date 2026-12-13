@@ -3501,13 +3501,13 @@ def live_fixer_elsewhere(cfg, mod, item, row, fx, do_launch, model, env):
         arch = route(item, model, env, None)
         slot_wait = isinstance(arch, dict) and not arch.get("ok") and wait_refusal(arch.get("why"))
         if isinstance(arch, dict) and not arch.get("ok") and not slot_wait:
-            return None, "Archmagi keeps it: its refusal is no wait for room: %s" % str(arch.get("why"))[:200]
+            return None, "Archmagi keeps it: its refusal is no wait for room: %s" % str(arch.get("why"))
         arch_game = None
         if not slot_wait:
             arch_game, arch_whys = MD.pick_game(cfg, fx.get("bridge"), purpose)
             if arch_game:
                 return None, "Archmagi keeps it: it has a Claude slot and %s is free" % GN.show(arch_game)
-        cause = str(arch.get("why"))[:200] if slot_wait else "no game of Archmagi is free (%s)" % "; ".join(arch_whys)
+        cause = str(arch.get("why")) if slot_wait else "no game of Archmagi is free (%s)" % "; ".join(arch_whys)
         switched = {g: w for g, w in ((g, MD.host_switch_refusal(g)) for g in MD.host_games(cfg)) if w}
         games = [g for g in MD.host_games(cfg) if g not in switched]
         game, whys = (MD.pick_game(dict(cfg, game_instances=games), fx.get("bridge"), purpose, only=switched)
@@ -3518,7 +3518,7 @@ def live_fixer_elsewhere(cfg, mod, item, row, fx, do_launch, model, env):
         far = GN.elsewhere(game)
         steve = route(item, model, dict(env, RM_GAME_INSTANCE=far[1]), far[0])
         if isinstance(steve, dict) and not steve.get("ok"):
-            return None, "Archmagi keeps it (%s); SteveDesktop refused it: %s" % (cause, str(steve.get("why"))[:200])
+            return None, "Archmagi keeps it (%s); SteveDesktop refused it: %s" % (cause, str(steve.get("why")))
     except Exception as e:      # noqa: BLE001  could not look: the fixer starts where it did, and the row says why
         return None, "Archmagi keeps it: the placement reading failed (%s: %s)" % (type(e).__name__, e)
     return ({"host": far[0], "game": game, "letter": far[1]},
