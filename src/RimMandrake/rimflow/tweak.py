@@ -1419,7 +1419,7 @@ def deploy_inputs(root, sha, mod):
     def inputs(path):
         return (path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/",
                                  "infrastructure/state/modlists/"))
-                or path in (BIOME_MANIFEST, DEPLOY_HOLDS)
+                or path in (BIOME_MANIFEST, DEPLOY_HOLDS, "src/Directory.Build.props")
                 or (path.startswith("src/") and path.endswith(".xml"))
                 or any(RR.covers(folder, path) for folder in payload))
 

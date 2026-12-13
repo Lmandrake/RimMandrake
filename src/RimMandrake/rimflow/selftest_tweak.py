@@ -1060,7 +1060,13 @@ def t_pipeline_paths_use_ordinary_publish():
 def t_deploy_reads_the_landed_change():
     from unittest.mock import patch
     with fixture() as (root, base):
+        props = 'src/Directory.Build.props'
+        put(root, props, '<Project><PropertyGroup><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion></PropertyGroup></Project>')
+        base = commit(root, 'game version input', props)
         new = tune(root)
+        with T.input_checkout(root, base, T.deploy_inputs(root, base, MOD)[1]) as tree:
+            import game_version
+            assert game_version.expected(tree / props) == '1.7'
         with patch.object(T, "deploy_inputs", return_value=(["--mod", MOD], lambda p: p == DEF)):
             calls = []
 
