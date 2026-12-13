@@ -876,7 +876,25 @@ def published_head(root):
     return p.stdout.strip()
 
 
-def git_touched(root, paths):
+def _has_git_pathspec_magic(path):
+    return path.startswith(":") or any(ch in path for ch in "*?[")
+
+
+def _pathspec_touched(changed, versioned):
+    for raw in versioned:
+        vp = raw.replace("\\", "/").rstrip("/")
+        if vp == ".":
+            if changed:
+                return True
+            continue
+        prefix = vp + "/"
+        for ch in changed:
+            if ch == vp or ch.startswith(prefix):
+                return True
+    return False
+
+
+def git_touched(root, paths, diff_cache=None):
     """Read the real repo delta; outside/unversioned inputs conservatively rerun.
 
     Validate Git refs even if all inputs are external or the readset is empty.
@@ -905,19 +923,43 @@ def git_touched(root, paths):
                 external = True
                 continue
             versioned.append(os.path.relpath(absolute, root))
-        try:
-            p = subprocess.run(["git", "-C", root, "diff", "--name-only", a, b, "--"] + versioned,
-                               capture_output=True, text=True, timeout=time_budget.CALL_S)
-        except (OSError, subprocess.SubprocessError, ValueError) as e:
-            return PR.could_not_look("git diff failed: %s" % e)
-        if p.returncode != 0:
-            return PR.could_not_look("git diff exited %s" % p.returncode)
-        if external:
-            return True
-        if not versioned:
-            return False       # diff without pathspecs validated refs; it read no declared input
-        if p.stdout.strip():
-            return True
+        use_cache = diff_cache is not None and not any(_has_git_pathspec_magic(vp) for vp in versioned)
+        if use_cache:
+            key = (a, b)
+            if key not in diff_cache:
+                try:
+                    p = subprocess.run(["git", "-C", root, "diff", "--name-only", "--no-renames", "-z", a, b],
+                                       capture_output=True, text=True, timeout=time_budget.CALL_S)
+                except (OSError, subprocess.SubprocessError, ValueError) as e:
+                    diff_cache[key] = PR.could_not_look("git diff failed: %s" % e)
+                else:
+                    if p.returncode != 0:
+                        diff_cache[key] = PR.could_not_look("git diff exited %s" % p.returncode)
+                    else:
+                        diff_cache[key] = [x for x in p.stdout.split("\0") if x]
+            cached = diff_cache[key]
+            if _is_blind(cached):
+                return cached
+            if external:
+                return True
+            if not versioned:
+                return False
+            if _pathspec_touched(cached, versioned):
+                return True
+        else:
+            try:
+                p = subprocess.run(["git", "-C", root, "diff", "--name-only", a, b, "--"] + versioned,
+                                   capture_output=True, text=True, timeout=time_budget.CALL_S)
+            except (OSError, subprocess.SubprocessError, ValueError) as e:
+                return PR.could_not_look("git diff failed: %s" % e)
+            if p.returncode != 0:
+                return PR.could_not_look("git diff exited %s" % p.returncode)
+            if external:
+                return True
+            if not versioned:
+                return False       # diff without pathspecs validated refs; it read no declared input
+            if p.stdout.strip():
+                return True
         try:
             unversioned = subprocess.run(
                 ["git", "-C", root, "status", "--porcelain=v1", "--untracked-files=all", "--ignored=matching", "--"]
@@ -951,6 +993,7 @@ def read_states(root, mod, rec=None, tt=None, red=None, built=None):
         tt, tt_err = M.read_json(root, mod, "version/test_table.json")
     head = git_head(root)
     reds = cards_reading(tt, red or ())
+    diff_cache = {}
     out = {}
     for c in CARDS:
         if tt is None and tt_err:
@@ -958,7 +1001,7 @@ def read_states(root, mod, rec=None, tt=None, red=None, built=None):
             if comp and not comp.get("legacy") and comp.get("commit") and head and not _is_blind(head) and head != comp["commit"]:
                 out[c] = (CNL, "test_table.json unreadable (%s): cannot check delta since %s" % (tt_err, comp["commit"][:12]))
                 continue
-        out[c] = card_state(rec, c, head, git_touched(root, exit_reads(tt, c, mod)), reds.get(c, ()))
+        out[c] = card_state(rec, c, head, git_touched(root, exit_reads(tt, c, mod), diff_cache=diff_cache), reds.get(c, ()))
         if out[c][0] != COMPLETE and tt is not None and isinstance(head, str) and head:
             import conductor_assert as CA       # the Conductor asserted the card's exit (the user, 2026-12-10)
             try:

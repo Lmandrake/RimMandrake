@@ -1300,6 +1300,70 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_read_states_caches_git_diff_per_commit():
+    """read_states runs one git diff per distinct completion commit across cards while keeping per-card touch and rename results."""
+    import mod_built as MB
+    root = temp_repo()
+    tt = {
+        "tests": {
+            "T_OFF": {"stage": "2", "kind": "offline", "reads": ["src/core.cs"]},
+            "T_BLD": {"stage": "4-5", "kind": "blind", "reads": ["src/blind.cs"]},
+            "T_IG": {"stage": "6", "kind": "live", "reads": ["src/live.cs"]},
+        }
+    }
+    commit_file(root, "design/concepts/%s/version/test_table.json" % MOD, json.dumps(tt))
+    commit_file(root, "src/core.cs", "v1")
+    commit_file(root, "src/blind.cs", "v1")
+    a = commit_file(root, "src/live.cs", "v1")
+    b = commit_file(root, "src/blind.cs", "v2")
+    rec_same = {"stage": "pre_human", "version": "0.3.0", "moves": []}
+    for c in RC.CARDS:
+        RC.complete_card(rec_same, c, {"met": True}, a, NOW)
+    built_ok = {"state": MB.BUILT, "faults": [], "notes": [], "why": "ok"}
+
+    diffs = []
+    real_run = RC.subprocess.run
+
+    def spy_run(cmd, *args, **kwargs):
+        if isinstance(cmd, (list, tuple)) and "diff" in cmd:
+            diffs.append(list(cmd))
+        return real_run(cmd, *args, **kwargs)
+
+    with patch.object(RC.subprocess, "run", side_effect=spy_run):
+        st_same = RC.read_states(root, MOD, rec=rec_same, tt=tt, built=built_ok)
+    same_diffs = len(diffs)
+
+    # Rename src/live.cs -> src/live_moved.cs: in_game must open even though the old path is renamed away
+    git(root, "mv", "src/live.cs", "src/live_moved.cs")
+    git(root, "commit", "-qm", "rename live")
+    diffs.clear()
+    with patch.object(RC.subprocess, "run", side_effect=spy_run):
+        st_ren = RC.read_states(root, MOD, rec=rec_same, tt=tt, built=built_ok)
+    ren_diffs = len(diffs)
+
+    # Two distinct base commits (a and b) across 4 cards -> 2 git diff calls, not 4
+    rec_two = {"stage": "pre_human", "version": "0.3.0", "moves": []}
+    for c in ("offline_build", "blind_challenge"):
+        RC.complete_card(rec_two, c, {"met": True}, a, NOW)
+    for c in ("in_game", "pre_human"):
+        RC.complete_card(rec_two, c, {"met": True}, b, NOW)
+    diffs.clear()
+    with patch.object(RC.subprocess, "run", side_effect=spy_run):
+        st_two = RC.read_states(root, MOD, rec=rec_two, tt=tt, built=built_ok)
+    two_diffs = len(diffs)
+
+    same_ok = (st_same["offline_build"][0] == RC.COMPLETE and st_same["blind_challenge"][0] == RC.OPEN
+               and st_same["in_game"][0] == RC.COMPLETE and st_same["pre_human"][0] == RC.COMPLETE)
+    ren_ok = (st_ren["offline_build"][0] == RC.COMPLETE and st_ren["blind_challenge"][0] == RC.OPEN
+              and st_ren["in_game"][0] == RC.OPEN and st_ren["pre_human"][0] == RC.COMPLETE)
+    two_ok = (st_two["offline_build"][0] == RC.COMPLETE and st_two["blind_challenge"][0] == RC.OPEN
+              and st_two["in_game"][0] == RC.OPEN and st_two["pre_human"][0] == RC.COMPLETE)
+    return ok(same_diffs == 1 and ren_diffs == 1 and two_diffs == 2 and same_ok and ren_ok and two_ok,
+              "read-states-caches-git-diff-per-commit: same_diffs=%d (want 1), ren_diffs=%d (want 1), "
+              "two_diffs=%d (want 2), states=(%s,%s,%s)" % (
+                  same_diffs, ren_diffs, two_diffs, same_ok, ren_ok, two_ok))
+
+
 def t_states_with_rereads_and_live_gate_avoid_redundant_reads():
     """states_with_rereads loads stage_record once; live_gate skips fast_add table read when check is falsy and skips in_game reread."""
     import live_plan as LP
@@ -5857,7 +5921,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
