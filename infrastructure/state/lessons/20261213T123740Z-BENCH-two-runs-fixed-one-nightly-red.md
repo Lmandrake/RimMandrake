@@ -1,0 +1,2 @@
+Two runs fixed one nightly red at once: red_dispatch.py's detached BENCH run held the lease on SELFTEST_FIX_DIG_CONTROLS_SCENE_QOQE from 12:27Z, yet Gemini job rm-gemini-job-87d06c2de3144c70bdf44001010ed083 landed an identical fix (a442725daf) under the same item id at 12:29Z without a claim; the second run's publish conflicted and its work was thrown away. Before a fix run commits under an item id, check that it holds the item's lease.
+item: SELFTEST_FIX_DIG_CONTROLS_SCENE_QOQE
