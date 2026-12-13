@@ -1568,6 +1568,26 @@ def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None
     }
 
 
+def free_game_for(mod, query_all=None):
+    """-> a line naming the first game of this machine that a run of `mod` may take now, else None: the ready test of
+    `wait --for game`. A game is ready when its lock reads FREE, no pipe hold stands on it and no deploy kept it for
+    another mod's visit (game_lock.query). A game that could not be read, or a query that raises, is not ready and
+    never ends the wait. Before 2026-12-13 the ready test was `lambda: False`: the wait returned only at its time
+    limit, and a visit driver slept beside a free game."""
+    try:
+        if query_all is None:
+            import game_lock
+            query_all = game_lock.query_all
+        rows = query_all()
+    except Exception:       # noqa: BLE001  could not look: not ready, the wait goes on
+        return None
+    for r in rows or []:
+        kept = r.get("kept_for") or {}
+        if r.get("state") == "FREE" and not r.get("pipe_hold") and (not kept or kept.get("mod") == mod):
+            return "game %s reads FREE for %s" % (r.get("game"), mod or "this run")
+    return None
+
+
 def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
              clock=time.monotonic, sleeper=time.sleep, stop_check=None, owed_check=None):
     """Foreground wait for a look or a free game. Always returns at latest WAIT_WAKE_MAX_S (50 min)
@@ -1823,12 +1843,19 @@ def main(argv=None):
     wt.add_argument("--mod", default=None, help="read only this mod's row of the Dispatch tick for a wait on this run")
     a = ap.parse_args(argv)
     if a.cmd == "wait":
-        ready = (lambda: os.path.exists(a.until_file)) if a.until_file else (lambda: False)
+        if a.until_file:
+            ready = lambda: os.path.exists(a.until_file)
+        elif a.what == "game":
+            wmod = a.mod or os.environ.get("RM_CONTROL_MOD")
+            ready = lambda: free_game_for(wmod)
+        else:
+            ready = lambda: False
         unit = os.environ.get("RM_DETACHED_UNIT") or os.environ.get("RM_ROLE_UNIT")
         out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s,
                        stop_check=unit_stop_check(unit) if unit else None,
                        owed_check=tick_waits_on_check(unit, a.mod) if unit else None)
-        print(out["message"])
+        print(out["message"] + ((": %s; take it by name now" % out["result"])
+                                if out["status"] == "ready" and isinstance(out.get("result"), str) else ""))
         return {"ready": 0, "stop_ordered": 7, "owed": 5}.get(out["status"], 4)
     if a.cmd == "live-gate":
         g = live_gate(REPO, a.mod, check=a.check)

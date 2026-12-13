@@ -6000,10 +6000,35 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
         bad, [src_why, chk_why, staged_why, no_old_why, choice_why, missing_why, ok_why]))
 
 
+def t_a_wait_for_a_game_reads_the_games():
+    """`wait --for game` returned only at its time limit: its ready test was `lambda: False` (2026-12-13, the Pyrelands
+    visit 2 driver slept 42 min and then again while ArchBig read FREE)."""
+    rows = lambda *st: (lambda: [dict(game=g, state=x, kept_for=k, pipe_hold=h) for g, x, k, h in st])
+    ok(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "HELD", None, None))) is None,
+       "wait for a game: every game held is not ready")
+    ok("b" in str(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "FREE", None, None)))),
+       "wait for a game: a free game is ready, and the line names it")
+    ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", {"mod": "LeaningScrub", "until": 9e9}, None))) is None,
+       "wait for a game: a game kept for another mod's visit is not ready")
+    ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", {"mod": "Pyrelands", "until": 9e9}, None))) is not None,
+       "wait for a game: a game kept for this mod is ready")
+    ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", None, "his hold"))) is None,
+       "wait for a game: a game under a pipe hold is not ready")
+    ok(RC.free_game_for("Pyrelands", rows(("a", "UNKNOWN", None, None))) is None,
+       "wait for a game: a game that could not be read is not ready")
+
+    def broken():
+        raise RuntimeError("no lock path")
+    ok(RC.free_game_for("Pyrelands", broken) is None, "wait for a game: a query that raises is not ready, and does not end the wait")
+    out = RC.wait_for(lambda: RC.free_game_for("Pyrelands", rows(("a", "FREE", None, None))), what="game", max_s=3000,
+                      poll_s=60, clock=lambda: 0.0, sleeper=lambda s: None)
+    ok(out["status"] == "ready", "wait for a game: the wait returns ready at once beside a free game (%s)" % out["status"])
+
+
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_a_wait_for_a_game_reads_the_games, t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
