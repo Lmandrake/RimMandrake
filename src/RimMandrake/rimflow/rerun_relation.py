@@ -986,10 +986,12 @@ def own_scripts(tid, spec, paths):
     of a scene's own decide() touches its check (finding F1, design/specs/2026-12-05-in-game-acceptance-grill/
     simulation.md; item RIMMANDRAKE_FIX_RELATION_SCENE_DECIDE_EDIT_READS_UNTOUCHED). The check's own `file` with an
     `entry` is not one: its entry is the seed there, and the rest of that shared file (the module docstring Ignition's
-    sc_settings read as touched, 2026-12-05) is reached only through it."""
-    stems = {s for s in (tid, spec.get("entry"), spec.get("scenario")) if s}
+    sc_settings read as touched, 2026-12-05) is reached only through it. An entry that is a file name (`x.py`, the check's
+    own script run whole; Explosive Knockback sc_ied_flash_dust, 2026-12-13) is no seed, so its file is an own script."""
+    entry = str(spec.get("entry") or "")
+    stems = {s for s in (tid, entry[:-3] if entry.endswith(".py") else entry, spec.get("scenario")) if s}
     cmd = str(spec.get("command") or "").replace("\\", "/")
-    entry_file = _clean(spec.get("file")) if spec.get("entry") else None
+    entry_file = _clean(spec.get("file")) if entry and not entry.endswith(".py") else None
     return {p for p in paths if p.endswith(".py") and p != entry_file and (
         os.path.basename(p)[:-3] in stems or (cmd and _clean(p) in cmd))}
 

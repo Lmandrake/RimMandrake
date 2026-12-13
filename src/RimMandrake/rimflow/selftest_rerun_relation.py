@@ -1199,6 +1199,28 @@ def t_entry_anchors_in_its_own_file():
         tr.close()
 
 
+def t_entry_that_names_its_own_file_is_read_whole():
+    """Explosive Knockback in-game visit 3 (2026-12-13): sc_ied_flash_dust declares file proof/ied_flash_dust.py and entry
+    "ied_flash_dust.py", the script itself, run whole by its command. An entry that is a file name is no symbol, so the
+    seeds reached nothing and an edit of the script's own blasts() read "no readable relation, declare it" (12 checks
+    of the mod have this shape). Such a file is the check's own script: every top-level name in it is reached."""
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/proof/flash.py"
+        tr.write(path, '"""Live check."""\n\ndef blasts(rb):\n    return 1\n\n\ndef main():\n    return blasts(None)\n')
+        tests = {"sc_flash": {"file": path, "entry": "flash.py", "reads": [path],
+                              "command": "python.exe src\\RimMandrake\\Planted\\proof\\flash.py --z 110"}}
+        tr.set_table(tests)
+        old = tr.commit("a check whose entry is its own file")
+        tr.edit(path, "return 1", "return 2")
+        tr.commit("edit the script's own blasts()")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("entry-names-its-own-file: an edit of the script's own blasts() sends it back (state %s, want touched; "
+           "1 case)" % res["rows"]["sc_flash"]["state"], res["rows"]["sc_flash"]["state"] == "touched", res["rows"])
+    finally:
+        tr.close()
+
+
 def t_own_scene_script_is_read_whole():
     """F1 of the in-game grill (0cff8e86): a scene's own script holds collect()/decide(), which the scene library calls
     by convention, so no name reaches them; an edit there is the check's own edit and sends it back. The shared entry
@@ -3109,6 +3131,7 @@ def main():
     t_module_docstring_relates_only_to_its_readers()
     t_entry_anchors_in_its_own_file()
     t_own_scene_script_is_read_whole()
+    t_entry_that_names_its_own_file_is_read_whole()
     t_declaration_edit_relates_under_both_declarations()
     t_import_setup_follows_the_scene()
     t_aliased_import_reaches_its_definition()
