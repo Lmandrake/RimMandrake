@@ -367,13 +367,16 @@ class ClaudeTransport(Fixture):
         import fresh_read_claude as C
         seen = {}
         answer = json.dumps({"code.py": {"decision": "PASS"}})
+        packet = B.build_packet(self.root, self.sha, self.paths)
+        env = dict({v: MARKER + "-" + v for v in MAKER_VARS}, CLAUDE_SESSION_ID=MARKER + "-session")
 
         def runner(argv, **kw):
             seen.update(argv=argv, kw=kw, room_files=sorted(os.listdir(kw["cwd"])))
             return subprocess.CompletedProcess(argv, 0, self.reply(answer, "22222222-2222-2222-2222-222222222222"), "")
 
-        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"):
-            out = C.read_with_claude(Path(t), self.PACKET, runner=runner, model=CLAUDE_MODEL, machine="SteveDesktop")
+        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"), \
+                patch.dict(os.environ, env):
+            out = C.read_with_claude(Path(t), packet, runner=runner, model=CLAUDE_MODEL, machine="SteveDesktop")
             store = t
         argv = seen["argv"]
         self.assertEqual(out[0], "22222222-2222-2222-2222-222222222222")
@@ -387,7 +390,9 @@ class ClaudeTransport(Fixture):
         self.assertIn("--session-id", rest)
         self.assertEqual(seen["room_files"], [])
         self.assertIn("independent fresh reader", seen["kw"]["input"])
-        self.assertNotIn(MARKER, json.dumps([argv, seen["kw"]["env"]]))
+        self.assertNotIn(MARKER, json.dumps([argv, seen["kw"].get("input"), seen["kw"]["env"]]))
+        for key in env:
+            self.assertNotIn(key, seen["kw"]["env"], key + " must not reach the remote reader")
 
     def test_this_machine_named_by_the_router_is_a_local_call(self):
         import fresh_read_claude as C
@@ -506,6 +511,8 @@ class ClaudeRepair(Fixture):
         self.assertEqual(argv[argv.index("--resume") + 1], self.SESSION)
         self.assertEqual(argv[argv.index("--model") + 1], launch_model(CLAUDE_MODEL))
         self.assertNotIn("--fork-session", argv)
+        self.assertTrue("--tools" not in argv or argv[argv.index("--tools") + 1] != "",
+                        "a repair session runs with tools, never --tools ''")
         self.assertEqual(carried[0], (self.SESSION, str(self.root)), "the sealed transcript is carried to the clone's folder")
         self.assertIn("Your judgment is sealed.", kw["input"])
         self.assertEqual(kw["cwd"], str(self.root))
