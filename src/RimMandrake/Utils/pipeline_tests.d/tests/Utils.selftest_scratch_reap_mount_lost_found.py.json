@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_mount_lost_found.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_reap.py"
+  ],
+  "_why": "a mounted ext4 volume's root-owned lost+found inside SCRATCH_REAP_SCAN must not globally hold the reaper (RIMMANDRAKE_RUN_SCRATCH_REAPER_ON_STEVEDESKTOP_BY_TIMER_DISK_FILLED)"
+}

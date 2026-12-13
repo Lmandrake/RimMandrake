@@ -57,8 +57,9 @@ a check cannot: nothing new can reach the path once it is gone from under that n
 Stated limits, each a choice: hostile local processes are out of scope (a same-uid process calling itself ssh-agent
 and going undumpable is not looked into, and root-owned processes cannot be inspected: they are counted in the record,
 and nothing root-owned works in these roots). A borrower that is not running, beneath a dir of ours we cannot list under
-/tmp or a reap root, or beneath another user's dir outside our trees, is not seen (a running one is, through its cwd; a
-dir unreadable anywhere else holds everything). Tool caches named in DISPOSABLE_NAMES are never preserved, whatever they
+/tmp or a reap root, beneath another user's dir outside our trees, or beneath a mounted volume's root-owned lost+found,
+is not seen (a running one is, through its cwd; a dir unreadable anywhere else holds everything). Tool caches named in
+DISPOSABLE_NAMES are never preserved, whatever they
 hold. Hard links are a clone's own: a pinned tree's signature does not follow one out of the tree.
 A borrower created in the two minutes between the borrower scan and a removal is not seen. A process whose cwd was
 deleted has no repo left to name. An unreadable dir of ours can hide a borrower that is not running. A session of empty
@@ -1522,19 +1523,23 @@ class Borrows:
     @staticmethod
     def _harmless(ln: str) -> bool:
         """Another user's dir outside our trees cannot hold our borrower, and one on an ancestor of a live cwd goes
-        blind through _lenders. Ours under a reap root is refused with its candidate, as is /tmp's selftest residue.
+        blind through _lenders. A mounted volume's root-owned lost+found inside our scan roots likewise cannot hold
+        our borrower. Ours under a reap root is refused with its candidate, as is /tmp's selftest residue.
         Unreadable anywhere else holds."""
         m = re.search(r"(/.*?)['’]?: Permission denied", ln)
         if not m:
             return False
         rp = Path(m.group(1))
         try:
-            foreign = os.lstat(rp).st_uid != os.getuid()
+            st = os.lstat(rp)
         except FileNotFoundError:
             return True                                 # gone since find met it: it holds nothing now
         except OSError:
             return False
+        foreign = st.st_uid != os.getuid()
         if foreign:
+            if st.st_uid == 0 and stat.S_ISDIR(st.st_mode) and rp.name == "lost+found" and os.path.ismount(rp.parent):
+                return True
             return not any(r == rp or r in rp.parents for r in scan_roots() if r != Path("/tmp"))
         return any(r in rp.parents for r in [Path("/tmp"), *roots()])
 
