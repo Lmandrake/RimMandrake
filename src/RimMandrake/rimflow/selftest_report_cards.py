@@ -1300,6 +1300,54 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_split_spend_by_cards_precomputes_intervals():
+    """split_spend_by_cards scans acts once instead of rescanning all acts per usage request, preserving every edge case."""
+    reads = [0]
+
+    class _CountingAct(dict):
+        def __getitem__(self, k):
+            if k == "at":
+                reads[0] += 1
+            return super().__getitem__(k)
+
+    # Edge cases: pre-mark tokens, duplicate mark timestamp (t=200), mismatching single-card interval,
+    # multi-card interval with usage before first act, at act, between acts, and after last act
+    marks_edge = [
+        {"card": "offline_build", "at": 100},
+        {"card": "blind_challenge", "at": 200},
+        {"card": "in_game", "at": 200},  # duplicate timestamp supersedes blind_challenge at [200, 300)
+        {"card": "pre_human", "at": 300},
+    ]
+    acts_edge = [
+        {"at": 120, "card": "blind_challenge"},  # single mismatching card in [100, 200)
+        {"at": 220, "card": "in_game"},
+        {"at": 250, "card": "pre_human"},
+    ]
+    usage_edge = [
+        (50, 100),   # pre-mark -> prev_last_card ('offline_build')
+        (110, 200),  # [100, 200) -> single mismatching act card ('blind_challenge')
+        (200, 300),  # [200, 300) before first act -> first act card ('in_game')
+        (230, 400),  # [200, 300) after 220 -> 'in_game'
+        (250, 500),  # [200, 300) at 250 -> 'pre_human'
+        (280, 600),  # [200, 300) after 250 -> 'pre_human'
+        (350, 700),  # [300, inf) no acts -> nominal 'pre_human'
+    ]
+    edge_got = RC.split_spend_by_cards(usage_edge, marks_edge, acts=acts_edge, prev_last_card="offline_build")
+    edge_want = {"offline_build": 100, "blind_challenge": 200, "in_game": 700, "pre_human": 1800}
+
+    # Scale measurement: U=500 usage items, M=12 marks, A=200 acts across all intervals
+    marks = [{"card": RC.CARDS[i % 4], "at": (i + 1) * 100} for i in range(12)]
+    acts = [_CountingAct(at=50 + i * 6, card=RC.CARDS[(i // 3) % 4]) for i in range(200)]
+    usage = [(20 + i * 3, 10) for i in range(500)]
+    reads[0] = 0
+    got = RC.split_spend_by_cards(usage, marks, acts=acts, prev_last_card="offline_build")
+    at_reads = reads[0]
+    scale_want = {"offline_build": 1110, "blind_challenge": 1030, "in_game": 1890, "pre_human": 970}
+    return ok(edge_got == edge_want and got == scale_want and at_reads <= 2 * len(acts),
+              "split-spend-by-cards-precomputes-intervals: at_reads=%d for U=500,A=200 (want <=%d); "
+              "got=%s; edge=%s" % (at_reads, 2 * len(acts), got, edge_got))
+
+
 def t_read_states_caches_git_diff_per_commit():
     """read_states runs one git diff per distinct completion commit across cards while keeping per-card touch and rename results."""
     import mod_built as MB
@@ -5921,7 +5969,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,

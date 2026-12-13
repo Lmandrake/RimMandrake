@@ -33,9 +33,11 @@ What this file holds (the real code; the tick calls it, the selftest drives it w
     python3 src/RimMandrake/rimflow/report_cards.py show <Mod>     each card before his walk: complete, open or
                                                                    COULD NOT LOOK, with why (read-only)
 """
+import bisect
 import fcntl
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -1688,6 +1690,30 @@ def split_spend_by_cards(usage, marks, *, acts=None, prev_last_card=None, first_
             hi = float(ordered_marks[i + 1]["at"]) if i + 1 < len(ordered_marks) else float("inf")
             intervals.append((lo, hi, m["card"]))
 
+    # Precompute each interval's acts and card rule once in O(M + A) instead of rescanning per usage item.
+    act_pairs = [(float(a["at"]), a["card"]) for a in ordered_acts]
+    n_acts = len(act_pairs)
+    ai = 0
+    prepared = []
+    starts = []
+    for lo, hi, nom in intervals:
+        while ai < n_acts and act_pairs[ai][0] < lo:
+            ai += 1
+        iv_times, iv_cards = [], []
+        while ai < n_acts and act_pairs[ai][0] < hi:
+            iv_times.append(act_pairs[ai][0])
+            iv_cards.append(act_pairs[ai][1])
+            ai += 1
+        if not iv_cards:
+            prepared.append((lo, hi, nom, None, None))
+        else:
+            act_cards = set(iv_cards)
+            if len(act_cards) == 1:
+                prepared.append((lo, hi, next(iter(act_cards)), None, None))
+            else:
+                prepared.append((lo, hi, nom, iv_times, iv_cards))
+        starts.append(lo)
+
     totals = {}
     for item in usage or ():
         if not isinstance(item, (list, tuple)) or len(item) != 2:
@@ -1697,25 +1723,16 @@ def split_spend_by_cards(usage, marks, *, acts=None, prev_last_card=None, first_
             continue
         tf = float(t)
         chosen_card = fallback
-        for lo, hi, nom in intervals:
-            if lo <= tf < hi:
-                iv_acts = [a for a in ordered_acts if lo <= float(a["at"]) < hi]
-                if not iv_acts:
-                    chosen_card = nom
-                else:
-                    act_cards = {a["card"] for a in iv_acts}
-                    if nom not in act_cards:
-                        if len(act_cards) == 1:
-                            chosen_card = next(iter(act_cards))
-                        else:
-                            before = [a for a in iv_acts if float(a["at"]) <= tf]
-                            chosen_card = (before[-1] if before else iv_acts[0])["card"]
-                    elif len(act_cards) > 1:
-                        before = [a for a in iv_acts if float(a["at"]) <= tf]
-                        chosen_card = (before[-1] if before else iv_acts[0])["card"]
+        if not math.isnan(tf):
+            idx = bisect.bisect_right(starts, tf) - 1
+            if 0 <= idx < len(prepared):
+                lo, hi, fixed, iv_times, iv_cards = prepared[idx]
+                if lo <= tf < hi:
+                    if iv_times is None:
+                        chosen_card = fixed
                     else:
-                        chosen_card = nom
-                break
+                        j = bisect.bisect_right(iv_times, tf) - 1
+                        chosen_card = iv_cards[j if j >= 0 else 0]
         totals[chosen_card] = totals.get(chosen_card, 0.0) + float(tok)
     return {c: int(round(v)) for c, v in totals.items() if v > 0}
 
