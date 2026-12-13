@@ -79,10 +79,9 @@ def quote_check(rec_lines, quote, line):
     q = norm(quote).replace("**", "").strip().strip('"')
     if not q:
         return "empty"
-    probe = q[:120]
 
     def has(text):
-        return probe in norm(text).replace("**", "")
+        return q in norm(text).replace("**", "")
     if isinstance(line, int) and line > 0:
         window = "\n".join(rec_lines[max(0, line - 3):line + 2])
         if has(window):
@@ -92,6 +91,14 @@ def quote_check(rec_lines, quote, line):
 
 def words(phrases):
     return {w for p in phrases or [] for w in re.findall(r"[a-z0-9]+", str(p).lower()) if w not in STOP}
+
+
+def rounded(value, digits):
+    return round(value, digits) if value is not None else None
+
+
+def ratio(total, count, digits):
+    return round(total / count, digits) if count else None
 
 
 def main(argv=None):
@@ -133,10 +140,10 @@ def main(argv=None):
             "rated": len(ok), "shares_sum_to_100": sum(1 for s in sums if s == 100),
             "mean_level": {m: round(sum(v) / len(v), 2) for m, v in levels.items() if v},
             "level_counts": {m: dict(sorted(collections.Counter(v).items())) for m, v in levels.items()},
-            "mean_share": {k: round(sum(int(r["work_kind"].get(k, 0) or 0) for r in ok) / len(ok), 1) for k in KINDS},
+            "mean_share": {k: ratio(sum(int(r["work_kind"].get(k, 0) or 0) for r in ok), len(ok), 1) for k in KINDS},
             "presence": dict(collections.Counter((r.get("presence") or {}).get("value") for r in ok)),
             "quote_check": dict(sorted(qc.items())),
-            "topics_per_record": round(sum(len(r.get("topics") or []) for r in ok) / len(ok), 1)}
+            "topics_per_record": ratio(sum(len(r.get("topics") or []) for r in ok), len(ok), 1)}
 
     def col(get):
         return [[(get(R[(rd, i)]) if R[(rd, i)] else None) for rd in a.readers] for i in ids]
@@ -145,34 +152,33 @@ def main(argv=None):
         units = col(lambda r, m=m: r["moods"][m]["level"])
         full = [u for u in units if None not in u]
         out["fields"][m] = {
-            "all_equal": round(sum(1 for u in full if len(set(u)) == 1) / len(full), 2),
-            "all_within_one": round(sum(1 for u in full if max(u) - min(u) <= 1) / len(full), 2),
-            "alpha_ordinal": round(alpha(units, "ordinal"), 2),
-            "pairwise_equal": {"%s-%s" % p: round(sum(1 for u in full if u[a.readers.index(p[0])] ==
-                                                       u[a.readers.index(p[1])]) / len(full), 2)
+            "all_equal": ratio(sum(1 for u in full if len(set(u)) == 1), len(full), 2),
+            "all_within_one": ratio(sum(1 for u in full if max(u) - min(u) <= 1), len(full), 2),
+            "alpha_ordinal": rounded(alpha(units, "ordinal"), 2),
+            "pairwise_equal": {"%s-%s" % p: ratio(sum(1 for u in full if u[a.readers.index(p[0])] ==
+                                                       u[a.readers.index(p[1])]), len(full), 2)
                                for p in itertools.combinations(a.readers, 2)}}
     for k in KINDS:
         units = col(lambda r, k=k: int(r["work_kind"].get(k, 0) or 0))
         full = [u for u in units if None not in u]
         out["fields"]["share_" + k] = {
-            "mean_abs_spread": round(sum(max(u) - min(u) for u in full) / len(full), 1),
-            "alpha_interval": (lambda x: round(x, 2) if x is not None else "UNMEASURED: no spread of values")(
-                alpha(units, "interval"))}
+            "mean_abs_spread": ratio(sum(max(u) - min(u) for u in full), len(full), 1),
+            "alpha_interval": rounded(alpha(units, "interval"), 2)}
     main_kind = col(lambda r: max(KINDS, key=lambda k: int(r["work_kind"].get(k, 0) or 0)))
     full = [u for u in main_kind if None not in u]
-    out["fields"]["main_kind_of_work"] = {"all_equal": round(sum(1 for u in full if len(set(u)) == 1) / len(full), 2),
-                                          "alpha_nominal": round(alpha(main_kind, "nominal"), 2)}
+    out["fields"]["main_kind_of_work"] = {"all_equal": ratio(sum(1 for u in full if len(set(u)) == 1), len(full), 2),
+                                          "alpha_nominal": rounded(alpha(main_kind, "nominal"), 2)}
     pres = col(lambda r: (r.get("presence") or {}).get("value"))
     full = [u for u in pres if None not in u]
-    out["fields"]["presence"] = {"all_equal": round(sum(1 for u in full if len(set(u)) == 1) / len(full), 2),
-                                 "alpha_nominal": round(alpha(pres, "nominal"), 2)}
+    out["fields"]["presence"] = {"all_equal": ratio(sum(1 for u in full if len(set(u)) == 1), len(full), 2),
+                                 "alpha_nominal": rounded(alpha(pres, "nominal"), 2)}
     jac = []
     for i in ids:
-        ws = [words((R[(rd, i)] or {}).get("topics")) for rd in a.readers]
+        ws = [words(r.get("topics")) for rd in a.readers if (r := R[(rd, i)])]
         for x, y in itertools.combinations(ws, 2):
             if x or y:
                 jac.append(len(x & y) / len(x | y))
-    out["fields"]["topics_word_overlap"] = {"mean_jaccard": round(sum(jac) / len(jac), 2),
+    out["fields"]["topics_word_overlap"] = {"mean_jaccard": ratio(sum(jac), len(jac), 2),
                                             "chance_corrected": "none (free text)"}
 
     # where the readers differ most, per record
