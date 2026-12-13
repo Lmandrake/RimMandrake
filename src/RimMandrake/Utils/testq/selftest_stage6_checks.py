@@ -374,7 +374,10 @@ def t_the_job_form_is_checked():
     a = A()
     check(T.fill_checks(a, ["sc_mortar_throw"]) is None and a.profile == "tier:explosiveknockback_visit"
           and a.proof_build == ["ExplosiveKnockback"], "the-job-form-is-checked: the tier and the proof build are filled in")
-    check("not the lane's" in (T.fill_checks(A(), ["sc_barrage_perf"]) or ""), "the-job-form-is-checked: a check that is not the lane's is refused")
+    # a kind-look check of FlowWorks (sc_barrage_perf of ExplosiveKnockback is the lane's since 2026-12-13: any free game)
+    class B(A):
+        mod = "FlowWorks"
+    check("not the lane's" in (T.fill_checks(B(), ["LOOK_BLIND_READER"]) or ""), "the-job-form-is-checked: a check that is not the lane's is refused")
 
 
 def worker():
