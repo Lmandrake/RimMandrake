@@ -13,6 +13,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -511,6 +512,11 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
     return 0
 
 
+# The pause between two tries of `read --wait`. It ends no work: the read goes on until a reader looks.
+# The danger of a shorter pause: each try asks the router and the machines' load, about 5 s of work.
+WAIT_S = 60
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -521,6 +527,9 @@ def main(argv=None):
                    help="the Conductor window's (or the owner's) order of this fix on a mod that `pipe off <Mod>` "
                         "stops: WHY passes that off and is recorded; a launched run carries its order from its launch "
                         "(detached_helper.py launch --ordered-fix) and needs no flag")
+    f.add_argument("--wait", action="store_true",
+                   help="when no reader can look now (a machine over its load line, a reader with no room), wait and "
+                        "try again every %d s until one reads; without it one try, exit 2" % WAIT_S)
     f.add_argument("paths", nargs="+")
     h = sub.add_parser("holds")
     h.add_argument("sha")
@@ -533,7 +542,14 @@ def main(argv=None):
     try:
         if a.cmd == "stop-check":
             return stop_check(sys.stdin.read())
-        return read_published(REPO, a.fix, a.paths, hand=a.ordered)
+        while True:
+            try:
+                return read_published(REPO, a.fix, a.paths, hand=a.ordered)
+            except beside.CouldNotLook as e:
+                if not getattr(a, "wait", False):
+                    raise
+                print("WAITING %d s, then the read is tried again: COULD NOT LOOK: %s" % (WAIT_S, e), file=sys.stderr)
+                time.sleep(WAIT_S)
     except (beside.CouldNotLook, beside.judge.Refused, OSError, ValueError, subprocess.SubprocessError) as e:
         print("COULD NOT LOOK: %s" % e, file=sys.stderr)
         return 2

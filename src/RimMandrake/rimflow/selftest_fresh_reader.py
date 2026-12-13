@@ -212,10 +212,36 @@ def mutation_checks():
     return 1 if failed else 0
 
 
+def t_a_read_with_wait_waits_for_a_reader_and_then_reads():
+    """The danger: a fix lands with no fresh read. On 2026-12-11 10:40 PM and 2026-12-12 8:19, 11:24 and 11:46 PM PST
+    the read ended COULD NOT LOOK because Archmagi's load stood over its launch line for those seconds; each time a
+    window had to remember to run it again."""
+    f = FR()
+    calls, naps = [], []
+
+    def fake(root, sha, paths, hand=None):
+        calls.append(sha)
+        if len(calls) < 3:
+            raise f.beside.CouldNotLook("Archmagi: 1.51 per CPU is at or over the machine's line")
+        return 0
+
+    real = f.read_published, f.time.sleep
+    f.read_published, f.time.sleep = fake, naps.append
+    try:
+        rc = f.main(["read", "--fix", SHA, "--wait", PATH])
+        assert rc == 0 and len(calls) == 3 and naps == [f.WAIT_S, f.WAIT_S], (rc, calls, naps)
+        del calls[:], naps[:]
+        rc = f.main(["read", "--fix", SHA, PATH])
+        assert rc == 2 and len(calls) == 1 and not naps, "without --wait one try, exit 2: %s" % ((rc, calls, naps),)
+    finally:
+        f.read_published, f.time.sleep = real
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
-             t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief]
+             t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
+             t_a_read_with_wait_waits_for_a_reader_and_then_reads]
     for t in tests:
         try:
             t()
