@@ -26,14 +26,16 @@ The art resolver check now scopes its PostTopPx case-label parser to that method
 
 No game was driven, focused or brought to fullscreen. The completed geometry is checked offline; visual alignment in a running game was not observed.
 
-## Files for the final code read
+## Files at completion after the fresh code read
 
 - `src/RimMandrake/FlowWorks/Source/RM_DrawbridgeMath.cs` — SHA256 `85bc68f2fdf06beb73077dc09780047abbadeddd9761699bfe08659ffe92d515`.
 - `src/RimMandrake/FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeArt.cs` — SHA256 `c83add5c73e73795ee4f1c3963e65504dcdf8a60f577b92d7a4acd638c0b7794`.
-- `src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeChecks.cs` — SHA256 `2f5173a52ff6a33c6986a709aaeb120cea399089e27c097f33a18d52df839ed6`.
-- `src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeLookChecks.cs` — SHA256 `80bfd20bcf9575b8f28dee0f8bc6888dfec50668879f2ab23cda37d29bd11999`.
+- `src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeChecks.cs` — SHA256 `64c536e7f04ffb5850a251ac2f7aaf839278c60654bfb347623059593f5c30f2`.
+- `src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeLookChecks.cs` — SHA256 `ecff13249159559fcfcb73ab985b83e4975482059243561cfce2ea62dc5e928e`.
 - `src/RimMandrake/FlowWorks/art_source/Drawbridge/frame_geometry.py` — SHA256 `5d63ccb07656f0601addf377094807b9f3bc71ace51133b03ef8ccd41e420bcc`.
-- `src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py` — SHA256 `8c9c102ab495ea4e62f0c5048b468bb5d51b472dc55c1dba211b9981e1824121`.
-- `src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_art.py` — SHA256 `46560fd69a3d2080b1942dafc2d9ccd01fcbe13fac6a9c0d1fd06b6efd7dcead`.
+- `src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py` — SHA256 `06d3544c83e4a51d7b3419c861e865a58093903381985cf040ec9df46e54ff2a`.
+- `src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_art.py` — SHA256 `75c69ed49c4c8982519c87715a2cad56557561e73aed96d81af34871b6a7a025`.
 - `src/RimMandrake/FlowWorks/Assemblies/RimMandrakeFlowWorks.dll` — SHA256 `41bf4aa27acfb670ac870d3ff78e66b823da09d1e7b79576f0fa68dab07cd446`.
 - `src/RimMandrake/FlowWorks/Assemblies/RimMandrakeFlowWorks.dll.srchash` — SHA256 `2b98820a17fa6274a8a8f177da11165df5fdb03edf442f3ba5277ce894d315b3`.
+
+The independent code read found four test gaps and repaired them at `c6fdf033df68bb1d55993aaf846dcda85c5aec05`. The final targeted C# run is [final_geometry.log](code_validation/final_geometry.log), 7/7 passed. The Python frame faults and installed-art resolution checks passed again after the repair. The sealed records are in [fresh_code_reads.json](fresh_code_reads.json).

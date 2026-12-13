@@ -1,0 +1,319 @@
+{
+ "biome": "SUBJECTS_drawbridge_bare_winches_20261213",
+ "built": "2026-12-13T13:16:35-0800",
+ "census": "Transient/biome_ffar/drawbridge_bare_winches_20261213.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "ground": {
+  "rgb": [
+   94,
+   77,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 22 mods \u2014 a test list): 312 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_DrawbridgeBareWinch_Steel": {
+   "columns": {
+    "A": {
+     "east": "8b96e7b241f586e5562e881f7971b049713ca95adb77053e487cd094260ea222",
+     "north": "c3104c860f8b04c2076aaaf84a2f2e1dd34e1c2fe4227d5c38b70f9018ee5ce9",
+     "south": "00afe41a88b2f512daf2200f10dc446ed6d4d20237a3a88849f0ee9d1eb77cae"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_steel"
+  },
+  "RM_DrawbridgeBareWinch_Steel_Futuristic": {
+   "columns": {
+    "A": {
+     "east": "9fc4d991d0d8d7ec8ee5d727317228434651a9ee59296ae16b310c365e859b7b",
+     "north": "51c0518bfd0f9aae1e47ed6031a5a9204e53c776ca1976f2bca61631bf0a6bf3",
+     "south": "8eccda345c7c0c93853f055739089b1c62732f689e9e272225af3438c4dfdec1"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Futuristic"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Futuristic",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_steel_futuristic"
+  },
+  "RM_DrawbridgeBareWinch_Steel_Industrial": {
+   "columns": {
+    "A": {
+     "east": "177e564e908672737912a644bd548482feff8f48459a9d7752bb86744a3fcaed",
+     "north": "659236918d33c328aa4315161221d0bcd86df46693cac2eb972e0e89e0934fd5",
+     "south": "1336bc27e84eab88a6dc5bb829d5836ba6f4c0c88fd343601d34ded9a9a82f3a"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Industrial"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Industrial",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_steel_industrial"
+  },
+  "RM_DrawbridgeBareWinch_Steel_Modern": {
+   "columns": {
+    "A": {
+     "east": "cdc9bda7dd00b45827bddfd0dba88cbbaba26d5a834574af74159c27b911f074",
+     "north": "4e539e7028e17b0fd555b442b1ba549b396ea7e8ccbaf79a0196867f27f81d86",
+     "south": "a0ae20b64d36f44e116c6daf3ace6631f1125de0d6c53e190a8a0a09265c1429"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Modern"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Modern",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_steel_modern"
+  },
+  "RM_DrawbridgeBareWinch_Timber": {
+   "columns": {
+    "A": {
+     "east": "7cb9ec12eb24dc93e245c0b6c30c71917707f9b99af00d78c1d555733caf1925",
+     "north": "10542e2a82b0b06338dffd8179c07057e1f1a21d90658700769be93625f42d3e",
+     "south": "f501b797dc42f1ff4ebd65bb8de0b200595bf81d35c4c921ae621a9ffd486eff"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_timber"
+  },
+  "RM_DrawbridgeBareWinch_Timber_Futuristic": {
+   "columns": {
+    "A": {
+     "east": "8f67468dd86773fb4476e2ce8032762f85b6e8768d13d060f497fbb97a2ade02",
+     "north": "e9daa3ad17ff9679d5de0249ce81ee7cba67d8da58fd7ac8f61ef328c46af899",
+     "south": "cda284dd86d38646014eaaa508593bb3b51bed1d6607e9538aa3d87cf79a6544"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Futuristic"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Futuristic",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_timber_futuristic"
+  },
+  "RM_DrawbridgeBareWinch_Timber_Industrial": {
+   "columns": {
+    "A": {
+     "east": "1cb9ac8e56f256cea39b9fe380fcd3e7b23d903911bcf17b774bb2cd6d50dc61",
+     "north": "7b5aa966488633ebb061dfbe68eed27b358798b6d90cf4502089847ba3cdc882",
+     "south": "9c382fdf6abb6a94f753df44bb917b88d2618135f4033831fae30235880910a5"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Industrial"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Industrial",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_timber_industrial"
+  },
+  "RM_DrawbridgeBareWinch_Timber_Modern": {
+   "columns": {
+    "A": {
+     "east": "082c25990f8b0185bdfd37aa4d7ee16f8b59851865c837f26081f44658bfebd2",
+     "north": "9a0b865695690e3384665e045e924bf40b6c777a592798d2e427607e3d7b5203",
+     "south": "6d26a7f5816d1c312f457edb6814241161acaab7ea8286511307e7809164a0c8"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Modern"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Modern",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_timber_modern"
+  },
+  "RM_DrawbridgeBareWinch_Timber_Scrapper": {
+   "columns": {
+    "A": {
+     "east": "3dc464ff8390dd0fbaace56bf705b14aaa814625994552af2554af163fb9f11d",
+     "north": "1abfcfa946ce83a0acecfd3e218065fb0beb7af317b827492c95b49fa364e352",
+     "south": "049145fc42a76f26150a120b3abbf2559ee1af1f176109a851c5f1589fb46d4c"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Scrapper"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Timber_Scrapper",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgebarewinch_timber_scrapper"
+  },
+  "RM_DrawbridgeRingPeg_Futuristic": {
+   "columns": {
+    "A": {
+     "single": "9fad3ce84c3e1b3800363f76555bdef708dadd94c82c886acbe3d86cebbcea98"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Futuristic"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Futuristic",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgeringpeg_futuristic"
+  },
+  "RM_DrawbridgeRingPeg_Industrial": {
+   "columns": {
+    "A": {
+     "single": "a3541ed48372b62a35430888b5f8db3d25d44b2bc790f78a2fed546e8f9a9e29"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Industrial"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Industrial",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgeringpeg_industrial"
+  },
+  "RM_DrawbridgeRingPeg_Modern": {
+   "columns": {
+    "A": {
+     "single": "16cac291c22d721bb4803df3c02d0a0c13ce97e1e16ead9e7abd229def691a72"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Modern"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Modern",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgeringpeg_modern"
+  },
+  "RM_DrawbridgeRingPeg_Scrapper": {
+   "columns": {
+    "A": {
+     "single": "c93624b1f62de6f774f5d32a0c9c9f921e97c4bb8b546b0e62e7c7c47574ad2f"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Scrapper"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Scrapper",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgeringpeg_scrapper"
+  },
+  "RM_DrawbridgeRingPeg_Timber": {
+   "columns": {
+    "A": {
+     "single": "7fa1e2ddac38a1c131d7d38c31958db7275d9f7c96187ae47841c4935536db7b"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Timber"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgePeg_Timber",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgeringpeg_timber"
+  }
+ },
+ "sheetId": "drawbridge_bare_winches_20261213_sheet_2026-12-13",
+ "snapshotId": "4d9a3dd9e99fb4fc"
+}

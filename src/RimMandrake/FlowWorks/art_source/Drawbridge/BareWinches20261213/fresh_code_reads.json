@@ -1,0 +1,92 @@
+[
+  {
+    "original_absolute_path": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/57e18938862772344a7bee8d0ad96649072fc720/593fcd7ef9984d658f96dce9b07d8406.json",
+    "record": {
+      "at": "2026-12-13T20:55:13Z",
+      "commit": "57e18938862772344a7bee8d0ad96649072fc720",
+      "decisions": {
+        "src/RimMandrake/Utils/art/selftest_art_install_authority.py": {
+          "case": "correct_keep could append a ledger event before refusing an event-ID correction of an install keep that carries both owner words and a card. The test would still pass if the picture remained protected, even though the refusal wrote to the ledger.",
+          "decision": "TEST GAP",
+          "repair": "Snapshot the ledger before each mixed-authority correction and assert that it is unchanged after the refusal."
+        },
+        "src/RimMandrake/Utils/art/selftest_art_owner_redraw.py": {
+          "case": "The CLI could forward --replace-owner-said only during dry runs. The valid dry run and the blank-order refusal would still pass, but a real install with a valid replacement order and delegated selection would refuse to replace the kept picture.",
+          "decision": "TEST GAP",
+          "repair": "Run the valid CLI command again without --dry-run and assert exit 0, the incoming texture bytes, and a live event that records the replacement order and delegated selection."
+        }
+      },
+      "packet_sha256": "ad8bca148c84994cee2ff242ac2a5d93bf6dd9929d151a40c97dcd82341fef32",
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "seal_sha256": "817a3f486dbf192db44f22a1bfb780e3f18f5cedc56e44fdbe17d2d034a33947",
+      "session": "01a27130-11e5-79d0-9557-69ce4b7bb77f"
+    }
+  },
+  {
+    "original_absolute_path": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/57e18938862772344a7bee8d0ad96649072fc720/593fcd7ef9984d658f96dce9b07d8406.repair.json",
+    "record": {
+      "at": "2026-12-13T20:57:57Z",
+      "decision_seal": "817a3f486dbf192db44f22a1bfb780e3f18f5cedc56e44fdbe17d2d034a33947",
+      "paths": [
+        "src/RimMandrake/Utils/art/selftest_art_install_authority.py",
+        "src/RimMandrake/Utils/art/selftest_art_owner_redraw.py"
+      ],
+      "repair_commit": "4a0e051d8688e268b9147d9adff8580b15207fc8",
+      "seal_sha256": "c4518ad8415ea40babda41e9b15a54aa7a42283c18a436f4927d1f554a45ecf5"
+    }
+  },
+  {
+    "original_absolute_path": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/76a20926d1b6756dcf7d4fac73a1eb1c47f088f9/60d068d1b46046eeb458ed6570eb6bc9.json",
+    "record": {
+      "at": "2026-12-13T21:04:02Z",
+      "commit": "76a20926d1b6756dcf7d4fac73a1eb1c47f088f9",
+      "decisions": {
+        "src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeChecks.cs": {
+          "case": "A powered four-square timber leaf would take 960 ticks instead of 120 if the production tick passed the raw five-tick interval to Step instead of converting it to progress units. The timing test calls StepUnits directly and never verifies that Tick uses its result.",
+          "decision": "TEST GAP",
+          "repair": "Extend the existing Tick wiring check to verify that the live power state selects TravelTicks and that Step receives the resulting StepUnits value."
+        },
+        "src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeLookChecks.cs": {
+          "case": "A north-facing Modern steel drawbridge could draw its right frame post with a crop that clips the top and still pass. The offline height check measures only PostLeft, and the supplied shore scene builds east-facing bridges.",
+          "decision": "TEST GAP",
+          "repair": "Measure the right post's top from the installed face-on art and assert that PostRight's crop and draw scale preserve it."
+        },
+        "src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_art.py": {
+          "case": "A zero-byte RM_DrawbridgeWinch_Steel_Modern_east.png counts as an installed facing. With the other files intact, the resolver check can pass even though the game cannot load the selected winch picture.",
+          "decision": "TEST GAP",
+          "repair": "Verify that the PNG files used to satisfy candidate, definition and raid-plank checks can be decoded, and report the path of any unreadable file."
+        },
+        "src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py": {
+          "case": "If the black_doorway insertion stops matching after a harmless formatting change, an unrelated drum-table mismatch still makes run('black_doorway') return a failure. The script reports that the doorway fault was caught even though it was never injected.",
+          "decision": "TEST GAP",
+          "repair": "Require a clean unmodified run before testing planted faults, and require each planted run to produce its expected diagnostic."
+        }
+      },
+      "packet_sha256": "51e189b7d16a83eebd0ac411de9ad04599ffd530fac43c295ad9d36748119e2f",
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "seal_sha256": "079e1c8e734a61da95c85b1969a2f91a40eda60f848ff3d34ea633c8561b6ad9",
+      "session": "01a27138-01dc-7cd0-bedd-2b5dc94526c0"
+    }
+  },
+  {
+    "original_absolute_path": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/76a20926d1b6756dcf7d4fac73a1eb1c47f088f9/60d068d1b46046eeb458ed6570eb6bc9.repair.json",
+    "record": {
+      "at": "2026-12-13T21:09:31Z",
+      "decision_seal": "079e1c8e734a61da95c85b1969a2f91a40eda60f848ff3d34ea633c8561b6ad9",
+      "paths": [
+        "src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeChecks.cs",
+        "src/RimMandrake/FlowWorks/Source/SelfTest/DrawbridgeLookChecks.cs",
+        "src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_art.py",
+        "src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py"
+      ],
+      "repair_commit": "c6fdf033df68bb1d55993aaf846dcda85c5aec05",
+      "seal_sha256": "85a07b12115a3715e28be45b65a7c7bef37ddb4aa5ae4dfb7dff77e41cbae539"
+    }
+  }
+]
