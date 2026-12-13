@@ -1273,6 +1273,9 @@ def _look_builder_units(offer, snapshot, machine):
             and r.get("provider") == "Claude" and r.get("status") in ACTIVE and not r.get("ended")]
 
 
+CLAUDE_WAIT_DEFAULT = "wait for a Claude host with room on its plan account"
+
+
 def _load_wait_text(name, host):
     """-> the wait text of a machine over its load line (the one wording `_claude_wait_reason` and the judge move read)."""
     return f"{name}: {host.get('load_why') or 'machine over its load line'}"
@@ -1533,7 +1536,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     keep_model = bool(offer.get("keep_model") and offer.get("model"))
     stated_model_prov = _model_provider(offer.get("model")) if keep_model else None
 
-    why = "wait for a Claude host with room on its plan account"
+    why = CLAUDE_WAIT_DEFAULT
     cs = LD.climb_state(item=offer)
     ordered = offer.get("provider_order")
     if ordered:
@@ -1900,6 +1903,12 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                     why = f"tried routes ({', '.join(dict.fromkeys(tried_skips))}) skipped; {why}"
                 elif route["provider"] is None and keep_model and claude_detail_waits and eff_ordered != "gemini":
                     why = f"stated model {offer_model} waits: " + "; ".join(claude_detail_waits)
+                elif (route["provider"] is None and claude_detail_waits and eff_ordered != "gemini"
+                      and why == CLAUDE_WAIT_DEFAULT):
+                    # the default text names the account, but the machines' own causes (a full slot count, a load line)
+                    # were read and dropped: 14 tickets waited an hour on 2026-12-13 under "plan account" while
+                    # SteveDesktop had no free slot and Archmagi stood at its line
+                    why = "wait for a Claude host with room: " + "; ".join(claude_detail_waits)
     if is_blind and route.get("session") in maker_sessions:
         route.update(machine=None, provider=None, account=None, model=None, effort=None, session=None)
         why = "blind boundary: judge route cannot reuse a maker session"

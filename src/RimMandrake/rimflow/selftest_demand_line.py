@@ -392,6 +392,21 @@ def t_missing_meter_is_could_not_look():
         assert lk["expiring_status"] == "MEASURED" and lk["expiring_unused_pts"] == 29.0, lk
 
 
+def t_a_slot_wait_ends_when_a_slot_frees_not_at_an_account_reset():
+    """RIMMANDRAKE_FIND_WHY_STEVEDESKTOP_IDLES_WHILE_TICKETS_WAIT: a Claude wait that names a full slot count ended in
+    'a Claude account opens above its leave line (next reset ...)', which sent the reader to an account reset that
+    would free nothing. The plan-account wait keeps its account text."""
+    meta = {"lukas": {"kind": "claude", "reset": NOW + 3600}}
+
+    def end(reason):
+        return DL._end_event(reason=reason, state="", until=None, exclusive=None, accounts_meta=meta, now=NOW)
+    slots = end("wait for a Claude host with room: SteveDesktop: no free Claude slots; Archmagi: no free Claude slots")
+    assert slots == "a running Claude job ends and frees a slot", slots
+    assert "account" in end("wait for a Claude host with room on its plan account").lower()    # STAYS GREEN
+    load = end("wait for a Claude host with room: Archmagi: 1.30 per CPU (load 18.2, 14 CPUs) is at or over the machine's line")
+    assert "load" in load.lower(), load                                                        # STAYS GREEN
+
+
 def t_fresh_meter_and_general_wait_stay_quiet():
     """STAYS GREEN: a fresh MEASURED meter asks for no refresh, and an unordered wait is not counted exclusive."""
     with tempfile.TemporaryDirectory(prefix="rm-unit-green-") as tmp:
@@ -432,6 +447,7 @@ def main():
         t_stale_meter_is_refreshed_without_ready_work,
         t_failed_meter_refresh_respects_spacing,
         t_missing_meter_is_could_not_look,
+        t_a_slot_wait_ends_when_a_slot_frees_not_at_an_account_reset,
         t_fresh_meter_and_general_wait_stay_quiet,
     ]
     for fn in tests:

@@ -1210,6 +1210,31 @@ def t_claude_start_pause_is_a_plan_wait():
     check.assertEqual(R.plan(snapshot(offers=[offer]))[0]["provider"], "Claude")
 
 
+def t_a_claude_wait_names_each_machines_cause_not_the_account():
+    """RIMMANDRAKE_FIND_WHY_STEVEDESKTOP_IDLES_WHILE_TICKETS_WAIT: 14 startable tickets waited from 12:00 to 12:45 PM PST
+    on 2026-12-13 under the plan text 'wait for a Claude host with room on its plan account' while the real causes were
+    a full Claude slot count on SteveDesktop and the load line on Archmagi; demand_line read that text as 'wait for an
+    account reset'. An unpinned Claude offer that no host takes names each machine's own cause. An account that is at
+    its line still reads as the account."""
+    offer = {"item": "WRITE_OPUS", "read_only": False, "model": "opus", "needs": "offline"}
+    snap = snapshot(offers=[offer])
+    snap["machines"]["Archmagi"].update(load_open=False, load_why="Archmagi: 1.30 per CPU (load 18.2, 14 CPUs) is at or over the machine's line")
+    snap["machines"]["SteveDesktop"]["free_slots"] = 0
+    row, = R.plan(snap)
+    check.assertIsNone(row["provider"], row)
+    check.assertNotIn("plan account", row["why"], row)
+    check.assertIn("SteveDesktop: no free Claude slots", row["why"], row)
+    check.assertIn("Archmagi: 1.30 per CPU", row["why"], row)
+    # stays green: an account at its line is still said as the account
+    spent = snapshot(offers=[offer])
+    spent["accounts"]["steven"]["left"] = 10
+    row, = R.plan(spent)
+    check.assertIsNone(row["provider"], row)
+    check.assertIn("account steven is at its line", row["why"], row)
+    # stays green: a host with room still takes it
+    check.assertEqual(R.plan(snapshot(offers=[offer]))[0]["provider"], "Claude")
+
+
 def t_long_work_prefers_gemini_or_codex_near_claude_switch():
     """RIMMANDRAKE_PREFER_CODEX_GEMINI_NEAR_CLAUDE_RESET_WORK_SURVIVES: in the hour before a planned Claude account
     switch, unordered offline long work starts on Gemini (native agy pool only, never agy claude+gpt) or Codex
@@ -1837,6 +1862,7 @@ def main():
         t_read_only_reads_follow_gemini_first_setting,
         t_read_only_read_waits_when_gemini_slots_are_full,
         t_claude_start_pause_is_a_plan_wait,
+        t_a_claude_wait_names_each_machines_cause_not_the_account,
         t_long_work_prefers_gemini_or_codex_near_claude_switch,
         t_a_long_tick_does_not_close_a_host_to_a_hand_launch,
         t_lane_off_does_not_close_a_host_to_a_hand_launch,

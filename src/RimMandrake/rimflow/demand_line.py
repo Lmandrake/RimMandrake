@@ -329,6 +329,8 @@ def _end_event(*, reason: str, state: str, until, exclusive, accounts_meta: dict
         return "a running Gemini job finishes and frees a Gemini slot"
     if "load room" in low or st == "machine_load" or "load" in low and "over" in low:
         return "machine load drops below the load line"
+    if "no free claude slot" in low:        # the router's per-machine wait (work_router._claude_wait_reason)
+        return "a running Claude job ends and frees a slot"
     if st in ("slots_full", "pool_full") or "slots are full" in low:
         return "a running job finishes and frees a worker slot"
     if "claude host with room on its plan account" in low or "account gate" in low:
