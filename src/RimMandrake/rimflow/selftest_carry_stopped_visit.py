@@ -280,7 +280,7 @@ def t_a_continuation_restores_its_predecessor_s_bundle():
     check("restored nothing" in line and "x" not in got,
           "a-continuation-restores-its-predecessor-s-bundle: a predecessor with no bundle restores nothing, said (%s)"
           % line)
-    DH.write_record(ls_record(bundle=os.path.join(ROOT, "gone")), root)
+    DH.write_record(ls_record(bundle=os.path.join(ROOT, "store", "bundle_that_is_gone")), root)
     line = DH.continuation_restore(LS_ITEM, {"continued_from": U3}, None, clone, clone,
                                    restorer=lambda i, b, c: got.append("y") or [], root=root)
     check("gone" in line and "y" not in got, "a-continuation-restores-its-predecessor-s-bundle: a bundle that is gone "
@@ -334,14 +334,15 @@ def t_a_free_game_goes_first_to_a_waiting_visit():
 
 
 def main():
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            try:
-                fn()
-            except Exception as e:      # noqa: BLE001  a crash is a failed promise, named
-                import traceback
-                traceback.print_exc()
-                check(False, "%s crashed: %s: %s" % (name, type(e).__name__, e))
+    for t in (t_the_tick_carries_the_last_driver_on, t_the_step_answers_the_row, t_the_carry_step_follows_the_chain,
+              t_the_continuation_guard_decides, t_a_lane_driver_of_the_visit_is_live,
+              t_a_continuation_restores_its_predecessor_s_bundle, t_a_free_game_goes_first_to_a_waiting_visit):
+        try:
+            t()
+        except Exception as e:      # noqa: BLE001  a crash is that promise's FAIL, the others still run
+            import traceback
+            traceback.print_exc()
+            check(False, "%s crashed: %s: %s" % (t.__name__, type(e).__name__, e))
     print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
