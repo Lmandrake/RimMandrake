@@ -56,6 +56,8 @@ def pool(repo, with_laptop=False):
             r["span"] = cs.span_of(r["began"])
             r["hour_band"] = band(cs.pacific(r["began"]).hour)
             recs.append(r)
+    if not recs:
+        raise SystemExit("No eligible conversation records found.")
     sizes = sorted(r["bytes"] for r in recs)
     t1, t2 = sizes[len(sizes) // 3], sizes[2 * len(sizes) // 3]
     for r in recs:

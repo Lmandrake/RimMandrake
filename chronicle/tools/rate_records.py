@@ -144,18 +144,23 @@ CALLS = {"sonnet": call_sonnet, "gpt": call_gpt, "gemini": call_gemini}
 def rate_one(reader, rec, prompts, out, tmpdir):
     rid = rec["id"]
     dest = os.path.join(out, rid + ".json")
+    with open(os.path.join(prompts, rid + ".txt"), encoding="utf-8") as fh:
+        prompt = fh.read()
+    prompt_sha256 = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     if os.path.exists(dest):
-        old = json.load(open(dest))
-        if "rating" in old:
+        with open(dest, encoding="utf-8") as fh:
+            old = json.load(fh)
+        if ("rating" in old and old.get("reader") == reader
+                and old.get("record_path") == rec["path"]
+                and old.get("prompt_sha256") == prompt_sha256):
             return rid, "kept"
-    prompt = open(os.path.join(prompts, rid + ".txt"), encoding="utf-8").read()
     t0 = time.time()
     try:
         rc, raw, model, err = CALLS[reader](prompt, rid, tmpdir)
     except subprocess.TimeoutExpired:
         rc, raw, model, err = None, "", None, "UNMEASURED: the call passed CALL_DEADLINE_S (%d s)" % CALL_DEADLINE_S
     doc = {"reader": reader, "model": model, "record": rid, "record_path": rec["path"], "form_version": 1,
-           "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(), "seconds": round(time.time() - t0, 1),
+           "prompt_sha256": prompt_sha256, "seconds": round(time.time() - t0, 1),
            "exit": rc, "raw": raw}
     try:
         doc["rating"] = extract_json(raw)
