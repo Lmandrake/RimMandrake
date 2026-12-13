@@ -13,6 +13,7 @@ import unittest
 from unittest.mock import patch
 
 import fresh_reader as FR
+import codex_advice
 
 
 class ReaderTests(unittest.TestCase):
@@ -38,6 +39,9 @@ class ReaderTests(unittest.TestCase):
         self.git("update-ref", "refs/remotes/origin/main", self.sha)
         self.paths = ["code.py", "selftest_example.py"]
         self.module = FR.beside
+        advice = patch.object(codex_advice, "advice", return_value={"state": "OK"})
+        advice.start()
+        self.addCleanup(advice.stop)
         self.inputs = patch.object(self.module, "page_inputs", return_value={"code.py": ["boundary.md", self.paths[1]]})
         self.inputs.start()
         self.addCleanup(self.inputs.stop)
@@ -1017,7 +1021,6 @@ class ReaderTests(unittest.TestCase):
     def test_a_codex_fresh_read_asks_the_line(self):
         """2026-12-12: 16 fresh reads on SteveDesktop started `codex exec` after Codex passed its line, and the gate was
         never asked (design/RimMandrake/codex_week_spent_2026-12-12.md section 3). Each Codex call asks it itself."""
-        import codex_advice
         events = [{"type": "thread.started", "thread_id": "s-new"},
                   {"type": "item.completed", "item": {"type": "agent_message", "text": "READY"}}]
         result = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)), "")

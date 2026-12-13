@@ -82,12 +82,16 @@ def _image_marker(e, names):
     return isinstance(e, ast.Name) and e.id in names
 
 
+def _door_load(e):
+    return (isinstance(e, ast.Call) and isinstance(e.func, ast.Attribute) and e.func.attr == "load"
+            and _name(e.func.value) == "dispatch_door")
+
+
 def _door_names(nodes):
     """-> the names bound to `dispatch_door.load(...)` among `nodes`."""
     out = set()
     for n in nodes:
-        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call) and _name(n.value.func) == "load" \
-                and isinstance(n.value.func, ast.Attribute) and _name(n.value.func.value) == "dispatch_door":
+        if isinstance(n, ast.Assign) and _door_load(n.value):
             out |= {t.id for t in n.targets if isinstance(t, ast.Name)}
     return out
 
@@ -120,7 +124,7 @@ def starts(g, rel):
             elif isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant) and n.args[0].value == "thaw":
                 what = "thaw"
             elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load) and n.attr in DOOR_SPEND \
-                    and isinstance(n.value, ast.Name) and n.value.id in doors:
+                    and (_door_load(n.value) or isinstance(n.value, ast.Name) and n.value.id in doors):
                 what = "door .%s" % n.attr
             if what:
                 out.append((q, n.lineno, what))

@@ -2918,6 +2918,9 @@ def t_plan_marks_a_step_ended_at_its_reset():
     got = line(AP.plan_text(with_t29(1), F("lukas", FAR, codex=CX(60, 48))))
     check(n + ": a step whose reset is still ahead has no mark", "ends at the reset of codex" in got
           and "ENDED" not in got, got)
+    # The meter now reports the next weekly reset, so the reset that ended this step is exactly NOW.
+    got = line(AP.plan_text(with_t29(1), F("lukas", FAR, codex=CX(100, 168))))
+    check(n + ": a step at the instant of its reset reads (ENDED)", "ends at the reset of codex (ENDED)" in got, got)
     got = line(AP.plan_text(p, F("lukas", FAR)))
     check(n + ": a reset that is not measured gives no mark", "ends at the reset of codex" in got
           and "ENDED" not in got, got)

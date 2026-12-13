@@ -62,6 +62,17 @@ def zz_door():
     return d.ask("q")
 
 
+def zz_inline_door():
+    import dispatch_door
+    return dispatch_door.load().ask("q")
+
+
+def zz_agent():
+    import dispatch_door
+    d = dispatch_door.load()
+    return d.agent("q")
+
+
 def zz_thaw(unit):
     subprocess.run(["systemctl", "--user", "thaw", unit])
 '''
@@ -80,7 +91,7 @@ def main():
     check("every_codex_start_asks_the_line: the tree of now has no start that a path into it does not ask", bad == [], bad)
     g = WS.Graph(CS.SRC, overlay={PLANTED: SOURCE}, share=base)
     got = sorted(line.split()[1] for line in CS.census(graph=g))
-    want = ["zz_bare()", "zz_door()", "zz_helper_two()", "zz_thaw()"]
+    want = ["zz_agent()", "zz_bare()", "zz_door()", "zz_helper_two()", "zz_inline_door()", "zz_thaw()"]
     check("every_codex_start_asks_the_line: a planted codex exec, door ask and thaw that no path asks are named; a "
           "start that asks itself, or whose every caller asks, is not", got == want, got)
     stale = dict(CS.EXCUSED, **{PLANTED + "::zz_asks_nothing": "a planted stale excuse"})
