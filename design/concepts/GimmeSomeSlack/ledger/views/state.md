@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":42617,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":2574,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=e6ff1beb10431169440d3764eec420b09c149c08c3da78611eaeeb26b3d89221 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":42617,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=2e7ed2decf6f3f91601fc45fcae70968bd2b9a6937edebfd59ef4a03c6585e2f -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage in_game · 841 events in 15 shards · reducer 1
-holder lease run-1797148120, token 21, last active 2026-12-13T09:15:46Z
+version 0.4.0 · stage in_game · 847 events in 15 shards · reducer 1
+holder lease run-1797148120, token 21, last active 2026-12-13T10:17:46Z
 holder session 7ac8241d-55db-4f5b-b9cb-59036bd74d4d, context 172232 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1797131452, 2026-12-13T03:43:08Z)
-- done: steward of visit 2: 233/234 PASS, 0 FAIL, strange_open 0, fix_readers_owed empty; verified 91f8498370 (T_FALLEN_TOUCHDOWN_ROUND 4/4 PASS) and diffs; advanced in_game -> in_game (visit 3); RIMMANDRAKE_READ_SHOCK_CELLS_INTO_FALLEN_WIRE_LOOK already owns sc_fallen_wire_curve_look
-- next: Drive visit 3 on a free game: deploy companion >= dfbfea4a3, run fallen-curve look, rebuild GSS_040_GROUPED_WALK, rerun 13 build_match checks
-- ruled out: no mod wrong line left unfixed; no weakened assertion in 91f8498370/988dcb2f8f/f9b1662271/c3b53ee772; nothing goes to offline_build; no owner card
+## Last checkpoint (HOLDER.run-1797148120, 2026-12-13T10:17:46Z)
+- done: visit 3: 13/13 checks PASS on Steve1; ST6 repaired (HARNESS); judge look PASS; walk save on Steve1 and ArchBig; whole-mod reruns PASS; pipeline fixes unit_interop, animated_reads, build_match.run_sha; record 8ee782b7d6 (version/in_game/visit_3/SUMMARY.md)
+- next: steward: read the walk build on Archmagi (maturation.py next GimmeSomeSlack) and confirm; build_match 0 to run, strange 0 open
+- ruled out: the 7 reruns and the unrun were identity stamping the source commit, not stale runs (build_match.run_sha)
 
 ## Open findings (86)
 (claimed fixes, awaiting a judge, on one line each with the oldest 42 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -322,6 +322,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 42 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 841 events (views/history.md; never read whole)
+- the full history: 847 events (views/history.md; never read whole)
 
-cursor: t=2026-12-13T09:15:46Z.1797153346117947156 (modledger.py since --mod GimmeSomeSlack t=2026-12-13T09:15:46Z.1797153346117947156 prints what changed after this packet)
+cursor: t=2026-12-13T10:17:46Z.1797157066055822546 (modledger.py since --mod GimmeSomeSlack t=2026-12-13T10:17:46Z.1797157066055822546 prints what changed after this packet)

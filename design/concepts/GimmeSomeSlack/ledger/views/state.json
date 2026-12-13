@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "c2cbbf69634b07a5da298e8d36c9c414328b17b59cc5729b942ab37e037b1dbb",
+  "body_sha256": "b017c4e27c0e819f4daa39e99829c31d5adbb6971012a422dac24ab3de7956a8",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -14,7 +14,7 @@
    "HOLDER.run-1796893471": 14365,
    "HOLDER.run-1797020031": 1164,
    "HOLDER.run-1797131452": 893,
-   "HOLDER.run-1797148120": 2574,
+   "HOLDER.run-1797148120": 4819,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1009,11 +1009,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797131452",
-   "done": "steward of visit 2: 233/234 PASS, 0 FAIL, strange_open 0, fix_readers_owed empty; verified 91f8498370 (T_FALLEN_TOUCHDOWN_ROUND 4/4 PASS) and diffs; advanced in_game -> in_game (visit 3); RIMMANDRAKE_READ_SHOCK_CELLS_INTO_FALLEN_WIRE_LOOK already owns sc_fallen_wire_curve_look",
-   "next": "Drive visit 3 on a free game: deploy companion >= dfbfea4a3, run fallen-curve look, rebuild GSS_040_GROUPED_WALK, rerun 13 build_match checks",
-   "ruled_out": "no mod wrong line left unfixed; no weakened assertion in 91f8498370/988dcb2f8f/f9b1662271/c3b53ee772; nothing goes to offline_build; no owner card",
-   "ts": "2026-12-13T03:43:08Z"
+   "by": "HOLDER.run-1797148120",
+   "done": "visit 3: 13/13 checks PASS on Steve1; ST6 repaired (HARNESS); judge look PASS; walk save on Steve1 and ArchBig; whole-mod reruns PASS; pipeline fixes unit_interop, animated_reads, build_match.run_sha; record 8ee782b7d6 (version/in_game/visit_3/SUMMARY.md)",
+   "next": "steward: read the walk build on Archmagi (maturation.py next GimmeSomeSlack) and confirm; build_match 0 to run, strange 0 open",
+   "ruled_out": "the 7 reruns and the unrun were identity stamping the source commit, not stale runs (build_match.run_sha)",
+   "ts": "2026-12-13T10:17:46Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1217,7 +1217,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 841,
+  "events": 847,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3725,7 +3725,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-13T09:15:46Z",
+   "last": "2026-12-13T10:17:46Z",
    "lease": "run-1797148120",
    "released": false,
    "token": 21
