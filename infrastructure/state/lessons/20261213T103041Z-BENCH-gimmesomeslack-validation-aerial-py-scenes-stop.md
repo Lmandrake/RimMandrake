@@ -1,0 +1,1 @@
+GimmeSomeSlack validation_aerial.py scenes stop with a traceback when the game sits at the main menu (no map). Load a calm site first (python.exe -u src/RimMandrake/Utils/modcheck/test_site_saves.py load calm), then run the scene.

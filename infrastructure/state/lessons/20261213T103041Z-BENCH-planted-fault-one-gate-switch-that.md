@@ -1,0 +1,1 @@
+A planted fault in one gate of a switch that several layers check (GimmeSomeSlack electrified liquid: RebuildLiquid, RebuildLiquidContacts, ConductiveLiquid.FloodFill) stays green because the other gates still obey the switch. Plant the fault in every gate the switch passes through before you call the check unable to go red.
