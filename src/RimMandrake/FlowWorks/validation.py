@@ -31,6 +31,7 @@ import os
 import sys
 
 from modcheck import Suite, ExpectationFailed
+from modcheck.suite import RAID_PAUSED
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NS = os.path.join(HERE, "northstar")
@@ -1178,6 +1179,12 @@ def driver_rows_reusable(exclude=(), ns=None, dll_sha=None):
         return None, {}
 
 
+def _raid_paused_text(r):
+    det = r.get("detail")
+    txt = det.get("why") if isinstance(det, dict) and det.get("why") else str(det or "")
+    return str(txt)[:400]
+
+
 def _driver_live_report(t, spec, default_driver, item):
     """One component per (id, toggle, bar) of `spec`, its verdict read from driver_rows_at (see above). Each row is an
     independent result, so a FAIL or UNMEASURED row does not blank the rows after it."""
@@ -1207,6 +1214,8 @@ def _driver_live_report(t, spec, default_driver, item):
                 st = r.get("status")
                 if st == "FAIL":
                     raise ExpectationFailed("[%s] %s: %s" % (r.get("class"), name, str(r.get("detail"))[:600]))
+                if st == "NOT_RUN" and RAID_PAUSED in _raid_paused_text(r):
+                    raise RuntimeError("%s: %s" % (name, _raid_paused_text(r)))
                 if st != "PASS":
                     raise ExpectationFailed("UNMEASURED: %s %s [%s]: %s" % (name, st, r.get("class"), str(r.get("detail"))[:400]))
         if got is not None:
@@ -1219,6 +1228,7 @@ def _driver_live_report(t, spec, default_driver, item):
                 c.freshness = ru.tag(spare[1])
                 c.evidence.append({"call": "reuse", "result": {"file": spare[1], "freshness": c.freshness}})
             t.upstream_failed = False        # this row only; it touched nothing
+            t.upstream_reason = ""
 
 
 # THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY (design/RimMandrake/thirst_bottles_design_2026-10-16.md §9; OQ-1..OQ-5 ruled by the

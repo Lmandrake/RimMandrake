@@ -98,6 +98,7 @@ TRAP = "RimMandrake.FlowWorks.RM_SuperdeepTrap"
 DEEP = 8          # notches: 4 m
 FULL_STEEL = 120  # RM_DrawbridgeMath.PoweredTicksPerLeaf at raiseSpeed 1
 FULL_STEEL_4 = 160  # the same for a 4-lane leaf: RM_DrawbridgeMath.WinchLoad(4) = 4/3 (DRAWBRIDGE_WIDEN_FOUR_LANES_TO_MATCH)
+RAID_PAUSED = "PAUSED: raid tests wait for the tools"   # raid_pause.WORD / modcheck.suite.RAID_PAUSED
 
 ROW_IDS = ["RAISE_PATH", "RAISE_TIPS_RIDERS", "RAISE_SPARES_UNDERPASS", "LOWER_ONLY_FROM_WINCH", "LONG_SPAN_NOT_A_DRAWBRIDGE",
            "HOSTILE_LOCKS", "STEEL_UNPOWERED_FREEZES", "WINCH_LOST_CRASHES",
@@ -339,8 +340,22 @@ def main(argv=None):
                 kw["sappers"] = True        # LordJob_AssaultColony(sappers) -> LordToil_AssaultColonySappers -> DutyDef Sapper
             if breachers:
                 kw["breachers"] = True      # -> LordToil_AssaultColonyBreaching -> DutyDef Breaching
-            B.call("jawa/lord_assault_spawn", pawns=",".join(str(i) for i in ids), **kw)
+            try:
+                B.call("jawa/lord_assault_spawn", pawns=",".join(str(i) for i in ids), **kw)
+            except Exception as ex:
+                if RAID_PAUSED in str(ex):
+                    B.call("jawa/kill_hostiles", _answer=True)
+                raise
         return ids
+
+    def check_raid_pause():
+        """If raid tests are paused, raise before staging a raid row (and before RAID_UP clears the plot)."""
+        if a.mock:
+            return
+        import rimbridge_client as RC  # noqa: E402
+        why = RC._raid_refusal("jawa/lord_assault_spawn", {})
+        if why is not None:
+            raise RC.RaidPausedError(why)
 
     ox, oz = (int(v) for v in a.origin.split(","))
     P = lambda dx, dz: (ox + dx, oz + dz)        # noqa: E731
@@ -388,12 +403,17 @@ def main(argv=None):
 
         ctx = dict(faction=faction, a=a, B=B, P=P, xz=xz, row=row, dproof=dproof, sproof=sproof, typed=typed, counters=counters, delta=delta,
                    setting=setting, dig=dig, spawn=spawn, walls=walls, pawns=pawns, at=at, ticks=ticks, build=build, leaf=leaf,
-                   power=power, assault=assault, ox=ox, oz=oz, res=res, save=save)
+                   power=power, assault=assault, check_raid_pause=check_raid_pause, ox=ox, oz=oz, res=res, save=save)
         for rid in ROW_IDS:                 # SAVE_MIDRAISE is last in ROW_IDS: its load replaces the map
             if rid in only:
                 print("== row %s" % rid, flush=True)
-                with V.scope(rid):
-                    SCENES[rid](ctx)
+                try:
+                    with V.scope(rid):
+                        SCENES[rid](ctx)
+                except Exception as ex:
+                    if RAID_PAUSED not in str(ex):
+                        raise
+                    row(rid, "NOT_RUN", {"why": str(ex)[:400]}, cls="HARNESS")
     finally:
         if "site_calm" in res:
             try:
@@ -402,13 +422,21 @@ def main(argv=None):
                 res["site_calm_restore"] = "RAISED %r" % ex
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         save()
+
+    def _is_raid_paused_row(r, verdict):
+        det = r.get("detail")
+        txt = det.get("why") if isinstance(det, dict) and det.get("why") else str(det or "")
+        return verdict == "NOT_RUN" and RAID_PAUSED in str(txt)
+
     if a.mock:
-        bad = [r["id"] for r in rows if r["detail"].get("mock") != "PASS"]
-        print("MOCK: drawbridge proof: %d rows, mock verdicts not PASS: %s -> %s" % (len(rows), bad or "none", out))
+        bad = [r["id"] for r in rows if r["detail"].get("mock") != "PASS" and not _is_raid_paused_row(r, r["detail"].get("mock"))]
+        paused = [r["id"] for r in rows if _is_raid_paused_row(r, r["detail"].get("mock"))]
+        print("MOCK: drawbridge proof: %d rows, %d paused, mock verdicts not PASS: %s -> %s" % (len(rows), len(paused), bad or "none", out))
         return 1 if any(r["detail"].get("mock") == "FAIL" for r in rows) else (2 if bad else 0)
     fails = [r for r in rows if r["status"] == "FAIL"]
-    unm = [r for r in rows if r["status"] != "PASS"]
-    print("drawbridge proof: %d rows, %d FAIL, %d not PASS -> %s" % (len(rows), len(fails), len(unm), out))
+    paused = [r for r in rows if _is_raid_paused_row(r, r["status"])]
+    unm = [r for r in rows if r["status"] != "PASS" and not _is_raid_paused_row(r, r["status"])]
+    print("drawbridge proof: %d rows, %d FAIL, %d paused, %d not PASS -> %s" % (len(rows), len(fails), len(paused), len(unm), out))
     return 1 if fails else (2 if unm else 0)
 
 
@@ -664,6 +692,7 @@ def hostile_locks(ctx):
     Locked. raiseSpeed 0.25 (480 ticks a steel leaf) so the auto-lower is still under way when the raid lands.
     EXPECT (a) auto=True target=lowered after the kill, then auto=False target=raised; (b) IsTrapped True, free 0, Locked
     False. LIES: an assault that is not an active threat never locks: FreeHostileCount(fresh) >= 1 is read first (SITE)."""
+    ctx["check_raid_pause"]()
     with ctx["setting"]("raiseSpeed", 0.25):
         _hostile_locks(ctx)
 
@@ -831,6 +860,7 @@ def raid_up(ctx):
     come within 15 squares measure the storyteller (SITE); a colonist of another scene (or the start colonists) in range gives
     the gunners a legal target, so reachable ones in range make the row UNMEASURED/SITE; Wait_Combat with a target across the
     moat is legal, Wait_Combat with NO target is the stall."""
+    ctx["check_raid_pause"]()
     row = ctx["row"]
     det_a = _raid_variant(ctx, "assault", sappers=False)
     det_s = _raid_variant(ctx, "sapper", sappers=True, dx=-60)
@@ -1217,7 +1247,7 @@ class FakeBridge(object):
       wide_flat        MOD: a 4-lane leaf lifts as fast as a 1-lane one         -> ONE_DRAG_FOUR_WIDE FAIL"""
     FAULTS = ("far_reaches_winch", "no_proofs", "noclock", "no_free", "tip_all_fall", "no_repath", "underpass_tipped", "lower_from_far",
               "two_leaf_allowed", "trapped_locks", "power_ignored", "no_crash", "despawn_stale", "raid_loop", "far_raiders", "dup_plank",
-              "replay_tip", "drag_unlinked", "four_refused", "wide_flat", "rebuild_unlinked")
+              "replay_tip", "drag_unlinked", "four_refused", "wide_flat", "rebuild_unlinked", "raid_paused")
 
     def __init__(self, faults=()):
         self.f = set(faults)
@@ -1354,6 +1384,8 @@ class FakeBridge(object):
                 self.pawns[pid]["under"] = True
             return {"success": True, "pawns": [{"id": pid}]}
         if tool == "jawa/lord_assault_spawn":
+            if "raid_paused" in self.f:
+                raise RuntimeError(RAID_PAUSED + ". Refused: jawa/lord_assault_spawn: pawns under an assault lord")
             for i in str(kw.get("pawns") or "").split(","):
                 if i in self.pawns:
                     self.pawns[i]["lord"] = True

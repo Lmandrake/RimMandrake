@@ -126,6 +126,72 @@ def main():
             if e is not None and rid in e:
                 check("emitted row %s is a driver row" % rid, str(cause(rid)).startswith("driver_undelivered"))
 
+    # HARNESS_REPAIR_CAUSE_825B3A99: a driver row recorded NOT_RUN with the raid-pause word reports NOT_RUN (execution
+    # "not_run", never UNMEASURED or driver_undelivered), leaves following rows unblanked, grades GREEN in spoil_gate,
+    # and passes retest.repaired_by; a NOT_RUN without the pause word stays UNMEASURED, and an absent row stays
+    # driver_undelivered.
+    from modcheck import spoil_gate as SG  # noqa: E402
+    from modcheck.suite import RAID_PAUSED  # noqa: E402
+    d_db = tempfile.mkdtemp(prefix="fw_drawbridge_paused_")
+    paused_ids = {"HOSTILE_LOCKS", "RAID_UP"}
+    db_rows = [
+        {"id": rid, "status": "NOT_RUN", "class": "HARNESS",
+         "detail": {"why": RAID_PAUSED + ". Refused: jawa/lord_assault_spawn: pawns under an assault lord"}}
+        if rid in paused_ids else {"id": rid, "status": "PASS", "class": "MOD", "detail": {"ok": True}}
+        for rid, _, _ in V.DRAWBRIDGE_LIVE
+    ]
+    write(d_db, "drawbridge_result_paused.json", "2026-12-12T22:00:00", "H", db_rows)
+    V.driver_rows_at = lambda h, ns=None, dll_sha=None: real_at("H", ns=d_db, dll_sha="DLL")
+    ST.mod_hash = lambda _dir: "H"
+    try:
+        td = _T()
+        V._driver_live_report(td, V.DRAWBRIDGE_LIVE, "drawbridge_proof.py", "DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS")
+    finally:
+        V.driver_rows_at, ST.mod_hash = real_at, real_hash
+    by_db = {c.name: c for c in td.components}
+    for rid in paused_ids:
+        c = by_db[rid]
+        check("raid-paused driver row %s -> NOT_RUN / not_run with pause word" % rid,
+              c.verdict == "NOT_RUN" and c.execution == "not_run" and RAID_PAUSED in (c.detail or ""))
+    for rid, _, _ in V.DRAWBRIDGE_LIVE:
+        if rid not in paused_ids:
+            c = by_db[rid]
+            check("non-raid drawbridge row %s after paused row -> PASS / ran" % rid,
+                  c.verdict == "PASS" and c.execution == "ran")
+    res_rows = [{"chain": "drawbridges", "row": c.name, "verdict": c.verdict, "detail": c.detail} for c in td.components]
+    check("no drawbridge row carries a retest cause when raid rows are NOT_RUN",
+          all(R.row_cause(r) is None for r in res_rows))
+    ok_rep, why_rep = R.repaired_by({"outcome": "DONE", "rows": res_rows}, "HARNESS_REPAIR_CAUSE_825B3A99")
+    check("retest.repaired_by passes HARNESS_REPAIR_CAUSE_825B3A99 (%s)" % why_rep, ok_rep)
+    grade = SG.grade({"chains": [{"name": "drawbridges", "components": [c.as_dict() for c in td.components],
+                                  "modal_check": {"dialogs": {"pause": False}, "found_open": False, "errors": []},
+                                  "situational": {"runValidity": {"verdict": "CLEAN"}}}]},
+                     situational=True)
+    check("spoil_gate grades 12 PASS + 2 raid-paused NOT_RUN as GREEN (%s)" % grade["overall"],
+          grade["overall"] == SG.GREEN and grade["counts"][SG.PASS] == 12
+          and grade["counts"][SG.NOT_RUN] == 2 and grade["counts"][SG.UNMEASURED] == 0)
+
+    # Stays green / negative controls: arbitrary NOT_RUN without RAID_PAUSED stays UNMEASURED; absent row stays driver_undelivered.
+    d_neg = tempfile.mkdtemp(prefix="fw_drawbridge_neg_")
+    write(d_neg, "drawbridge_result_neg.json", "2026-12-12T22:00:00", "H", [
+        {"id": "RAISE_PATH", "status": "NOT_RUN", "class": "HARNESS", "detail": {"why": "skipped for another reason"}},
+        {"id": "STEEL_UNPOWERED_FREEZES", "status": "FAIL", "class": "MOD", "detail": {"why": "moved unpowered"}},
+    ])
+    V.driver_rows_at = lambda h, ns=None, dll_sha=None: real_at("H", ns=d_neg, dll_sha="DLL")
+    ST.mod_hash = lambda _dir: "H"
+    try:
+        tn = _T()
+        V._driver_live_report(tn, V.DRAWBRIDGE_LIVE, "drawbridge_proof.py", "DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS")
+    finally:
+        V.driver_rows_at, ST.mod_hash = real_at, real_hash
+    by_neg = {c.name: c for c in tn.components}
+    check("NOT_RUN without pause word stays UNMEASURED",
+          by_neg["RAISE_PATH"].verdict == "UNMEASURED" and by_neg["RAISE_PATH"].execution == "ran")
+    check("absent drawbridge row stays driver_undelivered",
+          str(R.row_cause({"chain": "drawbridges", "verdict": by_neg["HOSTILE_LOCKS"].verdict,
+                           "detail": by_neg["HOSTILE_LOCKS"].detail})).startswith("driver_undelivered:"))
+    check("FAIL drawbridge row stays FAIL", by_neg["STEEL_UNPOWERED_FREEZES"].verdict == "FAIL")
+
     decl = {}
     probe_t = V.suite.components_declared()
     check("the declaration probe still runs", len(probe_t) > 0)

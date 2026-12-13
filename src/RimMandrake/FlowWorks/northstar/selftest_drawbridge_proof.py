@@ -99,6 +99,105 @@ def main():
         result = got["STEEL_UNPOWERED_FREEZES"]
         if (result["detail"].get("mock"), result["class"]) != ("FAIL", "MOD"):
             fails.append("the unpowered drive moved without changing its readout or worker offer")
+        # HARNESS_REPAIR_CAUSE_825B3A99: while raid tests are paused, jawa/lord_assault_spawn raises RaidPausedError.
+        # HOSTILE_LOCKS and RAID_UP record NOT_RUN with the pause word and leave no stray hostiles or mutated speed,
+        # while all twelve non-raid rows still run and PASS (instead of crashing at HOSTILE_LOCKS and leaving 9 rows absent).
+        raid_rows = {"HOSTILE_LOCKS", "RAID_UP"}
+        rimflow_dir = os.path.abspath(os.path.join(HERE, "..", "..", "rimflow"))
+        utils_dir = os.path.abspath(os.path.join(HERE, "..", "..", "Utils"))
+        for p_ in (rimflow_dir, utils_dir):
+            if p_ not in sys.path:
+                sys.path.insert(0, p_)
+        import raid_pause as RP  # noqa: E402
+        from modcheck import suite as SU  # noqa: E402
+        if getattr(DP, "RAID_PAUSED", None) != RP.WORD or getattr(DP, "RAID_PAUSED", None) != SU.RAID_PAUSED:
+            fails.append("DP.RAID_PAUSED %r != raid_pause.WORD %r / suite.RAID_PAUSED %r"
+                         % (getattr(DP, "RAID_PAUSED", None), RP.WORD, SU.RAID_PAUSED))
+        if "raid_paused" not in DP.FakeBridge.FAULTS:
+            fails.append("FakeBridge.FAULTS missing raid_paused")
+        else:
+            last_fb = []
+            orig_fb_rp = DP.FakeBridge
+
+            class _InspectRaidPaused(orig_fb_rp):
+                def __init__(self, faults=()):
+                    super().__init__(faults)
+                    last_fb.append(self)
+
+            DP.FakeBridge = _InspectRaidPaused
+            try:
+                rc_rp, got_rp, txt_rp = run(d, "raid_paused", "--mock-faults", "raid_paused")
+            except Exception as ex:
+                fails.append("raid_paused crashed drawbridge_proof instead of continuing: %s" % ex)
+                rc_rp, got_rp, txt_rp = -1, {}, ""
+            finally:
+                DP.FakeBridge = orig_fb_rp
+            if rc_rp != 0:
+                fails.append("raid_paused exit %s, want 0: %s" % (rc_rp, txt_rp.strip().splitlines()[-1:] if txt_rp else ""))
+            if list(got_rp) != DP.ROW_IDS:
+                fails.append("raid_paused rows %s, want all 14 rows %s" % (list(got_rp), DP.ROW_IDS))
+            for rid, r in got_rp.items():
+                if rid in raid_rows:
+                    if r.get("detail", {}).get("mock") != "NOT_RUN" or RP.WORD not in str(r.get("detail", {}).get("why") or ""):
+                        fails.append("raid_paused %s: got %r, want NOT_RUN with pause word" % (rid, r))
+                elif r.get("detail", {}).get("mock") != "PASS":
+                    fails.append("raid_paused non-raid %s: got %s, want PASS" % (rid, r.get("detail", {}).get("mock")))
+            # After HOSTILE_LOCKS alone aborts on RaidPausedError, raiseSpeed is restored and its spawned hostile is gone.
+            last_fb.clear()
+            DP.FakeBridge = _InspectRaidPaused
+            try:
+                rc_hl, got_hl, _ = run(d, "raid_paused_hl", "--only", "HOSTILE_LOCKS", "--mock-faults", "raid_paused")
+            finally:
+                DP.FakeBridge = orig_fb_rp
+            if rc_hl != 0 or (got_hl.get("HOSTILE_LOCKS") or {}).get("detail", {}).get("mock") != "NOT_RUN":
+                fails.append("raid_paused HOSTILE_LOCKS alone: rc=%s row=%r" % (rc_hl, got_hl.get("HOSTILE_LOCKS")))
+            if last_fb and last_fb[-1].speed != 1.0:
+                fails.append("raid_paused left raiseSpeed=%r after HOSTILE_LOCKS, want 1.0" % (last_fb[-1].speed,))
+            if last_fb and last_fb[-1]._free_hostiles() != 0:
+                fails.append("raid_paused leaked %d live hostile(s) after HOSTILE_LOCKS abort" % last_fb[-1]._free_hostiles())
+        # Pre-check guard: hostile_locks and raid_up check raid pause BEFORE staging/destroying anything on the map.
+        for rid in ("HOSTILE_LOCKS", "RAID_UP"):
+            calls = []
+            fake_ctx = {
+                "check_raid_pause": lambda: (_ for _ in ()).throw(RuntimeError(RP.WORD + ". Refused: jawa/lord_assault_spawn")),
+                "setting": lambda *a, **k: calls.append(("setting", a)),
+                "dig": lambda *a, **k: calls.append(("dig", a)),
+                "B": type("_B", (), {"call": lambda self, tool, **k: calls.append((tool, k))})(),
+                "P": lambda x, z: (x, z),
+                "xz": lambda c: "%d,%d" % c,
+                "row": lambda *a, **k: calls.append(("row", a)),
+                "dproof": lambda *a, **k: calls.append(("dproof", a)),
+                "ticks": lambda *a, **k: calls.append(("ticks", a)),
+                "spawn": lambda *a, **k: calls.append(("spawn", a)),
+                "a": type("_A", (), {"mock": False})(),
+            }
+            try:
+                DP.SCENES[rid](fake_ctx)
+                fails.append("%s did not call check_raid_pause before staging" % rid)
+            except RuntimeError as ex:
+                if RP.WORD not in str(ex) or calls:
+                    fails.append("%s called bridge/staging before check_raid_pause: err=%r calls=%r" % (rid, ex, calls))
+            except Exception as ex:
+                fails.append("%s failed before check_raid_pause (%s); calls=%r" % (rid, ex, calls))
+        # Negative control (stays green): a non-raid exception in a scene still propagates, never swallowed as NOT_RUN.
+        orig_fb_boom = DP.FakeBridge
+
+        class _NonRaidBoom(orig_fb_boom):
+            def call(self, tool, **kw):
+                if tool == "jawa/lord_assault_spawn":
+                    raise RuntimeError("boom: unrelated transport error")
+                return super().call(tool, **kw)
+
+        DP.FakeBridge = _NonRaidBoom
+        try:
+            try:
+                run(d, "non_raid_boom", "--only", "HOSTILE_LOCKS")
+                fails.append("non-raid RuntimeError was swallowed instead of propagating")
+            except RuntimeError as ex:
+                if "unrelated transport error" not in str(ex):
+                    fails.append("unexpected RuntimeError: %s" % ex)
+        finally:
+            DP.FakeBridge = orig_fb_boom
     # validation.py's drawbridges chain names exactly these rows and every DrawbridgeChecks.cs case, and reads this driver
     import re
     fw = os.path.dirname(HERE)
