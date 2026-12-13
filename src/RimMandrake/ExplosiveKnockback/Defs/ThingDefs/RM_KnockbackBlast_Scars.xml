@@ -189,6 +189,8 @@
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>
+      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->
+      <color>(102,102,102)</color>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>
@@ -217,6 +219,8 @@
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>
+      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->
+      <color>(102,102,102)</color>
       <drawSize>5</drawSize>
     </graphicData>
     <statBases>
@@ -245,6 +249,8 @@
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>
+      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->
+      <color>(102,102,102)</color>
       <drawSize>7</drawSize>
     </graphicData>
     <statBases>
@@ -273,6 +279,8 @@
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>
+      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->
+      <color>(102,102,102)</color>
       <drawSize>10</drawSize>
     </graphicData>
     <statBases>
@@ -301,6 +309,8 @@
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>
+      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->
+      <color>(102,102,102)</color>
       <drawSize>14</drawSize>
     </graphicData>
     <statBases>
@@ -329,6 +339,8 @@
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>
+      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->
+      <color>(102,102,102)</color>
       <drawSize>20</drawSize>
     </graphicData>
     <statBases>

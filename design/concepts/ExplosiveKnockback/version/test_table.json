@@ -3309,6 +3309,28 @@
    "partial": null,
    "cheaper_why": "no offline reading draws the flecks; one paused map, ten blasts and ten captures decide it in under a minute",
    "command": "python.exe src\\RimMandrake\\ExplosiveKnockback\\proof\\ied_flash_dust.py --out D:\\RimTest\\data\\scratch\\ied_dust --z 110"
+  },
+  "T_SCORCH_RIM_OFFLINE": {
+   "id": "T_SCORCH_RIM_OFFLINE",
+   "stage": "2",
+   "kind": "offline",
+   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scorch_rim.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scorch_rim.py",
+   "observes": "each scorch def's art times its graphicData colour draws no pixel (99th percentile of drawn luminance) lighter than the darkest open ground under the show (rough stone, L 77), so the ragged rim never reads as a pale outline",
+   "reads": [
+    "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scorch_rim.py",
+    "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml",
+    "src/RimMandrake/ExplosiveKnockback/Textures/Things/Filth/RM_KnockbackBlast/Scorch/Scorch_1.png",
+    "src/RimMandrake/ExplosiveKnockback/Textures/Things/Filth/RM_KnockbackBlast/Scorch/Scorch_2.png",
+    "src/RimMandrake/ExplosiveKnockback/Textures/Things/Filth/RM_KnockbackBlast/Scorch/Scorch_3.png"
+   ],
+   "repair": {
+    "at": "2026-12-13",
+    "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_FIVE",
+    "check": "new: the art judge 3 of visit 2 refused blast_show_crater_scar (scorch rim pale on he_rough and fire_soil)",
+    "red": "FAIL (rc 1) on the parent defs: 18 of 18 scorch def x variant pairs lighter than the ground (Scorch_1 L 189)",
+    "green": "PASS (rc 0) with color (102,102,102): 6 scorch defs, 0 faults"
+   }
   }
  },
  "bars": [
@@ -4662,13 +4684,15 @@
     "T_BLAST_SHOW_OFFLINE",
     "sc_blast_show",
     "T_SCAR_DRAW_OFFLINE",
-    "sc_scar_section_corner"
+    "sc_scar_section_corner",
+    "T_SCORCH_RIM_OFFLINE"
    ],
    "supports": [],
    "held": [],
    "offline_decides": [
     "T_BLAST_SHOW_OFFLINE",
-    "T_SCAR_DRAW_OFFLINE"
+    "T_SCAR_DRAW_OFFLINE",
+    "T_SCORCH_RIM_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,

@@ -246,6 +246,19 @@
   "rc": 1,
   "test_blob": "a4bf49ebcc10bd0e6898abdf6763f411bcb149fd"
  },
+ "T_SCORCH_RIM_OFFLINE": {
+  "at": "2026-12-13T09:40:54Z",
+  "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scorch_rim.py",
+  "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scorch_rim.py",
+  "last": "RED: 6 scorch defs, 18 faults",
+  "patch": "diff --git b/src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml a/src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml\nindex 4e0bfe1e5b..f83ca78893 100644\n--- b/src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml\n+++ a/src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml\n@@ -189,8 +189,6 @@\n       <graphicClass>Graphic_Random</graphicClass>\n       <shaderType>Transparent</shaderType>\n       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>\n-      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->\n-      <color>(102,102,102)</color>\n       <drawSize>3</drawSize>\n     </graphicData>\n     <statBases>\n@@ -219,8 +217,6 @@\n       <graphicClass>Graphic_Random</graphicClass>\n       <shaderType>Transparent</shaderType>\n       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>\n-      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->\n-      <color>(102,102,102)</color>\n       <drawSize>5</drawSize>\n     </graphicData>\n     <statBases>\n@@ -249,8 +245,6 @@\n       <graphicClass>Graphic_Random</graphicClass>\n       <shaderType>Transparent</shaderType>\n       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>\n-      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->\n-      <color>(102,102,102)</color>\n       <drawSize>7</drawSize>\n     </graphicData>\n     <statBases>\n@@ -279,8 +273,6 @@\n       <graphicClass>Graphic_Random</graphicClass>\n       <shaderType>Transparent</shaderType>\n       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>\n-      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->\n-      <color>(102,102,102)</color>\n       <drawSize>10</drawSize>\n     </graphicData>\n     <statBases>\n@@ -309,8 +301,6 @@\n       <graphicClass>Graphic_Random</graphicClass>\n       <shaderType>Transparent</shaderType>\n       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>\n-      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->\n-      <color>(102,102,102)</color>\n       <drawSize>14</drawSize>\n     </graphicData>\n     <statBases>\n@@ -339,8 +329,6 @@\n       <graphicClass>Graphic_Random</graphicClass>\n       <shaderType>Transparent</shaderType>\n       <texPath>Things/Filth/RM_KnockbackBlast/Scorch</texPath>\n-      <!-- x0.4: the art's pale ash fringe drew lighter than soil and stone (visit 2 art judge 3); selftest_explosiveknockback_scorch_rim.py -->\n-      <color>(102,102,102)</color>\n       <drawSize>20</drawSize>\n     </graphicData>\n     <statBases>\n",
+  "patch_files": [
+   "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml"
+  ],
+  "patch_sha": "6a3ff494576d5294",
+  "rc": 1,
+  "test_blob": "f3fa4da7adbe32d2c6dffb34f6e457f7b7184fd5"
+ },
  "T_SETTINGS_SCREEN": {
   "at": "2026-12-12T15:07:05Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback",
