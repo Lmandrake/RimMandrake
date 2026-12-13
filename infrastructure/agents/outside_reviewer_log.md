@@ -12194,3 +12194,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/roles/builder.md` (all 382 lines) whole. Verified all 44 referenced repo paths exist (0 missing), CLI commands and flags match `range_live.py`, `report_cards.py`, `work_bundle.py`, and `live_plan.py`, `code_review_status.py check src/RimMandrake/rimflow/roles/builder.md` reads `CLEAN` across all 3 boundary pages (62/62, 21/21, 14/14 promises covered), `style_door.py --files` is GREEN, and all 5 dedicated selftests pass (`selftest_fresh_judge_beside_game.py`, `selftest_positive_steps_one_source.py`, `selftest_bar_holds_rule.py`, `selftest_testpilot_model.py` 8/8, `selftest_testpilot_reload.py`). No broken promise, test gap, or false claim found. Marked `src/RimMandrake/rimflow/roles/builder.md` clean (`RESULT: 0 left of 2642 matched`).
 - landed: main (clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sat Dec 12 22:43:07 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `0bc2e38ce -> 0f9e4c3d32`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2642 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No work remains in job kinds 1 through 5 at `0f9e4c3d32`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
