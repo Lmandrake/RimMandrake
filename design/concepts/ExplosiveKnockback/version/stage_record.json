@@ -202,9 +202,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "e475e03d452b29a0bfebb1fe0971136f4a1ff9a2",
-      "at": "2026-12-13T22:52:07Z",
-      "why": "in-game visit 4: exit met (the driver's exit_met false records fix paperwork: 1 mod fix(es) read sound; 0 read(s) hold the pass tag)",
+      "commit": "3a37afa67be24fbcf36d25672e6b84d8e16dfecd",
+      "at": "2026-12-13T22:58:10Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.3.0"
     }
   }
