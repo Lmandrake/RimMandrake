@@ -12508,3 +12508,14 @@ Outcome: CLEAN
 - what: Read `selftest_work_bundle.py` (2,020 lines) and `design/specs/2026-11-24-work-bundles/boundary.md` (431 lines) whole beside `work_bundle.py`. `boundary_check.py` covers 63 of 63 promises, and `style_door.py` is `GREEN`. All 67 `t_*` tests are wired into `main()` and pass standalone and under foreign seat/unit/bundle env (0 failed). All 10 referenced repo paths and the relative link exist. A planted mutant dropping the `RM_WORK_BUNDLE` guard in `end_bundle` fails `t_the_bundles_own_run_cannot_end_it`. No broken promise, test gap, wrong claim, or waste/rot found. Marked both files clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-work-bundle-needs-read-members (1 file)   Sun Dec 13 02:23:11 PST 2026
+- files: src/RimMandrake/rimflow/selftest_work_bundle.py
+- result: CLEAN
+- what: Read `selftest_work_bundle.py` (2,023 lines, updated bytes) whole beside `design/specs/2026-11-24-work-bundles/boundary.md` and `work_bundle.py`. `t_a_member_sent_to_the_live_game_has_an_outcome` exercises `bridge`, `harvest`, and `offline` through `W.read_members` on an isolated temporary ledger under `TMP`. `selftest_work_bundle.py` passes (0 failed), `style_door.py` is `GREEN`, and `boundary_check.py` covers 63 of 63 promises. A planted mutant removing `harvest` from `work_bundle.NEEDS_ELSEWHERE` fails 2 assertions. No broken promise, test gap, wrong test, live write, or waste/rot found. Marked clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
