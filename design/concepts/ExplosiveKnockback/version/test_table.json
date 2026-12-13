@@ -3408,6 +3408,28 @@
         "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_debris_over_fire.py",
         "margins": []
       }
+    },
+    "sc_scar_inside_walls": {
+      "id": "sc_scar_inside_walls",
+      "kind": "live_minimal",
+      "stage": "6",
+      "file": "src/RimMandrake/ExplosiveKnockback/proof/scene_scar_inside_walls.py",
+      "entry": "scene_scar_inside_walls.py",
+      "item": "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_FOUR_RUN_TWO",
+      "scene": "sc_scar_inside_walls",
+      "observes": "a high-explosive shell against a walled room's wall and one on open ground: the room's scar is drawn at most 3 cells wide, so its half reaches no ground behind the wall (PASS; the build before the cut drew it 7 wide: FAIL), and the open-ground scar keeps its 7 cells",
+      "reads": [
+        "src/RimMandrake/ExplosiveKnockback/proof/scene_scar_inside_walls.py",
+        "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs",
+        "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs",
+        "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_KnockbackBlast_Scars.xml"
+      ],
+      "why_game": "which cells a live blast cannot see behind a real wall, and the scar the game lays there, are only read in the game",
+      "why_full_list": null,
+      "entry_exists": true,
+      "partial": null,
+      "cheaper_why": "the offline S_SCAR_INSIDE proves the cut rule; only a live blast shows the call site measures the wall (GenSight) and lays the cut def; two shells on one paused station decide it in seconds",
+      "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_scar_inside_walls.py"
     }
   },
   "bars": [
@@ -4764,7 +4786,8 @@
         "sc_blast_show",
         "T_SCAR_DRAW_OFFLINE",
         "sc_scar_section_corner",
-        "T_SCORCH_RIM_OFFLINE"
+        "T_SCORCH_RIM_OFFLINE",
+        "sc_scar_inside_walls"
       ],
       "supports": [],
       "held": [],
