@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs b/src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs
+index 7d01137930..d9ff6605d6 100644
+--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs
++++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs
+@@ -90,7 +90,7 @@ namespace RimMandrake.EnvironmentalHazards
+         }
+ 
+         public bool Allows(Pawn actual) => actual != null && actual.Map != null && actual.CurJob == job
+-            && !ended && origin.IsValid
++            && origin.IsValid
+             && RM_RoutePermissionKernel.Matches(scopePawn, scopeMap, scopeJob,
+                 actual.thingIDNumber, actual.Map.uniqueID, actual.CurJob.loadID, phase);
+ 

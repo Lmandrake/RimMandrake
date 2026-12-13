@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/LeaningScrub/Source/RM_MaterialFuel.cs b/src/RimMandrake/LeaningScrub/Source/RM_MaterialFuel.cs
+index 60fbf116c9..a653355299 100644
+--- a/src/RimMandrake/LeaningScrub/Source/RM_MaterialFuel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/RM_MaterialFuel.cs
+@@ -70,7 +70,7 @@ namespace RimMandrake.LeaningScrub
+                 double unknown=Math.Max(0,total-RM_FuelKernel.Total(Credits));
+                 premium=unknown<=0 && Credits.Count>0 && Credits[0].Premium ? total : 0;
+             }
+-            float factor=(float)RM_FuelKernel.HeatFactor(premium,total,RM_LeaningScrubSettings.premiumCaneHeatFactor,On);
++            float factor=(float)RM_FuelKernel.HeatFactor(total,total,RM_LeaningScrubSettings.premiumCaneHeatFactor,On);
+             burnedSinceHeat=premiumSinceHeat=0;
+             return factor;
+         }

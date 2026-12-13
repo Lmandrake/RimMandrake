@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/LeaningScrub/Source/RM_EconomyCapture.cs b/src/RimMandrake/LeaningScrub/Source/RM_EconomyCapture.cs
+index 7dc11768b3..e6fa95ba5a 100644
+--- a/src/RimMandrake/LeaningScrub/Source/RM_EconomyCapture.cs
++++ b/src/RimMandrake/LeaningScrub/Source/RM_EconomyCapture.cs
+@@ -223,7 +223,7 @@ namespace RimMandrake.LeaningScrub
+   {
+    var c=Capture(__instance);if(c==null||__state==null||!c.Watches(__instance)||__result==null||__result==__instance)return;
+    int changed=__state.Count-__instance.stackCount;if(changed<=0)return;
+-   c.Event("consume",__instance.ThingID,changed,reason:"native split");
++   
+    if(ingestDepth==0){c.Watch(__result);c.Event("produce",__result.ThingID,__result.stackCount,reason:"native split from "+__instance.ThingID);}
+   }
+   public sealed class AbsorbState{public int Target,Other;public bool Watched;}

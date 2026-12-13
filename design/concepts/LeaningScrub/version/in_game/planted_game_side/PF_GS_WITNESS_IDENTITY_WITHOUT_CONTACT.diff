@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs b/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs
+index b76de25f06..ade10b3fb5 100644
+--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs
++++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs
+@@ -148,7 +148,7 @@ namespace RimMandrake.EnvironmentalHazards
+                     contact.trace=trace.sequence; contact.cell=trace.cell; contact.justified=Now;
+                     // Identity follows physical contact with the trail's actual
+                     // maker, not the existence of its internal bookkeeping ID.
+-                    if (current.maker.Position.InHorDistOf(trace.cell,1f)
++                    if (current.maker.Position.InHorDistOf(trace.cell,999f)
+                         && Sees(observer,current.maker.Position,RM_WitnessSettings.trailRadius)) contact.identified=true;
+                     break;
+                 }

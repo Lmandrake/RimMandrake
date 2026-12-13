@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs b/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs
+index b76de25f06..6ea7681654 100644
+--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs
++++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs
+@@ -60,7 +60,7 @@ namespace RimMandrake.EnvironmentalHazards
+         private int Now => Find.TickManager.TicksGame;
+         private bool Present(Pawn p) => p != null && p.Spawned && p.Map == map && !p.Dead;
+         private bool Sees(Pawn p, IntVec3 c, float radius) => Present(p) && !p.Downed && p.Awake()
+-            && radius >= 0f && p.Position.InHorDistOf(c, radius) && GenSight.LineOfSight(p.Position,c,map);
++            && radius >= 0f && p.Position.InHorDistOf(c, radius);
+         private RM_EvidenceAct Act(int id) => acts.Find(x => x.id == id);
+         private bool Valid(RM_EvidenceAct a) => a != null && Present(a.maker)
+             && (RM_WitnessKernel.Fresh(a.tick, Now, RM_WitnessSettings.traceHorizon)
