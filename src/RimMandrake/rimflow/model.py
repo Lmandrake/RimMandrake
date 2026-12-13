@@ -616,7 +616,7 @@ VERBS = {
     # `live` is the no-AI sweep's reading of it, RUNNER only: `broken` takes a done item back to ready, ONE OF THE TWO PATHS
     # OUT OF `done` (the other is a `fail` verify on the closed work, `_earned_run`), because the record of the close stands in the log and the same id must count the repeat; `kept`
     # returns it. A reader older than this entry refuses the verb into `world.errors` and leaves the item as it was.
-    "live":      {"who": ("RUNNER",), "req": ("result",), "opt": ("detail", "sharedWith")},
+    "live":      {"who": ("RUNNER",), "req": ("result",), "opt": ("detail", "sharedWith", "by")},
     # `guard`: the class guard test a fix that died owes, shown failing on the instance by the cli (repeat_guard.py). State does
     # not move. A reader older than this entry refuses the verb into `world.errors` and leaves the item as it was.
     "guard":     {"who": "any",   "req": ("test", "testHash", "redExit"), "opt": ("redTail", "instance")},
@@ -1952,7 +1952,8 @@ class Item(object):
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
-                 "open_deaths", "settled_deaths", "ring_clear", "ring_clear_note", "reading_settled",
+                 "open_deaths", "settled_deaths", "ring_clear", "ring_clear_note", "ring_kept", "ring_other",
+                 "reading_settled",
                  "runs", "findings", "history", "caused_by", "spawned_by", "claim_ts",
                  "reconciles", "cited_shas",
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
@@ -1997,6 +1998,9 @@ class Item(object):
         self.settled_deaths = 0         # the deaths a true-reading close left standing, each settled by then (`guard_owed`)
         self.ring_clear = False         # the sweep read the alarm clear (a RUNNER `kept`, or ops_watch's cleared note) since its newest ring
         self.ring_clear_note = None     # (ts, text) of the newest RUNNER `ops_watch: cleared at` note since the newest ring
+        self.ring_kept = None           # (ts, detail) of the live sweep's `kept` since the newest ring
+        self.ring_other = False         # a ring of this outage came from a writer other than the live sweep (`by` is not
+                                        # SWEEP_RING) and no ops_watch cleared note came since: the sweep's kept is not its clear
         self.reading_settled = False    # a true-reading close settled it: no fix exists to die, so a ring is no death (`_apply_live`)
         self.claim_ts = None            # ts of the claim that holds it (earliest wins)
         self.runs, self.findings, self.history = [], [], []
@@ -2578,6 +2582,7 @@ def guard_why(item):
 
 RING_CLASSES = ("true-reading", "tool-fault")
 CLEARED_NOTE = "ops_watch: cleared at"      # ops_watch's note on the alarm's item when its reading clears
+SWEEP_RING = "sweep"     # the `by` of a `live` event the live sweep (deadman_check.py) writes: its `kept` clears its own ring
 
 
 def ring_unclear(item):
@@ -2649,8 +2654,14 @@ def _apply_live(ev, item, items=None):
     if ev["result"] == "broken":
         if item.state in ("dropped", "superseded"):
             raise TransitionError("%s is %s: a retired item holds no promise" % (item.id, item.state))
+        # an outage that another writer rang (ops_watch, tip_check, ...) stays that writer's to clear until its cleared
+        # note; a ring of a done item starts a new outage (RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS)
+        still_other = (item.ring_other and item.ring_clear_note is None
+                       and item.state not in ("done", "built", "validated"))
+        item.ring_other = ev.get("by") != SWEEP_RING or still_other
         item.ring_clear = False
         item.ring_clear_note = None
+        item.ring_kept = None
         if not item.live_broken:
             item.live_repeats += 1
             if (str(ev["ts"]) < DEATHS_FROM or item.state in ("done", "built", "validated")) \
@@ -2665,6 +2676,7 @@ def _apply_live(ev, item, items=None):
         raise TransitionError("%s has no outage for `kept` to end" % item.id)
     item.live_broken = None
     item.ring_clear = True
+    item.ring_kept = (ev.get("ts"), ev.get("detail") or "kept")     # only the live sweep writes `kept`
     if str(ev["ts"]) >= KEPT_GATE_FROM and guard_owed(item):
         return                                   # the outage ended, the debt did not: it stays open until a guard closes it
     if item.state in ("ready", "proposed"):      # a repair someone started stays theirs: kept never closes a doing

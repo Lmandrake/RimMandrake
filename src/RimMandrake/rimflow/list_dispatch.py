@@ -2310,6 +2310,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             else:
                 put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
             continue
+        if it.get("alarm") and it.get("ring_clear") and not it.get("effect") and not close_handoff:
+            # an alarm item with no check of its own: its alarm's clear reading is its check, so the lane closes it
+            # past any route left from an earlier ring (RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS:
+            # OPS_RED_OVERDUE_CHASE_AEUZ_LOAN had no row, OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV read routed)
+            _alarm_clear_close(it, s, row, run, done, runs_blind, claimed, facts, put, stop)
+            continue
         if not it.get("effect") and not offer and not take and not close_handoff:
             acc = it.get("accept")
             ref = s.get("adopt_refused") or {}
@@ -4436,11 +4442,12 @@ def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, m
     return got
 
 
-def listed(effect, acc, shape_due, route, lane_cause, walk_wait, take=False):
+def listed(effect, acc, shape_due, route, lane_cause, walk_wait, take=False, alarm_clear=False):
     """True when an open item gets a row: it has a check, an acceptance script, a Shape due, a route or a lane cause,
     or it waits for its mod's walk (visit_first.py, line 4: each such ticket shows its waiting state), or a wait that
-    names the Conductor passed (take: one take run, boundary 2026-11-29-conductor-waits-taken-by-run)."""
-    return bool(effect or acc or shape_due or route or lane_cause is not None or walk_wait or take)
+    names the Conductor passed (take: one take run, boundary 2026-11-29-conductor-waits-taken-by-run), or its alarm
+    read clear since its newest ring (alarm_clear: the lane closes it, `_decide`)."""
+    return bool(effect or acc or shape_due or route or lane_cause is not None or walk_wait or take or alarm_clear)
 
 
 def runs_check(d, paused, cnl):
@@ -4612,10 +4619,12 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         tdue = cdue is not None and cdue <= now
         if iid in intake_handoffs and (not LS.needs_shape_run(sf) or LS.filer_owns(sf) or mw.get("mod")):
             intake_answers[iid] = "the ledger now gives the ticket a check, route or holder"
+        af = alarm_facts(x)     # an alarm's ring and its clear reading: the lane closes a true ring itself (decide)
         if (iid not in handoffs and iid not in close_handoffs and iid not in recovering and not kf["kind_bundle"]
                 and getattr(x, "provider", None) != "codex" and
                 not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww,
-                           take=tdue or LS._direct_mark(x, x.kind) == "open")):     # an open direct line gets a row
+                           take=tdue or LS._direct_mark(x, x.kind) == "open",     # an open direct line gets a row
+                           alarm_clear=af.get("ring_clear"))):
             continue
         if tdue:
             take_due.add(iid)
@@ -4634,13 +4643,14 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
             d["shape_why"] = "filing hand-off %s: %s" % (intake_handoffs[iid]["key"], swhy)
         if ww:
             d["walk_wait"] = ww
-        d.update(alarm_facts(x))    # an alarm's ring and its clear reading: the lane closes a true ring itself (decide)
+        d.update(af)
         # the direct line and the window claim (boundary 2026-12-05-direct-line): list_shape.filer_owns reads both
         d["direct"] = x.direct[2] if getattr(x, "direct", None) else None
         d["window_claim"] = bool(getattr(x, "window_claim", False))
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
-        if x.effect or iid in close_handoffs:     # a run that holds an open item (doing, built, validated) holds its close (list_effect.run_hold)
+        # a run that holds an open item (doing, built, validated) holds its close (list_effect.run_hold)
+        if x.effect or iid in close_handoffs or af.get("ring_clear"):
             try:
                 if ended is None:
                     ended = WB_.ended_runs(LM.read())
@@ -5355,10 +5365,10 @@ def attach(iid, check, why):
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
 
 
-def close(iid, text, why, publish=True, ring_class=None):
+def close(iid, text, why, publish=True, ring_class=None, live=None):
     import list_effect as LE
     os.environ["RM_ROLE_UNIT"] = os.environ.get("RM_ROLE_UNIT") or UNIT
-    return LE.close_item(iid, text, why, publish, ring_class=ring_class)
+    return LE.close_item(iid, text, why, publish, ring_class=ring_class, live=live)
 
 
 # An alarm item whose check holds and whose close the gate refused for the died-N guard, or for no clear reading since its
@@ -5371,26 +5381,59 @@ STALE_GUARD_REFUSAL = re.compile(r"is not the test shown failing")
 # Conductor once. The danger: the check and the alarm disagree, and only a reader can say which one is wrong. The ticket
 # names an hour; the one measured clear came 20 min after the refused close.
 ALARM_CLEAR_TELL_S = 3600
+# The live line of a no-check alarm item the lane closes on its clear reading: its next ring reopens the same id.
+ALARM_ONCE_LINE = "once: alarm item; the alarm id reopens on a repeat"
 
 
 def alarm_facts(x):
     """-> {"alarm": True, "ring_clear": bool, "ring_n": int, "guard_owed": bool, "reading_settled": bool,
-    ["clear_note": str]} for a ledger item an alarm rang (a RUNNER `live` broken), else {}.
-    ring_clear: ops_watch's own cleared note (`ops_watch: cleared at ...`) arrived since the newest ring, whether or not
-    the deadman sweep wrote `kept` in between (a sweep's `kept` alone is the deadman's reading of a promise, not this
-    alarm's clear, so it does not count here)."""
+    "live_line": bool, ["clear_note": str]} for a ledger item an alarm rang (a RUNNER `live` broken), else {}.
+    ring_clear: the clear reading of the writer that rang arrived since the newest ring. For a ring of ops_watch (or of
+    any writer but the live sweep) that is ops_watch's own cleared note (`ops_watch: cleared at ...`), whether or not
+    the sweep wrote `kept` in between: the sweep's `kept` reads the item's promise, not that alarm. For an outage only
+    the live sweep rang (`by: sweep`), the sweep's `kept` is the clear reading of that same promise
+    (RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS: LIVE_RESTORE_RM_POOL_ROOM waited on a note that
+    ops_watch never writes for a sweep ring). live_line: the item holds a live line (a close needs one)."""
     n = getattr(x, "live_repeats", 0) or 0
     if not n:
         return {}
     import model as LM
     note = getattr(x, "ring_clear_note", None)
     clear_text = note[1] if isinstance(note, tuple) and len(note) == 2 and note[1] else None
+    kept = getattr(x, "ring_kept", None)
+    if not clear_text and isinstance(kept, tuple) and len(kept) == 2 and not getattr(x, "ring_other", True):
+        clear_text = "the live sweep read the promise kept at %s (%s) since the sweep's newest ring" % kept
     return {"alarm": True,
             "ring_clear": bool(clear_text),
             "ring_n": n,
             "guard_owed": bool(LM.guard_owed(x)),
             "reading_settled": bool(getattr(x, "reading_settled", False)),
+            "live_line": bool(getattr(x, "live", None)),
             **({"clear_note": clear_text} if clear_text else {})}
+
+
+def _alarm_clear_close(it, s, row, run, done, runs_blind, claimed, facts, put, stop):
+    """Decide the row of a no-check alarm item whose alarm read clear since its newest ring: a run
+    that holds it owns its close; a run that cannot be seen holds it too; a true-reading close of this ring that
+    `rimflow close` refused is told to the Conductor once and never sent again unchanged; else one close
+    `--ring-class true-reading` (boundary 2026-11-29-true-reading-ring, the-lane-closes-a-no-check-alarm-once-it-reads-clear)."""
+    hold_kind, hold_why = closing_run_hold(it, run, done, runs_blind, claimed=claimed, recent=facts.get("recent"))
+    if hold_kind in ("live", "in_bundle"):
+        put(hold_kind, "its alarm read clear and %s, so that run owns the close" % hold_why)
+        return
+    if hold_kind in ("blind", "unseen"):
+        put("blind", "its alarm read clear, but whether a run holds it is unknown (%s), so no close" % hold_why)
+        return
+    ref = s.get("close_refused") or {}
+    if ref.get("ring_class") == "true-reading" and ref.get("ring_n") == it.get("ring_n"):
+        stop("its alarm read clear but `rimflow close --ring-class true-reading` was refused: %s"
+             % _one(ref.get("why"), 300),
+             "read the refusal: repair what it names and close the item by hand, or show a guard failing if a tool "
+             "was at fault")
+        return
+    row["ring_class"] = "true-reading"
+    put("close", "the item has no outcome check and its alarm read clear since its newest ring (%s): the ring read "
+        "real state truly, so the lane closes it --ring-class true-reading" % _one(it.get("clear_note"), 200))
 
 
 def _has_lane_stop(s):
@@ -5712,6 +5755,10 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             text = "outcome check holds (list_dispatch, before a Work run): %s | output: %s" % (
                 it.get("effect"), _one(it.get("out"), 400) or "(none)")
             kw = {}
+            if not it.get("effect") and it.get("alarm"):     # _alarm_clear_close: the clear reading is its check
+                text = "alarm's clear reading is its check: the item carries no outcome check (list_dispatch)"
+                if not it.get("live_line"):     # an Operations alarm closes on a live line (cli._live_gate)
+                    kw["live"] = ALARM_ONCE_LINE
             if row.get("ring_class"):
                 kw["ring_class"] = row["ring_class"]
                 clear_note = _one(it.get("clear_note"), 300)

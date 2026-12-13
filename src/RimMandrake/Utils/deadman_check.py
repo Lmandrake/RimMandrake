@@ -776,7 +776,8 @@ def live_filer(todo, conf):
                                       "--why", "live sweep (deterministic, no AI): " + t["item"])
             if rc == 0:
                 rc, out = ing.rimflow("live", t["item"], "--result", t["result"], "--detail", t["detail"],
-                                      *(("--shared-with", t["sharedWith"]) if t.get("sharedWith") else ()))
+                                      *(("--shared-with", t["sharedWith"]) if t.get("sharedWith") else ()),
+                                      "--by", "sweep")      # its kept clears its own ring (list_dispatch.alarm_facts)
             if rc == 0 and t["result"] == "broken":    # a broken promise is raised, first in the BENCH queue
                 rrc, rout = ing.rimflow("raise", t["item"], "--reason", OW.RAISE_REASON)
                 if rrc != 0:

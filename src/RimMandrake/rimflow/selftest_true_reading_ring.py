@@ -384,6 +384,29 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
           "to rimflow close (%s)" % (seen[0][-4:] if seen else None))
 
 
+def _acceptance_group(promise):
+    """Run the lane's alarm-clear acceptance test for one promise (its tests are listed there under PROMISES)."""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_list_dispatch_alarm_item_closes_on_its_clear.py"),
+                        "--promise", promise], capture_output=True, text=True, timeout=600)
+    out = (r.stdout or "") + (r.stderr or "")
+    check(r.returncode == 0 and out.rstrip().endswith("PASS"),
+          "%s: selftest_list_dispatch_alarm_item_closes_on_its_clear.py --promise reads PASS (rc %s: %s)"
+          % (promise, r.returncode, " | ".join(l for l in out.splitlines() if l.startswith("FAIL"))[:600]))
+
+
+def t_the_lane_closes_a_no_check_alarm_once_it_reads_clear():
+    """RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS: OPS_RED_OVERDUE_CHASE_AEUZ_LOAN (no check, no row)
+    and OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV (no check, an old route) stayed open after ops_watch read them clear."""
+    _acceptance_group("the-lane-closes-a-no-check-alarm-once-it-reads-clear")
+
+
+def t_a_sweep_ring_clears_on_the_sweeps_kept():
+    """RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS: LIVE_RESTORE_RM_POOL_ROOM, rung by the live sweep,
+    waited for an ops_watch note that never comes for a sweep ring, and read stopped after the sweep wrote kept."""
+    _acceptance_group("a-sweep-ring-clears-on-the-sweeps-kept")
+
+
 def main():
     try:
         for fn in (t_a_true_reading_close_after_a_clear_reading_counts_no_death,
@@ -394,7 +417,9 @@ def main():
                    t_a_fix_that_died_still_needs_its_guard,
                    t_an_unknown_ring_class_is_refused,
                    t_the_cli_close_takes_the_class_and_carries_its_evidence,
-                   t_the_lane_closes_a_true_alarm_once_ops_watch_clears):
+                   t_the_lane_closes_a_true_alarm_once_ops_watch_clears,
+                   t_the_lane_closes_a_no_check_alarm_once_it_reads_clear,
+                   t_a_sweep_ring_clears_on_the_sweeps_kept):
             try:
                 fn()
             except Exception as e:  # noqa: BLE001  a test that dies is a failing promise, and the others still run

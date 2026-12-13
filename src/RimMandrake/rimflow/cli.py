@@ -3280,6 +3280,8 @@ def cmd_live(args, seat):
         ev["detail"] = fulltext.fit(args.detail, 300)
     if getattr(args, "shared_with", None):
         ev["sharedWith"] = args.shared_with
+    if getattr(args, "by", None):
+        ev["by"] = args.by
     _emit(ev, w, quiet=True)
     it = _replay_now().items[args.id]
     print("%s live %s -> %s, outage %d" % (args.id, args.result, it.state, it.live_repeats))
@@ -5852,6 +5854,9 @@ def build_parser():
     s.add_argument("--shared-with", dest="shared_with",
                    help="broken only: the host item this outage is charged to (deadman_check.shared_hosts); the host "
                         "takes the death, this item only reopens")
+    s.add_argument("--by", choices=(model.SWEEP_RING,),
+                   help="the writer of the reading: `sweep` for the live sweep (deadman_check.py), whose `kept` is the "
+                        "clear reading of its own ring (list_dispatch.alarm_facts)")
     s = add("guard", "show a class guard test failing on this instance, and record it; a fix that died closes only with one",
             cmd_guard)
     s.add_argument("id")

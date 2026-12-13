@@ -589,6 +589,9 @@ def receivers():
     check(res.get("LIVE_RESTORE_X") is None and [s[:2] for s in seen] == [["spawn", "--from"], ["live", "LIVE_RESTORE_X"],
           ["raise", "LIVE_RESTORE_X"], ["live", "LIVE_RESTORE_Y"]] and seen[0][seen[0].index("--for") + 1] == "BENCH",
           "a broken promise is spawned for a drainer, recorded, then raised; a kept one is not raised: %s" % seen)
+    lives = [x for x in seen if x[0] == "live"]
+    check(lives and all(x[x.index("--by") + 1] == "sweep" for x in lives if "--by" in x) and all("--by" in x for x in lives),
+          "each reading the sweep records names it `--by sweep`, so its kept clears its own ring: %s" % lives)
     log.write_text("")
     res = DM.live_filer(todo, dict(conf, needs="live"))
     seen = [json.loads(x) for x in log.read_text().splitlines()]
