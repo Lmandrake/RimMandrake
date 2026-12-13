@@ -387,11 +387,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.91,
+    "seconds": 0.9,
     "last": "T_DISTILLATION_LOADS: PASS (11 rows, 0 not PASS)",
-    "at": "2026-12-13T19:26:16Z",
+    "at": "2026-12-13T20:41:35Z",
     "result": "PASS",
-    "build": "f9b79bcc342391f7a089",
+    "build": "9e8c5acddd0266e06149",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
