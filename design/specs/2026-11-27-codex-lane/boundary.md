@@ -3,7 +3,8 @@
 Item `RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT` (promised to the owner on the account-room card of
 2026-11-26; launched by `RIMMANDRAKE_ROUTE_REVIEWS_PROVEN_TICKETS_TO_CODEX_ROOM_SHORT`).
 
-Code: `src/RimMandrake/rimflow/codex_lane.py`, a step of `src/RimMandrake/rimflow/list_dispatch.py` (its tick).
+Code: `src/RimMandrake/rimflow/codex_lane.py`, a step of `src/RimMandrake/rimflow/list_dispatch.py` (its tick);
+`src/RimMandrake/rimflow/codex_starters.py` (the census of the starters of Codex work).
 
 Settings: the `codex_lane` block of `src/RimMandrake/rimflow/list_dispatch.json`. Tests:
 `src/RimMandrake/rimflow/selftest_codex_lane.py`.
