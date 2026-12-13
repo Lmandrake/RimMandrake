@@ -1,0 +1,5 @@
+COULD NOT LOOK site 30,200: the capture shows no flash (near-white 0%)
+COULD NOT LOOK site 44,200: the capture shows no flash (near-white 0%)
+COULD NOT LOOK site 58,200: the capture shows no flash (near-white 0%)
+COULD NOT LOOK: no site read
+[bridge split] 21.6 s wall: load 0.0 / ticks 16.7 / reads 0.0 / other 0.8 / outside calls 4.1 s

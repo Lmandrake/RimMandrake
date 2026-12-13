@@ -1,0 +1,5 @@
+site 30,200: flat grey in the game's frame 0.03%, in the capture 10.87%
+site 44,200: flat grey in the game's frame 0.02%, in the capture 10.69%
+site 58,200: flat grey in the game's frame 0.03%, in the capture 9.60%
+MISMATCH: the capture shows grey over the blast that the game's frame does not
+[bridge split] 21.5 s wall: load 0.0 / ticks 16.5 / reads 0.0 / other 0.9 / outside calls 4.1 s
