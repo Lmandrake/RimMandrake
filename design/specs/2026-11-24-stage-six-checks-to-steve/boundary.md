@@ -55,11 +55,15 @@ Each promise has a test of its name in `src/RimMandrake/Utils/testq/selftest_sta
 - **a-visit-row-is-written-once.** A finished visit job adds one row per check to the open visit's `rows.jsonl`, once,
   with the game's name, the job and the build identity. A visit that moved on or closed gets no row. A job that
   did not end DONE ran no check, so it writes no row: its record in the queue says why.
-- **a-visit-with-exit-block-gets-no-lane-row.** Once the visit's `SUMMARY.md` carries a complete `## Exit` block
-  (`ingame_rows`, `strange_open`, `savegame`, `exit_met`), `visit_rows.open_visit` treats the visit as closed to lane
-  rows (awaiting the steward) and writes no row. Measured 2026-12-13 on GimmeSomeSlack visit 3: two late testq jobs
-  ingested after `SUMMARY.md` wrote its Exit block added 173 rows, leaving 159 checks absent from `ingame_rows` and
-  shadowing 4 driver PASS rows with stale `mod_sha` rows. A skeleton `SUMMARY.md` without an Exit block still takes rows.
+- **a-late-lane-row-joins-the-next-visit-as-an-early-row.** Once the visit's `SUMMARY.md` carries a complete `## Exit`
+  block (`ingame_rows`, `strange_open`, `savegame`, `exit_met`), `visit_rows.exit_written` reads the visit as awaiting
+  its steward and `ingest` writes a lane verdict that comes after it to the `in_game/early_rows.jsonl` of the mod, stamped
+  `before_visit` = visit + 1 (the build match reads it as a row of the next visit, after the open visit's own rows), once
+  per job and check; the visit's own `rows.jsonl` is never changed. A skeleton `SUMMARY.md` or an incomplete Exit block
+  still takes rows into `rows.jsonl`. Measured 2026-12-13 on GimmeSomeSlack visit 3: 173 lane verdicts ingested after
+  the Exit block left 159 checks absent from `ingame_rows` (visit 3's exit read not_met) and, for 4 checks, stood newer
+  than driver PASS rows of newer commits; the first repair dropped the 173 verdicts, which left 176 checks standing on
+  rows of an older commit. A late verdict is a real run of a build the lane identified: it is kept, never dropped.
 - **a-lane-row-never-opens-a-visit.** A visit folder that holds only the lane's rows reads as no visit: its live driver
   is still owed (`maturation.lane_rows_only`). Measured 2026-11-24: 3 rows of Steve1 in FlowWorks `visit_10` read as a
   visit that ended without its exit block, so the Dispatch step paused FlowWorks. A row of another writer, a torn row or

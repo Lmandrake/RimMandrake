@@ -3094,6 +3094,49 @@ def t_python_blob_is_parsed_once_for_imports_and_symbols():
         tr.close()
 
 
+def t_a_kept_parse_is_tagged_with_the_code_the_process_runs():
+    """A process that imported rerun_relation.py before a pull replaced the file tags its kept parses and answers with the
+    code it runs, not with the file now on disk (dispatch clone 2026-12-12 15:29:41: old-parser output under the new tag)."""
+    import importlib.util
+    name = "a-kept-parse-is-tagged-with-the-code-the-process-runs"
+    tr = Tree()
+    code_dir = tempfile.mkdtemp(prefix="rerun_relation_loaded_code_")
+    try:
+        for nm in ("rerun_relation.py", "declaration_check.py", "mod_built.py"):
+            shutil.copyfile(os.path.join(RR.HERE, nm), os.path.join(code_dir, nm))
+
+        def load():
+            spec = importlib.util.spec_from_file_location("rr_loaded_%d" % time.time_ns(),
+                                                          os.path.join(code_dir, "rerun_relation.py"))
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            return m
+        tests = table()
+        rows = all_rows(tr.base)
+        env = {k: v for k, v in os.environ.items() if k not in ("RM_RELATE_DISK", "RM_PARSE_DISK")}
+        with patch.dict(os.environ, env, clear=True):
+            old = load()
+            blob_before = old._blob_disk_slot(tr.root, subprocess.run)
+            slot_before = old._disk_slot(old.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run)
+            with open(os.path.join(code_dir, "rerun_relation.py"), "ab") as f:      # the pull: a new parser on disk
+                f.write(b"\n# a newer parser\n")
+            blob_after = old._blob_disk_slot(tr.root, subprocess.run)
+            slot_after = old._disk_slot(old.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run)
+            fresh = load()      # a process started after the pull runs the new parser
+            blob_new = fresh._blob_disk_slot(tr.root, subprocess.run)
+            slot_new = fresh._disk_slot(fresh.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run)
+        ok(name + ": a parse kept after the pull by the old process keeps the old tag",
+           blob_before is not None and blob_after == blob_before, (blob_before, blob_after))
+        ok(name + ": an answer kept after the pull by the old process keeps the old key",
+           slot_before is not None and slot_after == slot_before, (slot_before, slot_after))
+        ok(name + ": a process started after the pull tags with the new parser, so the old process's files are never read by it",
+           blob_new is not None and blob_new != blob_before and slot_new is not None and slot_new[1] != slot_before[1],
+           (blob_new, blob_before))
+    finally:
+        shutil.rmtree(code_dir, ignore_errors=True)
+        tr.close()
+
+
 def main():
     if "--mutate" in sys.argv:
         _mutate(sys.argv[sys.argv.index("--mutate") + 1])
@@ -3105,6 +3148,7 @@ def main():
     t_a_kept_answer_stands_only_for_the_same_question()
     t_blob_parses_are_kept_across_processes()
     t_python_blob_is_parsed_once_for_imports_and_symbols()
+    t_a_kept_parse_is_tagged_with_the_code_the_process_runs()
     t_untouched_row_counts()
     t_touched_check_reruns()
     t_undeclared_change_reruns_nothing_and_is_listed()

@@ -688,12 +688,48 @@ def t_program_exit_admits_an_intake_record_the_designer_locked():
                 back, rolled, err, rec.get("stage"), pairs, landed)
 
 
+def t_a_late_verdict_after_the_exit_holds_one_decision_across_three_ticks():
+    """GimmeSomeSlack 2026-12-13: the lane's verdicts after the Exit block of visit 1 were removed, the tick read the older
+    rows as touched, sent the mod back to Stage 6, and the visit read the same checks as owed to nobody (an advance and back
+    loop). With the late verdicts kept as early rows of the next visit, the walk and the next visit read one answer, and
+    three ticks make one decision and no move."""
+    out = []
+    # the change c1 is C# that every check reads: the rows of visit 1 (on c0) are touched by it
+    for kept in (True, False):
+        tr = Tree(stage="pre_human", cs=True)
+        tr.rows({t: tr.c0 for t in CHECKS})
+        if kept:        # the lane's late verdicts, on the commit that holds the change, as testq/visit_rows.py writes them
+            tr.put(tr.c("version/in_game/early_rows.jsonl"), "".join(json.dumps({
+                "test": t, "verdict": "PASS", "site_checked": True, "mod_sha": tr.c1, "before_visit": 2,
+                "by": "testq/visit_rows.py", "item": "testq lane job J (rows after the Exit block of visit 1)"}) + "\n"
+                for t in CHECKS))
+        # the build match of the walk (stubbed: it reads Windows folders) says what the rows say: the rows of c0 are touched
+        match = bm(rerun=[] if kept else list(CHECKS))
+        was = M.load(tr.root, MOD)
+        decisions, st = [], {"mods": {MOD: {}}}
+        with Exit(match):
+            wo = M.walk_owed(tr.root, MOD, deploy_stamp=False)
+            for _ in range(3):
+                got, launches = tick(tr, "pre_human", st=st)
+                decisions.append((got["decision"], tuple(got.get("visit_checks") or ()), tuple(launches)))
+        run, _ = M.ingame_to_run(tr.root, MOD, 2, {"tests": tr.tests})
+        # the relation (rerun_relation.relate) is the one decider of "touched": the walk owes a check exactly when the next
+        # visit would run it
+        out.append(sorted(wo["owed"]) == sorted(run))
+        now = M.load(tr.root, MOD)
+        out.append(len(set(decisions)) == 1 and now["stage"] == was["stage"] == "pre_human"
+                   and len(now["moves"]) == len(was["moves"]) if kept else decisions[0][0] == "autovisit")
+        out.append(bool(wo["owed"]) == (not kept))
+    return all(x is True for x in out), out
+
+
 def main():
     tests = (t_an_unrun_row_is_owed_until_a_row_on_its_commit_or_later, t_a_check_that_left_the_table_is_not_owed,
              t_the_visit_brief_lists_only_owed_unrun_rows, t_an_owed_unrun_check_runs_in_the_next_visit,
              t_a_check_outside_the_table_holds_no_move, t_untouched_checks_read_no_walk_folder,
              t_stage_six_exit_waits_for_the_unrun_rows, t_no_walk_while_a_check_is_owed, t_could_not_look_is_not_clean,
-             t_stage_seven_goes_back_only_for_an_owed_check, t_a_fix_that_landed_at_the_walk_owes_a_reader, t_the_tick_opens_the_visit, t_his_hold_keeps_the_walk,
+             t_stage_seven_goes_back_only_for_an_owed_check, t_a_fix_that_landed_at_the_walk_owes_a_reader, t_the_tick_opens_the_visit,
+             t_a_late_verdict_after_the_exit_holds_one_decision_across_three_ticks, t_his_hold_keeps_the_walk,
              t_nothing_owed_changes_nothing, t_an_unlanded_visit_move_puts_files_back,
              t_a_visit_planned_on_a_stage_the_record_left_moves_nothing, t_his_walk_keeps_findings,
              t_builder_rows_complete_ingame, t_builder_repaired_row_keeps_its_judge_look, t_recorded_walk_brief,

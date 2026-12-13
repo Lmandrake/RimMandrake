@@ -2653,6 +2653,35 @@ DISK_KEEP_S = 3 * 86400         # danger: unbounded files; a question not asked 
 DISK_CODE = ("rerun_relation.py", "declaration_check.py", "mod_built.py")     # the code whose reading the answer is
 
 
+def _digest_of_files(here, names):
+    """-> {name: sha256 of the file's bytes} for each name under here; a file that cannot be read is left out."""
+    out = {}
+    for n in names:
+        try:
+            with open(os.path.join(here, n), "rb") as f:
+                out[n] = hashlib.sha256(f.read()).hexdigest()
+        except OSError:
+            pass
+    return out
+
+
+# The code that this process runs is the code it read when it imported this file. A kept parse or answer is tagged with
+# the digest of THAT code, never of the file on disk at the moment of the keeping: a clone that pulls a new
+# rerun_relation.py while a process still runs the old one would else tag the old parser's output with the new
+# parser's tag (dispatch clone, 2026-12-12 15:29:41: 135 kept parses of validation.py-like files held a __main__ guard
+# inside the module setup, and read as "changed shared module setup" for every check that leaned on them: 189 checks
+# of GimmeSomeSlack read unreadable for 14 hours). A digest of a folder other than the imported one (a test that
+# patches HERE) is read at the call.
+_CODE_AT_IMPORT = (HERE, _digest_of_files(HERE, DISK_CODE))
+
+
+def _code_digest(here, name):
+    """-> the digest of one code file of the relation; None when it cannot be read."""
+    if here == _CODE_AT_IMPORT[0] and name in _CODE_AT_IMPORT[1]:
+        return _CODE_AT_IMPORT[1][name]
+    return _digest_of_files(here, (name,)).get(name)
+
+
 def _blob_disk_slot(root, runner):
     """-> (dir path, version tag) when per-blob parses may be kept between processes, else None."""
     if runner is not subprocess.run or os.environ.get("RM_RELATE_DISK") == "0" or os.environ.get("RM_PARSE_DISK") == "0":
@@ -2660,12 +2689,10 @@ def _blob_disk_slot(root, runner):
     gitdir = os.path.join(root, ".git")
     if not os.path.isdir(gitdir):
         return None
-    try:
-        h = hashlib.sha256(("%d.%d.%d" % sys.version_info[:3]).encode() + b"\0")
-        with open(os.path.join(HERE, "rerun_relation.py"), "rb") as f:
-            h.update(f.read())
-    except OSError:
+    code = _code_digest(HERE, "rerun_relation.py")
+    if code is None:
         return None
+    h = hashlib.sha256(("%d.%d.%d" % sys.version_info[:3]).encode() + b"\0" + code.encode())
     return os.path.join(gitdir, BLOB_DISK_DIR), h.hexdigest()[:24]
 
 
@@ -2762,8 +2789,10 @@ def _disk_slot(rel, tests, last_rows, old_tests, compare_mod_lists, new, runner)
         homes = json.dumps([code_homes(rel.mod, rel.root), code_homes(rel.mod, None)], sort_keys=True, default=repr)
         src = hashlib.sha256(("%d.%d.%d" % sys.version_info[:3]).encode() + b"\0")     # the parser of C# and Python is part of the code
         for n in DISK_CODE:
-            with open(os.path.join(HERE, n), "rb") as f:
-                src.update(f.read() + b"\0")
+            d = _code_digest(HERE, n)
+            if d is None:
+                return None
+            src.update(d.encode() + b"\0")
     except (OSError, TypeError, ValueError):
         return None
     h = hashlib.sha256((h + homes + src.hexdigest()).encode()).hexdigest()

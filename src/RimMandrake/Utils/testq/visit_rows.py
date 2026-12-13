@@ -87,10 +87,11 @@ def rows_of(rec, table, identity):
     return out
 
 
-def write(visit_dir, rows):
-    """Append the new rows, each stamped `at` (the time it was written), under a lock file of the visit's own."""
+def write(visit_dir, rows, name="rows.jsonl"):
+    """Append the new rows, each stamped `at` (the time it was written), under a lock file of the visit's own. name: the file
+    of the folder (a late row of a closed visit goes to the in_game folder's early_rows.jsonl, ingest)."""
     os.makedirs(visit_dir, exist_ok=True)
-    path = os.path.join(visit_dir, "rows.jsonl")
+    path = os.path.join(visit_dir, name)
     with open(path, "a+", encoding="utf-8") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         f.seek(0)
@@ -120,26 +121,23 @@ def open_visit(root, mod, visit):
     n = max(1, len(M.ingame_openings(rec)))
     if n != visit:
         return None, "the job was sent for visit %s; visit %d is open now" % (visit, n)
-    # Once visit n's driver has written SUMMARY.md with a complete Exit block, the visit awaits its steward:
-    # late lane rows would add checks absent from ingame_rows and shadow newer driver rows (GSS visit 3, 2026-12-13).
-    sp = os.path.join(root, "design", "concepts", mod, "version", "in_game", "visit_%d" % n, "SUMMARY.md")
-    if os.path.isfile(sp):
-        try:
-            with open(sp, encoding="utf-8", errors="replace") as f:
-                text = f.read()
-        except OSError:
-            text = None
-        ex_fn = getattr(M, "ingame_exit_block", None)
-        keys = getattr(M, "INGAME_KEYS", None)
-        if ex_fn is None or keys is None:
-            if RIMFLOW not in sys.path:
-                sys.path.append(RIMFLOW)
-            import maturation as M_real
-            ex_fn, keys = M_real.ingame_exit_block, M_real.INGAME_KEYS
-        blk = ex_fn(text)
-        if blk and all(k in blk for k in keys):
-            return None, "visit %d already has its Exit block in SUMMARY.md (awaiting steward)" % n
     return n, None
+
+
+def exit_written(root, mod, n):
+    """True when visit n's driver has written SUMMARY.md with a complete Exit block: the visit awaits its steward, and a
+    row that joins its rows.jsonl now adds a check absent from the block's ingame_rows (the exit then reads the check as
+    left out of the block) and can shadow a newer driver row (GSS visit 3, 2026-12-13). False when the file is absent or
+    cannot be read: an unreadable SUMMARY.md is no proof that the exit is written, and the row keeps its own visit."""
+    sp = os.path.join(root, "design", "concepts", mod, "version", "in_game", "visit_%d" % n, "SUMMARY.md")
+    try:
+        with open(sp, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+    except OSError:
+        return False
+    M = _rf("maturation")
+    blk = M.ingame_exit_block(text)
+    return bool(blk and all(k in blk for k in M.INGAME_KEYS))
 
 
 def identity_of(res):
@@ -201,6 +199,17 @@ def ingest(rec, root):
         lacks = [k for k in REQUIRED if not (ident or {}).get(k)]
         if lacks:
             no_look = "the build identity could not be read (%s)" % ", ".join(lacks)
+    verdicts = {v: sum(1 for r in rows if r["verdict"] == v) for v in sorted({r["verdict"] for r in rows})}
+    if exit_written(root, mod, n):
+        # A verdict that comes after the driver's Exit block is real (it ran on a build the lane identified) and belongs to
+        # no check of that block: it is a row of the NEXT visit, read as an early row (build_match._visit_rows reads an
+        # early row stamped for a later visit while visit n is open, after visit n's own rows). Refusing it dropped 173
+        # live verdicts of GimmeSomeSlack visit 3 (2026-12-13): the next reader then leaned on rows of older commits.
+        rel = "design/concepts/%s/version/in_game" % mod
+        late = [dict(r, before_visit=n + 1, item="testq lane job %s (rows after the Exit block of visit %d)" % (r.get("job"), n))
+                for r in rows]
+        return {"visit_rows": write(os.path.join(root, rel), late, "early_rows.jsonl") if late else 0,
+                "path": rel + "/early_rows.jsonl", "no_look": no_look, "verdicts": verdicts, "late_for_visit": n + 1}
     rel = "design/concepts/%s/version/in_game/visit_%d" % (mod, n)
     return {"visit_rows": write(os.path.join(root, rel), rows) if rows else 0, "path": rel + "/rows.jsonl", "no_look": no_look,
-            "verdicts": {v: sum(1 for r in rows if r["verdict"] == v) for v in sorted({r["verdict"] for r in rows})}}
+            "verdicts": verdicts}

@@ -674,8 +674,8 @@ def t_a_visit_row_is_written_once():
     check("visit_*/rows.jsonl merge=union" in open(os.path.join(ROOT, ".gitattributes")).read(), n + "the lane and a driver append to one file")
 
 
-def t_a_visit_with_exit_block_gets_no_lane_row():
-    n = "a-visit-with-exit-block-gets-no-lane-row: "
+def t_a_late_lane_row_joins_the_next_visit_as_an_early_row():
+    n = "a-late-lane-row-joins-the-next-visit-as-an-early-row: "
     root = tempfile.mkdtemp(dir=TMP)
     d = os.path.join(root, "design", "concepts", "FlowWorks", "version")
     vdir = os.path.join(d, "in_game", "visit_9")
@@ -717,9 +717,23 @@ def t_a_visit_with_exit_block_gets_no_lane_row():
         open(os.path.join(vdir, "SUMMARY.md"), "w").write(
             "# FlowWorks visit 9\n\n## Exit\n```\ningame_rows: {sc_a: pass}\nstrange_open: 0\n"
             "savegame: none\nexit_met: false\n```\n")
-        b = VR.ingest(vrec({"sc_b": "PASS"}), root)
-        check(b["visit_rows"] == 0 and "Exit block" in str(b.get("why") or ""),
-              n + "a visit whose SUMMARY.md already holds its Exit block gets no lane row (%s)" % b)
+        b = VR.ingest(vrec({"sc_b": "PASS", "sc_c": "FAIL"}), root)
+        ep = os.path.join(d, "in_game", "early_rows.jsonl")
+        rp = os.path.join(vdir, "rows.jsonl")
+        early = [json.loads(x) for x in open(ep)] if os.path.exists(ep) else []
+        rows9 = [json.loads(x)["test"] for x in open(rp)]
+        check(b["visit_rows"] == 2 and b.get("late_for_visit") == 10 and sorted(x["test"] for x in early) == ["sc_b", "sc_c"]
+              and all(x["before_visit"] == 10 and x["by"] == "testq/visit_rows.py" and x["mod_hash"] == ID["mod_hash"]
+                      for x in early) and rows9 == ["sc_a", "sc_c"],
+              n + "a verdict that comes after the Exit block is kept as an early row of visit 10, and visit 9's rows.jsonl "
+                  "is unchanged (%s %s %s)" % (b, [x["test"] for x in early], rows9))
+        again = VR.ingest(vrec({"sc_b": "PASS", "sc_c": "FAIL"}), root)
+        check(again["visit_rows"] == 0 and len(open(ep).read().splitlines()) == 2,
+              n + "the same job ingested twice writes its late rows once (%s)" % again)
+        BMm = real("build_match")
+        read = BMm._early_file(ep, "early_rows.jsonl")
+        check(sorted((r["test"], r["verdict"]) for r in read) == [("sc_b", "PASS"), ("sc_c", "FAIL")],
+              n + "the build match reads the late rows as rows of visit 10")
     finally:
         VR._rf, VR.tier_lists = real, realt
 
@@ -836,7 +850,7 @@ MUTANTS = {
     "resent_after_verdict": ("visit_feed.py", "if any(ok for _, ok, _ in runs):", "if False:"),
     "row_twice": ("visit_rows.py", 'if (r.get("job"), r.get("test")) not in have]', "]"),
     "moved_visit_written": ("visit_rows.py", "    if n != visit:", "    if False:"),
-    "exit_block_written": ("visit_rows.py", "    if blk and all(k in blk for k in keys):", "    if False:"),
+    "exit_block_written": ("visit_rows.py", "    if exit_written(root, mod, n):", "    if False:"),
     "no_identity_counts": ("visit_rows.py", "    if lacks and v != NO_LOOK:", "    if False:"),
     "invalid_counts": ("visit_rows.py", '        if res.get("outcome") != "DONE":', "        if False:"),
 }
@@ -982,7 +996,7 @@ def main():
               t_no_entry_point_is_could_not_look, t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
               t_one_run_serves_all_its_checks, t_the_job_form_is_checked, t_the_worker_publishes_each_check,
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
-              t_a_visit_with_exit_block_gets_no_lane_row, t_a_lane_row_never_opens_a_visit,
+              t_a_late_lane_row_joins_the_next_visit_as_an_early_row, t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
               t_a_mutant_must_exit_nonzero, t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
               t_a_concept_scene_in_its_own_file_goes_to_the_lane,

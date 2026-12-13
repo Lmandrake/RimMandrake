@@ -335,6 +335,14 @@ Later lists beside this page: `polish.md`.
   frozensets, zero reference cycles and the same `Git.reads`. A corrupt, unreadable or version-mismatched file falls back
   to parsing. Nothing is kept or read for a non-git runner, a clone without `.git`, `RM_RELATE_DISK=0`, or
   `RM_PARSE_DISK=0`.
+- **a-kept-parse-is-tagged-with-the-code-the-process-runs.** A kept parse (`.git/rm_relate_blobs/`) and a kept answer
+  (`.git/rm_relate/`) carry the digest of the code files (`rerun_relation.py`, `declaration_check.py`, `mod_built.py`) as
+  the process read them when it imported `rerun_relation`, never the digest of the files on disk at the moment of the
+  keeping. A clone that pulls a new `rerun_relation.py` while a process still runs the old one does not tag the old
+  parser's output with the new parser's tag. The danger: 135 kept parses made by an old parser under the new tag (dispatch
+  clone, 2026-12-12 15:29:41) read a `__main__` guard as module setup, so 189 checks of GimmeSomeSlack read "changed shared
+  module setup" and the tick sent the mod back to Stage 6 for them, from a clone whose cache was clean on every other
+  machine. Test: `t_a_kept_parse_is_tagged_with_the_code_the_process_runs`.
 - **python-blob-is-parsed-once-for-imports-and-symbols.** In a relation with no disk parse cache, a Python blob read by
   `py_closure` and `_touches` is passed to `ast.parse` once per distinct blob, not twice. The relation reuses the parsed
   AST transiently and clears it when `drop` or `_relate` finishes. The `py_changed`, `py_reach` and `relate` answers stay

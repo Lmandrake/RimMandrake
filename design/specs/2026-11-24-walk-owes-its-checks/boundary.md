@@ -59,6 +59,13 @@ The question: at Stage 7 or 8, must a check run in a game before he walks?
   owed reader.)
 - **the-tick-opens-the-visit.** At Stage 7 or 8 with a check owed, the tick's row is the act `autovisit`: the record moves
   to `in_game` by `DISPATCH`, landed, and the next visit opens, which runs on a free game. The act takes no run slot.
+- **a-late-verdict-after-the-exit-holds-one-decision-across-three-ticks.** A lane verdict that arrives after a visit's Exit
+  block is kept as an early row of the next visit (`testq/visit_rows.py`, boundary 2026-11-24-stage-six-checks-to-steve), and
+  the walk and the next visit then read one answer: `walk_owed` owes a check exactly when `ingame_to_run` of the next visit
+  runs it, because both take "touched" from `rerun_relation.relate` over the same carried rows. Three ticks at Stage 7
+  make one decision and no move, with the late verdicts kept (nothing owed) and with them dropped (the older rows read
+  touched: `autovisit`). Measured 2026-12-13: GimmeSomeSlack went to Stage 7 at 4:03 AM and back to Stage 6 at 4:09 AM,
+  189 checks owed, after 173 late lane verdicts of visit 3 were removed from its rows.
 - **his-hold-keeps-the-walk.** At Stage 8, while ArchBig is under his hold or a stop, or who holds it cannot be read, the
   row stays the owner's, names the owed checks, and takes no act.
 - **nothing-owed-changes-nothing.** With no check owed, Stage 7 gets its walk brief and Stage 8 is his, as before.
