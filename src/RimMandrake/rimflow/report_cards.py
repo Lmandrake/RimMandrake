@@ -39,6 +39,7 @@ import json
 import os
 import re
 import subprocess
+import sqlite3
 import sys
 import time
 
@@ -409,15 +410,24 @@ def builder_units(s):
 
 
 def pipe_off(mod, stage, item=None):
-    """The switch the live observer would stop on. Launchers may also supply their ticket's own switch scope."""
+    """The switch the live observer would stop on. Launchers may also supply their ticket's own switch scope. The rows
+    are every gate's (control.blocking): on SteveDesktop Archmagi's copy and the local store's own item and unit stops,
+    never the local store's stale holds (2026-12-13: its 2026-12-02 mirror of the LeaningScrub hold, lifted on Archmagi
+    on 2026-12-09, parked a stopped visit driver's continuation; design/specs/2026-12-13-stage-six-pauses-records-decide)."""
     import control as C
-    try:
-        switches = {(r["scope"], r["layer"]): r for r in C.switches()}
-    except C.Unreadable as e:
-        return PR.could_not_look("control store unreadable: %s" % e)
     scopes = ["all", "mod:" + mod, "stage:" + str(stage)] if mod else []
     if item:
         scopes.append("item:" + item)
+    if not scopes:
+        return None
+    try:
+        c = C.read()
+        try:
+            switches = {(r["scope"], r["layer"]): r for r in C.blocking(c, scopes)}
+        finally:
+            c.close()
+    except (C.Unreadable, sqlite3.Error) as e:
+        return PR.could_not_look("control store unreadable: %s" % e)
     out = None
     for layer in ("owner", "control"):
         for scope in scopes:
@@ -457,7 +467,10 @@ def ticket_switch(item, mod=None, mods=None, check_item=False):
         record = maturation.load(REPO, mod)
         stage = record.get("stage") if isinstance(record, dict) else None
     hold = pipe_off(mod, stage, item=item if check_item else None)
-    if not hold or _is_blind(hold):
+    if _is_blind(hold):     # could not look is a wait, never "no switch"; one fixed line, so one note per item
+        return ("Launch waits: the switches could not be read (the control store, or on SteveDesktop Archmagi's copy); "
+                "it starts when they can be read (`./pipe why %s` names the cause)." % (mod or item))
+    if not hold:
         return None
     scope = hold["scope"]
     if hold["owner"]:

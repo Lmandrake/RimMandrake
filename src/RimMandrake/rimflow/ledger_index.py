@@ -5,10 +5,10 @@ Page: design/specs/2026-12-11-dispatch-tick-reads/boundary.md. Item (direct line
 RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND.
 
 maturation.py's ledger questions (ledger_ended, ledger_items_caused_by, ledger_needs, ledger_homes, ledger_caused_by,
-ledger_live_endings, ledger_waits, ledger_titles, ledger_implemented, _ledger_visit_causes) each scanned every shard;
-one tick made 8 whole scans (Archmagi, 2026-12-11). Inside a tick scope (tick_scope.py) they read `index(root)`
-instead: each file of the ledger parsed once, kept as its SLIM events (only the events and the fields those questions
-read, in file order), the set of ids it names, and the items it files.
+ledger_live_endings, ledger_waits, ledger_titles, ledger_implemented, ledger_hand_runs, _ledger_visit_causes) each
+scanned every shard; one tick made 8 whole scans (Archmagi, 2026-12-11). Inside a tick scope (tick_scope.py) they read
+`index(root)` instead: each file of the ledger parsed once, kept as its SLIM events (only the events and the fields
+those questions read, in file order), the set of ids it names, and the items it files.
 
 Kept across ticks (tick_scope.kept_dir(), one file per clone): each file's record carries what it was made from, its
 size, modification time, the offset of its last complete line and a hash of all the bytes read. A file with
@@ -27,10 +27,10 @@ import re
 
 import tick_scope as TS
 
-FORMAT = 3      # a change to what a record holds raises this: a record of another format is made again
+FORMAT = 4      # a change to what a record holds raises this: a record of another format is made again
 MARKS = ("LEFT OPEN:", "TESTPILOT_SAT")
 VERBS = frozenset(("close", "drop", "supersede", "live", "verify", "implemented", "file", "spawn", "needs", "home",
-                   "wait", "unwait"))
+                   "wait", "unwait", "bridge"))
 _ANY_ID_RE = re.compile(r'"id"\s*:\s*"([^"\\]*)"')
 
 
@@ -52,7 +52,8 @@ def shard_files(root):
 
 # the fields each verb's questions read, beyond event, id, ts and tsn (and a truthy title, which ledger_titles reads on
 # any event); a field no question reads on that verb is not kept (41,068 kept events, 38 MB with every field, 2026-12-11)
-FIELDS = {"live": ("result",), "implemented": ("sha", "needs"), "file": ("caused_by", "needs"),
+FIELDS = {"live": ("result",), "verify": ("result",), "bridge": ("state", "role_unit"),
+          "implemented": ("sha", "needs"), "file": ("caused_by", "needs"),
           "spawn": ("name", "caused_by", "needs"), "needs": ("to",), "home": ("home",), "wait": ("until", "reason"),
           "unwait": ("until", "reason"), "note": ("text", "role_unit")}
 BASE = ("event", "id", "ts", "tsn")

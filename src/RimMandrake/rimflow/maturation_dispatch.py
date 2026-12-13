@@ -1606,6 +1606,25 @@ def pick_game(cfg, bridge, purpose, held=None, hold=None, only=None):
     return None, whys
 
 
+def hand_place(cfg, mod, n, f, bridge=None, only_game=None):
+    """-> (game, [why not, per game]) for a hand launch of `mod`'s in-game visit `n` (maturation.py launch): the tick's
+    own placement (pick_game over game_instances, then host_games; the host work switch and the machine close, and a
+    full-list-only visit's game a, as `only`), so a hand launch is never refused on ArchBig while another game is free
+    (2026-12-13: `maturation.py launch Pyrelands` read ArchBig only). only_game: the one game `--game` names.
+    design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md, a-hand-launch-places-like-the-tick."""
+    games = list(cfg.get("game_instances") or ["a"])
+    games += [g for g in host_games(cfg) if g not in games]
+    if only_game:
+        games = [only_game]
+    only = {g: w for g, w in ((g, host_switch_refusal(g)) for g in games) if w}
+    full = full_list_only(f or {})
+    if full:
+        only.update({g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
+            n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a" and g not in only})
+    return pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n),
+                     only=only or None)
+
+
 def live_drivers(facts):
     """-> the live in-game runs, on any mod: the one-driver rule's list."""
     return list(dict.fromkeys(u for f in facts.values() for u in list(f.get("ingame_live") or []) +
@@ -1730,9 +1749,14 @@ def add_ingame(root, mod, f, runs):
     f["red_seen_replay"] = JC.replayable_red_seen(root, mod, f["certificate"])
     t0 = _ts(f.get("opened"))
     void = RV.active()      # a VOID run worked on nothing the visit counts (run_void.py)
-    f["ingame_runs"] = [r.get("unit") for r in runs or [] if _is_ingame_item(r.get("item")) and ran(r)
-                        and not _is_share_item(r.get("item")) and r.get("unit") not in void
-                        and isinstance(r.get("at"), (int, float)) and t0 is not None and r["at"] >= t0 - 600]
+    hand = [r for r in runs or [] if _is_ingame_item(r.get("item")) and ran(r) and not _is_share_item(r.get("item"))
+            and r.get("unit") not in void and isinstance(r.get("at"), (int, float)) and t0 is not None
+            and r["at"] >= t0 - 600]
+    f["ingame_runs"] = [r.get("unit") for r in hand]
+    # what the ledger says of each ended one: a settled run pauses nothing (decide_ingame's hand_run_seen;
+    # design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md). Read only when one has ended.
+    ended = {r["unit"]: {"item": r.get("item"), "at": r["at"]} for r in hand if r.get("unit") and not r.get("live")}
+    f["hand_reads"] = M.ledger_hand_runs(root, ended) if ended else {}
     add_share_facts(root, mod, f)
     return f
 
@@ -6314,12 +6338,23 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             "--budget-usd <cap> --item <ID>" % (n, mod))
         return False
     hand = [u for u in f.get("ingame_runs") or [] if u not in (f.get("killed") or {})]
+    # a hand run the ledger settles (its item closed with a verify since it began, every bridge it took released)
+    # pauses nothing: its work is concluded and no game is left to it. The rest pause, each with the record that is
+    # missing; an unread ledger (None) settles none (design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md)
+    reads = f.get("hand_reads") if isinstance(f.get("hand_reads"), dict) else {}
+    settled = [u for u in hand if (reads.get(u) or {}).get("settled") is True]
+    hand = [u for u in hand if u not in settled]
     if hand:
+        said = "; ".join("%s: %s" % (u, (reads.get(u) or {}).get("why") or (
+            "the ledger could not be read" if f.get("hand_reads") is None else "no ledger reading")) for u in hand)
         put("hand_run_seen", "in-game run(s) %s worked on visit %s and wrote no visit_%s folder" % (
             ", ".join(hand), n, n),
-            "in-game run(s) %s worked on visit %s since it opened and wrote no record; nothing launches: the Conductor "
-            "reads what it left (and checks the game was left closed or healthy)" % (", ".join(hand), n))
+            "in-game run(s) %s worked on visit %s since it opened and wrote no record, and the records do not settle "
+            "them (%s); nothing launches: the Conductor reads what it left (and checks the game was left closed or "
+            "healthy)" % (", ".join(hand), n, said))
         return False
+    if settled:
+        row["hand_settled"] = settled
     if reap_wait(f, retry, put, n, "in-game visit"):
         return False
     cw = cert_wait(f, put, mod, "in_game", "in-game visit %s" % n, (cfg, s, row, now),

@@ -3938,6 +3938,9 @@ def _switches_of_copy(now):
     except Exception as e:      # noqa: BLE001  SettingUnreadable or SettingMissing: the switches are UNMEASURED
         return None, None, str(e)
     design = {m for m, r in (doc.get("mod_switches") or {}).items() if isinstance(r, dict) and r.get("design_ok")}
+    # his words allowing a design pass ride on the copy's owner hold, not on its switch row (control_snapshot.build)
+    allowed = {m: r["design_allowed"] for m, r in (doc.get("owner_holds") or {}).items()
+               if isinstance(r, dict) and r.get("design_allowed")}
     rows = []
     for s in doc.get("switches") or []:
         if not isinstance(s, dict) or not _live({"until": s.get("until")}, now):
@@ -3946,7 +3949,11 @@ def _switches_of_copy(now):
         sc = str(r["scope"] or "")
         if sc.startswith(MACHINE_ONLY_SCOPES):
             continue
-        r["extra"] = json.dumps({"design_ok": True}) if sc.startswith("mod:") and sc[4:] in design else None
+        r["extra"] = None
+        if sc.startswith("mod:") and r["layer"] == "owner" and sc[4:] in allowed:
+            r["extra"] = json.dumps({"design_allowed": allowed[sc[4:]]})
+        elif sc.startswith("mod:") and r["layer"] != "owner" and sc[4:] in design:
+            r["extra"] = json.dumps({"design_ok": True})
         rows.append(r)
     return rows, doc["rev"], None
 

@@ -4034,6 +4034,27 @@ def _visit_repair(root, mod, f, game, seat, companion, deployed, game_ops, repai
     return None
 
 
+def hand_game(root, mod, named=None, seat="BENCH", place=None):
+    """-> (game, "") for a hand launch of `mod`'s in-game visit, placed as the Dispatch tick places its driver
+    (maturation_dispatch.hand_place: ArchBig, ArchSmall, then SteveDesktop's games), or (None, why) with the wait mark
+    and every game's reason. named: `--game`, the one game read. place: a stand-in for hand_place.
+    design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md, a-hand-launch-places-like-the-tick."""
+    import game_names as GN
+    import maturation_dispatch as MD
+    only = None
+    if named:
+        try:
+            only = GN.game_id(named)
+        except GN.GameNameError as e:
+            return None, "REFUSED: --game %s names no game: %s" % (named, e)
+    f = ingame_facts(root, mod)
+    game, whys = (place or MD.hand_place)(dict(MD.load_cfg(), seat=seat), mod, f.get("visit"), f, only_game=only)
+    if game:
+        return game, ""
+    return None, "%s no game is free for %s's in-game visit %s: %s" % (WAIT_MARK, mod, f.get("visit"),
+                                                                       "; ".join(whys) or UNM)
+
+
 def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=subprocess.run, bridge=None,
                resume=None, bars=None, preface=None, env=None, session=None, reconcile=None, game=None, companion=None,
                deployed=None, twins=None, game_ops=None, continue_on_cap=0, repair_lock=None, fresh_of=None,
@@ -7769,6 +7790,60 @@ def ledger_live_endings(root, ids):
     return out
 
 
+def _tsn(e):
+    return int(e["tsn"]) if str(e.get("tsn") or "").isdigit() else None
+
+
+def ledger_hand_runs(root, runs):
+    """-> {unit: {"settled": bool, "why": str}} for the hand runs of an in-game visit, runs {unit: {item, at}}, or None
+    when the ledger folder cannot be read (could not look: no run is settled). A run is settled when its item's newest
+    end (close, drop, supersede, or a reopen: a `live` event with result broken) is a close at or after the run's start,
+    with a verify of result pass at or after the start, and every bridge it took (`bridge` events with its role_unit)
+    was released by it later (design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md)."""
+    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
+    if not os.path.isdir(d):
+        return None
+    units, items = set(runs), {r.get("item") for r in runs.values() if r.get("item")}
+    bridge, ends, verified = {u: [] for u in units}, {}, {}
+    try:
+        for e in _shard_events(root, lambda ln: '"bridge"' in ln or bool(_END_KIND_RE.search(ln))):
+            k, t = e.get("event"), _tsn(e)
+            if t is None:
+                continue
+            if k == "bridge" and e.get("role_unit") in units:
+                bridge[e["role_unit"]].append((t, e.get("state")))
+            elif e.get("id") in items and (k in ("close", "drop", "supersede")
+                                           or (k == "live" and e.get("result") == "broken")):
+                if e["id"] not in ends or t > ends[e["id"]][0]:
+                    ends[e["id"]] = (t, k)
+            elif e.get("id") in items and k == "verify" and str(e.get("result") or "").lower() == "pass":
+                verified[e["id"]] = max(verified.get(e["id"], 0), t)
+    except (OSError, UnicodeDecodeError):
+        return None
+    out = {}
+    for u, r in runs.items():
+        start = int(float(r.get("at") or 0) * 1e9)
+        item = r.get("item")
+        taken = sorted(bridge[u])
+        takes = [t for t, st in taken if st == "taken"]
+        last_take = max(takes) if takes else None
+        freed = [t for t, st in taken if st == "released" and last_take is not None and t > last_take]
+        end = ends.get(item)
+        if last_take is not None and not freed:
+            why = "it took a game's bridge (ledger tsn %d) and the ledger holds no release by it" % last_take
+        elif not end or end[1] != "close" or end[0] < start:
+            why = "its item %s is not closed since the run began (%s)" % (
+                item, "newest end: %s" % (end[1] if end[1] != "live" else "a reopen") if end else "no close")
+        elif verified.get(item, 0) < start:
+            why = "its item %s has no verify pass since the run began" % item
+        else:
+            out[u] = {"settled": True, "why": "its item %s is closed with a verify pass since it began%s" % (
+                item, ", and it released every bridge it took" if taken else ", and it took no bridge")}
+            continue
+        out[u] = {"settled": False, "why": why}
+    return out
+
+
 def ledger_caused_by(root, ids):
     """-> {id: caused_by} for these ledger items, from their file or spawn event (an item filed with none is absent)."""
     want, out = set(ids), {}
@@ -9019,6 +9094,8 @@ def build_parser():
     la.add_argument("--model", default=None, choices=("fable", "opus", "sonnet"),
                     help="default: the role builder of the control store (./pipe model builder)")
     la.add_argument("--seat", default="BENCH")
+    la.add_argument("--game", default=None, help="at in-game acceptance: the one game to drive (ArchBig, ArchSmall, Steve1, "
+                    "Steve2); default: the first free game of the Dispatch tick's own placement")
     gr = sub.add_parser("game-repair", help="the Dispatch step's deploy unit's body: read, deploy and read again a mod's "
                         "game copy under the game's driver lock (one JSON line; the Dispatch step reads it)")
     gr.add_argument("mod")
@@ -9402,7 +9479,13 @@ def main(argv=None):
         print(json.dumps(res))
         return {"ok": 0, "wait": 75}.get(res["state"], 1)
     if o.cmd == "launch":
-        rc, text, _ = launch_mod(root, o.mod, o.budget_usd, o.item, model=o.model, seat=o.seat)
+        game = None
+        if (load(root, o.mod) or {}).get("stage") == "in_game":
+            game, why = hand_game(root, o.mod, o.game, o.seat)
+            if not game:
+                print(why)
+                return 2
+        rc, text, _ = launch_mod(root, o.mod, o.budget_usd, o.item, model=o.model, seat=o.seat, game=game)
         print(text)
         return rc
     return 2

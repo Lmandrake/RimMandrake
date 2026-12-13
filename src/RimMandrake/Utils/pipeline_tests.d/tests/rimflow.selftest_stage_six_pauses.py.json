@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stage_six_pauses.py",
+  "seconds": 4,
+  "inputs": [
+    "design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/ledger_index.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/control_snapshot.py",
+    "src/RimMandrake/rimflow/game_names.py",
+    "src/RimMandrake/rimflow/selftest_maturation.py",
+    "src/RimMandrake/rimflow/selftest_maturation_dispatch.py"
+  ],
+  "_why": "RIMMANDRAKE_LET_TICK_RESOLVE_STAGE_SIX_PAUSES_RECORDS_DECIDE: Pyrelands visit 2 paused hand_run_seen 40+ min on two runs the ledger settled; LeaningScrub's stopped driver's continuation waited on a hold SteveDesktop's store kept after Archmagi lifted it; a hand launch read ArchBig only (2026-12-13)"
+}

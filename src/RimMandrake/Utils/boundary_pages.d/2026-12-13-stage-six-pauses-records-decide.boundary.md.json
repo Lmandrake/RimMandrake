@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_stage_six_pauses.py"
+}
