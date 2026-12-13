@@ -556,16 +556,19 @@ class CastCapability(unittest.TestCase):
     backstories that disable no work, retry once, and keep the swap as evidence; an unrelated refusal stays a refusal."""
     def session(self,disabled):
         calls=[]
+        disabled_by_pawn={'p1':set(disabled)}
         class S:
             id='cap.protocol'
             def _look(self,tool,**kw):
                 calls.append((tool,kw))
-                if tool=='jawa/set_pawn_backstory':disabled.clear();return dict(success=True,childhood=kw['childhood'],adulthood=kw['adulthood'])
+                if tool=='jawa/set_pawn_backstory':
+                    disabled_by_pawn.pop(kw['pawn'],None)
+                    return dict(success=True,childhood=kw['childhood'],adulthood=kw['adulthood'])
                 if tool=='jawa/set_pawn_skill':
-                    if kw['skill'] in disabled:return dict(success=False,message="Skill '%s' is TOTALLY DISABLED on this pawn by backstory, trait or gene."%kw['skill'])
+                    if kw['skill'] in disabled_by_pawn.get(kw['pawn'],()):return dict(success=False,message="Skill '%s' is TOTALLY DISABLED on this pawn by backstory, trait or gene."%kw['skill'])
                     return dict(success=True,level=kw['level'])
                 if tool=='jawa/set_work_priority':
-                    if kw['workType'] in disabled:return dict(success=False,details=dict(disabledWorkTypes=[kw['workType']]))
+                    if kw['workType'] in disabled_by_pawn.get(kw['pawnId'],()):return dict(success=False,details=dict(disabledWorkTypes=[kw['workType']]))
                     return dict(success=True,readBack=kw['priority'])
                 return dict(success=False,message='unknown')
         return S(),calls
@@ -578,6 +581,7 @@ class CastCapability(unittest.TestCase):
                 reply=port.call(tool,**args)
                 self.assertIs(reply.get('success'),True)
                 self.assertEqual([c[0] for c in calls],[tool,'jawa/set_pawn_backstory',tool])
+                self.assertEqual(calls[1][1]['pawn'],'p1')
                 self.assertEqual(len(port.capability_fixes),1)
                 self.assertEqual(port.capability_fixes[0]['pawn'],'p1')
     def test_every_base_port_repairs_a_disabled_work_type(self):
@@ -591,6 +595,7 @@ class CastCapability(unittest.TestCase):
                 reply=port.call('jawa/set_work_priority',pawnId='p1',workType='Hunting',priority=1)
                 self.assertEqual(reply.get('readBack'),1)
                 self.assertEqual([c[0] for c in calls],['jawa/set_work_priority','jawa/set_pawn_backstory','jawa/set_work_priority'])
+                self.assertEqual(calls[1][1]['pawn'],'p1')
                 self.assertEqual(len(port.capability_fixes),1)
     def test_stall_forms_worker_census_follows_the_repairing_skill_writes(self):
         """Steve1, 2026-12-13: stall_forms_range read the worker's skills, found Plants or Crafting disabled and stopped

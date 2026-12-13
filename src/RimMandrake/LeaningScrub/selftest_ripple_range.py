@@ -97,6 +97,11 @@ class Ripple(unittest.TestCase):
             self.assertEqual(len(set(map(tuple,g['wall']))),29)
             self.assertTrue(all(0<=c<250 for p in g['wall']+[g['near'],g['beyond']]+g['pace'] for c in p))
             self.assertNotEqual(g['near'],g['beyond'])
+        for direction in (1,-1):
+            with self.subTest(eastward=direction==1):
+                g=R.geometry([45,145],(direction,0),12,4)
+                self.assertTrue(all(direction*(g['near'][0]-cell[0])>0 for cell in g['wall']))
+                self.assertGreater(direction*(g['beyond'][0]-g['near'][0]),0)
         with self.assertRaises(R.Unmeasured):R.geometry([45,145],(0,0),12,4)
     def test_read_has_no_destructive_staging_or_snapshot_job_scanner(self):
         import ripple_range as R
