@@ -1843,6 +1843,7 @@
   },
   "jawa/map_comp_timing": {
    "parameters": [
+    "allMaps",
     "maxSeconds",
     "ticks",
     "top"

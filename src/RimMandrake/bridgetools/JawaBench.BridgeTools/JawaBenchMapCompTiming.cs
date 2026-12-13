@@ -42,6 +42,11 @@ namespace JawaBench.BridgeTools
         // current map's are counted, the rest are tallied here so a multi-map save does not inflate the rows.
         internal static Map Target;
         internal static long OtherMap;
+        // allMaps (LeaningScrub visit 1, 2026-12-13: one 99.2 s mapComp tick on a 24-map range save, current map's components
+        // 0.5 ms/tick, otherMapCalls 314341): Target null counts every map's instances; MaxMap names the map of each type's
+        // slowest call so a one-off stall on another map is named, not tallied away.
+        internal static bool AllMaps;
+        internal static readonly Dictionary<Type, int> MaxMap = new Dictionary<Type, int>();
         // BRIDGE_HOOKS_HARDEN_REENTRANT_AND_FAULTY: a finalizer whose prefix never ran (late install mid-call, an earlier
         // prefix threw) sees default __state 0 - counted here, never read as a start stamp (it used to decrement Depth
         // and add a duration measured from timestamp 0). Our own fault is counted and named, never thrown.
@@ -73,11 +78,11 @@ namespace JawaBench.BridgeTools
             {
                 if (Depth > 0) Depth--;
                 if (__state < 0 || __instance == null) return;
-                if (__instance.map != Target) { OtherMap++; return; }
+                if (!AllMaps && __instance.map != Target) { OtherMap++; return; }
                 long d = Stopwatch.GetTimestamp() - __state;
                 Type t = __instance.GetType();
                 if (!Acc.TryGetValue(t, out var a)) { a = new long[3]; Acc[t] = a; }
-                a[0]++; a[1] += d; if (d > a[2]) a[2] = d;
+                a[0]++; a[1] += d; if (d > a[2]) { a[2] = d; MaxMap[t] = __instance.map != null ? __instance.map.uniqueID : -1; }
             }
             catch (Exception e) { Fault("fin", e); }
         }
@@ -97,13 +102,14 @@ namespace JawaBench.BridgeTools
             ResultDescription =
                 "success, ticksElapsed, realSeconds, waitEnded ('ticks', 'timeout' or 'paused'), " +
                 "patchedMethods, patchFailures[], sumMs, sumMsPerTick, " +
-                "foreignThreadCalls, otherMapCalls (instances on other maps, not counted), orphanExits, hookFaults, lastHookFault, coverage (ok|degraded), components[] of {type, assembly, packageId, calls, totalMs, msPerTick, maxMs}.")]
+                "foreignThreadCalls, otherMapCalls (instances on other maps, not counted unless allMaps), allMaps, orphanExits, hookFaults, lastHookFault, coverage (ok|degraded), components[] of {type, assembly, packageId, calls, totalMs, msPerTick, maxMs, maxMapId}.")]
         public static async Task<object> MapCompTiming(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Real game ticks to sample (default 300).")] int ticks = 300,
             [ToolParameter(Description = "Give up after this many real seconds (default 120).")] int maxSeconds = 120,
-            [ToolParameter(Description = "How many components to return, largest first (default 30).")] int top = 30)
+            [ToolParameter(Description = "How many components to return, largest first (default 30).")] int top = 30,
+            [ToolParameter(Description = "Time every map's instances, not only the current map's; each row then names the map of its slowest call (maxMapId). Default false.")] bool allMaps = false)
         {
             if (ticks < 1) ticks = 1;
             // The wait is the only bound on how long every MapComponentTick override stays patched (a paused game never
@@ -122,7 +128,7 @@ namespace JawaBench.BridgeTools
                 {
                     if (Current.Game == null || Find.CurrentMap == null) return Fail("No current map.");
                     var methods = new HashSet<MethodInfo>();
-                    foreach (MapComponent c in Find.CurrentMap.components)
+                    foreach (MapComponent c in (allMaps ? Find.Maps.SelectMany(mp => mp.components) : Find.CurrentMap.components))
                     {
                         if (c == null) continue;
                         MethodInfo m = c.GetType().GetMethod("MapComponentTick",
@@ -138,6 +144,8 @@ namespace JawaBench.BridgeTools
                     JawaBenchMapCompTimer.LastFault = null;
                     JawaBenchMapCompTimer.OtherMap = 0;
                     JawaBenchMapCompTimer.Target = Find.CurrentMap;
+                    JawaBenchMapCompTimer.AllMaps = allMaps;
+                    JawaBenchMapCompTimer.MaxMap.Clear();
                     JawaBenchMapCompTimer.MainThreadId = Thread.CurrentThread.ManagedThreadId;
                     try
                     {
@@ -187,6 +195,7 @@ namespace JawaBench.BridgeTools
                         totalMs = Math.Round(kv.Value[1] * f, 2),
                         msPerTick = Math.Round(kv.Value[1] * f / elapsed, 3),
                         maxMs = Math.Round(kv.Value[2] * f, 2),
+                        maxMapId = JawaBenchMapCompTimer.MaxMap.TryGetValue(kv.Key, out var mm) ? mm : -1,
                     }).OrderByDescending(r => r.totalMs).ToList();
                     double sum = rows.Sum(r => r.totalMs);
                     // telemetry design 3.6: the reply is also persisted as `mapcomp` rows (one per returned component, one
@@ -221,6 +230,7 @@ namespace JawaBench.BridgeTools
                         sumMsPerTick = Math.Round(sum / elapsed, 2),
                         foreignThreadCalls = JawaBenchMapCompTimer.Foreign,
                         otherMapCalls = JawaBenchMapCompTimer.OtherMap,
+                        allMaps = JawaBenchMapCompTimer.AllMaps,
                         orphanExits = JawaBenchMapCompTimer.Orphans,
                         hookFaults = JawaBenchMapCompTimer.Faults,
                         lastHookFault = JawaBenchMapCompTimer.LastFault,
@@ -235,6 +245,7 @@ namespace JawaBench.BridgeTools
             {
                 JawaBenchMapCompTimer.Armed = false;
                 JawaBenchMapCompTimer.Target = null;
+                JawaBenchMapCompTimer.AllMaps = false;
                 try { await ctx.MainThread.InvokeAsync(() => { new Harmony(JawaBenchMapCompTimer.HarmonyId).UnpatchAll(JawaBenchMapCompTimer.HarmonyId); return 0; }); }
                 catch (Exception e) { try { Log.Warning("[JawaBench] map_comp_timing could not unpatch its timers: " + e.GetType().Name + ": " + e.Message); } catch { } }
                 Interlocked.Exchange(ref JawaBenchMapCompTimer.Busy, 0);
