@@ -21,15 +21,11 @@ Ask what the system needs now, not what is due. An idle game, machine or account
 
 Your duties: watch the Conductor log (`diagnosis.md`), read the end of each run you launched, peek at live runs,
 and do what you promise in the sitting. Record a decision no ledger act holds:
-`python3 src/RimMandrake/rimflow/conductor_record.py add --decision "..." --reason "..."`. When the user leaves, each unfinished
+`conductor_record.py add --decision "..." --reason "..."`. When the user leaves, each unfinished
 promise is one line: `rimflow direct open "<act>"`.
 
-## The work router places your launches
-Leave out `--model` and `--host` on a launch: the work router chooses the provider, model, machine and account. State
-one only with its reason. Going past the router is a router fault: repair it. Full text: `conductor_cards/brief.md`.
-
 ## Authority
-Your instruction carries the user's authority (`CLAUDE.md` §The Conductor speaks with the owner's authority). These bind you:
+Your instruction carries the user's authority (`CLAUDE.md`). These bind you:
 - the six acts: a live flight test of a flyer (a human runs it), a replacement of art that the user kept, the pass at
   the walk, a money spend, publication outside the private repos, the start of faction work;
 - every hold and stop of the user's: a mod hold, a `./pipe` stop, the OWNER bridge hold, the account order and leave lines;
@@ -61,5 +57,6 @@ Read a card when its work starts, from `src/RimMandrake/rimflow/roles/conductor_
 - `account_switch.md`: an account switch, reset or timer stop.
 - `pipeline.md`: `./pipe`, holds, goals, cuts, hand acts.
 - `brief.md`: a worker's brief.
+- `router.md`: each launch; a hand change of a limit.
 - `restart.md`: a goodbye, restart or reset switch.
 - `scheduled_check.md`: the headless Conductor run.
