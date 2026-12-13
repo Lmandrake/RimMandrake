@@ -109,7 +109,8 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Real game ticks to sample (default 300).")] int ticks = 300,
             [ToolParameter(Description = "Give up after this many real seconds (default 120).")] int maxSeconds = 120,
             [ToolParameter(Description = "How many components to return, largest first (default 30).")] int top = 30,
-            [ToolParameter(Description = "Time every map's instances, not only the current map's; each row then names the map of its slowest call (maxMapId). Default false.")] bool allMaps = false)
+            [ToolParameter(Description = "Time every map's instances, not only the current map's; each row then names the map of its slowest call (maxMapId). Default false.")] bool allMaps = false,
+            [ToolParameter(Description = "RimBridge SDK operation window in milliseconds. Declare the SDK key so the companion argument guard accepts it; a sample that spans a stall longer than 60 s (99.2 s measured on a 24-map range save) needs more than the default.")] int _rimBridgeTimeoutMs = 60000)
         {
             if (ticks < 1) ticks = 1;
             // The wait is the only bound on how long every MapComponentTick override stays patched (a paused game never
