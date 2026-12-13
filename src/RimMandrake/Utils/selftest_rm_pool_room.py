@@ -28,13 +28,21 @@ def check(ok, what):
         FAILS.append(what)
 
 
+NO_CLONES_OVERRIDE = object()     # run(clones=...): leave RM_POOL_ROOM_CLONES unset, as the machine's unit does
+
+
 def run(base, floor, clones=None, slot_rules=None, slots=2, kept_root=None, default_kept=False):
     # the machine's own settings never reach the fake pool: SteveDesktop's testcentre_env.sh sets RM_TREECHECK_SLOTS=1
     # (one check tree since 2026-11-30), and with it inherited 4 checks written for 2 slots read red there
-    env = dict(os.environ, RM_TREECHECK_SLOTS=str(slots), RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=clones or os.path.join(base, "clones"),
+    env = dict(os.environ, RM_TREECHECK_SLOTS=str(slots), RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=(clones if isinstance(clones, str) else None) or os.path.join(base, "clones"),
                RM_POOL_ROOM_KEPT=os.path.join(base, "kept"), RM_POOL_ROOM_STATE=os.path.join(base, "state"),
                RM_POOL_ROOM_STORE=os.path.join(base, "store.git"),
                RM_POOL_ROOM_SLOT_RULES=slot_rules or os.path.join(base, "no-slot-rules.json"))
+    if clones is NO_CLONES_OVERRIDE:
+        env.pop("RM_POOL_ROOM_CLONES")
+    else:       # the machine's own large volume never reaches a fake pool that names its clones
+        for k in ("RM_BIG_ROOT", "RM_BIG_KINDS", "RM_FAST_ROOT"):
+            env.pop(k, None)
     env.pop("RM_POOL_FLOOR_GB", None)
     env.pop("RM_TREECHECK_KEPT_ROOT", None)
     if kept_root is not None:       # the machine's own setting, as testcentre_env.sh exports it: no test override
@@ -181,6 +189,47 @@ def t_the_room_is_read_on_the_pools_disk():
             shutil.rmtree(other, True)
     else:
         check(False, "HARNESS: no tmpfs (/dev/shm) beside ~/.cache, so no second filesystem to put the pool on")
+
+
+def t_the_room_is_read_where_the_machine_puts_run_clones():
+    """A machine with a large volume (RM_BIG_ROOT, RM_BIG_KINDS with helper: work_disk.py) makes its run clones under
+    <big root>/runs/clones. With no RM_POOL_ROOM_CLONES the room is read there, not on <disk>/runs/clones: on
+    2026-12-13 SteveDesktop's runs were on the 295 GB volume (252 GB free) and the reading counted the three old spares
+    on the 79 GB disk, SHORT at 9 runs, and broke the live promise for a room that was there."""
+    base, shm, home_cache = S["base"], S["shm"], S["home_cache"]
+    if not (shm and os.stat(home_cache).st_dev != os.stat(base).st_dev):
+        check(False, "HARNESS: no tmpfs (/dev/shm) beside ~/.cache, so no second filesystem to be the large volume")
+        return
+    big = tempfile.mkdtemp(prefix="poolroom-big-", dir=home_cache)
+    saved = {k: os.environ.get(k) for k in ("RM_BIG_ROOT", "RM_BIG_KINDS", "RM_FAST_ROOT")}
+    try:
+        c = os.path.join(big, "runs", "clones", "s.det")
+        os.makedirs(os.path.join(c, ".git", "info"))
+        with open(os.path.join(c, "blob"), "wb") as f:
+            f.write(os.urandom(5 * 10**6))
+        sparse(c, "/*\n!*.png\n")
+        os.makedirs(os.path.join(base, "runs", "clones"), exist_ok=True)
+        bfree = shutil.disk_usage(big).free / 1e9
+        os.environ.update(RM_BIG_ROOT=big, RM_BIG_KINDS="scratch,helper,mod", RM_FAST_ROOT=base)
+        rc, rec, okf = run(base, round(bfree - 1.0, 3), clones=NO_CLONES_OVERRIDE)
+        want = os.path.join(big, "runs", "clones")
+        check(rec.get("pool_disk") == want and rec.get("clones_now") == 1 and abs(rec.get("free_gb", -1) - bfree) < 0.05,
+              "the-room-is-read-where-the-machine-puts-run-clones: helper on the large volume -> pool %s, %s clones, "
+              "%s GB free (want %s, 1 clone, %.2f GB)" % (rec.get("pool_disk"), rec.get("clones_now"), rec.get("free_gb"),
+                                                         want, bfree))
+        os.environ["RM_BIG_KINDS"] = "scratch"
+        rc, rec, okf2 = run(base, 0.001, clones=NO_CLONES_OVERRIDE)
+        check(rec.get("pool_disk") == os.path.join(base, "runs", "clones"),
+              "the-room-is-read-where-the-machine-puts-run-clones: helper not on the large volume -> the pool stays "
+              "<disk>/runs/clones (got %s)" % rec.get("pool_disk"))
+        for f in (okf, okf2):
+            if os.path.exists(f):
+                os.remove(f)
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+        shutil.rmtree(big, True)
+        shutil.rmtree(os.path.join(base, "runs"), True)
 
 
 def t_a_new_clone_counts_at_a_slim_clones_size():
@@ -367,7 +416,8 @@ def main():
     S.update(base=base, shm=shm, home_cache=home_cache, free=None)
     try:
         for t in (t_the_media_a_slim_clone_leaves_out_are_scratch_clones, setup_pool, t_the_floor_is_the_pools_floor,
-                  t_the_room_is_read_on_the_pools_disk, t_a_new_clone_counts_at_a_slim_clones_size,
+                  t_the_room_is_read_on_the_pools_disk, t_the_room_is_read_where_the_machine_puts_run_clones,
+                  t_a_new_clone_counts_at_a_slim_clones_size,
                   t_only_configured_slot_trees_count_toward_the_reserve, t_admission_uses_unrounded_free_space,
                   t_kept_root_defaults_to_the_disks_treecheck_kept, t_service_reads_with_the_runner_environment_and_script,
                   t_a_full_clone_never_sizes_a_new_clone, t_an_empty_pool_counts_by_the_stores_slim_checkout,

@@ -22,6 +22,7 @@ Writes ~/.local/state/rm-ssd/pool_room.json on every run, with one verdict:
 and writes pool_room_ok.json ONLY on ROOM, so the live promise
 `unit=rm-pool-room.timer reading=/home/mandrake/.local/state/rm-ssd/pool_room_ok.json max_age=3h`
 goes stale, and breaks, as soon as the disk cannot hold TARGET_RUNS. Exit 0 ROOM, 1 SHORT, 5 could not look.
+With no RM_POOL_ROOM_CLONES the pool is where work_disk.py puts a helper clone (RM_BIG_ROOT, RM_BIG_KINDS).
 Env overrides (the selftest): RM_POOL_ROOM_DISK, RM_POOL_ROOM_CLONES, RM_POOL_ROOM_KEPT, RM_POOL_ROOM_STATE,
 RM_POOL_ROOM_STORE, RM_POOL_ROOM_SLOT_RULES.
 """
@@ -32,7 +33,20 @@ import sys
 import time
 
 DISK = os.environ.get("RM_POOL_ROOM_DISK", "/home/mandrake/rm")
-CLONES = os.environ.get("RM_POOL_ROOM_CLONES", os.path.join(DISK, "runs", "clones"))
+
+
+def pool_clones():
+    """-> the folder where this machine makes a helper run's clone: <big root>/runs/clones when the machine puts the
+    kind `helper` on a usable large volume (work_disk.py, the one decider of a kind's disk), else <DISK>/runs/clones.
+    Before this read work_disk, SteveDesktop's runs moved to the 295 GB volume (2026-12-12) and the reading went on
+    counting the 79 GB disk: SHORT at 9 runs with 252 GB free where the runs were."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "..", "..", "src", "RimMandrake", "Utils"))
+    import work_disk
+    return os.path.join(str(work_disk.root_for("helper", fast=DISK)), "runs", "clones")
+
+
+CLONES = os.environ.get("RM_POOL_ROOM_CLONES") or pool_clones()
 # publish.py kept_root(): RM_TREECHECK_KEPT_ROOT (testcentre_env.sh), else <disk>/treecheck-kept. Read from the setting, not
 # the old folder: after the trees moved to ~/rm-trees (2026-12-03) this read the stale tree left in ~/rm/treecheck-kept and
 # owed a 5.8 GB tree on the pool's disk that lives on the other one
