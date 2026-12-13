@@ -993,6 +993,25 @@ class ReaderTests(unittest.TestCase):
                 with self.assertRaisesRegex(self.module.CouldNotLook, "usage limit"):
                     self.module.codex_call(self.root, "Preparation")
 
+    def test_a_codex_fresh_read_asks_the_line(self):
+        """2026-12-12: 16 fresh reads on SteveDesktop started `codex exec` after Codex passed its line, and the gate was
+        never asked (design/RimMandrake/codex_week_spent_2026-12-12.md section 3). Each Codex call asks it itself."""
+        import codex_advice
+        events = [{"type": "thread.started", "thread_id": "s-new"},
+                  {"type": "item.completed", "item": {"type": "agent_message", "text": "READY"}}]
+        result = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)), "")
+        for state, runs in (("LINE", 0), ("OK", 1), ("UNMEASURED", 1)):
+            adv = {"state": state, "why": "codex has 5% left, line 10%"}
+            with patch.object(codex_advice, "advice", return_value=adv), patch.object(codex_advice, "_record"), \
+                    patch.object(self.module.subprocess, "run", return_value=result) as runner, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                if runs:
+                    self.module.codex_call(self.root, "Preparation")
+                else:
+                    with self.assertRaisesRegex(self.module.CouldNotLook, "leave line"):
+                        self.module.codex_call(self.root, "Preparation")
+            self.assertEqual(runner.call_count, runs, state)
+
     def test_every_codex_call_carries_a_name_in_words_for_the_fleet_page(self):
         """FLEET_NOW drew a fresh read as '01a239dc-70f5-71d0-bdb5-527bb42a67ce' (2026-12-02). Each Codex call that this
         module starts puts its name in AUGUR_JOB_NAME, which Augur reads from the hook tap and the process."""
@@ -1635,6 +1654,7 @@ def main():
         t_a_withdrawn_finding_ends_the_read(),
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
+        ReaderTests("test_a_codex_fresh_read_asks_the_line"),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         t_an_ordered_fix_passes_the_mod_off_and_none_does_not(),
         ReaderTests("test_a_homed_mods_files_read_as_that_mod"),

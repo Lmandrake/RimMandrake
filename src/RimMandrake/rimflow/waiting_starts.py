@@ -244,8 +244,16 @@ def systemctl(verb, unit, machine):
     return r.returncode==0,(r.stdout+r.stderr).strip() or ('exit '+str(r.returncode))
 
 
-def maintain(s, snap, p, effect=systemctl, checkpoint=None):
-    """Run only from an applying admission. Each successful freeze is persisted before the next unit operation."""
+def codex_at_line_now():
+    """True when Codex's answer to `./acct can-use codex` is NO (codex_advice LINE); a blind answer is False."""
+    import codex_advice
+    return codex_advice.advice()["state"] == "LINE"
+
+
+def maintain(s, snap, p, effect=systemctl, checkpoint=None, codex_at_line=codex_at_line_now):
+    """Run only from an applying admission. Each successful freeze is persisted before the next unit operation. A Codex
+    unit (rm-codex-*) is not thawed while Codex is at its leave line: it stays frozen and keeps its record (page
+    design/specs/2026-11-27-codex-lane/boundary.md, a codex unit is not thawed at the line)."""
     now=snap['at']
     actions=[('thaw',unit,rec.get('machine')) for unit,rec in s['frozen'].items()
              if rec.get('end_thaw_pending')]
@@ -260,6 +268,14 @@ def maintain(s, snap, p, effect=systemctl, checkpoint=None):
                 actions.append(('freeze',unit,machine))
             elif unit in s['frozen'] and not s['frozen'][unit].get('end_thaw_pending') and (not p.get('enabled') or (not waiting_ab and room)):
                 actions.append(('thaw',unit,machine))
+    at_line=None
+    for verb,unit,machine in list(actions):
+        if verb=='thaw' and unit.startswith('rm-codex-') and not s['frozen'].get(unit,{}).get('end_thaw_pending'):
+            at_line=codex_at_line() if at_line is None else at_line
+            if at_line:
+                actions.remove((verb,unit,machine))
+                s['events'].append(dict(at=now,verb='keep',unit=unit,machine=machine,ok=True,
+                                        why='Codex is at its leave line: the unit stays frozen'))
     for verb,unit,machine in actions:
         # Persist ownership intent first: a crash after systemctl freeze still leaves a unit we can thaw.
         if verb=='freeze':

@@ -1062,8 +1062,15 @@ def schedule_at(pts, reset, t) -> dict:
     -> {pct, next, next_at, points: [...], notes: [...], reset}."""
     while t > reset:
         reset += WEEK
-    while t <= reset - WEEK:
-        reset -= WEEK
+    early = None
+    if reset - WEEK - SNAP_S < t <= reset - WEEK:
+        # A reset read a little more than a week ahead: the week has just begun (Codex's reset moves forward with each
+        # reading until Codex is first used in its new week). t is the week's start, not the end of the week before
+        # (plan revs 36 to 39 of 2026-12-13 read the schedule's last point at 11:27:12 AM, 18 s before the week).
+        early, t = reset - WEEK - t, reset - WEEK
+    else:
+        while t <= reset - WEEK:
+            reset -= WEEK
     pl = place_schedule(pts, reset)
     times = [x["at"] if not x["outside"] else x["raw"] for x in pl]
     j = next((i for i, x in enumerate(times) if x >= t), None)
@@ -1095,6 +1102,9 @@ def schedule_at(pts, reset, t) -> dict:
                 "then %s (outside the week)" % pts[k]["text"]
         nxt = "held until %s, %s" % (pacific(times[j]), then)
     notes = []
+    if early is not None:
+        notes.append("now is %s min before the week of the reset %s begins (the reset reads more than 7 days ahead): "
+                     "taken as the start of the week" % (g(round(early / 60, 1)), pacific(reset)))
     for p, x in zip(pts, pl):
         if x["outside"]:
             notes.append("%s is outside the week: the reset %s comes %s h before it; the line follows the typed weekdays"
@@ -2848,7 +2858,11 @@ def plan_text(plan, f=None) -> str:
         if s.get("ends"):
             bits.append("ends " + pacific(stamp(s["ends"])) + (" (ENDED)" if stamp(s["ends"]) <= now else ""))
         if s.get("ends_at_reset_of"):
-            bits.append("ends at the reset of " + s["ends_at_reset_of"])
+            # the same end as step_alive: the first reset of the account after the step's `from`
+            rs = (frame_env(f).first_reset_after(s["ends_at_reset_of"], stamp(s["from"]))
+                  if f and f.get("now") and stamp(s.get("from")) is not None else None)
+            bits.append("ends at the reset of " + s["ends_at_reset_of"] + (" (ENDED)" if rs is not None and rs <= now
+                                                                           else ""))
         if s.get("keep_window"):
             bits.append("keep window " + s["keep_window"])
         out.append("  %d. %-28s %s" % (i, s["name"], "; ".join(bits)))

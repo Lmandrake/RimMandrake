@@ -1799,20 +1799,139 @@ def retry_routed_showings(cst):
             del pending[attempt]
 
 
+# ---- running Codex jobs stop at the line ----------------------------------------------------------------------------
+# Page: design/specs/2026-11-27-codex-lane/boundary.md ## Running Codex jobs stop at the line. The user, 11:26 AM PST
+# 2026-12-13: "Please do not allow CODEX to be fully consumed like this when other resources remain."
+
+HOLD_PREFIXES = ("rm-codex-job-", "rm-codex-host-", "rm-codex-lane-")
+# share() writes this head for a LINE answer of codex_advice (label "Codex"); a blind answer has another head
+AT_LINE_HEAD = "Codex is at its leave line"
+LIVE_STATES = ("active", "activating", "reloading")
+
+
+def line_answer(share_r):
+    """-> "OK" (over the line), "LINE" (at or under it) or "BLIND" (could not look) of a share() reading."""
+    if share_r[0]:
+        return "OK"
+    return "LINE" if str(share_r[1]).startswith(AT_LINE_HEAD) else "BLIND"
+
+
+def job_provider(path):
+    """-> the provider that the job folder's job.json names, or None when it cannot be read."""
+    try:
+        with open(os.path.join(path, "job.json"), encoding="utf-8") as f:
+            return (json.load(f) or {}).get("provider")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def parse_units(text, local, provider_of=job_provider):
+    """`systemctl --user show rm-codex-* -p Id,ActiveState,FreezerState,ExecStart` -> {unit: "running" | "frozen"} of the
+    live Codex units. A lane or host unit whose job folder (read on this machine only) names Gemini is no Codex unit."""
+    out = {}
+    for section in text.strip().split("\n\n"):
+        props = dict(line.split("=", 1) for line in section.splitlines() if "=" in line)
+        unit = props.get("Id", "").removesuffix(".service")
+        if not unit.startswith(HOLD_PREFIXES) or props.get("ActiveState") not in LIVE_STATES:
+            continue
+        job = re.search(r"codex_lane\.py work --job (\S+)", props.get("ExecStart", ""))
+        if local and job and not unit.startswith("rm-codex-job-") and provider_of(job[1]) == "gemini":
+            continue
+        out[unit] = "frozen" if props.get("FreezerState") in ("frozen", "freezing") else "running"
+    return out
+
+
+def codex_units(machine):
+    """-> {unit: "running" | "frozen"} of the live Codex units on `machine`. Raises when they cannot be read."""
+    if os.environ.get("RM_UNDER_SELFTEST"):
+        raise RuntimeError("a test child reads no live unit")
+    import machine_route as MR
+    cmd = ["systemctl", "--user", "show", "rm-codex-*", "-p", "Id,ActiveState,FreezerState,ExecStart", "--no-pager"]
+    local = MR.canonical_machine(machine) == MR.this_machine()
+    if not local:
+        cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", MR.PROBE_TARGET[machine], shlex.join(cmd)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=SYSTEMCTL_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    if r.returncode:
+        raise RuntimeError("the Codex units of %s could not be read: %s" % (machine, _one(r.stderr or r.stdout, 200)))
+    return parse_units(r.stdout, local)
+
+
+def hold_at_line(cst, share_r, now, fx, persist=None):
+    """At LINE freeze each running Codex unit of both machines; at OK thaw each unit that this lane froze; a blind
+    answer changes nothing. The record (cst["line_frozen"]) is written before each freeze, so a crash after it still
+    leaves a unit that the lane thaws. -> the rows of the tick."""
+    import machine_route as MR
+    import waiting_starts as WS
+    answer = line_answer(share_r)
+    held = cst.setdefault("line_frozen", {})
+    effect = fx.get("unit_effect") or WS.systemctl
+    lister = fx.get("codex_units") or codex_units
+    persist = persist or (lambda: None)
+    rows = []
+    if answer == "BLIND":
+        if held:
+            rows.append({"item": "-codex-line", "decision": "line_hold_blind",
+                         "why": "%d Codex unit(s) stay frozen: %s" % (len(held), _one(share_r[1], 200))})
+        return rows
+    if answer == "LINE":
+        for machine in fx.get("machines") or sorted(MR.PROBE_TARGET):
+            try:
+                units = lister(machine)
+            except Exception as e:  # noqa: BLE001 - a machine that cannot be read is said; the other is still held
+                rows.append({"item": "-codex-line", "decision": "line_freeze_blind",
+                             "why": "COULD NOT LOOK at the Codex units of %s: %s" % (machine, _one(e, 200))})
+                continue
+            for unit, state in sorted(units.items()):
+                if state != "running" or unit in held:
+                    continue
+                held[unit] = {"at": now, "machine": machine, "ok": None}
+                persist()
+                try:
+                    ok, why = effect("freeze", unit, machine)
+                except Exception as e:  # noqa: BLE001
+                    ok, why = False, "%s: %s" % (type(e).__name__, e)
+                if ok:
+                    held[unit]["ok"] = True
+                else:
+                    held.pop(unit, None)
+                persist()
+                rows.append({"item": unit, "decision": "line_freeze" if ok else "line_freeze_failed",
+                             "why": "%s on %s: %s" % ("frozen" if ok else "NOT frozen (%s)" % _one(why, 120), machine,
+                                                      _one(share_r[1], 200))})
+        return rows
+    for unit, rec in sorted(held.items()):
+        try:
+            ok, why = effect("thaw", unit, rec.get("machine"))
+        except Exception as e:  # noqa: BLE001
+            ok, why = False, "%s: %s" % (type(e).__name__, e)
+        if ok or WS.unit_gone(why):
+            held.pop(unit, None)
+            persist()
+        rows.append({"item": unit, "decision": "line_thaw" if ok else "line_thaw_gone" if WS.unit_gone(why)
+                     else "line_thaw_failed", "why": "%s on %s: %s" % ("thawed" if ok else _one(why, 120),
+                                                                      rec.get("machine"), _one(share_r[1], 200))})
+    return rows
+
+
 def step(cfg, st, facts, now, fx, apply, account):
     """The tick's call. -> (facts for the Claude lane, the lane's rows). A lane that broke never stops the Claude lane:
     its row says so and every ticket stays with Claude."""
     fx = fx or {}
     try:
         cst = st.setdefault("codex_lane", {})
+        share_r = share((fx["codex_advice"] if "codex_advice" in fx else read_advice)())
+        if apply and ((lane_cfg(cfg).get("enabled") and not facts.get("paused")) or cst.get("line_frozen")):
+            share_r = refresh(cst, now, share_r, fx)    # a frozen fleet calls no Codex: its reading only ages
+        hold_rows = []
+        if apply:
+            import list_dispatch as LD
+            hold_rows = hold_at_line(cst, share_r, now, fx,
+                                     persist=lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st))
         if not lane_cfg(cfg).get("enabled") and not cst.get("items"):
-            return facts, []
+            return facts, hold_rows
         sync_host_results(cst, fx.get("codex_remote_read"), now=now)
         room_r = room((fx["codex_notice"] if "codex_notice" in fx else read_notice)(), now)
-        share_r = share((fx["codex_advice"] if "codex_advice" in fx else read_advice)())
         alive = fx.get("codex_alive", unit_alive)
-        if apply and lane_cfg(cfg).get("enabled") and not facts.get("paused"):
-            share_r = refresh(cst, now, share_r, fx)
         if apply:
             import control as C
             import list_dispatch as LD
@@ -1848,7 +1967,7 @@ def step(cfg, st, facts, now, fx, apply, account):
         else:
             for r in out["rows"]:
                 r["decision"] = DRY.get(r["decision"], r["decision"])
-        return lean_marks(after_gemini(take_out(facts, out["take"]), cst), out.get("lean_waits")), out["rows"]
+        return lean_marks(after_gemini(take_out(facts, out["take"]), cst), out.get("lean_waits")), hold_rows + out["rows"]
     except Exception as e:  # noqa: BLE001
         claimed = [iid for iid, rec in (st.get("codex_lane", {}).get("items") or {}).items()
                    if rec.get("direct") and rec.get("state") in ("queued", "sent")]

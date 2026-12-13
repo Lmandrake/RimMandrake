@@ -275,6 +275,9 @@ def _write(path,text):
 def native_command(provider, model, effort, prompt_file, *, env, clone=None):
     """Return actual argv/env through the existing Dispatch sign-in door or agy discovery."""
     if provider=='codex':
+        import codex_advice
+        if codex_advice.gate('judge_provider')!=0:
+            raise EvidenceFault('Codex is at its leave line (./acct can-use codex): no Codex judge starts')
         import dispatch_door
         D=dispatch_door.load()
         home,refuse,_=D.launch_home('linux',None)

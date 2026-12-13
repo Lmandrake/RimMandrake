@@ -875,6 +875,9 @@ def provider_read(provider, packet):
             prompt = prompt_text
             env = FRB.judge.clean_env()
         elif provider == "codex":
+            allowed, why = provider_allowed("codex")     # Codex's leave line, asked at the call (codex_starters census)
+            if not allowed:
+                raise Refused(f"codex reader not started: {why}")
             argv = ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
             prompt = prompt_text
         else:

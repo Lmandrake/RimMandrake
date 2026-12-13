@@ -2685,6 +2685,22 @@ def t_ls_a_point_at_the_reset_is_its_end():
           near(got[0], 40) and near(got[1], 0, 0.8), got)
 
 
+def t_ls_a_reset_read_a_week_ahead_is_the_week_start():
+    n = "ls_a_reset_read_a_week_ahead_is_the_week_start"
+    # 2026-12-13 11:27:12 AM PST: Codex's reset read Sun Dec 20 11:27:30 AM, 18 s more than a week ahead (plan rev 39)
+    now, rs = AP.stamp("2026-12-13T11:27:12-08:00"), AP.stamp("2026-12-20T11:27:30-08:00")
+    for text, want in (("Mon 00:00=88 hold; Sun 08:00=10 ramp", 88), ("Sun 11:26=90 hold; Sun 10:00=10 ramp", 90),
+                       ("Sun 12:00=90 hold; Sun 10:00=10 ramp", 90)):
+        rl = LN(SP(text=text), now, rs) or {}
+        check(n + ": %s, 18 s before the week of the reset read: the week's first line (%s), not its last (10)"
+              % (text, want), rl.get("line") == want, rl)
+        check(n + ": %s: the line's note says the moment is taken as the week's start" % text,
+              "taken as the start of the week" in str(rl.get("note")), rl)
+    rl = LN(SP(text="Mon 00:00=88 hold; Sun 08:00=10 ramp"), rs - AP.WEEK - AP.SNAP_S - 60, rs) or {}
+    check(n + ": a moment more than SNAP_S before that week is still in the week before (near its end, the ramp's 10)",
+          rl.get("line") is not None and rl["line"] <= 11 and "taken as the start" not in str(rl.get("note")), rl)
+
+
 def t_ls_a_point_past_the_reset_is_dropped_and_said():
     n = "ls_a_point_past_the_reset_is_dropped_and_said"
     p = SP()
@@ -2882,6 +2898,27 @@ def t_ls_status_plan_forecast_show_the_schedule():
     rc, text = acct("whatif", "--", "line", "codex", "--schedule", EX)
     check(n + ": whatif takes a schedule, shows the line before and after, writes nothing", rc == 0
           and "codex line 25% -> 40%" in text and store_snap() == before, text)
+
+
+def t_plan_marks_a_step_ended_at_its_reset():
+    n = "plan_marks_a_step_ended_at_its_reset"
+    def with_t29(days_ago):
+        p = copy.deepcopy(BASE)
+        p["steps"].insert(0, {"name": "codex.T29", "use": "codex", "leave": 0, "from": AP.iso(NOW - days_ago * 86400),
+                              "ends_at_reset_of": "codex"})
+        return p
+    line = lambda text: next((x for x in text.splitlines() if "codex.T29" in x), "")
+    p = with_t29(6)
+    # the reset reads 2 days ahead: the last one was 5 days ago, after the step's `from` (6 days ago) -> ended
+    got = line(AP.plan_text(p, F("lukas", FAR, codex=CX(60, 48))))
+    check(n + ": a step whose reset has passed reads (ENDED)", "ends at the reset of codex (ENDED)" in got, got)
+    # the step began 1 day ago: its reset is the one 2 days ahead
+    got = line(AP.plan_text(with_t29(1), F("lukas", FAR, codex=CX(60, 48))))
+    check(n + ": a step whose reset is still ahead has no mark", "ends at the reset of codex" in got
+          and "ENDED" not in got, got)
+    got = line(AP.plan_text(p, F("lukas", FAR)))
+    check(n + ": a reset that is not measured gives no mark", "ends at the reset of codex" in got
+          and "ENDED" not in got, got)
 
 
 def t_ls_measures_count_the_reserve():
@@ -3394,7 +3431,8 @@ def main():
               t_ls_a_bad_schedule_is_refused_at_the_command, t_ls_a_flat_line_clears_the_schedule,
               t_ls_a_schedule_replaces_the_reset_day_rule, t_ls_every_reader_gets_the_line_from_one_function,
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,
-              t_ls_measures_count_the_reserve):
+              t_ls_measures_count_the_reserve, t_ls_a_reset_read_a_week_ahead_is_the_week_start,
+              t_plan_marks_a_step_ended_at_its_reset):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a check that broke is a FAIL of its promise, by name

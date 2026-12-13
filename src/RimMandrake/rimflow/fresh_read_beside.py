@@ -565,6 +565,12 @@ def codex_errors(stdout):
 
 
 def codex_call(room, prompt, *, fork=None, resume=None, name=None):
+    """One `codex exec` of the fresh reader. It asks Codex's leave line first (`./acct can-use codex`, codex_advice.gate):
+    at the line the call is refused (CouldNotLook) and the reader goes to its next provider; a blind answer runs (page
+    design/specs/2026-11-27-codex-lane/boundary.md, a codex fresh read asks the line itself)."""
+    import codex_advice
+    if codex_advice.gate("fresh_read_beside") != 0:
+        raise CouldNotLook("Codex is at its leave line (./acct can-use codex): the Codex reader starts no call")
     if resume:
         # Tool access is added only after the independent decision is sealed. The reader is a distinct run.
         argv = ["codex", "exec", "--json", "resume", "--skip-git-repo-check",

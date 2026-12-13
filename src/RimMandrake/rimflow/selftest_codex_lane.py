@@ -1216,6 +1216,117 @@ def t_same_second_sends_get_own_clone():
     assert all(n.startswith("cx-rimmandrake-read-outside-revie") for n in names), names
 
 
+# ---- running Codex jobs stop at the line (page: ## Running Codex jobs stop at the line) -----------------------------
+
+LINE_ADV = {"state": "LINE", "why": "NO: codex has 60% left, at or under its 61% line (line schedule)"}
+BLIND_ADV = {"state": "UNMEASURED", "why": "COULD NOT LOOK: codex reads ESTIMATE (stale)"}
+
+
+class Units(object):
+    """The fake Codex units of both machines and the systemctl calls made on them."""
+    def __init__(self, units):
+        self.units, self.calls = units, []
+
+    def fx(self, adv, enabled=True):
+        def effect(verb, unit, machine):
+            self.calls.append((verb, unit, machine))
+            if unit not in self.units.get(machine, {}):
+                return False, "Unit %s.service not found." % unit
+            self.units[machine][unit] = "frozen" if verb == "freeze" else "running"
+            return True, ""
+        return {"facts": lambda st: facts({}), "account": lambda: (True, ""), "codex_notice": lambda: AMPLE,
+                "codex_advice": lambda: adv, "codex_alive": lambda unit: True, "need": lambda *a, **k: None,
+                "codex_units": lambda m: dict(self.units[m]), "unit_effect": effect,
+                "machines": ("Archmagi", "SteveDesktop")}
+
+
+def hold_tick(units, adv, enabled=True, fresh=True):
+    if fresh:
+        fresh_state()
+    c = cfg()
+    c["codex_lane"]["enabled"] = enabled
+    LD.tick(c, True, fx=units.fx(adv), now=NOW)
+    st = LD._read(os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json"), {})
+    return (st.get("codex_lane") or {}).get("line_frozen") or {}
+
+
+def t_hold_a_running_codex_job_is_frozen_at_the_line():
+    u = Units({"Archmagi": {"rm-codex-job-a": "running"}, "SteveDesktop": {"rm-codex-job-c": "running"}})
+    held = hold_tick(u, LINE_ADV, enabled=False)     # the lane switched off holds the line too
+    assert sorted(u.calls) == [("freeze", "rm-codex-job-a", "Archmagi"), ("freeze", "rm-codex-job-c", "SteveDesktop")], \
+        u.calls
+    assert sorted(held) == ["rm-codex-job-a", "rm-codex-job-c"] and held["rm-codex-job-c"]["machine"] == "SteveDesktop", held
+    u.calls[:] = []
+    hold_tick(u, LINE_ADV, fresh=False)
+    assert u.calls == [], "a unit already frozen at the line is frozen again: %s" % u.calls
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    for name, prov in (("g", "gemini"), ("c", "codex")):
+        os.makedirs(os.path.join(tmp, name))
+        with open(os.path.join(tmp, name, "job.json"), "w") as f:
+            json.dump({"provider": prov}, f)
+    text = "\n\n".join((
+        "Id=rm-codex-lane-x-1.service\nActiveState=active\nFreezerState=running\nExecStart={ argv[]=/usr/bin/python3 "
+        "/r/codex_lane.py work --job %s ; }" % os.path.join(tmp, "g"),
+        "Id=rm-codex-lane-y-2.service\nActiveState=active\nFreezerState=running\nExecStart={ argv[]=/usr/bin/python3 "
+        "/r/codex_lane.py work --job %s ; }" % os.path.join(tmp, "c"),
+        "Id=rm-codex-job-d.service\nActiveState=inactive\nFreezerState=running\nExecStart=",
+        "Id=rm-codex-job-e.service\nActiveState=active\nFreezerState=frozen\nExecStart="))
+    got = CL.parse_units(text, True)
+    assert got == {"rm-codex-lane-y-2": "running", "rm-codex-job-e": "frozen"}, got
+
+
+def t_hold_a_job_frozen_at_the_line_is_thawed_over_it():
+    u = Units({"Archmagi": {"rm-codex-job-a": "running", "rm-codex-job-gone": "running"},
+               "SteveDesktop": {"rm-codex-job-c": "running"}})
+    hold_tick(u, LINE_ADV)
+    del u.units["Archmagi"]["rm-codex-job-gone"]          # the unit ended while frozen
+    u.calls[:] = []
+    held = hold_tick(u, OK_ADV, fresh=False)
+    assert sorted(u.calls) == [("thaw", "rm-codex-job-a", "Archmagi"), ("thaw", "rm-codex-job-c", "SteveDesktop"),
+                               ("thaw", "rm-codex-job-gone", "Archmagi")], u.calls
+    assert held == {}, held
+    assert u.units["Archmagi"]["rm-codex-job-a"] == "running", u.units
+
+
+def t_hold_a_unit_frozen_by_another_is_left_to_it():
+    u = Units({"Archmagi": {"rm-codex-job-a": "running", "rm-codex-job-b": "frozen"}, "SteveDesktop": {}})
+    held = hold_tick(u, LINE_ADV)
+    assert list(held) == ["rm-codex-job-a"], held
+    u.calls[:] = []
+    hold_tick(u, OK_ADV, fresh=False)
+    assert u.calls == [("thaw", "rm-codex-job-a", "Archmagi")] and u.units["Archmagi"]["rm-codex-job-b"] == "frozen", \
+        (u.calls, u.units)
+
+
+def t_hold_a_blind_reading_freezes_and_thaws_nothing():
+    u = Units({"Archmagi": {"rm-codex-job-a": "running"}, "SteveDesktop": {"rm-codex-job-c": "running"}})
+    held = hold_tick(u, BLIND_ADV)
+    assert u.calls == [] and held == {}, (u.calls, held)
+    hold_tick(u, LINE_ADV, fresh=False)
+    u.calls[:] = []
+    held = hold_tick(u, BLIND_ADV, fresh=False)
+    assert u.calls == [] and sorted(held) == ["rm-codex-job-a", "rm-codex-job-c"], (u.calls, held)
+
+
+def t_a_codex_unit_is_not_thawed_at_the_line():
+    import waiting_starts as WS
+    calls = []
+
+    def effect(verb, unit, machine):
+        calls.append((verb, unit))
+        return True, ""
+    for at_line, want in ((True, [("thaw", "rm-detached-y")]),
+                          (False, [("thaw", "rm-codex-job-x"), ("thaw", "rm-detached-y")])):
+        calls[:] = []
+        s = {"frozen": {u: {"at": NOW, "machine": "Archmagi"} for u in ("rm-codex-job-x", "rm-detached-y")},
+             "running": {u: {"machine": "Archmagi"} for u in ("rm-codex-job-x", "rm-detached-y")},
+             "waiting": {}, "events": []}
+        WS.maintain(s, {"at": NOW, "machines": {"Archmagi": {}}}, {"enabled": False}, effect=effect,
+                    codex_at_line=lambda: at_line)
+        assert sorted(calls) == want, (at_line, calls)
+        assert ("rm-codex-job-x" in s["frozen"]) == at_line, (at_line, s["frozen"])
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_a_whole_job_unit_ends_its_end_step_without_systemds_default_cut, t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -1239,7 +1350,9 @@ def main():
              t_a_codex_claim_holds_run_now, t_filtering_routed_claims_preserves_an_unreadable_ledger,
              t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
              t_a_gemini_hand_send_keeps_its_pinned_model, t_every_codex_unit_carries_the_machine_settings,
-             t_same_second_sends_get_own_clone)
+             t_same_second_sends_get_own_clone, t_hold_a_running_codex_job_is_frozen_at_the_line,
+             t_hold_a_job_frozen_at_the_line_is_thawed_over_it, t_hold_a_unit_frozen_by_another_is_left_to_it,
+             t_hold_a_blind_reading_freezes_and_thaws_nothing, t_a_codex_unit_is_not_thawed_at_the_line)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

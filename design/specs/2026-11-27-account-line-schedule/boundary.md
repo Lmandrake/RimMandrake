@@ -110,6 +110,12 @@ reader sees what the pass computes.
   later in the week gives its percent from the reset; after the last point its percent applies.
 - **ls_a_point_at_the_reset_is_its_end.** With the reset at 1:25 PM, at 1:36 PM, and one hour later (daylight saving),
   the point `Tue 13:30` is the end of the week, and the line on Wednesday is still 40.
+- **ls_a_reset_read_a_week_ahead_is_the_week_start.** A moment up to `SNAP_S` before the week of the measured reset
+  (the reset reads more than 7 days ahead: Codex's reset moves forward with each reading until Codex is first used in
+  its new week) is taken as the start of that week, not as the end of the week before, and the line's note says so.
+  Case, plan revs 36 to 39 of 2026-12-13: the reset read Sun Dec 20 11:27 AM at 11:27:12 AM Dec 13; the gate placed
+  the moment in the week before and read the schedule's last point (10%) for every schedule, the one of rev 39
+  included, until the clock passed the week's start.
 - **ls_a_point_past_the_reset_is_dropped_and_said.** With the reset a day earlier than the schedule assumed, the line at
   the reset is the ramp's value there (not 0 and not 40), and the line's note says `outside the week`.
 - **ls_an_unreadable_schedule_uses_its_highest_percent.** A schedule text that a hand edit broke, or a reset that is not

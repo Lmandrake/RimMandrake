@@ -289,6 +289,9 @@ def codex_vision(prompt: str, images: list[Path], *, model: str = DEFAULT_MODEL,
                  timeout: int = DEFAULT_TIMEOUT_S, home: Path | None = None, schema: dict | None = None) -> str:
     """One question with pictures through Dispatch's Codex door; returns the answer text. Raises CanonCheckError."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import codex_advice  # noqa: E402 - Codex's leave line (./acct can-use codex), asked before each question
+    if codex_advice.gate("canon_check") != 0:
+        raise CanonCheckError("Codex is at its leave line (./acct can-use codex): no canon question is sent")
     import dispatch_door  # noqa: E402 - lazily, so selftests never need the door
     door = dispatch_door.load()
     with tempfile.TemporaryDirectory(prefix="canoncheck-") as td:

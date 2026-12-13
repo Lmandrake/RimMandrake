@@ -276,3 +276,87 @@ waited from 4:03 AM PST on and no Gemini run took it.
   `RIMMANDRAKE_DECIDE_HAND_ACT_FOLD_RULE_FOR_CONDUCTOR_MOVES-b4aa2dd9...`) held 2 of the 4 Work Desktop slots for 25
   hours with "awaiting host receipt". Test: `t_desktop_send_with_no_folder_is_sent_again` in
   `selftest_gemini_lane.py`.
+
+## Running Codex jobs stop at the line, and every starter of Codex work asks the line
+
+Item `RIMMANDRAKE_FREEZE_RUNNING_CODEX_JOBS_AT_LINE_EVERY_STARTER_ASKS`. The user, 11:26 AM PST 2026-12-13: "Please do
+not allow CODEX to be fully consumed like this when other resources remain. It is valuable to have CODEX remain
+available throughout the week." Case: `design/RimMandrake/codex_week_spent_2026-12-12.md`. On 2026-12-12 the line was
+read once, when a job started; 17 jobs that were already running spent 84% of what burned after the line, and three
+callers (fresh reads, a job's own subagents, a hand thaw loop) never asked.
+
+Code: `codex_lane.hold_at_line` (called by `step()` at each applied tick, before the lane's own early return, so it
+runs with the lane switched off too), `codex_lane.codex_units` (the reading of the units), the census
+`src/RimMandrake/rimflow/codex_starters.py`. Tests: `selftest_codex_lane.py` (prefix `t_hold_`),
+`selftest_codex_starters.py`.
+
+What happens at the line. The tick of `list_dispatch.py` (Archmagi, every 10 min) reads Codex's answer to `./acct
+can-use codex` (`codex_advice.advice`, the share of the lane, after its one probe when the reading is stale). At NO
+(LINE) it freezes each running Codex unit on both machines (`systemctl --user freeze`, by ssh for SteveDesktop, the call
+of `waiting_starts.systemctl`): `rm-codex-job-*`, `rm-codex-host-*`, and each `rm-codex-lane-*` unit whose job folder
+does not name Gemini. A frozen job keeps its processes, its clone and its work; it uses no Codex while frozen. The
+record of each freeze is written before the call (`codex_lane` state, `line_frozen`), so a crash after the freeze still
+leaves a unit that the lane thaws. At OK it thaws each unit of its own record and no other. A blind answer (could not
+look) changes nothing: frozen units stay frozen, running units run.
+
+How often it freezes and thaws, on the ramped line of now (`Mon 00:00=88 hold; Sun 08:00=10 ramp`, plan rev 39). The
+gate says OK only while the level is over the line (`account_plan.can_use`, `left > line`), and the meter is a whole
+percent. The ramp releases 78 points over 152 hours, one point in about 1.95 hours. A frozen fleet spends nothing, so
+the level stays and the line falls under it after at most about 2 hours: a thaw. Jobs then spend about 1 point in 5 to
+12 minutes (9 to 12 points an hour on 2026-12-12, the case page section 2), and the next tick (10 minutes) freezes
+them. So on a ramp the lane freezes and thaws about once in 2 hours, and Codex is spent at the ramp's pace. On a hold
+step (`88 hold` until Monday) the line does not move, and a job frozen at it stays frozen until the ramp begins. There
+is no pause of its own between a freeze and a thaw. Danger that a pause would guard: a job frozen and thawed many times
+an hour, with a Codex call cut each time. Evidence that the rate stays low without one: the whole-percent meter and the
+ramp's 1.95 hours a point (above), and the tick's 10 minutes bound it to at most 3 freeze-thaw pairs an hour even on a
+reading that flaps. Evidence that a freeze does not lose the job: 12 scan-fix jobs frozen about 2 hours on
+2026-12-12 (12:40 PM to 2:37 PM) were thawed and ended their work (case page section 1).
+
+The starters of Codex work, and whether each asks the line:
+
+| starter | asks the line | how |
+|---|---|---|
+| a Codex lane or whole job (`codex_lane.work`, `run_codex_job.py`) | yes, at its start and at every tick after | `gate()`, `agent_runner.quota_gate`; then `hold_at_line` |
+| the subagents that a running whole job starts (`codex exec`, Codex's own agents) | counted with the job | they run in the job's unit (its cgroup), so the freeze stops them with it; the job's rules (`RULES_WHOLE`) tell it to ask `./acct can-use codex` before it starts one |
+| a fresh read on Codex, on either machine (`fresh_read_beside.codex_call`) | yes, at each call | `codex_advice.gate`; a NO refuses the call (`CodexAtLine`), and the fresh reader goes to its next provider |
+| a thaw by the who-starts-next rule (`waiting_starts.maintain`) | yes, for a Codex unit | at LINE it keeps a Codex unit frozen and keeps its record |
+| the hand loop `thaw_scanfix.sh` (SteveDesktop home folder, outside the repo) | yes | it runs `./acct can-use codex` before each thaw |
+| `gpt_consult.py`, the lane's review | yes | `codex_advice.gate` |
+| a Codex judge (`judge_provider.native_command`), the canon vision check (`canon_check.codex_vision`) | yes, at each call (new) | `codex_advice.gate` |
+| a Tweak's Codex reader (`tweak.provider_read`) | yes, at the call (new) and at the pick | `tweak.provider_allowed` (`account_plan.meter_answer`) |
+| the picture tools (`facing_regen.gen`, `diagonal_front_back.draw`, two mockup scripts) | no: excused | `codex_image.py`; picture calls do not show on the weekly meter (about 1 Mw of 381 on 2026-12-11 to 12, UNMEASURED), and Codex makes all graphics by the user's reservation of 2026-12-07 (`codex_starters.EXCUSED`) |
+
+The census `python3 src/RimMandrake/rimflow/codex_starters.py census` reads the source of `rimflow/` and `Utils/` and
+is red for a function that starts Codex work (an argv of `codex exec`, a call of Dispatch's door `.ask`/`.agent`, an
+argv of `codex_image.py`, a thaw of a unit) when no path into it passes the line: the function itself, or every
+function that calls it, must reach `account_plan.meter_answer` or `agent_runner.quota_gate` in the call graph of
+`work_starters.Graph`. `EXCUSED` names each start that spends no Codex or that a person runs, with its reason; an
+entry that makes no start now is red. On the code before this item (`e287db1f58`) it named 5 starts: the fresh read's
+`codex_call` (two argv), the Codex judge, the canon vision check and the Tweak's Codex reader. "Asks" is reachability:
+a function that calls the gate anywhere asks, whether or not the gate's answer stops the start (DOES NOT SURVIVE of
+`work_starters.py`); so each start fixed here asks at the call itself. The art daemon's picture calls (`artpiped` through
+`imagecall.call`, an argv held in a variable) are not seen.
+
+- **a running codex job is frozen at the line.** At NO, each running Codex unit of both machines is frozen and recorded;
+  a Gemini unit is not. Test: `t_hold_a_running_codex_job_is_frozen_at_the_line`.
+- **a job frozen at the line is thawed over it.** At OK, each unit of the record is thawed and leaves the record; a unit
+  that is gone leaves it too. Test: `t_hold_a_job_frozen_at_the_line_is_thawed_over_it`.
+- **a unit frozen by another is left to it.** A unit that was frozen when the line came (the who-starts-next rule, a
+  person) is not recorded, and the thaw at OK does not touch it. Test: `t_hold_a_unit_frozen_by_another_is_left_to_it`.
+- **a blind reading freezes and thaws nothing.** Test: `t_hold_a_blind_reading_freezes_and_thaws_nothing`.
+- **every codex start asks the line.** The census is green on the tree, and red on a planted start that no path into it
+  asks. Tests: `selftest_codex_starters.py`.
+- **a codex fresh read asks the line itself.** `fresh_read_beside.codex_call` refuses at NO before it starts `codex
+  exec`. Test: `t_a_codex_fresh_read_asks_the_line` in `selftest_fresh_read_beside.py`.
+- **a codex unit is not thawed at the line.** `waiting_starts.maintain` keeps a Codex unit that it froze frozen while
+  the answer is NO. Test: `t_a_codex_unit_is_not_thawed_at_the_line` in `selftest_codex_lane.py`.
+
+DOES NOT SURVIVE:
+- **a-burst-between-two-ticks.** The freeze comes at the next tick, up to 10 minutes (and the tick's own run time) after
+  the level met the line: about 1 to 2 points at the burn of 2026-12-12.
+- **a-tick-that-does-not-run.** With the Workshop tick stopped, nothing freezes; the start gates still hold.
+- **a-job-frozen-past-its-hang-guard.** A whole job frozen longer than the rest of its hang guard (60 h of wall time,
+  `job_clone_return.WHOLE_JOB_HANG_S`) ends at its thaw by that guard; its published units stay landed and its clone
+  is returned with its work (`finish_job`).
+- **a-unit-two-freezers-hold.** A unit that the lane froze at the line and the who-starts-next rule then froze for load
+  is thawed by whichever thaws first.

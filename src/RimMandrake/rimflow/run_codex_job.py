@@ -32,6 +32,8 @@ CODEX orchestrate itself."). Your working folder is {clone}. Read CLAUDE.md of t
   find, and new_machinery_review.py / fresh_reader.py file for what you land.
 - You may start more Codex runs yourself (codex exec) for parts that run in parallel, and ask Gemini for a blind read
   with: agy --print "<prompt>" --dangerously-skip-permissions. Give a blind reader the files, never your verdict.
+  Before each Codex run you start, run ./acct can-use codex in your clone, and start none while it answers NO (Codex is
+  at its leave line). The runs you start live in this job's unit; at the line the pipeline freezes the unit with them.
 - Never start a Claude run: no claude, no detached_helper.py launch, no rimflow spawn. Never tell the Conductor to do a
   step that you can do.
 - The owner's six acts, his holds and ./pipe stops bind you. Never put a game in fullscreen or focus.

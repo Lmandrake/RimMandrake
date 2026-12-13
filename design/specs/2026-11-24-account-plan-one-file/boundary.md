@@ -254,6 +254,11 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   switch, and the hand commands. `./acct --help` shows each command an operator types, what the timed pass does by
   itself, and what to do when it looks wrong; it states no percent and no account name. The skill
   `skills/rimflow-operations` sends the operator to those two and holds no rule of its own.
+- **plan_marks_a_step_ended_at_its_reset.** `./acct plan` prints `(ENDED)` after "ends at the reset of <account>"
+  when that reset (the first reset of the account after the step's `from`, `Env.first_reset_after`) is at or before now,
+  as it does for a step with a calendar end. Case: the plan listed `codex.T29` ("use codex until 0% left") with no mark
+  after the reset that ended it, and Operations read it as in force in 8 alarm notes of 2026-12-11 to 2026-12-13
+  (`design/RimMandrake/codex_week_spent_2026-12-12.md` section 2). A reset that is not measured prints no mark.
 
 ### Burn Mode and the measures
 
