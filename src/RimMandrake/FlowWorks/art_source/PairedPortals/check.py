@@ -31,7 +31,14 @@ def check(root, candidates=False):
         a = np.asarray(im)[..., 3]
         h, w = a.shape
         # Ignore the saddle and feet; a lattice can cross the middle of a bay.
-        gap = float((a[int(h*.25):int(h*.8), int(w*.3):int(w*.7)] < 32).mean())
+        open_pixels = bay_pixels = 0
+        for row in a[int(h*.25):int(h*.8)]:
+            opaque = np.flatnonzero(row >= 128)
+            if len(opaque):
+                bay = row[opaque[0]:opaque[-1]+1]
+                open_pixels += int(np.count_nonzero(bay < 32))
+                bay_pixels += bay.size
+        gap = open_pixels / max(1, bay_pixels)
         rows = np.flatnonzero(a[:,w//2] >= 128)
         seat_row = float(rows[0]/h) if len(rows) else -1
         seat = .04 <= seat_row <= .06

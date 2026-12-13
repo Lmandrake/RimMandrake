@@ -11,6 +11,14 @@ from PIL import Image
 from check import ASSETS, HERE, TEX
 
 
+def seat_fraction(im, key):
+    alpha = np.asarray(im)[..., 3]
+    rows = np.flatnonzero(alpha[:, im.width // 2] >= 128)
+    if not len(rows):
+        raise ValueError(f"{key}: no opaque center cable seat")
+    return rows[0] / im.height
+
+
 def main():
     generated = json.loads((HERE / "generation.json").read_text())["assets"]
     for folder in ("raw", "before", "candidates"):
@@ -28,8 +36,7 @@ def main():
         im = im.crop((int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1)))
         # Pillow's RGBa mode resamples premultiplied colour, avoiding dark fringes.
         im = im.convert("RGBa").resize(size, Image.Resampling.BOX).convert("RGBA")
-        a = np.asarray(im)[..., 3]
-        seat = int(np.where(a[:, size[0]//2] >= 128)[0][0]) / size[1]
+        seat = seat_fraction(im, key)
         # Register a shallow saddle by adding transparent headroom, keeping the
         # foot on the bottom row. PrintEnd puts the cable at 4–6% below the
         # canvas top. This moves the whole drawing; it changes no tower detail.
@@ -38,8 +45,6 @@ def main():
             body = im.convert("RGBa").resize((size[0],size[1]-margin), Image.Resampling.BOX).convert("RGBA")
             im = Image.new("RGBA", size)
             im.alpha_composite(body,(0,margin))
-            a = np.asarray(im)[..., 3]
-            seat = int(np.where(a[:, size[0]//2] >= 128)[0][0]) / size[1]
         # A flared foot can occupy both lower canvas corners after trimming.
         # Retain a one-pixel transparent side margin so the standard validator
         # can distinguish the feet from a baked opaque background.
@@ -47,6 +52,9 @@ def main():
             body = im.convert("RGBa").resize((size[0]-2,size[1]), Image.Resampling.BOX).convert("RGBA")
             im = Image.new("RGBA",size)
             im.alpha_composite(body,(1,0))
+        seat = seat_fraction(im, key)
+        if not .04 <= seat <= .06:
+            raise ValueError(f"{key}: center cable seat is {seat:.4f}, expected .04..06")
         im.save(HERE / "candidates" / (key + ".png"))
         print(f"{key}: {size}, centre saddle first opaque row={seat:.4f}")
 

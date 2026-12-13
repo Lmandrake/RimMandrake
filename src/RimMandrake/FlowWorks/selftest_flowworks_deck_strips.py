@@ -16,7 +16,8 @@ are what the game draws.
 3. The C# piece chooser, strip turn, cable sag, hanger places and jetty cable targets (RM_DeckArt.cs RM_DeckArtMath) agree
    with this file's mirror on every length 1..8 and every direction.
 
-Can-fail: --canfail swaps one installed piece's bytes and one extension number in memory and must FAIL.
+Can-fail: --canfail plants a wrong piece hash and a wrong extension number in separate checks.
+Each must report its own mismatch.
     python3 src/RimMandrake/FlowWorks/selftest_flowworks_deck_strips.py [--canfail]
 """
 from __future__ import annotations
@@ -126,7 +127,7 @@ def want_ext(key):
     }
 
 
-def check(canfail=False):
+def check(*, plant=None):
     fails = []
     # 1. bytes
     first = True
@@ -146,7 +147,7 @@ def check(canfail=False):
                 fails.append("not installed: %s" % os.path.relpath(inst, HERE))
                 continue
             h = sha(inst)
-            if canfail and first:
+            if plant == "hash" and first:
                 h = "0" * 64
                 first = False
             if h != sha(src):
@@ -185,7 +186,7 @@ def check(canfail=False):
             want["cableThick"] = LATER_CABLE[style][1]
         for k, v in want.items():
             got = e.findtext(k)
-            if canfail and style.endswith("Futuristic") and k == "sagLow":
+            if plant == "geometry" and style.endswith("Futuristic") and k == "sagLow":
                 got = "0.5"
             if isinstance(v, bool):
                 ok = (got or "false").strip().lower() == str(v).lower()
@@ -226,13 +227,22 @@ def check(canfail=False):
 
 
 def main():
-    canfail = "--canfail" in sys.argv
-    fails = check(canfail)
+    if "--canfail" in sys.argv:
+        ok = True
+        for plant, expected in (
+            ("hash", "Textures/" + R + "Industrial/RM_SuspensionJetty_Steel_Strip_root.png differs from his pick "),
+            ("geometry", "RM_SuspensionDeck_Steel_Futuristic: sagLow is '0.5',"),
+        ):
+            fails = check(plant=plant)
+            for failure in fails:
+                print("FAIL", failure)
+            caught = len(fails) == 1 and fails[0].replace(os.sep, "/").startswith(expected)
+            print("CANFAIL", plant, "OK (failed as planted)" if caught else "BROKEN (expected the planted mismatch)")
+            ok &= caught
+        return 0 if ok else 1
+    fails = check()
     for f in fails:
         print("FAIL", f)
-    if canfail:
-        print("CANFAIL", "OK (failed as planted)" if fails else "BROKEN (passed with planted faults)")
-        return 0 if fails else 1
     print("PASS selftest_flowworks_deck_strips" if not fails else "FAIL selftest_flowworks_deck_strips (%d)" % len(fails))
     return 1 if fails else 0
 
