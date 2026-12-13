@@ -291,6 +291,23 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(game.state['fires'], [])
         self.assertEqual(record['scenes']['quiet']['null_after_load']['state'], 'PASS')
 
+    def test_visit_checks_the_null_interval_between_scenes(self):
+        class BetweenSceneFireGame(Game):
+            def load(self, save):
+                super().load(save)
+                self.state = census()
+
+            def advance(self, ticks):
+                super().advance(ticks)
+                if sum(call[0] == 'load' for call in self.calls) == 2:
+                    self.state['fires'] = ['between_visit_fire']
+
+        record = R.rehearse(Game(), spec(), 'same')
+        game = BetweenSceneFireGame()
+        with self.assertRaisesRegex(R.RangeFault, 'SITE:.*between_visit_fire'):
+            R.visit(game, spec(), 'same', record)
+        self.assertEqual([c for c in game.calls if c[0] == 'read'], [('read', 'quiet')])
+
     def test_visit_checks_its_final_restore(self):
         class OpeningFireGame(Game):
             def load(self, save):

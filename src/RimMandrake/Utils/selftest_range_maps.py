@@ -299,6 +299,21 @@ class LiveMapProtocol(unittest.TestCase):
         fresh.module=lambda scene:SimpleNamespace(read=forbidden_unowned)
         with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
         self.assertFalse(any(c[0]=='jawa/set_current_map' and c[1].get('mapId')==0 for c in session.calls))
+        # The native ID can still resolve after substitution. Check that even
+        # an inactive original is verified before the game arms its controls.
+        fresh.module=original_module
+        auxiliary_id=out['saved']['maps']['weather__heading']['mapId']
+        original_tile=session.maps[auxiliary_id]['tile']
+        session.maps[auxiliary_id]['tile']=original_tile+1
+        session.calls=[]
+        with patch.dict(os.environ,ENV),self.assertRaisesRegex(R.RangeFault,'identity changed'):
+            R.visit(fresh,spec,'same',out)
+        load_index=next(i for i,c in enumerate(session.calls) if c[0]=='load')
+        self.assertFalse(any(c[0]=='read' or
+                             (c[0] in ('jawa/calm_profile','jawa/range_environment') and c[1].get('action')=='arm')
+                             for c in session.calls[load_index+1:]),session.calls)
+        session.maps[auxiliary_id]['tile']=original_tile
+
         # Losing an inactive auxiliary original refuses before a scene reads.
         fresh.module=original_module
         session.calls=[];session.maps.pop(out['saved']['maps']['weather__heading']['mapId'])

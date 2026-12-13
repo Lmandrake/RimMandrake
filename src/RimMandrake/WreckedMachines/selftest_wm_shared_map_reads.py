@@ -13,6 +13,7 @@ The dangers it guards (ArchBig rehearsal 2026-12-13, the scene's bar repair_on_t
 Cases (each also shown red on a planted fault in a copy of validation.py, below):
   carried_own_site     _carried_forms asks list_things for MinifiedThing in the run's _site rect
   no_map_wide_carried  the chains of the scene that uninstall list no carried form map-wide
+  installs_own_wreck   the ground-repair chain orders the install of its own carried wreck on a shared map
   race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
   both_at_stage        each repair is cancelled once, at its own stage, in the order the stages came
   never_names_level    a stage never seen raises UNMEASURED naming the wreck, its last line and its level
@@ -22,6 +23,8 @@ import inspect
 import os
 import sys
 import tempfile
+from contextlib import contextmanager
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -61,6 +64,40 @@ class Fake(object):
         raise AssertionError("an unexpected bridge call: %s %s" % (tool, args))
 
 
+class SharedMap(Fake):
+    session = object()
+
+    @contextmanager
+    def component(self, name):
+        self.component_name = name
+        yield
+
+    def _guard(self):
+        return self.component_name in ('start_repair_needs_ground', 'carried_onto_factory_floor')
+
+    def bridge_call(self, tool, **args):
+        self.calls.append((tool, args))
+        if tool == 'jawa/list_things':
+            if args.get('defName') == 'MinifiedThing':
+                own = dict(id='OwnWreck', label='Wrecked smelter')
+                foreign = dict(id='OtherBayWreck', label='Wrecked smelter')
+                return {'things': [own] if args.get('rect') == '170,70,60,60' else [foreign, own]}
+            return {'things': [dict(id='InstalledSmelter', defName='RM_WM_Smelter', **{'def': 'RM_WM_Smelter'})]}
+        if tool in ('jawa/research_finish_project', 'jawa/install_blueprint'):
+            return {'success': True}
+        raise AssertionError('unexpected shared-map call: %s %s' % (tool, args))
+
+
+def ground_repair_install(mod):
+    game = SharedMap()
+    with patch.multiple(mod, _start=lambda *a: {}, _researched=lambda *a: True,
+                        _finish_first=lambda *a: None, _ground_wreck=lambda *a, **k: 'Wreck',
+                        _floor=lambda *a: None, _items=lambda *a: None, _colonist=lambda *a: 'Pawn',
+                        _designate=lambda *a: None, _repair_order=lambda *a: (True, True, '', None)):
+        mod.scene_repair_needs_ground(game)
+    return [args['thing'] for tool, args in game.calls if tool == 'jawa/install_blueprint']
+
+
 def checks(mod):
     """[(name, ok, reading)] of every case against the module `mod`."""
     out = []
@@ -72,6 +109,9 @@ def checks(mod):
 
     wide = [name for name in CHAINS if '"MinifiedThing"' in inspect.getsource(getattr(mod, name))]
     out.append(("no_map_wide_carried", not wide, "map-wide carried forms in %s" % wide))
+
+    installed = ground_repair_install(mod)
+    out.append(("installs_own_wreck", installed == ['OwnWreck'], "ordered %s" % installed))
 
     # w1 gets its first steel at tick 3000; w2 works 500..900 and is done (Kludged, phase none) at 1000
     timeline = {"w1": [(3000, "delivering", "Steel:30", "Wrecked")],
@@ -106,6 +146,9 @@ PLANTS = [
     ("repair_needs_ground lists map-wide again",
      '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
      '                mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or [{}])[0].get("id")'),
+    ("repair_needs_ground delegates to a map-wide lookup",
+     '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
+     '                mini = next((r_.get("id") for r_ in _counted_forms(t) if "Wrecked" in str(r_)), None)'),
     ("only the first awaited repair is watched", "        for want, wid in list(left):", "        for want, wid in list(left)[:1]:"),
     ("a cancelled repair stays awaited", "                left.remove((want, wid))\n", ""),
     ("the never-seen message drops the level", "last %s, level %s", "last %s%.0s"),
@@ -126,11 +169,17 @@ def main():
             continue
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "validation_planted.py")
-            open(p, "w", encoding="utf-8").write(src.replace(old, new))
+            planted = src.replace(old, new)
+            if label == "repair_needs_ground delegates to a map-wide lookup":
+                planted += ('\ndef _counted_forms(t):\n'
+                            '    return t.bridge_call("jawa/list_things", defName="MinifiedThing")["things"]\n')
+            open(p, "w", encoding="utf-8").write(planted)
             try:
                 red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
+        if label == "repair_needs_ground delegates to a map-wide lookup" and red != ["installs_own_wreck"]:
+            red = []
         print("%s  plant %-42s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1
     print("selftest_wm_shared_map_reads: %s" % ("FAIL" if bad else "PASS"))
