@@ -160,6 +160,36 @@ def runtime_mod_list(game):
         client.close()
 
 
+def put_back_standalone_settings(game):
+    """Before the range's session opens: settings written outside a session (a chain run by hand, a probe) leave entries
+    in the game's deviation record, and the record then belongs to 'standalone settings': every settings write of the
+    range's session is refused NOT_THE_DRIVER, so each foil of the scenes reads UNMEASURED (measured 2026-12-12 on
+    ArchSmall: five foils of a 17-minute diagnostic rehearsal; ArchBig the same morning). The entries are put back
+    (jawa/mod_settings_field action=revert: each field returns to its value before the standalone write), and the
+    record must then read empty. A record that cannot be read is left to the session, which names it."""
+    import scene
+    _, _, letter = scene._game_key(game)
+    import scene_world
+    world = scene.WORLD or scene_world.RealWorld()
+    client = world.connect(letter)
+    try:
+        out = client.call('jawa/mod_settings_field', {'action': 'deviations'})
+        if not isinstance(out, dict) or out.get('success') is not True:
+            return
+        entries = (out.get('deviation') or {}).get('entries') or []
+        if not entries:
+            return
+        back = client.call('jawa/mod_settings_field', {'action': 'revert'})
+        left = (back.get('deviation') or {}).get('entries') if isinstance(back, dict) else None
+        if not isinstance(back, dict) or back.get('success') is not True or left != []:
+            raise R.RangeFault('standalone settings writes stand in the deviation record and could not be put back: '
+                               + json.dumps(back, default=str)[:300])  # cut-ok: a message that a person reads
+        print('NOTE put back %d standalone settings write(s) before the range opened: %s' % (
+            len(entries), ', '.join(sorted({str(e.get('target')) for e in entries}))[:300]), flush=True)  # cut-ok: a note that a person reads
+    finally:
+        client.close()
+
+
 def def_census(call, spec):
     names = sorted(set(spec.get('defs', [])) | {'TerrainDef/Granite_Rough', 'ThingDef/Wall', 'ThingDef/BlocksGranite'})
     values = []
@@ -189,17 +219,37 @@ def needs_rebuild(previous, current, loaded):
             or not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded)
 
 
-def stage_has_room(meta, save, size):
+def save_mod_ids(save):
+    """-> the package ids a RimWorld save records in its header (lower case), or None when the header holds no list."""
+    import re
+    with open(save, 'rb') as f:
+        head = f.read(262144).decode('utf-8', 'replace')
+    block = re.search(r'<modIds>(.*?)</modIds>', head, re.S)
+    if not block:
+        return None
+    return [x.strip().lower() for x in re.findall(r'<li>([^<]*)</li>', block.group(1))]
+
+
+def stage_has_room(meta, save, size, active=None):
+    """The empty stage save can be reused: it exists, its record has room, and, when `active` (the loaded list's package
+    ids) is given, every mod that the save records is loaded. The stage record is one for the machine and each game keeps
+    its own Saves, so a save made under another list passes the record: its load is then refused (measured 2026-12-12,
+    ArchSmall, RM_Range_DirectSun_EMPTY: '10 mod(s) recorded by the save are not currently active')."""
     try:
         import scene_stations
         stage = json.loads(Path(meta).read_text())
-        return (Path(save).is_file() and stage.get('schema') == scene_stations.SCHEMA and stage.get('kind') == 'settlement'
-                and len(stage.get('size', [])) == 2 and all(type(n) is int and n >= size for n in stage['size']))
+        if not (Path(save).is_file() and stage.get('schema') == scene_stations.SCHEMA and stage.get('kind') == 'settlement'
+                and len(stage.get('size', [])) == 2 and all(type(n) is int and n >= size for n in stage['size'])):
+            return False
+        if active is None:
+            return True
+        recorded = save_mod_ids(save)
+        return recorded is not None and set(recorded) <= {str(x).lower() for x in active}
     except (OSError, ValueError, TypeError):
         return False
 
 
-def empty_stage_reusable(game, save, size):
+def empty_stage_reusable(game, save, size, active=None):
     import game_instance
     import game_paths
     import rmpaths
@@ -209,7 +259,7 @@ def empty_stage_reusable(game, save, size):
     fixture = Path(native).parent.parent / 'Saves' / (save + '.rws')
     root = rmpaths.rm_win if os.name == 'nt' else rmpaths.rm_str
     meta = Path(root('scratch', 'scene_stages', 'made', save + '.json'))
-    return stage_has_room(meta, fixture, size)
+    return stage_has_room(meta, fixture, size, active=active)
 
 
 def record_path(mod):
@@ -815,6 +865,8 @@ def main(argv=None):
         import scene
         previous = json.loads(read_path.read_text()) if read_path.exists() else None
         loaded = runtime_mod_list(args.game)
+        if args.verb in ('rehearse', 'visit', 'plant-fire'):
+            put_back_standalone_settings(args.game)
         fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
         empty_save = 'RM_Range_' + args.mod + '_EMPTY'
         if not fresh:
@@ -833,7 +885,7 @@ def main(argv=None):
             bays = M.layout(spec)
             size = max(max(slot['size']) for slot in spec['maps']) if spec.get('maps') else max(
                 max(b['rect'][0]+b['rect'][2]+b['firebreak'],b['rect'][1]+b['rect'][3]+b['firebreak']) for b in bays)+R.FIREBREAK
-            if not empty_stage_reusable(args.game, empty_save, size) and stage_map.outer(
+            if not empty_stage_reusable(args.game, empty_save, size, active=loaded.get('packages')) and stage_map.outer(
                     ['make', args.game, '--kind', 'settlement', '--size', str(size), '--save', empty_save]):
                 raise R.RangeFault('the empty stage map could not be made')
         base = empty_save if fresh else previous['save']

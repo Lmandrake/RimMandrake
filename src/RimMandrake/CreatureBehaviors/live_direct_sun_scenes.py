@@ -87,6 +87,9 @@ E_MID = (25.0, 45.0)         # the settings camp: lees two to four cells long be
 # cast is full to 0.75 of its length, RM_SunHeatMath.CastInto); at E_HIGH a wall throws no lee at all (DirectSun visit 1,
 # Steve2 2026-12-11: lee exposure read 1.00 on sand and on paving at E 74.5)
 E_LEE = (25.0, 35.0)
+# the bulk scene's low tile: the massif's band is 14 x cot E - 5 cells past its edge (RM_MountainShadeMath: the peak, 14,
+# stands five cells in), 56 cells at E 13 and 83 at E 9, and the scene reads it on a 60-cell ray inside a 120-cell map
+E_BAND_LOW = (12.0, 20.0)
 E_UPPER = (32.0, 42.0)       # the camp's second hot tile, not the mid one's: hot open sun (55 x sin 32 = 29 C) and a
                              # massif band of 4+ cells (at E 45-60 the band read 3: DirectSun rehearsal on Steve1 2026-12-12)
 # The tiles of maps a scene never takes, generates on or drops: on the quiet range, the range's map and the green room
@@ -948,9 +951,21 @@ if Suite is not None:
                     jobs[pid].append(str(p.get("job") or p.get("curJob") or p.get("jobDef")))
                     cells[pid].append((p.get("x"), p.get("z")))
         dashed = sorted(i for i in ids if any("RM_ShadeDash" in j for j in jobs[i]))
+        # what a run with no dash saw, for its refusal: each animal's job defs and givers in order of first sight, its
+        # distinct jobs (its thinks) and its first and last cell
+        seen = {}
+        for i in ids:
+            names = []
+            for j in jobs[i]:
+                m = re.search(r"'def': '([^']+)'(?:.*?'giver': '([^']+)')?", j)
+                nm = "%s%s" % (m.group(1), "/" + m.group(2) if m.group(2) else "") if m else j[:40]
+                if nm not in names:
+                    names.append(nm)
+            seen[i] = {"jobs": names, "thinks": len(set(jobs[i])), "from": cells[i][:1], "to": cells[i][-1:]}
         for i in ids:   # the herd leaves with the fixture: a vanished pawn is no corpse in the next read
             call(s, "jawa/pawn_force_incapacitate", pawn=i, action="vanish")
-        return {"dashed": dashed, "samples": sum(len(v) for v in jobs.values()), "jobs": {i: sorted(set(v)) for i, v in jobs.items()}}
+        return {"dashed": dashed, "samples": sum(len(v) for v in jobs.values()), "jobs": {i: sorted(set(v)) for i, v in jobs.items()},
+                "seen": seen}
 
     HOT_HERDS = ("Dromedary", "Deer", "Alpaca", "Muffalo")   # most heat-hardy first; Muffalo is the cold-adapted one
 
@@ -1209,6 +1224,18 @@ if Suite is not None:
             run += 1
         return run, pts, rows
 
+    def band_run(s, origin, sdir, what, limit=60):
+        """lee_run of a mountain band, with its site asserted: the band ends inside the ray and not at another roof. A
+        band that ends at a roof or at the ray's end is not a band's length (UNMEASURED, the site). A band of no cells
+        in front of the mass's own rock lee is a reading: the mountain layer is off or dead. -> (length, the ray's
+        cells, their rows)."""
+        n, pts, rows = lee_run(s, origin, sdir, limit=limit, cause_substr="mountain")
+        need(n < len(pts), "%s: the band is cut by the end of the %d-cell ray, not by open sun" % (what, len(pts)))
+        cause = (rows.get(pts[n]) or {}).get("cause")
+        need(cause not in ("roof", "indoors"), "%s: the band is cut after %d cells at %s by '%s', not by open sun" % (
+            what, n, pts[n], cause))
+        return n, pts, rows
+
     def rect_exit(rect, sdir, sign=1):
         """From the centre of rect (x, z, w, h), stepping along sign x sdir: -> (the last cell inside, the first outside)."""
         x, z, w, h = rect
@@ -1219,6 +1246,21 @@ if Suite is not None:
                 return last, cell
             last = cell
         return last, last
+
+    def massif_ridge_rects(ax, az, sdir):
+        """-> ((x, z, 16, 16), (x, z, w, h)): the massif and the ridge in the 70 x 70 arena at (ax, az), for a sun whose
+        shadows fall along sdir. The massif stands at the arena's up-sun end. The ridge stands across the sun from it,
+        never down-sun of it, and the sun crosses the ridge's three cells. Under a sun along x: the ridge 3 x 12 in the
+        massif's columns at the arena's other end in z. Under a sun along z that place is 22 cells down-sun of the
+        massif, inside a low sun's band (51 cells at E 14: the band read 22 cells, then the ridge's 'roof', and the
+        colonist past the band stood on the ridge; DirectSun rehearsal on ArchSmall 2026-12-12, shadowDir (-0.01, 1.0)),
+        so there the ridge is the same layout with x and z changed over: 12 x 3."""
+        dx, dz = sdir
+        mx = ax + (6 if dx >= 0 else 48)
+        mz = az + (8 if dz >= 0 else 44)
+        if abs(dx) >= abs(dz):
+            return (mx, mz, 16, 16), (ax + (6 if dx >= 0 else 56), az + (46 if dz >= 0 else 10), 3, 12)
+        return (mx, mz, 16, 16), (ax + (46 if dx >= 0 else 10), az + (8 if dz >= 0 else 56), 12, 3)
 
     def stage_massif_and_ridge(s, e_band, biome="Desert", avoid=()):
         """On a mountainous map in e_band: a 70x70 arena cleared of the map's own rock, roof and plants; in it a 16x16
@@ -1242,15 +1284,11 @@ if Suite is not None:
         d = call(s, "jawa/destroy_batch", rects=arena, categories="Plant")
         need(d.get("success") is not False, "the arena could not be cleared: %s" % json.dumps(d)[:200])
         call(s, "jawa/set_terrain_batch", ops="Soil:" + arena)
-        dx, dz = sdir
-        mx = ax + (6 if dx >= 0 else 48)
-        mz = az + (8 if dz >= 0 else 44)
-        rx = ax + (6 if dx >= 0 else 56)
-        rz = az + (46 if dz >= 0 else 10)
+        (mx, mz, _, _), (rx, rz, rw, rh) = massif_ridge_rects(ax, az, sdir)
         rock = ["Sandstone:%d,%d" % (x, z) for x in range(mx, mx + 16) for z in range(mz, mz + 16)]
-        rock += ["Sandstone:%d,%d" % (x, z) for x in range(rx, rx + 3) for z in range(rz, rz + 12)]
+        rock += ["Sandstone:%d,%d" % (x, z) for x in range(rx, rx + rw) for z in range(rz, rz + rh)]
         b0 = call(s, "jawa/build_batch", ops=";".join(rock))
-        r1 = call(s, "jawa/set_roof_batch", ops="RoofRockThick:%d,%d,16,16;RoofRockThin:%d,%d,3,12" % (mx, mz, rx, rz))
+        r1 = call(s, "jawa/set_roof_batch", ops="RoofRockThick:%d,%d,16,16;RoofRockThin:%d,%d,%d,%d" % (mx, mz, rx, rz, rw, rh))
         need(b0.get("success") and r1.get("success"), "mountain staging failed: rock %s roof %s" % (
             b0.get("success"), r1.get("success")))
         looked(A.advance, s, RECOMPUTE)
@@ -1266,13 +1304,13 @@ if Suite is not None:
         ops_str = str(chk.get("ops") or "")
         need("RoofRockThick" in ops_str and "RoofRockThin" in ops_str, "staged mountain roofs not read back: %s" % ops_str[:160])
         m_edge, _ = rect_exit((mx, mz, 16, 16), sdir)
-        r_edge, _ = rect_exit((rx, rz, 3, 12), sdir)
+        r_edge, _ = rect_exit((rx, rz, rw, rh), sdir)
         _, m_upsun = rect_exit((mx, mz, 16, 16), sdir, sign=-1)
         # the site is asserted: the first cell past each edge is open ground in the band, never 'indoors' or a roof
         _, past = sun(s, [ray_cells(m_edge, sdir, 1)[0], ray_cells(r_edge, sdir, 1)[0]])
         bad = [(c, r.get("cause")) for c, r in past.items() if r.get("cause") in ("indoors", "roof")]
         need(not bad, "the ground past the massif or ridge is not open: %s" % bad)
-        return {"E": e, "dir": sdir, "massif_rect": (mx, mz, 16, 16), "ridge_rect": (rx, rz, 3, 12),
+        return {"E": e, "dir": sdir, "massif_rect": (mx, mz, 16, 16), "ridge_rect": (rx, rz, rw, rh),
                 "m_edge": m_edge, "r_edge": r_edge, "m_upsun": m_upsun, "outcrop": (ox, oz), "wall": (wx, wz),
                 "arena": (ax, az, 70, 70)}
 
@@ -1337,6 +1375,41 @@ if Suite is not None:
                 return got
             first = first or bad
         need(False, "%s: no shift of the layout lies in open sun (unshifted: %s)" % (what, first))
+
+    # the camp's tent stands at most this many cells across the sun from the band's crop cell. The band's rim lies 8 to
+    # 11 cells across the sun from that cell (the massif is 16 wide; 11 under a diagonal sun), and a herd hops at most
+    # maxDashCells, 24 (RM_SunHeatExtension), from a rim cell to its landing
+    CAMP_REACH = 19
+
+    def camp_shade_sites(s, st, c_band, c_open, what):
+        """-> (tent, tree, wall): the camp's shade, across the sun from the band's crop cell and within a herd's reach of
+        the band, on cells that read open sun: the first of 13, 15, 17 and 19 cells to either side, level with the crop
+        cell or a few cells along the sun. At fixed arena offsets the tent stood 27 cells and more from the band's rim
+        under a sun along z, past the dash cap, and the herd in the band rested ('mid_hot: no hot-tile herd dash
+        observed', DirectSun rehearsals on ArchSmall 2026-12-12). The tree stands 6 cells past the tent, the wall
+        between them 6 cells down-sun, so its lee falls away from both. UNMEASURED (the site) when no place is open."""
+        ax, az, aw, ah = st["arena"]
+        dx, dz = st["dir"]
+        m = math.hypot(dx, dz) or 1.0
+        u, p = (dx / m, dz / m), (-dz / m, dx / m)
+        at = lambda k, a: (int(round(c_band[0] + p[0] * k + u[0] * a)), int(round(c_band[1] + p[1] * k + u[1] * a)))  # noqa: E731
+        keep_off = near_cells([c_band, c_open], 6)
+        first = None
+        for along in (0, 4, 8, -3):
+            for k in range(13, CAMP_REACH + 1, 2):
+                for side in (1, -1):
+                    tent, tree, wall = at(side * k, along), at(side * (k + 6), along), at(side * (k + 3), along + 6)
+                    cells = footprint3(tent) | {tree, wall}
+                    if any(not (ax + 3 <= c[0] <= ax + aw - 4 and az + 3 <= c[1] <= az + ah - 4) or c in keep_off for c in cells):
+                        continue
+                    rows = sun(s, sorted(cells))[1]
+                    bad = [(c, (rows.get(c) or {}).get("cause")) for c in sorted(cells)
+                           if c not in rows or rows[c].get("shade") or rows[c].get("cause")]
+                    if not bad:
+                        return tent, tree, wall
+                    first = first or bad
+        need(False, "%s: no place within %d cells across the sun of the band's crop cell %s lies in open sun on the arena "
+                    "(first tried: %s)" % (what, CAMP_REACH, c_band, first))
 
     def need_open_grows(rate, what, lines=None):
         """UNMEASURED when the crop in open sun does not grow (rate 0: resting at local night, or the tile too hot or cold
@@ -1574,11 +1647,11 @@ if Suite is not None:
         got = {}
         with t.component("start_small_list"):
             assert_small_list(s)
-        for tag, band in (("mid", E_MID), ("low", E_LOW)):
+        for tag, band in (("mid", E_MID), ("low", E_BAND_LOW)):
             with t.component("mountain_bands_%s" % tag):
                 st = stage_massif_and_ridge(s, band)
-                m_len, m_pts, m_rows = lee_run(s, st["m_edge"], st["dir"], limit=60, cause_substr="mountain")
-                r_len, _, _ = lee_run(s, st["r_edge"], st["dir"], limit=60, cause_substr="mountain")
+                m_len, m_pts, m_rows = band_run(s, st["m_edge"], st["dir"], "%s: massif" % tag)
+                r_len, _, _ = band_run(s, st["r_edge"], st["dir"], "%s: ridge" % tag)
                 o_len, _, o_rows = lee_run(s, st["outcrop"], st["dir"], limit=20)
                 w_len, _, _ = lee_run(s, st["wall"], st["dir"], limit=20)
                 _, uprows = sun(s, [st["m_upsun"]])
@@ -1590,8 +1663,11 @@ if Suite is not None:
                     fail("%s: massif band (%d) not longer than ridge band (%d)" % (tag, m_len, r_len))
                 if o_len != w_len or "mountain" in str((o_rows.get(ray_cells(st["outcrop"], st["dir"], 1)[0]) or {}).get("cause") or "").lower():
                     fail("%s: unroofed outcrop lee (%d) differs from wall (%d) or reads mountain cause" % (tag, o_len, w_len))
-                # Colonist in massif band vs past its edge
-                past = m_pts[min(m_len, len(m_pts) - 1)]
+                # Colonist in massif band vs past its edge, in open sun (the site is asserted)
+                past = m_pts[m_len]
+                p_row = m_rows.get(past) or {}
+                need(not (p_row.get("shade") or p_row.get("cause")), "%s: the cell past the massif's band, %s, is not open sun: %s" % (
+                    tag, past, p_row.get("cause") or "shade %s" % p_row.get("shade")))
                 p_in, p_out = adult(s, m_pts[0]), adult(s, past)
                 oi, oo = offset(s, p_in), offset(s, p_out)
                 need(oi is not None and oo is not None and oo > 0.5, "%s: band colonist offsets unreadable (%s, %s)" % (tag, oi, oo))
@@ -1779,9 +1855,23 @@ if Suite is not None:
                 need_clear_of_rock(st, [w1, lee1, w2, lee2, tent, tree, open_c, lamp_open])
                 need_open_sun(s, [w1, lee1, w2, lee2, tent, tree, open_c, lamp_open], "%s crops" % tag)
                 lamp_cs = [(lee2[0], lee2[1] + 1), (lamp_open[0], lamp_open[1] + 1)]
-                call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d;SunLamp:%d,%d" % (
-                    (caster,) + w1 + (caster,) + w2 + tent + lamp_cs[0] + lamp_cs[1]), stuff="Steel", faction="player")
+                call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d" % (
+                    (caster,) + w1 + (caster,) + w2 + tent), stuff="Steel", faction="player")
                 call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
+                looked(A.advance, s, RECOMPUTE)
+                # Verify glow grid is untouched by cast shade (R_glow_untouched), before any lamp stands: a lit sun lamp
+                # lights the ground 14 cells around it above a low sun's sky glow, and the lamp row's lamp stands 10 cells
+                # from this lee cell ('low: glow grid differs in wall lee (0.500 vs open 0.303)', DirectSun rehearsals on
+                # ArchSmall 2026-12-12)
+                _, lee_row = sun(s, [lee1])
+                need((lee_row.get(lee1) or {}).get("shade"), "%s: the first caster's lee cell %s reads no shade" % (tag, lee1))
+                g_open, g_lee = ground_glow(s, open_c), ground_glow(s, lee1)
+                need(g_open is not None and g_lee is not None, "%s: glow grid unreadable" % tag)
+                t._record("%s glow before the lamps: lee %.3f open %.3f" % (tag, g_lee, g_open), [g_lee, g_open])
+                if abs(g_open - g_lee) > 0.02:
+                    fail("%s: glow grid differs in wall lee (%.3f vs open %.3f)" % (tag, g_lee, g_open))
+                call(s, "jawa/build_batch", ops="SunLamp:%d,%d;SunLamp:%d,%d" % (lamp_cs[0] + lamp_cs[1]), stuff="Steel",
+                     faction="player")
                 # the lamps are lit: no generator stands in the scene, so their power is switched on and read back (unlit,
                 # the lamp row grew at the lee's 16 % against the open's 40 %: DirectSun rehearsal on Steve1 2026-12-12)
                 lamps = call(s, "jawa/list_things", defName="SunLamp", limit=10).get("things") or []
@@ -1792,12 +1882,6 @@ if Suite is not None:
                     lit = call(s, "jawa/power_net", thing=lamp_id, forcePowerOn=True)
                     need(lit.get("powerOnAfter") is True, "%s: the sun lamp could not be lit: %s" % (tag, json.dumps(lit)[:200]))
                     lamp_ids.append(lamp_id)
-                looked(A.advance, s, RECOMPUTE)
-                # Verify glow grid is untouched by cast shade (R_glow_untouched)
-                g_open, g_lee = ground_glow(s, open_c), ground_glow(s, lee1)
-                need(g_open is not None and g_lee is not None, "%s: glow grid unreadable" % tag)
-                if abs(g_open - g_lee) > 0.02:
-                    fail("%s: glow grid differs in wall lee (%.3f vs open %.3f)" % (tag, g_lee, g_open))
                 # Sow rice and devilstrand (highest vanilla min growth light) across all cells. None under the shade tent:
                 # the tent is a building, and the game sows no plant under a building, so a player has no tent-shaded
                 # crop (DirectSun rehearsal on Steve1 2026-12-12: 'missing sown plants: tent'); the tent stays a caster.
@@ -2176,11 +2260,9 @@ if Suite is not None:
             lit = set(open_cells(s, past))
             c_open = next((c for c in past if c in lit), None)
             need(c_open is not None, "%s: no open-sun cell on the arena past the band or up-sun of the massif" % tag)
-            # the tent, tree and wall keep clear of both crop cells, so that neither stands under them or in their lee
-            g = open_layout(s, st, {"tent": (50, 50), "tree": (56, 50), "wall": (50, 56)},
-                            lambda g: footprint3(g["tent"]) | {g["tree"], g["wall"]}, "%s camp" % tag,
-                            avoid=near_cells([c_band, c_open], 6))
-            c_tent, c_tree, c_wall = g["tent"], g["tree"], g["wall"]
+            # the tent, tree and wall keep clear of both crop cells, so that neither stands under them or in their lee,
+            # and stand within a herd's reach of the band (camp_shade_sites)
+            c_tent, c_tree, c_wall = camp_shade_sites(s, st, c_band, c_open, "%s camp" % tag)
             need_clear_of_rock(st, [c_tent, c_tree, c_wall])
             sown = {}
             step_a = lambda: (sown.update(call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (
@@ -2223,7 +2305,8 @@ if Suite is not None:
                 if herd == "cold" and got["dashed"]:
                     fail("%s: cold-tile herd dashed instead of grazing" % tag)
                 if herd == "hot" and not got["dashed"]:
-                    need(False, "%s: no hot-tile herd dash observed (COULD NOT LOOK)" % tag)
+                    need(False, "%s: no hot-tile herd dash observed (COULD NOT LOOK): %s at %s, tent %s tree %s wall %s; saw %s" % (
+                        tag, kind, c_band, c_tent, c_tree, c_wall, json.dumps(got.get("seen"))[:900]))
             sample = m_pts[:min(12, len(m_pts))] + [c_tent, c_open]
             _, pre = sun(s, sample)
             pre_map = {c: (pre.get(c, {}).get("shade"), pre.get(c, {}).get("cause")) for c in sample}

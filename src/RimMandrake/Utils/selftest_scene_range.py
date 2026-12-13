@@ -353,6 +353,7 @@ class RangeTests(unittest.TestCase):
                  patch.object(range_live, 'input_hash', return_value='current'), \
                  patch.object(range_live, 'record_path', return_value=production), \
                  patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}) as loaded, \
+                 patch.object(range_live, 'put_back_standalone_settings'), \
                  patch.object(range_live, 'empty_stage_reusable', return_value=True), \
                  patch.object(scene, 'open') as opened, \
                  patch.object(range_live, 'LibraryDriver', return_value=game), \
@@ -426,11 +427,12 @@ class RangeTests(unittest.TestCase):
                      patch.object(range_live, 'input_hash', return_value='same'), \
                      patch.object(range_live, 'record_path', return_value=record), \
                      patch.object(range_live, 'summary_path', return_value=record.with_name('summary.json')), \
-                     patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}), \
+                     patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list', 'packages': ['a.b']}), \
                      patch.object(range_live, 'runtime_defs', return_value=loaded_defs), \
                      patch.object(report_cards, 'live_gate', return_value={'state': report_cards.GATE_OPEN}), \
                      patch.object(stage_map, 'outer', return_value=0) as make, \
-                     patch.object(range_live, 'empty_stage_reusable', return_value=False), \
+                     patch.object(range_live, 'empty_stage_reusable', return_value=False) as reuse, \
+                     patch.object(range_live, 'put_back_standalone_settings') as put_back, \
                      patch.object(scene, 'open') as opened, \
                      patch.object(range_live, 'LibraryDriver'), \
                      patch.object(R, 'rehearse', return_value={'state': 'COMPLETE'}) as rehearse, \
@@ -439,6 +441,8 @@ class RangeTests(unittest.TestCase):
                     opened.assert_not_called()
                     self.assertEqual(range_live.main(['rehearse', 'Example', '--game', 'Steve1']), 0)
                 make.assert_called_once()
+                self.assertEqual(reuse.call_args.kwargs.get('active'), ['a.b'])
+                put_back.assert_called_with('Steve1')
                 self.assertEqual(opened.call_args.kwargs['needs']['map'], 'RM_Range_Example_EMPTY')
                 self.assertIsNone(rehearse.call_args.args[3])
 
@@ -826,6 +830,24 @@ class RangeTests(unittest.TestCase):
             meta.write_text('broken')
             self.assertFalse(range_live.stage_has_room(meta, save, 100))
 
+    def test_empty_fixture_made_on_another_mod_list_is_not_reused(self):
+        # Measured 2026-12-12 on ArchSmall: RM_Range_DirectSun_EMPTY.rws was made under another mod list, the machine-wide
+        # stage record said it had room, and the load refused ('10 mod(s) recorded by the save are not currently active').
+        import json
+        import range_live
+        import scene_stations
+        head = '<?xml version="1.0"?>\n<savegame>\n<meta>\n<modIds>\n%s</modIds>\n</meta>\n</savegame>'
+        with tempfile.TemporaryDirectory() as tmp:
+            meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
+            meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[43,43])))
+            save.write_text(head % '<li>Ludeon.RimWorld</li>\n<li>mandrake.rm.wreckedmachines</li>\n')
+            active = ['ludeon.rimworld', 'mandrake.rm.biomes']
+            self.assertFalse(range_live.stage_has_room(meta, save, 43, active=active))
+            self.assertTrue(range_live.stage_has_room(meta, save, 43, active=active + ['mandrake.rm.wreckedmachines']))
+            self.assertTrue(range_live.stage_has_room(meta, save, 43))
+            save.write_text('a save with no mod list')
+            self.assertFalse(range_live.stage_has_room(meta, save, 43, active=active))
+
     def test_runtime_list_bootstraps_the_real_world_and_closes_the_read(self):
         from unittest.mock import Mock, patch
         import range_live, scene, scene_world
@@ -838,6 +860,37 @@ class RangeTests(unittest.TestCase):
             world.return_value.connect.return_value=client
             self.assertEqual(range_live.runtime_mod_list('Steve1')['packages'],['core'])
         client.close.assert_called_once()
+
+    def test_standalone_settings_record_is_put_back_before_the_range_opens(self):
+        # Measured 2026-12-12 on ArchSmall: chains run outside a session left entries in the game's deviation record,
+        # and each settings write of the range's session was then refused ('NOT_THE_DRIVER: the deviation record belongs
+        # to standalone settings'): five foils of a 17-minute diagnostic rehearsal read UNMEASURED.
+        from unittest.mock import Mock, patch
+        import range_live, scene, scene_world
+        def world_of(replies):
+            client = Mock()
+            client.call.side_effect = lambda tool, args: replies.pop(0)
+            world = Mock()
+            world.connect.return_value = client
+            return world, client
+        entry = dict(kind='overlay', target='X.y', before=True, after=False)
+        clean = dict(success=True, deviation=dict(entries=[]))
+        for replies, calls, raises in (
+                ([clean], ['deviations'], False),
+                ([dict(success=True, deviation=dict(entries=[entry])), clean], ['deviations', 'revert'], False),
+                ([dict(success=True, deviation=dict(entries=[entry])), dict(success=True, deviation=dict(entries=[entry]))],
+                 ['deviations', 'revert'], True),
+                ([dict(success=False, message='no game')], ['deviations'], False)):
+            world, client = world_of(list(replies))
+            with patch.object(scene, 'WORLD', world), patch.object(scene, '_game_key', return_value=('Steve1', 'steve.a', 'a')):
+                if raises:
+                    with self.assertRaises(R.RangeFault):
+                        range_live.put_back_standalone_settings('Steve1')
+                else:
+                    range_live.put_back_standalone_settings('Steve1')
+            self.assertEqual([c.args[1].get('action') for c in client.call.call_args_list], calls)
+            self.assertTrue(all(c.args[0] == 'jawa/mod_settings_field' for c in client.call.call_args_list))
+            client.close.assert_called_once()
 
     def test_loaded_mod_list_is_measured_and_invalidates_reuse(self):
         import hashlib
@@ -1078,6 +1131,7 @@ class RangeTests(unittest.TestCase):
              patch.object(range_live,'record_path',return_value=Path(tmp)/'record.json'), \
              patch.object(range_live,'summary_path',return_value=Path(tmp)/'summary.json'), \
              patch.object(range_live,'runtime_mod_list',return_value={'hash':'list'}), \
+             patch.object(range_live, 'put_back_standalone_settings'), \
              patch.object(range_live,'empty_stage_reusable',return_value=True), \
              patch.object(scene,'open') as opened, \
              patch.object(range_live,'LibraryDriver') as driver, \

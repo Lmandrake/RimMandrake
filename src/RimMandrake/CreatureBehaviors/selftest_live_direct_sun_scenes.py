@@ -600,6 +600,109 @@ def outcrop_stands_out_of_the_band():
     assert low is not None and low.verdict == "PASS", "low: %s" % str(low and (low.verdict, low.detail))
 
 
+class SunAlongZ(Fake):
+    """The toy world under a sun that runs along z (shadows fall to +z; read live on ArchSmall 2026-12-12: shadowDir
+    (-0.0107, 0.9999) at E 14.0 on tile 98015). The mountain band has the mod's own length past a mass's edge
+    (RM_MountainShadeMath: a 16-cell massif's core stands the peak, 14, five cells in; a 3-cell ridge's core 1.7, one
+    cell in), and a wall or a rock throws its lee to +z."""
+    DIR = (-0.010733788, 0.99994236)
+
+    def in_mountain_band(s, c):
+        import math
+        if not s.on('mountainShadeEnabled') or c in s.mroof_thick or c in s.mroof_thin: return False
+        cot = 1.0 / math.tan(math.radians(max(5.0, min(85.0, s.elev()))))
+        x, z = c
+        for d in range(1, 100):
+            u = (x, z - d)
+            if u in s.mroof_thick and d <= int(14.0 * cot - 5.0): return True
+            if u in s.mroof_thin and d <= max(1, int(1.7 * cot - 1.0)): return True
+        return False
+
+    def cell(s, c):
+        x, z = c
+        if c in s.mroof_thick or c in s.mroof_thin or c in s.roof:
+            return dict(x=x, z=z, shade=1.0, cause='roof', canopy=0, exposure=0.0)
+        if s.in_mountain_band(c):
+            return dict(x=x, z=z, shade=1.0, cause='mountain shade', canopy=0, exposure=0.0)
+        if any(x == a and 1 <= z - b <= s.lee_len(1.0) for a, b in s.walls | s.rocks):
+            return dict(x=x, z=z, shade=1.0, cause='lee', canopy=0, exposure=0.0)
+        return dict(x=x, z=z, shade=0.0, cause=None, canopy=0, exposure=1.0)
+
+    def call(s, tool, **kw):
+        r = Fake.call(s, tool, **kw)
+        if tool == 'jawa/shadegrid_read':
+            r['shadeGrid']['shadowDirX'], r['shadeGrid']['shadowDirZ'] = s.DIR
+        return r
+
+
+def ridge_stands_beside_the_massif_under_a_sun_along_z():
+    """Under a sun that runs along z the ridge stood 22 cells down-sun of the massif in the massif's own column, and a low
+    sun's band (51 cells at E 14) ran over it: the massif's band read 22 cells and then the ridge's 'roof', the colonist
+    'past the band' stood on the ridge's rock and felt 0.0, and the row read UNMEASURED 'low: band colonist offsets
+    unreadable (0.0, 0.0)' (DirectSun rehearsal on ArchSmall 2026-12-12, tile 98015). The ridge stands across the sun
+    from the massif, whatever the sun's axis."""
+    chain = dict(M.suite.chains)["scene_mountain_bulk_and_height"]
+    t = TestContext(SunAlongZ())
+    with SE._VirtualClock():
+        chain(t)
+    rows = {c.name: c for c in t.components}
+    for name in ("mountain_bands_mid", "mountain_bands_low", "lower_sun_longer_bands", "foil_mountain_row_off"):
+        c = rows.get(name)
+        assert c is not None and c.verdict == "PASS", "%s: %s" % (name, str(c and (c.verdict, c.detail))[:300])
+
+
+def massif_and_ridge_stand_clear_under_every_sun():
+    """Every sun direction, one degree apart: neither mass stands in the other's strip (so neither band runs over the
+    other mass, however long), and the cell one step down-sun of each mass's edge cell lies outside both masses (an
+    oblique ray left a 3-wide ridge laid along the sun through its side, and the step from that edge cell stayed inside:
+    'the ground past the massif or ridge is not open: [((30, 46), 'roof')]', DirectSun diagnostic rehearsal on ArchSmall
+    2026-12-12)."""
+    import math
+    inside = lambda c, r: r[0] <= c[0] < r[0] + r[2] and r[1] <= c[1] < r[1] + r[3]
+    cells = lambda r: [(r[0] + i, r[1] + j) for i in range(r[2]) for j in range(r[3])]
+    bad = []
+    for deg in range(360):
+        u = (math.cos(math.radians(deg)), math.sin(math.radians(deg)))
+        p = (-u[1], u[0])
+        massif, ridge = M.massif_ridge_rects(25, 25, u)
+        for nm, rect in (("massif", massif), ("ridge", ridge)):
+            if not (25 <= rect[0] and rect[0] + rect[2] <= 95 and 25 <= rect[1] and rect[1] + rect[3] <= 95):
+                bad.append((deg, nm, "off the arena", rect))
+            edge, _ = M.rect_exit(rect, u)
+            past = M.ray_cells(edge, u, 1)[0]
+            if inside(past, massif) or inside(past, ridge):
+                bad.append((deg, nm, "the cell past its edge is rock", edge, past))
+        for a, b, nm in ((massif, ridge, "ridge in the massif's strip"), (ridge, massif, "massif in the ridge's strip")):
+            across = [c[0] * p[0] + c[1] * p[1] for c in cells(a)]
+            front = min(c[0] * u[0] + c[1] * u[1] for c in cells(a))        # a's up-sun face
+            if any(min(across) - 0.5 <= c[0] * p[0] + c[1] * p[1] <= max(across) + 0.5 and c[0] * u[0] + c[1] * u[1] >= front
+                   for c in cells(b)):
+                bad.append((deg, nm, a, b))
+    assert not bad, "%d of 360 directions: %s" % (len({b[0] for b in bad}), bad[:4])
+
+
+def a_band_cut_by_another_roof_is_a_site_fault():
+    """A band that ends at a roof, a lee or the map's edge is not a band's length: the cell past it is not open sun, so
+    the row is UNMEASURED and names what cut the band (before: it compared a cut band's length, or read the colonist
+    standing in the other shade as 'offsets unreadable')."""
+    class RoofInTheBand(SunAlongZ):
+        def call(s, tool, **kw):
+            r = SunAlongZ.call(s, tool, **kw)
+            if tool == 'jawa/set_roof_batch' and 'RoofRockThick' in str(kw.get('ops')):
+                thick = sorted(s.mroof_thick)
+                x0, x1, z1 = thick[0][0], thick[-1][0], max(z for _, z in thick)
+                s.roof |= {(x, z1 + 4) for x in range(x0, x1 + 1)}      # a built roof strip 4 cells down-sun of the massif
+            return r
+    chain = dict(M.suite.chains)["scene_mountain_bulk_and_height"]
+    t = TestContext(RoofInTheBand())
+    with SE._VirtualClock():
+        chain(t)
+    rows = {c.name: c for c in t.components}
+    mid = rows.get("mountain_bands_mid")
+    assert mid is not None and mid.verdict == "UNMEASURED" and "roof" in str(mid.detail) and "cut" in str(mid.detail), \
+        "mid: %s" % str(mid and (mid.verdict, mid.detail))[:300]
+
+
 def camp_herd_is_a_kind_the_sun_heats():
     """A Dromedary under a mid sun, and every herd under a low sun, find the open sun not hot, so by the mod's design
     they never dash (DirectSun rehearsals 2026-12-12, ArchBig 'low_hot: no hot-tile herd dash observed', Steve1 'no
@@ -619,6 +722,31 @@ def camp_herd_is_a_kind_the_sun_heats():
     with SE._VirtualClock():
         chain(t)
     bad = [(c.name, c.verdict, c.detail) for c in t.components if c.verdict != "PASS"]
+    assert not bad and len(t.components) >= 6, "camp: %s" % str(bad or [c.name for c in t.components])
+
+
+def camp_shade_stands_within_the_herds_reach():
+    """A herd in the band dashes only to shade it can reach: RM_JobGiver_ShadeHop finds a hop within the dash cap
+    (RM_SunHeatExtension.maxDashCells, 24 cells) or rests. Under a sun along z the camp's tent, tree and wall stood at
+    fixed arena offsets 27 cells and more from the band's rim, and five deer rested for 3000 ticks: 'mid_hot: no hot-tile
+    herd dash observed' (DirectSun rehearsals on ArchSmall 2026-12-12; on a tile whose sun put the tent 17 cells from
+    the rim, three of five dashed). The camp's shade stands across the sun from the band, within the herd's reach."""
+    import math
+    class DashNeedsShadeInReach(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/pawn_census':
+                for p in r.get('pawns') or []:
+                    at = s.pos.get(p.get('id'))
+                    if p.get('job') == 'RM_ShadeDash' and at and not any(
+                            math.hypot(at[0] - a, at[1] - b) <= 24.0 for a, b in s.tents | s.trees):
+                        p['job'] = 'Wait'
+            return r
+    chain = dict(M.suite.chains)["scene_whole_mountain_camp"]
+    t = TestContext(DashNeedsShadeInReach())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:200]) for c in t.components if c.verdict != "PASS"]
     assert not bad and len(t.components) >= 6, "camp: %s" % str(bad or [c.name for c in t.components])
 
 
@@ -708,6 +836,29 @@ def lamp_row_matches_a_lamp_lit_twin():
             return r
     chain = dict(M.suite.chains)["scene_crops_in_shade"]
     t = TestContext(LowGlow())
+    with SE._VirtualClock():
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+    assert not bad, "crops: %s" % (bad,)
+
+
+def glow_is_compared_where_no_lamp_shines():
+    """A lit sun lamp lights the ground around it (glow radius 14) above a low sun's sky glow, and the lamp row's lamp
+    stands 10 cells from the first wall's lee cell: the glow grid read 0.500 in the lee and 0.303 in the open, 'low: glow
+    grid differs in wall lee' (DirectSun rehearsals on ArchSmall 2026-12-12, twice). Cast shade leaves the glow grid
+    alone (R_glow_untouched) is read before any lamp stands."""
+    import math
+    class LampLight(Fake):
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/glow_at':
+                sky = 0.303 if s.elev() < 25.0 else 1.0
+                for row in r['cells']:
+                    lamp = any(math.hypot(row['x'] - lx, row['z'] - lz) <= 12.0 for lx, lz in s.lamps & s.lamp_on)
+                    row['groundGlow'] = max(sky, 0.5 if lamp else 0.0)
+            return r
+    chain = dict(M.suite.chains)["scene_crops_in_shade"]
+    t = TestContext(LampLight())
     with SE._VirtualClock():
         chain(t)
     bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
@@ -890,7 +1041,12 @@ def main():
     bad = []
     for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
                   air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison,
-                  outcrop_stands_out_of_the_band, camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
+                  outcrop_stands_out_of_the_band, ridge_stands_beside_the_massif_under_a_sun_along_z,
+                  a_band_cut_by_another_roof_is_a_site_fault,
+                  massif_and_ridge_stand_clear_under_every_sun,
+                  camp_shade_stands_within_the_herds_reach,
+                  glow_is_compared_where_no_lamp_shines,
+                  camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,
                   camp_open_colonist_stands_in_open_sun, camp_open_cell_stays_on_the_arena_soil,

@@ -51,7 +51,7 @@ class OrderedRangeTests(unittest.TestCase):
                      patch.object(RL,'input_hash',return_value='current'), \
                      patch.object(RL,'record_path',return_value=Path(tmp)/'rehearsal.json'), \
                      patch.object(RC,'live_gate',return_value=dict(state=state,why=['build not finished'],path='finish offline')) as gate, \
-                     patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')) as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
+                     patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')),patch.object(RL,'put_back_standalone_settings') as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
                      contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(RL.main([verb,'Example','--game','ArchBig']),2)
                     gate.assert_called_once()
@@ -70,7 +70,7 @@ class OrderedRangeTests(unittest.TestCase):
                  patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
                  patch.object(RL,'read_gate',return_value=dict(state=state,why=[why],path='rehearse Example')) as saved, \
                  patch.object(RL,'needs_rebuild',return_value=False), \
-                 patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')) as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
+                 patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')),patch.object(RL,'put_back_standalone_settings') as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
                  contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(RL.main(['visit','Example','--game','ArchBig']),2)
                 saved.assert_called_once();loaded.assert_not_called();opened.assert_not_called()
