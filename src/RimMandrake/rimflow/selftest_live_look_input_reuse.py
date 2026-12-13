@@ -186,6 +186,12 @@ class Cases(unittest.TestCase):
             with self.assertRaisesRegex(J.Refused,'animated_reads'):
                 J.check_scene_contract({'bars':['bar'],'captures':{'original':[1,1,3,3]},'state_reads':['map'],'animated_reads':bad})
         J.check_scene_contract({'bars':['bar'],'captures':{'original':[1,1,3,3]},'state_reads':['map'],'animated_reads':{'map':['TipNow']}})
+        # Across looks, the seal still identifies the exact native reading.
+        criteria={'bar':'locked words'}
+        self.assertNotEqual(
+            I.identity('scene-A',animated,ctx('(99.73,179.83)'),criteria=criteria),
+            I.identity('scene-A',animated,ctx('(99.70,179.71)'),criteria=criteria),
+        )
         plain={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
         for contract,second,refuses in ((animated,ctx('(99.70,179.71)'),False),(animated,ctx('(99.70,179.71)',tip='(98.00,179.86)'),True),
                                         (plain,ctx('(99.70,179.71)'),True)):
