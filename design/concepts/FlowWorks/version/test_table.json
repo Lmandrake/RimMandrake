@@ -1943,7 +1943,21 @@
    "file": "src/RimMandrake/FlowWorks/Tools/selftest_spike_float32_parity.py",
    "observes": "SPIKES_PARITY_FIX_FLOAT32_MIRROR: the Python spike mirror (fw_scenes_spikes.py floor_rect / submerged_alpha /",
    "reads": [
-    "src/RimMandrake/FlowWorks/Tools/selftest_spike_float32_parity.py"
+    "src/RimMandrake/FlowWorks/Tools/selftest_spike_float32_parity.py",
+    "src/RimMandrake/FlowWorks/Tools/spike_parity_golden.json",
+    "src/RimMandrake/FlowWorks/Tools/spike_parity/gen_golden.py",
+    "src/RimMandrake/FlowWorks/Tools/spike_parity/f64_mirror.py",
+    "src/RimMandrake/FlowWorks/Tools/fw_scenes_spikes.py",
+    "src/RimMandrake/FlowWorks/art_source/Spikes/stakes.py",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_SpikeDrawMath.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_SpikeStakes.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_WallFaceMath.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_Volume.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_StockMath.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquid.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_PitReliefMath.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_PitLookMath.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_DigDepthMath.cs"
    ],
    "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_spike_float32_parity.py",
    "runs_today": {

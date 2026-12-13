@@ -44,6 +44,15 @@ def main():
     g = json.loads(gen.GOLDEN.read_text())
     want(g["source_sha256"] == gen.source_sha(),
          "golden is current: its C# source hash == %s now (else re-run spike_parity/gen_golden.py)" % ", ".join(gen.SOURCES))
+    # The change relation (./tweak, stage reruns) reruns this test only on a path its test-table row declares. A C# edit
+    # to an undeclared source left the golden stale until the nightly went red (2026-11-30, 2026-12-13).
+    fw = gen.FW.relative_to(gen.REPO).as_posix()
+    table = json.loads((gen.REPO / "design/concepts/FlowWorks/version/test_table.json").read_text())
+    reads = set(table["tests"]["PY_SPIKE_FLOAT32_PARITY"].get("reads") or ())
+    owed = ["%s/%s" % (fw, s) for s in gen.SOURCES] + [gen.GOLDEN.relative_to(gen.REPO).as_posix()]
+    undeclared = [p for p in owed if p not in reads]
+    want(not undeclared, "the FlowWorks test table's PY_SPIKE_FLOAT32_PARITY reads declare every input the golden "
+         "hashes, and the golden (undeclared: %s)" % undeclared)
 
     fo = []
     for d, n, s, w, e, faces, outline in gen.floor_cases():
