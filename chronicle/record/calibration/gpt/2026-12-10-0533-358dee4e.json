@@ -1,0 +1,65 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-12-10-0533-358dee4e",
+ "record_path": "conversations/2026-12-10-0533-358dee4e.md",
+ "form_version": 1,
+ "prompt_sha256": "48c4a556105cf7fb41d10600c80665ea1e19ed0b4d16561cedc49c4bf8798472",
+ "seconds": 11.4,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 100\n  },\n  \"topics\": [\"Simple acknowledgment\"],\n  \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"say ok\", \"line\": 12},\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"say ok\", \"line\": 12},\n    {\"who\": \"agent\", \"text\": \"ok\", \"line\": 16}\n  ],\n  \"project_state\": \"The record shows only a requested acknowledgment and reveals no project progress or condition.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 100
+  },
+  "topics": [
+   "Simple acknowledgment"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "say ok",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "say ok",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "ok",
+    "line": 16
+   }
+  ],
+  "project_state": "The record shows only a requested acknowledgment and reveals no project progress or condition."
+ }
+}

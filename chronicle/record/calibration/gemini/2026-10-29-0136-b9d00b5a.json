@@ -1,0 +1,74 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-10-29-0136-b9d00b5a",
+ "record_path": "conversations/2026-10-29-0136-b9d00b5a.md",
+ "form_version": 1,
+ "prompt_sha256": "006d375b1716f888d8afdb997b99bf2cb1a3b292fac1c47012cd7bf54ec11861",
+ "seconds": 66.5,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"`D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\RimStarWars\\\\species_signature_mechanics_spec.md` covers Bothan fur, Kel Dor harm when unmasked, and Defel true invisibility, glare and loss with age. Each has a Mod Settings toggle.\",\n   \"line\": 153\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.\",\n   \"line\": 166\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **State to check:** The `block` command printed `block BIOME_LANDMARK_REFINEMENT_1 -> ready`, so the item may still show as ready. I did not re-check its state.\",\n   \"line\": 116\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Tests:** The two new selftests and three existing ones passed 5/5. Nothing was deployed or tried in game. Results are in `D:\\\\ClaudeWork\\\\rimmandrake\\\\foundry\\\\XCC1_selftests.txt`.\",\n   \"line\": 172\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FOUNDRY autonomous queue triage\",\n  \"Artpipe foreign copy audit closure\",\n  \"Rimflow ledger ticket reconciliation\",\n  \"Star Wars xenotype XML gene mechanics\",\n  \"Species signature mechanics spec and selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"wake. Fresh AGENT FOUNDRY window from a fleet launch, boot or account switch: nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"`ARTPIPE_FOREIGN_COPY_AUDIT_111_DONE_JOBS` is closed at `8cea1c2d5f`, the commit that added the guard. The close and the item's move to `items/closed/` are published as `e0ec2e6051ee`.\",\n   \"line\": 64\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I reconciled `FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET` as complete and released its lease. I didn't build anything or enable anything.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.\",\n   \"line\": 166\n  }\n ],\n \"project_state\": \"An autonomous FOUNDRY agent is actively triaging and reconciling the rimflow backlog—closing an artpipe audit, recording owner-gated pipeline and biome items, and shipping three offline-tested Star Wars xenotype XML gene mechanics while deferring C# work and design calls to the owner.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "`D:\\Luke\\dev\\RimMandrake\\design\\RimStarWars\\species_signature_mechanics_spec.md` covers Bothan fur, Kel Dor harm when unmasked, and Defel true invisibility, glare and loss with age. Each has a Mod Settings toggle.",
+    "line": 153
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.",
+    "line": 166
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **State to check:** The `block` command printed `block BIOME_LANDMARK_REFINEMENT_1 -> ready`, so the item may still show as ready. I did not re-check its state.",
+    "line": 116
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Tests:** The two new selftests and three existing ones passed 5/5. Nothing was deployed or tried in game. Results are in `D:\\ClaudeWork\\rimmandrake\\foundry\\XCC1_selftests.txt`.",
+    "line": 172
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 10,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FOUNDRY autonomous queue triage",
+   "Artpipe foreign copy audit closure",
+   "Rimflow ledger ticket reconciliation",
+   "Star Wars xenotype XML gene mechanics",
+   "Species signature mechanics spec and selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "wake. Fresh AGENT FOUNDRY window from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`ARTPIPE_FOREIGN_COPY_AUDIT_111_DONE_JOBS` is closed at `8cea1c2d5f`, the commit that added the guard. The close and the item's move to `items/closed/` are published as `e0ec2e6051ee`.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "I reconciled `FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET` as complete and released its lease. I didn't build anything or enable anything.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.",
+    "line": 166
+   }
+  ],
+  "project_state": "An autonomous FOUNDRY agent is actively triaging and reconciling the rimflow backlog—closing an artpipe audit, recording owner-gated pipeline and biome items, and shipping three offline-tested Star Wars xenotype XML gene mechanics while deferring C# work and design calls to the owner."
+ }
+}

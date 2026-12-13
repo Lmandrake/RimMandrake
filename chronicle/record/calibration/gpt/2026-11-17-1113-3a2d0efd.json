@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-11-17-1113-3a2d0efd",
+ "record_path": "conversations/2026-11-17-1113-3a2d0efd.md",
+ "form_version": 1,
+ "prompt_sha256": "8441e782e38ab913af459118825137289598cc21e85e40770eb2a805e5490f15",
+ "seconds": 24.5,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Add a rule that stocked-pen zone cells are not truce water, as the ruled sheet says\",\n      \"line\": 372\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"PASS THESE THINGS THROUGH THE PIPELINE.\",\n      \"line\": 27\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The census counts match `result.json` (68 rows, 29 moved or recommended for retirement). The owner events and rulings it cites all exist.\",\n      \"line\": 364\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 40,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WeepingStones proposal review\",\n    \"Acceptance bar ambiguity\",\n    \"Stocked pens and truce\",\n    \"Scope reduction\",\n    \"Breeding and crowding rules\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner statements.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"PASS THESE THINGS THROUGH THE PIPELINE.\",\n      \"line\": 27\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm refusing the WeepingStones proposal on three points.\",\n      \"line\": 358\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The net-catch bar says handling risk stays \\\"confined to the catch\\\".\",\n      \"line\": 362\n    }\n  ],\n  \"project_state\": \"WeepingStones was undergoing a read-only design gate review; its cleansing proposal was refused for a lore contradiction and ambiguous wording, with missing escape mechanics and an unresolved breeding–crowding loop also identified.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Add a rule that stocked-pen zone cells are not truce water, as the ruled sheet says",
+    "line": 372
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "PASS THESE THINGS THROUGH THE PIPELINE.",
+    "line": 27
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The census counts match `result.json` (68 rows, 29 moved or recommended for retirement). The owner events and rulings it cites all exist.",
+    "line": 364
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WeepingStones proposal review",
+   "Acceptance bar ambiguity",
+   "Stocked pens and truce",
+   "Scope reduction",
+   "Breeding and crowding rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner statements.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "PASS THESE THINGS THROUGH THE PIPELINE.",
+    "line": 27
+   },
+   {
+    "who": "agent",
+    "text": "I'm refusing the WeepingStones proposal on three points.",
+    "line": 358
+   },
+   {
+    "who": "agent",
+    "text": "The net-catch bar says handling risk stays \"confined to the catch\".",
+    "line": 362
+   }
+  ],
+  "project_state": "WeepingStones was undergoing a read-only design gate review; its cleansing proposal was refused for a lore contradiction and ambiguous wording, with missing escape mechanics and an unresolved breeding–crowding loop also identified."
+ }
+}

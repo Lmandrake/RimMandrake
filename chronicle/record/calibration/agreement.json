@@ -1,0 +1,1398 @@
+{
+ "readers": [
+  "sonnet",
+  "gpt",
+  "gemini"
+ ],
+ "records": 30,
+ "fields": {
+  "innovation_and_dreaming": {
+   "all_equal": 0.77,
+   "all_within_one": 1.0,
+   "alpha_ordinal": 0.8,
+   "pairwise_equal": {
+    "sonnet-gpt": 0.87,
+    "sonnet-gemini": 0.83,
+    "gpt-gemini": 0.83
+   }
+  },
+  "repair_and_implementation": {
+   "all_equal": 0.53,
+   "all_within_one": 1.0,
+   "alpha_ordinal": 0.87,
+   "pairwise_equal": {
+    "sonnet-gpt": 0.8,
+    "sonnet-gemini": 0.67,
+    "gpt-gemini": 0.6
+   }
+  },
+  "despair_and_frustration": {
+   "all_equal": 0.83,
+   "all_within_one": 1.0,
+   "alpha_ordinal": 0.85,
+   "pairwise_equal": {
+    "sonnet-gpt": 0.87,
+    "sonnet-gemini": 0.9,
+    "gpt-gemini": 0.9
+   }
+  },
+  "triumph_and_overcoming": {
+   "all_equal": 0.77,
+   "all_within_one": 1.0,
+   "alpha_ordinal": 0.87,
+   "pairwise_equal": {
+    "sonnet-gpt": 0.83,
+    "sonnet-gemini": 0.87,
+    "gpt-gemini": 0.83
+   }
+  },
+  "share_design_and_inspiration": {
+   "mean_abs_spread": 4.2,
+   "alpha_interval": 0.86
+  },
+  "share_coding_and_implementation": {
+   "mean_abs_spread": 4.0,
+   "alpha_interval": 0.89
+  },
+  "share_testing_and_debugging": {
+   "mean_abs_spread": 12.8,
+   "alpha_interval": 0.75
+  },
+  "share_pipeline": {
+   "mean_abs_spread": 21.5,
+   "alpha_interval": 0.73
+  },
+  "share_hardware": {
+   "mean_abs_spread": 3.4,
+   "alpha_interval": 0.95
+  },
+  "share_other": {
+   "mean_abs_spread": 5.7,
+   "alpha_interval": 0.78
+  },
+  "main_kind_of_work": {
+   "all_equal": 0.73,
+   "alpha_nominal": 0.66
+  },
+  "presence": {
+   "all_equal": 1.0,
+   "alpha_nominal": 1.0
+  },
+  "topics_word_overlap": {
+   "mean_jaccard": 0.31,
+   "chance_corrected": "none (free text)"
+  }
+ },
+ "per_reader": {
+  "sonnet": {
+   "rated": 30,
+   "shares_sum_to_100": 30,
+   "mean_level": {
+    "innovation_and_dreaming": 0.6,
+    "repair_and_implementation": 1.53,
+    "despair_and_frustration": 1.0,
+    "triumph_and_overcoming": 1.13
+   },
+   "level_counts": {
+    "innovation_and_dreaming": {
+     "0": 17,
+     "1": 8,
+     "2": 5
+    },
+    "repair_and_implementation": {
+     "0": 5,
+     "1": 11,
+     "2": 7,
+     "3": 7
+    },
+    "despair_and_frustration": {
+     "0": 6,
+     "1": 18,
+     "2": 6
+    },
+    "triumph_and_overcoming": {
+     "0": 6,
+     "1": 15,
+     "2": 8,
+     "3": 1
+    }
+   },
+   "mean_share": {
+    "design_and_inspiration": 6.9,
+    "coding_and_implementation": 7.4,
+    "testing_and_debugging": 15.7,
+    "pipeline": 53.8,
+    "hardware": 7.2,
+    "other": 9.0
+   },
+   "presence": {
+    "user_at_keyboard": 9,
+    "user_by_phone": 3,
+    "user_away": 18
+   },
+   "quote_check": {
+    "mood_at_line": 86,
+    "quote_at_line": 76,
+    "quote_not_found": 2
+   },
+   "topics_per_record": 4.5
+  },
+  "gpt": {
+   "rated": 30,
+   "shares_sum_to_100": 30,
+   "mean_level": {
+    "innovation_and_dreaming": 0.6,
+    "repair_and_implementation": 1.6,
+    "despair_and_frustration": 1.0,
+    "triumph_and_overcoming": 1.17
+   },
+   "level_counts": {
+    "innovation_and_dreaming": {
+     "0": 16,
+     "1": 10,
+     "2": 4
+    },
+    "repair_and_implementation": {
+     "0": 7,
+     "1": 6,
+     "2": 9,
+     "3": 8
+    },
+    "despair_and_frustration": {
+     "0": 5,
+     "1": 20,
+     "2": 5
+    },
+    "triumph_and_overcoming": {
+     "0": 6,
+     "1": 13,
+     "2": 11
+    }
+   },
+   "mean_share": {
+    "design_and_inspiration": 4.7,
+    "coding_and_implementation": 5.5,
+    "testing_and_debugging": 14.1,
+    "pipeline": 65.7,
+    "hardware": 6.7,
+    "other": 3.3
+   },
+   "presence": {
+    "user_at_keyboard": 9,
+    "user_by_phone": 3,
+    "user_away": 18
+   },
+   "quote_check": {
+    "mood_at_line": 86,
+    "quote_at_line": 80
+   },
+   "topics_per_record": 4.5
+  },
+  "gemini": {
+   "rated": 30,
+   "shares_sum_to_100": 30,
+   "mean_level": {
+    "innovation_and_dreaming": 0.43,
+    "repair_and_implementation": 1.2,
+    "despair_and_frustration": 0.9,
+    "triumph_and_overcoming": 1.0
+   },
+   "level_counts": {
+    "innovation_and_dreaming": {
+     "0": 21,
+     "1": 5,
+     "2": 4
+    },
+    "repair_and_implementation": {
+     "0": 11,
+     "1": 6,
+     "2": 9,
+     "3": 4
+    },
+    "despair_and_frustration": {
+     "0": 7,
+     "1": 19,
+     "2": 4
+    },
+    "triumph_and_overcoming": {
+     "0": 8,
+     "1": 14,
+     "2": 8
+    }
+   },
+   "mean_share": {
+    "design_and_inspiration": 7.7,
+    "coding_and_implementation": 6.3,
+    "testing_and_debugging": 15.7,
+    "pipeline": 55.8,
+    "hardware": 7.8,
+    "other": 6.7
+   },
+   "presence": {
+    "user_at_keyboard": 9,
+    "user_by_phone": 3,
+    "user_away": 18
+   },
+   "quote_check": {
+    "mood_at_line": 73,
+    "quote_at_line": 85
+   },
+   "topics_per_record": 4.4
+  }
+ },
+ "per_record": {
+  "2026-10-13-1146-7444c21a": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 1,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 2,
+   "share_spread_points": 12.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 2,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 3
+    },
+    "despair_and_frustration": {
+     "sonnet": 2,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-10-13-0102-8573ac1d": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 100.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-10-10-2102-71d8c9eb": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 34.5,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-10-09-1308-818639f9": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 5.0,
+   "presence": {
+    "sonnet": "user_by_phone",
+    "gpt": "user_by_phone",
+    "gemini": "user_by_phone"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 3
+    },
+    "despair_and_frustration": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-10-11-1934-f086ce1a": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 40.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 1
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-10-16-0044-cccc4587": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 19.0,
+   "presence": {
+    "sonnet": "user_by_phone",
+    "gpt": "user_by_phone",
+    "gemini": "user_by_phone"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 3
+    },
+    "despair_and_frustration": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-10-24-1458-d38583fe": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 30.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 0,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-10-22-0110-d849aa29": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 1,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 2,
+   "share_spread_points": 15.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 2,
+     "gemini": 1
+    },
+    "despair_and_frustration": {
+     "sonnet": 2,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-10-27-1101-92c3b62f": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 2,
+   "share_spread_points": 45.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 2,
+     "gemini": 1
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-10-25-1758-531097cd": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 42.5,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "despair_and_frustration": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-11-05-0921-bee66155": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 5.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-08-0057-4328bc3d": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 2,
+   "share_spread_points": 11.5,
+   "presence": {
+    "sonnet": "user_by_phone",
+    "gpt": "user_by_phone",
+    "gemini": "user_by_phone"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 3,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-10-29-0136-b9d00b5a": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 20.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 2,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-01-1633-64ad1e4e": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 10.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 2,
+     "gemini": 1
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-06-2218-6e327a96": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 30.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-17-1939-66d4b383": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 1,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 3,
+   "share_spread_points": 55.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 3,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 2,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-15-1347-93468292": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 40.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-16-0154-5e568f80": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 0.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-11-20-0401-c781327c": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 55.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-17-1113-3a2d0efd": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 1,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 3,
+   "share_spread_points": 55.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 2,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 0,
+     "gpt": 1,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-12-06-0506-59b19c12": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 5.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-12-01-1531-d30db942": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 19.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-11-27-0825-f361dc83": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 45.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-11-25-2007-13a8759d": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 21.5,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 3
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-12-08-0217-405801f9": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 1,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 15.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 0,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-12-10-0816-df8ecd41": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 0.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-12-12-0218-2848cd01": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 1,
+   "share_spread_points": 25.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "repair_and_implementation": {
+     "sonnet": 3,
+     "gpt": 3,
+     "gemini": 2
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 2,
+     "gpt": 2,
+     "gemini": 2
+    }
+   }
+  },
+  "2026-12-13-1729-f453bce0": {
+   "mood_spread": {
+    "innovation_and_dreaming": 1,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 2,
+   "share_spread_points": 11.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    }
+   }
+  },
+  "2026-12-12-2242-96045c59": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 1,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 1
+   },
+   "mood_spread_total": 2,
+   "share_spread_points": 10.0,
+   "presence": {
+    "sonnet": "user_away",
+    "gpt": "user_away",
+    "gemini": "user_away"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 1
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 1,
+     "gpt": 1,
+     "gemini": 0
+    }
+   }
+  },
+  "2026-12-10-0533-358dee4e": {
+   "mood_spread": {
+    "innovation_and_dreaming": 0,
+    "repair_and_implementation": 0,
+    "despair_and_frustration": 0,
+    "triumph_and_overcoming": 0
+   },
+   "mood_spread_total": 0,
+   "share_spread_points": 0.0,
+   "presence": {
+    "sonnet": "user_at_keyboard",
+    "gpt": "user_at_keyboard",
+    "gemini": "user_at_keyboard"
+   },
+   "presence_split": false,
+   "levels": {
+    "innovation_and_dreaming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "repair_and_implementation": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "despair_and_frustration": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    },
+    "triumph_and_overcoming": {
+     "sonnet": 0,
+     "gpt": 0,
+     "gemini": 0
+    }
+   }
+  }
+ },
+ "most_disagreed": [
+  "2026-11-17-1939-66d4b383",
+  "2026-11-17-1113-3a2d0efd",
+  "2026-10-27-1101-92c3b62f",
+  "2026-10-22-0110-d849aa29",
+  "2026-10-13-1146-7444c21a",
+  "2026-11-08-0057-4328bc3d",
+  "2026-12-13-1729-f453bce0",
+  "2026-12-12-2242-96045c59",
+  "2026-11-20-0401-c781327c",
+  "2026-11-27-0825-f361dc83"
+ ],
+ "made_by": "chronicle/tools/agreement.py --readers sonnet gpt gemini"
+}

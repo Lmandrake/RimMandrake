@@ -1,0 +1,63 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-10-25-1758-531097cd",
+ "record_path": "conversations/2026-10-25-1758-531097cd.md",
+ "form_version": 1,
+ "prompt_sha256": "3f965d033a84072de7782ee2047a0247426ae6c10bb610481f6432bd3d807263",
+ "seconds": 17.6,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Fix enact partial-plan conflict\", \"line\": 21},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Foundry startup\",\n    \"Subagent orchestration\",\n    \"Pipeline maintenance\",\n    \"Audit render review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Wake foundry. You now have authorization for up to four subagents. Full belt mode.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Wake foundry. You now have authorization for up to four subagents. Full belt mode.\",\n      \"line\": 12\n    }\n  ],\n  \"project_state\": \"The foundry workflow was being resumed, with agents dispatched to pipeline fixes and audit review but no completed results shown.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fix enact partial-plan conflict",
+    "line": 21
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Foundry startup",
+   "Subagent orchestration",
+   "Pipeline maintenance",
+   "Audit render review"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake foundry. You now have authorization for up to four subagents. Full belt mode.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wake foundry. You now have authorization for up to four subagents. Full belt mode.",
+    "line": 12
+   }
+  ],
+  "project_state": "The foundry workflow was being resumed, with agents dispatched to pipeline fixes and audit review but no completed results shown."
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-10-11-1934-f086ce1a",
+ "record_path": "conversations/2026-10-11-1934-f086ce1a.md",
+ "form_version": 1,
+ "prompt_sha256": "ede6454fb8f97292eaa5082f57a5b4d77e2d677f6259ae4f950981f9d4a8f834",
+ "seconds": 5.0,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":0,\"quote\":\"\",\"line\":0},\"repair_and_implementation\":{\"level\":2,\"quote\":\"The move stopped on a false alarm. Fixing the check now.\",\"line\":24},\"despair_and_frustration\":{\"level\":1,\"quote\":\"The WSL move to E: stopped safely at 11:33 on a false alarm in my own script (now fixed). Nothing moved or got deleted.\",\"line\":37},\"triumph_and_overcoming\":{\"level\":1,\"quote\":\"I've restarted the move without a new backup.\",\"line\":50}},\"work_kind\":{\"design_and_inspiration\":0,\"coding_and_implementation\":0,\"testing_and_debugging\":10,\"pipeline\":30,\"hardware\":60,\"other\":0},\"topics\":[\"WSL disk move to E:\",\"false-alarm size check in move script\",\"skip-backup launcher option\",\"handoff and pending notes\"],\"presence\":{\"value\":\"user_at_keyboard\",\"evidence\":\"Lukas typed the first turn asking to read the move log and check handoff notes, then answered the question card.\",\"line\":12},\"quotes\":[{\"who\":\"user\",\"text\":\"We were in the process of a major move. Please read D:\\\\Luke\\\\dev\\\\_rmscratch\\\\wslmove\\\\move.log to understand what happened and check your own handoff notes.\",\"line\":12},{\"who\":\"agent\",\"text\":\"The move stopped on a false alarm. Fixing the check now.\",\"line\":24},{\"who\":\"agent\",\"text\":\"I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.\",\"line\":50}],\"project_state\":\"A WSL-to-E: disk move had halted on a false alarm in the move script; the script and launcher were fixed and pushed, and the move was relaunched without a new backup, with telemetry build and other items waiting.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The move stopped on a false alarm. Fixing the check now.",
+    "line": 24
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The WSL move to E: stopped safely at 11:33 on a false alarm in my own script (now fixed). Nothing moved or got deleted.",
+    "line": 37
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've restarted the move without a new backup.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 30,
+   "hardware": 60,
+   "other": 0
+  },
+  "topics": [
+   "WSL disk move to E:",
+   "false-alarm size check in move script",
+   "skip-backup launcher option",
+   "handoff and pending notes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Lukas typed the first turn asking to read the move log and check handoff notes, then answered the question card.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We were in the process of a major move. Please read D:\\Luke\\dev\\_rmscratch\\wslmove\\move.log to understand what happened and check your own handoff notes.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The move stopped on a false alarm. Fixing the check now.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.",
+    "line": 50
+   }
+  ],
+  "project_state": "A WSL-to-E: disk move had halted on a false alarm in the move script; the script and launcher were fixed and pushed, and the move was relaunched without a new backup, with telemetry build and other items waiting."
+ }
+}

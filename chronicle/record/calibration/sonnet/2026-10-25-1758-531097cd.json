@@ -1,0 +1,64 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-10-25-1758-531097cd",
+ "record_path": "conversations/2026-10-25-1758-531097cd.md",
+ "form_version": 1,
+ "prompt_sha256": "3f965d033a84072de7782ee2047a0247426ae6c10bb610481f6432bd3d807263",
+ "seconds": 3.4,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":0,\"quote\":\"\",\"line\":0},\"repair_and_implementation\":{\"level\":1,\"quote\":\"Fix enact partial-plan conflict\",\"line\":21},\"despair_and_frustration\":{\"level\":0,\"quote\":\"\",\"line\":0},\"triumph_and_overcoming\":{\"level\":0,\"quote\":\"\",\"line\":0}},\"work_kind\":{\"design_and_inspiration\":0,\"coding_and_implementation\":10,\"testing_and_debugging\":10,\"pipeline\":75,\"hardware\":0,\"other\":5},\"topics\":[\"waking foundry agent\",\"subagent dispatch\",\"rimflow queue release\",\"enact partial-plan fix\",\"modcheck raids-kill-run fix\"],\"presence\":{\"value\":\"user_at_keyboard\",\"evidence\":\"Wake foundry. You now have authorization for up to four subagents. Full belt mode.\",\"line\":12},\"quotes\":[{\"who\":\"user\",\"text\":\"Wake foundry. You now have authorization for up to four subagents. Full belt mode.\",\"line\":12}],\"project_state\":\"The foundry seat was woken from a handoff and immediately dispatched four subagents on pipeline fixes and an audit re-judge, with no outcomes shown yet.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fix enact partial-plan conflict",
+    "line": 21
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "waking foundry agent",
+   "subagent dispatch",
+   "rimflow queue release",
+   "enact partial-plan fix",
+   "modcheck raids-kill-run fix"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake foundry. You now have authorization for up to four subagents. Full belt mode.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wake foundry. You now have authorization for up to four subagents. Full belt mode.",
+    "line": 12
+   }
+  ],
+  "project_state": "The foundry seat was woken from a handoff and immediately dispatched four subagents on pipeline fixes and an audit re-judge, with no outcomes shown yet."
+ }
+}

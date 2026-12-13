@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-12-08-0217-405801f9",
+ "record_path": "conversations/2026-12-08-0217-405801f9.md",
+ "form_version": 1,
+ "prompt_sha256": "4e6596062b49e86126ff13774238ee8a2e0a864ccbe22ada42e58c973302ccba",
+ "seconds": 18.9,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Status: I've read the climb code and found the two causes. I'm now writing the two red cases in the selftest, using real git for the stale clone.\", \"line\": 36},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"`./publish` ended `selftest_whole_jobs.py` at its 3 s backstop and reported it UNMEASURED. I ran it separately and it passed.\", \"line\": 86},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both fixes are on origin/main at `e7494896d69`.\", \"line\": 76}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stale clone outcome checks\",\n    \"Reader flag ownership\",\n    \"Run timestamp validation\",\n    \"Pipeline regression tests\",\n    \"Fresh read review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher prompt directing a detached helper to its generated brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The climb no longer reads a stale outcome check as a failed job, and a reader flag now counts only for a file the run owns.\",\n      \"line\": 76\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The stale-clone case uses real git.\",\n      \"line\": 80\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`./publish` ended `selftest_whole_jobs.py` at its 3 s backstop and reported it UNMEASURED. I ran it separately and it passed.\",\n      \"line\": 86\n    }\n  ],\n  \"project_state\": \"Two agent-pipeline fixes and a follow-up timestamp regression test reached origin/main with passing selftests and a sealed fresh read, while live-job validation remained untested.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: I've read the climb code and found the two causes. I'm now writing the two red cases in the selftest, using real git for the stale clone.",
+    "line": 36
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`./publish` ended `selftest_whole_jobs.py` at its 3 s backstop and reported it UNMEASURED. I ran it separately and it passed.",
+    "line": 86
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both fixes are on origin/main at `e7494896d69`.",
+    "line": 76
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stale clone outcome checks",
+   "Reader flag ownership",
+   "Run timestamp validation",
+   "Pipeline regression tests",
+   "Fresh read review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher prompt directing a detached helper to its generated brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The climb no longer reads a stale outcome check as a failed job, and a reader flag now counts only for a file the run owns.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "The stale-clone case uses real git.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "`./publish` ended `selftest_whole_jobs.py` at its 3 s backstop and reported it UNMEASURED. I ran it separately and it passed.",
+    "line": 86
+   }
+  ],
+  "project_state": "Two agent-pipeline fixes and a follow-up timestamp regression test reached origin/main with passing selftests and a sealed fresh read, while live-job validation remained untested."
+ }
+}

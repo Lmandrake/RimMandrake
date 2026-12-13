@@ -1,0 +1,74 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-10-16-0044-cccc4587",
+ "record_path": "conversations/2026-10-16-0044-cccc4587.md",
+ "form_version": 1,
+ "prompt_sha256": "41e08192cb9ef18cea8ed46c6c435d6eda8b46c694c69f60711ffc05fa38a381",
+ "seconds": 5.9,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":2,\"quote\":\"This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again.\",\"line\":614},\"repair_and_implementation\":{\"level\":3,\"quote\":\"Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!\",\"line\":1337},\"despair_and_frustration\":{\"level\":2,\"quote\":\"Accept all but the shock goat. It is just a redrawn version of the donor art.\",\"line\":1474},\"triumph_and_overcoming\":{\"level\":2,\"quote\":\"The new shock goat is installed and the old horned-goat art is retired. Everything is pushed; the last commit is `5549a54a73ec`.\",\"line\":1919}},\"work_kind\":{\"design_and_inspiration\":15,\"coding_and_implementation\":35,\"testing_and_debugging\":5,\"pipeline\":40,\"hardware\":0,\"other\":5},\"topics\":[\"donor mod retirement art\",\"art ledger and pipeline review\",\"phone art review batches\",\"Alpha Animals and Star Wars ports\",\"handoff and save donor-free\"],\"presence\":{\"value\":\"user_by_phone\",\"evidence\":\"Ok, I am on my phone but available, keep going\",\"line\":124},\"quotes\":[{\"who\":\"user\",\"text\":\"Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.\",\"line\":614},{\"who\":\"user\",\"text\":\"Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!\",\"line\":1337},{\"who\":\"agent\",\"text\":\"Sandlion: that was my mistake. The sand lion's def text called it a \\\"big-cat predator\\\", and I wrote the prompt from that.\",\"line\":647}],\"project_state\":\"Phase 0 offline donor-retirement work is landed and pushed with art batches 1-4 installed, while batch 5, ideoligion icons, the Forge slot pick and the live donor-off round remain open and the game is still running.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again.",
+    "line": 614
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!",
+    "line": 1337
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Accept all but the shock goat. It is just a redrawn version of the donor art.",
+    "line": 1474
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The new shock goat is installed and the old horned-goat art is retired. Everything is pushed; the last commit is `5549a54a73ec`.",
+    "line": 1919
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 5,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "donor mod retirement art",
+   "art ledger and pipeline review",
+   "phone art review batches",
+   "Alpha Animals and Star Wars ports",
+   "handoff and save donor-free"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Ok, I am on my phone but available, keep going",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.",
+    "line": 614
+   },
+   {
+    "who": "user",
+    "text": "Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!",
+    "line": 1337
+   },
+   {
+    "who": "agent",
+    "text": "Sandlion: that was my mistake. The sand lion's def text called it a \"big-cat predator\", and I wrote the prompt from that.",
+    "line": 647
+   }
+  ],
+  "project_state": "Phase 0 offline donor-retirement work is landed and pushed with art batches 1-4 installed, while batch 5, ideoligion icons, the Forge slot pick and the live donor-off round remain open and the game is still running."
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-11-25-2007-13a8759d",
+ "record_path": "conversations/2026-11-25-2007-13a8759d.md",
+ "form_version": 1,
+ "prompt_sha256": "8d36619731fbdcc3955fe6ca890d19e5d3531c5f33884923eac123012d411522",
+ "seconds": 63.3,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Rebuilding the proof DLL for ArchSmall, then landing the source with a release DLL to match before the long batch.\", \"line\": 488},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.\", \"line\": 438},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.\", \"line\": 561}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback work bundle restart\",\n  \"Bridge tools for def extensions\",\n  \"Live weapon lookup mutation tests\",\n  \"Intermittent unthrown goods bug hunt\",\n  \"Proof build batches on ArchSmall\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 12:06 PM PST): restart 1 of work bundle WB-mod-ExplosiveKnockback-20261125-180401, in a fresh context.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"No bridge tool adds a def extension at runtime, so I'll build two generic ones (an explosion with weapon/projectile, and a def-extension add/remove). First I'm reading the two bars they must decide.\",\n   \"line\": 181\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A second sighting of the visit 1 kind: `goods_fly_rebound` planned 0 cells at staging, with settings at defaults. The batch also has 3 FAILs. Reading those, and the rebound staging code.\",\n   \"line\": 467\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.\",\n   \"line\": 561\n  }\n ],\n \"project_state\": \"The ExplosiveKnockback 0.2.0 mod is in post-visit-1 live acceptance hardening, with 6 of 7 road-back bundle tickets closed after adding bridge tools and mutation-tested lookup scenes, and the remaining intermittent unthrown-goods bug instrumented and placed on a dated wait.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Rebuilding the proof DLL for ArchSmall, then landing the source with a release DLL to match before the long batch.",
+    "line": 488
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.",
+    "line": 438
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.",
+    "line": 561
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 65,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback work bundle restart",
+   "Bridge tools for def extensions",
+   "Live weapon lookup mutation tests",
+   "Intermittent unthrown goods bug hunt",
+   "Proof build batches on ArchSmall"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 12:06 PM PST): restart 1 of work bundle WB-mod-ExplosiveKnockback-20261125-180401, in a fresh context.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No bridge tool adds a def extension at runtime, so I'll build two generic ones (an explosion with weapon/projectile, and a def-extension add/remove). First I'm reading the two bars they must decide.",
+    "line": 181
+   },
+   {
+    "who": "agent",
+    "text": "A second sighting of the visit 1 kind: `goods_fly_rebound` planned 0 cells at staging, with settings at defaults. The batch also has 3 FAILs. Reading those, and the rebound staging code.",
+    "line": 467
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.",
+    "line": 561
+   }
+  ],
+  "project_state": "The ExplosiveKnockback 0.2.0 mod is in post-visit-1 live acceptance hardening, with 6 of 7 road-back bundle tickets closed after adding bridge tools and mutation-tested lookup scenes, and the remaining intermittent unthrown-goods bug instrumented and placed on a dated wait."
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-12-01-1531-d30db942",
+ "record_path": "conversations/2026-12-01-1531-d30db942.md",
+ "form_version": 1,
+ "prompt_sha256": "74bba4c69c4eed3daefb0c0a1b2298a994b5d873923b015b80dc655f816c080b",
+ "seconds": 5.7,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":2,\"quote\":\"Yes, I think we need a router with a very small, very clear FLEET_NOW like dashboard showing each account vs. time, the allocations permitted each day, and where items are being routed to because of that.\",\"line\":643},\"repair_and_implementation\":{\"level\":2,\"quote\":\"Gravship tests successful, pass! Polish: [Image #2] Upon landing, poles correctly showed some broken links but they could not be cured via unlink or anything else.\",\"line\":227},\"despair_and_frustration\":{\"level\":2,\"quote\":\"Seems like maybe a system CODEX could make for us would be an intelligent account management system... this is all very manual and clumsy.\",\"line\":551},\"triumph_and_overcoming\":{\"level\":2,\"quote\":\"43: Pass, 45: Pass. 46: Pass. 47: ignoring. I am done with the walk.\",\"line\":293}},\"work_kind\":{\"design_and_inspiration\":20,\"coding_and_implementation\":10,\"testing_and_debugging\":25,\"pipeline\":42,\"hardware\":3,\"other\":0},\"topics\":[\"Gimme Some Slack 0.3.0 walk\",\"Account quota and Codex burn\",\"Report-cards pipeline design ruling\",\"Quota-aware work router concept\",\"Gemini install and review lane\"],\"presence\":{\"value\":\"user_at_keyboard\",\"evidence\":\"Lukas typed turns such as 'I am in the GSS walk now. Tell me what to hit so we can clear this thing.' and answered question cards.\",\"line\":146},\"quotes\":[{\"who\":\"user\",\"text\":\"I am in the GSS walk now. Tell me what to hit so we can clear this thing.\",\"line\":146},{\"who\":\"user\",\"text\":\"For CODEX, BURN BABY BURN! We should have been using it harder. Let's eat it up! Max priority!\",\"line\":444},{\"who\":\"agent\",\"text\":\"**On ceremony, your complaint stands.** About 280 lines of gameplay code do not justify 16 million tokens.\",\"line\":112}],\"project_state\":\"Gimme Some Slack 0.3.0 passed the owner's walk at stations 39 to 46, with station 47 and a new pole fix awaiting a second look, while account quota is nearly exhausted and the pipeline is being redesigned around report cards, a slim path for polish and a quota-aware router.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Yes, I think we need a router with a very small, very clear FLEET_NOW like dashboard showing each account vs. time, the allocations permitted each day, and where items are being routed to because of that.",
+    "line": 643
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Gravship tests successful, pass! Polish: [Image #2] Upon landing, poles correctly showed some broken links but they could not be cured via unlink or anything else.",
+    "line": 227
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Seems like maybe a system CODEX could make for us would be an intelligent account management system... this is all very manual and clumsy.",
+    "line": 551
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "43: Pass, 45: Pass. 46: Pass. 47: ignoring. I am done with the walk.",
+    "line": 293
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 25,
+   "pipeline": 42,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack 0.3.0 walk",
+   "Account quota and Codex burn",
+   "Report-cards pipeline design ruling",
+   "Quota-aware work router concept",
+   "Gemini install and review lane"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Lukas typed turns such as 'I am in the GSS walk now. Tell me what to hit so we can clear this thing.' and answered question cards.",
+   "line": 146
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I am in the GSS walk now. Tell me what to hit so we can clear this thing.",
+    "line": 146
+   },
+   {
+    "who": "user",
+    "text": "For CODEX, BURN BABY BURN! We should have been using it harder. Let's eat it up! Max priority!",
+    "line": 444
+   },
+   {
+    "who": "agent",
+    "text": "**On ceremony, your complaint stands.** About 280 lines of gameplay code do not justify 16 million tokens.",
+    "line": 112
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.3.0 passed the owner's walk at stations 39 to 46, with station 47 and a new pole fix awaiting a second look, while account quota is nearly exhausted and the pipeline is being redesigned around report cards, a slim path for polish and a quota-aware router."
+ }
+}

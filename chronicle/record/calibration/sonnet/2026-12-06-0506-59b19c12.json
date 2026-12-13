@@ -1,0 +1,68 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-12-06-0506-59b19c12",
+ "record_path": "conversations/2026-12-06-0506-59b19c12.md",
+ "form_version": 1,
+ "prompt_sha256": "8d8846927e034fc04ab6c2e2ac834bad1c053cf3d516869357955e9462f8c368",
+ "seconds": 4.9,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":0,\"quote\":\"\",\"line\":0},\"repair_and_implementation\":{\"level\":1,\"quote\":\"I added a dated update to `D:\\\\ClaudeWork\\\\rimmandrake\\\\ops_watch\\\\owner\\\\OP-20261204T0105Z.md`.\",\"line\":216},\"despair_and_frustration\":{\"level\":1,\"quote\":\"The plan stops the fleet at lukas 2%, around 1 PM PST on Sun Dec 6 at the plan's rate or 6:15 AM at the ops_watch rate.\",\"line\":212},\"triumph_and_overcoming\":{\"level\":0,\"quote\":\"\",\"line\":0}},\"work_kind\":{\"design_and_inspiration\":0,\"coding_and_implementation\":0,\"testing_and_debugging\":0,\"pipeline\":95,\"hardware\":0,\"other\":5},\"topics\":[\"RUNWAY_LOW alarm on lukas account\",\"Fleet burn rate versus weekly quota\",\"Operations proposal file update\",\"Handing pace decision to Conductor\"],\"presence\":{\"value\":\"user_away\",\"evidence\":\"The only Lukas turn is a program prompt: 'RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796533557'\",\"line\":12},\"quotes\":[{\"who\":\"agent\",\"text\":\"The RUNWAY_LOW alarm on the lukas account is real. I found no fix that Operations should make, so I added an update to the standing proposal and handed the pace decision to the Conductor.\",\"line\":209},{\"who\":\"agent\",\"text\":\"I wrote the update before reading how the earlier decision was recorded; it is in the proposal file and the note above.\",\"line\":222}],\"project_state\":\"The agent fleet is burning the lukas account's weekly quota faster than the plan allows, with other accounts nearly empty, so a stop is projected within hours and the pace decision waits with the Conductor.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I added a dated update to `D:\\ClaudeWork\\rimmandrake\\ops_watch\\owner\\OP-20261204T0105Z.md`.",
+    "line": 216
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The plan stops the fleet at lukas 2%, around 1 PM PST on Sun Dec 6 at the plan's rate or 6:15 AM at the ops_watch rate.",
+    "line": 212
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "RUNWAY_LOW alarm on lukas account",
+   "Fleet burn rate versus weekly quota",
+   "Operations proposal file update",
+   "Handing pace decision to Conductor"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a program prompt: 'RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796533557'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The RUNWAY_LOW alarm on the lukas account is real. I found no fix that Operations should make, so I added an update to the standing proposal and handed the pace decision to the Conductor.",
+    "line": 209
+   },
+   {
+    "who": "agent",
+    "text": "I wrote the update before reading how the earlier decision was recorded; it is in the proposal file and the note above.",
+    "line": 222
+   }
+  ],
+  "project_state": "The agent fleet is burning the lukas account's weekly quota faster than the plan allows, with other accounts nearly empty, so a stop is projected within hours and the pace decision waits with the Conductor."
+ }
+}

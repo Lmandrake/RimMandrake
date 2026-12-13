@@ -1,0 +1,74 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-10-13-1146-7444c21a",
+ "record_path": "conversations/2026-10-13-1146-7444c21a.md",
+ "form_version": 1,
+ "prompt_sha256": "fb47ba495cf59e9217e381042ce088f1333dcc17857f277f7bd4047d6439df21",
+ "seconds": 87.1,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.\",\n   \"line\": 58\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"The 320-unit extra-tall cargo tank is built (`f1e858e042`). It sits on the same 2×2 base as the other tanks and costs 400 steel and 7 components. The small code change keeps every existing tank loading exactly as before. All tests pass except the ledger-ordering test I already filed.\",\n   \"line\": 469\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Agent \\\"Pond bed hollow step 2\\\" failed: Agent terminated early due to an API error: You've hit your weekly limit · resets Oct 14, 4pm (America/Los_Angeles) (error type rate_limit, HTTP 429, request id req_011CfzFSCkrcrZxwjE1gqXBK, model sent to the API: claude-opus-5-5)\",\n   \"line\": 484\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The clean menu exit is committed (`32d594a171`), and its tests show 0 failures (354 of 421 passed, 67 skipped). Leaving a game, loading another or changing maps mid-advance now ends the run with a plain reason (`game_changed` or `map_gone`) instead of a caught crash.\",\n   \"line\": 217\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks pond hollow and lakebed art\",\n  \"Tall and extra-tall tank variants\",\n  \"Pit pocket grid relative-height trapping\",\n  \"In-game live checks and ratchet pilot\",\n  \"Burrower and bridge-tool fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at keyboard.\",\n  \"line\": 29\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.\",\n   \"line\": 58\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Everything you approved is now recorded on the ledger and pushed (`1bf84c0efe`). Six helpers are working in the background; nothing has finished yet.\",\n   \"line\": 74\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The burrower fix is committed (`d4a56f1ec0`). Burrowing animals now get nudged to dive as soon as fire is burning near them, instead of finishing a wander first. Its own checks pass, and it goes into the game in round 2.\",\n   \"line\": 182\n  }\n ],\n \"project_state\": \"The RimWorld mod project was moving briskly across parallel builds, art, and live game checks—closing two verified items and landing fixes for burrowers, bridge menu exits, relative-height pit trapping, lakebed tiles, and tall tanks—before hitting the weekly API rate limit mid-run on round-two live checks, the pond hollow build, and final tall tank art.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.",
+    "line": 58
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The 320-unit extra-tall cargo tank is built (`f1e858e042`). It sits on the same 2×2 base as the other tanks and costs 400 steel and 7 components. The small code change keeps every existing tank loading exactly as before. All tests pass except the ledger-ordering test I already filed.",
+    "line": 469
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Agent \"Pond bed hollow step 2\" failed: Agent terminated early due to an API error: You've hit your weekly limit · resets Oct 14, 4pm (America/Los_Angeles) (error type rate_limit, HTTP 429, request id req_011CfzFSCkrcrZxwjE1gqXBK, model sent to the API: claude-opus-5-5)",
+    "line": 484
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The clean menu exit is committed (`32d594a171`), and its tests show 0 failures (354 of 421 passed, 67 skipped). Leaving a game, loading another or changing maps mid-advance now ends the run with a plain reason (`game_changed` or `map_gone`) instead of a caught crash.",
+    "line": 217
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 25,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pond hollow and lakebed art",
+   "Tall and extra-tall tank variants",
+   "Pit pocket grid relative-height trapping",
+   "In-game live checks and ratchet pilot",
+   "Burrower and bridge-tool fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at keyboard.",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "Everything you approved is now recorded on the ledger and pushed (`1bf84c0efe`). Six helpers are working in the background; nothing has finished yet.",
+    "line": 74
+   },
+   {
+    "who": "agent",
+    "text": "The burrower fix is committed (`d4a56f1ec0`). Burrowing animals now get nudged to dive as soon as fire is burning near them, instead of finishing a wander first. Its own checks pass, and it goes into the game in round 2.",
+    "line": 182
+   }
+  ],
+  "project_state": "The RimWorld mod project was moving briskly across parallel builds, art, and live game checks—closing two verified items and landing fixes for burrowers, bridge menu exits, relative-height pit trapping, lakebed tiles, and tall tanks—before hitting the weekly API rate limit mid-run on round-two live checks, the pond hollow build, and final tall tank art."
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-10-16-0044-cccc4587",
+ "record_path": "conversations/2026-10-16-0044-cccc4587.md",
+ "form_version": 1,
+ "prompt_sha256": "41e08192cb9ef18cea8ed46c6c435d6eda8b46c694c69f60711ffc05fa38a381",
+ "seconds": 25.5,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"**Design:** a long, low, wedge-shaped hunter covered in sand-coloured armour plates, with a blunt shovel head and slit eyes, broad digging front legs with long hooked claws, a whip tail, and sand spraying off its flanks.\",\n      \"line\": 667\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All three fixes are built, tested and pushed. The 37 art selftests I ran all pass.\",\n      \"line\": 411\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"But I think we already did this and in fact installed it on the night side, so let's just drop this version of the shock goat entirely. We already did this.\",\n      \"line\": 1474\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Phase 0 offline work:** it is all landed. Ports, patches, the save copy with its restore note, and the art installs for batches 1 to 4 are pushed.\",\n      \"line\": 2029\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 7,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 8,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Donor mod retirement\",\n    \"Art registry and pipeline review\",\n    \"Creature ports and alien redesigns\",\n    \"Art acceptance batches\",\n    \"Save migration and live-test preparation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"Ok, I am on my phone but available, keep going\",\n    \"line\": 124\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!\",\n      \"line\": 1337\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.\",\n      \"line\": 614\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The canon grader is the weak point as a gate.** Across 710 renders you ruled on, its fails hit 64 you kept and none you rejected. It passed all 32 you rejected. When a corrected retry fails again, it fails on the same line 38 of 45 times.\",\n      \"line\": 166\n    }\n  ],\n  \"project_state\": \"Extensive donor ports, art installs, registry improvements and save migration had landed, but retirement still awaited art rulings, remaining choices and a donor-off live test.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "**Design:** a long, low, wedge-shaped hunter covered in sand-coloured armour plates, with a blunt shovel head and slit eyes, broad digging front legs with long hooked claws, a whip tail, and sand spraying off its flanks.",
+    "line": 667
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All three fixes are built, tested and pushed. The 37 art selftests I ran all pass.",
+    "line": 411
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "But I think we already did this and in fact installed it on the night side, so let's just drop this version of the shock goat entirely. We already did this.",
+    "line": 1474
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Phase 0 offline work:** it is all landed. Ports, patches, the save copy with its restore note, and the art installs for batches 1 to 4 are pushed.",
+    "line": 2029
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 7,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 8,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Donor mod retirement",
+   "Art registry and pipeline review",
+   "Creature ports and alien redesigns",
+   "Art acceptance batches",
+   "Save migration and live-test preparation"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Ok, I am on my phone but available, keep going",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!",
+    "line": 1337
+   },
+   {
+    "who": "user",
+    "text": "Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.",
+    "line": 614
+   },
+   {
+    "who": "agent",
+    "text": "**The canon grader is the weak point as a gate.** Across 710 renders you ruled on, its fails hit 64 you kept and none you rejected. It passed all 32 you rejected. When a corrected retry fails again, it fails on the same line 38 of 45 times.",
+    "line": 166
+   }
+  ],
+  "project_state": "Extensive donor ports, art installs, registry improvements and save migration had landed, but retirement still awaited art rulings, remaining choices and a donor-off live test."
+ }
+}

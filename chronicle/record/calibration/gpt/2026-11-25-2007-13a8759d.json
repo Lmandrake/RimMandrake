@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-11-25-2007-13a8759d",
+ "record_path": "conversations/2026-11-25-2007-13a8759d.md",
+ "form_version": 1,
+ "prompt_sha256": "8d36619731fbdcc3955fe6ca890d19e5d3531c5f33884923eac123012d411522",
+ "seconds": 22.2,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Now `batch.py`: a settings read before and after each process, written on each row.\",\n      \"line\": 354\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"I'll instrument both scripts, build and deploy the proof DLL on ArchSmall, run the batch, then restore the release DLL. Finding the identity tool that the batch needs.\",\n      \"line\": 342\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.\",\n      \"line\": 438\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Ticket closed. Updating the bundle state file, then moving on to the last member, the kind C hunt.\",\n      \"line\": 324\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 22,\n    \"hardware\": 3,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive Knockback acceptance coverage\",\n    \"Runtime bridge tooling\",\n    \"Planted fault testing\",\n    \"Intermittent vanished goods\",\n    \"Long batch diagnostics\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 12:06 PM PST): restart 1 of work bundle WB-mod-ExplosiveKnockback-20261125-180401, in a fresh context.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Release run: all 5 checks PASS (planned cells 7, 5, 3, 1). Now the two plants, plus a re-run of the release build saved to evidence files, then a check that the defs were put back.\",\n      \"line\": 270\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The second batch caught `goods_fly_rebound` UNMEASURED, the same symptom as visit 1. Reading its line.\",\n      \"line\": 461\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Batch 3: 54/54 PASS, no sighting, and no false INVALID from the new placement guard. Writing the hunt's evidence summary into the repo.\",\n      \"line\": 515\n    }\n  ],\n  \"project_state\": \"Six of seven Explosive Knockback bundle tickets were closed with published evidence, while an intermittent goods disappearance or failed throw remained unresolved on a dated wait with added diagnostics.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Now `batch.py`: a settings read before and after each process, written on each row.",
+    "line": 354
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I'll instrument both scripts, build and deploy the proof DLL on ArchSmall, run the batch, then restore the release DLL. Finding the identity tool that the batch needs.",
+    "line": 342
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.",
+    "line": 438
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ticket closed. Updating the bundle state file, then moving on to the last member, the kind C hunt.",
+    "line": 324
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 60,
+   "pipeline": 22,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback acceptance coverage",
+   "Runtime bridge tooling",
+   "Planted fault testing",
+   "Intermittent vanished goods",
+   "Long batch diagnostics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 12:06 PM PST): restart 1 of work bundle WB-mod-ExplosiveKnockback-20261125-180401, in a fresh context.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Release run: all 5 checks PASS (planned cells 7, 5, 3, 1). Now the two plants, plus a re-run of the release build saved to evidence files, then a check that the defs were put back.",
+    "line": 270
+   },
+   {
+    "who": "agent",
+    "text": "The second batch caught `goods_fly_rebound` UNMEASURED, the same symptom as visit 1. Reading its line.",
+    "line": 461
+   },
+   {
+    "who": "agent",
+    "text": "Batch 3: 54/54 PASS, no sighting, and no false INVALID from the new placement guard. Writing the hunt's evidence summary into the repo.",
+    "line": 515
+   }
+  ],
+  "project_state": "Six of seven Explosive Knockback bundle tickets were closed with published evidence, while an intermittent goods disappearance or failed throw remained unresolved on a dated wait with added diagnostics."
+ }
+}

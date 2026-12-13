@@ -1,0 +1,74 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-12-13-1729-f453bce0",
+ "record_path": "conversations/2026-12-13-1729-f453bce0.md",
+ "form_version": 1,
+ "prompt_sha256": "e335e92f0a343391f6a5d07f6d4fdfdf59055c073fc4ca22286591249de59ab3",
+ "seconds": 62.3,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The WreckedMachines in-game visit run ended with its exit not met: 25 of 27 checks pass on the final build, and the two whole-journey scenes are still unmeasured after 12 runs. The pipeline started the next continuation on ArchBig by itself at 9:34 AM PST, so I launched nothing.\",\n   \"line\": 67\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **WreckedMachines:** the new continuation on ArchBig found why the last journey run stalled, in nine minutes. The repair components lay on open ground and rotted away, which is a site fault and not the mod. It now stocks them on a shelf and is running the whole-journey scene.\",\n   \"line\": 99\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 80,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor seat restart and wakes\",\n  \"Pyrelands spend ceiling release\",\n  \"WreckedMachines journey run triage\",\n  \"Monitoring DirectSun and LeaningScrub runs\",\n  \"Account switch and peek tool issues\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every user turn is automated: a RimFlow seat restart prompt ('nobody typed this') followed by four Stop hook feedback task notifications.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Conductor log asked for a decision on Pyrelands' spend ceiling at in-game acceptance, and I released it for one more run (`rel-e89362225ede`).\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Troubleshooter wake, 9:45 AM PST: nothing was broken enough to fix this wake, and the one hand act so far in this window is the Pyrelands ceiling release.\",\n   \"line\": 96\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Troubleshooter wake, 9:59 AM PST: nothing fixed, and no mod gained a stage. All four live game runs are doing real work, read from their own transcripts or output files this wake.\",\n   \"line\": 134\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is running unattended across multiple machines with four live mod test runs active (WreckedMachines, DirectSun, Pyrelands, and LeaningScrub), making diagnostic progress without any mod advancing a stage while minor tooling issues and a scheduled account switch remain open.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The WreckedMachines in-game visit run ended with its exit not met: 25 of 27 checks pass on the final build, and the two whole-journey scenes are still unmeasured after 12 runs. The pipeline started the next continuation on ArchBig by itself at 9:34 AM PST, so I launched nothing.",
+    "line": 67
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **WreckedMachines:** the new continuation on ArchBig found why the last journey run stalled, in nine minutes. The repair components lay on open ground and rotted away, which is a site fault and not the mod. It now stocks them on a shelf and is running the whole-journey scene.",
+    "line": 99
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Conductor seat restart and wakes",
+   "Pyrelands spend ceiling release",
+   "WreckedMachines journey run triage",
+   "Monitoring DirectSun and LeaningScrub runs",
+   "Account switch and peek tool issues"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every user turn is automated: a RimFlow seat restart prompt ('nobody typed this') followed by four Stop hook feedback task notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The Conductor log asked for a decision on Pyrelands' spend ceiling at in-game acceptance, and I released it for one more run (`rel-e89362225ede`).",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "Troubleshooter wake, 9:45 AM PST: nothing was broken enough to fix this wake, and the one hand act so far in this window is the Pyrelands ceiling release.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "Troubleshooter wake, 9:59 AM PST: nothing fixed, and no mod gained a stage. All four live game runs are doing real work, read from their own transcripts or output files this wake.",
+    "line": 134
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running unattended across multiple machines with four live mod test runs active (WreckedMachines, DirectSun, Pyrelands, and LeaningScrub), making diagnostic progress without any mod advancing a stage while minor tooling issues and a scheduled account switch remain open."
+ }
+}

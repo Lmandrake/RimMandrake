@@ -1,0 +1,74 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-12-12-0218-2848cd01",
+ "record_path": "conversations/2026-12-12-0218-2848cd01.md",
+ "form_version": 1,
+ "prompt_sha256": "3430a17b1c9bf143d2a3ad048ad4177b3883a0441c8d782402d260ac644c8081",
+ "seconds": 5.3,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":1,\"quote\":\"I also count the neutral fixer's \\\"criterion flawed\\\" reading as a flawed bar text.\",\"line\":219},\"repair_and_implementation\":{\"level\":3,\"quote\":\"All three suites green and all ten plants red. Now the CLI run the way the repair run will use it, and a read of the brief rendered from the real WreckedMachines end.\",\"line\":145},\"despair_and_frustration\":{\"level\":1,\"quote\":\"The door refused on one check: the Troubleshooter card's 12,000-character limit (my bullet took it to 12,374). Shortening the bullet.\",\"line\":184},\"triumph_and_overcoming\":{\"level\":2,\"quote\":\"the replay of the recorded WreckedMachines end was red on the old code (the mod stopped) and is green now.\",\"line\":220}},\"work_kind\":{\"design_and_inspiration\":5,\"coding_and_implementation\":10,\"testing_and_debugging\":10,\"pipeline\":75,\"hardware\":0,\"other\":0},\"topics\":[\"bar-text repair route\",\"maturation tick dispatcher\",\"blind look end handling\",\"mutation-tested selftests\",\"fresh read by Codex\"],\"presence\":{\"value\":\"user_away\",\"evidence\":\"The only Lukas turn is a launcher prompt: 'You are a detached RimMandrake helper... brief in RM_BRIEF'.\",\"line\":12},\"quotes\":[{\"who\":\"agent\",\"text\":\"Nine of ten plants caught; the killed-run restart had no test. Adding that check and its sentence on the page.\",\"line\":124},{\"who\":\"agent\",\"text\":\"I built the route. When a blind look ends with only flawed bar texts, the tick now starts one bar-text repair run, then a fresh look on HEAD. Nobody has to clear the stop by hand.\",\"line\":217},{\"who\":\"agent\",\"text\":\"NOT SEEN LIVE: no tick has taken a real look end by this route.\",\"line\":249}],\"project_state\":\"The pipeline's maturation tick gained a landed, tested route that repairs flawed bar texts automatically, but it has not yet run against a real look end.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I also count the neutral fixer's \"criterion flawed\" reading as a flawed bar text.",
+    "line": 219
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All three suites green and all ten plants red. Now the CLI run the way the repair run will use it, and a read of the brief rendered from the real WreckedMachines end.",
+    "line": 145
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The door refused on one check: the Troubleshooter card's 12,000-character limit (my bullet took it to 12,374). Shortening the bullet.",
+    "line": 184
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "the replay of the recorded WreckedMachines end was red on the old code (the mod stopped) and is green now.",
+    "line": 220
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "bar-text repair route",
+   "maturation tick dispatcher",
+   "blind look end handling",
+   "mutation-tested selftests",
+   "fresh read by Codex"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher prompt: 'You are a detached RimMandrake helper... brief in RM_BRIEF'.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Nine of ten plants caught; the killed-run restart had no test. Adding that check and its sentence on the page.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "I built the route. When a blind look ends with only flawed bar texts, the tick now starts one bar-text repair run, then a fresh look on HEAD. Nobody has to clear the stop by hand.",
+    "line": 217
+   },
+   {
+    "who": "agent",
+    "text": "NOT SEEN LIVE: no tick has taken a real look end by this route.",
+    "line": 249
+   }
+  ],
+  "project_state": "The pipeline's maturation tick gained a landed, tested route that repairs flawed bar texts automatically, but it has not yet run against a real look end."
+ }
+}

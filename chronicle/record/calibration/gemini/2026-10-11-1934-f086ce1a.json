@@ -1,0 +1,73 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-10-11-1934-f086ce1a",
+ "record_path": "conversations/2026-10-11-1934-f086ce1a.md",
+ "form_version": 1,
+ "prompt_sha256": "ede6454fb8f97292eaa5082f57a5b4d77e2d677f6259ae4f950981f9d4a8f834",
+ "seconds": 55.3,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Rerunning without the backup. First I'm adding a skip-backup option to the launcher, then I'll start the move.\", \"line\": 42},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The move stopped on a false alarm. Fixing the check now.\", \"line\": 24},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.\", \"line\": 50}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 0,\n  \"hardware\": 100,\n  \"other\": 0\n },\n \"topics\": [\n  \"WSL disk move to E:\",\n  \"move script false alarm fix\",\n  \"skip-backup launcher option\",\n  \"handoff before WSL shutdown\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"We were in the process of a major move. Please read D:\\\\Luke\\\\dev\\\\_rmscratch\\\\wslmove\\\\move.log to understand what happened and check your own handoff notes.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We were in the process of a major move. Please read D:\\\\Luke\\\\dev\\\\_rmscratch\\\\wslmove\\\\move.log to understand what happened and check your own handoff notes.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The move stopped on a false alarm. Fixing the check now.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.\",\n   \"line\": 50\n  }\n ],\n \"project_state\": \"The project's WSL environment is mid-migration from C: to E: after a false-alarm halt was fixed and restarted, while mod tasks (a telemetry build, six hose-port questions, and a rot regeneration review sheet) wait for the move to finish.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Rerunning without the backup. First I'm adding a skip-backup option to the launcher, then I'll start the move.",
+    "line": 42
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The move stopped on a false alarm. Fixing the check now.",
+    "line": 24
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 100,
+   "other": 0
+  },
+  "topics": [
+   "WSL disk move to E:",
+   "move script false alarm fix",
+   "skip-backup launcher option",
+   "handoff before WSL shutdown"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "We were in the process of a major move. Please read D:\\Luke\\dev\\_rmscratch\\wslmove\\move.log to understand what happened and check your own handoff notes.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We were in the process of a major move. Please read D:\\Luke\\dev\\_rmscratch\\wslmove\\move.log to understand what happened and check your own handoff notes.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The move stopped on a false alarm. Fixing the check now.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.",
+    "line": 50
+   }
+  ],
+  "project_state": "The project's WSL environment is mid-migration from C: to E: after a false-alarm halt was fixed and restarted, while mod tasks (a telemetry build, six hose-port questions, and a rot regeneration review sheet) wait for the move to finish."
+ }
+}

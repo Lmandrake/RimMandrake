@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-12-12-0218-2848cd01",
+ "record_path": "conversations/2026-12-12-0218-2848cd01.md",
+ "form_version": 1,
+ "prompt_sha256": "3430a17b1c9bf143d2a3ad048ad4177b3883a0441c8d782402d260ac644c8081",
+ "seconds": 21.9,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"**Change of design:** I also count the neutral fixer's \\\"criterion flawed\\\" reading as a flawed bar text.\",\n      \"line\": 219\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The new killed-run check hit a real fault (the restarted run's bar list was read from a key the \\\"repairing\\\" state lacks). Fixing it and rerunning the plants and all three suites.\",\n      \"line\": 139\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The door refused on one check: the Troubleshooter card's 12,000-character limit (my bullet took it to 12,374). Shortening the bullet.\",\n      \"line\": 184\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I built the route. When a blind look ends with only flawed bar texts, the tick now starts one bar-text repair run, then a fresh look on HEAD. Nobody has to clear the stop by hand.\",\n      \"line\": 217\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Automatic bar-text repair\",\n    \"Maturation dispatcher routing\",\n    \"Mutation testing\",\n    \"Repair record safeguards\",\n    \"Fresh reader review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Nine of ten plants caught; the killed-run restart had no test. Adding that check and its sentence on the page.\",\n      \"line\": 124\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three suites green and all ten plants red. Now the CLI run the way the repair run will use it, and a read of the brief rendered from the real WreckedMachines end.\",\n      \"line\": 145\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Not seen live:** no tick has used this route on a real look end yet.\",\n      \"line\": 217\n    }\n  ],\n  \"project_state\": \"The automatic bar-text repair route was implemented, tested, reviewed and landed with a follow-up safeguard fix, but had not yet handled a real live look end.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "**Change of design:** I also count the neutral fixer's \"criterion flawed\" reading as a flawed bar text.",
+    "line": 219
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The new killed-run check hit a real fault (the restarted run's bar list was read from a key the \"repairing\" state lacks). Fixing it and rerunning the plants and all three suites.",
+    "line": 139
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The door refused on one check: the Troubleshooter card's 12,000-character limit (my bullet took it to 12,374). Shortening the bullet.",
+    "line": 184
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built the route. When a blind look ends with only flawed bar texts, the tick now starts one bar-text repair run, then a fresh look on HEAD. Nobody has to clear the stop by hand.",
+    "line": 217
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Automatic bar-text repair",
+   "Maturation dispatcher routing",
+   "Mutation testing",
+   "Repair record safeguards",
+   "Fresh reader review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Nine of ten plants caught; the killed-run restart had no test. Adding that check and its sentence on the page.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "All three suites green and all ten plants red. Now the CLI run the way the repair run will use it, and a read of the brief rendered from the real WreckedMachines end.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "**Not seen live:** no tick has used this route on a real look end yet.",
+    "line": 217
+   }
+  ],
+  "project_state": "The automatic bar-text repair route was implemented, tested, reviewed and landed with a follow-up safeguard fix, but had not yet handled a real live look end."
+ }
+}

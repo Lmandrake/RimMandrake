@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-11-17-1939-66d4b383",
+ "record_path": "conversations/2026-11-17-1939-66d4b383.md",
+ "form_version": 1,
+ "prompt_sha256": "a8740c62946cb85955f067fba7ae74601f487de7a338909b8fcf560615b765ec",
+ "seconds": 22.0,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Seven of the new ones failed on the old code and all 66 pass now.\", \"line\": 136},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Base fails 4 cases [measured] — and it exposes a second leak: a marker-excluded account still counts as \\\"someone can take over\\\", dropping lukas's line to 0% so lukas at 2% is picked. Fixing both.\", \"line\": 75},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the fix is live. The urgent part is `6f40dac071a7`, the pool part is `6b08254ac1f6`, and the ledger is `f3b142b0da50`. The timer's clone already runs it [measured].\", \"line\": 134}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Agent fleet account routing\",\n    \"Exception precedence over markers\",\n    \"Quota floors and reset forecasts\",\n    \"Regression selftests\",\n    \"Pool budget fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a detached Conductor helper launch brief.\",\n    \"line\": 29\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"Do NOT perform a real account switch.\", \"line\": 22},\n    {\"who\": \"agent\", \"text\": \"Base engine picks lukas, fixed one picks steven [measured]. Publishing the pool fix.\", \"line\": 116},\n    {\"who\": \"agent\", \"text\": \"**Untested live:** the real switch around 18:09 [guess ~90% it goes to steven].\", \"line\": 142}\n  ],\n  \"project_state\": \"Urgent account-routing and pool-budget fixes were published with passing selftests and verified dry checks, while the actual live account switch remained untested.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Seven of the new ones failed on the old code and all 66 pass now.",
+    "line": 136
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Base fails 4 cases [measured] — and it exposes a second leak: a marker-excluded account still counts as \"someone can take over\", dropping lukas's line to 0% so lukas at 2% is picked. Fixing both.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the fix is live. The urgent part is `6f40dac071a7`, the pool part is `6b08254ac1f6`, and the ledger is `f3b142b0da50`. The timer's clone already runs it [measured].",
+    "line": 134
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Agent fleet account routing",
+   "Exception precedence over markers",
+   "Quota floors and reset forecasts",
+   "Regression selftests",
+   "Pool budget fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a detached Conductor helper launch brief.",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Do NOT perform a real account switch.",
+    "line": 22
+   },
+   {
+    "who": "agent",
+    "text": "Base engine picks lukas, fixed one picks steven [measured]. Publishing the pool fix.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "**Untested live:** the real switch around 18:09 [guess ~90% it goes to steven].",
+    "line": 142
+   }
+  ],
+  "project_state": "Urgent account-routing and pool-budget fixes were published with passing selftests and verified dry checks, while the actual live account switch remained untested."
+ }
+}

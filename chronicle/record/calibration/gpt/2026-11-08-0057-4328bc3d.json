@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-11-08-0057-4328bc3d",
+ "record_path": "conversations/2026-11-08-0057-4328bc3d.md",
+ "form_version": 1,
+ "prompt_sha256": "8ac7c1d7afd29b3900f7de047d93a304e8a6d0b7ff13f58b2f49d09dda4c2ac7",
+ "seconds": 27.7,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Each loop's prompt will tell it to read RATCHET.md before anything else and keep it current every pass. That way the next pass starts from the undone parts, not from re-checking what's already there.\",\n      \"line\": 1406\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The fix lives in the shared game-rule script, so no loop needed a restart. It passes 58 of 58 test cases, including a check of every state that finds no two loops on one game.\",\n      \"line\": 1496\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok. Don’t do that. You would walk away to another map as your first option instead and that’s good.\",\n      \"line\": 712\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Graffiti is closed: the first mod done on proof, not on a judge's approval.**\",\n      \"line\": 1724\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 6,\n    \"coding_and_implementation\": 8,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 60,\n    \"hardware\": 1,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Agent orchestration and game scheduling\",\n    \"Evidence and judging audits\",\n    \"Preserving proven progress\",\n    \"Mod design rulings\",\n    \"Token budgets and mod closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"I’m on my phone so I need you to expose links to objects that work in this medium or inline graphics.\",\n    \"line\": 606\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I guess what I'm saying is, perhaps the items actually are nearly done and there's just a measurement / judgement apparatus error? Prove me wrong...\",\n      \"line\": 1111\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Yes. Ratching towards success. That's the right thing to do. And emphasize the undone parts in the guiding docs that drive the next loop interation, so it doesn't keep chasing what's already there.\",\n      \"line\": 1389\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Graffiti is closed: the first mod done on proof, not on a judge's approval.**\",\n      \"line\": 1724\n    }\n  ],\n  \"project_state\": \"Graffiti was landed, deployed and closed after evidence audits and workflow repairs; Pyrelands had one bar left, while GSS and FlowWorks were paused at token limits with unfinished work.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Each loop's prompt will tell it to read RATCHET.md before anything else and keep it current every pass. That way the next pass starts from the undone parts, not from re-checking what's already there.",
+    "line": 1406
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The fix lives in the shared game-rule script, so no loop needed a restart. It passes 58 of 58 test cases, including a check of every state that finds no two loops on one game.",
+    "line": 1496
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok. Don’t do that. You would walk away to another map as your first option instead and that’s good.",
+    "line": 712
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Graffiti is closed: the first mod done on proof, not on a judge's approval.**",
+    "line": 1724
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 6,
+   "coding_and_implementation": 8,
+   "testing_and_debugging": 25,
+   "pipeline": 60,
+   "hardware": 1,
+   "other": 0
+  },
+  "topics": [
+   "Agent orchestration and game scheduling",
+   "Evidence and judging audits",
+   "Preserving proven progress",
+   "Mod design rulings",
+   "Token budgets and mod closure"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I’m on my phone so I need you to expose links to objects that work in this medium or inline graphics.",
+   "line": 606
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I guess what I'm saying is, perhaps the items actually are nearly done and there's just a measurement / judgement apparatus error? Prove me wrong...",
+    "line": 1111
+   },
+   {
+    "who": "user",
+    "text": "Yes. Ratching towards success. That's the right thing to do. And emphasize the undone parts in the guiding docs that drive the next loop interation, so it doesn't keep chasing what's already there.",
+    "line": 1389
+   },
+   {
+    "who": "agent",
+    "text": "**Graffiti is closed: the first mod done on proof, not on a judge's approval.**",
+    "line": 1724
+   }
+  ],
+  "project_state": "Graffiti was landed, deployed and closed after evidence audits and workflow repairs; Pyrelands had one bar left, while GSS and FlowWorks were paused at token limits with unfinished work."
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-11-05-0921-bee66155",
+ "record_path": "conversations/2026-11-05-0921-bee66155.md",
+ "form_version": 1,
+ "prompt_sha256": "421409ed82794478c806403a2e37da0e066c99738671ab25b43cc41f4d301be4",
+ "seconds": 4.1,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":0,\"quote\":\"\",\"line\":0},\"repair_and_implementation\":{\"level\":1,\"quote\":\"I acked it. The trigger was a hard restart of the BENCH seat at 08:33Z.\",\"line\":43},\"despair_and_frustration\":{\"level\":1,\"quote\":\"the reading is 0.98 against a line of 1. That is a marginal breach.\",\"line\":44},\"triumph_and_overcoming\":{\"level\":1,\"quote\":\"\\\"Seats idle with work\\\" now reads 0 min (measured) and the seat family is normal.\",\"line\":43}},\"work_kind\":{\"design_and_inspiration\":0,\"coding_and_implementation\":0,\"testing_and_debugging\":0,\"pipeline\":95,\"hardware\":0,\"other\":5},\"topics\":[\"Operations role alarm run\",\"Steve loan runway alarm\",\"Seats incident acknowledged\",\"ops_watch status reading\",\"Throttle band RED\"],\"presence\":{\"value\":\"user_away\",\"evidence\":\"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793870492]\",\"line\":12},\"quotes\":[{\"who\":\"agent\",\"text\":\"Both alarms are handled. I changed no budgets or slot rules, and I filed no new items.\",\"line\":41},{\"who\":\"agent\",\"text\":\"Tightening Steve-side spend or loosening a cap is for the Conductor, so I recorded nothing beyond this.\",\"line\":44}],\"project_state\":\"The RimFlow pipeline was running under a RED throttle band with one seats incident acked and a marginal Steve loan runway alarm left for the Conductor and the next ops_watch reading.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I acked it. The trigger was a hard restart of the BENCH seat at 08:33Z.",
+    "line": 43
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the reading is 0.98 against a line of 1. That is a marginal breach.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "\"Seats idle with work\" now reads 0 min (measured) and the seat family is normal.",
+    "line": 43
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "Operations role alarm run",
+   "Steve loan runway alarm",
+   "Seats incident acknowledged",
+   "ops_watch status reading",
+   "Throttle band RED"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793870492]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are handled. I changed no budgets or slot rules, and I filed no new items.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "Tightening Steve-side spend or loosening a cap is for the Conductor, so I recorded nothing beyond this.",
+    "line": 44
+   }
+  ],
+  "project_state": "The RimFlow pipeline was running under a RED throttle band with one seats incident acked and a marginal Steve loan runway alarm left for the Conductor and the next ops_watch reading."
+ }
+}

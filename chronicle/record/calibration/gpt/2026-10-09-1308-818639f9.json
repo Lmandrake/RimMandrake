@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-10-09-1308-818639f9",
+ "record_path": "conversations/2026-10-09-1308-818639f9.md",
+ "form_version": 1,
+ "prompt_sha256": "11331ada0e7bd0efc209406836ff3f36edac10bbda3067638777edc24c4ea66d",
+ "seconds": 24.6,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Capturing then freeing a mandalorian bounty hunter is the preferred way. Alternative path later is to receive a quest to help them break out a mandalorian from a small prison run by the empire. Cool quest destination and very direct. I like this quest. Raises your heat a lot.\",\n      \"line\": 1231\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All four parts are done and pushed. The Cauldron enact dry run went from 25 TODO / 10 conflicts to 0 / 0, with nothing left as an owner question. Selftests are GREEN (352/354, 2 skipped).\",\n      \"line\": 741\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.\",\n      \"line\": 405\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The art pipeline is fixed and back to passing jobs. The fix is pushed (`2a84f5851`).\",\n      \"line\": 336\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 35,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Art pipeline and review follow-through\",\n    \"Canon creature appearance checklists\",\n    \"Materials roles and consolidation\",\n    \"Beskar armorer quest design\",\n    \"Lodestar sync recovery\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"On phone can’t look yet.\",\n    \"line\": 1231\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.\",\n      \"line\": 405\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough!\",\n      \"line\": 475\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The audit is done: **30 PASS, 15 FAIL, 1 UNMEASURED** across the 46 rows.\",\n      \"line\": 791\n    }\n  ],\n  \"project_state\": \"Pipeline fixes and extensive art corrections were pushed, materials and quest designs were handed to Foundry, and the session ended with reviews, redraws, a game restart and implementation work still pending.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Capturing then freeing a mandalorian bounty hunter is the preferred way. Alternative path later is to receive a quest to help them break out a mandalorian from a small prison run by the empire. Cool quest destination and very direct. I like this quest. Raises your heat a lot.",
+    "line": 1231
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All four parts are done and pushed. The Cauldron enact dry run went from 25 TODO / 10 conflicts to 0 / 0, with nothing left as an owner question. Selftests are GREEN (352/354, 2 skipped).",
+    "line": 741
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.",
+    "line": 405
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The art pipeline is fixed and back to passing jobs. The fix is pushed (`2a84f5851`).",
+    "line": 336
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 35,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 10,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art pipeline and review follow-through",
+   "Canon creature appearance checklists",
+   "Materials roles and consolidation",
+   "Beskar armorer quest design",
+   "Lodestar sync recovery"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "On phone can’t look yet.",
+   "line": 1231
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.",
+    "line": 405
+   },
+   {
+    "who": "user",
+    "text": "A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough!",
+    "line": 475
+   },
+   {
+    "who": "agent",
+    "text": "The audit is done: **30 PASS, 15 FAIL, 1 UNMEASURED** across the 46 rows.",
+    "line": 791
+   }
+  ],
+  "project_state": "Pipeline fixes and extensive art corrections were pushed, materials and quest designs were handed to Foundry, and the session ended with reviews, redraws, a game restart and implementation work still pending."
+ }
+}

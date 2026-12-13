@@ -1,0 +1,74 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-12-06-0506-59b19c12",
+ "record_path": "conversations/2026-12-06-0506-59b19c12.md",
+ "form_version": 1,
+ "prompt_sha256": "8d8846927e034fc04ab6c2e2ac834bad1c053cf3d516869357955e9462f8c368",
+ "seconds": 45.4,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The earlier decision to pause Workshop Claude (Dec 4) is still in effect, but the burn is still above what the plan allows.\", \"line\": 219},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"low account runway alarm\",\n  \"RimFlow Operations headless triage\",\n  \"account burn rate analysis\",\n  \"fleet stop projection\",\n  \"Conductor pace decision proposal\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796533557]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: the alarm is real and MEASURED. Lukas has 39% left and the fleet is projected to stop around 06:15 PST. An earlier run already handed this up, so I'm reading its note before adding mine.\",\n   \"line\": 202\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The RUNWAY_LOW alarm on the lukas account is real. I found no fix that Operations should make, so I added an update to the standing proposal and handed the pace decision to the Conductor.\",\n   \"line\": 209\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The earlier decision to pause Workshop Claude (Dec 4) is still in effect, but the burn is still above what the plan allows.\",\n   \"line\": 219\n  }\n ],\n \"project_state\": \"The automated RimFlow agent fleet was running on main with four live runs, burning through the lukas account's remaining weekly quota faster than planned despite pausing Workshop Claude, and facing a projected ~70-hour stop handed up to the Conductor for a pace decision.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The earlier decision to pause Workshop Claude (Dec 4) is still in effect, but the burn is still above what the plan allows.",
+    "line": 219
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "low account runway alarm",
+   "RimFlow Operations headless triage",
+   "account burn rate analysis",
+   "fleet stop projection",
+   "Conductor pace decision proposal"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796533557]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: the alarm is real and MEASURED. Lukas has 39% left and the fleet is projected to stop around 06:15 PST. An earlier run already handed this up, so I'm reading its note before adding mine.",
+    "line": 202
+   },
+   {
+    "who": "agent",
+    "text": "The RUNWAY_LOW alarm on the lukas account is real. I found no fix that Operations should make, so I added an update to the standing proposal and handed the pace decision to the Conductor.",
+    "line": 209
+   },
+   {
+    "who": "agent",
+    "text": "The earlier decision to pause Workshop Claude (Dec 4) is still in effect, but the burn is still above what the plan allows.",
+    "line": 219
+   }
+  ],
+  "project_state": "The automated RimFlow agent fleet was running on main with four live runs, burning through the lukas account's remaining weekly quota faster than planned despite pausing Workshop Claude, and facing a projected ~70-hour stop handed up to the Conductor for a pace decision."
+ }
+}

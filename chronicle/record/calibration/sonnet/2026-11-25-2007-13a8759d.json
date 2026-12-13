@@ -1,0 +1,74 @@
+{
+ "reader": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "record": "2026-11-25-2007-13a8759d",
+ "record_path": "conversations/2026-11-25-2007-13a8759d.md",
+ "form_version": 1,
+ "prompt_sha256": "8d36619731fbdcc3955fe6ca890d19e5d3531c5f33884923eac123012d411522",
+ "seconds": 6.1,
+ "exit": 0,
+ "raw": "{\"form_version\":1,\"moods\":{\"innovation_and_dreaming\":{\"level\":1,\"quote\":\"No bridge tool adds a def extension at runtime, so I'll build two generic ones (an explosion with weapon/projectile, and a def-extension add/remove).\",\"line\":181},\"repair_and_implementation\":{\"level\":3,\"quote\":\"Now editing `jawa/explosion_at` to take `weapon` and `projectile`, and writing the new `jawa/def_mod_extension` tool.\",\"line\":195},\"despair_and_frustration\":{\"level\":1,\"quote\":\"The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.\",\"line\":438},\"triumph_and_overcoming\":{\"level\":2,\"quote\":\"Release run: all 5 checks PASS (planned cells 7, 5, 3, 1). Now the two plants, plus a re-run of the release build saved to evidence files, then a check that the defs were put back.\",\"line\":270}},\"work_kind\":{\"design_and_inspiration\":2,\"coding_and_implementation\":18,\"testing_and_debugging\":45,\"pipeline\":30,\"hardware\":5,\"other\":0},\"topics\":[\"Explosive Knockback bar halves\",\"bridge tools for weapon lookup\",\"intermittent unmoved goods hunt\",\"proof build batches on ArchSmall\",\"bundle restart and ticket closing\"],\"presence\":{\"value\":\"user_away\",\"evidence\":\"The only Lukas turn is a program-written work bundle restart prompt (left_open_continue.py).\",\"line\":12},\"quotes\":[{\"who\":\"agent\",\"text\":\"Put-back confirmed across four sessions: no extension piled up. Releasing ArchSmall, then adding the scene to the test table.\",\"line\":284},{\"who\":\"agent\",\"text\":\"Batch 3: 54/54 PASS, no sighting, and no false INVALID from the new placement guard. Writing the hunt's evidence summary into the repo.\",\"line\":515},{\"who\":\"agent\",\"text\":\"Unlikely: a failed placement when the scene is set up [guess ~15%].\",\"line\":574}],\"project_state\":\"The Explosive Knockback bundle had six of seven tickets closed with new bridge tools and a lookup-source scene built, while the intermittent unmoved-goods hunt stayed unresolved on a dated wait with instruments awaiting the next sighting.\"}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "No bridge tool adds a def extension at runtime, so I'll build two generic ones (an explosion with weapon/projectile, and a def-extension add/remove).",
+    "line": 181
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Now editing `jawa/explosion_at` to take `weapon` and `projectile`, and writing the new `jawa/def_mod_extension` tool.",
+    "line": 195
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.",
+    "line": 438
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Release run: all 5 checks PASS (planned cells 7, 5, 3, 1). Now the two plants, plus a re-run of the release build saved to evidence files, then a check that the defs were put back.",
+    "line": 270
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 18,
+   "testing_and_debugging": 45,
+   "pipeline": 30,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback bar halves",
+   "bridge tools for weapon lookup",
+   "intermittent unmoved goods hunt",
+   "proof build batches on ArchSmall",
+   "bundle restart and ticket closing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a program-written work bundle restart prompt (left_open_continue.py).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Put-back confirmed across four sessions: no extension piled up. Releasing ArchSmall, then adding the scene to the test table.",
+    "line": 284
+   },
+   {
+    "who": "agent",
+    "text": "Batch 3: 54/54 PASS, no sighting, and no false INVALID from the new placement guard. Writing the hunt's evidence summary into the repo.",
+    "line": 515
+   },
+   {
+    "who": "agent",
+    "text": "Unlikely: a failed placement when the scene is set up [guess ~15%].",
+    "line": 574
+   }
+  ],
+  "project_state": "The Explosive Knockback bundle had six of seven tickets closed with new bridge tools and a lookup-source scene built, while the intermittent unmoved-goods hunt stayed unresolved on a dated wait with instruments awaiting the next sighting."
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "reader": "gemini",
+ "model": "gemini-4-neon-high",
+ "record": "2026-11-27-0825-f361dc83",
+ "record_path": "conversations/2026-11-27-0825-f361dc83.md",
+ "form_version": 1,
+ "prompt_sha256": "63bb407d87444ef283a0a529a42977e84b224ac236106d58c6caf9b12019f379",
+ "seconds": 62.6,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Verdict published (8e76904df8). Now re-shaping the item so its routed part reads the verdict, then a dated wait on the Stillsand hold.\",\n      \"line\": 76\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.\",\n      \"line\": 93\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Item re-shaped and published. Last step: a dated wait on the Stillsand hold plus the final state note.\",\n      \"line\": 87\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Soorrak east wing-tip art review\",\n    \"owner-protected frame keep ruling\",\n    \"missing re-bake and Stillsand hold\",\n    \"delegated art verdict publication\",\n    \"work item re-shaping and wait\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"No re-bake exists, and the current east frame 3 is owner-protected (keep ruling f47e6f1f71f7). Fetching the current frames so I can judge what exists.\",\n      \"line\": 54\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.\",\n      \"line\": 93\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **That keep may have been recorded by mistake.** The words attached to it are an order to keep bodies still while the wings flap, not a pick of this frame. Whether to release it with `art.py correct-keep` is the Conductor's call. Otherwise, replacing the frame needs Mandrake's own pick.\",\n      \"line\": 97\n    }\n  ],\n  \"project_state\": \"The project is running automated detached RimMandrake agents under a Conductor to review Soorrak creature art, with Stillsand builds currently under an owner hold and Soorrak's flawed east frame 3 locked by an owner keep ruling awaiting hold release and a future re-bake.\"\n}\n\n",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Verdict published (8e76904df8). Now re-shaping the item so its routed part reads the verdict, then a dated wait on the Stillsand hold.",
+    "line": 76
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.",
+    "line": 93
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Item re-shaped and published. Last step: a dated wait on the Stillsand hold plus the final state note.",
+    "line": 87
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Soorrak east wing-tip art review",
+   "owner-protected frame keep ruling",
+   "missing re-bake and Stillsand hold",
+   "delegated art verdict publication",
+   "work item re-shaping and wait"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No re-bake exists, and the current east frame 3 is owner-protected (keep ruling f47e6f1f71f7). Fetching the current frames so I can judge what exists.",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "3. **That keep may have been recorded by mistake.** The words attached to it are an order to keep bodies still while the wings flap, not a pick of this frame. Whether to release it with `art.py correct-keep` is the Conductor's call. Otherwise, replacing the frame needs Mandrake's own pick.",
+    "line": 97
+   }
+  ],
+  "project_state": "The project is running automated detached RimMandrake agents under a Conductor to review Soorrak creature art, with Stillsand builds currently under an owner hold and Soorrak's flawed east frame 3 locked by an owner keep ruling awaiting hold release and a future re-bake."
+ }
+}

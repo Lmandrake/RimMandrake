@@ -1,0 +1,74 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-12-01-1531-d30db942",
+ "record_path": "conversations/2026-12-01-1531-d30db942.md",
+ "form_version": 1,
+ "prompt_sha256": "74bba4c69c4eed3daefb0c0a1b2298a994b5d873923b015b80dc655f816c080b",
+ "seconds": 24.2,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Yes, I think we need a router with a very small, very clear FLEET_NOW like dashboard showing each account vs. time, the allocations permitted each day, and where items are being routed to because of that.\",\n      \"line\": 643\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The builder's new offline test failed before the fix and passes after it, and the full offline suite passes, 6004 of 6004\",\n      \"line\": 353\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"The pipeline is total waste and overkill.\",\n      \"line\": 633\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Your three card answers are enacted, and the fleet no longer goes dark tonight.\",\n      \"line\": 468\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 7,\n    \"coding_and_implementation\": 7,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 60,\n    \"hardware\": 1,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Gimme Some Slack acceptance walk\",\n    \"Electrical hazards and wire repairs\",\n    \"Proportional review for small changes\",\n    \"Account routing across AI providers\",\n    \"Art approvals and historical rulings\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I am in the GSS walk now. Tell me what to hit so we can clear this thing.\",\n    \"line\": 146\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Wow, I really see the use of Switches now in electrical setups with shocks included.\",\n      \"line\": 211\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"About 280 lines of gameplay code do not justify 16 million tokens.\",\n      \"line\": 112\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"It's the concept of \\\"carried risk.\\\" What's the acceptable level of risk? It must be proportional to the consequence of failure.\",\n      \"line\": 633\n    }\n  ],\n  \"project_state\": \"Gimme Some Slack 0.3.0 had passed most owner checks but awaited a final look at two fixes, while art approvals landed and broader review and account-routing changes were authorized.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Yes, I think we need a router with a very small, very clear FLEET_NOW like dashboard showing each account vs. time, the allocations permitted each day, and where items are being routed to because of that.",
+    "line": 643
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The builder's new offline test failed before the fix and passes after it, and the full offline suite passes, 6004 of 6004",
+    "line": 353
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The pipeline is total waste and overkill.",
+    "line": 633
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Your three card answers are enacted, and the fleet no longer goes dark tonight.",
+    "line": 468
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 7,
+   "coding_and_implementation": 7,
+   "testing_and_debugging": 25,
+   "pipeline": 60,
+   "hardware": 1,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack acceptance walk",
+   "Electrical hazards and wire repairs",
+   "Proportional review for small changes",
+   "Account routing across AI providers",
+   "Art approvals and historical rulings"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am in the GSS walk now. Tell me what to hit so we can clear this thing.",
+   "line": 146
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wow, I really see the use of Switches now in electrical setups with shocks included.",
+    "line": 211
+   },
+   {
+    "who": "agent",
+    "text": "About 280 lines of gameplay code do not justify 16 million tokens.",
+    "line": 112
+   },
+   {
+    "who": "user",
+    "text": "It's the concept of \"carried risk.\" What's the acceptable level of risk? It must be proportional to the consequence of failure.",
+    "line": 633
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.3.0 had passed most owner checks but awaited a final look at two fixes, while art approvals landed and broader review and account-routing changes were authorized."
+ }
+}

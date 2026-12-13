@@ -1,0 +1,69 @@
+{
+ "reader": "gpt",
+ "model": "gpt-6.1-sol",
+ "record": "2026-10-24-1458-d38583fe",
+ "record_path": "conversations/2026-10-24-1458-d38583fe.md",
+ "form_version": 1,
+ "prompt_sha256": "45b17e513c30925bd658b404860c1764c9cb779fbbb01f862c0dcb92d99585cc",
+ "seconds": 18.3,
+ "exit": 0,
+ "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Full-file art tooling review\",\n    \"Modern pipe recolouring\",\n    \"Sprinkler scene placement\",\n    \"Offline pixel checks\",\n    \"C# rendering parity\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured launch brief assigning an independent code review.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Report only NEW significant findings.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"L138: with --candidate the row title still reads 'AFTER (squat head)' even though the art is the candidate, not the installed head; label it 'CANDIDATE' when CANDIDATE['dir'] is set.\",\n      \"line\": 54\n    }\n  ],\n  \"project_state\": \"Following two fixes from an earlier review, a second review of six art and offline-checking scripts reported no new significant findings, while listing minor limitations.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Full-file art tooling review",
+   "Modern pipe recolouring",
+   "Sprinkler scene placement",
+   "Offline pixel checks",
+   "C# rendering parity"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured launch brief assigning an independent code review.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Report only NEW significant findings.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "L138: with --candidate the row title still reads 'AFTER (squat head)' even though the art is the candidate, not the installed head; label it 'CANDIDATE' when CANDIDATE['dir'] is set.",
+    "line": 54
+   }
+  ],
+  "project_state": "Following two fixes from an earlier review, a second review of six art and offline-checking scripts reported no new significant findings, while listing minor limitations."
+ }
+}
