@@ -2490,8 +2490,58 @@ def t_read_snapshot_and_advancing_resolves_aliases(tmp):
         assert adv == ["Pyrelands"], adv
 
 
+def t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans(tmp):
+    """_legacy_readers releases raw source strings after AST parsing and pre-groups declarations outside the file loop."""
+    import gc, weakref
+    class TrackedText(str):
+        pass
+    decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == "ticket-lane-steering"]
+    tracked = set()
+    (tmp / "unrelated.py").write_text("x = 1\n", encoding="utf-8")
+    tracked.add("unrelated.py")
+    for idx in range(8):
+        name = f"clean_{idx}.py"
+        (tmp / name).write_text("SRC = 'list_dispatch.json'\n", encoding="utf-8")
+        tracked.add(name)
+    (tmp / "reader.py").write_text(
+        "import json\nfrom pathlib import Path\n"
+        "raw = json.loads(Path('list_dispatch.json').read_text())\n"
+        "print(raw['enabled'], raw['max_live'])\n",
+        encoding="utf-8",
+    )
+    tracked.add("reader.py")
+    refs = []
+    real_read_text = Path.read_text
+    def tracked_read_text(self, *a, **kw):
+        text = TrackedText(real_read_text(self, *a, **kw))
+        if self.name == "unrelated.py":
+            refs.append(weakref.ref(text))
+        return text
+    real_path = S.Path
+    decl_source_path_calls = 0
+    def counting_path(arg, *a, **kw):
+        nonlocal decl_source_path_calls
+        if arg == S._LANE:
+            decl_source_path_calls += 1
+        return real_path(arg, *a, **kw)
+    with patch.object(S, "DECLARATIONS", {d.name: d for d in decls}), \
+            patch.object(Path, "read_text", tracked_read_text), \
+            patch.object(S, "Path", side_effect=counting_path):
+        gen = S._legacy_readers(tmp, tracked, decls)
+        first = next(gen)
+        gc.collect()
+        assert refs and refs[0]() is None, "candidates source text was still retained after AST parsing"
+        rest = list(gen)
+    lines = [first, *rest]
+    assert len(lines) == 2 and lines == sorted(lines), lines
+    assert any("ticket_lane.enabled" in line for line in lines) and any("ticket_lane.max_live" in line for line in lines)
+    # 3 O(decls) passes (filenames, step_keys, decls_by_source), never O(files * decls).
+    assert decl_source_path_calls <= 3 * len(decls), (decl_source_path_calls, len(decls))
+
+
 def main():
     tests = (
+        t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans,
         t_read_snapshot_and_advancing_resolves_aliases,
         t_read_snapshot_with_rev_reads_copy_once,
         t_retired_rows_are_outside_the_repo_census,

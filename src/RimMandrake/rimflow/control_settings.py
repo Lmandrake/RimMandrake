@@ -2755,10 +2755,9 @@ def _legacy_readers(root, tracked, decls):
                 or "acceptance" in file.parts or file.name == Path(__file__).name):
             continue
         try:
-            text = (root / file).read_text(encoding="utf-8")
+            candidates[path] = (root / file).read_text(encoding="utf-8")
         except FileNotFoundError:
             continue
-        candidates[path] = text
 
     # Select files that mention a source filename directly (word-bounded so plan.json != scene_plan.json),
     # plus files that explicitly import them.
@@ -2782,6 +2781,7 @@ def _legacy_readers(root, tracked, decls):
                 if ast.get_docstring(node, clean=False) is not None:
                     node.body.pop(0)
         parsed.append((path, tree))
+    del candidates
 
     stems = {Path(path).stem for path, _ in parsed}
     exports = {stem: {} for stem in stems}       # stem -> {var_name: set of taints}
@@ -3045,11 +3045,23 @@ def _legacy_readers(root, tracked, decls):
         if cur_exports == prev_exports and cur_returns == prev_returns:
             break
 
+    decls_by_source = {}
+    for d in sorted(decls, key=lambda d: d.name):
+        decls_by_source.setdefault(Path(d.source).name, []).append(d)
+
     for path, accesses in sorted(all_accesses.items()):
-        for d in sorted(decls, key=lambda d: d.name):
-            src_name = Path(d.source).name
-            if any(fn == src_name and _key_matches(acc, d.key) for fn, acc in accesses):
-                yield f"{path}: legacy settings reader for {d.name} ({d.source}:{'.'.join(d.key)})"
+        if not accesses:
+            continue
+        by_file = {}
+        for fn, acc in accesses:
+            by_file.setdefault(fn, []).append(acc)
+        matched = []
+        for fn, fn_accesses in by_file.items():
+            for d in decls_by_source.get(fn, ()):
+                if any(_key_matches(acc, d.key) for acc in fn_accesses):
+                    matched.append(d)
+        for d in sorted(matched, key=lambda d: d.name):
+            yield f"{path}: legacy settings reader for {d.name} ({d.source}:{'.'.join(d.key)})"
 
 
 def census(step=None, *, root=None):
