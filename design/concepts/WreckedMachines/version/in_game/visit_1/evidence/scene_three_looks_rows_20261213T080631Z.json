@@ -1,0 +1,24 @@
+{
+ "chain": "scene_three_looks_rows",
+ "result": "Transient/modcheck/WreckedMachines_20261213T080631Z.json",
+ "components": [
+  {
+   "name": "start_three_looks_rows",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "rows_captured_for_the_reader",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "key (owner_review; the reader names each level against it): [{'line': 'alloyforge', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 0}, {'line': 'ammopress', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 1}, {'line': 'assembler', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 2}, {'line': 'autofarmer', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 3}, {'line': 'autoloom', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 4}, {'line': 'biofuelrefinery', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 5}, {'line': 'cannery', 'order': ['kludged', 'refurbished', 'wrecked'], 'row': 6}, {'line': 'conveyoroven', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 7}, {'line': 'crematorium', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 8}, {'line': 'distillery', 'order': ['kludged', 'refurbished', 'wrecked'], 'row': 9}, {'line': 'drill', 'order': ['refurbished', 'kludged', 'wrecked'], 'row': 10}, {'line': 'emanator', 'order': ['wrecked', 'kludged', 'refurbished'], 'row': 11}, {'line': 'fishfarm', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 12}, {'line': 'granulator', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 13}, {'line': 'machiningbay', 'order': ['refurbished', 'wrecked', 'kludged'], 'row': 14}, {'line': 'masonrysaw', 'order': ['kludged', 'wrecked', 'refurbished'], 'row': 15}, {'line': 'mincer', 'order': ['wrecked', 'refurbished', 'kludged'], 'row': 16}, {'line': 'neutroamine', 'order': ['refurbished',"
+  },
+  {
+   "name": "control_planted_row_for_the_reader",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

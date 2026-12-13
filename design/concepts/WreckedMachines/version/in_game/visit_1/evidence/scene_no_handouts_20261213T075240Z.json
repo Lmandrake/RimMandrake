@@ -1,0 +1,36 @@
+{
+ "chain": "scene_no_handouts",
+ "result": "Transient/modcheck/WreckedMachines_20261213T075240Z.json",
+ "components": [
+  {
+   "name": "start_no_handouts",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "generators_give_no_ancient_machine",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "no_recipe_makes_a_component",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "machines_taken_apart_leave_no_component",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "components after each take-apart: [0, 0, 0]"
+  },
+  {
+   "name": "control_lines_off_give_base_machines",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": "passes of 200 runs each until both were produced: 1"
+  }
+ ]
+}

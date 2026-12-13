@@ -1,0 +1,24 @@
+{
+ "chain": "scene_all_switches_off",
+ "result": "Transient/modcheck/WreckedMachines_20261213T075744Z.json",
+ "components": [
+  {
+   "name": "start_all_switches_off",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: start: lines still on ['alloyforge', 'ammopress', 'assembler', 'autofarmer', 'autoloom', 'biofuelrefinery', 'cannery', 'conveyoroven', 'crematorium', 'distillery', 'drill', 'emanator', 'fishfarm', 'granulator', 'machiningbay', 'masonrysaw', 'mincer', 'neutroamine', 'powercell', 'smelter'] (the row starts from a load with every line off)"
+  },
+  {
+   "name": "everything_back_to_the_factory_mod",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_one_line_on",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

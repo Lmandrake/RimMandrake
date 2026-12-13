@@ -1,0 +1,24 @@
+{
+ "chain": "scene_three_looks_rows",
+ "result": "Transient/modcheck/WreckedMachines_20261213T075744Z.json",
+ "components": [
+  {
+   "name": "start_three_looks_rows",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: start: not daylight (hour 21.81439971923828)"
+  },
+  {
+   "name": "rows_captured_for_the_reader",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  },
+  {
+   "name": "control_planted_row_for_the_reader",
+   "verdict": "UNMEASURED",
+   "execution": "ran",
+   "detail": "upstream failed -- this chain's state is meaningless"
+  }
+ ]
+}

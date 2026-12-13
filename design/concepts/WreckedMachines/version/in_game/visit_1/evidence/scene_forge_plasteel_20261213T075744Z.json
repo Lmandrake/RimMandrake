@@ -1,0 +1,36 @@
+{
+ "chain": "scene_forge_plasteel",
+ "result": "Transient/modcheck/WreckedMachines_20261213T075744Z.json",
+ "components": [
+  {
+   "name": "start_forge_plasteel",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "kludged_forge_no_plasteel",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "refurbished_forge_makes_plasteel",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "old_forge_projects_and_settings_gone",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_line_off_original_has_plasteel",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}

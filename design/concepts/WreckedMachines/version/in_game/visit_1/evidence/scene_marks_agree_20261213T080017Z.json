@@ -1,0 +1,24 @@
+{
+ "chain": "scene_marks_agree",
+ "result": "Transient/modcheck/WreckedMachines_20261213T080017Z.json",
+ "components": [
+  {
+   "name": "start_marks_agree",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "marks_match_power_state",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_cut_net_shows_no_power",
+   "verdict": "FAIL",
+   "execution": "ran",
+   "detail": "ExpectationFailed: the smelter on a cut net does not read no power: {'success': true, 'message': '1 thing(s) inspected, 10289 examined.', 'matched': 1, 'examined': 10289, 'threw': 0, 'things': [{'id': 'rm_wm_automatedsmelter_refurbished511829', 'defname': 'rm_wm_autom"
+  }
+ ]
+}

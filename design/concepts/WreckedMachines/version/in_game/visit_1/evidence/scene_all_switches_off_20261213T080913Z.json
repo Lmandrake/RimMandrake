@@ -1,0 +1,24 @@
+{
+ "chain": "scene_all_switches_off",
+ "result": "Transient/modcheck/WreckedMachines_20261213T080913Z.json",
+ "components": [
+  {
+   "name": "start_all_switches_off",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "everything_back_to_the_factory_mod",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  },
+  {
+   "name": "control_one_line_on",
+   "verdict": "PASS",
+   "execution": "ran",
+   "detail": ""
+  }
+ ]
+}
