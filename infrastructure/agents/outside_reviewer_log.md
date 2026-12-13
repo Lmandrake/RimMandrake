@@ -13037,3 +13037,12 @@ Outcome: CLEAN
 - what: Read both `pipeline_tests.d` JSON files whole beside `selftest_publish_tree_room.py`, `selftest_rm_ssd_check_big.py`, `publish.py` (`tree_room`, `selection_tree`, `style_tree`), and `rm_ssd_check.py`. Both load cleanly via `shared_lists.read_pipeline_tests`, and `style_door.py` reads `RESULT: GREEN`. Confirmed each entry's `inputs` covers every repo module its test imports. `selftest_publish_tree_room.py` and `selftest_rm_ssd_check_big.py` both pass with `0 failure(s)` standalone and under foreign env. No broken promise, test gap, wrong input list, or waste found. Marked both clean (`RESULT: 0 left of 2662 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec 13 11:13:19 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2369e50df -> c4eefd803`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2662 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No job remains across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
