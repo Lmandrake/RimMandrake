@@ -16,6 +16,7 @@ import random
 import shutil
 import sys
 import tempfile
+import time
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -532,6 +533,30 @@ def t_kept_files_across_ticks():
             with TS.scope(kept_dir=kd):
                 kept = MB._scan_base(mods)
             check(kept["a.one"]["name"] == "One renamed" and len(parsed) == 3, "a changed About.xml is parsed again")
+            # the trust window: a folder that only Steam or a game patch writes is not stat'ed again for ABOUT_TRUST_S
+            # (1,526 stats on /mnt/c cost 7.4 s of a 54 s tick, Archmagi 2026-12-13); the Mods folder a deploy writes is not
+            with TS.scope(kept_dir=kd):
+                MB._scan_base(mods, trust_s=900)            # stamps the entry at now
+            with open(about, "w") as f:
+                f.write("<ModMetaData><packageId>a.one</packageId><name>One by Steam</name></ModMetaData>")
+            real_stat, seen = os.stat, []
+
+            def watching(p, *a, **k):
+                seen.append(p)
+                return real_stat(p, *a, **k)
+            with patch.object(MB.os, "stat", watching), TS.scope(kept_dir=kd):
+                inside = MB._scan_base(mods, trust_s=900)
+            check(inside["a.one"]["name"] == "One renamed" and about not in seen,
+                  "an About.xml seen inside its trust window is neither stat'ed nor read (%d stats of it)" % seen.count(about))
+            with TS.scope(kept_dir=kd):
+                check(MB._scan_base(mods)["a.one"]["name"] == "One by Steam",
+                      "the same folder read with no trust (a deploy's Mods folder) sees the change at once")
+            now = time.time()
+            with TS.scope(kept_dir=kd):
+                MB._scan_base(mods, trust_s=900)            # stamps the entry again
+            with patch.object(time, "time", lambda: now + 901), TS.scope(kept_dir=kd):
+                late = MB._scan_base(mods, trust_s=900)
+            check(late["a.one"]["name"] == "One by Steam", "an About.xml is stat'ed and read again once its window is over")
         finally:
             MB.read_about = real
         # the asserted-checks record

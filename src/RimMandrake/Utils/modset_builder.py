@@ -1351,6 +1351,13 @@ PARSE_FAILS = 0          # About.xml files read_about could not parse, in this p
 # budget: scans fall within about 140 s (the profiled next of 2026-11-25); a kept scan is used for 10x that
 SCAN_KEEP_S = 1500
 SCAN_SEEN = {}           # (folders) -> (time, map)
+# A tick (inside a tick scope that keeps values) does not stat an About.xml of the game's Data folder or the Steam workshop
+# again for ABOUT_TRUST_S after it last did: only Steam and a game patch write those, a deploy of ours writes LOCAL_MODS.
+# budget: danger=a Steam update or game patch that changes an About.xml (its dependencies or load order) goes unread for up
+# budget: to ABOUT_TRUST_S, so one tick plans a deploy from the old text; evidence=1,526 stats of About.xml on /mnt/c cost
+# budget: 7.4 s of a 54 s tick and 6 of every 7 are the workshop's 1,268 (profiled on Archmagi 2026-12-13 1:47 AM PST); 900 s
+# budget: is 15 ticks, and a patch or a workshop update lands a few times in a day
+ABOUT_TRUST_S = 900
 
 
 def _copy_scan_record(record):
@@ -1379,10 +1386,11 @@ def scan(local_mods=None, keep=False):
 SCAN_BASE_SEEN = {}      # folder -> (time, {packageId: record})
 
 
-def _scan_base(base, keep=False):
+def _scan_base(base, keep=False, trust_s=0):
     """{packageId: record} of one install folder; the first folder name (sorted) that holds a packageId wins. keep: a
     clean read of the folder made in this process within SCAN_KEEP_S is used again. Every clean read refreshes the
-    kept one; a read that met an unparseable About.xml is not kept."""
+    kept one; a read that met an unparseable About.xml is not kept. trust_s: an About.xml that a tick stat'ed within
+    trust_s seconds is not stat'ed again (_AboutsKept)."""
     kept = SCAN_BASE_SEEN.get(base)
     if keep and kept and time.time() - kept[0] < SCAN_KEEP_S:
         return kept[1]
@@ -1393,7 +1401,7 @@ def _scan_base(base, keep=False):
     abouts = _AboutsKept()
     for d in sorted(_wait_out_enomem(lambda: os.listdir(base), base)):
         about = os.path.join(base, d, "About", "About.xml")
-        rec = abouts.read(about)
+        rec = abouts.read(about, trust_s)
         if rec is _ABSENT:
             continue
         if rec and rec["packageId"] not in found:
@@ -1433,10 +1441,17 @@ class _AboutsKept:
             except Exception:       # noqa: BLE001  a record that cannot be read is made again, never trusted
                 self.old = {}
 
-    def read(self, about):
-        """-> read_about(about) (a copy), None, or _ABSENT when there is no such file (as os.path.isfile says)."""
+    def read(self, about, trust_s=0):
+        """-> read_about(about) (a copy), None, or _ABSENT when there is no such file (as os.path.isfile says). trust_s: a
+        file whose stamp was checked within trust_s seconds is answered from the kept record with no stat (a kept entry is
+        (stamp, record, time checked); an older two-part entry has no time and is stat'ed)."""
         if self.path is None:
             return read_about(about) if os.path.isfile(about) else _ABSENT
+        got = self.old.get(about)
+        now = time.time()
+        if trust_s and got is not None and len(got) > 2 and 0 <= now - got[2] < trust_s:
+            self.new[about] = got
+            return None if got[1] is None else _copy_scan_record(got[1])
         try:
             st = os.stat(about)
         except OSError:
@@ -1444,14 +1459,15 @@ class _AboutsKept:
         if not stat.S_ISREG(st.st_mode):
             return _ABSENT
         stamp = (st.st_size, st.st_mtime_ns)
-        got = self.old.get(about)
         if got is not None and got[0] == stamp:
-            self.new[about] = got
+            # a reader that trusts stamps the time; one that stats every tick leaves the entry as it was, so an
+            # unchanged tree rewrites no pickle
+            self.new[about] = (got[0], got[1], now) if trust_s else got
             return None if got[1] is None else _copy_scan_record(got[1])
         fails0 = PARSE_FAILS
         rec = read_about(about)
         if PARSE_FAILS == fails0:       # an About.xml that failed to parse is read again next time
-            self.new[about] = (stamp, None if rec is None else _copy_scan_record(rec))
+            self.new[about] = (stamp, None if rec is None else _copy_scan_record(rec), now)
         return rec
 
     def save(self):
@@ -1473,7 +1489,7 @@ class _AboutsKept:
 def _scan(local_mods=None, keep=False):
     found = {}
     for base in (DATA, WORKSHOP, local_mods or LOCAL_MODS):
-        for pid, rec in _scan_base(base, keep).items():
+        for pid, rec in _scan_base(base, keep, ABOUT_TRUST_S if base in (DATA, WORKSHOP) else 0).items():
             if pid not in found:
                 found[pid] = _copy_scan_record(rec)
     return found
