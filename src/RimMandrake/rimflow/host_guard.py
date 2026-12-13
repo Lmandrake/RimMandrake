@@ -243,7 +243,7 @@ def _owner_gate(cur, seat, identity, owner_cleared):
     return None, owner_cleared, None
 
 
-def acquire(seat, purpose, force=None, identity=None, path=None, owner_cleared=None, owner_heartbeat=None):
+def acquire(seat, purpose, force=None, identity=None, path=None, owner_cleared=None, owner_heartbeat=None, for_mod=None):
     """-> driver_lock result dict plus `reentrant` and `path`. Fails CLOSED when there is no lock file to take."""
     path = path or lock_path()
     if not path:
@@ -259,7 +259,7 @@ def acquire(seat, purpose, force=None, identity=None, path=None, owner_cleared=N
     if refusal:
         return {"ok": False, "holder": cur, "why": refusal, "path": path}
     r = driver_lock.acquire(path, seat, purpose, identity, force=force,
-                            spare_owner=not owner_cleared, owner_heartbeat=measured_hb or owner_heartbeat)
+                            spare_owner=not owner_cleared, owner_heartbeat=measured_hb or owner_heartbeat, for_mod=for_mod)
     r["reentrant"] = False
     r["path"] = path
     return r

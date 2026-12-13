@@ -39,6 +39,11 @@ FENCE_STALE_S = 60.0                 # a fence is held for milliseconds; one thi
                                      # belongs to a crashed process (an inspectable holder: its liveness decides)
 FENCE_EMPTY_S = 2.0                  # an empty fence younger than this is still being written
 FENCE_WAIT_S = 15.0
+# How long a deploy's game is kept for the mod it served (reserve). Danger: a mod whose driver never starts (no run slot,
+# a hold, a launch refusal) keeps a game from every other mod. Evidence: tick_steps.jsonl on Archmagi, 5,319 ticks over
+# 210 h to 2026-12-13: gap median 133 s, longest 1,245 s; a visit launch after the tick takes about 1 min
+# (design/specs/2026-11-24-game-deploy-own-unit/boundary.md LIMITS). When it ends the tick frees the game and says so.
+RESERVE_S = 1800  # budget: danger=a mod whose driver never starts keeps a game from all others; ends no work, frees a game
 
 
 class FenceBusy(Exception):
@@ -454,8 +459,72 @@ def _fence(path):
             pass
 
 
-def acquire(path, seat, purpose, identity, force=None, spare_owner=False, owner_heartbeat=None):
-    """-> {ok, generation, why, broke, holder}. force: a reason string to break a live or unreadable lock."""
+def _reserved_path(path):
+    return path + ".reserved"
+
+
+def reservation(path, now=None):
+    """-> the game's reservation {mod, purpose, at, until, unit, expired} or None. A reservation is a courtesy that a
+    deploy leaves for the visit it served, so a record that cannot be read holds nothing (its tick sweep removes it)."""
+    try:
+        with open(_reserved_path(path), encoding="utf-8") as fh:
+            d = json.load(fh)
+        if not isinstance(d, dict) or not d.get("mod") or not isinstance(d.get("until"), (int, float)):
+            raise ValueError("no mod or no end")
+    except (OSError, ValueError):
+        return None
+    return dict(d, expired=(now if now is not None else time.time()) >= d["until"])
+
+
+def reserve(path, mod, purpose, unit=None, ttl=None, now=None):
+    """Keep the game of lock `path` for `mod`'s visit until `ttl` (RESERVE_S) from now. Written by a deploy while it still
+    holds the lock, so the game is never free and unreserved between the deploy and its visit. -> the record."""
+    at = now if now is not None else time.time()
+    body = {"mod": mod, "purpose": purpose, "unit": unit, "at": at, "until": at + (ttl if ttl is not None else RESERVE_S)}
+    _replace(_reserved_path(path), body)
+    return body
+
+
+def unreserve(path, mod=None):
+    """Drop the reservation (only `mod`'s when given). -> True when one was removed."""
+    rec = reservation(path)
+    if mod and rec and rec["mod"] != mod:
+        return False
+    try:
+        os.remove(_reserved_path(path))
+        return True
+    except OSError:
+        return False
+
+
+def reserved_against(path, mod, seat):
+    """-> why a take by a run of `mod` is refused, or None. Only a run of another mod is refused, while the reservation
+    stands: the user's OWNER take, a run with no mod (a hand or Conductor take) and a --force take pass, as does every
+    `pipe off` (read before this, game_lock.pipe_hold)."""
+    if not mod or seat == "OWNER":
+        return None
+    rec = reservation(path)
+    if not rec or rec["expired"] or rec["mod"] == mod:
+        return None
+    return "the game is kept for %s's visit until %s (its deploy just ended there: %s); a run of %s waits for that visit" % (
+        rec["mod"], time.strftime("%H:%M %Z", time.localtime(rec["until"])), rec.get("purpose") or "-", mod)
+
+
+def acquire(path, seat, purpose, identity, force=None, spare_owner=False, owner_heartbeat=None, for_mod=None):
+    """-> {ok, generation, why, broke, holder, reserved}. force: a reason string to break a live or unreadable lock.
+    for_mod: the mod this take is for, else the run's RM_CONTROL_MOD: a game a deploy kept for another mod is refused."""
+    mod = for_mod or os.environ.get("RM_CONTROL_MOD") or None
+    if not force:
+        why = reserved_against(path, mod, seat)
+        if why:
+            return {"ok": False, "why": why, "reserved": True}
+    res = _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat)
+    if res.get("ok") and mod:
+        unreserve(path, mod)        # the mod it was kept for has taken it
+    return res
+
+
+def _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat):
     # Liveness is judged OUTSIDE the fence (a Windows probe may take 30 s; a fence that old reads as a crashed
     # holder's), then the fenced pass acts only on the very lock that was judged, and judges again if it moved.
     for _ in range(20):
@@ -556,11 +625,14 @@ def refusal(path, identity):
         return None
     if problem:
         return "driver lock %s is %s" % (path, problem)
-    if cur is None or same_process(cur["identity"], identity):
+    kept = lambda: reserved_against(path, os.environ.get("RM_CONTROL_MOD") or None, None)  # noqa: E731  as acquire does
+    if cur is None:
+        return kept()
+    if same_process(cur["identity"], identity):
         return None
     alive, how = _alive(cur)
     if not alive:
-        return None
+        return kept()
     return "driver lock held by %s (%s), %s; for: %s" % (cur.get("seat"), _who(cur["identity"]), how, cur.get("purpose"))
 
 

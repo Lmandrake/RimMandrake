@@ -77,6 +77,7 @@ class World:
                           MATURATION_BRIEF_DIR=os.path.join(self.root, "briefs"), RM_MATURATION_DISPATCH_DIR=self.sd,
                           MATURATION_DEPLOY_PLAN="%s %s" % (sys.executable, plan), FAKE_PLAN_SLEEP="0")
         os.environ.pop("FAKE_DH_FAIL", None)
+        self.reserved = lambda games: {}     # a tick reads no live lock file: a case that tests the reservation says which
         self.cfg = dict(SD.load_cfg(), advancing=[P, F], ingame_enabled=True, max_live=5, game_instances=["a", "b"])
         self.started, self.active, self.stale, self.held = [], {}, None, {}
         self.rec, MD.DH.read_record = MD.DH.read_record, lambda unit, root=None: None
@@ -128,7 +129,7 @@ class World:
                   self.root, mod, cap, item, model="opus", seat="BENCH",
                   bridge=lambda p, s, game="a": self.bridge(p, game=game), companion=lambda game="a": (True, "fresh"), **kw),
               "game_deploy": self.starter, "unit_active": lambda u: self.active.get(u),
-              "deploy_stale": lambda root, res: self.stale}
+              "deploy_stale": lambda root, res: self.stale, "reservations": lambda games: self.reserved(games)}
         t0 = time.time()
         rd = MD.tick(self.root, c, True, fx=fx, now=SM.INGAME_CLOCK + at, page=False)
         return rd, time.time() - t0
@@ -461,6 +462,96 @@ def t_the_lock_covers_the_plan_too(w):
         M.deploy_state, M._deploy_repair_held = real
 
 
+def t_a_deployed_game_is_kept_for_the_mod_it_served(w):
+    """The danger (2026-12-13, 2:10 to 2:23 AM PST, ArchBig): LeaningScrub's deploy held the game 8 min and released it at
+    2:17:59; WreckedMachines' continuation, launched earlier and waiting on the lock, took it at 2:19, before the 2:23 tick
+    could start LeaningScrub's visit. The deploy was lost and the visit did not start. The replay is the real lock, the
+    real game_repair, a waiting driver of another mod, and the tick."""
+    import driver_lock as DL
+    import game_lock as GL
+    path = os.path.join(w.root, "lock_a", "DRIVER_LOCK.json")
+    os.makedirs(os.path.dirname(path))
+    keys = ("RIMFLOW_DRIVER_LOCK", "RM_GAME_INSTANCE", "RM_HOST_GUARD_GEN", "RM_DRIVER_PID", "RM_CONTROL_MOD")
+    was = {k: os.environ.get(k) for k in keys}
+    os.environ["RIMFLOW_DRIVER_LOCK"] = path
+    for k in keys[1:]:
+        os.environ.pop(k, None)
+    sleepers, real = [], (M.deploy_state, M.companion_current)
+    served, waiting, purpose = F, P, "%s in-game acceptance visit 1" % F
+
+    def run_of_another_mod():
+        sl = subprocess.Popen(["sleep", "300"])
+        sleepers.append(sl)
+        return dict(DL.my_identity(), pid=sl.pid, start=DL._proc_start(sl.pid))
+    try:
+        M.deploy_state = lambda root, mod, game="a", **k: {"state": "current", "why": "matches"}
+        r = M.game_repair(w.root, served, "a", "visit", purpose, game_ops=LW.FakeGame(up=True), companion=lambda game="a": (True, "fresh"))
+        rec = DL.reservation(path)
+        check(r["state"] == "ok" and not os.path.exists(path) and rec and rec["mod"] == served and not rec["expired"]
+              and GL.query("a", pipe=False, path=path)["state"] == "FREE",
+              "a-deployed-game-is-kept-for-the-mod-it-served: the deploy ended ok, freed the lock, and left the game kept "
+              "for %s (%s / %s)" % (served, r["state"], rec))
+        driver = run_of_another_mod()
+        got = GL.claim("a", "%s in-game acceptance visit 1" % waiting, seat="BENCH", identity=driver, path=path, for_mod=waiting)
+        check(not got["ok"] and got["code"] == GL.EX_HELD and "kept for %s" % served in got["line"]
+              and not os.path.exists(path),
+              "...a driver of another mod that waited on the lock takes nothing in the gap (%s)" % got["line"])
+        os.environ["RM_CONTROL_MOD"] = waiting         # a launched driver is known by the run's environment
+        got = GL.claim("a", "%s visit" % waiting, seat="BENCH", identity=driver, path=path)
+        os.environ.pop("RM_CONTROL_MOD")
+        check(not got["ok"] and "kept for %s" % served in got["line"], "...as a real driver is known: by RM_CONTROL_MOD (%s)" % got["line"])
+        w.reserved = lambda games: MD.game_reservations(games)
+        rd, _ = w.tick(0, game_instances=["a"])
+        st = MD.read_state(os.path.join(w.sd, "state.json"))
+        check(not [x for x in w.started if x["game"] == "a"] and dec(rd) != "live"
+              and "goes first" in str(rd["mods"][waiting]) and DL.reservation(path) is not None,
+              "...and the tick starts no deploy of another mod on it, saying whose visit goes first (%s; units %s)" % (
+                  dec(rd), w.started))
+        rd, _ = w.tick(0, game_instances=["a", "b"])
+        check([x["game"] for x in w.started] == ["b"], "...while the other game stays open (%s)" % w.started)
+        taken = GL.claim("a", purpose, seat="BENCH", identity=driver, path=path, for_mod=served)
+        check(taken["ok"] and DL.reservation(path) is None,
+              "...the served mod's own take is granted and ends the reservation (%s)" % taken["line"])
+        GL.release("a", force="selftest", seat="BENCH", path=path)
+        # the end: its time, a mod that no longer advances, and what passes it
+        DL.reserve(path, served, purpose, now=time.time() - DL.RESERVE_S - 5)
+        gone, said = MD.game_reserve_sync(w.cfg, [P, F], time.time(), {"reservations": MD.game_reservations})
+        check(gone == {} and DL.reservation(path) is None and any("ended unused" in x for x in said),
+              "...it ends at its time, and the tick says so (%s)" % said)
+        DL.reserve(path, "GoneMod", purpose)
+        gone, said = MD.game_reserve_sync(w.cfg, [P, F], time.time(), {"reservations": MD.game_reservations})
+        check(gone == {} and DL.reservation(path) is None and any("no longer advances" in x for x in said),
+              "...and when its mod no longer advances (%s)" % said)
+        DL.reserve(path, served, purpose)
+        gone, said = MD.game_reserve_sync(w.cfg, [P, F], time.time(), {"reservations": MD.game_reservations})
+        check(gone == {"a": served} and not said, "...a live one for an advancing mod is kept (%s)" % gone)
+        sl = run_of_another_mod()
+        GL.claim("a", "OWNER look", seat="OWNER", identity=sl, path=path, for_mod=waiting)
+        check(GL.query("a", pipe=False, path=path).get("owner_hold"), "...his OWNER take passes it")
+    finally:
+        M.deploy_state, M.companion_current = real
+        for sl in sleepers:
+            sl.kill()
+            sl.wait()
+        for k, v in was.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def t_an_unplaced_driver_is_not_placed_by_its_record(w):
+    """The second cause: a continuation that left-open started is no unit of the tick's books and no lock names it yet, so
+    it holds no game; its record's game is a launch default (2026-12-10: it named a free ArchBig as driven while the run
+    held ArchSmall). Decided 2026-12-13: not placed; the reservation makes its loss of the game harmless."""
+    unit = "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797156541"
+    facts = {P: {"ingame_games": {unit: "a"}, "ingame_live": [unit]}}
+    out = MD.place_drivers(dict(w.cfg, game_instances=["a", "b"]), {"mods": {}}, facts,
+                           {"locks": lambda g: {"state": "FREE"}})
+    check(out[P]["ingame_games"] == {unit: None} and unit in out[P]["ingame_unplaced"],
+          "an-unplaced-driver-is-not-placed-by-its-record: it holds no game (%s)" % out[P]["ingame_games"])
+
+
 def main():
     for t in (t_the_tick_never_waits_on_a_deploy, t_the_mod_reads_live_until_the_deploy_ends,
               t_the_visit_launches_on_the_tick_after, t_a_deploy_takes_no_run_slot, t_the_deploying_game_is_driven,
@@ -468,7 +559,8 @@ def main():
               t_a_fresh_deploy_leaves_the_other_games_open, t_a_failed_deploy_is_the_launch_refusal,
               t_a_waiting_or_killed_deploy_starts_again, t_a_stale_result_deploys_again, t_the_stale_reading,
               t_a_stale_walk_build_deploys_in_the_unit, t_the_unit_is_its_own, t_the_worker_writes_the_result,
-              t_the_lock_covers_the_plan_too):
+              t_the_lock_covers_the_plan_too, t_a_deployed_game_is_kept_for_the_mod_it_served,
+              t_an_unplaced_driver_is_not_placed_by_its_record):
         if FAILS and t is not t_the_tick_never_waits_on_a_deploy and not hasattr(MD, "game_deploy_unit"):
             break       # the base: the deploy is inside the tick, nothing below exists
         w = World()

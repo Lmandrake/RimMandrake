@@ -2751,7 +2751,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
     mods = st.setdefault("mods", {})
     facts = place_drivers(cfg, st, facts, fx)       # each live driver sits on the game its lock names (idempotent)
     cfg = base = dict(cfg, _unplaced=unplaced_whys(facts),
-                      _deploy_first=game_deploy_first(st, now, cfg.get("advancing")))
+                      _deploy_first=dict(game_deploy_first(st, now, cfg.get("advancing")), **(cfg.get("_reserved") or {})))
     live_total = occupancy(facts)
     drivers = live_drivers(facts)
     games_of = driver_games(facts)
@@ -4498,8 +4498,47 @@ def deploy_first_games(cfg, mod, games):
     """-> (the games `mod` may pick now, a why for each game left to another mod's fresh deploy)."""
     first = cfg.get("_deploy_first") or {}
     mine = [g for g in games if first.get(g) in (None, mod)]
-    return mine, ["%s: the deploy of %s ended on it at this tick, so that visit goes first" % (_GN.show(g), first[g])
+    return mine, ["%s: the deploy of %s ended on it, so that visit goes first" % (_GN.show(g), first[g])
                   for g in games if g not in mine]
+
+
+def game_reservations(games):
+    """-> {game: reservation} of the local games a deploy kept for a visit (driver_lock.reserve), expired ones too. A game
+    whose lock path or record cannot be read is left out: a reservation is a courtesy, never a stop."""
+    import game_lock as GL
+    out = {}
+    for g in games or []:
+        try:
+            rec = None if _GN.elsewhere(g) else GL.reservation(g)
+        except Exception:       # noqa: BLE001  could not look: no claim (the one-tick claim of game_deploy_first stays)
+            rec = None
+        if rec:
+            out[g] = rec
+    return out
+
+
+def game_reserve_sync(cfg, advancing, now, fx=None):
+    """Before the decision: the games a deploy kept for a visit are read, and each one that ended is freed. -> ({game: mod}
+    of the reservations that stand, the lines that say what was freed). One ends at its `until` (driver_lock.RESERVE_S: a
+    mod whose driver never starts must not keep a game from all others) or when its mod no longer advances (a hold, a
+    pause: that visit will not start); a take by the served mod ended it already, at the take."""
+    import game_lock as GL
+    fx = fx or {}
+    games = [g for g in (cfg.get("game_instances") or ["a"]) if not _GN.elsewhere(g)]
+    read = fx.get("reservations") or game_reservations
+    kept, said = {}, []
+    for g, rec in (read(games) or {}).items():
+        mod = rec.get("mod")
+        if now >= rec.get("until", 0):
+            why = "ended unused after %d min: that visit's driver did not take the game in time" % ((now - rec.get("at", now)) // 60)
+        elif mod not in (advancing or []):
+            why = "was freed: %s no longer advances, so that visit will not start" % mod
+        else:
+            kept[g] = mod
+            continue
+        GL.unreserve(g, mod)
+        said.append("%s: the reservation for %s's visit %s" % (_GN.show(g), mod, why))
+    return kept, said
 
 
 def game_deploy_running(s):
@@ -7955,6 +7994,8 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
         if game_set:        # the game-only items, on the first free game: a driven game, or one taken this tick, is not
             taken = {g: u for u, g in driver_games(facts).items() if g and u in live_drivers(facts)}
             taken.update({g: u for u, g in game_deploy_drivers(st).items()})
+            taken.update({g: "the visit of %s, its deploy ended there" % m
+                          for g, m in (cfg.get("_deploy_first") or {}).items() if m != mod})
             taken.update({r.get("game") or r.get("holder_game"): "a launch of this tick (%s)" % r["mod"]
                           for r in rows if r["mod"] in launches and (r.get("game") or r.get("holder_game"))})
             pick_cfg = (dict(cfg, game_instances=[g for g in (cfg.get("game_instances") or ["a"]) if not _GN.elsewhere(g)])
@@ -10163,6 +10204,10 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         facts = {m: dict(f, machine_load=ml) if isinstance(f, dict) and "machine_load" not in f else f
                  for m, f in facts.items()}
     game_deploy_sync(root, st, now, fx)
+    reserved, freed = game_reserve_sync(cfg, cfg.get("advancing"), now, fx)
+    cfg = dict(cfg, _reserved=reserved)     # the games a deploy kept for a visit: no other mod picks them (decide)
+    for line in freed:
+        print("game reservation: " + line, flush=True)
     ph.mark("machine_load_and_game_deploy_sync")
     # each judge keeps the status its last calibration earned; the watch starts the run that renews it after the judge's
     # own words change, and rings the one alarm for a FAILED or a long-UNTESTED family (judge_calibration_watch.py;

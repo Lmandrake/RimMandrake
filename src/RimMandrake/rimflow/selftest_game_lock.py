@@ -676,9 +676,11 @@ def t_a_query_answers_under_100_ms():
         control.init(pipe_db)
         control.switch("game:a", True, "query work fixture", p=pipe_db)
         # Per-path maxima measured on 2026-11-24. A free lock also reads its generation file. A held lock
-        # inspects the holder's start and boot. Both states consult the fixture control store once.
-        free = Counter([free_lock, free_lock + ".gen", env["RM_CONTROL_DB"], cache])
-        holder_reads = Counter({bx.a: 1, "/proc/%d/stat" % holder.pid: 3, "/proc/sys/kernel/random/boot_id": 6})
+        # inspects the holder's start and boot. Both states consult the fixture control store once, and read the
+        # game's reservation record once (a deploy keeps its game for a visit: driver_lock.reserve).
+        free = Counter([free_lock, free_lock + ".gen", free_lock + ".reserved", env["RM_CONTROL_DB"], cache])
+        holder_reads = Counter({bx.a: 1, bx.a + ".reserved": 1, "/proc/%d/stat" % holder.pid: 3,
+                                "/proc/sys/kernel/random/boot_id": 6})
         cases = (
             ("cached free", 0, {"RIMFLOW_DRIVER_LOCK": free_lock}, helper, free),
             ("held", 75, {}, "", holder_reads + Counter([env["RM_CONTROL_DB"]])),

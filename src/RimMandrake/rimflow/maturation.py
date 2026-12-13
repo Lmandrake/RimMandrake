@@ -3697,7 +3697,7 @@ def _STANDIN_LOCK(game, purpose, seat):
     return "ok", "stand-in game: no real lock", lambda: None
 
 
-def _repair_lock(game, purpose, seat):
+def _repair_lock(game, purpose, seat, mod=None):
     """-> (state, text, release): hold game `game`'s driver lock for this process for a repair's game-down window
     (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_EIGHT: on 2026-11-22 at 21:07 PST the tick read ArchBig free,
     stopped it and began the companion rebuild without holding it; another run claimed the free lock mid-rebuild, and
@@ -3715,7 +3715,7 @@ def _repair_lock(game, purpose, seat):
     if not path:
         return "ok", "no driver lock for %s on this machine: none to hold" % _gn(game), lambda: None
     me = dict(DL.my_identity(), pid=os.getpid(), start=DL._proc_start(os.getpid())) if os.name != "nt" else None
-    r = GL.claim(game, purpose, seat=seat, identity=me, path=path)
+    r = GL.claim(game, purpose, seat=seat, identity=me, path=path, for_mod=mod)
     if not r.get("ok"):
         return ("held" if r.get("code") in (GL.EX_HELD, GL.EX_HIS) else "blind"), r.get("line") or "", lambda: None
     keys = ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "RM_DRIVER_PID")
@@ -3735,6 +3735,7 @@ def _repair_lock(game, purpose, seat):
                 os.environ[k] = v
         if not r.get("reentrant"):          # a take this tree already held (its window's) is not ours to free
             GL.release(game, seat=seat, path=path)
+    release.took = not r.get("reentrant")       # game_repair keeps the game for its visit only when this call took it
     return "ok", r.get("line") or "", release
 
 
@@ -3887,29 +3888,44 @@ def game_repair(root, mod, game, kind, purpose, seat="BENCH", game_ops=None, com
     if held:
         return dict(out, state="wait", text="%s the game copy of %s needs a reading and %s" % (
             WAIT_MARK, mod, held.splitlines()[0]))
-    state, ltxt, release = (lock or _repair_lock)(game, purpose, seat)
+    state, ltxt, release = lock(game, purpose, seat) if lock else _repair_lock(game, purpose, seat, mod=mod)
     if state == "held":
         return dict(out, state="wait", text="%s %s is held by another run, so the deploy of %s cannot start: %s" % (
             WAIT_MARK, _gn(game), mod, ltxt))
     if state != "ok":
         return dict(out, state="fail", text="could not hold %s for the deploy: %s; nothing done" % (_gn(game), ltxt))
     try:
-        gen = os.environ.get("RM_HOST_GUARD_GEN")
-        out["generation"] = int(gen) if gen and gen.isdigit() else None
-        creader = (companion or companion_current) if kind == "visit" else None
-        ccur, cwhy = creader(game=game) if creader else (True, "")
-        reading = deploy_state(root, mod, game=game)
-        if reading["state"] not in ("current", "drift"):
-            return dict(out, state="fail", text=reading["why"])
-        if kind == "walk" and reading["state"] != "drift":
-            return dict(out, state="fail", text=reading["why"])
-        if reading["state"] == "current" and ccur:
-            return dict(out, state="ok", text="nothing to deploy: %s" % reading["why"])
-        state, text = _deploy_repair_held(root, mod, game, reading if reading["state"] == "drift" else None, gi, purpose,
-                                          seat=seat, companion=None if ccur else creader)
-        return dict(out, state=state, text=text)
+        res = _game_repair_held(root, mod, game, kind, purpose, seat, gi, companion, out)
+        if res["state"] == "ok" and kind == "visit" and getattr(release, "took", False):
+            # the game passes to the mod this deploy served, so no driver that waited on the lock takes it in the gap
+            # before that mod's visit (LeaningScrub, 2026-12-13, 2:17:59 to 2:19 AM PST). A record that cannot be
+            # written leaves the tick's one-tick claim (game_deploy_first) and says so.
+            try:
+                import game_lock as GL
+                GL.reserve(game, mod, purpose, unit=os.environ.get("RM_DETACHED_UNIT"))
+            except Exception as e:      # noqa: BLE001  the deploy stands; the visit is only less certain
+                res["text"] += "; the game could not be kept for the visit (%s: %s)" % (type(e).__name__, e)
+        return res
     finally:
         release()
+
+
+def _game_repair_held(root, mod, game, kind, purpose, seat, gi, companion, out):
+    """The body of game_repair that runs while the game's lock is held. -> the result dict."""
+    gen = os.environ.get("RM_HOST_GUARD_GEN")
+    out["generation"] = int(gen) if gen and gen.isdigit() else None
+    creader = (companion or companion_current) if kind == "visit" else None
+    ccur, cwhy = creader(game=game) if creader else (True, "")
+    reading = deploy_state(root, mod, game=game)
+    if reading["state"] not in ("current", "drift"):
+        return dict(out, state="fail", text=reading["why"])
+    if kind == "walk" and reading["state"] != "drift":
+        return dict(out, state="fail", text=reading["why"])
+    if reading["state"] == "current" and ccur:
+        return dict(out, state="ok", text="nothing to deploy: %s" % reading["why"])
+    state, text = _deploy_repair_held(root, mod, game, reading if reading["state"] == "drift" else None, gi, purpose,
+                                      seat=seat, companion=None if ccur else creader)
+    return dict(out, state=state, text=text)
 
 
 def game_brief(game, full_list=None):

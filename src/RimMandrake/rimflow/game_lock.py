@@ -323,6 +323,9 @@ def query(g, pipe=True, path=None):
             r.update(state="FREE", code=EX_FREE, note="its last holder (%s) is gone" % how)
     else:
         r.update(state="FREE", code=EX_FREE, generation=driver_lock._last_gen(path))
+    kept = driver_lock.reservation(path)
+    if kept and not kept["expired"]:
+        r["kept_for"] = kept
     if hold:
         r["pipe_hold"] = hold
         if r["code"] in (EX_FREE, EX_HELD):
@@ -374,6 +377,9 @@ def line(r):
             out += "; pipe off game:%s: %s" % (n, r["pipe_hold"])
     else:
         out = "%s: FREE%s" % (n, " (%s)" % r["note"] if r.get("note") else "")
+    if r.get("kept_for"):
+        out += "; kept for %s's visit until %s (a deploy ended there)" % (
+            r["kept_for"]["mod"], time.strftime("%H:%M %Z", time.localtime(r["kept_for"]["until"])))
     if r.get("cause") and st != "UNKNOWN":
         out += "; COULD NOT LOOK at his pipe hold: %s" % r["cause"]
     return out
@@ -435,13 +441,16 @@ def _admission(g, purpose, seat, flyer, despite, with_owner):
     return None
 
 
-def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None, with_owner=None):
+def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None, with_owner=None,
+          for_mod=None):
     """Take game g for `identity` (default: this process tree's owner, the window or run; driver_lock.owner_pid).
     -> {ok, code, line, ...}. His rules are read, not re-invented: `pipe off game:<g>`, his OWNER hold (measured by
     host_guard's owner gate, owner_interaction), and a flyer's flight (never claimed but by him).
     with_owner: his words that he is present (a scene's `--with-owner`). His own sitting passes the pipe hold that
     guards his look, and a flyer's flight, which is his act with him present; the words go on the lock's purpose. His
-    OWNER lock, another live driver and an unreadable store still refuse."""
+    OWNER lock, another live driver and an unreadable store still refuse.
+    for_mod: the mod this take is for (else the run's RM_CONTROL_MOD): a game that a deploy kept for another mod's visit
+    is refused (driver_lock.reserve), as a held one is."""
     seat = (seat or default_seat()).upper()
     with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None
     if with_owner:
@@ -471,7 +480,8 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     if closed:
         return _res(False, EX_HIS, g, "HIS HOLD: " + closed)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path)
+    r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path,
+                              for_mod=for_mod)
     if r.get("ok"):
         return _res(True, EX_FREE, g, "CLAIMED by %s, gen %s, for: %s%s" % (
             seat, r.get("generation"), purpose, " (broke a dead or forced holder)" if r.get("broke") else ""),
@@ -479,6 +489,27 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     code = _classify(r)
     word = {EX_HIS: "HIS HOLD", EX_BLIND: "COULD NOT LOOK"}.get(code, "HELD")
     return _res(False, code, g, "%s: %s" % (word, r.get("why")), holder=r.get("holder"))
+
+
+def reserve(g, mod, purpose, unit=None, path=None):
+    """Keep game g for `mod`'s visit (driver_lock.reserve) while this process still holds its lock: the game that a deploy
+    ended on is never free and unreserved before the visit it served. -> the record; raises when no lock path or the write
+    fails (a caller that can live without it says so)."""
+    path = path or lock_path(check_game(g))
+    if not path:
+        raise OSError("no lock path on this machine")
+    return driver_lock.reserve(path, mod, purpose, unit=unit)
+
+
+def reservation(g, path=None):
+    """-> game g's live-or-expired reservation (driver_lock.reservation) or None."""
+    path = path or lock_path(check_game(g))
+    return driver_lock.reservation(path) if path else None
+
+
+def unreserve(g, mod=None, path=None):
+    path = path or lock_path(check_game(g))
+    return driver_lock.unreserve(path, mod) if path else False
 
 
 def release(g, force=None, seat=None, path=None):

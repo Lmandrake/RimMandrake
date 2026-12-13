@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import driver_lock as D  # noqa: E402
@@ -129,11 +130,69 @@ def main():
     D.current_boot_id = real_boot
     good.append(case("owner identity finds a real process", D.my_identity()["pid"] > 1, D.my_identity()))
 
+    good += reserve_cases()
     good += fence_cases()
     good += win_probe_cases()
     good += cli_cases()
     print("%d/%d" % (sum(good), len(good)))
     return 0 if all(good) else 1
+
+
+def reserve_cases():
+    """A deploy's game is kept for the mod it served (design/specs/2026-11-24-game-deploy-own-unit/boundary.md,
+    a-deployed-game-is-kept-for-the-mod-it-served): the lock layer's half, on real files."""
+    good = []
+    keep = {k: os.environ.pop(k, None) for k in ("RM_CONTROL_MOD",)}
+    path = os.path.join(tempfile.mkdtemp(), "DRIVER_LOCK.json")
+    me = D.my_identity()
+    other = ident(4242)
+    was_alive, D.process_alive = D.process_alive, (lambda i: True)
+    try:
+        if not hasattr(D, "reserve"):
+            return [case("reserve: driver_lock has no reserve(): a free game is open to the first waiting driver", False)]
+        D.reserve(path, "FlowWorks", "FlowWorks in-game acceptance visit 1")
+        rec = D.reservation(path)
+        good.append(case("reserve: the record names the mod, the purpose and its end",
+                         rec and rec["mod"] == "FlowWorks" and rec["until"] > rec["at"] and not rec["expired"], rec))
+        r = D.acquire(path, "BENCH", "Pyrelands visit", other, for_mod="Pyrelands")
+        good.append(case("reserve: another mod's take is refused, naming the mod it is kept for",
+                         not r["ok"] and "kept for FlowWorks" in r["why"] and not os.path.exists(path), r))
+        os.environ["RM_CONTROL_MOD"] = "Pyrelands"
+        r = D.acquire(path, "BENCH", "Pyrelands visit by its env", other)
+        good.append(case("reserve: a driver is known by its RM_CONTROL_MOD", not r["ok"] and "kept for FlowWorks" in r["why"], r))
+        good.append(case("reserve: refusal() (bridge idle) agrees with the take",
+                         "kept for FlowWorks" in (D.refusal(path, other) or ""), D.refusal(path, other)))
+        r = D.acquire(path, "OWNER", "his look", other)
+        good.append(case("reserve: his OWNER take passes it", r["ok"], r))
+        D.release(path, "OWNER", other)
+        r = D.acquire(path, "BENCH", "forced", other, force="a test")
+        good.append(case("reserve: a take with --force passes it", r["ok"], r))
+        D.release(path, "BENCH", other, force="a test")
+        os.environ.pop("RM_CONTROL_MOD")
+        r = D.acquire(path, "BENCH", "a hand take", other)
+        good.append(case("reserve: a take by a run with no mod (hand, Conductor) passes it", r["ok"], r))
+        D.release(path, "BENCH", other, force="a test")
+        r = D.acquire(path, "BENCH", "FlowWorks visit", other, for_mod="FlowWorks")
+        good.append(case("reserve: the served mod's take is granted and consumes the reservation",
+                         r["ok"] and D.reservation(path) is None, r))
+        D.release(path, "BENCH", other, force="a test")
+        D.reserve(path, "FlowWorks", "late", now=time.time() - D.RESERVE_S - 5)
+        rec = D.reservation(path)
+        r = D.acquire(path, "BENCH", "Pyrelands visit", other, for_mod="Pyrelands")
+        good.append(case("reserve: past its end it is expired and no longer refuses",
+                         rec["expired"] and r["ok"], (rec, r)))
+        D.release(path, "BENCH", other, force="a test")
+        D.unreserve(path, "FlowWorks")
+        with open(path + ".reserved", "w") as fh:
+            fh.write("{not json")
+        r = D.acquire(path, "BENCH", "Pyrelands visit", other, for_mod="Pyrelands")
+        good.append(case("reserve: a corrupt record holds nothing (a courtesy never keeps a game for good)", r["ok"], r))
+    finally:
+        D.process_alive = was_alive
+        for k, v in keep.items():
+            if v is not None:
+                os.environ[k] = v
+    return good
 
 
 def _holder(path):
