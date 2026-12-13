@@ -2227,8 +2227,11 @@ def t_a_machine_at_its_end_stops_a_run_that_does_not_end():
     check(n + ": the stop names the account end and asks the run to write where it is",
           bool(st) and "steven" in st[0][2] and "write" in st[0][2], st)
     sw = acts(log, "switch")
-    check(n + ": then the switch goes without a hand, once, before the hand switch of 7:10 AM",
-          len(sw) == 1 and sw[0][1] not in (None, "steven") and at["switch"] > at["stop"] and at["switch"] < hand,
+    import control as C
+    grace = 2 * C.ACCOUNT_STOP_DEADLINE_S
+    check(n + ": with the run still live, the switch goes once at the first pass after the stop grace",
+          len(sw) == 1 and sw[0][1] not in (None, "steven") and at.get("stop") is not None
+          and grace <= at["switch"] - at["stop"] < grace + 300,
           (sw, {k: AP.pacific(v) for k, v in at.items()}))
     keep = json.loads((TMP / "plan" / "machine.box2.json").read_text())
     check(n + ": the machine's record keeps the switch", "switched" in str((keep.get("switch") or {}).get("line")), keep)
@@ -2259,7 +2262,6 @@ def t_a_machine_at_its_end_stops_a_run_that_does_not_end():
     check(n + ": a stop that failed is tried again each pass, and nothing is switched while no stop is written",
           len(acts(log, "stop")) >= 2 and not acts(log, "switch"), log)
     import account_plan_machines as MS
-    import control as C
     rem_db = TMP / "remote_stop.db"
     if rem_db.exists():
         rem_db.unlink()
