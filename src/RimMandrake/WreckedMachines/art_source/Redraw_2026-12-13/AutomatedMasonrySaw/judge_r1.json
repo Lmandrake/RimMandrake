@@ -1,0 +1,105 @@
+{
+  "classifications": {
+    "A": "Refurbished",
+    "B": "Original",
+    "C": "Wrecked",
+    "D": "Kludged"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Clear competent wrong-technology refurbishment following Smelter Refurbished: left gantry rebuilt as an exposed steel-and-brass leadscrew drive with external copper piping and bolted cast-iron pump box, bottom conveyor rebuilt with riveted steel slats, bottom-right corner permanently patched with a bolted chamfered plate, riveted bronze-iron cage over visible saw blades, cold/unlit, clean alpha, aligned to donor bounds, and clearly distinct from B/C/D at 32px/cell."
+      },
+      "east": {
+        "verdict": "REDO",
+        "reason": "Reads only as a uniform rusted/riveted recolor of Original B east with no visible wrong-technology repair or replacement assembly: both conveyors keep B's dark ribbed belts, both front actuator housings and copper pipes match B's exact form, the cage is unchanged, and all deck corners are intact, so at 32px/cell it reads as weathered Original rather than a permanent wrong-tech rebuild.",
+        "criterion": "Ticket RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE #1 & #4 (Refurbished must be drawn new as a competent permanent wrong-technology repair following the Smelter prototype, visibly different from Original at 32px/cell).",
+        "repair": "Redraw A east with clear permanent wrong-technology craftsmanship matching A south and Smelter Refurbished: replace at least one front actuator or gantry section with exposed machined brass/iron drive hardware or a bolted contrasting salvage armor plate with crisp weld beads, rebuild one or both conveyors with riveted steel slats or heavy stitched canvas, and add a bolted corner patch while keeping right-orange to left-green flow, cold/unlit finish, and clean alpha."
+      },
+      "north": {
+        "verdict": "REDO",
+        "reason": "Only the bottom green conveyor shows riveted steel slats; both large vertical gantry housings, the three dials, the left copper pipe, the safety cage, the top conveyor, and all deck corners replicate Original B north's exact structure in uniform rusty/riveted brown iron, so at 32px/cell it reads predominantly as a weathered recolor of Original rather than a Smelter-style wrong-technology refurbishment.",
+        "criterion": "Ticket RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE #1 & #4 (Refurbished must be a competent permanent wrong-technology repair following the Smelter prototype, clearly distinct from Original at 32px/cell).",
+        "repair": "Keep the riveted steel-slat output conveyor and add unmistakable permanent wrong-technology reconstruction to major structural parts\u2014e.g. rebuild one gantry housing with exposed brass/steel mechanical drive hardware and copper piping like A south, add a bolted contrasting salvage plate with weld seams on the cage/frame, and patch a corner with riveted reinforcement\u2014preserving top-orange to bottom-green flow, cold/unlit surfaces, and clean alpha."
+      },
+      "west": {
+        "verdict": "REDO",
+        "reason": "Same defect as A east: completely lacks any visible wrong-technology repair or replacement hardware\u2014both conveyors retain Original's dark ribbed belts, both lower actuator housings and copper pipes duplicate B west's geometry, and all deck corners are intact, reading purely as a rusty/riveted re-skin of Original at 128px and 32px/cell.",
+        "criterion": "Ticket RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE #1 & #4 (Refurbished must be a competent permanent wrong-technology repair following the Smelter prototype, visibly different from Original at 32px/cell).",
+        "repair": "Redraw A west as a genuine authored facing with unmistakable permanent wrong-technology repairs: fit a bolted contrasting salvage armor plate with weld beads onto the gantry or frame, replace an actuator assembly with exposed brass/iron drive gear and copper piping, rebuild a conveyor with riveted steel slats or stitched canvas, and patch a corner plate while preserving left-orange to right-green flow, top-left lighting, cold/unlit look, and clean alpha."
+      }
+    },
+    "B": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "High-craft painterly brushed steel and recessed rust-brown deck matching Smelter Pristine; crisp unlit painted orange-bottom to green-top flow markers, intact 4x3 steel cage, seated copper pipes, stone trays flanking top green output, no outlines or halos, true-scale human proportion and 32px/cell legibility are strong."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored side perspective with consistent top-left lighting, clean brushed steel and dark iron contrast, crisp painted right-orange to left-green flow, stone trays properly flanking left green output, seated front actuator pipes, cold/unlit, clean alpha, sharp at 32px/cell."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored rear facing (not rotated south) with consistent top-left lighting, right-housing triple dials, crisp painted top-orange to bottom-green flow, stone trays properly flanking bottom green output, cold/unlit, clean alpha, crisp at 32px/cell."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored opposite side facing (not a raw mirror of east; distinct stone geometry and preserved top-left lighting), crisp painted left-orange to right-green flow, stone trays flanking right green output, cold/unlit, clean alpha, crisp at 32px/cell."
+      }
+    },
+    "C": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Reads unmistakably as dead/broken wreckage matching Smelter Wrecked: blown-out left gantry with broken gear and dangling wires, smashed right half of safety cage exposing busted saw blades, broken lower conveyor slats over dark void, chewed-off bottom-right corner with clean alpha, heavy rust/soot, cold/unlit, clear at 32px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Convincing dead wreckage in side perspective: shattered front gantry beam, breached cage showing broken saw blades, torn holes in both right-orange and left-green conveyors, missing bottom-right corner with clean alpha, stone trays intact on left output side, cold/unlit, distinct at 32px/cell."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Strong wrecked rear facing: blown-open left gantry with gear and wires, smashed cage exposing broken saw blades, broken voids in both top-orange and bottom-green conveyors, torn bottom-right corner with clean alpha, cold/unlit, clearly reads as dead wreckage at 32px/cell."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored wrecked west facing (not mirrored from east; stones properly on right green side, top-left lighting preserved, non-mirrored corner/cage/belt damage), torn conveyors and shattered front gantry beam, clean alpha, cold/unlit, unambiguous at 32px/cell."
+      }
+    },
+    "D": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Nails Kludged per Smelter prototype: obviously wrong and barely working with unresolved damage still in view\u2014rag-wrapped yellow hydraulic cylinder jammed into torn left gantry with bright external orange hose plausibly fitted top and bottom, open jagged cage braced by a vertical hazard-striped beam, uneven pale wooden planks nailed across bottom conveyor, bottom-right corner still missing, cold/unlit, clean alpha, pops immediately at 32px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Strong kludged east facing: unresolved open cage with hazard-striped wedge, pale wooden slats patching both left-green and right-orange conveyors, salvaged rag-wrapped cylinder and external orange hose plausibly mounted in torn lower-left actuator housing, bottom-right corner still chewed off, clear right-orange to left-green flow, cold/unlit, clean alpha, unmistakable at 32px/cell."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Strong kludged north facing: salvaged rag-wrapped cylinder and external orange hose spanning left gantry mounts, open shattered cage braced by hazard-striped wedge, rough wooden planks across both top-orange and bottom-green conveyors, chipped bottom-right corner, clear top-orange to bottom-green flow, cold/unlit, clean alpha, distinct at 32px/cell."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored kludged west facing (stones moved to right green side, flow left-orange to right-green, top-left lighting preserved, non-mirrored cylinder/cage/corner placement), wooden slats on both conveyors, rag-wrapped cylinder and orange hose mounted in lower-left housing, open cage with hazard brace, missing bottom-right corner, cold/unlit, clean alpha, distinct at 32px/cell."
+      }
+    }
+  },
+  "one_machine": "Yes across all four grades and facings: all four facings are genuinely authored perspectives (no rotated or mirrored images) with consistent top-left lighting, aligned donor-silhouette registration, consistent stone-tray placement flanking the green output end (south top, east left, north bottom, west right), and consistent flow direction (south bottom->top, east right->left, north top->bottom, west left->right). However, A east/north/west break the refurbishment craft coherence established by A south by dropping wrong-technology mechanical rebuilds.",
+  "grade_distinction_at_32": "Strong on south (A bronze/leadscrew/steel-slats, B bright silver/crisp paint, C dark smashed voids, D yellow cylinder/orange hose/pale planks/hazard bar all separate cleanly). On east, north, and west, B (Original), C (Wrecked), and D (Kludged) separate crisply at 32px/cell, but A (Refurbished) lacks contrasting wrong-technology assemblies and reads too close to a duller rusted/brown version of B.",
+  "concerns": [
+    "A south lacks orange intake paint/arrow on its bottom conveyor (unlike A east/north/west, which have clear orange rails and triangles); adding subtle painted orange intake trim on A south would tighten cross-facing flow consistency without altering its KEEP verdict.",
+    "D south's orange intake paint on the bottom conveyor is almost entirely worn away (only faint rust specks remain); flow is still inferable from the muted green top rails and opposing conveyor geometry, so it remains KEEP, though a worn orange mark or hand-painted arrow like Smelter Kludged would strengthen instant flow readability.",
+    "A east, A west, and A north have lower internal contrast at 32px/cell than Smelter Refurbished because they rely on uniform rusted-iron recoloring instead of contrasting salvage materials (olive/painted armor plates, machined brass/copper assemblies, steel-slat or canvas belts)."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_west.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png"
+  ]
+}

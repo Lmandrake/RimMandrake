@@ -1,0 +1,49 @@
+{
+  "promise": "No level reuses another complete picture. Visual grade meaning is decided by the independent judge, not by pixel identity.",
+  "facings": [
+    {
+      "facing": "south",
+      "pixel_sha256": {
+        "Pristine": "9b2f6c4812bf87b748d6adf919cd91b0b8ac5dbf51047e5fb5301547692215f4",
+        "Wrecked": "3436d142dbf8bb95ab936a7dfff4d42c5364645bd67bfd72949557eee6b294eb",
+        "Kludged": "573c821b3a43d2c558ae5c4df14b6857675fecace137ef6329167700c28e11f4",
+        "Refurbished": "4382a847e18336ce1a05592f931a11b37134cbc4f036317aef604aa1567266a1"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    },
+    {
+      "facing": "east",
+      "pixel_sha256": {
+        "Pristine": "43a406f4b52a0ee795667f7047fa7ff74b2c5f77b4f6a33ebd30d3d9edc60550",
+        "Wrecked": "dca7594c34c3886ecb78cd7fd297e59daf7492379a19f0b4ae5ab76938f4a160",
+        "Kludged": "0bc92d86d58823675120e08acd67468c61d41e41b0452dbbe56694b50636a79d",
+        "Refurbished": "3dbc1fd695316d15f89d12150ba0acd1b2b6ce31a902af62d45bdf283b026876"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    },
+    {
+      "facing": "north",
+      "pixel_sha256": {
+        "Pristine": "a2e6dffaf9c72b86646329bcf5dd0cf9135b81c14c659fedc4a976c093397d18",
+        "Wrecked": "cb6d9f68f1f7d32a5e29651f10a023adba2da7af63f14b0b5c6436e1dfdef01a",
+        "Kludged": "9336bd867f5b8ae26ffc69f3965f73764ff5c189b8826d7ca9a1895c5ae86c20",
+        "Refurbished": "9165500f4f1f69c280e5c811448c9446ca3434d313dc0cf5cf48b2877a12c481"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    },
+    {
+      "facing": "west",
+      "pixel_sha256": {
+        "Pristine": "e9001068c68e66bb897b01181394ead8063e715dc50adf82a00f0a4f52eeb665",
+        "Wrecked": "ec5a0433cae21b500cba30bddca56ad16b61fffa30aac762f149f5cebee5ae53",
+        "Kludged": "d3e8d0484498a0f0f47d06563b93ce1cd764ad9e6ed26fdb6b8e0370ecc1eff1",
+        "Refurbished": "32f4a6bd3753623c80b3583ec07eb29c250bc3d676a0f5c61c1ba63b521da8f5"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    }
+  ]
+}

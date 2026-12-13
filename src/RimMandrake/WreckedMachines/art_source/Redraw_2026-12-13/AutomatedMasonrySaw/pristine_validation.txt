@@ -1,0 +1,95 @@
+south rc=0
+AutomatedMasonrySaw_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.7%   solid px 148,645
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,256)
+  alpha mix clear 43.29% | fringe 0.01% | mid 0.58% | solid 56.11%
+  corners   [0, 0, 0, 0]
+  sha256    10e9050daa9f2cf9
+
+Pristine_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.2%   solid px 147,253
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,257)
+  alpha mix clear 43.47% | fringe 0.36% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    9b2f6c4812bf87b7
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.36% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+east rc=0
+AutomatedMasonrySaw_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  58.6%   solid px 153,512
+  subject   411x408 at (49,40)  aspect 1.007
+  centroid  (254,250)
+  alpha mix clear 41.44% | fringe 0.00% | mid 0.60% | solid 57.96%
+  corners   [0, 0, 0, 0]
+  sha256    10a67e09d52a622a
+
+Pristine_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.9%   solid px 149,248
+  subject   411x393 at (49,51)  aspect 1.046
+  centroid  (254,255)
+  alpha mix clear 42.67% | fringe 0.40% | mid 0.59% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    43a406f4b52a0ee7
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.40% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+north rc=0
+AutomatedMasonrySaw_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.5%   solid px 148,044
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,257)
+  alpha mix clear 43.52% | fringe 0.00% | mid 0.58% | solid 55.88%
+  corners   [0, 0, 0, 0]
+  sha256    06eab8571125ffd4
+
+Pristine_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.8%   solid px 146,351
+  subject   379x409 at (65,50)  aspect 0.927
+  centroid  (254,256)
+  alpha mix clear 43.85% | fringe 0.32% | mid 0.52% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a2e6dffaf9c72b86
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+west rc=0
+AutomatedMasonrySaw_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  58.6%   solid px 153,538
+  subject   411x408 at (49,40)  aspect 1.007
+  centroid  (254,250)
+  alpha mix clear 41.43% | fringe 0.00% | mid 0.61% | solid 57.96%
+  corners   [0, 0, 0, 0]
+  sha256    48d0c376ae614b9b
+
+Pristine_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  57.1%   solid px 149,725
+  subject   411x406 at (49,42)  aspect 1.012
+  centroid  (254,252)
+  alpha mix clear 42.52% | fringe 0.36% | mid 0.60% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e9001068c68e66bb
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.36% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

@@ -1,0 +1,45 @@
+{
+  "machine": "AutomatedMasonrySaw",
+  "line": "masonrysaw",
+  "donor_def": "VFEFactory_AutomatedMasonrySaw",
+  "donor_mod": "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415",
+  "donor_texpath": "Things/Building/Factories/AutomatedMasonrySaw/AutomatedMasonrySaw",
+  "donor_def_file": "1.7/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+  "graphic_class": "Graphic_Multi",
+  "draw_size": [
+    4,
+    4
+  ],
+  "footprint": [
+    3,
+    3
+  ],
+  "canvases": {
+    "south": [
+      512,
+      512
+    ],
+    "north": [
+      512,
+      512
+    ],
+    "east": [
+      512,
+      512
+    ],
+    "west": [
+      512,
+      512
+    ]
+  },
+  "facings": [
+    "south",
+    "north",
+    "east",
+    "west"
+  ],
+  "other_layers": [],
+  "generation_method": "Four separately authored Pristine views; three chained south grades. Wrecked/Kludged east/north/west use native 2x2 grade edits of Pristine facing layout. Refurbished east/north/west receive full-resolution per-facing repairs after the first grade edit dropped the required wrong-technology reconstruction. No image rotations or mirrored facings.",
+  "extraction_note": "grab_source_art.py records the 1.6 def. The current 1.7 loadFolders entry and 1.7 def were also read: texPath, Graphic_Multi, drawSize (4,4) and footprint (3,3) match.",
+  "south_flow_marker_packaging": "Two fresh imagegen paint edits, conform-to-existing then RGB extraction within marker_repair.json zones. Earlier alpha and all outside-zone RGBA remain pixel-exact. Focused third blind read accepts revised actual-scale composites."
+}

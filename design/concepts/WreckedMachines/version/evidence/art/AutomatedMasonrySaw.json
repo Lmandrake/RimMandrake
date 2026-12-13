@@ -4,92 +4,112 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_east.png",
-   "sha": "5d40d1fd4e75e6629dbf3d9f1e056116948ebd4d54a040f7d8321caa4b6bfe5e",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_south.png",
+   "sha": "f261f38f12b537f82bc061e463cdf74c395ce31570235a61679396d0bff2c8b0",
+   "tier": "pristine",
+   "facing": "south"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_north.png",
-   "sha": "23910167614761c5809143199f207a90f71342576eac82fd8d7f8556f954b22b",
-   "tier": "kludged",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_east.png",
+   "sha": "fda18883290ff5a77fd97f19a3fd01b6445ec98550eebbb9cea824677526044f",
+   "tier": "pristine",
+   "facing": "east"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_south.png",
-   "sha": "da9abe06d3f2fd056c8c646ffea3436de8c0269491f4b82953d425e34f7c2fbc",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_north.png",
+   "sha": "6a8c9f35ebef61b872b2a62838f4c884ebc03513b83c07511701c90986920710",
+   "tier": "pristine",
+   "facing": "north"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_west.png",
-   "sha": "cc8b40e38b2cb746d9446dfb56cf876bb0db365d4eac685b4e88e474bd6f7524",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_east.png",
-   "sha": "37ba552d456ec3eee155d997a48a1af698ebd13a4e7ff1e1c054c86f82bb435a",
-   "tier": "wrecked",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_north.png",
-   "sha": "b4905d21a129fb0414efcf256db2844422b37d0c13728e06d721c8f19a3a2a02",
-   "tier": "wrecked",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_west.png",
+   "sha": "7cc7318449e49fd2e349e8d0bd6594066eef7959cc752134b0ffaa607aea0e7f",
+   "tier": "pristine",
+   "facing": "west"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_south.png",
-   "sha": "af6a27556dd83719271e0e7e3f65f677b7e38261b1ec95146e1971d445f7c25d",
+   "sha": "dd7705fd01c615ec2a64c2446aa1f822073c292349ee99ac29a267f417288f08",
    "tier": "wrecked",
-   "facing": "south",
-   "filled_from": null
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_east.png",
+   "sha": "0d2bebfe6a061da49768750a8f45e96164a7d925c84d57a376f019fd6a498e19",
+   "tier": "wrecked",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_north.png",
+   "sha": "d4336f349adf9ed9c1732595b73502409da49857b56d82957a71d50bcce7186b",
+   "tier": "wrecked",
+   "facing": "north"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_west.png",
-   "sha": "77876cc1acaa4c44ec584d0d823b5b629babfb04730d112c4f3cd0f3b97a5d3b",
+   "sha": "abef9b4bd65dc5c56fd394a912ecf60ec34eb67cfeea0cd4ebe4c1bea75e77ce",
    "tier": "wrecked",
-   "facing": "west",
-   "filled_from": null
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_south.png",
+   "sha": "6e7af69a8d2f28392ae034dfa5dacf247a7d2e4770727445271a2c1b30da530f",
+   "tier": "kludged",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_east.png",
+   "sha": "5672245cb33c42c0e2bb51a62709636167a8a2f3cda2e4750c75767c0b74377d",
+   "tier": "kludged",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_north.png",
+   "sha": "5b038f146e00fa652ff2e3a8c4ed9c5c11e3a517a52f3a9e3cec5241642002a4",
+   "tier": "kludged",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_west.png",
+   "sha": "b454f23a35bf8b80392aa6e76bf6ce72a636306826a292dc0ff34e6d5de036ec",
+   "tier": "kludged",
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_south.png",
+   "sha": "71e856600bbedc8ee2087c1b7c1ad0696937a2b9799f00cee91d2ca4e51c1dd1",
+   "tier": "refurbished",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_east.png",
+   "sha": "c2ea7c69840e8e8243011a1675fe89a83327a0e86e6d7d56336b2212838e4521",
+   "tier": "refurbished",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_north.png",
+   "sha": "b8448ab0413c0ce4d8e86c6260d3255f0fce31159e266ef841a132a8acc4d768",
+   "tier": "refurbished",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_west.png",
+   "sha": "02a6188bdef6e7bc042ed2bc51fab4766d55736f19bc43f668c775bbec53892d",
+   "tier": "refurbished",
+   "facing": "west"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "independent Gemini blind read",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T16:35:45Z"
+  "judged_at": "2026-12-13T23:52:25.361250+00:00"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; existing conformance tools"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C2",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E3",
-  "E4"
- ],
- "reasons": "All eight pictures keep the donor's outline, facing and parts (grid cage, angled clamp towers, block piles, through belts) and redraw them in the painted, weathered register of the smelter set with no drawn keyline. Wrecked is torn open with nothing lit; Kludged carries patch plates, spliced cables, one strapped-on box and a few lamps, with every belt clear and no open fiery breach, so both owner notes hold. The four facings agree on size and palette, and at 32 px/cell each reads as a few bold shapes clearly darker than the ground beside the human. Alpha is clean with no shadow or scenery. The belt ends overhang the 3x3 footprint box by the same amount as the donor's own art at drawSize 4x4, which is the donor outline the pictures were asked to keep, so I do not refuse it under D3.",
- "notes": []
+ "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge.json"
 }

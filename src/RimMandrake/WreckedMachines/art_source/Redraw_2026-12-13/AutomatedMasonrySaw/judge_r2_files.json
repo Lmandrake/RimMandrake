@@ -1,0 +1,34 @@
+{
+  "judge_south.png": {
+    "retained": "judge_south_r2.png",
+    "sha256": "593260ae9560b2ec0e8c3ba0ddc31502d011e77bc6a25906d3af304a2da0e047"
+  },
+  "judge_east.png": {
+    "retained": "judge_east_r2.png",
+    "sha256": "2a17e7ef88d1105091e3e10535020e9d2e153be65a0bbdaaa62e85950df7eb01"
+  },
+  "judge_north.png": {
+    "retained": "judge_north_r2.png",
+    "sha256": "85bb4ed01d2f946c87445596397ac43a79d7fe4bc1091563d9773acc8d116c51"
+  },
+  "judge_west.png": {
+    "retained": "judge_west_r2.png",
+    "sha256": "ba70ceb7ca00000d39cfcc913e4aac07d31606dddfc66996d717311bf01b88a7"
+  },
+  "judge_prompt.txt": {
+    "retained": "judge_prompt_r2.txt",
+    "sha256": "bae8afe08c6ccfb4bb41ba76f95fceaedf6dcc9bd5bb6b03f2a558c826c97b34"
+  },
+  "judge_gemini.txt": {
+    "retained": "judge_gemini_r2.txt",
+    "sha256": "4902b33c59553da8db52ef0de71792aaf7caaf97c06c2fe3dad9375350eae4d0"
+  },
+  "Refurbished_south.png": {
+    "retained": "Refurbished_south_before_markers.png",
+    "sha256": "b5cd63b09de42109c8a4121991ae50a6ae695918fff5883440f0ed5097a53f1a"
+  },
+  "Kludged_south.png": {
+    "retained": "Kludged_south_before_markers.png",
+    "sha256": "faad389cfe5421dad6184126934ed5abeaf7c7b96af9999c05550322ae6784d3"
+  }
+}

@@ -1,0 +1,47 @@
+Refurbished south markers rc=0
+AutomatedMasonrySaw_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.7%   solid px 148,645
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,256)
+  alpha mix clear 43.29% | fringe 0.01% | mid 0.58% | solid 56.11%
+  corners   [0, 0, 0, 0]
+  sha256    10e9050daa9f2cf9
+
+Refurbished_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.2%   solid px 144,811
+  subject   379x412 at (65,52)  aspect 0.920
+  centroid  (252,256)
+  alpha mix clear 44.27% | fringe 0.49% | mid 0.55% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4382a847e18336ce
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged south markers rc=0
+AutomatedMasonrySaw_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.7%   solid px 148,645
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,256)
+  alpha mix clear 43.29% | fringe 0.01% | mid 0.58% | solid 56.11%
+  corners   [0, 0, 0, 0]
+  sha256    10e9050daa9f2cf9
+
+Kludged_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.0%   solid px 144,149
+  subject   379x413 at (65,50)  aspect 0.918
+  centroid  (251,254)
+  alpha mix clear 44.52% | fringe 0.49% | mid 0.45% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    573c821b3a43d2c5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

@@ -1,0 +1,252 @@
+{
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "machine": "AutomatedMasonrySaw",
+  "donor_def": "VFEFactory_AutomatedMasonrySaw",
+  "judge": "Gemini independent blind reads:14 unchanged KEEP from round2;2 revised south KEEP from focused round3",
+  "judge_key": "judge_key.json",
+  "sprite_validation": "sprite_validation.txt",
+  "source_metadata": "source_metadata.json",
+  "facing_convention": "All four authored views retained. No image rotation or mirroring.",
+  "slots": [
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "file": "Pristine_south.png",
+      "sha256": "f261f38f12b537f82bc061e463cdf74c395ce31570235a61679396d0bff2c8b0",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_south.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "file": "Pristine_east.png",
+      "sha256": "fda18883290ff5a77fd97f19a3fd01b6445ec98550eebbb9cea824677526044f",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_east.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "file": "Pristine_north.png",
+      "sha256": "6a8c9f35ebef61b872b2a62838f4c884ebc03513b83c07511701c90986920710",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_north.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "file": "Pristine_west.png",
+      "sha256": "7cc7318449e49fd2e349e8d0bd6594066eef7959cc752134b0ffaa607aea0e7f",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_west.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "file": "Wrecked_south.png",
+      "sha256": "dd7705fd01c615ec2a64c2446aa1f822073c292349ee99ac29a267f417288f08",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_south.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "file": "Wrecked_east.png",
+      "sha256": "0d2bebfe6a061da49768750a8f45e96164a7d925c84d57a376f019fd6a498e19",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_east.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "file": "Wrecked_north.png",
+      "sha256": "d4336f349adf9ed9c1732595b73502409da49857b56d82957a71d50bcce7186b",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_north.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "file": "Wrecked_west.png",
+      "sha256": "abef9b4bd65dc5c56fd394a912ecf60ec34eb67cfeea0cd4ebe4c1bea75e77ce",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_west.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "file": "Kludged_south.png",
+      "sha256": "6e7af69a8d2f28392ae034dfa5dacf247a7d2e4770727445271a2c1b30da530f",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_south.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r3.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "file": "Kludged_east.png",
+      "sha256": "5672245cb33c42c0e2bb51a62709636167a8a2f3cda2e4750c75767c0b74377d",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_east.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "file": "Kludged_north.png",
+      "sha256": "5b038f146e00fa652ff2e3a8c4ed9c5c11e3a517a52f3a9e3cec5241642002a4",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_north.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "file": "Kludged_west.png",
+      "sha256": "b454f23a35bf8b80392aa6e76bf6ce72a636306826a292dc0ff34e6d5de036ec",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_west.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "file": "Refurbished_south.png",
+      "sha256": "71e856600bbedc8ee2087c1b7c1ad0696937a2b9799f00cee91d2ca4e51c1dd1",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_south.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r3.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "file": "Refurbished_east.png",
+      "sha256": "c2ea7c69840e8e8243011a1675fe89a83327a0e86e6d7d56336b2212838e4521",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_east.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "file": "Refurbished_north.png",
+      "sha256": "b8448ab0413c0ce4d8e86c6260d3255f0fce31159e266ef841a132a8acc4d768",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_north.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "file": "Refurbished_west.png",
+      "sha256": "02a6188bdef6e7bc042ed2bc51fab4766d55736f19bc43f668c775bbec53892d",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_west.png",
+      "judge": "judge.json",
+      "independent_read": "judge_r2.json",
+      "verdict": "KEEP",
+      "authored": true
+    }
+  ]
+}

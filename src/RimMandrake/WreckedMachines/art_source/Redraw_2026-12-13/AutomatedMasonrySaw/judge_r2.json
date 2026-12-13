@@ -1,0 +1,102 @@
+{
+  "classifications": {
+    "A": "Refurbished",
+    "B": "Original",
+    "C": "Wrecked",
+    "D": "Kludged"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "verdict": "REDO",
+        "reason": "Competent wrong-tech bronze/iron leadscrew, gearbox, copper lube piping and riveted steel intake slats look great and cold/unlit with clean alpha, but bottom intake has zero orange paint on rails or directional triangle and top output has no green triangle (only faint olive rail strips), making south bottom-to-top flow unreadable at 32px/cell and inconsistent with A east/north/west.",
+        "criterion": "E4 / subject flow requirement ('Flow is orange intake to green output: south BOTTOM to TOP... Keep the material path intelligible') and art_judge_brief C2 ('Facings agree on size, proportions and palette') & B2 ('Legibility at play zoom: at 32 px/cell')",
+        "repair": "Paint matte/weathered orange intake rail trim and an upward orange triangle at the bottom intake, and matte/weathered green output rail trim and an upward green triangle at the top output of A south to match A east/north/west without making them glow."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Coherent horizontal leadscrew with brass yoke attached into the saw bed, bolted left gearbox, clamped copper lube tubing, riveted right steel slats, riveted top-right corner patch, clear painted orange right intake and green left output markers, cold/unlit, clean alpha, crisp at 32px/cell."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Coherent vertical right leadscrew with brass nut, top-right bolted gearbox, clamped copper tubing, riveted steel slats on both conveyors, riveted top-left corner patch, clear painted orange top intake and green bottom output markers, cold/unlit, clean alpha, crisp at 32px/cell."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Coherent top horizontal leadscrew with brass yoke driving the saw bed, top-left gearbox, clamped copper tubing, riveted left steel slats, riveted bottom-left corner patch, clear painted orange left intake and green right output markers, cold/unlit, clean alpha, crisp at 32px/cell."
+      }
+    },
+    "B": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Smelter-Pristine craft brushed steel/gunmetal gantry housings, dark chassis with fasteners and copper conduits, intact cage over saw bed, top corner stone trays, crisp matte painted orange bottom intake and green top output rails and upward arrows, cold/unlit, clean alpha, no black outline, legible at 32px/cell."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Genuine orthographic east facing (not rotated) with left corner stone trays, horizontal gantries with twin front drive pods, crisp painted orange right intake and green left output rails and left-pointing arrows, Smelter-Pristine craft, cold/unlit, clean alpha, crisp at 32px/cell."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Genuine orthographic north facing with bottom corner stone trays, vertical gantries with rear 3-port detail on right housing, crisp painted orange top intake and green bottom output rails and downward arrows, Smelter-Pristine craft, cold/unlit, clean alpha, crisp at 32px/cell."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine orthographic west facing (not mirrored) with right corner stone trays, horizontal gantries with twin front drive pods, crisp painted orange left intake and green right output rails and right-pointing arrows, Smelter-Pristine craft, cold/unlit, clean alpha, crisp at 32px/cell."
+      }
+    },
+    "C": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Clearly dead and broken: heavily rusted, left gantry torn open showing broken gear and dangling cut wires, saw cage smashed open exposing broken saw discs, bottom conveyor collapsed, bottom-right deck corner shattered off, cold/unlit, clean alpha, no ground scenery, matches B south silhouette."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Clearly dead and broken: central saw cage and front gantry beam smashed open exposing broken saw blades, both conveyor belts torn open with faded green left and faded orange right paint remnants, bottom-right deck corner broken off, cold/unlit, clean alpha, matches B east silhouette."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clearly dead and broken: left gantry torn open with exposed gear/wires, saw cage smashed open exposing broken discs, holes torn through both conveyor belts with faded orange top and green bottom rails, bottom-right corner broken off, cold/unlit, clean alpha, matches B north silhouette."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Clearly dead and broken: saw cage and front gantry beam smashed open exposing broken saw discs, both conveyor belts torn open with faded orange left and green right rails, bottom-right corner broken off, genuine authored facing (not a mirror of east), cold/unlit, clean alpha."
+      }
+    },
+    "D": {
+      "south": {
+        "verdict": "REDO",
+        "reason": "Strong kludged fixes (rag-wrapped yellow hydraulic cylinder with external orange hose plausibly bracketed into left actuator bay, diagonal hazard brace jammed into still-open broken saw cage, rough wooden intake planks, broken bottom-right corner), cold/unlit with clean alpha, but bottom intake has zero orange paint on rails or directional triangle and top output is nearly illegible dull olive, whereas D east/north/west all show clear weathered orange intake and green output paint; the bright orange left hose further muddles south bottom-to-top flow readability at 32px/cell.",
+        "criterion": "E4 / subject flow requirement ('Flow is orange intake to green output: south BOTTOM to TOP... Keep the material path intelligible') and art_judge_brief C2 ('Facings agree on size, proportions and palette') & B2 ('Legibility at play zoom: at 32 px/cell')",
+        "repair": "Add weathered/chipped matte orange paint to the bottom intake side rails and upward triangle, and weathered matte green paint to the top output side rails and upward triangle of D south to match D east/north/west while keeping all kludged damage and wooden planks intact."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Obviously wrong, barely working repair with unresolved damage visible: rag-wrapped yellow hydraulic cylinder and orange hose fitted into the broken left front drive-pod bay, hazard brace and wood plank wedged into still-open saw cage, rough wooden slats on both conveyors, broken bottom-right corner, clear weathered orange right intake and green left output markers, cold/unlit, clean alpha, distinct at 32px/cell."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Obviously wrong, barely working repair: rag-wrapped yellow hydraulic cylinder and external orange hose in left actuator bay, hazard brace in still-open saw cage, rough wooden slats on both conveyors, chipped bottom-right corner, clear weathered orange top intake and green bottom output markers, cold/unlit, clean alpha, distinct at 32px/cell."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Obviously wrong, barely working repair: rag-wrapped yellow hydraulic cylinder and orange hose fitted into broken left front drive-pod bay, hazard brace and wood plank wedged into still-open saw cage, rough wooden slats on both conveyors, broken bottom-right corner, clear weathered orange left intake and green right output markers, cold/unlit, clean alpha, distinct at 32px/cell."
+      }
+    }
+  },
+  "one_machine": "Yes. All four grades share one coherent AutomatedMasonrySaw chassis across all four authored orthographic facings (no rotated or mirrored images): matching 3x3 collision registration with slight donor-matched overhangs, consistent stone tray placement rotating around the deck, vertical vs horizontal gantry/drive-pod architecture, central caged saw bed, and plausible mechanical attachments for both Refurbished leadscrews and Kludged hydraulic cylinders.",
+  "grade_distinction_at_32": "Strong separation at 32px/cell across all four grades: B (Original) reads as clean bright brushed silver/gunmetal; A (Refurbished) reads as warm weathered bronze/iron with machined leadscrews and riveted metal belts, clearly distinct from Original; D (Kludged) pops with rusted hull plus pale-yellow rag-wrapped cylinder, orange hose, hazard brace and pale wooden conveyor planks; C (Wrecked) reads as a dark, jagged, broken hulk without makeshift patches. Only south flow-marker legibility on A south and D south currently lags behind east/north/west.",
+  "concerns": [
+    "On A south, the bottom-right deck corner is cleanly chamfered off rather than restored to a full square corner with a riveted steel patch plate like A east/north/west; it reads as an intentional trimmed repair and is non-blocking, though it could optionally be squared with a riveted patch plate during the A south paint fix.",
+    "On D south, because the makeshift hydraulic hose along the left edge is bright orange, restoring weathered orange paint on the bottom intake rails and arrow is especially important so players do not misread the left side as the intake."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_west.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png"
+  ]
+}

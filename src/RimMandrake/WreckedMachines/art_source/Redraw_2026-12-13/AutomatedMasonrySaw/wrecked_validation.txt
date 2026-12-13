@@ -1,0 +1,95 @@
+south rc=0
+AutomatedMasonrySaw_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.7%   solid px 148,645
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,256)
+  alpha mix clear 43.29% | fringe 0.01% | mid 0.58% | solid 56.11%
+  corners   [0, 0, 0, 0]
+  sha256    10e9050daa9f2cf9
+
+Wrecked_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.1%   solid px 144,415
+  subject   379x413 at (65,50)  aspect 0.918
+  centroid  (252,253)
+  alpha mix clear 44.14% | fringe 0.77% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3436d142dbf8bb95
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.77% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+east rc=0
+AutomatedMasonrySaw_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  58.6%   solid px 153,512
+  subject   411x408 at (49,40)  aspect 1.007
+  centroid  (254,250)
+  alpha mix clear 41.44% | fringe 0.00% | mid 0.60% | solid 57.96%
+  corners   [0, 0, 0, 0]
+  sha256    10a67e09d52a622a
+
+Wrecked_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.1%   solid px 144,425
+  subject   411x388 at (49,45)  aspect 1.059
+  centroid  (252,245)
+  alpha mix clear 43.93% | fringe 0.97% | mid 0.68% | solid 0.18%
+  corners   [0, 0, 0, 0]
+  sha256    dca7594c34c3886e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.97% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+north rc=0
+AutomatedMasonrySaw_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.5%   solid px 148,044
+  subject   379x414 at (65,50)  aspect 0.915
+  centroid  (254,257)
+  alpha mix clear 43.52% | fringe 0.00% | mid 0.58% | solid 55.88%
+  corners   [0, 0, 0, 0]
+  sha256    06eab8571125ffd4
+
+Wrecked_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.0%   solid px 144,284
+  subject   379x407 at (65,52)  aspect 0.931
+  centroid  (253,257)
+  alpha mix clear 44.21% | fringe 0.75% | mid 0.80% | solid 0.14%
+  corners   [0, 0, 0, 0]
+  sha256    cb6d9f68f1f7d32a
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.75% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+west rc=0
+AutomatedMasonrySaw_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  58.6%   solid px 153,538
+  subject   411x408 at (49,40)  aspect 1.007
+  centroid  (254,250)
+  alpha mix clear 41.43% | fringe 0.00% | mid 0.61% | solid 57.96%
+  corners   [0, 0, 0, 0]
+  sha256    48d0c376ae614b9b
+
+Wrecked_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.1%   solid px 144,481
+  subject   411x396 at (49,47)  aspect 1.038
+  centroid  (254,250)
+  alpha mix clear 43.66% | fringe 1.22% | mid 0.74% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    ec5a0433cae21b50
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.22% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

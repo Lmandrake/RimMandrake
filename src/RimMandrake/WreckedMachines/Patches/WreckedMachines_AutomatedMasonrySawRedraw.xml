@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texture-only routes. Factory is a hard dependency; both target defs always exist. -->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEFactory_AutomatedMasonrySaw"]/graphicData/texPath</xpath>
+        <value>
+          <texPath>WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw</texPath>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="RM_WM_AutomatedMasonrySaw_Refurbished"]/graphicData/texPath</xpath>
+        <value>
+          <texPath>WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw</texPath>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

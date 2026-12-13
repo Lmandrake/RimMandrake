@@ -1,0 +1,26 @@
+{
+  "judge_south.png": {
+    "retained": "judge_south_r1.png",
+    "sha256": "e2b2d7dee63db1707ffe36272f0a2579bfddd586b76e280b9636dffae4b9b77f"
+  },
+  "judge_east.png": {
+    "retained": "judge_east_r1.png",
+    "sha256": "2724a47ae5129789133a5c4fd8105204e6f49143376611f71275398661e76982"
+  },
+  "judge_north.png": {
+    "retained": "judge_north_r1.png",
+    "sha256": "3d108fa4474cdd2cb4c577c75bebbd4f048f8824fa59420c2db7c4ffb184439f"
+  },
+  "judge_west.png": {
+    "retained": "judge_west_r1.png",
+    "sha256": "fb1c156f6e9243d5d122bc4bae3edb36ff54c11241d670d33776ff8e10e27c80"
+  },
+  "judge_prompt.txt": {
+    "retained": "judge_prompt_r1.txt",
+    "sha256": "bae8afe08c6ccfb4bb41ba76f95fceaedf6dcc9bd5bb6b03f2a558c826c97b34"
+  },
+  "judge_gemini.txt": {
+    "retained": "judge_gemini_r1.txt",
+    "sha256": "0dcbd061d8e4e211692602f1ffd7c6679d64ea1b91741c0cb41776e476c937e3"
+  }
+}

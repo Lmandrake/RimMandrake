@@ -1,0 +1,38 @@
+```json
+{
+  "classifications": {
+    "A": "Refurbished",
+    "D": "Kludged"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Cleanly reads as Refurbished with bolted chamfered bottom-right armor patch, intact bolted saw grate over four rotary blades, and a permanent wrong-tech brass/copper lead-screw and bolted gearbox assembly on the left. Matte orange bottom intake rails and upward triangle cleanly lead through the unobstructed central saw path to matte green top output rails and upward triangle, all readable at 32 px/cell with crisp alpha edges and no glow or clip artifacts."
+      }
+    },
+    "D": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Cleanly reads as Kludged with unresolved jagged missing bottom-right chassis corner, smashed saw grate braced by hazard-striped struts, wooden planks replacing bottom intake slats, and a rope-lashed yellow cylinder with an external hose on the left. All makeshift parts sit with plausible mechanical attachment, alpha edges are clean with no clipping, and the matte orange bottom intake to matte green top output paint and upward arrows preserve a clear vertical material path at both 128 px/cell and 32 px/cell."
+      }
+    }
+  },
+  "flow_at32": {
+    "A": "Clear vertical bottom-to-top material path at 32 px/cell: paired orange intake rails and upward orange triangle at the bottom lead through the central saw grate to paired green output rails and upward green triangle at the top.",
+    "D": "Clear vertical bottom-to-top material path at 32 px/cell: paired orange rails framing the wooden bottom intake slats and paired green rails with an upward green triangle at the top output remain crisp; the chipped orange upward triangle above the bottom intake is slightly softer/smaller at 32 px/cell than A's but still legible."
+  },
+  "cold_unlit": {
+    "A": true,
+    "D": true,
+    "notes": "Both A and D render the orange and green markings as weathered matte stenciled industrial paint with shaded edges and zero glow, bloom, or emissive spill."
+  },
+  "concerns": [
+    "D south: the chipped/weathered orange upward triangle above the bottom intake is slightly smaller and softer at 32 px/cell than A's crisp triangle and D's own green top triangle, though still readable alongside the clear orange chute rails.",
+    "D south: the orange flexible hose wrapping the rope-lashed yellow cylinder on the left shares a hue close to the orange intake paint, though its curved left-edge routing keeps it visually distinct from the central conveyor path."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge_south_markers.png"
+  ]
+}
+```

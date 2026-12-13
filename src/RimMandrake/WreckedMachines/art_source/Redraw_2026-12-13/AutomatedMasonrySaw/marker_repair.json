@@ -1,0 +1,93 @@
+{
+  "zones": {
+    "top_output": [
+      188,
+      45,
+      324,
+      147
+    ],
+    "bottom_intake": [
+      188,
+      308,
+      325,
+      470
+    ]
+  },
+  "method": "Conform fresh imagegen paint edit to existing picture, then take RGB only inside the two conveyor/arrow zones where both sources have visible alpha (standard sprite alpha32 measurement). Every alpha pixel and every outside-zone RGBA pixel stays from the earlier judged picture.",
+  "pictures": [
+    {
+      "file": "Refurbished_south.png",
+      "base": "Refurbished_south_before_markers.png",
+      "base_sha256": "b5cd63b09de42109c8a4121991ae50a6ae695918fff5883440f0ed5097a53f1a",
+      "outside_zones_changed_rgba_pixels": 0,
+      "alpha_changed_pixels": 0,
+      "inside_zones_changed_rgb_pixels": 32167
+    },
+    {
+      "file": "Kludged_south.png",
+      "base": "Kludged_south_before_markers.png",
+      "base_sha256": "faad389cfe5421dad6184126934ed5abeaf7c7b96af9999c05550322ae6784d3",
+      "outside_zones_changed_rgba_pixels": 0,
+      "alpha_changed_pixels": 0,
+      "inside_zones_changed_rgb_pixels": 31950
+    }
+  ],
+  "unchanged_slots_from_second_read": [
+    {
+      "file": "Pristine_south.png",
+      "sha256": "f261f38f12b537f82bc061e463cdf74c395ce31570235a61679396d0bff2c8b0"
+    },
+    {
+      "file": "Pristine_east.png",
+      "sha256": "fda18883290ff5a77fd97f19a3fd01b6445ec98550eebbb9cea824677526044f"
+    },
+    {
+      "file": "Pristine_north.png",
+      "sha256": "6a8c9f35ebef61b872b2a62838f4c884ebc03513b83c07511701c90986920710"
+    },
+    {
+      "file": "Pristine_west.png",
+      "sha256": "7cc7318449e49fd2e349e8d0bd6594066eef7959cc752134b0ffaa607aea0e7f"
+    },
+    {
+      "file": "Wrecked_south.png",
+      "sha256": "dd7705fd01c615ec2a64c2446aa1f822073c292349ee99ac29a267f417288f08"
+    },
+    {
+      "file": "Wrecked_east.png",
+      "sha256": "0d2bebfe6a061da49768750a8f45e96164a7d925c84d57a376f019fd6a498e19"
+    },
+    {
+      "file": "Wrecked_north.png",
+      "sha256": "d4336f349adf9ed9c1732595b73502409da49857b56d82957a71d50bcce7186b"
+    },
+    {
+      "file": "Wrecked_west.png",
+      "sha256": "abef9b4bd65dc5c56fd394a912ecf60ec34eb67cfeea0cd4ebe4c1bea75e77ce"
+    },
+    {
+      "file": "Kludged_east.png",
+      "sha256": "5672245cb33c42c0e2bb51a62709636167a8a2f3cda2e4750c75767c0b74377d"
+    },
+    {
+      "file": "Kludged_north.png",
+      "sha256": "5b038f146e00fa652ff2e3a8c4ed9c5c11e3a517a52f3a9e3cec5241642002a4"
+    },
+    {
+      "file": "Kludged_west.png",
+      "sha256": "b454f23a35bf8b80392aa6e76bf6ce72a636306826a292dc0ff34e6d5de036ec"
+    },
+    {
+      "file": "Refurbished_east.png",
+      "sha256": "c2ea7c69840e8e8243011a1675fe89a83327a0e86e6d7d56336b2212838e4521"
+    },
+    {
+      "file": "Refurbished_north.png",
+      "sha256": "b8448ab0413c0ce4d8e86c6260d3255f0fce31159e266ef841a132a8acc4d768"
+    },
+    {
+      "file": "Refurbished_west.png",
+      "sha256": "02a6188bdef6e7bc042ed2bc51fab4766d55736f19bc43f668c775bbec53892d"
+    }
+  ]
+}
