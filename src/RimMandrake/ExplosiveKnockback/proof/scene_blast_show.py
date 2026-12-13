@@ -28,7 +28,8 @@ The checks (each prints PASS or FAIL with what it read):
                 (0.3.0: soot is Ignition's, and this scene loads EK alone)
   V_NO_SOOT_PAWN   the muffalo three cells from ied_soil's centre carries no hediff RM_KnockbackSoot after its blast
   SHOTS         <pad>_fire right after each blast (fire, flash, sparks, bits, ripple; no smoke of ours), <pad>_fireball
-                at 15 ticks and <pad>_fade at 36 ticks (the fireball swollen, then dying), <pad>_scar 300 ticks after that (the scar)
+                at 15 ticks and <pad>_fade at 36 ticks (the fireball swollen, then dying), each also cut from the game's
+                own frame as <pad>_<shot>_screen.png, <pad>_scar 300 ticks after that (the scar)
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_blast_show.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_blast_show.py --plant show_off
@@ -76,6 +77,12 @@ SETTLE = 300            # ticks after each blast: every fleck of the show is gon
 # COULD NOT LOOK, and judge 5 refused it. Two later shots per pad show it: the flash gone and the fireball swollen
 # (RM_KnockbackBlastFireball: 0.25 s to full, growth 2.5), then the fireball fading out (0.6 s fade).
 LATER_SHOTS = ((15, "fireball"), (36, "fade"))     # ticks after the blast, in order; each under SETTLE
+# Each later moment is also shot ON SCREEN (<pad>_<name>_screen), cut from the game's own frame: the air ripple
+# (RM_KnockbackBlastRipple, MoteLargeDistortionWave) bends the image already on screen, and the off-screen capture hands it the
+# main screen's image, so the capture shows a disc of another part of the map over the burst (judge 6 of visit 2 of 0.3.0, the
+# IED and antigrain frames). The ripple lives 2 x radius / 30 s: 0.26 s for the IED, 1 s for the antigrain, longer than its
+# whole fireball (0.85 s), so only the game's frame can show what a player sees there.
+SCREEN_WAIT = 10.0      # seconds for the engine's screenshot to reach the disk (it lands a frame or two after the call)
 # the no-soot watchers: a granite wall on he_tile (a built floor pad) and a muffalo on ied_soil, inside where 0.2.0 laid
 # soot (0.8 x the effective radius: about 2.3 cells for the 2.9-cell shell, 3.1 for the 3.9-cell IED); 0.3.0 lays none
 WALL_AT = (32, 6)
@@ -104,6 +111,36 @@ show = scene.contract(
     success=[c.played(SETTLE)],                   # c.played counts the judged run only: the last pad's settle
     forbidden=[],
     end=SETTLE, limit=len(ORDER) * SETTLE + 900)
+
+
+def screen_shot(s, pad, name):
+    """Cut the pad's rect from the game's own frame (the camera is on the pad) into the run folder as <name>_screen.png;
+    -> its path, or a could-not-look line."""
+    import os
+    import time
+    from PIL import Image
+    cam = s.raw("rimworld/get_camera_state") or {}
+    r = s.raw("jawa/take_screenshot", fileName="scene_blast_show_" + name) or {}
+    path, root = r.get("filePath"), cam.get("rootSize")
+    if not path or not root or not cam.get("mapPosition"):
+        return "could not look: no screenshot path or camera (%s)" % (r.get("error") or cam.get("error") or "no reply")
+    end = time.time() + SCREEN_WAIT
+    while time.time() < end and not os.path.isfile(path):
+        time.sleep(0.25)
+    time.sleep(0.5)             # the engine may still be writing the file
+    if not os.path.isfile(path):
+        return "could not look: the screenshot %s did not land in %.0f s" % (path, SCREEN_WAIT)
+    im = Image.open(path)
+    W, H = im.size
+    ppc = H / (2.0 * float(root))                       # the camera's rootSize is half the view's height in cells
+    cx, cz = cam["mapPosition"]["x"] + 0.5, cam["mapPosition"]["z"] + 0.5     # the camera sits on the cell's centre
+    x, z, w, h = rect(pad)
+    left, top = W / 2.0 + (x - cx) * ppc, H / 2.0 - (z + h - cz) * ppc
+    out = os.path.join(s.run_dir, name + "_screen.png")
+    im.crop((round(left), round(top), round(left + w * ppc), round(top + h * ppc))).save(out)
+    im.close()
+    os.remove(path)
+    return out
 
 
 def rect(pad):
@@ -177,6 +214,7 @@ def blasts(s, rows):
         for at, name in LATER_SHOTS:
             s.run(until=at - played, limit=at - played + 60)
             s.shot(rect(pad), name=pad + "_" + name)
+            print("INFO screen %s_%s: %s" % (pad, name, screen_shot(s, pad, pad + "_" + name)))
             played = at
         s.run(until=SETTLE, limit=SETTLE + 120)     # a whole settle after the last shot: c.played(SETTLE) reads the last run
         s.shot(rect(pad), name=pad + "_scar")
