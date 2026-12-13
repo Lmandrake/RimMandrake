@@ -55,6 +55,15 @@ class OwnerRedraw(RecordedState):
         # A later ordinary agent selection can replace this unkept incoming art.
         newer = L.store_put_bytes(png(3))
         L.install(self.mod, self.rel, newer, why=WHY)
+        # A verified mechanical selection also pairs with a replacement order without minting a keep.
+        L.install(self.mod, self.rel, newer, owner_said='keep newer before mechanical redraw')
+        mech = 'script:src/RimMandrake/Utils/art/art.py'
+        final = L.store_put_bytes(png(4))
+        self.assertEqual(L.install(self.mod, self.rel, final, replace_owner_said=ORDER, reason=mech)['status'], 'installed')
+        live = L.Index().live[(self.mod, self.rel)]
+        self.assertEqual((live['reason'], live['replacement_said'], live['selection_reason']), ('owner-redraw', ORDER, mech))
+        self.assertFalse(L.Index().protected(final))
+        self.assertEqual(G.check([(self.mod+'/Textures/'+self.rel, newer, final)], self.events()), [])
 
     def test_kept_picture_still_needs_owner_authority(self):
         self.kept_slot()
@@ -65,9 +74,14 @@ class OwnerRedraw(RecordedState):
         self.unchanged_refusal(lambda: self.redraw(owner_said='keep this incoming picture'))
         self.unchanged_refusal(lambda: self.redraw(by_card='pick the new picture'))
         self.unchanged_refusal(lambda: self.redraw(per_ruling='SOME_OWNER_KEEP'))
+        keep_b = L.owner_keep_ruling(self.b, owner_said='keep incoming b')
+        L.append(keep_b)
+        self.unchanged_refusal(lambda: self.redraw(ruling_id=keep_b['id']))
         # An agent must still name the source of its picture selection.
         self.unchanged_refusal(lambda: L.install(self.mod, self.rel, self.b, replace_owner_said=ORDER))
         self.unchanged_refusal(lambda: L.install(self.mod, self.rel, self.b, replace_owner_said=ORDER, why='looks good'))
+        self.unchanged_refusal(lambda: L.install(self.mod, self.rel, self.b, replace_owner_said=ORDER,
+                                                 reason='script:src/RimMandrake/Utils/art/no_such_writer.py'))
 
     def test_guard_checks_recorded_replacement_authority(self):
         self.kept_slot()
@@ -77,7 +91,8 @@ class OwnerRedraw(RecordedState):
         idx = L.Index()
         self.assertIsNone(G._authorized(ev, idx))
         for fields in ({'replacement_said': ''}, {'replacement_said': ' \t'}, {'replacement_said': None},
-                       {'selection_reason': ''}, {'why': 'looks good'}, {'sha': None}, {'said': 'keep incoming'},
+                       {'selection_reason': ''}, {'selection_reason': 'script:src/RimMandrake/Utils/art/no_such_writer.py'},
+                       {'why': 'looks good'}, {'sha': None}, {'said': 'keep incoming'},
                        {'ruling_id': 'incoming-owner-keep'}):
             with self.subTest(fields=fields):
                 self.assertIsNotNone(G._authorized(dict(ev, **fields), idx))

@@ -5,6 +5,7 @@
     "src/RimMandrake/Utils/art/artledger.py",
     "src/RimMandrake/Utils/art/art.py",
     "src/RimMandrake/Utils/art/art_guard.py",
+    "src/RimMandrake/Utils/art/selftest_art_install_recorded_state.py",
     "src/RimMandrake/Utils/art/selftest_art_owner_redraw.py"
   ],
   "any_change": true
