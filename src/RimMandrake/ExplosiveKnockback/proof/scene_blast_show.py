@@ -191,9 +191,10 @@ def blasts(s, rows):
         s.shot(rect(pad), name=pad + "_fire")
         t1, kick = static(s, "lastShakeTick"), static(s, "lastShakeKick")
         # the kick tick is a static: it outlives a map, so the first pad's t0 can be a later tick of the last map (visit 1 of
-        # 0.2.0: ied_soil first read "not moved"). A shake of this blast writes the tick now, so a change is the reading.
-        shook = t0 is not None and t1 is not None and t1 >= 0 and t1 != t0
-        if not shook:
+        # 0.2.0: ied_soil first read "not moved"). A shake of this blast writes the tick now, so a change is the reading;
+        # leave unread ticks as None so an unreadable static never passes V_NO_SHAKE.
+        shook = None if (t0 is None or t1 is None) else (t1 >= 0 and t1 != t0)
+        if shook is not True:
             kick = None             # a kick read with no shake of this blast is an earlier blast's: never compare it
         played = 0
         for at, name in LATER_SHOTS:
@@ -261,7 +262,9 @@ for pad in ORDER:
     row(kinds == ([want] if want else []), "V_SCAR_KIND " + pad, "scars %s, want %s; journal %s" % (r["scars"], want or "none", r.get("log")))
     row(r["vanilla"] == 0, "V_NO_VANILLA " + pad, "%d Filth_BlastMark" % r["vanilla"])
     if pad in HARMFUL:
-        row(r["shook"], "V_SHAKE " + pad, "the show's kick tick moved: %s (kick %s)" % (r["shook"], r["kick"]))
+        row(r["shook"] is True, "V_SHAKE " + pad, "the show's kick tick moved: %s (kick %s)" % (r["shook"], r["kick"]))
+    else:
+        row(r["shook"] is False, "V_NO_SHAKE " + pad, "harmless blast did not shake (shook %s, kick %s)" % (r["shook"], r["kick"]))
 ws = [max((w for _k, w in rows[p]["scars"]), default=0) for p in ("he_soil", "ied_soil", "anti_soil")]
 row(ws[0] < ws[1] < ws[2], "V_SCAR_SIZE", "drawn widths he_soil, ied_soil, anti_soil = %s, strictly rising" % ws)
 ka, kb = rows["he_soil"]["kick"], rows["anti_soil"]["kick"]

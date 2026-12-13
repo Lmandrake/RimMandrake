@@ -855,6 +855,141 @@ def t_arc_bruise_sizes_counts_blunt_crack_on_standing_elephant():
          "scene_pawn_arc_bruise_sizes unhurt Elephant passed V_HEDIFF large: %s" % no_hit)
 
 
+def t_blast_show_catches_emp_shake_and_unread_shake_tick():
+    """Fresh-read TEST GAP: harmless EMP shaking must fail V_NO_SHAKE emp_soil, and unread lastShakeTick must fail both
+    V_SHAKE and V_NO_SHAKE instead of collapsing to False."""
+    class _Driver:
+        def __init__(self, emp_shakes=False, unread_shake=False):
+            self.emp_shakes = emp_shakes
+            self.unread_shake = unread_shake
+            self.shake_tick = -1
+            self.shake_kick = 0.0
+            self.scars = {}
+            self.cur_tick = 100
+
+        def on_run(self, s, _until):
+            self.cur_tick = s.tick
+
+        def act(self, verb, *args, **kwargs):
+            if verb == "damage":
+                pad = kwargs.get("name", "")
+                if pad != "emp_soil" or self.emp_shakes:
+                    self.shake_tick = self.cur_tick
+                    self.shake_kick = 0.78 if pad == "anti_soil" else 0.15
+                if pad == "he_soil":
+                    self.scars[pad] = "RM_KnockbackBlastCrater_7Wide"
+                elif pad == "ied_soil":
+                    self.scars[pad] = "RM_KnockbackBlastCrater_10Wide"
+                elif pad == "anti_soil":
+                    self.scars[pad] = "RM_KnockbackBlastCrater_20Wide"
+                elif pad in ("he_rough", "he_tile", "fire_soil"):
+                    self.scars[pad] = "RM_KnockbackBlastScorch_7Wide"
+            return {"success": True}
+
+        def read(self, s, of, path):
+            self.cur_tick = s.tick
+            if of.startswith("static:") and path == "lines":
+                return _val(of, path, [], tick=s.tick)
+            if of.startswith("static:") and path == "lastShakeTick":
+                if self.unread_shake:
+                    return _val(of, path, None, state="error", tick=s.tick)
+                return _val(of, path, self.shake_tick, tick=s.tick)
+            if of.startswith("static:") and path == "lastShakeKick":
+                return _val(of, path, self.shake_kick, tick=s.tick)
+            if path == "hitPointsInt":
+                return _val(of, path, 50, tick=s.tick)
+            if of == "soot_wall" and path == "PaintColorDef":
+                return _val(of, path, None, tick=s.tick)
+            if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
+                return _val(of, path, 0, tick=s.tick)
+            return _val(of, path, 0, tick=s.tick)
+
+        def read_many(self, s, rect=None, path=None, reads=None):
+            if reads is not None:
+                return []
+            cx = rect[0] + rect[2] // 2
+            cz = rect[1] + rect[3] // 2
+            coords = {
+                (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water",
+                (56, 26): "ied_soil", (8, 44): "fire_soil", (26, 44): "emp_soil", (82, 40): "anti_soil",
+            }
+            pad = coords.get((cx, cz))
+            if pad and pad in self.scars:
+                return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
+            return []
+
+    clean, _, _ = _run_scene("scene_blast_show.py", _Driver())
+    must(clean.get("V_NO_SHAKE emp_soil") == "PASS" and all(v == "PASS" for v in clean.values()),
+         "scene_blast_show clean missing V_NO_SHAKE emp_soil: %s" % clean)
+    emp_bad, _, _ = _run_scene("scene_blast_show.py", _Driver(emp_shakes=True))
+    must(emp_bad.get("V_NO_SHAKE emp_soil") == "FAIL",
+         "scene_blast_show EMP shake passed V_NO_SHAKE emp_soil: %s" % emp_bad)
+    unread, _, _ = _run_scene("scene_blast_show.py", _Driver(unread_shake=True))
+    must(unread.get("V_NO_SHAKE emp_soil") == "FAIL" and unread.get("V_SHAKE ied_soil") == "FAIL",
+         "scene_blast_show unread lastShakeTick passed shake checks: %s" % unread)
+
+
+def t_arc_bruise_sizes_catches_duplicate_bruise_record():
+    """Fresh-read TEST GAP: two 'bruise' records for the same thrower must fail V_BRUISE_REC."""
+    class _Driver:
+        def __init__(self, duplicate_large=False):
+            self.duplicate_large = duplicate_large
+            self.journal = []
+            self.after = False
+
+        def on_run(self, s, _until):
+            self.after = True
+
+        def act(self, verb, *args, **kwargs):
+            if verb == "explode":
+                self.journal = [
+                    json.dumps({"tick": 100, "type": "bruise", "def": "Human", "thing": "Human1", "other": "Squirrel2",
+                                "mass": 70.0, "otherMass": 12.0, "amount": 1.3, "otherAmount": 6.7}),
+                    json.dumps({"tick": 100, "type": "bruise", "def": "Human", "thing": "Human3", "other": "Elephant4",
+                                "mass": 70.0, "otherMass": 240.0, "amount": 6.3, "otherAmount": 1.7}),
+                    json.dumps({"tick": 100, "type": "bruise", "def": "Human", "thing": "Human5", "other": "Human6",
+                                "mass": 70.0, "otherMass": 70.0, "amount": 4.0, "otherAmount": 4.0}),
+                    json.dumps({"tick": 100, "type": "launch", "def": "Human", "thing": "Human7",
+                                "stop": "Distance", "hitOther": False, "cells": 1}),
+                ]
+                if self.duplicate_large:
+                    self.journal.append(json.dumps({"tick": 101, "type": "bruise", "def": "Human", "thing": "Human3",
+                                                    "other": "Elephant4", "mass": 70.0, "otherMass": 240.0,
+                                                    "amount": 6.3, "otherAmount": 1.7}))
+            return {"success": True}
+
+        def _sev(self, of):
+            if not self.after:
+                return 0.0
+            return {"thrower_small": 1.2, "other_small": 6.5, "thrower_large": 6.0, "other_large": 1.65,
+                    "thrower_colonist": 4.0, "other_colonist": 4.0, "thrower_empty": 0.0}.get(of, 0.0)
+
+        def read(self, s, of, path):
+            if of.startswith("static:") and path == "lines":
+                return _val(of, path, list(self.journal), tick=s.tick)
+            if path == "def.defName":
+                return _val(of, path, {"other_small": "Squirrel", "other_large": "Elephant"}.get(of, "Human"), tick=s.tick)
+            if path == "thingIDNumber":
+                return _val(of, path, {"thrower_small": 1, "other_small": 2, "thrower_large": 3, "other_large": 4,
+                                       "thrower_colonist": 5, "other_colonist": 6, "thrower_empty": 7}[of], tick=s.tick)
+            if path == "positionInt":
+                return _val(of, path, "28,26", tick=s.tick)
+            if path in ("Dead", "Downed"):
+                return _val(of, path, "False", tick=s.tick)
+            if path == "health.hediffSet.hediffs._size":
+                return _val(of, path, 1 if self._sev(of) > 0 else 0, tick=s.tick)
+            return _val(of, path, 0, tick=s.tick)
+
+        def read_many(self, s, rect=None, path=None, reads=None):
+            if reads is not None:
+                return [_val(of, p, "Bruise" if p.endswith("defName") else self._sev(of), tick=s.tick) for of, p in reads]
+            return []
+
+    dup, _, _ = _run_scene("scene_pawn_arc_bruise_sizes.py", _Driver(duplicate_large=True))
+    must(dup.get("V_BRUISE_REC large") == "FAIL",
+         "scene_pawn_arc_bruise_sizes duplicate bruise record passed V_BRUISE_REC large: %s" % dup)
+
+
 def main():
     tests = [
         t_nine_scenes_call_no_raw,
@@ -870,6 +1005,8 @@ def main():
         t_land_on_pawn_sizes_catches_unread_walker_and_unread_downed,
         t_blast_show_steps_past_matching_prior_shake_tick,
         t_arc_bruise_sizes_counts_blunt_crack_on_standing_elephant,
+        t_blast_show_catches_emp_shake_and_unread_shake_tick,
+        t_arc_bruise_sizes_catches_duplicate_bruise_record,
     ]
     fails = 0
     for fn in tests:

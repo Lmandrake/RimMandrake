@@ -220,13 +220,15 @@ def row(ok, ident, text):
     CHECKS.append({"id": ident, "verdict": "PASS" if ok else "FAIL", "text": text})   # the judge reads these rows (scene_contracts/judge.md)
 
 
-def bruise_of(name):
+def bruises_of(name):
     r = rows[name]
     tid = r["ids"]["thrower"]
-    for rec in r["recs"]:
-        if rec.get("type") == "bruise" and rec.get("thing") == tid:
-            return rec
-    return None
+    return [rec for rec in r["recs"] if rec.get("type") == "bruise" and rec.get("thing") == tid]
+
+
+def bruise_of(name):
+    bs = bruises_of(name)
+    return bs[0] if len(bs) == 1 else None
 
 
 def gain(name, who):
@@ -244,11 +246,13 @@ def num(rec, key):
 
 
 for name in ("small", "large", "colonist"):
-    b = bruise_of(name)
+    bs = bruises_of(name)
+    b = bs[0] if len(bs) == 1 else None
     r = rows[name]
-    row(b is not None and b.get("other") == r["ids"]["other"], "V_BRUISE_REC " + name,
-        "bruise %s (thrower %s, standing %s, thrower started at %s, %d record(s) read%s)" % (
-            None if b is None else {k: b.get(k) for k in ("other", "mass", "otherMass", "amount", "otherAmount")},
+    row(len(bs) == 1 and bs[0].get("other") == r["ids"]["other"], "V_BRUISE_REC " + name,
+        "%d bruise record(s) %s (thrower %s, standing %s, thrower started at %s, %d record(s) read%s)" % (
+            len(bs),
+            [{k: x.get(k) for k in ("other", "mass", "otherMass", "amount", "otherAmount")} for x in bs],
             r["ids"]["thrower"], r["ids"]["other"], r["start"], len(r["recs"]), ", " + r["err"] if r["err"] else ""))
     g = gain(name, "other")
     share, own = (num(b, "otherAmount"), num(b, "amount")) if b is not None else (None, None)
