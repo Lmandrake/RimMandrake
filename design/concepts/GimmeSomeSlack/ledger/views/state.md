@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":42617,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=2e7ed2decf6f3f91601fc45fcae70968bd2b9a6937edebfd59ef4a03c6585e2f -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":42950,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=3ee5b9e3051717e4b49d91d3ae17b50defe93c3138da3e8efd32f12343028406 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage in_game · 847 events in 15 shards · reducer 1
+version 0.4.0 · stage in_game · 848 events in 15 shards · reducer 1
 holder lease run-1797148120, token 21, last active 2026-12-13T10:17:46Z
 holder session 7ac8241d-55db-4f5b-b9cb-59036bd74d4d, context 172232 of ceiling 400000
 
@@ -322,6 +322,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 42 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 847 events (views/history.md; never read whole)
+- the full history: 848 events (views/history.md; never read whole)
 
-cursor: t=2026-12-13T10:17:46Z.1797157066055822546 (modledger.py since --mod GimmeSomeSlack t=2026-12-13T10:17:46Z.1797157066055822546 prints what changed after this packet)
+cursor: t=2026-12-13T10:36:23Z.1797158183906301707 (modledger.py since --mod GimmeSomeSlack t=2026-12-13T10:36:23Z.1797158183906301707 prints what changed after this packet)
