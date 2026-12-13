@@ -68,7 +68,7 @@ class Cases(unittest.TestCase):
         # (src/RimMandrake/WreckedMachines/__pycache__/). Each one read as an unversioned input, so a completed card
         # read open on every later commit, the program completed it again, and that commit opened the other mod's
         # card: 216 completion commits in 3 hours (WreckedMachines Blind challenge, ExplosiveKnockback Offline build).
-        (self.root/'.gitignore').write_text('__pycache__/\n*.pyc\n')
+        (self.root/'.gitignore').write_text('__pycache__/\n*.pyc\n*.sdk\n')
         self.git('add', '-A'); self.git('commit', '-qm', 'ignore bytecode')
         base = self.git('rev-parse', 'HEAD').strip()
         (self.root/'unrelated2.txt').write_text('unrelated')
@@ -78,6 +78,10 @@ class Cases(unittest.TestCase):
         (self.root/'src/loose.pyc').write_bytes(b'x')
         self.assertIs(self.delta(['src'])(base, head), False)
         self.assertIs(self.delta(['src/core.cs', 'src'])(base, head), False)
+        ignored = self.root/'src/engine.sdk'
+        ignored.write_text('ignored source beside the cache')
+        self.assertIs(self.delta(['src'])(base, head), True)
+        ignored.unlink()
         (self.root/'src/generated.cs').write_text('unversioned source beside the cache')
         self.assertIs(self.delta(['src'])(base, head), True)
     def test_linked_input_is_not_mistaken_for_versioned_content(self):
