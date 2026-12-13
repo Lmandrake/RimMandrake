@@ -12,12 +12,14 @@
                                             no symlinks); prints each sha
     art.py install   <mod> <rel> (<sha> | --file PNG) (--ruling ID | --owner-said "..." | --by-card "q → option"
                                             | --per-ruling <item|event> | --reason TAG | --why "...") [--dry-run]
+                                            [--replace-owner-said "<his replacement order>"]
                                             mod: SWBestiary | RimStarWars/SWBestiary | src/RimStarWars/SWBestiary;
                                             rel: with or without a leading Textures/.
                                             TAG: artpipe-collect | script:<writer path>; a mechanical
                                             install is refused over an owner-kept picture.
                                             --owner-said on an install means that the owner chose this picture; an
-                                            order of the owner to fix a thing goes in --why. A Conductor ruling alone
+                                            order to replace kept art goes in --replace-owner-said, with a separate
+                                            --why or --reason for the new picture. A Conductor ruling alone
                                             (--per-ruling + --why) records no keep of his.
                                             Owner authority, one field per kind (CLAUDE.md, as rimflow): --owner-said
                                             his words only; --by-card a card decision (our label); --per-ruling a
@@ -237,6 +239,9 @@ def cmd_install(a):
     try:
         if bool(a.sha) == bool(a.file):
             raise L.Refused("give exactly one of <sha> or --file <png>")
+        if a.replace_owner_said is not None:
+            L.owner_redraw_fields(a.sha or a.file, a.replace_owner_said, reason=a.reason, why=a.why,
+                                  ruling_id=a.ruling, owner_said=a.owner_said, by_card=a.by_card, per_ruling=a.per_ruling)
         sha, data = a.sha, None
         if a.file and a.dry_run:        # a dry run writes nothing, the store included: hand install the bytes
             data = L.read_file_checked(a.file)
@@ -251,7 +256,8 @@ def cmd_install(a):
                 raise L.Refused(why_slim)
             sha = L.put_file_checked(a.file)
         r = L.install(a.mod, a.rel, sha, ruling_id=a.ruling, owner_said=a.owner_said, reason=a.reason,
-                      by_card=a.by_card, per_ruling=a.per_ruling, why=a.why, dry_run=a.dry_run, data=data)
+                      by_card=a.by_card, per_ruling=a.per_ruling, why=a.why, dry_run=a.dry_run, data=data,
+                      replace_owner_said=a.replace_owner_said)
     except L.Refused as e:
         print(f"REFUSED: {e}")
         return 2
@@ -598,13 +604,15 @@ def main(argv=None):
     p.add_argument("--file", help="a PNG inside this clone: put it in the store, then install its sha")
     p.add_argument("--ruling")
     p.add_argument("--owner-said", help="his typed words only. --owner-said on an install means that the owner chose this "
-                   "picture; an order of the owner to fix a thing goes in --why, never here (the install is recorded as his keep)")
+                   "picture; an order to replace kept art goes in --replace-owner-said, never here (this flag records his keep)")
+    p.add_argument("--replace-owner-said", help="his typed replacement order: permits displacing kept art without keeping "
+                   "the incoming picture; give its separate selection as --why 'delegated: art <verdict file>' or --reason")
     p.add_argument("--reason")
     p.add_argument("--by-card", help='a decision he took by question card: "question → picked option" (our label)')
     p.add_argument("--per-ruling", help="a standing ruling of his, cited by item id or ledger event. A ruling of the "
                    "Conductor alone records no keep of his: the install carries the ruling and --why on its live event")
-    p.add_argument("--why", help="the acting agent's own reason; grants no owner authority. An order of the owner to fix "
-                   "a thing goes in --why")
+    p.add_argument("--why", help="the acting agent's own reason for the picture selection; grants no owner authority. "
+                   "A typed order to replace kept art goes in --replace-owner-said")
     p.add_argument("--dry-run", action="store_true")
     p = sp.add_parser("sheet-said", aliases=["sheet_said"]); p.add_argument("--fix", action="store_true")
     p.add_argument("--why", default="SHEETSAID_DECIDE_769_TAGS_HE_NEVER_TYPED: a sheet-pick tag of ours was filed under said; "

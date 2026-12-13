@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-13-art-owner-redraw/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_art_owner_redraw.py"
+}

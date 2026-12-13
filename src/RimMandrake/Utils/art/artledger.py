@@ -1452,17 +1452,57 @@ def manifest_rule_gap(mod: str, rel: str) -> str | None:
             f"(label, [width, height] cells, source note) in that file, or a classify rule if the name should fold into a part.")
 
 
+def owner_redraw_refusal(ev: dict) -> str | None:
+    """Validate replacement authority separately from the incoming picture's selection.
+
+    The installer and publication guard read the same fields. The owner's order
+    permits displacement; a delegated verdict or verified writer selects the new art.
+    """
+    if ev.get("reason") != "owner-redraw":
+        return "replacement authority requires reason=owner-redraw"
+    words = ev.get("replacement_said")
+    if not isinstance(words, str) or not words.strip():
+        return "--replace-owner-said needs the owner's typed replacement order"
+    if not ev.get("sha"):
+        return "an owner replacement order authorizes an incoming picture, not retirement"
+    if any(ev.get(k) for k in ("ruling_id", "said", "by_card", "per_ruling")):
+        return "replacement authority cannot be combined with an incoming owner keep; use either replacement or selection"
+    selection = ev.get("selection_reason")
+    if selection == "agent-why":
+        if delegated_verdict_file(ev.get("why") or "") is None:
+            return "owner replacement still needs --why 'delegated: art <verdict file>' or a verified mechanical --reason"
+    else:
+        bad = mechanical_refusal(selection)
+        if bad:
+            return "owner replacement has no verified picture selection: " + bad
+    return None
+
+
+def owner_redraw_fields(sha, words, *, reason=None, why=None, ruling_id=None,
+                       owner_said=None, by_card=None, per_ruling=None) -> dict:
+    """Fields for a replacement install, validated before any CLI --file store write."""
+    fields = {"reason": "owner-redraw", "replacement_said": words, "selection_reason": reason or "agent-why"}
+    bad = owner_redraw_refusal(dict(fields, sha=sha, why=why, ruling_id=ruling_id,
+                                   said=owner_said, by_card=by_card, per_ruling=per_ruling))
+    if bad:
+        raise Refused(bad)
+    return fields
+
+
 def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
             owner_said: str | None = None, reason: str | None = None,
             provenance: dict | None = None, dry_run: bool = False,
             by_card: str | None = None, per_ruling: str | None = None, why: str | None = None,
-            data: bytes | None = None) -> dict:
+            data: bytes | None = None, replace_owner_said: str | None = None) -> dict:
     """The only sanctioned writer into src/**/Textures. Ledger-checked; saves the old
     picture into the store FIRST; atomic write; appends a `live` event.
 
     Authorization, one of:
       * ruling_id: an owner keep (trust=ruled) naming the incoming sha;
       * owner_said: his typed words, recorded as an owner keep ruling;
+      * replace_owner_said: his typed replacement order permits displacing kept art,
+        without recording a keep of the incoming art. A delegated why or verified
+        mechanical reason still selects the incoming picture; owner keep fields cannot be combined;
       * by_card: a decision he took by question card ("question → picked option"; the label is OUR text, so
         it never goes in owner_said), recorded as an owner keep ruling carrying `by_card`;
       * per_ruling: a standing ruling of his cited by item id or ledger event, recorded as an owner keep ruling
@@ -1474,10 +1514,14 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
         rejected picture); beside an owner field it is recorded on the live event;
       * reason: a mechanical tag (`artpipe-collect`, `script:<repo path>`) for a writer
         installing without an owner decision. REFUSED when the displaced picture is
-        protected by an owner keep — only his selection may replace a kept picture.
+        protected by an owner keep — only his selection or replacement order may replace a kept picture.
     """
     if owner_said is not None and not owner_said.strip():
         raise Refused("--owner-said needs the owner's typed words")
+    replacement = None
+    if replace_owner_said is not None:
+        replacement = owner_redraw_fields(sha, replace_owner_said, reason=reason, why=why, ruling_id=ruling_id,
+                                          owner_said=owner_said, by_card=by_card, per_ruling=per_ruling)
     if data is not None:
         # the picture's bytes, not yet in the store (a dry run of `install --file`); they stand in for the store copy
         if not dry_run:
@@ -1609,10 +1653,10 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
     if old_protected and not ruling and kept_art_refusal(owner_said, by_card, per_ruling):
         raise Refused(f"{target} holds {old_sha[:12]}, an owner-KEPT picture: "
                       + kept_art_refusal(owner_said, by_card, per_ruling))
-    if old_protected and not (ruling or owner_auth):
+    if old_protected and not (ruling or owner_auth or replacement):
         raise Refused(f"{target} holds {old_sha[:12]}, an owner-KEPT picture — a mechanical "
-                      f"install ({reason or 'agent --why'}) may not displace it; it needs his ruling "
-                      f"(art.py install {mod} {rel} <sha> --ruling <keep id>)")
+                      f"install ({reason or 'agent --why'}) may not displace it; it needs his selection "
+                      f"(--ruling <keep id>) or his replacement order (--replace-owner-said <his words>)")
     plan = {"status": "planned", "path": str(target), "old": old_sha, "new": sha,
             "old_protected": old_protected}
     if dry_run:
@@ -1646,6 +1690,8 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
         live.update(ruling_id=ruling["id"], reason="install")
     else:
         live.update(reason=reason or "agent-why")
+    if replacement:
+        live.update(replacement)
     if conductor_only:                               # beside his keep id the install is his keep's: only record the ruling
         live.update(per_ruling=per_ruling.strip(), **({} if ruling else {"reason": "conductor-ruling"}))
     if why:

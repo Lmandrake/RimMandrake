@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/art/selftest_art_owner_redraw.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/art/artledger.py",
+    "src/RimMandrake/Utils/art/art.py",
+    "src/RimMandrake/Utils/art/art_guard.py",
+    "src/RimMandrake/Utils/art/selftest_art_owner_redraw.py"
+  ],
+  "any_change": true
+}

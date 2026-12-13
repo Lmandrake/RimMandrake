@@ -335,7 +335,8 @@ def t_art_cli_correct_keep_and_install_help(F):
     flat = " ".join(out.split())
     check("--owner-said on an install means that the owner chose this picture" in flat,
           "art.py install --help says --owner-said means the owner chose this picture")
-    check("an order of the owner to fix a thing goes in --why" in flat, "art.py install --help says an order to fix a thing goes in --why")
+    check("an order to replace kept art goes in --replace-owner-said" in flat,
+          "art.py install --help separates a replacement order from a keep of the incoming picture")
 
 
 def t_why_alone_install_reads_as_the_push_guard_reads(F):

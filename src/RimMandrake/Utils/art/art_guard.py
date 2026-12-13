@@ -5,8 +5,10 @@ Every PNG added, changed or deleted under src/**/Textures/ must be the end of a 
 `live` events in the art ledger, starting at the file's previous bytes, each link authorized:
 
   * `ruling_id` naming an owner keep (trust=ruled) of that very sha;
+  * `owner-redraw` carrying the owner's replacement order and a separately verified
+    picture selection; this records no owner keep of the incoming picture;
   * a mechanical reason (`artpipe-collect`, `script:<path>`) whose displaced picture was NOT
-    owner-kept (a kept picture moves only on his ruling);
+    owner-kept (a kept picture moves only on his selection or replacement order);
   * a delegated art verdict or a recognized Conductor install ruling, subject to the same owner-keep guard;
   * the ledger's own bookkeeping reason `backfill-observed` (and, for events before ENFORCE_FROM only,
     `retire-duplicate`; from then on a `script:` tag must also name a writer file in the repo).
@@ -114,6 +116,8 @@ def _authorized(ev: dict, idx: L.Index) -> str | None:
         hit = L.ban_match(idx, sha=ev["sha"])
         if hit and (ev.get("ts") or "9") >= (hit["ban"].get("ts") or ""):
             return L.ban_refusal(hit, ev["sha"])
+    if reason == "owner-redraw" or "replacement_said" in ev or "selection_reason" in ev:
+        return L.owner_redraw_refusal(ev)
     deleg = delegated_verdict(ev) is not None
     conductor_install = (
         reason == "conductor-ruling" and bool(ev.get("sha"))

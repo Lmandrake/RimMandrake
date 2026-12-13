@@ -11,6 +11,8 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
   keep, as before.
 - `install` with `--per-ruling` set to one of the Conductor's two rulings (`CONDUCTOR_RULINGS`) and no `--owner-said`
   and no `--by-card`: the install is the Conductor's act.
+- `install --replace-owner-said` separates his replacement order from selection of the incoming picture;
+  `design/specs/2026-12-13-art-owner-redraw/boundary.md` defines that authority and its separate tests.
 - `correct_keep` with one of the Conductor's two rulings and a `--why`, naming a picture (sha, 8 or more hex digits) or
   the event id of a keep that `art install` wrote.
 
@@ -48,4 +50,4 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
   `design/specs/2026-12-12-art-install-recorded-state/boundary.md` states that known-absence exception. An install into a path that git does not track still installs.
 - **art-cli-correct-keep-and-install-help.** `art.py correct-keep` prints each refusal as `REFUSED` and exits 2.
   `art.py install --help` says that `--owner-said` on an install means that the owner chose this picture and that an
-  order of the owner to fix a thing goes in `--why`.
+  order to replace kept art goes in `--replace-owner-said`.
