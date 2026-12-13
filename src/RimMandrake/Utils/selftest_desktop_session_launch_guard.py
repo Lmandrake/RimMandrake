@@ -6,6 +6,7 @@ fake_two_games.py (real Linux processes, shimmed powershell.exe, no Windows touc
 """
 import os
 import sys
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -27,11 +28,13 @@ def t_launch_refuses_session_zero(w):
     for label, sess in (("session0-admin", "0|True"), ("session0-nonadmin", "0|False")):
         for game in ("a", "b"):
             w.clear()
-            r = w.gi("launch", game, FAKE_PS_SESSION=sess)
+            r = w.gi("launch", game, FAKE_NO_STEAM="1", FAKE_PS_SESSION=sess)
             err = r.stderr
             starts = w.log_lines("START")
             check(r.returncode == G.EX_REFUSED and "session 0" in err.lower()
-                  and "stevedesktop-wsl" in err and not starts and w.gi("pid", game).stdout.strip() == "",
+                  and "stevedesktop-wsl" in err and "steam is not running" not in err.lower()
+                  and "steam not running" not in err.lower()
+                  and not starts and w.gi("pid", game).stdout.strip() == "",
                   "launch-refuses-session-zero (%s, game %s): rc=%s starts=%d err=%r"
                   % (label, game, r.returncode, len(starts), err.strip()[-200:]))
 
@@ -70,7 +73,7 @@ def t_launch_blind_when_session_unreadable(w):
 def t_rw_game_up_refuses_session_zero_and_elevated(w):
     sh = os.path.join(REPO, "infrastructure", "stevedesktop", "rw_game.sh")
     for inst in (None, "b"):
-        for sess in ("0|True", "1|True"):
+        for sess in ("0|True", "0|False", "1|True"):
             w.clear()
             r = w.run([sh, "up"], instance=inst, RW_GAME_GUARDED="1", FAKE_NO_STEAM="1", FAKE_PS_SESSION=sess)
             out = r.stdout + r.stderr
@@ -92,6 +95,7 @@ def t_rw_game_up_refuses_session_zero_and_elevated(w):
 def t_blind_diagnostic_names_session_zero_pid(w):
     w.clear()
     pid = w.start_b()
+    orig_ps = G._ps
     try:
         r = w.gi("pid", "b", FAKE_PS_MODE="unreadable_session0")
         check(r.returncode == G.EX_BLIND
@@ -105,7 +109,31 @@ def t_blind_diagnostic_names_session_zero_pid(w):
               and "session 0" not in r_leg.stderr.lower(),
               "stays-green: legacy unreadable pid|start|cmd raises Blind cleanly (rc=%s err=%r)"
               % (r_leg.returncode, r_leg.stderr.strip()[-200:]))
+        # readable legacy 3-field pid|start|cmd keeps cmd intact with session=None
+        leg_cmd = '"C:\\Game\\RimWorldWin64.exe" -savedatafolder=C:\\instances\\b'
+        G._ps = lambda _script, timeout=60: SimpleNamespace(
+            returncode=0, stdout="%d|1700000000000|%s\n%s\n" % (pid, leg_cmd, G.LIST_OK), stderr="")
+        leg_rows = G.games()
+        check(len(leg_rows) == 1 and leg_rows[0]["pid"] == pid and leg_rows[0]["session"] is None
+              and leg_rows[0]["cmd"] == leg_cmd and leg_rows[0]["instance"] == "b",
+              "stays-green: legacy readable pid|start|cmd keeps cmd with session=None (rows=%r)" % (leg_rows,))
+        # 4-field non-zero-session unreadable row parses session=1 and raises Blind without naming session 0
+        G._ps = lambda _script, timeout=60: SimpleNamespace(
+            returncode=0, stdout="%d|1700000000000|s1|\n%s\n" % (pid, G.LIST_OK), stderr="")
+        s1_rows = G.games()
+        s1_err = None
+        try:
+            G.procs("b")
+        except G.Blind as e:
+            s1_err = str(e)
+        check(len(s1_rows) == 1 and s1_rows[0]["session"] == 1 and s1_rows[0]["instance"] is None
+              and s1_err is not None
+              and ("cannot read the command line of game pid [%d]" % pid) in s1_err
+              and "session 0" not in s1_err.lower(),
+              "stays-green: unreadable session 1 row parses session=1 and omits session 0 (rows=%r err=%r)"
+              % (s1_rows, s1_err))
     finally:
+        G._ps = orig_ps
         w.clear()
 
 
