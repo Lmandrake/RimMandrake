@@ -18,8 +18,8 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 8:35 PM PST).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 8:35 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 12:39 PM PST).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-13 12:39 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/WreckedMachines` (mandrake.rm.wreckedmachines, namespace RimMandrake.WreckedMachines,
   prefix RM_), the generic RimMandrake tier. The Utinni layer and ship parts are later work.
 - **Design Version:** 0.1.0, locked on 2026-11-27 by the pipeline (`version/VERSION.json`). Its 30 bars are in
@@ -248,4 +248,16 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - Card commit: 444730d0aa158cf9ad79307ffd030cc6922fd5d5
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-05 10:30 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 10:30 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-13 12:39 PM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by RUNNER)
+
+- Why: In-game acceptance complete: in-game visit 1: exit met (27 of 27 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_repair_on_machine, sc_whole_journey, sc_whole_second_order; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\WRECKEDMACHINES_0.1.0_WALK_REBUILT_20261213_111405.rws)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: the program's reading of the exit on 1ea51a459a51: in-game visit 1: exit met (27 of 27 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_repair_on_machine, sc_whole_journey, sc_whole_second_order; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\WRECKEDMACHINES_0.1.0_WALK_REBUILT_20261213_111405.rws)
+- Card: in_game
+- Card by: program
+- Card commit: 1ea51a459a5195d2ac694cf8004c50efdfc4d197
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 8:35 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 8:35 PM PST).
 - Record: `version/stage_record.json`.
