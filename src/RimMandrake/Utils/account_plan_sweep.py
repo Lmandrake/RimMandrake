@@ -698,10 +698,10 @@ def run_regime(reg, hours=None, stop_at_first=False, trace=None):
 
     real_mn = AP.machine_notice
 
-    def spy_mn(plan_, f, account, now, name, prev=None, why_unread=None):
-        n = real_mn(plan_, f, account, now, name, prev, why_unread)
-        d = AP.decide(plan_, AP.machine_facts(f, account)) if account else None
-        machine_ds.append((account, n, d))
+    def spy_mn(plan_, f, account, now, name, prev=None, why_unread=None, d=None):
+        n = real_mn(plan_, f, account, now, name, prev, why_unread, d=d)
+        dec = d if (d is not None and account) else (AP.decide(plan_, AP.machine_facts(f, account)) if account else None)
+        machine_ds.append((account, n, dec))
         return n
 
     def flag(check, detail):
