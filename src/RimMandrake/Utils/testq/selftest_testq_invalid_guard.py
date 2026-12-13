@@ -51,10 +51,12 @@ N = {
     "mustshow": "modcheck exit 1 and no sheet JSON: Graffiti REFUSED validated must-show lines no component claims: a, b",
     "companion": "companion STALE JawaBench.BridgeTools.dll not built from this job's sources (embedded 49f1, want 7539)",
     "died": "the game loaded as pid 39192 is gone; pid 28776 runs now; modcheck exit 0, sheet {'PASS': 12}",
+    "interop": "BLIND: the process list did not answer (exit 1): /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe: Invalid argument",
     "opaque": "modcheck exit 1 and no sheet JSON: _themselves, fights_have_people_and_reasons, raid_mark_tro",
 }
 CAUSE = {"swap_a": "LOAD", "swap_b": "LOAD", "nostart_a": "LOAD", "nostart_b": "LOAD", "world": "HARNESS",
-         "gate": "HARNESS", "mustshow": "HARNESS", "companion": "DEPLOY", "died": "GAME_DIED", "opaque": "HARNESS"}
+         "gate": "HARNESS", "mustshow": "HARNESS", "companion": "DEPLOY", "died": "GAME_DIED", "interop": "DEPLOY",
+         "opaque": "HARNESS"}
 
 
 def res(k, outcome="INVALID", fin="2026-11-14T10:00:00Z", att="J1.a1"):
@@ -72,7 +74,8 @@ def classify_checks():
     want = {"swap_a": ("DELIVERY", "swap_marker_stale"), "nostart_a": ("GAME", "game_would_not_start"),
             "world": ("GAME", "world_start_no_map"), "gate": ("DELIVERY", "launch_gate_missing_type"),
             "mustshow": ("TEST", "must_show_unclaimed"), "companion": ("DELIVERY", "companion_stale"),
-            "died": ("GAME", "game_died"), "opaque": ("UNKNOWN", None)}
+            "died": ("GAME", "game_died"), "interop": ("DELIVERY", "wsl_interop_invalid_arg"),
+            "opaque": ("UNKNOWN", None)}
     for k, w in want.items():
         got = IC.classify(res(k))
         check(got == w, "classify %s -> %s (got %s)" % (k, w, got))

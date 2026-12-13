@@ -24,13 +24,39 @@ done
 export WSLENV
 unset _v
 
-# A Tailscale SSH session has no Windows dirs on PATH (interop works, lookup does not).
+# A Tailscale SSH session has no Windows dirs on PATH; under WSL 3.0.5.0 (2026-12-13) it also has
+# WSL_INTEROP unset, causing Windows .exe calls to fail with "Invalid argument" while /run/WSL/1_interop
+# -> 2_interop hangs on the Session-0 boot init. Export the oldest live Session-1 /run/WSL/<pid>_interop
+# socket (pid > 2, /proc/<pid> alive) when WSL_INTEROP is unset or dead, falling back to 1_interop last.
 for _d in /mnt/c/Windows/System32 /mnt/c/Windows /mnt/c/Windows/System32/WindowsPowerShell/v1.0 \
           "/mnt/c/Program Files/Python313"; do
     case ":$PATH:" in *":$_d:"*) ;; *) [ -d "$_d" ] && PATH=$PATH:$_d ;; esac
 done
 export PATH
 unset _d
+
+_rm_wsl_flag=${RM_WSL_INTEROP_FLAG:-/proc/sys/fs/binfmt_misc/WSLInterop}
+_rm_wsl_dir=${RM_WSL_DIR:-/run/WSL}
+_rm_proc_dir=${RM_PROC_DIR:-/proc}
+if [ -f "$_rm_wsl_flag" ] && { [ -z "${WSL_INTEROP:-}" ] || [ ! -S "${WSL_INTEROP:-}" ]; }; then
+    _rm_best=""
+    _rm_best_pid=0
+    for _rm_s in "$_rm_wsl_dir"/*_interop; do
+        [ -S "$_rm_s" ] && [ ! -L "$_rm_s" ] || continue
+        _rm_b=${_rm_s##*/}
+        _rm_pid=${_rm_b%_interop}
+        case "$_rm_pid" in ''|*[!0-9]*) continue ;; esac
+        [ "$_rm_pid" -gt 2 ] && [ -d "$_rm_proc_dir/$_rm_pid" ] || continue
+        if [ -z "$_rm_best" ] || [ "$_rm_pid" -lt "$_rm_best_pid" ]; then
+            _rm_best=$_rm_s
+            _rm_best_pid=$_rm_pid
+        fi
+    done
+    [ -z "$_rm_best" ] && [ -S "$_rm_wsl_dir/1_interop" ] && _rm_best="$_rm_wsl_dir/1_interop"
+    [ -n "$_rm_best" ] && export WSL_INTEROP="$_rm_best"
+    unset _rm_best _rm_best_pid _rm_s _rm_b _rm_pid
+fi
+unset _rm_wsl_flag _rm_wsl_dir _rm_proc_dir
 
 # RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK (2026-11-25): ~/rm here is its own 80 GiB disk on
 # the NVMe (infrastructure/stevedesktop/rm_ssd/), not the WSL volume. The pool's disk floor in slot_rules.json

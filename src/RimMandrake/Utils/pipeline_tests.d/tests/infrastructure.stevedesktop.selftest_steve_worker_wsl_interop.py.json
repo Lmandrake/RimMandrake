@@ -1,0 +1,11 @@
+{
+  "test": "infrastructure/stevedesktop/selftest_steve_worker_wsl_interop.py",
+  "seconds": 30,
+  "inputs": [
+    "infrastructure/stevedesktop/worker.py",
+    "infrastructure/stevedesktop/testcentre_env.sh",
+    "src/RimMandrake/Utils/testq/invalid_class.py",
+    "infrastructure/stevedesktop/selftest_steve_worker_wsl_interop.py"
+  ],
+  "_why": "OPS_STEVE_DIAGNOSE_INVALID_MBTX_UFQC: verify WSL interop socket resolution and invalid_class signature"
+}

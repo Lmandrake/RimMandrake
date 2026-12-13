@@ -899,11 +899,87 @@ def kill_windows_tree(aid):
     return pids, None
 
 
+WSL_INTEROP_FLAG = "/proc/sys/fs/binfmt_misc/WSLInterop"
+WSL_INTEROP_DIR = "/run/WSL"
+WSL_INTEROP_CMD = "/mnt/c/Windows/System32/cmd.exe"
+# budget: danger=a hanging /run/WSL/1_interop socket stalls worker spawn forever (SteveDesktop WSL 3.0.5.0, 2026-12-13); longest=0.066s (cmd.exe /c exit 0 on SteveDesktop 597_interop/1952_interop, 2026-12-13)
+WSL_INTEROP_PROBE_TIMEOUT_S = 5
+
+
+def _probe_wsl_interop(sock):
+    """True when `sock` answers a trivial Windows interop launch."""
+    if not sock or not os.path.exists(sock) or not os.path.exists(WSL_INTEROP_CMD):
+        return False
+    env = dict(os.environ, WSL_INTEROP=sock)
+    try:
+        r = subprocess.run([WSL_INTEROP_CMD, "/c", "exit", "0"], env=env, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           timeout=WSL_INTEROP_PROBE_TIMEOUT_S)
+        return r.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def live_wsl_interop(environ=None, wsl_dir=WSL_INTEROP_DIR, proc_dir="/proc",
+                     flag=WSL_INTEROP_FLAG, probe=None):
+    """-> a live WSL_INTEROP socket path, or None off WSL / when none answers.
+
+    Under WSL 3.0.5.0 (SteveDesktop, 2026-12-13), a Tailscale SSH or systemd --user process with WSL_INTEROP unset
+    fails Windows .exe launches with 'Invalid argument', and /run/WSL/1_interop -> 2_interop hangs on the Session-0
+    boot init while Session-1 wsl.exe sockets (pid > 2, e.g. \\WSL Keepalive) answer in ~65 ms. Try a live inherited
+    socket first, then the smallest live numeric pid > 2 socket (with /proc/<pid> alive), and 1_interop last.
+    """
+    if not os.path.exists(flag):
+        return None
+    environ = os.environ if environ is None else environ
+    probe = _probe_wsl_interop if probe is None else probe
+    cands, seen = [], set()
+
+    def add(path):
+        if not path or not os.path.exists(path):
+            return
+        real = os.path.realpath(path)
+        if path in seen or real in seen:
+            return
+        seen.add(path)
+        seen.add(real)
+        cands.append(path)
+
+    cur = environ.get("WSL_INTEROP")
+    if cur:
+        add(cur)
+    numbered = []
+    try:
+        names = os.listdir(wsl_dir)
+    except OSError:
+        names = []
+    for name in names:
+        if not name.endswith("_interop"):
+            continue
+        head = name[:-len("_interop")]
+        if not head.isdigit():
+            continue
+        pid = int(head)
+        full = os.path.join(wsl_dir, name)
+        if pid <= 2 or os.path.islink(full):
+            continue
+        if proc_dir and not os.path.isdir(os.path.join(proc_dir, head)):
+            continue
+        numbered.append((pid, full))
+    for _, full in sorted(numbered):
+        add(full)
+    add(os.path.join(wsl_dir, "1_interop"))
+    for sock in cands:
+        if probe(sock):
+            return sock
+    return None
+
+
 def kept_env_keys(environ):
     """The environment a detached attempt keeps: the RM_/TESTQ_/STEVE_/RIMFLOW_ seams, and GABP_ (Steve2's bridge port
     and token, from `game_instance.py env b`; without them its modcheck would knock on Steve1's 5174)."""
     return [k for k in environ if k != "TESTQ_UNIT" and k.startswith(("RM_", "TESTQ_", "STEVE_", "RIMFLOW_", "GABP_"))
-            or k in ("PATH", "HOME", "USER", "LANG", "WSLENV", "WSL_DISTRO_NAME")]
+            or k in ("PATH", "HOME", "USER", "LANG", "WSLENV", "WSL_DISTRO_NAME", "WSL_INTEROP")]
 
 
 def staged_companion():
@@ -935,6 +1011,9 @@ def spawn(aid, d):
     with open(os.path.join(outer, OUTER_MODELS), "wb") as f:
         f.write(_MODELS[1])
     os.environ["TESTQ_REPO"] = RUNNER
+    soc = live_wsl_interop(os.environ)
+    if soc:
+        os.environ["WSL_INTEROP"] = soc
     argv = [sys.executable, os.path.join(outer, "worker.py"), "_run", aid]
     keep = kept_env_keys(os.environ)
     unit = "testq-" + re.sub(r"[^A-Za-z0-9_-]", "_", aid)
@@ -1163,6 +1242,10 @@ class Attempt:
         # restart's `game down` asks `rimflow bridge idle`, which refuses a caller it cannot name (exit 2, 2026-11-20).
         # The worker is the testq RUNNER seat unless a seat is already named (a test or the owner's own export wins).
         env = dict(os.environ)
+        if not env.get("WSL_INTEROP") or not os.path.exists(env["WSL_INTEROP"]):
+            soc = live_wsl_interop(env)
+            if soc:
+                env["WSL_INTEROP"] = os.environ["WSL_INTEROP"] = soc
         if not (env.get("RIMFLOW_SEAT") or env.get("AGENT_SEAT")):
             env["RIMFLOW_SEAT"] = "RUNNER"
         env = control_copy_env(env)

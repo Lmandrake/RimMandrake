@@ -44,6 +44,7 @@ SIGNATURES = (
     ("tier_modsconfig_drift", DELIVERY, r"is active but the live ModsConfig"),
     ("colony_left_loaded", DELIVERY, r"NOT READY: a game is Playing at tick"),
     ("dirty_clone", DELIVERY, r"dirty clone|runner clone is dirty"),
+    ("wsl_interop_invalid_arg", DELIVERY, r"\.exe:\s+Invalid argument"),
     ("canary_red", GAME, r"canary was red|canary red"),
     ("game_would_not_start", GAME, r"no RimWorldWin64 process \d+ s after Start-Process"),
     ("load_hang", GAME, r"no bridge port in a fresh Player\.log after"),
