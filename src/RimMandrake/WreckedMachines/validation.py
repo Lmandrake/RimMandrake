@@ -2739,7 +2739,11 @@ def _top_ups(t):
     rec = getattr(t.session, "calls", None) if isinstance(t.session, _CallRecorder) else None
     return [(a.get("pawn"), a.get("need")) for tool, a in rec or [] if tool == "jawa/pawn_need" and a.get("action") == "need"
             and a.get("need") in TOP_UP_NEEDS]
-READ_TOOL_ENDS = ("_get", "_read", "list_things", "availability", "inspect_string", "drain_log", "pawn_thoughts", "power_net",
+# A capture's own UI clear: suite.screenshot calls jawa/clear_ui before each shot (windows and selection only; it moves no
+# thing). The row asks for a capture at each change of level, and the control flagged those three clears on journey run 13
+# (2026-12-13), a run that reached its end by colonists' work (selftest_wm_journey_control).
+CAPTURE_TOOLS = ("jawa/clear_ui",)
+READ_TOOL_ENDS = ("_get","_read", "list_things", "availability", "inspect_string", "drain_log", "pawn_thoughts", "power_net",
                   "list_selected_gizmos", "get_game_info", "get_terrain_batch", "map_info", "list_colonists", "list_pawns",
                   "get_defs", "running_mods", "cond_eval")
 
@@ -2776,7 +2780,7 @@ def _state_calls(t):
         return [("UNRECORDED", "the session recorded no calls: the control cannot read the run")] if _live(t) else []
     bad = []
     for tool, args in rec:
-        if tool in STATE_TOOLS_ALLOWED or tool.endswith(READ_TOOL_ENDS) or "screenshot" in tool:
+        if tool in STATE_TOOLS_ALLOWED or tool.endswith(READ_TOOL_ENDS) or "screenshot" in tool or tool in CAPTURE_TOOLS:
             continue
         if tool == "jawa/static_call" and args.get("method") not in FORBIDDEN_PROOF_METHODS:
             continue                      # the proof type's reads; its level, study and repair commands never pass
