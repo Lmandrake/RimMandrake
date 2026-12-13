@@ -202,6 +202,20 @@ def t_codex_orders_never_fall_back_to_claude():
     row, = R.plan(snapshot(offers=[ordered]))
     check.assertEqual(row["provider"], "Codex")
 
+def t_a_preference_leaves_a_provider_that_is_out_over_a_day():
+    """The promise's own test in this file; the full set (his order, reservation, load refusal, the lift) is in
+    selftest_provider_order_leaves_out_provider.py."""
+    out = snapshot(offers=[])
+    out["accounts"]["codex"].update(left=10, line=20, reset=NOW + 5 * 86400)
+    mark = {"item": "PREFERRED", "provider_order": "codex", "codex_only": True, "provider_user": False}
+    row, = R.plan(dict(out, offers=[mark]))
+    check.assertIn(row["provider"], ("Claude", "Gemini"))
+    check.assertEqual(row["order_left"]["from"], "codex")
+    row, = R.plan(dict(out, offers=[dict(mark, provider_user=True)]))
+    check.assertIsNone(row["provider"])
+    check.assertNotIn("order_left", row)
+
+
 # The two real tickets that sat refused for 2 hours (Archmagi's waiting file, 2026-12-10): control-store code whose title
 # holds the word "art" ("art_eval.regen_rounds_before_escalate"; "art image call"). Their titles and checks are copied.
 STORE_TICKETS = {
@@ -1797,6 +1811,7 @@ def main():
         t_gemini_room_does_not_reopen_steve_claude_route,
         t_whole_job_screen_shows_queue_start_and_end_evidence,
         t_dec1_morning_shows_why_codex_is_idle,
+        t_a_preference_leaves_a_provider_that_is_out_over_a_day,
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
         t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time,
