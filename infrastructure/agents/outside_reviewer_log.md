@@ -12412,3 +12412,13 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` (all 2,489 lines) whole beside `design/specs/2026-11-29-one-control-store/boundary.md` and `design/specs/2026-12-10-quiet-range/boundary.md` (all 400 lines) whole beside `stage_map.py`, `range_live.py`, `selftest_scene_range.py`, and `selftest_stage_map_terrain.py`. Verified `boundary_check.py` covers 35 of 35 promises on `2026-11-29-one-control-store/boundary.md` and 12 of 12 on `2026-12-10-quiet-range/boundary.md`, `style_door.py` is `GREEN`, all 40 `t_*` tests in `selftest_control_settings.py` are wired into `main()` and pass standalone and under foreign env (`AGENT_SEAT=OPS RM_ROLE_UNIT=rm-worker-99 RM_CONTROL_DB=/nonexistent/control.db`, 40/40 passed), all 24 referenced paths and relative links in `2026-12-10-quiet-range/boundary.md` exist, all 87 bold `test_*` names and all 5 `check_*` names exist in their named test files, factual claims (`STORM_CLASSES = ("RimWorld.GameCondition_Flashstorm",)`, `STORM_TRIES = 8`, exit 2 on unreadable conditions/classes, `no_standing_storm` reuse guard, `_rimBridgeTimeoutMs=1800000`, 100-square chunks, `jawa/name_colony`, `gate_summary`) match the code, and all 8 quiet-range selftest suites pass (`selftest_scene_range.py` 61/61, `selftest_stage_map_terrain.py` 12/12, `selftest_scene_modcheck.py` 16/16, `selftest_live_range_order.py` 8/8, `selftest_utilitycreatures_range.py` 8/8, `selftest_ignition_range.py` 26/26, `selftest_wm_range.py` 16/16, `selftest_direct_sun_range.py` 7/7). No broken promise, test gap, wrong page/test claim, live write, or waste/rot found. Marked both files clean (`RESULT: 0 left of 2657 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range-dry-sky (2 files)   Sun Dec 13 01:35:19 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md, src/RimMandrake/Utils/failure_counter_list.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-10-quiet-range/boundary.md` (410 lines) and `src/RimMandrake/Utils/failure_counter_list.json` (345 lines) whole beside `stage_map.py` and `selftest_stage_map_terrain.py`. The `dry_sky` claims match `stage_map.py` (`DRY_STEP=250`, `DRY_STEPS=40`, `DRY_MARGIN=500`, unlock before empty). `boundary_check.py` covers 12 of 12 promises, and `style_door.py` is `GREEN`. `failure_counter_lint.py` passes whole-tree with 89 listed counters, `selftest_failure_counter_lint.py` passes, and `selftest_stage_map_terrain.py` passes 13 of 13. No broken promise, test gap, wrong claim, stale entry, or waste/rot found. Marked both files clean (`RESULT: 0 left of 2657 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
