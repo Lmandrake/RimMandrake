@@ -12104,3 +12104,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `9bb88c25c -> 4d5576bf8`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2631 matched`: `src/RimMandrake/rimflow/selftest_list_dispatch.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline file `src/RimMandrake/rimflow/selftest_list_dispatch.py`.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_list_dispatch (1 file)   Sat Dec 12 21:05:20 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md
+- result: CLEAN
+- what: Read `selftest_list_dispatch.py` (all 4,199 lines) and `design/specs/2026-11-23-list-dispatch/boundary.md` whole, plus `list_dispatch.py` around `workshop_host`/`hwhy`/`machine_load`, `selftest_own_dirs.py`, and `polish.md`. Verified `selftest_list_dispatch.py` passes (`PASS (0 fail)`), `boundary_check.py` covers 93 of 93 promises, all 105 `t_*` functions run in `main()` with 0 unused top-level defs, `code_review_status.py check src/RimMandrake/rimflow/list_dispatch.py` reads `CLEAN` across all 31 pages, and all state/store/host/temp paths are isolated under `RM_UNDER_SELFTEST=1` and `own_dir_for_run("list_dispatch")` (verified `control.db_path()` points to `/tmp/rm-control-selftest-*/control.db`). No broken promise, test gap, live write, false page claim, or waste/rot found. Marked `src/RimMandrake/rimflow/selftest_list_dispatch.py` clean (`RESULT: 0 left of 2631 matched`).
+- landed: main (clean record and this log entry)
+- machine: nothing
