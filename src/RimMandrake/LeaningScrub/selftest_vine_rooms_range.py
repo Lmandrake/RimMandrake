@@ -674,6 +674,21 @@ class NativeContact(unittest.TestCase):
             excluded['again']['plants'][0]['state']['strangler']['wrap']=.1;self.assertTrue(V.strangler_faults(excluded))
         print('native Strangler instrument worst=0 wrong decisions; limit=0; cases=12')
 
+    def test_stage_adult_aging_accepts_forward_only_and_refuses_other_errors(self):
+        def run_with_age_reply(age_reply):
+            session=StageProtocol();base_look=session._look
+            def look(tool,**args):
+                if tool=='jawa/set_pawn_age':session.calls.append((tool,args));return age_reply
+                return base_look(tool,**args)
+            session._look=look
+            with patch.object(V,'_stage_hoard',return_value=dict(ready='ok')),patch.object(V,'_stage_quench',return_value=dict(ready='ok')),patch.object(V,'_stage_lure',return_value=dict(actors={})),patch.object(V,'_stage_weeper',return_value=dict(plots=[])),patch.object(V,'_stage_sworn',return_value=dict(worker='w',foreign='f')),patch.object(V,'_stage_crown_variant',return_value=dict(removed_from_main=True)):
+                return V.stage(session,dict(name='vine_rooms',rect=[0,0,224,224])),session
+        staged,session=run_with_age_reply(dict(success=False,message='DebugSetAge is FORWARD-ONLY - Pawn is 35, you asked for 30.'))
+        self.assertEqual(len(staged['rooms']),16)
+        self.assertTrue(any(t=='jawa/set_pawn_age' for t,_ in session.calls))
+        with self.assertRaises(V.Unmeasured):
+            run_with_age_reply(dict(success=False,message='Age out of range'))
+
     def test_stage_uses_actual_scene_grammar_and_original_immune_contact(self):
         session=StageProtocol()
         # Hoard's independent native corpse/gear census has its own transport

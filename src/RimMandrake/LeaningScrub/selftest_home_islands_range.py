@@ -98,6 +98,37 @@ class Islands(unittest.TestCase):
                 if tool=='jawa/ordered_job':self.goal=[args['targetAX'],args['targetAZ']];return dict(success=True,accepted=True)
                 raise AssertionError(tool)
         self.assertTrue(self.M._walk(WalkPort(pid in session.drafted),pid,target,staged['maps'][0]['frame']['map'])['reached'])
+    def test_read_scores_non_reproducible_layout_as_fail(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        M=self.M
+        def make_frame(mid,tile,plants):
+            return dict(map=mid,tile=tile,tick=10,size=[250,250],biome='RM_LeaningScrub',open=4000,start_valid=True,start=[125,125],plants=plants)
+        def make_staged(first_plants,second_plants):
+            frames=[make_frame(12,11,second_plants),make_frame(13,22,[]),make_frame(14,33,[])]
+            return dict(home=1,rect=[0,0,64,56],regeneration=dict(same=first_plants==second_plants),
+                first=make_frame(10,11,first_plants),off=make_frame(11,11,[]),cfg={},
+                maps=[dict(frame=f,walkers={d:'p_%d_%s'%(f['map'],d) for d in ('north','south','east','west')}) for f in frames])
+        def run_read(staged):
+            by_map={r['frame']['map']:r['frame'] for r in staged['maps']}
+            class FakePort:
+                def __init__(self,*a):self.map=staged['home'];self.phases=[]
+                def call(self,tool,**args):
+                    if tool=='jawa/set_current_map':self.map=args['mapId']
+                    return dict(success=True)
+                def native(self):return by_map[self.map]
+            with patch.object(M,'Port',FakePort),patch.object(M.FLIGHTS,'require_clear',return_value={}),\
+                 patch.object(M,'_walk',return_value=dict(reached=True,samples=[dict(tick=10)])),\
+                 patch.object(M,'validation',return_value=SimpleNamespace(_island_offences=lambda *a:[])):
+                return M.read(None,staged)
+        plant_a=[dict(id='v1',at=[20,20],growth=1.,**{'def':'RM_VenomvineThicket'})]
+        plant_b=[dict(id='v2',at=[21,20],growth=1.,**{'def':'RM_VenomvineThicket'})]
+        same=run_read(make_staged(plant_a,plant_a))
+        self.assertEqual({k:v['value'] for k,v in same.items()},{b:'CAPTURED' for b in M.BARS})
+        self.assertEqual(same['island_land']['evidence']['faults'],[])
+        diff=run_read(make_staged(plant_a,plant_b))
+        self.assertEqual({k:v['value'] for k,v in diff.items()},{b:'FAIL' for b in M.BARS})
+        self.assertIn('same-tile positive layout was not reproducible',diff['island_land']['evidence']['faults'])
 
 if __name__=='__main__':
     r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Islands))

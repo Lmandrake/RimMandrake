@@ -205,7 +205,9 @@ class Protocol(unittest.TestCase):
         stories=[a for t,a in fake.calls if t=='jawa/set_pawn_backstory']
         self.assertEqual([(a['pawn'],a['childhood'],a['adulthood']) for a in stories],[('Colonist101','UrbworldUrchin61','Colonist97')])
         self.assertEqual(staged['manifest']['capability_fixes'][0]['pawn'],'Colonist101')
-        self.assertEqual([],[a for t,a in StageSession().calls if t=='jawa/set_pawn_backstory'])
+        clean=StageSession();clean_staged=R.stage(clean,dict(name='home_routes_expedition',rect=[50,50,*R.SIZE]))
+        self.assertEqual([],[a for t,a in clean.calls if t=='jawa/set_pawn_backstory'])
+        self.assertEqual([],clean_staged['manifest']['capability_fixes'])
 
     def test_native_port_reads_the_actual_returned_trace(self):
         import home_routes_range as R

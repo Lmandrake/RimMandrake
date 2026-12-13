@@ -8,13 +8,28 @@ class Ecology(unittest.TestCase):
         """Steve1, 2026-12-13: jawa/pen_pin refuses 'ticks must be 1-600000, got 2000000.' A scene module that pins
         beyond the tool's limit stops the whole range UNRUN."""
         import ast,glob,os
-        here=os.path.dirname(os.path.abspath(__file__))
+        def eval_int(node):
+            if isinstance(node,ast.Constant) and type(node.value) is int:return node.value
+            if isinstance(node,ast.UnaryOp) and isinstance(node.op,(ast.UAdd,ast.USub)):
+                v=eval_int(node.operand);return None if v is None else (+v if isinstance(node.op,ast.UAdd) else -v)
+            if isinstance(node,ast.BinOp) and isinstance(node.op,(ast.Add,ast.Sub,ast.Mult,ast.FloorDiv)):
+                a,b=eval_int(node.left),eval_int(node.right)
+                if a is None or b is None or (isinstance(node.op,ast.FloorDiv) and b==0):return None
+                return a+b if isinstance(node.op,ast.Add) else a-b if isinstance(node.op,ast.Sub) else a*b if isinstance(node.op,ast.Mult) else a//b
+            return None
+        here=os.path.dirname(os.path.abspath(__file__));seen=set()
         for path in sorted(glob.glob(os.path.join(here,'*_range.py'))):
+            if os.path.basename(path).startswith('selftest_'):continue
             for node in ast.walk(ast.parse(open(path).read())):
-                if isinstance(node,ast.Call) and node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value=='jawa/pen_pin':
+                if isinstance(node,ast.Call) and any(isinstance(a,ast.Constant) and a.value=='jawa/pen_pin' for a in node.args[:2]):
                     ticks=[k.value for k in node.keywords if k.arg=='ticks']
+                    self.assertTrue(ticks,'%s:%d pen_pin missing ticks'%(os.path.basename(path),node.lineno))
                     for t in ticks:
-                        if isinstance(t,ast.Constant):self.assertTrue(1<=t.value<=600000,'%s:%d pen_pin ticks=%r'%(os.path.basename(path),node.lineno,t.value))
+                        seen.add(os.path.basename(path))
+                        val=eval_int(t)
+                        self.assertIsNotNone(val,'%s:%d pen_pin ticks=%s is not an integer expression'%(os.path.basename(path),node.lineno,ast.unparse(t)))
+                        self.assertTrue(1<=val<=600000,'%s:%d pen_pin ticks=%r'%(os.path.basename(path),node.lineno,val))
+        self.assertTrue({'colony_walk_range.py','ecology_range.py','home_routes_range.py','stall_forms_range.py'}<=seen,'pen_pin scan missed checked() or direct calls: %r'%sorted(seen))
     def test_every_range_def_name_is_kept_by_the_shipped_cut_list(self):
         """Steve1, 2026-12-13: Cherry Picker's Pawn_ApparelTracker.Wear prefix refused Apparel_PowerArmor (cut on the SHIP
         list) on every pawn with no log line, and the thorn stage stopped UNRUN. The same scan found the cut Cat and
@@ -30,17 +45,20 @@ class Ecology(unittest.TestCase):
         self.assertTrue({'Apparel_PlateArmor','Muffalo'}<=seen,'scan is blind: known staged defs not seen')
         self.assertEqual(bad,[],'range stages defs the shipped list cuts')
         # "Not cut" is not "in the game" (Steve1, 2026-12-13: Gun_HuntingRifle, a guessed name, was refused as no ThingDef).
-        import game_defs;absent=[]
+        import game_defs;absent=[];gear_seen=0
         for path in sorted(glob.glob(os.path.join(here,'*_range.py'))):
+            if os.path.basename(path).startswith('selftest_'):continue
             for node in ast.walk(ast.parse(open(path).read())):
-                if not(isinstance(node,ast.Call) and node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value=='jawa/pawn_gear'):continue
+                if not(isinstance(node,ast.Call) and any(isinstance(a,ast.Constant) and a.value=='jawa/pawn_gear' for a in node.args[:2])):continue
                 pairs=[(k.arg,k.value) for k in node.keywords if k.arg]
                 for k in node.keywords:
                     if k.arg is None and isinstance(k.value,ast.Dict):pairs+=[(a.value,b) for a,b in zip(k.value.keys,k.value.values) if isinstance(a,ast.Constant)]
                 for key,value in pairs:
                     if key in('def','stuff') and isinstance(value,ast.Constant):
+                        gear_seen+=1
                         answer=game_defs.in_game('ThingDef',value.value)
                         if not answer.yes:absent.append('%s:%d %s=%s %s'%(os.path.basename(path),node.lineno,key,value.value,answer.verdict))
+        self.assertGreater(gear_seen,0,'pawn_gear scan is blind: no defs checked')
         self.assertEqual(absent,[],'pawn_gear names defs the game does not have')
     def test_no_range_alias_is_built_from_a_negative_offset(self):
         """Steve1, 2026-12-13: stall_forms_range named its cage walls 'cage_'+str(dx) over dx in (-1,0,1), and the scene
