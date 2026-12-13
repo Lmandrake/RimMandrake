@@ -2298,8 +2298,10 @@ def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
             bad[index][field] = json.dumps(replacement)
             broken = tmp / (label + ".jsonl")
             broken.write_text("".join(json.dumps(row) + "\n" for row in bad))
-            refused(C.Refused, lambda: S.restore(broken, tmp / (label + ".db")))
-        rejects(1, "before", {canonical: 999}, "ordinary-before-mismatch")
+            destination = tmp / (label + ".db")
+            refused(C.Refused, lambda: S.restore(broken, destination), f"line {index + 1}:")
+            assert not destination.exists(), destination
+        rejects(1, "before", {canonical: 19}, "ordinary-before-mismatch")
         rejects(1, "before", {}, "ordinary-empty-before")
         rejects(1, "before", {canonical: None}, "ordinary-null-before")
         rejects(2, "after", {**mirrors, "slot_allocator.presence.bench_min": 99}, "wrong-derived-mirror")
