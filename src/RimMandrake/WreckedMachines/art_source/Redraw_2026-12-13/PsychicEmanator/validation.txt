@@ -1,0 +1,95 @@
+Wrecked
+PsychicEmanator.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.5%   solid px 8,196
+  subject   90x145 at (82,37)  aspect 0.621
+  centroid  (126,101)
+  alpha mix clear 87.10% | fringe 0.39% | mid 1.02% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    65b31e55b421cc0b
+
+Wrecked.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.2%   solid px 7,985
+  subject   88x145 at (83,35)  aspect 0.607
+  centroid  (127,103)
+  alpha mix clear 87.37% | fringe 0.45% | mid 0.96% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    54d7d9040c0b3212
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.45% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged
+PsychicEmanator.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.5%   solid px 8,196
+  subject   90x145 at (82,37)  aspect 0.621
+  centroid  (126,101)
+  alpha mix clear 87.10% | fringe 0.39% | mid 1.02% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    65b31e55b421cc0b
+
+Kludged.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  13.2%   solid px 8,638
+  subject   90x145 at (82,36)  aspect 0.621
+  centroid  (127,103)
+  alpha mix clear 86.49% | fringe 0.33% | mid 0.92% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    c5fd87526ded7ab3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.33% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished
+PsychicEmanator.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.5%   solid px 8,196
+  subject   90x145 at (82,37)  aspect 0.621
+  centroid  (126,101)
+  alpha mix clear 87.10% | fringe 0.39% | mid 1.02% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    65b31e55b421cc0b
+
+Refurbished.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.8%   solid px 8,412
+  subject   90x141 at (82,38)  aspect 0.638
+  centroid  (127,103)
+  alpha mix clear 86.85% | fringe 0.32% | mid 0.84% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    77d0cb07470b2580
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine
+PsychicEmanator.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.5%   solid px 8,196
+  subject   90x145 at (82,37)  aspect 0.621
+  centroid  (126,101)
+  alpha mix clear 87.10% | fringe 0.39% | mid 1.02% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    65b31e55b421cc0b
+
+Pristine.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  12.2%   solid px 7,981
+  subject   85x145 at (84,35)  aspect 0.586
+  centroid  (126,101)
+  alpha mix clear 86.02% | fringe 1.80% | mid 0.93% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    79533853f1152e7d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.80% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

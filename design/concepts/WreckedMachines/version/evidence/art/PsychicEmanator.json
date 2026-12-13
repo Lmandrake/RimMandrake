@@ -4,30 +4,44 @@
  "verdict": "keep",
  "slots": [
   {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
+   "sha": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549",
+   "tier": "wrecked",
+   "facing": "single",
+   "filled_from": null
+  },
+  {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
-   "sha": "f80bbec19208282870beac6053ae3d797a66c51a6b482039ca447626a1867ab6",
+   "sha": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff",
    "tier": "kludged",
    "facing": "single",
    "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
-   "sha": "7f84d87f36f5efcc13dba7a5a07eb35247e357ae70ab277a0fa8381066bfac1a",
-   "tier": "wrecked",
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
+   "sha": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb",
+   "tier": "refurbished",
+   "facing": "single",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator.png",
+   "sha": "0ded35df47b1961f0e5c7a6295e0c0429226929250e429b8148d2b9e2525e727",
+   "tier": "pristine",
    "facing": "single",
    "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "agy gemini-4-neon-high",
+  "agent": "agy Gemini",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-13T14:41:52Z"
+  "judged_at": "2026-12-13T22:43:54.609975+00:00"
  },
  "maker": {
-  "agent": "card fixer (claude-opus-5-5), scripted repaint",
-  "tool": "src/RimMandrake/WreckedMachines/Source/emanator_kludged_paint.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; conform_sprite.py for size and registration"
  },
  "constraints": [
   "B1",
@@ -37,18 +51,14 @@
   "B4",
   "B5",
   "C3",
+  "C6",
   "D1",
   "D2",
   "D3",
   "D4",
   "E1",
   "E2",
-  "E3",
   "E4"
  ],
- "reasons": "Both PsychicEmanator.png files pass art_judge_brief.md and the live-look bar. At play zoom (64 px/cell on sand, soil, and rock floor, and 32 px/cell beside a vanilla human), all three tiers separate cleanly by eye: Wrecked is a dark oxidized rust-brown tripod with ragged black holes and dead unlit core; the repainted Kludged is a pale weathered sage-green patched contraption with brown rust patches, a chipped upper-right fan plate, an external strapped-on box, cables, and a soft warm orange lamp glow; and the whole donor is a smooth, clean, symmetric olive-green sprite with a thick black cartoon keyline and bright yellow band. Neither Wrecked nor Kludged suffers from grey mud (B2), both match the painterly no-outline register of the approved smelter siblings (B1, B1a, B3, B4, B5), both sit at matching donor perspective, scale, 256x256 canvas, and clean alpha with no halo or scenery (C3, D1-D4), neither is copied donor art or a geometric stand-in (E1, E2), and Kludged honors the owner's smelter note by being fully sealed up and running with modest indicator lamps and no open fiery breach (E4), agreeing with both tiers' descriptions.",
- "notes": [
-  "Kludged polish: the upper-rim highlights on both emitter wings clip slightly hot (near-white on ~3% of opaque pixels) at full resolution; pulling those top highlights back a touch would sit closer to the donor's matte sage value range and the sibling smelter's lighting.",
-  "Wrecked polish: on dark charcoal rock floor at play zoom, Wrecked's dark rust-brown value has modest contrast, though its warm brown bevels, silhouette, and holes remain clearly legible."
- ]
+ "reasons": "Independent per-picture KEEP verdicts, source hashes, and visual evidence are recorded in src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.json"
 }

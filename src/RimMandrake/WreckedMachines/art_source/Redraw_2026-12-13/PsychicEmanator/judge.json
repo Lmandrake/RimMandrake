@@ -1,0 +1,217 @@
+{
+  "judge_model": "Gemini",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e",
+  "subject": "RM_WM_EmanatorBase (PsychicEmanator)",
+  "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "verdicts": [
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked.png",
+      "master": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked_master.png",
+      "sha256": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Reads unmistakably as a broken Psychic Emanator matching Smelter_Wrecked_south.png: large jagged bite torn out of the upper-left dish, gaping hole exposing curved internal ribs in the right dish, snapped jagged central mast tip, frayed cables with dangling torn cloth/insulation under the crossbars, buckled right leg, dents, rust, and corroded bronze/copper bands. All permanent pixels are cold and unlit (dark recessed chest triangle, dark vents, zero glow). Painterly metallic finish with chamfered rims and no drawn black outline (B1, B1a, B3, B4). Clean alpha (corners [0,0,0,0], 0.45% faint edge pixels all within 2px of solid silhouette, no halo/shadow/backdrop; D4). Grounded cleanly in the 1x1 footprint on 256x256 drawSize (2,2) canvas (88x145 at (83,35), centroid (127,103) vs vanilla 90x145 at (82,37)) and immediately recognizable as broken against tan ground at 256 px/cell beside a vanilla human and at 32 px/cell play zoom (B2, D1-D3, E4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged.png",
+      "master": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged_master.png",
+      "sha256": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Reads clearly as obviously wrong and barely working with damage visibly remaining in view, directly fixing the old sibling Kludged art (which looked too neat and carried glowing lights) and matching Smelter_Kludged_south_cold.png. Built over the exact Wrecked chassis: jagged bite on upper-left dish remains open above a crooked rusted galvanized scrap plate strapped diagonally with rough straps; top mast tip stays snapped open; bent rusty wire mesh is lashed with hemp rope and mismatched olive scrap tabs across the right dish with the dark hole still visible behind it; taped external red bypass hoses loop across the chest to a twine-bound glass/ceramic fuse block; the crushed right leg is braced with an olive-and-metal splint lashed in hemp rope. All permanent pixels read cold and unlit (matte pale reflection on glass fuse only, no emissive glow; dark chest triangle and crossbar slots). Painterly no-outline finish (B1, B1a, B3, B4), clean alpha (corners [0,0,0,0], 0.33% faint edge pixels all within 2px of solid silhouette; D4), grounded cleanly in the 1x1 footprint on 256x256 canvas (90x145 at (82,36), centroid (127,103)), and clearly legible as cobbled-together at 256 px/cell beside a vanilla human and at 32 px/cell play zoom (B2, D1-D3, E4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished.png",
+      "master": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished_master.png",
+      "sha256": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Reads as a newly drawn, beautiful, competent wrong-technology repair that is completely distinct from both vanilla Original and new Pristine, matching Smelter_Refurbished_south_cold.png. Replaces archotech/spacer parts with sturdy industrial copper, brass, and military salvage craftsmanship: hammered riveted copper lining on the left dish, precision brass waveguide grid in a bolted brass bezel on the right dish, heavy wound-copper solenoid coil in brass clamps with a central brass dial and neatly bent copper conduits across the chest, capped mast tip, and a neatly riveted olive-green cylindrical salvage sleeve on the right leg while retaining a subtle weathered dent on the left leg. All permanent pixels read cold and unlit (metallic copper/brass speculars only, no glow or active lights; dark chest triangle and vents). Painterly no-outline style (B1, B1a, B3, B4), clean alpha (corners [0,0,0,0], 0.32% faint fringe, max alpha 1 beyond 2px; D4), grounded cleanly in the 1x1 footprint on 256x256 canvas (90x141 at (82,38), centroid (127,103)), and pops with crisp distinct copper/brass/olive material shapes at 256 px/cell, 32 px/cell, and 18 px/cell (B2, D1-D3, E4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine.png",
+      "master": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine_master.png",
+      "sha256": "0ded35df47b1961f0e5c7a6295e0c0429226929250e429b8148d2b9e2525e727",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Reads as an improved redrawn Original Psychic Emanator after Smelter_Pristine_south_cold.png. Preserves the exact vanilla PsychicEmanator silhouette (symmetrical twin curved dishes with double ribs, tapered central mast with horizontal band, horizontal crossbars, splayed A-frame legs) while replacing vanilla's flat olive-grey fill and heavy black cartoon keyline with crisp brushed steel/gunmetal dishes and legs, machined dark chamfered framing (no drawn black outline; B1, B1a), bronze neck bands and lower plate reading as real metal rather than yellow paint (B4), and tidy copper under-bar conduits. All permanent pixels read cold and unlit (dark recessed triangle, vents, and crossbar slots, zero glow). Grounded cleanly in the 1x1 footprint on 256x256 canvas (85x145 at (84,35), centroid (126,101) vs vanilla 90x145 at (82,37)) and reads clearly with bright brushed-metal value contrast against tan ground at 256 px/cell beside a vanilla human and at 32 px/cell play zoom (B2, B3, D1-D3, E4). Checked validation.txt 1.80% faint-alpha warning: 1,036 of 1,178 faint pixels are alpha 1-3 (<1.2% opacity) tightly hugging the silhouette edge with no visible halo, ground shadow, or backdrop on Pristine_scale_full.png (D4 passes)."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "73ef8065a34b0fa5,ca0d98d0b269ab6c,d298912b195fad43,0ded35df47b1961f",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Wrecked.png",
+          "Wrecked_master.png",
+          "Kludged.png",
+          "Kludged_master.png",
+          "Refurbished.png",
+          "Refurbished_master.png",
+          "Pristine.png",
+          "Pristine_master.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Wrecked.png",
+          "Wrecked_master.png",
+          "Kludged.png",
+          "Kludged_master.png",
+          "Refurbished.png",
+          "Refurbished_master.png",
+          "Pristine.png",
+          "Pristine_master.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "Wrecked_scale_full.png",
+          "Kludged_scale_full.png",
+          "Refurbished_scale_full.png",
+          "Pristine_scale_full.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png",
+          "Wrecked_master.png",
+          "Kludged_master.png",
+          "Refurbished_master.png",
+          "Pristine_master.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "Wrecked_master.png",
+          "Kludged_master.png",
+          "Refurbished_master.png",
+          "Pristine_master.png"
+        ]
+      },
+      {
+        "clause": "B5",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png"
+        ]
+      },
+      {
+        "clause": "C6",
+        "evidence": [
+          "Wrecked_master.png",
+          "Kludged_master.png",
+          "Refurbished_master.png",
+          "Pristine_master.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "Wrecked_scale_full.png",
+          "Kludged_scale_full.png",
+          "Refurbished_scale_full.png",
+          "Pristine_scale_full.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png",
+          "scale_facts.json",
+          "validation.txt"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "Wrecked_scale_full.png",
+          "Kludged_scale_full.png",
+          "Refurbished_scale_full.png",
+          "Pristine_scale_full.png",
+          "validation.txt"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png",
+          "Wrecked_scale_full.png",
+          "Kludged_scale_full.png",
+          "Refurbished_scale_full.png",
+          "Pristine_scale_full.png",
+          "validation.txt"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Wrecked.png",
+          "Kludged.png",
+          "Refurbished.png",
+          "Pristine.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Wrecked.png",
+          "Wrecked_master.png",
+          "Kludged.png",
+          "Kludged_master.png",
+          "Refurbished.png",
+          "Refurbished_master.png",
+          "Pristine.png",
+          "Pristine_master.png",
+          "Wrecked_scale_full.png",
+          "Kludged_scale_full.png",
+          "Refurbished_scale_full.png",
+          "Pristine_scale_full.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

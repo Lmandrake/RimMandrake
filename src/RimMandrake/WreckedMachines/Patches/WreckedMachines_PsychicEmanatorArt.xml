@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texture-only redraw: the competent wrong-technology repair has its own picture,
+     and the vanilla Original has a newly painted comparison picture. The other two
+     grades already name this mod's slots. Draw size, graphic class and gameplay stay inherited.
+     Core/Defs/ThingDefs_Buildings/Buildings_Special.xml, read 2026-12-13:
+     PsychicEmanator graphicData has texPath Things/Building/Special/PsychicEmanator,
+     Graphic_Single and drawSize (2, 2). Both targets belong to Core or this mod and are always present. -->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PsychicEmanator"]/graphicData/texPath</xpath>
+        <value>
+          <texPath>WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator</texPath>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="RM_WM_PsychicEmanator_Refurbished"]</xpath>
+        <value>
+          <graphicData>
+            <texPath>WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator</texPath>
+          </graphicData>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>
