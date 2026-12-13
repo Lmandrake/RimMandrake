@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Selftest of RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP: three real scenes on the scene library 0.3.0, against the
-fake game (scene_fake.py) and kept traces. No game, no bridge. 19 checks; `--mutants` plants the four wrong codes of the ticket
+fake game (scene_fake.py) and kept traces. No game, no bridge. 21 checks; `--mutants` plants the four wrong codes of the ticket
 and shows that each turns a check red.
 
 The replies of the new hands are made from their wire pages, not recorded in a game. The two moat traces are made from the hits
@@ -196,7 +196,10 @@ def t_moat_plays_to_its_end():
     must(folder and os.path.isfile(os.path.join(folder, "contract.json")), "no contract.json beside the trace")
     must("SUCCESS" in text, "the moat scene's own judge line: %s" % text[-300:])
     acts = [a for t, a in W.game.log if t == "jawa/act_batch"]
-    must(len(acts) == 1 and len(json.loads(acts[0]["acts"])) == 2, "the two capture orders were not one batch: %s" % acts)
+    sent = json.loads(acts[0]["acts"]) if acts else []
+    must(len(acts) == 1 and len(sent) == 2, "the two capture orders were not one batch: %s" % acts)
+    must(all(isinstance(x.get("id"), str) and x["id"] for x in sent) and len({x["id"] for x in sent}) == 2,
+         "every act needs its own request id: %s" % sent)
     must(W.lock is None and not W.game.session, "the session was not closed")
 
 
@@ -267,6 +270,8 @@ def t_contract_refuses_kind_b_with_no_budget():
 
 def t_contract_refuses_a_tap_that_is_not_built():
     refused("UNRECORDED_VALUE", _a_contract, success=[c.count("damage", victim="wardens") == 0])
+    refused("CONDITION_TOO_LARGE", _a_contract, success=[c.value("raiders[0]", "positionInt.x") > i for i in range(40)])
+    must(_a_contract(success=[c.value("raiders[0]", "positionInt.x") > i for i in range(10)]).hash, "a small tree was refused")
     refused("NO_END", _a_contract, end=None)
     refused("NO_END", _a_contract, end=c.played(10))
     refused("BAD_ARGS", c.compile_until, c.played(10))
@@ -495,6 +500,10 @@ def t_every_staging_verb_refuses_a_cut_def():
         e = refused("CUT_DEF", s.act.place, d, (5, 5), bind="cut_%d" % len(d))
         must(d in str(e), "the refusal names no def: %s" % e)
         must(len(W.game.log) == sent, "refused placement of %s reached the game" % d)
+    sent = len(W.game.log)
+    e = refused("CUT_DEF", s.act.place, "Apparel_Duster", (5, 5), stuff="Leather_Hippo", bind="cut_stuff")
+    must("Leather_Hippo" in str(e), "the refusal names no cut stuff: %s" % e)
+    must(len(W.game.log) == sent, "refused cut-stuff placement reached the game")
     s.act.place("Apparel_VacsuitHelmet", (7, 4), bind="helm")
     sent = len([1 for t, _a in W.game.log if t == "jawa/act_batch"])
     s.act.job("c", "Wear", target="helm")
