@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":39868,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"STEWARD":1256} body_sha256=d59e0fb1394625eddb5753332aca15938f61e4ba6bc132c9db5571a11ee3954c -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":39868,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"STEWARD":1256} body_sha256=6d9be10397b997c28122a81c81b150e274661b0ee41559010bb450873c5afd36 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage his_walk · 318 events in 27 shards · reducer 1
-holder lease run-1797273155, token 30, last active 2026-12-14T18:33:55Z
+version 0.2.0 · stage his_walk · 321 events in 28 shards · reducer 1
+holder lease run-1797273155, token 30, last active 2026-12-14T19:02:14Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797269943, 2026-12-14T18:00:20Z)
-- done: Fixed Ignition walk_look_arrival_1 NOT READY on ArchSmall (stale RM_Stage_ArchSmall_dense.rws): added walk_dense_stage.py as rebuild step 0 (loads: []) + selftest_walk_dense_stage.py (19/19 PASS) at 31e995d387fc; fresh reader repair 046651bc1dee, seal ec9117c6b34c
-- next: Dispatch tick re-stages and re-judges Ignition walk on build 77fd44dbaa4165695dd5b6c29f22229270327e18 while Ignition stays at his_walk
-- ruled out: none; defect was a real walk staging config dependency on stale per-game dense saves
+## Last checkpoint (HOLDER.run-1797273155, 2026-12-14T19:02:14Z)
+- done: Fixed 14/15 Ignition walk_look run 6 defects at 8817ed2b2342 (stage_map snow/sand clear, walk_dense_stage+Fixtures SteamGeyser despawn, dark charred scorch ring RM_FireStartMark + drawSize 0.95, St3 ash dusting prose); fresh read sealed 0ed449e859b0; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_GRASS
+- next: Dispatch tick re-stages and re-judges Ignition walk on build 8817ed2b2342501e8cc5f976e1b2c2caf395ab28 while Ignition stays at his_walk
+- ruled out: St5 t03_x65_z64.png (75,68) faint dark ring outline on grass is a vanilla Soil TerrainScatter pebble under Plant_TallGrass blades, not an Ignition mark
 
 ## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -112,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 318 events (views/history.md; never read whole)
+- the full history: 321 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T18:33:55Z.1797273235300106009 (modledger.py since --mod Ignition t=2026-12-14T18:33:55Z.1797273235300106009 prints what changed after this packet)
+cursor: t=2026-12-14T19:02:14Z.1797274934749630499 (modledger.py since --mod Ignition t=2026-12-14T19:02:14Z.1797274934749630499 prints what changed after this packet)
