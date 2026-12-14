@@ -2008,8 +2008,9 @@ def members_of_run(rec):
 # ---- part 5: the live pass ------------------------------------------------------------------------------------------
 
 def games_here(mach=None):
-    """-> the names of this machine's games, in order (game_names.GAMES): ArchBig, ArchSmall on Archmagi; Steve1, Steve2
-    on SteveDesktop, where the lane's bundles run. A game of another machine is never asked: game_lock refuses it."""
+    """-> the names of this machine's games, in the order of game_names.GAMES: ArchBig, ArchSmall on Archmagi; Steve1,
+    Steve2, Steve3 on SteveDesktop, where the lane's bundles run. A game of another machine is never asked: game_lock
+    refuses it."""
     import game_names as GN
     here = GN.machine(mach)
     return tuple(n for n, _k, m, _l in GN.GAMES if m == here)

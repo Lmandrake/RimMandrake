@@ -906,8 +906,11 @@ def t_live_pass_asks_the_games_of_this_machine():
             os.environ.pop("RM_HOST", None)
         else:
             os.environ["RM_HOST"] = saved
-    chk(lambda: here == ("Steve1", "Steve2") and there == ("ArchBig", "ArchSmall"),
-        "live: the games are this machine's, from game_names (%s, %s)" % (here, there))
+    import game_names as GN
+    steve = tuple(n for n, _k, m, _l in GN.GAMES if m == "stevedesktop")     # Steve3 joined on 2026-12-13; more may
+    chk(lambda: here[:2] == ("Steve1", "Steve2") and here == steve and there == ("ArchBig", "ArchSmall")
+        and not set(here) & set(there),
+        "live: the games are this machine's, from game_names, in its order (%s, %s)" % (here, there))
 
 # ---- part 6: the Maturation Pipeline's road back is one bundle ------------------------------------------------------
 
