@@ -13591,3 +13591,11 @@ Outcome: CLEAN
 - what: Read updated `design/specs/2026-12-13-held-game-use/boundary.md` whole beside `held_idle.py` (`DISORDER_S`, `last_calls`) and `selftest_held_game_use.py`. Verified `boundary_check.py` (13 of 13) and `style_door.py` (GREEN). Ran `selftest_held_game_use.py` (0 failed under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed out-of-order call timestamps and the 60 s `DISORDER_S` backward-scan stop match the page and tests. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2689 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec 13 21:27:46 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `f266bce37 -> f217c61d4`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2689 matched`: `src/RimMandrake/rimflow/selftest_repair_at_refusal.py`, `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`, `design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
