@@ -152,6 +152,13 @@ The continuation's shared switch promise and test are on the [report-card bounda
   on `game` and launches nothing; the tick's carry step (`carry`, which answers `waits`) or the account plan's timed
   pass (`kick_waiting`, which kicks it only when a game is free) starts it later. A reading it could not make is a
   named no (no launch, no wait). A run that is not in-game reads no game.
+- **a-later-driver-of-the-same-visit-stops-the-continuation.** The continuation step (`recheck`, through
+  `relaunched`) of a visit's driver (an in-game run that is not a share run, `_IN_GAME_VISIT_<N>_SHARE`) launches
+  nothing when a driver of the same mod's visit (`RM_CONTROL_MOD`) was launched after the run began under another item
+  (the Dispatch step's next `RUN_<N>`): one visit takes one driver. Its why names that unit, as for a later run of the
+  run's own item. A later share run of the visit, or a later driver of another mod, does not stop it. (2026-12-14:
+  Pyrelands visit 6, `RUN_FOUR` drove the visit on Steve3 from 9:13 AM PST, and `RUN_THREE`'s continuation launched at
+  9:50 with Steve2 kept for it.)
 - **an-alarm-whose-log-write-failed-is-retried.** When the Conductor-log write fails, the record does not get
   `continue_alarm`, so the next pass raises the alarm again; the step's answer is `alarm_failed`, with the cause.
 - **the-run-end-note-carries-no-spend-sentence.** `finish`'s item note quotes the run's result text with every spend

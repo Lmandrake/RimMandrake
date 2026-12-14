@@ -518,12 +518,28 @@ def landed(rec, now, repo=None, fetch=True, runner=subprocess.run):
         (" (" + ", ".join(shas[:5]) + ")") if shas else "", stale), shas
 
 
+# A visit's share run (maturation_dispatch._is_share_item's names) works beside the visit's driver, never in its place.
+SHARE_ITEM = re.compile(r"_IN_GAME_VISIT_[A-Z]+_SHARE(_[A-Z]+)?$", re.I)
+
+
+def visit_driver_mod(r):
+    """-> the mod whose in-game visit the run drives (an in-game item that is not a share run's), or None."""
+    item = str((r or {}).get("item") or "")
+    if not in_game_run(r) or SHARE_ITEM.search(item):
+        return None
+    return ((r or {}).get("env") or {}).get("RM_CONTROL_MOD") or None
+
+
 def relaunched(rec, targets, now, root=None):
     """-> the unit of a run of one of `targets` (the item, its lane's open tickets) launched after this run began (a
-    hand relaunch, another continuation), or None."""
+    hand relaunch, another continuation), or None. For a visit's driver, a later driver of the same mod's visit under
+    another item (the Dispatch step's next RUN_<N>) is a relaunch too: one visit takes one driver (Pyrelands visit 6,
+    2026-12-14: RUN_FOUR drove it on Steve3 from 9:13 AM PST, and RUN_THREE's continuation launched at 9:50)."""
     import stop_resume as SR
+    mod = visit_driver_mod(rec)
     later = sorted((r for r in SR.recent_records(root, now) if r.get("unit") != rec.get("unit")
-                    and r.get("item") in set(targets) and (r.get("at") or 0) > (rec.get("at") or 0)
+                    and (r.get("item") in set(targets) or (mod and visit_driver_mod(r) == mod))
+                    and (r.get("at") or 0) > (rec.get("at") or 0)
                     and r.get("status") not in ("launch_failed", "refused")), key=lambda r: r.get("at") or 0)
     return later[0]["unit"] if later else None
 

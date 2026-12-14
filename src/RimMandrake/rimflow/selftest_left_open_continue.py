@@ -1878,6 +1878,52 @@ def t_an_in_game_continuation_starts_only_when_a_game_is_free():
         C.launch_unit = real
 
 
+# ---------------------------------------------------------------- a later driver of the same visit
+# Pyrelands visit 6, 2026-12-14: RUN_THREE ended at 8:46 AM PST with a LEFT OPEN note (every game held); the Dispatch
+# step filed and launched RUN_FOUR at 9:08, which drove the visit on Steve3; at 9:50 the continuation step launched
+# RUN_THREE's continuation anyway, with Steve2 kept for it: a second driver of one visit_6 folder. relaunched() read
+# only later runs of RUN_THREE's own item.
+PV_MOD = "Pyrelands"
+
+
+def pv_run(item, at, mod=PV_MOD, **extra):
+    return make_run(item=item, at=at, env={"RM_CONTROL_MOD": mod, "RM_CONTROL_STAGE": "in_game"}, **extra)
+
+
+def t_a_later_driver_of_the_same_visit_stops_the_continuation():
+    """The continuation step of a visit's driver launches nothing when a later in-game driver of the same mod was
+    launched after the run began (another item: the Dispatch step's next RUN_<N>); a later share run of the visit, or a
+    later driver of another mod, does not stop it."""
+    base = T0 + 113000
+    three = "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_RUN_THREE"
+    four = "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_RUN_FOUR"
+    for what, later, want_launch in (
+            ("a later driver of the same mod", lambda b: pv_run(four, b + 1300, status="running"), False),
+            ("a later share run of the same visit",
+             lambda b: pv_run("RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_SHARE", b + 1300, status="running"), True),
+            ("a later driver of another mod",
+             lambda b: pv_run("RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_THREE", b + 1300, mod="DirectSun",
+                              status="running"), True)):
+        base += 10000
+        rec = pv_run(three, base)
+        g = game_gates()
+        g["landed"] = lambda rec, now: (1, "test: one work commit landed", ["0123456789"])
+        p = LOC.plan(rec, {"state": "doing", "notes": [dict(note(NO_GAME, base + 240), id=three)]}, {},
+                     now=base + 700, gates=g)
+        r = DH.read_record(rec["unit"])
+        r["continue_plan"] = p
+        DH.write_record(r)
+        other = later(base)
+        del LAUNCHES[:]
+        res = LOC.run(rec["unit"], now=base + 1400, launch_fn=fake_launch, gates=g, reader=open_reader("doing"))
+        if want_launch:
+            check("a-later-driver-of-the-same-visit-stops-the-continuation: %s -> launched" % what,
+                  len(LAUNCHES) == 1, "%s %s" % (p.get("act"), res))
+        else:
+            check("a-later-driver-of-the-same-visit-stops-the-continuation: %s -> no launch, named" % what,
+                  not LAUNCHES and other["unit"] in str(res.get("why")), "%s %s" % (p.get("act"), res))
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
               t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
@@ -1909,7 +1955,8 @@ def main():
               t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation,
               t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows,
               t_a_continuation_that_had_no_game_is_not_landed_nothing,
-              t_an_in_game_continuation_starts_only_when_a_game_is_free):
+              t_an_in_game_continuation_starts_only_when_a_game_is_free,
+              t_a_later_driver_of_the_same_visit_stops_the_continuation):
         try:
             t()
         except Exception as e:  # noqa: BLE001
