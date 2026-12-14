@@ -344,7 +344,7 @@ def t_the_unit_carries_the_machine_settings():
     fake = Launched()
     with patch.object(C, "launch_unit", fake), patch.dict(os.environ, {
             "RM_BIG_ROOT": "/home/mandrake/rmbig", "RM_BIG_KINDS": "scratch,helper,mod",
-            "RM_GAME_USERDATA": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios"}):
+            "RM_GAME_USERDATA": "/mnt/c/Users/sjlewis/rimworld-userdata"}):
         MD.walk_look_unit(MOD, "b", "BENCH", now=7)
     argv = fake.calls[0][0] if fake.calls else []
     check("the-unit-carries-the-machine-settings: the unit carries the machine's own settings (its clone pool's disk, its "
