@@ -134,6 +134,13 @@ class PayloadProtocol(unittest.TestCase):
         self.assertEqual(len(calls),1);self.assertEqual(calls[0]['limit'],10);self.assertTrue(port.phases[0]['flight_preflight']['all_maps'])
         with self.assertRaises(ValueError):port.advance(6001)
         self.assertEqual(len(calls),1)
+        short=SimpleNamespace(why='hit',tick_from=100,tick=101,trace='early-hit')
+        with patch.object(R.FLIGHTS,'run',return_value=short):
+            with self.assertRaisesRegex(ValueError,'clock stopped/overran'):
+                port.advance(10)
+            self.assertIs(port.advance(10,until=object()),short)
+        self.assertEqual(len(port.phases),2)
+
     def test_collector_restores_actual_original_after_cancel_and_preserves_restore_fault(self):
         import loaded_payload_range as R
         from unittest.mock import patch

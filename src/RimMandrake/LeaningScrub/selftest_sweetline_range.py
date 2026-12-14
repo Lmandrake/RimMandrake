@@ -40,6 +40,9 @@ class Sweetline(unittest.TestCase):
         tools=[t for t,_ in port.calls]
         self.assertEqual(tools[0],'jawa/spawn_pawn');self.assertEqual(port.calls[0][1]['kindDef'],'Colonist');self.assertEqual(port.calls[0][1]['faction'],'Player')
         walls=[a for t,a in port.calls if t=='jawa/build_batch'];self.assertEqual(len(walls),1);self.assertEqual(len(walls[0]['ops'].split(';')),8)
+        x,z=held['cell']
+        expected={f'Wall:{x+dx},{z+dz}' for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0)}
+        self.assertEqual(set(walls[0]['ops'].split(';')),expected)
         self.assertIn(('jawa/set_draft',dict(pawnId='Keeper1',drafted=True)),port.calls)
         self.assertIn('jawa/set_pawn_backstory',tools)   # the keeper is the fixed cast (scene_cast), never a random colonist
         with self.assertRaises(self.M.G.Unmeasured):self.M._hold_nonhome(FakePort(spawn_ok=False),frame,dict(trees=[dict(id='t1')]))

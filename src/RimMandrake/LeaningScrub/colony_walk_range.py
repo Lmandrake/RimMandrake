@@ -69,8 +69,13 @@ class Port:
         x,z,w,h=self.rect
         W.require(all(type(p.get('x')) is int and type(p.get('z')) is int for p in rows),'range cast positions unread')
         held=[p['id'] for p in rows if not(x<p['x']<x+w-1 and z<p['z']<z+h-1)]
-        W.checked(self,'jawa/calm_profile',action='arm',driver=s.id,
-                  spec=json.dumps(dict(profile='standard',version=1,clear=False,weather='Clear',holdNeeds=','.join(held))))
+        from range_maps import verify_calm
+        calm=W.checked(self,'jawa/calm_profile',action='arm',driver=s.id,
+                       spec=json.dumps(dict(profile='standard',version=1,clear=False,weather='Clear',holdNeeds=','.join(held))))
+        try:
+            verify_calm(calm,bool(held),weather=True)
+        except ValueError as error:
+            raise W.Unmeasured(str(error)) from error
         s.range_quiet_down=None
 
 

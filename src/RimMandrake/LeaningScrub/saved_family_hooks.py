@@ -215,10 +215,11 @@ class SavedFamilyHooks:
   try:L.raw_only(value)
   except L.LookFault:return
   self.packets[(args.get('type'),args.get('method'),args.get('args',''))]=copy.deepcopy(value)
-  if self.phase is not None:self.phase['packets'].append(copy.deepcopy(value))
-  if source=='property_spine' and value.get('before')!=value.get('after'):
-   if self.phase is None:self.begin()
-   self.phase['packets'].append(copy.deepcopy(value));self.phase['dirty']=True
+  changed_property=source=='property_spine' and value.get('before')!=value.get('after')
+  if changed_property and self.phase is None:self.begin()
+  if self.phase is not None:
+   self.phase['packets'].append(copy.deepcopy(value))
+   self.phase['dirty']|=changed_property
  def boundary_tool(self,tool,args):
   if tool in ('rimworld/close_window','rimworld/update_mod_settings','rimworld/set_camera_zoom'):return True
   if tool=='jawa/mod_settings_field':return args.get('action') in ('set','reset')

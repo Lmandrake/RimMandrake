@@ -51,6 +51,20 @@ class Wind(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t','b'])
         bad=copy.deepcopy(rows);bad[1].pop('isPowerTrader')
         with self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t','b'])
+    def test_power_sample_rejects_separate_native_networks(self):
+        class Port:
+            def call(self,tool,**args):
+                if tool=='jawa/get_power_nets_batch':
+                    return dict(rows=[
+                        dict(ok=True,connected=True,thing=dict(id='t'),netIndex=0,net={},
+                             isPowerTrader=True,energyOutputPerTick=.01),
+                        dict(ok=True,connected=True,thing=dict(id='b'),netIndex=1,
+                             net=dict(currentStoredEnergy=10.),isPowerTrader=False)])
+                return dict(result='{"tick":1,"raw":1,"factor":1,"speed":1,"weather":"Clear"}')
+
+        with self.assertRaisesRegex(self.M.G.Unmeasured,'same real network'):
+            self.M._power(Port(),dict(ids=dict(turbine='t',battery='b')),{})
+
     def test_no_conduit_is_staged_under_the_turbine_or_battery(self):
         class Captured(Exception):pass
         class Session:
@@ -59,7 +73,25 @@ class Wind(unittest.TestCase):
         with self.assertRaises(Captured):self.M.stage(session,dict(name='wind',rect=[14,98,48,48]))
         sizes=footprints_vanilla({'WindTurbine','Battery'});self.assertEqual({'WindTurbine','Battery'},set(sizes))
         self.assertEqual([],conduits_under_buildings(session.things,sizes))
-        wire=[tuple(c) for c in session.things['ls_home_wind_14_98_wire']['at']];self.assertTrue(wire,'turbine and battery need a conduit between them')
+        prefix='ls_home_wind_14_98_'
+        wire=set(session.things[prefix+'wire']['at'])
+        footprints=[]
+        for key in ('turbine','battery'):
+            spec=session.things[prefix+key]
+            cx,cz=spec['at']
+            width,height=sizes[spec['thing']]
+            x,z=cx-(width-1)//2,cz-(height-1)//2
+            footprints.append({(a,b) for a in range(x,x+width) for b in range(z,z+height)})
+
+        def neighbors(cells):
+            return {(x+dx,z+dz) for x,z in cells for dx,dz in ((1,0),(-1,0),(0,1),(0,-1))}
+
+        reached=wire & neighbors(footprints[0])
+        while True:
+            expanded=reached | (wire & neighbors(reached))
+            if expanded==reached:break
+            reached=expanded
+        self.assertTrue(reached & neighbors(footprints[1]),'no continuous conduit from turbine to battery')
 
     def test_reader_never_manufactures_breakdown_or_repair(self):
         import ast

@@ -67,6 +67,8 @@ def _broken(p,identity):
 
 def _power(p,m,evidence):
     ids=m['ids'];rows=power_rows(p.call('jawa/get_power_nets_batch',things=ids['turbine']+','+ids['battery']),[ids['turbine'],ids['battery']])
+    G.need(type(rows[0].get('netIndex')) is int and rows[0]['netIndex']==rows[1].get('netIndex'),
+           'turbine/battery are not on the same real network')
     value=rows[0]['energyOutputPerTick'];G.need(type(value) in (int,float) and math.isfinite(value),'actual turbine power unread')
     raw=p.call('jawa/static_call',type='RimMandrake.LeaningScrub.RM_WeatherObservation',method='Snapshot',args='')
     try:weather=json.loads(raw['result'])

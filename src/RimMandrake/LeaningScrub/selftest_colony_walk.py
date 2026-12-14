@@ -293,6 +293,33 @@ class FixtureProtocol(unittest.TestCase):
         self.assertEqual([('jawa/calm_profile','ls_save'),('close','ls_save'),('load','ls_save'),('settle','ls_save'),('restore','ls_save')],seen)
         self.assertIsNone(s.range_quiet_down)
 
+    def test_single_map_reload_requires_calm_control_readback(self):
+        from unittest.mock import patch
+
+        for status in ('HELD', 'COULD NOT ARM'):
+            with self.subTest(status=status):
+                session=SimpleNamespace(id='drv', _insession=False, contract=None,
+                    _load=lambda *a:None, _settle=lambda *a:None,
+                    _arm=lambda *a:None, _receipt=lambda name:name)
+                port=R.Port(session,[0,0,10,10])
+                def call(tool,**args):
+                    if tool=='jawa/range_environment':
+                        return dict(success=True,timePinned=True,temperaturePinned=True)
+                    if tool=='jawa/list_pawns':
+                        return dict(success=True,pawns=[dict(id='held',x=0,z=1)])
+                    self.assertEqual(tool,'jawa/calm_profile')
+                    self.assertEqual(session.range_quiet_down,'branch')
+                    return dict(success=True,armed=True,controls=[
+                        dict(name='weather',status='HELD'),dict(name='needs_hold',status=status)])
+                with patch.object(port,'call',side_effect=call):
+                    if status=='HELD':
+                        port.reload('branch')
+                        self.assertIsNone(session.range_quiet_down)
+                    else:
+                        with self.assertRaisesRegex(W.Unmeasured,'needs_hold'):
+                            port.reload('branch')
+                        self.assertEqual(session.range_quiet_down,'branch')
+
     def test_fixture_has_original_ids_and_two_distinct_real_trees(self):
         session=FixtureSession();staged=R.stage(session,dict(name='colony',rect=[10,10,96,96]));m=staged['manifest']
         self.assertEqual(40,len(m['colonists']));self.assertNotEqual(m['craft_tree'],m['bank_tree'])

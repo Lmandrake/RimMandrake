@@ -147,7 +147,10 @@ class Hooks(unittest.TestCase):
    with h:
     s._look('jawa/static_call',type='RimMandrake.Property.RM_PropertyEvidenceObservation',method='Take',args='original_actor,original_thing')
     self.assertEqual(s.tick,10);self.assertFalse(any(e[0]=='judge' for e in s.events))
+    guard=h.phase['guard']
     s._look('jawa/mod_settings_field',action='set',value=False)
+    after=next(raw for state,raw in guard.captures if state=='after')
+    self.assertEqual([event['source'] for event in after['events']],['property_spine'])
    before=next(i for i,e in enumerate(s.events) if e[:2]==('capture','before'));take=next(i for i,e in enumerate(s.events) if e[0]=='native' and e[1]=='jawa/static_call');judge=next(i for i,e in enumerate(s.events) if e[0]=='judge');restore=next(i for i,e in enumerate(s.events) if e[0]=='restored')
    self.assertLess(before,take);self.assertLess(take,judge);self.assertLess(judge,restore)
  def test_ui_observation_seals_original_before_window_closes(self):

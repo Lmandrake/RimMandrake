@@ -40,7 +40,12 @@ class Port(P.Port):
     def advance(self,ticks,until=None):
         need(type(ticks) is int and 0<ticks<=LIMIT,'payload phase exceeds declared6000tick ceiling')
         result=FLIGHTS.run(self,self.s,until=ticks if until is None else until,limit=ticks,speed='Normal')
-        need(result.why in (('hit',) if until is None else ('hit','limit')) and 0<=result.tick-result.tick_from<=ticks,'payload native clock stopped/overran: '+str(result))
+        elapsed=result.tick-result.tick_from
+        if until is None:
+            valid=result.why=='hit' and elapsed==ticks
+        else:
+            valid=result.why in ('hit','limit') and 0<=elapsed<=ticks
+        need(valid,'payload native clock stopped/overran: '+str(result))
         self.phases.append(dict(tick_from=result.tick_from,tick=result.tick,limit=ticks,trace=result.trace,flight_preflight=self.flight_checks[-1]));return result
     def map(self):return self.call('jawa/map_info')
     def rows(self):
