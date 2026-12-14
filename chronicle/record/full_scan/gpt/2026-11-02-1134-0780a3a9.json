@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-02-1134-0780a3a9",
+ "record_path": "conversations/2026-11-02-1134-0780a3a9.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T01:04:49-0800",
+   "seconds": 895.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "8e806a58304061fa9e0281f141ae82c551749dd3884645005b6e71f5c4756212",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **`VENOMVINE_BUILD_SCRUB_GROWS_TEETH`:** blocked on the owner walk and the venom-lethality ruling.\", \"line\": 29},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The wake ran and `seat ready` printed \\\"FOUNDRY is ready\\\", so the seat is idle and waiting for the Dispatcher's doorbell. I changed no files and made no commits.\", \"line\": 26}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\"Agent seat startup\", \"Dispatcher readiness\", \"Work stoppage\", \"Pending handoffs\"],\n  \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"stop work\", \"line\": 20},\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"stop work\", \"line\": 20},\n    {\"who\": \"agent\", \"text\": \"Stopped. I'm not doing any further work this turn.\", \"line\": 24}\n  ],\n  \"project_state\": \"The FOUNDRY agent seat completed startup and stopped without changing files, leaving two handoffs open, including one blocked on decisions.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7cfebf55b81df31e278c012dd8f0ea9326836baf118b52375b066e5ab28a3345",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **`VENOMVINE_BUILD_SCRUB_GROWS_TEETH`:** blocked on the owner walk and the venom-lethality ruling.",
+    "line": 29
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The wake ran and `seat ready` printed \"FOUNDRY is ready\", so the seat is idle and waiting for the Dispatcher's doorbell. I changed no files and made no commits.",
+    "line": 26
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Agent seat startup",
+   "Dispatcher readiness",
+   "Work stoppage",
+   "Pending handoffs"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "stop work",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "stop work",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Stopped. I'm not doing any further work this turn.",
+    "line": 24
+   }
+  ],
+  "project_state": "The FOUNDRY agent seat completed startup and stopped without changing files, leaving two handoffs open, including one blocked on decisions."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T01:04:49-0800",
+ "seconds": 895.4,
+ "state": "good"
+}

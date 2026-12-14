@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-03-0910-c0de22d6",
+ "record_path": "conversations/2026-11-03-0910-c0de22d6.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T01:49:53-0800",
+   "seconds": 897.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "fc169d54769fcb02f011e4d4e96d7d8e01856fe52940a6ef082ad29ff0b0387d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I filed the robocopy retry trap as a lesson and pushed it as `74e95c1b663f`.\", \"line\": 49},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"That copy had hung: 0.28 s of CPU in 3 h 47 min and only 32 MB copied.\", \"line\": 47},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I stopped it at about 09:11Z.\", \"line\": 47}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Agent seat incident recovery\",\n    \"Conductor restart blockage\",\n    \"Hung USB backup\",\n    \"Robocopy retry limits\",\n    \"Automatic incident closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793696997]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've acknowledged incident seats-20261102012009. It isn't closed yet, and once its signals stay quiet it will close itself.\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The window should now be able to restart at its next safe stopping point. I haven't checked yet that the alarm has gone quiet.\",\n      \"line\": 47\n    }\n  ],\n  \"project_state\": \"The agent pipeline was recovering from a stalled backup that blocked a Conductor restart; the process was stopped and the incident acknowledged, but recovery and closure remained unverified.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5fb9c09199df577200d3aa8c7bc30655a599f0bc36a98777262376fe2bb30763",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I filed the robocopy retry trap as a lesson and pushed it as `74e95c1b663f`.",
+    "line": 49
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "That copy had hung: 0.28 s of CPU in 3 h 47 min and only 32 MB copied.",
+    "line": 47
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I stopped it at about 09:11Z.",
+    "line": 47
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Agent seat incident recovery",
+   "Conductor restart blockage",
+   "Hung USB backup",
+   "Robocopy retry limits",
+   "Automatic incident closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793696997]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've acknowledged incident seats-20261102012009. It isn't closed yet, and once its signals stay quiet it will close itself.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "The window should now be able to restart at its next safe stopping point. I haven't checked yet that the alarm has gone quiet.",
+    "line": 47
+   }
+  ],
+  "project_state": "The agent pipeline was recovering from a stalled backup that blocked a Conductor restart; the process was stopped and the incident acknowledged, but recovery and closure remained unverified."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T01:49:53-0800",
+ "seconds": 897.3,
+ "state": "good"
+}
