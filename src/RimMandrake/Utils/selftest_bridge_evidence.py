@@ -28,6 +28,32 @@ def rows():
         return [json.loads(l) for l in fh if l.strip()]
 
 
+# Pure reads whose Description begins "Read ..." rather than READ ONLY (bridge code review 2026-12-13,
+# read-tools-refused-as-mutations): each was refused as a mutation on a driver crossing or an INDETERMINATE marker.
+NAMED_READS = frozenset(("jawa/pawn_stats", "jawa/thing_stats", "jawa/room_get", "jawa/projectile_damage",
+                         "jawa/manhunter_preview", "jawa/glow_at", "jawa/thing_ambient_temp", "deepfire/glow_at",
+                         "deepfire/comp_coats"))
+
+
+def companion_reads():
+    """-> (tools whose C# Description begins READ ONLY by scene.py's rule, every companion tool name)."""
+    import glob
+    import re
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import scene
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bridgetools", "JawaBench.BridgeTools", "*.cs")
+    pat = re.compile(r'\[Tool\(\s*"([^"]+)"\s*,\s*Description\s*=\s*((?:"(?:[^"\\]|\\.)*"\s*\+?\s*)+)', re.S)
+    declared, names = set(), set()
+    for f in glob.glob(src):
+        with open(f, encoding="utf-8") as fh:
+            for m in pat.finditer(fh.read()):
+                desc = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
+                names.add(m.group(1))
+                if scene._read_only({"name": m.group(1), "description": desc}):
+                    declared.add(m.group(1))
+    return declared, names
+
+
 def case(name, cond, detail=""):
     print("%-4s %s %s" % ("ok" if cond else "FAIL", name, detail))
     return bool(cond)
@@ -93,6 +119,14 @@ def main():
     reads = ("jawa/map_info", "jawa/thing_graphic", "jawa/thing_explain")
     good.append(case("the map/thing reads a live proof needs pass the read-only guard; a mutation does not",
                      all(b.looks_read_only(t) for t in reads) and not b.looks_read_only("jawa/destroy_batch"), reads))
+
+    declared, named = companion_reads()
+    missed = sorted(t for t in declared | NAMED_READS if not b.looks_read_only(t))
+    stale = sorted(t for t in C.READ_ONLY_TOOLS if t not in named)
+    good.append(case("every companion tool whose C# Description begins READ ONLY (scene.py's decider), and the named "
+                     "reads with a plain 'Read ...' description, pass the read-only guard; every READ_ONLY_TOOLS name "
+                     "is a companion tool", len(declared) > 10 and not missed and not stale,
+                     "declared %d, missed %s, stale %s" % (len(declared), missed, stale)))
 
     sc = {"type": "HarmonyLib.Harmony", "method": "HasAnyPatches", "args": "x"}
     good.append(case("a static_call is a mutation unless declared, and declared only for a reviewed pair",

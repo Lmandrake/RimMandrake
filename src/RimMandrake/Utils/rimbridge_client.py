@@ -10,7 +10,7 @@ This module deliberately does NOT enforce read-only - it cannot, because the
 bridge decides what a tool does, not us - so the discipline is yours:
 
   SAFE   rimbridge/ping, get_bridge_status, list_capabilities, list_logs,
-         rimworld/get_game_info, list_*, get_*, search_debug_actions
+         rimworld/get_game_info, list_*, get_* (never the *_debug_action* discovery tools: see below)
   NEVER  rimworld/execute_debug_action, spawn_thing, save_game, load_game,
          set_*, rimbridge/run_lua, run_script - these mutate or destroy state
 
@@ -72,8 +72,7 @@ USAGE
 =====
     python rimbridge_client.py --list-tools
     python rimbridge_client.py --call rimbridge/get_bridge_status
-    python rimbridge_client.py --call rimworld/search_debug_actions \
-        --json '{"query": "pawn", "limit": 50}'
+    python rimbridge_client.py --call jawa/map_info
 
     from rimbridge_client import RimBridge, discover_from_log
     host, port, token = discover_from_log()
@@ -880,9 +879,23 @@ RUN_TOOLS = ("jawa/run_until", "jawa/scene_slice")
 # pawn_get, flowworks_excavation_report and flowworks_excavation_rect only read (PawnSnapshot; the excavation component's
 # getters; "Never mutates anything" in JawaBenchFlowWorksPulseTools): BATCHREADS_BUILD_ROUND_TRIP_CUT's live proof compares
 # them with their batch twins, which must not be refused as mutations when an earlier call is INDETERMINATE.
+# The rest are the companion tools whose C# Description begins READ ONLY (scene.py's decider) and the pure reads whose
+# Description begins "Read ..."; missing here, each was refused as a mutation on a driver crossing or an INDETERMINATE
+# marker and the CLI exited 3 (bridge code review 2026-12-13, read-tools-refused-as-mutations).
+# selftest_bridge_evidence.py fails when a READ ONLY companion tool is missing here or a name here is no companion tool.
+# jawa/thing_read and jawa/comp_read are left out on purpose: they run caller-chosen getters.
 READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/running_mods", "jawa/map_info", "jawa/thing_graphic",
                    "jawa/thing_explain", "jawa/texture_memory", "jawa/pawn_get", "jawa/flowworks_excavation_report",
-                   "jawa/flowworks_excavation_rect")
+                   "jawa/flowworks_excavation_rect",
+                   "jawa/animal_trainable_visibility", "jawa/cell_draw_census", "jawa/colonists_every_map",
+                   "jawa/faction_ideo_get", "jawa/flowworks_engine_state", "jawa/flowworks_pit_report",
+                   "jawa/harmony_patches", "jawa/letter_list", "jawa/load_stall_probe", "jawa/pawn_render_nodes",
+                   "jawa/read_paths", "jawa/research_availability", "jawa/shade_probe", "jawa/shadegrid_read",
+                   "jawa/startup_types", "jawa/storyteller_comps", "jawa/texture_export", "jawa/time_clock",
+                   "jawa/time_date_at", "jawa/time_perf", "jawa/type_probe",
+                   "jawa/pawn_stats", "jawa/thing_stats", "jawa/room_get", "jawa/projectile_damage",
+                   "jawa/manhunter_preview", "jawa/glow_at", "jawa/thing_ambient_temp", "deepfire/glow_at",
+                   "deepfire/comp_coats")
 # jawa/static_call runs ANY static method, so it is mutating by default. These (type, method) pairs are reviewed getters:
 # a caller that declares its call read-only (CLI --read-only-static, live_def_check._bridge(read_only_static=True)) passes
 # the guard for these and only these. TIDAL_LOCK_FIX_PRESET_NAME_WAS_MISSING's readback was refused as not read-only on
