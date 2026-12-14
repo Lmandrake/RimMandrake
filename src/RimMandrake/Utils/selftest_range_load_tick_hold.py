@@ -29,7 +29,7 @@ class Session:
         self.load_fault, self.set_reply, self.revert_reply = load_fault, set_reply, revert_reply
 
     def _call(self, tool, **args):
-        self.log.append(('call', tool, args.get('action'), args.get('field'), 'driver' in args))
+        self.log.append(('call', tool, args.get('action'), args.get('field'), 'driver' in args, args.get('value')))
         if args.get('action') == 'set':
             return self.set_reply or dict(success=True)
         if args.get('action') == 'revert':
@@ -54,7 +54,9 @@ def main():
     kinds = [e[0] if e[0] != 'call' else e[2] for e in s.log]
     check('hold written before the load, reverted after the settle', kinds == ['set', 'set', 'load', 'settle', 'revert'], kinds)
     check('the hold is standalone (no session driver)', not any(e[0] == 'call' and e[4] for e in s.log), s.log)
-    check('both held fields written', [e[3] for e in s.log if e[0] == 'call' and e[2] == 'set'] == ['contactVenomEnabled', 'sleeperEnabled'])
+    writes = [(e[3], e[5]) for e in s.log if e[0] == 'call' and e[2] == 'set']
+    check('both held fields disabled for the load tick',
+          writes == [('contactVenomEnabled', 'False'), ('sleeperEnabled', 'False')], writes)
 
     s = Session()
     L.guard_load_tick(s, ROWS)
