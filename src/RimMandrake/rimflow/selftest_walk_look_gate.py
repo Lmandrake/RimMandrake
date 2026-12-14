@@ -368,6 +368,13 @@ def t_a_walk_look_takes_a_freed_game_first():
         "walk_look_unit": lambda mod, game, seat: (0, "STARTED u1", "u1")})
     check("a-walk-look-takes-a-freed-game-first: the look starts on the game it was given, read once",
           look1.get("decision") == "live" and st["mods"]["Ignition"].get("walk_look_unit", {}).get("game") == "a", look1)
+    pre_look = {"mod": "PreMod", "stage": "pre_human", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "kp"}
+    his_look = {"mod": "HisMod", "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "kh"}
+    A.walk_looks_first({"game_instances": ["a"]}, {"mods": {"PreMod": {}, "HisMod": {}}}, [pre_look, his_look],
+                       ["PreMod", "HisMod"], {"pick_game": first_free})
+    check("a-walk-look-takes-a-freed-game-first: his_walk picks before pre_human even when pre_human appears first",
+          his_look.get("walk_look_pick", (None,))[0] == "a" and pre_look.get("walk_look_pick", ("x",))[0] is None,
+          (pre_look, his_look))
 
 
 def t_a_not_ready_look_sends_its_faults_to_the_builder():
