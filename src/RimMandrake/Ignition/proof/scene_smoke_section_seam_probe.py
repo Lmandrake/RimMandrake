@@ -72,6 +72,16 @@ def smoke_rows(s, rect):
     return out
 
 
+def section_layers(s, rect):
+    """-> each drawing section over rect with Ignition's smoke layer: dirty state and sub-meshes (READ-ONLY jawa/section_layers,
+    third run: is a neighbour section's smoke mesh built and finalized when the texture capture leaves it out?)."""
+    x, z, w, h = rect
+    try:
+        return json.loads(json.dumps(reply_of(s.raw("jawa/section_layers", x=x, z=z, w=w, h=h, layer="RMSmoke")), default=str))
+    except scene.Refused as e:          # a companion without the tool: the run goes on, the reading says why
+        return {"could_not_look": str(e)[:300]}
+
+
 def frame_capture(s, rect, path):
     x, z, w, h = rect
     r = reply_of(s.raw("jawa/artboard_capture", x=x, z=z, w=w, h=h, ppc=32, path=path, target="frame", frames=4))
@@ -91,7 +101,9 @@ with scene.open(GAME, contract=probe, needs={"mods": ["Ignition"], "map": STAGE,
             if t > played:
                 s.run(until=t - played, limit=t - played + 60)
                 played = t
+            before = section_layers(s, rect)
             shot = s.shot(rect, name="%s_t%d_texture" % (key, t))
+            after = section_layers(s, rect)
             fpath = os.path.join(s.run_dir, "%s_t%d_frame.png" % (key, t))
             frame = frame_capture(s, rect, fpath)
             # the separating pair (2nd run): the same tick's texture again AFTER the game's own frame looked at the rect
@@ -101,7 +113,8 @@ with scene.open(GAME, contract=probe, needs={"mods": ["Ignition"], "map": STAGE,
             moved = (rect[0] + 8, rect[1], rect[2], rect[3])
             shifted = s.shot(moved, name="%s_t%d_texture_moved" % (key, t))
             rows[t] = {"tick": shot.tick, "texture": shot.path, "frame": frame, "texture_after_frame": again.path,
-                       "texture_moved": shifted.path, "moved_rect": moved, "smokeHead": smoke_rows(s, rect)}
+                       "texture_moved": shifted.path, "moved_rect": moved, "smokeHead": smoke_rows(s, rect),
+                       "sections_before_texture": before, "sections_after_texture": after}
             s.focus(AWAY)
         out["blasts"][key] = {"at": at, "rect": rect, "rows": rows}
     with open(os.path.join(s.run_dir, "probe.json"), "w") as f:

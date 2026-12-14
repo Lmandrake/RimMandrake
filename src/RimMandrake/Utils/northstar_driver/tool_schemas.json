@@ -2955,6 +2955,17 @@
    "parameters": [],
    "required": []
   },
+  "jawa/section_layers": {
+   "parameters": [
+    "h",
+    "layer",
+    "w",
+    "x",
+    "z"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/select_things": {
    "parameters": [
     "action",
