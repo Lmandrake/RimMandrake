@@ -6,7 +6,7 @@
 // in time and washes off sooner in rain or water. It harms nobody."
 // The game side (Game/Soot.cs) asks RM_SootKernel which things and cells take soot and how dark, keeps the paint each
 // sooted thing had in RM_SootBook, and asks RM_PawnSootKernel who is sooted, for how long and when it washes off. Each
-// decision tested here is the shipped one; the zero-harm case reads the shipped HediffDef.
+// decision tested here is the shipped one; the paint contrast and zero-harm cases read the shipped Defs.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -21,7 +21,7 @@ namespace RimMandrake.Ignition.SelfTest
         private const int LongestPawnSootTicks = 2 * 60000;
         private const string Prev = "Paint_Blue", Smudged = RM_SootKernel.SmudgedColor, Charred = RM_SootKernel.CharredColor;
 
-        /// <summary>The folder of the shipped Defs (Program's --defs), for the zero-harm read of the soot HediffDef.</summary>
+        /// <summary>The folder of the shipped Defs (Program's --defs), for the soot ColorDef and HediffDef checks.</summary>
         public static string DefsDir;
 
         private static List<BlastCell> Reach(int cx, int cy, double r, HashSet<(int, int)> walls) =>
@@ -69,6 +69,27 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 TestRunner.AssertTrue(charred > 0 && smudged > 0, $"both darknesses show on open ground (charred {charred}, smudged {smudged})");
                 Console.WriteLine($"  soot/strongest_at_the_centre: radius 6 open ground: {charred} charred cells, {smudged} smudged cells");
+            });
+            t.RunCase("soot/shipped_charred_paint_is_darker_than_smudged", () =>
+            {
+                string file = DefsDir == null ? null : Path.Combine(DefsDir, "ColorDefs", "RM_Ignition_Soot.xml");
+                TestRunner.AssertTrue(file != null && File.Exists(file), $"the shipped soot ColorDefs are there ({file ?? "no --defs"})");
+                var doc = new XmlDocument();
+                doc.Load(file);
+
+                int[] ReadRgb(string name)
+                {
+                    var color = doc.SelectSingleNode($"/Defs/ColorDef[defName='{name}']/color");
+                    TestRunner.AssertTrue(color != null, $"ColorDef {name} has a shipped color");
+                    var channels = color.InnerText.Trim().Trim('(', ')').Split(',');
+                    TestRunner.AssertTrue(channels.Length == 3 || channels.Length == 4, $"ColorDef {name} has RGB channels");
+                    return Array.ConvertAll(channels, int.Parse);
+                }
+
+                int[] charred = ReadRgb(Charred);
+                int[] smudged = ReadRgb(Smudged);
+                TestRunner.AssertTrue(smudged[0] > charred[0] && smudged[1] > charred[1] && smudged[2] > charred[2],
+                    $"the smudge ({string.Join(", ", smudged)}) is lighter than char ({string.Join(", ", charred)})");
             });
             t.RunCase("soot/walls_and_doors_take_soot_on_the_blast_side", () =>
             {
