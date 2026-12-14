@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797208227.348988,
+ "last_act_at": 1797229999.4062104,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -47,6 +47,14 @@
    "date": "2026-12-13",
    "mod": "FeverWood",
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  "FlowWorks": {
+   "act": "ct_001013",
+   "at_pacific": "2026-12-13 10:33:19 PM PST",
+   "control": true,
+   "date": "2026-12-13",
+   "mod": "FlowWorks",
+   "said": "Conductor: after his stop of the duplicate FlowWorks walk look the tick read 'the walk look of FlowWorks waits for a free game' while the fix run of the first look's 119 faults (rm-gemini-job-eebdd40b) is still live: no new start on FlowWorks until that fix item closes; the running fix run is not stopped. End: the item closes (the tick reads it), or worker 1797229410 lands the gate that makes this switch unnecessary."
   },
   "GelatinousSlime": {
    "act": "ct_001011",
@@ -90,10 +98,10 @@
    "store": true
   }
  },
- "rev": 1012,
+ "rev": 1013,
  "schema": 1,
- "sent_at": 1797208824.0913625,
- "sent_at_utc": "2026-12-14T00:40:24Z",
+ "sent_at": 1797230434.8971567,
+ "sent_at_utc": "2026-12-14T06:40:34Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -874,6 +882,16 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  {
+   "act": "ct_001013",
+   "at_pacific": "2026-12-13 10:33:19 PM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "Please stop the redundant game that is looking at what is already known flawed.",
+   "scope": "mod:FlowWorks",
+   "until": null,
+   "why": "Conductor: after his stop of the duplicate FlowWorks walk look the tick read 'the walk look of FlowWorks waits for a free game' while the fix run of the first look's 119 faults (rm-gemini-job-eebdd40b) is still live: no new start on FlowWorks until that fix item closes; the running fix run is not stopped. End: the item closes (the tick reads it), or worker 1797229410 lands the gate that makes this switch unnecessary."
   },
   {
    "act": "ct_001011",
