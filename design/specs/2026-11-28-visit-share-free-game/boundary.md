@@ -31,6 +31,11 @@ only.
 - **decided-checks-never-shared.** a share never holds a check with a PASS or FAIL row of this visit, a check that the
   test lane takes by its own script, or a full-list check on a game other than ArchBig. With fewer than two such
   checks, the driver keeps them (a share would run the same check twice).
+- **range-visits-share-only-on-the-range-game.** a check whose command visits the mod's saved range
+  (`range_live.py visit`) goes to a share only on the game named by the range's COMPLETE rehearsal
+  (`version/range_rehearsal.json`): the visit reads that game's original save bytes and refuses on any other game before
+  a live call. Measured 2026-12-13: LeaningScrub visit 1's range was INCOMPLETE on Steve1; a share was deployed and
+  launched on ArchBig for two such checks and wrote two COULD NOT LOOK rows.
 - **one-share-per-game-per-visit.** an automatic share runs at most once per game per visit, so a share that dies does
   not relaunch on every tick. A voided share leaves the book (`run_void`), so a system failure spends nothing.
 - **off-switch-and-writers.** no share when `ingame_share` is not true, when a run that is not an in-game driver is live

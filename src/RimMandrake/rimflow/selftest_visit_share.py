@@ -365,13 +365,54 @@ def t_no_share_deploy_at_the_load_line():
                       "nothing (go=%s)" % go)
 
 
+def t_range_visits_share_only_on_the_range_game():
+    """A check whose command is a saved-range visit (`range_live.py visit`) runs only on the game that holds the
+    range's COMPLETE rehearsal: the visit reads that game's original save bytes. Measured 2026-12-13 8:45 PM PST:
+    LeaningScrub visit 1's range was INCOMPLETE on Steve1, and a share on ArchBig was launched and deployed for
+    sc_wind_audio and sc_working_wind; both refused at once (range_live visit rc 2, UNRUN), the share spent a launch
+    and a deploy for two COULD NOT LOOK rows. add_share_facts reads the range checks and the range's host;
+    share_checks gives a range check only to that host."""
+    import json
+    root = tempfile.mkdtemp(prefix="visit_share_range_", dir=ROOT)
+    os.makedirs(os.path.join(M.mod_dir(root, F), M.INGAME_DIR, "visit_14"))
+    open(os.path.join(M.mod_dir(root, F), M.INGAME_DIR, "visit_14", "rows.jsonl"), "w").close()
+    rv = "python3 src/RimMandrake/Utils/range_live.py visit %s --game <free-game> --scene s" % F
+    with open(os.path.join(M.mod_dir(root, F), "version", "test_table.json"), "w") as fh:
+        json.dump({"tests": {"sc_r1": {"command": rv}, "sc_r2": {"command": rv}, "sc_x": {"command": "python3 x.py"}}},
+                  fh)
+    f = MD.add_share_facts(root, F, {"visit": 14})
+    check(f.get("range_visit") == ["sc_r1", "sc_r2"] and f.get("range_host") is None,
+          "range-visits-share-only-on-the-range-game: no range record -> the range checks are read, no host (%s, %s)"
+          % (f.get("range_visit"), f.get("range_host")))
+    rr = os.path.join(M.mod_dir(root, F), "version", "range_rehearsal.json")
+    for state, game, want in (("INCOMPLETE", "ArchSmall", None), ("COMPLETE", "Steve1", "Steve1"),
+                              ("COMPLETE", "ArchSmall", "ArchSmall")):
+        with open(rr, "w") as fh:
+            json.dump({"state": state, "game": game}, fh)
+        got = MD.add_share_facts(root, F, {"visit": 14}).get("range_host")
+        check(got == want, "range-visits-share-only-on-the-range-game: a %s range on %s -> host %s (got %s)"
+              % (state, game, want, got))
+    run = ["sc_a", "sc_b", "sc_r1", "sc_r2"]
+    for host, want in ((None, None), ("Steve1", None), ("ArchSmall", ["sc_r1", "sc_r2"])):
+        go, row, _ = decide(f=facts(to_run=run, visit_decided=[], lane_scripts=[], full_list=[],
+                                    range_visit=["sc_r1", "sc_r2"], range_host=host))
+        sh = (row.get("share") or {}).get("checks")
+        if want is None:
+            check(not set(sh or []) & {"sc_r1", "sc_r2"} and (sh or "range" in (row.get("why") or "")),
+                  "range-visits-share-only-on-the-range-game: range on %s -> ArchSmall's share holds no range check "
+                  "(go=%s, %s, why %s)" % (host, go, sh, row.get("why")))
+        else:
+            check(go is True and sh == want, "range-visits-share-only-on-the-range-game: range COMPLETE on ArchSmall "
+                  "-> its share takes the range checks (go=%s, %s, why %s)" % (go, sh, row.get("why")))
+
+
 def main():
     for t in (t_a_free_game_takes_undecided_checks, t_no_free_game_no_share, t_decided_checks_never_shared,
               t_decided_checks_never_shared_from_the_visit_rows, t_one_share_per_game_per_visit,
               t_off_switch_and_writers, t_the_share_launches_with_its_checks, t_the_share_deploys_its_game_first,
               t_the_share_brief_bounds_the_run, t_launch_mod_runs_the_share_beside_its_driver,
               t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run,
-              t_no_share_deploy_at_the_load_line):
+              t_no_share_deploy_at_the_load_line, t_range_visits_share_only_on_the_range_game):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a raise is that promise's FAIL, the others still run

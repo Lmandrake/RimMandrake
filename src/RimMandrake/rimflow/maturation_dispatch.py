@@ -1782,6 +1782,9 @@ def add_ingame(root, mod, f, runs):
     return f
 
 
+RANGE_VISIT = "range_live.py visit "     # a test-table command that visits the mod's saved range
+
+
 def add_share_facts(root, mod, f):
     """visit_decided: the checks with a PASS or FAIL row of the open visit that is not spoiled (live_kinds.spoiled);
     lane_scripts: the checks whose testq block sends them by their own script to the test lane (the visit feed takes
@@ -1797,6 +1800,13 @@ def add_share_facts(root, mod, f):
             raise ValueError("version/test_table.json: %s" % terr)
         f["lane_scripts"] = sorted(k for k, t in ((tt or {}).get("tests") or {}).items() if isinstance(t, dict)
                                    and isinstance(t.get("testq"), dict) and isinstance(t["testq"].get("check"), dict))
+        # a saved-range visit reads the original save bytes on the game that rehearsed the range COMPLETE; on any other
+        # game range_live.py visit refuses before a live call (LeaningScrub visit 1, 2026-12-13: a share deployed and
+        # launched on ArchBig while the range was INCOMPLETE on Steve1, for two COULD NOT LOOK rows)
+        f["range_visit"] = sorted(k for k, t in ((tt or {}).get("tests") or {}).items() if isinstance(t, dict)
+                                  and RANGE_VISIT in str(t.get("command") or ""))
+        rr, _ = M.read_json(root, mod, "version/range_rehearsal.json")
+        f["range_host"] = (rr.get("game") or None) if isinstance(rr, dict) and rr.get("state") == "COMPLETE" else None
     except Exception as e:      # noqa: BLE001  could not look: no share is decided on it, and the row says why
         f.pop("visit_decided", None)
         f["share_facts_error"] = "%s: %s" % (type(e).__name__, e)
@@ -6266,17 +6276,23 @@ SHARE_MIN_CHECKS = 2    # with one undecided check the live driver keeps it: a s
 def share_checks(f, s, vid, game):
     """-> (the checks a share run on GAME takes, None) or (None, why none). The candidates are the visit's checks to run
     (to_run, in order) with no PASS or FAIL row of this visit (visit_decided), less those the test lane takes by their
-    own script (lane_scripts), those his full list needs when GAME is not ArchBig (full_list), and those an earlier share
-    of this visit holds. The share takes the last half of them: the driver walks to_run from its start."""
+    own script (lane_scripts), those his full list needs when GAME is not ArchBig (full_list), the saved-range visits
+    (range_visit) when the range is not COMPLETE on GAME (range_host), and those an earlier share of this visit holds. The share takes the last half of them: the driver walks to_run from its start."""
     run, done = f.get("to_run"), f.get("visit_decided")
     if not isinstance(run, list) or not isinstance(done, list):
         return None, "could not look at the visit's checks or rows (%s)" % (f.get("share_facts_error") or "not read")
     held = {c for x in s.get("ingame_share") or [] if x.get("visit_id") == vid for c in x.get("checks") or []}
     skip = set(done) | set(f.get("lane_scripts") or []) | held | (set(f.get("full_list") or []) if game != "a" else set())
+    off_range = []
+    if f.get("range_host") != _GN.show(game):     # the saved range is not COMPLETE on this game: its visits refuse here
+        off_range = [k for k in run if k in set(f.get("range_visit") or []) and k not in skip]
+        skip |= set(off_range)
     cands = [k for k in run if k not in skip]
     if len(cands) < SHARE_MIN_CHECKS:
-        return None, "%d undecided check(s) %s could run: the driver keeps %s" % (
-            len(cands), _GN.show(game), "it" if len(cands) == 1 else "them")
+        return None, "%d undecided check(s) %s could run: the driver keeps %s%s" % (
+            len(cands), _GN.show(game), "it" if len(cands) == 1 else "them",
+            "; %d saved-range check(s) need the range COMPLETE on %s (it is on %s)" % (
+                len(off_range), _GN.show(game), f.get("range_host") or "no game") if off_range else "")
     return cands[-(len(cands) // 2):], None
 
 
