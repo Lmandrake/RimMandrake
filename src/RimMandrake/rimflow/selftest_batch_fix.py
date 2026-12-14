@@ -194,13 +194,30 @@ def t_an_open_visits_newer_row_outranks_an_older_early_row():
     put(root, C + "version/in_game/visit_2/rows.jsonl", lines([
         row("c1", at="2026-12-13T17:02:06-08:00", outcome="SUCCESS"),
         row("c2", at="2026-12-13T17:03:00-08:00", outcome="SUCCESS")]))
-    # The exit reads visit 2, while the UNRUN reader reads the latest visit.
+    save = os.path.join(root, "saves/w.rws")
+    put(root, C + "version/in_game/visit_2/SUMMARY.md",
+        "# visit 2\n\n## Exit\n```\ningame_rows: {c1: pass, c2: pass, c3: pass}\nstrange_open: 0\nsavegame: %s\n"
+        "exit_met: true\n```\n" % save)
+    put(root, C + "version/in_game/visit_2/strange.jsonl", "")
+    # The exit reads visit 2 (carried_rows and read_ingame_exit), while the UNRUN reader reads the latest visit.
     got = {n: {t: r["verdict"] for t, r in M.BM.carried_rows(root, MOD, n).items()} for n in (2, None)}
+    put(root, C + "version/in_game/early_rows.jsonl", lines([
+        row("c1", "FAIL", before_visit=3, at="2026-12-13T18:02:06Z", **{"class": "HARNESS"}),
+        row("c2", "FAIL", before_visit=3, at="2026-12-13T18:00:00-08:00")]))
+    put(root, C + "version/in_game/visit_2/rows.jsonl", lines([
+        row("c1", at="2026-12-13T17:02:06-08:00"),
+        row("c2", at="2026-12-13T17:03:00-08:00")]))
+    ex_timed = M.read_ingame_exit(root, MOD, 2)
     put(root, C + "version/in_game/early_rows.jsonl", lines([
         row("c1", "FAIL", before_visit=3, at="unreadable")]))
     fallback = {n: M.BM.carried_rows(root, MOD, n)["c1"]["verdict"] for n in (2, None)}
+    ex_fb = (M.read_ingame_exit(root, MOD, 2).get("rows") or {}).get("c1")
     return (all(g["c1"] == "PASS" and g["c2"] == "FAIL" for g in got.values())
-            and all(v == "FAIL" for v in fallback.values()), (got, fallback))
+            and (ex_timed.get("rows") or {}).get("c1") == "PASS"
+            and (ex_timed.get("lines") or {}).get("c1", {}).get("count") == "pass"
+            and (ex_timed.get("rows") or {}).get("c2") == "FAIL"
+            and all(v == "FAIL" for v in fallback.values()) and ex_fb == "FAIL",
+            (got, ex_timed.get("rows"), ex_timed.get("lines"), fallback, ex_fb))
 
 
 def t_a_closed_visits_newer_row_keeps_outranking_an_older_early_row():
@@ -238,14 +255,15 @@ def t_a_closed_visits_newer_row_keeps_outranking_an_older_early_row():
     # 4. Unreadable timestamp keeps the old order.
     put(root, C + "version/in_game/early_rows.jsonl", lines([row("c1", "FAIL", before_visit=3, at="unreadable")]))
     fb = M.BM.carried_rows(root, MOD, None)["c1"]["verdict"]
+    ex_v3_fb = (M.read_ingame_exit(root, MOD, 3).get("rows") or {}).get("c1")
     ok = (at_pre["c1"] == "PASS" and at_pre["c2"] == "FAIL"
           and all(g["c1"] == "PASS" and g["c2"] == "FAIL" for g in at_v3.values())
           and rb_v3["c1"] == "PASS" and rb_v3["c2"] == "FAIL"
           and ex_v3_both.get("rows", {}).get("c1") == "PASS"
           and ex_v3_both.get("rows", {}).get("c2") == "FAIL"
           and ex_v3_old_only.get("state") == "absent"
-          and fb == "FAIL")
-    return ok, (at_pre, at_v3, rb_v3, ex_v3_both.get("rows"), ex_v3_old_only.get("state"), fb)
+          and fb == "FAIL" and ex_v3_fb == "FAIL")
+    return ok, (at_pre, at_v3, rb_v3, ex_v3_both.get("rows"), ex_v3_old_only.get("state"), fb, ex_v3_fb)
 
 
 def t_a_met_exit_waits_on_the_open_set():
