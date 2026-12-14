@@ -736,11 +736,12 @@ def t_a_fix_run_that_landed_no_fix_is_run_again_not_looked_at():
     commit(root, "a change of the build that is not the fix")
     cfg = {"max_live": 2, "launch_tries": 3, "steward_cap_tokens": 1000, "fix_cap_tokens": 1000}
 
-    def at(end, tries=1, same=False):
-        s = {"steward": {key: {"item": "FIX_ITEM", "unit": "rm-gemini-job-1", "whole_job": True, "failed": None,
-                               "tries": tries, "filed": True}}}
-        f = {"live_units": [], "whole_live": [], "whole_queued": [],
-             "whole_by_item": {"FIX_ITEM": dict({"item": "FIX_ITEM", "state": "whole_returned"}, **end)}}
+    def at(end, tries=1, same=False, launch_failure=None):
+        s = {"steward": {key: {"item": "FIX_ITEM", "unit": None if launch_failure else "rm-gemini-job-1",
+                               "whole_job": True, "failed": launch_failure, "tries": tries, "filed": True}}}
+        f = {"live_units": [], "whole_live": [], "whole_queued": [], "whole_by_item": {}}
+        if end is not None:
+            f["whole_by_item"]["FIX_ITEM"] = dict({"item": "FIX_ITEM", "state": "whole_returned"}, **end)
         row = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
         with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
             A._route(same or root, {}, s, f, row, VER, lambda m: None, lambda m: True, lambda *a, **k: [],
@@ -760,6 +761,17 @@ def t_a_fix_run_that_landed_no_fix_is_run_again_not_looked_at():
           "Conductor under launch_tries, its cause in the line, and still starts no look",
           row.get("aut") == "steward" and gate and not gate[0] and gate[1][0] == "steward_spent"
           and "Argument list too long" in gate[1][1] and "clear" in gate[1][1], (row, gate))
+    launch_failure = "systemd-run did not answer"
+    for tries in (1, 3):
+        row, gate = at(None, tries=tries, launch_failure=launch_failure)
+        if tries == 1:
+            expected = gate and gate[0] and (row.get("retry_of") or {}).get("item") == "FIX_ITEM"
+        else:
+            expected = gate and not gate[0] and gate[1][0] == "steward_spent" and launch_failure in gate[1][1]
+        check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: failed launch on try %d keeps the original "
+              "fix key after an unrelated build change" % tries,
+              row.get("aut") == "steward" and row.get("steward_key") == key
+              and launch_failure in row.get("fix_unlanded", "") and expected, (row, gate))
     row, gate = at({"outcome": "done", "why": "landed"})
     check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: a fix run that returned done on a changed build "
           "gets the look", row.get("aut") == "autowalklook", row)
