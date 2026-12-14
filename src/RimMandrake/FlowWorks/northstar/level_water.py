@@ -43,6 +43,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import struct
 
 CARDINAL = [(0, 1), (1, 0), (0, -1), (-1, 0)]   # GenAdj.CardinalDirections: N, E, S, W
 WATER = "RM_Fluid_Water"
@@ -307,6 +308,8 @@ def exact_pulse(o):
     """RM_FlowKernel.Pulse with levelExactEnabled: see the module docstring."""
     o.pulse_n += 1
     exact_rain(o)
+    if getattr(o, "film", None) is not None:
+        film_pass(o, o.film)
     seen = set()
     for seed in sorted(o.D, key=lambda c: (c[1], c[0])):
         if seed in seen or not o.exc(seed):
@@ -778,3 +781,187 @@ def fill_in(o, c):
         b["dl"] = pond_dl(o, bid) + take
         remaining -= take
     return remaining
+
+
+# ============================================================================================ the film (sheet) pass
+# RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS. In the game, each pulse runs RM_MapComponent_Sheet.EnginePulse BEFORE the
+# channel solve (RM_MapComponent_Excavation.DoPulse, after the rain): FilmPass wets the ground round every wet canal with
+# ONE thin film and debits the canal what the ground took (RM_FilmMath.Wet), then the sheet kernel's Losses soak, drink and
+# dry every wet square (RM_SheetMath.Losses). A canal beside soaking ground therefore ends each pulse lower than the pure
+# level-water solve says (Steve2 2026-12-14, P2 of prove_flowworks_pulse.py: [2803,2803] and [2101,2101,2101] against
+# [3334,3333] and [2500,2500,2500]). This is the port of that pass, same integer arithmetic, same order.
+#
+# PORTED: the reach (RM_FilmMath.ReachFor / Reach: none when empty or the water stands more than one notch below the
+# ground; 2 squares at half full or more, else 1; 4-way steps over film ground only; each square paid by the canal with
+# the most reach left there, ties to the lower canal cell); the top-up to TargetDl in ascending cell order, rain first on
+# an unroofed square when the oracle rains, then the paying canal (TryTakeDl: at most what that square holds); and the
+# losses, soak then drink then dry, each with its own milli-dL remainder, a dried square forgetting all three
+# (RM_SheetMath.Losses, Compact).
+# NOT PORTED (a scene that brings one in needs it first): temperature (a frozen canal wets nothing; ice tiers), liquids
+# other than water (the oracle's canals are water, or dampen nothing), MaxWetCells, a film square dug or flooded later
+# (HandOverTakenCells), film water deep enough to flow (TargetDl is below retention by construction, so it never does),
+# and pocket rain (rainPocketApproxEnabled lands canal rain inside the solve, after the film reads the canal).
+
+_TICKS_PER_DAY = 60000          # GenDate.TicksPerDay
+_TICKS_PER_HOUR = 2500          # GenDate.TicksPerHour (RM_FilmMath.TicksPerHour)
+
+
+def _cs_const(path, name, default):
+    """A float/int initialiser `name = <number>` from a C# source beside this module's Source folder, or default."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Source", path)
+    try:
+        with open(src, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return default
+    m = re.search(r"\b%s\s*=\s*([0-9.]+)f?\s*[;,]" % re.escape(name), text)
+    return float(m.group(1)) if m else default
+
+
+DL_PER_CM = U // _volume_const("CentimetresPerNotch", 50)            # RM_SheetMath.DlPerCm (200)
+SHEET_DOWN_DL = 2 * DL_PER_CM                                         # RM_SheetMath.Params.SheetDownDl
+FULL_REACH = int(_cs_const("RM_FilmMath.cs", "FullReachSquares", 2))  # RM_FilmMath.FullReachSquares
+MAX_DRY_WALL_DL = U                                                   # RM_FilmMath.MaxDryWallDl: one notch
+RETENTION_CM = _cs_const("Sheet/RM_SheetSettings.cs", "retentionCm", 1.0)
+SOAK_SOIL_CM = _cs_const("Sheet/RM_SheetSettings.cs", "soakCmPerDaySoil", 2.0)
+PULSE_TICKS = int(_cs_const("RimMandrakeFlowWorksMod.cs", "pulseIntervalTicks", 250.0))
+
+
+def _f32(v):
+    return struct.unpack("f", struct.pack("f", v))[0]
+
+
+def soak_milli_per_pulse(cm_per_day, pulse_ticks=PULSE_TICKS):
+    """World.SoakMilliDl as ClassifyCell writes it: Mathf.RoundToInt(soakCm * DlPerCm * 1000f / pulsesPerDay), in float32,
+    half to even (Mathf.RoundToInt is Math.Round)."""
+    ppd = _f32(_TICKS_PER_DAY / _f32(pulse_ticks))
+    return int(round(_f32(_f32(_f32(_f32(cm_per_day) * DL_PER_CM) * 1000.0) / ppd)))
+
+
+def retention_dl(cm=RETENTION_CM):
+    """RM_MapComponent_Sheet.RetentionFromSettings: Math.Max(1, Mathf.RoundToInt(retentionCm * DlPerCm))."""
+    return max(1, int(round(_f32(_f32(cm) * DL_PER_CM))))
+
+
+def target_dl(retention):
+    """RM_FilmMath.TargetDl: just below the held moisture and below SheetDownDl, so the film never flows or stands."""
+    return max(1, min(retention, SHEET_DOWN_DL) - 1)
+
+
+def reach_for(water_dl, cap_dl, frozen=False):
+    """RM_FilmMath.ReachFor."""
+    if frozen or water_dl <= 0 or cap_dl <= 0 or cap_dl - water_dl > MAX_DRY_WALL_DL:
+        return 0
+    return FULL_REACH if water_dl * 2 >= cap_dl else 1
+
+
+def _rate(v, c):
+    if callable(v):
+        return int(v(c))
+    if isinstance(v, dict):
+        return int(v.get(c, 0))
+    return int(v)
+
+
+class FilmGround(object):
+    """The ground round the canals, as the sheet kernel sees it, and the film on it.
+
+    soak_milli / evap_milli / drink_milli: milli-dL a pulse a wet square loses to the ground, the air and a living plant
+    (World.SoakMilliDl, EvapMilliDl, DrinkMilliDl): one number for every square, a {cell: n} dict (absent = 0), or a
+    function of the cell. A square holds a film only where it soaks (RM_FilmMath.Holds: soak > 0) and is not dug, a pond
+    or natural water (those are the engine's: Kind.Receiver / Sink). The default soak is the shipped soil rate at the
+    shipped pulse (2 cm a day, 250 ticks: 1,667). retention_dl: the held moisture (RM_SheetSettings.retentionCm).
+    rain_pulse_ticks: the pulse length that RM_FilmMath.RainDlPerPulse reads when the oracle rains."""
+
+    def __init__(self, soak_milli=None, evap_milli=0, drink_milli=0, retention=None, rain_pulse_ticks=PULSE_TICKS):
+        self.soak_milli = soak_milli_per_pulse(SOAK_SOIL_CM) if soak_milli is None else soak_milli
+        self.evap_milli, self.drink_milli = evap_milli, drink_milli
+        self.target = target_dl(retention_dl() if retention is None else retention)
+        self.rain_pulse_ticks = rain_pulse_ticks
+        self.dl = {}                                   # cell -> film dL (> 0)
+        self.soak_rem, self.drink_rem, self.evap_rem = {}, {}, {}
+        self.taken = self.rained = 0                   # dL the canals paid in; dL rain gave the film
+        self.soaked = self.drunk = self.evaporated = 0  # the exits
+
+    def holds(self, o, c):
+        return o.inb(c) and not o.exc(c) and c not in o.src and _rate(self.soak_milli, c) > 0
+
+
+def _cs_round(v):
+    """C# Math.Round(double): half to even (Python's round)."""
+    return int(round(v))
+
+
+def film_rain_dl(rain_rate, pulse_ticks):
+    """RM_FilmMath.RainDlPerPulse."""
+    if rain_rate <= 0 or pulse_ticks <= 0:
+        return 0
+    return _cs_round(_f32(_f32(_f32(_f32(rain_rate) * 4) * (DL_PER_CM // 10)) * pulse_ticks) / float(_TICKS_PER_HOUR))
+
+
+def film_reach(o, film):
+    """RM_FilmMath.Reach over the wet water canals: [(cell, paying canal, steps)] ascending by cell index."""
+    canals = sorted((c for c in o.D if o.exc(c) and o.W.get(c, 0) > 0 and o.fluid.get(c, WATER) == WATER), key=o.idx)
+    best, rem = {}, {}
+    for k in canals:
+        reach = reach_for(o.W[k], o.D[k] * U)
+        if reach <= 0:
+            continue
+        dist = {k: 0}
+        queue = [k]
+        i = 0
+        while i < len(queue):
+            c = queue[i]
+            i += 1
+            d = dist[c]
+            if d >= reach:
+                continue
+            for dx, dz in CARDINAL:
+                j = (c[0] + dx, c[1] + dz)
+                if j in dist or not film.holds(o, j):
+                    continue
+                dist[j] = d + 1
+                queue.append(j)
+                left = reach - (d + 1)
+                if j not in rem or left > rem[j]:
+                    rem[j] = left
+                    best[j] = (j, k, d + 1)
+    return [best[c] for c in sorted(best, key=o.idx)]
+
+
+def film_pass(o, film):
+    """One pulse of FilmPass then the sheet kernel's Losses (RM_MapComponent_Sheet.EnginePulse), before the solve."""
+    rain = film_rain_dl(o.rain_rate, film.rain_pulse_ticks) if o.rain_on else 0
+    for c, k, _ in film_reach(o, film):
+        lack = film.target - film.dl.get(c, 0)
+        if lack <= 0:
+            continue
+        if rain > 0 and c not in o.roofed:
+            took = min(lack, rain)
+            film.dl[c] = film.dl.get(c, 0) + took
+            film.rained += took
+            lack -= took
+        if lack <= 0:
+            continue
+        got = max(0, min(lack, o.W.get(k, 0)))      # TryTakeDl at the paying canal: at most what it holds
+        if got <= 0:
+            continue
+        o.W[k] -= got
+        film.taken += got
+        film.dl[c] = film.dl.get(c, 0) + got
+    for c in sorted(film.dl, key=o.idx):
+        for rate, rem, exit_ in ((_rate(film.soak_milli, c), film.soak_rem, "soaked"),
+                                 (_rate(film.drink_milli, c), film.drink_rem, "drunk"),
+                                 (_rate(film.evap_milli, c), film.evap_rem, "evaporated")):
+            if rate <= 0:
+                continue
+            acc = rem.get(c, 0) + rate
+            take = min(acc // 1000, film.dl[c])
+            rem[c] = acc % 1000
+            if take > 0:
+                film.dl[c] -= take
+                setattr(film, exit_, getattr(film, exit_) + take)
+        if film.dl[c] <= 0:                          # Compact: a dried square forgets its remainders
+            del film.dl[c]
+            for rem in (film.soak_rem, film.drink_rem, film.evap_rem):
+                rem.pop(c, None)

@@ -568,11 +568,166 @@ def fuzz(n):
           "; ".join(bad[:5]) or "only %d came to rest" % still)
 
 
+# ---------------------------------------------------------------------------------------------- the film (sheet) pass
+# RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS: the game wets the ground round a wet canal with one thin film each pulse,
+# before the flow solve, and debits the canal what the ground took (RM_FilmMath.Wet, then RM_SheetMath's Losses). The
+# oracle ports that pass (level_water.film_pass); these cases hold it.
+
+SOIL_SOAK = 1667   # milli-dL a pulse: 2 cm a day of soil soak (RM_SheetSettings.soakCmPerDaySoil) at the shipped 250-tick pulse
+
+
+def p2_site(film=True, soak=SOIL_SOAK, evap=0, drink=0):
+    """prove_flowworks_pulse.py's P2 site: a painted 1-square WaterShallow pond (cap 2 levels) at the west end of a 1x4
+    D=1 strip, one undug gap square, then a D=4 square; every other square is soil."""
+    src = (100, 100)
+    strip = [(101 + i, 100) for i in range(4)]
+    o = oracle(250, 250, {src: 0}, {0: {"limitless": False, "stock": v.pond_capacity(1),
+                                        "capacity": v.pond_capacity(1), "cells": [src]}},
+               beds={src: v.POND_LEVELS_PER_CELL})
+    for c in strip:
+        o.dig(c, 1)
+    o.dig((106, 100), 4)
+    if film:
+        o.film = lw.FilmGround(soak_milli=soak, evap_milli=evap, drink_milli=drink)
+    return o, strip
+
+
+def film_total(o):
+    """Every dL the film pass can hold or have sent out: dug squares, ponds, the film, and its exits."""
+    f = o.film
+    return total(o) + sum(f.dl.values()) + f.soaked + f.evaporated + f.drunk - f.rained
+
+
+def t_film():
+    # Steve2, 2026-12-14 (the ticket): three natural game pulses on this site read these vectors and stock 1.2101, equal to
+    # jawa/flowworks_pulse's. Hand check: pulse 2 wets 8 soil squares (2 from the half-full first square) to 199 dL =
+    # 1592 dL, then each soaks 1 dL (1667 milli); pulse 3 (reach 1) tops up the 4 bank squares by 4 dL.
+    try:
+        o, strip = p2_site()
+        pred = o.run(strip, 3)
+        stock = o.stock_of(0)
+    except Exception as e:   # the oracle with no film pass: no FilmGround to give it
+        pred, stock = "the oracle refused a film ground: %s: %s" % (type(e).__name__, e), None
+    want = [[5000, 0, 0, 0], [2803, 2803, 0, 0], [2101, 2101, 2101, 0]]
+    check("film P2: the oracle predicts the game's pulses %s" % want, pred == want, str(pred))
+    check("film P2: ... and the pond's stock 1.2101 (it paid 7,899 dL; the strip holds 6,303, the film took 1,596)",
+          stock is not None and abs(stock - 1.2101) < 1e-9, str(stock))
+    if stock is None:
+        return
+    f = o.film
+    check("film P2: 8 soil squares hold a film of 199 dL less their soak (the 4 bank squares topped up again: 197; the "
+          "other 4: 196)", sorted(f.dl.values()) == [196] * 4 + [197] * 4, str(sorted(f.dl.items())))
+    check("film P2: the canal paid exactly what the ground took (1,596 = soaked 24 + film 1,572)",
+          f.taken == 1596 and f.soaked == 24 and sum(f.dl.values()) == 1572, "taken %d soaked %d film %d" % (
+              f.taken, f.soaked, sum(f.dl.values())))
+    # control: no film ground is the old oracle, unchanged (every older scene runs so)
+    o, strip = p2_site(film=False)
+    check("film control: with no film ground the oracle reads the pure level water [3334,3333] / [2500]x3, stock 1.25",
+          o.run(strip, 3) == [[5000, 0, 0, 0], [3334, 3333, 0, 0], [2500, 2500, 2500, 0]] and o.stock_of(0) == 1.25)
+    # reach: a canal under half full wets its bank only; water more than one notch below ground wets nothing
+    o = oracle(20, 20)
+    o.dig((10, 10), 1)
+    o.W[(10, 10)] = U // 2 - 1
+    o.film = lw.FilmGround(soak_milli=1)
+    o.pulse()
+    check("film reach: a D=1 square under half full (4,999 dL) wets its 4 bank squares only",
+          sorted(o.film.dl) == sorted([(9, 10), (11, 10), (10, 9), (10, 11)]), str(sorted(o.film.dl)))
+    o = oracle(20, 20)
+    o.dig((10, 10), 4)
+    o.W[(10, 10)] = 3 * U - 1
+    o.film = lw.FilmGround(soak_milli=1)
+    o.pulse()
+    check("film reach: a D=4 pit with its water just over a notch below ground (29,999 of 40,000) wets nothing",
+          not o.film.dl and o.W[(10, 10)] == 3 * U - 1, str(o.film.dl))
+    o.W[(10, 10)] = 3 * U
+    o.pulse()
+    check("film reach control: the same pit at exactly one notch below ground (30,000) wets 12 squares (reach 2)",
+          len(o.film.dl) == 12, str(len(o.film.dl)))
+    # ground that does not soak (rock, the pond, a dug square) holds no film and passes no reach
+    o = oracle(20, 20)
+    o.dig((10, 10), 1)
+    o.W[(10, 10)] = U
+    rock = {(11, 10), (11, 9), (11, 11), (12, 10)}
+    o.film = lw.FilmGround(soak_milli=lambda c: 0 if c in rock else SOIL_SOAK)
+    o.pulse()
+    check("film reach: rock east of a full canal is never wetted, and the reach does not pass through it",
+          not rock & set(o.film.dl) and (13, 10) not in o.film.dl and (9, 10) in o.film.dl and (8, 10) in o.film.dl,
+          str(sorted(o.film.dl)))
+    # the canal that pays: the one with the most reach left, ties to the lower cell index
+    o = oracle(20, 20)
+    for c in [(5, 10), (9, 10)]:
+        o.dig(c, 1)
+        o.W[c] = U
+    o.dig((8, 10), 1)
+    o.W[(8, 10)] = U // 2 - 1     # reach 1
+    o.film = lw.FilmGround(soak_milli=1)
+    reached = {x[0]: x[1] for x in lw.film_reach(o, o.film)}
+    check("film payer: (7,10) is one step from both (8,10) (reach 1, 0 left) and two from (5,10) (reach 2, 0 left): the "
+          "lower cell pays; (6,10) is paid by (5,10)",
+          reached.get((7, 10)) == (5, 10) and reached.get((6, 10)) == (5, 10), str(reached))
+    check("film payer: (10,10) beside (9,10) (1 left) is paid by (9,10)", reached.get((10, 10)) == (9, 10), str(reached))
+    # losses: soak, drink and dry each carry their own milli-dL remainder; a square that dries forgets them
+    o = oracle(20, 20)
+    o.film = lw.FilmGround(soak_milli=1667, evap_milli=417, drink_milli=500)
+    o.film.dl[(3, 3)] = 10
+    seen = []
+    for _ in range(5):
+        o.pulse()
+        seen.append(o.film.dl.get((3, 3), 0))
+    # soak 1,2,2,1 (1667 a pulse), drink 0,1,0,1 (500), dry 0,0,1,0 (417): 10 -> 9 -> 6 -> 3 -> 1; pulse 5 soaks the
+    # last 1 dL of the 2 it owes
+    check("film losses: soak, drink and dry each carry their own remainder: 10 dL reads 9,6,3,1,0", seen == [9, 6, 3, 1, 0],
+          str(seen))
+    check("film losses: a dried square forgets its remainders", (3, 3) not in o.film.soak_rem and (3, 3) not in o.film.dl)
+    # conservation to the dL every pulse, film on, on the P2 site run long and on random scenes
+    bad = []
+    for seed in range(60):
+        r = random.Random(9100 + seed)
+        w, h = r.randint(4, 10), r.randint(4, 10)
+        src = {(0, z): 0 for z in range(h) if r.random() < 0.5} or {(0, 0): 0}
+        beds = {c: r.choice([2, 4]) for c in src}
+        bodies = {0: {"limitless": r.random() < 0.3, "stock": float(sum(beds.values()))}}
+        o = oracle(w, h, src, bodies, beds)
+        for _ in range(r.randint(1, w * h // 2)):
+            c = (r.randrange(1, w), r.randrange(h))
+            o.dig(c, r.randint(1, 4))
+        for c in list(o.D):
+            if r.random() < 0.3:
+                o.set_fill(c, r.randint(0, o.D[c]))
+        rocks = {(r.randrange(w), r.randrange(h)) for _ in range(r.randint(0, 6))}
+        soak = {(x, z): 0 if (x, z) in rocks else r.choice([833, 1667, 3333]) for x in range(w) for z in range(h)}
+        o.film = lw.FilmGround(soak_milli=soak,
+                               evap_milli=r.choice([0, 417, 1250]), drink_milli=r.choice([0, 300]))
+        lim = bodies[0]["limitless"]
+        t0 = film_total(o)
+        for p in range(30):
+            before = film_total(o)
+            credited = o.credited
+            o.pulse()
+            after = film_total(o)
+            if after - before != (o.credited - credited if lim else 0):
+                bad.append("seed %d pulse %d: %d dL appeared" % (seed, p, after - before - (o.credited - credited if lim else 0)))
+                break
+            if any(o.W[c] < 0 or o.W[c] > o.D[c] * U for c in o.D) or any(d <= 0 for d in o.film.dl.values()):
+                bad.append("seed %d pulse %d: out of bounds" % (seed, p))
+                break
+        if not lim and film_total(o) != t0:
+            bad.append("seed %d: total moved" % seed)
+    check("film conservation: 60 random scenes x 30 pulses, every dL accounted for (canals, ponds, film, soak, drink, dry)",
+          not bad, "; ".join(bad[:4]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=400)
+    ap.add_argument("--only", choices=["film"], help="run one family only (film: the sheet pass)")
     a = ap.parse_args()
+    if a.only == "film":
+        t_film()
+        print("%d failure(s)" % len(FAILS))
+        return 1 if FAILS else 0
     print("U = %d dL per notch per square (read from RM_Volume.cs)" % U)
+    t_film()
     t_solve_basics()
     t_surface_gap_merge()
     t_surface_gap_parity()

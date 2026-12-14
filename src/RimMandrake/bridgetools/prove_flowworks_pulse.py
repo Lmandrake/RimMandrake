@@ -10,6 +10,10 @@ Checks (each prints PASS/FAIL; exit 1 on any FAIL):
   P2  a 1x4 D=1 strip fed by a painted 1-cell WaterShallow SOURCE at its west end; 3 pulses at
       0 ticks: pulsesRun==3, ticksGame unchanged, nextPulseTick untouched, pulse-0 vector ==
       [0,0,0,0], something moved, and every per-pulse vector == PulseOracle (exact level; it models no recession).
+      The oracle carries the game's film pass (level_water.film_pass, RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS): its
+      ground is read from the game (each square's sheet kind, and its soak from the game's own SoakCmPerDay of its
+      terrain), drying and plant drink are off for the three pulses (refill too), and the film the game holds after them
+      must equal the oracle's, square by square.
       (Before 2026-10-02 the strip had NO source: F=1 at its west end on a uniform D=1 strip is
       already a fixed point of the engine, so 'something moved' could never pass -- HARNESS.)
   P3  second instrument: excavation_rect over the strip == the last pulse vector
@@ -27,6 +31,10 @@ import rimbridge_client as rb  # noqa: E402
 import proof_exit  # noqa: E402
 
 SETTINGS = "RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings"
+S_SHEET = "RimMandrake.FlowWorks.Sheet.RM_SheetSettings"
+SHEET_PROOFS = "RimMandrake.FlowWorks.Sheet.RM_SheetProofs"
+SHEET_COMP = "RimMandrake.FlowWorks.Sheet.RM_MapComponent_Sheet"
+HOLDS_KINDS = ("Open", "Door", "Grate")   # RM_SheetMath.World.HoldsSheet
 S = proof_exit.connect(timeout=600.0)
 FAILS = []
 
@@ -71,9 +79,24 @@ strip = None
 # run's D=4 cell sat west of the new source, joined the source to ITS component first, and the
 # strip then stalled at [1,0,0,0] (the engine marks a source cell visited by the first component
 # that reaches it -- FLOWWORKS_SHARED_SOURCE_STALL_1). SITE defect of this search, now excluded.
+def static(method, args, ty=SHEET_PROOFS):
+    r = call("jawa/static_call", type=ty, method=method, args=args)
+    txt = str(r.get("result") or r.get("message") or r.get("error") or "")
+    if r.get("success") is not True or txt.startswith("REFUSED"):
+        proof_exit.could_not_look("%s.%s(%s) answered %r" % (ty, method, args, r))
+    return txt
+
+
+def kv(txt):
+    return dict(t.split("=", 1) for t in txt.split()[1:] if "=" in t)
+
+
+# RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS: the film reaches 2 squares round the strip, so the block is 9x5 and holds
+# no film water before the run (a square the oracle does not know is dug or wet would read as dry soil to it).
 for z in range(cz - 14, cz + 14):
     for x in range(cx - 14, cx + 7):
-        if all((x + i, z + j) in ok_cells for i in range(-1, 8) for j in (-1, 0, 1)):
+        if all((x + i, z + j) in ok_cells for i in range(-1, 8) for j in (-2, -1, 0, 1, 2)) \
+                and kv(static("ProofSheetRect", "%d;%d;9;5" % (x - 1, z - 2))).get("dl") == "0":
             source = (x, z)            # painted WaterShallow: a 1-cell limited body (cap V2.pond_capacity(1))
             strip = [(x + 1 + i, z) for i in range(4)]
             deep = (x + 6, z)          # one dry gap cell between the strip and the D=4 cell
@@ -81,7 +104,7 @@ for z in range(cz - 14, cz + 14):
     if strip:
         break
 if not strip:
-    proof_exit.could_not_look("no undug dry 1x7 strip near the centre - use a fresh map")
+    proof_exit.could_not_look("no undug dry 9x5 block free of film near the centre - use a fresh map")
 
 # validation_v2's PulseOracle (the exact-level engine) and its pond rule, for P2's expectations
 import importlib.util  # noqa: E402
@@ -117,14 +140,47 @@ def read_toggle(field):
 
 # Refill OFF for the three pulses: the exact oracle models no refill, and refill adds a few dL a pulse to the pond, which
 # the per-dL compare sees (live 2026-11-13 round 4: [3336,3336] against [3334,3333]; validation_v2 reds the same way).
-refill0 = read_toggle("refillEnabled")
+def read_field(ty, field):
+    reply = call("jawa/mod_settings_field", typeName=ty, action="get", field=field)
+    if reply.get("success") is not True or reply.get("value") is None:
+        proof_exit.could_not_look("cannot read setting %s.%s: %s" % (ty, field, reply))
+    return reply.get("value")
+
+
+# The film ground, as the game's sheet kernel sees it (RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS): each square of the
+# 9x5 block holds a film where its sheet kind holds sheet and its terrain soaks (RM_FilmMath.Holds); its soak a pulse is
+# the game's SoakCmPerDay of its terrain at the pulse in force. Read before the pulses.
+film_on = str(read_field(S_SHEET, "canalFilmEnabled")).lower() == "true"
+ledger0 = kv(static("ProofSheetLedger", "-"))
+terrain = {(r["x"], r["z"]): r.get("terrain") for r in rect.get("rows", [])}
+soak_cm, soak_milli = {}, {}
+block = [(source[0] + i, source[1] + j) for i in range(-1, 8) for j in (-2, -1, 0, 1, 2)]
+for c in block:
+    if c == source or c in strip or c == deep:
+        continue
+    kind = kv(static("ProofSheetCell", "%d,%d" % c)).get("kind")
+    t = terrain.get(c)
+    if t not in soak_cm:
+        soak_cm[t] = float(static("SoakCmPerDay", t, ty=SHEET_COMP))
+    soak_milli[c] = V2.level_water.soak_milli_per_pulse(soak_cm[t], int(ledger0["pulseTicks"])) if kind in HOLDS_KINDS else 0
+print("   film %s: retention %s dL, pulse %s ticks, soak cm/day by terrain %s, %d of %d block squares hold a film" % (
+    "ON" if film_on else "OFF", ledger0.get("retention"), ledger0.get("pulseTicks"), soak_cm,
+    sum(1 for v in soak_milli.values() if v > 0), len(soak_milli)))
+
+# Refill, drying and plant drink OFF for the three pulses: the exact oracle models no refill (it adds a few dL a pulse to the
+# pond, which the per-dL compare sees: live 2026-11-13 round 4, [3336,3336] against [3334,3333]), and drying and drink
+# depend on each square's temperature and plant, which this proof does not read (they change the film from the first
+# pulse after it forms; the film's soak stays on, read above). Each is restored in the finally.
+OFF = [(SETTINGS, "refillEnabled", "False"), (S_SHEET, "dryCmPerDayAt20C", "0"), (S_SHEET, "cropDrinkCmPerDay", "0")]
+before_off = [(ty, f, read_field(ty, f)) for ty, f, _ in OFF]
 try:
-    call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="refillEnabled", value="False")
+    for ty, f, v in OFF:
+        call("jawa/mod_settings_field", typeName=ty, action="set", field=f, value=v)
     p = call("jawa/flowworks_pulse", count=3, x=strip[0][0], z=strip[0][1], w=4, h=1)
 finally:
-    call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="refillEnabled", value=str(refill0))
-check("P2 refill restored", str(call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="refillEnabled").get("value"))
-      == str(refill0), refill0)
+    for ty, f, v in before_off:
+        call("jawa/mod_settings_field", typeName=ty, action="set", field=f, value=str(v))
+check("P2 refill, drying and drink restored", all(str(read_field(ty, f)) == str(v) for ty, f, v in before_off), before_off)
 check("P2 pulse call", p.get("success"), p)
 pulses = p.get("pulses") or []
 LV = lambda row: [d // 10000 for d in row["dl"]]   # noqa: E731  whole levels from the one water number (no notch vector since it)
@@ -139,16 +195,27 @@ check("P2 something moved in 3 pulses", any(r["cellsDlChanged"] for r in pulses[
 # reaches to ONE surface each pulse, and a still pond sheds no squares (POND_DEPTH_BUILD_SHALLOWS_BEFORE_MUD). The old P2
 # (notch era) expected a cap-5 source that receded after one level (RIMMANDRAKE_RECHECK_PULSE_PROOF_P2_BUILT_FOR_NOTCHES).
 bod = b.get("body") or {}
+film = V2.level_water.FilmGround(soak_milli=soak_milli, evap_milli=0, drink_milli=0,
+                                 retention=int(ledger0["retention"])) if film_on else None
 o = V2.PulseOracle(info.get("sizeX") or 250, info.get("sizeZ") or 250, {source: 0},
                    {0: {"limitless": False, "stock": float(bod.get("stock") or 0), "capacity": float(bod.get("capacity") or 0),
                         "cells": [source]}}, recession=True,
-                   beds={source: V2.POND_LEVELS_PER_CELL})   # a painted WaterShallow square's bed, as validation_v2.site_beds()
+                   beds={source: V2.POND_LEVELS_PER_CELL},   # a painted WaterShallow square's bed, as validation_v2.site_beds()
+                   film=film)
 for c in strip:
     o.dig(c, 1)
 pred = o.run(strip, 3)
 # the oracle is the exact-level engine: its vectors are decilitres, compared to the bridge's per-cell dL
 check("P2 every pulse vector == oracle %s" % pred, pulses and [list(r["dl"]) for r in pulses[1:]] == pred,
       [r["dl"] for r in pulses[1:]])
+# the second instrument of the film pass: the film the game holds after the pulses, square by square, against the oracle's
+if film is not None:
+    live_film = {c: int(kv(static("ProofSheetCell", "%d,%d" % c)).get("dl") or 0) for c in soak_milli}
+    live_film = {c: d for c, d in live_film.items() if d}
+    print("   film after 3 pulses: game %d squares %d dL, oracle %d squares %d dL" % (
+        len(live_film), sum(live_film.values()), len(film.dl), sum(film.dl.values())))
+    check("P2 the film the game holds == the oracle's film (%d squares, %d dL)" % (len(film.dl), sum(film.dl.values())),
+          live_film == film.dl, sorted(set(live_film.items()) ^ set(film.dl.items()))[:12])
 # A receded cell is no longer liquid terrain, so body_report AT it answers body=null; read the
 # body by id from the pulse tool's own per-pulse bodies[] instead.
 bid = (b.get("body") or {}).get("id")

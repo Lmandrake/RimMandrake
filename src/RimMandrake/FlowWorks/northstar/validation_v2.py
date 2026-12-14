@@ -225,6 +225,9 @@ class PulseOracle(object):
     (WATER_LEVEL_BUILD_DECILITRES_NOT_NOTCHES, owner 2026-10-17, ruled exactly level by card). F is the whole-notch view
     (W // U) for readers that count notches. Rain is modelled when switched on (level_water.exact_rain).
 
+    The film (sheet) pass is modelled when a FilmGround is given (`film`): level_water.film_pass, ported from
+    RM_FilmMath.Wet and RM_SheetMath.Losses. With none, the oracle is pure level water, as every scene before it.
+
     NOT modelled: pond recession (RM_LiquidStock.Recede; `recession` is carried for the runner that toggles it, and no
     square ever recedes here) and refill/restore. A scene that brings those into play needs the port first.
 
@@ -233,7 +236,7 @@ class PulseOracle(object):
     (RIMMANDRAKE_DELETE_FILL_N_ONE_WATER_NUMBER_SEVEN_FIXES); so were the offline checks that drove only it (O6, O9, O11
     and O5's notch cases)."""
 
-    def __init__(self, w, h, sources, bodies, per=1, budget=True, sink_band=None, recession=False, beds=None):
+    def __init__(self, w, h, sources, bodies, per=1, budget=True, sink_band=None, recession=False, beds=None, film=None):
         self.w, self.h = w, h
         self.W = {}
         self.beds = dict(beds or {})
@@ -256,6 +259,10 @@ class PulseOracle(object):
         self.fluid = {}
         self.pulse_n = 0
         self.viscosity = True
+        # RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS: the ground round the canals (level_water.FilmGround), or None for
+        # pure level water. With it, each pulse wets that ground with the game's one thin film before the solve and debits
+        # the canals what it took (level_water.film_pass), as RM_MapComponent_Sheet.EnginePulse does in play.
+        self.film = film
 
     def idx(self, c):
         return c[1] * self.w + c[0]
