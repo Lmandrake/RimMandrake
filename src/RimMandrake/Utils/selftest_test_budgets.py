@@ -3723,6 +3723,32 @@ def t_nightly_yields_to_the_machine_line():
     y2.leave()
     ok(y2.enter(time.monotonic() + 0.1), "when the first leaves, the next enters (the floor)")
     y2.leave()
+    # A wait can wake late even if its sleep was capped. The floor must still respect the deadline.
+    now[0] = 99.0
+    waiting = NR.Yield(read=lambda: near, cfg=cfg, clock=lambda: now[0], out=io.StringIO())
+    ok(waiting.enter(None), "the fixture starts one door check at high load")
+    sleeps = []
+
+    def wake_late(seconds):
+        sleeps.append(seconds)
+        now[0] = max(now[0] + seconds, 101.0)
+        waiting.leave()
+
+    with mock.patch.object(NR.time, "sleep", side_effect=wake_late):
+        admitted = waiting.enter(100.0)
+    ok(not admitted and waiting.live == 0, "room opening after the deadline does not admit the waiting check")
+    ok(sleeps == [1.0], "the room wait sleeps only up to the time left: %s" % sleeps)
+
+    # An under-line sample that finishes after the deadline cannot admit a second check either.
+    now[0] = 99.0
+
+    def slow_read():
+        now[0] = 101.0
+        return under
+
+    sampling = NR.Yield(read=slow_read, cfg=cfg, clock=lambda: now[0], out=io.StringIO())
+    ok(sampling.enter(None), "the fixture starts one door check before the load sample")
+    ok(not sampling.enter(100.0) and sampling.live == 1, "a load sample crossing the deadline admits no check")
     # wiring: the mod pool asks the shared yield only in a nightly; the door phase of a nightly runs one at a time at
     # the line
     held = NR.Yield(read=lambda: near, cfg=cfg, out=io.StringIO(), poll_s=0.05)

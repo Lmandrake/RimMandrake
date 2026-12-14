@@ -127,12 +127,20 @@ class Yield:
         the deadline (time.monotonic()) comes first."""
         while True:
             with self._lock:
+                if deadline is not None and self.clock() >= deadline:
+                    return False
                 if self._free(self.live):
+                    if deadline is not None and self.clock() >= deadline:
+                        return False
                     self.live += 1
                     return True
-            if deadline is not None and self.clock() >= deadline:
-                return False
-            time.sleep(self.poll_s)
+            delay = self.poll_s
+            if deadline is not None:
+                remaining = deadline - self.clock()
+                if remaining <= 0:
+                    return False
+                delay = min(delay, remaining)
+            time.sleep(delay)
 
     def leave(self):
         with self._lock:
