@@ -286,9 +286,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "c7dbb54c912eee91c9a9726b7026f64f9319bb2e",
-      "at": "2026-12-14T18:22:09Z",
-      "why": "in-game visit 6: exit met (68 of 68 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_blast_show, sc_settings_sweep_show_switches, sc_spared; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\EK_0.3.0_WALK_REBUILT_20261213_193944.rws)",
+      "commit": "2175f369db8b89d8459bf2638f69063f8099e0eb",
+      "at": "2026-12-14T18:28:54Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.3.0"
     }
   }
