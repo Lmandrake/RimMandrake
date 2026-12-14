@@ -5,9 +5,8 @@ Code: `src/RimMandrake/Utils/stage_check.py`, `src/RimMandrake/Utils/scene_cast.
 (`stage`, `story=`), `src/RimMandrake/rimflow/report_cards.py` (`stage_check`, `stage_on_card`, `read_states`, `reread_met`,
 `live_gate`). Data: `infrastructure/state/dumps/stage_check/facts.json.gz` (built by `stage_check.py facts` from the def dump
 captured 2026-11-27T16:32:44Z). Records: `design/concepts/<Mod>/version/stage_check.json`.
-Tests: `src/RimMandrake/Utils/selftest_stage_check.py`, `src/RimMandrake/Utils/selftest_scene_library.py`
-(`t_a_humanlike_cast_is_the_fixed_cast`), `src/RimMandrake/rimflow/selftest_report_cards.py`
-(`t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate`).
+Tests: `src/RimMandrake/Utils/selftest_stage_check.py` (its `main()` runs each promise below, the two of the scene library
+and the report cards through their own files: `selftest_scene_library.py`, `src/RimMandrake/rimflow/selftest_report_cards.py`).
 The one-pass rehearsal is on `../2026-12-10-quiet-range/boundary.md`, One pass finds every fault.
 
 Offline simulation: yes. This check is the offline reading of every live scene: it reads each scene source against the def
@@ -57,16 +56,16 @@ itself. Every live path of a mod (`range_live.py rehearse|visit|plant-fire`, the
   Picker cuts ThingDef Cat). Danger: Cherry Picker blocks uses of a cut def at run time (it refused plate armor's Wear on
   Steve1), and a scene that tests with a def the shipped game does not have tests something no player meets.
 - **test_def_cut_literal_names_a_cut_kind_in_any_text** (rule `def_cut_literal`): any text that names only defs the game
-  does not have (a cut kind in a tuple of kinds) is a fault. **test_a_retired_def_is_a_fault**: RETIRED (only a mod off the
-  full list defines it) is a fault; UNMEASURED is a note. The def index was rebuilt on 2026-12-13 (`def_index_build.py`
+  does not have (a cut kind in a tuple of kinds) is a fault.
+- **test_a_retired_def_is_a_fault**: RETIRED (only a mod off the full list defines it) is a fault; UNMEASURED is a note. The def index was rebuilt on 2026-12-13 (`def_index_build.py`
   under Windows python.exe, full list eef8f70b4aaab12d): the index of 2026-12-03 lacked the Core row of defs that a mod
   since gone from the full list also defined, so 648 vanilla defs (BiomeDef Desert, ThingDef Plant_Grass, HediffDef Burn)
   read RETIRED; over 43,037 def keys the rebuild moved 648 RETIRED and 1 ABSENT to IN_GAME and moved none away from IN_GAME.
 - **test_tool_rules** (rules `tool_unknown`, `tool_arg_unknown`, `tool_arg_range`): each bridge tool a scene calls is in the
   catalogue (the JawaBench C# `[Tool]` declarations, and the committed schema record for the others); each argument is one
   the tool takes (an argument whose name starts with `_` is transport); a literal argument stays inside the range that the
-  tool's C# refuses outside (`if (x < lo || x > hi) return Fail`). **test_the_csharp_catalogue_reads_parameters_through_descriptions_and_ranges**:
-  the parameter reader holds through descriptions with commas and brackets, a method that is not static, and a nullable
+  tool's C# refuses outside (`if (x < lo || x > hi) return Fail`).
+- **test_the_csharp_catalogue_reads_parameters_through_descriptions_and_ranges**: the parameter reader holds through descriptions with commas and brackets, a method that is not static, and a nullable
   parameter. Danger: an unknown argument is dropped unread by the bridge, so the scene stages something else than it asks.
 - **test_def_field_unknown** (rule `def_field_unknown`): a `jawa/get_defs` field is a field of the def class (the def dump
   lists every field of each class, defaults included); when the defs are named at run time, a field that no def class has.
@@ -79,10 +78,10 @@ itself. Every live path of a mod (`range_live.py rehearse|visit|plant-fire`, the
   `plantDef=` order, a stage `thing=`) gets the ground it needs from the scene itself: a PollutedOnly plant a
   `jawa/set_pollution` in the same file, a plant with a fertility minimum a laid terrain at least that fertile. A scene that
   lays ground named at run time gets a note, not a fault. Danger: a generated map's natural ground (rock, sand) refuses it.
-- **test_cast_random** and **test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop** (rule `cast_random`):
-  a raw `jawa/spawn_pawn` of a humanlike kind, or of a kind not known offline, is in a function that gives the fixed cast
-  (`scene_cast.fix`, or `jawa/set_pawn_backstory`). Kinds read from a loop over a literal tuple are known; `CLEAR` in
-  `jawa/set_plants` ops is a word of the tool, not a def.
+- **test_cast_random** (rule `cast_random`): a raw `jawa/spawn_pawn` of a humanlike kind, or of a kind not known offline,
+  is in a function that gives the fixed cast (`scene_cast.fix`, or `jawa/set_pawn_backstory`).
+- **test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop**: kinds read from a loop over a literal tuple
+  are known; `CLEAR` in `jawa/set_plants` ops is a word of the tool, not a def.
 - **test_a_waiver_names_its_why_and_turns_the_fault_into_a_note**: a `# stage-check-ok: <why>` comment on the line or the
   line above turns that line's fault into a note that carries the why. A waiver states why the text is right as it stands
   (a negative control that asks for an absent def on purpose).
@@ -91,22 +90,25 @@ itself. Every live path of a mod (`range_live.py rehearse|visit|plant-fire`, the
   check reads, and reopens it. A fault of that rule in that file whose text holds `match` becomes a note with the why. A
   malformed file reads COULD NOT LOOK. The file is in the fingerprint.
 
-## The fixed cast
+### The fixed cast
 
-- **t_a_humanlike_cast_is_the_fixed_cast**: `s.stage` gives each humanlike cast pawn the fixed cast unless the entry says
+- **a_humanlike_cast_is_the_fixed_cast** (`selftest_scene_library.py`): `s.stage` gives each humanlike cast pawn the fixed cast unless the entry says
   `story='random'`: the backstories UrbworldUrchin61 and Colonist97, age 30, and the removal of each trait while a work type
   stays disabled. The bridge's own read-back decides it (`jawa/set_pawn_backstory` answers the disabled work types after
   the change); a work type that stays disabled is a STAGING_FAULT that names it. An animal gets no backstory. A kind that
   the facts and our source do not know gets no fixed cast and a `could_not_look` line that says so.
 - **test_the_fixed_backstories_disable_no_work_in_the_committed_facts**: both fixed backstories have `workDisables` None in
-  the def dump. **test_fix_reads_back_and_removes_traits_while_work_stays_disabled**: a trait that disables work is removed
+  the def dump.
+- **test_humanlike_reads_the_facts**: `scene_cast.humanlike` answers True for Colonist, False for an animal and None for a
+  kind that the facts and our source do not know.
+- **test_fix_reads_back_and_removes_traits_while_work_stays_disabled**: a trait that disables work is removed
   and the read-back taken again; a gene or hediff that keeps work disabled is a CastFault. Limit: at most 8 trait removals.
   Danger: a trait that comes back would loop for ever; a pawn carries 1 to 3 traits from vanilla generation, so 8 is more
   than twice any measured pawn.
 
-## The gate
+### The gate
 
-- **t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate**: a complete Offline build card reads OPEN while the
+- **the_offline_stage_check_holds_the_offline_card_and_the_live_gate** (`selftest_report_cards.py`): a complete Offline build card reads OPEN while the
   check reads RED (or STALE or NOT RUN, which the gate's read does not give: it runs the check), and COULD NOT LOOK while
   the check cannot be read; the live gate then refuses with the
   check's command first in its path to pass. A fast add with a check that is not GREEN is refused. Danger: a game taken for

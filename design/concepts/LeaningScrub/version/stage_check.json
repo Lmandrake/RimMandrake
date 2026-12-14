@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:34:39Z",
+ "at": "2026-12-14T01:39:14Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run LeaningScrub --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,7 +8,7 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "e48407bde2fa9cddc23e1a73000b78e3aca32838e4a06919810e44699944306d",
+ "fingerprint": "8d383698eda631ea2516aae8c131efcf198a6e354ea0787775b37167f3b9b1aa",
  "mod": "LeaningScrub",
  "notes": [
   "src/RimMandrake/LeaningScrub/validation.py:655 def_in_game waived (a negative control asks for an absent def on purpose): jawa/get_defs defs= reads ThingDef RM_LeaningScrub_NoSuchDef_Probe, which the game does not have (ABSENT: no mod of the full list and no source of ours defines ThingDef RM_LeaningScrub_NoSuchDef_Probe)",
@@ -24,7 +24,7 @@
   "src/RimMandrake/LeaningScrub/validation.py:4256 Plant_TreeOak needs fertility 0.70; the ground this scene lays is named at run time, so the check cannot read it"
  ],
  "schema": 1,
- "seconds": 7.5,
+ "seconds": 5.0,
  "sources": [
   "src/RimMandrake/LeaningScrub/cane_heat_range.py",
   "src/RimMandrake/LeaningScrub/cast_capability.py",

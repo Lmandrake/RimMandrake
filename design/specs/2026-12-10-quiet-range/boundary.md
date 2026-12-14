@@ -37,8 +37,8 @@ protocol, never an observation of RimWorld.
   fire, smoke and explosion bays stand apart with a firebreak. Quiet bays cluster.
 - **test_fingerprint_changes**: mod-list, def, scene code, plan or layout changes
   invalidate the range. The rebuild happens before loading the old save.
-- **One pass finds every fault** (the Conductor's order of 2026-12-13: test everything, then repair them all at once).
-  **test_one_rehearsal_records_every_staging_fault_and_goes_on**: a scene whose staging, clear census, read or
+One pass finds every fault (the Conductor's order of 2026-12-13: test everything, then repair them all at once):
+- **test_one_rehearsal_records_every_staging_fault_and_goes_on**: a scene whose staging, clear census, read or
   restore fails is recorded in `fault_list` (id, phase, scene, class, class basis, independent, after) and the
   rehearsal goes on: every scene stages though an earlier one faulted, the staged range is saved, every staged scene
   is read, and the whole list is in the record, in the committed summary and printed one line each
@@ -46,12 +46,12 @@ protocol, never an observation of RimWorld.
   fixture while a fault stands (the visit reading needs every scene staged and every null clean). The class is the
   fault's first word (SITE:, MOD:, HARNESS:); a fault that names none is HARNESS by default (`class_basis: default`):
   staging and reading code is the harness's until a repair shows otherwise.
-  **test_a_staging_fault_that_poisons_stops_and_says_so** and **test_rehearsal_stops_only_on_a_fault_that_poisons**:
-  the one stop is a fault that poisons what follows: after a staging fault the census of the range must still be read
-  (the game answers and every range map is there), a restore must load the saved range, and the save must be made;
-  otherwise the rehearsal stops with `stopped` naming the phase and the cause (`poisoned: true`). A range that is not
-  quiet before any staging also stops: each bay staged on it would stand in the interferer.
-  **test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent**: how the rehearsal knows a fault is
+- **test_a_staging_fault_that_poisons_stops_and_says_so**: the one stop is a fault that poisons what follows: after a
+  staging fault the census of the range must still be read (the game answers and every range map is there), a restore
+  must load the saved range, and the save must be made; otherwise the rehearsal stops with `stopped` naming the phase
+  and the cause (`poisoned: true`). A range that is not quiet before any staging also stops: each bay staged on it
+  would stand in the interferer.
+- **test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent**: how the rehearsal knows a fault is
   independent: each bay is its own walled rect with a firebreak (or its own map slot), and each phase starts from a
   census. A fault is independent when the census at the start of its phase shows no fire, hostile, downed pawn, new
   error or declared interferer; a phase that starts on such leavings records its faults `after` the earlier ones. A
@@ -66,10 +66,10 @@ protocol, never an observation of RimWorld.
   and wall time. After a successful baseline restore and clean null, the pass
   reads every later scenario once. The final record remains INCOMPLETE with all
   faults; successful later scenarios never hide an earlier unread reading.
-- **test_rehearsal_stops_after_failed_restore**: A SITE failure or failed baseline
-  restore stops the pass before any later scene. A restored original remains the
-  prerequisite for continuation; instrument-fault collection relaxes no SITE
-  control. Cancellation still propagates after the restoration attempt.
+- **test_rehearsal_stops_only_on_a_fault_that_poisons**: a restore whose load fails stops the pass before any later
+  scene, with `stopped.poisoned`; a restored original remains the prerequisite for continuation. A read that raises
+  SITE is recorded and the next scene is read from a fresh load of the saved range. Cancellation still propagates
+  after the restoration attempt.
 - **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
   and prevents a successful range record. Every load gets a new null interval.
 - **test_gate_requires_current_saved_rehearsals**: the default saved-range gate and

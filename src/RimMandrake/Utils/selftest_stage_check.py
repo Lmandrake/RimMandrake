@@ -326,5 +326,135 @@ class RealMods(unittest.TestCase):
         self.assertFalse([s for s in sources if s.startswith(S.LIBRARY_DIRS) or '/selftest_' in s])
 
 
+def _case(cls, name):
+    """Run the unittest case cls.name; a failure raises."""
+    result = unittest.TextTestRunner(verbosity=0).run(cls(name))
+    if not result.wasSuccessful():
+        raise AssertionError('%s.%s failed' % (cls.__name__, name))
+
+
+def t_test_never_run_then_green_then_stale_then_red():
+    _case(Record, 'test_never_run_then_green_then_stale_then_red')
+
+
+def t_test_a_record_of_another_build_runs_the_check_now_and_keeps_it():
+    _case(Record, 'test_a_record_of_another_build_runs_the_check_now_and_keeps_it')
+
+
+def t_test_a_mod_with_no_scene_could_not_look():
+    _case(Record, 'test_a_mod_with_no_scene_could_not_look')
+
+
+def t_test_a_waiver_file_beside_the_mod_turns_a_matched_fault_into_a_note():
+    _case(Record, 'test_a_waiver_file_beside_the_mod_turns_a_matched_fault_into_a_note')
+
+
+def t_test_a_range_mod_reads_its_range_modules_and_their_imports():
+    _case(RealMods, 'test_a_range_mod_reads_its_range_modules_and_their_imports')
+
+
+def t_test_def_in_game_names_a_cut_or_absent_def_and_a_kind_whose_race_is_cut():
+    _case(Rules, 'test_def_in_game_names_a_cut_or_absent_def_and_a_kind_whose_race_is_cut')
+
+
+def t_test_def_cut_literal_names_a_cut_kind_in_any_text():
+    _case(Rules, 'test_def_cut_literal_names_a_cut_kind_in_any_text')
+
+
+def t_test_a_retired_def_is_a_fault():
+    _case(Rules, 'test_a_retired_def_is_a_fault')
+
+
+def t_test_tool_rules():
+    _case(Rules, 'test_tool_rules')
+
+
+def t_test_the_csharp_catalogue_reads_parameters_through_descriptions_and_ranges():
+    _case(Catalogue, 'test_the_csharp_catalogue_reads_parameters_through_descriptions_and_ranges')
+
+
+def t_test_def_field_unknown():
+    _case(Rules, 'test_def_field_unknown')
+
+
+def t_test_stage_args_refuses_a_list_cell_and_an_alias_built_from_a_negative_number():
+    _case(Rules, 'test_stage_args_refuses_a_list_cell_and_an_alias_built_from_a_negative_number')
+
+
+def t_test_plant_ground():
+    _case(Rules, 'test_plant_ground')
+
+
+def t_test_cast_random():
+    _case(Rules, 'test_cast_random')
+
+
+def t_test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop():
+    _case(Rules, 'test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop')
+
+
+def t_test_a_waiver_names_its_why_and_turns_the_fault_into_a_note():
+    _case(Rules, 'test_a_waiver_names_its_why_and_turns_the_fault_into_a_note')
+
+
+def t_test_the_fixed_backstories_disable_no_work_in_the_committed_facts():
+    _case(FixedCast, 'test_the_fixed_backstories_disable_no_work_in_the_committed_facts')
+
+
+def t_test_humanlike_reads_the_facts():
+    _case(FixedCast, 'test_humanlike_reads_the_facts')
+
+
+def t_test_fix_reads_back_and_removes_traits_while_work_stays_disabled():
+    _case(FixedCast, 'test_fix_reads_back_and_removes_traits_while_work_stays_disabled')
+
+def t_a_humanlike_cast_is_the_fixed_cast():
+    import selftest_scene_library as L
+    L.t_a_humanlike_cast_is_the_fixed_cast()
+
+
+def t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate():
+    sys.path.insert(0, os.path.join(HERE, '..', 'rimflow'))
+    import selftest_report_cards as RCT
+    if not RCT.t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate():
+        raise AssertionError('the offline stage check does not hold the offline card or the live gate')
+
+
+def main():
+    tests = [
+        t_test_never_run_then_green_then_stale_then_red,
+        t_test_a_record_of_another_build_runs_the_check_now_and_keeps_it,
+        t_test_a_mod_with_no_scene_could_not_look,
+        t_test_a_waiver_file_beside_the_mod_turns_a_matched_fault_into_a_note,
+        t_test_a_range_mod_reads_its_range_modules_and_their_imports,
+        t_test_def_in_game_names_a_cut_or_absent_def_and_a_kind_whose_race_is_cut,
+        t_test_def_cut_literal_names_a_cut_kind_in_any_text,
+        t_test_a_retired_def_is_a_fault,
+        t_test_tool_rules,
+        t_test_the_csharp_catalogue_reads_parameters_through_descriptions_and_ranges,
+        t_test_def_field_unknown,
+        t_test_stage_args_refuses_a_list_cell_and_an_alias_built_from_a_negative_number,
+        t_test_plant_ground,
+        t_test_cast_random,
+        t_test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop,
+        t_test_a_waiver_names_its_why_and_turns_the_fault_into_a_note,
+        t_test_the_fixed_backstories_disable_no_work_in_the_committed_facts,
+        t_test_humanlike_reads_the_facts,
+        t_test_fix_reads_back_and_removes_traits_while_work_stays_disabled,
+        t_a_humanlike_cast_is_the_fixed_cast,
+        t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate,
+    ]
+    failed = []
+    for test in tests:
+        try:
+            test()
+        except Exception as e:      # noqa: BLE001 - each failure is named
+            failed.append('%s: %s' % (test.__name__, e))
+    for line in failed:
+        print('FAIL', line)
+    print('offline stage check: %d of %d promises held' % (len(tests) - len(failed), len(tests)))
+    return 1 if failed else 0
+
+
 if __name__ == '__main__':
-    unittest.main()
+    sys.exit(main())

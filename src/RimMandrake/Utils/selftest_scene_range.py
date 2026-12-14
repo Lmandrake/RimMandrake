@@ -1859,6 +1859,18 @@ def t_test_rehearsal_stops_only_on_a_fault_that_poisons():
     RangeTests('test_rehearsal_stops_only_on_a_fault_that_poisons').debug()
 
 
+def t_test_one_rehearsal_records_every_staging_fault_and_goes_on():
+    RangeTests('test_one_rehearsal_records_every_staging_fault_and_goes_on').debug()
+
+
+def t_test_a_staging_fault_that_poisons_stops_and_says_so():
+    RangeTests('test_a_staging_fault_that_poisons_stops_and_says_so').debug()
+
+
+def t_test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent():
+    RangeTests('test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent').debug()
+
+
 def main():
     # The boundary checker follows explicit named entries; discovery also runs every newer regression.
     t_test_null_names_interferers()
@@ -1870,6 +1882,9 @@ def main():
     t_test_rehearsal_records_each_bar()
     t_test_rehearsal_continues_after_unread_scene()
     t_test_rehearsal_stops_only_on_a_fault_that_poisons()
+    t_test_one_rehearsal_records_every_staging_fault_and_goes_on()
+    t_test_a_staging_fault_that_poisons_stops_and_says_so()
+    t_test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent()
     t_test_failed_null_never_runs_scene()
     t_test_gate_requires_current_saved_rehearsals()
     t_test_interferer_refuses_before_stage()

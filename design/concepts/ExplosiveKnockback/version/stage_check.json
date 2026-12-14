@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:34:48Z",
+ "at": "2026-12-14T01:39:22Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run ExplosiveKnockback --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,7 +8,7 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "c5bc81a1ead9fbfb96260b6c8e1ebc5e4e7cfbd271f944b0389c757993a865e2",
+ "fingerprint": "1dc99929c34a5d39145719dc1ef3e04e6ba00f57535126a47736db64b12ba575",
  "mod": "ExplosiveKnockback",
  "notes": [
   "src/RimMandrake/ExplosiveKnockback/proof/scene_lookup_sources.py:47 def_cut_literal waived (staged and passed live in the lookup-sources scene of the complete in-game card; the scene gives the weapon a scene-only extension, so any weapon reads the same (Gun_ChargeRifle and Bullet_ChargeRifle are in the game); the Conductor may order the swap): the text 'Gun_Revolver' names only defs the game does not have (the SHIP Cherry Picker list cuts ThingDef/Gun_Revolver, and every mod list loads it: the game does not have it)",
@@ -19,7 +19,7 @@
   "src/RimMandrake/ExplosiveKnockback/proof/stage_walk_colony.py:73 cast_random waived (each soldier is drafted at once (jawa/set_draft after the spawn); a drafted pawn takes no work, so no backstory disables what this scene orders): jawa/spawn_pawn spawns humanlike Colonist and the function never gives it the fixed cast: a random backstory, trait or age can disable the work the scene orders"
  ],
  "schema": 1,
- "seconds": 3.54,
+ "seconds": 3.06,
  "sources": [
   "src/RimMandrake/ExplosiveKnockback/knockback_runner.py",
   "src/RimMandrake/ExplosiveKnockback/proof/ied_flash_dust.py",

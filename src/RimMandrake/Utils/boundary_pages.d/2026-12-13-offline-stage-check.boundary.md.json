@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-13-offline-stage-check/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_stage_check.py"
+}
