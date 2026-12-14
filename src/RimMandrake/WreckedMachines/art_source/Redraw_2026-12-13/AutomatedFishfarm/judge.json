@@ -1,0 +1,159 @@
+{
+  "classifications": {
+    "A": "Wrecked",
+    "B": "Original",
+    "C": "Refurbished",
+    "D": "Kludged"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Clearly dead and broken Wrecked grade: the top horizontal frame beam is snapped through, a wide left quadrant and a lower-right section of the ring are missing with jagged rusted edges, the top-center chute casing is ripped open exposing dead gears and dangling wires, and the upper conveyor belt is torn with dull matte green side trim remnants. Real composed transparency through the open center and breaks, no halos or scenery, cold/unlit, painterly Smelter-grade rust craft, and cleanly legible as Wrecked at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Wrecked_south.png",
+        "sha256": "e7b6db6c7d3ff547d0f865d916cb7f9517d95b79df34d3d5cdf3aa4035d9be03"
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Clearly broken Wrecked east facing: the front horizontal beam is snapped completely in two, large jagged gaps break both upper-right and lower-right ring arcs, the top-right corner joint is shattered, and the lower half of the east-left chute is torn open showing dead gears and loose wires while retaining the upper matte green left-pointing arrow and weathered green belt trim. Clean transparency, cold/unlit, separately authored view, strong 32px/cell Wrecked read.",
+        "read": "judge_r1.json",
+        "file": "Wrecked_east.png",
+        "sha256": "645cfe20efde4bc07b08e94d191f2903fc59c21efaa68e75f11d23a1ffe5a8a0"
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clearly broken Wrecked north facing: the front horizontal beam is broken clean through on the right, a large rusted chunk is missing from the upper-left ring arc, the side rails and top beam have corrosion holes, and the bottom-center output conveyor belt behind the front beam is smashed into crooked broken slats with dull matte green trim on the sides. Clean transparency, no halos/scenery, cold/unlit, reads cleanly as dead/broken at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Wrecked_north.png",
+        "sha256": "200a9ce62974467910cfee957ebea3f9b2d36a0e90f0db138d515fc1a33330d1"
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Clearly broken Wrecked west facing: the upper-right ring arc is completely severed from the right rail, a large jagged section is missing from the lower-left ring, the front horizontal beam is rusted through with holes, and the lower half of the west-right chute casing is torn away exposing gears and wires while preserving the upper matte green right-pointing arrow and green conveyor trim. Genuinely authored separately from east, clean alpha, cold/unlit, clearly readable at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Wrecked_west.png",
+        "sha256": "ddc1f0d8b09a1f44ce9aaf706aec3412c28835e9af0a3cc12b7e99eae4f45def"
+      }
+    },
+    "B": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Fresh, crisp Original redraw matching Smelter Pristine painted steel craft: smooth brushed steel open round tank ring, clean slate-teal marine steel square frame with four large bolted corner joints, two vertical side rails, top and front horizontal beams, and top-center ribbed output conveyor with matte green side trim and matte green upward arrow. Open center and corner spaces show clean composed transparency, no black keyline, cold/unlit, sharp and distinct at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Pristine_south.png",
+        "sha256": "84c6f6840b2844e439f87019ce0c0b447814cec761bf8721b476d3460c889038"
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Crisp Original east facing matching donor layout, proportions, scale, and palette: brushed steel open ring, clean marine steel square frame with four corner joints and top/front beams, and clear east-left ribbed output conveyor with matte green side trim and matte green left-pointing arrow. Clean transparency, cold/unlit, separately authored from west, and seamless at 32px/cell. Minor detail note logged in concerns: the ring face shows a scalloped inner rim and small rivets not present on the smooth ring of B south/north/west, which is invisible at 32px/cell and does not break C2 proportions/palette.",
+        "read": "judge_r1.json",
+        "file": "Pristine_east.png",
+        "sha256": "c073c09a3cdd0c405b7152d25e8446752a01a7719699a1cdb980660e0c0bde7a"
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clean Original north facing matching Smelter Pristine craft: smooth brushed steel open ring, clean marine steel frame and four corner joints, and unobstructed dark ribbed bottom-center output conveyor emerging from behind the front horizontal beam with matte green side trim. Clean transparency, cold/unlit, no halos/scenery, crisp 32px/cell legibility.",
+        "read": "judge_r1.json",
+        "file": "Pristine_north.png",
+        "sha256": "11e593576df9c88f8810971ae1e85e3c41c1b270cb7cde10f62af1de8408e2be"
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Clean Original west facing matching B south and north: smooth brushed steel open ring, clean marine steel frame and four corner joints, and clear west-right ribbed output conveyor with matte green side trim and matte green right-pointing arrow. Separately authored from east (not a mirror), clean alpha, cold/unlit, crisp at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Pristine_west.png",
+        "sha256": "a2b3e00e083345c4eaba0623cc7162afca81e61e5b78bb8fcb84d6bacfe9ba51"
+      }
+    },
+    "C": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Competent, beautiful permanent Refurbished repair with distinct wrong-technology hardware: the ring is rebuilt from olive-green heavy curved segments clamped with bronze/iron riveted bands, weathered marine steel frame gains bolted reinforcing corner gussets, splice plates, and a bottom tie-beam, and a brass/copper screw-drive gearbox mounts cleanly to the chute casing while leaving the open center, ribbed top-center output belt, matte green trim, and matte green upward arrow completely unobstructed. Clean transparency, cold/unlit, unmistakable grade separation at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Refurbished_south.png",
+        "sha256": "0192a560f66626a8ddcb8bcf23e540a15d7eed17d28e4e9a425e9b93ed2d99ca"
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Strong Refurbished east facing matching Smelter Refurbished craft: olive-green banded ring, weathered marine steel frame with bolted splice plates, corner gussets, and bottom tie-beam, clear east-left ribbed output conveyor with matte green trim and matte green left-pointing arrow, and a brass/copper gearbox with vertical collared piping bolted cleanly to the lower chute and front horizontal beam. Open center and belt remain fully clear, clean transparency, cold/unlit, distinct at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Refurbished_east.png",
+        "sha256": "326d32139fb804c0242371ea1a62e2ddfbaa01ab0f1f591a95cd7e567a25dde4"
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Strong Refurbished north facing: olive-green banded ring, weathered marine steel frame with bolted corner gussets and splice plates, clear bottom-center ribbed output conveyor with matte green side trim emerging behind the front beam, and a brass/copper gearbox plus horizontal screw-drive assembly mounted solidly across the front beam directly above the conveyor. Open center is completely clear, clean alpha, cold/unlit, very distinct at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Refurbished_north.png",
+        "sha256": "3022ab45420663942167711e69bd2697231b48b04215d7d8d16b12ad36061be8"
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Strong Refurbished west facing separately authored from east: olive-green banded ring, weathered marine steel frame with bolted gussets, splice plates, and bottom tie-beam, unobstructed west-right ribbed output conveyor with matte green trim and matte green right-pointing arrow, and a brass/copper gearbox with vertical screw-drive and piping bolted solidly to the chute casing and front beam. Clean transparency, cold/unlit, distinct at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Refurbished_west.png",
+        "sha256": "0ec896de5e39f9e336146f8088d11617ef7ff85a0e83af607a8ddceda48c08e1"
+      }
+    },
+    "D": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Both major missing ring arcs seen in the wrecked anchor (left side and bottom arc) are now crudely bridged end-to-end with overlapping curved corrugated scrap, a hazard-striped fragment, red rusty sheet patches, and heavy rope lashings anchored to the surviving ring/frame, while the broken top beam is bridged by a crooked splintered wooden timber lashed to both top corner joints. Unresolved small rust holes (top-right corner joint, torn lower-right chute compartment, minor ring/crossbar corrosion) and lumpy mismatched seams keep it clearly makeshift and barely working. The top output conveyor has usable worn dark slats flanked by two visible matte green vertical trim bars and a clear matte green UP triangle arrow above the damaged chute lower half. Open round center remains cleanly transparent over terrain, with no clipping, halo, or added scenery.",
+        "read": "judge_r2.json",
+        "file": "Kludged_south.png",
+        "sha256": "16ad8949b73ecfe230d67ca07e8f7914b3122518c38d45d6883df835759b87e6"
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "The yellow improvised canister sits upright and securely on the top surface of the continuous rusted lower horizontal crossbar directly against the inner (right) vertical face of the chute housing, lashed with rope wraps tied down around the crossbar and plumbed via a curved top orange hose into the upper inner chute wall plus a lower fitting into the corroded lower-right chute cavity. It completely clears the LEFT output conveyor belt, both vertical matte green trim bars, and the crisp matte green LEFT arrow on the chute plate. The ring and frame show crude end-to-end scrap/corrugated/rope patches and a continuous rusted crossbar while retaining small unresolved rust holes on the upper-right and bottom-right ring curves and rails. Open tank center stays largely open and cleanly transparent over terrain, with no clipping, halo, or scenery artifacts.",
+        "read": "judge_r2.json",
+        "file": "Kludged_east.png",
+        "sha256": "c5414165ee40bb650af98fb3e311a1ca8ba238a2ed87b24fdcd468cb039e2ad3"
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Clear, coherent Kludged north facing: the heavily corroded and holed ring is bridged and held together with corrugated scrap, a bolted red plate, and rope bindings; the front beam is heavily rusted/pitted but continuous across; and the bottom-center output conveyor behind the front beam has neat lashed wooden slats (echoing Smelter Kludged) framed by clear matte green side trim. Open center is cleanly transparent, cold/unlit, no halos/scenery, and separates cleanly from A north (snapped front beam and darker jagged wreck) as well as C and B at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Kludged_north.png",
+        "sha256": "e5f0fe2c2a916634a3742ec50167ca051b2f24abcd21f042d59c0348e4ae6500"
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Strong Kludged west facing that satisfies every grade and functional check: corroded, holed tank ring and bitten left rail are crudely bridged with corrugated metal, bolted red and yellow-striped hazard scrap, and rope wraps; the rope-lashed yellow canister rests on the front horizontal beam beside the inner side of the chute with its orange hose entering exposed lower chute gears; and the entire west-right output conveyor belt, both matte green trim bars, matte green right-pointing arrow, and open ring center remain completely clear. Separately authored from east, clean alpha, cold/unlit, clearly distinct at 32px/cell.",
+        "read": "judge_r1.json",
+        "file": "Kludged_west.png",
+        "sha256": "d18be5470c79d070f9ce8d1724fc22400642e529d0f7da072011188448efd856"
+      }
+    }
+  },
+  "one_machine": "Yes overall: A, B, C, and D across south, east, north, and west all clearly depict the same open round tank ring inside a square marine steel frame with four large corner joints, two side rails, top and front horizontal beams, and a single short green-trimmed output conveyor in the correct donor facing positions (south top, east left, north bottom behind front beam, west right), with no orange intake and genuine separately authored views (no image rotations or east/west mirrors). Two minor cross-variant/cross-facing architecture differences are present and noted in concerns (C adds a bottom horizontal reinforcing tie-beam across all four facings; B east has a scalloped/riveted ring face while B south/north/west are smooth).",
+  "grade_distinction_at_32": "Strong across east, north, and west, where all four grades separate cleanly at 32px/cell: A reads as dark rusty broken/snapped wreckage, D reads as corroded scrap/rope/wood-slat kludge with light grey/red/yellow patches, C reads as cohesive olive-green/brass/aged-steel permanent wrong-tech refurbishment, and B reads as bright clean machined brushed steel. At 32px/cell, D separates cleanly from all three anchors in both facings. Compared to A (Wrecked), D reads as structurally bridged and continuous rather than severed (continuous ring loop and pale timber top beam in SOUTH; intact rusted lower crossbar and continuous patched ring in EAST). Compared to B (Original), D reads as heavily corroded, irregular, and rope-lashed rather than smooth silver steel and clean teal framing. Compared to C (Refurbished), D lacks the uniform olive-green segmented ring, heavy riveted bronze corners, and clean brass gearbox, showing instead dull rust/corrugated scrap, pale wood/rope accents, small dark rust holes, and a small yellow canister spot while retaining legible green output markings and an open transparent center.",
+  "concerns": [
+    "B east (minor non-blocking note): the brushed steel ring has a scalloped inner rim and small perimeter rivets, whereas B south, B north, and B west have a smooth machined brushed steel ring. Proportions, palette, silhouette, and 32px/cell readability match completely, so this is noted rather than REDO.",
+    "C all facings (minor non-blocking note): Refurbished adds a bottom horizontal steel tie-beam connecting the bottom ends of the two vertical side rails (flanking the bottom conveyor on north), whereas Original, Wrecked, and Kludged leave the bottom between the side rails open. It reads coherently as permanent structural bracing while keeping the open center and same ring/frame/chute machine unmistakable.",
+    "Minor non-blocking observation: in D SOUTH, the top-left rope wrap on the yellow canister meets a busy corroded ring/chute junction where the back tie-off is partly occluded, though it still reads convincingly strapped to the chute face.",
+    "Minor non-blocking observation: in D EAST, the yellow canister sits inside the lower-left pocket of the inner ring above the crossbar, slightly encroaching on that corner of the open aperture, but the vast majority of the central tank opening remains clear and usable."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_west.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_south_r2.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_east_r2.png"
+  ],
+  "assembled_from_independent_reads": {
+    "judge_r1.json": "Fourteen unchanged KEEP records; unchanged hashes and archived consumed panels bound in repair_scope.json.",
+    "judge_r2.json": "Focused blind KEEP of the two revised Kludged south/east pictures, including32px separation, open center, mechanical attachment and clear cold-painted output markers."
+  },
+  "mechanical_attachment_after_repair": {
+    "south": "Mechanically plausible and anchored to real structure: the top wooden beam is rope-lashed to both upper corner joints; curved corrugated scrap bridges connect at both ends onto the upper-left ring, lower-left corner joint, and lower-right ring/rail with multiple rope wraps and riveted scrap plates; the yellow canister is lashed along the left side of the chute body with its top orange hose routed into the torn right chute cavity without obstructing the slats or UP arrow.",
+    "east": "Mechanically plausible and anchored to real structure: the yellow canister rests squarely on the lower horizontal crossbar flush beside the inner chute wall, bound by horizontal rope wraps and a lower rope loop around the crossbar, with its upper orange hose entering the upper inner chute face and lower fitting entering the damaged lower-right chute cavity; corrugated scrap sheets, diamond rail patch, and bolted plates are lashed/fastened directly onto the ring and rails, leaving the LEFT belt, both green trim bars, and LEFT arrow fully clear."
+  },
+  "cold_unlit_after_repair": "Pass for both D SOUTH and D EAST. All metals, rust, weathered wood, rope, yellow painted canister, dull orange hose, and matte green arrows and trim bars read cold and unlit with no emissive glow, bloom, or warm light cast."
+}

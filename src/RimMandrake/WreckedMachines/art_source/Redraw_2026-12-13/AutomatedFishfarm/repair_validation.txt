@@ -1,0 +1,47 @@
+Kludged south rc=0
+AutomatedFishfarm_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.5%   solid px 116,717
+  subject   379x442 at (66,20)  aspect 0.857
+  centroid  (255,225)
+  alpha mix clear 55.41% | fringe 0.07% | mid 0.95% | solid 43.51%
+  corners   [0, 0, 0, 0]
+  sha256    617df7dd619feada
+
+Kludged_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  42.2%   solid px 110,551
+  subject   379x425 at (71,25)  aspect 0.892
+  centroid  (259,229)
+  alpha mix clear 53.77% | fringe 4.06% | mid 1.59% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    820390bb9f80071a
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   4.06% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged east rc=0
+AutomatedFishfarm_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.8%   solid px 117,429
+  subject   396x430 at (49,20)  aspect 0.921
+  centroid  (241,229)
+  alpha mix clear 55.15% | fringe 0.05% | mid 0.83% | solid 43.90%
+  corners   [0, 0, 0, 0]
+  sha256    011ce045e2ca76d0
+
+Kludged_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.1%   solid px 115,626
+  subject   396x428 at (50,21)  aspect 0.925
+  centroid  (243,232)
+  alpha mix clear 53.62% | fringe 2.27% | mid 1.32% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    92dad081bf72c2e0
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.27% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

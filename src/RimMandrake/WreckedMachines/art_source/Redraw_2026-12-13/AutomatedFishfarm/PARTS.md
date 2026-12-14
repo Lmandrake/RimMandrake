@@ -1,0 +1,9 @@
+# Automated fishfarm parts and grades
+
+The donor is an open circular tank ring inside a square marine steel frame. Four large bolted corner joints join two side rails and two horizontal frame beams. Side rails continue downward as supports. The ring center stays transparent so the shallow water beneath remains visible in game. No generated water, fish, net, floor or scenery fills that opening.
+
+A single green-marked harvest chute and conveyor attaches to the ring. South places that module at the upper center with an upward green arrow. East puts the module on the left with a leftward arrow. North puts the module at the lower center; the front beam hides part of its housing. West puts the module on the right with a rightward arrow. No orange intake conveyor exists. Four real authored donor facings are retained; no image rotation or mirroring creates a facing.
+
+Original is a fresh improved drawing with brushed pale metal ring, blue-green marine frame and precise dark conveyor slats. Wrecked has major missing ring sections, a broken frame beam and a ruined chute; the machine looks dead. Kludged has corrugated metal and timber tied over the damage, a clearly improvised drive and unresolved gaps. Refurbished replaces temporary materials with permanent bolted bronze drive hardware, orderly copper pipes, olive welded ring plates and steel conveyor slats. The permanent reconstruction remains visibly different from factory-new Original.
+
+Every repair attaches to real frame, ring or chute mounting points inside the existing outline. No added mechanism bridges the open water center. All permanent pictures remain cold and unlit, with green markers painted rather than glowing. Exact wound correspondence across views is not required; intact machinery and genuine facings must remain coherent. All final pictures use512x512 canvas at donor drawSize(4,4), collision footprint(3,3), with placement matched to the actual donor facing.

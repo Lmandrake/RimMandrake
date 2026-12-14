@@ -1,0 +1,22 @@
+AutomatedFishfarm_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.5%   solid px 116,717
+  subject   379x442 at (66,20)  aspect 0.857
+  centroid  (255,225)
+  alpha mix clear 55.41% | fringe 0.07% | mid 0.95% | solid 43.51%
+  corners   [0, 0, 0, 0]
+  sha256    617df7dd619feada
+
+Refurbished_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  48.1%   solid px 126,168
+  subject   379x431 at (67,17)  aspect 0.879
+  centroid  (254,227)
+  alpha mix clear 49.16% | fringe 2.71% | mid 1.36% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    413338251be160d4
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.71% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

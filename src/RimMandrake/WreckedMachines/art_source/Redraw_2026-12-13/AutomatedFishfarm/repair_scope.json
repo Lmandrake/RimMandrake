@@ -1,0 +1,84 @@
+{
+  "named_defects": "judge_r1.json D.south and D.east only; all other final14 pictures retain first independent KEEP without alteration.",
+  "unchanged_slots": [
+    {
+      "file": "Pristine_south.png",
+      "sha256": "84c6f6840b2844e439f87019ce0c0b447814cec761bf8721b476d3460c889038"
+    },
+    {
+      "file": "Pristine_east.png",
+      "sha256": "c073c09a3cdd0c405b7152d25e8446752a01a7719699a1cdb980660e0c0bde7a"
+    },
+    {
+      "file": "Pristine_north.png",
+      "sha256": "11e593576df9c88f8810971ae1e85e3c41c1b270cb7cde10f62af1de8408e2be"
+    },
+    {
+      "file": "Pristine_west.png",
+      "sha256": "a2b3e00e083345c4eaba0623cc7162afca81e61e5b78bb8fcb84d6bacfe9ba51"
+    },
+    {
+      "file": "Wrecked_south.png",
+      "sha256": "e7b6db6c7d3ff547d0f865d916cb7f9517d95b79df34d3d5cdf3aa4035d9be03"
+    },
+    {
+      "file": "Wrecked_east.png",
+      "sha256": "645cfe20efde4bc07b08e94d191f2903fc59c21efaa68e75f11d23a1ffe5a8a0"
+    },
+    {
+      "file": "Wrecked_north.png",
+      "sha256": "200a9ce62974467910cfee957ebea3f9b2d36a0e90f0db138d515fc1a33330d1"
+    },
+    {
+      "file": "Wrecked_west.png",
+      "sha256": "ddc1f0d8b09a1f44ce9aaf706aec3412c28835e9af0a3cc12b7e99eae4f45def"
+    },
+    {
+      "file": "Kludged_north.png",
+      "sha256": "e5f0fe2c2a916634a3742ec50167ca051b2f24abcd21f042d59c0348e4ae6500"
+    },
+    {
+      "file": "Kludged_west.png",
+      "sha256": "d18be5470c79d070f9ce8d1724fc22400642e529d0f7da072011188448efd856"
+    },
+    {
+      "file": "Refurbished_south.png",
+      "sha256": "0192a560f66626a8ddcb8bcf23e540a15d7eed17d28e4e9a425e9b93ed2d99ca"
+    },
+    {
+      "file": "Refurbished_east.png",
+      "sha256": "326d32139fb804c0242371ea1a62e2ddfbaa01ab0f1f591a95cd7e567a25dde4"
+    },
+    {
+      "file": "Refurbished_north.png",
+      "sha256": "3022ab45420663942167711e69bd2697231b48b04215d7d8d16b12ad36061be8"
+    },
+    {
+      "file": "Refurbished_west.png",
+      "sha256": "0ec896de5e39f9e336146f8088d11617ef7ff85a0e83af607a8ddceda48c08e1"
+    }
+  ],
+  "repair_method": "Builtin imagegen object edits; standard conform_sprite.py fit. No hand-painted or procedural pixel fixes.",
+  "first_read_panel_archive": [
+    {
+      "original_consumed_name": "judge_south.png",
+      "snapshot": "judge_south_r1.png",
+      "sha256": "750d458a792154d01faf53531e38b1a11e73fb0cf0d87e567b0ac1ecbd5eca1b"
+    },
+    {
+      "original_consumed_name": "judge_east.png",
+      "snapshot": "judge_east_r1.png",
+      "sha256": "8a11dc5bb99a9cddcf3028b151ffde912165f6feae2d7d556043b99450f830dd"
+    },
+    {
+      "original_consumed_name": "judge_north.png",
+      "snapshot": "judge_north_r1.png",
+      "sha256": "f504baf96031c0e6ebf618042beb91bd54a8f4c674d31fb0c6e0c6b81e7a10af"
+    },
+    {
+      "original_consumed_name": "judge_west.png",
+      "snapshot": "judge_west_r1.png",
+      "sha256": "1c5ec3dd62c9aee30d2736d7494c2a10942e1fa1624a0c3a7e55a804b9bff641"
+    }
+  ]
+}

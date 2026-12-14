@@ -1,0 +1,313 @@
+{
+  "generator": "built-in image_gen",
+  "outputs": [
+    {
+      "grade_facing": "Pristine_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-43573cec-6b80-4762-93b4-88e3a16de58e.png",
+      "prompt": "Pristine_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "17acfee1d6c828689dd561e353935ee2b418f092d0ae13178a4499734baf7d74",
+      "selected": false,
+      "selected_slot_files": [],
+      "reason": "Broad low-alpha gray background residue; replaced by builtin background extraction preserving hardware."
+    },
+    {
+      "grade_facing": "Pristine_south_alpha",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-0fb429e1-a877-4a0c-9d87-5136e7ff2bd2.png",
+      "prompt": "Pristine_south_alpha.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "f4a3938d66294b16892567b02cf816e45ba55ac13350f740100079d7f1ab31fe",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_south.png"
+      ],
+      "repair": "Builtin imagegen background extraction removes broad low-alpha gray background haze."
+    },
+    {
+      "grade_facing": "Pristine_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-40f2ed07-c46d-454c-8c7f-b9e07c515af0.png",
+      "prompt": "Pristine_east.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "f29636b47a3b3b17ef0ae8f599b03c5a44f0e3061e96602c15469252cf6e4b80",
+      "selected": false,
+      "selected_slot_files": [],
+      "reason": "Broad low-alpha gray background residue; replaced by builtin background extraction preserving hardware."
+    },
+    {
+      "grade_facing": "Pristine_east_alpha",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d62e1abb-e8b3-4934-9c2b-2902f22f6f66.png",
+      "prompt": "Pristine_east_alpha.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "981f37b49f141777b6ab5d7c7b8e5d430dcf67ebec0b44b3fe2b5587a8b0ef3b",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_east.png"
+      ],
+      "repair": "Builtin imagegen background extraction removes broad low-alpha gray background haze."
+    },
+    {
+      "grade_facing": "Pristine_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-26bf2cd8-c594-439e-afae-62ee010d2c54.png",
+      "prompt": "Pristine_north.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "c76d9a75ce32a7f7a88c851e55fa38bf308869b579e8c0b419f7b3cd75815572",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_north.png"
+      ]
+    },
+    {
+      "grade_facing": "Pristine_west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-16df3c69-3b30-484d-a275-07449a4e7d22.png",
+      "prompt": "Pristine_west.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "de395938267d8cf1da7bc954c4b6660da2ddf18deb9322ca5a9fa52b1e0555d4",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_west.png"
+      ]
+    },
+    {
+      "grade_facing": "Wrecked_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-0291c4f3-2967-4ae0-bca4-d6fcaefb19a3.png",
+      "prompt": "Wrecked_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "cab00bcd19d227b37f7b9ef87b8535b726ef94915ee00735d7d36674a3f9dccf",
+      "selected": true,
+      "selected_slot_files": [
+        "Wrecked_south.png"
+      ]
+    },
+    {
+      "grade_facing": "Kludged_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d618b0c5-dbb9-4aea-b29a-ee68f98f46db.png",
+      "prompt": "Kludged_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "f309be01da549e0ec2213bdae85dd4c979d64c36daffd73ad0d9b34e0213bf8d",
+      "selected": false,
+      "selected_slot_files": [],
+      "reason": "Replaced by focused builtin repair of unbridged ring breaks and output slats/marker after blind first read."
+    },
+    {
+      "grade_facing": "Refurbished_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-d90f3292-8886-42c2-916b-6ec04a581e87.png",
+      "prompt": "Refurbished_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "f5c8115ce1965a6eb1dc348449a88d9a54db4db8b1be50a9fe547ded156d0e90",
+      "selected": false,
+      "selected_slot_files": [],
+      "reason": "Validator rejected too-square proportions: subject379x413 versus donor379x442. Replaced by built-in geometry repair."
+    },
+    {
+      "grade_facing": "Wrecked_sheet",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-0f3f0108-fc05-41f9-a1b6-71e2e502d3d5.png",
+      "prompt": "Wrecked_sheet.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "6e7e464bdd235bad3e0f25c2c423bb05c8ae0b787d1fd0dab8046a3a88771334",
+      "selected": true,
+      "selected_facings": [
+        "east",
+        "north",
+        "west"
+      ],
+      "cuts": {
+        "east": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "north": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "west": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      },
+      "native_cut_canvas": [
+        627,
+        627
+      ],
+      "unused_quadrant": "upper-left south; final south retains separately chained master",
+      "selected_slot_files": [
+        "Wrecked_east.png",
+        "Wrecked_north.png",
+        "Wrecked_west.png"
+      ]
+    },
+    {
+      "grade_facing": "Kludged_sheet",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-c525a657-6ba2-43d6-8c7b-5889f8a527dc.png",
+      "prompt": "Kludged_sheet.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "dd846e764a686dc21b00bb2802ac488b48a9a29efe778406cbfcea759b2f5167",
+      "selected": true,
+      "selected_facings": [
+        "north",
+        "west"
+      ],
+      "cuts": {
+        "east": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "north": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "west": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      },
+      "native_cut_canvas": [
+        627,
+        627
+      ],
+      "unused_quadrant": "upper-left south; final south retains separately chained master",
+      "selected_slot_files": [
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ],
+      "east_repair": "East replaced by focused builtin canister move after blind first read."
+    },
+    {
+      "grade_facing": "Refurbished_sheet",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-efa576b6-3a03-486e-a383-e4f9bb60bc05.png",
+      "prompt": "Refurbished_sheet.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "5fcb3f5372cda654f6c07a478a7897cee93872dfb7fb2dfa350119183555e284",
+      "selected": true,
+      "selected_facings": [
+        "east",
+        "north",
+        "west"
+      ],
+      "cuts": {
+        "east": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "north": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "west": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      },
+      "native_cut_canvas": [
+        627,
+        627
+      ],
+      "unused_quadrant": "upper-left south; final south retains separately chained master",
+      "selected_slot_files": [
+        "Refurbished_east.png",
+        "Refurbished_north.png",
+        "Refurbished_west.png"
+      ]
+    },
+    {
+      "grade_facing": "Refurbished_south_geometry",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-72c56a8d-1f65-4c21-ab94-cda95ecbc764.png",
+      "prompt": "Refurbished_south_geometry.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "cc2d197ab04e33675c9fe139cac8f42c005f3ea364033d78e08a79df6f3da6a4",
+      "selected": true,
+      "selected_slot_files": [
+        "Refurbished_south.png"
+      ],
+      "repair": "Builtin redraw to correct overly square proportions against Original geometry holder."
+    },
+    {
+      "grade_facing": "Kludged_south_repair",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-63ee768a-cb95-48db-a549-b8b0e6a12fff.png",
+      "prompt": "Kludged_south_repair.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "ddaab274e1a296c2025d788ebc30a893b7e02cbb13014238d0b6907bc92021a7",
+      "selected": true,
+      "selected_slot_files": [
+        "Kludged_south.png"
+      ],
+      "repair": "Builtin focused edit of named first-read defect; see judge_r1.json and repair_scope.json."
+    },
+    {
+      "grade_facing": "Kludged_east_repair",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-57a6c84b-7d00-4ab4-a743-d5719b23f2ea.png",
+      "prompt": "Kludged_east_repair.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "84372b023e61ea05b9d833e54ce6ec745e59fd2fb67d1e623c768d60332a9da1",
+      "selected": true,
+      "selected_slot_files": [
+        "Kludged_east.png"
+      ],
+      "repair": "Builtin focused edit of named first-read defect; see judge_r1.json and repair_scope.json."
+    }
+  ],
+  "source_layout": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/Pristine_layout_sheet.png",
+  "conform": "Existing conform_sprite.py trims/scales/registers each source against actual donor facing, reducing native detail. No image rotations/mirrored facings."
+}

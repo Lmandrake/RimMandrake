@@ -1,0 +1,388 @@
+Pristine south rc=0
+AutomatedFishfarm_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.5%   solid px 116,717
+  subject   379x442 at (66,20)  aspect 0.857
+  centroid  (255,225)
+  alpha mix clear 55.41% | fringe 0.07% | mid 0.95% | solid 43.51%
+  corners   [0, 0, 0, 0]
+  sha256    617df7dd619feada
+
+Pristine_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  39.2%   solid px 102,706
+  subject   379x442 at (67,19)  aspect 0.857
+  centroid  (256,226)
+  alpha mix clear 56.76% | fringe 4.06% | mid 1.19% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    150c4fb764d706cf
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   4.06% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine east rc=0
+AutomatedFishfarm_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.8%   solid px 117,429
+  subject   396x430 at (49,20)  aspect 0.921
+  centroid  (241,229)
+  alpha mix clear 55.15% | fringe 0.05% | mid 0.83% | solid 43.90%
+  corners   [0, 0, 0, 0]
+  sha256    011ce045e2ca76d0
+
+Pristine_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.7%   solid px 106,793
+  subject   396x427 at (52,20)  aspect 0.927
+  centroid  (242,228)
+  alpha mix clear 57.01% | fringe 2.26% | mid 1.21% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    30108c494312ff57
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.26% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine north rc=0
+AutomatedFishfarm_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.1%   solid px 105,245
+  subject   379x440 at (65,20)  aspect 0.861
+  centroid  (254,233)
+  alpha mix clear 59.80% | fringe 0.05% | mid 0.89% | solid 39.21%
+  corners   [0, 0, 0, 0]
+  sha256    b7b423f6d44674e6
+
+Pristine_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  34.9%   solid px 91,465
+  subject   379x434 at (65,23)  aspect 0.873
+  centroid  (255,238)
+  alpha mix clear 56.79% | fringe 8.32% | mid 1.17% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ce52ea52a82d4cbc
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   8.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine west rc=0
+AutomatedFishfarm_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.9%   solid px 117,711
+  subject   394x430 at (65,20)  aspect 0.916
+  centroid  (268,229)
+  alpha mix clear 55.05% | fringe 0.05% | mid 0.94% | solid 43.91%
+  corners   [0, 0, 0, 0]
+  sha256    63d087a0e578efeb
+
+Pristine_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.4%   solid px 105,943
+  subject   394x428 at (64,20)  aspect 0.921
+  centroid  (270,231)
+  alpha mix clear 56.24% | fringe 3.35% | mid 1.23% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b83eda773992eba7
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   3.35% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked south rc=0
+AutomatedFishfarm_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.5%   solid px 116,717
+  subject   379x442 at (66,20)  aspect 0.857
+  centroid  (255,225)
+  alpha mix clear 55.41% | fringe 0.07% | mid 0.95% | solid 43.51%
+  corners   [0, 0, 0, 0]
+  sha256    617df7dd619feada
+
+Wrecked_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  33.0%   solid px 86,576
+  subject   379x427 at (68,24)  aspect 0.888
+  centroid  (260,226)
+  alpha mix clear 62.44% | fringe 4.53% | mid 1.65% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    7bcafef8b9882978
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   4.53% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked east rc=0
+AutomatedFishfarm_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.8%   solid px 117,429
+  subject   396x430 at (49,20)  aspect 0.921
+  centroid  (241,229)
+  alpha mix clear 55.15% | fringe 0.05% | mid 0.83% | solid 43.90%
+  corners   [0, 0, 0, 0]
+  sha256    011ce045e2ca76d0
+
+Wrecked_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  38.9%   solid px 102,003
+  subject   387x430 at (58,23)  aspect 0.900
+  centroid  (239,234)
+  alpha mix clear 45.25% | fringe 15.84% | mid 1.89% | solid 0.04%
+  corners   [0, 0, 0, 0]
+  sha256    b1230af6614e34c9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   15.84% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked north rc=0
+AutomatedFishfarm_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.1%   solid px 105,245
+  subject   379x440 at (65,20)  aspect 0.861
+  centroid  (254,233)
+  alpha mix clear 59.80% | fringe 0.05% | mid 0.89% | solid 39.21%
+  corners   [0, 0, 0, 0]
+  sha256    b7b423f6d44674e6
+
+Wrecked_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  37.5%   solid px 98,426
+  subject   379x438 at (68,20)  aspect 0.865
+  centroid  (259,240)
+  alpha mix clear 49.94% | fringe 12.52% | mid 1.64% | solid 0.06%
+  corners   [0, 0, 0, 0]
+  sha256    62eaa8c91e2bfeab
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   12.52% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked west rc=0
+AutomatedFishfarm_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.9%   solid px 117,711
+  subject   394x430 at (65,20)  aspect 0.916
+  centroid  (268,229)
+  alpha mix clear 55.05% | fringe 0.05% | mid 0.94% | solid 43.91%
+  corners   [0, 0, 0, 0]
+  sha256    63d087a0e578efeb
+
+Wrecked_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.0%   solid px 104,752
+  subject   387x430 at (69,20)  aspect 0.900
+  centroid  (271,232)
+  alpha mix clear 45.00% | fringe 15.04% | mid 1.82% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    70cee967d49fbd94
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   15.04% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged south rc=0
+AutomatedFishfarm_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.5%   solid px 116,717
+  subject   379x442 at (66,20)  aspect 0.857
+  centroid  (255,225)
+  alpha mix clear 55.41% | fringe 0.07% | mid 0.95% | solid 43.51%
+  corners   [0, 0, 0, 0]
+  sha256    617df7dd619feada
+
+Kludged_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  38.9%   solid px 101,867
+  subject   379x425 at (69,25)  aspect 0.892
+  centroid  (259,226)
+  alpha mix clear 58.43% | fringe 2.71% | mid 1.57% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    724135a2fa7b7126
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.71% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged east rc=0
+AutomatedFishfarm_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.8%   solid px 117,429
+  subject   396x430 at (49,20)  aspect 0.921
+  centroid  (241,229)
+  alpha mix clear 55.15% | fringe 0.05% | mid 0.83% | solid 43.90%
+  corners   [0, 0, 0, 0]
+  sha256    011ce045e2ca76d0
+
+Kludged_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  41.6%   solid px 109,161
+  subject   396x429 at (51,20)  aspect 0.923
+  centroid  (243,231)
+  alpha mix clear 49.55% | fringe 8.81% | mid 1.82% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    5a79093dca53f1a0
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   8.81% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged north rc=0
+AutomatedFishfarm_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.1%   solid px 105,245
+  subject   379x440 at (65,20)  aspect 0.861
+  centroid  (254,233)
+  alpha mix clear 59.80% | fringe 0.05% | mid 0.89% | solid 39.21%
+  corners   [0, 0, 0, 0]
+  sha256    b7b423f6d44674e6
+
+Kludged_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  37.6%   solid px 98,483
+  subject   379x430 at (65,24)  aspect 0.881
+  centroid  (256,239)
+  alpha mix clear 54.52% | fringe 7.92% | mid 1.75% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    c8ffdf0df91decac
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   7.92% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged west rc=0
+AutomatedFishfarm_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.9%   solid px 117,711
+  subject   394x430 at (65,20)  aspect 0.916
+  centroid  (268,229)
+  alpha mix clear 55.05% | fringe 0.05% | mid 0.94% | solid 43.91%
+  corners   [0, 0, 0, 0]
+  sha256    63d087a0e578efeb
+
+Kludged_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  41.9%   solid px 109,889
+  subject   394x423 at (65,26)  aspect 0.931
+  centroid  (270,234)
+  alpha mix clear 49.34% | fringe 8.74% | mid 1.73% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    6950a696511575d9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   8.74% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished south rc=1
+AutomatedFishfarm_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.5%   solid px 116,717
+  subject   379x442 at (66,20)  aspect 0.857
+  centroid  (255,225)
+  alpha mix clear 55.41% | fringe 0.07% | mid 0.95% | solid 43.51%
+  corners   [0, 0, 0, 0]
+  sha256    617df7dd619feada
+
+Refurbished_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  46.9%   solid px 122,936
+  subject   379x413 at (67,19)  aspect 0.918
+  centroid  (254,222)
+  alpha mix clear 51.40% | fringe 1.70% | mid 1.33% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ad63b828afcd9049
+
+REJECT subject height is 413px against the reference's 442px (-7%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 0.918 against the reference's 0.857 - the art was squashed, not redrawn.
+WARN   1.70% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+2 blocking problem(s) - do not deploy this.
+
+Refurbished east rc=0
+AutomatedFishfarm_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.8%   solid px 117,429
+  subject   396x430 at (49,20)  aspect 0.921
+  centroid  (241,229)
+  alpha mix clear 55.15% | fringe 0.05% | mid 0.83% | solid 43.90%
+  corners   [0, 0, 0, 0]
+  sha256    011ce045e2ca76d0
+
+Refurbished_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  46.0%   solid px 120,577
+  subject   396x430 at (50,21)  aspect 0.921
+  centroid  (244,240)
+  alpha mix clear 48.51% | fringe 5.50% | mid 1.61% | solid 0.07%
+  corners   [0, 0, 0, 0]
+  sha256    7ac809f290f2491f
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   5.50% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 28/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+Refurbished north rc=0
+AutomatedFishfarm_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  40.1%   solid px 105,245
+  subject   379x440 at (65,20)  aspect 0.861
+  centroid  (254,233)
+  alpha mix clear 59.80% | fringe 0.05% | mid 0.89% | solid 39.21%
+  corners   [0, 0, 0, 0]
+  sha256    b7b423f6d44674e6
+
+Refurbished_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  41.1%   solid px 107,824
+  subject   379x429 at (65,27)  aspect 0.883
+  centroid  (255,250)
+  alpha mix clear 53.00% | fringe 5.87% | mid 1.53% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    3c949fc80e122a8f
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   5.87% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 27/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+Refurbished west rc=0
+AutomatedFishfarm_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  44.9%   solid px 117,711
+  subject   394x430 at (65,20)  aspect 0.916
+  centroid  (268,229)
+  alpha mix clear 55.05% | fringe 0.05% | mid 0.94% | solid 43.91%
+  corners   [0, 0, 0, 0]
+  sha256    63d087a0e578efeb
+
+Refurbished_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  45.4%   solid px 118,986
+  subject   394x430 at (61,22)  aspect 0.916
+  centroid  (266,240)
+  alpha mix clear 49.22% | fringe 5.39% | mid 1.63% | solid 0.04%
+  corners   [0, 0, 0, 0]
+  sha256    46f3ec0d78fbaf68
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   5.39% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

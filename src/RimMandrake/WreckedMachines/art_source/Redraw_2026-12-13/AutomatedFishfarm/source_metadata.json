@@ -1,0 +1,70 @@
+{
+  "machine": "AutomatedFishfarm",
+  "line": "fishfarm",
+  "donor_def": "VFEFactory_AutomatedFishfarm",
+  "donor_mod": "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415",
+  "donor_texpath": "Things/Building/Factories/AutomatedFishfarm/AutomatedFishfarm",
+  "donor_def_file": "1.7/Mods/Odyssey/Defs/ThingDefs_Buildings/Buildings_Factories_Odyssey.xml",
+  "graphic_class": "Graphic_Multi",
+  "draw_size": [
+    4,
+    4
+  ],
+  "footprint": [
+    3,
+    3
+  ],
+  "canvases": {
+    "south": [
+      512,
+      512
+    ],
+    "east": [
+      512,
+      512
+    ],
+    "north": [
+      512,
+      512
+    ],
+    "west": [
+      512,
+      512
+    ]
+  },
+  "facings": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "other_layers": [],
+  "donor_files": [
+    {
+      "facing": "south",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/restored/AutomatedFishfarm_south.png",
+      "sha256": "abcad2b3cb95c8b2c4aac0b35db70fac277864e9b1323a3247bb5ed4124c14c7"
+    },
+    {
+      "facing": "east",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/restored/AutomatedFishfarm_east.png",
+      "sha256": "fd837ce6c0147874764243ae0b553ba1c448cb32880474cb8f910e54fb21c8dc"
+    },
+    {
+      "facing": "north",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/restored/AutomatedFishfarm_north.png",
+      "sha256": "64f3451425f0cde4b722da88720027de855fe45a38bb35be235dc60796391158"
+    },
+    {
+      "facing": "west",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/restored/AutomatedFishfarm_west.png",
+      "sha256": "8a0cc1b14542ae4ac0136a4f7f04ae2dc13106fae3e850d4b8c1fb45fea37637"
+    }
+  ],
+  "generation_method": "Four separately authored improved Original/Pristine views; built-in background extraction on south/east corrects broad gray low-alpha residue. South grade chain, then worn-grade sheets taking east/north/west. No image rotations or mirrored facings.",
+  "geometry_notes": "Open ring center is actual alpha, showing game shallow water beneath. One green output harvest conveyor, no orange input. South module top; east left; north bottom partly occluded by front beam; west right.",
+  "extraction_note": "grab_source_art.py records1.6 Odyssey def. Current1.7 Odyssey donor file also read: identical texPath, Graphic_Multi, drawSize(4,4), collision footprint(3,3). Regeneration search already zero in root remaining_regeneration_search.txt.",
+  "geometry_repair": "Refurbished south only: first reconstruction too square,379x413 vs donor379x442. Builtin geometry redraw against Original holder gives379x431 and passes same existing validator. No changes to other15 final slots.",
+  "alpha_repair": "Original south/east only: initial raw sources had broad low-alpha background haze. Builtin background-extraction edits replace those2. Standard conform_sprite.py handles trim/scale/registration; no script-authored painted pixels or custom alpha mask.",
+  "blind_read_repairs": "First read keeps14. Focused built-in edits only Kludged south/east for named ring/output defects. repair_scope.json hashes unchanged14; final2 pictures standard conformed and validator PASS."
+}

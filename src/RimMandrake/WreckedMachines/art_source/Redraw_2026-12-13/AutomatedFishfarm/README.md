@@ -1,0 +1,17 @@
+# Automated fishfarm source set
+
+Original is named Pristine in source files. All four Pristine facings are fresh improved drawings from the actual donor layouts. Two additional built-in background-extraction edits remove broad gray alpha residue from south and east. Every final facing retains the actual screen-aligned donor camera. No image rotation or mirror creates a facing.
+
+South grades form the chain Pristine to Wrecked, Kludged and Refurbished. Each worn grade receives its other three facings from one fresh grade edit of all four Pristine views together. The separately chained south supplies the grade reference. Original masters and south grades have1254x1254 native canvases. Facing-sheet cuts have627x627 native canvases, above the512x512 final canvas. Standard conformance reduces and registers subjects against the matching donor silhouette.
+
+`source_metadata.json` identifies current1.7 Odyssey donor data and extracted reference files. `PARTS.md` records geometry, module positions and grade stories. Fifteen exact `.prompt.txt` files and `raw_outputs.json` preserve complete generation provenance, native dimensions, sheet quadrants and absolute external paths. Source references are excluded from publication.
+
+The open ring center stays transparent so the game water remains visible underneath. The donor has one green output conveyor and no orange input conveyor. Kludged uses makeshift corrugated patches, timber, lashings and an improvised cylinder drive with unresolved damage. Refurbished uses permanent olive welded ring sections, strengthened iron beams, brass screw-drive gearboxes and connected copper lubrication tubes. All permanent sprites are cold and unlit; green markers are matte paint.
+
+The anonymous facing panels show all four grades at128px/cell beside a vanilla human and at32px/cell for normal play. `sprite_validation.txt` compares all sixteen final pictures against the matching donor-facing silhouettes. `grade_identity.json` records four distinct complete RGBA pictures in every facing; visual grade meaning remains the independent reader's decision.
+
+The first Refurbished south generation was too square:379x413 against donor379x442. One built-in geometry repair against the Original holder corrects the final to379x431, and `geometry_validation.txt` passes. The replaced source and failed validation remain in provenance. All other pictures remain unchanged.
+
+The first independent blind read in `judge_r1.json` keeps fourteen pictures. Kludged south needs bridged ring gaps, usable output slats and a clearer green marker. Kludged east needs its improvised canister moved off the output belt. Two built-in focused edits repair those named defects. `repair_scope.json` binds fourteen unchanged pictures by SHA256. The revised south uses corrugated scrap bridges and even worn wooden slats. The revised east moves the canister onto the existing front beam beside the inner chute face. The focused second blind read uses `judge_south_r2.png` and `judge_east_r2.png`.
+
+The focused second independent blind read in `judge_r2.json` keeps both revised pictures. Both now have clear output paths, mechanically attached repairs, clean open centers and distinct Kludged reads at32px/cell. `judge.json` assembles all sixteen independent KEEP records with per-slot read and final-file hashes. Fourteen first-read pictures are byte-identical, and only the two revised Kludged pictures bind to the second read. `accepted.json` names sixteen final install targets and hashes. No blocking visual defect remains.

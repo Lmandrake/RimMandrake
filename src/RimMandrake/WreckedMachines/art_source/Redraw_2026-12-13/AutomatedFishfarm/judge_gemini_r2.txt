@@ -1,0 +1,34 @@
+{
+  "classifications": {
+    "D": "Kludged",
+    "A": "Wrecked",
+    "B": "Original",
+    "C": "Refurbished"
+  },
+  "per_picture": {
+    "D": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Both major missing ring arcs seen in the wrecked anchor (left side and bottom arc) are now crudely bridged end-to-end with overlapping curved corrugated scrap, a hazard-striped fragment, red rusty sheet patches, and heavy rope lashings anchored to the surviving ring/frame, while the broken top beam is bridged by a crooked splintered wooden timber lashed to both top corner joints. Unresolved small rust holes (top-right corner joint, torn lower-right chute compartment, minor ring/crossbar corrosion) and lumpy mismatched seams keep it clearly makeshift and barely working. The top output conveyor has usable worn dark slats flanked by two visible matte green vertical trim bars and a clear matte green UP triangle arrow above the damaged chute lower half. Open round center remains cleanly transparent over terrain, with no clipping, halo, or added scenery."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "The yellow improvised canister sits upright and securely on the top surface of the continuous rusted lower horizontal crossbar directly against the inner (right) vertical face of the chute housing, lashed with rope wraps tied down around the crossbar and plumbed via a curved top orange hose into the upper inner chute wall plus a lower fitting into the corroded lower-right chute cavity. It completely clears the LEFT output conveyor belt, both vertical matte green trim bars, and the crisp matte green LEFT arrow on the chute plate. The ring and frame show crude end-to-end scrap/corrugated/rope patches and a continuous rusted crossbar while retaining small unresolved rust holes on the upper-right and bottom-right ring curves and rails. Open tank center stays largely open and cleanly transparent over terrain, with no clipping, halo, or scenery artifacts."
+      }
+    }
+  },
+  "grade_distinction_at_32": "At 32px/cell, D separates cleanly from all three anchors in both facings. Compared to A (Wrecked), D reads as structurally bridged and continuous rather than severed (continuous ring loop and pale timber top beam in SOUTH; intact rusted lower crossbar and continuous patched ring in EAST). Compared to B (Original), D reads as heavily corroded, irregular, and rope-lashed rather than smooth silver steel and clean teal framing. Compared to C (Refurbished), D lacks the uniform olive-green segmented ring, heavy riveted bronze corners, and clean brass gearbox, showing instead dull rust/corrugated scrap, pale wood/rope accents, small dark rust holes, and a small yellow canister spot while retaining legible green output markings and an open transparent center.",
+  "mechanical_attachment": {
+    "south": "Mechanically plausible and anchored to real structure: the top wooden beam is rope-lashed to both upper corner joints; curved corrugated scrap bridges connect at both ends onto the upper-left ring, lower-left corner joint, and lower-right ring/rail with multiple rope wraps and riveted scrap plates; the yellow canister is lashed along the left side of the chute body with its top orange hose routed into the torn right chute cavity without obstructing the slats or UP arrow.",
+    "east": "Mechanically plausible and anchored to real structure: the yellow canister rests squarely on the lower horizontal crossbar flush beside the inner chute wall, bound by horizontal rope wraps and a lower rope loop around the crossbar, with its upper orange hose entering the upper inner chute face and lower fitting entering the damaged lower-right chute cavity; corrugated scrap sheets, diamond rail patch, and bolted plates are lashed/fastened directly onto the ring and rails, leaving the LEFT belt, both green trim bars, and LEFT arrow fully clear."
+  },
+  "cold_unlit": "Pass for both D SOUTH and D EAST. All metals, rust, weathered wood, rope, yellow painted canister, dull orange hose, and matte green arrows and trim bars read cold and unlit with no emissive glow, bloom, or warm light cast.",
+  "concerns": [
+    "Minor non-blocking observation: in D SOUTH, the top-left rope wrap on the yellow canister meets a busy corroded ring/chute junction where the back tie-off is partly occluded, though it still reads convincingly strapped to the chute face.",
+    "Minor non-blocking observation: in D EAST, the yellow canister sits inside the lower-left pocket of the inner ring above the crossbar, slightly encroaching on that corner of the open aperture, but the vast majority of the central tank opening remains clear and usable."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_south_r2.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge_east_r2.png"
+  ]
+}

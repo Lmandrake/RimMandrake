@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/judge.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedFishfarmRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_south.png",
+      "sha": "84c6f6840b2844e439f87019ce0c0b447814cec761bf8721b476d3460c889038",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_east.png",
+      "sha": "c073c09a3cdd0c405b7152d25e8446752a01a7719699a1cdb980660e0c0bde7a",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_north.png",
+      "sha": "11e593576df9c88f8810971ae1e85e3c41c1b270cb7cde10f62af1de8408e2be",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_west.png",
+      "sha": "a2b3e00e083345c4eaba0623cc7162afca81e61e5b78bb8fcb84d6bacfe9ba51",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_south.png",
+      "sha": "e7b6db6c7d3ff547d0f865d916cb7f9517d95b79df34d3d5cdf3aa4035d9be03",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_east.png",
+      "sha": "645cfe20efde4bc07b08e94d191f2903fc59c21efaa68e75f11d23a1ffe5a8a0",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_north.png",
+      "sha": "200a9ce62974467910cfee957ebea3f9b2d36a0e90f0db138d515fc1a33330d1",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_west.png",
+      "sha": "ddc1f0d8b09a1f44ce9aaf706aec3412c28835e9af0a3cc12b7e99eae4f45def",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_south.png",
+      "sha": "16ad8949b73ecfe230d67ca07e8f7914b3122518c38d45d6883df835759b87e6",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_east.png",
+      "sha": "c5414165ee40bb650af98fb3e311a1ca8ba238a2ed87b24fdcd468cb039e2ad3",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_north.png",
+      "sha": "e5f0fe2c2a916634a3742ec50167ca051b2f24abcd21f042d59c0348e4ae6500",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_west.png",
+      "sha": "d18be5470c79d070f9ce8d1724fc22400642e529d0f7da072011188448efd856",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_south.png",
+      "sha": "0192a560f66626a8ddcb8bcf23e540a15d7eed17d28e4e9a425e9b93ed2d99ca",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_east.png",
+      "sha": "326d32139fb804c0242371ea1a62e2ddfbaa01ab0f1f591a95cd7e567a25dde4",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_north.png",
+      "sha": "3022ab45420663942167711e69bd2697231b48b04215d7d8d16b12ad36061be8",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_west.png",
+      "sha": "0ec896de5e39f9e336146f8088d11617ef7ff85a0e83af607a8ddceda48c08e1",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm_west.png"
+    }
+  ]
+}
