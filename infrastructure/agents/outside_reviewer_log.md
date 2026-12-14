@@ -13556,3 +13556,10 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md` whole beside `build_match.py`, `maturation.py`, `polish.md`, and `selftest_batch_fix.py`. Verified `boundary_check.py` (22 of 22) and `style_door.py` (GREEN). Ran `selftest_batch_fix.py` (22 of 22 pass under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed `carried_newer` and `carried_ids` keep older early rows from asking the next visit's Exit block to list the check. Found no broken promise, test gap, wrong claim, or waste (`look_unresolved` already noted in `polish.md`). Marked clean (`RESULT: 1 left of 2686 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE walk-brief-card-needs-the-look (2 files)   Sun Dec 13 21:06:44 PST 2026
+- files: design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md, src/RimMandrake/rimflow/selftest_walk_look_gate.py
+- result: TEST GAP
+- what: Read `design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md` whole beside `maturation.py`, `maturation_autonomy.py`, `maturation_dispatch.py`, `walk_stage.py`, `control.py`, and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (13 of 13) and `style_door.py` (GREEN). Found a Reason 2 test gap in `t_a_walk_look_takes_a_freed_game_first`: both test looks were `his_walk`, so breaking `his_walk` priority in `walk_looks_first` left all tests green. Added a `pre_human`-before-`his_walk` check, confirmed FAIL on the planted sort fault, and confirmed PASS (0 fail) under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Published the test update as `71ce2db68aef` and marked both files clean (`RESULT: 7 left of 2689 matched`).
+- landed: main 71ce2db68aef (test update); main (2 clean records and this log entry)
+- machine: nothing
