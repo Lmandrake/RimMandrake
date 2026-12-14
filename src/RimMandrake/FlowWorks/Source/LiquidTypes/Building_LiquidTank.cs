@@ -246,6 +246,8 @@ namespace RimMandrake.FlowWorks.LiquidTypes
         }
 
         private static Material gaugeFrameMat;
+        private static Material bezelShadowMat;
+        private static Material glassSheenMat;
 
         /// <summary>tank_side_shows_fill_and_liquid (FlowWorks 0.2.0): sight glass (Scrapper/Industrial) or inset window
         /// (Modern/Futuristic) showing fill fraction and stored liquid colour.</summary>
@@ -260,8 +262,13 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             // the empty glass in a mid grey (RM_TankGaugeMath.GlassR..): a dark liquid such as tar reads against it as well as water
             gaugeFrameMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(Machinery.RM_TankGaugeMath.GlassR,
                 Machinery.RM_TankGaugeMath.GlassG, Machinery.RM_TankGaugeMath.GlassB, Machinery.RM_TankGaugeMath.GlassA));
+            bezelShadowMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.07f, 0.06f, 0.72f));
+            glassSheenMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.98f, 1.00f, 0.22f));
             float y = drawLoc.y + Altitudes.AltInc * 1.5f;
             Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
+            // dark recessed seat behind the metal bezel, plus top/bottom mounting caps so the gauge reads as fitted into the shell
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - 0.0008f, framePos.z - 0.008f), Quaternion.identity,
+                new Vector3(q.FrameWidth + 0.075f, 1f, q.FrameHeight + 0.075f)), bezelShadowMat, 0);
             // the bezel in the look's metal (art_source/NextArt_2026-11-29/g6_tank_gauge.py METAL), so the window reads as fitted
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - 0.0005f, framePos.z), Quaternion.identity,
                 new Vector3(q.FrameWidth + 0.05f, 1f, q.FrameHeight + 0.05f)), BezelMat(look), 0);
@@ -271,18 +278,29 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                 float fillZ = framePos.z - (q.FrameHeight - q.FillHeight) * 0.5f;
                 Vector3 fillPos = new Vector3(framePos.x, y + 0.001f, fillZ);
                 Material fillMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(q.R, q.G, q.B, q.A));
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fillPos, Quaternion.identity, new Vector3(q.FrameWidth * 0.72f, 1f, q.FillHeight)), fillMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fillPos, Quaternion.identity, new Vector3(q.FrameWidth * 0.76f, 1f, q.FillHeight)), fillMat, 0);
                 // the lit surface line at the level (g6 design: "the liquid below its level with a lit surface line"): a dark
                 // liquid (tar) in the dark glass still shows how full it is
                 float topZ = framePos.z - q.FrameHeight * 0.5f + q.FillHeight;
                 Color lit = Color.Lerp(new Color(q.R, q.G, q.B), Color.white, 0.55f);
                 lit.a = 0.95f;
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.002f, topZ - 0.015f), Quaternion.identity,
-                    new Vector3(q.FrameWidth * 0.72f, 1f, 0.03f)), SolidColorMaterials.SimpleSolidColorMaterial(lit), 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.002f, topZ - 0.014f), Quaternion.identity,
+                    new Vector3(q.FrameWidth * 0.76f, 1f, 0.028f)), SolidColorMaterials.SimpleSolidColorMaterial(lit), 0);
             }
+            // subtle glass highlight along the west edge and dark metal end caps top and bottom
+            float sheenW = Mathf.Max(0.022f, q.FrameWidth * 0.18f);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.28f, y + 0.0025f, framePos.z), Quaternion.identity,
+                new Vector3(sheenW, 1f, q.FrameHeight * 0.92f)), glassSheenMat, 0);
+            float capH = 0.035f;
+            float capW = q.FrameWidth + 0.06f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0028f, framePos.z + q.FrameHeight * 0.5f + capH * 0.35f), Quaternion.identity,
+                new Vector3(capW, 1f, capH)), CapMat(look), 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0028f, framePos.z - q.FrameHeight * 0.5f - capH * 0.35f), Quaternion.identity,
+                new Vector3(capW, 1f, capH)), CapMat(look), 0);
         }
 
         private static readonly Dictionary<string, Material> bezelMats = new Dictionary<string, Material>();
+        private static readonly Dictionary<string, Material> capMats = new Dictionary<string, Material>();
 
         private static Material BezelMat(string look)
         {
@@ -295,6 +313,21 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                     : new Color32(122, 82, 52, 255);
                 m = SolidColorMaterials.SimpleSolidColorMaterial(c);
                 bezelMats[key] = m;
+            }
+            return m;
+        }
+
+        private static Material CapMat(string look)
+        {
+            string key = look ?? "";
+            if (!capMats.TryGetValue(key, out Material m))
+            {
+                Color c = key == "Industrial" ? new Color32(54, 58, 64, 255)
+                    : key == "Modern" ? new Color32(128, 134, 140, 255)
+                    : key == "Futuristic" ? new Color32(160, 170, 180, 255)
+                    : new Color32(78, 50, 32, 255);
+                m = SolidColorMaterials.SimpleSolidColorMaterial(c);
+                capMats[key] = m;
             }
             return m;
         }

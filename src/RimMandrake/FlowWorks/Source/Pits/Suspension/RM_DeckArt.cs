@@ -366,22 +366,12 @@ namespace RimMandrake.FlowWorks.Pits
 			EndShape e = EndShapeOf(r, x, near, cables);
 			float H = x.postHeight;
 			Vector3[] feet = { new Vector3((float)e.footX[0], 0f, (float)e.footZ[0]), new Vector3((float)e.footX[1], 0f, (float)e.footZ[1]) };
-			// shadows first (on the ground and the deck, under every pawn)
-			float shadowY = AltitudeLayer.Building.AltitudeFor() - Altitudes.AltInc;
-			foreach (Vector3 p in feet)
-			{
-				Run(layer, Shade, p, 0f, p, H, x.postWidth, shadowY, true);
-			}
 			var runs = new List<(Vector3 p, float h, Vector3 q, float g, float w, bool over)>();
 			int sideZ = r.Side.z;
 			foreach (EndRun run in e.runs)
 			{
 				runs.Add((new Vector3((float)run.px, 0f, (float)run.pz), (float)run.h, new Vector3((float)run.qx, 0f, (float)run.qz),
 					(float)run.g, (float)run.w, RM_SuspensionMath.RopeOverPawns(sideZ, run.s == 0 ? -1f : 1f)));
-			}
-			foreach (var run in runs)
-			{
-				Run(layer, Shade, run.p, run.h, run.q, run.g, run.w, shadowY, true);
 			}
 			// posts: upright, rising north from the foot, the northern one first so the southern one covers it
 			if (post != null)

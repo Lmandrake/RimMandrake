@@ -1216,6 +1216,43 @@ def t_no_save_that_names_a_removed_class_is_loaded():
         shutil.rmtree(d)
 
 
+def t_captures_hide_labels_and_restore_them():
+    # RIMMANDRAKE_FIX_FLOWWORKS_WALK_LOOK_FAULTS_BEFORE_HIS_WALK (2026-12-14): review_label boxes drawn during
+    # captures covered neighbouring stations' whole.png (Steel_Scrapper, Four_fountain_liquids) and leaked OPEN
+    # text into judge pictures. Captures must hide labels before shooting and restore them right after.
+    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    with tempfile.TemporaryDirectory() as d:
+        pic = os.path.join(d, "shot.png")
+        with open(pic, "wb") as f:
+            f.write(b"PNG")
+        placed, sizes, side = [], [], []
+        visible = [True]
+        shot_vis = []
+        base = _fake_label_game(placed, sizes, side, stop_at=None)
+
+        def call(tool, **kw):
+            if tool == "jawa/review_label" and kw.get("action") in ("hide", "show"):
+                visible[0] = kw["action"] == "show"
+                return {"success": True, "installed": True, "visible": visible[0]}
+            if tool == "rimworld/screenshot_cell_rect":
+                shot_vis.append(visible[0])
+                return {"success": True, "path": pic}
+            if tool == "jawa/first_exception":
+                return {"state": "NONE_SEEN"}
+            return base(tool, **kw)
+
+        job = {"do": "stage", "action": "load", "save": "S", "out": d,
+               "stations": LB_CFG["stations"], "mod": "M", "labels": labels, "look": []}
+        res = {"ok": False, "steps": []}
+        W._stage(job, call, res, lambda s, w: res["steps"].append((s, w)))
+        check("captures_hide_labels_while_shooting",
+              res.get("ok") is True and len(shot_vis) == len(LB_CFG["stations"]) and all(v is False for v in shot_vis),
+              "ok=%s shot_vis=%s" % (res.get("ok"), shot_vis))
+        check("captures_restore_labels_after_shooting",
+              visible[0] is True,
+              "visible after _stage = %s" % visible[0])
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -1235,7 +1272,8 @@ def main():
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
-              t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded):
+              t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
+              t_captures_hide_labels_and_restore_them):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

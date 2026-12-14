@@ -1475,7 +1475,7 @@ namespace RimMandrake.FlowWorks
 			{ "Steel/east", new Drum(158, 182, 63, true) },
 			{ "Steel/north", new Drum(189, 156, 61, false, 189, 97) },
 			{ "Steel_Industrial/south", new Drum(160, 240, 49, false, 160, 193) },
-			{ "Steel_Industrial/east", new Drum(216, 245, 77, true) },
+			{ "Steel_Industrial/east", new Drum(216, 245, 77, true, 216, 170) },
 			{ "Steel_Industrial/north", new Drum(189, 98.5, 46.5, false, 189, 54) },
 			{ "Steel_Modern/south", new Drum(148, 159, 58, false, 148, 103) },
 			{ "Steel_Modern/east", new Drum(192, 148, 72, true) },

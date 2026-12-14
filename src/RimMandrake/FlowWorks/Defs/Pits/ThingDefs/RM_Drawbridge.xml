@@ -113,6 +113,8 @@
     <label>drawbridge gate</label>
     <description>A heavy gate for the bank end of a drawbridge. In peacetime it opens for your people like a door. While hostiles are free on the map it stays shut unless you hold it open, and it never opens while its drawbridge leaf is raised. It comes with the drawbridge, behind the anchor the leaf is hinged on.</description>
     <thingClass>RimMandrake.FlowWorks.Pits.Building_DrawbridgeGate</thingClass>
+    <!-- DoorBase sets staticSunShadowHeight=1; cleanShores hides the gate panel, so a static shadow leaves a detached grey box west of every drawbridge winch -->
+    <staticSunShadowHeight>0</staticSunShadowHeight>
     <graphicData>
       <texPath>Things/Building/Door/DoorSimple_Mover</texPath>
       <graphicClass>Graphic_Single</graphicClass>

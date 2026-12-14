@@ -1325,60 +1325,66 @@ def _stage(job, call, res, step):
         sx, sz = mi.get("sizeX"), mi.get("sizeZ")
         if not (isinstance(sx, int) and isinstance(sz, int)):
             fail("capture", "jawa/map_info gave no map size (%s, %s)" % (sx, sz), blind=True)
-        shots, missing = {}, []
-        for s in job["stations"]:
-            rc = clamp_rect(s["rect"], sx, sz)
-            if rc is None:
-                missing.append("%s (its rect %s is off the %dx%d map)" % (s["name"], s["rect"], sx, sz))
-                continue
-            x, z, w, h = rc
-            r = call("rimworld/screenshot_cell_rect", x=x, z=z, width=w, height=h, paddingCells=1,
-                     fileName="walkstage_%s_%d" % (re.sub(r"\W+", "_", s["name"]), time.time_ns() // 1000000),
-                     suppressMessage=True)
-            src = r.get("path") or r.get("filePath")
-            folder = os.path.join(job["out"], s["mod"]) if s.get("mod") else job["out"]     # a joint walk: per mod
-            os.makedirs(folder, exist_ok=True)
-            key = "%s/%s" % (s["mod"], s["name"]) if s.get("mod") else s["name"]
-            dst = os.path.join(folder, re.sub(r"[^\w.-]+", "_", s["name"]) + (os.path.splitext(src)[1] if src else ".png"))
-            if src and os.path.exists(src):
-                shutil.copyfile(src, dst)
-                shots[key] = dst
-            else:
-                missing.append("%s (%s)" % (key, r.get("message") or r.get("error") or "no file: %s" % src))
-        res["captures"] = shots
-        if missing:
-            fail("capture", "%d station(s) gave no picture: %s" % (len(missing), ", ".join(missing[:6])), blind=True)
-        # the close captures for the judge's look (walk_look.py; design/specs/2026-12-13-walk-needs-a-judged-look): each
-        # station shot in tiles of at most CAPTURE_W x CAPTURE_H cells at a measured CAPTURE_PPC px a cell
-        # (modcheck/play_zoom.py: a probe learns the zoom, each shot is checked on its reply), which walk_look cuts into
-        # the crops its judge reads; each station's own picture goes to its judge as the whole view. A tile that is not
-        # shot stays absent: walk_look reads it as a staging fault, never a pass.
-        import walk_look as WL
-        mc = os.path.join(HERE, "modcheck")
-        if mc not in sys.path:
-            sys.path.insert(0, mc)
-        import play_zoom
-        entries = [dict(e, overview=os.path.relpath(shots[e["key"]], job["out"]).replace("\\", "/"))
-                   if e.get("key") in shots else e for e in job.get("look") or []]
-        doc = WL.plan(entries, sx, sz)
-        cal, session = play_zoom.Calibration(), _Session(call)
-        for st in doc["stations"]:
-            for t in st["tiles"]:
-                fname = "walklook_%s_%s_%d" % (re.sub(r"\W+", "_", st["key"]), t["name"], time.time_ns() // 1000000)
-                try:
-                    src = play_zoom.local_path(play_zoom.shoot(session, cal, t["rect"], WL.PADDING, WL.CAPTURE_PPC, fname,
-                                                               _TileFail))
-                except _TileFail as e:
-                    t["error"] = str(e)
+        # Hide floating review_label banners while capturing whole.png and close tiles so adjacent station signs
+        # never occlude a station picture or leak OPEN lines to the judge, then restore them for the owner's walk.
+        call("jawa/review_label", action="hide")
+        try:
+            shots, missing = {}, []
+            for s in job["stations"]:
+                rc = clamp_rect(s["rect"], sx, sz)
+                if rc is None:
+                    missing.append("%s (its rect %s is off the %dx%d map)" % (s["name"], s["rect"], sx, sz))
                     continue
-                dst = os.path.join(job["out"], t["file"])
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                x, z, w, h = rc
+                r = call("rimworld/screenshot_cell_rect", x=x, z=z, width=w, height=h, paddingCells=1,
+                         fileName="walkstage_%s_%d" % (re.sub(r"\W+", "_", s["name"]), time.time_ns() // 1000000),
+                         suppressMessage=True)
+                src = r.get("path") or r.get("filePath")
+                folder = os.path.join(job["out"], s["mod"]) if s.get("mod") else job["out"]     # a joint walk: per mod
+                os.makedirs(folder, exist_ok=True)
+                key = "%s/%s" % (s["mod"], s["name"]) if s.get("mod") else s["name"]
+                dst = os.path.join(folder, re.sub(r"[^\w.-]+", "_", s["name"]) + (os.path.splitext(src)[1] if src else ".png"))
                 if src and os.path.exists(src):
                     shutil.copyfile(src, dst)
-        WL.write_stations(job["out"], doc)
-        have = WL.present(job["out"], doc)
-        res["tiles"] = {k: have[k] for k in ("files", "planned")}
-        step("capture", capture_line(shots, have))
+                    shots[key] = dst
+                else:
+                    missing.append("%s (%s)" % (key, r.get("message") or r.get("error") or "no file: %s" % src))
+            res["captures"] = shots
+            if missing:
+                fail("capture", "%d station(s) gave no picture: %s" % (len(missing), ", ".join(missing[:6])), blind=True)
+            # the close captures for the judge's look (walk_look.py; design/specs/2026-12-13-walk-needs-a-judged-look): each
+            # station shot in tiles of at most CAPTURE_W x CAPTURE_H cells at a measured CAPTURE_PPC px a cell
+            # (modcheck/play_zoom.py: a probe learns the zoom, each shot is checked on its reply), which walk_look cuts into
+            # the crops its judge reads; each station's own picture goes to its judge as the whole view. A tile that is not
+            # shot stays absent: walk_look reads it as a staging fault, never a pass.
+            import walk_look as WL
+            mc = os.path.join(HERE, "modcheck")
+            if mc not in sys.path:
+                sys.path.insert(0, mc)
+            import play_zoom
+            entries = [dict(e, overview=os.path.relpath(shots[e["key"]], job["out"]).replace("\\", "/"))
+                       if e.get("key") in shots else e for e in job.get("look") or []]
+            doc = WL.plan(entries, sx, sz)
+            cal, session = play_zoom.Calibration(), _Session(call)
+            for st in doc["stations"]:
+                for t in st["tiles"]:
+                    fname = "walklook_%s_%s_%d" % (re.sub(r"\W+", "_", st["key"]), t["name"], time.time_ns() // 1000000)
+                    try:
+                        src = play_zoom.local_path(play_zoom.shoot(session, cal, t["rect"], WL.PADDING, WL.CAPTURE_PPC, fname,
+                                                                   _TileFail))
+                    except _TileFail as e:
+                        t["error"] = str(e)
+                        continue
+                    dst = os.path.join(job["out"], t["file"])
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    if src and os.path.exists(src):
+                        shutil.copyfile(src, dst)
+            WL.write_stations(job["out"], doc)
+            have = WL.present(job["out"], doc)
+            res["tiles"] = {k: have[k] for k in ("files", "planned")}
+            step("capture", capture_line(shots, have))
+        finally:
+            call("jawa/review_label", action="show")
         c = call("rimworld/get_game_info").get("ticksGame")
         if c != b:
             fail("pause", "the game moved during the captures: tick %s -> %s" % (b, c))

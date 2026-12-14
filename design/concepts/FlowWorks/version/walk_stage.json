@@ -1,7 +1,7 @@
 {
   "mod": "FlowWorks",
   "why": "Written 2026-12-11 for FlowWorks 0.2.0 at stage pre_human. The map is the 250 x 250 walk map of src/RimMandrake/FlowWorks/northstar/walk_map.py (97 stations, each with its own sign book; station numbers here are the map's). This file lists the stations that show a bar new in 0.2.0 (the older stations he passed in 0.1.0 and that no 0.2.0 bar touches are on the map and not listed). Rebuild: stage_walk_save.py copies the calm test site, runs the map builder under save_guard and saves FLOWWORKS_0.2.0_WALK_STAGED; the load step then reads it back. Station rects are the plan's (selftest_walk_map.py checks this file against it). Bars the map cannot show by a look are listed in walk_principles.NOT_ON_THE_WALK.",
-  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261212_194831",
+  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214",
   "rebuild": {
     "steps": [
       {
@@ -39,7 +39,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water 3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m side by side; an island with a 1 m top in a 6 m moat; a pillar of ground; an inner pit 8 m deep; a peninsula of ground from the west rim; a 1 m ridge between two 6 m parts; an L-shaped 2 m shelf with inside and outside corners; a diagonal edge between 2 m and 6 m; and a notch cut into the south rim. The base floor is 4 m. Colonists stand on the island, the 4 m floor, the 6 m floor and the 2 m step in each half. For each shape, say which floor is higher from the picture alone, then mouse over to check.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. FIXED since your walk (not yet seen by you): every pit edge, black line, white lip band and corner is sized by one drop law, so they meet; no damp film round a pit; thin water under the mouse no longer hides the UI. Check the six places of your pictures (island corners, L-shelf at the rim, south edge, notch, pillar, ridge), west half dry and east half wet; in the water the lower corners of each raised block end square at the foot of the riser (no pointed tail).",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. FIXED since your walk (not yet seen by you): every pit edge, black line, white lip band and corner is sized by one drop law, so they meet; no damp film round a pit; thin water under the mouse no longer hides the UI. Check the six places of your pictures (island corners, L-shelf at the rim, south edge, notch, pillar, ridge), west half dry and east half wet; in the water the drowned foot of each raised block's corner lies under the water sheet (no pointed tail poking below the waterline).",
       "open": [
         "Pit joins under opaque liquid (tar) and soot on the foot wedges are untested in a game.",
         "Pit joins rebuilt offline only; you are the first to see them in a game."
@@ -524,7 +524,7 @@
       "bars": [
         "hidden_body_shows_still_sign"
       ],
-      "look": "A pit with 2 m of tar holding a dead colonist and a dead muffalo; beside it a pit of clear water with a dead colonist. Look at the signs over the bodies in the tar and at the body in clear water.",
+      "look": "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the still signs over the bodies in the tar, the living colonist's own sign, and the body in clear water.",
       "test_now": "NEW in 0.2.0: a body under tar now shows a still sign."
     },
     {
@@ -590,7 +590,7 @@
       "bars": [
         "fountain_liquid_reads_by_motion"
       ],
-      "look": "Four fountains, each fed by its own tank: water, chemfuel (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves.",
+      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves.",
       "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar. Inspect a fountain: its text names the liquid on its pipe network.",
       "open": [
         "Fountain water art (sprinkles, the triangular pour) waits for your pick of options."

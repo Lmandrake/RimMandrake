@@ -679,6 +679,7 @@ def row_hose(s, o):
     # its free north side is what it draws from (the realflow proof's channel, proof_hose.Rig.water)
     s.basin(pump[0] - 1, pump[1] + 1, 2, 2, 4)
     s.fill_m((pump[0] - 1, pump[1] + 1), 1.5)
+    relevel_later(s, (pump[0] - 1, pump[1] + 1), 1.5)
     # and the pipe's tank truly full (a 2x2 tank holds 160,000 units): the pump pours into the net's first tank with room, so a
     # tank staged at 100,000 took the pool's water and the hose carried none (live 2026-11-28)
     s.store(n["tanks"][0], 160000)
@@ -796,7 +797,8 @@ def row_pipe_pit(s, o):
     s.say("ROW pipe in a pit: a surface pipe over a pit, a buried pipe past a deeper cut")
     runs = []
     for key, z, buried in (("A", oz + 4, ()), ("B", oz + 12, (ox + 8, ox + 9, ox + 10))):
-        runs.append(dict(key=key, z=z, battery=(ox + 1, z), pump=(ox + 2, z), tank1=(ox + 3, z), tank2=(ox + 14, z),
+        # Battery at z+1 (1x2 rot=0 occupies z+1..z+2) stays clear of the 3x3 pool (z-3..z-1) while powering the pump
+        runs.append(dict(key=key, z=z, battery=(ox + 1, z + 1), pump=(ox + 2, z), tank1=(ox + 3, z), tank2=(ox + 14, z),
                          pool=(ox + 1, z - 3), pipes=[(ox + 5 + i, z) for i in range(9)], buried=set((x, z) for x in buried)))
     for R_ in runs:
         s.pit(R_["pool"], 3, 4)
@@ -835,19 +837,22 @@ def row_fountains(s, o):
     s.say("ROW fountains: three designs, a ditch and an intake; then four liquids")
     bz = oz + 1
     s.basin(ox + 4, bz + 2, 10, 1, 2)                       # the ditch
-    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 4), "RM_LiquidTank:%d,%d" % (ox + 1, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
+    s.fill_m((ox + 4, bz + 2), 0.75)
+    relevel_later(s, (ox + 4, bz + 2), 0.75)
+    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "RM_LiquidTank:%d,%d" % (ox + 1, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
              "RM_PoolIntake:%d,%d" % (ox + 4, bz + 2), "RM_Fountain_TieredBowl:%d,%d" % (ox + 6, bz + 3),
              "RM_Fountain_SpoutPillar:%d,%d" % (ox + 9, bz + 3), "RM_Fountain_CairnSpring:%d,%d" % (ox + 12, bz + 3)] +
             ["RM_UniversalPipe:%d,%d" % (x, bz + 3) for x in range(ox + 2, ox + 13)], "three fountains on one pumped tank")
     s.build(["RM_LiquidPump:%d,%d" % (ox + 4, bz + 3)], "the second pump")
-    s.charge((ox + 3, bz + 4))
+    s.charge((ox + 3, bz + 5))
     s.tank((ox + 1, bz + 3), FRESH, 60000)
     s.station("fountains", (ox, oz, 16, 9), "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch "
               "beside them with an intake and a second pump that return the fall to the tank.", short="three fountains",
               shows="fountains", do="Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head.")
     lz = oz + 12
     for k, (name, liquid) in enumerate(FOUNTAIN_LIQUIDS):
-        rx, rz = ox + (k % 2) * 10, lz + (k // 2) * 6
+        # k=0,1 (water, chemfuel) in the north row (lz+6), k=2,3 (green slime, tar) in the south row (lz+0): NW to SE
+        rx, rz = ox + (k % 2) * 10, lz + (1 - k // 2) * 6
         s.build(["Battery:%d,%d,0" % (rx + 3, rz + 1), "RM_LiquidTank:%d,%d" % (rx + 1, rz), "RM_LiquidPump:%d,%d" % (rx + 3, rz),
                  "RM_Fountain_TieredBowl:%d,%d" % (rx + 6, rz)] + ["RM_UniversalPipe:%d,%d" % (x, rz) for x in range(rx + 2, rx + 6)],
                 "the %s fountain" % name)
@@ -857,7 +862,7 @@ def row_fountains(s, o):
         # unset fountain on a chemfuel or tar tank stays dry (live look 2026-12-11: those two drew no jet)
         s.proof(FNT, "ProofFountainLiquids", "%d,%d;choose=%s" % (rx + 6, rz, liquid))
     s.ticks(300)
-    s.station("fountain_liquids", (ox, lz, 19, 9), "Four fountains, each fed by its own tank: water, chemfuel (north-west to south-east: "
+    s.station("fountain_liquids", (ox, lz, 19, 9), "Four fountains, each fed by its own tank (north-west to south-east: "
               "water, chemfuel, green slime, tar).", short="four fountain liquids", shows="fountain_liquids",
               do="Unpause for a moment and compare how each jet moves.")
 
@@ -877,18 +882,18 @@ def row_pour(s, o):
 def row_bodies(s, o):
     ox, oz = o
     s.say("ROW hidden bodies: a 3 m pit holding 2 m of tar with two corpses, a pit of clear water with a corpse")
-    s.basin(ox + 2, oz + 2, 5, 3, 6)
-    for i in range(5):
+    s.basin(ox + 2, oz + 2, 6, 3, 6)
+    for i in range(6):
         for j in range(3):
             s.fluid((ox + 2 + i, oz + 2 + j), 2.0, TAR)
     s.basin(ox + 11, oz + 2, 4, 3, 6)
     s.fill_m((ox + 11, oz + 2), 2.0)
     s.corpse("Colonist", (ox + 3, oz + 3))
-    s.corpse("Muffalo", (ox + 4, oz + 3), person=False)
+    s.corpse("Muffalo", (ox + 5, oz + 3), person=False)
     # a living colonist under the tar too (hidden_body_shows_still_sign: her own sign, not the still one), placed after the
     # clock steps as a swimmer is. She flooded the log with a DrawSilhouettes NullReference at far zoom until the realtime
     # gate kept her silhouette data (RM_SubmergeDraw.KeepSilhouette, live look LOOK-FlowWorks-live_game-1-805b2d)
-    s.swimmer((ox + 5, oz + 3), "living, under the tar")
+    s.swimmer((ox + 7, oz + 3), "living, under the tar")
     s.corpse("Colonist", (ox + 12, oz + 3))
     s.station("bodies", (ox, oz, 16, 6), "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; "
               "beside it a pit of clear water with a dead colonist.", short="bodies under tar", shows="hidden_bodies",
@@ -899,7 +904,7 @@ def row_works(s, o):
     ox, oz = o
     s.say("ROW works: the pumping station and detox works wrecked, kludged and repaired; the desalination plant and tar refinery turned four ways")
     for k, grade in enumerate(("Wrecked", "Kludged", "Repaired")):
-        s.build(["RM_PumpingStation_%s:%d,%d,0" % (grade, ox + 2 + 6 * k, oz + 2), "RM_DetoxWorks_%s:%d,%d,0" % (grade, ox + 2 + 6 * k, oz + 8)],
+        s.build(["RM_PumpingStation_%s:%d,%d,0" % (grade, ox + 2 + 6 * k, oz + 8), "RM_DetoxWorks_%s:%d,%d,0" % (grade, ox + 2 + 6 * k, oz + 2)],
                 "the %s pumping station and detox works" % grade)
     s.station("works_grades", (ox, oz, 20, 12), "The pumping station (north row) and the detox works (south row), each wrecked, "
               "kludged and repaired, west to east.", short="works, three grades", shows="works_grades",
@@ -945,6 +950,18 @@ def reuse(fn, texts, key, offset=(0, 0)):
     return run
 
 
+def row_kinds(s, o):
+    """Bridge kinds and four steel looks, plus a drafted colonist standing on each E-W steel look deck so the near railing
+    crossing her legs (steel_bridge_pawn_planted) is visible on the paused walk."""
+    L = {"bars": (o[0], o[1] - 48)}
+    i0 = len(s.stations)
+    R.row_bars_bridge_kinds(s, L)
+    retext(s, i0, T_KINDS, "bars_bridge_kinds")
+    bx, bz = L["bars"]
+    for k, look in enumerate(("Scrapper", "Industrial", "Modern", "Futuristic")):
+        s.pawn((bx + k * R.BRIDGE_PITCH + 2, bz + 56), "stands on steel %s deck" % look)
+
+
 ROWS = [
     # holes
     ("bigpit", (14, 18), row_bigpit),
@@ -968,7 +985,7 @@ ROWS = [
     ("trench", (36, 100), reuse(R.row_bars_trench, T_TRENCH, "bars", (0, 22))),
     # bridges
     ("bridges", (14, 140), row_bridges),
-    ("kinds", (14, 152), reuse(R.row_bars_bridge_kinds, T_KINDS, "bars", (0, 48))),
+    ("kinds", (14, 152), row_kinds),
     ("bridges_ns", (52, 164), row_bridges_ns),     # z 164: the calm site's own steam geyser stands at (59, 141)
     ("bridge_walk", (86, 140), row_bridge_walk),
     # pipes
