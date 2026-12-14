@@ -246,6 +246,8 @@ def run(fault=None):
             check(exc.code == 2 and "--out" in stderr.getvalue(), "missing --out should be refused before staging")
         except ImportError:
             check(False, "missing --out reaches the game connection")
+        else:
+            check(False, "missing --out should be refused before staging")
     return fails
 
 
