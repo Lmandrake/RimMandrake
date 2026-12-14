@@ -559,7 +559,7 @@ def t_the_beat_relays_host_ends():
     real = run_host.relay_ends
     try:
         run_host.relay_ends = lambda host, runner=None: (_ for _ in ()).throw(OSError("boom"))
-        text = RA.relay_host_ends(me="archmagi")
+        text = RA.relay_host_ends(me="archmagi", runner=lambda *a, **k: subprocess.CompletedProcess(a, 255, "", "down"))
     finally:
         run_host.relay_ends = real
     check("a host that raises is said", "stevedesktop FAILED: OSError: boom" in text, text)
@@ -749,10 +749,14 @@ def t_the_tick_line_shows_the_lane_reading():
     said = RA.with_lane_notes(text, now=HAND_FIND, root=root)
     check("the tick's waiting line carries NO SIGN OF WORK and its evidence", said.startswith(text) and
           "[NO SIGN OF WORK:" in said and "Windows pid 8064" in said, said)
-    check("a look older than an hour adds nothing", RA.with_lane_notes(text, now=HAND_FIND + 7200, root=root) == text)
+    old = RA.with_lane_notes(text, now=HAND_FIND + 7200, root=root)
+    check("a look older than an hour says it could not look, never nothing (a missing note reads as a healthy job)",
+          old.startswith(text + " [could not look:") and "no lane look" in old, old)
     with open(RA.lane_path(LANE, root), "w") as fh:
         fh.write("{not json")
-    check("an unreadable look file adds nothing and raises nothing", RA.with_lane_notes(text, now=HAND_FIND, root=root) == text)
+    bad = RA.with_lane_notes(text, now=HAND_FIND, root=root)
+    check("an unreadable look file says it could not look and raises nothing",
+          bad.startswith(text + " [could not look:") and "not json" not in bad.split("[", 1)[0], bad)
     check("a line with no lane unit is unchanged", RA.with_lane_notes("waiting on rm-detached-x", now=HAND_FIND, root=root)
           == "waiting on rm-detached-x")
     import maturation_autonomy as MA
@@ -766,6 +770,105 @@ def t_the_tick_line_shows_the_lane_reading():
     check("maturation_autonomy's waiting line goes through it", "[NO SIGN OF WORK: planted]" in row.get("status", ""), row)
 
 
+# ---- the lane relay (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS) ---------------------------------
+# SteveDesktop has no Conductor log: its lane look's NEEDS CONDUCTOR line was "not written" and nobody on Archmagi saw it.
+
+class Ssh:
+    """A fake ssh door to the host: `run_alive.py lanes` answered from the host's own lane looks (RA.lane_looks on the
+    host's root), or a failure."""
+    def __init__(self, host_root, now, rc=0, err=""):
+        self.host_root, self.now, self.rc, self.err, self.calls = host_root, now, rc, err, []
+
+    def __call__(self, argv, **kw):
+        self.calls.append(argv)
+        if self.rc:
+            return subprocess.CompletedProcess(argv, self.rc, "", self.err)
+        out = json.dumps(RA.lane_looks(now=self.now, root=self.host_root)) if "run_alive.py lanes" in argv[-1] else ""
+        return subprocess.CompletedProcess(argv, 0, "some login banner\n" + out + "\n", "")
+
+
+def host_hang(name):
+    """The FlowWorks hang, looked at on a host with no Conductor log. -> (host root, here root, here log)."""
+    host = lane_root(name + "_host")
+    lane = Lane()
+    nolog = os.path.join(host, "no_such_dir", "conductor.md")
+    t = CHILD_AT + 125
+    while t <= HAND_FIND:
+        RA.lane_beat(now=t, root=host, fx=lane.fx(nolog))
+        lane.unit_cpu += 0.4
+        lane.procs[1043982]["cpu_s"] += 0.4
+        t += 300
+    here = lane_root(name + "_here")
+    return host, here, os.path.join(here, "conductor.md")
+
+
+def t_a_lane_hang_on_another_host_is_relayed_once():
+    host, here, log = host_hang("relay")
+    got = RA.read_lane(LANE, host)
+    check("on the host the hang reads NO SIGN OF WORK and its line is not written (no Conductor log there)",
+          got["reading"] == RA.NO_SIGN and got["told"]["how"].startswith("not written"), got.get("told"))
+    ssh = Ssh(host, HAND_FIND)
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=ssh, log=log, root=here, dry=True)
+    check("--dry relays nothing and writes nothing", not lane_lines(log) and not os.path.exists(RA.relayed_path(LANE, here)),
+          lane_lines(log))
+    text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=ssh, log=log, root=here)
+    told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
+    check("the hang makes exactly one NEEDS CONDUCTOR line on the machine with the Conductor log", len(told) == 1,
+          lane_lines(log))
+    check("the line is marked relayed from SteveDesktop and names the job, NO SIGN OF WORK and its evidence",
+          told and "relayed from SteveDesktop" in told[0] and LANE in told[0] and "NO SIGN OF WORK" in told[0]
+          and "Windows pid 8064" in told[0], told)
+    check("the beat's output says the line was written", "1 new NEEDS CONDUCTOR line" in text, text)
+    check("the door is the host's ssh door, in its seat clone",
+          ssh.calls and ssh.calls[0][0] == "ssh" and "mandrake@stevedesktop-wsl" in ssh.calls[0], ssh.calls[:1])
+    for t in (HAND_FIND + 300, HAND_FIND + 600):
+        RA.relay_host_lanes("stevedesktop", now=t, runner=Ssh(host, t), log=log, root=here)
+    told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
+    check("later beats write no second line for the same job", len(told) == 1, lane_lines(log))
+    note = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND + 600, root=here)
+    check("the tick here carries the relayed reading, with its host", "[on SteveDesktop" in note and
+          "NO SIGN OF WORK" in note and "Windows pid 8064" in note, note)
+    keep = RA.read_lane(LANE, host)
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 900, runner=Ssh(host, HAND_FIND + 900), log=log, root=here)
+    check("the relay changes nothing on the host", RA.read_lane(LANE, host) == keep)
+    works = lane_root("relay_works_host")
+    RA.lane_beat(now=CHILD_AT + 125, root=works, fx=Lane().fx(os.path.join(works, "nope", "c.md")))
+    wlog = os.path.join(lane_root("relay_works_here"), "c.md")
+    RA.relay_host_lanes("stevedesktop", now=CHILD_AT + 125, runner=Ssh(works, CHILD_AT + 125), log=wlog,
+                        root=lane_root("relay_works_here"))
+    check("a job that works is relayed with no line", not lane_lines(wlog), lane_lines(wlog))
+    t = HAND_FIND + 900 + RA.RELAY_KEEP_S + 1
+    RA.relay_host_lanes("stevedesktop", now=t, runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "{}\n", ""),
+                        log=log, root=here)
+    check("a relayed file of a job the host no longer reports goes after a day",
+          not os.path.exists(RA.relayed_path(LANE, here)) and os.path.exists(RA.relayed_path("host.SteveDesktop", here)))
+
+
+def t_a_relay_failure_reads_could_not_relay():
+    host, here, log = host_hang("fail")
+    text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(host, HAND_FIND, rc=255,
+                                                                          err="ssh: connect timed out"), log=log, root=here)
+    check("an ssh that fails reads 'could not relay' with its cause", "could not relay" in text and "timed out" in text,
+          text)
+    check("and writes no line", not lane_lines(log), lane_lines(log))
+    note = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND, root=here)
+    check("the tick then says it could not look, and names SteveDesktop", "[could not look:" in note and
+          "SteveDesktop" in note and "could not relay" in note, note)
+    badlog = os.path.join(here, "no_such_dir", "c.md")
+    text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 300, runner=Ssh(host, HAND_FIND + 300), log=badlog,
+                               root=here)
+    check("a Conductor log that cannot be written reads 'could not relay', never silence",
+          "could not relay" in text and LANE in text, text)
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 600, runner=Ssh(host, HAND_FIND + 600), log=log, root=here)
+    told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
+    check("a line that could not be written is written at the next beat, once", len(told) == 1, lane_lines(log))
+    text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, root=here, log=log,
+                               runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "not json\n", ""))
+    check("an answer that is not a reading reads 'could not relay'", "could not relay" in text, text)
+    text = RA.relay_host_ends(me="archmagi", dry=True, runner=Ssh(host, HAND_FIND, rc=255, err="down"))
+    check("the beat's host relay carries the lane relay's failure", "could not relay" in text, text)
+
+
 def main():
     tests = (t_a_live_run_keeps_its_lease, t_a_long_wait_is_not_hung, t_a_dead_run_loses_its_lease,
              t_a_hung_run_loses_its_lease, t_a_blind_beat_changes_nothing, t_a_run_on_another_host_is_not_gone,
@@ -776,7 +879,8 @@ def main():
              t_it_raises_no_alarm, t_the_beat_relays_host_ends,
              t_a_lane_job_that_works_reads_works, t_a_lane_job_with_a_dead_child_reads_no_sign_of_work,
              t_a_lane_reading_never_guesses_the_windows_side, t_a_lane_hang_tells_the_conductor_once,
-             t_a_lane_hang_ends_only_a_windows_child_that_never_ran, t_the_tick_line_shows_the_lane_reading)
+             t_a_lane_hang_ends_only_a_windows_child_that_never_ran, t_the_tick_line_shows_the_lane_reading,
+             t_a_lane_hang_on_another_host_is_relayed_once, t_a_relay_failure_reads_could_not_relay)
     for fn in tests:
         try:
             fn()

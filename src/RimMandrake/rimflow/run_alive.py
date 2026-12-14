@@ -7,9 +7,12 @@
                                  NO SIGN OF WORK, with its evidence)
     run_alive.py beat --dry      decide and print; renew nothing, end nothing, write nothing
     run_alive.py show            the last reading
+    run_alive.py lanes           this machine's lane looks of the last hour, one JSON line: what another host's beat
+                                 relays (relay_host_lanes; SteveDesktop has no Conductor log)
 
 Its look at a detached run launches nothing, stops nothing, files nothing and writes no rimflow note. The lane look's only
-acts are one NEEDS CONDUCTOR line per hung job and the end of a Windows child that never ran (page §PROMISES). It renews a live run's mod lease with the
+acts are one NEEDS CONDUCTOR line per hung job and the end of a Windows child that never ran; the lane relay writes that line
+here for a hung job of a host with no Conductor log (page §PROMISES). It renews a live run's mod lease with the
 run's own writer and token, in the run's own clone, and keeps `<unit>.alive.json` beside the run record.
 """
 import argparse
@@ -559,10 +562,11 @@ def status_text(unit, now=None, root=None):
                                                          got.get("line") or "no ALIVE: line yet")
 
 
-def relay_host_ends(runner=subprocess.run, me=None):
-    """Each beat on this machine also writes the DETACHED RUN ENDED line of each run that ended on another host
-    (run_host.relay_ends): that host's finish cannot reach this machine's Conductor log. -> its lines. Never raises: a
-    host that cannot be read is said, and the beat's own exit code stands."""
+def relay_host_ends(runner=subprocess.run, me=None, dry=False):
+    """Each beat on this machine also writes, for each other host, the DETACHED RUN ENDED line of each run that ended
+    there (run_host.relay_ends; not --dry) and the NEEDS CONDUCTOR line of each lane job that hangs there
+    (relay_host_lanes): that host's own look cannot reach this machine's Conductor log. -> its lines. Never raises: a host
+    that cannot be read is said, and the beat's own exit code stands."""
     import socket
     import run_host
     me = (me or os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
@@ -570,10 +574,15 @@ def relay_host_ends(runner=subprocess.run, me=None):
     for host in sorted(run_host.HOSTS):
         if host == me:
             continue
+        if not dry:
+            try:
+                out.append(run_host.relay_ends(host, runner=runner)[1])
+            except Exception as e:  # noqa: BLE001
+                out.append("relay ends: %s FAILED: %s: %s" % (host, type(e).__name__, e))
         try:
-            out.append(run_host.relay_ends(host, runner=runner)[1])
+            out.append(relay_host_lanes(host, runner=runner, dry=dry))
         except Exception as e:  # noqa: BLE001
-            out.append("relay ends: %s FAILED: %s: %s" % (host, type(e).__name__, e))
+            out.append("relay lanes: %s: could not relay: %s: %s" % (host, type(e).__name__, e))
     return "\n".join(out)
 
 
@@ -982,27 +991,183 @@ def lane_beat(now=None, root=None, fx=None, dry=False):
     return 0, rows, "\n".join([text] + ["  %s  %s" % (u, r["why"]) for u, r in rows.items()])
 
 
+def _lane_note(got, now):
+    r = got.get("reading")
+    if r == WORKS:
+        return "works: last sign %s ago, %s" % (_ago(now - (got.get("last_work_at") or now)), got.get("last_work_why"))
+    if r in (NO_SIGN, UNDECIDED):
+        return "%s" % got.get("why")
+    return "lane look: %s" % got.get("why")
+
+
+def _fresh(got, now, key="looked_at"):
+    return isinstance(got, dict) and isinstance(got.get(key), (int, float)) and 0 <= now - got[key] <= LIVE_S
+
+
 def with_lane_notes(text, now=None, root=None):
-    """The tick's "waiting on" text with each lane unit's reading of the last LIVE_S after its name. Never raises."""
+    """The tick's "waiting on" text with each lane unit's reading of the last LIVE_S after its name: this machine's own
+    look, else a look relayed from another host, else "could not look" with each host's last relay (a missing note reads
+    as a healthy job). Never raises."""
     try:
         now = now or time.time()
         out = text
         for unit in dict.fromkeys(LANE_UNIT_RX.findall(text or "")):
-            got, _ = _try(read_lane, unit, root)
-            if not got or not isinstance(got.get("looked_at"), (int, float)) or not 0 <= now - got["looked_at"] <= LIVE_S:
-                continue
-            r = got.get("reading")
-            if r == WORKS:
-                note = "[works: last sign %s ago, %s]" % (_ago(now - (got.get("last_work_at") or now)),
-                                                          got.get("last_work_why"))
-            elif r in (NO_SIGN, UNDECIDED):
-                note = "[%s]" % got.get("why")
+            got, why = _try(read_lane, unit, root)
+            if _fresh(got, now):
+                note = "[%s]" % _lane_note(got, now)
             else:
-                note = "[lane look: %s]" % got.get("why")
+                rel, rwhy = _try(read_relayed, unit, root)
+                if _fresh(rel, now) and _fresh(rel, now, "relayed_at"):
+                    note = "[on %s, relayed %s ago: %s]" % (rel.get("host"), _ago(now - rel["relayed_at"]),
+                                                           _lane_note(rel, now))
+                else:
+                    seen = []
+                    if why or rwhy:
+                        seen.append("its look file could not be read")
+                    seen.append("no lane look of it on this machine in the last hour")
+                    for h in relay_hosts(root):
+                        if not _fresh(h, now):
+                            seen.append("%s: no relay in the last hour" % h.get("host"))
+                        elif h.get("ok"):
+                            seen.append("%s: none among its relayed jobs" % h.get("host"))
+                        else:
+                            seen.append("%s: could not relay (%s)" % (h.get("host"), h.get("why")))
+                    note = "[could not look: %s]" % "; ".join(seen)
             out = out.replace(unit, "%s %s" % (unit, note), 1)
         return out
     except Exception:  # noqa: BLE001  a note is never worth a tick
         return text
+
+
+# ---- the lane relay -----------------------------------------------------------------------------------------------
+# SteveDesktop has no Conductor log, so its lane look's NEEDS CONDUCTOR line was "not written" and the Conductor on
+# Archmagi never learned of a hang there (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS). The machine with
+# the log reads the host's looks through the host's ssh door, as run_host.relay_ends reads its run ends.
+
+# budget: danger=a relayed file kept for every lane job ever relayed (growth with no bound); ends no work: a hung job is
+# budget: relayed again at each beat, so its file is never older than one beat, and a file a day old is of a job the host
+# budget: no longer reports (its own look file is an hour stale by then)
+RELAY_KEEP_S = 86400
+
+
+def lane_looks(now=None, root=None):
+    """-> {unit: look} of this machine's lane looks of the last LIVE_S. A file that cannot be read is skipped (its look
+    reads blind on this machine). Pure but for the reads."""
+    now = now or time.time()
+    out = {}
+    for p in sorted(glob.glob(os.path.join(root or DH.state_dir(), "run_alive", "lanes", "*.json"))):
+        got, _ = _try(read_lane, os.path.basename(p)[:-5], root)
+        if _fresh(got, now):
+            out[os.path.basename(p)[:-5]] = got
+    return out
+
+
+def relayed_path(unit, root=None):
+    return os.path.join(root or DH.state_dir(), "run_alive", "relayed_lanes", unit + ".json")
+
+
+def _host_path(host, root=None):
+    return relayed_path("host." + host, root)
+
+
+def read_relayed(unit, root=None):
+    """-> the last relayed look of `unit` (from another host), or None. CouldNotLook when the file cannot be read."""
+    p = relayed_path(unit, root)
+    if not os.path.lexists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as fh:
+            got = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise CouldNotLook("%s: %s" % (p, e))
+    if not isinstance(got, dict):
+        raise CouldNotLook("%s: not an object" % p)
+    return got
+
+
+def relay_hosts(root=None):
+    """-> each host's last relay record here ({"host", "looked_at", "ok", "why"}); one that cannot be read is skipped."""
+    out = []
+    for p in sorted(glob.glob(relayed_path("host.*", root))):
+        got, _ = _try(read_relayed, os.path.basename(p)[:-5], root)
+        if got:
+            out.append(got)
+    return out
+
+
+def host_lane_looks(host, runner=subprocess.run):
+    """-> {unit: look} of `host`'s lane looks of the last LIVE_S, read on the host (`run_alive.py lanes` in its seat
+    clone). CouldNotLook with the cause when the host cannot be read."""
+    import run_host
+    target = run_host.door(host)
+    if not target:
+        raise CouldNotLook("no ssh door to host %r (run_host.HOSTS)" % host)
+    argv = run_host._ssh(target, "cd %s && python3 src/RimMandrake/rimflow/run_alive.py lanes" % run_host.BENCH)
+    try:
+        r = runner(argv, capture_output=True, text=True, timeout=CMD_S, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise CouldNotLook("ssh %s: %s" % (target, e))
+    if r.returncode:
+        raise CouldNotLook("ssh %s exited %d: %s" % (target, r.returncode, " ".join((r.stderr or r.stdout or "").split())[-300:]))
+    last = ((r.stdout or "").strip().splitlines() or [""])[-1]
+    try:
+        got = json.loads(last)
+    except ValueError:
+        got = None
+    if not isinstance(got, dict) or not all(isinstance(v, dict) for v in got.values()):
+        raise CouldNotLook("ssh %s gave no lane reading: %r" % (target, last[:200]))
+    return got
+
+
+def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None, dry=False):
+    """`host`'s lane looks of the last LIVE_S, read here: each kept in relayed_lanes/ for the tick, and one NEEDS
+    CONDUCTOR line in this machine's Conductor log for each job that reads NO SIGN OF WORK, marked relayed from `host`,
+    once per job. --dry reads and writes nothing. Changes nothing on the host. -> its words; a failure reads
+    "could not relay" with its cause. Never raises."""
+    import run_host
+    now = now or time.time()
+    name = run_host.NAMES.get(host.strip().lower(), host)
+    head = "relay lanes: %s:" % name
+    hp = _host_path(name, root)
+    try:
+        looks = host_lane_looks(host, runner)
+    except CouldNotLook as e:
+        if not dry:
+            os.makedirs(os.path.dirname(hp), exist_ok=True)
+            _write(hp, {"host": name, "looked_at": now, "ok": False, "why": str(e)})
+        return "%s could not relay: %s" % (head, e)
+    if log is None:
+        import publish_watchdog as PW
+        log = PW.conductor_log_path()
+    wrote, said = 0, []
+    for unit, look in sorted(looks.items()):
+        prev, _ = _try(read_relayed, unit, root)
+        told = (prev or {}).get("told") if (prev or {}).get("first_looked_at") == look.get("first_looked_at") else None
+        rec = dict(look, host=name, relayed_at=now, told=told, host_told=look.get("told"))
+        if look.get("reading") == NO_SIGN and not told:
+            text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, name, look.get("clone") or "?", look.get("why"))
+            if dry:
+                said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
+            else:
+                how = _tell(text, now, log)
+                if how.startswith("written"):
+                    rec["told"] = {"at": now, "how": how}
+                    wrote += 1
+                else:
+                    rec["relay_failed"] = how
+                    said.append("  %s: could not relay its NEEDS CONDUCTOR line: %s" % (unit, how))
+        if not dry:
+            os.makedirs(os.path.dirname(relayed_path(unit, root)), exist_ok=True)
+            _write(relayed_path(unit, root), rec)
+    if not dry:
+        _write(hp, {"host": name, "looked_at": now, "ok": True, "why": None, "units": sorted(looks)})
+        for p in glob.glob(relayed_path("rm-*", root)):       # a job the host no longer reports: its file goes
+            got, _ = _try(read_relayed, os.path.basename(p)[:-5], root)
+            if got and got.get("host") == name and now - (got.get("relayed_at") or now) > RELAY_KEEP_S:
+                os.remove(p)
+    return "\n".join(["%s %d lane job(s) looked at in the last hour, %d new NEEDS CONDUCTOR line(s)%s" % (
+        head, len(looks), wrote, (" in %s" % log) if wrote else "")] + said
+        + ["  %s  %s" % (u, l.get("why")) for u, l in sorted(looks.items())])
 
 
 def main(argv=None):
@@ -1011,12 +1176,15 @@ def main(argv=None):
     b = sub.add_parser("beat")
     b.add_argument("--dry", action="store_true")
     sub.add_parser("show")
+    sub.add_parser("lanes", help="this machine's lane looks of the last hour, one JSON line (the relay reads it)")
     a = ap.parse_args(argv)
+    if a.cmd == "lanes":
+        print(json.dumps(lane_looks()))
+        return 0
     if a.cmd == "beat":
         rc, text = beat(dry=a.dry)
         print(text)
-        if not a.dry:
-            print(relay_host_ends())
+        print(relay_host_ends(dry=a.dry))
         lrc, _, ltext = lane_beat(dry=a.dry)
         print(ltext)
         return rc or lrc

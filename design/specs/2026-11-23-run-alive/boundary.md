@@ -1,11 +1,13 @@
-# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.0
+# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.1
 
 Code: `src/RimMandrake/rimflow/run_alive.py`, its timer `src/RimMandrake/Utils/systemd/rm-run-alive.timer` (every 5 min),
 the `ALIVE:` part of `detached_helper.finish` and `detached_helper.status`, and the two renewal texts of a holder's brief
 (`maturation_dispatch.renew_line`, `modledger.holder_brief`).
 Item: `RIMMANDRAKE_TIE_LIFE_SIGN_TO_PROCESS_484_HAND_NOTES`. Version 0.2.0 adds the lane look (a `codex_lane.py work`
 job's sign of work): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`; its reading also goes into the tick's
-"waiting on" line (`maturation_autonomy._klass`, through `run_alive.with_lane_notes`).
+"waiting on" line (`maturation_autonomy._klass`, through `run_alive.with_lane_notes`). Version 0.2.1 relays the lane
+look of a host with no Conductor log (SteveDesktop) to the machine that has one (`run_alive.relay_host_lanes`, in the
+beat's host relay beside `run_host.relay_ends`): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS`.
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_alive.py`. The item's acceptance test is
 `design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py`.
 
@@ -47,9 +49,11 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 
 - **a-lane-agent-with-no-command.** A lane job whose agent runs no command reads WORKS: the agent is between commands
   and a hung model call is the provider CLI's own matter. The hang this page sees is a dead command.
-- **a-lane-job-on-another-machine.** Each machine's beat looks at its own lane jobs. A SteveDesktop job's reading stays on
-  SteveDesktop: the tick on Archmagi shows no note for it, and SteveDesktop has no Conductor log, so its NEEDS CONDUCTOR
-  line is not written (the lane file says so).
+- **a-lane-relay-is-one-beat-late.** A SteveDesktop job's reading reaches Archmagi at Archmagi's next beat after
+  SteveDesktop's look: up to two beats (10 min) after the hang is read. The relay reads only looks of the last hour, so
+  a job whose host has not looked for an hour is not relayed (the tick says it could not look).
+- **a-host-on-older-code.** The relay runs `run_alive.py lanes` in the host's seat clone (`~/rm/bench`). A seat clone
+  without it reads "could not relay" with the host's error; nothing is guessed.
 - **a-lane-job-before-its-first-look.** A job with no earlier look on file has no CPU then: its first look counts as a
   sign of work. After a deploy a hang is seen about three hours after the first look, not after the hang began.
 
@@ -106,7 +110,17 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
   job, its agent and every Linux process are never killed. `--dry` ends nothing and writes nothing.
 - **the-tick-line-shows-the-lane-reading.** The tick's "waiting on" text names, after each lane unit, that unit's
   reading from a look of the last hour: `[NO SIGN OF WORK: ...]` with its evidence, `[UNDECIDED: ...]`, or
-  `[works: ...]`. No fresh look adds nothing, and a look file that cannot be read never stops the tick.
+  `[works: ...]`; a reading relayed from another host reads `[on <host>, relayed <age> ago: ...]`. A unit with no
+  fresh look, here or relayed, reads `[could not look: ...]` with each host's last relay, never nothing: a missing
+  note reads as a healthy job. A look file that cannot be read never stops the tick.
+- **a-lane-hang-on-another-host-is-relayed-once.** Each beat (and `--dry`, which writes nothing) of a machine reads the
+  lane looks of the last hour of each other host (`run_alive.py lanes` through the host's ssh door, `run_host.door`).
+  A host's job that reads `NO SIGN OF WORK` gets one `NEEDS CONDUCTOR` line in this machine's Conductor log, marked
+  `relayed from <host>`, with the host's evidence; later beats write no second line for that job. Every relayed reading
+  is kept here (`run_alive/relayed_lanes/<unit>.json`) for the tick. The relay changes nothing on the host.
+- **a-relay-failure-reads-could-not-relay.** An ssh that fails, an answer that is not a reading, or a Conductor log that
+  cannot be written reads `could not relay` with its cause in the beat's output, never silence; the tick's note for
+  that host's jobs says so. A line that could not be written is written at the next beat that can, once.
 
 ## LIMITS
 
@@ -130,4 +144,6 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - `CPU_SIGN_S` 0.05 s: the least CPU gain that counts as work. The danger is a waiting process's stray clock tick read
   as work; a waiting interop relay and its waiting shell measured 0 ticks over 24 s (SteveDesktop, 2026-12-14).
 - `CLOCK_SLACK_S` 2 s: `/proc/stat` btime is whole seconds, so a Linux start can read up to a second late.
+- `RELAY_KEEP_S` 86400 s: a relayed reading of a job the host no longer reports is deleted after a day. The danger is
+  a file kept for every lane job ever relayed; a hung job is relayed again at each beat, so its file is never a day old.
 - `CMD_S` 300 s on each subprocess (`time_budget` class `rimflow`), and `TimeoutStartSec` 10 min on the unit: hang guards.
