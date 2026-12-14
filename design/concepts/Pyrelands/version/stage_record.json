@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.3.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-13T23:03:37-08:00",
-  "since_from": "advance by DISPATCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-14T01:22:39-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T01:03:19-08:00",
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 2,
+  "pre_human_arrivals": 3,
   "spend": [],
   "moves": [
     {
@@ -196,6 +196,29 @@
         "by",
         "version",
         "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-14T01:22:39-08:00",
+      "by": "BENCH",
+      "why": "steward: in-game visit 4 exit met (42 of 42 stage-6 checks PASS on checked sites, build_match 42 of 42 count, strange_open 0). Judge-the-judge: the sole not_met reason (P_mapgen_log touched by 2 changed files since d79ebf1107) was a CRITERION FLAW / HARNESS gap in src/RimMandrake/Pyrelands/.hashignore, which omitted selftest_* and Source/SelfTest/ while 047d042eac and dfdeec2fb4 touched only unshipped offline selftest files (Source/SelfTest/BridgeExtinguishFixture.cs.txt and selftest_pyrelands_cinderfall_extinguish.py). Fixed at 623bcfad1ae4; rerun_relation now reads 42 untouched and build_match reads 42 of 42 count. No mod-wrong line, no undecided bar, no fix_readers_owed; advancing to pre_human (Stage 7).",
+      "unit": "rm-gemini-job-42b98fa861a84337add69ad812adec92",
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "read design/concepts/Pyrelands/version/in_game/visit_4/SUMMARY.md, visit_3/SUMMARY.md, visit_3/strange.jsonl, visit_2/SUMMARY.md, git diff d79ebf1107..HEAD on src/RimMandrake/Pyrelands/ (zero shipped files changed), rerun_relation.py --mod Pyrelands (42 untouched after 623bcfad1ae4), build_match.py check --mod Pyrelands (42 of 42 count, 0 to run), and maturation.py next Pyrelands (order, version, hold, road_back_items, exit_met, build_match, unrun_run all pass); no mod fixes made in visit 4, no tests weakened, no open strange things; verdict: exit met, advance to pre_human"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
       ]
     }
   ],
