@@ -393,17 +393,13 @@ def t_range_visits_share_only_on_the_range_game():
         check(got == want, "range-visits-share-only-on-the-range-game: a %s range on %s -> host %s (got %s)"
               % (state, game, want, got))
     run = ["sc_a", "sc_b", "sc_r1", "sc_r2"]
-    for host, want in ((None, None), ("Steve1", None), ("ArchSmall", ["sc_r1", "sc_r2"])):
+    for host, want in ((None, ["sc_b"]), ("Steve1", ["sc_b"]), ("ArchSmall", ["sc_r1", "sc_r2"])):
         go, row, _ = decide(f=facts(to_run=run, visit_decided=[], lane_scripts=[], full_list=[],
                                     range_visit=["sc_r1", "sc_r2"], range_host=host))
-        sh = (row.get("share") or {}).get("checks")
-        if want is None:
-            check(not set(sh or []) & {"sc_r1", "sc_r2"} and (sh or "range" in (row.get("why") or "")),
-                  "range-visits-share-only-on-the-range-game: range on %s -> ArchSmall's share holds no range check "
-                  "(go=%s, %s, why %s)" % (host, go, sh, row.get("why")))
-        else:
-            check(go is True and sh == want, "range-visits-share-only-on-the-range-game: range COMPLETE on ArchSmall "
-                  "-> its share takes the range checks (go=%s, %s, why %s)" % (go, sh, row.get("why")))
+        share = row.get("share") or {}
+        check(go is True and share.get("game") == "b" and share.get("checks") == want,
+              "range-visits-share-only-on-the-range-game: range host %s -> ArchSmall shares %s "
+              "(go=%s, share %s, why %s)" % (host, want, go, share, row.get("why")))
 
 
 def main():
