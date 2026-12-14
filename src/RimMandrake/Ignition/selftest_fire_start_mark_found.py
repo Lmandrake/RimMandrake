@@ -12,8 +12,9 @@ Each check names what it guards:
             (MapComponentOnGUI -> Thing_RM_FireStartMark.DrawCauseLabel), so the mark announces itself.
   actor     the actor of a mark is resolved to the thing's name before it is shown (ActorLabel), so a device never reads as
             a raw id like RM_IgnitionFixture_DeclaredIgniter98261.
-  text      the station's text in walk_stage.json says what the mark looks like (a small orange ring with a flame), where to
-            look (the west end of each burned patch) and what the words say ("Lit by lightning" and the other two).
+  text      the station's text in walk_stage.json says what the mark looks like (a ring of embers: the art since 2026-12-14
+            is a scorched ember ring, made by make_fire_start_mark_texture.py; before, an orange ring with a flame), where to
+            look (the west edge of each burned patch) and what the words say ("Lit by lightning" and the other two).
 Exit 0 green, 1 red.
 
     python3 src/RimMandrake/Ignition/selftest_fire_start_mark_found.py [--root <tree>]
@@ -216,8 +217,10 @@ def main() -> int:
     if rows:
         text = rows[0].get("look", "") + " " + rows[0].get("test_now", "")
         low = text.lower()
-        check("orange ring" in low and "flame" in low, "text: it says what the mark looks like (an orange ring with a flame)")
-        check("west end" in low or "left edge" in low, "text: it says where to look (the west end of each burned patch)")
+        check("ring" in low and ("ember" in low or "flame" in low),
+              "text: it says what the mark looks like (a ring of embers or flame)")
+        check(any(w in low for w in ("west end", "west edge", "left edge")),
+              "text: it says where to look (the west edge of each burned patch)")
         check("Lit by lightning" in text and "Lit by a hot blast" in text and "Lit by device" in text,
               "text: it quotes the words beside the three marks")
     print("%s: %d check(s) failed" % ("RED" if FAILS else "GREEN", len(FAILS)))
