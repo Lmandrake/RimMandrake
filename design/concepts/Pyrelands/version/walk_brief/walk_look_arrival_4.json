@@ -1,0 +1,728 @@
+{
+ "mod": "Pyrelands",
+ "arrival": 4,
+ "state": "NOT READY",
+ "lines": [
+  "DEFECT station 4 04_roofed_grass_START [named by 3 of 3: pass 1,2,3] mismatch: roof shade is a hard-edged dark box that slices through the grass tufts: The roofed patch's darkness is a hard-edged rectangle, not a soft shade. Along its north and east edges it cuts straight across the grass tufts, leaving their tips and overhanging blades bright orange outside the line and dark inside it, so it looks like a dark box pasted over the grass. (tile look/04_04_roofed_grass_START/t09_x136_z29.png, cells 136,29,4,3)",
+  "DEFECT station 5 04a_roofed_grass_AFTER [named by 3 of 3: pass 1,2,3] overrun: roof darkening on the dead grass patch stops in a hard square, and undarkened grass tufts stick out past its bottom, left and right edges: Along the bottom edge of the dark roofed square (upper right of the picture), a strip of lighter, undarkened grass tufts shows out from under the square's straight bottom edge, so the darkening looks like a box pasted over the grass. (tile look/05_04a_roofed_grass_AFTER/t00_x145_z23.png, cells 145,23,4,3)",
+  "DEFECT station 1 01_burn_front [named by 3 of 3: pass 1,2,3] art: flames stamped as a rigid one-per-cell grid: Instead of a single line of fire on the west edge, every cell across the tile (and on into t06 up to about x=27) is already burning as a regular grid of flames, so the 'front' is a wide stamped block of fire before the test even starts. (tile look/01_01_burn_front/t05_x20_z23.png, cells 20,23,4,3)",
+  "DEFECT station 1 01_burn_front [named by 3 of 3: pass 1,2,3] station: fire is a wide block, not a line on the west edge: Instead of a single line of fire on the west edge, every cell across the tile (and on into t06 up to about x=27) is already burning as a regular grid of flames, so the 'front' is a wide stamped block of fire before the test even starts. (tile look/01_01_burn_front/t05_x20_z23.png, cells 20,23,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 2 of 3: pass 1,3] layering: grass tufts drawn over the deep ash, so it looks like the light or no-ash patch: On the deep-ash (0.75) grass patch (right half of the tile), the tufts are drawn bright and clean over the ash, which shows only as tan in the gaps beneath them, so the grass does not look like it lies under deep ash and looks almost the same as the no-ash and light-ash patches. (tile look/08_07_grass_under_ash/t08_x108_z62.png, cells 108,62,4,3)",
+  "DEFECT station 2 02_creatures [named by 2 of 3: pass 2,3] station: ullai bodies warm tan, not pale cream: The ullai bodies (all six, e.g. the three in this tile) are a warm tan/caramel brown, almost the same hue as the furnace-beast's stones and the ashwallow shells, not the pale cream the LOOK line promises. (tile look/02_02_creatures/t06_x64_z23.png, cells 64,23,4,3)",
+  "DEFECT station 1 01_burn_front [named by 1 of 3: pass 2] overrun: smoke haze ends in a straight north-south line: The smoke haze covers the left part of the picture and stops along a north-south line at about x29-30, hazy on one side and clear on the other, and the same boundary runs the full height of the field. (tile look/01_01_burn_front/t12_x28_z26.png, cells 28,26,4,3)",
+  "DEFECT station 2 02_creatures [named by 1 of 3: pass 3] overrun: ashwallow sprites cropped by a straight bottom edge: Both ashwallows (the front-facing one at the left of centre here, and the side-facing one in t18) end in a hard straight horizontal cut along the bottom, with the teeth and folded legs sitting right on that line, so each looks like a sprite with its bottom cropped off rather than a creature standing or sunk in the ash. (tile look/02_02_creatures/t19_x76_z29.png, cells 76,29,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 1 of 3: pass 1] art: deep ash on the bare patch looks like a flat, hazy box with straight edges: The deep ash on the bare patch is a pale cloudy haze that stops along straight rectangle edges on the left and right of the tile, so it looks like a fog box laid over the ground rather than ash fallen on it, and much heavier than the same 0.75 ash on the grass patch. (tile look/08_07_grass_under_ash/t10_x116_z62.png, cells 116,62,4,3)",
+  "KIND mismatch (thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on): 1 defect(s) at station(s) 4; check this kind at their sibling stations too",
+  "KIND overrun (sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins): 3 defect(s) at station(s) 1, 2, 5; check this kind at their sibling stations too",
+  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 2 defect(s) at station(s) 1, 8; check this kind at their sibling stations too",
+  "KIND layering (drawn over or under another thing wrongly; clipping): 1 defect(s) at station(s) 8; check this kind at their sibling stations too",
+  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 2 defect(s) at station(s) 1, 2; check this kind at their sibling stations too"
+ ],
+ "why": "NOT READY Pyrelands on Steve2: look: 9 defect(s) (named by 3 of 3: 4, 2 of 3: 2, 1 of 3: 3); 2 of the last look's 23 defect(s) still named (each above; D:\\RimTest\\data\\showings\\walk_look_Pyrelands_20261214_070614_rm_walk_look_pyrelands_1797260762\\walk_look.md)",
+ "build": "dbecf386a007d7eae00a79072ae38922b02d8f5d",
+ "sha": "6fc62a5f92fd7e282eb3ca3a9c8453e74a6aed44",
+ "game": "Steve2",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_Pyrelands_20261214_070614_rm_walk_look_pyrelands_1797260762",
+ "model": "opus",
+ "unit": "rm-walk-look-pyrelands-1797260762",
+ "at": "2026-12-14T07:18:52-08:00",
+ "passes": 3,
+ "pass_states": [
+  "NOT READY",
+  "NOT READY",
+  "NOT READY"
+ ],
+ "defects": [
+  {
+   "station": "04_roofed_grass_START",
+   "n": 4,
+   "tile": "look/04_04_roofed_grass_START/t09_x136_z29.png",
+   "cells": [
+    136,
+    29,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     136,
+     29,
+     4,
+     3
+    ],
+    [
+     132,
+     23,
+     4,
+     3
+    ],
+    [
+     136,
+     23,
+     4,
+     3
+    ],
+    [
+     132,
+     29,
+     4,
+     3
+    ],
+    [
+     136,
+     26,
+     4,
+     3
+    ]
+   ],
+   "thing": "roof shade is a hard-edged dark box that slices through the grass tufts",
+   "kind": "mismatch",
+   "what": "The roofed patch's darkness is a hard-edged rectangle, not a soft shade. Along its north and east edges it cuts straight across the grass tufts, leaving their tips and overhanging blades bright orange outside the line and dark inside it, so it looks like a dark box pasted over the grass.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The roofed patch's darkness is a hard-edged rectangle, not a soft shade. Along its north and east edges it cuts straight across the grass tufts, leaving their tips and overhanging blades bright orange outside the line and dark inside it, so it looks like a dark box pasted over the grass.",
+     "file": "look/04_04_roofed_grass_START/t09_x136_z29.png",
+     "cells": [
+      136,
+      29,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The same hard straight edge of the darkness runs along the west and south sides of the roofed patch. There is a near-black strip down the west edge, and the bottom row of tufts is sliced by a horizontal line: dark above it, lit below it.",
+     "file": "look/04_04_roofed_grass_START/t00_x132_z23.png",
+     "cells": [
+      132,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The left (roofed) patch is covered by a dark rectangle with hard straight edges, and the grass blades that reach past its right and bottom edges show bright orange, so the patch looks like a dark box pasted over the grass with lighter tufts poking out.",
+     "file": "look/04_04_roofed_grass_START/t01_x136_z23.png",
+     "cells": [
+      136,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Along the top and left edges of the roofed patch, the dark overlay stops in a hard line with a black strip just inside it, while the tufts' tips above and beside it show undarkened.",
+     "file": "look/04_04_roofed_grass_START/t08_x132_z29.png",
+     "cells": [
+      132,
+      29,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The roofed patch's dark tint ends in a hard straight line across the bottom row of grass, so every tuft turns a lighter orange below the line and the shading looks pasted on, not like part of the grass.",
+     "file": "look/04_04_roofed_grass_START/t00_x132_z23.png",
+     "cells": [
+      132,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "Along the top and left edges of the roofed patch, the dark rectangle cuts straight through the grass blades: blades inside the line are dark, and the tips that cross it are bright.",
+     "file": "look/04_04_roofed_grass_START/t08_x132_z29.png",
+     "cells": [
+      132,
+      29,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "On the right edge of the roofed patch, a straight vertical cut darkens the tufts on one side while the parts leaning into the gap stay light, so the patch reads as a dark box laid over the grass.",
+     "file": "look/04_04_roofed_grass_START/t05_x136_z26.png",
+     "cells": [
+      136,
+      26,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "04a_roofed_grass_AFTER",
+   "n": 5,
+   "tile": "look/05_04a_roofed_grass_AFTER/t00_x145_z23.png",
+   "cells": [
+    145,
+    23,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     145,
+     23,
+     4,
+     3
+    ],
+    [
+     145,
+     26,
+     4,
+     3
+    ],
+    [
+     149,
+     23,
+     4,
+     3
+    ],
+    [
+     149,
+     26,
+     4,
+     3
+    ]
+   ],
+   "thing": "roof darkening on the dead grass patch stops in a hard square, and undarkened grass tufts stick out past its bottom, left and right edges",
+   "kind": "overrun",
+   "what": "Along the bottom edge of the dark roofed square (upper right of the picture), a strip of lighter, undarkened grass tufts shows out from under the square's straight bottom edge, so the darkening looks like a box pasted over the grass.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Along the bottom edge of the dark roofed square (upper right of the picture), a strip of lighter, undarkened grass tufts shows out from under the square's straight bottom edge, so the darkening looks like a box pasted over the grass.",
+     "file": "look/05_04a_roofed_grass_AFTER/t00_x145_z23.png",
+     "cells": [
+      145,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The patch's darkening ends in a hard vertical line at its left edge (centre of the picture), and lighter grass blades stick out past it, so the shade stops in a straight line instead of covering the grass it belongs to.",
+     "file": "look/05_04a_roofed_grass_AFTER/t02_x145_z26.png",
+     "cells": [
+      145,
+      26,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "At the patch's right edge (centre top), the dark square stops in a hard vertical line with a pale grey band beside it, and grass tips stick out past the corner and the bottom edge.",
+     "file": "look/05_04a_roofed_grass_AFTER/t01_x149_z23.png",
+     "cells": [
+      149,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The dark tone over the dead grass patch stops in a hard straight line at its bottom edge. Below it, a lighter band of grass tufts about a quarter cell tall runs the whole width of the patch, so the patch looks like a dark box pasted over the grass.",
+     "file": "look/05_04a_roofed_grass_AFTER/t00_x145_z23.png",
+     "cells": [
+      145,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the patch's left edge, faint lighter grass tufts show past the dark square's straight edge onto the bare ground. The darkening and the grass do not end in the same place.",
+     "file": "look/05_04a_roofed_grass_AFTER/t02_x145_z26.png",
+     "cells": [
+      145,
+      26,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "Along the bottom edge of the dark dead-grass square, the bottom row's grass tips stick out below the hard roof-dark edge as a pale, faded band of tufts on the lit soil, so the patch looks like it has a ghost fringe hanging off it.",
+     "file": "look/05_04a_roofed_grass_AFTER/t00_x145_z23.png",
+     "cells": [
+      145,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "On the right edge of the patch, faint pale blade tips poke out past the dark square's straight edge onto the bare ground, the same thing seen on the left edge in t02.",
+     "file": "look/05_04a_roofed_grass_AFTER/t03_x149_z26.png",
+     "cells": [
+      149,
+      26,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "01_burn_front",
+   "n": 1,
+   "tile": "look/01_01_burn_front/t05_x20_z23.png",
+   "cells": [
+    20,
+    23,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     20,
+     23,
+     4,
+     3
+    ],
+    [
+     24,
+     23,
+     4,
+     3
+    ]
+   ],
+   "thing": "flames stamped as a rigid one-per-cell grid",
+   "kind": "art",
+   "what": "Instead of a single line of fire on the west edge, every cell across the tile (and on into t06 up to about x=27) is already burning as a regular grid of flames, so the 'front' is a wide stamped block of fire before the test even starts.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Instead of a single line of fire on the west edge, every cell across the tile (and on into t06 up to about x=27) is already burning as a regular grid of flames, so the 'front' is a wide stamped block of fire before the test even starts.",
+     "file": "look/01_01_burn_front/t05_x20_z23.png",
+     "cells": [
+      20,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The fire is not a line along the west edge: every cell in the westmost seven to eight columns burns, in a rigid one-per-cell grid with big and small flames alternating in a checkerboard, so it looks like a stamped block of fire rather than a fire front.",
+     "file": "look/01_01_burn_front/t05_x20_z23.png",
+     "cells": [
+      20,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "In columns x24-x27 a flame sits on every single cell, and the flames shrink evenly column by column to tiny ones at x27, stopping on the same column in every row, so the fire looks stamped on as a graded grid rather than a front that is spreading.",
+     "file": "look/01_01_burn_front/t06_x24_z23.png",
+     "cells": [
+      24,
+      23,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "01_burn_front",
+   "n": 1,
+   "tile": "look/01_01_burn_front/t05_x20_z23.png",
+   "cells": [
+    20,
+    23,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     20,
+     23,
+     4,
+     3
+    ],
+    [
+     20,
+     20,
+     20,
+     16
+    ],
+    [
+     24,
+     23,
+     4,
+     3
+    ]
+   ],
+   "thing": "fire is a wide block, not a line on the west edge",
+   "kind": "station",
+   "what": "Instead of a single line of fire on the west edge, every cell across the tile (and on into t06 up to about x=27) is already burning as a regular grid of flames, so the 'front' is a wide stamped block of fire before the test even starts.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Instead of a single line of fire on the west edge, every cell across the tile (and on into t06 up to about x=27) is already burning as a regular grid of flames, so the 'front' is a wide stamped block of fire before the test even starts.",
+     "file": "look/01_01_burn_front/t05_x20_z23.png",
+     "cells": [
+      20,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The fire is not a line along the west edge: every cell in the westmost seven to eight columns burns, in a rigid one-per-cell grid with big and small flames alternating in a checkerboard, so it looks like a stamped block of fire rather than a fire front.",
+     "file": "look/01_01_burn_front/t05_x20_z23.png",
+     "cells": [
+      20,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Across the whole field, both the burning band and its haze end along one straight north-south line about a third of the way east, showing the fire as a rectangular block instead of a line of fire at the west edge.",
+     "file": "01_burn_front.png",
+     "cells": [
+      20,
+      20,
+      20,
+      16
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The fire is not a line on the west edge: every cell in the westmost 4 columns of this tile is burning, with large flames well inside the field, so the station opens with a wide block of fire instead of the thin front the LOOK line describes.",
+     "file": "look/01_01_burn_front/t05_x20_z23.png",
+     "cells": [
+      20,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "In columns x24-x27 a flame sits on every single cell, and the flames shrink evenly column by column to tiny ones at x27, stopping on the same column in every row, so the fire looks stamped on as a graded grid rather than a front that is spreading.",
+     "file": "look/01_01_burn_front/t06_x24_z23.png",
+     "cells": [
+      24,
+      23,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t08_x108_z62.png",
+   "cells": [
+    108,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     108,
+     62,
+     4,
+     3
+    ],
+    [
+     112,
+     62,
+     4,
+     3
+    ]
+   ],
+   "thing": "grass tufts drawn over the deep ash, so it looks like the light or no-ash patch",
+   "kind": "layering",
+   "what": "On the deep-ash (0.75) grass patch (right half of the tile), the tufts are drawn bright and clean over the ash, which shows only as tan in the gaps beneath them, so the grass does not look like it lies under deep ash and looks almost the same as the no-ash and light-ash patches.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "On the deep-ash (0.75) grass patch (right half of the tile), the tufts are drawn bright and clean over the ash, which shows only as tan in the gaps beneath them, so the grass does not look like it lies under deep ash and looks almost the same as the no-ash and light-ash patches.",
+     "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
+     "cells": [
+      108,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The grass-under-deep-ash patch (left half of the picture) draws its orange blades at full brightness on top of the ash, with tan showing only in the gaps between tufts, so it does not look buried in deep ash and in whole.png it reads almost the same as the no-ash and light-ash patches.",
+     "file": "look/08_07_grass_under_ash/t09_x112_z62.png",
+     "cells": [
+      112,
+      62,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "02_creatures",
+   "n": 2,
+   "tile": "look/02_02_creatures/t06_x64_z23.png",
+   "cells": [
+    64,
+    23,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     64,
+     23,
+     4,
+     3
+    ]
+   ],
+   "thing": "ullai bodies warm tan, not pale cream",
+   "kind": "station",
+   "what": "The ullai bodies (all six, e.g. the three in this tile) are a warm tan/caramel brown, almost the same hue as the furnace-beast's stones and the ashwallow shells, not the pale cream the LOOK line promises.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The ullai bodies (all six, e.g. the three in this tile) are a warm tan/caramel brown, almost the same hue as the furnace-beast's stones and the ashwallow shells, not the pale cream the LOOK line promises.",
+     "file": "look/02_02_creatures/t06_x64_z23.png",
+     "cells": [
+      64,
+      23,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The ullai bodies are a warm sandy tan, not the pale cream the LOOK line asks for, and almost the same colour as the furnace-beast and the ashwallows, so the three kinds do not stand apart on the ash.",
+     "file": "look/02_02_creatures/t06_x64_z23.png",
+     "cells": [
+      64,
+      23,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "01_burn_front",
+   "n": 1,
+   "tile": "look/01_01_burn_front/t12_x28_z26.png",
+   "cells": [
+    28,
+    26,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     28,
+     26,
+     4,
+     3
+    ],
+    [
+     20,
+     20,
+     20,
+     16
+    ]
+   ],
+   "thing": "smoke haze ends in a straight north-south line",
+   "kind": "overrun",
+   "what": "The smoke haze covers the left part of the picture and stops along a north-south line at about x29-30, hazy on one side and clear on the other, and the same boundary runs the full height of the field.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The smoke haze covers the left part of the picture and stops along a north-south line at about x29-30, hazy on one side and clear on the other, and the same boundary runs the full height of the field.",
+     "file": "look/01_01_burn_front/t12_x28_z26.png",
+     "cells": [
+      28,
+      26,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Across the whole field, both the burning band and its haze end along one straight north-south line about a third of the way east, showing the fire as a rectangular block instead of a line of fire at the west edge.",
+     "file": "01_burn_front.png",
+     "cells": [
+      20,
+      20,
+      20,
+      16
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "02_creatures",
+   "n": 2,
+   "tile": "look/02_02_creatures/t19_x76_z29.png",
+   "cells": [
+    76,
+    29,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     76,
+     29,
+     4,
+     3
+    ]
+   ],
+   "thing": "ashwallow sprites cropped by a straight bottom edge",
+   "kind": "overrun",
+   "what": "Both ashwallows (the front-facing one at the left of centre here, and the side-facing one in t18) end in a hard straight horizontal cut along the bottom, with the teeth and folded legs sitting right on that line, so each looks like a sprite with its bottom cropped off rather than a creature standing or sunk in the ash.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "Both ashwallows (the front-facing one at the left of centre here, and the side-facing one in t18) end in a hard straight horizontal cut along the bottom, with the teeth and folded legs sitting right on that line, so each looks like a sprite with its bottom cropped off rather than a creature standing or sunk in the ash.",
+     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "cells": [
+      76,
+      29,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t10_x116_z62.png",
+   "cells": [
+    116,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     116,
+     62,
+     4,
+     3
+    ]
+   ],
+   "thing": "deep ash on the bare patch looks like a flat, hazy box with straight edges",
+   "kind": "art",
+   "what": "The deep ash on the bare patch is a pale cloudy haze that stops along straight rectangle edges on the left and right of the tile, so it looks like a fog box laid over the ground rather than ash fallen on it, and much heavier than the same 0.75 ash on the grass patch.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The deep ash on the bare patch is a pale cloudy haze that stops along straight rectangle edges on the left and right of the tile, so it looks like a fog box laid over the ground rather than ash fallen on it, and much heavier than the same 0.75 ash on the grass patch.",
+     "file": "look/08_07_grass_under_ash/t10_x116_z62.png",
+     "cells": [
+      116,
+      62,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    1
+   ],
+   "carried": true
+  }
+ ],
+ "named_by": {
+  "3": 4,
+  "2": 2,
+  "1": 3
+ },
+ "carried": {
+  "last_defects": 23,
+  "still_named": 2,
+  "not_named": 21
+ },
+ "could_not_look": [],
+ "last": {
+  "path": "design/concepts/Pyrelands/version/walk_brief/walk_look_arrival_3.json",
+  "state": "NOT READY",
+  "at": "2026-12-14T03:17:48-08:00",
+  "sha": "cbf00b0ae557de1758b558c23581d348c5813204"
+ },
+ "tokens": 2717833
+}
