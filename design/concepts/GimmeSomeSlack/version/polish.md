@@ -17,6 +17,9 @@ Lines written after that change:
   **Two taken into 0.4.0 (2026-12-06, his scope answer `OWNER:1796542560437770675`) as work that adds no bar** (files 0.4.0 changes):
   `RM_MapComponent_Aerial.cs` auto-link queue (chain, not pairs) and `CompAerialAnchor.cs` `launchSnapped` (turned landing offset).
   The other three (`ConduitStyles.cs`, `SwitchLightDraw.cs`, `ConduitStylePicker.cs`) are in files 0.4.0 does not change and stay here.
+  `SwitchLightDraw.cs` changed on 2026-12-13 only to carry `[StaticConstructorOnStartup]`; its glow line stays, risk: `DrawGlowOut`
+  returns while `ConduitVisuals.Applied` is false, and whether a Futuristic look still draws then (a style def, not the patched
+  graphic) is decided only by a live look with the master switch off; a change made blind would alter what his walk shows.
 - **Battery charge bar, 2026-11-24**: vanilla's yellow charge bar covers each look's gauge window (capture
   st34_battery_four_looks.png in the close-out showings folder); it reads as the battery's meter.
   **Taken into 0.3.0 (2026-11-30) as art work that adds no bar:** the painted gauge window lined up with the charge bar.
