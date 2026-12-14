@@ -136,6 +136,7 @@
   "src/RimUtinni/ResearchRetag/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimUtinni/UtinniPatches/selftest_xenotype_cut_nonsw.py": "checks the xenotype cut against the dump: it asks what Cherry Picker cuts",
   "src/RimUtinni/UtinniPatches/selftest_xenotype_cut_spawnsets.py": "checks the xenotype cut against the dump: it asks what Cherry Picker cuts",
-  "src/RimUtinni/UtinniPatches/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes"
+  "src/RimUtinni/UtinniPatches/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
+  "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/stage_rotations.py": "added 2026-12-14: it copies a fresh bridge def-dump capture (jawa/rimdefdump_run) into the review record as evidence and reads no def from it; it asks which defs exist only of the live game through jawa/get_defs, after Cherry Picker has cut"
  }
 }
