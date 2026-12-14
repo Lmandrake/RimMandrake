@@ -195,6 +195,20 @@ class GateTest(unittest.TestCase):
 
 
 class StatusTest(unittest.TestCase):
+    def test_the_rate_counts_only_the_time_the_ratings_took_not_the_whole_window(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            recs = [dict(r.rec, id="r%d" % i) for i in range(1, 13)]
+            now = FS.time.time()
+            for i, rec in enumerate(recs[:10]):                  # ten ratings over the last half hour
+                (r.out / "gemini").mkdir(parents=True, exist_ok=True)
+                f = r.out / "gemini" / (rec["id"] + ".json")
+                f.write_text(json.dumps({"state": "good"}), encoding="utf-8")
+                os.utime(f, (now - 1800 + i * 200, now - 1800 + i * 200))
+            line = FS.status_line("gemini", recs, str(r.out), now=now)
+            self.assertIn("20.0/h", line)                     # 10 in 30 min, not 10 in 3 h (3.3/h)
+            self.assertIn("left 2", line)
+
     def test_progress_is_one_line_per_reader_with_done_failed_left_and_rate(self):
         with TemporaryDirectory() as d:
             r = Repo(d)

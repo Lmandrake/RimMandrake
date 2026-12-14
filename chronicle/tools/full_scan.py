@@ -75,6 +75,7 @@ BACKOFF_S = 1800
 COMMIT_EVERY = 100
 COMMIT_EVERY_S = 3600
 RATE_WINDOW_S = 3 * 3600            # status: the rate per hour is over the ratings of the last three hours
+RATE_MIN = 5
 LOG_LOCK = threading.Lock()
 COMMIT_LOCK = threading.Lock()
 
@@ -497,7 +498,7 @@ def cmd_run(a):
 def status_line(reader, recs, out, now=None):
     now = now or time.time()
     n = {"good": 0, "quote_fault": 0, "failed": 0}
-    recent = door = 0
+    recent, door = [], 0
     for r in recs:
         f = os.path.join(out, reader, r["id"] + ".json")
         if not os.path.exists(f):
@@ -510,10 +511,14 @@ def status_line(reader, recs, out, now=None):
         if d.get("state") in n:
             n[d["state"]] += 1
             if d.get("state") != "failed" and now - os.path.getmtime(f) <= RATE_WINDOW_S:
-                recent += 1
+                recent.append(os.path.getmtime(f))
     left = len(recs) - sum(n.values())
-    rate = recent / (RATE_WINDOW_S / 3600.0)
-    hours = ("%.0f h left at that rate" % (left / rate)) if rate else "no rate yet (no rating in the last 3 h)"
+    # the rate over the time the recent ratings took (at most the window): a scan that began 30 minutes ago is not
+    # spread over three hours. Fewer than RATE_MIN ratings give no rate: one rating has no span to divide by.
+    span_s = min(RATE_WINDOW_S, now - min(recent)) if len(recent) >= RATE_MIN else 0
+    rate = len(recent) / (span_s / 3600.0) if span_s > 0 else 0.0
+    hours = ("%.0f h left at that rate" % (left / rate)) if rate else (
+        "no rate yet (fewer than %d ratings in the last 3 h)" % RATE_MIN)
     return ("%s: done %d (quote faults %d), failed %d, left %d of %d (door errors %d), %.1f/h over the last 3 h, %s"
             % (reader, n["good"] + n["quote_fault"], n["quote_fault"], n["failed"], left, len(recs), door, rate,
                hours))
