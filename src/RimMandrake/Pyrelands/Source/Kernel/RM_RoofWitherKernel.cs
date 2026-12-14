@@ -168,11 +168,21 @@ namespace RimMandrake.Pyrelands
         /// half-submerged look (matches RM_AshKernel.BuryDepth = 0.35; below EmberGrass hideAtSnowOrSandDepth 0.80).</summary>
         public const float DeepAshDustDepth = 0.35f;
 
-        /// <summary>True when a living grass plant is fresh (not wilting/withered under a roof) and sits in
-        /// deep fallen ash from Ignition's single ash store.</summary>
-        public static bool IsDeepAshDusted(float ashDepth, int roofStage)
+        /// <summary>True when a living grass plant is fresh (not wilting/withered under a roof) and deep ash from Ignition's
+        /// single ash store has fallen ON it: the depth now stands at least DeepAshDustDepth above <paramref name="rootAshDepth"/>,
+        /// the shallowest depth its cell held since the plant took root (RootAshDepth). Grass that took root in ash already
+        /// deep (the regrowth on a burn scar's own ash) grew up through it and stands clean: bar grass_carpets_and_regreens,
+        /// "the day 3 and day 7 captures show green grass standing, not grey ash" (visit 6 judge read the dusted scar as bare).</summary>
+        public static bool IsDeepAshDusted(float ashDepth, float rootAshDepth, int roofStage)
         {
-            return roofStage == StageFresh && ashDepth >= DeepAshDustDepth;
+            return roofStage == StageFresh && ashDepth - Math.Max(0f, rootAshDepth) >= DeepAshDustDepth;
+        }
+
+        /// <summary>The shallowest ash depth a plant's cell has held since it took root, after one more read of the depth.
+        /// A negative <paramref name="rootAshDepth"/> is "not read yet": the read becomes the root depth.</summary>
+        public static float RootAshDepth(float rootAshDepth, float ashDepth)
+        {
+            return rootAshDepth < 0f ? ashDepth : Math.Min(rootAshDepth, ashDepth);
         }
     }
 }

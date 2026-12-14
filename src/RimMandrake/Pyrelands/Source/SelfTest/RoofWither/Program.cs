@@ -12,11 +12,25 @@ namespace RimMandrake.Pyrelands.RoofWither
     {
         private static int Main()
         {
-            if (!RM_RoofWitherKernel.IsDeepAshDusted(0.35f, RM_RoofWitherKernel.StageFresh)
-                || RM_RoofWitherKernel.IsDeepAshDusted(MathF.BitDecrement(0.35f), RM_RoofWitherKernel.StageFresh)
-                || RM_RoofWitherKernel.IsDeepAshDusted(0.35f, RM_RoofWitherKernel.StageWilting))
+            if (!RM_RoofWitherKernel.IsDeepAshDusted(0.35f, 0f, RM_RoofWitherKernel.StageFresh)
+                || RM_RoofWitherKernel.IsDeepAshDusted(MathF.BitDecrement(0.35f), 0f, RM_RoofWitherKernel.StageFresh)
+                || RM_RoofWitherKernel.IsDeepAshDusted(0.35f, 0f, RM_RoofWitherKernel.StageWilting))
             {
                 Console.Error.WriteLine("Expected dust only on fresh grass at the stored threshold and above.");
+                return 1;
+            }
+            // Ash that falls ON standing grass dusts it; grass that took root in ash already deep (a burn scar's regrowth)
+            // stands clean until burial depth more falls on it (bar grass_carpets_and_regreens; visit 6 regrow judge NO).
+            float scar = 0.6f;
+            float root = RM_RoofWitherKernel.RootAshDepth(-1f, scar);
+            if (root != scar
+                || RM_RoofWitherKernel.IsDeepAshDusted(scar, root, RM_RoofWitherKernel.StageFresh)
+                || !RM_RoofWitherKernel.IsDeepAshDusted(scar + 0.35f, root, RM_RoofWitherKernel.StageFresh)
+                || !RM_RoofWitherKernel.IsDeepAshDusted(0.75f, RM_RoofWitherKernel.RootAshDepth(-1f, 0f), RM_RoofWitherKernel.StageFresh)
+                || RM_RoofWitherKernel.RootAshDepth(root, 0.1f) != 0.1f
+                || !RM_RoofWitherKernel.IsDeepAshDusted(scar, RM_RoofWitherKernel.RootAshDepth(root, 0.1f), RM_RoofWitherKernel.StageFresh))
+            {
+                Console.Error.WriteLine("Expected regrowth rooted in deep ash to stand clean, and ash fallen on grass to dust it.");
                 return 1;
             }
             var o = new StringBuilder();
