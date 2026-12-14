@@ -113,8 +113,11 @@ by 08:27). Minutes; a root that took several attempts is timed from its first.
 | r54 packet size | 100 | 4 | — |
 
 - All 64: seen median 15 min (64 timed); explained median 2 min (62 timed, 2 not); proven median 11 min (50 timed, 14 not).
-- Stop-at-first era, 34 faults: 6.5 / 1 / 9 min medians; worst 19 / 15 / 37. One-pass era, 30 faults: 65 / 10.5 / 208 min
-  medians; worst 154 / 133 / 440.
+- Stop-at-first era (r1 to r48, the study's eras), 43 faults: 7 / 1 / 10 min medians; worst 21 / 113 / 440. One-pass era
+  (r49 to r54), 21 faults: 68 / 10.5 / 224 min medians; worst 154 / 133 / 295. The first 34 (r1 to r45, 02:57 to 10:00
+  PST): 6.5 / 1 / 9; worst 19 / 15 / 37. An earlier split put 47 to r48 in the one-pass era; they stopped at their first
+  fault.
+- Full-pass proofs (the end of the next full pass): 185 (r50 wrap) to 440 (r47f) min.
 - The slow "explained" times share one of: the reason was held until the record at the end (r50 identity 88 min, r51b
   `.pytest_cache` 100); the reading that names the cause was not taken at the fault (r47c 57, r47d never, r53 slow read
   133); the read of a finished attempt waited behind another wait (47 gate 56, 47b orphan session 113, r47g 20); a wrong

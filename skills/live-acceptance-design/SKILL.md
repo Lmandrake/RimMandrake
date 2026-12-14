@@ -34,11 +34,11 @@ LeaningScrub visit 1 (64 faults timed from the out folders and the driver's tran
 
 | era | faults | seen: median, worst | explained: median, worst | fixed: median, worst |
 |---|---|---|---|---|
-| stop at the first fault (r1 to r45) | 34 | 6.5 min, 19 min | 1 min, 15 min | 9 min, 37 min (2 not timed) |
-| one pass that lists every fault (r47 to r54) | 30 | 65 min, 154 min | 10.5 min, 133 min (2 not explained at the time) | 208 min, 440 min (12 not yet proven or not timed) |
+| stop at the first fault (r1 to r48) | 43 | 7 min, 21 min | 1 min, 113 min (1 not explained at the time) | 10 min, 440 min (4 not yet proven or not timed) |
+| one pass that lists every fault (r49 to r54) | 21 | 68 min, 154 min | 10.5 min, 133 min (1 not explained at the time) | 224 min, 295 min (10 not yet proven or not timed) |
 
-Each fault of the first era was fast, but the attempts found them one at a time: 34 roots in 7 hours. The one-pass era
-found 1 to 7 faults per pass, but saw each fault about an hour late and proved each fix about 3.5 hours late. Cut all
+Each fault of the first era was fast, but the attempts found them one at a time: the first 34 roots took 7 hours. The
+one-pass era found 1 to 7 faults per pass, but saw each fault about an hour late and proved each fix nearly 4 hours late. Cut all
 three times; the sections below say how.
 
 The evidence behind every number below is in `references/history.md`.
@@ -80,8 +80,8 @@ The evidence behind every number below is in `references/history.md`.
 
 - **A pass prints each step and each fault as it happens.** Each staging step, each null and each read writes a line
   to its out file at once: the phase, the scene, the map and the time. Each fault writes its class and its reason at the
-  moment it happens, not with the record at the end. On LeaningScrub the rehearsal printed nothing while it staged (60 to
-  90 minutes), and the driver wrote "The rehearsal prints nothing while it stages, which is normal" at 74 minutes. In
+  moment it happens, not with the record at the end. On LeaningScrub the rehearsal printed almost nothing while it ran (a pass took
+  64 to 153 minutes), and the driver wrote "The rehearsal prints nothing while it stages, which is normal" at 74 minutes. In
   rehearsals 50 and 51b a scene family read `worst=None` at 55 and 57 minutes, and its reason came with the record 81 and
   97 minutes later.
 - **Silence is a fault of the instrument, not a sign of health and not a sign of a hang.** On 2026-12-14
@@ -128,7 +128,7 @@ The evidence behind every number below is in `references/history.md`.
   tick again, load once and count the hurt residents, stage one scene alone (`rehearse <Mod> --game <Game> --scene <S>`,
   a repair tool; 51 of 66 roots were local to one scene). Then the next full shared pass gives the verdict. A direct
   probe proved the 99.7 s tick fix in 10 minutes (1.9 s after) and the load-tick hold in about 10 minutes (30 of 48
-  residents hurt, then 0 of 48). A fix proven only by the next full pass took 223 to 440 minutes. A one-scene
+  residents hurt, then 0 of 48). A fix proven only by the next full pass took 185 to 440 minutes. A one-scene
   `--scene` staging was not yet timed live on 2026-12-14 (before a44ed666ff it cost 35 to 70 minutes): prefer a direct
   probe of the fault, and time your first `--scene`.
 - **Probes and repairs run between passes,** on the game you already hold, inside the same game lock: a pass holds the
@@ -288,7 +288,7 @@ batch.
 
 | check | cost (measured) | what it bought | do instead |
 |---|---|---|---|
-| the next full rehearsal as the only proof of a fix | 64 to 153 min a pass; 223 to 440 min from cause known to proof | the proof came hours after the fix | a live probe of the fault, or `rehearse --scene <S>`; then the full pass for the verdict |
+| the next full rehearsal as the only proof of a fix | 64 to 153 min a pass; 185 to 440 min from cause known to proof | the proof came hours after the fix | a live probe of the fault, or `rehearse --scene <S>`; then the full pass for the verdict |
 | stop-at-first-fault attempts | 3 to 21 min each, 40 attempts | one root each | one pass that lists every fault |
 | waiting for the record to explain a fault already seen | 81 and 97 min (rehearsals 50 and 51b) | nothing the fault line could not have printed | the reason in the fault line; read-only reads of the live game |
 | rerunning rows that a stamp voided | Ignition: 1,047 reruns | 0 verdicts changed; 77% of readings bit-identical | compare the returned readings first |

@@ -22,24 +22,25 @@ to a run on the game proving the fix.
 
 | how the attempts ran | faults | seen (typical, worst) | cause known (typical, worst) | fix proven (typical, worst) |
 |---|---|---|---|---|
-| each attempt stopped at its first fault (overnight) | 34 | 6.5 min, 19 min | 1 min, 15 min | 9 min, 37 min |
-| each pass listed every fault (afternoon to morning) | 30 | 65 min, 154 min | 10.5 min, 133 min | 208 min, 440 min |
+| each attempt stopped at its first fault (2026-12-13, 02:57 to 17:49) | 43 | 7 min, 21 min | 1 min, 113 min | 10 min, 440 min |
+| each pass listed every fault (18:33 to 08:15 the next morning) | 21 | 68 min, 154 min | 10.5 min, 133 min | 224 min, 295 min |
 
-"Typical" is the median. 2 causes were never named at the time, and 14 fixes were not yet proven or could not be timed.
+Times are Pacific. "Typical" is the median. 2 causes were never named at the time, and 14 fixes were not yet proven or could not be timed.
 
-- **Overnight, each fault was quick, but they came one at a time.** 34 faults in 7 hours.
-- **Later, each pass found 1 to 7 faults, but saw them late and proved the fixes much later.**
-  - **Seen late:** a pass printed nothing until its record at the end (60 to 90 minutes of silence). The driver wrote
-    "the rehearsal prints nothing while it stages, which is normal" after 74 minutes. Twice a whole scene failed and its
-    reason arrived 81 and 97 minutes later, with the record.
+- **Overnight, each fault was quick, but they came one at a time.** The first 34 faults took 7 hours.
+- **Later, faults were seen late, explained late and proven much later.** Each pass that listed every fault found 1 to 7.
+  - **Seen late:** a pass printed almost nothing while it ran, and each fault's reason came only with the record at its
+    end, 64 to 153 minutes after the start. The driver wrote "the rehearsal prints nothing while it stages, which is
+    normal" after 74 minutes. Twice a whole scene failed and its reason arrived 81 and 97 minutes later, with the
+    record.
   - **Explained late:** the reading that names the cause was not taken when the fault happened. A downed-pawn refusal
     did not name the pawn, and its cause (a frail generated resident) was found 13 hours later. Nothing recorded which
-    event put the held venom setting back, so five more attempts over 14 hours found the five places one at a time.
+    event put the held venom setting back, so five attempts over 14 hours found the places one at a time.
     Twice the driver read a finished attempt only after another long wait (56 and 113 minutes).
-  - **Proven late:** the only proof of a fix was the next full pass, after publish, deploy, gate records and fresh
-    reads: 223 to 440 minutes. The two fixes proven by a direct test of the fault on the game took 10 minutes each.
+  - **Proven late:** for most fixes the only proof was the next full pass, after publish, deploy, gate records and fresh
+    reads: 185 to 440 minutes. The two fixes proven by a direct test of the fault on the game took 10 minutes each.
 - **Our own test apparatus fails far more often than the mod.** 66 root faults in 60 attempts; only 2 in the mod (a
-  99-second game tick and a save that wrote bad keys). In October an earlier overnight run found 1 mod fault in 12.
+  99-second game tick and a save that wrote bad keys). In October an earlier live test found 1 mod fault in 12 findings.
 - **Random pawns were a fault source, not a test.** 12 of 66 faults came from generated colonists, animals or maps.
 - **The mod's own dangers acted on the test setup between scenes.** Venom vines scratched staged residents; even the
   single tick the game runs after each load scratched 30 of 48 residents until we held the danger off over that tick.
@@ -81,9 +82,9 @@ In this order:
    happens.
 5. Take the reading that names the cause at the fault: what hurt the pawn, what put the setting back, the refusal's own
    text.
-6. Prove each fix on the game in minutes first (test the fault alone, or set up only its scene), then fix all the faults
-   of the pass at once, each with a test that fails first. This is also your rule of 2026-12-13. The next whole pass
-   gives the verdict.
+6. Prove each fix on the game first, by a direct test of the fault (10 minutes, twice) or by setting up only its scene
+   (not yet timed), then fix all the faults of the pass at once, each with a test that fails
+   first. This is also your rule of 2026-12-13. The next whole pass gives the verdict.
 7. Ask you when the cause is how the game behaves and our first explanation failed (part 7), and go on meanwhile.
 8. Freeze our own process while a test runs: one hold on the game for the whole sequence, and no code moves in that
    copy.
@@ -111,7 +112,7 @@ Skill: §Cheap checks.
 
 | check | cost | what it bought |
 |---|---|---|
-| the next whole pass as the only proof of a fix | 4 to 7 hours from cause to proof | a proof that a 10-minute test of the fault would have given |
+| the next whole pass as the only proof of a fix | 3 to 7 hours from cause to proof | a proof that a 10-minute test of the fault would have given |
 | stop-at-first-fault attempts | 40 attempts | one fault each |
 | waiting for the record to explain a fault already seen | 81 and 97 minutes | nothing the fault's own line could not have said |
 | rerunning checks that a stamp voided | 1,047 reruns on Ignition | no verdict changed |
@@ -128,10 +129,10 @@ Skill: §Checks not worth their cost.
 | outcome | how we avoid it |
 |---|---|
 | a day of attempts with no verdict | each fault printed with its reason as it happens; the cause reading taken at the fault; each fix proven by a direct test in minutes; you asked about game behaviour |
-| a scene spoiled by its own random pawns | fixed colonists, healed at setup, saved once and reused |
+| a scene spoiled by its own random pawns | fixed colonists, healed at setup, saved once and reused (the saved set has not yet run in a game) |
 | the mod's dangers spoiling the setup | the dangers are held off between scenes and after every load |
 | our own record writes moving the code under a test | records are written from a separate copy |
-| another queue taking the game | one hold over the whole sequence; the queue now honours a kept game |
+| another queue taking the game | one hold over the whole sequence; the queue's worker was changed to honour a kept game (tested offline, not yet seen in a game) |
 | fixes that never converge | the stop rule: when the same kind of fault comes back, fix the kind, not the case, and ask you what else of that kind there is; after three attempts with no mod fault, stop and change how the test is run |
 
 Skill: §Bad outcomes and §The stop rule.
@@ -182,13 +183,13 @@ and a change to it would make that visit's current rehearsal out of date.
   the delegation policy, for the Conductor to decide.
 - **No program brings a run's question to you.** A `QUESTION FOR HIM:` note reaches you only if the Conductor reads it.
   Known fix: the Conductor's status view lists open `QUESTION FOR HIM:` notes.
-- **A pass prints nothing until its record at the end.** Each fault's reason comes with the record, up to 2.5 hours
+- **A pass prints almost nothing until its record at the end.** Each fault's reason comes with the record, up to 2.5 hours
   after the start. Known fix: the range code prints each step and each fault with its reason as it happens.
 - **A refusal does not carry the reading that names its cause.** A downed pawn's refusal names no hediffs; a refusal
-  drops the frame's failure text; nothing logs which event put a held setting back. Known fix: each refusal carries its
-  reading, and the bridge logs every settings revert with its cause.
+  drops the scene's own failure text; nothing logs which event put a held setting back. Known fix: each refusal
+  carries its reading, and the bridge logs every settings revert with its cause.
 - **The one-scene setup and the saved colonists have never run in a game.** They landed this morning. They are the
-  fast repair tools of rule 6. Known fix: run them once on LeaningScrub, and time the one-scene setup.
+  fast repair tools of part 3, step 6. Known fix: run them once on LeaningScrub, and time the one-scene setup.
 - **Nothing stops a run from writing records from the copy of the code that its test depends on.** The LeaningScrub
   run worked around this by hand. Known fix: the record tools refuse in a copy that holds a running rehearsal or visit,
   or write from a separate copy on their own.
@@ -197,7 +198,7 @@ and a change to it would make that visit's current rehearsal out of date.
 - **The builder's instructions say to publish the rehearsal summary after each rehearsal.** That publish moves the
   copy, which can put the rehearsal that the visit needs out of date. Known fix: publish the summary from a separate
   copy.
-- **The game puts every held setting back whenever a load or a map switch ends the bridge session.** The range now
+- **The bridge puts every held setting back whenever a load or a map switch ends its session.** The range now
   writes the hold again at each known point, but any new step that loads or switches maps must remember to do the same.
   Known fix: a hold that the bridge itself keeps across loads. Not designed yet.
 - **No program records the three times or applies the stop rule.** Whether attempts converge is judged by hand. Known
