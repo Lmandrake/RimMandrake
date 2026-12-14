@@ -615,6 +615,29 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 TestRunner.AssertTrue(shut.Eye < open.Eye / 3, $"a sleeper's eyes sting far less: {shut.Eye:G3} vs {open.Eye:G3}");
             });
+            t.RunCase("game_rules/sealed_full_head_gear_protects_the_eyes", () =>
+            {
+                // contracts.md BreathingHarm: "Independently read eye coverage for eye effects". A sealed full-head piece
+                // (Apparel_VacsuitHelmet, Apparel_GasMask: FullHead, immuneToToxGasExposure; vanilla's gas mask "prevents tox
+                // gas irritants from entering through the eyes and mouth") keeps smoke off the eyes. Seen Pyrelands visit 5
+                // sc_smoke_weather_chokes: the masked pawn's RM_EyeSting 0.184 against the bare pawn's 0.172.
+                TestRunner.AssertTrue(RM_BreathingRule.GroupHoldsEyes("Eyes"), "the Eyes group holds the eyes");
+                TestRunner.AssertTrue(RM_BreathingRule.GroupHoldsEyes("FullHead"), "the FullHead group holds the eyes");
+                TestRunner.AssertTrue(!RM_BreathingRule.GroupHoldsEyes("UpperHead"), "a cap (UpperHead) leaves the eyes bare");
+                TestRunner.AssertTrue(!RM_BreathingRule.GroupHoldsEyes("Torso"), "a shirt leaves the eyes bare");
+                double sealedHelmet = RM_BreathingRule.NativeGearEyeProtection(RM_BreathingRule.GroupHoldsEyes("FullHead"), true);
+                double goggles = RM_BreathingRule.NativeGearEyeProtection(true, false);
+                TestRunner.AssertTrue(sealedHelmet > 0, $"a sealed full-head helmet protects the eyes: {sealedHelmet:G3}");
+                TestRunner.AssertTrue(sealedHelmet > goggles, $"a seal keeps more off the eyes than a cover: {sealedHelmet:G3} vs {goggles:G3}");
+                TestRunner.AssertNear(0.0, RM_BreathingRule.NativeGearEyeProtection(false, false), 1e-12, "bare eyes: none");
+                var bare = new BreathingState(); var sealedEyes = new BreathingState();
+                for (int sec = 1; sec <= 30; sec++)
+                {
+                    RM_BreathingRule.Step(ref bare, 0.0, 0.0, 0.6, 0, RM_BreathingRule.EyeProtection(0.0, true), false, 1.0);
+                    RM_BreathingRule.Step(ref sealedEyes, 0.0, 0.0, 0.6, 0, RM_BreathingRule.EyeProtection(sealedHelmet, true), false, 1.0);
+                }
+                TestRunner.AssertTrue(sealedEyes.Eye < bare.Eye / 3, $"eyes under a sealed helmet sting far less: {sealedEyes.Eye:G3} vs {bare.Eye:G3}");
+            });
             t.RunCase("game_rules/contract_gust_bounds_and_gas_sources", () =>
             {
                 // contracts.md Wind: a registered gust bound caps the weather strength (the lowest bound wins); none leaves it

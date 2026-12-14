@@ -143,8 +143,15 @@ namespace RimMandrake.Ignition
                 {
                     var ext = a.def.GetModExtension<RM_SmokeProtectionExtension>();
                     if (ext != null) { bp = Math.Max(bp, ext.breathProtection); ep = Math.Max(ep, ext.eyeProtection); }
-                    else if (a.def.apparel != null && a.def.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes))
-                        ep = Math.Max(ep, 0.5f);
+                    else if (a.def.apparel != null)
+                    {
+                        // the native eye read, apart from the lung read: a piece over the eyes (Eyes or FullHead) shades
+                        // them, and a native seal keeps the irritant out of the eyes as out of the mouth
+                        bool coversEyes = false;
+                        foreach (BodyPartGroupDef g in a.def.apparel.bodyPartGroups)
+                            coversEyes |= RM_BreathingRule.GroupHoldsEyes(g.defName);
+                        ep = Math.Max(ep, (float)RM_BreathingRule.NativeGearEyeProtection(coversEyes, a.def.apparel.immuneToToxGasExposure));
+                    }
                     // the native seal: gear immune to tox gas exposure (a gas mask) keeps gas and smoke out of the mouth
                     if (a.def.apparel != null && a.def.apparel.immuneToToxGasExposure) bp = Math.Max(bp, 0.95f);
                 }

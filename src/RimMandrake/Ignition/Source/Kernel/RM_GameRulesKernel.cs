@@ -382,6 +382,19 @@ namespace RimMandrake.Ignition
         /// <summary>Shut eyelids keep most irritant off the eye (a sleeping or unconscious pawn).</summary>
         public const double ClosedEyeProtection = 0.8;
 
+        /// <summary>A worn piece that covers the eyes but declares no protection shades them (goggles, a visor).</summary>
+        public const double CoveredEyeProtection = 0.5;
+        /// <summary>A native seal (immuneToToxGasExposure) keeps irritant out of the eyes as it keeps it out of the mouth.</summary>
+        public const double SealedEyeProtection = 0.95;
+
+        /// <summary>Whether a native body part group holds the eyes: Eyes, or FullHead (the whole head, eyes included).</summary>
+        public static bool GroupHoldsEyes(string groupDefName) => groupDefName == "Eyes" || groupDefName == "FullHead";
+
+        /// <summary>The eye protection of one worn piece that declares none, read from the native def apart from its lung
+        /// read (contracts.md BreathingHarm: "Independently read eye coverage for eye effects").</summary>
+        public static double NativeGearEyeProtection(bool coversEyes, bool sealedAgainstGas) =>
+            sealedAgainstGas ? SealedEyeProtection : coversEyes ? CoveredEyeProtection : 0.0;
+
         /// <summary>The eye protection of one sample: the worn gear's, or the shut eyelids' when the eyes are closed.</summary>
         public static double EyeProtection(double gear, bool eyesOpen) =>
             eyesOpen ? Math.Max(0.0, gear) : Math.Max(Math.Max(0.0, gear), ClosedEyeProtection);
