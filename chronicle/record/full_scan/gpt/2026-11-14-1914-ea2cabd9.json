@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-14-1914-ea2cabd9",
+ "record_path": "conversations/2026-11-14-1914-ea2cabd9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T11:04:58-0800",
+   "seconds": 903.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "b6fdf27c80cb4364fa4ea40a5dbfa15d8bf0486caa74d15ed36d98e855582238",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"For g4, should a test hook pin the colonist's weight (my recommendation, test code only), or should the bar's expected result allow a tie at the cap?\",\n      \"line\": 191\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Every check goes red on its planted fault. One must-stay-green probe for C13, then fixing the one real Stage 1 slip (`landingStun` is really `landingStunMin`/`landingStunMax`) and re-running.\",\n      \"line\": 135\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"C14 missed its planted fault; fixing it to judge each mention separately.\",\n      \"line\": 129\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Rows 1 to 3 of the Explosive Knockback pilot are finished and published, and I stopped before Stage 3. Everything was offline; the bridge and the game were not touched.\",\n      \"line\": 160\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Maturation pipeline pilot\",\n    \"Explosive Knockback test coverage\",\n    \"Offline preflight validation\",\n    \"Locked specification drift\",\n    \"Stage 3 work inventory\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a detached-helper launch brief; no subsequent user interaction appears.\",\n    \"line\": 23\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Stop there: do not begin Stage 3 building. At each stage change write in the journal: tokens, wall time, what was boring enough to automate, what needed judgment.\",\n      \"line\": 18\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Preflight ran in 1.04 s with 27 refusals. Now planting faults in a copy to confirm each check can go red.\",\n      \"line\": 121\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"His card says a built mod's tests must run at the lock, yet this mod was locked with 22 not runnable. Was the lock early, or does that rule mean \\\"runs by the end of Stage 3\\\"?\",\n      \"line\": 189\n    }\n  ],\n  \"project_state\": \"The first three maturation pilot rows were published, with 26 preflight refusals remaining and Stage 3 awaiting clarification before building missing tests, scenes and a proof hook.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "04e1f3ab9f6aeae3bdf9d997e4ddae687a9cd4b5ff3708f626be98a9d13a6697",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "For g4, should a test hook pin the colonist's weight (my recommendation, test code only), or should the bar's expected result allow a tie at the cap?",
+    "line": 191
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Every check goes red on its planted fault. One must-stay-green probe for C13, then fixing the one real Stage 1 slip (`landingStun` is really `landingStunMin`/`landingStunMax`) and re-running.",
+    "line": 135
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "C14 missed its planted fault; fixing it to judge each mention separately.",
+    "line": 129
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Rows 1 to 3 of the Explosive Knockback pilot are finished and published, and I stopped before Stage 3. Everything was offline; the bridge and the game were not touched.",
+    "line": 160
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation pipeline pilot",
+   "Explosive Knockback test coverage",
+   "Offline preflight validation",
+   "Locked specification drift",
+   "Stage 3 work inventory"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a detached-helper launch brief; no subsequent user interaction appears.",
+   "line": 23
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Stop there: do not begin Stage 3 building. At each stage change write in the journal: tokens, wall time, what was boring enough to automate, what needed judgment.",
+    "line": 18
+   },
+   {
+    "who": "agent",
+    "text": "Preflight ran in 1.04 s with 27 refusals. Now planting faults in a copy to confirm each check can go red.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "His card says a built mod's tests must run at the lock, yet this mod was locked with 22 not runnable. Was the lock early, or does that rule mean \"runs by the end of Stage 3\"?",
+    "line": 189
+   }
+  ],
+  "project_state": "The first three maturation pilot rows were published, with 26 preflight refusals remaining and Stage 3 awaiting clarification before building missing tests, scenes and a proof hook."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T11:04:58-0800",
+ "seconds": 903.9,
+ "state": "good"
+}

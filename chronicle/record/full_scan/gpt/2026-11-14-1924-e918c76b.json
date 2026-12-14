@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-14-1924-e918c76b",
+ "record_path": "conversations/2026-11-14-1924-e918c76b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T11:19:56-0800",
+   "seconds": 897.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "e35bda8690edb12cc5aa57e585197be1d6094c069325034ed6ba4d3baa403b40",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the throwaway table maker (bars → offline C# case groups, Python selftests, live scenes, looks; held rows placed by hand).\",\n      \"line\": 103\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The offline settings census (validation_v2 O2) is red today (`digLabourMultiplier` default mismatch) — a real Stage 3 line. Adding the table's read view while the C# suite runs.\",\n      \"line\": 134\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I did the first three rows for FlowWorks, offline only, and stopped before Stage 3. Journal (`7644107e01` table, `514ff43601` preflight) and table are on origin/main; FlowWorks' table uses the same columns as Explosive Knockback's.\",\n      \"line\": 255\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 65,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks maturation pipeline\",\n    \"Offline test coverage\",\n    \"Preflight validation\",\n    \"Held look requirements\",\n    \"Stage 3 work inventory\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The opening turn is a detached-helper launch brief; the remaining Lukas turns are automated task notifications.\",\n    \"line\": 25\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"168 Python selftests: 158 pass, 10 red, 1,232 s total. Generating the table and running the preflight.\",\n      \"line\": 197\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The mod-list and settings-field checks passed, but only because the scenes name neither, so they proved nothing.\",\n      \"line\": 269\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. Rows 1–3 done and published; stopped before Stage 3.\",\n      \"line\": 290\n    }\n  ],\n  \"project_state\": \"FlowWorks completed and published its first three maturation rows, with runnable tests for 51 of 59 bars, 37 preflight refusals, and repairs and missing tests identified for Stage 3.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "27ec1572bf4e81960673aeae180101b1e784ab1ef9fca8edcc43b7ec618fefdc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the throwaway table maker (bars → offline C# case groups, Python selftests, live scenes, looks; held rows placed by hand).",
+    "line": 103
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The offline settings census (validation_v2 O2) is red today (`digLabourMultiplier` default mismatch) — a real Stage 3 line. Adding the table's read view while the C# suite runs.",
+    "line": 134
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I did the first three rows for FlowWorks, offline only, and stopped before Stage 3. Journal (`7644107e01` table, `514ff43601` preflight) and table are on origin/main; FlowWorks' table uses the same columns as Explosive Knockback's.",
+    "line": 255
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks maturation pipeline",
+   "Offline test coverage",
+   "Preflight validation",
+   "Held look requirements",
+   "Stage 3 work inventory"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The opening turn is a detached-helper launch brief; the remaining Lukas turns are automated task notifications.",
+   "line": 25
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "168 Python selftests: 158 pass, 10 red, 1,232 s total. Generating the table and running the preflight.",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "The mod-list and settings-field checks passed, but only because the scenes name neither, so they proved nothing.",
+    "line": 269
+   },
+   {
+    "who": "agent",
+    "text": "1. Rows 1–3 done and published; stopped before Stage 3.",
+    "line": 290
+   }
+  ],
+  "project_state": "FlowWorks completed and published its first three maturation rows, with runnable tests for 51 of 59 bars, 37 preflight refusals, and repairs and missing tests identified for Stage 3."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T11:19:56-0800",
+ "seconds": 897.2,
+ "state": "good"
+}
