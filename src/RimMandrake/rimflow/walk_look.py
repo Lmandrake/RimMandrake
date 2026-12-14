@@ -239,7 +239,14 @@ signboard markers on the ground (each carrying RimWorld's red forbidden X and a 
 walk's in-save signs) are the walk's own signs and are never a fault. The base game's own pawn draws are never a fault:
 the soft dark shadow under a standing pawn, a pawn's name label under its feet, the labels of pawns that share a cell
 or stand side by side touching or running together, and no name label on a pawn in the air (the base game draws none
-while a pawn flies). A base-game wall is a plain bevelled block in the colour of its material (dark grey for steel)
+while a pawn flies). Under a low sun (morning or evening) a pawn's shadow stretches long and slanting across the
+ground away from the sun, a grey wedge on a pale floor. A colonist is drawn as a head over a body with no legs or feet:
+a railing or edge that crosses the bottom of the body covers what the game draws of the legs. The base game draws
+height toward the top of the picture: a tall post, tower, mast, frame or lifted gate stands upright, so it is drawn
+rising past the north edge of what it stands on, and a line tied to its top meets it there; judge such a part by
+whether its foot stands where it should, not by where its top reaches. The base game's battery is a grey box showing a
+yellow charge bar, and a young plant is a tiny sprout set anywhere in its cell, often near its edge: both are ordinary
+RimWorld art. A base-game wall is a plain bevelled block in the colour of its material (dark grey for steel)
 with a black outline: that is ordinary RimWorld art. Base-game walls and buildings cast angled, hard-edged translucent
 sun shadows onto the ground beside and below them (with stepped corners where walls meet or break): those are ordinary
 RimWorld sun shadows, never a fault. The base game draws a pulsing yellow lightning bolt over a

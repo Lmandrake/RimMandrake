@@ -39,7 +39,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water 3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m side by side; an island with a 1 m top in a 6 m moat; a pillar of ground; an inner pit 8 m deep; a peninsula of ground from the west rim; a 1 m ridge between two 6 m parts; an L-shaped 2 m shelf with inside and outside corners; a diagonal edge between 2 m and 6 m; and a notch cut into the south rim. The base floor is 4 m. Colonists stand on the island, the 4 m floor, the 6 m floor and the 2 m step in each half. For each shape, say which floor is higher from the picture alone, then mouse over to check.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. FIXED since your walk (not yet seen by you): every pit edge, black line, white lip band and corner is sized by one drop law, so they meet; no damp film round a pit; thin water under the mouse no longer hides the UI. Check the six places of your pictures (island corners, L-shelf at the rim, south edge, notch, pillar, ridge), west half dry and east half wet; in the water the drowned foot of each raised block's corner lies under the water sheet (no pointed tail poking below the waterline).",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. FIXED since your walk (not yet seen by you): every pit edge, black line, white lip band and corner is sized by one drop law, so they meet; no damp film round a pit; thin water under the mouse no longer hides the UI. Check the six places of your pictures (island corners, L-shelf at the rim, south edge, notch, pillar, ridge), west half dry and east half wet; in the water the drowned foot of each raised block's corner lies under the water sheet (no pointed tail poking below the waterline). The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The outer rim is undug ground, edged by the black line alone; the pale lip band edges each step inside the pit, and a step's outside corner ends in a small mitred foot. Water grows bluer with its depth (your card of 2026-11-13): 3 m of water over the 6 m floor is bluer than 1 m over the 4 m floor. A block standing in 1 m of water shows its bevelled lower corners at the waterline; in the 3 m moat the island's are drowned.",
       "open": [
         "Pit joins under opaque liquid (tar) and soot on the foot wedges are untested in a game.",
         "Pit joins rebuilt offline only; you are the first to see them in a game."
@@ -63,7 +63,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 0.5 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The colonist stays whole and unshaded at any depth (your card of 2026-11-15: depth reads from the walls and water, not from the colonist)."
     },
     {
       "number": 3,
@@ -83,7 +83,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 1 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The colonist stays whole and unshaded at any depth (your card of 2026-11-15: depth reads from the walls and water, not from the colonist)."
     },
     {
       "number": 4,
@@ -103,7 +103,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 1.5 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The colonist stays whole and unshaded at any depth (your card of 2026-11-15: depth reads from the walls and water, not from the colonist)."
     },
     {
       "number": 5,
@@ -123,7 +123,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 2 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The colonist stays whole and unshaded at any depth (your card of 2026-11-15: depth reads from the walls and water, not from the colonist)."
     },
     {
       "number": 6,
@@ -143,7 +143,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 4 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The colonist stays whole and unshaded at any depth (your card of 2026-11-15: depth reads from the walls and water, not from the colonist)."
     },
     {
       "number": 7,
@@ -163,7 +163,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 8 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The colonist stays whole and unshaded at any depth (your card of 2026-11-15: depth reads from the walls and water, not from the colonist)."
     },
     {
       "number": 8,
@@ -195,7 +195,7 @@
         "inv_doors",
         "water_reaches_shut_sluice_face"
       ],
-      "look": "A shut sluice gate in a east-west canal: 1 m of water on its west side, reaching the gate's panel, the east side dry. Select it and open it, then unpause: the water runs east.",
+      "look": "A shut sluice gate in a east-west canal: 1 m of water on its west side, reaching the gate's panel, the east side dry. Select it and open it, then unpause: the water runs east. The pit edge is one thin black line. The gate's post stands upright in the canal, its cap at the north edge. Through the clear water the canal's drowned walls show as a paler band inside the black line. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped.",
       "test_now": "NEW in 0.2.0: the water on the wet side now reaches the gate's panel; no bare dirt shows between."
     },
     {
@@ -212,7 +212,7 @@
         "inv_doors",
         "water_reaches_shut_sluice_face"
       ],
-      "look": "A shut sluice gate in a north-south canal: 1 m of water on its north side, reaching the gate's panel, the south side dry. Select it and open it, then unpause: the water runs south.",
+      "look": "A shut sluice gate in a north-south canal: 1 m of water on its north side, reaching the gate's panel, the south side dry. Select it and open it, then unpause: the water runs south. The pit edge is one thin black line. As in every pit, the canal's south wall faces away from the view and is not drawn, so the dry south end has no wall band. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped.",
       "test_now": "NEW in 0.2.0: the water on the wet side now reaches the gate's panel; no bare dirt shows between."
     },
     {
@@ -229,7 +229,7 @@
         "inv_doors",
         "water_reaches_shut_sluice_face"
       ],
-      "look": "An open sluice gate in an east-west canal: water at one level on both sides. Compare it with the shut ones.",
+      "look": "An open sluice gate in an east-west canal: water at one level on both sides. Compare it with the shut ones. The pit edge is one thin black line. Open, the gate's panel is lifted up out of the water (your word of 2026-10-24: it lifts up, not sideways), so it is drawn rising past the canal's north edge, with open water between it and the post's foot. Through the clear water the canal's drowned walls show as a paler band inside the black line. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped.",
       "test_now": "NEW in 0.2.0: the water on the wet side now reaches the gate's panel; no bare dirt shows between."
     },
     {
@@ -248,7 +248,7 @@
         "inv_doors",
         "drawbridge_clean_shores_and_looks"
       ],
-      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands. Then click the drawbridge's deck: one button, Lower (Raise when it is down), a Hold toggle and the Railings switch; Lower it and click again while it moves: it turns back.",
+      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands. Then click the drawbridge's deck: one button, Lower (Raise when it is down), a Hold toggle and the Railings switch; Lower it and click again while it moves: it turns back. The pit is lit by the game's own sun. The drain's mouth steps from the 4 m moat down to the 8 m pit. On the far bank two small mooring posts wait for the lowered deck.",
       "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
     },
     {
@@ -325,7 +325,7 @@
         "inv_bridges",
         "steel_bridge_pawn_planted"
       ],
-      "look": "A steel bridge with railings over a 4 m pit, in the Futuristic look. Compare the four looks.",
+      "look": "A steel bridge with railings over a 4 m pit, in the Futuristic look. Compare the four looks. A low sun casts the colonist's shadow long and slanting on the pale deck.",
       "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
       "open": [
         "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
@@ -425,7 +425,7 @@
         "inv_bridges",
         "steel_bridge_pawn_planted"
       ],
-      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause.",
+      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; Abby's long slanting shadow is the base game's under a low sun.",
       "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
     },
     {
@@ -442,7 +442,7 @@
         "inv_hoses",
         "deployed_reel_hides_feed"
       ],
-      "look": "A powered pump draws from the pool beside it; a pipe runs west to a full tank, and a hose runs from its reel to a tank on the east. Compare the hose with the pipe: thicker, with fittings at the reel, plump while water flows.",
+      "look": "A powered pump draws from the pool beside it; a pipe runs west to a full tank, and a hose runs from its reel to a tank on the east. Compare the hose with the pipe: thicker, with fittings at the reel, plump while water flows. The pit edge is one thin black line. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped.",
       "test_now": "NEW in 0.2.0: a deployed hose's reel now hides its feed pipe under its base. Inspect the pipe, the pump and the tank: each text now names the liquid on its pipe network.",
       "open": [
         "The pipe between the pump and the reel: you called it ridiculous; a redraw waits for your pick of options."
@@ -461,7 +461,7 @@
         "dig_fill_repair_in_one_place"
       ],
       "look": "A 2 m pit, 3 squares across, and a colonist beside it. Open Architect > Orders, select the Dig / Fill button (it always reads Dig / Fill), pick Fill in the panel above the bar, then Fill in 0.5 m (or Restore ground), mark the pit's squares and unpause.",
-      "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it."
+      "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it. The pit edge is one thin black line. The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. Each wall casts its shadow on the floor away from the sun."
     },
     {
       "number": 87,
@@ -509,7 +509,7 @@
       "bars": [
         "pour_spreads_inspect_tells"
       ],
-      "look": "Water poured on the left and tar on the right, just poured; a rice plant beside the water. Unpause and watch the two pours spread; mouse over a wet square.",
+      "look": "Water poured on the left and tar on the right, just poured; a rice plant beside the water. Unpause and watch the two pours spread; mouse over a wet square. The rice plant is a seedling, the base game's tiny sprout, on the water's east arm.",
       "test_now": "NEW in 0.2.0: a poured liquid now bulges and spreads at its own pace, and inspecting a wet square tells how wet, from where, and what plants drank."
     },
     {
@@ -554,7 +554,7 @@
       "bars": [
         "buried_pipe_shows_and_exposes"
       ],
-      "look": "A pumped line between two tanks with three buried pipe squares in the middle, and a 1.5 m cut past the middle one. Look at the three buried squares: only the one in the cut shows. Unpause for a while: the far tank gains water.",
+      "look": "A pumped line between two tanks with three buried pipe squares in the middle, and a 1.5 m cut past the middle one. Look at the three buried squares: only the one in the cut shows. Unpause for a while: the far tank gains water. The grey box with the yellow bar is the base game's battery. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped.",
       "test_now": "NEW in 0.2.0: a buried pipe now shows in a cut deeper than it lies and keeps carrying liquid. Inspect the pipe: its text names the liquid on its pipe network.",
       "open": [
         "Brown sleeves round the pipe where it enters the cut and no pipe-descending art: options wait for your pick."
@@ -572,7 +572,7 @@
       "bars": [
         "fountain_runs_and_returns"
       ],
-      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head.",
+      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head. The pit edge is one thin black line.",
       "test_now": "NEW in 0.2.0: a powered fountain now jets by its supply, never above its maximum head, and its fall can return through a ditch, intake and pump. Inspect a fountain: its text names the liquid on its pipe network. The fixed pale-blue sheets on the bowls are gone.",
       "open": [
         "Fountain water (sprinkles, the triangular pour) is not yet redrawn: options wait for your pick."
@@ -644,7 +644,7 @@
       "bars": [
         "drawbridge_clean_shores_and_looks"
       ],
-      "look": "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the Scrapper, Industrial, Modern and Futuristic looks, on a pale floor. Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor. Each deck carries its railing; each line runs from the winch's drum over its pulley to the tip, and lowered straight on to its peg's ring with no bend. Click any deck, frame or winch: one Raise button (Lower when raised), and Hold freezes it where it is. A winch with power moves its bridge by itself; with none, a colonist goes to the winch.",
+      "look": "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the Scrapper, Industrial, Modern and Futuristic looks, on a pale floor. Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor. Each deck carries its railing; each line runs from the winch's drum over its pulley to the tip, and lowered straight on to its peg's ring with no bend. Click any deck, frame or winch: one Raise button (Lower when raised), and Hold freezes it where it is. A winch with power moves its bridge by itself; with none, a colonist goes to the winch. Each bridge's frame stands upright, so it is drawn rising north of the deck; the winch line and the deck line meet at the pulley at the frame's head.",
       "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
     },
     {
@@ -659,7 +659,7 @@
       "bars": [
         "water_based_liquids_dampen_ground"
       ],
-      "look": "Three 1 m holes, each full, west to east: water, green slime, chemfuel; a colonist south of them. Look at the ground round each hole, then put the mouse over each hole and read the line at the bottom left.",
+      "look": "Three 1 m holes, each full, west to east: water, green slime, chemfuel; a colonist south of them. Look at the ground round each hole, then put the mouse over each hole and read the line at the bottom left. The pit edge is one thin black line. Through a clear liquid a hole's drowned walls show as a paler band inside its black line.",
       "test_now": "NEW in 0.2.0 (your word at station 25): only water-based liquids dampen the ground. Darker damp ground lies about two squares round the water and the slime, none round the chemfuel; the line under the mouse says \"Dampens the ground\" or \"Does not soak into the ground\"."
     }
   ]

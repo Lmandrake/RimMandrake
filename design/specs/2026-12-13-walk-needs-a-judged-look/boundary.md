@@ -146,6 +146,13 @@ and the READY decision with a fake judge process and real small capture pictures
   translucent sun shadows (with stepped corners where walls meet or break) as ordinary RimWorld rendering, never a
   fault. Evidence: Pyrelands look arrival 3 (2026-12-14, station 5, tile `t05_x24_z61.png`) flagged unmodified vanilla
   granite Wall sun shadows as "hard-edged grey boxes on the ash" (`RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_THREE`).
+- **the-brief-names-base-game-upright-draws-and-low-sun.** The judge's brief names five base-game draws as never a
+  fault: a pawn's long slanting shadow under a low sun; a colonist drawn with no legs, so a railing across the bottom of
+  the body covers the legs; height drawn toward the top of the picture, so an upright post, tower, frame or lifted gate
+  rises past the north edge of what it stands on (its foot is judged, not its top); the battery's yellow charge bar; a
+  young plant's tiny sprout. The fault rules that a mod's own draws answer to stay. Evidence: FlowWorks look arrival 4
+  run two (2026-12-14) faulted all five on stations 26, 28, 63, 78, 89 and 92; a 3-pass re-judge of those captures with
+  the new brief and station lines named none of them again (`RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_TWO`).
 
 ### One look is three judging passes, read as one list of defects
 

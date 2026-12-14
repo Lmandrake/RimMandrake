@@ -1235,6 +1235,22 @@ def t_the_brief_names_base_game_wall_sun_shadows():
           "brief missing the base-game wall sun shadow line")
 
 
+def t_the_brief_names_base_game_upright_draws_and_low_sun():
+    """The judge's brief names the base game's upright draws (a post, tower, frame or lifted gate drawn rising toward
+    the top of the picture, past the north edge of what it stands on), a pawn's long slanting shadow under a low sun,
+    a colonist drawn with no legs, the battery's yellow charge bar and a young plant's tiny sprout as never a fault,
+    while keeping the fault rules (FlowWorks walk look arrival 4, stations 26, 28, 63-67, 78, 89, 92 and 97:
+    RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_TWO)."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_base_game_upright_draws_and_low_sun",
+          "toward the top of the picture" in brief and "past the north edge" in brief and "low sun" in brief
+          and "no legs" in brief and "yellow charge bar" in brief and "tiny sprout" in brief,
+          "brief missing the base game's upright draw / low-sun pawn shadow / legless colonist / battery / sprout")
+    check("the_brief_still_faults_a_part_that_sticks_out",
+          "sticks out past" in brief and "placeholder or missing texture" in brief,
+          "brief lost the fault rules that a mod's own draws answer to")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1248,7 +1264,7 @@ def main():
              t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale,
              t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire,
-             t_the_brief_names_base_game_wall_sun_shadows)
+             t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:
