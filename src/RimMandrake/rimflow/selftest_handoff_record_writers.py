@@ -439,6 +439,8 @@ def t_relay_copies_the_hosts_end_record_and_the_census_matches_it():
     assert len(recs) == 1, "want one copied record, got %r" % recs
     r = recs[0]
     assert r["kind"] == "direct line run ended" and r["to"] == "Conductor", r
+    for field in ("outcome", "reason", "ticket_state"):
+        assert r[field] == host_rec[field], (field, r[field], host_rec[field])
     assert r["settled"] and "02a4a62306e8" in r["settled"]["act"], "the copy is settled as a copy: %r" % r["settled"]
     c = HR.census(days=7, path=j_p, now=T0 + dt.timedelta(minutes=5), lines=_lines(log_p))["detached_helper"]
     assert c["old"] == 1 and c["matched"] == 1 and c["verdict"] == "cutover", c
