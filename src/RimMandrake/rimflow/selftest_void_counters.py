@@ -543,6 +543,11 @@ def t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp):
         ok(not asks and not launches and len(waits) == 1 and "rm-coverage-judge-7" in waits[0]["why"],
            "the real coverage plan holds the sweep on an unchanged advisory verdict (%d asks, %d waits, %d launches)"
            % (len(asks), len(waits), len(launches)))
+        registry(dict(row, status="CALIBRATED"))
+        what, why = CJ.plan(d)
+        ok(what == "judge" and RL.judge_wait(d) is None,
+           "calibrating the same brief clears the real coverage wait (%s: %s)" % (what, why))
+        registry(row)
         CJ.plan = lambda c, repo=None: plan[0]
         CJ.prior_verdict = lambda c: prior
         line = getattr(RL, "judge_wait", lambda c: None)(d)
