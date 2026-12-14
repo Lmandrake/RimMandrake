@@ -1244,9 +1244,10 @@ def _bundle_transcript(sid, context, model):
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, sid + ".jsonl"), "w", encoding="utf-8") as f:
         f.write(json.dumps({"type": "user", "message": {"content": "brief"}}) + "\n")
-        f.write(json.dumps({"type": "assistant", "message": {"model": model, "usage": {
-            "input_tokens": 10, "cache_creation_input_tokens": 0, "cache_read_input_tokens": context - 20,
-            "output_tokens": 10}}}) + "\n")
+        if context is not None:
+            f.write(json.dumps({"type": "assistant", "message": {"model": model, "usage": {
+                "input_tokens": 10, "cache_creation_input_tokens": 0, "cache_read_input_tokens": context - 20,
+                "output_tokens": 10}}}) + "\n")
 
 
 def bundle_restart(context, result="success (exited 0)", window=1000000, model="claude-opus-5-5", said="did group one",
@@ -1333,7 +1334,8 @@ def t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh():
     cases = (("its context is at the checkpoint limit", dict(context=LOC.CS.setting("context.checkpoint_resume_max_tokens") + 1000)),
              ("its guard read SAVE AND RESTART", dict(context=200000, window=300000, model="claude-test-small")),
              ("it said 'state saved, restart me'", dict(context=200000, said="PROGRESS: state saved, restart me")),
-             ("its transcript is gone", dict(context=200000, transcript=False)))
+             ("its transcript is gone", dict(context=200000, transcript=False)),
+             ("its transcript has no measured context", dict(context=None)))
     for name, kw in cases:
         L, b, m, joined, sid = bundle_restart(**kw)
         ex = L.get("extra") or {}
@@ -1342,7 +1344,7 @@ def t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh():
               L and not L.get("resume_session") and ex.get("continue_how") == "fresh", str((L.get("resume_session"), ex)))
         check("a-bundle-that-asked-for-a-fresh-context-restarts-fresh (%s): from the state file and the first brief"
               % name, b["state_file"] in brief and "---- the previous run's brief" in brief
-              and all(t in brief for t in (m[1], m[2], joined)), brief[:600])
+              and "# Work bundle WB-test" in brief and all(t in brief for t in (m[1], m[2], joined)), brief[:600])
 
 # ---- a run that a machine restart killed (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD: Archmagi's
 # WSL stopped at 4:29 AM PST 2026-12-04 and killed the Ignition builder; `plan --again` answered "killed runs are never

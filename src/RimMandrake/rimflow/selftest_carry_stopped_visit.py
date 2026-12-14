@@ -19,6 +19,9 @@ import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -303,6 +306,51 @@ def t_a_continuation_restores_its_predecessor_s_bundle():
           "for the restored work")
 
 
+def t_a_continuation_launch_restores_before_admission():
+    import run_host
+    import run_store
+
+    bundle = Path(ROOT, "launch_bundle")
+    bundle.mkdir()
+    clone = Path(ROOT, "launch_pool", LS_ITEM + ".det")
+    marker = clone / "restored_work.txt"
+    admissions = []
+
+    def take_clone(item, **kwargs):
+        clone.mkdir(parents=True)
+        return str(clone), "made " + str(clone)
+
+    def restore(effects, item, source, target):
+        if (item, source, target) == (LS_ITEM, str(bundle), str(clone)):
+            marker.write_text("predecessor work", encoding="utf-8")
+        return []
+
+    def runner(argv, **kwargs):
+        event = json.dumps({"event": "file", "id": LS_ITEM}, separators=(",", ":"))
+        return CompletedProcess(argv, 0, event if argv[:2] == ["git", "grep"] else "", "")
+
+    def admit(argv, spec, **kwargs):
+        admissions.append((spec["unit"], marker.is_file()))
+        return CompletedProcess(argv, 0, "", "")
+
+    with (patch.dict(os.environ, RM_DISPATCHER_STATE=records("restore_launch"), RM_PICKED_ACCOUNT="fixture"),
+          patch.object(DH, "clone_dest", return_value=str(clone)),
+          patch.object(DH, "take_clone", side_effect=take_clone),
+          patch.object(DH._RL(), "unit_state", return_value="not-found"),
+          patch.object(run_host, "bind_account", return_value=("fixture", None)),
+          patch.object(run_store.Effects, "restore_bundle", restore),
+          patch.object(C, "launch_unit", admit)):
+        DH.write_record(ls_record(bundle=str(bundle)))
+        rc, line = DH.launch("BENCH", LS_ITEM, "Continue the visit.", "opus", None, 5, now=NOW,
+                             runner=runner, known={LS_ITEM}, events_dir=records("restore_events"),
+                             skip_launch_checks="selftest", extra={"continued_from": U3})
+        child = DH.read_record(admissions[0][0]) if admissions else {}
+    check(rc == 0 and len(admissions) == 1 and admissions[0][1] and child.get("clone") == str(clone)
+          and "restored the work of run %s" % U3 in child.get("clone_how", ""),
+          "a-continuation-restores-its-predecessor-s-bundle: launch restores into its new clone before admission "
+          "and records the result (%s; %s; %s)" % (line, admissions, child.get("clone_how")))
+
+
 def t_a_free_game_goes_first_to_a_waiting_visit():
     reading = {"at": NOW, "mods": {"Pyrelands": {"decision": "bridge_held", "visit": 2, "stage": "in_game",
                                                  "games_full": ["ArchBig", "ArchSmall"], "for_min": 25},
@@ -414,7 +462,8 @@ def t_the_carry_step_plans_a_dead_continuation_again():
 def main():
     for t in (t_the_tick_carries_the_last_driver_on, t_the_step_answers_the_row, t_the_carry_step_follows_the_chain,
               t_the_continuation_guard_decides, t_a_lane_driver_of_the_visit_is_live,
-              t_a_continuation_restores_its_predecessor_s_bundle, t_a_free_game_goes_first_to_a_waiting_visit,
+              t_a_continuation_restores_its_predecessor_s_bundle, t_a_continuation_launch_restores_before_admission,
+              t_a_free_game_goes_first_to_a_waiting_visit,
               t_the_carry_step_plans_a_dead_continuation_again):
         try:
             t()
