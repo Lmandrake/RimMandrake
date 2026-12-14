@@ -569,6 +569,22 @@ def t_an_unplaced_driver_is_not_placed_by_its_record(w):
           "an-unplaced-driver-is-not-placed-by-its-record: it holds no game (%s)" % out[P]["ingame_games"])
 
 
+def t_a_visit_never_takes_the_game_of_a_starting_walk_look(w):
+    """The mirror of 2026-12-14 2:05 AM PST (design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md): a
+    walk-look unit that started and holds no lock yet drives its game, so the visit's deploy goes to the other game."""
+    path = os.path.join(w.sd, "state.json")
+    os.makedirs(w.sd, exist_ok=True)
+    st = MD.read_state(path)
+    st.setdefault("mods", {}).setdefault(F, {})["walk_look_unit"] = {"unit": "rm-walk-look-other-1", "game": "a",
+                                                                     "key": "k", "at": SM.INGAME_CLOCK}
+    MD._write(path, st)
+    w.active["rm-walk-look-other-1"] = True
+    rd, _ = w.tick(0)
+    check(dec(rd) == "live" and len(w.started) == 1 and w.started[0]["game"] == "b",
+          "a-visit-never-takes-the-game-of-a-starting-walk-look: the deploy starts on the game no walk look drives "
+          "(%s; units %s)" % (dec(rd), w.started))
+
+
 def main():
     for t in (t_the_tick_never_waits_on_a_deploy, t_the_mod_reads_live_until_the_deploy_ends,
               t_the_visit_launches_on_the_tick_after, t_a_deploy_takes_no_run_slot, t_the_deploying_game_is_driven,
@@ -577,7 +593,8 @@ def main():
               t_a_waiting_or_killed_deploy_starts_again, t_a_stale_result_deploys_again, t_the_stale_reading,
               t_a_stale_walk_build_deploys_in_the_unit, t_the_unit_is_its_own, t_the_worker_writes_the_result,
               t_the_lock_covers_the_plan_too, t_a_deployed_game_is_kept_for_the_mod_it_served,
-              t_an_unplaced_driver_is_not_placed_by_its_record):
+              t_an_unplaced_driver_is_not_placed_by_its_record,
+              t_a_visit_never_takes_the_game_of_a_starting_walk_look):
         if FAILS and t is not t_the_tick_never_waits_on_a_deploy and not hasattr(MD, "game_deploy_unit"):
             break       # the base: the deploy is inside the tick, nothing below exists
         w = World()

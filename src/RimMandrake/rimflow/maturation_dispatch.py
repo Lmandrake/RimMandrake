@@ -1630,6 +1630,20 @@ def hand_place(cfg, mod, n, f, bridge=None, only_game=None):
                      only=only or None)
 
 
+def game_drivers(st, facts, fx=None, but=None):
+    """-> (drivers, games_of): the one reading of which game each running unit sits on, lock taken or not, for the
+    in-game launch and the walk look alike (held_games makes it {game: unit}): the live in-game drivers as place_drivers
+    placed them, the running deploy units, and the running walk-look units of every mod but `but`
+    (maturation_autonomy.walk_look_drivers). design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md,
+    a-walk-look-never-takes-the-game-of-a-live-driver and a-visit-never-takes-the-game-of-a-starting-walk-look."""
+    drivers = live_drivers(facts or {})
+    games_of = driver_games(facts or {})
+    for more in (game_deploy_drivers(st), AUT.walk_look_drivers(st, fx, but=but)):
+        drivers += [u for u in more if u not in games_of]
+        games_of.update(more)
+    return drivers, games_of
+
+
 def live_drivers(facts):
     """-> the live in-game runs, on any mod: the one-driver rule's list."""
     return list(dict.fromkeys(u for f in facts.values() for u in list(f.get("ingame_live") or []) +
@@ -2827,11 +2841,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
     cfg = base = dict(cfg, _unplaced=unplaced_whys(facts),
                       _deploy_first=dict(game_deploy_first(st, now, cfg.get("advancing")), **(cfg.get("_reserved") or {})))
     live_total = occupancy(facts)
-    drivers = live_drivers(facts)
-    games_of = driver_games(facts)
-    deploying = game_deploy_drivers(st)     # a deploy unit drives its game too
-    drivers += list(deploying)
-    games_of.update(deploying)
+    drivers, games_of = game_drivers(st, facts, fx)
     for mod in cfg.get("advancing") or []:
         f = facts.get(mod) or {"stage": UNM}
         s = mods.setdefault(mod, {})
@@ -11016,6 +11026,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             r["why"] += "; " + ((fx.get("reap") or reap_run)(r["reap"]) if apply else "would reap %s" % r["reap"])
     # a walk look takes a freed game before a mod at an earlier stage (design/specs/2026-12-13-walk-brief-card-needs-the-
     # look/boundary.md, a-walk-look-takes-a-freed-game-first): its pick is made before any launch of this tick
+    cfg = dict(cfg, _facts=facts)       # the walk look reads the live drivers as decide placed them (game_drivers)
     launches = AUT.walk_looks_first(cfg, st, rows, launches, fx)
     execute(root, cfg, st, rows, [m for m in launches if not _aut(rows, m)], now, fx)
     AUT.execute(root, cfg, st, rows, [m for m in launches if _aut(rows, m)], now, fx)

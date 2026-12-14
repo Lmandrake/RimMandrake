@@ -510,6 +510,68 @@ def t_an_ended_look_of_another_mod_holds_no_game():
               and not st["mods"]["Fixing"]["walk_look_unit"].get("ended"), look)
 
 
+def _first_free(cfg, bridge, purpose, held=None, only=None):
+    for g in cfg.get("game_instances") or []:
+        if g not in (held or {}) and g not in (only or {}):
+            return g, []
+    return None, ["%s: driven by %s" % (g, (held or {}).get(g)) for g in cfg.get("game_instances") or []]
+
+
+def t_a_walk_look_never_takes_the_game_of_a_live_driver():
+    # 2026-12-14 2:05 AM PST: the tick of 2:03 AM launched the ExplosiveKnockback visit 6 driver on Steve3; it was still
+    # making its clone (no lock) when the next tick started Ignition's walk look on Steve3, so the driver's take was
+    # refused (exit 75) and it ended with 0 of 14 checks run
+    drv = "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1"
+
+    def world(live):
+        st = {"mods": {"Ignition": {}, "ExplosiveKnockback": {"ingame_auto": [{"unit": drv, "visit": 6}]}}}
+        raw = {"ExplosiveKnockback": {"ingame_live": [drv] if live else [],
+                                      "ingame_games": {drv: "b"} if live else {}}}
+        # the tick's own placement: the lock of b reads FREE (the driver has not claimed it yet)
+        facts = MD.place_drivers({"game_instances": ["a", "b"]}, st, raw, {"locks": lambda g: {"state": "FREE"}})
+        return st, dict({"game_instances": ["b", "a"]}, _facts=facts)
+
+    look = {"mod": "Ignition", "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "k"}
+    st, cfg = world(True)
+    A.walk_looks_first(cfg, st, [look], ["Ignition"], {"pick_game": _first_free, "unit_active": lambda u: True})
+    check("a-walk-look-never-takes-the-game-of-a-live-driver: the look's first pick skips the game of a driver that an "
+          "earlier tick launched and that holds no lock yet", look.get("walk_look_pick", (None,))[0] == "a", look)
+    seen = {}
+
+    def pick(cfg, bridge, purpose, held=None, only=None):
+        seen.update(held or {})
+        return _first_free(cfg, bridge, purpose, held=held, only=only)
+    row = {"mod": "Ignition", "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "k"}
+    A.walk_look_launch(cfg, st, [row], row, 100, {"pick_game": pick, "unit_active": lambda u: True,
+                                                  "walk_look_unit": lambda mod, game, seat: (0, "STARTED u", "u")})
+    check("a-walk-look-never-takes-the-game-of-a-live-driver: the act's own pick holds that game too, by the driver",
+          seen.get("b") == drv and st["mods"]["Ignition"].get("walk_look_unit", {}).get("game") == "a", (seen, row))
+    st, cfg = world(False)
+    look = {"mod": "Ignition", "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "k"}
+    A.walk_looks_first(cfg, st, [look], ["Ignition"], {"pick_game": _first_free, "unit_active": lambda u: True})
+    check("a-walk-look-never-takes-the-game-of-a-live-driver: a driver that is no longer live holds no game",
+          look.get("walk_look_pick", (None,))[0] == "b", look)
+
+
+def t_a_visit_never_takes_the_game_of_a_starting_walk_look():
+    # the mirror: the in-game launch counted live drivers and deploy units only, so a walk-look unit that had started
+    # and not locked yet left its game open to a visit's launch
+    look = "rm-walk-look-ignition-1"
+    st = {"mods": {"Ignition": {"walk_look_unit": {"unit": look, "game": "b", "key": "k"}},
+                   "ExplosiveKnockback": {}}}
+    drivers, games_of = MD.game_drivers(st, {}, {"unit_active": lambda u: True})
+    check("a-visit-never-takes-the-game-of-a-starting-walk-look: a running walk-look unit drives its game for the "
+          "in-game launch", MD.held_games(drivers, games_of) == {"b": look}, (drivers, games_of))
+    drivers, games_of = MD.game_drivers(st, {}, {"unit_active": lambda u: True}, but="Ignition")
+    check("a-visit-never-takes-the-game-of-a-starting-walk-look: a mod's own walk look is left out only when asked",
+          MD.held_games(drivers, games_of) == {}, (drivers, games_of))
+    res = {"unit": look, "state": "ok", "text": "READY", "look": "READY"}
+    drivers, games_of = MD.game_drivers(st, {}, {"unit_active": lambda u: False, "walk_look_result": lambda m: res})
+    check("a-visit-never-takes-the-game-of-a-starting-walk-look: a walk-look unit that ended holds no game",
+          MD.held_games(drivers, games_of) == {} and st["mods"]["Ignition"]["walk_look_unit"].get("ended") is True,
+          (drivers, games_of))
+
+
 def t_no_second_look_while_the_fix_run_of_the_look_is_live():
     root = fixture("fix_live", stage="his_walk")
     lines = ["station 1: tile s01_t00: a cut cord end beside the lamp"]
@@ -1054,6 +1116,8 @@ def main():
              t_the_unit_carries_the_machine_settings, t_a_wait_refusal_on_the_walk_look_retries,
              t_a_walk_look_takes_a_freed_game_first,
              t_an_ended_look_of_another_mod_holds_no_game,
+             t_a_walk_look_never_takes_the_game_of_a_live_driver,
+             t_a_visit_never_takes_the_game_of_a_starting_walk_look,
              t_a_not_ready_look_sends_its_faults_to_the_builder,
              t_no_second_look_while_the_fix_run_of_the_look_is_live,
              t_a_failed_look_is_tried_again_on_changed_pipeline_code,

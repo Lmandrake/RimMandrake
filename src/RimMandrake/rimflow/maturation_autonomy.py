@@ -2314,18 +2314,26 @@ def _walk_look_ended(mod, wu, fx):
     return True
 
 
-def _walk_look_held(st, rows, mod, fx=None):
-    """-> {game: who} that a walk look may not pick: running deploy units, other mods' running walk-look units, and the
-    games of runs this tick launches (their drivers may not hold the lock yet). Each other mod's unit is read now: the
-    act's own wait reads a unit's end only while its mod's row is the walk look act, so the record of a mod that waits
-    on the fix run of its look named a dead unit as the driver of its game (2026-12-13 11:55 PM PST: ArchBig and Steve2
-    read driven by ended looks; ExplosiveKnockback's look waited 26 min beside a free Steve2)."""
-    import maturation_dispatch as MD
-    held = {g: u for u, g in MD.game_deploy_drivers(st).items()}
-    for m, s in (st.get("mods") or {}).items():
+def walk_look_drivers(st, fx=None, but=None):
+    """-> {unit: game} of the running walk-look units of every mod but `but`, lock taken or not. Each unit is read now:
+    the act's own wait reads a unit's end only while its mod's row is the walk look act, so the record of a mod that
+    waits on the fix run of its look named a dead unit as the driver of its game (2026-12-13 11:55 PM PST: ArchBig and
+    Steve2 read driven by ended looks; ExplosiveKnockback's look waited 26 min beside a free Steve2)."""
+    out = {}
+    for m, s in ((st or {}).get("mods") or {}).items():
         wu = s.get("walk_look_unit") if isinstance(s, dict) else None
-        if m != mod and isinstance(wu, dict) and wu.get("unit") and not _walk_look_ended(m, wu, fx or {}):
-            held[wu.get("game") or "a"] = wu["unit"]
+        if m != but and isinstance(wu, dict) and wu.get("unit") and not _walk_look_ended(m, wu, fx or {}):
+            out[wu["unit"]] = wu.get("game") or "a"
+    return out
+
+
+def _walk_look_held(st, rows, mod, fx=None, facts=None):
+    """-> {game: who} that a walk look may not pick: every game a running unit sits on (maturation_dispatch.game_drivers:
+    live in-game drivers, lock taken or not, from the tick's placed facts; running deploy units; other mods' running
+    walk-look units), and the games of runs this tick launches (their drivers may not hold the lock yet). 2026-12-14
+    2:05 AM PST: a driver launched by the tick before, still making its clone, lost Steve3 to Ignition's walk look."""
+    import maturation_dispatch as MD
+    held = MD.held_games(*MD.game_drivers(st, facts, fx, but=mod))
     for r in rows or []:
         if r.get("mod") != mod and r.get("game") and r.get("decision") in LAUNCH:
             held.setdefault(r["game"], "(this tick: %s)" % r["mod"])
@@ -2369,7 +2377,7 @@ def walk_looks_first(cfg, st, rows, launches, fx=None):
                 and r.get("decision") in LAUNCH and r["mod"] in launches and r.get("aut") != "autowalklook"
                 and _stage_rank(r.get("stage")) is not None and _stage_rank(r.get("stage")) < rank}
         ids = {id(r) for r in bump.values()}
-        held = _walk_look_held(st, [r for r in rows if id(r) not in ids], mod, fx)
+        held = _walk_look_held(st, [r for r in rows if id(r) not in ids], mod, fx, cfg.get("_facts"))
         for g, m in picked.items():
             held.setdefault(g, "(this tick: %s's walk look)" % m)
         game, whys = (fx.get("pick_game") or MD.pick_game)(gcfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
@@ -2399,7 +2407,7 @@ def walk_look_launch(cfg, st, rows, row, now, fx=None):
     if pick is None:
         gcfg, only = walk_look_games(cfg)
         pick = (fx.get("pick_game") or MD.pick_game)(gcfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
-                                                     held=_walk_look_held(st, rows, mod, fx), only=only)
+                                                     held=_walk_look_held(st, rows, mod, fx, cfg.get("_facts")), only=only)
     game, whys = pick
     if not game:
         row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (

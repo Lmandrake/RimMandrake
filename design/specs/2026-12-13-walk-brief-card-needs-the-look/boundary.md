@@ -81,6 +81,18 @@ is named at the end of this section.
   that row reads `launch_wait` with the walk look named, so the next tick places it again (2026-12-13 7:52 PM PST: the
   tick gave ArchBig to a LeaningScrub share at Stage 6 while three walk looks at `his_walk` waited). A game a running
   unit holds is never taken, and two walk looks never pick one game.
+- **a-walk-look-never-takes-the-game-of-a-live-driver.** A walk look never picks the game of a live in-game driver,
+  lock taken or not: the games a walk look may not pick come from `maturation_dispatch.game_drivers`, the one reading
+  of "which game does a running unit sit on" that the in-game launch uses too (live drivers as `place_drivers` placed
+  them, running deploy units, running walk-look units), and the tick hands its placed facts to the walk look
+  (`cfg["_facts"]`). A driver that is no longer live holds no game. (2026-12-14 2:05 AM PST: the ExplosiveKnockback
+  visit 6 driver, launched on Steve3 by the tick of 2:03 AM, was still making its clone; the next tick started
+  Ignition's walk look on Steve3, the driver's bridge take was refused with exit 75, and the driver ended with 0 of 14
+  checks run.)
+- **a-visit-never-takes-the-game-of-a-starting-walk-look.** The mirror: an in-game launch (a visit, a share or their
+  deploy) never picks the game of a running walk-look unit, lock taken or not, by the same `game_drivers`; a walk-look
+  unit that ended holds no game. Before this, the in-game launch counted live drivers and deploy units only, so a
+  walk-look unit that had started and not locked yet left its game open to the launch.
 - **no-free-game-is-a-wait.** With no free game, or a unit whose game was taken before its lock (exit 75), the row
   reads `launch_wait` with each game's reason, and the next tick tries again: never `blocked`, `launch_failed`, `owner`
   or a spent try.

@@ -21,6 +21,7 @@ sys.dont_write_bytecode = True
 ROOT = tempfile.mkdtemp(prefix="visit_share_")
 os.environ.update(RM_CONTROL_DB=os.path.join(ROOT, "control.db"), RM_MATURATION_DISPATCH_DIR=os.path.join(ROOT, "state"),
                   RM_RUN_VOIDS_FILE=os.path.join(ROOT, "voids.json"))
+os.environ["RM_HOST"] = "archmagi"     # the game names are read as on Archmagi (b is ArchSmall); on SteveDesktop b is Steve2
 import selftest_maturation as SM                # noqa: E402
 import selftest_maturation_dispatch as SD       # noqa: E402
 import control                                  # noqa: E402
