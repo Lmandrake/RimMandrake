@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from shlex import quote
 
 LAND = Path(__file__).resolve().parent / "land.sh"
 FAILS = []
@@ -30,7 +31,8 @@ def land(cwd, *a, env=None):
 
 
 def main() -> int:
-    with tempfile.TemporaryDirectory() as td:
+    # Exercise hook and shim paths when the temporary directory contains spaces.
+    with tempfile.TemporaryDirectory(prefix="land selftest ") as td:
         os.environ.update({"HOME": td, "TMPDIR": td, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
                            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null",
                            # the "outside a clone" case must never find a real clone above td and land into it
@@ -77,8 +79,9 @@ def main() -> int:
 
         # losing a push race: a pre-push hook advances origin from the peer once; land.sh rebuilds and retries
         hook = Path(seat, ".git", "hooks", "pre-push")
-        hook.write_text(f"#!/bin/sh\n[ -e {td}/raced ] && exit 0\ntouch {td}/raced\n"
-                        f"cd {peer} && git pull -q --ff-only origin main && echo r > r.txt && git add r.txt && "
+        raced = quote(f"{td}/raced")
+        hook.write_text(f"#!/bin/sh\n[ -e {raced} ] && exit 0\ntouch {raced}\n"
+                        f"cd {quote(peer)} && git pull -q --ff-only origin main && echo r > r.txt && git add r.txt && "
                         f"git commit -qm race && git push -q --no-verify origin HEAD:main\nexit 0\n")
         hook.chmod(0o755)
         Path(seat, "d.txt").write_text("d\n")
@@ -89,12 +92,13 @@ def main() -> int:
 
         # RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWELVE (2026-12-13): origin moved 6 times in a row
         # during a fleet burst (more than the old 5-try cap). A confirmed move of origin keeps retrying until it lands.
+        burst = quote(f"{td}/burst")
         hook.write_text(
             f"#!/bin/sh\n"
-            f"n=$(cat {td}/burst 2>/dev/null || echo 0)\n"
+            f"n=$(cat {burst} 2>/dev/null || echo 0)\n"
             f"[ \"$n\" -ge 6 ] && exit 0\n"
-            f"n=$((n + 1)); echo \"$n\" > {td}/burst\n"
-            f"(cd {peer} && git pull -q --ff-only origin main && echo \"b$n\" > \"burst_$n.txt\" && "
+            f"n=$((n + 1)); echo \"$n\" > {burst}\n"
+            f"(cd {quote(peer)} && git pull -q --ff-only origin main && echo \"b$n\" > \"burst_$n.txt\" && "
             f"git add \"burst_$n.txt\" && git commit -qm \"burst $n\" && git push -q --no-verify origin HEAD:main) >/dev/null 2>&1\n"
             f"exit 0\n")
         hook.chmod(0o755)
@@ -123,8 +127,9 @@ def main() -> int:
         # OPS_TIMER_REPAIR_PRXC_XKGA: the race in the pre-push lint's words. Origin moves after the build, and the
         # ledger lint refuses the stale commit against the newer tip (NOT_APPEND), not git's "rejected": rm-seat-tidy
         # died "push failed" on it six times on Archmagi on 2026-11-23/24. A refusal while origin moved is the race.
-        hook.write_text(f"#!/bin/sh\n[ -e {td}/raced2 ] && exit 0\ntouch {td}/raced2\n"
-                        f"(cd {peer} && git pull -q --ff-only origin main && echo r2 > r2.txt && git add r2.txt && "
+        raced_twice = quote(f"{td}/raced2")
+        hook.write_text(f"#!/bin/sh\n[ -e {raced_twice} ] && exit 0\ntouch {raced_twice}\n"
+                        f"(cd {quote(peer)} && git pull -q --ff-only origin main && echo r2 > r2.txt && git add r2.txt && "
                         f"git commit -qm race2 && git push -q --no-verify origin HEAD:main) >/dev/null 2>&1\n"
                         f"echo 'pre-push REFUSED (ledger_lint) on refs/heads/main:' >&2\n"
                         f"echo '  NOT_APPEND x.jsonl:0 line on the base is gone' >&2\nexit 1\n")
@@ -147,14 +152,15 @@ def main() -> int:
         shim = Path(td, "bin")
         shim.mkdir(exist_ok=True)
         real_git = subprocess.run(["sh", "-c", "command -v git"], capture_output=True, text=True).stdout.strip()
+        fetched = quote(f"{td}/fetched")
         Path(shim, "git").write_text(
-            f"#!/bin/sh\nif [ \"$1\" = fetch ] && [ ! -e {td}/fetched ]; then touch {td}/fetched; "
+            f"#!/bin/sh\nif [ \"$1\" = fetch ] && [ ! -e {fetched} ]; then touch {fetched}; "
             f"echo 'error: fetching ref refs/remotes/origin/main failed: incorrect old value provided' >&2; exit 1; fi\n"
-            f"exec {real_git} \"$@\"\n")
+            f"exec {quote(real_git)} \"$@\"\n")
         Path(shim, "git").chmod(0o755)
         Path(seat, "i.txt").write_text("i\n")
         r = land(seat, "-m", "i", "i.txt", env={"LAND_SYNC": "0", "PATH": f"{shim}:{os.environ['PATH']}"})
-        check(r.returncode == 0 and r.stdout.startswith("PUBLISHED"),
+        check(r.returncode == 0 and r.stdout.startswith("PUBLISHED") and Path(td, "fetched").is_file(),
               "a fetch that collides with a peer's fetch is tried again (rc=%d: %s)" % (r.returncode, r.stderr.strip()[-160:]))
 
         r = land(seat, "-m", "a3", "a.txt", env={"LAND_SYNC": "0"})

@@ -579,15 +579,18 @@ def t_a_push_race_refusal_on_the_walk_look_retries():
     fx = {"designer_state": lambda m: None, "version_locked": lambda m: True, "version_evidence": lambda m: None,
           "open_items": lambda ids, **kw: [], "live_endings": lambda ids: {}, "version_bugs": lambda *a, **k: [],
           "adopt_walk": lambda *a, **k: None, "walk_owed": lambda r, m: {"owed": {}, "why": []}}
-    for label, err, want_retry in (
-        ("push race exhaustion", race_err, True),
-        ("unconfirmed non-moving rejection", unmoved_err, False),
+    for label, err, tries, want_retry in (
+        ("push race exhaustion", race_err, 1, True),
+        ("push race at the launch limit", race_err, 2, False),
+        ("unconfirmed non-moving rejection", unmoved_err, 1, False),
     ):
         st = {"mods": {MOD: {"steward": {key: {"item": None, "unit": "u-race", "at": 90, "failed": err,
-                                               "landed": err, "tries": 1}}}}}
+                                               "landed": err, "tries": tries}}}}}
         r = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
-        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
-            rows_out, launches_out = A.resolve(root, {}, st, facts, [r], [], 100, fx)
+        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False), \
+                patch.object(A.PC, "used", side_effect=lambda mod, resource, measured: measured), \
+                patch.object(A.PC, "limit", side_effect=lambda mod, resource, default: default):
+            rows_out, launches_out = A.resolve(root, {"launch_tries": 2}, st, facts, [r], [], 100, fx)
         ok = (MOD in launches_out and rows_out[0].get("decision") == "autowalklook") if want_retry else (
             MOD not in launches_out and rows_out[0].get("decision") == "launch_failed")
         check("a-push-race-refusal-on-the-walk-look-retries: %s -> retry=%s" % (label, want_retry),
