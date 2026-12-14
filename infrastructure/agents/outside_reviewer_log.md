@@ -14191,3 +14191,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 803465baa -> 13c6b4d53`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2693 matched`: `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_agy_prompt_fits_argv.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE agy-prompt-fits-argv-row (1 file)   Mon Dec 14 08:01:00 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_agy_prompt_fits_argv.py.json
+- result: CLEAN
+- what: Read the row whole beside `shared_lists` and `tests_name_their_part` boundary pages, `selftest_agy_prompt_fits_argv.py`, and `agy_transport.py`. Filename matches `shared_lists.row_name`, and all three `inputs` match the imported modules narrowly. Verified `tests_name_their_part.py file` (0 refused), `style_door.py` (GREEN), and `selftest_agy_prompt_fits_argv.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (all green, 0.27 s). `selftest_shared_lists.py` and `selftest_tests_name_their_part.py` passed. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2693 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
