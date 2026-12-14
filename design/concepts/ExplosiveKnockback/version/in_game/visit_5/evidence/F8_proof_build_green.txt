@@ -1,0 +1,16 @@
+staging src/RimMandrake/ExplosiveKnockback/Source/RimMandrake_ExplosiveKnockback.csproj -> D:\RimTest\data\build\ExplosiveKnockback_proof
+  src/RimMandrake/_Shared/SettingsKit/
+  src/RimMandrake/_Shared/SceneRunner/
+  src/RimMandrake/ExplosiveKnockback/Source/
+  src/RimMandrake/_Shared/HarmonyResilience/
++ dotnet.exe build D:\RimTest\data\build\ExplosiveKnockback_proof\src\RimMandrake\ExplosiveKnockback\Source\RimMandrake_ExplosiveKnockback.csproj -c Release
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  RimMandrake_ExplosiveKnockback -> D:\RimTest\data\build\ExplosiveKnockback_proof\src\RimMandrake\ExplosiveKnockback\Assemblies\RimMandrakeExplosiveKnockback.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.35
+PROOF BUILD of ExplosiveKnockback in the game: /mnt/d/ClaudeWork/rimmandrake/instances/c/game/Mods/ExplosiveKnockback/Assemblies/RimMandrakeExplosiveKnockback.dll, /mnt/d/ClaudeWork/rimmandrake/instances/c/game/Mods/ExplosiveKnockback/Assemblies/RimMandrakeExplosiveKnockback.dll.srchash

@@ -1,0 +1,13 @@
+INFO held off for the run: RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings.canopyGroundTint (was True)
+blast 0 at 30,110: flat grey 0.00%, near white 42%; shot D:\RimTest\data\scratch\ied_dust_v5_0.png
+blast 1 at 44,110: flat grey 0.00%, near white 55%; shot D:\RimTest\data\scratch\ied_dust_v5_1.png
+blast 2 at 58,110: flat grey 0.00%, near white 51%; shot D:\RimTest\data\scratch\ied_dust_v5_2.png
+blast 3 at 72,110: flat grey 0.00%, near white 46%; shot D:\RimTest\data\scratch\ied_dust_v5_3.png
+blast 4 at 86,110: flat grey 0.01%, near white 48%; shot D:\RimTest\data\scratch\ied_dust_v5_4.png
+blast 5 at 100,110: flat grey 0.00%, near white 41%; shot D:\RimTest\data\scratch\ied_dust_v5_5.png
+blast 6 at 114,110: flat grey 0.00%, near white 39%; shot D:\RimTest\data\scratch\ied_dust_v5_6.png
+blast 7 at 128,110: flat grey 0.00%, near white 39%; shot D:\RimTest\data\scratch\ied_dust_v5_7.png
+blast 8 at 142,110: flat grey 0.01%, near white 44%; shot D:\RimTest\data\scratch\ied_dust_v5_8.png
+blast 9 at 156,110: flat grey 0.01%, near white 45%; shot D:\RimTest\data\scratch\ied_dust_v5_9.png
+VERDICT PASS: flat-grey share per blast ['0.00%', '0.00%', '0.00%', '0.00%', '0.01%', '0.00%', '0.00%', '0.00%', '0.01%', '0.01%'], worst 0.01%
+[bridge split] 13.7 s wall: load 0.0 / ticks 8.1 / reads 0.0 / other 1.9 / outside calls 3.7 s

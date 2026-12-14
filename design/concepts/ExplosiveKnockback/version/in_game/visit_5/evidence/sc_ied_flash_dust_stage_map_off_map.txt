@@ -1,0 +1,4 @@
+ied_flash_dust.py --z 110 on the stage map RM_Stage_ExplosiveKnockback (Steve3, 2026-12-13 ~21:11 PST), output as printed:
+UNMEASURED blast 0..9: the site was not cleared (169 cell(s) were off-map; nothing examined.)
+VERDICT UNMEASURED: no blast read; 0 of 10 blasts read
+(the log file was overwritten by the valid run on a quicktest map; these lines are copied from the run's console output)
