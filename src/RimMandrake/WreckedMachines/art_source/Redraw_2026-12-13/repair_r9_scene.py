@@ -24,9 +24,11 @@ def relocated_grid(old, rect):
     return new
 
 
-def require_clear(things, pawns):
+def require_clear(things, pawns, categories=None):
+    categories = categories or {}
     if (things.get('success') is not True or not isinstance(things.get('things'), list)
-            or things.get('truncated') or things.get('countMatched', 0) != things.get('countReturned', 0) or things.get('things')
+            or things.get('truncated') or things.get('countMatched', 0) != things.get('countReturned', 0)
+            or any(categories.get(t.get('def')) not in ('Plant', 'Filth') for t in things.get('things', []))
             or pawns.get('success') is not True or not isinstance(pawns.get('pawns'), list) or pawns['pawns']):
         raise RuntimeError('spare site is occupied or its census is unreadable')
 
@@ -65,9 +67,12 @@ def main():
         args = ','.join(map(str, rect))
         things = b.call('jawa/list_things', rect=args, limit=1000)
         pawns = b.call('jawa/list_pawns', rect=args, limit=1000)
-        inspected.append({'rect': rect, 'things': things, 'pawns': pawns})
+        names = sorted({t['def'] for t in things.get('things', [])})
+        defs = b.call('jawa/get_defs', defs=';'.join('ThingDef/' + d for d in names), fields='category', limit=len(names)) if names else {'defs': []}
+        categories = {d['defName']: d.get('fields', {}).get('category') for d in defs['defs']}
+        inspected.append({'rect': rect, 'things': things, 'pawns': pawns, 'categories': defs})
         try:
-            require_clear(things, pawns)
+            require_clear(things, pawns, categories)
         except RuntimeError:
             continue
         new = relocated_grid(old, rect)
@@ -80,6 +85,8 @@ def main():
     (out / 'repair_identity.json').write_text(json.dumps(receipt, indent=2) + '\n')
     x, z, w, h = new['rect']
     r = ','.join(map(str, new['rect']))
+    b.call('jawa/destroy_batch', rects=r, categories='Plant,Filth')
+    require_clear(b.call('jawa/list_things', rect=r, limit=1000), b.call('jawa/list_pawns', rect=r, limit=1000))
     b.call('jawa/set_roof_batch', ops='None:' + r)
     floor_stage = W._Stage(b, (125, 125))
     V._floor(floor_stage, V.FACTORY_FLOOR, x, z, w, h)

@@ -20,4 +20,10 @@ class RepairGuards(unittest.TestCase):
         with self.assertRaises(RuntimeError): require_clear({'success':True,'things':[]}, {'success':True,'pawns':[{'id':'Human1'}]})
         require_clear({'success':True,'things':[]}, {'success':True,'pawns':[]})
 
+    def test_only_live_classified_plant_and_filth_may_be_cleared(self):
+        reply = {'success':True,'things':[{'def':'Plant_Grass'}, {'def':'Filth_RubbleRock'}]}
+        require_clear(reply, {'success':True,'pawns':[]}, {'Plant_Grass':'Plant', 'Filth_RubbleRock':'Filth'})
+        with self.assertRaises(RuntimeError):
+            require_clear(reply, {'success':True,'pawns':[]}, {'Plant_Grass':'Plant'})
+
 if __name__ == '__main__': unittest.main()
