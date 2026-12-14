@@ -1,6 +1,8 @@
 import json, os, glob, subprocess, sys, time, datetime
 S = os.path.dirname(os.path.abspath(__file__))
-DIRS = {"Steve1": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/JawaBench",
+sys.path.insert(0, os.path.join(S, "..", "..", "..", "src", "RimMandrake", "Utils"))
+from game_paths import LOCALLOW  # the one seam for the game's userdata path (selftest_one_path_seam.py)
+DIRS = {"Steve1": os.path.join(LOCALLOW, "JawaBench"),
         "Steve2": "/mnt/d/ClaudeWork/rimmandrake/instances/b/JawaBench",
         "Steve3": "/mnt/d/ClaudeWork/rimmandrake/instances/c/JawaBench"}
 for extra in sys.argv[3:]:
