@@ -13735,3 +13735,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 33e55408a -> f1a2a0798`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2691 matched`: `design/specs/2026-11-30-overmeasure/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_overmeasure.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE overmeasure-ledger-veto (2 files)   Mon Dec 14 00:17:58 PST 2026
+- files: design/specs/2026-11-30-overmeasure/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_overmeasure.py.json
+- result: CLEAN
+- what: Read both files whole beside `overmeasure.py`, `selftest_overmeasure.py`, `maturation_dispatch.py`, `maturation.py`, and `scene_verdicts.py`. Verified `boundary_check.py` (17 of 17), `style_door.py` (GREEN), and `code_review_status.py check overmeasure.py` (CLEAN across 4 pages). Ran `selftest_overmeasure.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (all passed in 1.51s). Ran `selftest_look_scope_matches_overmeasure.py` (PASS), `selftest_overmeasure_brief_commit.py` (all passed), and `selftest_shared_lists.py` (ALL PASS). Confirmed `publish.selected_pipeline` selects `selftest_overmeasure.py` for all 5 declared inputs plus `scene_verdicts.py`, `conductor_assert.py`, and `judge_beside.py`. Found no broken promise, test gap, wrong claim, or waste. Marked both clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
