@@ -1523,7 +1523,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 {
                     unlinkCases++;
                     (bool remove, SpanState? next) = AerialMath.OrderUnlink(ex, jobOn);
-                    bool wantRemove = !jobOn || ex == SpanState.Planned;
+                    bool wantRemove = !jobOn || ex == SpanState.Planned || ex == SpanState.Cut;
                     SpanState? wantNext = wantRemove ? (SpanState?)null : SpanState.Unlinking;
                     if (remove != wantRemove || next != wantNext) unlinkWrong++;
                 }

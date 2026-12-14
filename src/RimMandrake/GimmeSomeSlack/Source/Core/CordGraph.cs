@@ -188,11 +188,21 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
             var walk = new HashSet<Cell>(Cells.Where(c => !BuriedCells.Contains(c)));
             List<List<Cell>> comps = DenseClusters(walk);
+            if (world.LinkAllowed != null)
+                comps = comps.SelectMany(comp => Components(new HashSet<Cell>(comp), null, c => nb[c])).ToList();
             for (int k = 0; k < comps.Count; k++)
             {
                 List<Cell> comp = comps[k];
-                bool two = comp.Any(c => walk.Contains(c) && walk.Contains(new Cell(c.X + 1, c.Z)) &&
-                                         walk.Contains(new Cell(c.X, c.Z + 1)) && walk.Contains(new Cell(c.X + 1, c.Z + 1)));
+                var members = new HashSet<Cell>(comp);
+                bool two = comp.Any(c =>
+                {
+                    var east = new Cell(c.X + 1, c.Z);
+                    var north = new Cell(c.X, c.Z + 1);
+                    var corner = new Cell(c.X + 1, c.Z + 1);
+                    return members.Contains(east) && members.Contains(north) && members.Contains(corner)
+                        && nb[c].Contains(east) && nb[c].Contains(north)
+                        && nb[east].Contains(corner) && nb[north].Contains(corner);
+                });
                 char kind;
                 if (comp.Count >= tangleMin) kind = 't';
                 else if (two) kind = 'k';
@@ -502,7 +512,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             return Components(dense, null);
         }
 
-        private static List<List<Cell>> Components(HashSet<Cell> set, Cell? seedCell)
+        private static List<List<Cell>> Components(HashSet<Cell> set, Cell? seedCell, Func<Cell, IEnumerable<Cell>> neighbours = null)
         {
             var comps = new List<List<Cell>>();
             var seen = new HashSet<Cell>();
@@ -520,10 +530,18 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 {
                     Cell q = stack.Pop();
                     comp.Add(q);
-                    foreach (Cell d in Cell.Dirs4)
+                    if (neighbours == null)
                     {
-                        Cell n = q + d;
-                        if (set.Contains(n) && !seen.Contains(n)) { seen.Add(n); stack.Push(n); }
+                        foreach (Cell d in Cell.Dirs4)
+                        {
+                            Cell n = q + d;
+                            if (set.Contains(n) && seen.Add(n)) stack.Push(n);
+                        }
+                    }
+                    else
+                    {
+                        foreach (Cell n in neighbours(q))
+                            if (set.Contains(n) && seen.Add(n)) stack.Push(n);
                     }
                 }
                 comp.Sort();

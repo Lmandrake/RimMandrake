@@ -75,7 +75,7 @@ NECKED = ("Junction_T", "Junction_X")
 NECKED_SHAPE_SLACK = 0.03
 
 
-def necked_ok(dst, base):
+def necked_ok(dst, base, colour):
     if not os.path.exists(dst):
         return False
     a, b = Image.open(dst).convert("RGBA"), Image.open(base).convert("RGBA")
@@ -83,10 +83,16 @@ def necked_ok(dst, base):
         return False
     pairs = list(zip(a.getdata(), b.getdata()))
     off = sum(1 for p, q in pairs if abs(p[3] - q[3]) > 24)
-    # Brown and Yellow lie inside the orange hue band, so "no orange" cannot read them: the variant must not be the base's own
-    # cord pixels (validation.py B14 reads its hue against the strand's)
-    recoloured = sum(1 for p, q in pairs if p[3] > 128 and q[3] > 128 and is_orange(*q[:3]) and p[:3] != q[:3])
-    return off <= NECKED_SHAPE_SLACK * a.width * a.height and recoloured >= 100
+    # Use B14's mean-RGB hue and 15-degree limit on changed jacket pixels.
+    jacket = [p for p, q in pairs if p[3] > 128 and q[3] > 128 and is_orange(*q[:3]) and p[:3] != q[:3]]
+    if off > NECKED_SHAPE_SLACK * a.width * a.height or len(jacket) < 100:
+        return False
+    rgb = [sum(p[i] for p in jacket) / (255 * len(jacket)) for i in range(3)]
+    hue, _, _ = colorsys.rgb_to_hsv(*rgb)
+    target, _, _ = mean_hsv(os.path.join(EXT, "Strand_%s.png" % colour))
+    gap = abs(hue - target)
+    return min(gap, 1 - gap) <= 15 / 360
+
 
 
 def main(argv):
@@ -97,7 +103,7 @@ def main(argv):
         for s in SLOTS:
             dst = os.path.join(EXT, c, s + ".png")
             if s in NECKED:
-                if check and not necked_ok(dst, os.path.join(EXT, s + ".png")):
+                if check and not necked_ok(dst, os.path.join(EXT, s + ".png"), c):
                     bad += 1
                     print("STALE %s/%s" % (c, s))
                 continue

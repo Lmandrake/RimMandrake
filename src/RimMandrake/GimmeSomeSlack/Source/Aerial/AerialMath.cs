@@ -748,11 +748,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static (bool remove, SpanState? next) CancelLink(SpanState current) =>
             current == SpanState.Planned ? (true, (SpanState?)null) : (false, current);
 
-        /// <summary>Ordering a span down: a Planned wire cancels immediately; switch off removes immediately; otherwise
-        /// marks Unlinking so the wire stays up and carries power until a colonist takes it down.</summary>
+        /// <summary>Ordering a span down immediately cancels a planned wire or clears a cut wire. With wire jobs off,
+        /// removal is immediate. Otherwise an intact wire stays up and carries power until the job finishes.</summary>
         public static (bool remove, SpanState? next) OrderUnlink(SpanState current, bool wireWorkIsJob)
         {
-            if (!wireWorkIsJob || current == SpanState.Planned) return (true, null);
+            if (!wireWorkIsJob || !SpanIsPhysicallyUp(current)) return (true, null);
             return (false, SpanState.Unlinking);
         }
 

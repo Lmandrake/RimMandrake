@@ -59,58 +59,17 @@ def band(m, axis):
     return nz.min() - 3, nz.max() + 4
 
 
-def _dilate1(mask):
-    """1-px 8-connected dilation of a 2D boolean mask (catches anti-aliased stub edges without touching an open lever)."""
-    out = mask.copy()
-    for dy in (-1, 0, 1):
-        for dx in (-1, 0, 1):
-            if dy == 0 and dx == 0:
-                continue
-            ys = slice(max(0, dy), mask.shape[0] + min(0, dy))
-            xs = slice(max(0, dx), mask.shape[1] + min(0, dx))
-            yd = slice(max(0, -dy), mask.shape[0] + min(0, -dy))
-            xd = slice(max(0, -dx), mask.shape[1] + min(0, -dx))
-            out[yd, xd] |= mask[ys, xs]
-    return out
+# The Scrapper's open lever is the only one that leaves the box. Its protruding
+# tip is in this upper-right window of the 128px OFF art, clear of both stubs.
+OPEN_LEVER = {"Scrapper": np.s_[14:46, 74:116]}
 
 
-def _lever_pixels(rgba, ref, cut_region):
-    """Pixels in `cut_region` belonging to an open lever that extends outside `ref` (ON) into the stub band."""
-    off_m = (rgba[:, :, 3] > 20) & cut_region
-    on_m = ref[:, :, 3] > 20
-    seeds = off_m & ~on_m
-    if not seeds.any():
-        return seeds
-    rgb_diff = np.max(np.abs(rgba[:, :, :3].astype(np.int16) - ref[:, :, :3].astype(np.int16)), axis=2)
-    cand = off_m & (seeds | (rgb_diff > 35))
-    keep = seeds.copy()
-    h, w = keep.shape
-    st = list(zip(*np.nonzero(keep)))
-    while st:
-        y, x = st.pop()
-        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-            ny, nx = y + dy, x + dx
-            if 0 <= ny < h and 0 <= nx < w and cand[ny, nx] and not keep[ny, nx]:
-                keep[ny, nx] = True
-                st.append((ny, nx))
-    return keep
-
-
-def masked(rgba, mask, c, ref=None):
+def masked(rgba, mask, c, ref=None, lever=None):
     b = rgba.copy()
     m = (rgba if ref is None else ref)[:, :, 3] > 20
-    keep_lever = ref is not None and ref is not rgba
-    stub_px = _dilate1(_dilate1(ref[:, :, 3] > 5)) if keep_lever else None
 
     def erase(ys, xs):
-        if stub_px is None:
-            b[ys, xs, 3] = 0
-        else:
-            reg = np.zeros(b.shape[:2], dtype=bool)
-            reg[ys, xs] = True
-            lever = _lever_pixels(rgba, ref, reg)
-            kill = reg & stub_px & ~lever
-            b[kill, 3] = 0
+        b[ys, xs, 3] = 0
 
     if not mask & E:
         r0, r1 = band(m[:, c[E]:], 1); erase(slice(r0, r1), slice(c[E], None))
@@ -120,6 +79,8 @@ def masked(rgba, mask, c, ref=None):
         c0, c1 = band(m[:c[N] + 1, :], 0); erase(slice(None, c[N] + 1), slice(c0, c1))
     if not mask & S:
         c0, c1 = band(m[c[S]:, :], 0); erase(slice(c[S], None), slice(c0, c1))
+    if lever is not None:
+        b[lever] = rgba[lever]
     return b
 
 
@@ -158,7 +119,8 @@ def outputs():
         for state in ("", "_Off"):
             src = on if state == "" else np.array(Image.open(os.path.join(TEX, rel + state + ".png")).convert("RGBA"))
             for mask in range(1, 15):
-                yield os.path.join(TEX, "%s%s_p%d.png" % (rel, state, mask)), masked(src, mask, c, ref=on if state == "_Off" else None)
+                yield os.path.join(TEX, "%s%s_p%d.png" % (rel, state, mask)), masked(src, mask, c, ref=on if state == "_Off" else None,
+                    lever=OPEN_LEVER.get(look) if state == "_Off" else None)
     for rel in BOXES:
         box = np.array(Image.open(os.path.join(TEX, rel + ".png")).convert("RGBA"))
         c = cuts(box[:, :, 3], BOX_BODY)
@@ -168,10 +130,11 @@ def outputs():
 
 def main():
     check = "--check" in sys.argv
-    stale = 0
+    stale = written = 0
     for path, arr in outputs():
+        current = os.path.exists(path) and np.array_equal(np.array(Image.open(path).convert("RGBA")), arr)
         if check:
-            if not os.path.exists(path) or not np.array_equal(np.array(Image.open(path).convert("RGBA")), arr):
+            if not current:
                 stale += 1
                 print("STALE", path)
             elif "_Off_p" in os.path.basename(path):
@@ -179,11 +142,12 @@ def main():
                 if frags:
                     stale += 1
                     print("DETACHED", path, frags)
-        else:
+        elif not current:
             buf = io.BytesIO()
             Image.fromarray(arr).save(buf, format="PNG", optimize=True)
             artledger.install_bytes(path, buf.getvalue(), reason="script:src/RimMandrake/GimmeSomeSlack/art_source/switch_stub_masks_2026-11-16/make_switch_masks.py unused stubs cut from the kept art")
-    print(("%d stale" % stale) if check else "wrote %d textures" % sum(1 for _ in outputs()))
+            written += 1
+    print(("%d stale" % stale) if check else "wrote %d textures" % written)
     return 1 if stale else 0
 
 

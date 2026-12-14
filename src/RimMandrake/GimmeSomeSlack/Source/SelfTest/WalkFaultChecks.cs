@@ -80,7 +80,19 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             // Live on battery side (x <= 27), dead past the gap (x >= 29)
             List<LaidPiece> ps = new CordBuilder().Build(w, opt, c => c.X <= 16 + 11);
 
+            // Mutation control: change only the fray kind, keeping the geometry and count.
+            if (Environment.GetEnvironmentVariable("GSS_PLANT_DEAD_FRAYS") == "1")
+                foreach (LaidPiece p in ps)
+                    for (int i = 0; i < p.Decals.Count; i++)
+                    {
+                        CordDecal decal = p.Decals[i];
+                        if (decal.Kind != DecalKind.FrayLive) continue;
+                        decal.Kind = DecalKind.FrayDead;
+                        p.Decals[i] = decal;
+                    }
+
             // 1. Cut cord ends: cropped, cord-width scale, exact tip tangent (both live and dead)
+            int liveGapFrays = 0, deadGapFrays = 0;
             int frayCount = 0, badScale = 0, uncropped = 0, badAngle = 0, badOffset = 0;
             var frayNotes = new List<string>();
             foreach (LaidPiece p in ps)
@@ -109,6 +121,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                             }
                         }
                     }
+                    if (tip.Floor.X == 27 && tip.Floor.Z == 33 && d.Kind == DecalKind.FrayLive) liveGapFrays++;
+                    if (tip.Floor.X == 29 && tip.Floor.Z == 33 && d.Kind == DecalKind.FrayDead) deadGapFrays++;
                     V2 decDir = new V2(Math.Cos(d.Angle), Math.Sin(d.Angle));
                     double deg = Math.Acos(Math.Max(-1, Math.Min(1, decDir.X * tipDir.X + decDir.Z * tipDir.Z))) * 180.0 / Math.PI;
                     if (deg > 3.0) { badAngle++; frayNotes.Add($"{d.Kind} angle off by {deg:0.1} deg"); }
@@ -117,6 +131,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     double edgeDist = V2.Dist(leftEdge, tip);
                     if (edgeDist > 0.04) { badOffset++; frayNotes.Add($"{d.Kind} left edge {edgeDist:0.000} from tip"); }
                 }
+            Check(liveGapFrays > 0 && deadGapFrays > 0,
+                  $"station 1 gap has a live fray on the powered side and a dead fray opposite ({liveGapFrays}/{deadGapFrays})");
             Check(frayCount >= 2 && badScale == 0 && uncropped == 0 && badAngle == 0 && badOffset == 0,
                   $"cut ends (station 1): {frayCount} frays, {badScale} oversized, {uncropped} uncropped, {badAngle} off-tangent, {badOffset} offset ({string.Join("; ", frayNotes.Take(4))})");
 
@@ -330,6 +346,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
             string amats = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialMaterials.cs"));
             string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+            string planned = amats.Split('\n').Single(line => line.TrimStart().StartsWith("PlannedSpan ="));
+            Check(planned.Contains("overhead: true"), "planned overhead spans use the overhead render queue");
             Check(amats.Contains("SeatOnInsulator"), "AerialMaterials.InsulatorsFor seats pole insulators via AerialMath.SeatOnInsulator");
             Check(acomp.Contains("SpanHalfWidth"), "RM_MapComponent_Aerial tapers span/drop ribbon ends via AerialMath.SpanHalfWidth");
         }
@@ -548,6 +566,12 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (root != null)
             {
                 string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+                string sparks = File.ReadAllText(Path.Combine(root, "Source", "TipSparks.cs"));
+                string local = sparks.Substring(sparks.IndexOf("public static void ThrowLocal", StringComparison.Ordinal));
+                Check(local.Contains("Mathf.Min(x - cellX, cellX + 1f - x)") &&
+                      local.Contains("Mathf.Min(z - cellZ, cellZ + 1f - z)") &&
+                      local.Contains("margin / lifetime"),
+                      "local crackle travel is bounded by its distance to the nearest cell edge over the fleck lifetime");
                 int li = acomp.IndexOf("private void LiquidCrackle", StringComparison.Ordinal);
                 string lbody = li >= 0 ? acomp.Substring(li, Math.Min(1600, acomp.Length - li)) : "";
                 Check(lbody.Contains("TipSparks.ThrowLocal") && !lbody.Contains("ThrowMicroSparks"),
@@ -555,8 +579,20 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             }
         }
 
+        private static void CheckAdjacentSeparateRuns()
+        {
+            var world = new CordWorld(20, 20);
+            for (int x = 5; x <= 7; x++)
+                for (int z = 5; z <= 6; z++) world.SetConduit(new Cell(x, z));
+            world.LinkAllowed = (a, b) => a.Z == b.Z;
+            CordGraph graph = CordGraph.Reduce(world);
+            Check(graph.CordEdges().Count() == 2 && graph.CordEdges().All(e => e.Chain().All(v => v.IsCellish && v.A.Z == e.A.A.Z)),
+                  "adjacent conduit runs with disallowed cross-links remain two separate edges");
+        }
+
         internal static void Run()
         {
+            CheckAdjacentSeparateRuns();
             CheckCutEndsAndSwitchAndLamp();
             CheckPumpStation();
             CheckFallenWireNoDoubleKnots();

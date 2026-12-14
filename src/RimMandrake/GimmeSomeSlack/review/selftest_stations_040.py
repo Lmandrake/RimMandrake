@@ -42,6 +42,40 @@ def verdict(bridge):
     return station.rows[0][1]
 
 
+def check_water_staging():
+    class RecordingBridge:
+        def __init__(self):
+            self.calls = []
+
+        def call(self, tool, **kwargs):
+            self.calls.append((tool, kwargs))
+            if tool == "jawa/list_things":
+                return {"isCompleteList": kwargs.get("rect") == station.rect_s(station.W_RECT), "things": []}
+            return {"success": True}
+
+        def ap(self, command):
+            return {"anchors": [
+                {"x": station.WX + dx, "z": z, "id": i}
+                for i, (dx, z) in enumerate(
+                    ((3, station.POND_Z), (10, station.POND_Z), (3, station.SEA_Z), (10, station.SEA_Z)), 1)
+            ]}
+
+        def ticks(self, count):
+            pass
+
+    bridge = RecordingBridge()
+    with redirect_stdout(StringIO()):
+        station.stage(bridge)
+    ops = [(tool, op) for tool, args in bridge.calls for op in args.get("ops", "").split(";")]
+    switches = {op for tool, op in ops if tool == "jawa/build_batch" and op.startswith("PowerSwitch:")}
+    assert switches == {f"PowerSwitch:{station.WX + 2},{z},0" for z in (station.POND_Z, station.SEA_Z)}, switches
+    water = {op for tool, op in ops if tool == "jawa/set_terrain_batch" and op.startswith("Water")}
+    assert water == {
+        f"WaterShallow:{station.WX + 5},{station.POND_Z - 2},16,5",
+        f"WaterOceanShallow:{station.WX + 5},{station.SEA_Z - 2},18,5",
+    }, water
+
+
 if __name__ == "__main__":
     assert verdict(Bridge(south)) == "FAIL", "the reversed strips must fail"
     assert verdict(Bridge(north)) == "PASS", "the staged strips must pass"
@@ -59,7 +93,5 @@ if __name__ == "__main__":
     assert "north_wall_hidden" in save_src and "east_wall_hidden" in save_src, "walk_save.py must feed Station 3 north/east wall lamps via wall HiddenConduit"
     st030_src = open(os.path.join(here, "stations_030.py"), encoding="utf-8").read()
     assert "range(x0 + 1, x0 + 13)" in st030_src and "range(x0 + 1, x0 + 17)" not in st030_src, "stage_pump must end conduit before Heater (no loose sparking end)"
-    st040_src = open(os.path.join(here, "stations_040.py"), encoding="utf-8").read()
-    assert "WaterShallow:%d,%d,16,5" in st040_src and "WaterOceanShallow:%d,%d,18,5" in st040_src, "Station 8 water bands must be 5 cells tall"
-    assert "WX + 1, SEA_Z, WX + 2, SEA_Z" in st040_src, "Station 8 Sea row must have PowerSwitch matching Pond row"
+    check_water_staging()
     print("PASS station 49 + walk run 2 staging")

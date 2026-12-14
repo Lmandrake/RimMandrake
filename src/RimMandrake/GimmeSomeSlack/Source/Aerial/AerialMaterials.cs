@@ -93,7 +93,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             SpanPath = def.SpanPath;
             Span = def.Span;
             Fallen = Span;
-            PlannedSpan = Tiled(def.SpanPath, new Color(0.55f, 0.85f, 1f, 0.42f)) ?? Span;
+            PlannedSpan = Tiled(def.SpanPath, new Color(0.55f, 0.85f, 1f, 0.42f), overhead: true) ?? Span;
             Shadow = Tiled(AerialDir + "SpanShadow", new Color(1f, 1f, 1f, 0.32f)) ?? Tiled(Dir + "StrandShadow", new Color(1f, 1f, 1f, 0.45f));
             Texture2D glow = RimMandrake.GimmeSomeSlack.SafeTex.Get(Dir + "SparkGlow", false);
             Glow = glow != null ? MaterialPool.MatFrom(new MaterialRequest(glow, ShaderDatabase.MoteGlow)) : null;

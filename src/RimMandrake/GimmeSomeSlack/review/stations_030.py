@@ -30,6 +30,7 @@ sys.path[:0] = [GSS, os.path.join(GSS, "northstar"), os.path.join(os.path.dirnam
 import validation as V  # noqa: E402
 import validation_aerial as VA  # noqa: E402
 from modcheck import reviewmap as RM  # noqa: E402
+from gravship_scene import read_verdict, wire_warning  # noqa: E402
 from gravship_fuel import is_fill_label  # noqa: E402
 
 GX, GZ = 66, 46                                  # the gravship pad (20x20); its thruster's exhaust hangs off the south edge
@@ -236,7 +237,7 @@ def read(B, out):
     if text is None:
         row("39_launch_names_ground_pole", "COULD NOT LOOK", how)
     else:
-        named = "%d" % GROUND[0] in text and "%d" % GROUND[1] in text
+        named = not read_verdict(wire_warning(text), [GROUND], {SHIP_POLE, SHIP_PARTNER, SHIP_CUT, GROUND_CUT})
         row("39_launch_names_ground_pole", "PASS" if named else "FAIL", {"text": text[-500:]})
         src = how.get("shot")
         if src and os.path.exists(src):

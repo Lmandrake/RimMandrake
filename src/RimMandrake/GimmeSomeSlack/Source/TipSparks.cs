@@ -36,10 +36,15 @@ namespace RimMandrake.GimmeSomeSlack
         {
             var loc = new Vector3(x, AltitudeLayer.MoteOverhead.AltitudeFor(), z);
             if (!loc.ShouldSpawnMotesAt(map)) return;
-            FleckCreationData d = FleckMaker.GetDataStatic(loc, map, Def, Random.Range(0.28f, 0.48f));
+            FleckDef spark = Def;
+            FleckCreationData d = FleckMaker.GetDataStatic(loc, map, spark, Random.Range(0.28f, 0.48f));
             d.rotationRate = Random.Range(-35f, 35f);
             d.velocityAngle = Random.Range(0f, 360f);
-            d.velocitySpeed = Random.Range(0.04f, 0.16f);
+            float cellX = Mathf.Floor(x), cellZ = Mathf.Floor(z);
+            float margin = Mathf.Min(Mathf.Min(x - cellX, cellX + 1f - x),
+                                     Mathf.Min(z - cellZ, cellZ + 1f - z));
+            float lifetime = spark.fadeInTime + spark.solidTime + spark.fadeOutTime;
+            d.velocitySpeed = Mathf.Min(Random.Range(0.04f, 0.16f), 0.99f * margin / lifetime);
             map.flecks.CreateFleck(d);
         }
     }
