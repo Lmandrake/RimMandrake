@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "5884c6abc1fc6287eb5c98e2d0330ee7a090c223e8f0d8cc12995264c5e8b6bf",
+  "body_sha256": "4df1d5be595024f440b87aff1a976e259192feda18da93950d5490710b72e2a9",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905894,
-   "DISPATCH": 131026,
+   "DISPATCH": 131673,
    "HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT": 3224,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
@@ -1927,7 +1927,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2316,
+  "events": 2318,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8173,10 +8173,10 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T06:43:03Z",
-   "lease": "run-1797227939",
+   "last": "2026-12-14T07:18:08Z",
+   "lease": "run-1797232625",
    "released": false,
-   "token": 87
+   "token": 88
   },
   "notes": [
    {
