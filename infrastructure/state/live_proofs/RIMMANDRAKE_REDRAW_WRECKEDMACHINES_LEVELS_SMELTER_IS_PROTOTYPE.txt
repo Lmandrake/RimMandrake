@@ -1,4 +1,5 @@
-live-tier A1: wreckedmachines_art_review
+live-tier A1, A2: wreckedmachines_art_review
 live-mods: WreckedMachines, FlowWorks, RimDefDump
 live-deploy: WreckedMachines, FlowWorks, RimDefDump
 live-proof A1: python.exe src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/stage_rotations.py --capture-auto < /dev/null
+live-proof A2: python.exe src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/stage_rotations.py --capture-existing 4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308 < /dev/null

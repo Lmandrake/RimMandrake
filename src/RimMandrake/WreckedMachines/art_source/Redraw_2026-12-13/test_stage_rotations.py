@@ -340,8 +340,46 @@ class RotationPlan(unittest.TestCase):
                 S.capture(Fake(map_id=2), wrong_map, [shot], shoot=shoot, calibration=object(),
                           sleep=lambda _: None, map_id=1)
             self.assertFalse((wrong_map / (shot['key'] + '.png')).exists())
+            S.capture(Fake(map_id='Map_0'), Path(tmp) / 'load_id', [shot], shoot=shoot,
+                      calibration=object(), sleep=lambda _: None, map_id=0)
+            for unknown in ('Map_2', None, 'unknown'):
+                with self.assertRaisesRegex(RuntimeError, 'camera is on another map'):
+                    S.capture(Fake(map_id=unknown), Path(tmp) / 'invalid', [shot], shoot=shoot,
+                              calibration=object(), sleep=lambda _: None, map_id=1)
             with self.assertRaisesRegex(RuntimeError, 'paused'):
-                S.capture(Fake(True), Path(tmp) / 'drift', [shot], shoot=shoot, calibration=object(), sleep=lambda _: None)
+                S.capture(Fake(True), Path(tmp) / 'drift', [shot], shoot=shoot, calibration=object(), sleep=lambda _: None, map_id=1)
+
+    def test_resume_requires_exact_keeper_tick_config_and_standing_machine(self):
+        import json,hashlib
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp); (out/'keepers').mkdir(); (out/'saves').mkdir()
+            for d in ('keepers','saves'): (out/d/'review.rws').write_bytes(b'actual keeper bytes')
+            config=out/'ModsConfig.xml'; config.write_text('<ModsConfigData><activeMods><li>mod.a</li></activeMods></ModsConfigData>')
+            sha=hashlib.sha256(b'actual keeper bytes').hexdigest()
+            cell={'def':'M','thingId':'M1','x':2,'z':3,'rotation':'east'}
+            rec={'save':{'ok':True,'name':'review'},'map':{'mapId':0},'running':{'packageIds':['mod.a']},
+                 'runtime_graphics_all_lines':{'ticksGame':42},'grids':[{'rect':[0,0,8,8],'cells':[cell]}],
+                 'single_facing_cells':[],'fresh_dump':{'relative':'DefDump/captures/new'}}
+            dump=out/'DefDump/captures/new';(dump/'defs').mkdir(parents=True)
+            (dump/'manifest.json').write_text('{}');(dump/'defs/ThingDef.json').write_text('{}')
+            class Fake:
+                def __init__(self,tick=42,rot=1): self.tick,self.rot=tick,rot; self.calls=[]
+                def call(self,tool,**kw):
+                    self.calls.append(tool)
+                    if tool=='jawa/map_info':return {'mapId':0}
+                    if tool=='rimworld/get_game_info':return {'ticksGame':self.tick}
+                    if tool=='jawa/running_mods':return {'packageIds':['mod.a']}
+                    if tool=='jawa/list_things':return {'things':[{'def':'M','id':'M1','x':2,'z':3,'rot':self.rot}]}
+                    return {'success':True}
+            with patch.object(S,'require_review_mods',side_effect=lambda r:r):
+                b=Fake();S.verify_resume(b,out,rec,sha,out/'saves',config)
+                self.assertFalse(any(t in b.calls for t in ('jawa/build_batch','jawa/rimdefdump_run','rimworld/load_game')))
+                with self.assertRaisesRegex(RuntimeError,'tick'):S.verify_resume(Fake(tick=43),out,rec,sha,out/'saves',config)
+                with self.assertRaisesRegex(RuntimeError,'facing'):S.verify_resume(Fake(rot=2),out,rec,sha,out/'saves',config)
+                config.write_text('<ModsConfigData><activeMods><li>mod.b</li></activeMods></ModsConfigData>')
+                with self.assertRaisesRegex(RuntimeError,'config'):S.verify_resume(Fake(),out,rec,sha,out/'saves',config)
+                (out/'keepers/review.rws').write_bytes(b'wrong keeper')
+                with self.assertRaisesRegex(RuntimeError,'keeper'):S.verify_resume(Fake(),out,rec,sha,out/'saves',config)
 
 
 if __name__ == '__main__':

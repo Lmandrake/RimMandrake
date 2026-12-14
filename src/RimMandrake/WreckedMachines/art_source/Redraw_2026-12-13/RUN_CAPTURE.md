@@ -53,6 +53,16 @@ remote proof-log artifact path. Read that log over `mandrake@stevedesktop-wsl`, 
 bridge replies, keeper/sidecar, the fresh DefDump and `artifact_manifest.json` hashes. Verify those hashes after
 unpacking. Read every station and facing before exposing the review to the owner; capture completion is no art verdict.
 
+Camera map identities have two supported forms: map_info's numeric unique ID and camera_state's `Map_<id>` load ID.
+The capture compares their canonical unique IDs; a different, missing or unknown ID is refused.
+
+The ticket's A2 proof resumes the already saved scene with `--capture-existing <keeper SHA256>`. It checks both the
+artifact and actual Saves copy against that hash, verifies the current map/tick and ordered runtime/config list,
+and reads back every grid and single-facing machine's identity, position and facing before capturing. It builds,
+loads and exports nothing. `resume_identity.json` records those checks. The failed A1 remains unchanged; A2 gets its
+own exact command/source SHA and result. Keeper and runtime metadata can return before the image pass, and partial
+`captures.json` plus PNGs can return incrementally. A completed dump is required in the staged folder.
+
 For measured sheet sizes, use the existing importer on the returned `DefDump` root:
 
 ```sh
