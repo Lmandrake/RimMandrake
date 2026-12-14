@@ -138,7 +138,7 @@ The evidence behind every number below is in `references/history.md`.
   its fix (generated cast, state lost at a reload) was repaired as an instance.
 - **Bring the gate's records current inside the batch.** Rehearsal 49's six fixes waited about 70 minutes on a stale
   `build_state.md` that the gate refused and on fresh reads before the redeploy. Read `report_cards.py live-gate <Mod>`
-  right after the publish, and start the fresh reads in a scratch clone beside the next pass, not before it.
+  right after the publish, and start the fresh code reads (`fresh_reader.py`) in a scratch clone beside the next pass, not before it.
 
 ## Call in a person who knows the game
 
@@ -207,8 +207,8 @@ pause, because the run goes on.
    NOT_THE_DRIVER. This hold is the range's own, declared and lifted for each read; it is not a settings scene in the
    sense of §NEVER (a scene whose bar writes a setting).
 4. **Rehearse the staging before any judge.** A rehearsal gives no verdict on the mod
-   (`python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`). It lists every fault with its class and
-   goes on. Start a judge (`judge_beside.py`) only on a range whose rehearsal reads FIXTURE_READY.
+   (`python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`). The rehearsal lists every fault with its class
+   and goes on. Start a judge (`judge_beside.py`) only on a range whose rehearsal reads FIXTURE_READY.
 5. **Explain each fault from the reading taken at the fault** (§Fast to explain), while the pass goes on.
 6. **Prove each fix by the smallest live reproduction, then repair in one batch** (§Fast to fix). The verdict comes from
    the visit on the next FIXTURE_READY rehearsal of the full shared range.
