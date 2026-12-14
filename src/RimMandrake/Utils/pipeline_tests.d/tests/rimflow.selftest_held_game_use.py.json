@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_held_game_use.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/held_idle.py",
+    "src/RimMandrake/rimflow/game_lock.py",
+    "src/RimMandrake/rimflow/driver_lock.py",
+    "src/RimMandrake/rimflow/now.py",
+    "src/RimMandrake/rimflow/idle_assets_check.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/roles/builder.md",
+    "src/RimMandrake/rimflow/selftest_held_game_use.py"
+  ],
+  "_why": "give-back, take-back, the look marker and the held reading (design/specs/2026-12-13-held-game-use/boundary.md)"
+}
