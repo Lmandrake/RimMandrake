@@ -69,6 +69,11 @@ def t_the_four_answers_stay_apart():
         with open(os.path.join(d, "JUNK.rws"), "w") as f:
             f.write("not a save")
         check("a_file_with_no_savegame_could_not_be_read", S.absent(os.path.join(d, "JUNK.rws"), held)[0] == "COULD NOT READ")
+        truncated = os.path.join(d, "TRUNCATED.rws")
+        with open(truncated, "w", encoding="utf-8") as f:
+            f.write("<savegame><game>")
+        v = S.absent(truncated, held)
+        check("a_truncated_savegame_could_not_be_read", v == ("COULD NOT READ", [], 0), str(v))
         rc = S.main(["check", os.path.join(d, "STALE.rws"), os.path.join(d, "FRESH.rws")])
         check("check_exits_1_on_an_absent_class", rc == 1, str(rc))
     finally:

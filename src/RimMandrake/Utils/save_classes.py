@@ -22,6 +22,7 @@ Selftest: selftest_save_classes.py. Used by walk_stage.py at its decide step (st
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -33,7 +34,6 @@ _DECL = re.compile(r"\b(?:class|struct|record|interface|enum)[ \t]+([A-Za-z_]\w*
 _LINE_COMMENT = re.compile(r"//[^\n]*")
 _BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 _STRING = re.compile(r'@?"(?:[^"\\\n]|\\.)*"')
-_SAVE_CLASS = re.compile(rb'Class="([A-Za-z_][\w.+`]*)"')
 
 
 def _cs_files(src):
@@ -116,15 +116,24 @@ def is_held(name, held):
 
 
 def save_class_names(path):
-    """-> the set of Class="..." values in a save, or None when the file cannot be read."""
+    """Return the class names in a well-formed savegame, or None if it cannot be read."""
+    names = set()
     try:
         with open(path, "rb") as f:
-            data = f.read()
-    except OSError:
+            events = ET.iterparse(f, events=("start", "end"))
+            _, root = next(events)
+            if root.tag != "savegame":
+                return None
+            for event, element in events:
+                if event == "end":
+                    name = element.get("Class")
+                    if name:
+                        names.add(name)
+                    element.clear()
+    except (OSError, ET.ParseError, LookupError):
         return None
-    if b"<savegame" not in data[:4096]:   # cut-ok: a save opens with its <savegame> tag; only the head is read for it
-        return None
-    return {m.decode("ascii", "replace") for m in _SAVE_CLASS.findall(data)}
+    return names
+
 
 
 def absent(path, held=None, root=REPO):

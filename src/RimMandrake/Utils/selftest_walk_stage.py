@@ -3,6 +3,8 @@
 
 Promises: design/specs/2026-11-26-one-call-walk-stage/boundary.md. Each test is named for its promise.
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -135,7 +137,19 @@ def t_a_rebuild_runs_on_the_named_game():
             why = "the user's walk"
             rc = W.main(["M", "--game", "ArchBig", "--rebuild", "--config", config, "--out", directory,
                          "--despite-hold", why])
-        job = phase.call_args.args[0] if phase.call_count == 1 else {}
+            job = phase.call_args.args[0] if phase.call_count == 1 else {}
+            phase.reset_mock()
+            stale_save(directory, "BASE", LIST)
+            stale_cfg = dict(cfg, rebuild=dict(cfg["rebuild"], steps=[{"load": "BASE"}] + cfg["rebuild"]["steps"]))
+            with open(config, "w", encoding="utf-8") as file:
+                json.dump(stale_cfg, file)
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                stale_rc = W.main(["M", "--game", "ArchBig", "--rebuild", "--config", config, "--out", directory])
+        verdict = output.getvalue().splitlines()[-1:]
+        check("cli_refuses_a_stale_rebuild_base_before_dispatch",
+              stale_rc == W.EX_FAULT and not phase.called and bool(verdict)
+              and verdict[0].startswith("NOT READY") and "BASE" in verdict[0] and STALE_CLASS in verdict[0],
+              "rc=%s phase=%s verdict=%s" % (stale_rc, phase.call_count, verdict))
         check("cli_dispatches_rebuild_with_the_hold_reason",
               rc == W.EX_OK and job.get("despite") == why, str(job))
         steps = (job.get("rebuild") or {}).get("steps", [])
