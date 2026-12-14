@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-06-1636-81a7721c",
+ "record_path": "conversations/2026-11-06-1636-81a7721c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T06:04:54-0800",
+   "seconds": 892.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "a0a4f29d33d8e6947b7814c72e7718330377ec08ae88362d7959b441fe075f63",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The exam record is `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\Pyrelands\\\\exam.json`, published as `f0140db6f8`.\", \"line\": 443},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The concept has now spent about 9.54M weighted tokens against a cap of 4M, including the five helpers I charged. The launcher still treats the cap as advisory.\", \"line\": 445},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the Pyrelands passed the stage-4 Cold Reader exam on the current tree and sheet. `designer_stage.py check` says the result would be accepted.\", \"line\": 436}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Cold Reader exam\",\n    \"Independent agent evaluation\",\n    \"Design specification validation\",\n    \"Broken-tree control\",\n    \"Advisory budget overrun\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The initial turn is explicitly a program launch; every subsequent Lukas turn is a task notification.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both Readers match every expectation (22/22). Waiting on the Control.\",\n      \"line\": 406\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the Pyrelands passed the stage-4 Cold Reader exam on the current tree and sheet. `designer_stage.py check` says the result would be accepted.\",\n      \"line\": 436\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The concept has now spent about 9.54M weighted tokens against a cap of 4M, including the five helpers I charged. The launcher still treats the cap as advisory.\",\n      \"line\": 445\n    }\n  ],\n  \"project_state\": \"The revised Pyrelands specification passed all 22 independent-reader scenarios and its broken-tree control, with the exam committed and launcher validation pending despite a substantial budget overrun.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fb9e366e69ece3deecbe2c850e48db06baad5f978541198308cad7d459dc2d29",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The exam record is `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\Pyrelands\\exam.json`, published as `f0140db6f8`.",
+    "line": 443
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The concept has now spent about 9.54M weighted tokens against a cap of 4M, including the five helpers I charged. The launcher still treats the cap as advisory.",
+    "line": 445
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the Pyrelands passed the stage-4 Cold Reader exam on the current tree and sheet. `designer_stage.py check` says the result would be accepted.",
+    "line": 436
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Cold Reader exam",
+   "Independent agent evaluation",
+   "Design specification validation",
+   "Broken-tree control",
+   "Advisory budget overrun"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The initial turn is explicitly a program launch; every subsequent Lukas turn is a task notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both Readers match every expectation (22/22). Waiting on the Control.",
+    "line": 406
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Pyrelands passed the stage-4 Cold Reader exam on the current tree and sheet. `designer_stage.py check` says the result would be accepted.",
+    "line": 436
+   },
+   {
+    "who": "agent",
+    "text": "The concept has now spent about 9.54M weighted tokens against a cap of 4M, including the five helpers I charged. The launcher still treats the cap as advisory.",
+    "line": 445
+   }
+  ],
+  "project_state": "The revised Pyrelands specification passed all 22 independent-reader scenarios and its broken-tree control, with the exam committed and launcher validation pending despite a substantial budget overrun."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T06:04:54-0800",
+ "seconds": 892.8,
+ "state": "good"
+}
