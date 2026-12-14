@@ -1,8 +1,10 @@
-# Files that never ship and never change what Pyrelands does (modcheck/status.py mod_hash): the human-review map's
-# key sheet, coverage table and selftest (human_review.py itself is excluded by basename). Lists itself so adding it
-# leaves the hash unchanged. The walk_small selftest is offline: it never ships, and its edit reruns no live check.
+# Files that never ship and never change what Pyrelands does (modcheck/status.py mod_hash, rerun_relation.py):
+# review tooling (human_review.py itself is excluded by basename), walk_build.py, offline Python selftests
+# (selftest_*), and offline C# selftest projects/fixtures under Source/SelfTest/ (excluded by FireEcologyHook.csproj
+# and deploy_custom_mods.py). A check that declares one of these files still reruns when it changes. Lists itself so
+# editing it leaves the hash unchanged.
 .hashignore
 review/
-selftest_pyrelands_walk_small.py
 walk_build.py
-selftest_pyrelands_walk_build.py
+selftest_*
+Source/SelfTest/
