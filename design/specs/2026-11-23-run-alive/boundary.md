@@ -140,7 +140,10 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - Windows CPU of an interop command, two readings: ran `WIN_RAN_CPU_S` 0.31 s, the least of three readings of a
   `powershell.exe Start-Sleep` a few seconds after its start, 2026-12-14 (0.53 s and 0.59 s on SteveDesktop, 0.31 s on
   Archmagi; 67 to 75 MB); never ran `WIN_HUNG_CPU_S` 0 s (the FlowWorks `dotnet.exe`, 3 MB). A command is ended only
-  below about 0.10 s. The danger on the high side is the end of a Windows process that is working.
+  below about 0.10 s, and only when both its age and the job's silence are `NEVER_RAN_AGE_S` or more (996 s, the longest
+  measured working command); the job's reading may still be WORKS or UNDECIDED then. Before 2026-12-14 7:20 AM PST the end
+  waited for the job's NO SIGN OF WORK reading (about 2 h 58 min of silence): GimmeSomeSlack's fix run stood 2 h 55 min on
+  a `dotnet.exe` of 0.00 s and 3 MB until a hand ended it. The danger on the high side is the end of a Windows process that is working.
 - `CPU_SIGN_S` 0.05 s: the least CPU gain that counts as work. The danger is a waiting process's stray clock tick read
   as work; a waiting interop relay and its waiting shell measured 0 ticks over 24 s (SteveDesktop, 2026-12-14).
 - `CLOCK_SLACK_S` 2 s: `/proc/stat` btime is whole seconds, so a Linux start can read up to a second late.

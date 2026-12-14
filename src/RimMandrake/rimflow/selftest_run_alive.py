@@ -716,8 +716,10 @@ def t_a_lane_hang_tells_the_conductor_once():
     root, lane = lane_root("undecided"), Lane()
     RA.lane_beat(now=CHILD_AT + 125, root=root, fx=lane.fx(os.path.join(root, "c.md")))
     got = RA.lane_beat(now=CHILD_AT + 7000, root=root, fx=lane.fx(os.path.join(root, "c.md")))[1][LANE]
-    check("UNDECIDED rings nothing and ends nothing", got["reading"] == RA.UNDECIDED and not lane.killed and
-          not lane_lines(os.path.join(root, "c.md")), got)
+    ulines = lane_lines(os.path.join(root, "c.md"))
+    check("UNDECIDED rings no NEEDS CONDUCTOR line; its never-ran Windows child is ended and said once",
+          got["reading"] == RA.UNDECIDED and lane.killed == [8064] and not [ln for ln in ulines if "NEEDS CONDUCTOR" in ln]
+          and len([ln for ln in ulines if "RUN ALIVE" in ln and "8064" in ln]) == 1, str((got["reading"], lane.killed, ulines)))
 
 
 def t_a_lane_hang_ends_only_a_windows_child_that_never_ran():
@@ -726,6 +728,18 @@ def t_a_lane_hang_ends_only_a_windows_child_that_never_ran():
     got = RA.read_lane(LANE, root)
     check("the look file records the end", any(e.get("win_pid") == 8064 for e in got.get("ended") or []), got.get("ended"))
     check("the Conductor is told of the end", any("ended" in ln and "8064" in ln for ln in lane_lines(log)), lane_lines(log))
+    eroot, elane = lane_root("early_end"), Lane()
+    elog = os.path.join(eroot, "c.md")
+    RA.lane_beat(now=CHILD_AT + 125, root=eroot, fx=elane.fx(elog))
+    check("a never-ran Windows child younger than the longest working command is left alone", not elane.killed,
+          elane.killed)
+    early = RA.lane_beat(now=CHILD_AT + RA.NEVER_RAN_AGE_S + 130, root=eroot, fx=elane.fx(elog))[1][LANE]
+    check("a Windows child that never ran is ended at NEVER_RAN_AGE_S, while the job's silence still reads UNDECIDED "
+          "(GimmeSomeSlack, 2026-12-14: 2 h 55 min until a hand ended it)",
+          elane.killed == [8064] and early["reading"] != RA.NO_SIGN
+          and any("ended" in ln and "8064" in ln for ln in lane_lines(elog)), str((elane.killed, early["reading"])))
+    RA.lane_beat(now=CHILD_AT + RA.NEVER_RAN_AGE_S + 430, root=eroot, fx=elane.fx(elog))
+    check("the end is made once", elane.killed == [8064], elane.killed)
     root, lane, log, rows = lane_hang("ran", win_cpu=0.53, win_ws=67 << 20)
     check("a Windows child that ran is never ended", not lane.killed, lane.killed)
     root, lane = lane_root("dry"), Lane()

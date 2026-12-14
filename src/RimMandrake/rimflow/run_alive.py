@@ -609,6 +609,11 @@ LANE_WORKS_SILENT_S = 996
 # budget: side); evidence=the FlowWorks dotnet.exe of 2026-12-13, 4 h 19 min at Windows CPU 0 s; longest=996s (a walk
 # budget: staging that loads a game, Archmagi Claude transcripts of the week to 2026-12-14)
 LANE_HANG_SILENT_S = 15548
+# The age from which a Windows child with never-ran CPU is ended: the longest measured working command (a walk staging
+# that loads a game). A Windows exe that works read 0.31 s CPU or more a few seconds after its start; one that reads
+# 0 s and 3 MB at this age never started. The danger on the low side is the end of an exe that Windows had not yet
+# started on a loaded machine; no start slower than seconds is measured.
+NEVER_RAN_AGE_S = LANE_WORKS_SILENT_S
 WIN_RAN_CPU_S = 0.31            # a Windows exe that ran: the least of three powershell.exe Start-Sleep readings
 WIN_HUNG_CPU_S = 0.0            # the Windows exe that never ran: 0 s, 3 MB
 CPU_SIGN_S = 0.05               # the least CPU gain that is work, not a waiting process's stray tick
@@ -755,14 +760,16 @@ def lane_decide(f, prev, now):
         why = "silent %s since %s (%s); %s" % (_ago(silence), _pac(last_at), last_why, said)
         if blind:
             why += "; " + "; ".join(blind)
-        if reading == NO_SIGN:
-            for k, r in rows.items():
-                if not (r["interop"] and r["win_pid"]):
-                    continue
-                ran, _ = TR.decide(r["win_cpu_s"], WIN_RAN_CPU_S, WIN_HUNG_CPU_S, LANE_LOOK, "Windows CPU (s)")
-                old, _ = TR.decide(now - r["start"], LANE_WORKS_SILENT_S, LANE_HANG_SILENT_S, LANE_LOOK, "age (s)")
-                if ran == TR.FAIL and old == TR.FAIL:
-                    ends.append(dict(r, key=k))
+        # A Windows child that never ran is ended by its own readings: Windows CPU on the never-ran side, an age past
+        # NEVER_RAN_AGE_S, and no sign of work of the job for as long. A job with a fresher sign of work keeps it. The job's silence reading alone held the end back
+        # to about 2 h 58 min (GimmeSomeSlack's fix run, 2026-12-14: dotnet.exe Windows pid 26124 created 4:20 AM PST
+        # read CPU 0.00 s and 3 MB at 7:15 AM, the job read UNDECIDED, and a hand ended it after 2 h 55 min).
+        for k, r in rows.items():
+            if not (r["interop"] and r["win_pid"]):
+                continue
+            ran, _ = TR.decide(r["win_cpu_s"], WIN_RAN_CPU_S, WIN_HUNG_CPU_S, LANE_LOOK, "Windows CPU (s)")
+            if ran == TR.FAIL and min(silence, now - r["start"]) >= NEVER_RAN_AGE_S:
+                ends.append(dict(r, key=k))
     return {"reading": reading, "why": "%s: %s. Evidence: %s" % (reading, why, evidence), "silence_s": silence,
             "last_work_at": last_at, "last_work_why": last_why, "commands": rows, "ends": ends, "evidence": evidence}
 
