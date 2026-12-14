@@ -1,0 +1,3 @@
+judge_beside.LiveEvidence.identity() rebuilds the committed carrier and compares it with the deployed folder on every call (about 3 minutes on Steve1 for the Biomes carrier); a live adapter that asks it in each fingerprint and epoch spends most of a scene there (LeaningScrub weather_plain: 11 calls per capture and seal, 4,303 s, 82% of the run outside bridge calls). Cache it per game process and running-mods receipt (saved_family_look.FamilyLive.identity), and time a slow scene by its outside-calls share in the [bridge split] line before blaming the game.
+item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
+home: skills/live-debugging-proof-harness
