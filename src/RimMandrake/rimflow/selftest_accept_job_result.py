@@ -239,12 +239,18 @@ def free_text_end_still_routes():
 
             # 3) Prompts/footers tell runs to use result_template.md and run job_result.py check
             prompt = WJ.job_prompt({"item": ITEM, "title": "T", "effect": "cmd:true", "brief": "B", "provider": "gemini"})
-            check("result_template.md" in prompt and "job_result.py check" in prompt,
-                  f"whole_jobs.job_prompt must name result_template.md and job_result.py check: {prompt!r}")
-            check("result_template.md" in DH.FOOTER and "job_result.py check" in DH.FOOTER,
-                  "detached_helper.FOOTER must name result_template.md and job_result.py check")
-            check("result_template.md" in DH.DIRECT_FOOTER and "job_result.py check" in DH.DIRECT_FOOTER,
-                  "detached_helper.DIRECT_FOOTER must name result_template.md and job_result.py check")
+            for name, instructions, result_path in (
+                ("whole_jobs.job_prompt", prompt, "{job}/RESULT.md"),
+                ("detached_helper.FOOTER", DH.FOOTER, "Transient/RESULT.md"),
+                ("detached_helper.DIRECT_FOOTER", DH.DIRECT_FOOTER, "Transient/RESULT.md"),
+            ):
+                words = " ".join(instructions.split())
+                check("Write your final result in the form of `design/specs/2026-12-07-one-decider/"
+                      f"result_template.md` as `{result_path}`" in words,
+                      f"{name} must tell the job to write {result_path} using the result template")
+                check("Before you end, check it with "
+                      f"`python3 src/RimMandrake/rimflow/job_result.py check {result_path}`" in words,
+                      f"{name} must tell the job to check {result_path} before ending")
 
 
 def coined_status_value_is_named():

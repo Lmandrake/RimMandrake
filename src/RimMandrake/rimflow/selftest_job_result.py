@@ -426,11 +426,13 @@ def _landed_fixture(tmp):
     return clone, sha
 
 
-def _eject(clone, sha):
+def _eject(clone, sha, *, trailer_only=False):
     """A tip-check eject of `sha` as tip_eject.message writes it, pushed to origin."""
     _git(clone, "revert", "--no-edit", "--no-commit", sha)
-    _git(clone, "commit", "-q", "-m", f"Tip check ejects {sha[:12]}: selftest_x.py red: FAIL\n\n"
-         f"This reverts commit {sha} (the change).\n\nTip-check-ejects: {sha}\n")
+    message = f"Tip check ejects {sha[:12]}: selftest_x.py red: FAIL\n\n"
+    if not trailer_only:
+        message += f"This reverts commit {sha} (the change).\n\n"
+    _git(clone, "commit", "-q", "-m", message + f"Tip-check-ejects: {sha}\n")
     rev = _git(clone, "rev-parse", "HEAD")
     _git(clone, "push", "-q", "origin", "main")
     return rev
@@ -472,6 +474,13 @@ def t_landed_sha_ejected_on_origin_main_fails():
         _git(clone, "push", "-q", "origin", "main")
         rc, out = _check_landed_cli(clone, sha)
         check(rc == 1 and rev[:10] in out, f"an unrelated later commit must not restore an eject: rc={rc} {out!r}")
+    with tempfile.TemporaryDirectory(prefix="jr_landed_trailer_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        rev = _eject(clone, sha, trailer_only=True)
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 1 and "NOT LANDED" in out and sha[:10] in out
+              and f"./publish --restore-ejected {rev}" in out,
+              f"the eject trailer alone must identify the ejection and repair: rc={rc} {out!r}")
     with tempfile.TemporaryDirectory(prefix="jr_landed_revert_") as tmp:
         clone, sha = _landed_fixture(tmp)
         _git(clone, "revert", "--no-edit", sha)

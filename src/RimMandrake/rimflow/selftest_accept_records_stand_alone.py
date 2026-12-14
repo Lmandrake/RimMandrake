@@ -311,6 +311,10 @@ def end_record_uses_fixed_values_plain_not_read_and_stands_alone():
                   f"whole_jobs.record_end check evidence must not use COULD NOT LOOK: {ev2!r}")
             # Reader left_open_continue.end_facts + end_signature treats NOT READ: as non-failure
             facts = LOC.end_facts(ev2)
+            reading = facts["check"]
+            check(reading.startswith("NOT READ: ") and "fatal:" not in reading.lower()
+                  and "origin/main does not have x" in reading,
+                  f"whole_jobs.record_end must explain the missing git path in plain language: {reading!r}")
             sig, _ = LOC.end_signature(facts)
             check(sig is None, f"NOT READ check must never be treated as work failure signature: {facts!r} -> {sig!r}")
             # Legacy COULD NOT LOOK is treated identically by reader
