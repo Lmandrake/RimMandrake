@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "5501f0dc3faa4762c1bf83ad1880f121f71943a81f1d7dbb8afb5e8345dd138f",
+  "body_sha256": "db01ed7c1b00c81e6118e8675bf4a217189820457f76554888a7d019a0951b12",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -40,6 +40,7 @@
    "HOLDER.run-1797230317": 1074,
    "HOLDER.run-1797238260": 1197,
    "HOLDER.run-1797245559": 5454,
+   "HOLDER.run-1797254928": 828,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -799,11 +800,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797245559",
-   "done": "visit 6: 16 checks PASS on Steve3; blast_show and show_switches scenes repaired (HARNESS 385036dbd4, c2466f5180), planted red, art judges KEEP yes, 2 sealed PASS repaired_check looks; strange 13 (1 filed); SUMMARY visit_6",
-   "next": "exit waits on walk save EK_0.3.0_WALK_REBUILT_20261214_R2 (walk_stage.py --rebuild, Archmagi) and steward confirm; Ignition changed 05:05",
-   "ruled_out": "Ignition-absent live half: no tier loads EK without Ignition (Bestiary needs Baroque Biomes needs Ignition)",
-   "ts": "2026-12-14T13:20:53Z"
+   "by": "HOLDER.run-1797254928",
+   "done": "visit 6 steward: fresh-read 0dd86dd834 and 1e4d0a53a9 (sound, visit_6/fix_reviews.jsonl); verified 68/68 PASS, HARNESS repairs 385036dbd4/c2466f5180 clean; repaired visit_6/SUMMARY.md savegame to EK_0.3.0_WALK_REBUILT_20261213_193944.rws and exit_met true",
+   "next": "Dispatch tick autodeploys ArchBig (sole STALE_WALK), autocards to pre_human, and walk_look rebuilds EK_0.3.0_WALK_REBUILT_20261214_R2",
+   "ruled_out": "road back (0 mod faults, 0 undecided bars, 68/68 count); Ignition a7bd2998a2 does not affect EK build_match",
+   "ts": "2026-12-14T13:43:56Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -999,7 +1000,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 995,
+  "events": 996,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2638,7 +2639,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T13:30:15Z",
+   "last": "2026-12-14T13:43:56Z",
    "lease": "run-1797254928",
    "released": false,
    "token": 53
@@ -2702,6 +2703,7 @@
    "HOLDER.run-1797230317",
    "HOLDER.run-1797238260",
    "HOLDER.run-1797245559",
+   "HOLDER.run-1797254928",
    "JUDGE.judge-1794890427",
    "JUDGE.judge-1795437145",
    "JUDGE.judge-1795662842",

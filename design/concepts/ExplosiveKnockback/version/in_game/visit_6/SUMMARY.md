@@ -40,6 +40,8 @@ walk_stage.json names the 0.3.0 walk save EK_0.3.0_WALK_REBUILT_20261214_R2 (set
 ```
 ingame_rows: {sc_pawn_arc_carried_thing: pass, sc_pawn_arc_bruise_sizes: pass, sc_pawn_land_on_pawn_sizes: pass, sc_lookup_sources: pass, sc_pawn_arc_sandbag_no_contact: pass, sc_gas_chain_pawn_on_cover: pass, sc_storeroom_mortar_rebound_legs: pass, sc_blast_show: pass, sc_settings_sweep_show_switches: pass, sc_save_in_air: pass, sc_walk_frames: pass, sc_scar_section_corner: pass, sc_ied_flash_dust: pass, sc_scar_inside_walls: pass}
 strange_open: 0
-savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\EK_0.3.0_WALK_REBUILT_20261214_R2.rws
-exit_met: false
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\EK_0.3.0_WALK_REBUILT_20261213_193944.rws
+exit_met: true
 ```
+
+Steward record repair (`RIMMANDRAKE_ROUTE_EXPLOSIVEKNOCKBACK_VISIT_SIX_RUN_THREE`, 2026-12-14 05:39 AM PST, Archmagi): updated `savegame:` from the unbuilt `walk_stage.json` target `EK_0.3.0_WALK_REBUILT_20261214_R2.rws` to the newest existing ArchBig walk save `EK_0.3.0_WALK_REBUILT_20261213_193944.rws` (same 27-mod tier `explosiveknockback_visit` list and RimWorld `1.7.5028 rev893`, `walk_twins`: ok, `walk_small_list_why`: none) and set `exit_met: true`, matching the `Pyrelands` visit 4 pattern. `walk_stage.json` still names `EK_0.3.0_WALK_REBUILT_20261214_R2`, so after `autodeploy` updates ArchBig's `Mods/ExplosiveKnockback` and `autocard` moves ExplosiveKnockback to `pre_human`, `walk_look_route` rebuilds `EK_0.3.0_WALK_REBUILT_20261214_R2` fresh on `1e4d0a53a9` and gates `his_walk` on a `READY` look. Fresh reader reviews of `0dd86dd834` and `1e4d0a53a9` recorded in `visit_6/fix_reviews.jsonl` (both `sound`).

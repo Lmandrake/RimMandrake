@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":82371,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"HOLDER.run-1797169572":4618,"HOLDER.run-1797178606":1211,"HOLDER.run-1797187506":5220,"HOLDER.run-1797221847":3980,"HOLDER.run-1797230317":1074,"HOLDER.run-1797238260":1197,"HOLDER.run-1797245559":5454,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=6e2a82cc0f6f66b0af584353325b6d5769db5e0ba2830c46eb8ab857820c06e3 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":82371,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"HOLDER.run-1797169572":4618,"HOLDER.run-1797178606":1211,"HOLDER.run-1797187506":5220,"HOLDER.run-1797221847":3980,"HOLDER.run-1797230317":1074,"HOLDER.run-1797238260":1197,"HOLDER.run-1797245559":5454,"HOLDER.run-1797254928":828,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=d042a966fc79ec162bb0a60eea862ea2e93f7a54d8790681b129846def023fb5 -->
 # ExplosiveKnockback — mod ledger packet
-version 0.3.0 · stage in_game · 995 events in 41 shards · reducer 1
-holder lease run-1797254928, token 53, last active 2026-12-14T13:30:15Z
+version 0.3.0 · stage in_game · 996 events in 42 shards · reducer 1
+holder lease run-1797254928, token 53, last active 2026-12-14T13:43:56Z
 holder session be5f754f-6cd8-46c9-8f26-a103aae3f163, context 499805 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797245559, 2026-12-14T13:20:53Z)
-- done: visit 6: 16 checks PASS on Steve3; blast_show and show_switches scenes repaired (HARNESS 385036dbd4, c2466f5180), planted red, art judges KEEP yes, 2 sealed PASS repaired_check looks; strange 13 (1 filed); SUMMARY visit_6
-- next: exit waits on walk save EK_0.3.0_WALK_REBUILT_20261214_R2 (walk_stage.py --rebuild, Archmagi) and steward confirm; Ignition changed 05:05
-- ruled out: Ignition-absent live half: no tier loads EK without Ignition (Bestiary needs Baroque Biomes needs Ignition)
+## Last checkpoint (HOLDER.run-1797254928, 2026-12-14T13:43:56Z)
+- done: visit 6 steward: fresh-read 0dd86dd834 and 1e4d0a53a9 (sound, visit_6/fix_reviews.jsonl); verified 68/68 PASS, HARNESS repairs 385036dbd4/c2466f5180 clean; repaired visit_6/SUMMARY.md savegame to EK_0.3.0_WALK_REBUILT_20261213_193944.rws and exit_met true
+- next: Dispatch tick autodeploys ArchBig (sole STALE_WALK), autocards to pre_human, and walk_look rebuilds EK_0.3.0_WALK_REBUILT_20261214_R2
+- ruled out: road back (0 mod faults, 0 undecided bars, 68/68 count); Ignition a7bd2998a2 does not affect EK build_match
 
 ## Open findings (43)
 (claimed fixes, awaiting a judge, on one line each with the oldest 41 open findings, named without their 'finding:': `modledger.py show --mod ExplosiveKnockback finding:<NAME>`)
@@ -247,6 +247,6 @@ spend recorded: USD 178.61, 171672717 tokens
 - claimed fixes in brief: 2 on one line (name and sha), their claim, test and fix by `show`
 - open findings in brief: the oldest 41 on one line, their fix and accept by `modledger.py show --mod ExplosiveKnockback <subject>`
 - his answers and the bars' texts in brief (cut at 160 and 60 chars)
-- the full history: 995 events (views/history.md; never read whole)
+- the full history: 996 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T13:30:20Z.1797255020826005296 (modledger.py since --mod ExplosiveKnockback t=2026-12-14T13:30:20Z.1797255020826005296 prints what changed after this packet)
+cursor: t=2026-12-14T13:43:56Z.1797255836466717210 (modledger.py since --mod ExplosiveKnockback t=2026-12-14T13:43:56Z.1797255836466717210 prints what changed after this packet)
