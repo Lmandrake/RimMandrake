@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_agy_prompt_fits_argv.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/agy_transport.py",
+    "src/RimMandrake/rimflow/run_gemini_job.py",
+    "src/RimMandrake/rimflow/gemini_lane.py"
+  ]
+}

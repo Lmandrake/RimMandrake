@@ -171,7 +171,9 @@ def _call_provider(provider, cal, out_path, model=None, runner=subprocess.run, c
         elif provider == "gemini":
             use_model = model or DEFAULT_MODELS["gemini"]
             exe = shutil.which("agy") or os.path.expanduser("~/.local/bin/agy")
-            cmd = [exe, "--print", inlined_prompt(cal), "--model", use_model, "--disable-slash-commands",
+            import agy_transport
+            cmd = [exe, "--print", agy_transport.prompt_argument(inlined_prompt(cal), tmp), "--model", use_model,
+                   "--disable-slash-commands",
                    "--output-format", "text", "--dangerously-skip-permissions"]
             cwd = tmp
         elif provider == "claude":

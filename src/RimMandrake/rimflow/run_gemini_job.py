@@ -21,6 +21,7 @@ import time
 
 from job_clone_return import WHOLE_JOB_HANG_S, finish_job, working_directory
 import codex_lane as CL  # noqa: E402
+import agy_transport as AT  # noqa: E402
 import gemini_lane as GL  # noqa: E402
 
 AGY = os.path.expanduser("~/.local/bin/agy")
@@ -120,7 +121,8 @@ def run_rounds(job, clone, model):
         with open(os.path.join(job, "round_%d.answer.md" % rnd), "w", encoding="utf-8") as out, \
                 open(os.path.join(job, "round_%d.err.log" % rnd), "w", encoding="utf-8") as err:
             try:
-                rc = subprocess.run([AGY, "--print", prompt, "--model", model, "--dangerously-skip-permissions"],
+                rc = subprocess.run([AGY, "--print", AT.prompt_argument(prompt, job), "--model", model,
+                                     "--dangerously-skip-permissions"],
                                     cwd=clone, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                                     timeout=remaining).returncode
             except subprocess.TimeoutExpired:

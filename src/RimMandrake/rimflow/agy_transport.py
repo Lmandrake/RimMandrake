@@ -7,7 +7,30 @@ def local_agy():
     return shutil.which("agy") or next((p for p in [os.path.expanduser("~/.local/bin/agy")] if os.path.exists(p)), None)
 
 
-def agy_args(prompt, model, resume=None):
+# danger=Linux refuses one argv string of 131072 bytes or more (MAX_ARG_STRLEN) and agy reads no prompt from stdin;
+# evidence=FlowWorks's 166,836-byte fix brief ended every start `[Errno 7] Argument list too long` (2026-12-14), the
+# third caller of this class after detached_helper.ARG_BRIEF_MAX and role_launch. It ends no work: a longer prompt goes
+# to a file and the argument names the file.
+ARG_PROMPT_MAX = 100_000
+PROMPT_FILE = "agy_prompt_whole.md"
+
+
+def prompt_argument(prompt, folder, name=PROMPT_FILE):
+    """-> the string that rides agy's one prompt argument. A prompt under ARG_PROMPT_MAX bytes rides whole. A longer
+    one is written whole to <folder>/<name>, and the argument tells the model to read that file first."""
+    if len(prompt.encode("utf-8")) < ARG_PROMPT_MAX:
+        return prompt
+    path = os.path.join(os.path.abspath(folder), name)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(prompt)
+    return ("Your whole brief is in one file, because it is too long for this line: %s\n"
+            "Read that file completely before any other act, in parts if your reader cuts a long file, to its last "
+            "line. Then do what the file says. The file is your brief; this line only points at it." % path)
+
+
+def agy_args(prompt, model, resume=None, folder=None):
+    if folder is not None:
+        prompt = prompt_argument(prompt, folder)
     args = ["--print=" + prompt, "--model", model, "--output-format", "json", "--dangerously-skip-permissions"]
     return args + (["--conversation", resume] if resume else [])
 

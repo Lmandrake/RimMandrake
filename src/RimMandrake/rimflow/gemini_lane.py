@@ -736,7 +736,9 @@ def run(clone, prompt, model, job, effect, *, effort=None, runner=subprocess.run
                                                    alarm_fn=alarm_fn, force_kind="canary_failed")
                 return dict(record, state="void", why="canary failed: " + why, canary=canary_res,
                             **({"route_down": True} if marked else {}))
-        argv = [agy_exe(), "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
+        import agy_transport as AT
+        argv = [agy_exe(), "--print", AT.prompt_argument(prompt, job or clone), "--model", model,
+                "--dangerously-skip-permissions"]
         try:
             result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                             timeout=RUN_HANG_S)
