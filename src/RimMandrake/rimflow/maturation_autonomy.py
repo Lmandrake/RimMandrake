@@ -1238,8 +1238,14 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
             if row["aut"] == "autowalklook" and _walk_look_unit_holds(row, s, root, fx):
                 continue
             x = (s.get("steward") or {}).get(row["steward_key"])     # _walk_look_unit_holds may drop a wait's entry
+            # a walk look that failed is looked at again once the tick's pipeline code changed since (the fix of a
+            # pipeline fault may have landed, as _retriable reads a failed launch), before any form repair run
+            # (RIMMANDRAKE_NO_SECOND_WALK_LOOK_OF_A_MOD_WHILE_THE: Ignition waited 65 min and two repair runs on a
+            # fault b9fae97bfb had fixed on main)
+            fresh = row["aut"] == "autowalklook" and MD.code_changed(cfg, x or {})
             if x and not (x.get("failed") and (wait_refusal(x.get("failed"))
-                                               or (transient(x.get("failed")) and tries_left(cfg, row["mod"], x.get("tries"))))):
+                                               or ((transient(x.get("failed")) or fresh)
+                                                   and tries_left(cfg, row["mod"], x.get("tries"))))):
                 row.update(decision="launch_failed", aut=None,
                            why=({"autolock": "the pipeline's 0.1.0 lock of %s was tried (%s) and VERSION.json still "
                                              "reads unlocked; ",
@@ -1979,7 +1985,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         return
     if stage == "his_walk":
         _walk_owed(root, row, ver, fx_walk_owed)
-        if walk_look_route(root, row, ver, fx_walk_look):      # the look is owed before any walk is offered
+        if walk_look_route(root, row, ver, fx_walk_look, s=s, f=f):      # the look is owed before any walk is offered
             row["why"] = "%s; the walk is not offered to him until the look reads READY (the stage stays)" % row["why"]
             return
         try:
@@ -2089,7 +2095,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
                      "%s's walk config does not read as walk_stage.py needs it (%s); a steward run writes it" % (mod, err),
                      WALK_CONFIG_TASK % {"mod": mod, "err": err})
             return
-        if walk_look_route(root, row, ver, fx_walk_look):
+        if walk_look_route(root, row, ver, fx_walk_look, s=s, f=f):
             return
         _autocard(row, ver, stage, stage, "his_walk", "the walk was staged and a fresh judge's look reads READY on the "
                   "build of now")
@@ -2214,11 +2220,35 @@ WALK_FAULTS_TASK = (
     "with the tile and what it shows in a named item caused by this item, and change nothing for it.\n\nThe faults:\n%(lines)s")
 
 
-def walk_look_route(root, row, ver, fx_walk_look=None):
+def _faults_run_live(s, f, rec, lines):
+    """-> ((unit, item), None) while the fix run of a NOT READY look (its walk_look_faults steward entry, keyed on the
+    look's build and lines) is live or queued for room; (None, why) when the live runs cannot be read and such a run is
+    booked; (None, None) when none runs. Read as _gate reads a run of its key: the unit among the mod's live units, or a
+    whole job live or queued by its item or unit."""
+    suffix = "|walk_look_faults|%s" % _h([rec.get("build")] + list(lines))
+    for k, x in sorted((s or {}).get("steward", {}).items()):
+        if not (k.endswith(suffix) and isinstance(x, dict)) or (x.get("failed") and not x.get("unit")):
+            continue
+        unit, item, f = x.get("unit"), x.get("item"), f or {}
+        if not isinstance(f.get("live_units"), list):
+            return None, "the live runs could not be read, and the fix run %s of the look is booked" % (unit or item)
+        if unit and unit in f["live_units"]:
+            return (unit, item), None
+        for e in list(f.get("whole_live") or []) + list(f.get("whole_queued") or []):
+            if isinstance(e, dict) and ((item and e.get("item") == item) or (unit and e.get("unit") == unit)):
+                return (e.get("unit") or unit or item, item), None
+    return None, None
+
+
+def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
     """At the Walk brief stage (its card's exit) and at his_walk: -> True when the walk look decides the row. A READY
     record on the build of now decides nothing (False). A NOT READY record on the build of now is one steward run on its
-    faults (kind walk_look_faults); any other state (no record, another build, COULD NOT LOOK) is the act autowalklook,
-    keyed on the build, which starts the walk-look unit on a free game. A build that cannot be read is a wait."""
+    faults (kind walk_look_faults); a NOT READY record of another build while that fix run is live (or queued, or the
+    live runs cannot be read) is a wait on it: a commit that is not the fix changes the build too, and a look then can
+    only find the same faults (RIMMANDRAKE_NO_SECOND_WALK_LOOK_OF_A_MOD_WHILE_THE: FlowWorks 2026-12-13 10:15 PM PST,
+    a second look on Steve2 while the fix run of the first ran). Any other state (no record, another build, COULD NOT
+    LOOK) is the act autowalklook, keyed on the build, which starts the walk-look unit on a free game. A build that
+    cannot be read is a wait."""
     mod, stage = row["mod"], row.get("stage")
     try:
         wl = (fx_walk_look or (lambda m: M.walk_look_read(root, m)))(mod)
@@ -2241,6 +2271,15 @@ def walk_look_route(root, row, ver, fx_walk_look=None):
                  WALK_FAULTS_TASK % {"mod": mod, "path": wl.get("path"), "captures": rec.get("captures"),
                                      "game": rec.get("game"), "lines": "\n".join("- %s" % x for x in lines)})
         return True
+    if wl.get("state") == "NOT READY" and rec.get("build"):
+        who, unread = _faults_run_live(s, f, rec, wl.get("lines") or [])
+        if who or unread:
+            row.update(decision="live" if who else "launch_wait", aut=None, waits_on=who[0] if who else None,
+                       why="the walk look of %s waits: %s; the look of build %s read NOT READY and a look before its fix "
+                           "lands finds the same faults" % (
+                           mod, "the fix run %s (%s) of that look is live" % who if who else unread,
+                           str(rec["build"])[:12]))
+            return True
     row.update(aut="autowalklook", decision="autowalklook", need=None, walk_look_build=bn,
                steward_key="%s|%s|autowalklook|%s" % (ver, stage, bn),
                why="%s; the pipeline stages the walk on a free game and a fresh judge looks at every station "
@@ -2343,7 +2382,8 @@ def walk_look_launch(cfg, st, rows, row, now, fx=None):
                    % (mod, text))
         return
     s.setdefault("steward", {})[key] = {"item": None, "unit": unit, "at": now, "failed": None if unit else text,
-                                        "landed": None, "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
+                                        "landed": None, "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1,
+                                        **({"code": cfg["_code"]} if cfg.get("_code") else {})}
     if unit:
         s["walk_look_unit"] = {"unit": unit, "game": game, "key": key, "at": now}
     row.update(decision="live" if unit else "launch_failed", aut=None, waits_on=unit, game=game,

@@ -81,6 +81,21 @@ is named at the end of this section.
   (kind `walk_look_faults`) whose brief names each fault line, the record and the capture folder; the stage does not
   move. A fix changes the build, so the next tick looks again. A COULD NOT LOOK record on the build of now is the act's
   failure: tried again only when its text is transient, else the row reads `launch_failed` with its why.
+- **no-second-look-while-the-fix-run-of-the-look-is-live.** A NOT READY record of a build that is not the build of now
+  starts no look while the fix run of that record (its `walk_look_faults` steward entry, keyed on the record's build
+  and lines) is live: its unit among the mod's live units, or a whole job live or queued by its item or unit. The row
+  reads `live` on that run, or `launch_wait` when the live runs cannot be read. A commit that is not the fix also
+  changes the build, and a look then can only find the same faults (FlowWorks, 2026-12-13 10:15 PM PST: a second look
+  on Steve2 on build 13792a4b, changed only by another run's walk-config commit 31416c8227, while the fix run
+  `rm-gemini-job-eebdd40b…` of the first look ran). A fix run that ended with no change of the build starts no look:
+  the record is NOT READY on the build of now, so the row is the faults' steward key, which the gate reads spent.
+- **a-failed-look-is-tried-again-on-changed-pipeline-code.** The act's booking names the pipeline code the tick ran
+  (`code`, the rimflow tree of `maturation_dispatch.pipeline_code`). A look that failed (COULD NOT LOOK or a failed
+  start) is the act again, never `launch_failed` and so never a form repair run, once the tick's code differs from the
+  booked code, under `launch_tries`: the rule `_retriable` applies to every failed launch. This reads "the code
+  changed since", not "the code holds this fault's fix": a fix outside `src/RimMandrake/rimflow` (walk_stage.py) is
+  not seen by it (Ignition, 2026-12-13: two Gemini repair runs and about 65 min on the fault "no python.exe on PATH",
+  which b9fae97bfb had fixed in rimflow).
 - **a-ready-look-completes-the-card.** With a READY record on the build of now, the tick completes the Walk brief card
   and moves the mod to `his_walk` (`autocard`), as before this page.
 - **a-mod-at-his-walk-is-owed-the-look-first.** At `his_walk` with no READY record on the build of now, the row is the

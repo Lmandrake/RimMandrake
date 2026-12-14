@@ -476,6 +476,80 @@ def t_a_not_ready_look_sends_its_faults_to_the_builder():
           s)
 
 
+def t_no_second_look_while_the_fix_run_of_the_look_is_live():
+    root = fixture("fix_live", stage="his_walk")
+    lines = ["station 1: tile s01_t00: a cut cord end beside the lamp"]
+    record(root, "NOT READY", lines=lines)
+    commit(root, "the look")
+    first = route(root, stage="his_walk")
+    key = first.get("steward_key")
+    # the fix run of the look, booked as the tick books a Gemini whole job (FlowWorks, 2026-12-13 10:01 PM PST)
+    s = {"steward": {key: {"item": "FIX_ITEM", "unit": "rm-gemini-job-1", "whole_job": True, "failed": None,
+                           "tries": 1}}}
+    put(root, "design/concepts/%s/version/walk_stage.json" % MOD, dict(CONFIG, note="another run's config repair"))
+    commit(root, "a change of the build that is not the fix")
+
+    def at(f, stage="his_walk"):
+        row = {"mod": MOD, "stage": stage, "decision": "not_offline"}
+        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
+            A._route(root, {}, s, f, row, VER, lambda m: None, lambda m: True, lambda *a, **k: [],
+                     fx_walk_owed=lambda r, m: {"owed": {}, "why": []})
+        return row
+    live = at({"live_units": [], "whole_live": [{"item": "FIX_ITEM", "unit": "rm-gemini-job-1"}]})
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: a build changed by another commit while the fix run "
+          "of the NOT READY look runs starts no look; the row waits on the fix run",
+          live.get("aut") is None and live.get("decision") == "live" and live.get("waits_on") == "rm-gemini-job-1"
+          and "FIX_ITEM" in live.get("why", ""), live)
+    pre = at({"live_units": [], "whole_live": [{"unit": "rm-gemini-job-1"}]}, stage="pre_human")
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: at pre_human a fix run live as a whole job holds "
+          "the look too", pre.get("aut") is None and pre.get("decision") == "live", pre)
+    queued = at({"live_units": [], "whole_queued": [{"item": "FIX_ITEM"}]})
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: a fix run queued for room holds the look",
+          queued.get("aut") is None and queued.get("decision") == "live", queued)
+    blind = at({"live_units": None})
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: live runs that cannot be read start no look (a wait)",
+          blind.get("aut") is None and blind.get("decision") == "launch_wait", blind)
+    ended = at({"live_units": [], "whole_live": []})
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: once the fix run ended, the changed build gets its look",
+          ended.get("aut") == "autowalklook", ended)
+    root2 = fixture("fix_spent", stage="his_walk")
+    record(root2, "NOT READY", lines=lines)
+    commit(root2, "the look")
+    row = route(root2, stage="his_walk", s={"steward": {key: {"item": "FIX_ITEM", "unit": "u-ended", "tries": 1}}})
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: a fix run that ended with no change of the build starts "
+          "no look (the faults' steward key, which the gate reads spent)",
+          row.get("aut") == "steward" and row.get("steward_key") == key, row)
+
+
+def t_a_failed_look_is_tried_again_on_changed_pipeline_code():
+    root = fixture("code_retry", stage="his_walk")
+    bn = M.walk_look_build(root, MOD)[0]
+    key = "%s|his_walk|autowalklook|%s" % (VER, bn)
+    failed = ("the look reads COULD NOT LOOK; NOT READY Ignition on ArchBig: probe: no python.exe on PATH: the bridge "
+              "is reachable only from Windows Python")
+    st = {"mods": {MOD: {}}}
+    row = {"mod": MOD, "stage": "his_walk", "aut": "autowalklook", "steward_key": key}
+    A.walk_look_launch({"_code": "tree-old"}, st, [row], row, 100, {
+        "pick_game": lambda *a, **k: ("b", []), "walk_look_unit": lambda mod, game, seat: (0, "STARTED u1", "u1")})
+    check("a-failed-look-is-tried-again-on-changed-pipeline-code: the look's booking names the pipeline code it ran on",
+          st["mods"][MOD]["steward"][key].get("code") == "tree-old", st)
+    facts = {MOD: {"version": VER, "live_units": [], "ended_runs": []}}
+    fx = {"designer_state": lambda m: None, "version_locked": lambda m: True, "version_evidence": lambda m: None,
+          "open_items": lambda ids, **kw: [], "live_endings": lambda ids: {}, "version_bugs": lambda *a, **k: [],
+          "adopt_walk": lambda *a, **k: None, "walk_owed": lambda r, m: {"owed": {}, "why": []}}
+    for label, code, want_retry in (("the tick's code changed since", "tree-new", True),
+                                    ("the same code", "tree-old", False)):
+        st = {"mods": {MOD: {"steward": {key: {"item": None, "unit": "u1", "at": 90, "failed": failed,
+                                               "landed": failed, "tries": 1, "code": "tree-old"}}}}}
+        r = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
+        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
+            rows_out, launches_out = A.resolve(root, {"_code": code}, st, facts, [r], [], 100, fx)
+        ok = (MOD in launches_out and rows_out[0].get("decision") == "autowalklook") if want_retry else (
+            MOD not in launches_out and rows_out[0].get("decision") == "launch_failed")
+        check("a-failed-look-is-tried-again-on-changed-pipeline-code: %s -> look again=%s (no launch_failed, so no form "
+              "repair run)" % (label, want_retry), ok, (rows_out[0], launches_out))
+
+
 def t_a_ready_look_completes_the_card():
     root = fixture("ready")
     record(root, "READY")
@@ -672,7 +746,9 @@ def main():
              t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows,
              t_the_unit_carries_the_machine_settings, t_a_wait_refusal_on_the_walk_look_retries,
              t_a_walk_look_takes_a_freed_game_first,
-             t_a_not_ready_look_sends_its_faults_to_the_builder, t_a_ready_look_completes_the_card,
+             t_a_not_ready_look_sends_its_faults_to_the_builder,
+             t_no_second_look_while_the_fix_run_of_the_look_is_live,
+             t_a_failed_look_is_tried_again_on_changed_pipeline_code, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_a_multiline_staging_fault_still_lands_not_ready,
              t_the_pipeline_staging_keeps_the_guard)
