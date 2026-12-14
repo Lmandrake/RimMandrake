@@ -1,0 +1,7 @@
+# Installed machine redraw review data
+
+`census.final.json` names the 76 actual WreckedMachines grade definitions in 19 machine groups, with explicit measured runtime bindings and installed-review presentation. All four grades coexist. The verified runtime Config and imported database remain isolated in the conductor job; `RM_GAME_USERDATA` must name that captured userdata directory when rebuilding and checking the sheet. Source XML alone predates the loaded route patches.
+
+`runtime_bindings.json` records actual post-patch texture routes and installed native hashes. The retained Smelter prototype is read-only context beside Autoloom, with no extra owner decision. The Autofarmer complete references are exact alpha composites of the current shared foundation and matching grade upper, with no resampling or creative pixel changes; `reference_bindings.json` records each input/output hash. Only the actual upper is selectable for the working grades. Wrecked is already complete and receives no redundant composite.
+
+Use the existing art_sheet builder with this census and biome SUBJECTS_wreckedmachines_redraw_final. The helper clone is refused by the service guard: publish the source, sync the BENCH seat, rebuild there, and use serve_gated with complete prereview/freshness proof. Owner delivery waits for the final served-HTML interaction confirmation and HTTP/persistence/reload checks; the conductor job sheet receipt names the exact final artifacts and their hashes. No historical ruling or accepted source picture is altered by this sheet.

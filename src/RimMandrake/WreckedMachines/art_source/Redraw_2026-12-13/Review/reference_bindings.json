@@ -1,0 +1,194 @@
+[
+  {
+    "defName": "RM_WM_Autofarmer_Kludged",
+    "grade": "Kludged",
+    "facing": "south",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_south.png",
+    "sha256": "e568a7902a038e048783de99d7f76bc3fe374e3c0833adbeb56caf40ab98a120",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_south.png",
+    "base_sha256": "8863098d8526f2354e0a1666d9cffc61d0b5937a4ff73699a7442a63fa62edfd",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_south.png",
+    "upper_sha256": "ed772b52ba0c1ef5b6119248c36628fa55cc00668460b1b2d7667d1fc8e4108f",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      896,
+      384
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Kludged",
+    "grade": "Kludged",
+    "facing": "east",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_east.png",
+    "sha256": "4453f27536f2fdf9d2277c802c06a6ff5611beb3c5d2ddcef65fcf094303249f",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_east.png",
+    "base_sha256": "d79c4dc1f822cc6befdf332c609606c67666e900d16f04b42bfa7c0f9935d5af",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_east.png",
+    "upper_sha256": "6ad5501b6fedcad9e40326916099c23bdb36ab72fcfd283cf52c445e51117e9b",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      384,
+      896
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Kludged",
+    "grade": "Kludged",
+    "facing": "north",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_north.png",
+    "sha256": "f5bf79fa3050e8b84428ca63482c8a21828c7fa75c7c4c186aae5785f2da2737",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_north.png",
+    "base_sha256": "270d9503d8e6fb9976a46bb0db6b400cabe41520b7d50310256a13dae867001f",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_north.png",
+    "upper_sha256": "4a8d61b2ae323ae26b6327a0d4fadddd9afe29458595a87a478434188fe177a3",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      896,
+      384
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Kludged",
+    "grade": "Kludged",
+    "facing": "west",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_west.png",
+    "sha256": "e18c9267f24d3f3183537855db9aebac0c72465b7976585d0bfc666bffab7309",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_west.png",
+    "base_sha256": "72219558612a9d8548746e09bffe4b8948ea355d1a5e169c9668cd6eba973af9",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_west.png",
+    "upper_sha256": "e92c664a25c3b34683e073eb98c846fe4b54b114cf618e0b8f4c22dc3c38142c",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      384,
+      896
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Refurbished",
+    "grade": "Refurbished",
+    "facing": "south",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_south.png",
+    "sha256": "fdaa67c5ffbf4694f19f6f95bbcbbe43247bc86f9c0400928754508e4b01e35c",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_south.png",
+    "base_sha256": "8863098d8526f2354e0a1666d9cffc61d0b5937a4ff73699a7442a63fa62edfd",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer_south.png",
+    "upper_sha256": "51ba5f1276916b3780aa9ee6e681634f7b8b345409591a4b4b2f3bfa2412c4be",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      896,
+      384
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Refurbished",
+    "grade": "Refurbished",
+    "facing": "east",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_east.png",
+    "sha256": "1492e9af7fcffdf6df8ef2b2ee0248e834ef64ebcbefba287c94af68e82a38bc",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_east.png",
+    "base_sha256": "d79c4dc1f822cc6befdf332c609606c67666e900d16f04b42bfa7c0f9935d5af",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer_east.png",
+    "upper_sha256": "faab11172b3315d64df670cf32a329495501e31cc53811a125e6fb709c690b9b",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      384,
+      896
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Refurbished",
+    "grade": "Refurbished",
+    "facing": "north",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_north.png",
+    "sha256": "3ca29320fb0e7d365fdfe262d2759c203b6d35b2710ac9b636b0cd6edbf3882a",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_north.png",
+    "base_sha256": "270d9503d8e6fb9976a46bb0db6b400cabe41520b7d50310256a13dae867001f",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer_north.png",
+    "upper_sha256": "5e8055b64a4ca655e68711ad5c3d80b0de482d0e724df9de1b79025b70f772da",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      896,
+      384
+    ]
+  },
+  {
+    "defName": "RM_WM_Autofarmer_Refurbished",
+    "grade": "Refurbished",
+    "facing": "west",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_west.png",
+    "sha256": "cf681ac05f643fe806284b0119dbbb4600288fc4c384f0ef2bf096082d92cb0c",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_west.png",
+    "base_sha256": "72219558612a9d8548746e09bffe4b8948ea355d1a5e169c9668cd6eba973af9",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer_west.png",
+    "upper_sha256": "14a028756702a55510933bef8ed03dc16b20b31478d22d19b9a2b1b43a299666",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      384,
+      896
+    ]
+  },
+  {
+    "defName": "VFEFactory_Autofarmer",
+    "grade": "Original",
+    "facing": "south",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_south.png",
+    "sha256": "49eda2cf11cd22e9e86694067a72e8409b65a6579b0c2bad63e918865bfd7a2f",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_south.png",
+    "base_sha256": "8863098d8526f2354e0a1666d9cffc61d0b5937a4ff73699a7442a63fa62edfd",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer_south.png",
+    "upper_sha256": "61f55c5f0ee6cdb542f4639dfbcd2d4c25eb0e963b5eda283490eed104f90f37",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      896,
+      384
+    ]
+  },
+  {
+    "defName": "VFEFactory_Autofarmer",
+    "grade": "Original",
+    "facing": "east",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_east.png",
+    "sha256": "488f0f376781259543ddcd7c5e0c2141ab879af718210b4a91e8a527805b8acb",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_east.png",
+    "base_sha256": "d79c4dc1f822cc6befdf332c609606c67666e900d16f04b42bfa7c0f9935d5af",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer_east.png",
+    "upper_sha256": "7dcf111a65cf3a6ff2a410f888e5508523434f1b44a4a6ea46d5c8901e92e8d9",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      384,
+      896
+    ]
+  },
+  {
+    "defName": "VFEFactory_Autofarmer",
+    "grade": "Original",
+    "facing": "north",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_north.png",
+    "sha256": "85ff4c1a8452d0f0396308bf1ea08c2b5f3fb4be1f8493ddf103f07754ff29e7",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_north.png",
+    "base_sha256": "270d9503d8e6fb9976a46bb0db6b400cabe41520b7d50310256a13dae867001f",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer_north.png",
+    "upper_sha256": "12d8afd94faf08df313f57ccffc99c1e08269030fcec97c8767861440c699145",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      896,
+      384
+    ]
+  },
+  {
+    "defName": "VFEFactory_Autofarmer",
+    "grade": "Original",
+    "facing": "west",
+    "output": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_west.png",
+    "sha256": "8a4f98a4eefce69ab0c74b40e82dc52ab5c6cd02b23a701f919fd0d568a36fff",
+    "base": "src/RimMandrake/WreckedMachines/Textures/Things/Building/Factories/Autofarmer/AutofarmerBase_west.png",
+    "base_sha256": "72219558612a9d8548746e09bffe4b8948ea355d1a5e169c9668cd6eba973af9",
+    "upper": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer_west.png",
+    "upper_sha256": "abd7efe262ce21a7d9971bce82e16031a54f9d87db8536e054b10d11f8007a39",
+    "operation": "Exact base then alpha-over upper, no resampling, no creative pixel edits",
+    "canvas": [
+      384,
+      896
+    ]
+  }
+]

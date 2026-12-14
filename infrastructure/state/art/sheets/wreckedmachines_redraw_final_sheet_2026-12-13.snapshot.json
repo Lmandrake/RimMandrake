@@ -1,0 +1,1757 @@
+{
+ "biome": "SUBJECTS_wreckedmachines_redraw_final",
+ "built": "2026-12-13T18:56:30-0800",
+ "census": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/census.final.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "ground": {
+  "rgb": [
+   94,
+   77,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
+ "loadOrder": "explicit snapshot Config /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/userdata/Config/ModsConfig.xml: 23 active",
+ "noncanonOptions": {},
+ "rows": {
+  "PsychicEmanator": {
+   "columns": {
+    "A": {
+     "single": "0ded35df47b1961f0e5c7a6295e0c0429226929250e429b8148d2b9e2525e727"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "psychicemanator"
+  },
+  "RM_WM_Autofarmer_Kludged": {
+   "columns": {
+    "A": {
+     "east": "6ad5501b6fedcad9e40326916099c23bdb36ab72fcfd283cf52c445e51117e9b",
+     "north": "4a8d61b2ae323ae26b6327a0d4fadddd9afe29458595a87a478434188fe177a3",
+     "south": "ed772b52ba0c1ef5b6119248c36628fa55cc00668460b1b2d7667d1fc8e4108f",
+     "west": "e92c664a25c3b34683e073eb98c846fe4b54b114cf618e0b8f4c22dc3c38142c"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_autofarmer_kludged"
+  },
+  "RM_WM_Autofarmer_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "faab11172b3315d64df670cf32a329495501e31cc53811a125e6fb709c690b9b",
+     "north": "5e8055b64a4ca655e68711ad5c3d80b0de482d0e724df9de1b79025b70f772da",
+     "south": "51ba5f1276916b3780aa9ee6e681634f7b8b345409591a4b4b2f3bfa2412c4be",
+     "west": "14a028756702a55510933bef8ed03dc16b20b31478d22d19b9a2b1b43a299666"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_autofarmer_refurbished"
+  },
+  "RM_WM_Autofarmer_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "c2822ea38180d9098edd033a12b26fdf73280ec5c4f1e10010fa8cb17805950b",
+     "north": "018373898ee2e61d1902b375302d2c5035a2786335cc043da83a9b50fb63ea9c",
+     "south": "0b57a8a4898cd433dbdf69f2d816dba1350f2618e87ec22e09de31587d00c99f",
+     "west": "1809a85b2f12430ec918712f71782254ccc0d134880f927f02381fb417b7b7c5"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autofarmer/Wrecked/Autofarmer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autofarmer/Wrecked/Autofarmer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_autofarmer_wrecked"
+  },
+  "RM_WM_Autoloom_Kludged": {
+   "columns": {
+    "A": {
+     "east": "abea4b5d23875f913bf0c24ad92cf6bc5e98bf2b2e4a3ce0624dccf106ec9aa9",
+     "north": "f9ec712d804c48d1c5ec202468e27cfe27f6c5391e9519c18774666a18b3d58c",
+     "south": "efd21072cfced632a308edd6a9ccb73506b5e6e44aaac95be4bb9fe48419ac8d",
+     "west": "fe540ac98b83733394174918ccdac5e50695208861bc9690f3bef56c26091309"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autoloom/Kludged/Autoloom"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autoloom/Kludged/Autoloom",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_autoloom_kludged"
+  },
+  "RM_WM_Autoloom_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "0bb6c3421e743071c3e866fc571ea714974975938f1c1b00ca3f7eb354b2a5fe",
+     "north": "cbe8671918d8e60d40baa4f144adeceb499b178533e42431c9bd2a7dc3b217f0",
+     "south": "94e490611b03f42ea20ca6c828a23823ee69eb256dc5a8dd2a8ba3e1ea12b5e6",
+     "west": "636c52a44083a6107e8c15ec664ed53293a8317c14f24b8abc462f074cbbf457"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autoloom/Refurbished/Autoloom"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autoloom/Refurbished/Autoloom",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_autoloom_refurbished"
+  },
+  "RM_WM_Autoloom_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "d6c6224d1dd6fe09b02e033054fa0c4c6563762aa15324cffc5f0b5860d17e4f",
+     "north": "da8b248eb84687c7160af0b5212aae0f95ed010af442d828746adeee99e49bc9",
+     "south": "5a9f8c07cb40e0cc1d518f0f78c8a1a8d1d184b0d22ec736d48dfd6b7a11daf6",
+     "west": "2d0bfce6b02b947f459ea6a4c2ca9ecd0e7c55f7571c357b7025253b13c8634b"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autoloom/Wrecked/Autoloom"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autoloom/Wrecked/Autoloom",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_autoloom_wrecked"
+  },
+  "RM_WM_AutomatedAlloyForge_Kludged": {
+   "columns": {
+    "A": {
+     "east": "23d2ac52d3dc30f126182f13bccc6938475fceb101400228ed9ab30fc3ac1523",
+     "north": "70a9e18464e543bf8c16b2d9f029424c91b7e3943f1b684ad77af73076b57432",
+     "south": "2b1a9c4fd33585d2f524972c989afc335d1a6bc31e1726d4ead44a5f899261eb",
+     "west": "7c3765acef8a97fd04fc445eb6df06f9abc5e66424aa20afa550ff5c4b887eec"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedalloyforge_kludged"
+  },
+  "RM_WM_AutomatedAlloyForge_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "3bd9a6651534019567ed4b2a3bc05cd428f8f673cb28ba0ce86a8b8a8e7f0a11",
+     "north": "c3a629b6c1c2572a1aa1b0d9a44d1c94996fcf53865f92e0b84aba6e6ce370a5",
+     "south": "500c40488cdec1b220f8d6b77318f295243d7091b00c6e0a87a2471bc53fc56c",
+     "west": "4a11ea064675f5fba7922007173a769e59d73ce0c23e3a6d042b66c80df43fd9"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedalloyforge_refurbished"
+  },
+  "RM_WM_AutomatedAlloyForge_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "3bd1dcfe86f7313b03a37c58254f34160f915843a4e2af8bf0a0fce599bb3784",
+     "north": "3f257e3271f9537390aa89ab2e157cade81b2fda7d68ea37b3d009d02b6805d7",
+     "south": "6f58153e0a190f1bb51620f2fec0dcbcfbac389135da2931271ebf390f14368e",
+     "west": "dc957325b93ed7e0323f9685c36abfd38e0b7b1f25face81c1500839827eac06"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedalloyforge_wrecked"
+  },
+  "RM_WM_AutomatedAmmunitionPress_Kludged": {
+   "columns": {
+    "A": {
+     "east": "f2284522a7b75b5abb65a1af2c17cf0a3770c4bfc9e4682e400473ae78469de8",
+     "north": "e3471a49a68b289843bac9328d2c9c82960b6f6d741b0305d0a46d617272cb4f",
+     "south": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
+     "west": "3add5a04566a9029cd987e0de702f69d4a2eff248df396fd2276cf3e31369cdd"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedammunitionpress_kludged"
+  },
+  "RM_WM_AutomatedAmmunitionPress_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
+     "north": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+     "south": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
+     "west": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedammunitionpress_refurbished"
+  },
+  "RM_WM_AutomatedAmmunitionPress_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+     "north": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+     "south": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+     "west": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedammunitionpress_wrecked"
+  },
+  "RM_WM_AutomatedAssembler_Kludged": {
+   "columns": {
+    "A": {
+     "east": "cb65b92ac293a5fe5dc9494a57a8efcc4c4a482d2a9999c1b3fdb7b50d95ec2c",
+     "north": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088",
+     "south": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5",
+     "west": "d1e853e6cf83c62269c3799c1c359a1f6170f2e727e992acb74249996a258bbc"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAssembler/Kludged/AutomatedAssembler"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAssembler/Kludged/AutomatedAssembler",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedassembler_kludged"
+  },
+  "RM_WM_AutomatedAssembler_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "c6e9b415a0b4061fe245c23aca03a9f8b8440421b436ecbae76e299374c0d7e3",
+     "north": "44b718d4ce385dbf7c5be8c55c533dd7696d276622f597dc1791932227840f46",
+     "south": "06d900e5a7af0ec0e45da2a1eae1718376c434e5c2b6665156fc5ad5cff17b04",
+     "west": "94c442d08f3cbf7a9802441f3a8eafbaffe276715ddbee4e57eb80f01df5e317"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAssembler/Refurbished/AutomatedAssembler"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAssembler/Refurbished/AutomatedAssembler",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedassembler_refurbished"
+  },
+  "RM_WM_AutomatedAssembler_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "f78ff319aff879675332f9d7b011fcdaacf31243d60c8056bc4f1c4c0a57de3c",
+     "north": "819d3c1fd7330760dac39e7da1a6905614dc277c4656292ded6168a043c02ed3",
+     "south": "7f9e48aa42468e52e15938b063b7df7a79f06861fd1a31fad10906ae53d8a82c",
+     "west": "7d3989dfe4ccf1813150b5eee7206554e61c841b0a0d07b51f820322aa02b1d2"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAssembler/Wrecked/AutomatedAssembler"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAssembler/Wrecked/AutomatedAssembler",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedassembler_wrecked"
+  },
+  "RM_WM_AutomatedBiofuelRefinery_Kludged": {
+   "columns": {
+    "A": {
+     "east": "3b4b894edc8269affc2099da4cdee9b1c572e0501c83dcabb60d131f51656c9d",
+     "north": "2149d30ad4520834a9db1c12deba065e90790c1ca26a7263b26a458656509ec0",
+     "south": "6c3876eb97609e004ee677e0e80a41c4a7438c3d30d700c45936a674d4d5980b",
+     "west": "88f4ca853ba1968648aa1ecb2197c0a982701484ee03d3ecc4ff08a6c4217bba"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedbiofuelrefinery_kludged"
+  },
+  "RM_WM_AutomatedBiofuelRefinery_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "41f2dedcf4ccf80c4c84062ccccb20a7ae763c7f0203e16a16ead9bd666b8489",
+     "north": "557ef0b016babc7e5093e938501503667d90ed12341b2a5ab9081b72da754ab3",
+     "south": "ad24330a72b8d89c12406ca0150f9e9f4b6887036565adf2f1849021c8d0f09c",
+     "west": "97222d375620b0217a2f5bd31f9e99ce4eef786a566d3178241bf447befa24d3"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedbiofuelrefinery_refurbished"
+  },
+  "RM_WM_AutomatedBiofuelRefinery_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "f8e49cd768b75d9e294ac8676cfb132fc1d35769005efc74f29e08324aeb227a",
+     "north": "f20a295cc6887de9202dcccedf6651542208ec6c62868cb6bce58943b30319c9",
+     "south": "1116f404fe437ce25bb99e33401fa1e135e553ae221c154692437ebea1d03bdf",
+     "west": "2c833898a5f6c3d80f8d0a026496131637692a0c56790f262c093c60c8fe2896"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedbiofuelrefinery_wrecked"
+  },
+  "RM_WM_AutomatedCannery_Kludged": {
+   "columns": {
+    "A": {
+     "east": "72b092d59cf3af4353020c7051d667da539d59599b7a9dea85239a1eb88fe599",
+     "north": "e0741c7e81b9ce072e79f0d3892332f67e814b2277212d3af9c4ee36a546687a",
+     "south": "a36f8cbb54d04abf41ec428ce30b083ec5f18b8c2233a43e9d06b9b816a24955",
+     "west": "7af648a2a060ed0120e6e5338e06d69fd008da369c79e496c652cfaacc192765"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedCannery/Kludged/AutomatedCannery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedCannery/Kludged/AutomatedCannery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedcannery_kludged"
+  },
+  "RM_WM_AutomatedCannery_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "1b3c34241ce724019b8a81b4c47890325b9dfc42ea84a53eaeefc82c560520e2",
+     "north": "85c731809bd831006e240bee2088f6e03fcffa765ee843f58698ebb6fddffa5b",
+     "south": "560b7f20965957a0ef04891b0259e2c7d8a6c7c6a50fccc4b2e780fe6aee282c",
+     "west": "962250b72fffb1fef18c806ffcfbf7353032419101d227a35cef334162ee5b8c"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedCannery/Refurbished/AutomatedCannery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedCannery/Refurbished/AutomatedCannery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedcannery_refurbished"
+  },
+  "RM_WM_AutomatedCannery_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "e95495e13ddbc90fdb8bc2f1eed535dcb151daf4e777c2ff4766ef7e17a81fc2",
+     "north": "818b7ea30e7972dfedbe4edc705b6a4ed44051c4610fd64400978b1786479f64",
+     "south": "4e926bfcfc25e02438abc7d5298493ab1e21c8f9b360f5c68d6b7cfc43b2f9be",
+     "west": "0ca0ff3ab4e8140058798f16a0a9abc032212817eb5b02c573d18bb04e6f5bd7"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedCannery/Wrecked/AutomatedCannery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedCannery/Wrecked/AutomatedCannery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedcannery_wrecked"
+  },
+  "RM_WM_AutomatedCrematorium_Kludged": {
+   "columns": {
+    "A": {
+     "east": "c8054c9eba8f20ba16a3479b0e4c28e71a87589b0a8742ea55bb0d1f0a0fcf9c",
+     "north": "5262847edff5599dbbb5894b22324e6d1ceb9d79620c15f0e7a2f2c710f2fa26",
+     "south": "f5d519edca527807b9f400011ab55b21680f001285d34908a5158e34161f43b2",
+     "west": "e35c2e5bc9fe9e41d9c3d85cb4c6483d7638d8ba1e7e666d1dca34f238b47123"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedcrematorium_kludged"
+  },
+  "RM_WM_AutomatedCrematorium_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "00a3822955b2c8030c974b67e434e93121061a6a5a41c04ff87946ce2837602a",
+     "north": "3a30b42189bd2535c020ebb3f801339dda83dd2839f4b39226a3ee99af72d2d1",
+     "south": "ff6ce80e343ba959fd901dc15a9f963c3ff9124caa107d077c938f9c4b7b989a",
+     "west": "cbacbf2d9bca0ee4ea05c0fe1e7b31b640d3c244bab9c5d621ad436dcf06a16d"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedcrematorium_refurbished"
+  },
+  "RM_WM_AutomatedCrematorium_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "1987afe01d093ce6522a84dce8d905256ce53cc61d2e23cd5d83619a9046d646",
+     "north": "99e8acaa50cf3f250bf6cce5fbdd9f8f3dd9e12770662fc48b7e57be05b21a26",
+     "south": "b38b172a3f45eb1f0f51f628be3670cf1d73645b0bbd60e2494736fb9d7a16da",
+     "west": "33f99b686a0202e2efffd5270d3d8c375ccfdc4c07bf979b72ebfa95b70f16bb"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedcrematorium_wrecked"
+  },
+  "RM_WM_AutomatedDistillery_Kludged": {
+   "columns": {
+    "A": {
+     "east": "da3e7f3aafe5c4697ff5f7a1309ee5df7afe2afe7b22db14d84f3fe578bc904d",
+     "north": "7ea295674194f21030ecbb1e3ea414825b30861d493d68923ae85b145164c595",
+     "south": "b46f05e6ed89370f891303d4b7f624b764da28c614bf643b72f94254ddb1d91c",
+     "west": "aa34e57a79610f46acd79471e34d79233af18f5f48d3a6885a66dd8be34de77a"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automateddistillery_kludged"
+  },
+  "RM_WM_AutomatedDistillery_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "593644588074d6b341f1250c2568954d4c4cd91afea41d320ef6ff9fed73b102",
+     "north": "d7382a8046d0aa4f525e2be34fba188b003fbeaf85cbb3b9151efd13e80c9237",
+     "south": "2a3c3e16eef3b06303e8f1f0a4a0fee5c359a9f130056ca2666d9d9e6ee66fd8",
+     "west": "d208fc49fd48993c5a83ed1af631f4d3a407aa98335c413bd86d940f9c7062ae"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automateddistillery_refurbished"
+  },
+  "RM_WM_AutomatedDistillery_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "9767697569311b7b95294e0263d99290068070572ef4f3658d3b7397277e0cdd",
+     "north": "b276f3ce2660d2196afcec71b863cb0565e5ad5e3ae15ee02a79470db50ad321",
+     "south": "701d0e8b0f96223bad1fb920a6ddf8495d47907fd0f0ee10609127eba324ab30",
+     "west": "1af10e3349cd6f7c5231642e4ba754b603fcda4b5f3595358645a435fd0fc1b8"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automateddistillery_wrecked"
+  },
+  "RM_WM_AutomatedDrillPlatform_Kludged": {
+   "columns": {
+    "A": {
+     "east": "61b95323647e3cfbc1514e992975bbf850f5fed93b642b2a3086faa4f89ebca9",
+     "north": "d90cc7e44ffef7dbdd3a815e9df24fbe5832aba22c92355ad0f1d237dbb4ad8b",
+     "south": "3620913398ce02bcce6cdd4db65b5eca299dd3b98c39543c6f954fa05b8a8f6b",
+     "west": "abb7fb8d38dafc145aa22f8809ede2f23bf7e927b7d74e8f9ccdbaf9c84e612f"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automateddrillplatform_kludged"
+  },
+  "RM_WM_AutomatedDrillPlatform_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "8fbf579c8869471d82446a90684c9042d7240a9452f5843871629289f8174e40",
+     "north": "cfc2d8726f2ba3f3fa3aeb591f456564ef936f2740b4fad0957dfbbd524c3373",
+     "south": "9254cc15d213dc081990d20474a10d4fe4882147b18d1272c97c7b50eec7fab2",
+     "west": "b88a18533a3efd0dd9ff0b192b33a5087df05dc165597da55b837b2b37f393e9"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automateddrillplatform_refurbished"
+  },
+  "RM_WM_AutomatedDrillPlatform_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "c138171916a75c23725ac49136c7ad54c1fd188b5a3fd31d4a84bbc52175e2fe",
+     "north": "c93cc24746cf9e281228077fb180515fcc0c6e1c1b10d75ebd7ae04047ceacb7",
+     "south": "44873641f1dc7b926dcbc102c150fb9999efbde6cde6adc3ef97ce6872abd1a9",
+     "west": "a5dc190e21353ec073fe049fedb55196200286c6c4a1cbda1e2e23c5296e3cc7"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automateddrillplatform_wrecked"
+  },
+  "RM_WM_AutomatedFishfarm_Kludged": {
+   "columns": {
+    "A": {
+     "east": "c5414165ee40bb650af98fb3e311a1ca8ba238a2ed87b24fdcd468cb039e2ad3",
+     "north": "e5f0fe2c2a916634a3742ec50167ca051b2f24abcd21f042d59c0348e4ae6500",
+     "south": "16ad8949b73ecfe230d67ca07e8f7914b3122518c38d45d6883df835759b87e6",
+     "west": "d18be5470c79d070f9ce8d1724fc22400642e529d0f7da072011188448efd856"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedfishfarm_kludged"
+  },
+  "RM_WM_AutomatedFishfarm_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "326d32139fb804c0242371ea1a62e2ddfbaa01ab0f1f591a95cd7e567a25dde4",
+     "north": "3022ab45420663942167711e69bd2697231b48b04215d7d8d16b12ad36061be8",
+     "south": "0192a560f66626a8ddcb8bcf23e540a15d7eed17d28e4e9a425e9b93ed2d99ca",
+     "west": "0ec896de5e39f9e336146f8088d11617ef7ff85a0e83af607a8ddceda48c08e1"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedfishfarm_refurbished"
+  },
+  "RM_WM_AutomatedFishfarm_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "645cfe20efde4bc07b08e94d191f2903fc59c21efaa68e75f11d23a1ffe5a8a0",
+     "north": "200a9ce62974467910cfee957ebea3f9b2d36a0e90f0db138d515fc1a33330d1",
+     "south": "e7b6db6c7d3ff547d0f865d916cb7f9517d95b79df34d3d5cdf3aa4035d9be03",
+     "west": "ddc1f0d8b09a1f44ce9aaf706aec3412c28835e9af0a3cc12b7e99eae4f45def"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedfishfarm_wrecked"
+  },
+  "RM_WM_AutomatedMachiningBay_Kludged": {
+   "columns": {
+    "A": {
+     "east": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c",
+     "north": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad",
+     "south": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919",
+     "west": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmachiningbay_kludged"
+  },
+  "RM_WM_AutomatedMachiningBay_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "bbe3cad9fedcb0083f96d3d4ae1f0cb35a74327fe3a48450a8c52832123e664d",
+     "north": "a508f90a6af24e25469194f524edd14d165db77421c6ddc8b646de3890bf5dbf",
+     "south": "049676a4ed9eefe8c7a9f0fd2bf40d5cc366e886ea817da21c380f7f69bd44ef",
+     "west": "58414c8a6c54c4670ccdd40fffbe02a6d949142d7f9a70d414f94e022f395fee"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmachiningbay_refurbished"
+  },
+  "RM_WM_AutomatedMachiningBay_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841",
+     "north": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372",
+     "south": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff",
+     "west": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmachiningbay_wrecked"
+  },
+  "RM_WM_AutomatedMasonrySaw_Kludged": {
+   "columns": {
+    "A": {
+     "east": "5672245cb33c42c0e2bb51a62709636167a8a2f3cda2e4750c75767c0b74377d",
+     "north": "5b038f146e00fa652ff2e3a8c4ed9c5c11e3a517a52f3a9e3cec5241642002a4",
+     "south": "6e7af69a8d2f28392ae034dfa5dacf247a7d2e4770727445271a2c1b30da530f",
+     "west": "b454f23a35bf8b80392aa6e76bf6ce72a636306826a292dc0ff34e6d5de036ec"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmasonrysaw_kludged"
+  },
+  "RM_WM_AutomatedMasonrySaw_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "c2ea7c69840e8e8243011a1675fe89a83327a0e86e6d7d56336b2212838e4521",
+     "north": "b8448ab0413c0ce4d8e86c6260d3255f0fce31159e266ef841a132a8acc4d768",
+     "south": "71e856600bbedc8ee2087c1b7c1ad0696937a2b9799f00cee91d2ca4e51c1dd1",
+     "west": "02a6188bdef6e7bc042ed2bc51fab4766d55736f19bc43f668c775bbec53892d"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmasonrysaw_refurbished"
+  },
+  "RM_WM_AutomatedMasonrySaw_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "0d2bebfe6a061da49768750a8f45e96164a7d925c84d57a376f019fd6a498e19",
+     "north": "d4336f349adf9ed9c1732595b73502409da49857b56d82957a71d50bcce7186b",
+     "south": "dd7705fd01c615ec2a64c2446aa1f822073c292349ee99ac29a267f417288f08",
+     "west": "abef9b4bd65dc5c56fd394a912ecf60ec34eb67cfeea0cd4ebe4c1bea75e77ce"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmasonrysaw_wrecked"
+  },
+  "RM_WM_AutomatedMincer_Kludged": {
+   "columns": {
+    "A": {
+     "east": "5e036177b938ee337cdd721925538f6aa4227df42de00a8ac488a6142fb9947f",
+     "north": "613230f53915bce7f9c1d686bdea901a1eb6a235e131db3387f2efe2328dd497",
+     "south": "ada340777036a6d9fff43bca8b29699217d221bc158ee2c963909ebb2a2b04f1",
+     "west": "66b61c0f82e02355911e66d88b14e5feeb6ecee335392a34d51f969cabf1bc98"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmincer_kludged"
+  },
+  "RM_WM_AutomatedMincer_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "7c545725f9ac0050bc0109944aafb455d2404bae12ee51c5e131b691dcf21e28",
+     "north": "e686a4a5fa09bd475479fd505ef99505a06c1de4be53f3ea3bffa53601de9280",
+     "south": "750d462dc791c713ce65c5e48ae195e161f7a97f1679c41d35dd20119c89718f",
+     "west": "316a740688dc2220539a18c3458441f33e9f5995fc5db4832b75d21446abbb36"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmincer_refurbished"
+  },
+  "RM_WM_AutomatedMincer_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "9402d1c09933bef68dfe7160214fafd101f7e9a289a4e9f356987286464697bd",
+     "north": "d2b1b3af5e2616d0eff90318bcdd3e7269328557ff952a53aae75b63c068a189",
+     "south": "d21e6b076413950c5446632c522a521dd61a52254708163702c106087ff228ca",
+     "west": "b785cb448a57a6b4c970362e5b2c92378aa0359118736849f4bee3cd9bbe53f3"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_automatedmincer_wrecked"
+  },
+  "RM_WM_ConveyorOven_Kludged": {
+   "columns": {
+    "A": {
+     "east": "6e90f673c9bfe144e164f6a02b623565c0e5d54aec5261d66c6e2f548eec7012",
+     "north": "a60f858df2ebeed3b9cad3c7aac33cfc17085794dff7e8b9d8463469410cbf57",
+     "south": "c3298641f444757b2f121046bc760f1514fada767ba5459d346eb404c7ce9208",
+     "west": "a8708e10a4379b970897e4cbd3257aa28dfa7bffb3f8506a07d48b74a02288a2"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_conveyoroven_kludged"
+  },
+  "RM_WM_ConveyorOven_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "23c609ff45b777307e55e7ab1f9fbb46ea9f05e84d2d4721691784a3c1180c33",
+     "north": "372dcc6b933e10d7833475de470ad7bed6f680fc71f1a181c4d9bd655f376ef0",
+     "south": "f573cba116ef0e8f5874ddd973aadaf4badd6ea62d0e64769662ca13197d79ef",
+     "west": "2ad34ff2c171545d022cb95262f032a068fd73772ca9b02298f5628a9cceef05"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_conveyoroven_refurbished"
+  },
+  "RM_WM_ConveyorOven_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "a60e6223011b65c5bf0a799ace0a2432454e98c804c52311b1cc7a68bc080ecf",
+     "north": "0d54988658730e4368a4cf13d56414d8a7761300c8b665a405594a51f10ffa58",
+     "south": "4f801b32c50577aa2b31d33b0c55297773103934cd4d053723ca36ca95228d85",
+     "west": "7a072071d40dfed0cf8a9fdbb3dda4f8f2a9207ea6973dc7880e9ea2a77195eb"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_conveyoroven_wrecked"
+  },
+  "RM_WM_MedicineGranulator_Kludged": {
+   "columns": {
+    "A": {
+     "east": "157d7b97a806bbfc78537b3eddee69ca2954a5d785046bcfb6122e734326cb2b",
+     "north": "1f436a51e76bfcde0f7813976c8d09f2b60a5d981c2b7fd09eac3a4ac8878399",
+     "south": "a8871c3584652d7c8c37255bc29147c5fd711b8dde6a0afc99dc752b27c6e112",
+     "west": "a8309041ed71e887ba79e70eac369c71bbcdef3e9c59a5c49cf20ad7c0520485"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_medicinegranulator_kludged"
+  },
+  "RM_WM_MedicineGranulator_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "697ea26c057768fe00264e098ff8ec49e4f369d08172e272831a3daeb1bebf82",
+     "north": "e3e9f93851d36605e6f19e14b91d309e2c4f3e503ae76a2b818187a97601bd25",
+     "south": "c015398ff49365b8ee1a3568ab43ce5137cbf4a731596ef45d10d51d8751b526",
+     "west": "131ca5979103849ed14170e76e7351dd4534a4627eb08ed025bff5fdf17d0962"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_medicinegranulator_refurbished"
+  },
+  "RM_WM_MedicineGranulator_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "4dcf32ad29c1ee60d21dc3f3a4394b69eedb440597a7edb4aca5dca026dbeec0",
+     "north": "30b6e28a0163bfb5fbc60ee560ddedd319baf3a8f6744b355c1153f4bb2d43c9",
+     "south": "f65ebd5d155c9a2168455109539e129d1808e7892e5aafd3cf5ed88b5ec88e36",
+     "west": "b80a551ee8f36dc064e577260a205160b990d81d02815516fa7869462351b0ca"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_medicinegranulator_wrecked"
+  },
+  "RM_WM_NeutroamineSynthesizer_Kludged": {
+   "columns": {
+    "A": {
+     "east": "2a2a6f64b3030d08d27e0ee6825fa74db0d3602ca0fffc59e6c08d72a85777c9",
+     "north": "00529e425fafdf9c8d82324a74b2f1174e8379eb38c81d69c5471258535c4c1a",
+     "south": "7de49ace34b4e6febba88b0e3f1538d1679623a400964f31220b2166ec5f1bed",
+     "west": "73453a7f69a17df640364ae2c3e15f814ee0843a2b065a2e83f0fa9e505c8d3c"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_neutroaminesynthesizer_kludged"
+  },
+  "RM_WM_NeutroamineSynthesizer_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "1f7089108b060d016cc7f7e2de753805f00674a75ea817efa0c8a381a68962a4",
+     "north": "598b0a4bc3a89c24bd77132a7175bf2b3ffbdaf7d33d7d2598f9d8a87c800aae",
+     "south": "1bc8ecc64ba8157aa4862120c6e3776922ff24d5612afdad6867d52a31a1fd20",
+     "west": "f1abbc91cc96f01bdd47fe28979ab1a1c2a0153ff536468c3918a05db988546f"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_neutroaminesynthesizer_refurbished"
+  },
+  "RM_WM_NeutroamineSynthesizer_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "2c024b7eb05f9d7027437ef99f4555982b23c86116559882ff9cb8f29318ad9f",
+     "north": "e1378a1479a2d7edb031be93c436362c3d39cb4d211d8ff4870cd0fb3702ca2f",
+     "south": "ca786c947589a19823dc0d9b28cb00ad052096574659dbc5b6d6d8ba9a8e5e0c",
+     "west": "0fab02f4cc06e03bfed888bf4871846f7afdf21a53dc97a73f1daa58dec4b360"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_neutroaminesynthesizer_wrecked"
+  },
+  "RM_WM_PowerCell_Kludged": {
+   "columns": {
+    "A": {
+     "east": "681e91c11f91e77f81ea393282681f3333fdefb5afe4e447431b8210a19f75d5",
+     "north": "c27a819bc54922c3640ad91d9cb670218f8dc25347af9a41af144d99794e9d04",
+     "south": "c27a819bc54922c3640ad91d9cb670218f8dc25347af9a41af144d99794e9d04",
+     "west": "96fccc9a077c60a6e59e97d5d9d307c65d2af4bb47fd2304c67a93fbf8223a84"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_powercell_kludged"
+  },
+  "RM_WM_PowerCell_Refurbished": {
+   "columns": {
+    "A": {
+     "east": "5ca7cfde2f4e848cfc1321c97883314d106f05820bbe821dcbaa44d73fc2e932",
+     "north": "a8875e92daadcac14aed7a1f5f6fee2f2da548351c72c617f460d2ad746019d0",
+     "south": "a8875e92daadcac14aed7a1f5f6fee2f2da548351c72c617f460d2ad746019d0",
+     "west": "eab69fd33f80f51c53e45a13882ba8ba4b3e30f1a828c73ecd7fa93d1153d260"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_powercell_refurbished"
+  },
+  "RM_WM_PowerCell_Wrecked": {
+   "columns": {
+    "A": {
+     "east": "a1a0c044d9758f80fe976e63b422c766a35f6a597a2708c4a50caec208d7e301",
+     "north": "d55e5bed75a3fdf95ed01078537a8daee0df7621badaed103fd9bc1a51b6d83a",
+     "south": "d55e5bed75a3fdf95ed01078537a8daee0df7621badaed103fd9bc1a51b6d83a",
+     "west": "bfa63f84c6268da53ae23a187e26f5fb80b00ab7cec1d2cd3ca76a1b9671fe9f"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_powercell_wrecked"
+  },
+  "RM_WM_PsychicEmanator_Kludged": {
+   "columns": {
+    "A": {
+     "single": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_psychicemanator_kludged"
+  },
+  "RM_WM_PsychicEmanator_Refurbished": {
+   "columns": {
+    "A": {
+     "single": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_psychicemanator_refurbished"
+  },
+  "RM_WM_PsychicEmanator_Wrecked": {
+   "columns": {
+    "A": {
+     "single": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "wm_psychicemanator_wrecked"
+  },
+  "VFEFactory_Autofarmer": {
+   "columns": {
+    "A": {
+     "east": "7dcf111a65cf3a6ff2a410f888e5508523434f1b44a4a6ea46d5c8901e92e8d9",
+     "north": "12d8afd94faf08df313f57ccffc99c1e08269030fcec97c8767861440c699145",
+     "south": "61f55c5f0ee6cdb542f4639dfbcd2d4c25eb0e963b5eda283490eed104f90f37",
+     "west": "abd7efe262ce21a7d9971bce82e16031a54f9d87db8536e054b10d11f8007a39"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_autofarmer"
+  },
+  "VFEFactory_Autoloom": {
+   "columns": {
+    "A": {
+     "east": "08fa25de09cd1848834fc85f232917be95a813a80dc92bf6b2fe6301b5121b84",
+     "north": "3915a91404ff0ea3b9b2afd12978028b97243dc98bd0652818857ff952a7796d",
+     "south": "2c532f325a172ca68446615eccbdbdb6bc08bb4cb2ab9f177ca92e8a9784ef72",
+     "west": "c867737265e88d13c0fae4a37dd8bdf946cbc628962506d0535e6f7c339ce0f5"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/Autoloom/Pristine/Autoloom"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/Autoloom/Pristine/Autoloom",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_autoloom"
+  },
+  "VFEFactory_AutomatedAlloyForge": {
+   "columns": {
+    "A": {
+     "east": "af84c053a2676f3e5e124f6b792b2848c0b5860cfe96b9cb1daaa93796a4c142",
+     "north": "b2900483bc6e4eb7bf2c0cf03ca4be2827a134000407794f7857c07d8128ae5f",
+     "south": "cd37673a437d517835b496b7460b66e9ed528f5e1093e6aff568cc265bcb101b",
+     "west": "25d6a80a383cbe9a569a725b98b3284eeadf4d6ec1aaa7d27e228404d2088073"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedalloyforge"
+  },
+  "VFEFactory_AutomatedAmmunitionPress": {
+   "columns": {
+    "A": {
+     "east": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
+     "north": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
+     "south": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+     "west": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedammunitionpress"
+  },
+  "VFEFactory_AutomatedAssembler": {
+   "columns": {
+    "A": {
+     "east": "06eb0269fbe6d32c6ebc46cbd4f856f6e83fdeab25503fa7bec88f141a5eda51",
+     "north": "264e3c66417831b55c2a1743c019da82a85ffac9c27c764b5013e5025ee69351",
+     "south": "90850358187c1423e7bf2420f076d3354c69df3a96e32aff160b0349c96b3483",
+     "west": "ae168ba0205c317153dfd9e342192e7115391fc7052b2aaafa95b184ff538042"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedAssembler/Pristine/AutomatedAssembler"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedAssembler/Pristine/AutomatedAssembler",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedassembler"
+  },
+  "VFEFactory_AutomatedBiofuelRefinery": {
+   "columns": {
+    "A": {
+     "east": "74f27d0fc153c3e5b7e4c249239ad9fe805e3156b2b986c80184903407864232",
+     "north": "6a990c3e3a47d46f5ca09e632f58a7a99a153e700cbd02943492ec04b65b2d9c",
+     "south": "b83a85155f92af8067f5c085feb50ca8eea9b8c522ed1d4a3372645210fff65e",
+     "west": "7d648845905bf8d56352e04eb91d203e549692ae9e6963de4aaea46f88ae133c"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedbiofuelrefinery"
+  },
+  "VFEFactory_AutomatedCannery": {
+   "columns": {
+    "A": {
+     "east": "f4dd4edaf59aeec2d58875666f7a9ab3d35ff78855c6e78b239ef5973cb8271e",
+     "north": "54dda3246504a08b718667d46077869b0862c1e4812bd9cb35cba83018bcf1a3",
+     "south": "54527c322547de095e4fa6199373f9054e3d850954979958f64c0023e9b425fc",
+     "west": "aeb06a7e61626fc35a08a2ca9343d115ff70c09bcadc94465c1e7e449b9fe146"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedCannery/Pristine/AutomatedCannery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedCannery/Pristine/AutomatedCannery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedcannery"
+  },
+  "VFEFactory_AutomatedCrematorium": {
+   "columns": {
+    "A": {
+     "east": "b70f0d301dbb895b8cc20c4f6aa02d3ade2b58a7bab97a36b17b5d1a180b8353",
+     "north": "c42552079debbf2792e81f54caa46d6efe8ee9be24a23f5c213567a87b57ac7e",
+     "south": "daeff467da45d43ca828afc10d101f8549dbafceeb86bb1ec9e1780a919e4a38",
+     "west": "9f5eaf2c8ce6c839283e3bc8372c8325b07ccfca5d78f5cc84fa15a0b7a0c0df"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedcrematorium"
+  },
+  "VFEFactory_AutomatedDistillery": {
+   "columns": {
+    "A": {
+     "east": "a3c9f8b5cdfafaecfc3782f4c99722a5218a17558783565ebf2589a6b278982c",
+     "north": "29144c2c30cd338ba27434610d9e4daa7b3b1d5586bdba851b5bdbb1ebd56c88",
+     "south": "944c484ab9dd3bfbd4033daeeaf8c0467963bce9994cb3711bbaeb35967c176e",
+     "west": "e50157bbb1205140304578bd5c77a60f5440a8c4d5e94d1712b0f411c5ac40fd"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automateddistillery"
+  },
+  "VFEFactory_AutomatedDrillPlatform": {
+   "columns": {
+    "A": {
+     "east": "6f3f7d4affe342d52a3b2dba9ba332b35856d6a20aaa342030225c78afd34710",
+     "north": "24a494bcf37bc000a316b1f7b0b6b77491910294a85c7c3482a8b7f294e5d9c4",
+     "south": "5361521dc0fee5eaf4dcac877195f9c30960d6b5f208ebc697cf48ea7480f733",
+     "west": "82109c82fa00a3e82b7e874b293bfccd3a582f7bf7a1a179df4215670dcd29a3"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automateddrillplatform"
+  },
+  "VFEFactory_AutomatedFishfarm": {
+   "columns": {
+    "A": {
+     "east": "c073c09a3cdd0c405b7152d25e8446752a01a7719699a1cdb980660e0c0bde7a",
+     "north": "11e593576df9c88f8810971ae1e85e3c41c1b270cb7cde10f62af1de8408e2be",
+     "south": "84c6f6840b2844e439f87019ce0c0b447814cec761bf8721b476d3460c889038",
+     "west": "a2b3e00e083345c4eaba0623cc7162afca81e61e5b78bb8fcb84d6bacfe9ba51"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedfishfarm"
+  },
+  "VFEFactory_AutomatedMachiningBay": {
+   "columns": {
+    "A": {
+     "east": "630ef1a2f506ca45e6ee8dd8beab82c59e3bbbfb20c78d2c4616fce8ba40c6ce",
+     "north": "8e24f5beb55dcbbc6706bed877d9ccc1b08de0cfd3aa49ea9f1b3351dd9c83fe",
+     "south": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e",
+     "west": "3cd500ecf13386cd54fb4da0dceb7d91dad70339d65ee025ef4a5e258784f4d0"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedmachiningbay"
+  },
+  "VFEFactory_AutomatedMasonrySaw": {
+   "columns": {
+    "A": {
+     "east": "fda18883290ff5a77fd97f19a3fd01b6445ec98550eebbb9cea824677526044f",
+     "north": "6a8c9f35ebef61b872b2a62838f4c884ebc03513b83c07511701c90986920710",
+     "south": "f261f38f12b537f82bc061e463cdf74c395ce31570235a61679396d0bff2c8b0",
+     "west": "7cc7318449e49fd2e349e8d0bd6594066eef7959cc752134b0ffaa607aea0e7f"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedmasonrysaw"
+  },
+  "VFEFactory_AutomatedMincer": {
+   "columns": {
+    "A": {
+     "east": "bedfce688ad598537e7b2c9ea52a55953d9521f8cd34dc3ca6041766ec3212d2",
+     "north": "953aac866feea603053b0a71fe7dba6169f915431eff8d8da0b66976265d074a",
+     "south": "bf8b94447f36d31b9df910b3a51a4d0d1219a14d7208358a7a15008ffa08e81a",
+     "west": "89264b6a61fcf7ab6f5c7a21fdaa396b6cc45fcc9a45e31ce72d02ba191de889"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_automatedmincer"
+  },
+  "VFEFactory_ConveyorOven": {
+   "columns": {
+    "A": {
+     "east": "457bc4ca2ca9a627c396ed6390fff2c9a966ed41e25e291e482b482ac0861c04",
+     "north": "9d33da7690351b475dd5ceb360948e6847312322c86c5b35fc15eff8a669c702",
+     "south": "55f478adff128d1eca85e3fc743a83526aba869741bc038eaa007e793b3b7c39",
+     "west": "8b02e4ec9ea9c15111d8397df7b04276080196a412dc52430afa04bce2537c07"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_conveyoroven"
+  },
+  "VFEFactory_MedicineGranulator": {
+   "columns": {
+    "A": {
+     "east": "c28c55df6236ea81244832b17cd151c8d4238a52e893f204358fca274fc6ccbf",
+     "north": "0b4fac64a076a61e18f56204701cc84ee8efc217c1504c55864b47c06fc01fe6",
+     "south": "4bdccb6a14d703887ebf3f0e7623120f4dadcbd40fcb186decca8fc9d7b3ca18",
+     "west": "b6d52a92dec7d02bb56f559fec00f6f4a78d349000452bb7821a077fb7c56c35"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_medicinegranulator"
+  },
+  "VFEFactory_NeutroamineSynthesizer": {
+   "columns": {
+    "A": {
+     "east": "231c0b1a3947f79d2988a30bcef1a12c05e7d071ee8964509de506ea4e31af59",
+     "north": "8aeeff2868b14079d01ead61c03e87c3dfd4dc4bee55c5455dc8e354f95c04ab",
+     "south": "103fe4aea7b82d014e94a5430cdee80935855b9d1add93cba4961c38b2dc694e",
+     "west": "0025fd7644620cc35b75d6848b0acd25090dcde64f10c346df9761f4b2f365a2"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vfefactory_neutroaminesynthesizer"
+  },
+  "VanometricPowerCell": {
+   "columns": {
+    "A": {
+     "east": "8457758b526d06367f7b2f4ca2abb631f59d5f0fe08ed068f49aecf85bbec3cb",
+     "north": "9a5e27f36ec2bf0c32e689559c8a2584b1ddc186b6a1b92eae4809826962d917",
+     "south": "9a5e27f36ec2bf0c32e689559c8a2584b1ddc186b6a1b92eae4809826962d917",
+     "west": "725fdcd8f93a214db1a1d40fe2f80a1dd60bf37e2fb9de8ace1df11b9f17cf71"
+    }
+   },
+   "graphic_of": {
+    "A": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WreckedMachines"
+   },
+   "pools": [],
+   "res": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "vanometricpowercell"
+  }
+ },
+ "sheetId": "wreckedmachines_redraw_final_sheet_2026-12-13",
+ "snapshotId": "c9a9dec1cfe2281c"
+}

@@ -1,0 +1,4454 @@
+{
+  "schema": 1,
+  "generated": "2026-12-13T18:13:10.831954-08:00",
+  "git_head": null,
+  "biome_order": [
+    "SUBJECTS_wreckedmachines_redraw_final"
+  ],
+  "biomes": {
+    "SUBJECTS_wreckedmachines_redraw_final": {
+      "label": "WreckedMachines: installed machine grades",
+      "slug": "wreckedmachines_redraw_final",
+      "subjects": true,
+      "ground_terrain": "Soil",
+      "title": "WreckedMachines redraw \u2014 19 machines, all four grades",
+      "lead_html": "<p><b>Installed WreckedMachines redraw.</b> Look through 19 machines and 76 grade rows, grouped by machine. Wrecked, Kludged, Refurbished and Original are four stages that ship together, not competing options. Review each installed appearance and put requested revisions in its note box or request a redraw. An untouched row on your returned sheet means accepted; no accept-unchanged action is needed. Stop and resume whenever you wish.</p><p>The Smelter is retained read-only prototype context beside the Autoloom grades, not another decision. Autofarmer working grades draw a moving upper over a shared static foundation: their installed upper remains selectable, with a read-only complete resting assembly alongside it. Wrecked Autofarmer is already a complete picture. Sizes and descriptions come from the verified runtime capture of all installed redraws.</p>",
+      "rows": [
+        {
+          "key": "RM_WM_Autoloom_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autoloom \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_Autoloom_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autoloom_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autoloom_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_Autoloom",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autoloom/Wrecked/Autoloom",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_Autoloom_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_Autoloom_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_south.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "South \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_east.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "East \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_north.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "North \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_west.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "West \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            }
+          ],
+          "reference_label": "Smelter prototype \u2014 read-only context"
+        },
+        {
+          "key": "RM_WM_Autoloom_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autoloom \u2014 Kludged",
+          "defNames": [
+            "RM_WM_Autoloom_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autoloom_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autoloom_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_Autoloom",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autoloom/Kludged/Autoloom",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_Autoloom_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_Autoloom_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "South \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_east.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "East \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_north.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "North \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_west.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "West \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            }
+          ],
+          "reference_label": "Smelter prototype \u2014 read-only context"
+        },
+        {
+          "key": "RM_WM_Autoloom_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autoloom \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_Autoloom_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autoloom_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autoloom_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_Autoloom",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autoloom/Refurbished/Autoloom",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_Autoloom_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_Autoloom_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_south.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "South \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_east.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "East \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_north.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "North \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_west.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "West \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            }
+          ],
+          "reference_label": "Smelter prototype \u2014 read-only context"
+        },
+        {
+          "key": "VFEFactory_Autoloom",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autoloom \u2014 Original",
+          "defNames": [
+            "VFEFactory_Autoloom"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autoloom_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autoloom_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autoloom_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autoloom/Pristine/Autoloom",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_Autoloom"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_Autoloom; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_south.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "South \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_east.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "East \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_north.png",
+              "size": {
+                "drawSize": [
+                  4,
+                  5
+                ],
+                "footprint": [
+                  3,
+                  4
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "North \u2014 Smelter prototype, 4\u00d75 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_west.png",
+              "size": {
+                "drawSize": [
+                  5,
+                  4
+                ],
+                "footprint": [
+                  4,
+                  3
+                ],
+                "source": "Retained Smelter prototype, read-only context. Verified post-patch full runtime capture 2026-12-14T01-53-45Z: AutomatedSmelter ThingDef drawSize 4x5, footprint 3x4; east/west axes swapped. Actual retained installed pixels, no new decision."
+              },
+              "label": "West \u2014 Smelter prototype, 5\u00d74 cells \u2014 read only"
+            }
+          ],
+          "reference_label": "Smelter prototype \u2014 read-only context"
+        },
+        {
+          "key": "RM_WM_AutomatedAlloyForge_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated alloy forge \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedAlloyForge_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAlloyForge",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAlloyForge/Wrecked/AutomatedAlloyForge",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAlloyForge_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAlloyForge_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAlloyForge_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated alloy forge \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedAlloyForge_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAlloyForge",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAlloyForge/Kludged/AutomatedAlloyForge",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAlloyForge_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAlloyForge_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAlloyForge_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated alloy forge \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedAlloyForge_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAlloyForge",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAlloyForge/Refurbished/AutomatedAlloyForge",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAlloyForge_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAlloyForge_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedAlloyForge",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated alloy forge \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedAlloyForge"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAlloyForge_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAlloyForge/Pristine/AutomatedAlloyForge",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedAlloyForge"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedAlloyForge; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedDrillPlatform_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated drill platform \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedDrillPlatform_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedDrillPlatform",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedDrillPlatform_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedDrillPlatform_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedDrillPlatform_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated drill platform \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedDrillPlatform_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedDrillPlatform",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedDrillPlatform_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedDrillPlatform_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedDrillPlatform_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated drill platform \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedDrillPlatform_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedDrillPlatform",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedDrillPlatform_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedDrillPlatform_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedDrillPlatform",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated drill platform \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedDrillPlatform"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDrillPlatform_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedDrillPlatform"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedDrillPlatform; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_Autofarmer_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autofarmer \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_Autofarmer_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autofarmer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autofarmer_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_Autofarmer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autofarmer/Wrecked/Autofarmer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_Autofarmer_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_Autofarmer_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_Autofarmer_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autofarmer \u2014 Kludged",
+          "defNames": [
+            "RM_WM_Autofarmer_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autofarmer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autofarmer_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_Autofarmer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_Autofarmer_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_Autofarmer_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_south.png",
+              "size": {
+                "drawSize": [
+                  7,
+                  3
+                ],
+                "footprint": [
+                  7,
+                  3
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "South \u2014 complete resting assembly, 7\u00d73 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_east.png",
+              "size": {
+                "drawSize": [
+                  3,
+                  7
+                ],
+                "footprint": [
+                  3,
+                  7
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "East \u2014 complete resting assembly, 3\u00d77 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_north.png",
+              "size": {
+                "drawSize": [
+                  7,
+                  3
+                ],
+                "footprint": [
+                  7,
+                  3
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "North \u2014 complete resting assembly, 7\u00d73 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Kludged_complete_west.png",
+              "size": {
+                "drawSize": [
+                  3,
+                  7
+                ],
+                "footprint": [
+                  3,
+                  7
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "West \u2014 complete resting assembly, 3\u00d77 cells \u2014 read only"
+            }
+          ],
+          "graphic_labels": {
+            "WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer": {
+              "label": "INSTALLED MOVING UPPER",
+              "desc": "Selectable upper component. The read-only panels below show its complete resting assembly with the actual shared foundation."
+            }
+          },
+          "reference_label": "Complete resting assembly \u2014 read only (shared foundation + this upper)"
+        },
+        {
+          "key": "RM_WM_Autofarmer_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autofarmer \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_Autofarmer_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autofarmer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autofarmer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_Autofarmer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_Autofarmer_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_Autofarmer_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_south.png",
+              "size": {
+                "drawSize": [
+                  7,
+                  3
+                ],
+                "footprint": [
+                  7,
+                  3
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "South \u2014 complete resting assembly, 7\u00d73 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_east.png",
+              "size": {
+                "drawSize": [
+                  3,
+                  7
+                ],
+                "footprint": [
+                  3,
+                  7
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "East \u2014 complete resting assembly, 3\u00d77 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_north.png",
+              "size": {
+                "drawSize": [
+                  7,
+                  3
+                ],
+                "footprint": [
+                  7,
+                  3
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "North \u2014 complete resting assembly, 7\u00d73 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Refurbished_complete_west.png",
+              "size": {
+                "drawSize": [
+                  3,
+                  7
+                ],
+                "footprint": [
+                  3,
+                  7
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "West \u2014 complete resting assembly, 3\u00d77 cells \u2014 read only"
+            }
+          ],
+          "graphic_labels": {
+            "WreckedMachines/Factories/Autofarmer/Refurbished/Autofarmer": {
+              "label": "INSTALLED MOVING UPPER",
+              "desc": "Selectable upper component. The read-only panels below show its complete resting assembly with the actual shared foundation."
+            }
+          },
+          "reference_label": "Complete resting assembly \u2014 read only (shared foundation + this upper)"
+        },
+        {
+          "key": "VFEFactory_Autofarmer",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "autofarmer \u2014 Original",
+          "defNames": [
+            "VFEFactory_Autofarmer"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_Autofarmer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autofarmer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_Autofarmer_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_Autofarmer"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_Autofarmer; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes.",
+          "reference_textures": [
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_south.png",
+              "size": {
+                "drawSize": [
+                  7,
+                  3
+                ],
+                "footprint": [
+                  7,
+                  3
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "South \u2014 complete resting assembly, 7\u00d73 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_east.png",
+              "size": {
+                "drawSize": [
+                  3,
+                  7
+                ],
+                "footprint": [
+                  3,
+                  7
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "East \u2014 complete resting assembly, 3\u00d77 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_north.png",
+              "size": {
+                "drawSize": [
+                  7,
+                  3
+                ],
+                "footprint": [
+                  7,
+                  3
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "North \u2014 complete resting assembly, 7\u00d73 cells \u2014 read only"
+            },
+            {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/Autofarmer_Original_complete_west.png",
+              "size": {
+                "drawSize": [
+                  3,
+                  7
+                ],
+                "footprint": [
+                  3,
+                  7
+                ],
+                "source": "Autofarmer DrawAt: base graphic then matching moving upper at resting position; actual newly installed shared base and this grade upper. Source binding_metadata.json and current texture files; native128px/cell."
+              },
+              "label": "West \u2014 complete resting assembly, 3\u00d77 cells \u2014 read only"
+            }
+          ],
+          "graphic_labels": {
+            "WreckedMachines/Factories/Autofarmer/Pristine/Autofarmer": {
+              "label": "INSTALLED MOVING UPPER",
+              "desc": "Selectable upper component. The read-only panels below show its complete resting assembly with the actual shared foundation."
+            }
+          },
+          "reference_label": "Complete resting assembly \u2014 read only (shared foundation + this upper)"
+        },
+        {
+          "key": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated biofuel refinery \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedBiofuelRefinery_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedBiofuelRefinery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedBiofuelRefinery_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedBiofuelRefinery_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated biofuel refinery \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedBiofuelRefinery_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedBiofuelRefinery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedBiofuelRefinery_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedBiofuelRefinery_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated biofuel refinery \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedBiofuelRefinery_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedBiofuelRefinery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedBiofuelRefinery_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedBiofuelRefinery_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedBiofuelRefinery",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated biofuel refinery \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedBiofuelRefinery"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedBiofuelRefinery_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedBiofuelRefinery"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedBiofuelRefinery; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMasonrySaw_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated masonry saw \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedMasonrySaw_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMasonrySaw",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMasonrySaw_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMasonrySaw_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMasonrySaw_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated masonry saw \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedMasonrySaw_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMasonrySaw",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMasonrySaw_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMasonrySaw_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMasonrySaw_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated masonry saw \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedMasonrySaw_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMasonrySaw",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMasonrySaw_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMasonrySaw_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedMasonrySaw",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated masonry saw \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedMasonrySaw"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMasonrySaw_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedMasonrySaw"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedMasonrySaw; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMincer_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated mincer \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedMincer_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMincer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMincer_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMincer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMincer_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMincer_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMincer_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated mincer \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedMincer_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMincer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMincer_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMincer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMincer_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMincer_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMincer_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated mincer \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedMincer_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMincer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMincer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMincer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMincer_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMincer_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedMincer",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated mincer \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedMincer"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMincer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMincer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMincer_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedMincer"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedMincer; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_ConveyorOven_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor oven \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_ConveyorOven_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_ConveyorOven_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_ConveyorOven_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_ConveyorOven",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_ConveyorOven_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_ConveyorOven_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_ConveyorOven_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor oven \u2014 Kludged",
+          "defNames": [
+            "RM_WM_ConveyorOven_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_ConveyorOven_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_ConveyorOven_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_ConveyorOven",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_ConveyorOven_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_ConveyorOven_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_ConveyorOven_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor oven \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_ConveyorOven_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_ConveyorOven_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_ConveyorOven_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_ConveyorOven",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_ConveyorOven_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_ConveyorOven_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_ConveyorOven",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor oven \u2014 Original",
+          "defNames": [
+            "VFEFactory_ConveyorOven"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_ConveyorOven_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_ConveyorOven_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_ConveyorOven_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_ConveyorOven"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_ConveyorOven; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAssembler_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated assembler \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedAssembler_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAssembler_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAssembler_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAssembler",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAssembler/Wrecked/AutomatedAssembler",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAssembler_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAssembler_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAssembler_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated assembler \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedAssembler_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAssembler_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAssembler_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAssembler",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAssembler/Kludged/AutomatedAssembler",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAssembler_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAssembler_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAssembler_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated assembler \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedAssembler_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAssembler_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAssembler_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAssembler",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAssembler/Refurbished/AutomatedAssembler",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAssembler_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAssembler_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedAssembler",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated assembler \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedAssembler"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAssembler_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAssembler_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAssembler_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAssembler/Pristine/AutomatedAssembler",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedAssembler"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedAssembler; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_NeutroamineSynthesizer_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "neutroamine synthesizer \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_NeutroamineSynthesizer_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_NeutroamineSynthesizer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_NeutroamineSynthesizer_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_NeutroamineSynthesizer_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_NeutroamineSynthesizer_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "neutroamine synthesizer \u2014 Kludged",
+          "defNames": [
+            "RM_WM_NeutroamineSynthesizer_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_NeutroamineSynthesizer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_NeutroamineSynthesizer_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_NeutroamineSynthesizer_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_NeutroamineSynthesizer_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "neutroamine synthesizer \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_NeutroamineSynthesizer_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_NeutroamineSynthesizer",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_NeutroamineSynthesizer_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_NeutroamineSynthesizer_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_NeutroamineSynthesizer",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "neutroamine synthesizer \u2014 Original",
+          "defNames": [
+            "VFEFactory_NeutroamineSynthesizer"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_NeutroamineSynthesizer_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_NeutroamineSynthesizer"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_NeutroamineSynthesizer; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated ammunition press \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedAmmunitionPress_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAmmunitionPress",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAmmunitionPress_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAmmunitionPress_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAmmunitionPress_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated ammunition press \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedAmmunitionPress_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAmmunitionPress",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAmmunitionPress_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAmmunitionPress_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated ammunition press \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedAmmunitionPress_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedAmmunitionPress",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedAmmunitionPress_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedAmmunitionPress_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedAmmunitionPress",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated ammunition press \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedAmmunitionPress"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedAmmunitionPress_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedAmmunitionPress"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedAmmunitionPress; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedDistillery_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated distillery \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedDistillery_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDistillery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDistillery_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedDistillery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedDistillery_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedDistillery_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedDistillery_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated distillery \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedDistillery_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDistillery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDistillery_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedDistillery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedDistillery_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedDistillery_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedDistillery_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated distillery \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedDistillery_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDistillery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDistillery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedDistillery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedDistillery_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedDistillery_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedDistillery",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated distillery \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedDistillery"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedDistillery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDistillery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedDistillery_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedDistillery"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedDistillery; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_MedicineGranulator_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "medicine granulator \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_MedicineGranulator_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_MedicineGranulator_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_MedicineGranulator_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_MedicineGranulator",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_MedicineGranulator_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_MedicineGranulator_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_MedicineGranulator_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "medicine granulator \u2014 Kludged",
+          "defNames": [
+            "RM_WM_MedicineGranulator_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_MedicineGranulator_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_MedicineGranulator_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_MedicineGranulator",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_MedicineGranulator_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_MedicineGranulator_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_MedicineGranulator_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "medicine granulator \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_MedicineGranulator_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_MedicineGranulator_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_MedicineGranulator_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_MedicineGranulator",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_MedicineGranulator_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_MedicineGranulator_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_MedicineGranulator",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "medicine granulator \u2014 Original",
+          "defNames": [
+            "VFEFactory_MedicineGranulator"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_MedicineGranulator_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_MedicineGranulator_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_MedicineGranulator_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_MedicineGranulator"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_MedicineGranulator; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMachiningBay_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated machining bay \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedMachiningBay_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMachiningBay",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMachiningBay_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMachiningBay_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMachiningBay_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated machining bay \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedMachiningBay_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMachiningBay",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMachiningBay_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMachiningBay_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedMachiningBay_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated machining bay \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedMachiningBay_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedMachiningBay",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedMachiningBay_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedMachiningBay_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedMachiningBay",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated machining bay \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedMachiningBay"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedMachiningBay_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedMachiningBay"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedMachiningBay; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedCrematorium_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor crematorium \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedCrematorium_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedCrematorium",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedCrematorium_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedCrematorium_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedCrematorium_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor crematorium \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedCrematorium_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedCrematorium",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedCrematorium_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedCrematorium_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedCrematorium_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor crematorium \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedCrematorium_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedCrematorium",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedCrematorium_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedCrematorium_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedCrematorium",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "conveyor crematorium \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedCrematorium"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCrematorium_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedCrematorium"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedCrematorium; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedFishfarm_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated fishfarm \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedFishfarm_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedFishfarm",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedFishfarm_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedFishfarm_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedFishfarm_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated fishfarm \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedFishfarm_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedFishfarm",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedFishfarm_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedFishfarm_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedFishfarm_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated fishfarm \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedFishfarm_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedFishfarm",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedFishfarm/Refurbished/AutomatedFishfarm",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedFishfarm_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedFishfarm_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedFishfarm",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated fishfarm \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedFishfarm"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedFishfarm_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedFishfarm/Pristine/AutomatedFishfarm",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedFishfarm"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedFishfarm; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedCannery_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated cannery \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_AutomatedCannery_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCannery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCannery_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedCannery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedCannery/Wrecked/AutomatedCannery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedCannery_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedCannery_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedCannery_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated cannery \u2014 Kludged",
+          "defNames": [
+            "RM_WM_AutomatedCannery_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCannery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCannery_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedCannery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedCannery/Kludged/AutomatedCannery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedCannery_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedCannery_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_AutomatedCannery_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated cannery \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_AutomatedCannery_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCannery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCannery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VFEFactory_AutomatedCannery",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedCannery/Refurbished/AutomatedCannery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_AutomatedCannery_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_AutomatedCannery_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VFEFactory_AutomatedCannery",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "automated cannery \u2014 Original",
+          "defNames": [
+            "VFEFactory_AutomatedCannery"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_AutomatedCannery_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCannery_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_AutomatedCannery_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Factories/AutomatedCannery/Pristine/AutomatedCannery",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VFEFactory_AutomatedCannery"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VFEFactory_AutomatedCannery; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved factory machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_PowerCell_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "vanometric power cell \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_PowerCell_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PowerCell_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PowerCell_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VanometricPowerCell",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_PowerCell_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_PowerCell_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_PowerCell_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "vanometric power cell \u2014 Kludged",
+          "defNames": [
+            "RM_WM_PowerCell_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PowerCell_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PowerCell_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VanometricPowerCell",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_PowerCell_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_PowerCell_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_PowerCell_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "vanometric power cell \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_PowerCell_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PowerCell_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PowerCell_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "VanometricPowerCell",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/VanometricPowerCell/Refurbished/VanometricPowerCell",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_PowerCell_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_PowerCell_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "VanometricPowerCell",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "vanometric power cell \u2014 Original",
+          "defNames": [
+            "VanometricPowerCell"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PowerCell_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PowerCell_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PowerCell_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/VanometricPowerCell/Pristine/VanometricPowerCell",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "VanometricPowerCell"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef VanometricPowerCell; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved original device. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_PsychicEmanator_Wrecked",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "psychic emanator \u2014 Wrecked",
+          "defNames": [
+            "RM_WM_PsychicEmanator_Wrecked"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PsychicEmanator_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PsychicEmanator_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "PsychicEmanator",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_PsychicEmanator_Wrecked"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_PsychicEmanator_Wrecked; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_PsychicEmanator_Kludged",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "psychic emanator \u2014 Kludged",
+          "defNames": [
+            "RM_WM_PsychicEmanator_Kludged"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PsychicEmanator_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PsychicEmanator_Refurbished",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "PsychicEmanator",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_PsychicEmanator_Kludged"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_PsychicEmanator_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "RM_WM_PsychicEmanator_Refurbished",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "psychic emanator \u2014 Refurbished",
+          "defNames": [
+            "RM_WM_PsychicEmanator_Refurbished"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PsychicEmanator_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PsychicEmanator_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "PsychicEmanator",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_WM_PsychicEmanator_Refurbished"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef RM_WM_PsychicEmanator_Refurbished; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Competent permanent repair using the wrong technology. Review its installed appearance and request changes in notes."
+        },
+        {
+          "key": "PsychicEmanator",
+          "kind": "building",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "psychic emanator \u2014 Original",
+          "defNames": [
+            "PsychicEmanator"
+          ],
+          "commonality_max": null,
+          "twins": [
+            {
+              "defName": "RM_WM_PsychicEmanator_Wrecked",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PsychicEmanator_Kludged",
+              "relation": "same_machine_other_grade"
+            },
+            {
+              "defName": "RM_WM_PsychicEmanator_Refurbished",
+              "relation": "same_machine_other_grade"
+            }
+          ],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "PsychicEmanator"
+                ]
+              }
+            ],
+            "searched": "Verified post-patch runtime ThingDef PsychicEmanator; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
+          },
+          "reopen": true,
+          "layer": "Improved original device. Review its installed appearance and request changes in notes."
+        }
+      ],
+      "hide_sets": [
+        "render ",
+        "history ",
+        "donor original",
+        "our deployed art",
+        "shipped, shadowed",
+        "shipped, not loaded"
+      ],
+      "review_state": "Fresh runtime-bound final candidate; gates and independent sheet review required before delivery",
+      "runtime_bindings": {
+        "database": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/userdata/DefDump/defs.sqlite",
+        "mods_config": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/userdata/Config/ModsConfig.xml",
+        "captured_utc": "2026-12-14T01:53:45Z"
+      },
+      "installed_review": true
+    }
+  },
+  "runtime_snapshot": {
+    "userdata": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/userdata",
+    "capture": "2026-12-14T01-53-45Z",
+    "identity": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/identity.json",
+    "config_sha256": "52b9cded671802133453c5cac7df3eeedbe4115a86abc1dbde27d73c50be7634",
+    "thingdef_sha256": "b64f88e30ac25a9ea9fa99a6ccb119e69166ee74fe1b2b8a4e9a374fc3d9d98d",
+    "art_sha": "fb12f0730d0bfded7bdde48b56fe6e6698459833"
+  }
+}

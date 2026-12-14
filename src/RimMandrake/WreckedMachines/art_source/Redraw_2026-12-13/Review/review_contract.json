@@ -1,0 +1,33 @@
+{
+  "subjects": 76,
+  "machine_groups": 19,
+  "respondent": "The owner can judge the visible installed art and request revisions.",
+  "decision": "Review the installed appearance of every machine grade; notes and redraw requests name revisions. An untouched returned row is accepted.",
+  "posture": "Current installed art prefilled; reviewStatus stays prefill until a real owner return.",
+  "scope": "Art appearance only. All four grades coexist; grades are not rival alternatives. Smelter prototype read-only context, not another decision.",
+  "evidence": "All actual installed facings, native scale panels beside a vanilla human at 32 and 128px/cell, measured post-install runtime sizes and descriptions, read-only complete Autofarmer working assemblies.",
+  "duplicates": {
+    "defName": 0,
+    "machine_grade": 0
+  },
+  "already_done": "New owner-requested redraws: reopened deliberately; no old/rejected/donor/historical sets offered.",
+  "whose": "Owner visual revision requests only; engineering/calibration gates remain agent work.",
+  "abstention": "Leave a note or request redraw if the picture cannot be judged; unfinished sheet remains prefill and is not enacted.",
+  "stop": "May stop and resume; nothing requires a reason.",
+  "prerequisites": [
+    "Fresh same-runtime DefDump and Config",
+    "Runtime routes override stale XML-only census art resources",
+    "Snapshot row source hashes match final installed bytes",
+    "No fallback sizes or descriptions",
+    "Independent large-sheet read and every rendered row browser QA",
+    "Exact builder gates/prereview/freshness/pin/serve200"
+  ],
+  "private_red_evidence": "Initial builder run uses stale pre-install data and is never delivered.",
+  "grades_in_scope": [
+    "Wrecked",
+    "Kludged",
+    "Refurbished",
+    "Original"
+  ],
+  "pre_delivery": "Source and visual preparation ready; actual seat-clone sidecar proof and final exact-toggle independent confirmation complete before owner delivery."
+}

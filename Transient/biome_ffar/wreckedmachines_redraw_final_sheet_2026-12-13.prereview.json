@@ -1,0 +1,395 @@
+{
+  "sheet": "wreckedmachines_redraw_final_sheet_2026-12-13.html",
+  "looked_by": "seat:BENCH",
+  "when": "2026-12-13T18:58:49-0800",
+  "caught": "Repaired stale XML route refresh, foreign machine context, misleading generic review copy, upper/assembly captions, prefill navigation/counters, redo repaint ordering, and first-click confirmation; corrected private offscreen screenshot transport. No art pixels or old owner rulings changed.",
+  "criteria": [
+    "renders, and is recognisable as the named thing",
+    "every candidate in a question depicts the same object",
+    "coupled states are offered as sets",
+    "does not repeat a ruling he already made"
+  ],
+  "rows": {
+    "RM_WM_Autofarmer_Wrecked": {
+      "fp": "9403f21961f1dcad",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Changed chrome/labels OK; complete-picture treatment preserved. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_Autofarmer_Kludged": {
+      "fp": "e3d0abc5c37dbe0f",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Changed upper/assembly labels and read-only reference chrome OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_Autofarmer_Refurbished": {
+      "fp": "1b1c3824f097a8f9",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Upper and complete assembly readable; four dimensioned references OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_Autofarmer": {
+      "fp": "8828527b8218d732",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Upper and complete assembly readable; four dimensioned references OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_Autoloom_Wrecked": {
+      "fp": "619ea681842c4468",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; Smelter context clearly read-only. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_Autoloom_Kludged": {
+      "fp": "3348a328c8950e54",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; Smelter context clearly read-only. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_Autoloom_Refurbished": {
+      "fp": "574014079d708f2e",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; Smelter context clearly read-only. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_Autoloom": {
+      "fp": "7e22dfade73ab15b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; Smelter context clearly read-only. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAlloyForge_Wrecked": {
+      "fp": "9036f07d6bbc0cee",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAlloyForge_Kludged": {
+      "fp": "28412d31d7970611",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAlloyForge_Refurbished": {
+      "fp": "d2abc4bd70c74ac1",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedAlloyForge": {
+      "fp": "1da5d3dfd72b4d00",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAmmunitionPress_Wrecked": {
+      "fp": "f2d883372bf5e7fd",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAmmunitionPress_Kludged": {
+      "fp": "6a3fc6119937b2b9",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAmmunitionPress_Refurbished": {
+      "fp": "c00441deece06f9c",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedAmmunitionPress": {
+      "fp": "20123e64871e808b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAssembler_Wrecked": {
+      "fp": "e09f8029d6992029",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAssembler_Kludged": {
+      "fp": "0b84ca8f24df93f9",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedAssembler_Refurbished": {
+      "fp": "80077282a1770e4c",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedAssembler": {
+      "fp": "568e015f484414e4",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedBiofuelRefinery_Wrecked": {
+      "fp": "fb903dc4e45c134f",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedBiofuelRefinery_Kludged": {
+      "fp": "b040552cac88285e",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedBiofuelRefinery_Refurbished": {
+      "fp": "67ee81bbcee8bc9c",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedBiofuelRefinery": {
+      "fp": "2dc7a51dfd73e98e",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedCannery_Wrecked": {
+      "fp": "6f69bc2fbc683474",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedCannery_Kludged": {
+      "fp": "89b8592ba8333e2e",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedCannery_Refurbished": {
+      "fp": "1d14923b64ccf63a",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedCannery": {
+      "fp": "ac0be222c893de33",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedDistillery_Wrecked": {
+      "fp": "3fdef62c8bb28bd9",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedDistillery_Kludged": {
+      "fp": "79aa060190cbb646",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedDistillery_Refurbished": {
+      "fp": "8a9ecfdff6f7aed0",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedDistillery": {
+      "fp": "b33a8bca9cc4c337",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedDrillPlatform_Wrecked": {
+      "fp": "dd8a2455d2afd78b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedDrillPlatform_Kludged": {
+      "fp": "fedbcaedffb3da3e",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedDrillPlatform_Refurbished": {
+      "fp": "d66f660e0dfff41a",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedDrillPlatform": {
+      "fp": "5a217991b874db6c",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedFishfarm_Wrecked": {
+      "fp": "3b8cc863d29cd510",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedFishfarm_Kludged": {
+      "fp": "6529917b6b935811",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedFishfarm_Refurbished": {
+      "fp": "3213761b4b6e08fd",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedFishfarm": {
+      "fp": "8d186178c78c98f0",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMachiningBay_Wrecked": {
+      "fp": "a1590e8e2c1d5e7a",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMachiningBay_Kludged": {
+      "fp": "3a2ca17a86027104",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMachiningBay_Refurbished": {
+      "fp": "fdeb99224bf8c832",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedMachiningBay": {
+      "fp": "9e6b0282b0b97e44",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMasonrySaw_Wrecked": {
+      "fp": "38c366aecacd37f7",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMasonrySaw_Kludged": {
+      "fp": "fd918bb5457c0e63",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMasonrySaw_Refurbished": {
+      "fp": "195da676957566cf",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedMasonrySaw": {
+      "fp": "a4f65b13f3190ab7",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMincer_Wrecked": {
+      "fp": "e21d0b6d15271f5a",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMincer_Kludged": {
+      "fp": "85754c149a9d6d5f",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedMincer_Refurbished": {
+      "fp": "190bcf71a0114db2",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedMincer": {
+      "fp": "fa0fb0e1a8924d78",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedCrematorium_Wrecked": {
+      "fp": "d24b2539fb5e8e55",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedCrematorium_Kludged": {
+      "fp": "dfe42e20553caf85",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_AutomatedCrematorium_Refurbished": {
+      "fp": "7c54d0d3f2cd681b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_AutomatedCrematorium": {
+      "fp": "2c5aaa9a1a103029",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_ConveyorOven_Wrecked": {
+      "fp": "d36ae07c83ac49c3",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_ConveyorOven_Kludged": {
+      "fp": "0fc7b61029261b1a",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_ConveyorOven_Refurbished": {
+      "fp": "37d65f52decc3c43",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_ConveyorOven": {
+      "fp": "ead19c978ed87a82",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_MedicineGranulator_Wrecked": {
+      "fp": "67a9227a61c1b314",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_MedicineGranulator_Kludged": {
+      "fp": "34a4cf96ec57b60b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_MedicineGranulator_Refurbished": {
+      "fp": "defbaac0b0c8c2e4",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_MedicineGranulator": {
+      "fp": "05bf324e3d33d67e",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_NeutroamineSynthesizer_Wrecked": {
+      "fp": "0f6c88fb7ef5df41",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_NeutroamineSynthesizer_Kludged": {
+      "fp": "b00643968c412b5c",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_NeutroamineSynthesizer_Refurbished": {
+      "fp": "36b396548054bf05",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VFEFactory_NeutroamineSynthesizer": {
+      "fp": "f71fba1dc6a9bc9b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_PsychicEmanator_Wrecked": {
+      "fp": "42a2be7d8f47ff57",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_PsychicEmanator_Kludged": {
+      "fp": "1c1e6e33108e164c",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_PsychicEmanator_Refurbished": {
+      "fp": "15534b21521b3b41",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "PsychicEmanator": {
+      "fp": "addfe186e74cafc7",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_PowerCell_Wrecked": {
+      "fp": "439ca27475d5ad64",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; scale and mobile device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_PowerCell_Kludged": {
+      "fp": "7242194607e45c3b",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; scale and mobile device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "RM_WM_PowerCell_Refurbished": {
+      "fp": "82ac6fbc83259083",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; scale and mobile device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    },
+    "VanometricPowerCell": {
+      "fp": "98dd5dabea549b1f",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Four facings readable; scale and mobile device wording OK. Shared right-hand first-click transition subsequently repaired and verified by generated-page transition tests; exact sidecar proof and focused confirmation recorded separately before delivery."
+    }
+  },
+  "dropped": []
+}
