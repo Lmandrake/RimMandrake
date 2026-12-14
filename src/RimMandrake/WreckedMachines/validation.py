@@ -657,19 +657,29 @@ def _items(t, defname, x, z, count):
     t.bridge_call("jawa/spawn_batch", ops=";".join(ops))
 
 
+NO_BUILD_EDGE = 10       # RimWorld refuses to build within 10 cells of the map's edge (GenGrid.InNoBuildEdgeArea)
+HOME_GRID_STEP = 6       # the coarse grid of home cells beyond the near ring
+HOME_CELLS_ASKED = 800   # cells asked of jawa/reach_edge in one call, nearest first: the near ring is 576 of them
+
+
 def _home_cells_near(t, at, reach=12):
-    """The cells 4 to `reach` cells (the larger of the two axis steps) from `at`, on the map, from which a pawn reaches the
-    map's edge (outside every walled bay): nearest first, and of two as near, the one nearer the map's centre first. Only the
-    diagonal toward the centre was asked before; on the range it ran into the first walled bay, and the crew that came home
-    at (15, 9) found no cell for the install (ArchSmall rehearsal 2026-12-14)."""
+    """Cells where a crew home at `at` can set its install down: buildable (outside the map's no-build edge) and reaching the
+    map's edge (outside every walled bay); the cells 4 to `reach` steps (the larger axis step) from `at` first, then a coarse
+    grid over the rest of the map, nearest first, and of two as near the one nearer the map's centre first. A crew home at
+    (15, 9) found nothing on the diagonal toward the centre (the first walled bay), and a crew home at (5, 205) nothing in its
+    ring: the strip between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)."""
     info = t.bridge_call("jawa/map_info") or {}
     if not info.get("sizeX") or not info.get("sizeZ"):
         return []
     w, h = int(info.get("sizeX") or 0), int(info.get("sizeZ") or 0)
     cx, cz = w // 2, h // 2
-    cells = sorted(((x, z) for x in range(at[0] - reach, at[0] + reach + 1) for z in range(at[1] - reach, at[1] + reach + 1)
-                    if 4 <= max(abs(x - at[0]), abs(z - at[1])) and 0 <= x < w and 0 <= z < h),
-                   key=lambda c: (max(abs(c[0] - at[0]), abs(c[1] - at[1])), abs(c[0] - cx) + abs(c[1] - cz)))
+    lo_x, hi_x, lo_z, hi_z = NO_BUILD_EDGE, w - NO_BUILD_EDGE, NO_BUILD_EDGE, h - NO_BUILD_EDGE
+    ring = {(x, z) for x in range(at[0] - reach, at[0] + reach + 1) for z in range(at[1] - reach, at[1] + reach + 1)
+            if 4 <= max(abs(x - at[0]), abs(z - at[1]))}
+    grid = {(x, z) for x in range(lo_x, hi_x, HOME_GRID_STEP) for z in range(lo_z, hi_z, HOME_GRID_STEP)
+            if max(abs(x - at[0]), abs(z - at[1])) > reach}
+    cells = sorted(((x, z) for x, z in ring | grid if lo_x <= x < hi_x and lo_z <= z < hi_z),
+                   key=lambda c: (max(abs(c[0] - at[0]), abs(c[1] - at[1])), abs(c[0] - cx) + abs(c[1] - cz)))[:HOME_CELLS_ASKED]
     r = t.bridge_call("jawa/reach_edge", cells=";".join("%d,%d" % c for c in cells)) or {}
     ok = {(row["x"], row["z"]) for row in r.get("cells") or []
           if row.get("canReachEdge") is True and row.get("from") == {"x": row.get("x"), "z": row.get("z")}}
@@ -1760,11 +1770,21 @@ def scene_repair_cancelled(t):
             mat = (_count(t, "Steel"), _count(t, "ComponentIndustrial"))
             if lv != ["Wrecked"] * 3:
                 raise ExpectationFailed("after the cancels the levels are %s" % lv)
-            # the fourth repair is still under way and holds its delivered share: compare what is on the map plus that share
+            # the fourth repair is under way and holds its delivered share, or it has finished and used its cost: compare what
+            # is on the map plus that share, or plus that cost. Watched for up to 60000 ticks, the fourth repair finished
+            # before the count and the steel read 120 short with nothing held: the Kludged smelter's cost (ArchSmall
+            # rehearsal 2026-12-14).
             held = (_proof(t, "Repair", st["w"][3]) or [{}])[0].get("delivered", "")
-            t._current.detail = "materials at start %s, after cancels %s, fourth holds %r" % (st["mat0"], mat, held)
-            if mat[0] + sum(int(n) for d, n in re.findall(r"(Steel):(\d+)", held)) != st["mat0"][0]:
-                raise ExpectationFailed("steel at start %d, after the cancels %d (+%s held by the uncancelled repair)" % (st["mat0"][0], mat[0], held))
+            used = ""
+            if _level(t, st["w"][3]) == "Kludged":
+                used, _ = _costs_read(t)
+                if used is None:
+                    raise ExpectationFailed("UNMEASURED: the fourth repair finished and its cost could not be read")
+            t._current.detail = "materials at start %s, after cancels %s, fourth holds %r, fourth used %r" % (st["mat0"], mat, held, used)
+            steel = lambda text: sum(int(n) for d, n in re.findall(r"(Steel):(\d+)", text or ""))
+            if mat[0] + steel(held) + steel(used) != st["mat0"][0]:
+                raise ExpectationFailed("steel at start %d, after the cancels %d (+%s held by the uncancelled repair, +%s used by it)"
+                                        % (st["mat0"][0], mat[0], held, used))
             _give_repair(t, st["w"][0])
     with t.component("control_uncancelled_becomes_kludged"):
         if _live(t):

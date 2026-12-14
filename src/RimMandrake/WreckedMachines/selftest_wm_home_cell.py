@@ -8,16 +8,16 @@ bridge's jawa/reach_edge, asked from that very cell) says it reaches the map's e
 origin, or answers False, or does not answer, is never a home cell.
 
 Cases (each also shown red on a planted fault in a copy of validation.py, below):
-  asks_the_ring     one reach_edge call naming exactly the map's cells 4..12 steps (the larger axis step) from the crew
+  asks_the_ring     one reach_edge call of 800 cells, the first of them exactly the cells 4..12 steps from the crew
   nearest_first     the answer keeps the nearest reachable cell first
   only_reachable    a cell the bridge says cannot reach the edge is dropped
   only_answered     an omitted nearer candidate is dropped from a partial reach_edge reply
   only_own_origin   a row whose `from` is another cell than its own is dropped
   toward_centre     of the reachable cells along a diagonal, the nearest comes first wherever the crew stands
   tie_to_centre     of two reachable cells as near, the one nearer the map's centre comes first
-  on_the_map        a crew at the map's corner asks no cell off the map
-  edge_strip        a crew home at (15, 9) beside the walled bays finds a cell in the strip between the bays and the edge
-                    (the diagonal toward the centre ran into the first bay: ArchSmall rehearsal 2026-12-14)
+  outside_no_build_edge  no cell within 10 of the map's edge is asked (RimWorld builds nothing there)
+  beyond_edge_and_bays  a crew home at (5, 205) beside the walled bays finds a cell out on the open ground: the strip
+                    between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)
   nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_home_cell.py
 """
@@ -67,7 +67,7 @@ def checks(mod):
     sent = [a["cells"] for tool, a in t.calls if tool == "jawa/reach_edge"]
     asked = [tuple(int(n) for n in c.split(",")) for c in sent[0].split(";")] if len(sent) == 1 else []
     want = {(x, z) for x in range(88, 113) for z in range(88, 113) if max(abs(x - 100), abs(z - 100)) >= 4}
-    out.append(("asks_the_ring", len(sent) == 1 and set(asked) == want and len(asked) == len(want)
+    out.append(("asks_the_ring", len(sent) == 1 and set(asked[:len(want)]) == want and len(asked) == 800
                 and max(abs(asked[0][0] - 100), abs(asked[0][1] - 100)) == 4, "sent %d calls, %d cells" % (len(sent), len(asked))))
     out.append(("nearest_first", got == [(104, 104), (106, 106), (112, 112)], "got %s" % got))
 
@@ -84,27 +84,29 @@ def checks(mod):
 
     t = Fake(size=(200, 200), reach={(195 - d, 195 - d) for d in range(4, 13)})      # centre (100,100); crew at 195: steps down
     got = near(t, (195, 195))
-    out.append(("toward_centre_down", bool(got) and got[0] == (191, 191), "got %s" % got[:2]))
+    out.append(("toward_centre_down", bool(got) and got[0] == (189, 189), "got %s" % got[:2]))   # x, z < 190: no-build edge
     t = Fake(size=(200, 200), reach={(5 + d, 5 + d) for d in range(4, 13)})           # crew at 5: steps up
     got = near(t, (5, 5))
-    out.append(("toward_centre_up", bool(got) and got[0] == (9, 9), "got %s" % got[:2]))
+    out.append(("toward_centre_up", bool(got) and got[0] == (10, 10), "got %s" % got[:2]))
     t = Fake(size=(200, 200), reach={(195 - d, 5 + d) for d in range(4, 13)})         # right of the centre, below it
     got = near(t, (195, 5))
-    out.append(("toward_centre_mixed", bool(got) and got[0] == (191, 9), "got %s" % got[:2]))
+    out.append(("toward_centre_mixed", bool(got) and got[0] == (189, 11), "got %s" % got[:2]))
 
     t = Fake(reach={(104, 100), (96, 100)})                                          # as near; centre (250, 250)
     got = near(t, (100, 100))
     out.append(("tie_to_centre", got == [(104, 100), (96, 100)], "got %s" % got))
 
-    t = Fake(size=(200, 200), reach={(9, 9)})
+    t = Fake(size=(200, 200), reach={(12, 12)})
     near(t, (5, 5))
     asked = [c for tool, a in t.calls if tool == "jawa/reach_edge" for c in a["cells"].split(";")]
-    off = [c for c in asked if min(int(n) for n in c.split(",")) < 0 or max(int(n) for n in c.split(",")) >= 200]
-    out.append(("on_the_map", bool(asked) and not off, "off the map %s" % off[:3]))
+    off = [c for c in asked if min(int(n) for n in c.split(",")) < 10 or max(int(n) for n in c.split(",")) >= 190]
+    out.append(("outside_no_build_edge", bool(asked) and not off, "in the no-build edge %s" % off[:3]))
 
-    t = Fake(size=(492, 492), reach={(19, 9), (20, 5), (27, 3)})                     # the strip under the bays, z < 10
-    got = near(t, (15, 9))
-    out.append(("edge_strip", bool(got) and got[0] == (19, 9), "got %s" % got[:3]))
+    # home at (5, 205) beside the walled bays: the strip lies in the no-build edge; the first reachable buildable cell is
+    # out on the open ground (a grid cell), and the strip's cells are never asked
+    t = Fake(size=(492, 492), reach={(4, 205), (9, 209), (16, 298)})
+    got = near(t, (5, 205))
+    out.append(("beyond_edge_and_bays", got == [(16, 298)], "got %s" % got[:3]))
 
     try:
         ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
@@ -128,7 +130,8 @@ PLANTS = [
     ("the ring starts at the crew's feet", "if 4 <= max(abs(x - at[0]), abs(z - at[1]))", "if 0 <= max(abs(x - at[0]), abs(z - at[1]))"),
     ("ties ignore the centre", "abs(c[0] - cx) + abs(c[1] - cz)))", "-abs(c[0] - cx) - abs(c[1] - cz)))"),
     ("the ring is cut short", "for x in range(at[0] - reach, at[0] + reach + 1)", "for x in range(at[0] - 5, at[0] + 6)"),
-    ("cells off the map are asked", " and 0 <= x < w and 0 <= z < h", ""),
+    ("the no-build edge is asked", " if lo_x <= x < hi_x and lo_z <= z < hi_z)", ")"),
+    ("no grid beyond the ring", "    grid = {(x, z) for x in range(lo_x, hi_x, HOME_GRID_STEP)", "    grid = set() and {(x, z) for x in range(lo_x, hi_x, HOME_GRID_STEP)"),
     ("only the diagonal is asked", "for z in range(at[1] - reach, at[1] + reach + 1)\n", "for z in [at[1] + x - at[0]]\n"),
     ("an unanswered map_info still queries reach_edge",
      '    if not info.get("sizeX") or not info.get("sizeZ"):\n        return []\n', ''),

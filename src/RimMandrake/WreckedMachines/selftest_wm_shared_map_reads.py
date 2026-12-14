@@ -17,6 +17,9 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
   both_at_stage        each repair is cancelled once, at its own stage, in the order the stages came
   scene_cancels_both   the repair scene itself sends the cancel orders at those stages
+  scene_cancels_both   the scene cancels each repair at its stage, and the steel the finished fourth repair used is counted
+                       (it read 120 short with nothing held, ArchSmall rehearsal 2026-12-14)
+  scene_counts_what_the_fourth_holds  a fourth repair under way counts the steel delivered to it
   never_names_level    a stage never seen raises UNMEASURED naming the wreck, its last line and its level
   cell_from_crate      with no cell among the sampled generators, the security crate is read up to CELL_PASSES passes and a
                        pass that gives the cell adds it; a crate that never gives it adds nothing
@@ -128,6 +131,16 @@ class CancellationScene(Fake):
             return {"success": True}
         if tool == "jawa/list_pawns":
             return {"success": True, "pawns": []}
+        if tool == "jawa/list_things" and args.get("defName") in ("Steel", "ComponentIndustrial"):
+            # 800 steel at the start; a finished control repair has used the Kludged smelter's 120 (the 120 steel that read
+            # short with nothing held, ArchSmall rehearsal 2026-12-14); a control under way holds what it was delivered
+            word, delivered, level = self.phase("control")
+            held = sum(int(n) for n in __import__("re").findall(r"Steel:(\d+)", delivered or ""))
+            n = 40 if args["defName"] == "ComponentIndustrial" else 800 - (120 if level == "Kludged" else held)
+            return {"success": True, "things": [{"id": "Stack", "def": args["defName"], "stackCount": n}]}
+        if tool == "jawa/static_call" and args.get("method") == "Costs":
+            return {"success": True, "result": "COST smelter | step 1 | materials Steel:120 | work 3000\n"
+                                               "COST smelter | step 2 | materials Steel:200,RM_WM_AncientComponent:1 | work 6000"}
         return super().bridge_call(tool, **args)
 
 
@@ -179,6 +192,9 @@ def checks(mod):
 
     ok, reading = scene_cancellation(mod, dict(timeline, control=[(3500, "none", "", "Kludged")]))
     out.append(("scene_cancels_both", ok, reading))
+    ok, reading = scene_cancellation(mod, dict(timeline, control=[(2000, "delivering", "Steel:75", "Wrecked"),
+                                                                    (50000, "none", "", "Kludged")]))
+    out.append(("scene_counts_what_the_fourth_holds", ok, reading))
 
     t = Fake({"w9": [(0, "delivering", "", "Wrecked")]})
     try:
@@ -240,6 +256,7 @@ PLANTS = [
     ("a cancelled repair stays awaited", "                left.remove((want, wid))\n", ""),
     ("the never-seen message drops the level", "last %s, level %s", "last %s%.0s"),
     ("the crate is read once", "    for _ in range(CELL_PASSES):\n        if ORIGINAL[\"powercell\"] in out:", "    for _ in range(1):\n        if ORIGINAL[\"powercell\"] in out:"),
+    ("a finished fourth repair's cost is not counted", "            if _level(t, st[\"w\"][3]) == \"Kludged\":", "            if False:"),
     ("one call asks every run", "        n = min(GENERATOR_BATCH, left)", "        n = left"),
     ("the calls' rows are not summed", "                have[k] += int(row.get(k) or 0)", "                have[k] = int(row.get(k) or 0)"),
 ]
@@ -270,7 +287,7 @@ def main():
                 red = ["raised %s" % type(exc).__name__]
         if label == "repair_needs_ground delegates to a map-wide lookup" and red != ["installs_own_wreck"]:
             red = []
-        if label == "the scene watches its repairs sequentially" and red != ["scene_cancels_both"]:
+        if label == "the scene watches its repairs sequentially" and "scene_cancels_both" not in red:
             red = []
         print("%s  plant %-42s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1

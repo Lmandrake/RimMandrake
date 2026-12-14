@@ -84,3 +84,14 @@ their controls read FAIL on jawa/name_colony ('a call play could not make'). Fix
   it now asks the square ring 4..12 steps on the map, nearest first, ties toward the centre (selftest_wm_home_cell
   edge_strip red on the diagonal).
 Also 7a4b7f02e8: the fresh reader's cut test table keeps the bars' map and names itself a cut (two false FIX findings).
+
+Rehearsal 03:04-05:11 PST (12-14) on ArchSmall: INCOMPLETE only at wrecks_in_the_world. from_saves_of_play 2/2,
+ancient_factory_floor 12/12, switches_off 6/6, smelter_comes_home 9/12 (three runs that PASSED at 00:53 on the same chain
+code and layout failed: sc_second_study 'the Kludged cell's study did not open the second project'; sc_repair_cancelled
+120 steel short with nothing held; sc_repair_needs_ground's colonist GotoWander with the floor unbuilt). Fixes:
+- sc_repair_cancelled: 120 steel = the Kludged smelter's cost: the fourth repair finished during the longer watch; the
+  count now adds the cost of a finished fourth repair (Costs, step 1).
+- sc_caravan_wreck_home: home at (5, 205) every cell refused the install: the strip between the bays and the edge lies in
+  RimWorld's no-build edge (10 cells). _home_cells_near asks buildable cells only, the near ring and then a coarse grid
+  over the open ground, nearest first.
+Open, chance: sc_second_study and sc_repair_needs_ground (each passed one rehearsal and failed the next).
