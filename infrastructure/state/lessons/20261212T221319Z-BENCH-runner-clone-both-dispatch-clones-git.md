@@ -1,1 +1,5 @@
 A runner clone (both dispatch clones, git config rm.runsVerified true) shows ' M' and ' D' files in git status that are the verified pointer's committed bytes, laid by verified_pointer.py sync after each HEAD move (owner card 2026-12-04, Land first, pointer guards). They are not dirt and no rogue writer: git checkout HEAD -- on them is undone at the next sync. Read 'python3 src/RimMandrake/Utils/verified_pointer.py show' first; its 'runs old code' line says how long landed code has waited, and rm-tip-check.service's journal says which red holds the pointer (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN, 2026-12-12).
+
+Second instance, 2026-12-14: a run read 8 overlaid files in ~/rm/dispatch as 'the move kept old bytes' and filed a seat_sync fault. The journal of that minute read 'runs the code of ac6157d779e7 (8 path(s) overlaid)'. Grep the journal for 'verified_pointer: <clone>' before you blame git. Promoted to infrastructure/state/facts/tool_traps.md, section Git, publish and clones.
+
+home: infrastructure/state/facts/tool_traps.md (Git, publish and clones)

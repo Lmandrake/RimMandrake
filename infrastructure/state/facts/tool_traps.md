@@ -42,6 +42,17 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
 
 ### Git, publish and clones
 
+- **In a runner clone, ` M` code files at older committed bytes are the verified pointer's overlay, not a sync
+  fault.** Both dispatch clones are runner clones (`git config rm.runsVerified` reads `true`). After each HEAD move,
+  `verified_pointer.py sync` writes the pointer's bytes over every code file that changed after the pointer, so the
+  timers run tested code (owner card 2026-12-04, "Land first, pointer guards").
+  - Read `python3 src/RimMandrake/Utils/verified_pointer.py show <clone>` before you call such a file stale. Its
+    `overlaid` and `runs old code` lines name the held files, and the journal line `verified_pointer: <clone> runs the
+    code of <sha> (N path(s) overlaid)` gives the count at each sync.
+  - `git checkout HEAD -- <paths>` on overlaid files makes the timers run code that the tip check has not passed. The
+    next sync writes the overlay again.
+  - A misreading of the overlay cost one ticket and one detached run on 2026-12-14
+    (RIMMANDRAKE_SYNC_DISPATCH_CLONE_KEEPS_OLD_BYTES_AFTER_MOVE).
 - **Stale reads on the drvfs mount can mimic a revert.** `grep`, `tail` and `git status` all reported uncommitted
   edits gone. Minutes later, the same tools showed the edits intact.
   - Before you act on any "my file lost its changes" signal, wait about a minute. Then re-read from a fresh process.
