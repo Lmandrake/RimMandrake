@@ -45,8 +45,12 @@ SIGNATURES = (
     ("tier_modsconfig_drift", DELIVERY, r"is active but the live ModsConfig"),
     ("colony_left_loaded", DELIVERY, r"NOT READY: a game is Playing at tick"),
     ("dirty_clone", DELIVERY, r"dirty clone|runner clone is dirty"),
+    # game_instance.procs could not tell a game's owner (HARNESS_REPAIR_CAUSE_8B4ECB27: another instance's closing game;
+    # HARNESS_REPAIR_CAUSE_FB21CC5D: a Session-0 start); the note's head is host_guard lines every load shares
+    ("game_list_blind", DELIVERY, r"BLIND: cannot read the command line of game pid"),
     ("canary_red", GAME, r"canary was red|canary red"),
-    ("game_would_not_start", GAME, r"no RimWorldWin64 process \d+ s after Start-Process"),
+    # rw_game.sh's game a (RimWorldWin64 on 1.6, RimWorld.exe on 1.7) and game_instance's named game
+    ("game_would_not_start", GAME, r"no RimWorld\w*(?:\.exe)? process \d+ s after Start-Process|no game \w+ process \d+ s after its start"),
     ("load_hang", GAME, r"no bridge port in a fresh Player\.log after"),
     ("d3d_texture", GAME, r"D3D error"),
     ("har_ctor_garbled_il", GAME, r"Token 0x0 is not a valid MethodBase|Error in static constructor of AlienRace\.HarmonyPatches"),

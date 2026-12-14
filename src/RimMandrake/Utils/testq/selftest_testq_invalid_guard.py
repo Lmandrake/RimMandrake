@@ -53,10 +53,14 @@ N = {
     "died": "the game loaded as pid 39192 is gone; pid 28776 runs now; modcheck exit 0, sheet {'PASS': 12}",
     "interop": "BLIND: the process list did not answer (exit 1): /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe: Invalid argument",
     "opaque": "modcheck exit 1 and no sheet JSON: _themselves, fights_have_people_and_reasons, raid_mark_tro",
+    # HARNESS_REPAIR_CAUSE_8B4ECB27: the note's head is host_guard boilerplate every load on the host shares
+    "listblind": "infrastructure/stevedesktop/rw_game.sh init && infrastructure/stevedesktop/rw_game.sh up --wait\nhost_guard: RUNNER holds stevedesktop.b gen 1443 (inherited)\nprepared /mnt/d/ClaudeWork/rimmandrake/instances/b\nok\nBLIND: cannot read the command line of game pid [43380], so it cannot be told apart",
+    "nostart_17": "rw_game.sh up --wait host_guard: RUNNER holds gen 12\nFAILED: no RimWorld.exe process 60 s after Start-Process (polled every 2 s)",
+    "nostart_named": "rw_game.sh up --wait host_guard: RUNNER holds stevedesktop.b gen 9\nno game b process 30 s after its start",
 }
 CAUSE = {"swap_a": "LOAD", "swap_b": "LOAD", "nostart_a": "LOAD", "nostart_b": "LOAD", "world": "HARNESS",
          "gate": "HARNESS", "mustshow": "HARNESS", "companion": "DEPLOY", "died": "GAME_DIED", "interop": "DEPLOY",
-         "opaque": "HARNESS"}
+         "opaque": "HARNESS", "listblind": "LOAD", "nostart_17": "LOAD", "nostart_named": "LOAD"}
 
 
 def res(k, outcome="INVALID", fin="2026-11-14T10:00:00Z", att="J1.a1"):
@@ -75,7 +79,8 @@ def classify_checks():
             "world": ("GAME", "world_start_no_map"), "gate": ("DELIVERY", "launch_gate_missing_type"),
             "mustshow": ("TEST", "must_show_unclaimed"), "companion": ("DELIVERY", "companion_stale"),
             "died": ("GAME", "game_died"), "interop": ("DELIVERY", "wsl_interop_invalid_arg"),
-            "opaque": ("UNKNOWN", None)}
+            "opaque": ("UNKNOWN", None), "listblind": ("DELIVERY", "game_list_blind"),
+            "nostart_17": ("GAME", "game_would_not_start"), "nostart_named": ("GAME", "game_would_not_start")}
     for k, w in want.items():
         got = IC.classify(res(k))
         check(got == w, "classify %s -> %s (got %s)" % (k, w, got))
