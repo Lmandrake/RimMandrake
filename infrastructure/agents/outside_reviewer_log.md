@@ -14008,3 +14008,21 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (25 of 25), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `the-brief-names-base-game-upright-draws-and-low-sun` and all other promises match `walk_look.BRIEF` and code. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 2 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE run-alive-selftest (1 file)   Mon Dec 14 05:07:34 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_alive.py
+- result: TEST GAP
+- what: Read `selftest_run_alive.py` whole beside `design/specs/2026-11-23-run-alive/boundary.md` and `run_alive.py`. Found a Reason 2 test gap in `t_a_lane_hang_ends_only_a_windows_child_that_never_ran`. Both `CLOCK_SLACK_S = 0` and dropping the start-time filter in `match_win` left all 120 checks green. Added checks for `[earlier]` admission and rejecting processes older than clock slack. Verified FAIL (1 of 9 each) on both planted faults and PASS (122/122) on real code under both seats. Verified `boundary_check.py` (22 of 22) and `style_door.py` (GREEN). Published the test update as `d836734f0718` and marked `selftest_run_alive.py` clean (`RESULT: 1 left of 2691 matched`).
+- landed: main d836734f0718 (test update); main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stop-hold-selftest (1 file)   Mon Dec 14 05:07:34 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stop_hold.py
+- result: CLEAN
+- what: Read `selftest_stop_hold.py` whole beside `design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md` and `stop_hold.py`. Verified `boundary_check.py` (7 of 7), `code_review_status.py check stop_hold.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_stop_hold.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (ALL PASS). Confirmed `_timeout_with_child_holding_pipes` verifies prompt timeout, route-down mark, and alarm with a child holding pipes. Found no broken promise, test gap, live write, wrong claim, or waste. Marked clean (`RESULT: 1 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
