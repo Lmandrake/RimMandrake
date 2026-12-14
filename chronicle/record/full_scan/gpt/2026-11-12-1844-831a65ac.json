@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-12-1844-831a65ac",
+ "record_path": "conversations/2026-11-12-1844-831a65ac.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T09:19:59-0800",
+   "seconds": 827.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "f44a2d3e5733070c831a4f2caa35bc6123c3ba7051d65d264eebc916b74774e9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"While the other helper finishes, I'm adding a proof-only matrix builder (one call stages a whole grid) for the owner's look scenes.\",\n      \"line\": 180\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Now the map component: caps out, the no-bump landing helper, container throw, gas bursts.\",\n      \"line\": 116\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two rows need work: the no-cap row assumed one tick (the blast wave spreads over ticks), and the gas chain stopped after one burst. Reading the Cauldron's tick to see why.\",\n      \"line\": 249\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Round 2 is done: code is published as `0808c553030c`, and the game is on the release build with the container save `EK_LOOK_CONTAINER_MATRIX_20261112` loaded and paused for his look. The bridge is free.\",\n      \"line\": 456\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 2,\n    \"coding_and_implementation\": 40,\n    \"testing_and_debugging\": 43,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive knockback fixes\",\n    \"Closed container flight\",\n    \"Gas bursts and heavy goods\",\n    \"Matrix and planted-break testing\",\n    \"Shared live game coordination\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a program-written detached-helper brief: \\\"Nobody reads your stdout until you end; the note is what the Conductor sees.\\\"\",\n    \"line\": 36\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"No caps please.\",\n      \"line\": 23\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"16/16: every new row passes green and goes red under its planted break, including fire_half (red with Flame force 1). Now the full runner for regressions.\",\n      \"line\": 265\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- Not tested: the full mod list and frame time on a long gas chain. The changed files have not had a full code review.\",\n      \"line\": 480\n    }\n  ],\n  \"project_state\": \"The knockback changes were published and deployed with passing regression and planted-break tests and four review matrices, while owner review, full-mod-list testing, long gas-chain performance testing, and full code review remained outstanding.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cb54b8921f7a6c24f672576400b63636f19bcb43ba5fd1dca804844fb7692416",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "While the other helper finishes, I'm adding a proof-only matrix builder (one call stages a whole grid) for the owner's look scenes.",
+    "line": 180
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Now the map component: caps out, the no-bump landing helper, container throw, gas bursts.",
+    "line": 116
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two rows need work: the no-cap row assumed one tick (the blast wave spreads over ticks), and the gas chain stopped after one burst. Reading the Cauldron's tick to see why.",
+    "line": 249
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Round 2 is done: code is published as `0808c553030c`, and the game is on the release build with the container save `EK_LOOK_CONTAINER_MATRIX_20261112` loaded and paused for his look. The bridge is free.",
+    "line": 456
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 43,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive knockback fixes",
+   "Closed container flight",
+   "Gas bursts and heavy goods",
+   "Matrix and planted-break testing",
+   "Shared live game coordination"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a program-written detached-helper brief: \"Nobody reads your stdout until you end; the note is what the Conductor sees.\"",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "No caps please.",
+    "line": 23
+   },
+   {
+    "who": "agent",
+    "text": "16/16: every new row passes green and goes red under its planted break, including fire_half (red with Flame force 1). Now the full runner for regressions.",
+    "line": 265
+   },
+   {
+    "who": "agent",
+    "text": "- Not tested: the full mod list and frame time on a long gas chain. The changed files have not had a full code review.",
+    "line": 480
+   }
+  ],
+  "project_state": "The knockback changes were published and deployed with passing regression and planted-break tests and four review matrices, while owner review, full-mod-list testing, long gas-chain performance testing, and full code review remained outstanding."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T09:19:59-0800",
+ "seconds": 827.9,
+ "state": "good"
+}

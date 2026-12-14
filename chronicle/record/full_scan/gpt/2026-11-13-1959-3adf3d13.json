@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-13-1959-3adf3d13",
+ "record_path": "conversations/2026-11-13-1959-3adf3d13.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T10:04:55-0800",
+   "seconds": 901.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "9d46cef8fb76eb48718bf621f40f3c3245b9bf5e792d49e9709eec2bd4731bb9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"## Gaps still open, carried on file (do not repeat them)\", \"line\": 32},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Coverage judge rerun\",\n    \"Explosive knockback proof scenes\",\n    \"Creature mass and blast power\",\n    \"Gas chain and pit interactions\",\n    \"Settings sweep coverage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated round-12 coverage-judge brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"The third not_covered verdict stops judging, so be whole on what you are shown.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm checking one possible new gap: whether sc_settings_sweep's creatureMassLimit 90 run could also skip its unweighed animal or mech.\",\n      \"line\": 64\n    }\n  ],\n  \"project_state\": \"Explosive Knockback's revised proof scenes were undergoing a twelfth coverage review with five previously recorded gaps; the agent checked definitions and possible new gaps, but the resulting verdict is not visible.\"\n}",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "54d776a75b3e4cf7055d924c55ff21c639d24377855b1c6ac368ad0d701f1efd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "## Gaps still open, carried on file (do not repeat them)",
+    "line": 32
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Coverage judge rerun",
+   "Explosive knockback proof scenes",
+   "Creature mass and blast power",
+   "Gas chain and pit interactions",
+   "Settings sweep coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated round-12 coverage-judge brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The third not_covered verdict stops judging, so be whole on what you are shown.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm checking one possible new gap: whether sc_settings_sweep's creatureMassLimit 90 run could also skip its unweighed animal or mech.",
+    "line": 64
+   }
+  ],
+  "project_state": "Explosive Knockback's revised proof scenes were undergoing a twelfth coverage review with five previously recorded gaps; the agent checked definitions and possible new gaps, but the resulting verdict is not visible."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T10:04:55-0800",
+ "seconds": 901.7,
+ "state": "good"
+}
