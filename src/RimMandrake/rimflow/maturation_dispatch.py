@@ -1797,6 +1797,27 @@ def no_game_runs(units, read=None, now=None, gates=None):
     return out
 
 
+def host_killed_runs(units, read=None):
+    """-> {unit: {host, result}} for ended in-game runs of another machine whose host reports a kill that stop_resume
+    carries on there (detached_helper.stop_resume_may_carry: a kill, not `pipe stop --kill`). This machine holds only a
+    stub of such a run; its host's stop_resume is the one that resumes it, with its session and bundle, so the tick asks
+    the host's carry step (left_open_continue.carry) and launches no driver of its own. A run of this machine is not
+    read here: the tick retries its own killed runs (retriable). Pyrelands visit 6, 2026-12-14: SteveDesktop's driver
+    ...1797268204 was killed by the account end's stop at 10:22 AM PST, and the tick read "ended and wrote no record"
+    (stopped) while stop_resume resumed it there (RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN)."""
+    read = read or DH.read_record
+    out = {}
+    for u in units or []:
+        rec = read(u)
+        he = rec.get("host_end") if isinstance(rec, dict) else None
+        if not (isinstance(he, dict) and rec.get("host")):
+            continue
+        res = str(he.get("result") or "")
+        if DH.stop_resume_may_carry(res):
+            out[u] = {"host": rec["host"], "result": res}
+    return out
+
+
 def add_ingame(root, mod, f, runs):
     """ingame_live (every mod): the live runs whose item names an in-game run (_is_ingame_item), for the one-driver rule.
     At in-game acceptance also maturation.ingame_facts (visit, exit reading, owed) and ingame_runs, the in-game runs
@@ -1825,6 +1846,7 @@ def add_ingame(root, mod, f, runs):
     f["hand_reads"] = M.ledger_hand_runs(root, ended) if ended else {}
     # whether each ended one had a game: a driver that had none ended on a system failure (decide_ingame)
     f["no_game"] = no_game_runs(sorted(ended))
+    f["host_killed"] = host_killed_runs(sorted(ended))      # a driver its host's stop_resume carries on (decide_ingame)
     add_share_facts(root, mod, f)
     return f
 
@@ -6839,6 +6861,16 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         put("blind", "in-game acceptance's state cannot be read (%s)" % owed,
             "in-game acceptance's state cannot be read (%s); nothing launches" % owed)
         return False
+    hk = (f.get("host_killed") or {}).get(last.get("unit")) if last and last.get("unit") and not last.get("failed") else None
+    if mine and not retry and hk and cfg.get("ingame_enabled"):
+        # killed on another machine by a stop that its stop_resume carries on there: the host's carry step follows its
+        # chain to the resume, or asks stop_resume (host_killed_runs); never a second driver from here
+        row["carry_on"] = {"unit": last["unit"], "item": last.get("item"), "visit": n, "record": ex.get("record"),
+                           "host": hk["host"]}
+        put("carry_on", "the automatic in-game visit %s (%s) was killed on %s (%s): the tick carries it on through its "
+            "carry step there (stop_resume resumes it with its session and bundle)" % (n, last["unit"], hk["host"],
+                                                                                        hk["result"]))
+        return True
     if mine and not retry:
         x = mine[-1]
         said = (ng or {}).get("reading") if x is last else None

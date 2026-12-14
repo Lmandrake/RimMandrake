@@ -3683,6 +3683,14 @@ def outcome(rec, env):
             tail = str(res.get("subtype") or "")
         if res.get("is_error"):
             svc = svc + "/claude-error"
+        elif svc != "success" and res.get("subtype") == "success" and (status in KILL_STATUSES or code in ("killed", "dumped")):
+            # its turn ended with a complete result, then a signal stopped the process (an account switch's fleet
+            # stop): the run ended success, and its finish reads its item and plans its continuation as for any end.
+            # DirectSun's driver ...1797232618, 2026-12-14 10:16 AM PST: it obeyed the account end's stop order, wrote
+            # LEFT OPEN: STOPPED, then exit 143; read as exit-code, nothing carried it on
+            # (RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN)
+            rec["signal_after_result"] = "%s %s" % (code, status)
+            svc = "success"
     else:
         try:
             with open(rec["err"], encoding="utf-8", errors="replace") as f:

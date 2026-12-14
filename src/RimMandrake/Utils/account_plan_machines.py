@@ -96,13 +96,13 @@ elif a["do"] == "stop":         # pipe stop UNIT --write-now: the trial voided, 
         rows += [{"unit": c, "ok": True, "said": "cancelled before start"} for c in r.get("cancelled", ())]
     out = {"ok": bool(rows) and all(x["ok"] for x in rows), "units": rows}
 elif a["do"] == "probe":        # read only: the code there holds each function that the acts above call
-    import account_end as AE, control as C, left_open_continue as LOC
+    import account_end as AE, control as C, left_open_continue as LOC, stop_resume as SR
     has = {k: callable(getattr(mod, f, None)) for k, mod, f in (("order_runs", C, "order_runs"), ("stop", C, "stop"),
-           ("kick_waiting", LOC, "kick_waiting"), ("store_runs", AE.Orders, "store_runs"))}
+           ("kick_waiting", LOC, "kick_waiting"), ("store_runs", AE.Orders, "store_runs"), ("sr_kick", SR, "kick"))}
     out = {"ok": all(has.values()), "has": has, "echo": a.get("echo")}
-elif a["do"] == "kick":         # the continuations that waited for the switch (left_open_continue.kick_waiting)
-    import left_open_continue as LOC
-    out = {"ok": True, "said": LOC.kick_waiting(plan_dir=a["plan_dir"])}
+elif a["do"] == "kick":         # the continuations that waited for the switch, and the runs a stop killed there
+    import left_open_continue as LOC, stop_resume as SR
+    out = {"ok": True, "said": "%s; %s" % (SR.kick(plan_dir=a["plan_dir"]), LOC.kick_waiting(plan_dir=a["plan_dir"]))}
 print("REMOTE_STEP " + json.dumps(out))
 """
 
@@ -149,7 +149,10 @@ def stop_machine_runs(alias, units, why, per_ruling=None):
 
 
 def kick_machine(alias):
-    """left_open_continue.kick_waiting on the machine behind `alias`, which reads its own notice for headroom."""
+    """stop_resume.kick and left_open_continue.kick_waiting on the machine behind `alias`, each reading its own notice
+    there for headroom: the runs a stop killed there (stop_resume parks them while no account has headroom, and their
+    return step kicks it only once) and the continuations that waited for its switch. This machine's own pass runs the
+    same two (account_actuator.resume_stopped_runs)."""
     ok, ans = remote_step(alias, {"do": "kick", "plan_dir": REMOTE_DIR}, SSH_DEADLINE_S)
     return ok, (ans.get("said") if isinstance(ans, dict) else ans)
 

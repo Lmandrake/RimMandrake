@@ -172,9 +172,32 @@ def recent_records(root, now):
     return out
 
 
+TICK_BOOKS = ("ingame_auto", "blind_auto")    # the books whose killed runs the tick retries (maturation_dispatch.retriable)
+
+
+def tick_book_units():
+    """-> the units of the Maturation tick's books on this machine (<state>/maturation/state.json, maturation_dispatch.
+    sdir), each entry's unit and the kills it carries; none when the file is absent or unreadable (the tick then
+    retries nothing of this machine's here, and stop_resume carries the run on)."""
+    d = os.environ.get("RM_MATURATION_DISPATCH_DIR") or os.path.join(DH.state_dir(), "maturation")
+    try:
+        with open(os.path.join(d, "state.json"), encoding="utf-8") as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        return []
+    out = []
+    for m in (st.get("mods") or {}).values() if isinstance(st, dict) else ():
+        for book in TICK_BOOKS:
+            for e in (m.get(book) or []) if isinstance(m, dict) else ():
+                if isinstance(e, dict):
+                    out += [u for u in [e.get("unit")] + list(e.get("killed_before") or []) if isinstance(u, str) and u]
+    return out
+
+
 def maturation_units(repo):
-    """-> the text of every maturation book: a unit named in one is the maturation tick's to retry."""
-    texts = []
+    """-> the text of every maturation book: a unit named in one is the maturation tick's to retry. The tick's books are
+    its state.json (tick_book_units); the stage records' runs are read too (the books of before)."""
+    texts = list(tick_book_units())
     for p in glob.glob(os.path.join(repo, "design", "concepts", "*", "version", "stage_record.json")):
         try:
             with open(p, encoding="utf-8", errors="replace") as f:
@@ -276,6 +299,18 @@ def on_stop(rec, stops):
     return None
 
 
+def own_stop(rec):
+    """-> the stop that a run's own result names, or None: the account end's write-now stop that escalated to a kill
+    (control.kill_words). That stop is logged on no machine's plan or switcher log, and the switch it waits for can come
+    more than BEFORE_S after the kill: SteveDesktop 2026-12-14, killed at 10:22 AM PST, switch asked at 10:25 failed,
+    the next ask 30 min later (RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN)."""
+    import control as C
+    res = str(rec.get("result") or "")
+    if C.ACCOUNT_END_KILL in res and rec.get("ended"):
+        return {"ts": rec["ended"], "kind": "stop", "what": res}
+    return None
+
+
 def relaunch_of(rec, stop, siblings, victim=lambda x: False):
     """-> the unit of a run of the same item launched after this one died (a hand or sweep relaunch), or None. A run
     launched before the death is a second run that may have died at the same stop, a run `victim` says this stop
@@ -299,7 +334,7 @@ def classify(rec, stops, siblings, ctx, now):
         return None     # it ended, or `pipe stop --kill` killed it: his or the Conductor's kill is never carried on
     if st not in ("finished", "running", "launching"):
         return None
-    stop = on_stop(rec, stops)
+    stop = on_stop(rec, stops) or own_stop(rec)
     if not stop:
         return None
     if not DH.killed(rec, ctx["runner"], now):

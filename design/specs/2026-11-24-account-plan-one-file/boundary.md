@@ -213,8 +213,10 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
 - **a_machine_at_its_end_is_switched_when_its_runs_end.** A machine whose notice says its account is at its end is
   switched by the pass to the plan's next account (`claude-account use NEXT --confirm NAME` over ssh), when it lists
   no live helper run, or after the stop of a run that does not end (a_machine_at_its_end_stops_a_run_that_does_not_end);
-  runs that cannot be read switch nothing and the pass says so. The same switch is
-  not asked again for `SWITCH_RETRY_S` (30 min). A machine whose account no step uses now (Steve's account past its
+  runs that cannot be read switch nothing and the pass says so. A switch that went is
+  not asked again for `SWITCH_RETRY_S` (30 min); a switch that failed is asked again at the next pass
+  (`SWITCH_QUICK_TRIES`, 1), and after a second failure in a row it waits `SWITCH_RETRY_S`, because each try closes every
+  Claude window there. A machine whose account no step uses now (Steve's account past its
   window) is at its end too, above its line: its notice drains, and it is switched the same way when its runs end. Any
   other machine above its line, and a machine whose level is not read, is never switched.
 - **a_machine_at_its_end_orders_its_runs_to_save.** At the end of its account, with runs live, each live run of a listed
@@ -222,8 +224,9 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   (`control.order_runs` there, mode at_easy_spot, the words of `account_end.save_text` and the bound). A run that ends
   in time is not stopped: the switch waits for it, then goes. Runs that could not be read get no order, no stop and no
   switch, and the line says COULD NOT LOOK. A machine whose account is not at its end gets no order, no stop and no
-  switch. Each pass whose notice to a machine refuses nothing runs `left_open_continue.kick_waiting` there, so a
-  continuation that waited for that machine's switch starts (no timer on a listed machine runs it).
+  switch. Each pass whose notice to a machine refuses nothing runs `stop_resume.kick` and
+  `left_open_continue.kick_waiting` there, so a run that a stop killed there and a continuation that waited for that
+  machine's switch start (no timer on a listed machine runs them).
 - **a_machine_at_its_end_stops_a_run_that_does_not_end.** A run still live `machine_bound_s` after the save order
   (`rescue.drain_h`, at least ten times `save_need_min`; 0 at the emergency step of an account with one) gets `pipe stop
   UNIT --write-now` on its machine: its trial is voided, its hook says the order, the stop kills it at its deadline,
@@ -235,6 +238,16 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   5:13 AM and switched at 5:23 AM.
 - **a_push_that_fails_leaves_the_pass_whole.** A machine that cannot be reached is said by name in the pass's log; the
   pass and the other machines go on; a notice that did not arrive is not kept as that machine's last.
+- **a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass.** The case of 2026-12-14: the pass's switch of
+  SteveDesktop at 10:25 AM PST failed ("could not stop Claude pids"), and the pass of 10:30 said "not asked again yet";
+  SteveDesktop stayed on the finished account with no run and three games without a driver until a hand switch at
+  10:34, which went at once. Red: one switch asked in 10 min. Green: the pass of 10:30 asks again, and once the machine
+  is on the account it was switched to, its notice refuses nothing.
+- **status_on_a_following_machine_says_its_notice.** On a machine that follows another (`follows.json` beside its
+  notice), `./acct status` prints the launch gate's answer from that notice as its NOW line; its own decision from its
+  own readings follows as a HERE line that says it is not the plan's decision. Red (2026-12-14, 10:35 AM PST):
+  SteveDesktop's status read "NOW   STOP: no account can take over (...); steven at ?% is finished" while its notice
+  refused nothing.
 - **a_following_machine_that_cannot_look_refuses.** A machine that got a notice from the deciding machine starts no
   new run when that notice is missing, unreadable, older than 20 min or stamped more than 5 min ahead, and says COULD NOT LOOK with the name of the
   deciding machine. A machine that follows nothing and holds no plan refuses nothing.

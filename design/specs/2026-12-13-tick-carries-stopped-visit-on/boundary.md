@@ -99,6 +99,17 @@ one command's answer, and the tests give those as fixtures built from the record
   record" do not change: a blind cycle's run and a bar-text repair run need no game, so `no_game` never reads them as
   "had no game"; `maturation_dispatch.py clear` is the Conductor's release, not a stop.
 
+- **a-driver-the-account-end-killed-is-carried-on.** A visit's driver on another machine whose host reports a kill that
+  `stop_resume` carries on there (its stub's `host_end.result`, `detached_helper.stop_resume_may_carry`;
+  `host_killed_runs`) is carried on by its host's carry step: the row reads `carry_on` with that host, never `stopped`,
+  and the tick launches no driver of its own. The carry step (`left_open_continue.carry`) of a killed run that
+  `stop_resume` may carry follows the chain first (a resume is a later run of the item: `live`), then asks
+  `stop_resume` (`carry_killed`): `resume` kicks its sweep for that unit (`started`), `park`, `wait` and `say_refused`
+  answer `waits`, anything else `none`, named. A run of this machine stays the tick's to retry (`retriable`). Red on
+  the base: Pyrelands visit 6's driver `...1797268204`, killed on SteveDesktop by the account end's stop at 10:22 AM
+  PST 2026-12-14, read `stopped` ("ended and wrote no record") while `stop_resume` resumed it there at 10:40, and its
+  carry step answered `none` ("its finish wrote no plan"). Test: `selftest_carry_stopped_visit.py`.
+
 ## What stays
 
 - Between mod visits, the advancing list's order decides who takes a freed game (owner's card 2026-11-17, "Which mod

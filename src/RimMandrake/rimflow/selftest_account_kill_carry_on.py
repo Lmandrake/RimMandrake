@@ -236,6 +236,148 @@ def t_stop_resume_never_carries_a_pipe_stop_kill(L, pipe_unit):
     check("stop-resume-never-carries-a-pipe-stop-kill: the scan owes it nothing", found == [], found)
 
 
+# ---- 2026-12-14: the account end's stop, by an obedient end or a kill (RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_
+# MACHINE_AND_AN). The fields below are copied from the records of that day.
+DS_RESULT = {"type": "result", "subtype": "success", "is_error": False, "stop_reason": "end_turn",
+             "terminal_reason": "completed", "num_turns": 216, "session_id": "ea2c15c5-9d2a-4c3a-86a0-4caa3a4b3b88",
+             "total_cost_usd": 9.9399439, "result": "The account-end stop order arrived while I was waiting on rehearsal "
+             "13, and I've stopped. The `LEFT OPEN: STOPPED` note is published (`6c8348e9a60e`)."}
+DS_ITEM = "RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO"
+
+
+def t_an_end_killed_after_its_result_is_a_success():
+    """DirectSun visit 2's driver ...1797232618 (Archmagi, 10:16 AM PST): it obeyed the stop order, wrote LEFT OPEN:
+    STOPPED, ended its turn with a complete success result, and the switch then stopped its claude process (exit 143).
+    Its finish read `exit-code (exited 143)`, planned nothing, and three programs passed it by."""
+    unit = record("dsobedient", DS_ITEM)
+    rec = DH.read_record(unit, STATE)
+    write(rec["out"], json.dumps(DS_RESULT))
+    st = DH.outcome(rec, KILL_ENV)[0]
+    check("an-end-killed-after-its-result-is-a-success: outcome reads success, the exit kept (red: exit-code (exited "
+          "143))", st.startswith("success (") and "143" in st, st)
+    calls, plans = [], []
+    note = {"id": DS_ITEM, "event": "note", "ts": DH.iso(T_SWITCH - 60), "role_unit": unit,
+            "text": "LEFT OPEN: STOPPED (write-now, account end): rehearsal 13 not complete; resume at it"}
+
+    def runner(argv, **kw):
+        calls.append(list(argv))
+        return R()
+    import left_open_continue as LOC
+    was = LOC.at_finish
+
+    def at_finish(r, got, clone, now, *a, **k):
+        plans.append(LOC.plan(r, got, {}, now=now, gates=k.get("gates")))
+        return plans[-1], "continue: planned %s" % plans[-1].get("act")
+    LOC.at_finish = at_finish
+    try:
+        DH.finish(unit, now=T_SWITCH - 10, env=KILL_ENV, runner=runner,
+                  item_reader=lambda c, i: {"state": "claimed", "notes": [note]}, waker=lambda *a: None,
+                  continuer=lambda r, p: "continue kicked", plan_gates={"boot": not_a_restart})
+    finally:
+        LOC.at_finish = was
+    fin = DH.read_record(unit, STATE) or {}
+    check("an-end-killed-after-its-result-is-a-success: its finish records success and plans its continuation",
+          str(fin.get("result")).startswith("success (") and len(plans) == 1
+          and "did not end success" not in str(plans[0].get("why")), (fin.get("result"), plans))
+    check("an-end-killed-after-its-result-is-a-success: stop_resume never carries it (it wrote its result)",
+          not DH.stop_resume_may_carry(fin.get("result"), DS_RESULT), fin.get("result"))
+    empty = record("dsplainkill", "ITEM_PLAIN_KILL")
+    st = DH.outcome(DH.read_record(empty, STATE), KILL_ENV)[0]
+    err = DH.outcome(dict(rec, out=rec["out"]), {"SERVICE_RESULT": "exit-code", "EXIT_CODE": "exited",
+                                                  "EXIT_STATUS": "1"})[0]
+    write(rec["out"], json.dumps(dict(DS_RESULT, is_error=True, subtype="error_during_execution")))
+    bad = DH.outcome(rec, KILL_ENV)[0]
+    check("an-end-killed-after-its-result-is-a-success: a kill with no result, an exit 1 and an error result are not "
+          "success", st.startswith("killed") and not err.startswith("success") and not bad.startswith("success"),
+          (st, err, bad))
+
+
+def t_an_account_end_kill_is_its_own_stop():
+    """SteveDesktop's drivers ...1797268204 and ...1797186343: the account end's write-now stop escalated and killed them
+    at 10:22 AM PST; the switch the pass asked at 10:25 failed, and its retry waits 30 min: a switch logged more than
+    BEFORE_S (15 min) after their end no longer covers them. Their own result names the account end's stop."""
+    item = "ITEM_ACCOUNT_END_KILL"
+    write(os.path.join(REPO, "infrastructure/state/items/%s.md" % item), "## spec\nC\n")
+    unit = record("acctend", item, status="finished", ended=T_SWITCH - 1980, returned=T_SWITCH - 1900,
+                  bundle="/bundles/20261214T182443Z-%s.det" % item,
+                  result="killed: killed by the account end's stop order (ct_000090): escalated")
+    plan([{"acted": True, "at": DH.iso(T_SWITCH), "do": "switch", "live": "lukas", "to": "steven",
+           "result": {"use": [0, "stevedesktop now on steven"]}},
+          {"acted": False, "at": DH.iso(T_SWITCH + 100), "do": "normal", "live": "steven"}])
+    found = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO, projects=PROJECTS,
+                    runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400, only=unit)
+    check("an-account-end-kill-is-its-own-stop: a run the account end's stop killed 33 min before the switch is "
+          "resumed (red: the scan owes it nothing)", [x.get("act") for x in found] == ["resume"], found)
+    pipe = record("pipe2", "ITEM_PIPE_KILL_TWO", status="finished", ended=T_SWITCH - 1980, returned=T_SWITCH - 1900,
+                  result="killed by pipe stop --kill (ct_000091): his stop")
+    found = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO, projects=PROJECTS,
+                    runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400, only=pipe)
+    check("an-account-end-kill-is-its-own-stop: a pipe stop kill still is not", found == [], found)
+
+
+def t_each_pass_sweeps_the_other_machine_s_killed_runs():
+    """The pass's kick on another machine ran only left_open_continue.kick_waiting there: a run the account end killed
+    there was kicked to stop_resume once, at its return, under no headroom (parked), and no later sweep came (SteveDesktop
+    2026-12-14: the two drivers parked at 10:24 and 10:25 AM PST waited for a hand)."""
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import account_plan_machines as MS
+    import types
+    seen = []
+    fake_loc = types.SimpleNamespace(kick_waiting=lambda plan_dir=None: seen.append(("loc", plan_dir)) or "left_open: none waits")
+    fake_sr = types.SimpleNamespace(kick=lambda **kw: seen.append(("sr", kw.get("plan_dir"))) or "stop_resume: 1 owed")
+    mods = {"left_open_continue": fake_loc, "stop_resume": fake_sr}
+    was = {k: sys.modules.get(k) for k in mods}
+    sys.modules.update(mods)
+    import io
+    import contextlib
+    buf = io.StringIO()
+    argv = sys.argv
+    try:
+        sys.argv = ["-", json.dumps({"do": "kick", "plan_dir": "/plan/there"})]
+        with contextlib.redirect_stdout(buf):
+            exec(compile(MS.REMOTE_STEP, "REMOTE_STEP", "exec"), {"__name__": "__main__"})
+    finally:
+        sys.argv = argv
+        for k, v in was.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    line = [ln for ln in buf.getvalue().splitlines() if ln.startswith("REMOTE_STEP ")]
+    ans = json.loads(line[-1][len("REMOTE_STEP "):]) if line else {}
+    check("each-pass-sweeps-the-other-machine-s-killed-runs: the kick there runs stop_resume's kick with that "
+          "machine's notice folder (red: only left_open_continue)", ("sr", "/plan/there") in seen
+          and ("loc", "/plan/there") in seen and "stop_resume" in str(ans.get("said")), (seen, ans))
+
+
+def t_stop_resume_leaves_the_tick_s_own_runs_to_the_tick():
+    """stop_resume's skip of the tick's runs read design/concepts/*/version/stage_record.json, which has named no driver
+    or judge unit since the tick's books moved to <state>/maturation/state.json: a killed driver of the tick's books on
+    this machine could be resumed by stop_resume and relaunched by the tick's retry (retriable) both."""
+    item = "RIMMANDRAKE_DRIVE_MODX_IN_GAME_VISIT_ONE"
+    write(os.path.join(REPO, "infrastructure/state/items/%s.md" % item), "## spec\nD\n")
+    unit = record("tickdriver", item, status="finished", ended=T_SWITCH - 30, returned=T_SWITCH + 20,
+                  result="killed: exit-code (exited 143)")
+    mdir = os.path.join(TMP, "maturation_state")
+    write(os.path.join(mdir, "state.json"), json.dumps({"mods": {"ModX": {"ingame_auto": [
+        {"visit_id": "0.1.0#1", "visit": 1, "unit": unit, "item": item, "tries": 1}],
+        "cleared": [{"why": "a note naming rm-detached-bench-prose-only-1"}]}}}))
+    plan([{"acted": True, "at": DH.iso(T_SWITCH), "do": "switch", "live": "lukas", "to": "steven",
+           "result": {"use": [0, "archmagi now on steven"]}},
+          {"acted": False, "at": DH.iso(T_SWITCH + 100), "do": "normal", "live": "steven"}])
+    os.environ["RM_MATURATION_DISPATCH_DIR"] = mdir
+    try:
+        found = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO,
+                        projects=PROJECTS, runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400, only=unit)
+        books = SR.maturation_units(REPO)
+    finally:
+        os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
+    check("stop-resume-leaves-the-tick-s-own-runs-to-the-tick: a killed driver in the tick's book is skipped (red: "
+          "resume)", [x.get("act") for x in found] == ["skip"], found)
+    check("stop-resume-leaves-the-tick-s-own-runs-to-the-tick: a unit named only in the book's prose is not a book "
+          "entry", "rm-detached-bench-prose-only-1" not in books, sorted(books) if not isinstance(books, str) else "text")
+
+
 def main():
     os.makedirs(DH.runs_dir(STATE), exist_ok=True)
     unit = t_finish_says_an_account_kill_is_carried_on()
@@ -245,6 +387,10 @@ def main():
     t_no_return_kick_for_a_pipe_stop_kill_or_a_success(pipe_unit, ok_unit)
     L = t_stop_resume_carries_an_account_kill_on_with_its_bundle(unit)
     t_stop_resume_never_carries_a_pipe_stop_kill(L, pipe_unit)
+    t_an_end_killed_after_its_result_is_a_success()
+    t_an_account_end_kill_is_its_own_stop()
+    t_each_pass_sweeps_the_other_machine_s_killed_runs()
+    t_stop_resume_leaves_the_tick_s_own_runs_to_the_tick()
     print("%s: %d failed" % ("FAIL" if FAILS else "OK", len(FAILS)))
     return 1 if FAILS else 0
 

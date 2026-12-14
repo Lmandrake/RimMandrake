@@ -3341,6 +3341,70 @@ def t_scan_cli_gathers_only_when_needed():
               (rc, srows.call_count, buf.getvalue()[:120]))
 
 
+def t_a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass():
+    """RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN: on 2026-12-14 the pass switched SteveDesktop at
+    10:25 AM PST, claude-account answered "could not stop Claude pids [...]; nothing switched", and the pass of 10:30
+    said "not asked again yet": SteveDesktop stayed on the finished account, its three games without a driver, until a
+    hand switch at 10:34 that went at once. Red reading: one switch asked in 10 min. Green: two."""
+    n = "a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass"
+    pm = NEW()
+    pm["machines"] = {"box2": {"ssh": "box2-wsl"}}
+    end = {"steven": R(5, 20), "system": R(80, 110), "lukas": R(18, 120)}
+    calls, answers = [], [(False, "claude-account: could not stop Claude pids [2257861]; nothing switched")] * 2 + [
+        (True, "switched")]
+
+    def sw(alias, name, acct):
+        calls.append((alias, name, acct))
+        return answers[len(calls) - 1]
+    fresh(pm)
+
+    def push(t):
+        return AP.push_machines(pm, F("lukas", end), t, account_of=lambda a: ("steven", None),
+                                send=lambda a, nt: (True, ""), runs_of=lambda a: (0, None), switch=sw)
+    push(NOW)
+    out = push(NOW + 300)
+    check(n + ": a switch that failed is asked again at the next pass (red: once in 5 min)",
+          len(calls) == 2 and calls[1] == calls[0], (calls, out))
+    push(NOW + 600)
+    check(n + ": after two failures in a row it waits SWITCH_RETRY_S (each try closes every Claude window there)",
+          len(calls) == 2, calls)
+    out = push(NOW + 300 + AP.SWITCH_RETRY_S)
+    check(n + ": after SWITCH_RETRY_S it is asked again", len(calls) == 3 and "switched to" in out["box2"]["switch"],
+          (calls, out))
+    to = calls[0][2]
+    nt = AP.machine_notice(pm, F("lukas", end), to, NOW + 900 + AP.SWITCH_RETRY_S, "box2")
+    check(n + ": once on the account it was switched to, its notice lets runs start", nt["state"] == "none"
+          and not nt["drain"] and not AP.notice_refusal(nt, NOW + 900 + AP.SWITCH_RETRY_S), nt)
+
+
+def t_status_on_a_following_machine_says_its_notice():
+    """RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN: on 2026-12-14 at 10:35 AM PST SteveDesktop's
+    notice from Archmagi read state none (steven at 97%) and `./acct can-use` there said yes, while `./acct status` there
+    printed "NOW   STOP: no account can take over (...); steven at ?% is finished" from its own unmeasured readings,
+    and the Conductor read a stop. Red: the NOW line is the local decision. Green: the NOW line is the gate's answer."""
+    n = "status_on_a_following_machine_says_its_notice"
+    fresh()
+    out = Path(os.environ["RM_SWITCH_PLAN_DIR"])
+    out.mkdir(parents=True, exist_ok=True)
+    nt = {"state": "none", "since": AP.iso(NOW - 60), "at": AP.iso(NOW - 60), "account": "steven", "line": 2,
+          "pct_left": 97.0, "message": "", "why": "steven live at 97%", "drain": False, "account_end": False,
+          "switch_pending": False, "warning": None, "machine": "box2", "follows": "Archmagi"}
+    (out / "notice.json").write_text(json.dumps(nt))
+    (out / "follows.json").write_text(json.dumps({"of": "Archmagi", "at": nt["at"]}))
+    try:
+        rc, text = acct("status", frame=F("steven", {"steven": R(None, 20, src="UNMEASURED"),
+                                                     "system": R(None, 110, src="UNMEASURED"),
+                                                     "lukas": R(None, 120, src="UNMEASURED")}))
+        first = text.splitlines()[0] if text else ""
+        check(n + ": the NOW line is the notice's answer, named as from the deciding machine",
+              first.startswith("NOW") and "Archmagi" in first and "refuses nothing" in first, first)
+        check(n + ": the machine's own decision is not printed as NOW", not any(
+            ln.startswith("NOW") and "STOP" in ln for ln in text.splitlines()), text[:400])
+    finally:
+        for x in ("notice.json", "follows.json"):
+            (out / x).unlink(missing_ok=True)
+
+
 def t_scan_machine_switch_handles_unmeasured_stop():
     n = "scan_machine_switch_handles_unmeasured_stop"
     pw = copy.deepcopy(BASE)
@@ -3425,6 +3489,8 @@ def main():
               t_fault_met_request_never_refires,
               t_can_use_is_the_one_answer_for_a_new_run, t_a_carried_run_goes_until_the_line,
               t_each_machine_on_the_account_gets_its_decision, t_a_machine_at_its_end_is_switched_when_its_runs_end,
+              t_a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass,
+              t_status_on_a_following_machine_says_its_notice,
               t_a_machine_at_its_end_orders_its_runs_to_save, t_a_machine_at_its_end_stops_a_run_that_does_not_end,
               t_a_push_that_fails_leaves_the_pass_whole,
               t_a_following_machine_that_cannot_look_refuses, t_readers_take_the_rules_through_one_door,

@@ -1710,7 +1710,33 @@ def _is_live(rec):
         return True
 
 
-def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_dir=None, live=None):
+def stop_resume_of(rec, root=None, plan_dir=None, now=None):
+    """The carry step's door to stop_resume for a killed run: {scan: unit -> rows, kick: unit -> line}."""
+    import stop_resume as SR
+    kw = {"root": root, "plan_dir": plan_dir, "now": now}
+    return {"scan": lambda u: SR.scan(only=u, **kw), "kick": lambda u: SR.kick(only=u, **kw)}
+
+
+def carry_killed(rec, via, resumer):
+    """A killed run that stop_resume may carry on (detached_helper.stop_resume_may_carry): stop_resume decides, here as at
+    its return and at each pass. -> the carry step's answer: started when its sweep starts for it, waits while it parks
+    or waits (no headroom, a return not done, a claim), none when stop_resume owes it nothing (named)."""
+    u = rec["unit"]
+    rows = resumer["scan"](u) or []
+    row = next((x for x in rows if x.get("unit") == u), None)
+    act = (row or {}).get("act")
+    why = (row or {}).get("why") or "stop_resume owes it nothing (no logged stop covers its end)"
+    if act == "resume":
+        line = resumer["kick"](u)
+        return {"act": "started" if "sweep unit started" in str(line) else "none", "unit": u,
+                "why": "%s%s: killed (%s); %s" % (u, via, rec.get("result"), line)}
+    if act in ("park", "parked", "wait", "say_refused"):
+        return {"act": "waits", "unit": u, "why": "%s%s: stop_resume %s: %s" % (u, via, act, why)}
+    return {"act": "none", "unit": u, "why": "%s%s: killed (%s); stop_resume %s: %s" % (
+        u, via, rec.get("result"), act or "nothing", why)}
+
+
+def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_dir=None, live=None, resumer=None):
     """The tick's carry step for a stopped visit's driver (maturation_dispatch.carry_step; design/specs/
     2026-12-13-tick-carries-stopped-visit-on/boundary.md). -> {act: live|started|waits|none, unit, why}. Follows
     continued_by, then a later run of the same item, to the chain's newest run; a live one answers live. Otherwise it
@@ -1736,6 +1762,10 @@ def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_
     via = "" if len(seen) == 1 else " (the chain %s)" % " -> ".join(seen)
     if live(rec):
         return {"act": "live", "unit": u, "why": "%s is live%s" % (u, via)}
+    import role_launch as RL
+    if rec.get("status") == "finished" and DH.stop_resume_may_carry(
+            rec.get("result"), RL.read_result({"out": rec.get("out") or "", "err": rec.get("err")})):
+        return carry_killed(rec, via, resumer or stop_resume_of(rec, root, plan_dir, now))
     p = rec.get("continue_plan") or {}
     if before_game_rule(rec, p):
         p = replan(rec, now, root, gates, reader)

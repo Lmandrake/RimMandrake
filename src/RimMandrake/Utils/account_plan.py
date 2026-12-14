@@ -2340,7 +2340,13 @@ def machine_facts(f, account) -> dict:
             "burn_live": f.get("burn_live") if account == f.get("live") else None}
 
 
-SWITCH_RETRY_S = 30 * 60    # budget: danger=a switch asked on every pass while it fails; ends no work: asked again
+# budget: danger=a switch asked on every pass while it fails: each try closes every Claude window on that machine
+# budget: (claude-account's fleet stop) and starts its Fleet again; ends no work: asked again. A first failure is asked
+# budget: again at the next pass (SWITCH_QUICK_TRIES): on 2026-12-14 the switch of 10:25 AM PST failed ("could not
+# budget: stop Claude pids"), the wait held SteveDesktop on the finished account with no run, and a hand switch at
+# budget: 10:34 went at once (RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN)
+SWITCH_RETRY_S = 30 * 60
+SWITCH_QUICK_TRIES = 1      # failed switches asked again at the next pass before SWITCH_RETRY_S holds
 def stop_grace_s():
     """From the write-now stop of a run on another machine to its machine's switch: twice the stop's own kill deadline
     (control.ACCOUNT_STOP_DEADLINE_S, the account end's write-now deadline, whose danger and evidence are written there):
@@ -2390,7 +2396,9 @@ def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, ord
     if not nxt:
         return {"to": None, "at": iso(now), "ok": False, "line": "no account can take over; it waits for a reset"}
     last = prev.get("switch") if isinstance(prev.get("switch"), dict) else {}
-    if last.get("to") == nxt and stamp(last.get("at")) is not None and now - stamp(last["at"]) < SWITCH_RETRY_S:
+    fails = int(last.get("fails") or 1) if last.get("to") == nxt and last.get("ok") is False else 0
+    wait = 0 if 0 < fails <= SWITCH_QUICK_TRIES else SWITCH_RETRY_S
+    if last.get("to") == nxt and stamp(last.get("at")) is not None and now - stamp(last["at"]) < wait:
         return dict(last, line="switch to %s asked at %s; not asked again yet" % (nxt, last["at"]))
     runs, why = runs_of(m["ssh"])
     if runs is None:
@@ -2434,7 +2442,7 @@ def machine_switch(plan, f, now, name, m, account, n, prev, runs_of, switch, ord
         return {"to": nxt, "at": None, "ok": False, "end": end,
                 "line": "%d live run(s) there; the switch to %s waits; %s" % (live, nxt, "; ".join(said))}
     ok, words = switch(m["ssh"], name, nxt)
-    return {"to": nxt, "at": iso(now), "ok": bool(ok), "end": end if not ok else None,
+    return {"to": nxt, "at": iso(now), "ok": bool(ok), "end": end if not ok else None, "fails": 0 if ok else fails + 1,
             "line": ("switched to %s%s" % (nxt, (" (%d run(s) still listed %s after their stop: the switch closes them)"
                                                  % (live, dur(now - stopped))) if live else ""))
             if ok else "the switch to %s failed: %s" % (nxt, words)}
@@ -3795,6 +3803,15 @@ def run(argv) -> int:
     f = gather(now)
     if a.cmd == "status":
         text, rc = status_text(plan, f)
+        grc, gtext, role = launch_gate(now)
+        if role == "follower":
+            # a following machine's decision is its notice (launch_gate); its own readings are not the plan's: on
+            # 2026-12-14 SteveDesktop's status read STOP from them while its notice said nothing is refused
+            # (RIMMANDRAKE_AFTER_AN_ACCOUNT_SWITCH_THE_OTHER_MACHINE_AND_AN)
+            text = "NOW   %s\n%s" % (gtext, text.replace(
+                "NOW   ", "HERE  not the plan's decision (this machine follows the notice above); its own readings "
+                "say: ", 1))
+            rc = grc
         print(text)
         return rc
     if a.cmd == "next":

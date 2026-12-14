@@ -591,13 +591,118 @@ def t_a_first_driver_that_had_no_game_is_a_system_failure():
           "a-first-driver-that-had-no-game-is-a-system-failure: with no reading the stop stands (%s)" % row.get("why"))
 
 
+# ---- 2026-12-14: Pyrelands visit 6's driver on SteveDesktop, killed by the account end's write-now stop ------------
+PY6 = "Pyrelands"
+PY6_ITEM = "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_RUN_FOUR"
+PY6_U = "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797268204"
+PY6_R = "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797273656"
+PY6_NOW = 1797273632.66                        # the tick of 10:40 AM PST that read "stopped"
+PY6_KILL = "killed: killed by the account end's stop order (ct_000090): escalated"
+
+
+def py6_stub(**kw):
+    """Archmagi's record of the remote run, as it stood at 10:40 AM PST (fields copied)."""
+    r = {"unit": PY6_U, "item": PY6_ITEM, "host": "stevedesktop", "status": "finished", "at": 1797268252.403181,
+         "model": "opus", "seat": "BENCH", "remote": True, "account": "lukas",
+         "host_end": {"status": "finished", "result": PY6_KILL, "ended": 1797272562.718266},
+         "env": {"RM_CONTROL_MOD": PY6, "RM_CONTROL_STAGE": "in_game", "RM_GAME_INSTANCE": "c"}}
+    r.update(kw)
+    return r
+
+
+def py6_host(**kw):
+    """SteveDesktop's own record of it (fields copied)."""
+    r = {"unit": PY6_U, "item": PY6_ITEM, "status": "finished", "at": 1797268204.0, "seat": "BENCH", "model": "opus",
+         "result": PY6_KILL, "ended": 1797272562.718266, "returned": 1797272677.53018, "ran_on": "SteveDesktop",
+         "bundle": "/home/mandrake/rm/runs/store/orphans/bundles/20261214T182443Z-%s.det" % PY6_ITEM,
+         "out": os.path.join(ROOT, "py6_empty.out.json"), "err": os.path.join(ROOT, "py6.err"),
+         "env": {"RM_CONTROL_MOD": PY6, "RM_CONTROL_STAGE": "in_game", "RM_GAME_INSTANCE": "c"}}
+    r.update(kw)
+    return r
+
+
+def t_a_driver_the_account_end_killed_is_carried_on():
+    killed = MD.host_killed_runs([PY6_U], read=lambda u: py6_stub()) if hasattr(MD, "host_killed_runs") else {}
+    check((killed.get(PY6_U) or {}).get("host") == "stevedesktop",
+          "a-driver-the-account-end-killed-is-carried-on: the facts read the remote driver's end as a stop's kill from "
+          "its host's report (%s)" % killed)
+    local = MD.host_killed_runs([PY6_U], read=lambda u: py6_stub(host=None, remote=None, host_end=None,
+                                                                   result=PY6_KILL)) if killed else {"x": 1}
+    pipe = MD.host_killed_runs([PY6_U], read=lambda u: py6_stub(host_end={"result": "killed by pipe stop --kill (ct_1): "
+                                                                                   "his stop"})) if killed else {"x": 1}
+    check(local == {} and pipe == {},
+          "a-driver-the-account-end-killed-is-carried-on: a run of this machine (the tick retries its own) and a pipe "
+          "stop kill are not read so (%s, %s)" % (local, pipe))
+    f = {"mod": PY6, "version": "0.3.0", "visit": 6, "stage": "in_game", "owed": "run",
+         "exit": {"state": "no_record", "no_summary": True, "record": "design/concepts/Pyrelands/version/in_game/visit_6"},
+         "live_units": [], "ingame_live": [], "ingame_games": {}, "ingame_runs": [PY6_U], "hand_reads": {},
+         "open_set": {}, "box_runs": {}, "run_tokens": {}, "killed": {},
+         "no_game": {PY6_U: {"why": None, "reading": "the hold history of archmagi.c could not be read",
+                             "returned": False}},
+         "host_killed": {PY6_U: {"host": "stevedesktop", "result": PY6_KILL}},
+         "visit_last": {"unit": PY6_U, "item": PY6_ITEM, "at": 1797268252.4}}
+    st = {"ingame_auto": [{"visit_id": "0.3.0#6", "visit": 6, "unit": PY6_U, "item": PY6_ITEM, "at": 1797268076.48,
+                           "cap_tokens": 75000000, "failed": None, "tries": 1, "filed": True}]}
+    row = {"mod": PY6}
+
+    def put(d, why, need=None):
+        row["decision"], row["why"], row["need"] = d, why, need
+    cfg = dict(SD.load_cfg(), advancing=[PY6], ingame_enabled=True, max_live=4, game_instances=["a", "b"],
+               host_games=[], ingame_cap_tokens=1000000)
+    go = MD.decide_ingame(cfg, st, f, row, put, PY6_NOW, (True, "test account"), 0, [], lambda p, game="a": (True, "free"),
+                          ([], 0), {})
+    check(go is True and row.get("decision") == "carry_on" and (row.get("carry_on") or {}).get("host") == "stevedesktop"
+          and not row.get("need"),
+          "a-driver-the-account-end-killed-is-carried-on: the tick carries it on through its host's carry step (red: "
+          "stopped, 'ended and wrote no record') (%s: %s)" % (row.get("decision"), row.get("why")))
+    # the carry step there: stop_resume is the one decider of a killed run's carry-on
+    root = records("py6")
+    open(os.path.join(ROOT, "py6_empty.out.json"), "w").close()
+    DH.write_record(py6_host(), root)
+    asked = []
+
+    def resumer(act):
+        def scan(unit):
+            asked.append(("scan", unit))
+            return [{"unit": unit, "act": act, "why": "the plan's notice reads %s" % act}]
+
+        def kick(unit):
+            asked.append(("kick", unit))
+            return "stop_resume: 1 owed (resume %s); sweep unit started" % unit
+        return {"scan": scan, "kick": kick}
+    got = LOC.carry(PY6_U, now=PY6_NOW, root=root, gates=gates(), kicker=lambda r, p: "x", plan_dir=records("py6p"),
+                    live=lambda r: r.get("status") == "running", resumer=resumer("resume")) \
+        if "resumer" in LOC.carry.__code__.co_varnames else LOC.carry(
+            PY6_U, now=PY6_NOW, root=root, gates=gates(), kicker=lambda r, p: "x", plan_dir=records("py6p"),
+            live=lambda r: r.get("status") == "running")
+    check(got.get("act") == "started" and ("kick", PY6_U) in asked,
+          "a-driver-the-account-end-killed-is-carried-on: the carry step kicks stop_resume for it (red: none, killed "
+          "runs are never continued) (%s)" % got)
+    if "resumer" in LOC.carry.__code__.co_varnames:
+        asked.clear()
+        got = LOC.carry(PY6_U, now=PY6_NOW, root=root, gates=gates(), kicker=lambda r, p: "x",
+                        plan_dir=records("py6p"), live=lambda r: r.get("status") == "running",
+                        resumer=resumer("park"))
+        check(got.get("act") == "waits" and not [a for a in asked if a[0] == "kick"],
+              "a-driver-the-account-end-killed-is-carried-on: while no account has headroom it waits (%s)" % got)
+    DH.write_record({"unit": PY6_R, "item": PY6_ITEM, "status": "running", "at": 1797273656.0, "seat": "BENCH",
+                     "resumed_from": PY6_U}, root)
+    asked.clear()
+    got = LOC.carry(PY6_U, now=PY6_NOW + 60, root=root, gates=gates(), kicker=lambda r, p: "x",
+                    plan_dir=records("py6p"), live=lambda r: r.get("status") == "running")
+    check(got.get("act") == "live" and got.get("unit") == PY6_R and not asked,
+          "a-driver-the-account-end-killed-is-carried-on: once resumed, the resume is the live end of its chain, "
+          "nothing kicked again (%s)" % got)
+
+
 def main():
     for t in (t_the_tick_carries_the_last_driver_on, t_the_step_answers_the_row, t_the_carry_step_follows_the_chain,
               t_the_continuation_guard_decides, t_a_lane_driver_of_the_visit_is_live,
               t_a_continuation_restores_its_predecessor_s_bundle, t_a_continuation_launch_restores_before_admission,
               t_a_free_game_goes_first_to_a_waiting_visit,
               t_the_carry_step_plans_a_dead_continuation_again,
-              t_a_first_driver_that_had_no_game_is_a_system_failure):
+              t_a_first_driver_that_had_no_game_is_a_system_failure,
+              t_a_driver_the_account_end_killed_is_carried_on):
         try:
             t()
         except Exception as e:      # noqa: BLE001  a crash is that promise's FAIL, the others still run

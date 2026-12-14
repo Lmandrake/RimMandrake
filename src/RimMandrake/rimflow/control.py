@@ -3586,6 +3586,7 @@ def escalate(unit, p=None, now=None, killer=None, reaper=None):
 
 
 ACCOUNT_END_WHY = "account end on "     # the first words of the account plan's stop order (account_plan.machine_end)
+ACCOUNT_END_KILL = "killed by the account end's stop order"     # kill_words of that stop; stop_resume.own_stop reads it
 
 
 def kill_words(act_id, why, order_why=None):
@@ -3595,7 +3596,7 @@ def kill_words(act_id, why, order_why=None):
     stop escalated, two runs read "killed by pipe stop --kill" and nothing brought them back. His stop and the
     Conductor's stop keep the `pipe stop` words and are never carried on."""
     if str(order_why or "").startswith(ACCOUNT_END_WHY):
-        return "killed by the account end's stop order (%s): %s" % (act_id, why)
+        return "%s (%s): %s" % (ACCOUNT_END_KILL, act_id, why)
     return "killed by pipe stop --kill (%s): %s" % (act_id, why)
 
 
