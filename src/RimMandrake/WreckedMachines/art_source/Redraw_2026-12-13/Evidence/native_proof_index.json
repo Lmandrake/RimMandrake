@@ -12327,6 +12327,11 @@
           "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/validation_pristine_r1.txt",
           "sha256": "076b1234ca798de7da0124980dfb1ccd79efcc35ee968b7ea41329e5881f7abd",
           "bytes": 3325
+        },
+        {
+          "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/reference_cleanup.json",
+          "sha256": "ac0f4a47fc7c74e46a6631a8700d65f505da0f75c4faae359b3545a6a1918742",
+          "bytes": 2896
         }
       ],
       "raw_output_manifest": {
@@ -12349,7 +12354,63 @@
         "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/judge_contract.json",
         "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/judge_contract.submit.json",
         "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/judge_given.json"
-      ]
+      ],
+      "canonical_registration_references": {
+        "published_sha": "fa7f07edb229d5c35e112b0a5ba8e2c9afe62891",
+        "metadata": {
+          "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/reference_cleanup.json",
+          "sha256": "ac0f4a47fc7c74e46a6631a8700d65f505da0f75c4faae359b3545a6a1918742",
+          "bytes": 2896
+        },
+        "facings": [
+          {
+            "facing": "south",
+            "canonical": {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/registration_references/MedicineGranulator_south.png",
+              "sha256": "3dc585f730adeda4abe07ad045a4e5ed88e85c59f12e4855813c7669909fb4ae",
+              "bytes": 60768
+            },
+            "historical_transient_alias": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_south.png",
+            "recorded_reference_sha256": "3dc585f730adeda4abe07ad045a4e5ed88e85c59f12e4855813c7669909fb4ae",
+            "byte_identical_to_recorded_reference": true
+          },
+          {
+            "facing": "east",
+            "canonical": {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/registration_references/MedicineGranulator_east.png",
+              "sha256": "c5ceacbd9a10af0c8bcad12527182e6b9fdc9696a54e8b91771c5f1f194fa7f1",
+              "bytes": 71769
+            },
+            "historical_transient_alias": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_east.png",
+            "recorded_reference_sha256": "c5ceacbd9a10af0c8bcad12527182e6b9fdc9696a54e8b91771c5f1f194fa7f1",
+            "byte_identical_to_recorded_reference": true
+          },
+          {
+            "facing": "north",
+            "canonical": {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/registration_references/MedicineGranulator_north.png",
+              "sha256": "5c513d9ca8edf1ee189917b8ffd53f489d953cfc452e3ed3d4eb59bef88c18de",
+              "bytes": 62183
+            },
+            "historical_transient_alias": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_north.png",
+            "recorded_reference_sha256": "5c513d9ca8edf1ee189917b8ffd53f489d953cfc452e3ed3d4eb59bef88c18de",
+            "byte_identical_to_recorded_reference": true
+          },
+          {
+            "facing": "west",
+            "canonical": {
+              "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/registration_references/MedicineGranulator_west.png",
+              "sha256": "b5b8219d3c8588ce913b2383c7b57e892089cfee484f1ff77ace1bb59c0bfc0c",
+              "bytes": 73114
+            },
+            "historical_transient_alias": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_west.png",
+            "recorded_reference_sha256": "b5b8219d3c8588ce913b2383c7b57e892089cfee484f1ff77ace1bb59c0bfc0c",
+            "byte_identical_to_recorded_reference": true
+          }
+        ],
+        "picture_bytes_changed": false,
+        "new_taste_judgment": false
+      }
     },
     {
       "subject": "AutomatedMachiningBay",
@@ -17071,15 +17132,39 @@
         "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.json",
         "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.log",
         "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.prompt.txt"
-      ]
+      ],
+      "historical_scale_report": {
+        "record": {
+          "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.json",
+          "sha256": "314c9e5b3992c1d42ae2950c3dc9a66f24b811c95a983d29d35a287970c02f5f",
+          "bytes": 10636
+        },
+        "status": "Historical native grade read; its256px/cell zoom language is superseded by current focused128px/cell receipt. Native bytes unchanged."
+      },
+      "current_scale_authority": {
+        "published_sha": "786417c3f0ae88134bc64e54f6376bfcd6dbe02d",
+        "report": {
+          "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge_scale_corrected.json",
+          "sha256": "51ec6031e55ac1cd7b2cc2c5bc91a3af8dcfc1dfed16fe3374ea6db254da0e45",
+          "bytes": 18546
+        },
+        "verification": {
+          "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge_scale_verified.json",
+          "sha256": "81eea49538c1344280d3b7fd961a0d42349ccc16c6dd9d3973a1f9d5fecd6fd2",
+          "bytes": 2536
+        },
+        "status": "PASS",
+        "grades": 4,
+        "native_plus_panel_hashes_verified": 8,
+        "reference_hashes_verified": 5,
+        "true_px_per_cell": 128,
+        "play_px_per_cell": 32,
+        "picture_bytes_changed": false
+      }
     }
   ],
   "errors": [],
-  "outstanding_evidence": [
-    "Root final runtime capture and binding/composite proof on all-art publication SHA.",
-    "Root final sheet and its independent reader evidence; initial sheet preparation is not a completed read.",
-    "Append outside files created after this snapshot and refresh any mutable job-record hashes."
-  ],
+  "outstanding_evidence": [],
   "published_sha": "fb12f0730d0bfded7bdde48b56fe6e6698459833",
   "published_texture_blobs_verified": 312,
   "global_existing_evidence": [
@@ -17096,7 +17181,8 @@
     {
       "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/scope_audit.json",
       "sha256": "969ad1131a4faccad371153fb9ec26c776f41c83d70cbaf08ee0fff809604076",
-      "bytes": 223323
+      "bytes": 223323,
+      "hash_policy": "Historical baseline snapshot only; current mutable scope audit is cited separately."
     },
     {
       "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/criteria_C2_neutral_read.json",
@@ -17117,6 +17203,59 @@
       "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/refusal_alarm_final_state.json",
       "sha256": "3ccea5edbc4b915326fdf96cc369710e6846b6f995a921eb4c8e7f98b0423713",
       "bytes": 1120
+    }
+  ],
+  "current_evidence_append_utc": "2026-12-14T04:03:48.713800+00:00",
+  "baseline_outstanding_evidence": {
+    "snapshot_utc": "2026-12-14T02:13:47.548899+00:00",
+    "items": [
+      "Root final runtime capture and binding/composite proof on all-art publication SHA.",
+      "Root final sheet and its independent reader evidence; initial sheet preparation is not a completed read.",
+      "Append outside files created after this snapshot and refresh any mutable job-record hashes."
+    ]
+  },
+  "current_global_existing_evidence": [
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/native_audit.json",
+      "sha256": "d11092da53c8d8c665b6d7e7dda152c9f0783bc13ee7e832af469b1a22c37193",
+      "bytes": 102564,
+      "hash_policy": "exact immutable evidence bytes"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/native_audit_before_synth.json",
+      "sha256": "8eab922fb629b7489087bee786401a2a958309ca9922b1993bf35fb4167b408b",
+      "bytes": 101785,
+      "hash_policy": "exact immutable evidence bytes"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/scope_audit.json",
+      "sha256": "2d2c27005c273135bf6c2dd4eeaa1d86aa55e2ffa1cdb518afb95e3ddac92b63",
+      "bytes": 225399,
+      "hash_policy": "snapshot-only mutable audit"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/criteria_C2_neutral_read.json",
+      "sha256": "b864f3a818f319deac47820e75809c183ccdc94fd5a7a2244ac631fd99b472ed",
+      "bytes": 7504,
+      "hash_policy": "exact immutable evidence bytes"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/criteria_C2_reference_supplement.json",
+      "sha256": "165395c12855f052379add5f0d140f660fdf88ee58042c181d22f4f9a553e273",
+      "bytes": 4049,
+      "hash_policy": "exact immutable evidence bytes"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/refusal_alarm_inspection.json",
+      "sha256": "7c9c266f0cefba777e02bafe3a0815ae0986c377410d652f9d87b033308523d4",
+      "bytes": 1867,
+      "hash_policy": "exact immutable evidence bytes"
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/refusal_alarm_final_state.json",
+      "sha256": "3ccea5edbc4b915326fdf96cc369710e6846b6f995a921eb4c8e7f98b0423713",
+      "bytes": 1120,
+      "hash_policy": "exact immutable evidence bytes"
     }
   ]
 }

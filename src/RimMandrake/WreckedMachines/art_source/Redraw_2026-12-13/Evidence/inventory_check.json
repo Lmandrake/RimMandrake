@@ -3,17 +3,32 @@
   "subjects": 20,
   "slots": 312,
   "source_hash_errors": [],
-  "outside_files": 791,
+  "outside_files": 7955,
   "category_counts": {
-    "acquisition-packaging-and-evidence": 403,
-    "independent-fresh-read-artifacts": 7,
-    "job-helper-scratch-and-records": 47,
-    "native-generation-originals": 334
+    "acquisition-packaging-and-evidence": 6495,
+    "independent-fresh-read-artifacts": 25,
+    "job-helper-scratch-and-records": 132,
+    "native-generation-originals": 334,
+    "other-explicit-artifacts": 969
   },
   "unavailable_required_native_outputs": 0,
   "stale_acquisition_aliases_resolved": 93,
   "runtime_original_aliases_resolved_to_copies": 4,
   "unresolved_references": [],
   "recorded_native_hash_mismatches": [],
-  "unread": "No new visual/taste read; existing source verdicts are indexed. Runtime captures/final-sheet read remain root work."
+  "unread": "No new visual/taste read by this data unit. Existing native/runtime/sheet judgments retain their explicit source scopes; see combined_evidence_summary.json.",
+  "returned_artifact_manifest_verified": 5202,
+  "returned_artifact_hash_faults": [],
+  "remote_producer_aliases_resolved": 8,
+  "external_inputs_not_outputs_excluded": 6,
+  "historical_unavailable_known_files": 80,
+  "historical_deleted_image_inputs": 77,
+  "historical_blank_row_images": 74,
+  "required_native_or_current_review_outputs_unavailable": 0,
+  "archival_status": "HISTORICAL_TRANSPORT_LOSS_DISCLOSED",
+  "returned_artifact_manifests_verified": {
+    "A2": 5202,
+    "A3": 226
+  },
+  "current_acceptance_status": "PASS_READY_FOR_OWNER_LOOK"
 }

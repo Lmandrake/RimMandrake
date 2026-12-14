@@ -1,0 +1,826 @@
+{
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "snapshot_utc": "2026-12-14T04:03:48.713800+00:00",
+  "native_baseline_publication": "b328c5320cba974a2e74f0b31d52e8be0c9fc0e6",
+  "all_art_publication": "fb12f0730d0bfded7bdde48b56fe6e6698459833",
+  "native_slots": 312,
+  "status": "PASS_READY_FOR_OWNER_LOOK",
+  "corrected_emanator_scale": {
+    "status": "PASS",
+    "report": {
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge_scale_corrected.json",
+      "sha256": "51ec6031e55ac1cd7b2cc2c5bc91a3af8dcfc1dfed16fe3374ea6db254da0e45",
+      "bytes": 18546
+    },
+    "verification": {
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge_scale_verified.json",
+      "sha256": "81eea49538c1344280d3b7fd961a0d42349ccc16c6dd9d3973a1f9d5fecd6fd2",
+      "bytes": 2536
+    },
+    "job_prompt": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/emanator_scale_read.prompt.txt",
+      "sha256": "1f2d692c46225e22e9fe58dcbed5248f2439afc16d356cd5eb7129eff57d9493",
+      "bytes": 2767
+    },
+    "job_log": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/emanator_scale_read.log",
+      "sha256": "d97f4dc7532110205a0222c3187f49a3fd3e9c1e703b41e81a41268823decc39",
+      "bytes": 5242
+    },
+    "job_verification": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/emanator_scale_read_verified.json",
+      "sha256": "81eea49538c1344280d3b7fd961a0d42349ccc16c6dd9d3973a1f9d5fecd6fd2",
+      "bytes": 2536
+    }
+  },
+  "keeper": {
+    "status": "PASS_PLAIN_LOAD",
+    "receipt": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/A3_success_return_receipt.json",
+      "sha256": "191a329fe8a6da8a7f7966effa68240aadca3e1afa8b1a01976f693daa811c92",
+      "bytes": 4017
+    },
+    "keeper": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/capture/keepers/WRECKEDMACHINES_REDRAW_20261213_R9_FIXED.rws",
+      "sha256": "8a0e1b16994898bc5c0b99248452612a5767876116f2bfdc48206fa26d2b2bd8",
+      "bytes": 8912139
+    },
+    "source_sha": "1cd8cc13a28db86c9d2c73b458eb0b38c54e609c",
+    "exact_commands": [
+      "2026-12-14T03:48:24Z $ python.exe -X testq_attempt=J20261214T034730Z-86b1bb.a1 src/RimMandrake/Utils/live_site.py --save WRECKEDMACHINES_REDRAW_20261213_181912_522bc6f3 < /dev/null",
+      "2026-12-14T03:48:31Z $ python.exe -X testq_attempt=J20261214T034730Z-86b1bb.a1 src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/repair_r9_scene.py < /dev/null"
+    ],
+    "proof_exit": 0,
+    "plain_load_command": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runner_b\\src\\RimMandrake\\Utils\\live_site.py",
+      "--save",
+      "WRECKEDMACHINES_REDRAW_20261213_R9_FIXED"
+    ],
+    "plain_load_exit": 0,
+    "stored_tick": 14002,
+    "plain_loaded_tick": 14003,
+    "same_bindings_and_locations_after_plain_load": 387,
+    "persisted_sign_books": 27,
+    "R9_objects": 17,
+    "R9_machine_ids_unchanged": true,
+    "R9_rect": [
+      84,
+      44,
+      32,
+      32
+    ],
+    "actual_transition": "Original invalid overlapping VoidMonolith18489 is omitted by native Map.FinalizeLoading/GenSpawn.Refund during old keeper load; helper performs no build/removal/relocation/terrain/Anomaly mutation. New keeper contains no invalid overlap and plain-loads cleanly.",
+    "plain_load_errors_or_crossref_faults": false,
+    "identity": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/capture/repair_identity.json",
+      "sha256": "9cebbe848425ad01c2b118e9d4f19287fb1c794e7430c9b8b50534807787d1e3",
+      "bytes": 4186728
+    },
+    "original_load_log": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/capture/original_keeper_load_Player.log",
+      "sha256": "0b4663df4e8d219850104c3ee94a72d70862dd518fbfdad298d049886094f02d",
+      "bytes": 162653
+    },
+    "clean_plain_load_log": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/capture/plain_load_Player.log",
+      "sha256": "cbf3f6bc7ec7dfac3110c2b821df43e330f7ce7135a5d2a7350bef779e4760f4",
+      "bytes": 6195
+    },
+    "runtime_order_fingerprint": "ef9b364f68ec7f2e",
+    "deployed_defs_dll_fingerprints_equal_A2": true,
+    "deployed_texture_identity": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T032425Z-8085a7/post_restart_package_identity.json",
+      "sha256": "549a208641fa1afc6be18be0465d2f5460d45536c4871f7d6c346f92c9d8ab4f",
+      "bytes": 65638
+    },
+    "root_serialized_keeper_audit": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/root_new_keeper_audit.json",
+      "sha256": "921b16ae32dc68fb0048bada22e56d22f1037a8d9aa41f7ecddd338ba24a42ff",
+      "bytes": 1819905
+    },
+    "serialized_voidmonoliths": 0
+  },
+  "runtime_bindings": {
+    "status": "PASS",
+    "report": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/runtime_binding_audit.json",
+      "sha256": "0ff7e7822a3cd578df89d2bf26c555e440ad0bbdb9ae010a9ee8dd27a94d2526",
+      "bytes": 124850
+    },
+    "grid_cells": 304,
+    "single_cells": 4,
+    "bound_cells": 308,
+    "accepted_hashes_verified": 308,
+    "meaning": "Runtime readback/native-byte binding only; no visual capture judgment asserted."
+  },
+  "runtime_photos": {
+    "status": "PASS_FINAL396_HASHES_CAPTURE_PROVENANCE_AND_FOCUSED_VISUAL_CLOSURE",
+    "final_frame_manifest": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/final396_frame_manifest.json",
+      "sha256": "9cf815e847a184ad8a548f5373bf2a558f0f76daeaf749ec4c2f703d68ec11cf",
+      "bytes": 141824
+    },
+    "total_final_frames": 396,
+    "tick_counts": {
+      "14001": 379,
+      "14002": 17
+    },
+    "map_id": "Map_0",
+    "R9_frames_replaced": 17,
+    "unaffected_original_frames": 379,
+    "historical_original396": {
+      "status": "396_FINAL_PHOTOS_RETURNED_HASH_VERIFIED_FINAL_EXIT_AND_SCENE_CLOSURE_PENDING",
+      "audit": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture_audit.json",
+        "sha256": "f362b129ea6766ea311ab5d0eefd06a66bb747d475630034e67ad1ef3462b3a1",
+        "bytes": 474223
+      },
+      "counts": {
+        "station": 8,
+        "station_detail": 61,
+        "grid": 19,
+        "machine": 304,
+        "single_machine": 4
+      },
+      "total_final_pngs": 396,
+      "actual_subframes_measured": 2257,
+      "measured_ppc_minmax_by_target": {
+        "32": [
+          32.0,
+          32.0
+        ],
+        "128": [
+          128.0,
+          128.0
+        ]
+      },
+      "map_id": "Map_0",
+      "stable_tick": 14001,
+      "visual_judgment_inferred": false,
+      "original_A2_return": {
+        "status": "PASS_TRANSPORT_AND_PROOF_EXECUTION_HISTORICAL_SCENE",
+        "receipt": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/A2_success_return_receipt.json",
+          "sha256": "848e6c89698a6491ccbf0f9a2d258ce06eddffc0faf1b174748b5cfef2436a1d",
+          "bytes": 3794
+        },
+        "result": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/attempt_a1/result.json",
+          "sha256": "56088d46817ab760bdbb795070f8ea2566b3cf0c9acacb7a649415bdf062d438",
+          "bytes": 5462
+        },
+        "log": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/attempt_a1/proof_A2.log",
+          "sha256": "e0c49d327d6ceabaf1c19d055479184b2c3ed3c4506502c510c256f0db8d0fb3",
+          "bytes": 11282
+        },
+        "source_sha": "ca84f429f1e0d54500dedeb59cdda03148902e36",
+        "exit": 0,
+        "returned_files": 5202,
+        "returned_manifest": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/all_artifacts_verified.json",
+          "sha256": "39ccfc0d1956a4f2f6a2926a964473a3223a72e41e849709096777af725f26c1",
+          "bytes": 2479080
+        },
+        "producer_alias_map": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/producer_returned_aliases.json",
+          "sha256": "2c437a497d8312a4e40095eb9cfd7bbc2aba0043dfc5ad35e327527c912b4abe",
+          "bytes": 2317433
+        },
+        "archive_verification": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/archive_return_verified.json",
+          "sha256": "002b0f7a72d160e4abb9d49eec5245e4481ed03b8df6705c2e26ceccf459d3c2",
+          "bytes": 619
+        },
+        "archive": {
+          "producer": "/home/mandrake/rm/runner_b/Transient/wreckedmachines_redraw/20261213_181912_522bc6f3.zip",
+          "returned": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/20261213_181912_522bc6f3.zip",
+          "bytes": 5446382929,
+          "producer_sha256": "40548888f25eec039a1e1781f8901755d9c213f6d373f552fe1f4a82eb073279",
+          "returned_sha256": "40548888f25eec039a1e1781f8901755d9c213f6d373f552fe1f4a82eb073279",
+          "match": true,
+          "transport": "Windows LAN SSH with existing HostKeyAlias=100.118.241.96; cmd.exe /c wsl.exe -d Ubuntu -- cat",
+          "seconds": 67.89989601599518
+        },
+        "original_photos": 396,
+        "meaning": "All original producer files returned. Original R9 scene obstruction is preserved; focused repair and final visual closure are separate."
+      }
+    },
+    "A3_returned_artifacts": {
+      "manifest": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/all_artifacts_verified.json",
+        "sha256": "01812db58196a5c2bdecd376c8cc5dd57380033aeaa92c6efa29893ca0168c54",
+        "bytes": 107816
+      },
+      "local_files_hash_verified": 226,
+      "hash_faults": [],
+      "archive_receipt": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/archive_return_verified.json",
+        "sha256": "461828510d0582630a815e7d7f52ce7f8de0474e161f708ec1e69d88bc36b4d4",
+        "bytes": 613
+      },
+      "producer_aliases": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/producer_returned_aliases.json",
+        "sha256": "9de7c9cdbb009f2dddc39f13437cc2b53f1c3bfbcd388cb06ec5afb2f30e6b0f",
+        "bytes": 103473
+      }
+    },
+    "meaning": "Final set deliberately combines379 original14001 frames and17 replacementR9 frames at14002. Original obstructed17 remain immutable historical evidence.",
+    "root_final_frame_manifest_audit": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T034730Z-86b1bb/root_final_frame_manifest_audit.json",
+      "sha256": "13b41b42d5b0bf18291449cc631941a5aaa83818c06569ead34b6a56e61ad0f3",
+      "bytes": 889
+    }
+  },
+  "runtime_visual_read": {
+    "status": "PASS_NAMED_HISTORICAL_GAPS_CLOSED",
+    "batches": [
+      {
+        "batch": 1,
+        "report": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch1_judge.json",
+          "sha256": "4e377ac92c3bc45cf2a0fc55b01bf2a8b48b027906f46eb361c3d0b7e80388f5",
+          "bytes": 56320
+        },
+        "reported_scalar_fields": {
+          "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+          "batch": "batch1",
+          "scope": "Scoped first batch of assembled-runtime visual inspection: all 8 original walk station overviews (W1-W8 at 32ppc) plus R1 alloyforge and R2 ammopress 16-cell rotation grids (each 4 grades x 4 facings at 32ppc overview and all 32 corresponding native 128ppc close frames). The other 17 required rotation grids (R3-R19) and standalone 128ppc Emanator/Autofarmer/Powercell frames remain explicitly unreviewed in this batch and belong to later independent batches.",
+          "status": "UNSURE",
+          "status_reason": "9 of 10 batch-1 required targets PASS (stations W1, W2, W4, W5, W6, W7, W8; rotation grids R1 alloyforge and R2 ammopress) with 0 art/binding FAILs. Station W3 is UNSURE strictly because of an engine status overlay obstruction (RimWorld pulsing PowerOff yellow lightning bolt) covering ~25-30% of the tiny 22x37 px PsychicEmanator silhouettes on Kludged, Refurbished, and Original in W3.png at 32ppc, and no 128ppc Emanator close frames are included in batch 1. Cross-checking all four installed PsychicEmanator.png textures confirms the painted art is clean, unlit, and distinct across all grades; this is a capture/scene repair, not an art repair.",
+          "brief": "design/RimMandrake/art_judge_brief.md@64cd2d59e3811989a7730f14aad46da8886f8f6b"
+        },
+        "hash_verification_received": true,
+        "verification": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch1_verified.json",
+          "sha256": "207f741d7d76de4fafb2f574da1c73c6303a8e08e23053cd83cad6f295550627",
+          "bytes": 299
+        },
+        "verification_scalar_fields": {
+          "report_status": "UNSURE",
+          "hash_records_checked": 57,
+          "scope": "Image and reference bytes/provenance only; preserve original independent verdict.",
+          "unresolved": "W3Emanator32ppcPowerOffoverlay with absent128details inbatch1; separatefocusedmissing-inputreadowed."
+        }
+      },
+      {
+        "batch": 2,
+        "report": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch2_judge.json",
+          "sha256": "5ed0cc47ff1f402b09b91d0b150cacd2e5fe85d84209cd20443001bd67bc2710",
+          "bytes": 56886
+        },
+        "reported_scalar_fields": {
+          "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+          "batch": "batch2",
+          "status": "PASS",
+          "scope": "Scoped BATCH2 assembled-runtime visual inspection of five complete 32ppc 16-cell rotation grids (R3 assembler, R4 autofarmer, R5 autoloom, R6 biofuelrefinery, R7 cannery; 80 cells across 4 grades x 4 facings) plus all 16 required native 128px Autofarmer close frames verifying shared static foundation plus moving upper assembly. 18 additional native 128px close frames from captures.json were also inspected for R3, R5, R6, and R7 to verify fine detail and belt ports.",
+          "brief": "design/RimMandrake/art_judge_brief.md@1ad88dba712c7e4e13e25f88c00c8b195bcbb774",
+          "input_packet": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch2_inputs.json",
+          "capture_root": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture",
+          "staged_readbacks": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/rotation_walk.json",
+          "identity_readback": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/resume_identity.json",
+          "binding_audit": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/runtime_binding_audit.json",
+          "keeper_sha256": "4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308",
+          "tick": 14001,
+          "required_frame_count": 21,
+          "required_frames_read_count": 21
+        },
+        "hash_verification_received": true,
+        "verification": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch2_verified.json",
+          "sha256": "4d8ff004786b685692070aaef22fe3c7c39bf98d3bf9d6e6ae6ce7825f814500",
+          "bytes": 12446
+        },
+        "verification_scalar_fields": {
+          "status": "PASS",
+          "required_read": 21,
+          "required_expected": 21,
+          "total_reported_image_hashes_verified": 39,
+          "reference_texture_hashes_verified": 12,
+          "cells_covered": 80,
+          "all_line_verdicts": "PASS"
+        }
+      },
+      {
+        "batch": 3,
+        "report": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch3_judge.json",
+          "sha256": "faa1b05ba4439b62101a951f91acfe7032dff9450fbdd2b28fd7577b12d6ac51",
+          "bytes": 71230
+        },
+        "reported_scalar_fields": {
+          "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+          "batch": "batch3",
+          "scope": "Scoped Batch 3 assembled-runtime visual inspection of six 32px/cell 16-cell rotation grids (R8-R13): conveyoroven, crematorium, distillery, drill, fishfarm, granulator. Other 13 rotation grids, single-facing emanator, and 8 original stations are outside this batch.",
+          "status": "FAIL",
+          "art_and_binding_status": "PASS",
+          "scene_staging_status": "FAIL",
+          "optional_unread_note": "All 6 required 32px/cell rotation grids (R8-R13), all 96 runtime graphic/placement/binding audit entries for Batch 3, and 24 targeted native 128px/cell close frames were read. The remaining 72/96 optional native 128px/cell frames were not read because those cells were unambiguous at 32px/cell play zoom and corroborated by zero-fault runtime_binding_audit.json and rotation_walk.json readbacks."
+        },
+        "hash_verification_received": true,
+        "verification": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch3_verified.json",
+          "sha256": "974cb3d5618e9adc7c56fe6b8153f8d6debea663bbd95d482160020abae749ca",
+          "bytes": 414
+        },
+        "verification_scalar_fields": {
+          "report_status": "FAIL",
+          "art_and_binding_status": "PASS",
+          "scene_staging_status": "FAIL",
+          "failure": "Crematorium R9 eastKludged scene obstructed by VoidMonolith18489. No art fix.",
+          "hash_records_checked": 70,
+          "note": "captures.json is an append-only in-progress source metadata snapshot during this read; immutable actual image hashes must match.",
+          "repair_required": true
+        }
+      },
+      {
+        "batch": 4,
+        "report": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch4_judge.json",
+          "sha256": "68805529e4021b9b612eb091edffd66a3436c1210a903aef5633c587a6f323a4",
+          "bytes": 55029
+        },
+        "reported_scalar_fields": {
+          "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+          "scope": "BATCH4_FINAL",
+          "scope_description": "Scoped assembled-runtime visual inspection of 6 actual 32px/cell 16-cell rotation grids (R14 machiningbay, R15 masonrysaw, R16 mincer, R17 neutroamine, R18 powercell, R19 smelter), all 16 native 128px/cell Powercell frames, and all 4 native 128px/cell single-facing Emanator frames (26 required PNGs from batch4_inputs.json), plus 26 additional native 128px/cell close frames and 4 installed PsychicEmanator PNGs checked for verification. Other 13 grids and 8 original stations are outside this batch.",
+          "brief": "design/RimMandrake/art_judge_brief.md@8d2b277e09",
+          "status": "PASS",
+          "summary": "All 7 Batch 4 machine lines (machiningbay, masonrysaw, mincer, neutroamine, powercell, smelter, emanator) PASS assembled-runtime visual, binding, and compositing inspection across all 100 live runtime cells (6x16 grid cells + 4 single-facing Emanator cells). All 26 required PNGs in batch4_inputs.json were inspected (0 required unread inputs), along with 26 supplemental native 128px/cell close frames and all 4 installed PsychicEmanator PNGs. Runtime ThingDef bindings, drawSize/footprint scaling, Graphic_Multi/Graphic_Single facing resolution, alpha cutouts, belt port clarity, cold unlit permanent art, and 4-grade progression (Wrecked, Kludged, Refurbished, Original) match the ticket and approved Smelter prototype with 0 badTex and 0 failures. Routine RimWorld NeedsPower yellow lightning-bolt engine overlays appear on unpowered power-drawing grades (notably centered over the 1x1 PsychicEmanator crossbar on S_emanator_kludged and S_emanator_refurbished); cross-check against the exact installed PNGs confirms these are purely engine status icons, not permanent pixels or art defects, and they do not prevent verifying grade identity, binding, scale, alpha, or single-quad runtime rendering.",
+          "required_inputs_count": 26,
+          "required_inputs_read_count": 26
+        },
+        "hash_verification_received": true,
+        "verification": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/batch4_verified.json",
+          "sha256": "095c7951c91c645e0295b42d99627332eb35d71699dc2bcc2a2de4bb44975f74",
+          "bytes": 177
+        },
+        "verification_scalar_fields": {
+          "report_status": "PASS",
+          "hash_records_checked": 56,
+          "scope": "Image and reference bytes/provenance only; preserve original independent verdict."
+        }
+      }
+    ],
+    "meaning": "Per-batch reported statuses preserved verbatim. A hash-verification PASS is not promoted to a scene or visual PASS.",
+    "W3_focused_missing_input_closure": {
+      "status": "PASS",
+      "report": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/w3_emanator_supplement.json",
+        "sha256": "0bd2ad41d50daee299eb25e68fda3faf33d08cc42289d0434cc00e8094b22209",
+        "bytes": 29000
+      },
+      "verification": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/w3_emanator_verified.json",
+        "sha256": "bef0343c0c1639d5fe041b45db34952ad3dd6948cfac0fce1836d65033a0ca44",
+        "bytes": 4744
+      },
+      "grade_count": 4,
+      "actual_and_reference_images_hash_verified": 16,
+      "overview_alone_sufficient": false,
+      "large_actual_details_required_in_offering": true,
+      "art_or_scene_changed": false,
+      "historical_batch1_UNSURE_preserved": true
+    },
+    "aggregate_report": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/final_runtime_review.json",
+      "sha256": "3efb9cbe6a65f6b0c66d0757d645bbfb7694e4fd0d4fe84ed87269787545228a",
+      "bytes": 5668
+    },
+    "machine_lines": 20,
+    "new_machine_lines": 19,
+    "rotation_grids": 19,
+    "grid_grade_facing_cells": 304,
+    "single_facing_grade_cells": 4,
+    "original_walk_stations": 8,
+    "lines": {
+      "alloyforge": {
+        "status": "PASS",
+        "source": "batch1_judge.json",
+        "grid_cells": 16
+      },
+      "ammopress": {
+        "status": "PASS",
+        "source": "batch1_judge.json",
+        "grid_cells": 16
+      },
+      "assembler": {
+        "status": "PASS",
+        "source": "batch2_judge.json",
+        "grid_cells": 16
+      },
+      "autofarmer": {
+        "status": "PASS",
+        "source": "batch2_judge.json",
+        "grid_cells": 16
+      },
+      "autoloom": {
+        "status": "PASS",
+        "source": "batch2_judge.json",
+        "grid_cells": 16
+      },
+      "biofuelrefinery": {
+        "status": "PASS",
+        "source": "batch2_judge.json",
+        "grid_cells": 16
+      },
+      "cannery": {
+        "status": "PASS",
+        "source": "batch2_judge.json",
+        "grid_cells": 16
+      },
+      "conveyoroven": {
+        "status": "PASS",
+        "source": "batch3_judge.json",
+        "grid_cells": 16
+      },
+      "crematorium": {
+        "status": "PASS",
+        "source": "r9_final_judge.json",
+        "historical_scene_FAIL": "batch3_judge.json",
+        "grid_cells": 16
+      },
+      "distillery": {
+        "status": "PASS",
+        "source": "batch3_judge.json",
+        "grid_cells": 16
+      },
+      "drill": {
+        "status": "PASS",
+        "source": "batch3_judge.json",
+        "grid_cells": 16
+      },
+      "fishfarm": {
+        "status": "PASS",
+        "source": "batch3_judge.json",
+        "grid_cells": 16
+      },
+      "granulator": {
+        "status": "PASS",
+        "source": "batch3_judge.json",
+        "grid_cells": 16
+      },
+      "machiningbay": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 16,
+        "single_cells": 0
+      },
+      "masonrysaw": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 16,
+        "single_cells": 0
+      },
+      "mincer": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 16,
+        "single_cells": 0
+      },
+      "neutroamine": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 16,
+        "single_cells": 0
+      },
+      "powercell": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 16,
+        "single_cells": 0
+      },
+      "smelter": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 16,
+        "single_cells": 0
+      },
+      "emanator": {
+        "status": "PASS",
+        "source": "batch4_judge.json",
+        "grid_cells": 0,
+        "single_cells": 4
+      }
+    },
+    "stations": {
+      "W1": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      },
+      "W2": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      },
+      "W3": {
+        "status": "PASS",
+        "source": "w3_emanator_supplement.json",
+        "historical_UNSURE": "batch1_judge.json",
+        "details_required": true
+      },
+      "W4": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      },
+      "W5": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      },
+      "W6": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      },
+      "W7": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      },
+      "W8": {
+        "status": "PASS",
+        "source": "batch1_judge.json"
+      }
+    },
+    "R9_focused_scene_closure": {
+      "status": "PASS",
+      "report": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/r9_final_judge.json",
+        "sha256": "adde1003ee8cb3429bd92f1ef2342212bc6d9690c0e8509147ca355a74358334",
+        "bytes": 44916
+      },
+      "verification": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/runtime_review/r9_final_verified.json",
+        "sha256": "cc2b1c44bd80cba0a2270dcb5289f5de217c4f1f054be7ccbfe3b259a500721a",
+        "bytes": 202
+      },
+      "required_actual_frames_read": 17,
+      "cells": 16,
+      "actual_and_reference_hash_records_exact": 33,
+      "unobstructed": true,
+      "required_unread": [],
+      "historical_batch3_scene_FAIL_preserved": true,
+      "actual_scene_transition": "Original invalid overlapping VoidMonolith18489 is omitted by native Map.FinalizeLoading/GenSpawn.Refund during old keeper load; helper performs no build/removal/relocation/terrain/Anomaly mutation. New keeper contains no invalid overlap and plain-loads cleanly."
+    }
+  },
+  "final_sheet": {
+    "status": "PASS_READY_FOR_OWNER_LOOK",
+    "receipt": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/sheet_receipt.json",
+      "sha256": "89f1421e6cbdddaeb4e39f9ece618b3af60590c289375260ceb2f26d41d87616",
+      "bytes": 8140
+    },
+    "publication": "6117c33d740580a1ac31ec9e42cd32b8199fdada",
+    "url": "http://localhost:41759/?t=3Lti2kh8qKn5HdatdSj2Ig",
+    "actual_served_files": [
+      {
+        "role": "html",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.html",
+          "sha256": "33d55d94df548d035b8d282409a1d159348a08e9e52f0721800c4cad6eec38ed",
+          "bytes": 631656
+        },
+        "hash_policy": "exact immutable artifact bytes"
+      },
+      {
+        "role": "census",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/census.final.json",
+          "sha256": "338b2675fe9c4dac59c9ec26f4b5fd8d701710ee4981c968a9635a03cc64a999",
+          "bytes": 165644
+        },
+        "hash_policy": "exact immutable artifact bytes"
+      },
+      {
+        "role": "snapshot",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/infrastructure/state/art/sheets/wreckedmachines_redraw_final_sheet_2026-12-13.snapshot.json",
+          "sha256": "2c4183cd8a1d1b9bf639acee2d7a652aa2e986e0483af6b4fd9ea8cd7b89e832",
+          "bytes": 59176
+        },
+        "hash_policy": "exact immutable artifact bytes"
+      },
+      {
+        "role": "decisions",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.decisions.json",
+          "sha256": "a81a671af4bd7ca1ebdfee4084f6bef37bb7401001ee6494aea4bb6f16ba5608",
+          "bytes": 8033
+        },
+        "hash_policy": "mutable service snapshot"
+      },
+      {
+        "role": "prereview",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.prereview.json",
+          "sha256": "a3614d943b316968fd660ac87633571d0b23ef498c3ace521e102c2f5e998344",
+          "bytes": 33804
+        },
+        "hash_policy": "exact immutable artifact bytes"
+      },
+      {
+        "role": "serve_log",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.serve.log",
+          "sha256": "b4a9bbac1712e92c0dcd5eaf48f1827146dca1dcc28fe7f31018f521d6924e2d",
+          "bytes": 25834
+        },
+        "hash_policy": "mutable service snapshot"
+      },
+      {
+        "role": "live_pointer",
+        "artifact": {
+          "path": "/home/mandrake/rm/bench/Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.live.js",
+          "sha256": "00e90ccae8c4fccfaddcb77c4aa5ee05bb0073189ae7aaa64d397fac2d344c23",
+          "bytes": 85
+        },
+        "hash_policy": "mutable service snapshot"
+      }
+    ],
+    "rows": 76,
+    "groups": 19,
+    "new_native_slots": 292,
+    "human_choices": 0,
+    "agent_prefills": 76,
+    "owner_file_writes": 0,
+    "measured_row_count": 76,
+    "normal_px_per_cell": 32,
+    "native_zoom_px_per_cell": 128,
+    "binding_and_browser_checks": {
+      "unmodified_served_HTML": true,
+      "all76_rendered": true,
+      "all292_native_HTTP_hashes_match_installed": true,
+      "first_A_confirms": true,
+      "second_A_clears": true,
+      "redo_hold_and_final_repaint": true,
+      "note_and_reload_persist": true,
+      "native_zoom": true,
+      "console_errors": 0,
+      "QA_writer_copy_is_not_owner_feedback": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/final_sheet_private_qa.decisions.json",
+      "final_real_owner_file_still_prefill": true
+    },
+    "independent_product_status": "PASS",
+    "historical_full_read_FIX_preserved": true,
+    "full_visual_read": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/final_sheet_repair_review.md",
+      "sha256": "aa2a71141f006e66fe5b844187e6cea82d765f3a24c9a115d3b7de165abd0b8b",
+      "bytes": 18357
+    },
+    "focused_R1_read": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/final_sheet_R1_review.json",
+      "sha256": "43656f2721fc7bc0a685825ce2e2f5a76c422031f2d04b1a3858d97210d2ff5a",
+      "bytes": 1455
+    },
+    "flags_and_code_scope": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/sheet_code_receipts.json",
+      "sha256": "5382ba706fd303a66ffe7440d119e457f0f155e86ea21ae0cff5ef854740c11a",
+      "bytes": 4007
+    },
+    "claims_full_code_CLEAN": false,
+    "outside_manifest": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/sheet_outside_outputs.json",
+      "sha256": "2536b3887ce5175678ed2232905186ede68473550c24dbdd41fe8bc18eb7cfe9",
+      "bytes": 132000
+    },
+    "evidence_limits": [
+      "Full visual reader and R1 reader inspect supplied evidence; native hash identity is independently computed by the local audit/browser, not recomputed by the product reader.",
+      "Historical/carried-choice toggle cases are exercised by generated-page Node tests, not historical real-owner clicks.",
+      "Initial consult scratch auto-cleaned its blank input clips; exact initial source/report/events and a clearly labelled74-blank reproduction are retained.",
+      "Live-game grid/photo/keeper judgment belongs to the root ticket evidence, not this sheet service receipt."
+    ]
+  },
+  "pending": [],
+  "no_new_taste_judgment": true,
+  "look_owner_record": {
+    "snapshot": {
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/LOOK.md",
+      "sha256": "6e2c63c621b739c7ff4de30f2192c687820e2277c70ba0eb71c126353b3e3e49",
+      "bytes": 3038
+    },
+    "hash_policy": "snapshot-only; owner draft/final edits may follow",
+    "landed_by_this_data_unit": false
+  },
+  "historical_original_keeper": {
+    "status": "PASS_IMMUTABLE_RWS_WITH_HISTORICAL_PRE_DUMP_RECEIPT",
+    "walk_metadata_final_return_status": "PENDING_FINAL_CURRENT_GENERATION_RECEIPT",
+    "historical_return_checks": [
+      {
+        "original_receipt_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/rotation_walk.json",
+        "original_verified_sha256": "1484005fa5896a772a2507a0c4a3ba6ad097ddd3bcf6aa05644487c8ff638668",
+        "preserved_generation": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/rotation_walk.pre_dump.json",
+          "sha256": "1484005fa5896a772a2507a0c4a3ba6ad097ddd3bcf6aa05644487c8ff638668",
+          "bytes": 4269734
+        },
+        "current_path_sha256": "9c81e58c8429bcdc86021519cae84d44b0b456416570a0c8b54e27d21f4fd7de",
+        "historical_generation_is_current": false
+      },
+      {
+        "original_receipt_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/keepers/WRECKEDMACHINES_REDRAW_20261213_181912_522bc6f3.rws",
+        "original_verified_sha256": "4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308",
+        "preserved_generation": {
+          "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/keepers/WRECKEDMACHINES_REDRAW_20261213_181912_522bc6f3.rws",
+          "sha256": "4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308",
+          "bytes": 9094450
+        },
+        "current_path_sha256": "4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308",
+        "historical_generation_is_current": true
+      }
+    ],
+    "pre_dump_recovery": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/pre_dump_recovery.json",
+      "sha256": "38a196f1de453c34b3c88aaf6ef7537b0e6661b0cdd18afbfb7c26498db08504",
+      "bytes": 400
+    },
+    "identity": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/keeper_identity.json",
+      "sha256": "f9c3833166286e9df240565d362aea482b054292f7b39ed94f26ea568dec9cbf",
+      "bytes": 1715
+    },
+    "returned_byte_verification": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/keeper_return_verified.json",
+      "sha256": "c85b9c831f734f2ab979da8cccd31c67809ddf43b9c8cf777584aeec69e2ba36",
+      "bytes": 623
+    },
+    "files": [
+      {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/rotation_walk.json",
+        "sha256": "9c81e58c8429bcdc86021519cae84d44b0b456416570a0c8b54e27d21f4fd7de",
+        "bytes": 4271441
+      },
+      {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/capture/keepers/WRECKEDMACHINES_REDRAW_20261213_181912_522bc6f3.rws",
+        "sha256": "4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308",
+        "bytes": 9094450
+      }
+    ],
+    "current_rotation_record_role": "Post-dump generation; original receipt only proves preserved pre-dump generation.",
+    "source_sha": "37cbdb99b04c7add55b6ddfbf6b7943754a66ea8",
+    "runtime_mod_count": 23,
+    "map_id": 0,
+    "grids": 19,
+    "persisted_labels": {
+      "status": "PASS",
+      "report": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T021030Z-dbfd77/keeper_sign_audit.json",
+        "sha256": "87e6f6db8e0e5b1df6bb19dfb567f2cfee5f5b6b318e8400ba591e3812f0bf0d",
+        "bytes": 3272
+      },
+      "sign_books": 27,
+      "rotation_grid_labels": 19,
+      "original_walk_labels": 8,
+      "meaning": "Exact serialized keeper labels only; not a replay claim."
+    },
+    "current_post_dump_identity": {
+      "receipt": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T023748Z-9a9ac9/current_scene_identity.json",
+        "sha256": "32021770368c1dc4903b795e4bf0c3496d278166e0fe829fe8e6d99353db49c7",
+        "bytes": 687
+      },
+      "source_sha": "ca84f429f1e0d54500dedeb59cdda03148902e36",
+      "producer_and_returned_hashes_match": true,
+      "hashes": {
+        "rotation_walk.json": "9c81e58c8429bcdc86021519cae84d44b0b456416570a0c8b54e27d21f4fd7de",
+        "resume_identity.json": "e0207bc51f57f658f9a3a08d81af2da2635c128c795a190a288b2fa8963f2d4d",
+        "keepers/WRECKEDMACHINES_REDRAW_20261213_181912_522bc6f3.rws": "4f37be6107a0a4bc7788a85a6c7e67015a10dd21c48fef2e7820878569945308"
+      },
+      "phase": "post-dump retained scene and successful A2 identity verification; photos still collecting"
+    }
+  },
+  "acceptance_pending": [],
+  "final_result_owner_record": {
+    "snapshot": {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/RESULT.md",
+      "sha256": "066ce037444a7444b7e634c32111d59a0f001b1004543975f7cc3b2dd027bc4e",
+      "bytes": 4765
+    },
+    "hash_policy": "snapshot-only; final data SHA and complete outside appendix may be updated after this publication",
+    "landed_by_this_data_unit": false
+  },
+  "historical_transport_archival_gap": {
+    "record": {
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Evidence/historical_unavailable_outputs.json",
+      "sha256": "386b25760c6b0332033fc7655af42677c54d2ca0afdaaece242f552aadeb32d4",
+      "bytes": 70243
+    },
+    "known_deleted_files": 80,
+    "image_inputs": 77,
+    "blank_row_image_subset": 74,
+    "original_bytes_and_hashes_available": false,
+    "required_native_or_current_review_outputs_unavailable": 0,
+    "meaning": "Archival first-invalid-consult scratch cleanup only; corrected final visual evidence and native originals remain available. No recreation is presented as an original."
+  },
+  "native_reference_integrity": {
+    "status": "PASS",
+    "record": {
+      "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Evidence/native_reference_integrity.json",
+      "sha256": "5f841521dce1b27cfc114e3095d733b768131bfcb59f7f7cc44bef557ea69c07",
+      "bytes": 246747
+    },
+    "checked_unique_immutable_references": 1020,
+    "faults": []
+  },
+  "completed_history_notes": [
+    "Root verified aggregate runtime visual coverage plus focused scene repairs/uncertainty closures; original396 pictures remain history."
+  ]
+}
