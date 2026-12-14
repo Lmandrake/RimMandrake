@@ -37,6 +37,7 @@ def main():
         return
     t_species_siblings_shown_as_context(A)
     t_look_folder_is_not_a_subject(A)
+    t_machine_grade_folder_is_not_a_subject(A)
 
 
 def t_species_siblings_shown_as_context(A):
@@ -93,6 +94,28 @@ def t_look_folder_is_not_a_subject(A):
                                                      ["RM_SuspensionDeck_Rope"], {}))
     check(rope == [T + "SuspensionBridge/RM_SuspensionAnchor_Rope"],
           f"look_folder_is_not_a_subject: a row outside look folders keeps its own folder, and no look folder joins it: {rope}")
+
+
+def t_machine_grade_folder_is_not_a_subject(A):
+    """Real WreckedMachines paths share grade folders across unrelated machines. The sheet once gave a
+    PsychicEmanator row twenty foreign 'same species' machines. Explicit same-subject slot bindings still count."""
+    mod = "src/RimMandrake/WreckedMachines"
+    for grade in ("Wrecked", "Kludged", "Refurbished", "Pristine", "Repaired"):
+        own = f"WreckedMachines/Mobile/PsychicEmanator/{grade}/PsychicEmanator"
+        alias = f"WreckedMachines/Mobile/PsychicEmanator/{grade}/PsychicEmanator_Alternate"
+        foreign = [f"WreckedMachines/Factories/Autoloom/{grade}/Autoloom",
+                   f"WreckedMachines/Mobile/VanometricPowerCell/{grade}/VanometricPowerCell"]
+        live = {(mod, p + "_south.png"): {"sha": p} for p in [own, alias, *foreign]}
+        idx = FakeIdx(live, prot={alias})
+        key = f"RM_WM_PsychicEmanator_{grade}"
+        slots = {alias: [{"subject": key}]}
+        got = A.sibling_keeps(idx, {own}, [key], slots)
+        check([s["res"] for s in got] == [alias],
+              f"{grade}: only the explicitly bound same-subject alternate is context, not other machines")
+        kept = next((s for s in got if s["res"] == alias), {})
+        check(kept.get("protected"), f"{grade}: explicit sibling retains its owner's keep")
+        check(not A.sibling_keeps(idx, {own}, [key], {}),
+              f"{grade}: sharing a machine grade directory alone establishes no sibling relationship")
 
 
 main()

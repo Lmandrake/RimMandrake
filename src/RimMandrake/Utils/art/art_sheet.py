@@ -269,14 +269,15 @@ def full_image(sha: str, imgdir: Path) -> str:
 
 GENERIC_DIRS = {"plant", "plants", "things", "thing", "item", "items", "building", "buildings", "animal", "animals",
                 "pawn", "pawns", "terrain", "filth", "mote", "motes", "projectile", "weapon", "weapons", "apparel"}
-# A look folder holds every building of that look, and the folder above it every part of a family (SuspensionBridge: about
-# 280 pictures), so a texPath in a look folder is matched by no folder, only by the slot map (FlowWorks bridge sheets
-# 2026-11-29: 191, then 280 look-mates listed as siblings).
-LOOK_DIRS = {"scrapper", "industrial", "modern", "futuristic", "styles"}
+# Shared look and machine-grade folders contain unrelated buildings. A look's parent can also hold every part of a
+# family (SuspensionBridge: about 280 pictures), so these folders establish no sibling match; the slot map still does.
+# Evidence: FlowWorks 2026-11-29 listed 191, then 280 look-mates; WreckedMachines 2026-12-13 listed twenty foreign machines.
+LOOK_DIRS = {"scrapper", "industrial", "modern", "futuristic", "styles",
+             "wrecked", "kludged", "refurbished", "pristine", "repaired"}
 
 
 def subject_dir(res: str) -> str | None:
-    """The lowercased parent folder that names a texPath's subject. None at the top, or when the parent is a look folder."""
+    """The lowercased subject folder; none at the top or inside a shared look/machine-grade folder."""
     parts = [x.lower() for x in res.split("/")[:-1]]
     return parts[-1] if parts and parts[-1] not in LOOK_DIRS else None
 
