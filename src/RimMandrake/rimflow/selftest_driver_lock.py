@@ -150,10 +150,12 @@ def reserve_cases():
     try:
         if not hasattr(D, "reserve"):
             return [case("reserve: driver_lock has no reserve(): a free game is open to the first waiting driver", False)]
-        D.reserve(path, "FlowWorks", "FlowWorks in-game acceptance visit 1")
+        purpose = "FlowWorks in-game acceptance visit 1"
+        D.reserve(path, "FlowWorks", purpose)
         rec = D.reservation(path)
         good.append(case("reserve: the record names the mod, the purpose and its end",
-                         rec and rec["mod"] == "FlowWorks" and rec["until"] > rec["at"] and not rec["expired"], rec))
+                         rec and rec["mod"] == "FlowWorks" and rec.get("purpose") == purpose
+                         and rec["until"] > rec["at"] and not rec["expired"], rec))
         r = D.acquire(path, "BENCH", "Pyrelands visit", other, for_mod="Pyrelands")
         good.append(case("reserve: another mod's take is refused, naming the mod it is kept for",
                          not r["ok"] and "kept for FlowWorks" in r["why"] and not os.path.exists(path), r))
