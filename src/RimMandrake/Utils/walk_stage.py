@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""walk_stage.py - stage a mod's walk on a named game in ONE command; READY only after a fresh judge looked.
 
-    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY] [--stage-only]
+    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY] [--stage-only] [--keep-guard]
     python3 src/RimMandrake/Utils/walk_stage.py accept <Mod> --game ArchSmall     the item's live acceptance, recorded
     python3 src/RimMandrake/Utils/walk_stage.py verify <Mod>                       read that record (the item's check)
     python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game ArchSmall [--rebuild] [--save NAME] [--despite-hold WHY]
@@ -43,7 +43,8 @@ The steps, each timed and printed as one `step` line:
             on `STAGED`, never READY. Page: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md.
 The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | grid key <file> |
 labels <n> placed[; <k> note(s) above][; <Mod> TEST NOW is stale: ...] | ... | guard OFF ...` with
-exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release), or
+exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release;
+`--keep-guard`, the pipeline's own look before his walk (maturation_dispatch.walk_look_worker), leaves it on), or
 `NOT READY <Mod> on <game>: <step>: <why>` with exit 1 (a fault), 2 (could not look) or 75 (the game is held).
 
 Bridge calls run in python.exe (RimBridge binds Windows loopback; WSL2 has no route), as a child of this process:
@@ -982,7 +983,7 @@ def stage_main(a):
                 a.mod, game, r.get("save"), _win(out)), flush=True)
             return EX_OK
         looked = R.look()
-        guard = guard_off(letter)
+        guard = KEPT_GUARD if getattr(a, "keep_guard", False) else guard_off(letter)
     except Stop as e:
         fe = (getattr(R, "phase_result", None) or {}).get("first_exception")
         if fe:
@@ -1001,6 +1002,11 @@ def stage_main(a):
         a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk),
         labels_part(r.get("labels") or 0, R.notes, R.stale), looked, total, guard), flush=True)
     return EX_OK
+
+
+# the READY line's guard part under --keep-guard: the pipeline's look before his walk (design/specs/2026-12-13-walk-brief-
+# card-needs-the-look/boundary.md, the-pipeline-staging-keeps-the-guard); the walk is not offered to him yet
+KEPT_GUARD = "guard kept on (--keep-guard: the pipeline's look; the walk is not offered to him yet)"
 
 
 def guard_off(letter, pause=None):
@@ -1622,6 +1628,8 @@ def main(argv=None):
                     help="stage onto a game held by `pipe off game:<g>`, on purpose: why")
     ap.add_argument("--stage-only", action="store_true",
                     help="stage with no judge's look and print STAGED, never READY (the stager's own acceptance)")
+    ap.add_argument("--keep-guard", action="store_true",
+                    help="leave the launch guard on at READY (the pipeline's look before his walk; not offered to him)")
     return stage_main(ap.parse_args(argv))
 
 

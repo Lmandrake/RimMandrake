@@ -119,9 +119,7 @@ The pre_human exit (`maturation.py` clause `walk_stage`) reads only that `versio
 `walk_stage.py` needs it (`maturation.walk_stage_why`). No clause reads the stations' OPEN lines or any picture. Seven
 of the nine stations carried OPEN lines, five of which state a visible fault the builder knew of. A clause that refuses
 on any OPEN line is wrong: OPEN also carries the user's picks and questions (FlowWorks has 17, UtilityCreatures 12, read
-2026-12-13). With this page, a walk with a fault that a look can see is NOT READY at staging, whatever its stage. The
-choice to move the look into the pre_human card itself:
+2026-12-13). With this page, a walk with a fault that a look can see is NOT READY at staging, whatever its stage.
 
-- what: the pre_human exit stages the walk on a free game and needs this look READY before `his_walk`;
-- gain: a mod never stands at `his_walk` with a fault that a look sees, and the faults go back to its builder a day earlier;
-- cost: the pre_human card becomes a live act (a game for each staging), and one judge look per arrival.
+The Conductor's decision of 2026-12-13 moved the look into the Walk brief card: its page is
+`design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md`.

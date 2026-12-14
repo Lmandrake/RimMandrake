@@ -19,6 +19,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -1105,6 +1106,13 @@ def rearrival_checks(root):
                          "arrived": {stage: CLOCK - 60}}})
         for at in (CLOCK, CLOCK + 900):
             _, get = run(w, ["S"], root, now=at)
+            if stage == "pre_human":    # RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK: no walk config is no
+                # stop for the Conductor: one steward run writes it (no-walk-config-starts-its-build)
+                ok(get("S").get("decision") != "blocked" and len(w.launched) == 1
+                   and "WALK_CONFIG" in str(w.launched[0]),
+                   "pre_human: a walk config that cannot be read starts one steward run that writes it, never a stop "
+                   "for the Conductor (read %s, %s)" % (get("S").get("decision"), w.launched))
+                continue
             ok(get("S").get("decision") == "blocked" and not w.launched,
                "%s: program names the unreadable record and starts no steward" % stage)
 
@@ -1320,7 +1328,8 @@ def main():
         # his walk: OWNER
         fresh_state()
         w = World({"H": {"mod": "H", "stage": "his_walk", "version": "0.1.0", "live_units": []}})
-        rd, g = run(w, ["H"], root)
+        with mock.patch.object(MD.M, "walk_look_read", return_value={"ready": True, "why": []}):   # a READY look
+            rd, g = run(w, ["H"], root)
         ok(g("H").get("klass") == "owner" and not w.launched, "his walk: OWNER, nothing launched")
         # a passed version rests: no card from the tick; its next version opens only on his scope answer
         fresh_state()

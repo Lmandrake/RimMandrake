@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""selftest_walk_look_gate.py - the Walk brief card stages the walk and needs a fresh judge's look READY.
+
+Page: design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md (line
+RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK). One t_ test per promise,
+with the promise's name. Offline: a git fixture, a fake walk_stage process, a fake game picker; no game, no model.
+"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import maturation as M              # noqa: E402
+import maturation_autonomy as A     # noqa: E402
+import maturation_dispatch as MD    # noqa: E402
+
+MOD, VER = "WalkGate", "0.1.0"
+FAILS = []
+TMP = tempfile.mkdtemp(prefix="walk_look_gate_")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "dispatch")
+CONFIG = {"save": "WALK", "stations": [
+    {"name": "the cord", "rect": [1, 1, 4, 4], "look": "one cord from the wall to the lamp",
+     "test_now": "flip the switch", "open": ["his pick: which cord colour?", "a known fault: the cut end"]}]}
+
+
+def check(name, good, got=""):
+    print("%s %s%s" % ("ok  " if good else "FAIL", name, "" if good else "  [read: %s]" % (got,)))
+    if not good:
+        FAILS.append(name)
+
+
+def git(root, *args):
+    r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+def put(root, rel, text):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text if isinstance(text, str) else json.dumps(text, indent=1))
+
+
+def commit(root, msg="x"):
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", msg)
+    return git(root, "rev-parse", "HEAD")
+
+
+def fixture(name, stage="pre_human"):
+    root = os.path.join(TMP, name)
+    os.makedirs(root)
+    git(root, "init", "-q", "-b", "main")
+    git(root, "config", "user.email", "selftest@example.invalid")
+    git(root, "config", "user.name", "selftest")
+    src = "src/RimMandrake/%s/" % MOD
+    put(root, src + "About/About.xml", "<ModMetaData><name>WalkGate</name></ModMetaData>")
+    put(root, src + "Assemblies/WalkGate.dll", "dll 1")
+    put(root, src + "CHANGELOG.md", "# notes\n")
+    put(root, src + "Source/Thing.cs", "class Thing {}\n")
+    v = "design/concepts/%s/version/" % MOD
+    put(root, v + "walk_stage.json", CONFIG)
+    put(root, v + "small_list.json", {"tier": "small"})
+    put(root, v + "VERSION.json", {"version": VER})
+    put(root, v + "stage_record.json", {"mod": MOD, "version": VER, "stage": stage, "pre_human_arrivals": 1,
+                                        "moves": [], "cycles": {"visit": 0, "total": 0}})
+    commit(root, "fixture")
+    return root
+
+
+def record(root, state, build=None, lines=(), captures="D:\\ClaudeWork\\rimmandrake\\showings\\walk_look_x"):
+    b = build if build is not None else M.walk_look_build(root, MOD)[0]
+    put(root, "design/concepts/%s/%s" % (MOD, M.WALK_LOOK % 1),
+        {"mod": MOD, "arrival": 1, "state": state, "lines": list(lines), "why": None, "build": b, "sha": "abc1234",
+         "game": "ArchSmall", "captures": captures, "model": "opus", "unit": "rm-walk-look-x", "at": "now"})
+
+
+def clauses(res):
+    return [r["clause"] for r in res["verdict"]["refusals"]]
+
+
+def route(root, stage="pre_human", s=None):
+    """The tick's route for one row at `stage`, its other readers faked: no walk ticket, every earlier card complete,
+    no check owed, no Designer chain."""
+    row = {"mod": MOD, "stage": stage, "decision": "not_offline"}
+    with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
+        A._route(root, {}, s if s is not None else {}, {"live_units": []}, row, VER, lambda m: None, lambda m: True,
+                 lambda *a, **k: [], fx_walk_owed=lambda r, m: {"owed": {}, "why": []})
+    return row
+
+
+def t_the_walk_needs_a_ready_look_on_the_build_of_now():
+    root = fixture("clause")
+    none = M.walk_look_read(root, MOD)
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    ref = next((r for r in ev["verdict"]["refusals"] if r["clause"] == "walk_look"), {})
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: no record refuses walk_look, and the refusal names the "
+          "record and the unit's command", not none["ready"] and "walk_look" in clauses(ev)
+          and M.WALK_LOOK % 1 in str(ref.get("would_pass")) and "walk-look-unit" in str(ref.get("smallest_fix")),
+          (none["why"], clauses(ev), ref))
+    record(root, "READY")
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: a READY record on the build of HEAD meets walk_look",
+          M.walk_look_read(root, MOD)["ready"] and "walk_look" not in clauses(ev), clauses(ev))
+    for state in ("NOT READY", "COULD NOT LOOK"):
+        record(root, state, lines=["station 1: tile t1: a cut cord end"])
+        check("the-walk-needs-a-ready-look-on-the-build-of-now: %s is not met" % state,
+              not M.walk_look_read(root, MOD)["ready"]
+              and "walk_look" in clauses(M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")))
+    put(root, "design/concepts/%s/%s" % (MOD, M.WALK_LOOK % 1), "{not json")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: an unreadable record is not met",
+          not M.walk_look_read(root, MOD)["ready"])
+    record(root, "READY")
+    put(root, "src/RimMandrake/%s/CHANGELOG.md" % MOD, "# notes, more\n")
+    put(root, "src/RimMandrake/%s/Source/Thing.cs" % MOD, "class Thing { int x; }\n")
+    commit(root, "a note and C# source that ships no new DLL")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: a note or unbuilt C# source is not a new build",
+          M.walk_look_read(root, MOD)["ready"], M.walk_look_read(root, MOD)["why"])
+    put(root, "src/RimMandrake/%s/Assemblies/WalkGate.dll" % MOD, "dll 2")
+    commit(root, "a new DLL")
+    got = M.walk_look_read(root, MOD)
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: a READY look of another build is not met",
+          not got["ready"] and any("build of now" in w for w in got["why"]), got["why"])
+    record(root, "READY")
+    put(root, "design/concepts/%s/version/walk_stage.json" % MOD, dict(CONFIG, save="WALK2"))
+    commit(root, "a new walk config")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: a changed walk config is a new build",
+          not M.walk_look_read(root, MOD)["ready"])
+    record(root, "READY")
+    with patch.object(M, "walk_look_build", return_value=(None, "git could not be read")):
+        got = M.walk_look_read(root, MOD)
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: a build that cannot be read is not met",
+          not got["ready"] and any("could not be read" in w for w in got["why"]), got["why"])
+
+
+def t_open_lines_refuse_nothing():
+    root = fixture("open")
+    record(root, "READY")
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    row = route(root)
+    check("open-lines-refuse-nothing: stations with OPEN lines and a READY look: the clause is met and the tick "
+          "completes the card", "walk_look" not in clauses(ev) and row.get("aut") == "autocard"
+          and row.get("card_to") == "his_walk", (clauses(ev), row))
+
+
+def t_no_walk_config_starts_its_build():
+    root = fixture("noconfig")
+    os.remove(os.path.join(root, "design", "concepts", MOD, "version", "walk_stage.json"))
+    commit(root, "no walk config")
+    row = route(root)
+    check("no-walk-config-starts-its-build: no walk_stage.json is one steward run that writes it, never blocked",
+          row.get("aut") == "steward" and row.get("steward_kind") == "walk_config" and row.get("decision") != "blocked"
+          and "walk_stage.json" in str(row.get("steward_need")), row)
+    put(root, "design/concepts/%s/version/walk_stage.json" % MOD, {"save": "WALK", "stations": [{"name": "s", "rect": [1, 1, 0, 4]}]})
+    row2 = route(root)
+    check("no-walk-config-starts-its-build: a wrong walk config is a steward run too, on its own state",
+          row2.get("steward_kind") == "walk_config" and row2.get("steward_key") != row.get("steward_key"), row2)
+    name = A.item_name(dict(row, mod="ExplosiveKnockback"), set())
+    check("no-walk-config-starts-its-build: its item has a name", bool(name) and "WALK_CONFIG" in name, name)
+
+
+class Launched:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, argv, spec, **kw):
+        self.calls.append((argv, spec))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+
+def t_the_tick_stages_and_looks_on_a_free_game():
+    root = fixture("look")
+    row = route(root)
+    bn = M.walk_look_build(root, MOD)[0]
+    check("the-tick-stages-and-looks-on-a-free-game: no record is the act autowalklook, keyed on the build",
+          row.get("aut") == "autowalklook" and row.get("steward_key", "").endswith(bn), row)
+    st = {"mods": {MOD: {}}}
+    picked = []
+    fx = {"pick_game": lambda cfg, bridge, purpose, held=None: (picked.append(held) or ("b", [])),
+          "walk_look_unit": lambda mod, game, seat: (0, "STARTED rm-walk-look-x", "rm-walk-look-x")}
+    A.walk_look_launch({}, st, [row, {"mod": "Other", "game": "a", "decision": "launch"}], row, 100, fx)
+    s = st["mods"][MOD]
+    check("the-tick-stages-and-looks-on-a-free-game: the unit starts on the free game, booked; a game another run takes "
+          "this tick is held", row.get("decision") == "live" and s.get("walk_look_unit", {}).get("game") == "b"
+          and s["steward"][row["steward_key"]]["unit"] == "rm-walk-look-x" and picked == [{"a": "(this tick: Other)"}],
+          (row, s, picked))
+    row3 = route(root, s=s)
+    row3["aut"] = "autowalklook"
+    held = A._walk_look_unit_holds(row3, s, root, {"unit_active": lambda u: True})
+    check("the-tick-stages-and-looks-on-a-free-game: while the unit runs the row is live", held
+          and row3.get("decision") == "live", row3)
+    import control as C
+    fake = Launched()
+    with patch.object(C, "launch_unit", fake):
+        rc, text, unit = MD.walk_look_unit(MOD, "b", "BENCH", now=5)
+    argv, spec = fake.calls[0]
+    check("the-tick-stages-and-looks-on-a-free-game: the unit runs walk-look-unit on that game through the one launch "
+          "door, held by `pipe off game:`", rc == 0 and unit == "rm-walk-look-walkgate-5" and spec.get("family") == "walk_look"
+          and spec.get("game") == "b" and "walk-look-unit" in argv and argv[argv.index("--game") + 1] == "b"
+          and "walk_look" in C.FAMILIES, (rc, text, spec, argv))
+
+
+def t_no_free_game_is_a_wait():
+    root = fixture("wait")
+    row = route(root)
+    st = {"mods": {MOD: {}}}
+    fx = {"pick_game": lambda cfg, bridge, purpose, held=None: (None, ["ArchBig: driven by rm-x", "ArchSmall: his hold"]),
+          "walk_look_unit": lambda *a: (_ for _ in ()).throw(AssertionError("no unit without a game"))}
+    A.walk_look_launch({}, st, [row], row, 100, fx)
+    check("no-free-game-is-a-wait: no free game reads launch_wait with each game's reason, nothing booked",
+          row.get("decision") == "launch_wait" and "launch_wait" in A.WAIT and "ArchSmall: his hold" in row.get("why", "")
+          and not st["mods"][MOD].get("steward") and not st["mods"][MOD].get("walk_look_unit"), (row, st))
+    s = {"steward": {"k": {"unit": "u1", "failed": None, "tries": 1}},
+         "walk_look_unit": {"unit": "u1", "game": "a", "key": "k"}}
+    r2 = {"mod": MOD, "aut": "autowalklook", "steward_key": "k"}
+    held = A._walk_look_unit_holds(r2, s, root, {"unit_active": lambda u: False, "walk_look_result": lambda m: {
+        "unit": "u1", "state": "wait", "text": "the game was taken before the walk stager's lock"}})
+    check("no-free-game-is-a-wait: a unit whose game was taken before its lock is a wait, its try not spent",
+          held and r2.get("decision") == "launch_wait" and "k" not in s["steward"] and "walk_look_unit" not in s, (r2, s))
+
+
+def t_a_not_ready_look_sends_its_faults_to_the_builder():
+    root = fixture("faults")
+    lines = ["station 1: tile s01_t00: a cut cord end beside the lamp", "station 1: tile s01_t01: the switch is unwired"]
+    record(root, "NOT READY", lines=lines)
+    row = route(root)
+    need = str(row.get("steward_need"))
+    check("a-not-ready-look-sends-its-faults-to-the-builder: one steward run names each fault, the record and the "
+          "captures; the stage stays", row.get("aut") == "steward" and row.get("steward_kind") == "walk_look_faults"
+          and all(x in need for x in lines) and M.WALK_LOOK % 1 in need and "walk_look_x" in need
+          and row.get("stage") == "pre_human" and (M.load(root, MOD) or {}).get("stage") == "pre_human", row)
+    name = A.item_name(row, set())
+    check("a-not-ready-look-sends-its-faults-to-the-builder: its item has a name", bool(name) and "WALK_LOOK" in name,
+          name)
+    put(root, "src/RimMandrake/%s/Assemblies/WalkGate.dll" % MOD, "dll fixed")
+    commit(root, "the fix")
+    check("a-not-ready-look-sends-its-faults-to-the-builder: the fix changes the build, so the tick looks again",
+          route(root).get("aut") == "autowalklook")
+    record(root, "COULD NOT LOOK")
+    s = {"steward": {"k": {"unit": "u1", "failed": None, "tries": 1}},
+         "walk_look_unit": {"unit": "u1", "game": "a", "key": "k"}}
+    r2 = {"mod": MOD, "aut": "autowalklook", "steward_key": "k"}
+    held = A._walk_look_unit_holds(r2, s, root, {"unit_active": lambda u: False, "tree_holds": lambda r, sha: True,
+                                                  "walk_look_result": lambda m: {"unit": "u1", "state": "ok", "sha": "abc",
+                                                                                 "look": "COULD NOT LOOK",
+                                                                                 "text": "the look reads COULD NOT LOOK"}})
+    check("a-not-ready-look-sends-its-faults-to-the-builder: a COULD NOT LOOK is the act's failure, tried again only "
+          "when transient", not held and s["steward"]["k"]["failed"] and not A.transient(s["steward"]["k"]["failed"]),
+          s)
+
+
+def t_a_ready_look_completes_the_card():
+    root = fixture("ready")
+    record(root, "READY")
+    row = route(root)
+    check("a-ready-look-completes-the-card: a READY look on the build of now completes the Walk brief card into his_walk",
+          row.get("aut") == "autocard" and row.get("card") == "pre_human" and row.get("card_to") == "his_walk", row)
+
+
+def t_a_mod_at_his_walk_is_owed_the_look_first():
+    root = fixture("hiswalk", stage="his_walk")
+    row = route(root, stage="his_walk")
+    check("a-mod-at-his-walk-is-owed-the-look-first: no look: the row is the look's act, not his walk; the stage stays",
+          row.get("aut") == "autowalklook" and row.get("decision") != "owner" and "not offered" in row.get("why", "")
+          and (M.load(root, MOD) or {}).get("stage") == "his_walk", row)
+    record(root, "NOT READY", lines=["station 1: tile t: a fault"])
+    row = route(root, stage="his_walk")
+    check("a-mod-at-his-walk-is-owed-the-look-first: a NOT READY look: its fault steward, not his walk",
+          row.get("steward_kind") == "walk_look_faults" and row.get("decision") != "owner", row)
+    record(root, "READY")
+    row = route(root, stage="his_walk")
+    check("a-mod-at-his-walk-is-owed-the-look-first: a READY look: the row is his walk (owner) as before",
+          row.get("decision") == "owner" and not row.get("aut"), row)
+
+
+def t_the_unit_lands_what_it_saw():
+    root = fixture("worker")
+    head = git(root, "rev-parse", "HEAD")
+    bn = M.walk_look_build(root, MOD)[0]
+    cases = [("READY", 0, {"state": "READY", "lines": [], "model": "opus"}, "READY WalkGate on ArchSmall: ...", []),
+             ("NOT READY", 1, {"state": "NOT READY", "lines": ["station 1: tile t1: a cut end"]},
+              "NOT READY WalkGate on ArchSmall: look: 1 fault(s)", ["station 1: tile t1: a cut end"]),
+             ("NOT READY", 1, None, "NOT READY WalkGate on ArchSmall: list: a needed mod is not installed: X",
+              ["NOT READY WalkGate on ArchSmall: list: a needed mod is not installed: X"]),
+             ("COULD NOT LOOK", 2, None, "NOT READY WalkGate on ArchSmall: look: COULD NOT LOOK: no judge", []),
+             ("COULD NOT LOOK", 0, {"state": "NOT READY", "lines": []}, "READY?", None)]
+    for k, (want, rc, look, last, lines) in enumerate(cases):
+        landed, staged = [], []
+
+        def runner(argv, **kw):
+            if argv[:1] == ["git"]:
+                return subprocess.CompletedProcess(argv, 0, head + "\n", "")
+            if any(str(a).endswith("walk_stage.py") for a in argv):
+                staged.append(argv)
+                out = argv[argv.index("--out") + 1]
+                os.makedirs(out, exist_ok=True)
+                if look is not None:
+                    with open(os.path.join(out, "walk_look.json"), "w") as f:
+                        json.dump(look, f)
+                return subprocess.CompletedProcess(argv, rc, "step list ...\n%s\n" % last, "")
+            landed.append((argv, kw.get("cwd")))
+            return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+        p = os.path.join(root, "design", "concepts", MOD, M.WALK_LOOK % 1)
+        if os.path.exists(p):
+            os.remove(p)
+        res = MD.walk_look_worker(MOD, "b", "u-%d" % k, take=lambda item: (root, ""), runner=runner,
+                                  showings=os.path.join(TMP, "showings"))
+        rec = json.load(open(p)) if os.path.exists(p) else {}
+        good = (res["state"] == "ok" and res["look"] == rec.get("state") and rec.get("build") == bn
+                and rec.get("sha") == head and landed and landed[0][0][-1] == "design/concepts/%s/%s" % (MOD, M.WALK_LOOK % 1)
+                and "--keep-guard" in staged[0] and staged[0][staged[0].index("--game") + 1] == MD._GN.show("b"))
+        if want == "COULD NOT LOOK" and lines is None:     # exit 0 and a look that is not READY: never READY
+            good = good and rec.get("state") == "COULD NOT LOOK"
+        else:
+            good = good and rec.get("state") == want and rec.get("lines") == lines
+        check("the-unit-lands-what-it-saw: exit %d, look %s -> %s, landed" % (
+            rc, (look or {}).get("state"), want), good, (res, rec))
+    landed, p = [], os.path.join(root, "design", "concepts", MOD, M.WALK_LOOK % 1)
+    os.remove(p)
+
+    def held(argv, **kw):
+        if argv[:1] == ["git"]:
+            return subprocess.CompletedProcess(argv, 0, head + "\n", "")
+        if any(str(a).endswith("walk_stage.py") for a in argv):
+            return subprocess.CompletedProcess(argv, 75, "NOT READY WalkGate on ArchSmall: lock: the game is held\n", "")
+        landed.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+    res = MD.walk_look_worker(MOD, "b", "u-75", take=lambda item: (root, ""), runner=held,
+                              showings=os.path.join(TMP, "showings"))
+    check("the-unit-lands-what-it-saw: exit 75 lands nothing and reads wait",
+          res["state"] == "wait" and not landed and not os.path.exists(p) and MD.walk_look_result(MOD)["unit"] == "u-75",
+          res)
+
+
+def t_the_pipeline_staging_keeps_the_guard():
+    import game_lock
+    import walk_stage as WS
+    for keep in (True, False):
+        with tempfile.TemporaryDirectory(prefix="st_keep_guard_") as d:
+            env = {WS.AIMED_ENV: "a", WS.HELD_ENV: "1",
+                   WS.LIST_ENV: json.dumps({"want": [], "spec": {"tier": "t"}, "rows": []})}
+            out = io.StringIO()
+            with (
+                patch.dict(os.environ, env),
+                patch.object(game_lock, "check_game", return_value="a"),
+                patch.object(game_lock, "run", side_effect=AssertionError("offline test must not take the game lock")),
+                patch.object(WS, "load_config", return_value={"save": "S", "stations": [{"name": "s", "rect": [1, 2, 3, 4]}]}),
+                patch.object(WS, "walk_labels", return_value=([], [])),
+                patch.object(WS, "test_now_stale", return_value=None),
+                patch.object(WS, "_win", side_effect=str),
+                patch.object(WS, "guard_off", return_value="guard OFF for his look") as off,
+                patch.object(WS.Run, "deploy"),
+                patch.object(WS.Run, "game_up"),
+                patch.object(WS.Run, "stage", return_value={"save": "S"}),
+                patch.object(WS.Run, "look", return_value="look READY"),
+                contextlib.redirect_stdout(out),
+            ):
+                rc = WS.main(["M", "--game", "ArchBig", "--out", d] + (["--keep-guard"] if keep else []))
+            ready = [ln for ln in out.getvalue().splitlines() if ln.startswith("READY ")]
+            if keep:
+                good = rc == 0 and off.call_count == 0 and ready and "guard kept on" in ready[0]
+            else:
+                good = rc == 0 and off.call_count == 1 and ready and "guard OFF" in ready[0]
+            check("the-pipeline-staging-keeps-the-guard: %s" % (
+                "--keep-guard prints READY with guard kept on and leaves the guard on" if keep else
+                "without it the guard goes off for his look, as before"), good, out.getvalue())
+
+
+def main():
+    tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_open_lines_refuse_nothing,
+             t_no_walk_config_starts_its_build, t_the_tick_stages_and_looks_on_a_free_game, t_no_free_game_is_a_wait,
+             t_a_not_ready_look_sends_its_faults_to_the_builder, t_a_ready_look_completes_the_card,
+             t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
+             t_the_pipeline_staging_keeps_the_guard)
+    try:
+        for t in tests:
+            try:
+                t()
+            except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run
+                import traceback
+                traceback.print_exc()
+                check(t.__name__[2:].replace("_", "-"), False, "raised %s: %s" % (type(e).__name__, e))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    print("selftest_walk_look_gate: %s (%d fail)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

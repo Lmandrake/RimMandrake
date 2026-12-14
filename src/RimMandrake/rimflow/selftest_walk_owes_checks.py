@@ -741,6 +741,9 @@ def main():
              t_unfinished_driver_keeps_the_visit_open,
              t_program_exit_rolls_back_refusals_and_lands_archives,
              t_program_exit_admits_an_intake_record_the_designer_locked)
+    # the walk look is not what these tests read: it stands READY here (its own tests: selftest_walk_look_gate.py)
+    look = patch.object(M, "walk_look_read", return_value={"path": "x", "state": "READY", "lines": [], "record": {}, "build_now": "b", "ready": True, "why": []})
+    look.start()
     bad = 0
     for t in tests:
         try:
@@ -749,6 +752,7 @@ def main():
             good, got = False, traceback.format_exc()[-700:]
         print("%s  %s%s" % ("ok   " if good else "FAIL ", t.__name__, "" if good else ": %s" % (got,)))
         bad += not good
+    look.stop()
     shutil.rmtree(TMP, ignore_errors=True)
     print("%d of %d tests failed" % (bad, len(tests)))
     return 1 if bad else 0

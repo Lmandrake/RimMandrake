@@ -1,0 +1,76 @@
+# BOUNDARY: the Walk brief card stages the walk and needs a fresh judge's look READY before his walk
+
+Line: `RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK`. The look itself (tiles, crops, the judge, the verdict):
+`design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`, whose last section says how Gimme Some Slack stood at
+`his_walk` with no look.
+
+The Conductor's decision of 2026-12-13: the pre_human report card stages the walk and needs this look READY before the
+mod reads `his_walk`. Gain: a mod never stands at `his_walk` with a fault that a look sees, and its faults go back to
+its builder a day earlier. Cost: the card becomes a live act (one game for each staging) and one judge look for each
+build that arrives (about 3.4 million weighted tokens for the nine stations of Gimme Some Slack).
+
+Code: `src/RimMandrake/rimflow/maturation.py` (`walk_look_build`, `walk_look_read`, the exit clause `walk_look`),
+`src/RimMandrake/rimflow/maturation_autonomy.py` (`walk_look_route`, the act `autowalklook`),
+`src/RimMandrake/rimflow/maturation_dispatch.py` (`walk_look_unit`, `walk_look_worker`, the command `walk-look-unit`),
+`src/RimMandrake/Utils/walk_stage.py` (`--keep-guard`). Tests: `src/RimMandrake/rimflow/selftest_walk_look_gate.py`
+(one `t_` test per promise below, with its name).
+
+Offline simulation: yes. The selftest drives the record reader, the exit clause, the tick's routes and the unit's worker
+with a git fixture, a fake walk_stage process and a fake game picker: no game, no model. What only a live staging shows
+is named at the end of this section.
+
+## ACCEPTS
+
+- **a-look-record.** `design/concepts/<Mod>/version/walk_brief/walk_look_arrival_<N>.json`, N the record's
+  `pre_human_arrivals`: `state` (READY, NOT READY or COULD NOT LOOK), `lines` (each fault with its tile, or the staging
+  fault), `why`, `build`, `sha`, `game`, `captures`, `at`. Only the walk-look unit writes it.
+- **a-build.** The hash of the git blobs, at one commit, of the mod's shippable files (`deploy_custom_mods.shippable`
+  under `src/RimMandrake/<Mod>/`), its `version/walk_stage.json` and its `version/small_list.json`. A change to a
+  note, a selftest or C# source that ships no new DLL is not a new build.
+
+## DOES NOT SURVIVE (not handled)
+
+- **a-fault-only-a-joint-walk-shows.** The look stages each mod alone; a fault that only two mods on one map show is
+  seen at the joint walk's own staging, which prints READY only after its own look.
+- **a-game-taken-mid-look.** A game taken by the user between the unit's pick and its lock makes the unit's result a
+  wait; a game taken after the lock is the user's own act on a staging in progress.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **the-walk-needs-a-ready-look-on-the-build-of-now.** The move from `pre_human` to `his_walk` has the clause
+  `walk_look`: met only when this arrival's look record reads READY and its build is the build of HEAD. An absent or
+  unreadable record, NOT READY, COULD NOT LOOK, another build, or a build that cannot be read is not met; the refusal
+  names the record and the command that writes it.
+- **open-lines-refuse-nothing.** Neither the clause nor the tick reads a station's OPEN line: a READY record on the build
+  of now passes whatever OPEN lines the stations carry (OPEN also holds his picks and questions).
+- **no-walk-config-starts-its-build.** At `pre_human`, a walk config that `walk_stage.py` cannot read (absent or wrong)
+  gets one steward run (kind `walk_config`) that writes it; the row never reads `blocked` for the Conductor
+  (ExplosiveKnockback, 2026-12-13).
+- **the-tick-stages-and-looks-on-a-free-game.** At `pre_human` with the earlier cards complete, a readable config and no
+  READY record on the build of now, the tick starts the walk-look unit on a free game (`maturation_dispatch.pick_game`):
+  `walk_stage.py <Mod> --game <g> --keep-guard`, then it lands the record. While the unit runs the row is `live`.
+- **no-free-game-is-a-wait.** With no free game, or a unit whose game was taken before its lock (exit 75), the row
+  reads `launch_wait` with each game's reason, and the next tick tries again: never `blocked`, `launch_failed`, `owner`
+  or a spent try.
+- **a-not-ready-look-sends-its-faults-to-the-builder.** A NOT READY record on the build of now gives one steward run
+  (kind `walk_look_faults`) whose brief names each fault line, the record and the capture folder; the stage does not
+  move. A fix changes the build, so the next tick looks again. A COULD NOT LOOK record on the build of now is the act's
+  failure: tried again only when its text is transient, else the row reads `launch_failed` with its why.
+- **a-ready-look-completes-the-card.** With a READY record on the build of now, the tick completes the Walk brief card
+  and moves the mod to `his_walk` (`autocard`), as before this page.
+- **a-mod-at-his-walk-is-owed-the-look-first.** At `his_walk` with no READY record on the build of now, the row is the
+  look's act or its fault steward, never the owner's walk, and the stage never moves back (Ignition, FlowWorks and
+  GimmeSomeSlack stood there on 2026-12-13 with no look). With a READY record the row reads `owner` as before.
+- **the-unit-lands-what-it-saw.** The worker writes the record from `walk_look.json` of its capture folder (READY only
+  when `walk_stage.py` exits 0 and the look reads READY), a NOT READY line of a staging step that failed before the look
+  (a staging fault is the builder's), or COULD NOT LOOK (exit 2 or anything else), with the build of the commit it
+  staged, and lands it; exit 75 lands nothing and reads `wait`.
+- **the-pipeline-staging-keeps-the-guard.** `walk_stage.py --keep-guard` prints READY with `guard kept on` and leaves
+  the launch guard on: the walk is not offered to him yet.
+
+## What a live staging must still show (untested here)
+
+The unit end to end on a real game: `python3 src/RimMandrake/rimflow/maturation_dispatch.py walk-look-unit <Mod> --game
+<ArchBig|ArchSmall> --seat BENCH --unit <name>` stages the walk, runs the judge, lands
+`version/walk_brief/walk_look_arrival_<N>.json` and leaves the launch guard on; `walk_stage.py <Mod> --game <g>
+--keep-guard` alone shows the READY line with `guard kept on`.

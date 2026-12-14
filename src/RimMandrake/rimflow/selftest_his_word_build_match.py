@@ -400,6 +400,9 @@ def t_walk_reading_command_writes_the_walk_build():
 
 
 def main():
+    # the walk look is not what these tests read: it stands READY here (its own tests: selftest_walk_look_gate.py)
+    from unittest.mock import patch
+    patch.object(M, "walk_look_read", return_value={"path": "x", "state": "READY", "lines": [], "record": {}, "build_now": "b", "ready": True, "why": []}).start()
     t_his_newer_word_passes_build_match()
     t_older_or_launched_word_leaves_build_match_refused()
     t_move_records_checks_standing_on_his_word()

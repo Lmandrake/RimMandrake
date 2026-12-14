@@ -28,6 +28,7 @@ What it proves:
   4th cycle is an intervention line maturation_now parses; spend totals per stage; nothing in the repo is written.
 """
 import json
+from unittest import mock
 import os
 import shutil
 import subprocess
@@ -745,8 +746,12 @@ def main():
                 "a walk_stage.json with a bad station rect")
         with open(wsj, "w") as f:
             json.dump({"save": "WALK", "stations": [{"name": "s1", "rect": [1, 1, 4, 4]}]}, f)
-        ok(M.advance(root, "Pyrelands", "his_walk", by="CONDUCTOR", why="walk brief arrival_1 written")["ok"],
-           "Pyrelands moves to his_walk on a fresh reader's brief, no --steward-confirms")
+        refused(M.advance(root, "Pyrelands", "his_walk", by="CONDUCTOR", why="x"), "walk_look",
+                "no walk look record (the Walk brief card needs a fresh judge's look READY on the build of now)")
+        ready = {"path": "x", "state": "READY", "lines": [], "record": {}, "build_now": "b", "ready": True, "why": []}
+        with mock.patch.object(M, "walk_look_read", return_value=ready):    # its own tests: selftest_walk_look_gate.py
+            moved = M.advance(root, "Pyrelands", "his_walk", by="CONDUCTOR", why="walk brief arrival_1 written")
+        ok(moved["ok"], "Pyrelands moves to his_walk on a fresh reader's brief and a READY walk look, no --steward-confirms")
         refused(M.advance(root, "Pyrelands", "passed", by="CONDUCTOR", why="x"), "owner_said",
                 "a pass without his words")
         # RIMMANDRAKE_REQUIRE_OWNER_EVENT_TO_PASS: only his event on the OWNER shard passes, and not a refusal

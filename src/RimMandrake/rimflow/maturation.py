@@ -1602,6 +1602,19 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                            "steps that rebuild it, one station per sign" % wsp, cost="edit",
                        why_sound="his words of 2026-11-24 (walk_stage.py's docstring): staging a walk is one Python call "
                                  "to the bridge, with no model call")
+                # RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK: the walk is staged and a fresh judge's look reads
+                # READY on the build of now; no OPEN line is read (OPEN also holds his picks and questions)
+                wl = walk_look_read(root, mod, rec)
+                inputs[wl["path"]] = json.dumps({k: wl[k] for k in ("state", "lines", "build_now", "why")}, sort_keys=True)
+                clause("walk_look", "the walk was staged and a fresh judge's look at close captures of every station reads "
+                       "READY on the build of now (this arrival's walk look record)", wl["ready"], [wl["path"], rec_ref],
+                       observed="; ".join(wl["why"]),
+                       would_pass="%s reads state READY and names the build of HEAD" % wl["path"],
+                       fix="the tick's walk-look unit stages the walk on a free game and lands the record (by hand: %s); "
+                           "a NOT READY look's faults are fixed by the mod's builder, then it looks again" % (WALK_LOOK_CMD % mod),
+                       cost="rerun", why_sound="the Conductor's decision of 2026-12-13 after the Gimme Some Slack walk: "
+                       "\"should not have been shown to me like this ... This is not what I am for, ok?\" (page "
+                       "design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md)")
             # RIMMANDRAKE_ROUTE_FLOWWORKS_WALK_TWO_FINDINGS_BACK_ELEVEN_FILED: his last walk's findings close first
             wo = walk_items_open(root, mod)
             wref = wo["path"] or rel(mod, WALK_BRIEF_DIR)
@@ -8226,6 +8239,88 @@ def walk_stage_why(root, mod):
     except Exception as e:  # noqa: BLE001  walk_stage.Stop names the fault; anything else is a fault too
         return "%s" % (getattr(e, "why", None) or e)
     return None
+
+
+# RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK (design/specs/2026-12-13-walk-brief-card-needs-the-look/
+# boundary.md): the Walk brief card stages the walk and needs a fresh judge's look READY on the build of now.
+WALK_LOOK = "version/walk_brief/walk_look_arrival_%d.json"     # under WALK_BRIEF_DIR; only the walk-look unit writes it
+WALK_LOOK_STATES = ("READY", "NOT READY", "COULD NOT LOOK")
+WALK_LOOK_CMD = "python3 src/RimMandrake/rimflow/maturation_dispatch.py walk-look-unit %s --game <a free game> --seat BENCH"
+
+
+def walk_look_rel(rec):
+    return WALK_LOOK % int((rec or {}).get("pre_human_arrivals") or 0)
+
+
+def walk_look_build(root, mod, rev="HEAD"):
+    """-> (build, None) or (None, why): the hash of the git blobs at `rev` of the mod's shippable files (the deploy's own
+    decider, deploy_custom_mods.shippable, under each code home of mod_built.code_homes), its version/walk_stage.json
+    and its version/small_list.json. A note, a selftest or C# source that ships no new DLL is not a new build."""
+    import hashlib
+    import mod_built as MBT
+    import deploy_custom_mods as DCM
+
+    def read(r):
+        try:
+            with open(os.path.join(root, r), encoding="utf-8") as f:
+                return f.read()
+        except FileNotFoundError:
+            return None
+        except OSError as e:
+            return "{unreadable: %s}" % e
+    homes, problem = MBT.code_homes(mod, read, lambda r: os.path.isdir(os.path.join(root, r)))
+    if problem:
+        return None, "the mod's code homes could not be read: %s" % problem
+    folders = [h["folder"].rstrip("/") for h in homes or []]
+    cfg = [rel(mod, "version/walk_stage.json"), rel(mod, "version/small_list.json")]
+    try:
+        r = subprocess.run(["git", "-C", root, "ls-tree", "-r", rev, "--"] + folders + cfg, capture_output=True,
+                           text=True, timeout=600, stdin=subprocess.DEVNULL)  # budget: danger=a hung git holds the tick; evidence=none of a hang; longest=0.12s (walk_look_build of GimmeSomeSlack, its git ls-tree 0.00 s in 3 runs, SteveDesktop, 2026-12-13)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "git ls-tree %s could not be read (%s: %s)" % (rev, type(e).__name__, e)
+    if r.returncode:
+        return None, "git ls-tree %s exit %d: %s" % (rev, r.returncode, (r.stderr or "").strip()[:200])
+    lines = []
+    for ln in (r.stdout or "").splitlines():
+        meta, _, path = ln.partition("\t")
+        home = next((f for f in folders if path.startswith(f + "/")), None)
+        if home is not None and not DCM.shippable(os.path.relpath(path, home)):
+            continue
+        lines.append("%s %s" % (meta.split()[-1], path))
+    if not any(ln.split(" ", 1)[1] == cfg[0] for ln in lines):
+        return None, "no %s at %s" % (cfg[0], rev)
+    return hashlib.sha1("\n".join(sorted(lines)).encode()).hexdigest(), None
+
+
+def walk_look_read(root, mod, rec=None, build=None):
+    """-> {path, state, lines, record, build_now, ready, why[]}: this arrival's walk look record read against the build of
+    HEAD. ready only when the record reads READY and names the build of now; why says each reason it is not. It reads no
+    station's OPEN line (OPEN also holds his picks and questions). It never raises."""
+    rec = rec if rec is not None else (load(root, mod) or {})
+    p = walk_look_rel(rec)
+    out = {"path": rel(mod, p), "state": None, "lines": [], "record": None, "build_now": None, "ready": False, "why": []}
+    try:
+        bn, bwhy = build if build is not None else walk_look_build(root, mod)
+    except Exception as e:      # noqa: BLE001  could not look is never READY
+        bn, bwhy = None, "%s: %s" % (type(e).__name__, e)
+    out["build_now"] = bn
+    got, err = read_json(root, mod, p)
+    if got is None:
+        out["why"].append("no walk look record %s (%s)" % (out["path"], err))
+    elif not isinstance(got, dict) or got.get("state") not in WALK_LOOK_STATES:
+        out["why"].append("%s does not read as a walk look record (state %r)" % (
+            out["path"], got.get("state") if isinstance(got, dict) else None))
+    else:
+        out.update(record=got, state=got["state"], lines=[str(x) for x in got.get("lines") or []])
+        if got["state"] != "READY":
+            out["why"].append("the look reads %s: %s" % (got["state"], "; ".join(out["lines"][:12]) or got.get("why")))
+    if bn is None:
+        out["why"].append("the build of now could not be read: %s" % bwhy)
+    elif out["record"] is not None and out["record"].get("build") != bn:
+        out["why"].append("the look was of build %s at %s; the build of now is %s" % (
+            str(out["record"].get("build"))[:12], str(out["record"].get("sha"))[:10], bn[:12]))
+    out["ready"] = not out["why"]
+    return out
 
 
 def walk_owed(root, mod, rec=None, *, deploy_stamp=False):

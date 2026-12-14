@@ -851,7 +851,8 @@ def _walk_bad(fn_name="guard_off"):
         if not ok:
             bad.append("%s: line %r code %r (want %r)" % (label, line, code, want))
     src = open(os.path.join(HERE, "walk_stage.py"), encoding="utf-8").read()
-    i, j, k = src.find("r = R.stage(cfg)"), src.find("guard = guard_off(letter)"), src.find('print("READY %s on %s: save')
+    i = src.find("r = R.stage(cfg)")       # the guard call (kept on under --keep-guard) between the staging and READY
+    j, k = src.find("guard_off(letter)", max(i, 0)), src.find('print("READY %s on %s: save')
     n += 1
     if not (0 < i < j < k and "total, guard)" in src[k:k + 400]):
         bad.append("stage_main order: stage %d, guard_off %d, READY %d" % (i, j, k))
@@ -939,7 +940,8 @@ def t_lifting_his_windows_never_sets_topmost():
           "; ".join(red) or "the inverted skip went undetected")
 
 
-def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", switch_name="switch", acquire_name="acquire"):
+def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", switch_name="switch", acquire_name="acquire",
+                     _acquire_fenced_name=None):
     """-> (cases read, [readings that break the promise]): launching under a look hold (a held game itself, or the
     other local game while one is held), plus pipe off / OWNER acquire pausing live guards immediately."""
     import shutil
@@ -954,6 +956,10 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
     SG = getattr(L, start_guard_name)
     SW = getattr(control, switch_name)
     ACQ = getattr(driver_lock, acquire_name)
+    if _acquire_fenced_name:    # acquire calls _acquire_fenced, where the OWNER pause now stands: plant it there
+        from unittest import mock
+        with mock.patch.object(driver_lock, "_acquire_fenced", getattr(driver_lock, _acquire_fenced_name)):
+            return _launch_hold_bad(guarded_name, start_guard_name, switch_name, acquire_name)
     bad, n = [], 0
 
     def case(label, ok, got):
@@ -1121,7 +1127,7 @@ def t_a_launch_under_a_hold_leaves_every_guard_off():
         (launch_behind, "guarded", "_lh_no_pause_existing", "p = pause(game)", 'p = {"off": True, "unknown": False, "line": "skipped"}'),
         (launch_behind, "start_guard", "_lh_only_launched_game", "_held_games(game, hold_state)", "([_letter(game)] if (hold_state or hold_state_of)(game) == 'held' else [], [])"),
         (control, "switch", "_lh_no_pipe_off_pause", "elif off and scope.startswith", "elif False and scope.startswith"),
-        (driver_lock, "acquire", "_lh_no_owner_acq_pause", 'if res.get("ok") and seat == "OWNER":', "if False:"),
+        (driver_lock, "_acquire_fenced", "_lh_no_owner_acq_pause", 'if res.get("ok") and seat == "OWNER":', "if False:"),
     )
     for mod, fn, name, old, new in plants:
         try:

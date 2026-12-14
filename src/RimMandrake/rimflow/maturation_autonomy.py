@@ -484,7 +484,7 @@ def stop_tickets(dst, s, items):
 
 # the pipeline's acts on a concept: one landing each (autodeploy: one deploy), no run, no slot
 ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard", "autoexit",
-        "autopreflight", "autotableflags", "autorelease")
+        "autopreflight", "autotableflags", "autorelease", "autowalklook")
 ITEM_NAME = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){3,}\b")
 
 
@@ -1222,7 +1222,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                    fx_signed=fx.get("coverage_signed"), fx_ticket_runs=fx.get("ticket_runs", ticket_runs),
                    fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now), fx_walk_prep=fx.get("walk_prep"),
                    fx_from_game=fx.get("from_game"),
-                   fx_cards=fx.get("cards_states"), fx_plan=fx.get("live_plan"))
+                   fx_cards=fx.get("cards_states"), fx_plan=fx.get("live_plan"), fx_walk_look=fx.get("walk_look"))
             if row.get("decision") == "designer_blocked":
                 # a Designer blocked on a filed fix item (a pipeline defect) gets that item's one fixer run; the mod
                 # stays paused meanwhile (RIMMANDRAKE_BUDGET_DESIGNER_EXAM_HELPERS_FIVE_READERS_ZERO_SLOTS)
@@ -1233,6 +1233,9 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
             x = (s.get("steward") or {}).get(row["steward_key"])
             if row["aut"] == "autopreflight" and _preflight_unit_holds(row, x, root, fx):
                 continue
+            if row["aut"] == "autowalklook" and _walk_look_unit_holds(row, s, root, fx):
+                continue
+            x = (s.get("steward") or {}).get(row["steward_key"])     # _walk_look_unit_holds may drop a wait's entry
             if x and not (x.get("failed") and transient(x.get("failed")) and tries_left(cfg, row["mod"], x.get("tries"))):
                 row.update(decision="launch_failed", aut=None,
                            why=({"autolock": "the pipeline's 0.1.0 lock of %s was tried (%s) and VERSION.json still "
@@ -1255,7 +1258,9 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                                  "autotableflags": "the pipeline's repair of %s's test_table.json runnable flags was "
                                                    "tried (%s) and the table still lacks runnable flags; ",
                                  "autocard": "the program's completion of a card of %s was tried (%s) and the record "
-                                             "still reads it open; "}[row["aut"]])
+                                             "still reads it open; ",
+                                 "autowalklook": "the walk look of %s on this build was tried (%s) and no READY or NOT "
+                                                 "READY look record of it stands; "}[row["aut"]])
                            % (mod, str(x.get("failed") or x.get("landed") or "ended")) +
                            "`maturation_dispatch.py clear %s --why ...` un-pauses it" % mod)
                 if row.get("repin_sources") is not None:
@@ -1964,13 +1969,16 @@ def _fix_chain_ended(f):
 def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=designer_unit, fx_dchain=None, now=None,
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
            fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None, fx_plan=None,
-           fx_from_game=None, fx_dhold=None):
+           fx_from_game=None, fx_dhold=None, fx_walk_look=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
     if stage == "passed":
         row.update(decision="rested", why=RESTED)
         return
     if stage == "his_walk":
         _walk_owed(root, row, ver, fx_walk_owed)
+        if walk_look_route(root, row, ver, fx_walk_look):      # the look is owed before any walk is offered
+            row["why"] = "%s; the walk is not offered to him until the look reads READY (the stage stays)" % row["why"]
+            return
         try:
             failed = sorted(t for t, r in M.BM.carried_rows(root, mod).items() if t
                             and str(r.get("verdict") or "").upper() == "FAIL" and not M.LK.spoiled(r))
@@ -2073,10 +2081,15 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         if _walk_prep(s, row, cfg, fx_walk_prep or (lambda m: walk_prep_tickets(m, root))) or _cards_wait(root, row, ver, fx_cards):
             return
         err = M.walk_stage_why(root, mod)
-        if err:
-            row.update(decision="blocked", why=err, need=err)
+        if err:     # RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK: the pipeline builds it, never a stop
+            _steward(row, "walk_config", "%s|pre_human|walk_config|%s" % (ver, _h(err)),
+                     "%s's walk config does not read as walk_stage.py needs it (%s); a steward run writes it" % (mod, err),
+                     WALK_CONFIG_TASK % {"mod": mod, "err": err})
             return
-        _autocard(row, ver, stage, stage, "his_walk", "the walk configuration and earlier cards can be read")
+        if walk_look_route(root, row, ver, fx_walk_look):
+            return
+        _autocard(row, ver, stage, stage, "his_walk", "the walk was staged and a fresh judge's look reads READY on the "
+                  "build of now")
         return
     stop = s.get("stopped") or {}
     if (dec == "blind" and stage == "offline_build"
@@ -2174,6 +2187,142 @@ def _table_refusals(root, mod, ver):
     if not refs or any(x not in ("stage 2", "stage 3") for x in routes):
         return []
     return [r for r, x in zip(refs, routes) if x == "stage 2"]
+
+
+# RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK (design/specs/2026-12-13-walk-brief-card-needs-the-look/
+# boundary.md): the Walk brief card stages the walk and needs a fresh judge's look READY on the build of now; a mod
+# at his_walk with no such look is owed it before any walk is offered. No OPEN line is read: OPEN also holds his picks.
+WALK_CONFIG_TASK = (
+    "%(mod)s stands at the Walk brief stage and its walk config does not read as walk_stage.py needs it: %(err)s. Write "
+    "design/concepts/%(mod)s/version/walk_stage.json after design/concepts/GimmeSomeSlack/version/walk_stage.json: the "
+    "walk save, the `rebuild` steps that build it on a fresh map when the save is absent (walk_stage.py runs them), and "
+    "one station per thing he must see, each with its rect, `look` and `test_now` lines (read the locked bars and the "
+    "walk brief of this arrival). Check it offline with `python3 -c \"import sys; sys.path.insert(0, "
+    "'src/RimMandrake/Utils'); import walk_stage as W; W.load_config('%(mod)s')\"` and land it with ./publish. Do not "
+    "stage the walk yourself and take no game: the tick's walk-look unit stages it on a free game and a fresh judge "
+    "looks before the mod reaches his walk.")
+WALK_FAULTS_TASK = (
+    "A fresh judge looked at close captures of every station of %(mod)s's walk (walk_stage.py, then walk_look.py) and "
+    "read NOT READY on the build of now. Fix each fault below in the mod (or in its walk config when the fault is the "
+    "staging's), test first where an offline test can show it, and land with ./publish. The record: %(path)s; the "
+    "capture folder with the tiles and walk_look.md: %(captures)s (on the machine that ran it, %(game)s's host; reach "
+    "Archmagi with `ssh mandrake@archmagi-wsl`). Do not stage the walk or judge it yourself: the fix changes the build, "
+    "and the tick's walk-look unit stages and looks again. A fault you find is the judge's error, not the mod's: say so "
+    "with the tile and what it shows in a named item caused by this item, and change nothing for it.\n\nThe faults:\n%(lines)s")
+
+
+def walk_look_route(root, row, ver, fx_walk_look=None):
+    """At the Walk brief stage (its card's exit) and at his_walk: -> True when the walk look decides the row. A READY
+    record on the build of now decides nothing (False). A NOT READY record on the build of now is one steward run on its
+    faults (kind walk_look_faults); any other state (no record, another build, COULD NOT LOOK) is the act autowalklook,
+    keyed on the build, which starts the walk-look unit on a free game. A build that cannot be read is a wait."""
+    mod, stage = row["mod"], row.get("stage")
+    try:
+        wl = (fx_walk_look or (lambda m: M.walk_look_read(root, m)))(mod)
+    except Exception as e:      # noqa: BLE001  could not look is never READY
+        wl = {"ready": False, "build_now": None, "why": ["%s: %s" % (type(e).__name__, e)]}
+    row["walk_look"] = wl.get("path")
+    if wl.get("ready"):
+        return False
+    bn, rec = wl.get("build_now"), wl.get("record") or {}
+    why = "; ".join(wl.get("why") or [])
+    if bn is None:
+        row.update(decision="launch_wait", aut=None, why="the walk look of %s waits on a reading the next tick makes "
+                   "again: %s" % (mod, why))
+        return True
+    if wl.get("state") == "NOT READY" and rec.get("build") == bn:
+        lines = wl.get("lines") or []
+        _steward(row, "walk_look_faults", "%s|%s|walk_look_faults|%s" % (ver, stage, _h([bn] + lines)),
+                 "a fresh judge's look at %s's walk reads NOT READY on the build of now (%d line(s)): the mod's builder "
+                 "fixes them, then the tick looks again" % (mod, len(lines)),
+                 WALK_FAULTS_TASK % {"mod": mod, "path": wl.get("path"), "captures": rec.get("captures"),
+                                     "game": rec.get("game"), "lines": "\n".join("- %s" % x for x in lines)})
+        return True
+    row.update(aut="autowalklook", decision="autowalklook", need=None, walk_look_build=bn,
+               steward_key="%s|%s|autowalklook|%s" % (ver, stage, bn),
+               why="%s; the pipeline stages the walk on a free game and a fresh judge looks at every station "
+                   "(walk_stage.py --keep-guard, its record landed)" % why)
+    return True
+
+
+def _walk_look_held(st, rows, mod):
+    """-> {game: who} that a walk look may not pick: running deploy units, other mods' running walk-look units, and the
+    games of runs this tick launches (their drivers may not hold the lock yet)."""
+    import maturation_dispatch as MD
+    held = {g: u for u, g in MD.game_deploy_drivers(st).items()}
+    for m, s in (st.get("mods") or {}).items():
+        wu = s.get("walk_look_unit") if isinstance(s, dict) else None
+        if m != mod and isinstance(wu, dict) and wu.get("unit") and not wu.get("ended"):
+            held[wu.get("game") or "a"] = wu["unit"]
+    for r in rows or []:
+        if r.get("mod") != mod and r.get("game") and r.get("decision") in LAUNCH:
+            held.setdefault(r["game"], "(this tick: %s)" % r["mod"])
+    return held
+
+
+def walk_look_launch(cfg, st, rows, row, now, fx=None):
+    """The act autowalklook: a free game (maturation_dispatch.pick_game), then the walk-look unit on it. No free game,
+    or a start that failed for a cause that ends by itself, is a wait that books nothing: the next tick tries again."""
+    import maturation_dispatch as MD
+    fx = fx or {}
+    mod, s, key = row["mod"], st["mods"][row["mod"]], row["steward_key"]
+    game, whys = (fx.get("pick_game") or MD.pick_game)(cfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
+                                                       held=_walk_look_held(st, rows, mod))
+    if not game:
+        row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (
+            mod, "; ".join(whys) or "no game is configured"))
+        return
+    rc, text, unit = (fx.get("walk_look_unit") or MD.walk_look_unit)(mod, game, cfg.get("seat", "BENCH"))
+    unit = unit if rc == 0 else None
+    if not unit and wait_refusal(text):
+        row.update(decision="launch_wait", aut=None, why="the walk look of %s waits on a cause that ends by itself: %s"
+                   % (mod, text))
+        return
+    s.setdefault("steward", {})[key] = {"item": None, "unit": unit, "at": now, "failed": None if unit else text,
+                                        "landed": None, "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
+    if unit:
+        s["walk_look_unit"] = {"unit": unit, "game": game, "key": key, "at": now}
+    row.update(decision="live" if unit else "launch_failed", aut=None, waits_on=unit, game=game,
+               why="the pipeline stages %s's walk and a fresh judge looks: %s" % (mod, text))
+
+
+def _walk_look_unit_holds(row, s, root, fx):
+    """The walk look act's own wait. -> True (the row says live, settling or launch_wait) while its unit runs, when the
+    unit landed a record this tree does not hold yet, or when its game was taken before its lock (a wait: the entry is
+    dropped, so the next tick tries again). An ended unit's failure or COULD NOT LOOK is written on its entry, which the
+    act's one-try rule then reads; False when the act is to be tried or read as tried."""
+    import maturation_dispatch as MD
+    wu = s.get("walk_look_unit")
+    if not isinstance(wu, dict) or not wu.get("unit"):
+        return False
+    unit = wu["unit"]
+    if not wu.get("ended"):
+        if (fx.get("unit_active") or MD.unit_active)(unit) is not False:
+            row.update(decision="live", aut=None, waits_on="%s (the walk look on %s)" % (unit, wu.get("game")),
+                       why="the walk-look unit %s stages %s's walk and a fresh judge looks" % (unit, row["mod"]))
+            return True
+        got = (fx.get("walk_look_result") or MD.walk_look_result)(row["mod"])
+        res = got if isinstance(got, dict) and got.get("unit") == unit else {
+            "state": "fail", "text": "the walk-look unit %s ended and left no result" % unit}
+        wu.update(ended=True, result=res)
+    res = wu.get("result") or {}
+    x = (s.get("steward") or {}).get(wu.get("key"))
+    if res.get("state") == "wait":
+        (s.get("steward") or {}).pop(wu.get("key"), None)
+        s.pop("walk_look_unit", None)
+        row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (
+            row["mod"], res.get("text")))
+        return True
+    if res.get("state") == "ok" and res.get("sha") and not (fx.get("tree_holds") or _tree_holds)(root, res["sha"]):
+        row.update(decision="settling", aut=None, why="the walk-look unit landed %s; this tree has not synced it yet"
+                   % res["sha"])
+        return True
+    s.pop("walk_look_unit", None)
+    if isinstance(x, dict):
+        x["landed"] = res.get("text")
+        if res.get("state") != "ok" or res.get("look") == "COULD NOT LOOK":
+            x["failed"] = res.get("text") or "ended"
+    return False
 
 
 def _preflight_unit_holds(row, x, root, fx):
@@ -3170,6 +3319,8 @@ def item_name(row, known):
              "builder_stalled": ["TRIAGE", mod, "BUILDER", "?RESOLVED", "?NOTHING"],
              "live_plan": ["WRITE", mod, "LIVE", "PLAN", "?BEFORE", "?STAGE", "?SIX"],
              "cycle_unfinished": ["COMPLETE", mod, "CYCLE", n, "?RECORD", "?NO", "?EXIT"],
+             "walk_config": ["WRITE", mod, "WALK", "CONFIG", "?BEFORE", "?HIS", "?WALK"],
+             "walk_look_faults": ["FIX", mod, "WALK", "LOOK", "FAULTS", "?BEFORE", "?HIS", "?WALK"],
              }.get(kind, ["STEWARD", mod, "HAND", "?STEP"])
     return MD.fit_name(["RIMMANDRAKE"] + words, known)
 
@@ -3290,6 +3441,9 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     "item": None, "unit": None, "at": now, "failed": None, "landed": text,
                     "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
                 row.update(decision="launched", why="the program read %s's exit: %s" % (row["mod"], text))
+                continue
+            if row["aut"] == "autowalklook":     # RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK
+                walk_look_launch(cfg, st, rows, row, now, fx)
                 continue
             if row["aut"] == "autopreflight":    # RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION
                 rc, text, unit = (fx.get("preflight_unit") or MD.preflight_unit)(row["mod"], cfg.get("seat", "BENCH"))

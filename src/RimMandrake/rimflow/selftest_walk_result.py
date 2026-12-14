@@ -317,6 +317,9 @@ def main():
                       RM_JUDGE_CALIBRATION=os.path.join(tmp, "_cal.json"))
     for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE"):
         os.makedirs(os.environ[k], exist_ok=True)
+    # the walk look is not what these tests read: it stands READY here (its own tests: selftest_walk_look_gate.py)
+    from unittest.mock import patch
+    patch.object(M, "walk_look_read", return_value={"path": "x", "state": "READY", "lines": [], "record": {}, "build_now": "b", "ready": True, "why": []}).start()
     try:
         for t in TESTS:
             try:

@@ -4794,6 +4794,119 @@ def preflight_worker(mod, unit, seat="BENCH", runner=subprocess.run, take=None, 
     return res
 
 
+# RIMMANDRAKE_GATE_HIS_WALK_ON_STAGED_WALK_AND_JUDGED_LOOK (design/specs/2026-12-13-walk-brief-card-needs-the-look/
+# boundary.md): the Walk brief card stages the walk on a free game and a fresh judge looks at close captures of
+# every station (walk_stage.py --keep-guard), in its own unit as the preflight and the game deploy run; the tick reads
+# the landed record (maturation.walk_look_read) on a later tick.
+# The unit's hang guard sits above walk_stage.py's own bounds of each step (STEP_S, PHASE_S, LOOK_S), so it never cuts one short.
+# budget: danger=a hung staging or judge holds a game for good; evidence=none of a hang; longest=780s (the Gimme Some Slack look, 12 min for nine stations, 2026-12-13, page's proof run, plus about 60 s staging)
+WALK_LOOK_MAX_S = 8 * 3600
+
+
+def walk_look_dir():
+    d = os.path.join(sdir(), "walk_look")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def walk_look_result(mod):
+    """-> the last walk-look unit's result for mod (walk_look_worker writes it), or None."""
+    r = _read(os.path.join(walk_look_dir(), "%s.json" % mod), None)
+    return r if isinstance(r, dict) else None
+
+
+def walk_look_unit(mod, game, seat="BENCH", now=None):
+    """Start `maturation_dispatch.py walk-look-unit MOD --game G` as its own transient user unit. -> (rc, text, unit)."""
+    unit = "rm-walk-look-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
+    log = os.path.join(walk_look_dir(), "%s.log" % mod)
+    argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % WALK_LOOK_MAX_S, "-p", "Nice=10",
+            "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
+            "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
+            "--", sys.executable, os.path.abspath(__file__), "walk-look-unit", mod, "--game", game, "--seat", seat,
+            "--unit", unit]
+    import control as C     # the one admission point (control.py)
+    try:
+        r = C.launch_unit(argv, {"family": "walk_look", "unit": unit, "mod": mod, "game": game}, capture_output=True,
+                          text=True, timeout=1800, stdin=subprocess.DEVNULL)  # budget: class=call
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, "systemd-run failed: %s: %s" % (type(e).__name__, e), None
+    if r.returncode:
+        return r.returncode, "systemd-run exit %d: %s" % (r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()), None
+    return 0, "STARTED %s: walk_stage.py %s --game %s --keep-guard, then its look record landed (log %s)" % (
+        unit, mod, _GN.show(game), log), unit
+
+
+def walk_look_record(mod, n, rc, last, look, build, bwhy, sha, game, out, unit, at):
+    """-> the walk look record the unit lands (maturation.WALK_LOOK), from walk_stage.py's exit, its last line and the
+    look's walk_look.json (or None). READY only on exit 0 with a READY look; NOT READY from the look's faults, or from
+    a staging step that failed before the look (a staging fault is the builder's); else COULD NOT LOOK (a NOT READY that
+    names no fault included: its steward would have nothing to fix)."""
+    look = look if isinstance(look, dict) else None
+    if build is None:
+        state, lines, why = "COULD NOT LOOK", [], "the build that was staged could not be read: %s" % bwhy
+    elif rc == 0 and look and look.get("state") == "READY":
+        state, lines, why = "READY", [], None
+    elif look and look.get("state") == "NOT READY" and look.get("lines"):    # a NOT READY naming no fault is no look
+        state, lines, why = "NOT READY", [str(x) for x in look.get("lines") or []], last
+    elif rc == 1 and str(last).startswith("NOT READY"):
+        state, lines, why = "NOT READY", [str(last)], "a staging step failed before the look"
+    else:
+        state, lines, why = "COULD NOT LOOK", [], "walk_stage.py exit %s: %s" % (rc, last or "(no output)")
+    return {"mod": mod, "arrival": n, "state": state, "lines": lines, "why": why, "build": build, "sha": sha,
+            "game": _GN.show(game), "captures": out, "model": (look or {}).get("model"), "unit": unit, "at": at}
+
+
+def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=None, now=time.time, showings=None):
+    """The unit's body: in a pool clone synced to origin/main, `walk_stage.py MOD --game G --keep-guard --out DIR`, then
+    the walk look record (walk_look_record) written and landed. Exit 75 (the game was taken before the lock) lands
+    nothing: the result reads `wait`. The result is written for the tick (walk_look_result). -> the result."""
+    import designer_stage as DS
+    res = {"mod": mod, "unit": unit, "game": game, "at": now(), "state": "fail", "text": UNM, "sha": None, "look": None}
+    try:
+        clone, _ = (take or DH.take_clone)("RIMMANDRAKE_LOOK_AT_WALK_OF_%s" % re.sub(r"[^A-Z0-9]+", "_", mod.upper()))
+        res["clone"] = clone
+        rec = M.load(clone, mod) or {}
+        p = M.walk_look_rel(rec)
+        build, bwhy = M.walk_look_build(clone, mod)
+        h = runner(["git", "-C", clone, "rev-parse", "HEAD"], capture_output=True, text=True, stdin=subprocess.DEVNULL)  # bounded by the unit's RuntimeMaxSec
+        sha = (h.stdout or "").strip() if h.returncode == 0 else None
+        if showings is None:
+            from rmpaths import rm_str
+            showings = rm_str("showings")
+        # one folder per unit: a folder that two runs share would hand the later run the earlier look's walk_look.json
+        out = os.path.join(showings, "walk_look_%s_%s_%s" % (re.sub(r"\W+", "_", mod), time.strftime(
+            "%Y%m%d_%H%M%S", time.localtime(now())), re.sub(r"\W+", "_", unit)))
+        r = runner([sys.executable, os.path.join("src", "RimMandrake", "Utils", "walk_stage.py"), mod, "--game",
+                    _GN.show(game), "--keep-guard", "--out", out], cwd=clone, capture_output=True, text=True,
+                   stdin=subprocess.DEVNULL)    # bounded by the unit's RuntimeMaxSec
+        lines = [ln for ln in (r.stdout or "").strip().splitlines() if ln.strip()]
+        last = lines[-1] if lines else (r.stderr or "").strip()[-400:]
+        if r.returncode == 75:
+            res.update(state="wait", text="the game was taken before the walk stager's lock: %s" % last)
+        else:
+            look = _read(os.path.join(out, "walk_look.json"), None)
+            rec_ = walk_look_record(mod, int(rec.get("pre_human_arrivals") or 0), r.returncode, last, look, build, bwhy,
+                                    sha, game, out, unit, dt.datetime.now().astimezone().isoformat(timespec="seconds"))
+            res["look"] = rec_["state"]
+            M.write_text(clone, mod, p, json.dumps(rec_, indent=1) + "\n")
+            rp = M.rel(mod, p)
+            land = runner([DS.LAND, "-m", "maturation: %s's walk look reads %s on %s (%d line(s))" % (
+                mod, rec_["state"], _GN.show(game), len(rec_["lines"])), rp], cwd=clone, capture_output=True,
+                text=True, stdin=subprocess.DEVNULL, env=dict(os.environ, LAND_REPO=clone))  # bounded by the unit's RuntimeMaxSec
+            m = re.search(r"PUBLISHED\s+([0-9a-f]{7,40})", land.stdout or "")
+            if land.returncode == 0 and m:
+                res.update(state="ok", sha=m.group(1), text="the look reads %s; %s" % (rec_["state"], last))
+            else:
+                res["text"] = "land.sh exit %d: %s" % (land.returncode, ((land.stdout or "") + (land.stderr or "")).strip())
+    except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it
+        res["text"] = "%s: %s" % (type(e).__name__, e)
+        if AUT.wait_refusal(res["text"]):
+            res["state"] = "wait"
+    res["end"] = now()
+    _write(os.path.join(walk_look_dir(), "%s.json" % mod), res)
+    return res
+
+
 def cert_item_id(mod, test, known, kind="red"):
     """-> a rimflow name for the item owing red decider `test`: RIMMANDRAKE_GREEN_<MOD>_<TEST words>_RED_DECIDER (kind
     red_seen: RIMMANDRAKE_PROVE_<MOD>_<TEST words>_RED_SEEN_OWED; kind support, a red test that decides no bar:
@@ -11154,6 +11267,12 @@ def main(argv=None):
     pu.add_argument("mod")
     pu.add_argument("--unit", required=True)
     pu.add_argument("--seat", default="BENCH")
+    wu = sub.add_parser("walk-look-unit", help="the walk-look unit's body: walk_stage.py MOD --game G --keep-guard in a pool "
+                                               "clone, its look record landed, the result written for the tick")
+    wu.add_argument("mod")
+    wu.add_argument("--game", required=True)
+    wu.add_argument("--unit", required=True)
+    wu.add_argument("--seat", default="BENCH")
     pz = sub.add_parser("pause", help="pause the whole pipeline (or MOD): nothing starts until resume or --until; live "
                                       "runs finish unless --stop-live")
     pz.add_argument("mod", nargs="?", help="one mod only (default: every pipeline path)")
@@ -11220,6 +11339,10 @@ def main(argv=None):
         res = preflight_worker(o.mod, o.unit, seat=o.seat)
         print(json.dumps(res, indent=1))
         return 0 if res["state"] == "ok" else 1
+    if o.cmd == "walk-look-unit":
+        res = walk_look_worker(o.mod, o.game, o.unit, seat=o.seat)
+        print(json.dumps(res, indent=1))
+        return {"ok": 0, "wait": 75}.get(res["state"], 1)
     if o.cmd == "game-deploy":
         res = game_deploy_worker(o.mod, o.game, o.kind, o.purpose, o.unit, seat=o.seat)
         print(json.dumps(res, indent=1))

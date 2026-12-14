@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_walk_look_gate.py"
+}

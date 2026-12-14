@@ -21,6 +21,10 @@ several live games.
   (`walk_look.md` in the capture folder). Never show a NOT READY or a `STAGED` (`--stage-only`) walk to the user. Fix
   the faults, or look again at the same captures: `python3 src/RimMandrake/rimflow/walk_look.py judge <capture folder>`.
   Page: `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`.
+- Offer a mod's walk only when this arrival's look record reads READY on the build of now
+  (`design/concepts/<Mod>/version/walk_brief/walk_look_arrival_<N>.json`; `maturation.py next <Mod>` names it). The
+  tick stages the walk on a free game and a fresh judge looks before the mod reaches `his_walk`, and again at
+  `his_walk` when no READY look stands; NOT READY faults go to the mod's builder. Never offer the walk to move it on.
 
 ## During the walk
 - The user can be your hands: "spawn me one and I'll read it back" saves a quicktest and reload.

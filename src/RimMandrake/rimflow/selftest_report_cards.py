@@ -6028,7 +6028,8 @@ def t_a_wait_for_a_game_reads_the_games():
     rows = lambda *st: (lambda: [dict(game=g, state=x, kept_for=k, pipe_hold=h) for g, x, k, h in st])
     ok(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "HELD", None, None))) is None,
        "wait for a game: every game held is not ready")
-    ok("ArchSmall" in str(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "FREE", None, None)))),
+    import game_names as GN     # b is ArchSmall on Archmagi and Steve2 on SteveDesktop: this machine's own name
+    ok(GN.show("b") in str(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "FREE", None, None)))),
        "wait for a game: a free game is ready, and the line names it by the name a run takes it by (ArchSmall, not b)")
     ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", {"mod": "LeaningScrub", "until": 9e9}, None))) is None,
        "wait for a game: a game kept for another mod's visit is not ready")
