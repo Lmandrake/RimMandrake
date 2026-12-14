@@ -121,6 +121,8 @@ namespace JawaBench.BridgeTools
         {
             var h = new FakeHost { GivenReason = "RM_RaiderFetchFallen#41; on other, not the asked fallen" };
             var r = K.Order(Rescue("giver"), h, new K.ForceLog(), "s1");
+            string comparison = WorkOrderFixture.CheckThinkTarget();
+            if (comparison != "ok") return comparison;
             return First(Need(Is(G(r, "started"), true), "the giver's job must start"),
                          Need((G(r, "reason") as string) == h.GivenReason, "missing comparison with the requested target"));
         }

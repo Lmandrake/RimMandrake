@@ -1094,19 +1094,27 @@ namespace JawaBench.BridgeTools
             if (mod != null && tabF != null)
             {
                 object tab0 = tabF.GetValue(null);
-                foreach (object tv in Enum.GetValues(tabF.FieldType))
+                try
                 {
-                    tabF.SetValue(null, tv);
-                    int e0 = c.errors;
-                    var dlg = new Dialog_ModSettings(mod);
-                    Find.WindowStack.Add(dlg);
-                    foreach (PWait x in GFrames(4)) yield return x;
-                    bool open = Find.WindowStack.IsOpen(dlg);
-                    dlg.Close(false);
-                    foreach (PWait x in GFrames(1)) yield return x;
-                    tabRows.Add(tv + ": " + (open ? "drawn" : "NOT OPEN") + ", " + (c.errors - e0) + " error(s)");
+                    foreach (object tv in Enum.GetValues(tabF.FieldType))
+                    {
+                        tabF.SetValue(null, tv);
+                        int e0 = c.errors;
+                        var dlg = new Dialog_ModSettings(mod);
+                        var windows = Find.WindowStack;
+                        bool open;
+                        try
+                        {
+                            windows.Add(dlg);
+                            foreach (PWait x in GFrames(4)) yield return x;
+                            open = windows.IsOpen(dlg);
+                        }
+                        finally { dlg.Close(false); }
+                        foreach (PWait x in GFrames(1)) yield return x;
+                        tabRows.Add(tv + ": " + (open ? "drawn" : "NOT OPEN") + ", " + (c.errors - e0) + " error(s)");
+                    }
                 }
-                tabF.SetValue(null, tab0);
+                finally { tabF.SetValue(null, tab0); }
             }
             Check("Mod Settings window drawn on every tab with no red error", mod != null && tabF != null && tabRows.All(s => s.Contains("drawn, 0 error")), tabRows);
             c.Phase("observe");

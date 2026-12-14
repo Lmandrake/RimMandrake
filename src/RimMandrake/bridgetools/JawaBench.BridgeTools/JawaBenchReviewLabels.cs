@@ -14,7 +14,7 @@
 // SIGNS THAT COME BACK WITH THE SAVE (owner, 2026-10-15: "I need text signs added to the savegame to tell me what to
 // DO at each station"). The save stays clean; the labels travel in a SIDECAR beside it:
 //     <SaveDataFolder>/JawaBenchReviewSigns/<saveName>.txt   (header '# map <uniqueID>', then one add-op per line)
-// A postfix on GameDataSaveLoader.SaveGame(string) writes it whenever the saved map carries labels (any save: the
+// A postfix on GameDataSaveLoader.SaveGame(string) writes it when the save file changes and the map carries labels (any save: the
 // review builder's keeper, the owner's own re-save, an autosave); a prefix on LoadGame(string) remembers the name, and
 // the first drawn frame of the loaded map reads the sidecar back. modcheck/reviewmap.write_signs writes the same file
 // offline. ⚠️ All three hooks are installed by the first jawa/ call of the session (JawaBenchInit): a save loaded
@@ -157,10 +157,26 @@ namespace JawaBench.BridgeTools
             return n;
         }
 
-        private static void SavePostfix(string fileName, bool __runOriginal)
+        private static void SavePrefix(string fileName, out DateTime? __state)
         {
-            if (!__runOriginal) return;   // another mod skipped the save: no sidecar for a save that was not written
-            try { WriteSidecar(fileName, Find.CurrentMap); }
+            __state = null;
+            try
+            {
+                var saved = new FileInfo(GenFilePaths.FilePathForSavedGame(fileName));
+                __state = saved.LastWriteTimeUtc;
+            }
+            catch (Exception e) { SidecarError = "inspect " + fileName + ": " + e.Message; }
+        }
+
+        private static void SavePostfix(string fileName, bool __runOriginal, DateTime? __state)
+        {
+            if (!__runOriginal || !__state.HasValue) return;
+            try
+            {
+                var saved = new FileInfo(GenFilePaths.FilePathForSavedGame(fileName));
+                if (!saved.Exists || saved.LastWriteTimeUtc == __state) return;
+                WriteSidecar(fileName, Find.CurrentMap);
+            }
             catch (Exception e) { SidecarError = "write " + fileName + ": " + e.GetType().Name + ": " + e.Message; }
         }
 
@@ -207,7 +223,8 @@ namespace JawaBench.BridgeTools
                     var save = AccessTools.Method(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.SaveGame), new[] { typeof(string) });
                     var load = AccessTools.Method(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.LoadGame), new[] { typeof(string) });
                     if (save == null || load == null) { SidecarError = "GameDataSaveLoader.SaveGame/LoadGame(string) not found"; return; }
-                    h.Patch(save, postfix: new HarmonyMethod(typeof(JawaBenchReviewLabelDrawer).GetMethod("SavePostfix", F)));
+                    h.Patch(save, prefix: new HarmonyMethod(typeof(JawaBenchReviewLabelDrawer).GetMethod("SavePrefix", F)),
+                        postfix: new HarmonyMethod(typeof(JawaBenchReviewLabelDrawer).GetMethod("SavePostfix", F)));
                     h.Patch(load, prefix: new HarmonyMethod(typeof(JawaBenchReviewLabelDrawer).GetMethod("LoadPrefix", F)));
                     SidecarHooks = true;
                 }

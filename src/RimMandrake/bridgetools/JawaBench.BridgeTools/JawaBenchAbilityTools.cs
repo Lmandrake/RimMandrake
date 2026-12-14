@@ -525,7 +525,7 @@ namespace JawaBench.BridgeTools
             var hadDrafter = false;
             object preCast = null;
 
-            var setup = await ctx.MainThread.InvokeAsync<object>(() =>
+            Task<object> SetupCast() => ctx.MainThread.InvokeAsync<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -688,15 +688,6 @@ namespace JawaBench.BridgeTools
 
                 var tm = Find.TickManager;
                 startTicks = tm != null ? tm.TicksGame : -1;
-                if (tm != null)
-                {
-                    speedBefore = tm.CurTimeSpeed;
-                    if (unpause && waitTicks > 0 && tm.CurTimeSpeed == TimeSpeed.Paused)
-                    {
-                        tm.CurTimeSpeed = TimeSpeed.Normal;
-                        speedChanged = true;
-                    }
-                }
 
                 if (M == "effect")
                 {
@@ -731,45 +722,38 @@ namespace JawaBench.BridgeTools
                                     "non-interruptible (playerInterruptible=false, the driver " +
                                     "refusing, or the pawn being on fire).";
                 }
-                return null;
-            }, cancellationToken).ConfigureAwait(false);
-
-            if (setup != null) return setup;
-
-            if (A == "list")
-                return new { success = true, action = "list", result = preCast, ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
-
-            if (refusedBy != null && !accepted)
-            {
-                // Restore the speed even on the refusal path - nothing was cast,
-                // so the game must not be left running because of this call.
-                if (speedChanged)
+                if (accepted && unpause && waitTicks > 0 && tm != null && tm.CurTimeSpeed == TimeSpeed.Paused)
                 {
-                    await ctx.MainThread.InvokeAsync(() =>
-                    {
-                        var tm = Find.TickManager;
-                        if (tm != null) { tm.CurTimeSpeed = speedBefore; speedRestored = true; }
-                        return 0;
-                    }, cancellationToken).ConfigureAwait(false);
+                    speedBefore = tm.CurTimeSpeed;
+                    tm.CurTimeSpeed = TimeSpeed.Normal;
+                    speedChanged = tm.CurTimeSpeed == TimeSpeed.Normal;
                 }
-                return new
-                {
-                    success = false,
-                    action = "cast",
-                    accepted = false,
-                    refusedBy,
-                    preCast,
-                    speedRestored,
-                    ticksElapsed = 0,
-                    ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
-                };
-            }
+                return null;
+            }, cancellationToken);
 
-            // 🔴 THE SPEED MUST COME BACK EVEN WHEN THE CALL DOES NOT. Everything
-            // between here and the read-back can throw on cancellation, so the
-            // restore lives in a finally as well as in the happy path.
             try
             {
+                var setup = await SetupCast().ConfigureAwait(false);
+                if (setup != null) return setup;
+
+                if (A == "list")
+                    return new { success = true, action = "list", result = preCast, ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
+
+                if (refusedBy != null && !accepted)
+                {
+                    return new
+                    {
+                        success = false,
+                        action = "cast",
+                        accepted = false,
+                        refusedBy,
+                        preCast,
+                        speedRestored,
+                        ticksElapsed = 0,
+                        ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
+                    };
+                }
+
                 var (ticksNow, _, waitEnded, _, _) = await WaitForGameTicks(
                     ctx, cancellationToken, startTicks, waitTicks, timeoutSeconds, speedChanged).ConfigureAwait(false);
 
@@ -922,7 +906,7 @@ namespace JawaBench.BridgeTools
             string refusedBy = null;
             object preCast = null;
 
-            var setup = await ctx.MainThread.InvokeAsync<object>(() =>
+            Task<object> SetupCast() => ctx.MainThread.InvokeAsync<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1016,55 +1000,44 @@ namespace JawaBench.BridgeTools
 
                 var tm = Find.TickManager;
                 startTicks = tm != null ? tm.TicksGame : -1;
-                if (tm != null)
-                {
-                    speedBefore = tm.CurTimeSpeed;
-                    if (unpause && waitTicks > 0 && tm.CurTimeSpeed == TimeSpeed.Paused)
-                    {
-                        tm.CurTimeSpeed = TimeSpeed.Normal;
-                        speedChanged = true;
-                    }
-                }
 
                 accepted = chosen.TryStartCastOn(target);
                 if (!accepted)
                     refusedBy = "Verb.TryStartCastOn returned false and gives no reason. The three " +
                                 "engine refusals, as computed here: casterSpawned=" + caster.Spawned +
                                 ", bursting=" + bursting + ", canHitTarget=" + canHit + ".";
-                return null;
-            }, cancellationToken).ConfigureAwait(false);
-
-            if (setup != null) return setup;
-
-            if (A == "list")
-                return new { success = true, action = "list", result = preCast, ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
-
-            if (!accepted)
-            {
-                if (speedChanged)
+                if (accepted && unpause && waitTicks > 0 && tm != null && tm.CurTimeSpeed == TimeSpeed.Paused)
                 {
-                    await ctx.MainThread.InvokeAsync(() =>
-                    {
-                        var tm = Find.TickManager;
-                        if (tm != null) { tm.CurTimeSpeed = speedBefore; speedRestored = true; }
-                        return 0;
-                    }, cancellationToken).ConfigureAwait(false);
+                    speedBefore = tm.CurTimeSpeed;
+                    tm.CurTimeSpeed = TimeSpeed.Normal;
+                    speedChanged = tm.CurTimeSpeed == TimeSpeed.Normal;
                 }
-                return new
-                {
-                    success = false,
-                    action = "cast",
-                    accepted = false,
-                    refusedBy,
-                    preCast,
-                    speedRestored,
-                    ticksElapsed = 0,
-                    ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
-                };
-            }
+                return null;
+            }, cancellationToken);
 
             try
             {
+                var setup = await SetupCast().ConfigureAwait(false);
+                if (setup != null) return setup;
+
+                if (A == "list")
+                    return new { success = true, action = "list", result = preCast, ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
+
+                if (!accepted)
+                {
+                    return new
+                    {
+                        success = false,
+                        action = "cast",
+                        accepted = false,
+                        refusedBy,
+                        preCast,
+                        speedRestored,
+                        ticksElapsed = 0,
+                        ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
+                    };
+                }
+
                 var (ticksNow, _, waitEnded, _, _) = await WaitForGameTicks(
                     ctx, cancellationToken, startTicks, waitTicks, timeoutSeconds, speedChanged).ConfigureAwait(false);
 

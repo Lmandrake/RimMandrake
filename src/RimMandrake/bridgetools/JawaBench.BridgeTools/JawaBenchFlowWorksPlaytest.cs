@@ -239,15 +239,31 @@ namespace JawaBench.BridgeTools
         /// INVALID; XFAIL if the only FAILs are expected ones; else PASS.</summary>
         internal static string PlaytestVerdict(string[] lines)
         {
-            string last = lines.LastOrDefault(l => l.Trim().Length > 0) ?? "";
-            if (!(last.Contains("\"type\":\"run_end\"") && last.Contains("\"completed\":true"))) return "INCOMPLETE";
-            var scen = lines.Where(l => l.Contains("\"type\":\"scenario\"")).ToList();
-            bool St(string l, string s) => l.Contains("\"status\":\"" + s + "\"");
-            if (scen.Any(l => !St(l, "PASS") && !St(l, "FAIL") && !St(l, "INVALID"))) return "INCOMPLETE";
-            bool expected(string l) => !l.Contains("\"expectedFailUntil\":null");
-            if (scen.Any(l => St(l, "FAIL") && !expected(l))) return "FAIL";
-            if (scen.Any(l => St(l, "INVALID"))) return "INVALID";
-            if (scen.Any(l => St(l, "FAIL"))) return "XFAIL";
+            var scen = new List<Dictionary<string, object>>();
+            Dictionary<string, object> last = null;
+            try
+            {
+                foreach (string line in lines)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    last = JawaBenchCondCore.ParseJson(line) as Dictionary<string, object>;
+                    if (last == null) return "INCOMPLETE";
+                    if (Equals(Field(last, "type"), "scenario")) scen.Add(last);
+                }
+            }
+            catch (FormatException) { return "INCOMPLETE"; }
+
+            object Field(Dictionary<string, object> record, string key) =>
+                record.TryGetValue(key, out object value) ? value : null;
+            if (last == null || !Equals(Field(last, "type"), "run_end") || !Equals(Field(last, "completed"), true)
+                || !(Field(last, "scenariosPlanned") is double planned) || planned < 1 || scen.Count != planned)
+                return "INCOMPLETE";
+
+            bool St(Dictionary<string, object> r, string status) => Equals(Field(r, "status"), status);
+            if (scen.Any(r => !St(r, "PASS") && !St(r, "FAIL") && !St(r, "INVALID"))) return "INCOMPLETE";
+            if (scen.Any(r => St(r, "FAIL") && string.IsNullOrEmpty(Field(r, "expectedFailUntil") as string))) return "FAIL";
+            if (scen.Any(r => St(r, "INVALID"))) return "INVALID";
+            if (scen.Any(r => St(r, "FAIL"))) return "XFAIL";
             return "PASS";
         }
 

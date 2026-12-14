@@ -67,6 +67,7 @@ namespace JawaBench.BridgeTools
             private string _name, _prior, _journalError;
             private bool _looked, _stationDirty, _stampDirty;
             private string _stamp;
+            private long? _journalStart;
             internal string Holder { get; private set; }
             internal bool Tainted { get; private set; }
             internal bool Spoiled { get; private set; }
@@ -215,7 +216,16 @@ namespace JawaBench.BridgeTools
                 }
                 if (journaled && errors.Count == 0 && !_live.Any(e => e.Settings != null))
                 {
-                    try { File.Delete(_path()); }
+                    try
+                    {
+                        if (_journalStart.GetValueOrDefault() == 0) File.Delete(_path());
+                        else using (var stream = new FileStream(_path(), FileMode.Open, FileAccess.Write, FileShare.Read))
+                        {
+                            stream.SetLength(_journalStart.Value);
+                            stream.Flush(true);
+                        }
+                        _journalStart = null;
+                    }
                     catch (Exception e) { errors.Add("journal: " + e.Message); }
                 }
                 if (errors.Count == 0) return null;
@@ -236,6 +246,7 @@ namespace JawaBench.BridgeTools
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 using (var stream = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.Read))
                 {
+                    if (!_journalStart.HasValue) _journalStart = stream.Length;
                     byte[] bytes = Encoding.UTF8.GetBytes(C.Canon(entry.Row()) + "\n");
                     stream.Write(bytes, 0, bytes.Length);
                     stream.Flush(true);

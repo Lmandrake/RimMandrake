@@ -18,6 +18,7 @@ namespace JawaBench.BridgeTools
         private sealed class Job
         {
             public int loadID;
+            public Target targetA;
             public WorkGiverDef workGiverDef;
         }
 
@@ -49,7 +50,7 @@ namespace JawaBench.BridgeTools
         private enum JobCondition { InterruptForced }
         private sealed class ThinkResult
         {
-            public Job Job => null;
+            public Job Job { get; set; }
             public object SourceNode => null;
             public object Tag => null;
         }
@@ -59,6 +60,37 @@ namespace JawaBench.BridgeTools
         private static string JobText(Job job) { return job?.loadID.ToString(); }
 
         // INSERT_START_GIVEN
+
+        private readonly struct Target
+        {
+            private readonly string name;
+            public Target(string name) { this.name = name; }
+            public bool IsValid => name != null;
+            public static bool operator ==(Target a, Target b) => a.name == b.name;
+            public static bool operator !=(Target a, Target b) => !(a == b);
+            public override bool Equals(object obj) => obj is Target other && this == other;
+            public override int GetHashCode() => name?.GetHashCode() ?? 0;
+            public override string ToString() => name;
+        }
+
+        private static GiverAnswer ThinkAnswer(Target t, ThinkResult res)
+        {
+            var ty = typeof(ThinkResult);
+            string where = "fixture";
+            // INSERT_THINK_ANSWER
+        }
+
+        public static string CheckThinkTarget()
+        {
+            var asked = new Target("fallen");
+            var other = new Target("other");
+            var res = new ThinkResult { Job = new Job { loadID = 41, targetA = asked } };
+            if (ThinkAnswer(asked, res).Reason != "41; on the asked target")
+                return "FAIL matching think target was reported wrong";
+            res.Job.targetA = other;
+            return ThinkAnswer(asked, res).Reason == "41; on other, not the asked fallen"
+                ? "ok" : "FAIL different think target was reported wrong";
+        }
 
         public static string Check()
         {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Selftest: the mods' test hooks of BRIDGE v2.0, found by reflection (JawaBenchModHooksCore.cs, the run's watch in
 JawaBenchSceneTickCore.cs, and src/RimMandrake/_Shared/TestHooks/RMTestHooks.cs). Page: design/specs/2026-11-23-bridge-v2-mod-hooks/boundary.md;
-one test per promise, the 8 checks of RIMMANDRAKE_BUILD_MOD_TRACE_AND_RESET_HOOKS_BY_REFLECTION. The harness
+one test per promise, the boundary checks of RIMMANDRAKE_BUILD_MOD_TRACE_AND_RESET_HOOKS_BY_REFLECTION. The harness
 (bridgetools/TestHooksSelfTest) builds seven net472 fixture mods with the SHIPPED hooks file and loads them by path. Each plant breaks
 one rule of a copy of a production file and must turn its named check red; the item's wrong code (a Digest that answers a constant) is
 two plants: the core that accepts it, and a good mod whose Digest is made constant. No game, no bridge. Without dotnet.exe it FAILS as
@@ -116,6 +116,10 @@ def t_two_mods_hooks_do_not_collide():
     return unit("two_mods_hooks_do_not_collide")
 
 
+def t_a_sink_left_set_is_counted_stale_at_arm():
+    return unit("a_sink_left_set_is_counted_stale_at_arm")
+
+
 def t_a_proof_build_hook_is_refused_for_an_acceptance_run():
     return unit("a_proof_build_hook_is_refused_for_an_acceptance_run")
 
@@ -148,6 +152,9 @@ PLANTS = [
      [("string mod = m.Name;", "string mod = Mods[0].Name;")]),
     ("a PROOF build is admitted", "a_proof_build_hook_is_refused_for_an_acceptance_run", "JawaBenchModHooksCore.cs",
      [("if (m.Build == \"RELEASE\") continue;", "if (m.Build != \"none\") continue;")]),
+    ("changing scope can prove a digest", "a_digest_is_accepted_only_after_it_was_seen_to_differ", "JawaBenchModHooksCore.cs",
+     [('if (phase == "dirty" && (!m.CleanRead || m.CleanScope != scope))',
+       'if (phase == "dirty" && !m.CleanRead)')]),
     ("* the core accepts a digest that did not change", "a_digest_is_accepted_only_after_it_was_seen_to_differ", "JawaBenchModHooksCore.cs",
      [("else if (d == m.Clean) {", "else if (d == null) {")]),
     ("* a good mod's Digest answers a constant (GPT's case)", "a_digest_is_accepted_only_after_it_was_seen_to_differ", "fixtures",
@@ -178,7 +185,8 @@ def main(argv):
     bad = 0
     tests = [t_a_mod_with_no_hook_is_listed_as_such, t_a_hook_of_the_wrong_shape_is_a_named_problem, t_emit_with_a_null_sink_allocates_nothing,
              t_the_sink_is_cleared_at_the_end_also_after_a_thrown_tick, t_two_mods_hooks_do_not_collide,
-             t_a_proof_build_hook_is_refused_for_an_acceptance_run, t_a_release_dll_with_hooks_names_no_companion_type,
+             t_a_sink_left_set_is_counted_stale_at_arm, t_a_proof_build_hook_is_refused_for_an_acceptance_run,
+             t_a_release_dll_with_hooks_names_no_companion_type,
              t_a_digest_is_accepted_only_after_it_was_seen_to_differ]
     try:
         for t in tests:

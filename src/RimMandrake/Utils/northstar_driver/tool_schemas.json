@@ -632,6 +632,7 @@
     "limit",
     "maxMillis",
     "query",
+    "resumeFromMethod",
     "resumeFromType"
    ],
    "required": []

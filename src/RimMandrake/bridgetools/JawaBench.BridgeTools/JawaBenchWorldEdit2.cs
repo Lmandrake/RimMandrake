@@ -340,6 +340,8 @@ namespace JawaBench.BridgeTools
                 if (def == null) return Fail("No ThingDef or TerrainDef '" + thingDef + "'.", DefSuggestions<ThingDef>(thingDef));
 
                 var rect = GenAdj.OccupiedRect(cell, rotation, def.Size);
+                if (!rect.Min.InBounds(map) || !rect.Max.InBounds(map))
+                    return Fail("The rotated footprint extends outside the map.");
                 var hit = new List<object>();
                 var hitRefundable = new List<bool>();
                 var seenThingIds = new HashSet<int>();

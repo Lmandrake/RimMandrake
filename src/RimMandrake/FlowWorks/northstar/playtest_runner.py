@@ -68,6 +68,8 @@ def expand(recipe):
             out.append(s)
         else:
             raise ValueError("unknown scene %r (known: %s; recipes %s)" % (s, ", ".join(SCENES), ", ".join(RECIPES)))
+    if out.count("save_reload") > 1:
+        raise ValueError("a recipe can arm only one save_reload checkpoint")
     return out
 
 
@@ -121,8 +123,12 @@ def combine(first, second):
         return "INCOMPLETE"
     res = {r.get("name"): r for r in second if r.get("type") == "scenario"}
     merged = []
+    pending = False
     for r in first:
         if r.get("type") == "scenario" and r.get("status") == "PENDING":
+            if pending:
+                return "INCOMPLETE"
+            pending = True
             want = (r.get("evidence") or {}).get("resumeRecipe")
             b = res.get(want)
             if b is None:

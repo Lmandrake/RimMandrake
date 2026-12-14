@@ -196,7 +196,7 @@ namespace JawaBench.BridgeTools
                         foreach (Thing pl in x.GetThingList(m).ToList()) if (pl is Plant) pl.Destroy(DestroyMode.Vanish);
                         Thing wall = ThingMaker.MakeThing(wallDef, wallStuff);
                         GenSpawn.Spawn(wall, x, m);
-                        fence.Add(wall);
+                        fence.Add(c.Keep(wall));
                     }
                     c.Phase("exec");
                     int t0 = TicksGameSafe(), lastOrder = t0, reissues = 0;

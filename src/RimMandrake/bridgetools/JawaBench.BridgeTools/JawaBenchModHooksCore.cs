@@ -39,7 +39,7 @@ namespace JawaBench.BridgeTools
             public MethodInfo Reset, Digest;                  // null: none, or the one found was the wrong shape
             public readonly List<string> Problems = new List<string>();
             // the digest's proof: the digest read clean, then read after the caller dirtied the state on purpose
-            public string Clean, Dirty, ProofWhy = "not tried";
+            public string Clean, Dirty, CleanScope, ProofWhy = "not tried";
             public bool Proven, CleanRead;                    // CleanRead: a clean read waits for its dirty read
             public bool HasHooks { get { return Sink != null || Reset != null || Digest != null; } }
 
@@ -287,17 +287,19 @@ namespace JawaBench.BridgeTools
                 Dictionary<string, object> no;
                 var m = Need(name, true, out no);
                 if (m == null) return no;
+                scope = scope ?? "";
+                string phase = (step ?? "").Trim().ToLowerInvariant();
+                if (phase == "dirty" && (!m.CleanRead || m.CleanScope != scope))
+                    return No("NO_CLEAN_READ", "step=dirty needs a step=clean read of the same scope first", "step=clean, dirty the state, step=dirty");
                 string err, d = Call(m.Digest, scope, out err);
                 if (err != null) { m.Proven = false; m.CleanRead = false; m.ProofWhy = "the digest could not be read: " + err; return Answer(m); }
-                switch ((step ?? "").Trim().ToLowerInvariant())
+                switch (phase)
                 {
                     case "clean":
-                        m.Clean = d; m.Dirty = null; m.Proven = false; m.CleanRead = true;
+                        m.Clean = d; m.CleanScope = scope; m.Dirty = null; m.Proven = false; m.CleanRead = true;
                         m.ProofWhy = "clean read; dirty the state on purpose, then step=dirty";
                         break;
                     case "dirty":
-                        if (!m.CleanRead)
-                            return No("NO_CLEAN_READ", "step=dirty needs a step=clean read first, with nothing between but the dirtying", "step=clean, dirty the state, step=dirty");
                         m.Dirty = d; m.CleanRead = false;
                         if (d == null || m.Clean == null) { m.Proven = false; m.ProofWhy = "the digest answered null: it digests nothing"; }
                         else if (d == m.Clean) { m.Proven = false; m.ProofWhy = "the digest did not change when the state was dirtied ('" + Cut(d) + "' both times): it cannot tell a reset from no reset"; }
@@ -326,6 +328,7 @@ namespace JawaBench.BridgeTools
                 r["digestAfter"] = after;
                 r["reset"] = derr != null ? "unproven: the digest could not be read: " + derr
                            : !m.Proven ? "unproven: " + (m.Digest == null ? "no digest hook" : m.ProofWhy)
+                           : m.CleanScope != (scope ?? "") ? "unproven: digest proof is for a different scope"
                            : after == m.Clean ? "verified" : "differs: clean '" + Cut(m.Clean) + "', after the reset '" + Cut(after) + "'";
                 return r;
             }

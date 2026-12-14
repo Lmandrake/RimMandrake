@@ -36,7 +36,7 @@ def settings_host():
     # Run the host's actual apply and (if present) expiry path with a fake Unity clock.
     code = LIVE.read_text()
     host = re.findall(r"^        (?:private const string Legacy[^\n]*|private static float _standaloneExpiry[^\n]*|"
-                      r"internal static string Revert[^\n]*|internal static (?:string ApplySettings|void Frame)\(.*?^        })",
+                      r"internal static string Revert[^\n]*|internal static (?:string ApplySettings|string ApplyPlan|void Frame)\(.*?^        })",
                       code, re.M | re.S)
     lease = re.search(r"DefaultLeaseS = (\d+)", (BRIDGE / "JawaBenchHandsCore.cs").read_text())[1]
     return "\n".join(host) + ("" if any("void Frame(" in part for part in host) else "internal static void Frame() {}") + f"""
@@ -72,7 +72,7 @@ def units():
                      BRIDGE / "JawaBenchCondCore.cs"):
             shutil.copy2(path, d)
         (d / "SettingsHost.cs").write_text(
-            "using System; using D = JawaBench.BridgeTools.JawaBenchDeviationCore;\n"
+            "using System; using System.Collections.Generic; using C = JawaBench.BridgeTools.JawaBenchCondCore; using D = JawaBench.BridgeTools.JawaBenchDeviationCore;\n"
             "internal static partial class SettingsHost {\n" + settings_host() + "\n}")
         (d / "Test.csproj").write_text(
             '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework>'
@@ -115,7 +115,11 @@ def t_none_with_taint_is_not_clean(units):
 
 def t_a_prior_journal_is_not_clean(units):
     # deviation-clean-ignores-journal: session open overlay=none reads `clean`; a debt on disk must keep it false.
-    return wired(LIVE, 'Equals(Record.Receipt()["clean"], true)') or units.get("prior_journal")
+    return units.get("prior_journal")
+
+
+def t_prior_debt_survives_revert(units):
+    return units.get("prior_debt_survives_revert")
 
 
 def t_receipt_lists_four_kinds_and_their_classes(units):
@@ -229,6 +233,7 @@ def main():
         t_taint_stays_after_revert,
         t_none_with_taint_is_not_clean,
         t_a_prior_journal_is_not_clean,
+        t_prior_debt_survives_revert,
         t_receipt_lists_four_kinds_and_their_classes,
         t_save_dirt_clears_on_fixture_load,
         t_process_dirt_survives_fixture_load,

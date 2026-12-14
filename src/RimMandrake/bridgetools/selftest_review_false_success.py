@@ -406,6 +406,65 @@ class BehaviourBatch(unittest.TestCase):
         after = body.split('accepted = castAbility.Activate(target, LocalTargetInfo.Invalid);', 1)[1].split('else if (M == "verb")', 1)[0]
         self.assertRegex(after, r'if \(!accepted\)\s*refusedBy =')
 
+    def test_refused_effect_never_starts_ticking(self):
+        body = tool('jawa/pawn_use_ability', 'AbilityTools')
+        cast = body.index('accepted = castAbility.Activate(')
+        unpause = body.index('tm.CurTimeSpeed = TimeSpeed.Normal;')
+        self.assertLess(cast, unpause)
+        self.assertRegex(body, r'if \(accepted && unpause && waitTicks > 0')
+
+    def test_cast_setup_and_refusal_share_uncancelled_cleanup(self):
+        for name in ('jawa/pawn_use_ability', 'jawa/pawn_use_verb'):
+            with self.subTest(tool=name):
+                body = tool(name, 'AbilityTools')
+                self.assertRegex(body, r'try\s*\{\s*var setup = await SetupCast\(')
+                self.assertIn('CancellationToken.None', body.rsplit('finally', 1)[1])
+
+    def test_depth_fill_fence_is_owned_before_crossing(self):
+        body = source('FlowWorksPlaytestScenes').split('ScnDepthFill(', 1)[1].split('ScnFire(', 1)[0]
+        spawn = body.index('GenSpawn.Spawn(wall')
+        crossing = body.index('yield return w;', spawn)
+        self.assertIn('c.Keep(wall)', body[spawn:crossing])
+
+    def test_settings_dialog_and_tab_have_abort_cleanup(self):
+        body = source('GssPlaytest').split('object tab0 = tabF.GetValue(null);', 1)[1]
+        self.assertRegex(body, r'finally\s*\{\s*dlg.Close\(false\);')
+        self.assertRegex(body, r'finally\s*\{\s*tabF.SetValue\(null, tab0\);')
+
+    def test_yielder_budget_is_checked_before_another_hop_in_the_same_type(self):
+        body = tool('jawa/debug_action_yielders', 'DebugActionTools')
+        before_hop = body.split('for (int m =', 1)[1].split('var hop =', 1)[0]
+        self.assertIn('sw.ElapsedMilliseconds >= maxMillis', before_hop)
+        self.assertIn('resumeFromMethod', body)
+
+    def test_save_sidecar_requires_a_changed_save_file(self):
+        body = source('ReviewLabels').split('private static void SavePostfix(', 1)[1].split('private static void LoadPrefix', 1)[0]
+        self.assertLess(body.index('if (!saved.Exists || saved.LastWriteTimeUtc == __state)'),
+                        body.index('WriteSidecar(fileName'))
+
+    def test_wipe_rejects_off_map_footprint_before_grid_read(self):
+        body = tool('jawa/wipe_cell', 'WorldEdit2')
+        self.assertLess(body.index('if (!rect.Min.InBounds(map) || !rect.Max.InBounds(map))'),
+                        body.index('map.thingGrid.ThingsAt(c)'))
+
+    def test_collect_requires_all_planned_scenario_records(self):
+        body = source('FlowWorksPlaytest').split('internal static string PlaytestVerdict(', 1)[1]
+        verdict = body.split('private static string PlaytestEnsureDriver', 1)[0]
+        self.assertIn('planned < 1 || scen.Count != planned', verdict)
+
+    def test_hooks_runner_reports_stale_sink_failure(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        import selftest_test_hooks as hooks
+
+        def result(unit):
+            return 'FAIL stale sink was erased' if unit == 'a_sink_left_set_is_counted_stale_at_arm' else 'ok'
+
+        with patch.object(hooks, 'unit', side_effect=result):
+            with redirect_stdout(StringIO()):
+                self.assertEqual(hooks.main(['--no-plants']), 1)
+
     def test_settings_flip_changes_each_field_and_names_the_rest(self):  # settings-flip-check-cannot-fail-for-unchanged-fields
         text = source('GssPlaytest')
         self.assertIn('if (Equals(now, was)) now = (int)was + 1;', text)

@@ -289,12 +289,12 @@ namespace JawaBench.BridgeTools
                 "rimworld/list_debug_action_children(path=\"Actions\") both NRE on ANY query. " +
                 "*** IT DOES INVOKE MOD/VANILLA CODE *** (unlike jawa/debug_actions), so treat " +
                 "it as a probe with a real cost, not a free catalogue - a WALL-CLOCK BUDGET " +
-                "still applies per yielder invocation is NOT individually bounded (a single " +
+                "applies between yielder calls. Each invocation is NOT individually bounded (a single " +
                 "yielder that hangs will hang this call; only exceptions are contained).",
             ResultDescription =
                 "success, matches[] of label / category / actionType / declaringType / method, " +
                 "yieldersInvoked, yieldersFailed[] of {declaringType, method, error}, " +
-                "scannedTypes, totalTypes, elapsedMs, truncated and resumeFromType.")]
+                "scannedTypes, totalTypes, elapsedMs, truncated, resumeFromType and resumeFromMethod.")]
         public static async Task<object> DebugActionYielders(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -305,14 +305,16 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Stop after this many matches. 0 or less means no cap.", DefaultValue = 200)]
             int limit = 200,
             [ToolParameter(Description =
-                "Wall-clock budget in milliseconds for the type-scan between yielder calls. " +
+                "Wall-clock budget in milliseconds, checked between yielder calls. " +
                 "Does NOT bound an individual yielder invocation - only exceptions are caught, " +
                 "not hangs. Clamped to 100..10000.", DefaultValue = 3000)]
             int maxMillis = 3000,
             [ToolParameter(Description =
                 "Index into the type list to resume from, taken from a previous call's " +
                 "resumeFromType.", DefaultValue = 0)]
-            int resumeFromType = 0)
+            int resumeFromType = 0,
+            [ToolParameter(Description = "Method index returned as resumeFromMethod when the scan stopped within a type.", DefaultValue = 0)]
+            int resumeFromMethod = 0)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
@@ -338,6 +340,7 @@ namespace JawaBench.BridgeTools
             bool truncated = false;
             string stopReason = "completed";
             int i = resumeFromType;
+            int methodCursor = Math.Max(0, resumeFromMethod);
 
             for (; i < total; i++)
             {
@@ -353,11 +356,20 @@ namespace JawaBench.BridgeTools
                 catch
                 {
                     typesFailed++;
+                    methodCursor = 0;
                     continue;
                 }
 
-                for (int m = 0; m < methods.Length; m++)
+                for (int m = methodCursor; m < methods.Length; m++)
                 {
+                    if (sw.ElapsedMilliseconds >= maxMillis || cancellationToken.IsCancellationRequested)
+                    {
+                        truncated = true;
+                        stopReason = cancellationToken.IsCancellationRequested ? "cancelled" : "budget";
+                        methodCursor = m;
+                        break;
+                    }
+
                     var method = methods[m];
                     bool isYielder;
                     try { isYielder = method.GetCustomAttribute<DebugActionYielderAttribute>() != null; }
@@ -410,8 +422,7 @@ namespace JawaBench.BridgeTools
                     yieldersInvoked++;
                     if (produced == null) continue;
 
-                    // Every row of a type is kept (as jawa/debug_actions does): the limit is checked at the type boundary above,
-                    // so resumeFromType never skips rows a break here would have dropped.
+                    // Keep every row from an invoked yielder. The budget cursor resumes at the next uninspected method.
                     foreach (var row in produced)
                     {
                         string label = row[0], category = row[1], actionType = row[2];
@@ -433,6 +444,8 @@ namespace JawaBench.BridgeTools
                         });
                     }
                 }
+                if (truncated) break;
+                methodCursor = 0;
             }
 
             sw.Stop();
@@ -458,8 +471,9 @@ namespace JawaBench.BridgeTools
                 truncated,
                 stopReason,
                 resumeFromType = truncated && i < total ? (int?)i : null,
+                resumeFromMethod = truncated && i < total ? (int?)methodCursor : null,
                 completenessWarning = truncated
-                    ? "TRUNCATED (" + stopReason + "). matches[] is a FLOOR, not a complete list. Re-call with resumeFromType to continue."
+                    ? "TRUNCATED (" + stopReason + "). matches[] is a FLOOR, not a complete list. Re-call with resumeFromType and resumeFromMethod to continue."
                     : null,
                 ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false)
             }).ConfigureAwait(false);

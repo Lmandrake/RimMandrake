@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# selftest-timeout: 1800   (six harness builds of ~1-3 min each through winbuild: a hang guard, set far above a real run)
+# selftest-timeout: 1800   (seven harness builds of ~1-3 min each through winbuild: a hang guard, set far above a real run)
 """Selftest: the order through the giver, the motive and the force record of BRIDGE v2.0 (JawaBenchForceCore.cs, the pure half;
 the Verse half JawaBenchForce.cs). Item RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER.
 Page: design/specs/2026-11-23-bridge-v2/boundary.md §THE ORDER THROUGH THE GIVER, THE MOTIVE, THE FORCE RECORD; one test per
@@ -13,7 +13,7 @@ promise there, 6 checks:
   6 a failed work order does not report an older job as queued
 
 Each check also reads the Verse half for the calls that make the rule true in the game (a rule of the core that no tool calls
-proves nothing). Each plant breaks one rule of a COPY of the core and must turn its named check red; the first plant is the wrong
+proves nothing). Each plant breaks one rule of a copy of the core or Verse host and must turn its named check red; the first plant is the wrong
 code that GPT named: an executor that always starts a raw job and copies the declared level onto the record.
 An offline test proves the rules, never the game: prove_ordered_rescue.py compares the record with the job tap live.
 No game, no bridge. Without dotnet.exe it FAILS as UNMEASURED.
@@ -43,7 +43,7 @@ def read(path):
         return f.read()
 
 
-def units(core_text):
+def units(core_text, host_text=None):
     """Build the harness with this core, run it -> {unit: "ok" | "FAIL why"}."""
     import winbuild
     d = tempfile.mkdtemp(prefix="ForceCore_", dir=winbuild.BUILD_ROOT)
@@ -52,12 +52,13 @@ def units(core_text):
         with open(os.path.join(d, CORE), "w", encoding="utf-8") as f:
             f.write(core_text)
         # Compile the production StartGiven method against a small queue fixture.
-        host = read(os.path.join(CS, "JawaBenchForce.cs"))
+        host = read(os.path.join(CS, "JawaBenchForce.cs")) if host_text is None else host_text
         method = host[host.index("            public StartAnswer StartGiven("):
                       host.index("            public StartAnswer StartRaw(")]
+        comparison = host[host.index("                string onTarget ="):host.index("            }", host.index("                string onTarget ="))]
         fixture = read(os.path.join(HERE, "ForceSelfTest", "WorkOrderFixture.cs"))
         with open(os.path.join(d, "WorkOrderFixture.cs"), "w", encoding="utf-8") as f:
-            f.write(fixture.replace("// INSERT_START_GIVEN", method))
+            f.write(fixture.replace("// INSERT_START_GIVEN", method).replace("// INSERT_THINK_ANSWER", comparison))
         with open(log, "w") as lf:
             sys.stdout.flush()
             saved = os.dup(1)
@@ -191,6 +192,15 @@ def plants():
         hit = must in red
         good = good and hit
         print("%s plant %r turns red: %s" % ("ok  " if hit else "FAIL", name, red), flush=True)
+    host = read(os.path.join(CS, "JawaBenchForce.cs"))
+    comparison = 'res.Job.targetA == t ? "; on the asked target"'
+    if host.count(comparison) != 1:
+        print("FAIL cannot plant an always-matching think-order target")
+        return False
+    name = "a_successful_think_order_reports_the_target_comparison"
+    result = units(src, host.replace(comparison, 'true ? "; on the asked target"'))[name]
+    print("think-order target plant: " + result)
+    good = good and result.startswith("FAIL different think target")
     return good
 
 

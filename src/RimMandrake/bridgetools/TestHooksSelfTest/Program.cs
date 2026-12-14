@@ -78,6 +78,9 @@ namespace JawaBench.BridgeTools
             return new T.SceneRun("r1", c, w, new List<T.Act>(), w, "PLAY", "Ultrafast");
         }
 
+        public static string ScopeDigest(string scope) => scope;
+        public static string NoOpReset(string scope) => "nothing";
+
         static int Main(string[] args)
         {
             _dir = args[0];
@@ -263,6 +266,17 @@ namespace JawaBench.BridgeTools
                 Eq(q["digestProven"], false, "the constant digest is refused");
                 True(((string)q["digestProof"]).Contains("did not change when the state was dirtied"), "and says why: " + q["digestProof"]);
                 True(((string)reg.Reset(K, "")["reset"]).StartsWith("unproven"), "the constant digest never verifies a reset");
+                var scopeOnly = ModOf(reg, "Const");
+                scopeOnly.Digest = typeof(Program).GetMethod(nameof(ScopeDigest));
+                scopeOnly.Reset = typeof(Program).GetMethod(nameof(NoOpReset));
+                reg.Prove(K, "clean", "a");
+                var wrongScope = reg.Prove(K, "dirty", "b");
+                True(!Equals(wrongScope.GetValueOrDefault("digestProven"), true), "changing scope proved a stateless digest");
+                True(((string)reg.Reset(K, "a")["reset"]).StartsWith("unproven"), "changing scope verified a no-op reset");
+                reg.Prove(A, "clean", "a");
+                Call("A", "Poke");
+                Eq(reg.Prove(A, "dirty", "a")["digestProven"], true, "proof of scope a");
+                True(((string)reg.Reset(A, "b")["reset"]).StartsWith("unproven"), "proof of a verified a reset of b");
                 Clear("A"); Clear("Const");
             });
 

@@ -81,6 +81,15 @@ def main():
     assert P.combine(first, [start, _scn("save_reload_b", "FAIL"), _end(True, 1)]) == "FAIL"
     assert P.combine(first, [start, _scn("save_reload_b", "PASS")]) == "INCOMPLETE"          # resume half killed
     assert P.combine(first, [start, _scn("other", "PASS"), _end(True, 1)]) == "INCOMPLETE"   # wrong half
+    duplicate = [start, pend, dict(pend), _end(True, 2)]
+    resumed = [start, _scn("save_reload_b", "PASS"), _end(True, 1)]
+    assert P.combine(duplicate, resumed) == "INCOMPLETE", "one resume paid two debts"
+    for recipe in ("save_reload,save_reload", "full,save_reload"):
+        try:
+            P.expand(recipe)
+        except ValueError:
+            continue
+        raise AssertionError("duplicate checkpoint recipe accepted: " + recipe)
     first_x = [start, xf, pend, _end(True, 2)]
     assert P.combine(first_x, [start, _scn("save_reload_b", "PASS"), _end(True, 1)]) == "XFAIL"
     n += 1

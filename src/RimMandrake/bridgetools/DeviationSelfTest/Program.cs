@@ -6,6 +6,13 @@ using D = JawaBench.BridgeTools.JawaBenchDeviationCore;
 internal static partial class SettingsHost
 {
     internal static D.Record Record;
+
+    private static class JawaBenchTerrainTools
+    {
+        internal static D.Entry PrepareOverlaySetting(Dictionary<string, object> fields)
+            => throw new InvalidOperationException("overlay=none must never prepare a write");
+    }
+
     private static string CanonicalRefusal() => null;
     private static void InstallSaveHook() { }
     private static void InstallSettingsGuard(D.Entry[] entries) { }
@@ -87,11 +94,26 @@ internal static class Program
         // deviation-clean-ignores-journal (Bridge code review 2026-12-13): a debt left on disk by an earlier process is not clean.
         Check("prior_journal", () =>
         {
-            Need(Equals(Fresh().Receipt()["clean"], true), "a fresh record with no journal is not clean");
+            SettingsHost.Record = Fresh();
+            Need(SettingsHost.ApplyPlan("a", "none") == null, "clean admission was refused");
+            Need(Equals(SettingsHost.Record.Receipt()["clean"], true), "a fresh record with no journal is not clean");
             File.WriteAllText(path, "{\"entries\":[{\"target\":\"x\"}]}");
             var r = new D.Record(() => path);
             Need(Equals(r.Receipt()["clean"], false), "a prior journal on disk read clean");
+            SettingsHost.Record = r;
+            Need((SettingsHost.ApplyPlan("a", "none") ?? "").StartsWith("OVERLAY_NOT_CLEAN"),
+                "overlay=none admitted predecessor debt");
             File.Delete(path);
+        });
+        Check("prior_debt_survives_revert", () =>
+        {
+            Fresh();
+            const string predecessor = "{\"target\":\"older setting\"}\n";
+            File.WriteAllText(path, predecessor);
+            var r = new D.Record(() => path);
+            Need(r.Apply("a", "test", new[] { Setting("x", 1) }) == null, "apply failed");
+            Need(r.Revert("a") == null, "revert failed");
+            Need(new D.Record(() => path).PriorJournal == predecessor, "revert lost predecessor debt");
         });
         Check("receipt", () =>
         {
