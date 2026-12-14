@@ -1,0 +1,16 @@
+{
+ "mod": "GimmeSomeSlack",
+ "arrival": 2,
+ "state": "NOT READY",
+ "lines": [
+  "NOT READY GimmeSomeSlack on Steve2: game: ModsConfig is not the list after modset_builder --apply (exit 1): | REFUSING TO WRITE ModsConfig.xml: BENCH does not hold the stevedesktop.b bridge (holder: nobody). Take it first: rimflow bridge take --host stevedesktop.b | (override: --not-my-bridge \"<reason>\")"
+ ],
+ "why": "a staging step failed before the look",
+ "build": "4deacad9efdbc190a04fb1c0fdeb010087c29932",
+ "sha": "e80ff83856e904ff46b14850d7f7445c6af62dcb",
+ "game": "Steve2",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_GimmeSomeSlack_20261213_214655_rm_walk_look_gimmesomeslack_1797227168",
+ "model": null,
+ "unit": "rm-walk-look-gimmesomeslack-1797227168",
+ "at": "2026-12-13T21:50:22-08:00"
+}
