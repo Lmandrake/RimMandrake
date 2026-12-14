@@ -1,0 +1,1 @@
+A worker's 'LANDED <sha>' is a claim until the sha is read on origin/main AND no later 'Tip check ejects <sha>' commit reverts it: on 2026-12-14 a worker reported 741694b0c1 landed and installed 54 minutes after the tip check had ejected it (902ff36df3); read 'git log origin/main --grep <sha>' before you confirm a worker's landing.
