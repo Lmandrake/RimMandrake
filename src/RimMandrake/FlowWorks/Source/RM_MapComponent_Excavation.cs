@@ -4084,14 +4084,50 @@ namespace RimMandrake.FlowWorks
 		{
 			bodyCells = 0;
 			bodyDl = 0;
-			if (!seed.InBounds(map) || depthGrid[map.cellIndices.CellToIndex(seed)] == 0)
+			if (!seed.InBounds(map) || DepthAt(seed) == 0)
 			{
 				return 0;
 			}
 			FluidDef want = fluid ?? FluidAt(seed) ?? ActiveFluid;
+			var body = CollectDugBody(seed, want, out int deepest);
+			long surface = (long)System.Math.Round(System.Math.Max(0.0, metres) / RM_LevelSolve.MetresPerUnit);
+			int written = 0;
+			foreach (IntVec3 c in body)
+			{
+				int i = map.cellIndices.CellToIndex(c);
+				long dl = surface - (deepest - depthGrid[i]) * (long)RM_LevelSolve.U;
+				if (TrySetDriverWaterDlOutcome(c, dl, want) == DriverFillOutcome.Applied)
+				{
+					written++;
+				}
+				bodyDl += WaterDl(i);
+			}
+			bodyCells = body.Count;
+			return written;
+		}
+
+		/// <summary>Counts the same connected dug body as TrySetBodyWaterM without changing its water.</summary>
+		public void ReadDugBody(IntVec3 seed, out int bodyCells, out long bodyDl)
+		{
+			bodyCells = 0;
+			bodyDl = 0;
+			if (!seed.InBounds(map) || DepthAt(seed) == 0)
+			{
+				return;
+			}
+			var body = CollectDugBody(seed, FluidAt(seed) ?? ActiveFluid, out _);
+			bodyCells = body.Count;
+			foreach (IntVec3 cell in body)
+			{
+				bodyDl += WaterDlAt(cell);
+			}
+		}
+
+		private List<IntVec3> CollectDugBody(IntVec3 seed, FluidDef want, out int deepest)
+		{
 			var body = new List<IntVec3> { seed };
 			var seen = new HashSet<int> { map.cellIndices.CellToIndex(seed) };
-			int deepest = 0;
+			deepest = 0;
 			for (int k = 0; k < body.Count; k++)
 			{
 				IntVec3 c = body[k];
@@ -4113,20 +4149,7 @@ namespace RimMandrake.FlowWorks
 					body.Add(n);
 				}
 			}
-			long surface = (long)System.Math.Round(System.Math.Max(0.0, metres) / RM_LevelSolve.MetresPerUnit);
-			int written = 0;
-			foreach (IntVec3 c in body)
-			{
-				int i = map.cellIndices.CellToIndex(c);
-				long dl = surface - (deepest - depthGrid[i]) * (long)RM_LevelSolve.U;
-				if (TrySetDriverWaterDlOutcome(c, dl, want) == DriverFillOutcome.Applied)
-				{
-					written++;
-				}
-				bodyDl += WaterDl(i);
-			}
-			bodyCells = body.Count;
-			return written;
+			return body;
 		}
 
 		/// <summary>Fill an excavated cell to its brim on behalf of a driver —

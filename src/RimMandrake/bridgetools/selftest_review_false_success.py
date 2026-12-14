@@ -288,8 +288,8 @@ class ProcessorDryRun(unittest.TestCase):
 
     def test_dry_run_returns_before_add_process(self):
         body = tool('jawa/processor_fill', 'WreckTools')
-        self.assertIn('if (dryRun)', body.split('addM.Invoke(stack', 1)[0].split('if (pd == null)', 1)[1])
-        self.assertIn('wouldAdd', body)
+        before_add = body.split('addM.Invoke(stack', 1)[0].split('if (pd == null)', 1)[1]
+        self.assertRegex(before_add, r'if \(dryRun\)\s*return \(object\)new\s*\{[^}]*wouldAdd\s*=')
 
 
 class FreshReadRegressions(unittest.TestCase):
@@ -591,6 +591,48 @@ class DescriptionsSayWhatIsDone(unittest.TestCase):
 
     def test_severity_says_when_it_skips_the_state_check(self):  # severity-state-check-claim-overstated
         self.assertIn('REMOVES the hediff returns removed=true without that call', source('SocietyTools'))
+
+
+class SealedCompanionRepairs(unittest.TestCase):
+    def test_root_finalizer_reports_throws_before_returning(self):
+        finalizer = source('TpsSampler').split('private static void RootFinalizerCore(', 1)[1]
+        finalizer = finalizer.split('private static void LePrefix', 1)[0]
+        self.assertRegex(finalizer, r'WD\.FrameEnded\(__exception != null\);\s*if \(__exception != null\)')
+
+    def test_handshake_is_counted_as_a_read(self):
+        body = tool('jawa/companion_handshake', 'CompanionSafety').split('public static', 1)[1]
+        self.assertIn('JawaBenchSceneTick.LockHolder()?.Lock.Read();', body)
+
+    def test_excavation_body_is_read_after_fill(self):
+        body = tool('jawa/flowworks_excavation_drive', 'FlowWorksTools')
+        self.assertRegex(body, r'fillInMethod\.Invoke[\s\S]*bodyReport\.Invoke[\s\S]*bodyCells,')
+
+    def test_render_path_is_labelled_as_a_current_estimate(self):
+        body = tool('jawa/pawn_render_nodes', 'PawnRenderTools')
+        self.assertIn('drawPath is an estimate at the current camera', body)
+        self.assertIn('requests are from the last frame', body)
+
+    def test_release_leaves_a_think_tree_wait_alone(self):
+        body = tool('jawa/pen_release', 'PenTools')
+        self.assertIn('!IsPenPin(p)', body.split('ClearQueuedJobs', 1)[0])
+        self.assertRegex(source('PenTools'), r'IsPenPin\(Pawn p\).*p\.CurJob\?\.jobGiver == null')
+
+    def test_cpu_baseline_changes_only_after_successful_move(self):
+        body = source('StallDump')
+        write = body.split('internal static string Write(', 1)[1].split('internal static string Compose(', 1)[0]
+        self.assertRegex(write, r'File\.Move\(tmp, path\);\s*if \(warm\) return path;\s*_prevMainCpu = mainCpu;')
+        self.assertNotIn('_prevMainCpu = mainCpu', body.split('internal static string ThreadsFields(', 1)[1])
+
+    def test_scene_epoch_is_seen_before_advance_aborts(self):
+        body = source('Vitals')
+        frame = body.split('internal static void Frame()', 1)[1].split('internal static string EnsureTickHook', 1)[0]
+        self.assertLess(frame.index('JawaBenchSceneTick.Frame();'), frame.index('JawaBenchSafeAdvance.Frame();'))
+        advance = body.split('internal static class JawaBenchSafeAdvance', 1)[1]
+        self.assertRegex(advance, r'if \(gone != null\)[\s\S]{0,220}EndedByScene\(r, gone\)')
+
+    def test_sample_truncation_uses_the_limit_used_to_return_rows(self):
+        body = tool('jawa/vitals', 'VitalsTools')
+        self.assertRegex(body, r'pawns = PawnList\(ps, (\w+)\), truncated = Math.Max\(0, ps.Count - \1\)')
 
 
 if __name__ == '__main__':

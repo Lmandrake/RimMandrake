@@ -362,6 +362,8 @@ namespace JawaBench.BridgeTools
             ResultDescription = "The companion_handshake/1 object: see design/RimMandrake/companion_handshake.md.")]
         public static async Task<object> CompanionHandshake(IRimBridgeContext ctx, CancellationToken cancellationToken)
         {
+            // The handshake bypasses the policy gate so it can diagnose that gate even during installation.
+            JawaBenchSceneTick.LockHolder()?.Lock.Read();
             var asm = typeof(JawaBenchCompanionSafety).Assembly;
             string info = null, sha = null;
             try

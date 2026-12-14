@@ -118,13 +118,14 @@ namespace JawaBench.BridgeTools
             int n = Written + 1;
             string name = "stall_" + (W.Session ?? "nosession") + "_" + n.ToString("00", System.Globalization.CultureInfo.InvariantCulture) + ".json";
             string path = Path.Combine(dir, name), tmp = path + ".tmp";
-            string body = Compose(quiet, n, episodeDump);
+            string body = Compose(quiet, n, episodeDump, out double mainCpu);
             try
             {
                 File.WriteAllText(tmp, body);
                 if (File.Exists(path)) File.Delete(path);
                 File.Move(tmp, path);
                 if (warm) return path;
+                _prevMainCpu = mainCpu;
                 Written = n;
                 LastPath = path;
                 W.Enqueue("stall_dump", "\"file\":" + M.Json(name) + ",\"silentS\":" + M.F(quiet, 1) + ",\"phase\":" + M.Json(WD.PhaseName));
@@ -141,7 +142,7 @@ namespace JawaBench.BridgeTools
         /// <summary>The dump's whole text. Called once at watchdog Start ON THE MAIN THREAD so every method it reaches is
         /// JIT-compiled there: RuntimeHelpers.PrepareMethod is a no-op on Unity's Mono, and a watchdog JIT-compiling while
         /// the stuck main thread holds a runtime lock could wait forever.</summary>
-        internal static string Compose(double quiet, int n, int episodeDump)
+        internal static string Compose(double quiet, int n, int episodeDump, out double mainCpu)
         {
             var sb = new StringBuilder(4096);
             sb.Append("{\"kind\":\"stall\",\"item\":\"BRIDGE_STALL_DIAGNOSTIC_1\"")
@@ -155,7 +156,7 @@ namespace JawaBench.BridgeTools
               .Append(',').Append(WD.ContextFields())
               .Append(",\"probe\":").Append(ProbeJson())
               .Append(",\"mainStack\":").Append(MainStackJson())
-              .Append(',').Append(ThreadsFields())
+              .Append(',').Append(ThreadsFields(out mainCpu))
               .Append('}');
             return sb.ToString();
         }
@@ -240,12 +241,12 @@ namespace JawaBench.BridgeTools
             return list;
         }
 
-        internal static string ThreadsFields()
+        internal static string ThreadsFields(out double mainCpu)
         {
+            mainCpu = double.NaN;
             try
             {
                 var rows = new List<KeyValuePair<double, string>>();
-                double mainCpu = double.NaN;
                 foreach (var t in NativeThreads())
                 {
                     double cpu = t.Value;
@@ -256,7 +257,6 @@ namespace JawaBench.BridgeTools
                         ",\"main\":" + (main ? "true" : "false") + "}"));
                 }
                 double delta = double.IsNaN(mainCpu) || double.IsNaN(_prevMainCpu) ? double.NaN : mainCpu - _prevMainCpu;
-                if (!double.IsNaN(mainCpu)) _prevMainCpu = mainCpu;
                 var top = rows.OrderByDescending(r => r.Key).Take(TopThreads).Select(r => r.Value);
                 return "\"mainNativeTid\":" + MainNativeTid + ",\"threadSource\":\"toolhelp32\",\"mainCpuS\":" +
                        (double.IsNaN(mainCpu) ? "null" : M.F(mainCpu, 2)) +

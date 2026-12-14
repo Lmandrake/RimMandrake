@@ -53,6 +53,8 @@ namespace JawaBench.BridgeTools
             public readonly List<int> Chain = new List<int>();  // every thing the alias was on, in order
             public object[] Last, Now;
             public string LastSt;
+            public object LastReadJob;
+            public bool HasReadJob;
             public bool Has, DeadAtFirst, DeadSeen;
             public long DeadTick = -1;
         }
@@ -132,14 +134,14 @@ namespace JawaBench.BridgeTools
                 bool dead = st == "ok" && m.Now[Dead] is bool && (bool)m.Now[Dead];
                 if (phase == "first") m.DeadAtFirst = dead;
                 if (dead && !m.DeadSeen) { m.DeadSeen = true; m.DeadTick = tick; }
-                bool jobMoved = m.Has && st == "ok" && m.LastSt == "ok" && !JawaBenchCondCore.SameValue(m.Now[Job], m.Last[Job]);
+                bool jobMoved = m.HasReadJob && st == "ok" && !JawaBenchCondCore.SameValue(m.Now[Job], m.LastReadJob);
                 for (int f = 0; f < Fields.Length; f++)
                 {
                     bool force = all || !m.Has || st != m.LastSt;
                     if (f == Toil && jobMoved)
                     {
                         // the toil index belongs to its job: a new job is a new track, also when the index is the same
-                        row(tick, phase, "rebind", "\"name\":" + S(_names[i * Fields.Length + f]) + ",\"from\":" + S(m.Last[Job]) + ",\"to\":" + S(m.Now[Job]));
+                        row(tick, phase, "rebind", "\"name\":" + S(_names[i * Fields.Length + f]) + ",\"from\":" + S(m.LastReadJob) + ",\"to\":" + S(m.Now[Job]));
                         Rows++; Rebinds++;
                         force = true;
                     }
@@ -149,6 +151,7 @@ namespace JawaBench.BridgeTools
                                               (st == "ok" ? "" : ",\"detail\":" + S(st)));
                     Rows++;
                 }
+                if (st == "ok") { m.LastReadJob = m.Now[Job]; m.HasReadJob = true; }
                 var swap = m.Last; m.Last = m.Now; m.Now = swap;
                 m.LastSt = st; m.Has = true;
             }

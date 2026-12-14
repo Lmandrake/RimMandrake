@@ -301,16 +301,7 @@ namespace JawaBench.BridgeTools
                 {
                     string why;
                     if (p.Except.Contains(c.Name)) { State[c.Name] = new ControlState { Status = Excepted, Why = "taken off by the scene" }; continue; }
-                    if (campaign)
-                    {
-                        State[c.Name] = new ControlState
-                        {
-                            Status = Refused,
-                            Why = c.Destructive ? "DESTRUCTIVE (" + c.Class + "): refused while a canonical world save is loaded (CAMPAIGN)"
-                                                : "a quiet-world control: refused while a canonical world save is loaded (CAMPAIGN)",
-                        };
-                        continue;
-                    }
+                    if (campaign) { State[c.Name] = CampaignRefusal(c); continue; }
                     Applied a;
                     try { a = apply(c, R) ?? Applied.Fail("the applier returned nothing"); } catch (Exception e) { a = Applied.Fail(e.GetType().Name + ": " + e.Message); }
                     if (!a.ReadBack && a.Error == null) { State[c.Name] = new ControlState { Status = Off, Why = a.Detail ?? "not switched on by this profile" }; continue; }
@@ -324,6 +315,13 @@ namespace JawaBench.BridgeTools
                 Armed = true;
                 return null;
             }
+
+            private static ControlState CampaignRefusal(ControlDef control) => new ControlState
+            {
+                Status = Refused,
+                Why = control.Destructive ? "DESTRUCTIVE (" + control.Class + "): refused while a canonical world save is loaded (CAMPAIGN)"
+                                          : "a quiet-world control: refused while a canonical world save is loaded (CAMPAIGN)",
+            };
 
             /// <summary>A scene's exception: one named event through one gate, once. Closed at leave.</summary>
             internal string Except(JawaBenchGatesCore.Gate g, string name)
@@ -392,6 +390,7 @@ namespace JawaBench.BridgeTools
                 {
                     const string refusal = "REFUSED: calm controls are off in CAMPAIGN";
                     var left = Leave("re-arm refused: " + refusal);
+                    foreach (var control in P.Controls) State[control.Name] = CampaignRefusal(control);
                     lines?.AddRange(left);
                     lines?.Add("re-arm refused: " + refusal);
                     return refusal;

@@ -331,6 +331,21 @@ namespace JawaBench.BridgeTools
                 Eq(toil.Count, 1, "the toil row on the new job, although its index is the same");
                 True(rb[0].GetProperty("n").GetInt32() < toil[0].GetProperty("n").GetInt32(), "the rebind comes before the toil row");
                 Eq(w.Track("P.toil").Count(r => Str(r, "phase") == "end_of_tick"), 1, "no toil row without a change");
+
+                var (gapWorld, gapRun, _, _) = Stage(1020);
+                var pawn = gapWorld.Pawns[7];
+                gapWorld.Play(gapRun, 20, 6, t =>
+                {
+                    if (t == 1003) gapWorld.Pawns.Remove(7);
+                    if (t == 1004)
+                    {
+                        pawn.JobDef = "Haul"; pawn.JobId = 2;
+                        gapWorld.Pawns.Add(7, pawn);
+                    }
+                });
+                var rebound = gapWorld.Rec("rebind");
+                Eq(rebound.Count, 1, "rebind on the first readable sample after a gap");
+                Eq(Str(rebound[0], "from") + " -> " + Str(rebound[0], "to"), "Goto#1 -> Haul#2", "last readable job to new job");
             });
 
             Check("settle_catches_a_death_with_no_kill_record", () =>

@@ -447,7 +447,7 @@ namespace JawaBench.BridgeTools
                 "calls the engine's FillIn() (raise D) that many times.",
             ResultDescription =
                 "success, cell, depth (D after any deepen/fill-in calls, notches of 0.5 m), waterSet (squares written > 0), " +
-                "waterM and waterDl (this square's water after, metres and decilitres), bodyCells, bodyDl (the body after), " +
+                "waterM and waterDl (this square's water after, metres and decilitres), bodyCells, bodyDl (the body after a water set and any filling, null if the loaded FlowWorks cannot read it back), " +
                 "ticksGame.")]
         public static async Task<object> FlowWorksExcavationDrive(
             IRimBridgeContext ctx,
@@ -484,8 +484,8 @@ namespace JawaBench.BridgeTools
                     depth = (byte)deepenMethod.Invoke(comp, cellArg);
 
                 bool waterSet = false;
-                int bodyCells = 0;
-                long bodyDl = 0;
+                int? bodyCells = 0;
+                long? bodyDl = 0;
                 if (setBodyWaterM >= 0)
                 {
                     MethodInfo setBody = type.GetMethod("TrySetBodyWaterM");
@@ -500,6 +500,19 @@ namespace JawaBench.BridgeTools
                 for (int i = 0; i < fillInLevels; i++)
                     depth = (byte)fillInMethod.Invoke(comp, cellArg);
 
+                if (setBodyWaterM >= 0 && fillInLevels > 0)
+                {
+                    var bodyReport = type.GetMethod("ReadDugBody");
+                    if (depth == 0) { bodyCells = 0; bodyDl = 0; }
+                    else if (bodyReport == null) { bodyCells = null; bodyDl = null; }
+                    else
+                    {
+                        object[] reportArgs = { c, 0, 0L };
+                        bodyReport.Invoke(comp, reportArgs);
+                        bodyCells = (int)reportArgs[1];
+                        bodyDl = (long)reportArgs[2];
+                    }
+                }
                 long waterDlNow = (long)type.GetMethod("WaterDlAt", new[] { typeof(IntVec3) }).Invoke(comp, cellArg);
 
                 return (object)new

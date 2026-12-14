@@ -337,8 +337,8 @@ namespace JawaBench.BridgeTools
             if (Armed) FrameArmed();
             // Pumped armed or not, ready or not: a disarm, a TTL or an unready game must still let a running advance end
             // (cancel / wall / coverage lost). Gated behind Armed it stayed "running" forever (night review 2026-10-13).
-            JawaBenchSafeAdvance.Frame();
             JawaBenchSceneTick.Frame();
+            JawaBenchSafeAdvance.Frame();
         }
 
         /// <summary>The end-of-tick hook and the frame driver for a scene run, without arming the monitor. Null when they are on,
@@ -793,13 +793,13 @@ namespace JawaBench.BridgeTools
         }
 
         /// <summary>The condition run ended: so does the advance, on the same tick. True when it did.</summary>
-        internal static bool EndedByScene(Run r)
+        internal static bool EndedByScene(Run r, string epochReason = null)
         {
             if (r.Scene == null || r.Scene.Running) return false;
             string s = r.Scene.State;
             var by = s == "stopped" ? V.FirstStop(JawaBenchVitals.Latch.Since(r.StartSeq), r.Stop) : null;
             bool own = s == "hit" || s == "unknown" || s == "budget" || s == "done" || s == "stopped" || s == "cancelled";
-            Finish(r, own ? s : "aborted", by, own ? r.Scene.Why : "the condition run ended as " + s + ": " + r.Scene.Why);
+            Finish(r, own ? s : "aborted", by, own ? r.Scene.Why : epochReason ?? ("the condition run ended as " + s + ": " + r.Scene.Why));
             return true;
         }
 
@@ -820,7 +820,11 @@ namespace JawaBench.BridgeTools
                 bool same = g != null && ReferenceEquals(g, r.Game);
                 string gone = V.AdvanceGameGate(g == null, Current.ProgramState == ProgramState.Playing, same,
                                                 same && r.Map != null && g.Maps != null && g.Maps.Contains(r.Map), r.MapId);
-                if (gone != null) { Finish(r, "aborted", null, gone); return; }
+                if (gone != null)
+                {
+                    if (!EndedByScene(r, gone)) Finish(r, "aborted", null, gone);
+                    return;
+                }
                 if (end != null) { Finish(r, "aborted", null, end.Substring("aborted: ".Length)); return; }
                 var tm = Find.TickManager;
                 if (tm == null || !JawaBenchVitals.GameReady() || LongEventHandler.AnyEventNowOrWaiting) { r.SettledFrames = 0; return; }

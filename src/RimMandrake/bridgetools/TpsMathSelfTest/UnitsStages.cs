@@ -33,6 +33,16 @@ namespace JawaBench.BridgeTools
             s.End(S.CNormal, t0 + Tk(0.001), t0 + Tk(0.041));      // 40 ms of tl:Normal inside the tick
             s.TickEnd(t0, t0 + Tk(0.050), 777);                       // a 50 ms tick, tick id 777
             Emit("stages-worst", "{" + s.TakeWindowFields(0) + "}");
+            long[] durations = { 301000, 302000, 303000, 309000 };
+            for (int i = 0; i < durations.Length; i++)
+            {
+                s.TickBegin();
+                s.TickEnd(t0, t0 + durations[i], 800 + i);
+            }
+            using var doc = System.Text.Json.JsonDocument.Parse("{" + s.TakeWindowFields(0) + "}");
+            var worst = doc.RootElement.GetProperty("worst");
+            Check(worst.GetArrayLength() == 3 && !worst.GetRawText().Contains("\"tg\":800") &&
+                  worst.GetRawText().Contains("\"tg\":803"), "the slowest sub-millisecond tick is retained: " + worst);
         }
 
         private static void T_StagesInvalidNesting()

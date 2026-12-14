@@ -61,7 +61,7 @@ namespace JawaBench.BridgeTools
         }
 
         // The selection shared by both tools. Returns null and sets err on a bad argument.
-        // scope "map" means: release -> every animal currently in a Wait job; pin -> every animal pen_release let go.
+        // scope "map" means: release -> every animal currently in a pinning Wait job; pin -> every animal pen_release let go.
         private static List<Pawn> SelectPenPawns(Map map, string rects, string pawns, bool mapScope, bool forPin,
                                                  bool includeHumanlike, List<object> skipped, out string err)
         {
@@ -86,7 +86,7 @@ namespace JawaBench.BridgeTools
                 {
                     if (mapScope)
                     {
-                        if (forPin ? !PenStashes.TryGetValue(p, out PenStash _) : p.CurJobDef != JobDefOf.Wait) continue;
+                        if (forPin ? !PenStashes.TryGetValue(p, out PenStash _) : !IsPenPin(p)) continue;
                     }
                     else if (!rs.Any(r => r.Contains(p.Position))) continue;
                     picked.Add(p);
@@ -105,6 +105,8 @@ namespace JawaBench.BridgeTools
             return kept;
         }
 
+        private static bool IsPenPin(Pawn p) => p.CurJobDef == JobDefOf.Wait && p.CurJob?.jobGiver == null;
+
         private static Dictionary<string, int> JobHistogram(IEnumerable<Pawn> ps)
         {
             var h = new Dictionary<string, int>();
@@ -122,8 +124,8 @@ namespace JawaBench.BridgeTools
                 "End the long Wait job that pins review-pen animals (the artboard stager and review-map builders give each " +
                 "pen specimen a 60000-tick Wait so it holds its facing), so they take their own next job and wander inside " +
                 "their walled pen (on a hot map an animal in shade may first rest in place). Select with exactly ONE of: rects ('x,z,w,h;x,z,w,h' - every animal standing in any), " +
-                "pawns (comma ids), or allMap=true (every animal on the current map whose current job is Wait). Only a pawn " +
-                "whose CURRENT job is Wait is touched; others are reported in skipped with their job. Humanlikes are skipped " +
+                "pawns (comma ids), or allMap=true (every animal on the current map in a directly started Wait). Only a pawn " +
+                "whose CURRENT Wait has no think-node giver is touched; others are reported in skipped with their job. Humanlikes are skipped " +
                 "unless includeHumanlike=true. Each released pawn's cell and rotation are remembered (in memory only, not in " +
                 "the save) so the pin tool (pen_pin) can put it back. NOTHING MOVES WHILE PAUSED: unpause to watch. A save " +
                 "made after this keeps them released. The pen must be closed (walls, a door wild animals cannot open) or they leave.",
@@ -137,7 +139,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Cell rects 'x,z,w,h' separated by ';'. Every animal standing in any of them is selected.")] string rects = null,
             [ToolParameter(Description = "Comma-separated pawn ids (thingIDNumber, ThingID, or name).")] string pawns = null,
-            [ToolParameter(Description = "true: every animal on the current map whose current job is Wait.")] bool allMap = false,
+            [ToolParameter(Description = "true: every animal on the current map in a directly started Wait.")] bool allMap = false,
             [ToolParameter(Description = "Also release humanlike pawns in the selection (default false).")] bool includeHumanlike = false)
         {
             return await ctx.MainThread.InvokeAsync(() =>
@@ -152,9 +154,9 @@ namespace JawaBench.BridgeTools
                 int released = 0, stuck = 0;
                 foreach (Pawn p in sel)
                 {
-                    if (p.CurJobDef != JobDefOf.Wait)
+                    if (!IsPenPin(p))
                     {
-                        skipped.Add(new { pawn = p.ThingID, reason = "not in a Wait job (" + (p.CurJobDef?.defName ?? "none") + ")" });
+                        skipped.Add(new { pawn = p.ThingID, reason = "not in a pinning Wait job (" + (p.CurJobDef?.defName ?? "none") + ")" });
                         continue;
                     }
                     IntVec3 cell = p.Position;
@@ -166,7 +168,7 @@ namespace JawaBench.BridgeTools
                     // null). A Wait the think tree gives at once is the animal's own behaviour (a shade rest on a hot
                     // map, RM_JobGiver_ShadeHop): released (PEN_ANIMALS_UNSTICK_STATUES_LEARN_TO_WALK, 2026-11-25).
                     string giver = p.CurJob?.jobGiver?.GetType().Name;
-                    if (p.CurJobDef == JobDefOf.Wait && giver == null) stuck++;
+                    if (IsPenPin(p)) stuck++;
                     else
                     {
                         released++;

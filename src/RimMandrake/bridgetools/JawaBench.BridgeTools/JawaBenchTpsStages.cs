@@ -26,7 +26,7 @@ namespace JawaBench.BridgeTools
         private readonly long[] _max = new long[N];
         private readonly long[] _tickBase = new long[N];
         private readonly List<string> _worst = new List<string>();
-        private readonly List<long> _worstMs = new List<long>();
+        private readonly List<long> _worstDurations = new List<long>();
         private long _hooks, _skipped;
         private readonly double _freq;
 
@@ -72,14 +72,13 @@ namespace JawaBench.BridgeTools
 
         private void NoteWorst(long d, int ticksGame)
         {
-            long ms = (long)Ms(d);
             if (_worst.Count >= WorstTicks)
             {
                 int min = 0;
-                for (int i = 1; i < _worstMs.Count; i++) if (_worstMs[i] < _worstMs[min]) min = i;
-                if (_worstMs[min] >= ms) return;
+                for (int i = 1; i < _worstDurations.Count; i++) if (_worstDurations[i] < _worstDurations[min]) min = i;
+                if (_worstDurations[min] >= d) return;
                 _worst.RemoveAt(min);
-                _worstMs.RemoveAt(min);
+                _worstDurations.RemoveAt(min);
             }
             var delta = new long[N];
             for (int i = 0; i < N; i++) delta[i] = _total[i] - _tickBase[i];
@@ -98,7 +97,7 @@ namespace JawaBench.BridgeTools
             }
             sb.Append("}}");
             _worst.Add(sb.ToString());
-            _worstMs.Add(ms);
+            _worstDurations.Add(d);
         }
 
         /// <summary>How far the children exceed their parents (stopwatch ticks): tick vs its direct children, mapPost
@@ -162,7 +161,7 @@ namespace JawaBench.BridgeTools
             Array.Clear(_total, 0, N);
             Array.Clear(_max, 0, N);
             _worst.Clear();
-            _worstMs.Clear();
+            _worstDurations.Clear();
             _hooks = 0;
             _skipped = 0;
         }

@@ -29,14 +29,14 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/pawn_render_nodes",
             Description =
-                "READ ONLY. How one pawn is drawn in the last frame: drawPath (notPreRendered, hidden, cachedAtlas = one quad of " +
-                "the cached frame at bodyPos with the render nodes NOT drawn, or nodes = one draw per render node), the camera's " +
+                "READ ONLY. For one pawn, drawPath is an estimate at the current camera (notPreRendered, hidden, cachedAtlas = one quad of " +
+                "the cached atlas at bodyPos, or nodes = one draw per render node). Also reports the camera's " +
                 "zoom root size (the engine draws a humanlike pawn as cachedAtlas above 18), bodyPos, and for each draw request " +
                 "of the render tree: node label, tag, worker, material (name, id, shader, renderQueue) and the drawn spot (the " +
-                "translation of its matrix: y is its height, larger = nearer the camera). Under cachedAtlas the requests are the " +
-                "last ones built and are not drawn. framesSinceDraw counts frames since the pawn's tweener last placed it " +
+                "translation of its matrix: y is its height, larger = nearer the camera). The requests are from the last frame " +
+                "that built them and can describe a different path from the current estimate. framesSinceDraw counts frames since the pawn's tweener last placed it " +
                 "(PawnTweener.lastDrawFrame); the map's cull pass places EVERY spawned pawn each frame, on screen or not, so a low " +
-                "value does not prove a draw: bodyPos and the requests are from the last frame that drew the pawn, so put the " +
+                "value does not prove a draw: bodyPos comes from the last frame that drew the pawn, so put the " +
                 "camera on the pawn and let a frame pass before the read. A pawn never placed (or teleported since) reads " +
                 "notPreRendered. The requests are read first, as the last frame built them; then the path comes from the engine's " +
                 "own PawnRenderer.ParallelGetPreRenderResults at the last drawn body position, which rebuilds the requests as " +

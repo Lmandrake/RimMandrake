@@ -210,6 +210,13 @@ namespace JawaBench.BridgeTools
                 True(s2.Arm(Prof("clear", "true"), Game, false, 0, AllOk(calls)) == null, "arm refused on a test save");
                 True(calls.Contains(P.ClearSite), "the destructive control was not applied on a test save");
                 True(s2.State[P.ClearSite].Status != P.Refused, "the destructive control refused on a test save");
+                calls.Clear();
+                True(s2.Rearm(new object(), true, 1, AllOk(calls), new List<string>()) != null, "canonical re-arm must refuse");
+                Eq(calls.Count, 0, "canonical re-arm applied controls");
+                Eq(s2.State.Count, s2.P.Controls.Length, "every canonical re-arm refusal is listed");
+                True(s2.State.Values.All(x => x.Status == P.Refused), "canonical re-arm status");
+                True(s2.State[P.ClearSite].Why.Contains("DESTRUCTIVE"), "canonical re-arm names destructive control");
+                True(!s2.L.On && !s2.Armed, "canonical re-arm ends the lease");
             });
 
             Check("attempts_stopped_and_scheduling_switched_off_are_two_numbers", () =>

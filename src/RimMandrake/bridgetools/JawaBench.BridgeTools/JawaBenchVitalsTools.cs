@@ -83,10 +83,11 @@ namespace JawaBench.BridgeTools
                     if (!VT.Armed) return Fail("not armed: arm first (a sample outside an armed window has no history to diff against)");
                     VT.Sample("tool");
                     var ps = VT.Census();
+                    int rowLimit = Math.Max(1, limit);
                     return new
                     {
                         success = true, rollup = VT.LastRollup?.Fields(), count = ps.Count,
-                        pawns = PawnList(ps, Math.Max(1, limit)), truncated = Math.Max(0, ps.Count - limit),
+                        pawns = PawnList(ps, rowLimit), truncated = Math.Max(0, ps.Count - rowLimit),
                         threats = new { structures = VT.ThreatTotal, turrets = VT.ThreatTurrets, spawners = VT.ThreatSpawners, dormant = VT.ThreatDormant },
                         ticksGame = TicksGameSafe(),
                     };
