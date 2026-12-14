@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 OVERLAYS = (("ShallowFloodwater", "top"), ("ThinIce", "top"), ("Substructure", "foundation"))
 
 
-def judge_pair(control, fixed, readback):
+def judge_pair(control, fixed, readback, origin):
     """(code, why) from the control paint, the clearOverlays paint and the read-back ops string."""
     if not isinstance(control, dict) or not isinstance(fixed, dict):
         return 2, "a set_terrain_batch call failed: %r / %r" % (str(control)[:200], str(fixed)[:200])
@@ -30,8 +30,19 @@ def judge_pair(control, fixed, readback):
         return 1, "control: want 3 unread cells naming the overlays, got %s named %s" % (control.get("cellsFailedVerify"), sorted(map(str, named)))
     if fixed.get("success") is not True or fixed.get("cellsFailedVerify") != 0:
         return 1, "clearOverlays paint did not read back: %s" % str(fixed.get("message") or fixed)[:300]
-    if "Soil" not in str(readback) or any(o in str(readback) for o, _ in OVERLAYS):
-        return 1, "get_terrain_batch after the fix reads %r" % str(readback)[:200]
+    from rimbench.terrain import parse_ops
+
+    x0, z0 = origin
+    try:
+        runs = parse_ops(readback or "")
+    except (ValueError, AttributeError):
+        return 2, "could not parse the terrain read-back: %r" % str(readback)[:200]
+    for cell_x in range(x0, x0 + len(OVERLAYS)):
+        terrain = [name for name, x, z, w, h in runs if x <= cell_x < x + w and z <= z0 < z + h]
+        if len(terrain) != 1:
+            return 2, "no unique terrain reading for %d,%d: %s" % (cell_x, z0, terrain)
+        if terrain[0] != "Soil":
+            return 1, "get_terrain_batch reads %s at %d,%d" % (terrain[0], cell_x, z0)
     return 0, "flood, thin ice and Substructure read back Soil with clearOverlays; without it all 3 were named unread"
 
 
@@ -52,10 +63,11 @@ def live():
         c.call("jawa/set_terrain_batch", {"ops": "%s:%d,%d,1,1" % (d, x0 + i, z0), "layer": layer}, check=False)
     control = c.call("jawa/set_terrain_batch", {"ops": "Soil:" + rect}, check=False)
     fixed = c.call("jawa/set_terrain_batch", {"ops": "Soil:" + rect, "clearOverlays": True}, check=False)
-    readback = (c.call("jawa/get_terrain_batch", {"rects": rect}, check=False) or {}).get("ops")
+    read = c.call("jawa/get_terrain_batch", {"rects": rect}, check=False) or {}
+    readback = read.get("ops") if read.get("success") is True else None
     if before:
         c.call("jawa/set_terrain_batch", {"ops": before, "clearOverlays": True}, check=False)
-    code, why = judge_pair(control, fixed, readback)
+    code, why = judge_pair(control, fixed, readback, (x0, z0))
     print(("PASS: " if code == 0 else "FAIL: " if code == 1 else "NO VERDICT: ") + why)
     return code
 

@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
 import proof_exit  # noqa: E402
+import rimbridge_client as rb  # noqa: E402
 
 rows = []
 
@@ -41,7 +42,9 @@ def main():
     def call(tool, check=True, **p):
         try:
             r = S.call(tool, p, check=check) or {}
-        except Exception as e:  # noqa: BLE001 - a refusal may arrive as a transport error; it is the reading
+        except (rb.RimBridgeTransportError, ConnectionError, TimeoutError):
+            raise
+        except Exception as e:  # noqa: BLE001 - a tool refusal can arrive as an exception
             return {"_error": "%s: %s" % (type(e).__name__, e)}
         if isinstance(r, dict) and r.get("content"):
             try:

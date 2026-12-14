@@ -46,7 +46,7 @@ def plan(x0, z0):
     ring = [(x0 + i, z0) for i in range(SIDE)] + [(x0 + i, z0 + SIDE - 1) for i in range(SIDE)] + \
            [(x0, z0 + j) for j in range(1, SIDE - 1)] + [(x0 + SIDE - 1, z0 + j) for j in range(1, SIDE - 1)]
     walls = ";".join("Wall:%d,%d" % p for p in ring)
-    pawns = [(x0 + 3 + 2 * i, z0 + 5 + (i % 2) * 6) for i in range(10)]
+    pawns = [(x0 + 2 + 4 * i, z0 + dz) for dz in (5, 11) for i in range(5)]
     return terrain, walls, pawns
 
 

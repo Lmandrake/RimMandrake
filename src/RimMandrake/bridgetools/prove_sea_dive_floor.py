@@ -77,27 +77,35 @@ def terrain_census(map_id, sx, sz):
 home = call("jawa/map_info")
 home_id, home_tile, home_biome = home.get("mapId") or home.get("uniqueID"), home.get("tile"), home.get("mapBiome")
 print("home map", home_id, "tile", home_tile, "biome", home_biome)
-old_req = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="requireGravEngine").get("value")
-old_bands = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="seaFloorBandsEnabled").get("value")
-print("settings before: requireGravEngine=%s seaFloorBandsEnabled=%s" % (old_req, old_bands))
-if old_bands is None:
-    sys.exit("FAIL: seaFloorBandsEnabled not readable - is the SEA_DIVE_FLOOR_TERRAIN_1 DLL deployed?")
-# BRIDGE_PROOFS_W50_BLIND_LOG_AND_WRONG_MAP: an unchecked set left the hatch gated / bands off and read as a mod FAIL
-for _f, _v in (("requireGravEngine", "false"), ("seaFloorBandsEnabled", "true")):
-    _r = call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=_f, value=_v)
-    if not _r.get("success"):
-        proof_exit.could_not_look("could not set %s=%s: %s" % (_f, _v, json.dumps(_r)[:300]))
+settings_before = {}
+for field in ("requireGravEngine", "seaFloorBandsEnabled"):
+    reply = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+    value = str(reply.get("value")).lower()
+    if reply.get("success") is not True or value not in ("true", "false"):
+        proof_exit.could_not_look("could not read %s: %s" % (field, json.dumps(reply)[:300]))
+    settings_before[field] = value
+print("settings before:", settings_before)
 
-colonists = [p for p in ((lambda r: r.get("pawns") or r.get("results") or [])(call("jawa/list_pawns", faction="player"))) if not p.get("dead") and not p.get("downed")
-             and p.get("intelligence") == "Humanlike"]   # a player-faction pet cannot take EnterPortal
 wanted = sys.argv[1:] or list(SEAS)
 verdicts = {}
+attempted_settings = []
+map_changed = False
 try:
+    for field, value in (("requireGravEngine", "false"), ("seaFloorBandsEnabled", "true")):
+        attempted_settings.append(field)
+        reply = call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value)
+        if not reply.get("success"):
+            proof_exit.could_not_look("could not set %s=%s: %s" % (field, value, json.dumps(reply)[:300]))
+
+    pawns = call("jawa/list_pawns", faction="player")
+    colonists = [p for p in (pawns.get("pawns") or pawns.get("results") or [])
+                 if not p.get("dead") and not p.get("downed") and p.get("intelligence") == "Humanlike"]
     for i, sea in enumerate(wanted):
         biome, expect_terr, expect_plants = SEAS[sea]
         print("\n=== %s (%s)" % (sea, biome))
         if i >= len(colonists):
             verdicts[sea] = "UNMEASURED (no free colonist)"; continue
+        map_changed = True
         call("jawa/set_current_map", mapId=home_id)
         call("jawa/world_tile_set", tiles=str(home_tile), biome=biome); call("jawa/world_commit")
         hm = call("jawa/map_info")
@@ -168,11 +176,13 @@ try:
         else:
             verdicts[sea] = "PASS" + (" (not seen this roll: %s)" % missing_p if missing_p else "")
 finally:
-    call("jawa/set_current_map", mapId=home_id)
-    if home_biome: call("jawa/world_tile_set", tiles=str(home_tile), biome=home_biome); call("jawa/world_commit")
-    if old_req is not None:
-        call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="requireGravEngine", value=str(old_req).lower())
-    call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="seaFloorBandsEnabled", value=str(old_bands).lower())
+    for field in reversed(attempted_settings):
+        call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=settings_before[field])
+    if map_changed:
+        call("jawa/set_current_map", mapId=home_id)
+        if home_biome:
+            call("jawa/world_tile_set", tiles=str(home_tile), biome=home_biome)
+            call("jawa/world_commit")
 
 print("\nVERDICTS:")
 for k, v in verdicts.items():

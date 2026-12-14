@@ -26,8 +26,12 @@ def main():
     a = ap.parse_args()
     c = proof_exit.connect(timeout=600)
 
+    paint = {}
+
     def call(tool, **kw):
         r = c.call(tool, kw, check=False)
+        if tool == C.PAINT and kw.get("clearAreaFirst") and isinstance(r, dict):
+            paint.update(r)
         return r if isinstance(r, dict) else {"success": False, "raw": str(r)[:300]}
     r = call("rimworld/load_game_ready", saveName=a.save)
     if r.get("success") is False:
@@ -53,8 +57,19 @@ def main():
     after = {i: call("jawa/set_player_settings", pawnId=i).get("area") for i in [x["id"] for x in hd["held"]]}
     row("H1 each held pawn reads the hold area back from the game", bool(hd["held"]) and all(v == hd["area"] for v in after.values()), "%d held, %d not: %s" % (len(hd["held"]), len(hd["unbound"]), hd["unbound"]))
     row("H2 the station things are forbidden", hd["forbidden"] >= 1, "forbidden=%s" % hd["forbidden"])
-    pa = call("jawa/paint_area", area=hd["area"], ops="%d,%d,1,1" % (rect[0] + 5, rect[1] + 4), value=False)
-    row("H3 the area leaves the station out (a station cell was never in it)", pa.get("success") is True, str(pa)[:160])
+    # The paint reply verifies each requested exterior cell and reads the total from the area's grid.
+    # If the total equals the verified exterior, the area cannot also include any station cell.
+    margin = 3
+    x, z, w, h = rect
+    x0, z0 = max(0, x - margin), max(0, z - margin)
+    x1, z1 = min(size[0], x + w + margin), min(size[1], z + h + margin)
+    want = size[0] * size[1] - (x1 - x0) * (z1 - z0)
+    exterior = {(cx, cz) for rx, rz, rw, rh in hd["rects"] for cx in range(rx, rx + rw)
+                for cz in range(rz, rz + rh) if not (x0 <= cx < x1 and z0 <= cz < z1)}
+    row("H3 the area leaves the station and margin out",
+        len(exterior) == want and paint.get("success") is True
+        and paint.get("requested") == paint.get("setCount") == paint.get("trueCountNow") == want,
+        "verified %s, total %s, expected %s" % (paint.get("setCount"), paint.get("trueCountNow"), want))
     lines = C.release(call, hd, rect)
     back = {i: call("jawa/set_player_settings", pawnId=i).get("area") for i in after}
     row("H4 the close gives each pawn its own area back", not lines and all(back[i] == before[i] for i in back), "%s %s" % (lines, {i: (before[i], back[i]) for i in back if back[i] != before[i]}))

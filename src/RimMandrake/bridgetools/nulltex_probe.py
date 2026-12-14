@@ -157,7 +157,7 @@ def read_probe(s, action: str = "get", top: int = 5) -> dict:
 
 def live_selftest(s) -> int:
     r = read_probe(s, "selftest")
-    if r.get("installed") is None:
+    if type(r.get("installed")) is not bool:
         print(f"UNMEASURED: the probe answered no selftest reading ({str(r)[:200]})")
         return 2
     print(f"selftest: installed={r.get('installed')} armed={r.get('armed')} captured={r.get('captured')} "
@@ -209,6 +209,9 @@ def live_world(s) -> int:
         print(f"UNMEASURED: no map after the staged world load ({str(info.get('error') or info)[:200]})")
         return 2
     r = read_probe(s, "get", STACKS_READ)
+    if type(r.get("installed")) is not bool:
+        print(f"UNMEASURED: the probe gave no installation reading ({str(r)[:200]})")
+        return 2
     if not r.get("installed"):
         print(f"FAIL A2: probe NOT installed ({r.get('installError') or r.get('error') or r})")
         return 1
@@ -273,6 +276,9 @@ def live(clause: str) -> int:
     out = Path(os.environ.get("NULLTEX_OUT", tempfile.gettempdir())) / "nulltex_probe_live.json"
     out.write_text(json.dumps(r, indent=1))
     print(f"probe reading -> {out}")
+    if type(r.get("installed")) is not bool:
+        print(f"UNMEASURED: the probe gave no installation reading ({str(r)[:200]})")
+        return 2
     if not r.get("installed"):
         print(f"FAIL {clause}: probe NOT installed ({r.get('installError') or r.get('error') or r})")
         return 1

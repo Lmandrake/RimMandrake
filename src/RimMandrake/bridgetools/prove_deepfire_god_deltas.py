@@ -38,7 +38,7 @@ import time
 
 import os  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
-import rimbridge_client as rb  # noqa: E402
+from await_lifecycle import await_lifecycle  # noqa: E402
 import proof_exit  # noqa: E402
 import deepfire_log_check
 
@@ -55,218 +55,220 @@ STATUE = 15.0     # EventMagnitude.Large, godDeltaStatue default
 DIMINISHED = 1.0  # DeepfireGodDeltas.DiminishedMagnitude
 SAT_MIN, SAT_MAX = -100.0, 100.0
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--start", action="store_true")
-ap.add_argument("--x", type=int, default=60)
-ap.add_argument("--z", type=int, default=60)
-args = ap.parse_args()
-X, Z = args.x, args.z
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start", action="store_true")
+    ap.add_argument("--x", type=int, default=60)
+    ap.add_argument("--z", type=int, default=60)
+    args = ap.parse_args()
+    X, Z = args.x, args.z
 
-S = proof_exit.connect(timeout=600.0)
-
-
-def call(t, **p):
-    r = S.call(t, p) or {}
-    if isinstance(r, dict) and r.get("content"):
-        try:
-            r = json.loads(r["content"][0]["text"])
-        except Exception:
-            pass
-    return r
+    S = proof_exit.connect(timeout=600.0)
 
 
-results = []
-unmeasured = []
-
-
-def check(name, ok, detail=""):
-    results.append((name, bool(ok)))
-    print("  %s  %s  %s" % ("PASS" if ok else "FAIL", name, detail))
-
-
-def skip(name, why):
-    unmeasured.append(name)
-    print("  UNMEASURED  %s  (%s)" % (name, why))
-
-
-def near(a, b, tol=0.01):
-    return a is not None and b is not None and abs(a - b) <= tol
-
-
-def find_actions():
-    r = call("rimworld/list_debug_action_children", path="Actions")
-    if not r.get("success", True) and not r.get("children"):
-        proof_exit.could_not_look("debug tree will not enumerate: %s" % json.dumps(r)[:300])
-    for c in r.get("children") or []:
-        label = c.get("label") or ""
-        if label == CATEGORY or (c.get("path") or "").endswith("\\" + CATEGORY):
-            sub = call("rimworld/list_debug_action_children", path=c.get("path"))
-            return {(leaf.get("label") or ""): leaf.get("path") for leaf in sub.get("children") or []}
-    # 1.6 flattens mod categories: the actions sit directly under Actions as "T: GodDeltas: ..."
-    return {(c.get("label") or ""): c.get("path") for c in r.get("children") or []
-            if any(p in (c.get("label") or c.get("path") or "") for p in PREFIXES)}
-
-
-def run(actions, label_part, x, z):
-    path = next((p for l, p in actions.items() if label_part.lower() in l.lower()), None)
-    if not path:
-        proof_exit.could_not_look("no Deepfire debug action matching %r (have: %s)" % (label_part, list(actions)))
-    r = call("rimworld/execute_debug_action", path=path, x=x, z=z)
-    logs = [str(v.get("message") if isinstance(v, dict) else v)
-            for v in ((r.get("effects") or {}).get("logs") or [])]
-    for line in logs:
-        i = line.find(TAG)
-        if i >= 0:
+    def call(t, **p):
+        r = S.call(t, p) or {}
+        if isinstance(r, dict) and r.get("content"):
             try:
-                return json.loads(line[i + len(TAG):].strip())
+                r = json.loads(r["content"][0]["text"])
             except Exception:
                 pass
-    print("    (no tagged line; raw result: %s)" % json.dumps(r)[:400])
-    return None
+        return r
 
 
-def coat_table(ishko_penalty):
-    return {g: (-ishko_penalty if g == "Ishko" else ADORE if g in TRIO else LIKE) for g in GODS}
+    results = []
+    unmeasured = []
 
 
-def statue_table(god):
-    t = {}
-    for g in GODS:
-        if g == god:
-            t[g] = -STATUE if g == "Ishko" else STATUE
-        elif g == "Ishko":
-            t[g] = -ISHKO
-        else:
-            t[g] = LIKE
-    return t
+    def check(name, ok, detail=""):
+        results.append((name, bool(ok)))
+        print("  %s  %s  %s" % ("PASS" if ok else "FAIL", name, detail))
 
 
-def diminished(table):
-    return {g: (DIMINISHED if v > 0 else -DIMINISHED if v < 0 else 0.0) for g, v in table.items()}
+    def skip(name, why):
+        unmeasured.append(name)
+        print("  UNMEASURED  %s  (%s)" % (name, why))
 
 
-def expect_deltas(name, rep, table, deltas_key="deltas"):
-    """table: god -> spec amount (before the multiplier). Asserts every god's change."""
-    if not rep:
-        check(name, False, "no report")
-        return
-    if not rep.get("ninefold"):
-        skip(name, "Ninefold not loaded")
-        return
-    if not rep.get("engineEnabled") or not rep.get("godsReact"):
-        skip(name, "Ninefold engine or Deepfire godsReact is OFF in settings: %s" % json.dumps(rep)[:200])
-        return
-    mult = rep.get("multiplier", 1.0)
-    got = rep.get(deltas_key) or {}
-    bad = []
-    for g in GODS:
-        cell = got.get(g)
-        if cell is None:
-            bad.append("%s missing" % g)
-            continue
-        b = cell.get("b")
-        want = max(SAT_MIN, min(SAT_MAX, b + table.get(g, 0.0) * mult)) - b
-        if not near(cell.get("d"), want):
-            bad.append("%s %+.2f (want %+.2f)" % (g, cell.get("d"), want))
-    check(name, not bad, "; ".join(bad) if bad else "x%.2f" % mult)
+    def near(a, b, tol=0.01):
+        return a is not None and b is not None and abs(a - b) <= tol
 
 
-# ---- setup ----
-if args.start:
-    r = call("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
-    print("start_debug_game_ready:", json.dumps(r)[:300])
-import os as _os
-sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'Utils'))
-from await_lifecycle import await_lifecycle  # noqa: E402
-lc = await_lifecycle(call, "map_ready", 90)
-st = lc.last or {}
-if not lc.ok:
-    print("not Playing:", st.get("programState"), "UNMEASURED:", lc.reason)
-    sys.exit(2)
+    def find_actions():
+        r = call("rimworld/list_debug_action_children", path="Actions")
+        if not r.get("success", True) and not r.get("children"):
+            proof_exit.could_not_look("debug tree will not enumerate: %s" % json.dumps(r)[:300])
+        for c in r.get("children") or []:
+            label = c.get("label") or ""
+            if label == CATEGORY or (c.get("path") or "").endswith("\\" + CATEGORY):
+                sub = call("rimworld/list_debug_action_children", path=c.get("path"))
+                return {(leaf.get("label") or ""): leaf.get("path") for leaf in sub.get("children") or []}
+        # 1.6 flattens mod categories: the actions sit directly under Actions as "T: GodDeltas: ..."
+        return {(c.get("label") or ""): c.get("path") for c in r.get("children") or []
+                if any(p in (c.get("label") or c.get("path") or "") for p in PREFIXES)}
 
-LOG_BASE = deepfire_log_check.baseline(call, ("Ninefold",))  # errors already in the buffer do not count
 
-room = call("jawa/make_empty_room", rect="%d,%d,8,8" % (X - 1, Z - 1),
-            wallDef="Wall", stuffDef="WoodLog", floorDef="WoodPlankFloor")
-print("make_empty_room:", json.dumps(room)[:300])
-if not room.get("success"):
-    sys.exit(2)
+    def run(actions, label_part, x, z):
+        path = next((p for l, p in actions.items() if label_part.lower() in l.lower()), None)
+        if not path:
+            proof_exit.could_not_look("no Deepfire debug action matching %r (have: %s)" % (label_part, list(actions)))
+        r = call("rimworld/execute_debug_action", path=path, x=x, z=z)
+        logs = [str(v.get("message") if isinstance(v, dict) else v)
+                for v in ((r.get("effects") or {}).get("logs") or [])]
+        for line in logs:
+            i = line.find(TAG)
+            if i >= 0:
+                try:
+                    return json.loads(line[i + len(TAG):].strip())
+                except Exception:
+                    pass
+        print("    (no tagged line; raw result: %s)" % json.dumps(r)[:400])
+        return None
 
-actions = find_actions()
-print("Deepfire dev actions:", sorted(actions))
-if not actions:
-    print("no Deepfire dev actions under Actions -- is LuminousPigment (this build) loaded?")
-    sys.exit(2)
 
-# ---- 1-2 wall ----
-print("== 1 first coat, wall ==")
-w = run(actions, "GodDeltas: coat new wall", X, Z + 1)
-print("   ", json.dumps(w)[:600])
-check("wall: 1 coat, not worn, not a statue",
-      w and w.get("coats") == 1 and not w.get("wornClass") and not w.get("statueGod"), json.dumps(w)[:200])
-expect_deltas("wall first coat: Ishko -3, trio +8, other five +3", w, coat_table(ISHKO))
+    def coat_table(ishko_penalty):
+        return {g: (-ishko_penalty if g == "Ishko" else ADORE if g in TRIO else LIKE) for g in GODS}
 
-print("== 2 second coat ==")
-w2 = run(actions, "GodDeltas: second coat", X, Z + 1)
-check("wall: second coat landed (2 coats)", w2 and w2.get("coats") == 2, json.dumps(w2)[:200])
-expect_deltas("second coat: no god moves", w2, {g: 0.0 for g in GODS})
 
-# ---- 3 parka ----
-print("== 3 first coat, parka ==")
-p = run(actions, "GodDeltas: coat new parka", X + 1, Z + 1)
-print("   ", json.dumps(p)[:600])
-check("parka: worn class", p and p.get("wornClass") and p.get("coats") == 1, json.dumps(p)[:200])
-expect_deltas("parka first coat: Ishko -8, trio +8, other five +3", p, coat_table(ADORE))
+    def statue_table(god):
+        t = {}
+        for g in GODS:
+            if g == god:
+                t[g] = -STATUE if g == "Ishko" else STATUE
+            elif g == "Ishko":
+                t[g] = -ISHKO
+            else:
+                t[g] = LIKE
+        return t
 
-# ---- 4-5 idols ----
-print("== 4 idol of Rekko ==")
-ir = run(actions, "GodDeltas: coat idol of Rekko", X + 2, Z + 1)
-print("   ", json.dumps(ir)[:600])
-check("idol: extension read as Rekko", ir and ir.get("statueGod") == "Rekko", json.dumps(ir)[:200])
-expect_deltas("Rekko idol: Rekko +15, Ishko -3, every other god +3", ir, statue_table("Rekko"))
 
-print("== 5 idol of Ishko ==")
-ii = run(actions, "GodDeltas: coat idol of Ishko", X + 3, Z + 1)
-print("   ", json.dumps(ii)[:600])
-check("idol: extension read as Ishko", ii and ii.get("statueGod") == "Ishko", json.dumps(ii)[:200])
-expect_deltas("Ishko idol: Ishko -15, every other god +3", ii, statue_table("Ishko"))
+    def diminished(table):
+        return {g: (DIMINISHED if v > 0 else -DIMINISHED if v < 0 else 0.0) for g, v in table.items()}
 
-# ---- 6 floor ----
-print("== 6 floor cell ==")
-f = run(actions, "GodDeltas: coat floor cell", X + 5, Z + 5)
-print("   ", json.dumps(f)[:600])
-check("floor: cell coated", f and f.get("added"), json.dumps(f)[:200])
-expect_deltas("floor first coat: Ishko -3, trio +8, other five +3", f, coat_table(ISHKO))
 
-# ---- 7 diminish ----
-print("== 7 diminish ==")
-d = run(actions, "GodDeltas: diminish test", X + 5, Z + 2)
-print("   ", json.dumps(d)[:900])
-if d:
-    n = d.get("diminishAfter")
-    check("diminish: diminishAfter+1 events recorded on the wall def", d.get("events") == (n or 0) + 1, json.dumps(d)[:200])
-expect_deltas("diminish: event #diminishAfter still full strength", d, coat_table(ISHKO), "lastFull")
-expect_deltas("diminish: the next event is +-1 per god", d, diminished(coat_table(ISHKO)), "firstDiminished")
+    def expect_deltas(name, rep, table, deltas_key="deltas"):
+        """table: god -> spec amount (before the multiplier). Asserts every god's change."""
+        if not rep:
+            check(name, False, "no report")
+            return
+        if not rep.get("ninefold"):
+            skip(name, "Ninefold not loaded")
+            return
+        if not rep.get("engineEnabled") or not rep.get("godsReact"):
+            skip(name, "Ninefold engine or Deepfire godsReact is OFF in settings: %s" % json.dumps(rep)[:200])
+            return
+        mult = rep.get("multiplier", 1.0)
+        got = rep.get(deltas_key) or {}
+        bad = []
+        for g in GODS:
+            cell = got.get(g)
+            if cell is None:
+                bad.append("%s missing" % g)
+                continue
+            b = cell.get("b")
+            want = max(SAT_MIN, min(SAT_MAX, b + table.get(g, 0.0) * mult)) - b
+            if not near(cell.get("d"), want):
+                bad.append("%s %+.2f (want %+.2f)" % (g, cell.get("d"), want))
+        check(name, not bad, "; ".join(bad) if bad else "x%.2f" % mult)
 
-# ---- 8 sold ----
-print("== 8 sold ==")
-s = run(actions, "GodDeltas: sold deepfire", X, Z)
-print("   ", json.dumps(s)[:600])
-check("sold: prefix and postfix registered on TradeDeal.TryExecute",
-      s and s.get("prefixRegistered") and s.get("postfixRegistered"), json.dumps(s)[:200])
-check("sold: a sold jar and a sold coated sculpture count; sold steel and a bought jar do not",
-      s and s.get("sellsJar") and s.get("sellsCoatedSculpture") and not s.get("sellsSteel") and not s.get("buysJar"),
-      json.dumps(s)[:300])
-expect_deltas("sold: Mob'Unloo +8, nobody else", s, {g: (ADORE if g == "MobUnloo" else 0.0) for g in GODS})
 
-print("== 10 log ==")
-new_errors = deepfire_log_check.new_mod_errors(call, LOG_BASE, ("Ninefold",))
-check("no LuminousPigment/Deepfire/Ninefold Error-type lines logged (new) during the proof", not new_errors, json.dumps(new_errors[:5]))
+    # ---- setup ----
+    if args.start:
+        r = call("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
+        print("start_debug_game_ready:", json.dumps(r)[:300])
+    lc = await_lifecycle(call, "map_ready", 90)
+    st = lc.last or {}
+    if not lc.ok:
+        print("not Playing:", st.get("programState"), "UNMEASURED:", lc.reason)
+        return 2
 
-failed = [n for n, ok in results if not ok]
-print("\n%d/%d passed, %d UNMEASURED" % (len(results) - len(failed), len(results), len(unmeasured)))
-for n in failed:
-    print("  FAILED:", n)
-for n in unmeasured:
-    print("  UNMEASURED:", n)
-sys.exit(1 if failed else 2 if unmeasured else 0)
+    LOG_BASE = deepfire_log_check.baseline(call, ("Ninefold",))  # errors already in the buffer do not count
+
+    room = call("jawa/make_empty_room", rect="%d,%d,8,8" % (X - 1, Z - 1),
+                wallDef="Wall", stuffDef="WoodLog", floorDef="WoodPlankFloor")
+    print("make_empty_room:", json.dumps(room)[:300])
+    if not room.get("success"):
+        return 2
+
+    actions = find_actions()
+    print("Deepfire dev actions:", sorted(actions))
+    if not actions:
+        print("no Deepfire dev actions under Actions -- is LuminousPigment (this build) loaded?")
+        return 2
+
+    # ---- 1-2 wall ----
+    print("== 1 first coat, wall ==")
+    w = run(actions, "GodDeltas: coat new wall", X, Z + 1)
+    print("   ", json.dumps(w)[:600])
+    check("wall: 1 coat, not worn, not a statue",
+          w and w.get("coats") == 1 and not w.get("wornClass") and not w.get("statueGod"), json.dumps(w)[:200])
+    expect_deltas("wall first coat: Ishko -3, trio +8, other five +3", w, coat_table(ISHKO))
+
+    print("== 2 second coat ==")
+    w2 = run(actions, "GodDeltas: second coat", X, Z + 1)
+    check("wall: second coat landed (2 coats)", w2 and w2.get("coats") == 2, json.dumps(w2)[:200])
+    expect_deltas("second coat: no god moves", w2, {g: 0.0 for g in GODS})
+
+    # ---- 3 parka ----
+    print("== 3 first coat, parka ==")
+    p = run(actions, "GodDeltas: coat new parka", X + 1, Z + 1)
+    print("   ", json.dumps(p)[:600])
+    check("parka: worn class", p and p.get("wornClass") and p.get("coats") == 1, json.dumps(p)[:200])
+    expect_deltas("parka first coat: Ishko -8, trio +8, other five +3", p, coat_table(ADORE))
+
+    # ---- 4-5 idols ----
+    print("== 4 idol of Rekko ==")
+    ir = run(actions, "GodDeltas: coat idol of Rekko", X + 2, Z + 1)
+    print("   ", json.dumps(ir)[:600])
+    check("idol: extension read as Rekko", ir and ir.get("statueGod") == "Rekko", json.dumps(ir)[:200])
+    expect_deltas("Rekko idol: Rekko +15, Ishko -3, every other god +3", ir, statue_table("Rekko"))
+
+    print("== 5 idol of Ishko ==")
+    ii = run(actions, "GodDeltas: coat idol of Ishko", X + 3, Z + 1)
+    print("   ", json.dumps(ii)[:600])
+    check("idol: extension read as Ishko", ii and ii.get("statueGod") == "Ishko", json.dumps(ii)[:200])
+    expect_deltas("Ishko idol: Ishko -15, every other god +3", ii, statue_table("Ishko"))
+
+    # ---- 6 floor ----
+    print("== 6 floor cell ==")
+    f = run(actions, "GodDeltas: coat floor cell", X + 5, Z + 5)
+    print("   ", json.dumps(f)[:600])
+    check("floor: cell coated", f and f.get("added"), json.dumps(f)[:200])
+    expect_deltas("floor first coat: Ishko -3, trio +8, other five +3", f, coat_table(ISHKO))
+
+    # ---- 7 diminish ----
+    print("== 7 diminish ==")
+    d = run(actions, "GodDeltas: diminish test", X + 5, Z + 2)
+    print("   ", json.dumps(d)[:900])
+    if d:
+        n = d.get("diminishAfter")
+        check("diminish: diminishAfter+1 events recorded on the wall def", d.get("events") == (n or 0) + 1, json.dumps(d)[:200])
+    expect_deltas("diminish: event #diminishAfter still full strength", d, coat_table(ISHKO), "lastFull")
+    expect_deltas("diminish: the next event is +-1 per god", d, diminished(coat_table(ISHKO)), "firstDiminished")
+
+    # ---- 8 sold ----
+    print("== 8 sold ==")
+    s = run(actions, "GodDeltas: sold deepfire", X, Z)
+    print("   ", json.dumps(s)[:600])
+    check("sold: prefix and postfix registered on TradeDeal.TryExecute",
+          s and s.get("prefixRegistered") and s.get("postfixRegistered"), json.dumps(s)[:200])
+    check("sold: a sold jar and a sold coated sculpture count; sold steel and a bought jar do not",
+          s and s.get("sellsJar") and s.get("sellsCoatedSculpture") and not s.get("sellsSteel") and not s.get("buysJar"),
+          json.dumps(s)[:300])
+    expect_deltas("sold: Mob'Unloo +8, nobody else", s, {g: (ADORE if g == "MobUnloo" else 0.0) for g in GODS})
+
+    print("== 10 log ==")
+    new_errors = deepfire_log_check.new_mod_errors(call, LOG_BASE, ("Ninefold",))
+    check("no LuminousPigment/Deepfire/Ninefold Error-type lines logged (new) during the proof", not new_errors, json.dumps(new_errors[:5]))
+
+    failed = [n for n, ok in results if not ok]
+    print("\n%d/%d passed, %d UNMEASURED" % (len(results) - len(failed), len(results), len(unmeasured)))
+    for n in failed:
+        print("  FAILED:", n)
+    for n in unmeasured:
+        print("  UNMEASURED:", n)
+    return 1 if failed else 2 if unmeasured else 0
+
+
+if __name__ == "__main__":
+    proof_exit.run(main)

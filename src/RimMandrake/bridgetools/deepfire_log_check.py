@@ -61,7 +61,10 @@ def _buffer(call):
         _blind("jawa/drain_log did not return a message list: %s" % str(r)[:300])
     if not isinstance(total, int) or len(msgs) != total or not all(isinstance(m, dict) for m in msgs):
         _blind("jawa/drain_log returned %d row(s) of totalInBuffer=%r: not the whole buffer" % (len(msgs), total))
-    return [(m.get("type"), m.get("text") or "", m.get("repeats") or 1) for m in msgs]
+    for index, row in enumerate(msgs):
+        if row.get("type") not in ("Message", "Warning", "Error") or not isinstance(row.get("text"), str):
+            _blind("log row %d has no readable type or text" % index)
+    return [(m["type"], m["text"], m.get("repeats") or 1) for m in msgs]
 
 
 def _pat(extra):

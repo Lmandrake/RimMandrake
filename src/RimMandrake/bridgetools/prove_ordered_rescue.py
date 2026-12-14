@@ -266,6 +266,8 @@ def run(W, R, canonical_saves):
         bad = None
         if not r5.get("success") or r5.get("given") is not False or r5.get("started"):
             bad = "the giver did not refuse a standing target: %s" % short(r5)
+        elif not str(r5.get("reason") or "").strip():
+            bad = "the giver refused without a reason: %s" % short(r5)
         elif j0 != j1 or "UNREADABLE" in (j0, j1):
             bad = "the doctor's job changed (or could not be read): %s -> %s" % (j0, j1)
         rows.append(("R5 a giver made to refuse (target not downed): given false, nothing started", bad,

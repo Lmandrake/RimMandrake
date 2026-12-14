@@ -37,7 +37,9 @@ def connect():
 def call(tool, **p):
     try:
         r = S[0].call(tool, p, check=False) or {}
-    except Exception as e:  # noqa: BLE001 - a refusal may arrive as a transport error; it is the reading
+    except (rb.RimBridgeTransportError, ConnectionError, TimeoutError):
+        raise
+    except Exception as e:  # noqa: BLE001 - a tool refusal can arrive as an exception
         return {"success": False, "_error": "%s: %s" % (type(e).__name__, e)}
     if isinstance(r, dict) and r.get("content"):
         try:
@@ -193,6 +195,8 @@ def main():
                    lambda: prove_reach_and_caravan(x - 30, z + 20)):
             try:
                 fn()
+            except (rb.RimBridgeTransportError, ConnectionError, TimeoutError):
+                raise
             except Exception as e:  # noqa: BLE001 - a crash in one block is that block's UNMEASURED, the others still run
                 row("block", None, "%s: %s" % (type(e).__name__, e))
     v = [r[1] for r in ROWS]
@@ -201,4 +205,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import proof_exit
+    proof_exit.run(main)

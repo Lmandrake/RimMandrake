@@ -495,7 +495,8 @@ def main(argv=None):
         log("UNMEASURED: the identity could not be read after the session")
         return 2
     if K.key_of(ident1) != K.key_of(ident0):
-        log("NOTE: the certificate key changed during the session: before %s, after %s" % (K.key_of(ident0), K.key_of(ident1)))
+        log("UNMEASURED: the certificate key changed during the session: before %s, after %s" % (K.key_of(ident0), K.key_of(ident1)))
+        return 2
     suite_ms = int((time.time() - t_start) * 1000)
     cert = K.make(ident1, shown, blind, game=a.host, suite_ms=suite_ms, source_sha=source_sha())
     rows = four_rows(cert, results, blind, suite_ms) + [r5]

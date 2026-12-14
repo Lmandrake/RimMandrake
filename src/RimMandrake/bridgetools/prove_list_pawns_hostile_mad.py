@@ -64,7 +64,8 @@ try:
     if before is None:
         print("STAGE the spawned %s %s is not listed" % (KIND, pid))
         sys.exit(2)
-    check("calm wild animal reads hostile=false", before.get("hostile") is False,
+    check("calm wild animal reads hostile=false with no mental state",
+          before.get("hostile") is False and before.get("mentalState") in (None, ""),
           "hostile=%r mentalState=%r" % (before.get("hostile"), before.get("mentalState")))
 
     ms = call("jawa/pawn_mental", pawn=pid, action="start", state="Manhunter")

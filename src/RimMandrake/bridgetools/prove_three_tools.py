@@ -42,7 +42,9 @@ def connect():
 def call(tool, **p):
     try:
         r = S[0].call(tool, p, check=False) or {}
-    except Exception as e:  # noqa: BLE001 - a refusal may arrive as a transport error; it is the reading
+    except (rb.RimBridgeTransportError, ConnectionError, TimeoutError):
+        raise
+    except Exception as e:  # noqa: BLE001 - a tool refusal can arrive as an exception
         return {"success": False, "_error": "%s: %s" % (type(e).__name__, e)}
     if isinstance(r, dict) and r.get("content"):
         try:
@@ -95,9 +97,11 @@ def receipt(out):
     ld = r.get("loaded") or {}
     with open(os.path.join(out, "receipt.json"), "w", encoding="utf-8") as f:
         json.dump(r, f, indent=1)
+    if not r.get("success"):
+        row("receipt.answers", None, r)
+        return None
     mods = ld.get("mods") or []
-    row("receipt.answers", bool(mods) and bool(ld.get("gameKey")) and str(ld.get("listFingerprint", "")).startswith("sha256:")
-        if r.get("success") else None,
+    row("receipt.answers", bool(mods) and bool(ld.get("gameKey")) and str(ld.get("listFingerprint", "")).startswith("sha256:"),
         "game %s, %s mods running, %d of ours, pid %s, %s, companion %s" % (ld.get("gameKey"), ld.get("listCount"), len(mods), ld.get("pid"),
                                                                              ld.get("gameVersion"), (ld.get("companion") or {}).get("srcHash")))
     states = {}
@@ -332,4 +336,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import proof_exit
+    proof_exit.run(main)

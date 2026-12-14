@@ -258,6 +258,9 @@ def main():
 
     for sp, n in (("Normal", 137), ("Ultrafast", 1370)):
         t0 = call("jawa/map_info").get("ticksGame")
+        if type(t0) is not int:
+            row("1 exact stop at " + sp, None, "could not read the baseline tick")
+            return 2
         st, tr = run(pawn=pid, speed=sp, maxTicks=n + 200, until=json.dumps({"cmp": [tick, ">=", t0 + n]}))
         save(a.out, "stop_" + sp, st, tr)
         t1 = call("jawa/map_info").get("ticksGame")

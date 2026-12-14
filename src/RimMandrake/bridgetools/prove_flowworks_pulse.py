@@ -107,16 +107,24 @@ for i, (x, z) in enumerate(strip):
     check("P2 drive %s" % ((x, z),), r.get("success") and r.get("depth") == 1, r)
 for _ in range(4):
     call("jawa/flowworks_excavation_drive", x=deep[0], z=deep[1], deepenLevels=1, setBodyWaterM=-1)
+def read_toggle(field):
+    reply = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+    value = reply.get("value")
+    if reply.get("success") is not True or str(value).lower() not in ("true", "false"):
+        proof_exit.could_not_look("cannot read FlowWorks setting %s: %s" % (field, reply))
+    return value
+
+
 # Refill OFF for the three pulses: the exact oracle models no refill, and refill adds a few dL a pulse to the pond, which
 # the per-dL compare sees (live 2026-11-13 round 4: [3336,3336] against [3334,3333]; validation_v2 reds the same way).
-refill0 = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="refillEnabled")
+refill0 = read_toggle("refillEnabled")
 try:
     call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="refillEnabled", value="False")
     p = call("jawa/flowworks_pulse", count=3, x=strip[0][0], z=strip[0][1], w=4, h=1)
 finally:
-    call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="refillEnabled", value=str(refill0.get("value", True)))
+    call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="refillEnabled", value=str(refill0))
 check("P2 refill restored", str(call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="refillEnabled").get("value"))
-      == str(refill0.get("value")), refill0)
+      == str(refill0), refill0)
 check("P2 pulse call", p.get("success"), p)
 pulses = p.get("pulses") or []
 LV = lambda row: [d // 10000 for d in row["dl"]]   # noqa: E731  whole levels from the one water number (no notch vector since it)
@@ -156,16 +164,16 @@ check("P3 rect == last pulse vector", r.get("success") and pulses and [c["dl"] f
       (r.get("rows"), pulses[-1:] if pulses else None))
 
 # P4 engine OFF refuses
-before = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="depthEngineEnabled")
+before = read_toggle("depthEngineEnabled")
 try:
     call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="depthEngineEnabled", value="False")
     r = call("jawa/flowworks_pulse", count=1)
     check("P4 engine OFF refused", r.get("success") is False and (r.get("details") or {}).get("refused") is True, r)
 finally:
     call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="depthEngineEnabled",
-         value=str(before.get("value", True)))
+         value=str(before))
 after = call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="depthEngineEnabled")
-check("P4 toggle restored", str(after.get("value")) == str(before.get("value")), (before, after))
+check("P4 toggle restored", str(after.get("value")) == str(before), (before, after))
 
 # P5 pit report
 # SUPERDEEP_HOLDER_RETIRE_1: a pit is a D=4 grid cell with no holder Thing, so the report reads the grid.

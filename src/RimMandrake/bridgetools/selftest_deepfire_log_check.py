@@ -121,6 +121,10 @@ case("drain_log empty reply -> blind", nothing, lambda g: setattr(g, "drain_brok
 case("drain_log capped read -> blind", lambda g: [g.log("Message", "a%d" % i) for i in range(10)],
      lambda g: setattr(g, "drain_broken", {"success": True, "totalInBuffer": 10, "messages": []}), "blind")
 
+case("drain_log unreadable row -> blind", nothing,
+     lambda g: (g.log("Error", E1), setattr(g, "drain_broken",
+         {"success": True, "totalInBuffer": 1, "messages": [{}]})), "blind")
+
 
 def periodic(g):
     for i in range(dlc.MAXQ // 2):
