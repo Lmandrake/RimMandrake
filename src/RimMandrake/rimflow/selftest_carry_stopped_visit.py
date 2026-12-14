@@ -563,6 +563,20 @@ def t_a_first_driver_that_had_no_game_is_a_system_failure():
     check((counted, void) == (100_000, 900_000),
           "a-first-driver-that-had-no-game-is-a-system-failure: only the retry's spend counts toward the stage "
           "ceiling (%s counted, %s void)" % (counted, void))
+    kept_st = ek_state()
+    kept_facts = ek_facts(k, box_runs={MD.M.COL["in_game"]: {EK_U: 900_000}})
+    counted_k, void_k = MD.stage_spent(kept_facts, "in_game", kept_st["ingame_auto"], kept_st, both=True)
+    check(EK_U not in MD.void_units(kept_facts, kept_st) and (counted_k, void_k) == (900_000, 0),
+          "a-first-driver-that-had-no-game-is-a-system-failure: a driver that had a game stays on the stage ceiling "
+          "(%s counted, %s void)" % (counted_k, void_k))
+    own_take = {"ArchBig": [{"event": "take", "at": "2026-12-14T10:04:00Z", "seat": "BENCH", "role_unit": EK_U}]}
+    held_own = (MD.no_game_runs([EK_U], read=lambda u: read(), now=EK_NOW,
+                                gates={"holds": lambda rec, a, b: own_take}).get(EK_U) or {})
+    go, row, _ = ek_decide(ek_facts(held_own))
+    check(not held_own.get("why") and go is False and row.get("decision") == "stopped"
+          and "held ArchBig" in str(row.get("why")),
+          "a-first-driver-that-had-no-game-is-a-system-failure: a driver that took a game still stops the mod, "
+          "naming the reading (%s)" % row.get("why"))
     go, row, _ = ek_decide(ek_facts(dict(one, returned=False)))
     check(go is False and row.get("decision") == "launch_retry" and not row.get("need"),
           "a-first-driver-that-had-no-game-is-a-system-failure: an ended driver whose clone is not back waits for its "
