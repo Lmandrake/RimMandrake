@@ -155,7 +155,10 @@ def t_the_sense_reading_walks_few_clones_a_pass():
         check(False, f"the-sense-reading-walks-few-clones-a-pass: pool_reading takes no cached_sizes ({e})")
         return
     n1, walked[:] = len(walked), []
+    free_is(214)
     r2 = sc.pool_reading(risk=False, cached_sizes=True)
+    check(r2["root_free_gb"] == 214 and r2["margin_gb"] == -1 and r2["breach"] == 1,
+          "the-sense-reading-walks-few-clones-a-pass: free space and the floor margin stay live on a warm pass")
     n2, first2, walked[:] = len(walked), list(walked), []
     check(n1 == 10 and n2 == k and r2["gb"] == r1["gb"] == 50.0 and r2["count"] == 10,
           f"the-sense-reading-walks-few-clones-a-pass: first pass walks all 10 ({n1}), the next {k} ({n2}), same bytes")
@@ -341,7 +344,10 @@ def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
         git(base, "clone", "-q", "--shared", str(store), str(lender))
         borrower = root / "warm-borrower"
         git(base, "clone", "-q", "--shared", str(store), str(borrower))
-        (borrower / ".git" / "objects" / "info" / "alternates").write_text(str(lender / ".git" / "objects") + "\n")
+        alternates = borrower / ".git" / "objects" / "info" / "alternates"
+        store_line = str(store / "objects") + "\n"
+        lender_line = str(lender / ".git" / "objects") + "\n"
+        alternates.write_text(lender_line)
         dest = root / "next"
         with patch.dict(os.environ, {"RM_OBJSTORE": str(store)}), patch.object(sc, "pool_root", return_value=root), \
                 patch.object(sc, "pool_state_files", return_value=[]), \
@@ -354,7 +360,26 @@ def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
                   f"pool-reuse-skips-a-clone-that-borrows-another-clone: not handed out: {reused}")
             if dest.exists() and not borrower.exists():     # the red case handed it out: put it back for the next case
                 dest.rename(borrower)
-            (borrower / ".git" / "objects" / "info" / "alternates").write_text(str(store / "objects") + "\n")
+            alternates.write_text(store_line + lender_line)
+            reused = sc.pool_reuse(dest)
+            check(reused is None and borrower.is_dir() and not dest.exists(),
+                  "pool-reuse-skips-a-clone-that-borrows-another-clone: the store line cannot hide a second lender")
+            if dest.exists() and not borrower.exists():
+                dest.rename(borrower)
+            alternates.unlink()
+            alternates.mkdir()  # read_text fails even when run with elevated privileges
+            reused = sc.pool_reuse(dest)
+            check(reused is None and borrower.is_dir() and not dest.exists(),
+                  "pool-reuse-skips-a-clone-that-borrows-another-clone: unreadable alternates refuse reuse")
+            if dest.exists() and not borrower.exists():
+                dest.rename(borrower)
+            alternates.rmdir()
+            reused = sc.pool_reuse(dest)
+            check(reused == dest,
+                  "pool-reuse-skips-a-clone-that-borrows-another-clone: absent alternates allow reuse")
+            if dest.exists() and not borrower.exists():
+                dest.rename(borrower)
+            alternates.write_text(store_line)
             reused = sc.pool_reuse(dest)
             check(reused == dest, f"pool-reuse-skips-a-clone-that-borrows-another-clone: one that borrows the store is: {reused}")
 
