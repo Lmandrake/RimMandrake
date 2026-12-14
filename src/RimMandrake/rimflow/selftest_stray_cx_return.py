@@ -4,14 +4,10 @@
 
 A fake returner and a fake stranded list; nothing outside a temp dir is touched."""
 import importlib.machinery
-import json
 import importlib.util
 import os
-import subprocess
 import sys
-import tempfile
 import types
-from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -24,111 +20,6 @@ def check(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name + (": " + str(detail)[:400] if detail and not ok else ""))
     if not ok:
         FAILS.append(name)
-
-
-def _git(cwd, *a):
-    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
-                   capture_output=True, stdin=subprocess.DEVNULL)
-
-
-def ended_job_retry():
-    """An ended job whose own return kept its clone is returned again when the gate reads clean (2026-12-13: 18 ended
-    Codex clones, about 50 GB, kept because a publish check tree borrowed each at its job's end, waited 24 h for the
-    reaper; RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY)."""
-    if not hasattr(J, "ended_kept"):
-        check("ended jobs: job_clone_return has ended_kept, retry_gate and return_ended", False, "missing")
-        return
-    with tempfile.TemporaryDirectory() as d:
-        root, scratch = Path(d, "jobs"), Path(d, "scratch", "BENCH")
-        scratch.mkdir(parents=True)
-
-        def job(key, status, clone_name, make_clone=True, raw=None):
-            j = root / key
-            j.mkdir(parents=True)
-            c = scratch / clone_name
-            if make_clone:
-                (c / ".git").mkdir(parents=True)
-            text = raw if raw is not None else json.dumps({"clone": str(c), "clone_return": {"status": status, "reason": "r"}})
-            if status is not None:
-                (j / "done.json").write_text(text)
-            return str(c), j
-
-        kept = job("a", "kept", "cx-kept-1")
-        job("b", "freed", "cx-freed-2")
-        job("c", None, "cx-running-3")                      # no done.json: the job has not ended
-        job("d", "kept", "cx-gone-4", make_clone=False)     # the clone is gone already
-        job("e", "kept", "cx-bad-5", raw="{not json")
-        found, said = J.ended_kept(root)
-        check("ended jobs: only an ended job whose return kept a standing clone is found",
-              [(c, j.name) for c, j in found] == [(kept[0], "a")], found)
-        check("ended jobs: an unreadable done.json is said as could not look",
-              len(said) == 1 and "could not look" in said[0] and " e:" in said[0], said)
-
-        calls = []
-
-        def ret(c, j, item=None):
-            calls.append(c)
-            return {"status": "freed"}
-
-        lines = J.return_ended([kept], returner=ret, gate=lambda c, j: None)
-        check("ended jobs: a clean gate returns the clone again", calls == [kept[0]] and "freed" in lines[0], (calls, lines))
-        check("ended jobs: a freed retry leaves its receipt in the job folder",
-              json.loads((kept[1] / "clone_retry.json").read_text()).get("status") == "freed")
-        calls.clear()
-        lines = J.return_ended([kept], returner=ret, gate=lambda c, j: "borrowed by x")
-        check("ended jobs: a gate that says why keeps the clone for the reaper, and says why",
-              calls == [] and "waits for the reaper (borrowed by x)" in lines[0], lines)
-
-        def boom(c, j):
-            raise RuntimeError("git fetch: no network")
-
-        lines = J.return_ended([kept], returner=ret, gate=boom)
-        check("ended jobs: a gate that raises keeps the clone", calls == [] and "could not look" in lines[0], lines)
-        check("ended jobs: nothing ended does nothing", J.return_ended([], returner=ret, gate=lambda c, j: None) == [])
-
-        # The real gate on real repositories: an origin, a clone of it, one fake borrower map.
-        origin = Path(d, "origin")
-        origin.mkdir()
-        _git(origin, "init", "-q", "-b", "main")
-        (origin / "a.txt").write_text("a\n")
-        _git(origin, "add", "a.txt")
-        _git(origin, "commit", "-q", "-m", "a")
-        real = scratch / "cx-real-6"
-        _git(d, "clone", "-q", str(origin), str(real))
-        jobdir = root / "f"
-        jobdir.mkdir()
-
-        class NoBorrows:
-            hold = []
-
-            @staticmethod
-            def of(c):
-                return []
-
-        class Borrowed(NoBorrows):
-            @staticmethod
-            def of(c):
-                return ["/k/rm-treecheck-text borrows objects from it"]
-
-        check("gate: a clean pushed clone of an ended job may go", J.retry_gate(str(real), jobdir, NoBorrows) is None,
-              J.retry_gate(str(real), jobdir, NoBorrows))
-        why = J.retry_gate(str(real), jobdir, Borrowed)
-        check("gate: a borrowed clone waits", bool(why) and "borrows" in why, why)
-        (real / "art.png").write_bytes(b"\x89PNG generated art")
-        why = J.retry_gate(str(real), jobdir, NoBorrows)
-        check("gate: an untracked file with bytes (generated art) waits", bool(why) and "untracked byte" in why, why)
-        (real / "art.png").unlink()
-        (real / "stage.lock").write_bytes(b"")
-        check("gate: a 0-byte lock file holds nothing", J.retry_gate(str(real), jobdir, NoBorrows) is None)
-        (real / "a.txt").write_text("changed\n")
-        why = J.retry_gate(str(real), jobdir, NoBorrows)
-        check("gate: a tracked change waits", bool(why) and "tracked change" in why, why)
-        _git(real, "commit", "-q", "-am", "local only")
-        why = J.retry_gate(str(real), jobdir, NoBorrows)
-        check("gate: a commit not on origin/main waits", bool(why) and "origin/main" in why, why)
-        (origin / "a.txt").write_text("changed\n")       # ./publish lands the same patch under a new hash
-        _git(origin, "commit", "-q", "-am", "landed by publish")
-        check("gate: once that commit's patch is on origin/main the clone may go", J.retry_gate(str(real), jobdir, NoBorrows) is None)
 
 
 def main():
@@ -187,7 +78,6 @@ def main():
     check("default stranded lookup imports scratch_clone without Utils on sys.path",
           default_lines == ["stray cx-good-default: freed"], default_lines)
 
-    ended_job_retry()
     print("selftest_stray_cx_return: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

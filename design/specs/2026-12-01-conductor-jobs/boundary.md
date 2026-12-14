@@ -35,7 +35,7 @@ process, so the runner checks for both before saving and again before removal.
   `dirty_files`); every commit's patch on origin/main after a fetch. Otherwise the clone waits for the reaper's 24 h and the
   sweep says why. Danger: a publish check tree borrows the last publishing clone, so the job-end return was kept and never
   retried; on 2026-12-13 18 ended Codex clones (about 50 GB) held Archmagi under its pool floor. Test:
-  `selftest_stray_cx_return.py`.
+  `selftest_conductor_jobs.py`.
 - **a borrowed directory stays.** With `cwd.txt`, either runner uses that directory and reports it as borrowed.
 - **whole_job_clones_fetch_current_source.** Both runners fetch origin when making a new clone. On December 1,
   both routed canary clones missed the published acceptance test because the local mirror was behind.

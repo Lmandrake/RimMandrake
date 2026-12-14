@@ -372,9 +372,117 @@ def t_gemini_model_txt_admits_listed_claude_and_refuses_unknown():
                 raise AssertionError(f"model.txt admitted {bad!r}")
 
 
+def _ended_git(cwd, *a):
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
+                   capture_output=True, stdin=subprocess.DEVNULL)
+
+
+def t_an_ended_jobs_kept_clone_is_returned_once_clean():
+    """An ended job whose own return kept its clone is returned again when the gate reads clean (2026-12-13: 18 ended
+    Codex clones, about 50 GB, kept because a publish check tree borrowed each at its job's end, waited 24 h for the
+    reaper; RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY)."""
+    import job_clone_return as J
+
+    def check(name, ok, detail=""):
+        assert ok, "%s: %s" % (name, str(detail)[:400])
+
+    with tempfile.TemporaryDirectory() as d:
+        root, scratch = Path(d, "jobs"), Path(d, "scratch", "BENCH")
+        scratch.mkdir(parents=True)
+
+        def job(key, status, clone_name, make_clone=True, raw=None):
+            j = root / key
+            j.mkdir(parents=True)
+            c = scratch / clone_name
+            if make_clone:
+                (c / ".git").mkdir(parents=True)
+            text = raw if raw is not None else json.dumps({"clone": str(c), "clone_return": {"status": status, "reason": "r"}})
+            if status is not None:
+                (j / "done.json").write_text(text)
+            return str(c), j
+
+        kept = job("a", "kept", "cx-kept-1")
+        job("b", "freed", "cx-freed-2")
+        job("c", None, "cx-running-3")                      # no done.json: the job has not ended
+        job("d", "kept", "cx-gone-4", make_clone=False)     # the clone is gone already
+        job("e", "kept", "cx-bad-5", raw="{not json")
+        found, said = J.ended_kept(root)
+        check("ended jobs: only an ended job whose return kept a standing clone is found",
+              [(c, j.name) for c, j in found] == [(kept[0], "a")], found)
+        check("ended jobs: an unreadable done.json is said as could not look",
+              len(said) == 1 and "could not look" in said[0] and " e:" in said[0], said)
+
+        calls = []
+
+        def ret(c, j, item=None):
+            calls.append(c)
+            return {"status": "freed"}
+
+        lines = J.return_ended([kept], returner=ret, gate=lambda c, j: None)
+        check("ended jobs: a clean gate returns the clone again", calls == [kept[0]] and "freed" in lines[0], (calls, lines))
+        check("ended jobs: a freed retry leaves its receipt in the job folder",
+              json.loads((kept[1] / "clone_retry.json").read_text()).get("status") == "freed")
+        calls.clear()
+        lines = J.return_ended([kept], returner=ret, gate=lambda c, j: "borrowed by x")
+        check("ended jobs: a gate that says why keeps the clone for the reaper, and says why",
+              calls == [] and "waits for the reaper (borrowed by x)" in lines[0], lines)
+
+        def boom(c, j):
+            raise RuntimeError("git fetch: no network")
+
+        lines = J.return_ended([kept], returner=ret, gate=boom)
+        check("ended jobs: a gate that raises keeps the clone", calls == [] and "could not look" in lines[0], lines)
+        check("ended jobs: nothing ended does nothing", J.return_ended([], returner=ret, gate=lambda c, j: None) == [])
+
+        # The real gate on real repositories: an origin, a clone of it, one fake borrower map.
+        origin = Path(d, "origin")
+        origin.mkdir()
+        _ended_git(origin, "init", "-q", "-b", "main")
+        (origin / "a.txt").write_text("a\n")
+        _ended_git(origin, "add", "a.txt")
+        _ended_git(origin, "commit", "-q", "-m", "a")
+        real = scratch / "cx-real-6"
+        _ended_git(d, "clone", "-q", str(origin), str(real))
+        jobdir = root / "f"
+        jobdir.mkdir()
+
+        class NoBorrows:
+            hold = []
+
+            @staticmethod
+            def of(c):
+                return []
+
+        class Borrowed(NoBorrows):
+            @staticmethod
+            def of(c):
+                return ["/k/rm-treecheck-text borrows objects from it"]
+
+        check("gate: a clean pushed clone of an ended job may go", J.retry_gate(str(real), jobdir, NoBorrows) is None,
+              J.retry_gate(str(real), jobdir, NoBorrows))
+        why = J.retry_gate(str(real), jobdir, Borrowed)
+        check("gate: a borrowed clone waits", bool(why) and "borrows" in why, why)
+        (real / "art.png").write_bytes(b"\x89PNG generated art")
+        why = J.retry_gate(str(real), jobdir, NoBorrows)
+        check("gate: an untracked file with bytes (generated art) waits", bool(why) and "untracked byte" in why, why)
+        (real / "art.png").unlink()
+        (real / "stage.lock").write_bytes(b"")
+        check("gate: a 0-byte lock file holds nothing", J.retry_gate(str(real), jobdir, NoBorrows) is None)
+        (real / "a.txt").write_text("changed\n")
+        why = J.retry_gate(str(real), jobdir, NoBorrows)
+        check("gate: a tracked change waits", bool(why) and "tracked change" in why, why)
+        _ended_git(real, "commit", "-q", "-am", "local only")
+        why = J.retry_gate(str(real), jobdir, NoBorrows)
+        check("gate: a commit not on origin/main waits", bool(why) and "origin/main" in why, why)
+        (origin / "a.txt").write_text("changed\n")       # ./publish lands the same patch under a new hash
+        _ended_git(origin, "commit", "-q", "-am", "landed by publish")
+        check("gate: once that commit's patch is on origin/main the clone may go", J.retry_gate(str(real), jobdir, NoBorrows) is None)
+
+
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
                  t_job_end_return_survives_hook_cleanup_failure, t_an_object_lender_stays_for_its_borrower,
+                 t_an_ended_jobs_kept_clone_is_returned_once_clean,
                  t_a_job_that_starts_during_preservation_keeps_the_clone,
                  t_codex_substitutes_paths_literally, t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
                  t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,

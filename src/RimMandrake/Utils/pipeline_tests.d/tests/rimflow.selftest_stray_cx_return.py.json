@@ -2,7 +2,6 @@
   "test": "src/RimMandrake/rimflow/selftest_stray_cx_return.py",
   "seconds": 20,
   "inputs": [
-    "src/RimMandrake/rimflow/job_clone_return.py",
-    "src/RimMandrake/Utils/scratch_reap.py"
+    "src/RimMandrake/rimflow/job_clone_return.py"
   ]
 }
