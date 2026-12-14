@@ -77,7 +77,69 @@ def check_partial_calibration(third_reader_rated):
             fails.append(f"{label}: missing ratings should not count as topic disagreement")
 
 
+def check_distance_from_owner():
+    """--truth owner: each reader's distance from the owner's own ratings, on the records both rated; nearest named."""
+    def rating(levels, shares, presence="user_away"):
+        return {"moods": {m: {"level": lv} for m, lv in zip(ag.MOODS, levels)},
+                "work_kind": dict(zip(ag.KINDS, shares)), "presence": {"value": presence}, "topics": []}
+    with tempfile.TemporaryDirectory() as tmp:
+        cal = Path(tmp)
+        (cal / "record.md").write_text("A calibration record.\n", encoding="utf-8")
+        (cal / "draw.json").write_text(json.dumps({"records": [
+            {"id": rid, "path": "record.md"} for rid in ("r1", "r2", "r3")]}), encoding="utf-8")
+        own = {"r1": rating([1, 2, 0, 1], [0, 0, 20, 80, 0, 0], "user_at_keyboard"),
+               "r2": rating([0, 1, 0, 0], [0, 0, 0, 100, 0, 0])}          # r3: the owner could not rate it
+        near = dict(own)
+        far = {"r1": rating([2, 3, 1, 2], [0, 0, 40, 60, 0, 0]), "r2": own["r2"],
+               "r3": rating([3, 3, 3, 3], [100, 0, 0, 0, 0, 0])}       # r3 must not count: no owner rating
+        for reader, rs in (("owner", own), ("near", near), ("far", far)):
+            (cal / reader).mkdir()
+            for rid, r in rs.items():
+                (cal / reader / (rid + ".json")).write_text(json.dumps({"rating": r}), encoding="utf-8")
+        before = (cal / "draw.json").read_text(encoding="utf-8")
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                ag.main(["--cal", tmp, "--repo", tmp, "--readers", "near", "far", "--truth", "owner"])
+        except SystemExit as exc:
+            fails.append("--truth owner: refused (%s)" % exc)
+            return
+        if (cal / "agreement.json").exists():
+            fails.append("--truth owner wrote agreement.json; it must leave the readers' comparison alone")
+        f = cal / "owner" / "distance.json"
+        if not f.exists():
+            fails.append("--truth owner wrote no owner/distance.json")
+            return
+        d = json.loads(f.read_text(encoding="utf-8"))
+        pr = d["per_reader"]
+        if (pr["near"]["records"], pr["far"]["records"]) != (2, 2):
+            fails.append("records compared: %r (want 2 and 2: r3 has no owner rating)" % pr)
+        if (pr["near"]["mood_mean_abs"], pr["far"]["mood_mean_abs"]) != (0.0, 0.5):
+            fails.append("mood distance %r / %r (want 0.0 / 0.5)" % (pr["near"]["mood_mean_abs"], pr["far"]["mood_mean_abs"]))
+        if (pr["near"]["share_points"], pr["far"]["share_points"]) != (0.0, 10.0):
+            fails.append("share distance %r / %r (want 0.0 / 10.0)" % (pr["near"]["share_points"], pr["far"]["share_points"]))
+        if (pr["near"]["presence_same"], pr["far"]["presence_same"]) != (2, 1):
+            fails.append("presence agreement %r / %r (want 2 / 1)" % (pr["near"]["presence_same"], pr["far"]["presence_same"]))
+        if d["nearest"] != {"moods": ["near"], "shares": ["near"], "overall": ["near"]}:
+            fails.append("nearest %r (want near on all three)" % d["nearest"])
+        if "nearest reader: near" not in out.getvalue():
+            fails.append("the printout does not name the nearest reader: %r" % out.getvalue()[-300:])
+        if (cal / "draw.json").read_text(encoding="utf-8") != before:
+            fails.append("--truth owner changed draw.json")
+    with tempfile.TemporaryDirectory() as tmp:                          # no owner ratings at all: a refusal, not zeros
+        cal = Path(tmp)
+        (cal / "draw.json").write_text(json.dumps({"records": [{"id": "r1", "path": "x.md"}]}), encoding="utf-8")
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                ag.main(["--cal", tmp, "--repo", tmp, "--readers", "a", "--truth", "owner"])
+            fails.append("--truth owner with no owner ratings did not refuse")
+        except SystemExit as exc:
+            if exc.code in (0, None):
+                fails.append("--truth owner with no owner ratings exited 0")
+
+
 check_partial_calibration(False)
 check_partial_calibration(True)
+check_distance_from_owner()
 print("FAIL\n - " + "\n - ".join(fails) if fails else "PASS selftest_agreement")
 sys.exit(1 if fails else 0)

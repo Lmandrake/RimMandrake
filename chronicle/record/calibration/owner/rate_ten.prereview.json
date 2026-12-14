@@ -1,0 +1,65 @@
+{
+ "sheet": "rate_ten.html",
+ "looked_by": "judge:claude-opus-5-5",
+ "when": "2026-12-13T16:35:07-08:00",
+ "caught": "a fresh Opus judge, three rounds: the skim view showed program notifications as his words (now folded), a window-kind label hinted at presence (removed), template counters and filters spoke of kept/stripped (replaced), two LONG definitions (one now), a nested-scroll layout and jumping rows (fixed), a share box showing 33.6 but saving 34 (whole numbers now), undo dropping form changes (off), stale key help (trimmed), and records under 2 KB (left out by the pick)",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "2026-10-10-2102-71d8c9eb": {
+   "fp": "d3b5883d38f35d9c",
+   "verdict": "OK",
+   "note": "judge round 3: typed card answers; 4 min skim; form complete"
+  },
+  "2026-10-11-1934-f086ce1a": {
+   "fp": "a60ee3ee223de139",
+   "verdict": "OK",
+   "note": "judge round 2: short; real user turns"
+  },
+  "2026-10-16-0044-cccc4587": {
+   "fp": "0d1c7f9a432dd37f",
+   "verdict": "OK",
+   "note": "judge round 2: LONG; skim view 2,476 px, 28 notifications folded"
+  },
+  "2026-10-24-1458-d38583fe": {
+   "fp": "6110add014e4cc1d",
+   "verdict": "OK",
+   "note": "judge round 3: a program-written review brief; tests the away choice; form complete"
+  },
+  "2026-10-29-0136-b9d00b5a": {
+   "fp": "2a6d34699e0e1045",
+   "verdict": "OK",
+   "note": "judge round 2: 5 task notifications folded"
+  },
+  "2026-11-01-1633-64ad1e4e": {
+   "fp": "f9c045fa6c2337ba",
+   "verdict": "OK",
+   "note": "judge round 2: renders; form complete"
+  },
+  "2026-11-15-1347-93468292": {
+   "fp": "3552874e39a6d7b5",
+   "verdict": "OK",
+   "note": "judge round 2: LONG; renders"
+  },
+  "2026-11-27-0825-f361dc83": {
+   "fp": "1285d625d76d2ede",
+   "verdict": "OK",
+   "note": "judge round 2: renders; form complete"
+  },
+  "2026-12-12-0218-2848cd01": {
+   "fp": "48ce9fb90fd5c72b",
+   "verdict": "OK",
+   "note": "judge round 2: renders; form complete"
+  },
+  "2026-12-13-1729-f453bce0": {
+   "fp": "55f0c722cc79a9a5",
+   "verdict": "OK",
+   "note": "judge round 2: 4 task notifications folded"
+  }
+ },
+ "dropped": []
+}

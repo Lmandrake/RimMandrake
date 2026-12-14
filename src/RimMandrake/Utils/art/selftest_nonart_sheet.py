@@ -98,6 +98,21 @@ def main():
         sp, dp = put("ffar_sheet", good, sub="biome_ffar")
         ok, msg = NA.verify(sp, dp)
         check(not ok and "biome_ffar" in msg, "a biome_ffar sheet cannot be served as non-art")
+        # a row whose TEXT mentions biome_ffar (a conversation record quoting a path) is not an art sheet; a picture
+        # or link that points into biome_ffar still is
+        prose = NA.declare(base.replace("keeps the row ROW_A", "a peer's edit to Transient/biome_ffar/scale.json blocked it", 1))
+        sp, dp = put("prose_sheet", prose)
+        ok, msg = NA.verify(sp, dp)
+        check(ok, "a sheet whose row prose mentions biome_ffar is not refused as art (" + msg[:70] + ")")
+        for name, pic in (("ffar_img", '<img src="../biome_ffar/img/a.png">'), ("ffar_href", '<a href="biome_ffar/x_sheet.html">x</a>'),
+                          ("ffar_css", '<div style="background:url(biome_ffar/img/a.png)"></div>')):
+            sp, dp = put(name, NA.declare(base.replace("</body>", pic + "</body>", 1)))
+            ok, msg = NA.verify(sp, dp)
+            check(not ok and "biome_ffar" in msg, "a sheet whose picture or link points into biome_ffar is refused (" + name + ")")
+        thumb = NA.declare(base.replace('"pic": ""', '"thumb": "Transient/biome_ffar/img/a.png"', 1))
+        sp, dp = put("ffar_thumb", thumb)
+        ok, msg = NA.verify(sp, dp)
+        check(not ok and "biome_ffar" in msg, "a row thumb that points into biome_ffar is refused")
         bad = json.loads(json.dumps(dec))
         bad["decisions"]["NOT_A_ROW"] = {"decision": "x"}
         sp, dp = put("badrow_sheet", good, bad)

@@ -1,0 +1,12 @@
+{
+ "sheetId": "rate_ten",
+ "posture": "rating",
+ "collect": "independent",
+ "decisions": {},
+ "reviewStatus": {
+  "state": "prefill",
+  "by": null,
+  "at": null,
+  "evidence": "built empty by owner_sheet.py build; blind, nothing pre-filled"
+ }
+}

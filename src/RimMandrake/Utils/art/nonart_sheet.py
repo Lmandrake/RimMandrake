@@ -60,6 +60,16 @@ def _check_sheet(sheet: Path, decisions: Path):
     return mod.check(str(sheet), str(decisions))
 
 
+# A picture, link or row thumb that points into biome_ffar/ (where art sheets and their images live). Only these: a row
+# whose prose quotes a biome_ffar path (a conversation record) shows no art, and was refused before 2026-12-13.
+FFAR_REF_RE = re.compile(r"""(?:\b(?:src|href|srcset|poster|data)\s*=\s*["']?|url\(\s*["']?|"(?:thumb|img|src|pic|image|href)"\s*:\s*")"""
+                         r"""[^"'\s)>]*biome_ffar""", re.I)
+
+
+def points_into_ffar(html: str) -> bool:
+    return bool(FFAR_REF_RE.search(html))
+
+
 def verify(sheet: Path, decisions: Path) -> tuple[bool, str]:
     """(ok, message). Every failure names what is wrong; ok means serve_gated may start the server."""
     html = sheet.read_text()
@@ -67,7 +77,7 @@ def verify(sheet: Path, decisions: Path) -> tuple[bool, str]:
         return False, "no <meta name=\"sheet-kind\" content=\"non-art\"> declaration"
     if SG.STAMP_RE.search(html):
         return False, "carries a scaled-review-gate stamp, so it is an art sheet; it is served by its stamp, not as non-art"
-    if "biome_ffar" in str(sheet.resolve()).replace("\\", "/") or "biome_ffar" in html:
+    if "biome_ffar" in str(sheet.resolve()).replace("\\", "/") or points_into_ffar(html):
         return False, "is under or points into biome_ffar/, so it is a biome art sheet and needs the gate stamp"
     import game_art
     c = game_art.classify(html, sheet)

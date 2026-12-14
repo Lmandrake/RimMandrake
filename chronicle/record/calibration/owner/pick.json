@@ -1,0 +1,119 @@
+{
+ "seed": 20261213,
+ "size": 10,
+ "left_out_seen_rated": [
+  "2026-10-13-1146-7444c21a",
+  "2026-10-22-0110-d849aa29",
+  "2026-10-27-1101-92c3b62f",
+  "2026-11-08-0057-4328bc3d",
+  "2026-11-17-1113-3a2d0efd",
+  "2026-11-17-1939-66d4b383",
+  "2026-11-20-0401-c781327c",
+  "2026-12-12-2242-96045c59"
+ ],
+ "rule": "one record per two-week span where the readers differ, then one more from four random spans; at most 2 long (the draw's long third); none under 2000 bytes; records shown rated on PICK_A_READER.md left out",
+ "readers_differ_on": 10,
+ "records": [
+  {
+   "id": "2026-10-10-2102-71d8c9eb",
+   "path": "conversations/2026-10-10-2102-71d8c9eb.md",
+   "span": 5,
+   "began": "2026-10-10T14:02:48.622000-07:00",
+   "kind": "interactive",
+   "length": "medium",
+   "bytes": 22238,
+   "differ": true
+  },
+  {
+   "id": "2026-10-11-1934-f086ce1a",
+   "path": "conversations/2026-10-11-1934-f086ce1a.md",
+   "span": 5,
+   "began": "2026-10-11T12:34:27.823000-07:00",
+   "kind": "interactive",
+   "length": "short",
+   "bytes": 3368,
+   "differ": true
+  },
+  {
+   "id": "2026-10-16-0044-cccc4587",
+   "path": "conversations/2026-10-16-0044-cccc4587.md",
+   "span": 6,
+   "began": "2026-10-15T17:44:34.774000-07:00",
+   "kind": "interactive",
+   "length": "long",
+   "bytes": 158421,
+   "differ": true
+  },
+  {
+   "id": "2026-10-24-1458-d38583fe",
+   "path": "conversations/2026-10-24-1458-d38583fe.md",
+   "span": 6,
+   "began": "2026-10-24T07:58:14.226000-07:00",
+   "kind": "launched_brief",
+   "length": "short",
+   "bytes": 6040,
+   "differ": true
+  },
+  {
+   "id": "2026-10-29-0136-b9d00b5a",
+   "path": "conversations/2026-10-29-0136-b9d00b5a.md",
+   "span": 7,
+   "began": "2026-10-28T18:36:12.396000-07:00",
+   "kind": "seat_wake",
+   "length": "medium",
+   "bytes": 13812,
+   "differ": true
+  },
+  {
+   "id": "2026-11-01-1633-64ad1e4e",
+   "path": "conversations/2026-11-01-1633-64ad1e4e.md",
+   "span": 7,
+   "began": "2026-11-01T08:33:53.599000-08:00",
+   "kind": "launched_brief",
+   "length": "short",
+   "bytes": 4632,
+   "differ": true
+  },
+  {
+   "id": "2026-11-15-1347-93468292",
+   "path": "conversations/2026-11-15-1347-93468292.md",
+   "span": 8,
+   "began": "2026-11-15T05:47:03.920000-08:00",
+   "kind": "dispatcher_run",
+   "length": "long",
+   "bytes": 53451,
+   "differ": true
+  },
+  {
+   "id": "2026-11-27-0825-f361dc83",
+   "path": "conversations/2026-11-27-0825-f361dc83.md",
+   "span": 9,
+   "began": "2026-11-27T00:25:13.901000-08:00",
+   "kind": "launched_brief",
+   "length": "short",
+   "bytes": 7422,
+   "differ": true
+  },
+  {
+   "id": "2026-12-12-0218-2848cd01",
+   "path": "conversations/2026-12-12-0218-2848cd01.md",
+   "span": 10,
+   "began": "2026-12-11T18:18:23.234000-08:00",
+   "kind": "launched_brief",
+   "length": "medium",
+   "bytes": 20612,
+   "differ": true
+  },
+  {
+   "id": "2026-12-13-1729-f453bce0",
+   "path": "conversations/2026-12-13-1729-f453bce0.md",
+   "span": 10,
+   "began": "2026-12-13T09:29:14.132000-08:00",
+   "kind": "seat_wake",
+   "length": "short",
+   "bytes": 8902,
+   "differ": true
+  }
+ ],
+ "made_by": "chronicle/tools/owner_sheet.py pick --seed 20261213"
+}

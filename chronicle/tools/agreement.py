@@ -13,6 +13,18 @@ Writes <cal>/agreement.json and prints a table. Per field:
                      matters here: most records sit at 0 or 1 on most moods, so raw agreement is high by chance alone.
 Topics get word overlap (Jaccard of their word sets), which has no chance correction.
 It also checks every quote against its record: found at its line (within 2 lines), found elsewhere, or not found.
+
+  python3 chronicle/tools/agreement.py --cal chronicle/record/calibration --readers sonnet gpt gemini --truth owner
+
+With --truth <rater>, it does not compare the readers with each other; it measures each reader's distance from that
+rater's own ratings (<cal>/<rater>/<record>.json, the readers' shape), on the records both rated, writes
+<cal>/<rater>/distance.json and prints the nearest reader. For --truth owner it first exports the owner's sheet
+(owner_sheet.py export), so the files are his latest saved ratings. The distances:
+  moods    the mean absolute level difference over the four moods (0 = the same levels, 3 = opposite ends)
+  shares   the work put in a different kind: half the sum of the absolute share differences (0 to 100 points)
+  presence how many records got the same presence value
+  overall  the mean of moods/3 and shares/100, so that both count the same (0 = identical, 1 = opposite)
+A reader at the lowest value is the nearest; equal values are a tie and every tied reader is named.
 """
 import argparse
 import collections
@@ -101,13 +113,87 @@ def ratio(total, count, digits):
     return round(total / count, digits) if count else None
 
 
+def lowest(scores):
+    """{reader: value or None} -> the readers at the lowest value (a tie names every one); [] when none measured."""
+    have = {k: v for k, v in scores.items() if v is not None}
+    if not have:
+        return []
+    low = min(have.values())
+    return sorted(k for k, v in have.items() if v == low)
+
+
+def distance(cal, ids, readers, truth):
+    """Each reader's distance from the truth rater's ratings, on the records both rated. See the module doc."""
+    def load(who, rid):
+        f = os.path.join(cal, who, rid + ".json")
+        return (json.load(open(f, encoding="utf-8")).get("rating") if os.path.exists(f) else None)
+    own = {rid: load(truth, rid) for rid in ids}
+    own = {rid: r for rid, r in own.items() if r}
+    out = {"truth": truth, "truth_rated": len(own), "per_reader": {}, "nearest": {}}
+    for rd in readers:
+        mood_by = collections.defaultdict(list)
+        mood, share, pres = [], [], 0
+        for rid, o in own.items():
+            r = load(rd, rid)
+            if not r:
+                continue
+            gaps = [abs(r["moods"][m]["level"] - o["moods"][m]["level"]) for m in MOODS]
+            for m, g in zip(MOODS, gaps):
+                mood_by[m].append(g)
+            mood.append(sum(gaps) / len(gaps))
+            share.append(sum(abs(int(r["work_kind"].get(k, 0) or 0) - int(o["work_kind"].get(k, 0) or 0))
+                             for k in KINDS) / 2.0)
+            pres += (r.get("presence") or {}).get("value") == (o.get("presence") or {}).get("value")
+        md, sh = ratio(sum(mood), len(mood), 2), ratio(sum(share), len(share), 1)
+        out["per_reader"][rd] = {
+            "records": len(mood), "mood_mean_abs": md, "share_points": sh, "presence_same": pres,
+            "mood_by": {m: ratio(sum(v), len(v), 2) for m, v in mood_by.items()},
+            "overall": round((md / 3.0 + sh / 100.0) / 2.0, 3) if mood else None}
+    for key, field in (("moods", "mood_mean_abs"), ("shares", "share_points"), ("overall", "overall")):
+        out["nearest"][key] = lowest({rd: v[field] for rd, v in out["per_reader"].items()})
+    return out
+
+
+def main_truth(a, ids):
+    if a.truth == "owner":
+        import owner_sheet
+        dec = os.path.join(a.cal, "owner", owner_sheet.SHEET + ".decisions.json")
+        if os.path.exists(dec):
+            print(owner_sheet.export(dec, os.path.join(a.cal, "owner")))
+    d = distance(a.cal, ids, a.readers, a.truth)
+    if not d["truth_rated"]:
+        raise SystemExit("REFUSED: %s has rated none of the %d records (no %s/<record>.json with a rating); "
+                         "there is nothing to measure the readers against" % (a.truth, len(ids),
+                                                                              os.path.join(a.cal, a.truth)))
+    d["made_by"] = "chronicle/tools/agreement.py --readers %s --truth %s" % (" ".join(a.readers), a.truth)
+    with open(os.path.join(a.cal, a.truth, "distance.json"), "w", encoding="utf-8") as fh:
+        json.dump(d, fh, indent=1)
+        fh.write("\n")
+    print("distance from %s's own ratings (%d records rated by %s; lower is nearer)" % (a.truth, d["truth_rated"],
+                                                                                      a.truth))
+    print("%-10s %8s %12s %14s %10s %9s" % ("reader", "records", "moods 0-3", "shares points", "presence", "overall"))
+    for rd, v in d["per_reader"].items():
+        print("%-10s %8d %12s %14s %10s %9s" % (rd, v["records"], v["mood_mean_abs"], v["share_points"],
+                                              "%d/%d" % (v["presence_same"], v["records"]), v["overall"]))
+    for key in ("moods", "shares"):
+        print("nearest on %s: %s" % (key, " = ".join(d["nearest"][key]) or "UNMEASURED (no reader rated these records)"))
+    best = d["nearest"]["overall"]
+    print("nearest reader: %s%s" % (" = ".join(best) or "UNMEASURED", " (a tie)" if len(best) > 1 else ""))
+    if d["truth_rated"] < 10:
+        print("note: only %d records rated; one record more or less can change the order" % d["truth_rated"])
+    return d
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cal", required=True)
     ap.add_argument("--readers", nargs="+", required=True)
     ap.add_argument("--repo", default=".")
+    ap.add_argument("--truth", help="measure each reader against this rater (e.g. owner) instead of each other")
     a = ap.parse_args(argv)
     draw = json.load(open(os.path.join(a.cal, "draw.json")))
+    if a.truth:
+        return main_truth(a, [r["id"] for r in draw["records"]])
     ids = [r["id"] for r in draw["records"]]
     paths = {r["id"]: r["path"] for r in draw["records"]}
     R = {}
