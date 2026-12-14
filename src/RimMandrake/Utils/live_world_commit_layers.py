@@ -89,18 +89,18 @@ def main(argv):
             if commit:
                 done = s.call("jawa/world_commit") or {}
                 if done.get("success") is not True:
-                    print("COULD NOT LOOK: jawa/world_commit did not succeed: %s" % str(done)[:300])
+                    print("COULD NOT LOOK: jawa/world_commit did not succeed: %s" % (done,))
                     return 2
             shown = s.call("jawa/world_view", show=True, altitude=1100, northUp=True) or {}
             if shown.get("success") is not True:
-                print("COULD NOT LOOK: the world view was not shown: %s" % str(shown)[:200])
+                print("COULD NOT LOOK: the world view was not shown: %s" % (shown,))
                 return 2
             time.sleep(seconds)
             lg = s.call("rimbridge/list_logs", afterSequence=base, limit=1000, minimumLevel="error") or {}
             s.call("jawa/world_view", show=False)
             logs = lg.get("logs")
             if not isinstance(logs, list):
-                print("COULD NOT LOOK: the log journal gave no list: %s" % str(lg)[:200])
+                print("COULD NOT LOOK: the log journal gave no list: %s" % (lg,))
                 return 2
             bad = layer_errors(x.get("Message", "") for x in logs)
     except A.CouldNotLook as e:
