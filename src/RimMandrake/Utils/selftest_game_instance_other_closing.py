@@ -71,6 +71,12 @@ def main():
     check(got[-1][0] == "blind", "a reused pid (a new creation time) is not given the old process's owner (got %s)" % got)
     got = reads(["43380||s1|%s\n" % C_CMD, "43380||s1|\n"])
     check(got[-1][0] == "blind", "a process with no creation time is not matched by pid alone (got %s)" % got)
+    got = reads(["43380|1796339000000|s1|%s\n" % C_CMD, "", "43380|1796339000000|s1|\n"],
+                lambda: (G.pids("a"), dict(G._SEEN)))
+    check(got[0] == ("no", ([], {(43380, "1796339000000"): "c"}))
+          and got[1] == ("no", ([], {}))
+          and got[2][0] == "blind",
+          "_SEEN holds only the games of the newest list and forgets a process once it leaves (got %s)" % got)
     print("%s selftest_game_instance_other_closing: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 
