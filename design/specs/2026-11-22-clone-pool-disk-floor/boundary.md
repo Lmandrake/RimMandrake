@@ -75,5 +75,12 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
   about 19 min for each launch (about 9 s for each `git cherry`). Archmagi's `list_dispatch` tick ran these launches over
   ssh, one after another: one tick took 1 h 38 min, and the deadman read `ticks.jsonl` as 5260 s old. After the fix,
   the same check on the same clone took 0.3 s.
+- **pool-reuse-skips-a-clone-that-borrows-another-clone.** `pool_reuse` gives only a clone whose every alternates line
+  names the store's objects, or a clone with no alternates (`borrows_only_store`). A clone that borrows another clone's
+  objects is skipped, because those objects go when that clone's run returns and the clone is removed. An unreadable
+  alternates file is skipped too. Measured 2026-12-13 on SteveDesktop: the reused clone of Pyrelands visit 4 borrowed
+  the objects of another run's clone (`RIMMANDRAKE_BRIDGE_REVIEW_COMPANION_PART_FIX_FALSE_SUCCESS_IN.det`); that clone
+  was removed four minutes after the launch, and every git command in the run read "bad object HEAD". The writer of that
+  alternates line is not known.
 
 Later lists beside this page: `polish.md`.

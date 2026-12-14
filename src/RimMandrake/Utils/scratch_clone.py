@@ -1498,6 +1498,21 @@ def pool_admit(dest: Path, reading: dict | None = None) -> str | None:
     return None
 
 
+def borrows_only_store(c: Path) -> bool:
+    """True when every alternates line of the clone names the store's objects (or it has none: its objects are its own).
+    A clone that borrows another pool clone loses objects when that lender is returned and removed: a reused SteveDesktop
+    clone read "bad object HEAD" (Pyrelands visit 4, 2026-12-13). An unreadable alternates file reads False."""
+    alt = Path(c) / ".git" / "objects" / "info" / "alternates"
+    try:
+        lines = [ln.strip() for ln in alt.read_text().splitlines()]
+    except FileNotFoundError:
+        return True
+    except OSError:
+        return False
+    st = os.path.realpath(store_path() / "objects")
+    return all(os.path.realpath(ln) == st for ln in lines if ln and not ln.startswith("#"))
+
+
 def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
     """Reuse before create: an idle, fully pushed, unowned pool clone is renamed to dest and brought level with origin.
     `fetch` asks origin itself, as `clone --fetch` does: the store is seeded from the mirror, which lags origin, and a
@@ -1524,6 +1539,8 @@ def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
             continue
         idle_ok = c.name.startswith(POOL_WARM) or clone_idle_s(c) >= POOL_IDLE_S
         if not idle_ok or clone_in_use(c) or clone_unpushed(c, strict=True):   # reuse resets to main: no commit may be dropped
+            continue
+        if not borrows_only_store(c):   # its objects live in a clone that is removed when its run returns
             continue
         try:
             os.rename(c, dest)

@@ -327,6 +327,38 @@ def t_reuse_ignores_archive_tags():
               "reuse-ignores-archive-tags: a detached HEAD's commit no remote holds still blocks a reuse")
 
 
+def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
+    """A pool clone whose alternates name another pool clone's objects, not the store, is never handed out: when that
+    lender is returned and removed, the borrower reads "bad object HEAD" (Pyrelands visit 4 on SteveDesktop,
+    2026-12-13: a reused clone named RIMMANDRAKE_BRIDGE_REVIEW_COMPANION_PART_FIX_FALSE_SUCCESS_IN.det)."""
+    with tempfile.TemporaryDirectory(prefix="pool_lender_") as tmp:
+        base = Path(tmp)
+        store = base / "store.git"
+        git(base, "init", "-q", "--bare", "-b", "main", str(store))
+        root = base / "pool"
+        root.mkdir()
+        lender = root / "LENDER.det"
+        git(base, "clone", "-q", "--shared", str(store), str(lender))
+        borrower = root / "warm-borrower"
+        git(base, "clone", "-q", "--shared", str(store), str(borrower))
+        (borrower / ".git" / "objects" / "info" / "alternates").write_text(str(lender / ".git" / "objects") + "\n")
+        dest = root / "next"
+        with patch.dict(os.environ, {"RM_OBJSTORE": str(store)}), patch.object(sc, "pool_root", return_value=root), \
+                patch.object(sc, "pool_state_files", return_value=[]), \
+                patch.object(sc, "clone_idle_s", return_value=0), \
+                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
+                patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "shed"), \
+                patch.object(sc, "set_identity"):
+            reused = sc.pool_reuse(dest)
+            check(reused is None and borrower.is_dir() and not dest.exists(),
+                  f"pool-reuse-skips-a-clone-that-borrows-another-clone: not handed out: {reused}")
+            if dest.exists() and not borrower.exists():     # the red case handed it out: put it back for the next case
+                dest.rename(borrower)
+            (borrower / ".git" / "objects" / "info" / "alternates").write_text(str(store / "objects") + "\n")
+            reused = sc.pool_reuse(dest)
+            check(reused == dest, f"pool-reuse-skips-a-clone-that-borrows-another-clone: one that borrows the store is: {reused}")
+
+
 def main() -> int:
     for t in (t_a_pool_of_normal_clones_with_free_disk_is_admitted, t_a_near_full_disk_refuses_a_new_clone,
               t_the_clone_count_limit_still_refuses, t_the_floor_is_the_disk_low_line,
@@ -334,7 +366,7 @@ def main() -> int:
               t_a_reading_under_the_floor_is_a_breach,
               t_a_reused_clone_sheds_what_the_last_run_left, t_pool_reuse_sheds_the_clone,
               t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path,
-              t_reuse_ignores_archive_tags):
+              t_reuse_ignores_archive_tags, t_pool_reuse_skips_a_clone_that_borrows_another_clone):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises is a red, named
