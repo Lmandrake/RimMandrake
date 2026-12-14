@@ -59,8 +59,16 @@ GRAIN_UNREAD = "stages, acts and reads inside one pipeline command; what it does
 INTERPRETERS = ("python3", "python", "python.exe", "py")
 PLACEHOLDER_RE = re.compile(r"<(free[ -]game|game|G|Game)>")
 REMOTE = {"archmagi": "mandrake@stevedesktop-wsl", "stevedesktop": "mandrake@archmagi-wsl"}
-REMOTE_DIRS = ("/mnt/d/ClaudeWork/rimmandrake/instances/*/Saves",
-               "/mnt/c/Users/*/AppData/LocalLow/'Ludeon Studios'/'RimWorld by Ludeon Studios'/Saves")
+
+
+def remote_dirs():
+    """-> the shell globs of the other machine's Saves folders: its named games' (the instances root, the same path on
+    both machines) and its first game's (this machine's Saves path from game_paths, with any Windows user)."""
+    import game_paths
+    saves = re.sub(r"^(/mnt/[a-z]/Users/)[^/]+/", r"\1*/", game_paths.win_to_wsl(game_paths.SAVES))
+    head, _, tail = saves.partition("/Users/*/")
+    return ("/mnt/d/ClaudeWork/rimmandrake/instances/*/Saves",
+            head + "/Users/*/" + "/".join(shlex.quote(x) for x in tail.split("/")))
 LS_OK = "SITTING-LS-OK"
 
 
@@ -284,7 +292,7 @@ def remote_listing(run=subprocess.run):
     if not host:
         return [], "no other machine is known from %s" % game_names.machine()
     script = "for d in %s; do [ -d \"$d\" ] && ls \"$d\" | grep '\\.rws$' | sed \"s|^|$d/|\"; done; echo %s" % (
-        " ".join(REMOTE_DIRS), LS_OK)
+        " ".join(remote_dirs()), LS_OK)
     try:
         # budget: danger=an ssh that never answers holds `list`; longest=1.4 s (Archmagi to SteveDesktop, 2026-12-14)
         r = run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, script], capture_output=True, text=True,
