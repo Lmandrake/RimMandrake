@@ -292,6 +292,7 @@ namespace JawaBench.BridgeTools
             public readonly Dictionary<string, List<string>> Ids = new Dictionary<string, List<string>>(StringComparer.Ordinal);
             public readonly Dictionary<string, ActRec> Acts = new Dictionary<string, ActRec>(StringComparer.Ordinal);
             public readonly Dictionary<string, RunRec> Runs = new Dictionary<string, RunRec>(StringComparer.Ordinal);
+            public readonly HashSet<string> UntriedRunActIds = new HashSet<string>(StringComparer.Ordinal);
             public RunRec Last;
             public string OpenAct;
         }
@@ -482,6 +483,7 @@ namespace JawaBench.BridgeTools
                     ActRec known;
                     if (inCall.TryGetValue(a.Id, out canon) ? canon != a.Canon : Cur.Acts.TryGetValue(a.Id, out known) && known.Canon != a.Canon)
                         return Refusal("REQUEST_CONFLICT", "id '" + a.Id + "' has other arguments than the first time", "never reuse an id");
+                    if (Cur.UntriedRunActIds.Contains(a.Id)) return Refusal("REQUEST_CONFLICT", "id '" + a.Id + "' is reserved by a run", "never reuse an id");
                     if (Cur.Runs.ContainsKey(a.Id)) return Refusal("REQUEST_CONFLICT", "id '" + a.Id + "' is the id of a run", "never reuse an id");
                     inCall[a.Id] = a.Canon;
                     if (Cur.Acts.ContainsKey(a.Id)) continue;
@@ -508,6 +510,7 @@ namespace JawaBench.BridgeTools
                 };
                 Row(phase, "act_end", "\"id\":" + S(a.Id) + ",\"state\":" + S(o.State) + ",\"error\":" + S(o.Error) + ",\"frame\":" + _h.Frame());
                 Cur.Acts[a.Id] = new ActRec { Canon = a.Canon, Reply = r };
+                Cur.UntriedRunActIds.Remove(a.Id);
                 Cur.OpenAct = null;
                 return r;
             }
@@ -570,7 +573,7 @@ namespace JawaBench.BridgeTools
                     again["replayed"] = true;
                     return again;
                 }
-                if (Cur.Acts.ContainsKey(request)) return Refusal("REQUEST_CONFLICT", "request '" + request + "' is the id of an act", "never reuse an id");
+                if (Cur.Acts.ContainsKey(request) || Cur.UntriedRunActIds.Contains(request)) return Refusal("REQUEST_CONFLICT", "request '" + request + "' is the id of an act", "never reuse an id");
                 if (RunLive) return Refusal("RUN_ACTIVE", "run " + Cur.Last.Run.Id + " is " + Cur.Last.Run.Stage, "read its status, then cancel it");
                 if (!_h.Paused()) return Refusal("GAME_RUNNING", "the game is not paused", "something else started the clock: read the session's state");
                 string why = _h.RefuseRun();
@@ -600,6 +603,7 @@ namespace JawaBench.BridgeTools
                 var groups = new Dictionary<string, object>();
                 foreach (var kv in Cur.Ids) { var l = new List<object>(); foreach (var x in kv.Value) l.Add(x); groups[kv.Key] = l; }
                 var rec = new RunRec { Request = request, Canon = canon, Run = run, Acts = new List<HandAct>(acts), Groups = groups };
+                Cur.UntriedRunActIds.UnionWith(ids);
                 Cur.Runs[request] = rec;
                 Cur.Last = rec;
                 if (armed != null) armed(run);

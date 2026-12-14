@@ -135,8 +135,12 @@ namespace JawaBench.BridgeTools
         public bool Paused() { return PausedNow; }
         public string RefuseAct(string tool, Dictionary<string, object> args) { return tool.StartsWith("jawa/") ? null : "UNKNOWN_TOOL: " + tool; }
         public string RefuseRun() { return RefuseRunWhy; }
+        public Func<string, int, string, bool> BindOverride;
+        public Action<string> UnbindOverride;
+
         public bool Bind(string alias, int member, string id)
         {
+            if (BindOverride != null) return BindOverride(alias, member, id);
             if (!Things.ContainsKey(id)) return false;
             if (alias == null) return true;
             Creature[] a;
@@ -146,7 +150,11 @@ namespace JawaBench.BridgeTools
             a[n] = Things[id];
             return true;
         }
-        public void Unbind(string alias) { Bound.Remove(alias); }
+        public void Unbind(string alias)
+        {
+            if (UnbindOverride != null) UnbindOverride(alias);
+            else Bound.Remove(alias);
+        }
         public ActOutcome Act(string tool, Dictionary<string, object> args)
         {
             Done.Add(tool);
@@ -716,6 +724,19 @@ namespace JawaBench.BridgeTools
                 Eq(G(w.Run("drv", "run", Until(1060)), "refused"), "REQUEST_CONFLICT", "a run request with another condition");
                 Eq(G(w.Run("drv", "a", Until(1060)), "refused"), "REQUEST_CONFLICT", "a run with an act's id");
                 Eq(G(w.Run("drv", "", Until(1060)), "refused"), "NO_REQUEST", "a run with no id");
+                const string scheduled = "[{\"id\":\"owed\",\"tool\":\"jawa/ping\",\"at\":10}]";
+                w.Run("drv", "cancelled", Until(1100), acts: scheduled);
+                w.Play(1, 1);
+                w.Hands.Cancel("drv", "cancelled");
+                w.Play(5);
+                var reuse = w.Batch("drv", "[{\"id\":\"owed\",\"tool\":\"jawa/hit\",\"args\":{\"id\":\"P\",\"by\":1}}]");
+                var old = w.Run("drv", "cancelled", Until(1100), acts: scheduled);
+                var oldAct = D(L(G(old, "acts"))[0]);
+                Eq(G(oldAct, "tool"), "jawa/ping", "the cancelled run retains its own tool");
+                Eq(G(oldAct, "state"), "not_tried", "the cancelled act stays untried after a later request");
+                Eq(G(reuse, "refused"), "REQUEST_CONFLICT", "the accepted run reserved its act ID");
+                Eq(G(w.Run("drv", "owed", Until(1100)), "refused"), "REQUEST_CONFLICT", "a run cannot use the reserved act ID");
+                Eq(G(w.Run("drv", "another", Until(1100), acts: scheduled), "refused"), "REQUEST_CONFLICT", "another run cannot use the reserved act ID");
                 try { w.Batch("drv", "[{\"tool\":\"jawa/ping\"}]"); throw new Exception("an act with no id was taken"); } catch (H.Refused e) { Eq(e.Name, "NO_REQUEST", "an act with no id"); }
             });
             Check("a_thrown_act_keeps_the_acts_before_it", () =>

@@ -189,6 +189,17 @@ namespace RimMandrake.LeaningScrub.SelfTest
         // ════════════════════════ walk ════════════════════════
         public static long WalkSpawns, WalkKills, WalkStands, WalkSmothered, WalkCapped;
 
+        private static string WalkTailAtOnset()
+        {
+            var result = new RM_FormsKernel.WalkResult();
+            RM_FormsKernel.Walk(3, new[] { 7, 10, 11 }, new[] { 10, 10, 10 }, new[] { 1f, 1f, 1f },
+                new[] { true, true, true }, new bool[3], new[] { 2, 2, 2 }, new[] { 1f, 1f, 1f },
+                1f, 0f, 4, (from, x, z) => true, (lo, hi) => hi, chance => true, result);
+            Check(result.SpawnX.SequenceEqual(new[] { 9 }), "the lone cane must send a runner behind the next stand");
+            Check(result.Kills.SequenceEqual(new[] { 1 }), "the runner hid an exposed tail from the Gale onset");
+            return null;
+        }
+
         private static string WalkCase(int seed)
         {
             var r = new Random(seed);
@@ -456,12 +467,13 @@ namespace RimMandrake.LeaningScrub.SelfTest
                 ("smother", () => Family("smother", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 70, new[] { 14, 40, 8, 6, 6, 5, 25 }, SmNames), RunSmother) ?? SmotherUnits(s))),
                 ("blaze", () => Family("blaze", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 60, new[] { 12, 12, 6, 40, 12 }, BlNames), RunBlazeSeq) ?? BlazeCase(s))),
                 ("forms", () => Family("forms", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 15, 120, new[] { 25, 5, 4, 6, 6, 4, 10, 8, 10, 8, 14, 4, 2 }, FmNames), RunForms) ?? FormsUnits(s))),
+                ("walk tail at onset", () => Family("walk tail at onset", 1, 1, _ => WalkTailAtOnset())),
                 ("walk", () => Family("walk", N(4000), S(1), WalkCase)),
                 ("coat", () => Family("coat", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 60, new[] { 40, 30, 20 }, BlmNames), RunBloom) ?? CoatUnits(s))),
             };
             foreach (var f in fam)
             {
-                if (only != null && f.name != only) continue;
+                if (only != null && f.name != only && !(only == "walk" && f.name == "walk tail at onset")) continue;
                 long c0 = Cases, s0 = Steps; var t = Stopwatch.StartNew();
                 var fails = f.run();
                 Console.WriteLine($"fuzz {f.name}: {Cases - c0} cases, {Steps - s0} steps, {t.Elapsed.TotalSeconds:F2}s, {(fails.Count == 0 ? "0 failures" : fails.Count + " FAILURES")}");

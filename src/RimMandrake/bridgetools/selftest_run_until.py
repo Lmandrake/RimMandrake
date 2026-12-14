@@ -21,7 +21,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORES = ["JawaBenchCondCore.cs", "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs"]
 HANDS = os.path.join(CS, "JawaBenchHands.cs")
 PROJ = os.path.join(HERE, "RunUntilSelfTest", "RunUntilSelfTest.csproj")
-N_UNITS = 28                    # fewer printed = the harness did not run whole
+N_UNITS = 29                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -40,8 +40,10 @@ def host_wiring(hands):
         hands, re.S,
     )
     reader = re.search(r"public bool Reader\(object owner,.*?\n            }", hands, re.S)
-    if not alias or not reader:
-        raise Unmeasured("could not extract the production alias branch and reader")
+    binder = re.search(r"HandsIdIndex<Thing> _index;.*?\n            public void Unbind\(string alias\)[^\n]*",
+                       hands, re.S)
+    if not alias or not reader or not binder:
+        raise Unmeasured("could not extract the production alias branch, reader and bind methods")
     return """
 namespace JawaBench.BridgeTools
 {
@@ -49,7 +51,57 @@ namespace JawaBench.BridgeTools
 
     internal sealed class HostWiring : IPathHost
     {
-        private sealed class Thing { public int hp = 100; }
+        private sealed class Thing
+        {
+            public int hp = 100;
+            public string ThingID;
+            public bool Destroyed;
+        }
+
+        private static class Time
+        {
+            public static int frameCount;
+        }
+
+        private static class Verse
+        {
+            internal static class Find
+            {
+                public static int Walks;
+                public static readonly Thing[] Things = { new Thing { ThingID = "A" }, new Thing { ThingID = "B" } };
+                public static IEnumerable<Map> Maps
+                {
+                    get { Walks++; foreach (var thing in Things) yield return new Map(thing); }
+                }
+            }
+
+            internal sealed class Map
+            {
+                public readonly Lister listerThings;
+                public Map(Thing thing) { listerThings = new Lister(thing); }
+            }
+
+            internal sealed class Lister
+            {
+                public readonly Thing[] AllThings;
+                public Lister(Thing thing) { AllThings = new[] { thing }; }
+            }
+        }
+
+        private static class JawaBenchTerrainTools
+        {
+            public static Thing HandsFindThing(string id)
+            {
+                var bare = id.Trim();
+                if (bare.StartsWith("Thing_", StringComparison.OrdinalIgnoreCase)) bare = bare.Substring(6);
+                foreach (var map in Verse.Find.Maps)
+                    foreach (var thing in map.listerThings.AllThings)
+                        if (thing.ThingID == bare && !thing.Destroyed) return thing;
+                return null;
+            }
+        }
+
+""" + binder[0] + """
         private sealed class Picture { public string path = "Things/Building/P"; }
         private sealed class RoomSnap { public double id = 7, cellCount = 25, temperature = 25.0; public bool outdoors = false, properRoom = true, usesOutdoorTemperature = false; }
         private static class Drawn
@@ -93,7 +145,7 @@ namespace JawaBench.BridgeTools
             return root != null;
         }
 
-""" + reader[0] + """
+""" + reader[0] + r"""
 
         public string ReaderNames(object owner) => "drawn, ambientTemp, inspectString, room";
         public object Comp(object owner, string cls, out string why) { why = ""; return null; }
@@ -103,6 +155,27 @@ namespace JawaBench.BridgeTools
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void CheckHost()
         {
+            Program.Check("the_production_bind_walks_maps_once", () =>
+            {
+                var h = new HostWiring();
+                Verse.Find.Walks = 0;
+                Time.frameCount = 1;
+                h.world.BindOverride = h.Bind;
+                h.world.UnbindOverride = h.Unbind;
+                h.Core.Open("drv", 600);
+                var reply = h.Core.Bind("drv", "{\"vines\":[\" Thing_A \",\"B\"],\"single\":\"A\"}");
+                if (!Equals(reply["success"], true)) throw new Exception("bind refused");
+                if (Verse.Find.Walks != 1)
+                    throw new Exception("bind walked the maps " + Verse.Find.Walks + " times, expected once");
+                if (!ReferenceEquals(h._bound["vines"][0], Verse.Find.Things[0]) ||
+                    !ReferenceEquals(h._bound["vines"][1], Verse.Find.Things[1]) ||
+                    !ReferenceEquals(h._bound["single"][0], Verse.Find.Things[0]))
+                    throw new Exception("bind installed the wrong things");
+                Time.frameCount++;
+                h.Core.Bind("drv", "{\"single\":\"B\"}");
+                if (Verse.Find.Walks != 2 || !ReferenceEquals(h._bound["single"][0], Verse.Find.Things[1]))
+                    throw new Exception("bind on the next frame did not refresh the index");
+            });
             Program.Check("an_alias_with_no_session_is_unbound", () =>
             {
                 var h = new HostWiring();
@@ -347,7 +420,7 @@ def t_an_unreviewed_list_is_never_read():
 def t_bind_index_walks_the_maps_once_and_never_differs():
     """The pure index holds its promise offline, and the game host's bind looks ids up through it."""
     v = unit("bind_index_walks_the_maps_once_and_never_differs")
-    return v if v != "ok" else (wired("_index.Find(id)", "new HandsIdIndex<Thing>(") or "ok")
+    return v if v != "ok" else unit("the_production_bind_walks_maps_once")
 
 
 # ------------------------------------------------------------------------------------------------ added by experiment A
@@ -361,6 +434,8 @@ def t_an_act_on_a_tick_is_any_tool_call():
 
 SC, PC, HC, CC = "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs", "JawaBenchCondCore.cs"
 PLANTS = [
+    ("the production bind bypasses its index", "the_production_bind_walks_maps_once", "JawaBenchHands.cs",
+     [("var t = _index.Find(id);", "var t = id == null ? _index.Find(id) : JawaBenchTerrainTools.HandsFindThing(id);")]),
     ("every IList can be read", "an_unreviewed_list_is_never_read", PC,
      [("return null;\n        }\n\n        /// <summary>One reading.", "return o as IList;\n        }\n\n        /// <summary>One reading.")]),
     ("the production host uses the wrong reader name", "the_production_host_reads_drawn", "JawaBenchHands.cs",

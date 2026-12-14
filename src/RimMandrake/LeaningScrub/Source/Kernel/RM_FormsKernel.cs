@@ -193,7 +193,7 @@ namespace RimMandrake.LeaningScrub
                     }
                     int tx, tz;
                     RM_LeanKernel.Step(x, z, dirX, dirZ, -1f, out tx, out tz);
-                    if (growth[idx] >= 0.999f && stand.Count > 1 && !walking.Contains(Key(tx, tz)) && chance(tailDie[idx]))
+                    if (growth[idx] >= 0.999f && stand.Count > 1 && !byCell.ContainsKey(Key(tx, tz)) && chance(tailDie[idx]))
                         res.Kills.Add(idx);
                 }
             }
