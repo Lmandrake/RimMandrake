@@ -144,7 +144,7 @@ namespace JawaBench.BridgeTools
                 "of writing anything - that census is the instrument for 'why did Add Prisoner " +
                 "do nothing', since it returns prisonerIntakeBlockers per bed.",
             ResultDescription =
-                "mode ('set' or 'census'). For set: success, thingId, label, ownerTypeBefore, " +
+                "mode ('set', 'read' or 'census': 'read' is a call on one bed that writes nothing). For set and read: success, thingId, label, ownerTypeBefore, " +
                 "ownerTypeAfter (read back from ForOwnerType, the raw field, not from what was " +
                 "asked for), forPrisonersAfter, medicalBefore, medicalAfter, changed[] (which of " +
                 "ownerType/medical were actually written), ownersBefore (owners unclaimed by the " +

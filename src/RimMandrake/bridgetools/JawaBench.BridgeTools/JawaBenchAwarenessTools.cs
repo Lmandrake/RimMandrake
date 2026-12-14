@@ -46,7 +46,9 @@ namespace JawaBench.BridgeTools
                 "MEASURED cost per hook call. action=arm: install the GeneratePawn hook if it is not yet installed (it is " +
                 "lazy by default: see generationHook); it writes nothing to disk. action=switch metric=<id> on=true|false: " +
                 "turn one metric on or off for this session (the file JawaBench/tps/awareness_settings.json sets launch defaults).",
-            ResultDescription = "success, installed, installStatus, startedBy, epoch, counts, evictions, switches, meters, wildSpawner, generationHook.")]
+            ResultDescription = "success, installed, installStatus, installDetail, startedBy, epoch, seq, retained (rows kept per ring), " +
+                "evictions, untaggedGenerations, loadRespawns, lateRowsDropped, faults, lastFault, switches, meters, wildSpawner, " +
+                "generationHook, foreignThreadCalls.")]
         public static async Task<object> Awareness(
             IRimBridgeContext ctx, CancellationToken cancellationToken,
             [ToolParameter(Description = "status | arm | switch", DefaultValue = "status")] string action = "status",

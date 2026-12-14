@@ -155,7 +155,8 @@ namespace JawaBench.BridgeTools
                     FiTmpHasSecondaryBiome.SetValue(t, null);
                     FiTmpSecondaryBiome.SetValue(t, null);
                     if (FiHillinessLabelCached.GetValue(t) != null || FiCachedMinTemp.GetValue(t) != null
-                        || FiCachedMaxTemp.GetValue(t) != null || FiTmpHasSecondaryBiome.GetValue(t) != null) allNull = false;
+                        || FiCachedMaxTemp.GetValue(t) != null || FiTmpHasSecondaryBiome.GetValue(t) != null
+                        || FiTmpSecondaryBiome.GetValue(t) != null) allNull = false;
                     reset++;
                 }
                 return new

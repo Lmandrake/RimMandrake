@@ -289,8 +289,8 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Report what would happen without launching. DEFAULTS TRUE - pass false to actually fly.")] bool dryRun = true,
             [ToolParameter(Description = "Launch quality 0..1: sets engine.cooldownCompleteTick exactly as the takeoff ritual would " +
                 "(GravshipUtility.LaunchCooldownFromQuality). Does NOT roll a landing-outcome chance: this tool reproduces the " +
-                "vanilla 'DEV: Launch instantly' gizmo, which always launches with doNegativeOutcome=false - a real negative " +
-                "outcome only ever happens if it was already set on the engine's launchInfo before this call.")] float quality = 1f,
+                "vanilla 'DEV: Launch instantly' gizmo, which always launches with doNegativeOutcome=false: this call writes a new " +
+                "launchInfo with doNegativeOutcome=false, so a launch through this tool never has a negative landing outcome.")] float quality = 1f,
             [ToolParameter(Description = "Engine ThingID to assert, e.g. 'GravEngine64276'. Optional when only one engine exists.")] string expectEngineId = null,
             [ToolParameter(Description = "SEABED_DESCENT_ASCENT_1: PlanetLayerDef defName of the destination layer (e.g. RM_SeabedLayer, Orbit). Empty = the surface.")] string layer = null)
         {
@@ -361,8 +361,9 @@ namespace JawaBench.BridgeTools
                 "runs the vanilla marker.BeginLanding cutscene instead (foreground play only). " +
                 "Refuses when no landing is waiting (jawa/gravship_status names the state). Lands " +
                 "at the marker's position; pass x/z (and rot 0-3) to move it first - bounds-checked " +
-                "only. Deviation from vanilla: the game is left PAUSED, not set to Normal speed. " +
-                "The negative-landing-outcome roll from launch quality still applies.",
+                "only. Deviation from vanilla: the game speed is left as it was (paused stays paused), not set to Normal. " +
+                "A negative landing outcome applies only when the engine's launchInfo has doNegativeOutcome set, which " +
+                "jawa/gravship_launch never sets.",
             ResultDescription = "success, landedAt{x,z,rot,mapId}, moved, placed, spawnedThings, nextState.")]
         public static async Task<object> GravshipLand(
             IRimBridgeContext ctx,

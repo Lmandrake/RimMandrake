@@ -167,8 +167,10 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/tile_cache_audit",
             Description =
-                "Compare a tile's RAW fields against the CACHED values the UI actually " +
-                "reads, and report every disagreement. " +
+                "Compare a tile's RAW hilliness against the CACHED hilliness label the UI actually " +
+                "reads, and report every disagreement. It does NOT compare the temperature caches: it " +
+                "only counts tiles whose temperature cache is populated (jawa/world_cache_audit with " +
+                "includeTemps=true compares them). " +
                 "🔴 Tile caches `hillinessLabelCached`, `cachedMinTemp` and `cachedMaxTemp` " +
                 "lazily and RimWorld has no reset method for any of them - they clear only " +
                 "on reload. So after a repaint the raw field can be correct while the game " +
@@ -181,8 +183,9 @@ namespace JawaBench.BridgeTools
                 "Reads only; changes nothing, and reading does NOT populate the cache " +
                 "because it inspects the backing field by reflection.",
             ResultDescription =
-                "counts of raw-vs-cached disagreements, split into explained-by-mutator and " +
-                "unexplained, plus example rows.")]
+                "success, sweep, tilesTested, hillinessCachePopulated, disagreements (hilliness only), " +
+                "explainedByMutator, unexplainedStale, temperatureCachePopulated (a count, not a comparison), " +
+                "note, examples[] (tile, raw, cachedLabel, explainedBy, verdict).")]
         public static async Task<object> TileCacheAudit(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -268,8 +271,8 @@ namespace JawaBench.BridgeTools
                     note = unexplained > 0
                         ? "Unexplained disagreements are STALE and clear only on reload - RimWorld " +
                           "has no reset method for this cache."
-                        : "No unexplained disagreement. Every populated label matches its raw field " +
-                          "or is supplied by a mutator.",
+                        : "No unexplained hilliness disagreement. Every populated label matches its raw field " +
+                          "or is supplied by a mutator. Temperature caches were not compared.",
                     examples = rows,
                     ticksGame = TicksGameSafe(),
                 };

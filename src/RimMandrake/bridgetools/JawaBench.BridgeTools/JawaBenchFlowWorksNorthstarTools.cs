@@ -193,12 +193,13 @@ namespace JawaBench.BridgeTools
                 "Read-only snapshot of the CURRENT map's FlowWorks depth engine, from the raw private " +
                 "fields: nextPulseTick (the pulse fires on the first tick >= it; -1 = never pulsed, so " +
                 "the very next tick pulses), pulseIntervalTicks (the clamped effective interval the " +
-                "engine adds, not the raw slider), depthEngineEnabled (when false no pulse ever fires " +
-                "and nextPulseTick is frozen), activeFluid raw vs effective (the getter lazily writes " +
+                "engine adds, not the raw slider), depthEngineActive (what this game runs: when false no pulse ever " +
+                "fires and nextPulseTick is frozen; null when the FlowWorks build has no DepthEngineActive), " +
+                "depthEngineEnabled (the saved Mod Settings switch, which applies from the next game load), activeFluid raw vs effective (the getter lazily writes " +
                 "water, so it is NOT called), rainAccumulator (fractional rain carried between " +
                 "pulses), and the map-wide counters. Never mutates anything.",
             ResultDescription =
-                "success, nextPulseTick, ticksUntilNextPulse, pulseIntervalTicks, depthEngineEnabled, " +
+                "success, nextPulseTick, ticksUntilNextPulse, pulseIntervalTicks, depthEngineActive, depthEngineEnabled, " +
                 "activeFluid, activeFluidRaw, rainAccumulator, excavatedCellCount, superdeepCellCount, " +
                 "bodyCount, sinkTransferredTotal, overflowDestroyedTotal, mapId, ticksGame.")]
         public static async Task<object> FlowWorksEngineState(
@@ -217,6 +218,7 @@ namespace JawaBench.BridgeTools
                 if (settings == null) return Fail(FwSettingsTypeName + " not resolvable.");
                 object pulse = settings.GetProperty("PulseIntervalTicks", FwStatic)?.GetValue(null);
                 object enabled = settings.GetField("depthEngineEnabled", FwStatic)?.GetValue(null);
+                object active = settings.GetProperty("DepthEngineActive", FwStatic)?.GetValue(null);   // the running game's switch
                 if (pulse == null) missing.Add("RimMandrakeFlowWorksSettings.PulseIntervalTicks");
                 if (enabled == null) missing.Add("RimMandrakeFlowWorksSettings.depthEngineEnabled");
 
@@ -235,6 +237,7 @@ namespace JawaBench.BridgeTools
                     nextPulseTick = nextTick,
                     ticksUntilNextPulse = Math.Max(0, nextTick - now),
                     pulseIntervalTicks = (int)pulse,
+                    depthEngineActive = active as bool?,
                     depthEngineEnabled = (bool)enabled,
                     activeFluid = effective,
                     activeFluidRaw = raw,

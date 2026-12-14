@@ -116,8 +116,9 @@ namespace JawaBench.BridgeTools
                 "so does jawa/world_tile_cache_reset (nulls them by reflection on named tiles). Temperature checking is OFF by default because " +
                 "recomputing min/max per tile samples the year and is slow over a whole planet.",
             ResultDescription =
-                "success, tilesScanned, and per cache: cachedCount (populated), staleCount " +
-                "(populated AND disagreeing), plus up to 'limit' example rows showing cached vs " +
+                "success, completed, tilesScanned, staleTotal, and per cache (hilliness, secondaryBiome, minTemp, maxTemp) " +
+                "an object {cached (populated), stale (populated AND disagreeing)}, the two temperature ones with " +
+                "checked_ (false unless includeTemps); newlyPopulated; examples[] (up to 'limit') showing cached vs " +
                 "expected. staleTotal is the one number that answers 'did the repaint stick'.")]
         public static async Task<object> WorldCacheAudit(
             IRimBridgeContext ctx,

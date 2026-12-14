@@ -230,10 +230,11 @@ namespace JawaBench.BridgeTools
                 "read rooms[] alone. A cell in the great outdoors DOES have a Room, and it is SKIPPED by " +
                 "default: it appears only in outdoorsSkipped unless you pass includeOutdoors. A cell with " +
                 "no passable region at all (inside a wall, solid rock) has no Room and is skipped without " +
-                "being counted anywhere. So roomsFound 0 with outdoorsSkipped 0 means every cell you named " +
-                "was impassable, NOT that the building failed to enclose anything.",
+                "being counted anywhere. A room whose outdoors check threw is skipped and counted in " +
+                "outdoorsCheckErrors. So roomsFound 0 with outdoorsSkipped 0 and outdoorsCheckErrors 0 means " +
+                "every cell you named was impassable, NOT that the building failed to enclose anything.",
             ResultDescription =
-                "success, roomsFound, and rooms[]: id, role, roleLabel, cellCount, temperature, " +
+                "success, roomsFound, outdoorsSkipped, outdoorsCheckErrors, and rooms[]: id, role, roleLabel, cellCount, temperature, " +
                 "openRoofCount, properRoom, psychologicallyOutdoors, isOutdoors, sampleCell, and " +
                 "stats{Impressiveness, Beauty, Space, Cleanliness, Wealth} read through Room.GetStat.")]
         public static async Task<object> RoomGet(

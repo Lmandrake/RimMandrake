@@ -97,12 +97,10 @@ namespace JawaBench.BridgeTools
                 Log.Message("[JawaBench] ready: " + tools + " tools, build " + build);
 
                 // 🔑 BRIDGE_DROPS_UNKNOWN_PARAMS_1. Install the Harmony prefix that makes
-                // the host bridge's silently dropped tool arguments visible. This is the
-                // right place BECAUSE this initializer is lazy: it fires on the first
-                // jawa/ tool invocation, by which point RimBridgeServer and 0Harmony are
-                // certainly loaded. ⚠️ The cost is that the very first call of a session
-                // is bound before the patch exists - stated in the report tool's own
-                // result rather than left for someone to discover.
+                // the host bridge's silently dropped tool arguments visible. The
+                // JawaBenchTpsTools constructor already installed it at bridge registration,
+                // before any call; Install() makes one attempt per process, so this call is
+                // then a no-op and stays only for a load where that constructor did not run.
                 // ⛔ Install() never throws; it records its own failure and says so in
                 // the log, because a guard that failed silently would be the same class
                 // of defect it was written to abolish.

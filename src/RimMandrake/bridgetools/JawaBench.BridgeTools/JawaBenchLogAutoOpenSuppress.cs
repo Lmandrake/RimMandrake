@@ -141,7 +141,7 @@ namespace JawaBench.BridgeTools
         public static async Task<object> LogAutoOpenSuppress(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
-            [ToolParameter(Description = "'get' (default), 'suppress' or 'restore'.")]
+            [ToolParameter(Description = "'get' (default), 'suppress', 'restore' or 'testerror'.")]
             string action = "get")
         {
             // Deliberately not inside MainThread.InvokeAsync - this reads/writes this

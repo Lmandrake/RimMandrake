@@ -49,10 +49,9 @@
 //      promise. An upstream rename makes the patch a no-op - which is the very
 //      defect being fixed - so Install() ASSERTS its target resolved and says so
 //      loudly, and the report tool reports the failure as a first-class state.
-//   2. The companion's module initializer is LAZY (JAWABENCH_INIT_LINE_IS_LAZY_1):
-//      it fires on the first jawa/ tool INVOCATION, not at assembly load. So the
-//      very first jawa/ call of a session is bound BEFORE this patch exists and its
-//      dropped keys are invisible. Every call after it is covered.
+//   2. It installs at bridge registration (the JawaBenchTpsTools constructor), before any
+//      tool call can arrive. Install() makes one attempt per process (JawaBenchInit's later
+//      call is then a no-op), so a failed attempt stays failed: read 'installed'.
 //   3. It sees ONLY what reaches BindArguments. Anything
 //      ReflectedCapabilityBinding.NormalizeInvocationArguments discards or rewrites
 //      upstream - kebab-case folding, legacy shapes - happened before this point.
@@ -356,7 +355,7 @@ namespace JawaBench.BridgeTools
             }
 
             if (act != "report")
-                return Fail("Unknown action '" + action + "'. Use 'report', 'clear', 'strict' or 'lenient'.");
+                return Fail("Unknown action '" + action + "'. Use 'report', 'clear', 'strict', 'lenient' or 'own'.");
 
             var recs = JawaBenchArgGuard.Snapshot(limit);
             return await Task.FromResult<object>(new
@@ -383,9 +382,7 @@ namespace JawaBench.BridgeTools
                 // reading here, and telling them apart is the whole point.
                 blindWarning = JawaBenchArgGuard.Installed
                     ? null
-                    : "NOT INSTALLED - this instrument is blind. Zero records means it never looked, not that nothing was dropped.",
-                firstCallCaveat =
-                    "The companion's module initializer is lazy, so the FIRST tool call of a session is bound before this patch exists. Its dropped arguments are invisible; every call after it is covered."
+                    : "NOT INSTALLED - this instrument is blind. Zero records means it never looked, not that nothing was dropped."
             }).ConfigureAwait(false);
         }
     }

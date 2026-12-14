@@ -409,14 +409,14 @@ namespace JawaBench.BridgeTools
                     return Fail("No constructor of '" + jobType.Name + "' could be satisfied from the arguments given.",
                         new { signatures = LordCtorSignatures(jobType), rejections, argumentsGiven = supplied.Keys.ToList() });
 
-                // ⛔ The zero-argument construction guard. It is legal to ask for it
-                // explicitly; it is never chosen because nothing else fitted.
+                // ⛔ The zero-argument construction guard: a type that has richer constructors is never
+                // built through its parameterless one. There is no route to ask for it.
                 if (chosen.GetParameters().Length == 0 && ctors.Length > 1 && supplied.Count == 0)
                     return Fail("'" + jobType.Name + "' has a parameterless constructor AND richer ones, and you " +
                                 "supplied no arguments. Refusing to guess: a Scribe-loading constructor leaves " +
                                 "fields null and yields a graph that builds clean and behaves differently. " +
-                                "Name the arguments you want, or pass args with the parameterless one's own " +
-                                "(none) if that is genuinely what you mean.",
+                                "Name the arguments of one of its richer constructors (signatures lists them); this tool never " +
+                                "builds such a type through its parameterless constructor.",
                         new { signatures = LordCtorSignatures(jobType) });
 
                 LordJob newJob;
