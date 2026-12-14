@@ -86,3 +86,8 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 
 - Attempt 4 refused at the stall-forms preflight (healthy-cast check) with no reading; the refusal now names the pawn and hediffs (4e362b81a7). Attempt 5 passed that point.
 - Attempt 5 staged all seven scenes, then lost the sweetline nonhome Camp map (vanilla removal of a Camp with no colonist). Fixed ef999f1952. Attempt 6 next.
+
+## Progress 16:24
+
+- Attempt 6 (r47f) staged all seven scenes and stopped SITE in `null_before_save`. The damage log shows every hit at one tick (27360): the contact-venom pass scratched the vine_rooms residents standing on their own vines, the Twitcher lash killed two immune Thornhold residents, and natural thickets scratched wildlife on the generated side maps (maps 15-34). Plus natural life on those maps: lure fruit, venom pools, rubble and plant spread.
+- Class: SITE/HARNESS. The hold between staging and reading leaves the mod's hazards on, while every vine_rooms reader sets its own hazard regime. Fix designed next: the range holds declared mod hazards off between scenes and lifts them for each read.
