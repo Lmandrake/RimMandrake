@@ -5,7 +5,7 @@
 
 PATH is a file or folder (default: CLAUDE.md, src/RimMandrake/rimflow/roles, skills). Each `§` pointer is read with
 the file it names: a backticked or bare `*.md` path just before the `§` (repo-relative, relative to the pointing
-file, or `~/`), else the pointing file itself, the root CLAUDE.md and design/RimMandrake/standing_rulings.md. A
+file, or `~/`), or a backticked skill folder name (`skills/<name>/SKILL.md`), else the pointing file itself, the root CLAUDE.md and design/RimMandrake/standing_rulings.md. A
 pointer resolves when its text starts with a heading of a target file, or when a heading starts with the pointer's
 first clause; a numbered pointer (`§2`, `§1c`) resolves on a heading that starts with that number. A `§§` range and
 the `history*.md` files (they quote the past) are not read. --rev reads every
@@ -33,6 +33,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 DEFAULT = ["CLAUDE.md", "src/RimMandrake/rimflow/roles", "skills"]
 FALLBACK = ["CLAUDE.md", "design/RimMandrake/standing_rulings.md"]
 PATH_BEFORE = re.compile(r"`?((?:~/|/)?[\w./\-]+\.md)`?\s*$")
+SKILL_BEFORE = re.compile(r"`([a-z0-9][a-z0-9-]+)`\s*$")     # a skill named by its folder: `rimworld-load-round` §0
 NUM = re.compile(r"^(\d+[a-z]?)\b")
 STOP = re.compile(r"[.,;:)(\]\"']|\s(?:and|or|of|in|for|the full text)\s|$")
 
@@ -112,6 +113,9 @@ def resolves(ptext, heads):
 def targets(tree, src, before):
     m = PATH_BEFORE.search(before)
     if not m:
+        k = SKILL_BEFORE.search(before)
+        if k and tree.read("skills/%s/SKILL.md" % k.group(1)) is not None:
+            return ["skills/%s/SKILL.md" % k.group(1)], None
         return [src] + [f for f in FALLBACK if f != src], None
     name = m.group(1)
     cands = [name]

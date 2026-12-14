@@ -73,7 +73,7 @@ def main():
     import types
     ops_md = " ".join(open(os.path.join(HERE, "roles", "operations.md"), encoding="utf-8").read().split())
     i = ops_md.find("a goal's work does not fit before a date")
-    m = re.search(r"`rimflow file <ID> --for (\w+) --kind (\w+)`", ops_md[i:i + 600]) if i >= 0 else None
+    m = re.search(r"`rimflow file <ID> --for (\w+) --kind (\w+)(?: [^`]*)?`", ops_md[i:i + 600]) if i >= 0 else None
     check(bool(m), "operations.md says how to file a forecast miss")
     it = types.SimpleNamespace(kind=m.group(2) if m else None)
     check(bool(m) and m.group(1) in ("CONDUCTOR", "BENCH") and owed.is_owed(it),

@@ -6,7 +6,8 @@
 lesson_dup_rate.py: a planted twin is counted, a distinct lesson is not, dashed and plain dates agree, an empty folder
 is could-not-look (exit 2). refused_spawn_slot_holds.py: a slots_full with a reserved- slot within 180 s of a type
 refusal is one event; one past 180 s is none; no records is could-not-look (exit 2). section_pointers.py: a pointer
-to a renamed heading and one to a missing file are counted, three live pointers are not; no file is could-not-look.
+to a renamed heading and one to a missing file are counted, three live pointers are not; a backticked skill name
+reads that skill's SKILL.md; no file is could-not-look.
 """
 import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +61,14 @@ open(os.path.join(sp, "roles", "a.md"), "w").write(
 rc, out = run("section_pointers.py", "--root", sp, "--list", "roles")
 check("two dead § pointers are counted and three live ones are not",
       rc == 0 and "5 § pointers, 2 name no heading" in out and "owner's authority" in out and "gone.md" in out, out)
+os.makedirs(os.path.join(sp, "skills", "rimworld-x")); os.makedirs(os.path.join(sp, "roles2"))
+open(os.path.join(sp, "skills", "rimworld-x", "SKILL.md"), "w").write("# X\n\n## 0. Which list to test on\n")
+open(os.path.join(sp, "roles2", "b.md"), "w").write(
+    "Read `rimworld-x` §0 first.\n"                                           # a skill named by its folder: resolves
+    "And `rimworld-x` §9 is gone.\n")                                          # no such heading in that skill: dead
+rc, out = run("section_pointers.py", "--root", sp, "--list", "roles2")
+check("a backticked skill name reads that skill's SKILL.md: its live § resolves and its dead § counts",
+      rc == 0 and "2 § pointers, 1 name no heading" in out and "§9" in out and "skills/rimworld-x/SKILL.md" in out, out)
 absolute_source = os.path.join(sp, "absolute.md")
 open(absolute_source, "w", encoding="utf-8").write("Read `CLAUDE.md` §Top.\n")
 try:
