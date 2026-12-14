@@ -5695,11 +5695,19 @@ def apply_bundle_park(row, ticket, now, write):
     if route in ("elsewhere", "files-held-ticket"):
         row.update(decision="handoff_wait", why=reason)
         return
+    park = SC.check_facts(ticket, now)
+    if park is not None and park.kind != "ordered":
+        # the ticket already holds a wait or block (most often the bundle's own): the refusal's park is in place, and
+        # the record is settled with it; left unsettled it passed its inbox limit and read as a late receiver
+        # (2026-12-14: 4 of 7 open work_bundle records, each on a parked ticket)
+        row.update(decision=park.kind, why=park.why,
+                   settle_bundle=(rec["key"], (rec["to"], "already parked (%s): %s" % (park.kind, _one(park.why, 300)))))
+        return
+    already = False     # a wait or block in place settled above; only a home can already be the route's
     if route == "owner-act-ticket":
         due = HR.iso(HR.dt.datetime.fromtimestamp(now + 86400, HR.dt.timezone.utc))
         reason = "owner-act: " + reason
         args = ["wait", "--until", due, "--reason", reason]
-        already = ticket.get("wait_reason") == reason
     elif route == "other-mod":
         match = re.search(r"\bmod:([A-Za-z][A-Za-z0-9_]*)\b", reason)
         if not match:
@@ -5712,11 +5720,6 @@ def apply_bundle_park(row, ticket, now, write):
     else:
         target = re.search(r"\bitem:([A-Z][A-Z0-9_]+)\b", reason)
         args = ["block", *(["--on", target[1]] if target else ["--kind", "external"]), "--reason", reason]
-        already = ticket.get("blocked_reason") == reason
-    park = SC.check_facts(ticket, now)
-    if not already and park is not None and park.kind != "ordered":
-        row.update(decision="handoff_wait", why="the ticket already has a hold, wait or provider order")
-        return
     rc, said = (0, "") if already else write(row["item"], args)
     if rc in (0, WRITTEN_NOT_LANDED):
         row.update(decision={"wait": "waiting", "block": "blocked", "home": "rehomed"}[args[0]],

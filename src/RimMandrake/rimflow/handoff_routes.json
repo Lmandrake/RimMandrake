@@ -28,7 +28,7 @@
   "filing-refused": "the run ended with a rimflow file or spawn refused (exit 6) that it did not answer with --did-it, --not-now or --not-worth-it"
  },
  "writers": {
-  "work_bundle": "shadow",
+  "work_bundle": "live",
   "list_dispatch": "shadow",
   "detached_helper": "shadow",
   "run_end_class": "shadow",
@@ -714,7 +714,7 @@
   }
  ],
  "writers_since": {
-  "work_bundle": "2026-12-07T11:35:22Z",
+  "work_bundle": "2026-12-07T17:28:58Z",
   "list_dispatch": "2026-12-07T11:35:22Z",
   "detached_helper": "2026-12-07T11:35:22Z",
   "run_end_class": "2026-12-07T11:35:22Z",
@@ -741,7 +741,7 @@
   "Operations": "2026-12-07T11:35:22Z",
   "handoff_assess": "2026-12-07T11:35:22Z"
  },
- "_writers_since_doc": "The time each writer's start state (in `writers`) began: the count of the daily assessment starts here, so lines a writer wrote before it shadowed are not evidence. 2026-12-07T11:35:22Z: every shadow commit of design.md §7 step 1 had landed (ledger note on RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY). A switch since is in handoff_writers.json beside the journal, and wins (handoff_record.writer_state).",
+ "_writers_since_doc": "The time each writer's start state (in `writers`) began: the count of the daily assessment starts here, so lines a writer wrote before it shadowed are not evidence. 2026-12-07T11:35:22Z: every shadow commit of design.md §7 step 1 had landed (ledger note on RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY). work_bundle starts live at 2026-12-07T17:28:58Z, its switch in handoff_writers.json on Archmagi (census of 2026-12-14: form, 13 records, 0 old lines; item RIMMANDRAKE_CUT_OVER_BUNDLE_REFUSALS_AFTER_SHADOW_CENSUS). A switch since is in handoff_writers.json beside the journal, and wins (handoff_record.writer_state).",
  "switch_rule": {
   "events": 3,
   "rare_after_days": 3,

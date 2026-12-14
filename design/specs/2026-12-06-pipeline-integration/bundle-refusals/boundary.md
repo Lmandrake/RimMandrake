@@ -31,3 +31,10 @@ ledger prerequisite with `item:<ID>` so the block lifts when that item closes.
 - **a-remote-bundle-delivers-once.** The host leaves its refusal in the bundle
   record. The Archmagi lane copies it to the journal. A delivery retry preserves
   the existing record even when the lane has already settled it.
+- **a-refusal-on-a-parked-ticket-is-settled-with-its-park.** When the ticket
+  already holds a wait or a block (most often the bundle's own), the lane writes
+  no second park and settles the record with an act that starts `already parked
+  (<kind>)`. An unsettled record would pass its inbox limit and read to the
+  Conductor as a late receiver. Tests: `t_owner_act_on_a_ticket_the_bundle_already_waited_is_settled`,
+  `t_held_on_a_blocked_ticket_is_settled`, `t_other_mod_naming_no_mod_on_a_blocked_ticket_is_settled`
+  in `selftest_handoff_record_bundle.py`.

@@ -19,13 +19,13 @@ UNIT = "rm-detached-test-bundle"
 CFG = {"enabled": True, "max_live": 4, "opus_cap_usd": 5, "sonnet_cap_usd": 1}
 
 
-def scenario(root, reason, detail, live=True):
+def scenario(root, reason, detail, live=True, pre=None):
     journal = root / "handoffs.jsonl"
     table = copy.deepcopy(HR.load_routes())
     table["writers"]["work_bundle"] = "live" if live else "shadow"
     wb = {"id": BUNDLE, "system": "pipeline:test", "members": [ITEM], "at": NOW - 10,
           "state": "live", "units": [{"unit": UNIT}], "state_file": "bundle.json"}
-    ticket = {"state": "proposed", "effect": "cmd:false", "verdict": "fails", "out": "red"}
+    ticket = {"state": "proposed", "effect": "cmd:false", "verdict": "fails", "out": "red", **(pre or {})}
     facts = {"items": {ITEM: ticket}, "systems": {ITEM: wb["system"]},
              "runs": {ITEM: {"live": [], "ended": [UNIT]}}, "other_live": 0}
     launched, parked, old = [], [], []
@@ -86,6 +86,11 @@ def scenario(root, reason, detail, live=True):
         tick(NOW + 2)
         tick(NOW + 3)
         assert not HR.inbox(receiver), "the receiver did not settle the action"
+        if pre:
+            assert not launched and not parked, (launched, parked)
+            act = HR.state(HR.read_events())[rec["key"]]["settled"]["act"]
+            assert act.startswith("already parked") and not act.startswith("refused:"), act
+            return
         if reason == "fix-unknown":
             assert len(launched) == 1 and not parked, (launched, parked)
             assert launched[0][:2] == (ITEM, "opus") and detail in launched[0][2]
@@ -123,6 +128,22 @@ def t_owner_act_gets_a_dated_wait(root):
 
 def t_next_version_gets_a_block_and_no_run(root):
     scenario(root, "next-version", "the mod's 0.2.0 version opens")
+
+
+# The ticket already holds a wait or block, most often the bundle's own (2026-12-14: 4 of 7 open work_bundle records sat
+# past the inbox limit in list_dispatch's inbox, each on a parked ticket, and lit the Conductor's receiver-late line).
+def t_owner_act_on_a_ticket_the_bundle_already_waited_is_settled(root):
+    scenario(root, "owner-act", "the user picks the tar look at his walk",
+             pre={"wait_until": NOW + 3 * 86400, "wait_reason": "the user picks the tar look (A/B/C) at his walk"})
+
+
+def t_held_on_a_blocked_ticket_is_settled(root):
+    scenario(root, "held", "each mod is HELD BY OWNER", pre={"blocked": True, "blocked_reason": "waits on seven children"})
+
+
+def t_other_mod_naming_no_mod_on_a_blocked_ticket_is_settled(root):
+    scenario(root, "other-mod", "move the ticket to the mod whose code changes",
+             pre={"blocked": True, "blocked_reason": "the nine per-mod port items carry the work"})
 
 
 def t_a_shadow_refusal_stays_with_the_old_reader(root):
@@ -166,7 +187,9 @@ def t_a_remote_bundle_delivers_once(root):
 def main():
     for check in (t_fix_unknown_gets_one_work_run_then_one_consult, t_owner_act_gets_a_dated_wait,
                   t_next_version_gets_a_block_and_no_run, t_a_shadow_refusal_stays_with_the_old_reader,
-                  t_no_tool_uses_an_alternate_host, t_a_remote_bundle_delivers_once):
+                  t_no_tool_uses_an_alternate_host, t_a_remote_bundle_delivers_once,
+                  t_owner_act_on_a_ticket_the_bundle_already_waited_is_settled, t_held_on_a_blocked_ticket_is_settled,
+                  t_other_mod_naming_no_mod_on_a_blocked_ticket_is_settled):
         with tempfile.TemporaryDirectory() as td:
             check(Path(td))
         print("PASS", check.__name__)

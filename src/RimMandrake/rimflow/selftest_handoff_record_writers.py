@@ -46,11 +46,13 @@ def _env_ctx(tag):
     log_p = os.path.join(d, "conductor_log.md")
     j_p = os.path.join(d, "handoffs.jsonl")
     open(log_p, "w", encoding="utf-8").close()
-    if LIVE:
-        t = HR.load_routes()
-        with open(os.path.join(d, HR.WRITERS_FILE), "w", encoding="utf-8") as f:
-            json.dump({"writers": {w: {"state": "live", "since": HR.iso(T0 - dt.timedelta(hours=1)), "why": "test",
-                                       "by": "selftest"} for w in t["writers"]}, "last": {}}, f)
+    # each pass pins every writer's state beside the test journal, so a cutover in the table's start states (work_bundle
+    # went live in the table on 2026-12-14) leaves the shadow pass testing the shadow branch
+    t = HR.load_routes()
+    state = "live" if LIVE else "shadow"
+    with open(os.path.join(d, HR.WRITERS_FILE), "w", encoding="utf-8") as f:
+        json.dump({"writers": {w: {"state": state, "since": HR.iso(T0 - dt.timedelta(hours=1)), "why": "test",
+                                   "by": "selftest"} for w in t["writers"]}, "last": {}}, f)
     return d, log_p, j_p
 
 
