@@ -13577,3 +13577,10 @@ Outcome: CLEAN
 - what: Read both updated boundary pages whole beside `JawaBenchSceneTick.cs`, `JawaBenchJobTools.cs`, `maturation_dispatch.py`, `selftest_scene_tick_wiring.py`, `selftest_stage_ops.py`, and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (11 of 11; 14 of 14) and `style_door.py` (GREEN). Ran `selftest_scene_tick_wiring.py` (11/11, plants all red), `selftest_stage_ops.py` (6/6, plants all red), and `selftest_walk_look_gate.py` (PASS under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed `jawa/scene_slice` busy guard, `jawa/set_work_priority` `stageReadBack`, and `walk_look_unit` `DH.machine_setenv()` match their pages. Found no broken promise, test gap, wrong claim, or waste. Marked both clean (`RESULT: 0 left of 2689 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE one-call-walk-stage (1 file)   Sun Dec 13 21:15:40 PST 2026
+- files: design/specs/2026-11-26-one-call-walk-stage/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-26-one-call-walk-stage/boundary.md` whole beside `walk_stage.py` (`windows_python`, `windows_interop`, `Run.phase`) and `selftest_walk_stage.py`. Verified `boundary_check.py` (28 of 28) and `style_door.py` (GREEN). Ran `selftest_walk_stage.py` (PASS, 0 fail under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed bare WSL `PATH` and `WSL_INTEROP` repair and `NOTE (form, repaired):` output match the page. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2689 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
