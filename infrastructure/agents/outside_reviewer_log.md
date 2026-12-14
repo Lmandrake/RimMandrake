@@ -13391,3 +13391,12 @@ Outcome: CLEAN
 - what: Read all four files whole beside `stage_check.py`, `scene_cast.py`, `scene_names.py`, `report_cards.py`, and `game_defs.py`. Verified `boundary_check.py` on `offline-stage-check` (21/21) and `quiet-range` (17/17). Ran `selftest_stage_check.py` (23/23 under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`) and `selftest_scene_range.py` (72/72). Also ran `selftest_scene_library.py` (22/22 + 66/66), `selftest_live_range_order.py` (8/8), `selftest_scene_modcheck.py` (17/17), `selftest_stage_map_terrain.py` (13/13), and `selftest_boundary_check.py` (PASS). Verified `code_review_status.py check src/RimMandrake/Utils/stage_check.py` reads CLEAN. Found no broken promise, test gap, wrong page claim, or waste. Marked all four files clean.
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE eight-boundary-pages (8 files)   Sun Dec 13 18:06:33 PST 2026
+- files: design/specs/2026-11-20-tick-names-never-refused/boundary.md, design/specs/2026-11-21-one-game-lock/boundary.md, design/specs/2026-11-22-steve-idle-takeable/boundary.md, design/specs/2026-11-23-steve-two-games-lane/boundary.md, design/specs/2026-11-24-stage-six-checks-to-steve/boundary.md, design/specs/2026-11-29-check-rows-carry-time/boundary.md, design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md, design/specs/2026-12-12-mod-in-game-provider/boundary.md
+- result: CLEAN
+- what: Read all eight boundary pages whole and ran `boundary_check.py` on every page (9/9, 25/25, 7/7, 24/24, 20/20, 6/6, 20/20, 7/7). Ran all ten selftests: `selftest_tick_names.py` (0 failed), `selftest_game_lock.py` (0 failed), `selftest_steve_idle_takeable.py` (PASS), `selftest_steve_visit_feed.py` (PASS), `selftest_testq_steve2.py` (0 failed). Also ran `selftest_stage6_checks.py` (PASS), `selftest_check_rows_carry_time.py` (6/6), `selftest_batch_fix.py` (20/20), `selftest_mod_in_game_provider.py` (0 failures), and `selftest_any_provider_launch_kinds.py` (PASS, 27 launch kinds). Found no broken promise, test gap, wrong page claim, or waste. Marked all eight pages clean (`RESULT: 0 left of 2684 matched`).
+- landed: main (8 clean records and this log entry)
+- machine: nothing
