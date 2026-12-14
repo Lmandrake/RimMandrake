@@ -105,7 +105,11 @@ def t_scorch_fruit_clean_pods_no_mound():
         luma = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
 
         # Halo-free alpha edge on dark ash.
-        border = (a > 0) & (a < 250)
+        translucent = a < 250
+        padded = np.pad(translucent, 1, constant_values=True)
+        touches_translucent = (padded[:-2, 1:-1] | padded[2:, 1:-1]
+                               | padded[1:-1, :-2] | padded[1:-1, 2:])
+        border = (a > 0) & (translucent | touches_translucent)
         white_pct = float(np.mean(luma[border] > 200)) * 100.0 if border.any() else 0.0
         check(
             f"scorch_fruit_{suffix}_no_white_matte_halo",

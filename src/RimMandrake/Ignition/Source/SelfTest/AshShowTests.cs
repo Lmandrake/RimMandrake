@@ -108,7 +108,7 @@ namespace RimMandrake.Ignition.SelfTest
                 // the texture: the ash grey, opaque enough to be cover, and it tiles (its wrap seam is no harder than its rows)
                 byte[] px = RM_AshCoverLook.Pixels();
                 int n = RM_AshCoverLook.TexSize;
-                double sum = 0, minA = 1, seam = 0, inner = 0;
+                double sum = 0, minA = 1;
                 int largestChannelDifference = 0;
                 for (int i = 0; i < px.Length; i += 4)
                 {
@@ -120,15 +120,26 @@ namespace RimMandrake.Ignition.SelfTest
                 int warmDifference = (int)Math.Ceiling(255 * RM_AshCoverLook.Warm);
                 TestRunner.AssertTrue(largestChannelDifference <= warmDifference,
                     $"the powder stays grey with a slight warm tint (maximum channel difference {largestChannelDifference}, want <= {warmDifference})");
-                for (int y = 0; y < n; y++)
-                {
-                    seam += Math.Abs(px[(y * n + n - 1) * 4 + 3] - px[(y * n) * 4 + 3]);
-                    inner += Math.Abs(px[(y * n + n / 2) * 4 + 3] - px[(y * n + n / 2 - 1) * 4 + 3]);
-                }
                 double mean = sum / (n * n);
                 TestRunner.AssertTrue(Math.Abs(mean - RM_AshCoverLook.Grey) < 0.05, $"the cover texture's mean grey {mean:F2} is the ash grey {RM_AshCoverLook.Grey:F2}");
                 TestRunner.AssertTrue(minA >= 0.75, $"the cover texture is cover everywhere (least alpha {minA:F2})");
-                TestRunner.AssertTrue(seam <= 3 * inner + n, $"the cover texture tiles: its wrap seam differs by {seam} against {inner} inside");
+                foreach (int stride in new[] { 1, n })
+                {
+                    int across = stride == 1 ? n : 1;
+                    string axis = stride == 1 ? "x" : "y";
+                    for (int channel = 0; channel < 4; channel++)
+                    {
+                        int seam = 0, inner = 0;
+                        for (int line = 0; line < n; line++)
+                        {
+                            int first = 4 * line * across + channel;
+                            seam += Math.Abs(px[first + 4 * (n - 1) * stride] - px[first]);
+                            inner += Math.Abs(px[first + 4 * (n / 2) * stride] - px[first + 4 * (n / 2 - 1) * stride]);
+                        }
+                        TestRunner.AssertTrue(seam <= 3 * inner + n,
+                            $"the cover texture tiles on {axis}: channel {channel} wrap difference {seam} against {inner} inside");
+                    }
+                }
                 double lone = RM_AshCoverLook.CornerOpacity(1, 0, 0, 0);
                 TestRunner.AssertTrue(lone > 0.0 && lone < 0.5, $"a lone covered cell's corner fades into the bare ground ({lone:F2})");
                 TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 1, 0, 0), 1e-12, "the second cell contributes equally");

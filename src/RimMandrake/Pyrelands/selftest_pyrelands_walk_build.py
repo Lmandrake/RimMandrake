@@ -38,11 +38,11 @@ def _import_walk_build():
 class FakeBridge:
     """In-memory RimBridge fake for walk_build.py: records every call and returns plausible answers."""
 
-    def __init__(self, *, biome="RM_Pyrelands", natural_charred_walls=6, fire_after=True,
+    def __init__(self, *, biome="RM_Pyrelands", natural_charred_walls=6, front_fires=10, spark_fires=1,
                  paint_ok=True, save_ok=True, refuse_ash_sign=False):
         self.biome = biome
         self.natural_charred_walls = natural_charred_walls
-        self.fire_after = fire_after
+        self.fire_counts = {"20,20,20,16": front_fires, "60,56,20,16": spark_fires}
         self.paint_ok = paint_ok
         self.save_ok = save_ok
         self.refuse_ash_sign = refuse_ash_sign
@@ -108,7 +108,8 @@ class FakeBridge:
         if tool == "jawa/list_things":
             d = kw.get("defName")
             if d == "Fire":
-                return {"success": True, "countMatched": 10 if self.fire_after else 0, "isCompleteList": True}
+                return {"success": True, "countMatched": self.fire_counts.get(kw.get("rect"), 0),
+                        "isCompleteList": True}
             return {"success": True, "countMatched": 16, "isCompleteList": True}
         if tool == "jawa/review_sign":
             if kw.get("action") == "place":
@@ -267,7 +268,8 @@ def t_walk_build_refuses_broken_states():
     for case, kw, needle in (
         ("wrong_biome", {"biome": "TemperateForest"}, "RM_Pyrelands"),
         ("no_natural_charred_ruins", {"natural_charred_walls": 0}, "charred"),
-        ("fire_out_after_advance", {"fire_after": False}, "Fire"),
+        ("burn_front_out_spark_survives", {"front_fires": 0}, "01_burn_front holds no Fire"),
+        ("spark_out_burn_front_survives", {"spark_fires": 0}, "06_one_spark holds no Fire"),
         ("ruin_paint_unverified", {"paint_ok": False}, "RM_FE_Charred"),
         ("save_failed", {"save_ok": False}, "save"),
     ):
@@ -280,7 +282,8 @@ def t_walk_build_refuses_broken_states():
                          prepare_map=_fake_prepare_map(fb), record_look=False)
             except WB.Refused as e:
                 err = str(e)
-            check("refuses_" + case, err is not None and needle.lower() in err.lower(), str(err))
+            check("refuses_" + case, err is not None and needle.lower() in err.lower()
+                  and (case == "save_failed" or not fb.saved), "refusal=%r saved=%r" % (err, fb.saved))
         finally:
             shutil.rmtree(d)
 
