@@ -9,6 +9,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import runpy
 import sys
 import tempfile
@@ -146,7 +147,9 @@ def _run_scene(fname, driver, plant=None):
             if hasattr(driver, "stage"):
                 driver.stage(station=station, terrain=terrain, things=things, cast=cast)
 
-        def focus(self, _cell):
+        def focus(self, cell):
+            if hasattr(driver, "focus"):
+                driver.focus(cell)
             return None
 
         def read(self, of, path):
@@ -237,62 +240,127 @@ def t_sandbag_no_contact_plant_binds_exposure_alias():
              % (plant_name, unbound))
 
 
+class _BlastShowGame:
+    """The fake game of scene_blast_show.py, shared by its four tests. It models what the scene reads: each pad's scar,
+    the static shake tick and kick (the kick falls with the view's distance from the blast, 0 from 30 cells, and scales
+    with the strength slider, which the scene's tune act sets), the muffalo's hediffs, the wall's paint, and the Ignition
+    settings static (unreadable unless `ignition`: Ignition absent, the tier explosiveknockback). With Ignition loaded the
+    wall wears RM_IgnitionSoot_Black and the muffalo RM_IgnitionSoot after their blasts. A subclass bends one reading."""
+    # rect centres of scene_blast_show.PADS (STATION (2, 20) + the pad's station-relative centre)
+    PAD_AT = {
+        (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water", (56, 26): "ied_soil",
+        (8, 44): "fire_soil", (26, 44): "emp_soil", (44, 44): "he_mid", (56, 44): "he_far", (44, 54): "he_none",
+        (82, 40): "anti_soil",
+    }
+    SCAR = {"he_soil": "RM_KnockbackBlastCrater_7Wide", "ied_soil": "RM_KnockbackBlastCrater_10Wide",
+            "anti_soil": "RM_KnockbackBlastCrater_20Wide", "he_mid": "RM_KnockbackBlastCrater_7Wide",
+            "he_far": "RM_KnockbackBlastCrater_7Wide", "he_none": "RM_KnockbackBlastCrater_7Wide",
+            "he_rough": "RM_KnockbackBlastScorch_7Wide", "he_tile": "RM_KnockbackBlastScorch_7Wide",
+            "fire_soil": "RM_KnockbackBlastScorch_7Wide"}
+    SLIDER = "showShakeStrength"
+    SHAKE_REACH = 30.0                  # cells from the view at which a blast's kick reaches 0
+
+    def __init__(self, shake_tick=-1, shake_kick=0.0, hediffs=(), ignition=False):
+        self.shake_tick = shake_tick
+        self.shake_kick = shake_kick
+        self.hediffs = list(hediffs)
+        self.ignition = ignition
+        self.slider = 1.0
+        self.view = None
+        self.paint = None
+        self.scars = {}
+        self.cur_tick = 100
+        self.last_pad = None
+
+    def on_run(self, s, _until):
+        self.cur_tick = s.tick
+
+    def focus(self, cell):
+        self.view = cell
+
+    def pad_at(self, pad):
+        return next(c for c, p in self.PAD_AT.items() if p == pad)
+
+    def kick_of(self, pad):
+        """-> the kick this blast adds: its power, falling with the view's distance, times the slider; EMP adds none."""
+        if pad == "emp_soil":
+            return 0.0
+        (px, pz), (vx, vz) = self.pad_at(pad), (self.view or self.pad_at(pad))
+        d = ((px - vx) ** 2 + (pz - vz) ** 2) ** 0.5
+        power = 0.78 if pad == "anti_soil" else 0.15
+        return max(0.0, power * (1.0 - d / self.SHAKE_REACH)) * self.slider
+
+    def shake(self, pad):
+        """Write the shake of this blast, as RM_KnockbackShow does when the kick is above 0."""
+        kick = self.kick_of(pad)
+        if kick > 0:
+            self.shake_tick = self.cur_tick
+            self.shake_kick = kick
+
+    def act(self, verb, *args, **kwargs):
+        if verb == "tune" and args and str(args[0]).endswith("." + self.SLIDER):
+            self.slider = float(args[1])
+        if verb == "damage":
+            pad = kwargs.get("name", "")
+            self.last_pad = pad
+            self.shake(pad)
+            if pad in self.SCAR:
+                self.scars[pad] = self.SCAR[pad]
+            if self.ignition and pad == "he_tile":
+                self.paint = "RM_IgnitionSoot_Black"
+            if self.ignition and pad == "ied_soil":
+                self.hediffs.append("RM_IgnitionSoot")
+        return {"success": True}
+
+    def read(self, s, of, path):
+        self.cur_tick = s.tick
+        if of == "static:RimMandrake.Ignition.RM_IgnitionSettings":
+            if not self.ignition:
+                return _val(of, path, None, state="error", tick=s.tick)
+            return _val(of, path, True, tick=s.tick)
+        if of.startswith("static:") and path == self.SLIDER:
+            return _val(of, path, self.slider, tick=s.tick)
+        if of.startswith("static:") and path == "lines":
+            return _val(of, path, [], tick=s.tick)
+        if of.startswith("static:") and path == "lastShakeTick":
+            return _val(of, path, self.shake_tick, tick=s.tick)
+        if of.startswith("static:") and path == "lastShakeKick":
+            return _val(of, path, self.shake_kick, tick=s.tick)
+        if path == "hitPointsInt":
+            return _val(of, path, 50, tick=s.tick)
+        if of == "soot_wall" and path == "PaintColorDef":
+            return _val(of, path, self.paint, tick=s.tick)
+        if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
+            return _val(of, path, len(self.hediffs), tick=s.tick)
+        return _val(of, path, 0, tick=s.tick)
+
+    def read_hediffs(self, s, reads):
+        out = []
+        for of, p in reads:
+            i = int(re.search(r"hediffs\[(\d+)\]", p).group(1))
+            out.append(_val(of, p, self.hediffs[i], tick=s.tick))
+        return out
+
+    def read_many(self, s, rect=None, path=None, reads=None):
+        if reads is not None:
+            return self.read_hediffs(s, reads)
+        pad = self.PAD_AT.get((rect[0] + rect[2] // 2, rect[1] + rect[3] // 2))
+        if pad and pad in self.scars:
+            return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
+        return []
+
+
 def t_blast_show_sooted_unread_path_fails():
     """Test gap: unreadable hediffs[i].def.defName must never pass V_NO_SOOT_PAWN as absent."""
-    class _Driver:
+    class _Driver(_BlastShowGame):
         def __init__(self, unread_hediff=False):
+            super().__init__(hediffs=["Shredded"])
             self.unread_hediff = unread_hediff
-            self.shake_tick = -1
-            self.shake_kick = 0.0
-            self.scars = {}
 
-        def act(self, verb, *args, **kwargs):
-            if verb == "damage":
-                pad = kwargs.get("name", "")
-                if pad != "emp_soil":
-                    self.shake_tick = (self.shake_tick + 10) if self.shake_tick >= 0 else 100
-                    self.shake_kick = 3.0 if pad == "anti_soil" else 1.0
-                if pad == "he_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_7Wide"
-                elif pad == "ied_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_10Wide"
-                elif pad == "anti_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_20Wide"
-                elif pad in ("he_rough", "he_tile", "fire_soil"):
-                    self.scars[pad] = "RM_KnockbackBlastScorch_7Wide"
-            return {"success": True}
-
-        def read(self, s, of, path):
-            if of.startswith("static:") and path == "lines":
-                return _val(of, path, [], tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeTick":
-                return _val(of, path, self.shake_tick, tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeKick":
-                return _val(of, path, self.shake_kick, tick=s.tick)
-            if path == "hitPointsInt":
-                return _val(of, path, 50, tick=s.tick)
-            if of == "soot_wall" and path == "PaintColorDef":
-                return _val(of, path, None, tick=s.tick)
-            if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
-                return _val(of, path, 1, tick=s.tick)
-            return _val(of, path, 0, tick=s.tick)
-
-        def read_many(self, s, rect=None, path=None, reads=None):
-            if reads is not None:
-                if self.unread_hediff:
-                    return [_val(of, p, None, state="error", tick=s.tick) for of, p in reads]
-                return [_val(of, p, "Shredded", state="ok", tick=s.tick) for of, p in reads]
-            # rect read for scars
-            cx = rect[0] + rect[2] // 2
-            cz = rect[1] + rect[3] // 2
-            coords = {
-                (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water",
-                (56, 26): "ied_soil", (8, 44): "fire_soil", (26, 44): "emp_soil", (82, 40): "anti_soil",
-            }
-            pad = coords.get((cx, cz))
-            if pad and pad in self.scars:
-                return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
-            return []
+        def read_hediffs(self, s, reads):
+            if self.unread_hediff:
+                return [_val(of, p, None, state="error", tick=s.tick) for of, p in reads]
+            return super().read_hediffs(s, reads)
 
     clean, _, _ = _run_scene("scene_blast_show.py", _Driver(unread_hediff=False))
     must(clean.get("V_NO_SOOT_PAWN") == "PASS" and all(v == "PASS" for v in clean.values()),
@@ -761,62 +829,14 @@ def t_land_on_pawn_sizes_catches_unread_walker_and_unread_downed():
 def t_blast_show_steps_past_matching_prior_shake_tick():
     """Live bug: when a prior scene on the same stage save left static lastShakeTick == opening tick, blast_show must
     step 1 tick before firing so a real shake changes lastShakeTick, while a suppressed shake still fails V_SHAKE."""
-    class _Driver:
+    class _Driver(_BlastShowGame):
         def __init__(self, suppress_ied_shake=False):
+            super().__init__(shake_tick=100, shake_kick=0.2)      # the opening tick: a prior scene's shake
             self.suppress_ied_shake = suppress_ied_shake
-            self.shake_tick = 100
-            self.shake_kick = 0.2
-            self.scars = {}
-            self.cur_tick = 100
 
-        def on_run(self, s, _until):
-            self.cur_tick = s.tick
-
-        def act(self, verb, *args, **kwargs):
-            if verb == "damage":
-                pad = kwargs.get("name", "")
-                if pad != "emp_soil" and not (self.suppress_ied_shake and pad == "ied_soil"):
-                    self.shake_tick = self.cur_tick
-                    self.shake_kick = 0.78 if pad == "anti_soil" else 0.15
-                if pad == "he_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_7Wide"
-                elif pad == "ied_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_10Wide"
-                elif pad == "anti_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_20Wide"
-                elif pad in ("he_rough", "he_tile", "fire_soil"):
-                    self.scars[pad] = "RM_KnockbackBlastScorch_7Wide"
-            return {"success": True}
-
-        def read(self, s, of, path):
-            self.cur_tick = s.tick
-            if of.startswith("static:") and path == "lines":
-                return _val(of, path, [], tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeTick":
-                return _val(of, path, self.shake_tick, tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeKick":
-                return _val(of, path, self.shake_kick, tick=s.tick)
-            if path == "hitPointsInt":
-                return _val(of, path, 50, tick=s.tick)
-            if of == "soot_wall" and path == "PaintColorDef":
-                return _val(of, path, None, tick=s.tick)
-            if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
-                return _val(of, path, 0, tick=s.tick)
-            return _val(of, path, 0, tick=s.tick)
-
-        def read_many(self, s, rect=None, path=None, reads=None):
-            if reads is not None:
-                return []
-            cx = rect[0] + rect[2] // 2
-            cz = rect[1] + rect[3] // 2
-            coords = {
-                (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water",
-                (56, 26): "ied_soil", (8, 44): "fire_soil", (26, 44): "emp_soil", (82, 40): "anti_soil",
-            }
-            pad = coords.get((cx, cz))
-            if pad and pad in self.scars:
-                return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
-            return []
+        def shake(self, pad):
+            if not (self.suppress_ied_shake and pad == "ied_soil"):
+                super().shake(pad)
 
     ok_rows, _, _ = _run_scene("scene_blast_show.py", _Driver(suppress_ied_shake=False))
     must(ok_rows.get("V_SHAKE ied_soil") == "PASS" and all(v == "PASS" for v in ok_rows.values()),
@@ -896,65 +916,19 @@ def t_arc_bruise_sizes_counts_blunt_crack_on_standing_elephant():
 def t_blast_show_catches_emp_shake_and_unread_shake_tick():
     """Fresh-read TEST GAP: harmless EMP shaking must fail V_NO_SHAKE emp_soil, and unread lastShakeTick must fail both
     V_SHAKE and V_NO_SHAKE instead of collapsing to False."""
-    class _Driver:
+    class _Driver(_BlastShowGame):
         def __init__(self, emp_shakes=False, unread_shake=False):
+            super().__init__()
             self.emp_shakes = emp_shakes
             self.unread_shake = unread_shake
-            self.shake_tick = -1
-            self.shake_kick = 0.0
-            self.scars = {}
-            self.cur_tick = 100
 
-        def on_run(self, s, _until):
-            self.cur_tick = s.tick
-
-        def act(self, verb, *args, **kwargs):
-            if verb == "damage":
-                pad = kwargs.get("name", "")
-                if pad != "emp_soil" or self.emp_shakes:
-                    self.shake_tick = self.cur_tick
-                    self.shake_kick = 0.78 if pad == "anti_soil" else 0.15
-                if pad == "he_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_7Wide"
-                elif pad == "ied_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_10Wide"
-                elif pad == "anti_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_20Wide"
-                elif pad in ("he_rough", "he_tile", "fire_soil"):
-                    self.scars[pad] = "RM_KnockbackBlastScorch_7Wide"
-            return {"success": True}
+        def kick_of(self, pad):
+            return 0.15 if (pad == "emp_soil" and self.emp_shakes) else super().kick_of(pad)
 
         def read(self, s, of, path):
-            self.cur_tick = s.tick
-            if of.startswith("static:") and path == "lines":
-                return _val(of, path, [], tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeTick":
-                if self.unread_shake:
-                    return _val(of, path, None, state="error", tick=s.tick)
-                return _val(of, path, self.shake_tick, tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeKick":
-                return _val(of, path, self.shake_kick, tick=s.tick)
-            if path == "hitPointsInt":
-                return _val(of, path, 50, tick=s.tick)
-            if of == "soot_wall" and path == "PaintColorDef":
-                return _val(of, path, None, tick=s.tick)
-            if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
-                return _val(of, path, 0, tick=s.tick)
-            return _val(of, path, 0, tick=s.tick)
-
-        def read_many(self, s, rect=None, path=None, reads=None):
-            if reads is not None:
-                return []
-            cx = rect[0] + rect[2] // 2
-            cz = rect[1] + rect[3] // 2
-            coords = {
-                (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water",
-                (56, 26): "ied_soil", (8, 44): "fire_soil", (26, 44): "emp_soil", (82, 40): "anti_soil",
-            }
-            pad = coords.get((cx, cz))
-            if pad and pad in self.scars:
-                return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
-            return []
+            if self.unread_shake and of.startswith("static:") and path == "lastShakeTick":
+                return _val(of, path, None, state="error", tick=s.tick)
+            return super().read(s, of, path)
 
     clean, _, _ = _run_scene("scene_blast_show.py", _Driver())
     must(clean.get("V_NO_SHAKE emp_soil") == "PASS" and all(v == "PASS" for v in clean.values()),
@@ -1031,70 +1005,22 @@ def t_arc_bruise_sizes_catches_duplicate_bruise_record():
 def t_blast_show_catches_zero_kick_shake():
     """Fresh-read TEST GAP: a harmful blast that stamps lastShakeTick with kick <= 0 (or unread lastShakeKick) must
     fail V_SHAKE and V_SHAKE_SIZE instead of passing on tick movement alone."""
-    class _Driver:
+    class _Driver(_BlastShowGame):
         def __init__(self, zero_he_kick=False, unread_he_kick=False):
+            super().__init__()
             self.zero_he_kick = zero_he_kick
             self.unread_he_kick = unread_he_kick
-            self.shake_tick = -1
-            self.shake_kick = 0.0
-            self.last_pad = None
-            self.scars = {}
-            self.cur_tick = 100
 
-        def on_run(self, s, _until):
-            self.cur_tick = s.tick
-
-        def act(self, verb, *args, **kwargs):
-            if verb == "damage":
-                pad = kwargs.get("name", "")
-                self.last_pad = pad
-                if pad != "emp_soil":
-                    self.shake_tick = self.cur_tick
-                    if pad == "he_soil" and self.zero_he_kick:
-                        self.shake_kick = 0.0
-                    else:
-                        self.shake_kick = 0.78 if pad == "anti_soil" else 0.15
-                if pad == "he_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_7Wide"
-                elif pad == "ied_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_10Wide"
-                elif pad == "anti_soil":
-                    self.scars[pad] = "RM_KnockbackBlastCrater_20Wide"
-                elif pad in ("he_rough", "he_tile", "fire_soil"):
-                    self.scars[pad] = "RM_KnockbackBlastScorch_7Wide"
-            return {"success": True}
+        def shake(self, pad):
+            if pad == "he_soil" and self.zero_he_kick:
+                self.shake_tick, self.shake_kick = self.cur_tick, 0.0      # the tick stamped, no kick
+                return
+            super().shake(pad)
 
         def read(self, s, of, path):
-            self.cur_tick = s.tick
-            if of.startswith("static:") and path == "lines":
-                return _val(of, path, [], tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeTick":
-                return _val(of, path, self.shake_tick, tick=s.tick)
-            if of.startswith("static:") and path == "lastShakeKick":
-                if self.unread_he_kick and self.last_pad == "he_soil":
-                    return _val(of, path, None, state="error", tick=s.tick)
-                return _val(of, path, self.shake_kick, tick=s.tick)
-            if path == "hitPointsInt":
-                return _val(of, path, 50, tick=s.tick)
-            if of == "soot_wall" and path == "PaintColorDef":
-                return _val(of, path, None, tick=s.tick)
-            if of == "soot_beast" and path == "health.hediffSet.hediffs._size":
-                return _val(of, path, 0, tick=s.tick)
-            return _val(of, path, 0, tick=s.tick)
-
-        def read_many(self, s, rect=None, path=None, reads=None):
-            if reads is not None:
-                return []
-            cx = rect[0] + rect[2] // 2
-            cz = rect[1] + rect[3] // 2
-            coords = {
-                (8, 26): "he_soil", (20, 26): "he_rough", (32, 26): "he_tile", (44, 26): "he_water",
-                (56, 26): "ied_soil", (8, 44): "fire_soil", (26, 44): "emp_soil", (82, 40): "anti_soil",
-            }
-            pad = coords.get((cx, cz))
-            if pad and pad in self.scars:
-                return [_val("thing:scar_" + pad, path, self.scars[pad], tick=s.tick)]
-            return []
+            if self.unread_he_kick and self.last_pad == "he_soil" and of.startswith("static:") and path == "lastShakeKick":
+                return _val(of, path, None, state="error", tick=s.tick)
+            return super().read(s, of, path)
 
     clean, _, _ = _run_scene("scene_blast_show.py", _Driver())
     must(all(v == "PASS" for v in clean.values()),
@@ -1105,6 +1031,33 @@ def t_blast_show_catches_zero_kick_shake():
     unread_kick, _, _ = _run_scene("scene_blast_show.py", _Driver(unread_he_kick=True))
     must(unread_kick.get("V_SHAKE he_soil") == "FAIL" and unread_kick.get("V_SHAKE_SIZE") == "FAIL",
          "scene_blast_show unread he_soil kick passed shake checks: %s" % unread_kick)
+
+
+def t_blast_show_lanes_and_ignition_plants_turn_red():
+    """Visit 6 of 0.3.0 added the shake lanes he_mid, he_far, he_none and the Ignition-aware soot rows. A clean run passes
+    with Ignition absent and with it loaded; each plant the scene names turns its rows red: far_in_view (V_SHAKE_FAR),
+    slider_ignored (V_SHAKE_NONE), ignition_flip (both V_SOOT_IS_IGNITIONS rows); a blast that shakes at any distance
+    turns V_SHAKE_NEAR_FAR and V_SHAKE_FAR red."""
+    class _NoFalloff(_BlastShowGame):
+        SHAKE_REACH = 1e9
+
+        def kick_of(self, pad):
+            return 0.0 if pad == "emp_soil" else (0.78 if pad == "anti_soil" else 0.15) * self.slider
+
+    for ignition in (False, True):
+        clean, _, _ = _run_scene("scene_blast_show.py", _BlastShowGame(ignition=ignition))
+        must(all(v == "PASS" for v in clean.values()) and "V_SHAKE_NONE" in clean and "V_SOOT_IS_IGNITIONS_PAWN" in clean,
+             "scene_blast_show clean (Ignition loaded %s) failed: %s" % (ignition, clean))
+        flip, _, _ = _run_scene("scene_blast_show.py", _BlastShowGame(ignition=ignition), plant="ignition_flip")
+        must(flip.get("V_SOOT_IS_IGNITIONS_THING") == "FAIL" and flip.get("V_SOOT_IS_IGNITIONS_PAWN") == "FAIL",
+             "scene_blast_show ignition_flip (Ignition loaded %s) passed a soot row: %s" % (ignition, flip))
+    far, _, _ = _run_scene("scene_blast_show.py", _BlastShowGame(), plant="far_in_view")
+    must(far.get("V_SHAKE_FAR") == "FAIL", "scene_blast_show far_in_view passed V_SHAKE_FAR: %s" % far)
+    slider, _, _ = _run_scene("scene_blast_show.py", _BlastShowGame(), plant="slider_ignored")
+    must(slider.get("V_SHAKE_NONE") == "FAIL", "scene_blast_show slider_ignored passed V_SHAKE_NONE: %s" % slider)
+    flat, _, _ = _run_scene("scene_blast_show.py", _NoFalloff())
+    must(flat.get("V_SHAKE_NEAR_FAR") == "FAIL" and flat.get("V_SHAKE_FAR") == "FAIL",
+         "scene_blast_show kick with no fall by distance passed the distance rows: %s" % flat)
 
 
 def main():
@@ -1125,6 +1078,7 @@ def main():
         t_blast_show_catches_emp_shake_and_unread_shake_tick,
         t_arc_bruise_sizes_catches_duplicate_bruise_record,
         t_blast_show_catches_zero_kick_shake,
+        t_blast_show_lanes_and_ignition_plants_turn_red,
     ]
     fails = 0
     for fn in tests:
