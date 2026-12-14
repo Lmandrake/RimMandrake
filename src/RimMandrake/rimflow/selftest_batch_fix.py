@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -15,6 +16,8 @@ import selftest_wrong_check_fixed_in_sitting as S  # noqa: E402  its temp roots,
 import early_look as EL  # noqa: E402
 import maturation_autonomy as MA  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
+import mod_built as MB  # noqa: E402
+import visit_fix_reads as VFR  # noqa: E402
 
 M, MOD, row, put, lines = S.M, S.MOD, S.row, S.put, S.lines
 M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}, "new": S.SHA}
@@ -142,12 +145,22 @@ def t_a_cited_old_item_holds():
 
 def t_an_owed_fresh_read_holds_only_the_pass_tag():
     """A pending read stays in the open set but permits the next visit; the pass tag checks the read."""
-    owed = facts(tree(visits=2, rows1=S.mod_fixed()))
-    read = facts(tree(visits=2, rows1=S.mod_fixed(), reviews=S.review()))
+    pending = tree(visits=2, rows1=S.mod_fixed())
+    reviewed = tree(visits=2, rows1=S.mod_fixed(), reviews=S.review())
+    owed, read = facts(pending), facts(reviewed)
+    exits = [M.read_ingame_exit(root, MOD, 1)["state"] for root in (pending, reviewed)]
+    # Model a source fix and a current census. The temp roots cannot publish a tag.
+    with patch.object(VFR, "changed_paths", return_value=["code.py"]), \
+         patch.object(MB, "read", return_value={"state": MB.BUILT}):
+        held = M.tag_pass(pending, MOD, "0.1.0")["untagged"]
+        cleared = M.tag_pass(reviewed, MOD, "0.1.0")["untagged"]
     ok = (owed.get("owed") == "run" and blocks(owed) == []
           and any(i.get("source") == "fresh_read" and not i.get("blocks") for i in owed["open_set"]["items"])
-          and read.get("owed") == "run" and blocks(read) == [])
-    return ok, (owed.get("owed"), blocks(owed), read.get("owed"), blocks(read))
+          and read.get("owed") == "run" and blocks(read) == []
+          and exits == ["met", "met"]
+          and held["step"] == "paperwork" and S.MOD_FIX["commit"] in held["why"]
+          and cleared["step"] == "land")
+    return ok, (owed.get("owed"), blocks(owed), read.get("owed"), blocks(read), exits, held, cleared)
 
 
 def t_an_unreadable_source_holds():
