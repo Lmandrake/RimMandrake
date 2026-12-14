@@ -2761,7 +2761,9 @@
    "required": []
   },
   "jawa/research_reinvented_reset": {
-   "parameters": [],
+   "parameters": [
+    "confirm"
+   ],
    "required": []
   },
   "jawa/review_label": {
@@ -3710,6 +3712,7 @@
   },
   "jawa/texture_export": {
    "parameters": [
+    "overwrite",
     "path",
     "texPath"
    ],

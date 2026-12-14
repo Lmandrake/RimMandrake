@@ -297,8 +297,9 @@ namespace JawaBench.BridgeTools
                 "Quality requires CompQuality. count " +
                 "above the def's stackLimit is CLAMPED and reported, never silently dropped.",
             ResultDescription =
-                "success, target{id, defName}, cleared (count of things destroyed if clear=true), " +
-                "added[] per entry (def, stuff, quality, requestedCount, addedCount, " +
+                "success (false when any entry failed; with clear=true an entry that does not parse refuses the whole call " +
+                "before anything is cleared), target{id, defName}, cleared (count of things destroyed if clear=true), " +
+                "added[] per entry (def, stuff, quality, requestedCount, addedCount read back off the holder, " +
                 "clampedToStackLimit), failed[] naming any entry that did not parse or was refused, " +
                 "contentsAfter read back off the holder the same shape as jawa/export_things.")]
         public static async Task<object> ContainerFill(
@@ -328,16 +329,12 @@ namespace JawaBench.BridgeTools
                 if (owned == null)
                     return Fail(t.def.defName + " (" + t.ThingID + ") returned no ThingOwner from GetDirectlyHeldThings().");
 
-                int clearedCount = 0;
-                if (clear)
-                {
-                    clearedCount = owned.Count;
-                    owned.ClearAndDestroyContents();
-                }
-
                 var added = new List<object>();
                 var failed = new List<object>();
 
+                // Parse every entry BEFORE anything is cleared (container-fill-success-after-every-entry-failed): a call with
+                // clear=true and a bad entry refuses whole, so the contents are never destroyed for an entry that cannot be made.
+                var plans = new List<(string entry, ThingDef td, ThingDef stuff, QualityCategory q, bool setQ, int count)>();
                 if (!string.IsNullOrWhiteSpace(items))
                 {
                     foreach (var raw in items.Split(new[] { ';', '\n' }, StringSplitOptions.RemoveEmptyEntries))
@@ -365,8 +362,8 @@ namespace JawaBench.BridgeTools
                                 failed.Add(new { entry, why = td.defName + " has no CompQuality." });
                                 continue;
                             }
-                            try { q = (QualityCategory)Enum.Parse(typeof(QualityCategory), parts[2].Trim(), true); setQ = true; }
-                            catch { failed.Add(new { entry, why = "bad quality '" + parts[2].Trim() + "'" }); continue; }
+                            if (!Enum.TryParse(parts[2].Trim(), true, out q)) { failed.Add(new { entry, why = "bad quality '" + parts[2].Trim() + "'" }); continue; }
+                            setQ = true;
                         }
 
                         int count = 1;
@@ -375,45 +372,61 @@ namespace JawaBench.BridgeTools
                             if (!int.TryParse(parts[3].Trim(), out count) || count <= 0)
                             { failed.Add(new { entry, why = "bad count '" + parts[3].Trim() + "'" }); continue; }
                         }
-
-                        Thing made;
-                        try { made = ThingMaker.MakeThing(td, stuffDef); }
-                        catch (Exception e) { failed.Add(new { entry, why = "MakeThing threw: " + e.Message }); continue; }
-
-                        if (setQ)
-                        {
-                            var cq = made.TryGetComp<CompQuality>();
-                            if (cq != null) cq.SetQuality(q, ArtGenerationContext.Outsider);
-                        }
-
-                        int cap = Math.Max(1, td.stackLimit);
-                        int requested = count;
-                        int intended = Math.Min(count, cap);
-                        made.stackCount = intended;
-                        var mq = made.TryGetComp<CompQuality>();
-                        string madeQuality = mq == null ? null : mq.Quality.ToString();
-
-                        bool ok = owned.TryAdd(made, true);
-                        if (!ok)
-                        {
-                            failed.Add(new { entry, why = "ThingOwner.TryAdd refused it (not acceptable, or over capacity)." });
-                            continue;
-                        }
-
-                        // TryAdd(canMergeWithExistingStacks: true) can fully or partially merge
-                        // `made` into an existing stack, driving made.stackCount toward 0 (and
-                        // destroying `made`) even on success -- report the intended count, not
-                        // whatever is left of the (possibly now-destroyed) source Thing.
-                        added.Add(new
-                        {
-                            def = td.defName,
-                            stuff = stuffDef == null ? null : stuffDef.defName,
-                            quality = madeQuality,
-                            requestedCount = requested,
-                            addedCount = intended,
-                            clampedToStackLimit = requested > cap
-                        });
+                        plans.Add((entry, td, stuffDef, q, setQ, count));
                     }
+                }
+                if (clear && failed.Count > 0)
+                    return Fail("clear=true and " + failed.Count + " entr(y/ies) did not parse: nothing was cleared or added.", new { failed });
+
+                int clearedCount = 0;
+                if (clear)
+                {
+                    clearedCount = owned.Count;
+                    owned.ClearAndDestroyContents();
+                }
+
+                foreach (var pl in plans)
+                {
+                    var entry = pl.entry; var td = pl.td; var stuffDef = pl.stuff;
+                    Thing made;
+                    try { made = ThingMaker.MakeThing(td, stuffDef); }
+                    catch (Exception e) { failed.Add(new { entry, why = "MakeThing threw: " + e.Message }); continue; }
+
+                    if (pl.setQ)
+                    {
+                        var cq = made.TryGetComp<CompQuality>();
+                        if (cq != null) cq.SetQuality(pl.q, ArtGenerationContext.Outsider);
+                    }
+
+                    int cap = Math.Max(1, td.stackLimit);
+                    int requested = pl.count;
+                    int intended = Math.Min(requested, cap);
+                    made.stackCount = intended;
+                    var mq = made.TryGetComp<CompQuality>();
+                    string madeQuality = mq == null ? null : mq.Quality.ToString();
+
+                    int before = owned.TotalStackCountOfDef(td);
+                    bool ok = owned.TryAdd(made, true);
+                    if (!ok)
+                    {
+                        failed.Add(new { entry, why = "ThingOwner.TryAdd refused it (not acceptable, or over capacity)." });
+                        continue;
+                    }
+
+                    // TryAdd(canMergeWithExistingStacks: true) can merge `made` into an existing stack (and destroy it), so
+                    // the count absorbed is read off the holder: the def's total after minus before.
+                    int absorbed = owned.TotalStackCountOfDef(td) - before;
+                    if (absorbed < intended)
+                        failed.Add(new { entry, why = "only " + absorbed + " of " + intended + " were absorbed by the holder" });
+                    added.Add(new
+                    {
+                        def = td.defName,
+                        stuff = stuffDef == null ? null : stuffDef.defName,
+                        quality = madeQuality,
+                        requestedCount = requested,
+                        addedCount = absorbed,
+                        clampedToStackLimit = requested > cap
+                    });
                 }
 
                 var contentsAfter = new List<object>();
@@ -431,7 +444,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = failed.Count == 0,
                     target = new { id = t.ThingID, defName = t.def.defName },
                     cleared = clearedCount,
                     added,

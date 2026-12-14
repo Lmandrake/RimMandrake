@@ -366,17 +366,19 @@ namespace JawaBench.BridgeTools
                 "Vanilla method (Research Reinvented's own debug action calls this exact one, " +
                 "no mod-specific logic beyond that), useful when Research Reinvented's " +
                 "alternates/opportunities system is active and a clean research-state retest is " +
-                "needed. Irreversible for the current save - no confirmation beyond this " +
-                "description.",
+                "needed. Irreversible for the current save: refused unless confirm=true, and refused in the CAMPAIGN " +
+                "profile (test-only family).",
             ResultDescription = "success, projectsResetCount.")]
         public static async Task<object> ResearchReinventedReset(
             IRimBridgeContext ctx,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            [ToolParameter(Description = "Must be true: the reset zeroes every research project of the loaded save and cannot be undone.")] bool confirm = false)
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.ResearchManager == null) return Fail("No active ResearchManager - is a game loaded?");
+                if (!confirm) return Fail("Refused: this zeroes every research project of the loaded save and cannot be undone. Pass confirm=true.");
 
                 int count = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Count;
                 try { Find.ResearchManager.ResetAllProgress(); }

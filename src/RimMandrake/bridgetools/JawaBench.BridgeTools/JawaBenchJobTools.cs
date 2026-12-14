@@ -1892,10 +1892,14 @@ namespace JawaBench.BridgeTools
                 }
 
                 // ---- validation done; writes start here ----
+                bool refused = false;      // a write the game refused or made a no-op is not a success (player-settings-success-ignores-refusal)
                 if (areaIsNoOp)
+                {
+                    refused = true;
                     notes.Add(
                         "AreaRestrictionInPawnCurrentMap's setter is a no-op when " +
                         "pawn.MapHeld is null. Nothing was changed.");
+                }
                 else if (clearArea)
                     pawn.playerSettings.AreaRestrictionInPawnCurrentMap = null;
                 else if (resolvedArea != null)
@@ -1909,9 +1913,12 @@ namespace JawaBench.BridgeTools
                 {
                     pawn.playerSettings.Master = newMaster;
                     if (pawn.playerSettings.Master != newMaster)
+                    {
+                        refused = true;
                         notes.Add(
                             $"Master setter silently refused: {pawn.LabelShortCap} has not " +
                             "learned the Obedience trainable. No change made.");
+                    }
                 }
 
                 if (newMedCare.HasValue) pawn.playerSettings.medCare = newMedCare.Value;
@@ -1919,7 +1926,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = !refused,
                     area = pawn.playerSettings.AreaRestrictionInPawnCurrentMap?.Label,
                     master = pawn.playerSettings.Master?.ThingID,
                     medCare = pawn.playerSettings.medCare.ToString(),

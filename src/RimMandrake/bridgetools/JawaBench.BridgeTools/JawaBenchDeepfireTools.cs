@@ -120,7 +120,7 @@ namespace JawaBench.BridgeTools
                 "re-running the fetch/walk/toil pawn job each time; coat 1 should still be " +
                 "proven through the real designation -> WorkGiver -> JobDriver path via " +
                 "deepfire/designate.",
-            ResultDescription = "success, present (bool), coatsBefore, coatsAfter.")]
+            ResultDescription = "success (true only when coatsAfter > coatsBefore: a refused coat is success=false), present (bool), coatsBefore, coatsAfter.")]
         public static async Task<object> DeepfireAddCoat(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -131,7 +131,7 @@ namespace JawaBench.BridgeTools
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
                 var comp = FindDeepfireComp(t, out var cerr);
-                if (comp == null) return (object)new { success = true, present = false, reason = cerr };
+                if (comp == null) return (object)new { success = false, present = false, reason = cerr };
 
                 var coatsField = comp.GetType().GetField("coats", BindingFlags.Public | BindingFlags.Instance);
                 int before = coatsField != null ? (int)coatsField.GetValue(comp) : -1;
@@ -140,7 +140,8 @@ namespace JawaBench.BridgeTools
                 m.Invoke(comp, null);
                 int after = coatsField != null ? (int)coatsField.GetValue(comp) : -1;
 
-                return (object)new { success = true, present = true, coatsBefore = before, coatsAfter = after };
+                // A refused coat (the fourth) leaves the count alone: success is the count read back, never the call.
+                return (object)new { success = after > before, present = true, coatsBefore = before, coatsAfter = after };
             });
         }
 
@@ -149,7 +150,7 @@ namespace JawaBench.BridgeTools
             Description =
                 "Call RimMandrake.LuminousPigment.CompDeepfire.RemoveAllCoats() directly by " +
                 "reflection - the same method RM_Designator_RemoveDeepfire calls.",
-            ResultDescription = "success, present (bool), coatsBefore, coatsAfter.")]
+            ResultDescription = "success (true only when coatsAfter reads 0), present (bool), coatsBefore, coatsAfter.")]
         public static async Task<object> DeepfireRemoveCoats(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -160,7 +161,7 @@ namespace JawaBench.BridgeTools
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
                 var comp = FindDeepfireComp(t, out var cerr);
-                if (comp == null) return (object)new { success = true, present = false, reason = cerr };
+                if (comp == null) return (object)new { success = false, present = false, reason = cerr };
 
                 var coatsField = comp.GetType().GetField("coats", BindingFlags.Public | BindingFlags.Instance);
                 int before = coatsField != null ? (int)coatsField.GetValue(comp) : -1;
@@ -169,7 +170,7 @@ namespace JawaBench.BridgeTools
                 m.Invoke(comp, null);
                 int after = coatsField != null ? (int)coatsField.GetValue(comp) : -1;
 
-                return (object)new { success = true, present = true, coatsBefore = before, coatsAfter = after };
+                return (object)new { success = after == 0, present = true, coatsBefore = before, coatsAfter = after };
             });
         }
 
@@ -181,7 +182,7 @@ namespace JawaBench.BridgeTools
                 "WorkGiver_ApplyDeepfireConstruction/Crafting -> JobDriver_ApplyDeepfire path " +
                 "end to end once a colonist and nearby RM_Deepfire exist and time runs. " +
                 "Vanilla DesignationManager API, no reflection.",
-            ResultDescription = "success, alreadyDesignated (bool).")]
+            ResultDescription = "success (the designation read back on the thing), alreadyDesignated (bool), designated (bool).")]
         public static async Task<object> DeepfireDesignate(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -202,7 +203,8 @@ namespace JawaBench.BridgeTools
                     return (object)new { success = true, alreadyDesignated = true };
                 }
                 map.designationManager.AddDesignation(new Designation(t, def));
-                return (object)new { success = true, alreadyDesignated = false };
+                bool designated = map.designationManager.DesignationOn(t, def) != null;
+                return (object)new { success = designated, alreadyDesignated = false, designated };
             });
         }
 
@@ -214,7 +216,7 @@ namespace JawaBench.BridgeTools
                 "quicktest can prove CompDeepfire.Notify_ColorChanged (fired by " +
                 "ThingWithComps.Notify_ColorChanged, which ChangePaint triggers) actually " +
                 "re-colours an already-lit Deepfire proxy. Vanilla API, no reflection.",
-            ResultDescription = "success, colorDef, drawColor {r,g,b,a} after the change.")]
+            ResultDescription = "success (the building's PaintColorDef read back equals colorDef), paintColorDef (read back), colorDef, drawColor {r,g,b,a} after the change.")]
         public static async Task<object> DeepfirePaintBuilding(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -232,7 +234,7 @@ namespace JawaBench.BridgeTools
 
                 building.ChangePaint(cd);
                 Color dc = building.DrawColor;
-                return (object)new { success = true, colorDef = cd.defName, drawColor = new { r = dc.r, g = dc.g, b = dc.b, a = dc.a } };
+                return (object)new { success = building.PaintColorDef == cd, paintColorDef = building.PaintColorDef != null ? building.PaintColorDef.defName : null, colorDef = cd.defName, drawColor = new { r = dc.r, g = dc.g, b = dc.b, a = dc.a } };
             });
         }
 
@@ -248,7 +250,7 @@ namespace JawaBench.BridgeTools
                 "The designation should still be added first via deepfire/designate, exactly as " +
                 "a player's click would, so this only skips WHO gets assigned the job, not " +
                 "whether the job/designation system itself is wired correctly.",
-            ResultDescription = "success, jobDefName, reportString.")]
+            ResultDescription = "success (the pawn's current job read back is the started job), curJobDefName (read back), jobDefName, reportString.")]
         public static async Task<object> DeepfireForceApplyJob(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -282,7 +284,7 @@ namespace JawaBench.BridgeTools
 
                 Job job = (Job)jobObj;
                 p.jobs.StartJob(job, JobCondition.InterruptForced);
-                return (object)new { success = true, jobDefName = job.def.defName, reportString = job.GetReport(p) };
+                return (object)new { success = p.CurJob == job, curJobDefName = p.CurJobDef != null ? p.CurJobDef.defName : null, jobDefName = job.def.defName, reportString = job.GetReport(p) };
             });
         }
 

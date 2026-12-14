@@ -1397,6 +1397,7 @@ namespace JawaBench.BridgeTools
 
                 var size = map.Size;
                 int planted = 0, cleared = 0, rejected = 0, outOfBounds = 0, skippedDensity = 0;
+                bool plantAsked = false;       // an op that names a plant (not CLEAR) asks for a planting
                 var reasons = new Dictionary<string, int>();
                 var rejectedCells = new List<object>();   // first 12, with the cell's fertility read
                 var errors = new List<object>();
@@ -1418,6 +1419,7 @@ namespace JawaBench.BridgeTools
                     ThingDef plantDef = null;
                     if (!clearOnly)
                     {
+                        plantAsked = true;
                         if (!resolved.TryGetValue(op.Terrain, out plantDef))
                         {
                             plantDef = DefDatabase<ThingDef>.GetNamedSilentFail(op.Terrain);
@@ -1533,9 +1535,10 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    // Loud by design: a call that planted nothing is NOT a success,
-                    // whatever it did to the cells it visited.
-                    success = errors.Count == 0 && (planted > 0 || cleared > 0),
+                    // Loud by design: a call that asked for a plant and planted nothing is NOT a
+                    // success, whatever it cleared (set-plants-success-comment-contradicts-code);
+                    // a CLEAR-only call succeeds when it cleared something.
+                    success = errors.Count == 0 && (planted > 0 || (!plantAsked && cleared > 0)),
                     message =
                         $"Planted {planted}, cleared {cleared}" +
                         (rejected > 0 ? $", REJECTED {rejected}" : "") +
@@ -2848,8 +2851,8 @@ namespace JawaBench.BridgeTools
                 "Returns per pawn the requested rotation and the READ-BACK rotation, the " +
                 "posture, and 'visible' -- false when the pawn is laying or downed, because " +
                 "the renderer calls LayingFacing() and ignores Rotation entirely for those. " +
-                "success is false unless every pawn actually reads back the rotation asked " +
-                "for, so a locked or laying pawn cannot report a turn that did not happen.")]
+                "success is false unless every pawn reads back the rotation asked for AND shows it: a " +
+                "laying or downed pawn is applied=false, so a turn that does not show on screen is not reported as made.")]
         public static async Task<object> SetPawnRotation(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -2915,7 +2918,8 @@ namespace JawaBench.BridgeTools
                     }
 
                     var after = pawn.Rotation;
-                    var ok = unlock || after.AsInt == want.AsInt;
+                    // a laying or downed pawn reads the rotation back but the renderer shows LayingFacing(): not applied
+                    var ok = unlock || (after.AsInt == want.AsInt && visible);
                     if (ok) applied++;
                     if (!unlock && !visible) hidden++;
 

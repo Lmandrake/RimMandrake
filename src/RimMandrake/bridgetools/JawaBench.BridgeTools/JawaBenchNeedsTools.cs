@@ -168,7 +168,7 @@ namespace JawaBench.BridgeTools
                 "boomalope's explosion) and no corpse is left. The first three mutate health in place " +
                 "and return nothing, so this reads p.Downed/p.Dead back afterward rather than assuming " +
                 "the call worked; 'vanish' reports destroyedAfter instead.",
-            ResultDescription = "success, action, downed/dead BEFORE and AFTER (so a no-op is visible), allowBleedingWoundsHonoured (false for 'dead' and 'kill' - see the parameter), and a health snapshot.")]
+            ResultDescription = "success (the wanted state holds after the call: downed for downed, dead for dead and kill), action, downed/dead BEFORE and AFTER (so a no-op is visible), allowBleedingWoundsHonoured (false for 'dead' and 'kill' - see the parameter), and a health snapshot.")]
         public static async Task<object> PawnForceIncapacitate(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -205,7 +205,9 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    // the wanted state holds after the call (a repeat call on a pawn already in it stays a success);
+                    // a pawn the engine would not down or kill is success:false (pawn-force-incapacitate-success-ignores-changed)
+                    success = A == "downed" ? (p.Downed || p.Dead) : p.Dead,
                     action = A,
                     allowBleedingWoundsHonoured = A == "downed" ? (bool?)allowBleedingWounds : null,
                     downedBefore, deadBefore,
@@ -228,7 +230,7 @@ namespace JawaBench.BridgeTools
                 "regardless. Side effects (restoreMissingParts, scars, spawning, the died-" +
                 "thoughts removal, an invisible stun) are all exposed and default to what " +
                 "ResurrectionParams itself defaults to.",
-            ResultDescription = "success, resurrected (the real bool from TryResurrect), dead before/after, spawned, and a health/needs snapshot.")]
+            ResultDescription = "success (resurrected and alive after), resurrected (the real bool from TryResurrect), dead before/after, spawned, and a health/needs snapshot.")]
         public static async Task<object> PawnResurrect(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -304,7 +306,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = resurrected && !target.Dead,
                     resurrected,
                     deadBefore,
                     deadAfter = target.Dead,
@@ -518,7 +520,7 @@ namespace JawaBench.BridgeTools
                 "intensity rather than risking the crash. TryDoMentalBreak also returns FALSE " +
                 "SILENTLY (CanHaveMentalBreak() gate: pawn downed, asleep, already in a " +
                 "mental state, or blocked) - this tool surfaces that bool.",
-            ResultDescription = "success, started (the real bool), breakDef actually used, current mental state before/after.")]
+            ResultDescription = "success (= started), started (the real bool), breakDef actually used, current mental state before/after.")]
         public static async Task<object> PawnForceMentalBreak(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -564,7 +566,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = started,
                     started,
                     breakDef = bd.defName,
                     reason = reason ?? "Forced via bridge",

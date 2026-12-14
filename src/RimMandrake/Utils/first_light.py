@@ -207,10 +207,16 @@ def main():
                     from verify_frozen import warn_if_stale
                     warn_if_stale(TILES_CSV)
                     v = rb.call("jawa/world_tile_validate", {"path": TILES_CSV})
-                    out.append("- authored tiles: matched %s / %s (%s%%)" %
-                               (v.get("matched"), v.get("rows"), v.get("matchPct")))
-                    if (v.get("matchPct") or 0) < 100:
-                        headline.append("tiles %.1f%% match" % (v.get("matchPct") or 0))
+                    if not v.get("checkedRows") or v.get("matchPct") is None:
+                        # Nothing compared is not a 0% match: say what was not read.
+                        out.append("- authored tiles: nothing compared (%s rows, %s skipped): %s" %
+                                   (v.get("rows"), v.get("skipped"), v.get("message") or v.get("error")))
+                        headline.append("tiles: nothing compared")
+                    else:
+                        out.append("- authored tiles: matched %s / %s (%s%%)" %
+                                   (v.get("matched"), v.get("checkedRows"), v.get("matchPct")))
+                        if v["matchPct"] < 100:
+                            headline.append("tiles %.1f%% match" % v["matchPct"])
                 except Exception as e:
                     out.append("- tile validate failed: %s" % e)
 

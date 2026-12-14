@@ -507,7 +507,7 @@ namespace JawaBench.BridgeTools
                 var sAfter = t.TryGetComp<CompStyleable>();
                 return new
                 {
-                    success = true,
+                    success = changed.Count > 0,     // every asked field skipped is not a success (thing-props-success-when-all-skipped)
                     thing = t.LabelCap,
                     changed,
                     skipped,

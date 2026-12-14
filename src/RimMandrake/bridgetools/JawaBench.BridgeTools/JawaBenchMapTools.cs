@@ -1324,7 +1324,11 @@ namespace JawaBench.BridgeTools
                 if (!TryRot(rot, out rr)) return Fail("Bad rot '" + rot + "'.");
 
                 ThingDef sd = null;
-                if (!string.IsNullOrEmpty(stuff)) sd = DefDatabase<ThingDef>.GetNamedSilentFail(stuff.Trim());
+                if (!string.IsNullOrEmpty(stuff))
+                {
+                    sd = DefDatabase<ThingDef>.GetNamedSilentFail(stuff.Trim());
+                    if (sd == null) return Fail("No stuff ThingDef '" + stuff + "': refused, never replaced by the default stuff.", DefSuggestions<ThingDef>(stuff));
+                }
                 if (td.MadeFromStuff && sd == null) sd = GenStuff.DefaultStuffFor(td);
 
                 var cells = new List<object>(); int ok = 0;

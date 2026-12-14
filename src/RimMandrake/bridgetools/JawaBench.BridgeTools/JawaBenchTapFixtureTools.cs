@@ -7,7 +7,8 @@
 //   jawa/tap_fixture  four small engine calls: unpatch one jawabench.* Harmony owner from one method (the blind plant),
 //                     add an existing quest again (QuestManager.Add, the "already there" route), FireUtility.TryAttachFire
 //                     with an instigator, GenExplosion.DoExplosion with an instigator or none.
-// Both are generic: neither names a mod, and the unpatch refuses any owner that is not ours ("jawabench.").
+// Both are generic: neither names a mod, and the unpatch refuses any owner that is not the companion's own
+// (OurOwnerPrefixes: jawabench.*, mandrake.jawabench.*, JawaBench.*).
 // The unpatch adds no Harmony site (it removes one); the cast hook comes back at the next run with a cast
 // (JawaBenchCast.Join calls EnsurePatched).
 //
@@ -31,6 +32,10 @@ namespace JawaBench.BridgeTools
     public sealed partial class JawaBenchTerrainTools
     {
 #if JAWA_GM_TOOLS
+        // Every Harmony owner id this companion creates starts with one of these (selftest_review_false_success.py reads
+        // every `new Harmony("...")` of the companion against this list); no other mod's owner does.
+        private static readonly string[] OurOwnerPrefixes = { "jawabench.", "mandrake.jawabench.", "JawaBench." };
+
         [Tool(
             "jawa/scene_gate",
             Description =
@@ -71,7 +76,7 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/tap_fixture",
             Description =
-                "Five engine calls for a tap fixture. unpatch: remove Harmony owner 'owner' (must start 'jawabench.') from every " +
+                "Five engine calls for a tap fixture. unpatch: remove Harmony owner 'owner' (one of the companion's own: 'jawabench.', 'mandrake.jawabench.' or 'JawaBench.') from every " +
                 "declared method 'methodName' of typeName that it patches. quest_add_again: Find.QuestManager.Add of a quest that " +
                 "is already there (questId, -1 = the newest). fire_attach: FireUtility.TryAttachFire(thing, size, instigator). " +
                 "explode: GenExplosion.DoExplosion(cell, current map, radius, damType, instigator or null). reserve_unforced: " +
@@ -84,7 +89,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "unpatch | quest_add_again | fire_attach | explode | reserve_unforced.")] string action,
             [ToolParameter(Description = "unpatch: Type.FullName, exact (e.g. Verse.AI.ReservationManager).")] string typeName = "",
             [ToolParameter(Description = "unpatch: method name.")] string methodName = "",
-            [ToolParameter(Description = "unpatch: the Harmony owner id; must start 'jawabench.'.")] string owner = "",
+            [ToolParameter(Description = "unpatch: the Harmony owner id; one of the companion's own (jawabench.*, mandrake.jawabench.*, JawaBench.*).")] string owner = "",
             [ToolParameter(Description = "quest_add_again: quest id; -1 = the newest quest.")] int questId = -1,
             [ToolParameter(Description = "fire_attach: the thing set alight (ThingID or id number).")] string thingId = "",
             [ToolParameter(Description = "fire_attach / explode: the instigator (ThingID or id number); empty = none.")] string instigatorId = "",
@@ -107,8 +112,8 @@ namespace JawaBench.BridgeTools
 
                 if (a == "unpatch")
                 {
-                    if (string.IsNullOrEmpty(owner) || !owner.StartsWith("jawabench.", StringComparison.Ordinal))
-                        return Fail("unpatch removes only our own owners (jawabench.*), not '" + owner + "'");
+                    if (string.IsNullOrEmpty(owner) || !OurOwnerPrefixes.Any(pre => owner.StartsWith(pre, StringComparison.Ordinal)))
+                        return Fail("unpatch removes only the companion's own owners (" + string.Join(", ", OurOwnerPrefixes.Select(pre => pre + "*")) + "), not '" + owner + "'");
                     Type ty = ResolveLiveType(typeName, out _, out _);
                     if (ty == null) return Fail("Type not found: " + typeName);
                     var done = new List<string>();

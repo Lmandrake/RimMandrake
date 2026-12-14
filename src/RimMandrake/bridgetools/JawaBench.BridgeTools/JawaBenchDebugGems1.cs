@@ -79,8 +79,9 @@ namespace JawaBench.BridgeTools
                 "use jawa/set_terrain_layer for that. Destructive default is OFF: dryRun " +
                 "defaults true and only reports what would be destroyed.",
             ResultDescription =
-                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, dryRun, rect, roofedCellsBefore, destroyedCount, destroyed[] " +
-                "(thingId, def, label, category) - populated in both modes.")]
+                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success (live: false when a listed thing still stands), dryRun, rect, roofedCellsBefore, destroyedCount, destroyed[] " +
+                "(thingId, def, label, category): the dry run lists what would go; the live run lists what is gone, read back, " +
+                "and notDestroyed[] what still stands.")]
         public static async Task<object> ClearArea(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -99,13 +100,17 @@ namespace JawaBench.BridgeTools
 
                 int roofedBefore = 0;
                 var toDestroy = new List<object>();
+                var targets = new List<Thing>();
                 var seenThingIds = new HashSet<int>();
                 foreach (var c in r)
                 {
                     if (c.Roofed(map)) roofedBefore++;
                     foreach (var t in c.GetThingList(map).ToList())
                         if (t.def.destroyable && seenThingIds.Add(t.thingIDNumber))
+                        {
+                            targets.Add(t);
                             toDestroy.Add(new { thingId = t.ThingID, def = t.def.defName, label = t.LabelCap, category = t.def.category.ToString() });
+                        }
                 }
 
                 if (dryRun)
@@ -114,14 +119,19 @@ namespace JawaBench.BridgeTools
                 try { GenDebug.ClearArea(r, map); }
                 catch (Exception e) { return Fail("GenDebug.ClearArea threw " + e.GetType().Name + ": " + e.Message, new { destroyed = toDestroy }); }
 
+                // read back (clear-area-live-result-is-the-prediction): destroyed[] is what is gone now, not the list made before
+                Func<Thing, object> row = t => new { thingId = t.ThingID, def = t.def.defName, label = t.LabelCap, category = t.def.category.ToString() };
+                var destroyed = targets.Where(t => t.Destroyed).Select(row).ToList();
+                var notDestroyed = targets.Where(t => !t.Destroyed).Select(row).ToList();
                 return new
                 {
-                    success = true, cellsOffMap = RectOffMap(rect, map),
+                    success = notDestroyed.Count == 0, cellsOffMap = RectOffMap(rect, map),
                     dryRun = false,
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     roofedCellsBefore = roofedBefore,
-                    destroyedCount = toDestroy.Count,
-                    destroyed = toDestroy,
+                    destroyedCount = destroyed.Count,
+                    destroyed,
+                    notDestroyed,
                     ticksGame = TicksGameSafe()
                 };
             }).ConfigureAwait(false);
@@ -191,8 +201,8 @@ namespace JawaBench.BridgeTools
                 "(rect)' with configurable materials instead of its hardcoded wood/" +
                 "RoofConstructed/WoodPlankFloor: GenDebug.ClearArea the rect first, then wall " +
                 "every edge cell (one random non-corner edge cell becomes a door instead), " +
-                "then roof + floor every interior cell. Player-faction walls and door.",
-            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, rect, wallDef, floorDef, doorAt, cellsWalled, cellsFloored.")]
+                "then roof + floor every cell of the rect, the wall cells included. Player-faction walls and door.",
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success (false when any edge cell took no wall or door), rect, wallDef, floorDef, doorAt, cellsWalled, refusedCells[] (edge cells where TryPlaceThing refused), cellsFloored.")]
         public static async Task<object> MakeEmptyRoom(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -238,11 +248,13 @@ namespace JawaBench.BridgeTools
                     return Fail("Could not pick a non-corner edge cell for the door.");
 
                 int walled = 0;
+                var refusedCells = new List<object>();
                 foreach (var c in edge)
                 {
                     var thing = ThingMaker.MakeThing(c == doorCell ? dDef : wDef, sDef);
                     thing.SetFaction(Faction.OfPlayer);
                     if (GenPlace.TryPlaceThing(thing, c, map, ThingPlaceMode.Direct)) walled++;
+                    else refusedCells.Add(new { x = c.x, z = c.z, door = c == doorCell });
                 }
 
                 int floored = 0;
@@ -255,12 +267,13 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true, cellsOffMap = RectOffMap(rect, map),
+                    success = refusedCells.Count == 0, cellsOffMap = RectOffMap(rect, map),
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     wallDef = wDef.defName,
                     floorDef = fDef.defName,
                     doorAt = new { x = doorCell.x, z = doorCell.z },
                     cellsWalled = walled,
+                    refusedCells,
                     cellsFloored = floored,
                     ticksGame = TicksGameSafe()
                 };

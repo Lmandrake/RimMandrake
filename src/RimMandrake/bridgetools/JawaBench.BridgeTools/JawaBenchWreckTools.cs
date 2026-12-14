@@ -357,7 +357,8 @@ namespace JawaBench.BridgeTools
                 "success, thing, process, rows[] (def, category, net, haveBefore, required, wanted, used, haveAfter, skip), " +
                 "processes[] (the processor's list), available[] (every ProcessDef its tab offers; also on a refusal), allFull, " +
                 "repeatMode, made, targetBefore, target (read back after the call), willRun (the process's own ShouldDoNow, or null " +
-                "when it cannot be read), runsSkip (why runs changed nothing, or null).")]
+                "when it cannot be read), runsSkip (why runs changed nothing, or null). With dryRun and add=true for a process not " +
+                "in the list: wouldAdd (the process add would add), and nothing is added or filled.")]
         public static async Task<object> ProcessorFill(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -402,6 +403,13 @@ namespace JawaBench.BridgeTools
                         Type pdType = comp.GetType().Assembly.GetType("PipeSystem.ProcessDef");
                         object pd = pdType == null ? null : GenDefDatabase.GetDefSilentFail(pdType, process.Trim());
                         if (pd == null) return Fail("No PipeSystem.ProcessDef '" + process + "'.");
+                        // dryRun is read only: report the process that add=true would add, and add nothing.
+                        if (dryRun)
+                            return (object)new
+                            {
+                                success = true, thing = t.ThingID, dryRun, wouldAdd = ((Def)pd).defName,
+                                processes = list.Select(defOf).ToList(), available, ticksGame = TicksGameSafe()
+                            };
                         MethodInfo addM = stack?.GetType().GetMethod("AddProcess", F);
                         if (addM == null) return Fail("ProcessStack.AddProcess not found: the PipeSystem API changed.");
                         addM.Invoke(stack, new object[] { pd, twc, BillRepeatModeDefOf.RepeatCount, 1, QualityCategory.Normal });

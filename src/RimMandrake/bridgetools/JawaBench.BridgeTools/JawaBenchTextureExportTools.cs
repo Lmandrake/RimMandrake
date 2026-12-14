@@ -27,18 +27,20 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/texture_export",
             Description =
-                "READ ONLY. Write the Texture2D that the running game resolves for a content path (as a graphic's texPath, " +
+                "READ ONLY of the game (it changes no game state); it writes one PNG file. Write the Texture2D that the running game resolves for a content path (as a graphic's texPath, " +
                 "e.g. Things/Pawn/Humanlike/Bodies/Naked_Male_south) to an absolute PNG path. Uses ContentFinder, so a " +
                 "mod that overrides the path wins as in play. The texture is blitted to a temporary RenderTexture and " +
                 "read back, because loaded textures are usually not CPU-readable: the PNG is what the GPU holds, after " +
                 "any compression. REFUSES an empty texPath, a relative path or a missing folder, and a texPath that the " +
-                "game does not resolve (resolved=false: not found, never an empty picture). The file is read back.",
+                "game does not resolve (resolved=false: not found, never an empty picture). REFUSES a path that does not end in .png, " +
+                "and a file that already exists unless overwrite=true. The file is read back.",
             ResultDescription = "success, texPath, resolved, textureName, width, height, format, path, fileSizeBytes.")]
         public static async Task<object> TextureExport(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Content path without extension, e.g. Things/Pawn/Humanlike/Bodies/Naked_Male_south.")] string texPath = null,
-            [ToolParameter(Description = "Absolute output PNG path; its folder must exist.")] string path = null)
+            [ToolParameter(Description = "Absolute output PNG path ending in .png; its folder must exist.")] string path = null,
+            [ToolParameter(Description = "true replaces a file that already exists at path. Default false: an existing file is refused.")] bool overwrite = false)
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
@@ -52,6 +54,8 @@ namespace JawaBench.BridgeTools
                     return Fail("path must be an absolute PNG path.");
                 string dir = Path.GetDirectoryName(outPath);
                 if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return Fail("the output folder does not exist: '" + dir + "'.");
+                if (!outPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) return Fail("path must end in .png: '" + outPath + "'.");
+                if (File.Exists(outPath) && !overwrite) return Fail("a file already exists at '" + outPath + "'. Pass overwrite=true to replace it.");
 
                 Texture2D tex = ContentFinder<Texture2D>.Get(tp, false);
                 if (tex == null)

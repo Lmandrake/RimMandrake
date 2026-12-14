@@ -929,9 +929,9 @@ namespace JawaBench.BridgeTools
                 "RimWorld and would confirm writes that never landed). Use after " +
                 "jawa/world_tile_import to prove the import actually took.",
             ResultDescription =
-                "success, rows, checkedRows, skipped (rows whose tile id was unparseable or " +
+                "success (false when no row was compared), rows, checkedRows, skipped (rows whose tile id was unparseable or " +
                 "out of range - EXCLUDED from matched/mismatched, so they cannot silently " +
-                "deflate matchPct), matched, mismatched, byField{}, diffs[] (capped), errors[].")]
+                "deflate matchPct; matchPct is null when checkedRows is 0), matched, mismatched, byField{}, diffs[] (capped), errors[].")]
         public static async Task<object> WorldTileValidate(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -1045,7 +1045,9 @@ namespace JawaBench.BridgeTools
                 int checkedRows = matched + mismatched;
                 return (object)new
                 {
-                    success = true,
+                    // A CSV with no comparable row compared nothing: that is not a 0% match and not a success.
+                    success = checkedRows > 0,
+                    message = checkedRows > 0 ? null : "No row of the CSV could be compared (every row skipped): nothing was validated.",
                     path,
                     rows,
                     checkedRows,
@@ -1054,7 +1056,7 @@ namespace JawaBench.BridgeTools
                     mismatched,
                     // Denominator is CHECKED rows, not raw file rows: a row this tool never
                     // actually compared must not silently count against the score.
-                    matchPct = checkedRows > 0 ? Math.Round(100.0 * matched / checkedRows, 2) : 0.0,
+                    matchPct = checkedRows > 0 ? (double?)Math.Round(100.0 * matched / checkedRows, 2) : null,
                     tolerance,
                     byField,
                     readRawFields = true,
@@ -3312,7 +3314,7 @@ namespace JawaBench.BridgeTools
                 "📌 §12 rules that for Ash'karr we OVERWRITE what vanilla generated rather " +
                 "than adding - use jawa/world_objects_set for that. This tool is for scenes " +
                 "vanilla never placed.",
-            ResultDescription = "success, the created object, and the world object counts after.")]
+            ResultDescription = "success (false when a given name did not take: the object still stands), nameApplied, the created object, and the world object counts after.")]
         public static async Task<object> WorldObjectsAdd(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -3369,13 +3371,18 @@ namespace JawaBench.BridgeTools
                     if (fac != null) wo.SetFaction(fac);
                     var st = wo as Settlement;
                     if (st != null && !string.IsNullOrEmpty(name)) st.Name = name;
+                    else SetGenericWorldObjectName(wo, name);   // a non-Settlement def: the same hook world_settlements_import uses
                     Find.WorldObjects.Add(wo);          // placement is a SEPARATE step
                 }
                 catch (Exception e) { return Fail("Creating the world object threw: " + e.GetType().Name + ": " + e.Message); }
 
+                // A name the def cannot take is not dropped under success: the object stands, the reply says so.
+                bool nameApplied = string.IsNullOrEmpty(name) || wo.Label == name;
                 return (object)new
                 {
-                    success = true,
+                    success = nameApplied,
+                    nameApplied,
+                    message = nameApplied ? null : "The object was created and placed, but its def has no settable Name: it reads '" + wo.Label + "', not '" + name + "'.",
                     created = WorldObjectRow(wo),
                     totalWorldObjects = Find.WorldObjects.AllWorldObjects.Count,
                     totalSettlements = Find.WorldObjects.Settlements.Count,

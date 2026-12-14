@@ -799,7 +799,11 @@ namespace JawaBench.BridgeTools
                     if (td == null) return Fail("No ThingDef '" + def + "'.", DefSuggestions<ThingDef>(def));
 
                     ThingDef sd = null;
-                    if (!string.IsNullOrEmpty(stuff)) sd = DefDatabase<ThingDef>.GetNamedSilentFail(stuff.Trim());
+                    if (!string.IsNullOrEmpty(stuff))
+                    {
+                        sd = DefDatabase<ThingDef>.GetNamedSilentFail(stuff.Trim());
+                        if (sd == null) return Fail("No stuff ThingDef '" + stuff + "': refused, never replaced by the default stuff.", DefSuggestions<ThingDef>(stuff));
+                    }
                     if (td.MadeFromStuff && sd == null) sd = GenStuff.DefaultStuffFor(td);
                     if (!td.MadeFromStuff) sd = null;
 
@@ -1956,7 +1960,7 @@ namespace JawaBench.BridgeTools
                 "ManhunterPermanent set minTicksBeforeRecovery above the maximum. " +
                 "action='list' flags them. RecoverFromState still works on all of them. " +
                 "⚠️ Aggressive states let a colonist kill colonists.",
-            ResultDescription = "success, started (the real bool), current state, and the def list.")]
+            ResultDescription = "success (false when action=start and the game refused: started false), started (the real bool), current state, and the def list.")]
         public static async Task<object> PawnMental(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -2025,7 +2029,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, action = A, started, notes,
+                    success = A != "start" || started == true, action = A, started, notes,
                     currentState = p.MentalState != null ? p.MentalState.def.defName : null,
                     totalDefs = DefDatabase<MentalStateDef>.AllDefsListForReading.Count,
                     states = defs,

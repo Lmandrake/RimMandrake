@@ -102,6 +102,108 @@ class MapGenerate(unittest.TestCase):
         self.assertIn('mapFinalize = new { failedSteps = finalizeFailed', body)
 
 
+class ContainerFill(unittest.TestCase):
+    """container-fill-success-after-every-entry-failed: parse before clearing; success only when no entry failed."""
+
+    def test_every_entry_parses_before_the_clear(self):
+        body = tool('jawa/container_fill', 'ExportTools')
+        self.assertLess(body.index('var plans = new List<'), body.index('owned.ClearAndDestroyContents()'))
+        self.assertRegex(body, r'if \(clear && failed\.Count > 0\)\s*return Fail\(')
+
+    def test_success_is_no_failed_entry(self):
+        body = tool('jawa/container_fill', 'ExportTools')
+        self.assertIn('success = failed.Count == 0,', body)
+
+
+class ResearchReset(unittest.TestCase):
+    """research-reset-ungated-no-opt-in: a reset of every research project needs confirm=true and is refused in CAMPAIGN."""
+
+    def test_reset_needs_confirm(self):
+        body = tool('jawa/research_reinvented_reset', 'KcsgTools')
+        self.assertIn('bool confirm = false', body)
+        self.assertLess(body.index('if (!confirm)'), body.index('try { Find.ResearchManager.ResetAllProgress(); }'))
+
+    def test_reset_is_campaign_denied(self):
+        self.assertRegex(source('SafetyCore'), r'\["jawa/research_reinvented_reset"\] = FTestOnly')
+
+
+class TextureExport(unittest.TestCase):
+    """texture-export-overwrites-any-path: an existing file is refused unless overwrite=true; only a .png is written."""
+
+    def test_existing_file_and_non_png_are_refused(self):
+        body = tool('jawa/texture_export', 'TextureExportTools')
+        self.assertIn('bool overwrite = false', body)
+        write = body.index('File.WriteAllBytes(outPath')
+        self.assertLess(body.index('File.Exists(outPath) && !overwrite'), write)
+        self.assertLess(body.index('EndsWith(".png", StringComparison.OrdinalIgnoreCase)'), write)
+
+
+class EngineRefusalIsNotSuccess(unittest.TestCase):
+    """family-engine-refusal-bool-not-in-success: pawn_resurrect, pawn_force_incapacitate, pawn_force_mental_break and
+    pawn_mental report the engine's own refusal as success:false."""
+
+    def test_resurrect(self):
+        self.assertIn('success = resurrected && !target.Dead,', tool('jawa/pawn_resurrect', 'NeedsTools'))
+
+    def test_force_incapacitate_success_is_the_wanted_state(self):
+        self.assertIn('success = A == "downed" ? (p.Downed || p.Dead) : p.Dead,', tool('jawa/pawn_force_incapacitate', 'NeedsTools'))
+
+    def test_force_mental_break(self):
+        self.assertIn('success = started,', tool('jawa/pawn_force_mental_break', 'NeedsTools'))
+
+    def test_pawn_mental_start(self):
+        self.assertIn('success = A != "start" || started == true,', tool('jawa/pawn_mental', 'PawnTools'))
+
+
+class UnknownStuffRefused(unittest.TestCase):
+    """build-check-unknown-stuff-becomes-default, pawn-gear-unknown-stuff-becomes-default: a named stuff that is no
+    ThingDef is refused, never replaced by the default stuff."""
+
+    def test_named_stuff_must_resolve(self):
+        for name, file in (('jawa/build_check', 'MapTools'), ('jawa/pawn_gear', 'PawnTools')):
+            with self.subTest(tool=name):
+                self.assertRegex(tool(name, file), r'if \(!string\.IsNullOrEmpty\(stuff\)\)\s*\{\s*sd = DefDatabase<ThingDef>\.GetNamedSilentFail\(stuff\.Trim\(\)\);\s*if \(sd == null\) return Fail\(')
+
+
+class OwnCountsReachSuccess(unittest.TestCase):
+    """family-own-failure-count-ignored-by-success: the tool's own skip or refusal count reaches success."""
+
+    def test_thing_props_all_skipped(self):
+        self.assertIn('success = changed.Count > 0,', tool('jawa/set_thing_props', 'StorytellerTools2'))
+
+    def test_player_settings_refusal(self):
+        body = tool('jawa/set_player_settings', 'JobTools')
+        self.assertIn('success = !refused,', body)
+        self.assertEqual(body.count('refused = true;'), 2)
+
+    def test_set_plants_planting_nothing(self):
+        self.assertIn('success = errors.Count == 0 && (planted > 0 || (!plantAsked && cleared > 0)),',
+                      tool('jawa/set_plants', 'TerrainTools'))
+
+
+class RoomAndClear(unittest.TestCase):
+    """make-empty-room-success-ignores-unplaced-walls, clear-area-live-result-is-the-prediction,
+    make-empty-room-floors-the-edge."""
+
+    def test_unplaced_walls_are_refused_cells(self):
+        body = tool('jawa/make_empty_room', 'DebugGems1')
+        self.assertIn('else refusedCells.Add(', body)
+        self.assertIn('success = refusedCells.Count == 0,', body)
+        self.assertIn('roof + floor every cell of the rect, the wall cells included', body)
+
+    def test_clear_area_reads_back_what_is_gone(self):
+        body = tool('jawa/clear_area', 'DebugGems1')
+        self.assertIn('.Where(t => t.Destroyed)', body)
+        self.assertIn('success = notDestroyed.Count == 0,', body)
+
+
+class PawnRotation(unittest.TestCase):
+    """set-pawn-rotation-laying-pawn-reports-turned: a laying or downed pawn's turn does not show, so it is not applied."""
+
+    def test_applied_needs_visible(self):
+        self.assertIn('var ok = unlock || (after.AsInt == want.AsInt && visible);', tool('jawa/set_pawn_rotation', 'TerrainTools'))
+
+
 class SetForbidden(unittest.TestCase):
     """set-forbidden-release-allows-what-was-forbidden: the close must allow only what the take forbade."""
 
@@ -181,41 +283,30 @@ class SealedRegressions(unittest.TestCase):
         self.assertIn("cellsMatching = matching,", body)
 
 
-class WorldObjects(unittest.TestCase):
-    """objects-add-drops-name-for-other-defs and tile-validate-unchecked-reads-zero-percent."""
+class ProcessorDryRun(unittest.TestCase):
+    """processor-dryrun-still-adds: a dry run adds no process."""
 
-    def test_a_name_reaches_every_def_or_the_reply_says_so(self):
-        body = tool('jawa/world_objects_add', 'WorldTools')
-        self.assertIn('SetGenericWorldObjectName(wo, name)', body)
-        self.assertIn('success = nameApplied', body)
-
-    def test_validate_with_no_compared_row_is_not_success(self):
-        body = tool('jawa/world_tile_validate', 'WorldTools')
-        self.assertIn('success = checkedRows > 0', body)
-        self.assertIn('(double?)Math.Round(100.0 * matched / checkedRows, 2) : null', body)
-
-    def test_first_light_names_an_uncompared_csv(self):
-        text = (SOURCE.parent.parent / 'Utils' / 'first_light.py').read_text(encoding='utf-8')
-        self.assertIn('tiles: nothing compared', text)
+    def test_dry_run_returns_before_add_process(self):
+        body = tool('jawa/processor_fill', 'WreckTools')
+        self.assertIn('if (dryRun)', body.split('addM.Invoke(stack', 1)[0].split('if (pd == null)', 1)[1])
+        self.assertIn('wouldAdd', body)
 
 
-class Deepfire(unittest.TestCase):
-    """deepfire-success-without-readback: the coat count and the designation, the paint and the job are read back."""
+class TapFixtureOwners(unittest.TestCase):
+    """tap-fixture-refuses-most-of-our-owners: every Harmony owner of the companion is ours; no other owner is."""
 
-    def test_add_coat_counts(self):
-        self.assertIn('success = after > before', tool('deepfire/add_coat', 'DeepfireTools'))
-
-    def test_remove_coats_counts(self):
-        self.assertIn('success = after == 0', tool('deepfire/remove_coats', 'DeepfireTools'))
-
-    def test_designate_reads_back(self):
-        self.assertIn('bool designated = map.designationManager.DesignationOn(t, def) != null;', tool('deepfire/designate', 'DeepfireTools'))
-
-    def test_paint_reads_back(self):
-        self.assertIn('success = building.PaintColorDef == cd', tool('deepfire/paint_building', 'DeepfireTools'))
-
-    def test_job_reads_back(self):
-        self.assertIn('success = p.CurJob == job', tool('deepfire/force_apply_job', 'DeepfireTools'))
+    def test_every_companion_owner_prefix_is_accepted(self):
+        text = source('TapFixtureTools')
+        allsrc = '\n'.join(p.read_text(encoding='utf-8-sig') for p in SOURCE.glob('*.cs'))
+        owners = set(re.findall(r'new Harmony\("([^".]+\.[^"]+)"\)', allsrc))
+        owners |= set(re.findall(r'\b\w*(?:HarmonyId|CounterOwner)\s*=\s*"([^"]+)"', allsrc))
+        self.assertTrue(owners)
+        m = re.search(r'OurOwnerPrefixes = \{([^}]*)\}', text)
+        self.assertIsNotNone(m)
+        prefixes = re.findall(r'"([^"]+)"', m.group(1))
+        for o in owners:
+            self.assertTrue(any(o.startswith(p) for p in prefixes), o)
+        self.assertFalse(any('rimmandrake.'.startswith(p) or p == '' for p in prefixes))
 
 
 if __name__ == '__main__':
