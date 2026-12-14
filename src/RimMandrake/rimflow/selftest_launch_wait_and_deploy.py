@@ -978,6 +978,14 @@ def t_about_read_waits_out_enomem():
         r.returncode, r.stdout[-300:]))
 
 
+def t_a_committed_companion_tool_removal_deploys():
+    r = subprocess.run([sys.executable, os.path.join(HERE, "..", "bridgetools", "selftest_build_deploy.py")],
+                       capture_output=True, text=True, timeout=300)     # a hang guard
+    check(r.returncode == 0 and "ok   committed_tool_removal_deploys_with_note" in r.stdout,
+          "a-committed-companion-tool-removal-deploys: selftest_build_deploy.py (rc %d, %s)" % (
+              r.returncode, (r.stdout + r.stderr)[-300:]))
+
+
 def main():
     fx = Fixture()
     try:
@@ -997,7 +1005,8 @@ def main():
               t_a_visit_item_name_passes_the_spawn_guard, t_a_stale_walk_build_is_the_ticks_deploy,
               t_a_build_match_that_could_not_look_is_a_wait,
               t_a_card_advance_blind_on_enomem_is_a_wait,
-              t_about_read_waits_out_enomem):
+              t_about_read_waits_out_enomem,
+              t_a_committed_companion_tool_removal_deploys):
         safe(lambda: t() is None, t.__name__[2:] + " ran")
     print("%d failed" % len(FAILS))
     return 1 if FAILS else 0

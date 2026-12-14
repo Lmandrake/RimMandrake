@@ -3,8 +3,9 @@
 Code: `src/RimMandrake/rimflow/maturation.py` (`deploy_state`, `mod_deployed`, `deploy_repair`, the in-game branch of
 `launch_mod`, `WAIT_MARK`, `_companion_cmd`), `src/RimMandrake/rimflow/maturation_autonomy.py` (`wait_refusal`, `_retriable`,
 `_execute_one`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`retriable`, `still_retried`, `launch_counted`,
-`drain_gate` in `_tick`), `src/RimMandrake/rimflow/run_void.py` (`sync_system`'s never-started branch) and
-`src/RimMandrake/Utils/game_instance.py` (`alive`, the wait after the deploy's stop).
+`drain_gate` in `_tick`), `src/RimMandrake/rimflow/run_void.py` (`sync_system`'s never-started branch),
+`src/RimMandrake/Utils/game_instance.py` (`alive`, the wait after the deploy's stop) and
+`src/RimMandrake/bridgetools/build.py` (`committed_removal`, `plan_deploy`'s committed tool-removal path).
 Items: `RIMMANDRAKE_DEPLOY_BEFORE_GAME_VISIT_PYRELANDS_REFUSED_THRICE` and
 `RIMMANDRAKE_STOP_COUNTING_DRAIN_REFUSALS_AS_SYSTEM_FAULTS`, written 2026-11-20.
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py`.
@@ -80,6 +81,15 @@ because the composed Baroque Biomes copy differed from the repo, by one dev scri
   (`game_a_deploy_ignores_game_b` in `src/RimMandrake/bridgetools/selftest_build_deploy.py`).
 - **a-stale-companion-and-drift-share-one-restart.** A stale companion and loaded drift: one stop, the rebuild and the
   deploy, one start.
+- **a-committed-companion-tool-removal-deploys.** Suppose a companion rebuild with `--gm` drops tools deleted in git
+  history between two clean stamped commits. Both DLLs must match `companion_identity.srchash_at`, and the game commit
+  must be a strict ancestor of ours. Then `bridgetools/build.py --apply` allows the removal with a
+  `NOTE (form, repaired):` line instead of refusing for `--allow-tool-removal`. On 2026-12-14, DirectSun visit 2's
+  deploy to ArchSmall failed after `87ba7a4136` deleted `jawa/bill_add_legacy` and `jawa/canal_dig`
+  (`RIMMANDRAKE_REPAIR_DIRECTSUN_FORM_REFUSAL_AT_THE_RUN_TWO`). Unproven removals still refuse and name their `REPAIR:`
+  command unless `--allow-tool-removal` is given. Unproven removals include `--no-gm`, older checkouts, unrelated
+  branches, dirty or unstamped DLLs, and same-commit drift (`committed_tool_removal` in
+  `src/RimMandrake/bridgetools/selftest_build_deploy.py`).
 - **a-failed-companion-build-is-a-fault.** A rebuild that exits non-zero, or a companion still not current after it:
   REFUSED, naming the cause; not a wait.
 - **a-fresh-staged-companion-is-installed-not-built.** When the test lane's inbox (SteveDesktop: `testq.STEVE1_HOME`

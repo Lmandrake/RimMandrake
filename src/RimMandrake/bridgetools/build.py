@@ -544,7 +544,37 @@ def _my_seat():
 DESPITE_HOLD = None     # main --despite-hold: deploy into a game held by `pipe off game:<g>`, on purpose
 
 
-def plan_deploy(dll, apply_it, allow_removal=False, ignore_hold=False):
+def _note_repaired(what, how):
+    """Emit Route 1 of form_fault (NOTE (form, repaired): <what> -> <how>) and continue."""
+    rf = os.path.join(os.path.dirname(HERE), "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    try:
+        import form_fault as FF
+        FF.repaired(what, how)
+    except ImportError:
+        print("NOTE (form, repaired): %s -> %s" % (what, how))
+
+
+def committed_removal(ours, theirs, ours_at, theirs_at, gm=True):
+    """-> True when `theirs` and `ours` are both clean committed builds (matching companion_identity.srchash_at),
+    `theirs_at` is a strict ancestor of `ours_at`, and `gm` is on. In that case every tool present in `theirs` and
+    absent in `ours` was removed in committed history between `theirs_at` and `ours_at` (not by `--no-gm`, an older
+    checkout, another branch, or uncommitted edits). Fail closed (False) on any missing stamp, unknown commit, dirty
+    build, or non-git export (RIMMANDRAKE_REPAIR_DIRECTSUN_FORM_REFUSAL_AT_THE_RUN_TWO)."""
+    if not gm or not ours_at or not theirs_at or ours_at == theirs_at:
+        return False
+    theirs_emb = companion_identity.embedded(theirs)
+    ours_emb = companion_identity.embedded(ours)
+    if not theirs_emb or not ours_emb:
+        return False
+    if not companion_identity.descends(REPO_ROOT, theirs_at, ours_at):
+        return False
+    return (theirs_emb == companion_identity.srchash_at(REPO_ROOT, theirs_at)
+            and ours_emb == companion_identity.srchash_at(REPO_ROOT, ours_at))
+
+
+def plan_deploy(dll, apply_it, allow_removal=False, ignore_hold=False, gm=True):
     print("deploy target: %s, %s" % (_game_name(), DEPLOY_DIR))
     target = os.path.join(DEPLOY_DIR, DLL_NAME)
     exists = os.path.exists(target)
@@ -624,24 +654,42 @@ def plan_deploy(dll, apply_it, allow_removal=False, ignore_hold=False):
     # tool -- a prefix-based filter here would wrongly swallow that real
     # loss, which is why there isn't one).
     removed = sorted((tool_surface(theirs) if exists else set()) - tool_surface(ours))
+    committed = bool(removed) and committed_removal(ours, theirs, ours_at, theirs_at, gm)
     if removed:
-        print("\n*** THIS DEPLOY WOULD REMOVE TOOLS ***")
-        for t in removed:
-            print("  LOSES  %s" % t)
-        print("  The game copy has these and this build does not. If you did not")
-        print("  intend to reduce the companion, check for --no-gm, or for a checkout")
-        print("  older than the game copy.")
-        print("  Deliberate? Re-run with --allow-tool-removal.")
+        if committed:
+            print("\n*** THIS DEPLOY REMOVES TOOLS DELETED IN COMMITTED HISTORY (%s..%s) ***"
+                  % (theirs_at[:12], ours_at[:12]))
+            for t in removed:
+                print("  REMOVED  %s" % t)
+        else:
+            print("\n*** THIS DEPLOY WOULD REMOVE TOOLS ***")
+            for t in removed:
+                print("  LOSES  %s" % t)
+            print("  The game copy has these and this build does not. If you did not")
+            print("  intend to reduce the companion, check for --no-gm, or for a checkout")
+            print("  older than the game copy.")
+            print("  Deliberate? Re-run with --allow-tool-removal.")
 
     if not apply_it:
         print("\nplan only. Re-run with --apply to deploy.")
         return same
 
     if removed and not allow_removal:
-        sys.exit("\nREFUSING TO DEPLOY: it would remove %s.\n"
-                 "  Re-run without --no-gm, from a current checkout, or with\n"
-                 "  --allow-tool-removal if the reduction is intended."
-                 % ", ".join(removed))
+        if committed:
+            _note_repaired(
+                "deploy removes tools deleted in committed history (%s..%s): %s"
+                % (theirs_at[:12], ours_at[:12], ", ".join(removed)),
+                "allowing committed tool removal automatically")
+        else:
+            repair_cmd = ("python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance %s" % GAME
+                          if not gm else
+                          "python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance %s --allow-tool-removal"
+                          % GAME)
+            sys.exit("\nREFUSING TO DEPLOY: it would remove %s.\n"
+                     "  Re-run without --no-gm, from a current checkout, or with\n"
+                     "  --allow-tool-removal if the reduction is intended.\n"
+                     "REPAIR: %s"
+                     % (", ".join(removed), repair_cmd))
 
     if not os.path.isdir(GAME_ROOT):
         sys.exit("game root not found: %s" % GAME_ROOT)
@@ -806,7 +854,7 @@ def main(argv=None):
     verify_src_hash(dll)
     verify_gm_gate(dll, args.gm)
     verify_shared_closures(dll)
-    plan_deploy(dll, args.apply, args.allow_tool_removal, args.ignore_bridge_hold)
+    plan_deploy(dll, args.apply, args.allow_tool_removal, args.ignore_bridge_hold, gm=args.gm)
     return 0
 
 

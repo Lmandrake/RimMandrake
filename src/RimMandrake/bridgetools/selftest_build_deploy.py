@@ -270,6 +270,172 @@ def gm_tools_by_default(B):
     check("""Condition="'$(JawaGmTools)' == ''">true</JawaGmTools>""" in proj, "csproj_gm_tools_by_default")
 
 
+def committed_tool_removal(B, tmp):
+    """RIMMANDRAKE_REPAIR_DIRECTSUN_FORM_REFUSAL_AT_THE_RUN_TWO: when the game's DLL and the new build are both clean
+    builds of commits in git history with the game's commit a strict ancestor of ours and --gm on, tools absent from
+    the new build were deleted in committed history. build.py repairs the form refusal automatically (NOTE (form,
+    repaired): ...) and deploys. Any unproven removal (--no-gm, older checkout, unrelated branch, dirty game/built DLL,
+    missing stamp, same commit) still refuses with a REPAIR: line unless --allow-tool-removal is passed."""
+    import subprocess
+    real = load()
+    CI = real.companion_identity
+    repo = os.path.join(tmp, "tool_removal_repo")
+    proj_dir = os.path.join(repo, "src", "RimMandrake", "bridgetools", "JawaBench.BridgeTools")
+    os.makedirs(proj_dir)
+    cs = os.path.join(proj_dir, "Tools.cs")
+
+    def git(*args):
+        r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True, check=True, timeout=60)
+        return r.stdout.strip()
+
+    git("init", "-q")
+    open(cs, "w").write('// c1: jawa/bill_add_legacy, jawa/canal_dig, jawa/kept\n')
+    git("-c", "user.name=t", "-c", "user.email=t@t", "add", ".")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c1")
+    c1 = git("rev-parse", "HEAD")
+    h1 = CI.srchash_at(repo, c1)
+
+    open(cs, "w").write('// c2: jawa/kept only\n')
+    git("-c", "user.name=t", "-c", "user.email=t@t", "add", ".")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c2")
+    c2 = git("rev-parse", "HEAD")
+    h2 = CI.srchash_at(repo, c2)
+
+    git("checkout", "-q", "-b", "other", c1)
+    open(cs, "w").write('// other branch: jawa/other_branch, jawa/kept\n')
+    git("-c", "user.name=t", "-c", "user.email=t@t", "add", ".")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c_other")
+    c_other = git("rev-parse", "HEAD")
+    h_other = CI.srchash_at(repo, c_other)
+    git("checkout", "-q", c2)
+
+    def make_dll(tag, sha, srchash):
+        p = os.path.join(tmp, "dll_%s.dll" % tag)
+        CI.write_fixture(p, srchash)
+        with open(p, "ab") as f:
+            if sha:
+                f.write(("0.1.0+%s" % sha).encode("utf-8"))
+            f.write(("|" + tag).encode("utf-8"))
+        return open(p, "rb").read()
+
+    def flip(h):
+        return h[:-1] + ("0" if h[-1] != "0" else "1")
+
+    dll_c1 = make_dll("c1", c1, h1)
+    dll_c2 = make_dll("c2", c2, h2)
+    dll_c1_smaller = make_dll("c1_smaller", c1, h1)
+    dll_c1_dirty = make_dll("c1_dirty", c1, flip(h1))
+    dll_c2_dirty = make_dll("c2_dirty", c2, flip(h2))
+    dll_c1_unstamped = make_dll("c1_unstamped", None, h1)
+    dll_c_other = make_dll("c_other", c_other, h_other)
+
+    surfaces = {
+        dll_c1: {"jawa/bill_add_legacy", "jawa/canal_dig", "jawa/kept"},
+        dll_c2: {"jawa/kept"},
+        dll_c1_smaller: {"jawa/kept"},
+        dll_c1_dirty: {"jawa/bill_add_legacy", "jawa/canal_dig", "jawa/kept"},
+        dll_c2_dirty: {"jawa/kept"},
+        dll_c1_unstamped: {"jawa/bill_add_legacy", "jawa/canal_dig", "jawa/kept"},
+        dll_c_other: {"jawa/other_branch", "jawa/kept"},
+    }
+
+    class FakeGI:
+        def hold_refusal(self, *a, **k):
+            return None
+
+        def running(self, *a, **k):
+            return False
+
+    game_root = os.path.join(tmp, "tool_removal_game")
+    deploy_dir = os.path.join(game_root, "BridgeTools", "JawaBench")
+    os.makedirs(deploy_dir)
+    target = os.path.join(deploy_dir, real.DLL_NAME)
+    built = os.path.join(tmp, "tool_removal_built.dll")
+
+    real.REPO_ROOT = repo
+    real.GAME = "b"
+    real.GAME_ROOT = game_root
+    real.DEPLOY_DIR = deploy_dir
+    real._gi = lambda: FakeGI()
+    real._game_name = lambda: "ArchSmall"
+    real.game_running = lambda: False
+    real.bridge_holder = lambda: None
+    real.tool_surface = lambda blob: surfaces[blob]
+
+    def run_case(theirs_bytes, ours_bytes, apply_it=True, **kw):
+        open(target, "wb").write(theirs_bytes)
+        open(built, "wb").write(ours_bytes)
+        try:
+            return run(real, built, apply_it=apply_it, **kw)
+        except TypeError as e:
+            return "TypeError", str(e)
+
+    # 1. Committed forward deletion with --gm (default): auto-repairs and deploys with NOTE (form, repaired):
+    code, out = run_case(dll_c1, dll_c2, apply_it=True, allow_removal=False)
+    check(code is None and open(target, "rb").read() == dll_c2
+          and "NOTE (form, repaired):" in out
+          and "jawa/bill_add_legacy" in out and "jawa/canal_dig" in out,
+          "committed_tool_removal_deploys_with_note", (code, out[-300:]))
+
+    # 2. Plan-only mode on committed deletion notes committed history and touches nothing
+    code, out = run_case(dll_c1, dll_c2, apply_it=False, allow_removal=False)
+    check(code is None and open(target, "rb").read() == dll_c1
+          and "DELETED IN COMMITTED HISTORY (%s..%s)" % (c1[:12], c2[:12]) in out
+          and "--allow-tool-removal" not in out
+          and "jawa/bill_add_legacy" in out and "jawa/canal_dig" in out,
+          "committed_tool_removal_plan_notes_history", (code, out[-300:]))
+
+    # 3. --no-gm (gm=False) still refuses even on a clean descendant commit, and names its REPAIR:
+    code, out = run_case(dll_c1, dll_c2, apply_it=True, allow_removal=False, gm=False)
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c1
+          and "REFUSING TO DEPLOY: it would remove" in str(code) + out
+          and "REPAIR:" in str(code) + out and "--gm --apply" in str(code) + out,
+          "no_gm_tool_removal_still_refuses_with_repair", (code, out[-300:]))
+
+    # 4. Older checkout (theirs is descendant of ours) still refuses and names its REPAIR:
+    surfaces_older = dict(surfaces)
+    surfaces_older[dll_c2] = {"jawa/new_tool", "jawa/kept"}
+    surfaces_older[dll_c1] = {"jawa/kept"}
+    real.tool_surface = lambda blob: surfaces_older[blob]
+    code, out = run_case(dll_c2, dll_c1, apply_it=True, allow_removal=False)
+    real.tool_surface = lambda blob: surfaces[blob]
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c2
+          and "REFUSING TO DEPLOY: it would remove" in str(code) + out
+          and "REPAIR:" in str(code) + out and "--allow-tool-removal" in str(code) + out,
+          "older_checkout_tool_removal_still_refuses_with_repair", (code, out[-300:]))
+
+    # 5. Unrelated branch commit still refuses
+    code, out = run_case(dll_c_other, dll_c2, apply_it=True, allow_removal=False)
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c_other
+          and "REFUSING TO DEPLOY: it would remove" in str(code) + out,
+          "unrelated_branch_tool_removal_still_refuses", (code, out[-300:]))
+
+    # 6. Dirty deployed game DLL still refuses (protects experimental game copy)
+    code, out = run_case(dll_c1_dirty, dll_c2, apply_it=True, allow_removal=False)
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c1_dirty,
+          "dirty_game_dll_tool_removal_still_refuses", (code, out[-300:]))
+
+    # 7. Dirty built DLL still refuses (protects against uncommitted accidental deletion)
+    code, out = run_case(dll_c1, dll_c2_dirty, apply_it=True, allow_removal=False)
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c1,
+          "dirty_built_dll_tool_removal_still_refuses", (code, out[-300:]))
+
+    # 8. Unstamped game DLL still refuses
+    code, out = run_case(dll_c1_unstamped, dll_c2, apply_it=True, allow_removal=False)
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c1_unstamped,
+          "unstamped_game_dll_tool_removal_still_refuses", (code, out[-300:]))
+
+    # 9. Same commit with reduced tool surface still refuses
+    code, out = run_case(dll_c1, dll_c1_smaller, apply_it=True, allow_removal=False)
+    check(code not in (None, 0) and open(target, "rb").read() == dll_c1,
+          "same_commit_tool_removal_still_refuses", (code, out[-300:]))
+
+    # 10. Explicit --allow-tool-removal still deploys even when not committed
+    code, out = run_case(dll_c1_dirty, dll_c2, apply_it=True, allow_removal=True, gm=False)
+    check(code is None and open(target, "rb").read() == dll_c2,
+          "explicit_allow_tool_removal_still_deploys", (code, out[-300:]))
+
+
 def main():
     B = load()
     tmp = tempfile.mkdtemp(prefix="selftest_build_deploy_")
@@ -376,6 +542,7 @@ def main():
         game_a_deploy_ignores_game_b(B)
         own_take_is_no_hold(B)
         gm_tools_by_default(B)
+        committed_tool_removal(B, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("build deploy: %d failure(s)" % len(fails))
