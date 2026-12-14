@@ -138,10 +138,29 @@ def _lab(rgb):
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
 
 
-def glance(im, ds):
-    """The picture at GLANCE samples a cell, as the def draws it over drawSize."""
+def sample_size(ds):
+    return tuple(max(1, round(axis * GLANCE)) for axis in ds)
+
+
+def glance_pair(a, b, ds_a, ds_b):
+    """Render each picture at its own size on one centered grid."""
     from PIL import Image
-    return im.convert("RGBA").resize((max(1, round(ds[0] * GLANCE)), max(1, round(ds[1] * GLANCE))), Image.BOX)
+    sizes = sample_size(ds_a), sample_size(ds_b)
+    canvas_size = tuple(map(max, zip(*sizes)))
+    # Opposite parities put one picture half a sample off center. Align on
+    # a double-resolution grid in that case, then average back to play zoom.
+    scale = 2 if any((x - y) % 2 for x, y in zip(*sizes)) else 1
+    canvas_pixels = tuple(axis * scale for axis in canvas_size)
+    pictures = []
+    for im, size in zip((a, b), sizes):
+        pixels = tuple(axis * scale for axis in size)
+        rendered = im.convert("RGBA").resize(pixels, Image.BOX)
+        if pixels != canvas_pixels:
+            canvas = Image.new("RGBA", canvas_pixels)
+            canvas.paste(rendered, tuple((outer - inner) // 2 for outer, inner in zip(canvas_pixels, pixels)))
+            rendered = canvas
+        pictures.append(rendered.resize(canvas_size, Image.BOX) if scale == 2 else rendered)
+    return pictures
 
 
 def lighter(im, k):
@@ -156,7 +175,9 @@ def lighter(im, k):
 def footprint(a, ds):
     """Cells of the machine: its glance samples that the picture covers."""
     import numpy as np
-    return float((np.asarray(glance(a, ds))[..., 3] >= COVER * 255).sum()) / (GLANCE * GLANCE)
+    from PIL import Image
+    g = a.convert("RGBA").resize(sample_size(ds), Image.BOX)
+    return float((np.asarray(g)[..., 3] >= COVER * 255).sum()) / (GLANCE * GLANCE)
 
 
 def _over(g, rgb, k=1.0):
@@ -167,11 +188,11 @@ def _over(g, rgb, k=1.0):
     return _lab(col * al + np.array(rgb, dtype=float) * (1 - al))
 
 
-def reading(a, b, ds, k=PLANT_LIGHTEN):
+def reading(a, b, ds, k=PLANT_LIGHTEN, *, ds_b=None):
     """Cells of the machine whose glance samples differ by more than SPOT_DE, on the ground and at the overall shade of the
     picture a (SHADES shades from 1/k to k) where that area is smallest."""
     import numpy as np
-    ga, gb = glance(a, ds), glance(b, ds)
+    ga, gb = glance_pair(a, b, ds, ds if ds_b is None else ds_b)
     cover = np.maximum(np.asarray(ga)[..., 3], np.asarray(gb)[..., 3]) >= COVER * 255
     shades = sorted(set([1.0] + [float(x) for x in np.geomspace(1.0 / k, k, SHADES)])) if k > 1 else [1.0]
     least = None
@@ -199,16 +220,15 @@ def readings(mod, plant=None):
     got = {}
     for ln in lines:
         wp, ds = picture(mod, things, named, ln["wrecked"])
-        kp, _ = picture(mod, things, named, ln["kludged"])
+        kp, ks = picture(mod, things, named, ln["kludged"])
         w = Image.open(wp).convert("RGBA")
         kl = Image.open(kp).convert("RGBA")
-        if kl.size != w.size:
-            kl = kl.resize(w.size, Image.LANCZOS)
+        lit = lighter(w, k)
         if plant == "same":
-            kl = w
+            kl, ks = w, ds
         elif plant == "lighter":
-            kl = lighter(w, k)
-        got[ln["key"]] = (reading(w, kl, ds, k), reading(w, lighter(w, k), ds, k), ds, footprint(w, ds))
+            kl, ks = lit, ds
+        got[ln["key"]] = (reading(w, kl, ds, k, ds_b=ks), reading(w, lit, ds, k), ds, footprint(w, ds))
     return got
 
 
