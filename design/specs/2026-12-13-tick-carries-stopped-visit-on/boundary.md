@@ -1,6 +1,7 @@
 # BOUNDARY: the tick carries a stopped visit on, and the carry-on takes the stopped run's work, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (the `visit_unfinished` branch of `decide_ingame`, `last_driver`,
+Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (the `visit_unfinished` branch of `decide_ingame`, its
+`stopped` branch for a driver that ended with no record, `no_game_runs`, `last_driver`,
 `carry_step`, `carry_on_act`, the `visit_last` fact of `add_ingame`, `visit_games`), `src/RimMandrake/rimflow/left_open_continue.py`
 (`carry`, `before_game_rule`, `replan`, the `carry` command, the fresh header's clone line), `src/RimMandrake/rimflow/detached_helper.py`
 (`continuation_restore`, `restore_continued_bundle`), `src/RimMandrake/Utils/maturation_now.py` (`runs_for_mods`) and
@@ -79,9 +80,32 @@ one command's answer, and the tests give those as fixtures built from the record
   of `...1797120349` ended at continuation 1 for no free game; the tick read `visit_unfinished` from 9:25 PM PST, and
   `maturation_dispatch.py clear DirectSun` did not lift it; RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS.)
 
+- **a-first-driver-that-had-no-game-is-a-system-failure.** A driver that the tick launched for a visit (its
+  `ingame_auto` entry, not a continuation), that ended by itself and wrote no visit record, and that
+  `left_open_continue.no_game` reads as "had no game" is a system failure: it spends no trial and does not stop the
+  mod. The facts give `no_game` the game the tick launched the driver on as the game free at its launch (the tick
+  picks only a free game); a driver whose record names no game is not read that way, and its stop stands. The tick
+  launches the visit's driver again, on the same item, once a game the driver may take is free; in between the row
+  reads `bridge_held`, naming each game's holder. The ended driver goes on the new entry's `no_game_before`, never on
+  `killed_before`, so it spends no kill try; the entry's launch tries stay as they were, and its spend is off the
+  stage ceiling, as a void run's is (`void_units`). While the ended
+  driver's return has not given its clone back the row reads `launch_retry`. A driver that took a game, or had a
+  free game that no other holder took in its life, or whose games' hold history cannot be read, still stops the mod
+  (`stopped`, "ended and wrote no record"), and the stop now names the reading. (ExplosiveKnockback visit 6,
+  2026-12-14: driver `...1797242606` was launched on Steve3 at 2:03 AM PST; Ignition's walk look took Steve3 at
+  2:05 AM PST, the driver's bridge take was refused (exit 75), and the driver ended with a `LEFT OPEN: bridge held`
+  note and no visit folder. The tick read `stopped` until the Conductor voided the run by hand at 2:26 AM PST, act
+  ct_001017; RIMMANDRAKE_AN_IN_GAME_VISIT_DRIVER_THAT_ENDED_BECAUSE_IT.) The other readers of "ended and wrote no
+  record" do not change: a blind cycle's run and a bar-text repair run need no game, so `no_game` never reads them as
+  "had no game"; `maturation_dispatch.py clear` is the Conductor's release, not a stop.
+
 ## What stays
 
 - Between mod visits, the advancing list's order decides who takes a freed game (owner's card 2026-11-17, "Which mod
   gets the next run" -> "Pyrelands"; `prioritise`). This page changes only visit before ticket.
 - The one-driver rule: one live driver per game, one automatic run per visit; a continuation is the same driver carried
   on, never a second automatic run.
+- A driver that had no game and is launched again is the same automatic run of the visit, not a second one: the
+  retry takes the ended entry's place in `ingame_auto`. A run of race losses (each relaunch losing its game to another
+  holder within its life) has no count that ends it; each loss needs a real take by another holder, which the hold
+  history shows.

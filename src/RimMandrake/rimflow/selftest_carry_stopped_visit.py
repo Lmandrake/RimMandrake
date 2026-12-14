@@ -459,12 +459,125 @@ def t_the_carry_step_plans_a_dead_continuation_again():
           "(%s; landed read %d time(s))" % (got, len(landed)))
 
 
+# ---- a-first-driver-that-had-no-game-is-a-system-failure -------------------------------------------------------------
+# ExplosiveKnockback visit 6, 2026-12-14: driver ...1797242606 launched on game c (Steve3) at 2:03 AM PST; Ignition's
+# walk look took Steve3 at 2:05 AM PST (10:05:31Z); the driver's take was refused (exit 75) and it ended at 2:08 AM
+# PST with a LEFT OPEN: bridge held note and no visit folder.
+EK = "ExplosiveKnockback"
+EK_ITEM = "RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_SIX_RUN_TWO"
+EK_U = "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797242606"
+EK_NOW = 1797243000.0
+IGNITION_TAKE = {"event": "take", "at": "2026-12-14T10:05:31Z", "seat": "BENCH", "role_unit": None,
+                 "clone": "/home/mandrake/rmbig/runs/clones/RIMMANDRAKE_LOOK_AT_WALK_OF_IGNITION.det",
+                 "purpose": "walk_stage Ignition (one-call walk staging)"}
+
+
+def ek_record(**kw):
+    r = {"unit": EK_U, "item": EK_ITEM, "status": "finished", "at": 1797242606.6256323, "ended": 1797242889.7499125,
+         "result": "success (exited 0)", "returned": 1797242945.2306037,
+         "clone": "/home/mandrake/rmbig/runs/clones/%s.det" % EK_ITEM,
+         "env": {"RM_CONTROL_MOD": EK, "RM_CONTROL_STAGE": "in_game", "RM_GAME_INSTANCE": "a"}}
+    r.update(kw)
+    return r
+
+
+def ek_facts(ng, **kw):
+    f = {"mod": EK, "version": "0.3.0", "visit": 6, "stage": "in_game", "owed": "run",
+         "exit": {"state": "no_record", "no_summary": True,
+                  "record": "design/concepts/ExplosiveKnockback/version/in_game/visit_6"},
+         "live_units": [], "ingame_live": [], "ingame_games": {}, "ingame_runs": [EK_U], "hand_reads": {},
+         "open_set": {}, "box_runs": {}, "run_tokens": {}, "killed": {}, "no_game": {EK_U: ng} if ng else {},
+         "visit_last": {"unit": EK_U, "item": EK_ITEM, "at": 1797242606.6256323}}
+    f.update(kw)
+    return f
+
+
+def ek_state():
+    return {"ingame_auto": [{"visit_id": "0.3.0#6", "visit": 6, "unit": EK_U, "item": EK_ITEM, "at": 1797242514.0,
+                             "cap_tokens": 75000000, "failed": None, "tries": 1, "filed": True}]}
+
+
+def ek_decide(f, s=None, free=True):
+    s, row = s if s is not None else ek_state(), {"mod": EK}
+
+    def put(d, why, need=None):
+        row["decision"], row["why"], row["need"] = d, why, need
+    put.row = row
+    cfg = dict(SD.load_cfg(), advancing=[EK], ingame_enabled=True, max_live=4, game_instances=["a", "b"],
+               host_games=[], ingame_cap_tokens=1000000)
+    bridge = (lambda p, game="a": (True, "free")) if free else (
+        lambda p, game="a": (False, "held by BENCH (walk_stage Ignition (one-call walk staging))"))
+    go = MD.decide_ingame(cfg, s, f, row, put, EK_NOW, (True, "test account"), 0, [], bridge, ([], 0), {})
+    return go, row, s
+
+
+def t_a_first_driver_that_had_no_game_is_a_system_failure():
+    took = {"ArchBig": [dict(IGNITION_TAKE)]}
+    read = ek_record
+    ng = MD.no_game_runs([EK_U], read=lambda u: read(), now=EK_NOW, gates={"holds": lambda rec, a, b: took})
+    one = ng.get(EK_U) or {}
+    check(bool(one.get("why")) and "taken at 2026-12-14T10:05:31Z" in one["why"] and one.get("returned") is True,
+          "a-first-driver-that-had-no-game-is-a-system-failure: the facts read ExplosiveKnockback's driver as one that "
+          "had no game, its launch game lost to Ignition's walk look (%s)" % one)
+    kept = MD.no_game_runs([EK_U], read=lambda u: read(), now=EK_NOW, gates={"holds": lambda rec, a, b: {"ArchBig": []}})
+    k = kept.get(EK_U) or {}
+    check(not k.get("why") and "no other holder took it" in str(k.get("reading")),
+          "a-first-driver-that-had-no-game-is-a-system-failure: a driver whose launch game nobody else took had a "
+          "game (%s)" % k)
+    bare = MD.no_game_runs([EK_U], read=lambda u: ek_record(env={"RM_CONTROL_MOD": EK}), now=EK_NOW,
+                           gates={"holds": lambda rec, a, b: took})
+    check(not (bare.get(EK_U) or {}).get("why"),
+          "a-first-driver-that-had-no-game-is-a-system-failure: a driver whose record names no game is not read as "
+          "one that had none (%s)" % bare.get(EK_U))
+    blind = MD.no_game_runs([EK_U], read=lambda u: read(), now=EK_NOW, gates={"holds": lambda rec, a, b: {"ArchBig": None}})
+    check(not (blind.get(EK_U) or {}).get("why") and "could not be read" in str((blind.get(EK_U) or {}).get("reading")),
+          "a-first-driver-that-had-no-game-is-a-system-failure: an unread hold history keeps the stop (%s)"
+          % blind.get(EK_U))
+
+    go, row, _ = ek_decide(ek_facts(one), free=False)
+    check(go is False and row.get("decision") == "bridge_held" and "Ignition" in str(row.get("why"))
+          and not row.get("need"),
+          "a-first-driver-that-had-no-game-is-a-system-failure: with every game held the row waits for a game and "
+          "names its holder, no stop (%s: %s)" % (row.get("decision"), row.get("why")))
+    go, row, s = ek_decide(ek_facts(one))
+    check(go is True and row.get("decision") == "launch" and (row.get("retry_of") or {}).get("unit") == EK_U
+          and row.get("retry_kind") == "no_game",
+          "a-first-driver-that-had-no-game-is-a-system-failure: a free game launches the visit's driver again "
+          "(%s: %s; retry %s)" % (row.get("decision"), row.get("why"), row.get("retry_kind")))
+    seen = []
+
+    def launch(item):
+        seen.append(item)
+        return 0, "launched", "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797243100"
+    ok, item, unit, _text, entry = MD.launch_counted(
+        {}, s, row, EK_NOW, "ingame_auto", {"visit_id": "0.3.0#6", "visit": 6}, lambda: "UNUSED",
+        lambda i: (True, "filed"), lambda i: (True, "published"), launch)
+    check(ok and item == EK_ITEM and entry.get("no_game_before") == [EK_U] and not entry.get("killed_before")
+          and entry.get("tries") == 1 and len(s["ingame_auto"]) == 1,
+          "a-first-driver-that-had-no-game-is-a-system-failure: the relaunch takes the ended entry's place on the "
+          "same item, spends no try and no kill try (%s)" % {k: entry.get(k) for k in (
+              "item", "tries", "no_game_before", "killed_before")})
+    go, row, _ = ek_decide(ek_facts(dict(one, returned=False)))
+    check(go is False and row.get("decision") == "launch_retry" and not row.get("need"),
+          "a-first-driver-that-had-no-game-is-a-system-failure: an ended driver whose clone is not back waits for its "
+          "return (%s: %s)" % (row.get("decision"), row.get("why")))
+    go, row, _ = ek_decide(ek_facts(k))
+    check(go is False and row.get("decision") == "stopped" and "ended and wrote no record" in str(row.get("why"))
+          and "no other holder took it" in str(row.get("why")),
+          "a-first-driver-that-had-no-game-is-a-system-failure: a driver that had a free game nobody else took still "
+          "stops the mod, naming the reading (%s)" % row.get("why"))
+    go, row, _ = ek_decide(ek_facts(None))
+    check(go is False and row.get("decision") == "stopped",
+          "a-first-driver-that-had-no-game-is-a-system-failure: with no reading the stop stands (%s)" % row.get("why"))
+
+
 def main():
     for t in (t_the_tick_carries_the_last_driver_on, t_the_step_answers_the_row, t_the_carry_step_follows_the_chain,
               t_the_continuation_guard_decides, t_a_lane_driver_of_the_visit_is_live,
               t_a_continuation_restores_its_predecessor_s_bundle, t_a_continuation_launch_restores_before_admission,
               t_a_free_game_goes_first_to_a_waiting_visit,
-              t_the_carry_step_plans_a_dead_continuation_again):
+              t_the_carry_step_plans_a_dead_continuation_again,
+              t_a_first_driver_that_had_no_game_is_a_system_failure):
         try:
             t()
         except Exception as e:      # noqa: BLE001  a crash is that promise's FAIL, the others still run

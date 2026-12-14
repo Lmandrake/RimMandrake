@@ -35,6 +35,7 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+HANG_S = 120     # the lock case's wait for its tick and clear threads; danger and measurement at its use
 TMP = tempfile.mkdtemp(prefix="selftest_codex_review_fixes_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "mstate")
@@ -198,7 +199,9 @@ def lock():  # RIMMANDRAKE_LOCK_DISPATCH_STATE_CLEAR_LOST_TICK_WRITES
             ThreadPoolExecutor(max_workers=1) as clearer:
         tick = ticker.submit(MD.tick, TMP, cfg, True, fx=fx, now=1000.0)
         try:
-            if not after_read.wait(10):
+            # HANG_S guards one danger: a hung tick or clear hangs the selftest. Measured: the tick's decide took
+            # 11.9 s under a 6-worker selftest pool (2026-12-14), past the old 10 s wait
+            if not after_read.wait(HANG_S):
                 if tick.done():
                     tick.result()
                 raise RuntimeError("tick did not reach its state read")
@@ -211,7 +214,7 @@ def lock():  # RIMMANDRAKE_LOCK_DISPATCH_STATE_CLEAR_LOST_TICK_WRITES
             clear = clearer.submit(MD.main, ["clear", "A", "--why", "selftest"])
             if not held:
                 # With the fault planted, finish clear first so the tick overwrites it.
-                clear.result(timeout=10)
+                clear.result(timeout=HANG_S)
                 cleared_early = True
             else:
                 try:
@@ -221,8 +224,8 @@ def lock():  # RIMMANDRAKE_LOCK_DISPATCH_STATE_CLEAR_LOST_TICK_WRITES
                     cleared_early = False
         finally:
             resume.set()
-        tick.result(timeout=10)
-        rc = clear.result(timeout=10)
+        tick.result(timeout=HANG_S)
+        rc = clear.result(timeout=HANG_S)
     after = real_read(p)
     a = after["mods"]["A"]
     check(held and not cleared_early and rc == 0 and after.get("ticked") is True and "stopped" not in a

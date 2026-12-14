@@ -1766,6 +1766,37 @@ def last_driver(runs, t0, void=()):
     return {"unit": r["unit"], "item": r.get("item"), "at": r["at"]}
 
 
+def no_game_runs(units, read=None, now=None, gates=None):
+    """-> {unit: {why, reading, returned}} for ended in-game runs: left_open_continue.no_game's reading of each (why set
+    when it had no game in its whole life). A first driver carries no continue_games_free; the game its launch names
+    (the tick picks only a free game) is read as the game free at its launch, and a record that names no game keeps
+    no_game's own reading. A record that cannot be read is left out: no reading, so its stop stands
+    (design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md, a-first-driver-that-had-no-game-is-a-system-
+    failure)."""
+    import game_lock as GL
+    import left_open_continue as LOC
+    read, now = read or DH.read_record, time.time() if now is None else now
+    out = {}
+    for u in units or []:
+        rec = read(u)
+        if not isinstance(rec, dict):
+            continue
+        rec = dict(rec)
+        if rec.get("continue_games_free") is None:
+            g = rec.get("game") or (rec.get("env") or {}).get("RM_GAME_INSTANCE")
+            if not g:
+                out[u] = {"why": None, "reading": "its launch named no game, so no game was free for it on record",
+                          "returned": bool(rec.get("returned"))}
+                continue
+            rec["continue_games_free"] = [GL.game_names.show(g)]
+        try:
+            why, reading = LOC.no_game(rec, rec.get("ended") or now, gates)
+        except Exception as e:  # noqa: BLE001  could not look keeps the stop
+            why, reading = None, "its no-game reading failed (%s: %s)" % (type(e).__name__, e)
+        out[u] = {"why": why, "reading": reading, "returned": bool(rec.get("returned"))}
+    return out
+
+
 def add_ingame(root, mod, f, runs):
     """ingame_live (every mod): the live runs whose item names an in-game run (_is_ingame_item), for the one-driver rule.
     At in-game acceptance also maturation.ingame_facts (visit, exit reading, owed) and ingame_runs, the in-game runs
@@ -1792,6 +1823,8 @@ def add_ingame(root, mod, f, runs):
     # design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md). Read only when one has ended.
     ended = {r["unit"]: {"item": r.get("item"), "at": r["at"]} for r in hand if r.get("unit") and not r.get("live")}
     f["hand_reads"] = M.ledger_hand_runs(root, ended) if ended else {}
+    # whether each ended one had a game: a driver that had none ended on a system failure (decide_ingame)
+    f["no_game"] = no_game_runs(sorted(ended))
     add_share_facts(root, mod, f)
     return f
 
@@ -2573,9 +2606,11 @@ def void_units(f, s):
     `voided` list holds (hand or void_system), and a run killed before it wrote a result (f["killed"]). The owner, by
     card 2026-11-18 11:06 AM PST (design/specs/2026-11-18-pipeline-control-surface/03-merged.md, Rulings 1): a void
     run's spend "Does not count": the ceiling measures what the mod cost on its merits; the system-fault alarm
-    catches a fault loop (run_void.py)."""
+    catches a fault loop (run_void.py). An in-game run that had no game in its life (f["no_game"], why set) ended on a
+    system failure too (a-first-driver-that-had-no-game-is-a-system-failure)."""
     out = set(RV.active()) | set((f or {}).get("killed") or {})
     out |= {m.get("unit") for m in (s or {}).get("voided") or [] if m.get("unit")}
+    out |= {u for u, r in ((f or {}).get("no_game") or {}).items() if isinstance(r, dict) and r.get("why")}
     return out
 
 
@@ -6696,6 +6731,13 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if not retry and last and retriable(cfg, last, f.get("killed"), mod):
         retry, retry_kind = last, ("killed" if last.get("unit") else None)
     resume = bool(retry and retry.get("unit") and retry_kind == "killed")     # a killed driver's half-written visit is resumed, not unfinished
+    # the visit's driver that ended with no game in its life (left_open_continue.no_game) ended on a system failure: it
+    # spends no trial and stops nothing, and the driver is launched again when a game is free (boundary
+    # 2026-12-13-tick-carries-stopped-visit-on, a-first-driver-that-had-no-game-is-a-system-failure)
+    ng = (f.get("no_game") or {}).get(last.get("unit")) if last and last.get("unit") and not last.get("failed") else None
+    if not retry and owed == "run" and isinstance(ng, dict) and ng.get("why"):
+        retry, retry_kind = last, "no_game"
+        row["no_game"] = ng["why"]
     if owed == "no exit block" and not resume and not mine and ex.get("no_summary") is True:
         # a visit folder is a driver's unfinished visit only when a driver ran on it: with no SUMMARY.md and no launch
         # of this tick for the visit, other writers' files (a ticket's visit-row rows, its scripts/ and evidence/)
@@ -6737,8 +6779,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         return False
     if mine and not retry:
         x = mine[-1]
+        said = (ng or {}).get("reading") if x is last else None
         why = ("the automatic launch of in-game visit %s failed%s: %s" % (n, spent_tries(x), x.get("failed"))
-               if x.get("failed") else "the automatic in-game visit %s (%s) ended and wrote no record" % (n, x.get("unit")))
+               if x.get("failed") else "the automatic in-game visit %s (%s) ended and wrote no record%s" % (
+                   n, x.get("unit"), " (it had a game: %s)" % said if said else ""))
         put("stopped", why, "stopped, %s; never a second automatic try" % why)
         return False
     per = PC.limit(mod, "ingame_runs_visit", int(cfg.get("ingame_auto_runs_per_visit", 1)))
@@ -6747,7 +6791,8 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             "in-game visit %s is open and its automatic run is spent; launch it by hand: maturation.py launch %s "
             "--budget-usd <cap> --item <ID>" % (n, mod))
         return False
-    hand = [u for u in f.get("ingame_runs") or [] if u not in (f.get("killed") or {})]
+    hand = [u for u in f.get("ingame_runs") or [] if u not in (f.get("killed") or {})
+            and not (retry_kind == "no_game" and u == retry.get("unit"))]
     # a hand run the ledger settles (its item closed with a verify since it began, every bridge it took released)
     # pauses nothing: its work is concluded and no game is left to it. The rest pause, each with the record that is
     # missing; an unread ledger (None) settles none (design/specs/2026-12-13-stage-six-pauses-records-decide/boundary.md)
@@ -6766,6 +6811,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if settled:
         row["hand_settled"] = settled
     if reap_wait(f, retry, put, n, "in-game visit"):
+        return False
+    if retry_kind == "no_game" and not ng.get("returned"):
+        put("launch_retry", "in-game visit %s's driver %s had no game (%s); its return is giving the clone back, then it "
+            "launches again" % (n, retry["unit"], ng["why"]))
         return False
     cw = cert_wait(f, put, mod, "in_game", "in-game visit %s" % n, (cfg, s, row, now),
                    (account, live_total, releases), fx=fx)
@@ -6961,6 +7010,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             return True
     if retry:
         row["retry_of"] = dict(retry)
+        row["retry_kind"] = retry_kind
     put("launch", "in-game visit %s owed, nothing live or recorded on it, the visit's automatic run%s, on %s%s (%s)" % (
         n, retried(cfg, retry, mod), _GN.show(game), " (%s)" % "; ".join(whys) if whys else "", account[1]))
     return True
@@ -7173,7 +7223,8 @@ def launch_counted(cfg, s, row, now, book, where, new_item, do_file, do_publish,
     it again and reuse it), launch, and write ONE book entry for the cycle or visit (a retry replaces its never-started
     entry, so a retry never counts as a second run). -> (ok, item, unit, text, entry)."""
     retry = row.get("retry_of") or {}
-    tries = int(retry.get("tries") or 1) + 1 if retry else 1
+    no_game = bool(retry) and row.get("retry_kind") == "no_game"    # a driver that had no game spent no try
+    tries = int(retry.get("tries") or 1) + (0 if no_game else 1) if retry else 1
     if retry.get("item") and retry.get("filed", str(retry.get("failed") or "").startswith("filed ")):
         item, filed = retry["item"], True
         ok, text = do_publish(item)
@@ -7198,9 +7249,12 @@ def launch_counted(cfg, s, row, now, book, where, new_item, do_file, do_publish,
         entry["code"] = cfg["_code"]        # the pipeline code it failed on: retriable() tries again once it changes
     lst = s.setdefault(book, [])
     if retry:
-        kb = list(retry.get("killed_before") or []) + ([retry["unit"]] if retry.get("unit") else [])
+        kb = list(retry.get("killed_before") or []) + ([retry["unit"]] if retry.get("unit") and not no_game else [])
         if kb:      # a never-started retry carries them on
             entry["killed_before"] = kb
+        ngb = list(retry.get("no_game_before") or []) + ([retry["unit"]] if no_game and retry.get("unit") else [])
+        if ngb:     # drivers that had no game: no kill try spent, named on the entry
+            entry["no_game_before"] = ngb
         lst[:] = [x for x in lst if (x.get("unit") and x.get("unit") != retry.get("unit"))
                   or any(x.get(k) != v for k, v in where.items())]
     lst.append(entry)
