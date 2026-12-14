@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "8d748125c950607f46900c69377043950a9e85d3f004b8b1d42bb487a619d4ea",
+  "body_sha256": "3c3c801aa1534fa8ec8f6be4c27aef1a1138fde7445fbf8385e93a468a3e7c97",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -23,6 +23,7 @@
    "HOLDER.run-1796583631": 959,
    "HOLDER.run-1797002106": 4180,
    "HOLDER.run-1797016048": 882,
+   "HOLDER.run-1797235746": 1517,
    "STEWARD": 1256
   }
  },
@@ -283,11 +284,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797016048",
-   "done": "visit 1 open set emptied at b5bb93cd37: bands are wall shadows (no fault); tar look needs owner, card on its item; walk Red sky station moved to (121,55) with a holds guard in walk_stage.py; fresh read sealed (reader test repair e5a2dcdc62)",
-   "next": "the program advances Ignition --to pre_human; the next walk_stage of the walk save re-signs Red sky at (121,55)",
-   "ruled_out": "the tone bands as a paint seam (wall shadows); soft lobe edges alone as the tar fix (offline prototype keeps the island look)",
-   "ts": "2026-12-11T19:43:56Z"
+   "by": "HOLDER.run-1797235746",
+   "done": "Fixed walk_look_arrival_1.json faults at aca83fd0055e6de4681894fa7cf6b16377e64363 (invisible fixtures, tar grey 0.20, held Ash storm sweeper, Plant_TallGrass, walk_stage.json); fresh read sealed (330db61d26b7); judge errors filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_ART_FAULTS",
+   "next": "Dispatch tick re-stages and re-judges Ignition walk on build aca83fd0055e6de4681894fa7cf6b16377e64363 while Ignition stays at his_walk",
+   "ruled_out": "vanilla roof sun shadows (x=21.792), 128-cell soil wrap, Carys Artist hair (no hat in save), charred door RGB 41.6/27.7/16.2, vanilla Steel count-1, Plant_Bush, SteamGeyser, 1x1 Wall, sandGrid/WaterShallow seams",
+   "ts": "2026-12-14T09:00:37Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -379,7 +380,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 284,
+  "events": 287,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -737,7 +738,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T08:10:03Z",
+   "last": "2026-12-14T09:00:37Z",
    "lease": "run-1797235746",
    "released": false,
    "token": 24
@@ -780,6 +781,7 @@
    "HOLDER.run-1796583631",
    "HOLDER.run-1797002106",
    "HOLDER.run-1797016048",
+   "HOLDER.run-1797235746",
    "STEWARD"
   ],
   "spend_tokens": 0,

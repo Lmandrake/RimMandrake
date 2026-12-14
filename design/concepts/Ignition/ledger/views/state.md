@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":34065,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"STEWARD":1256} body_sha256=8720c2166dc94b1a0a0ea4e1df03f80b36b99246e600674c29a47bb5693a6bfa -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":34065,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"STEWARD":1256} body_sha256=e1cae5da7b985ab27f869fcd6bf1dafc2c548d7cd499fa242368d47fdbbaac9b -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage his_walk · 284 events in 21 shards · reducer 1
-holder lease run-1797235746, token 24, last active 2026-12-14T08:10:03Z
+version 0.2.0 · stage his_walk · 287 events in 22 shards · reducer 1
+holder lease run-1797235746, token 24, last active 2026-12-14T09:00:37Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797016048, 2026-12-11T19:43:56Z)
-- done: visit 1 open set emptied at b5bb93cd37: bands are wall shadows (no fault); tar look needs owner, card on its item; walk Red sky station moved to (121,55) with a holds guard in walk_stage.py; fresh read sealed (reader test repair e5a2dcdc62)
-- next: the program advances Ignition --to pre_human; the next walk_stage of the walk save re-signs Red sky at (121,55)
-- ruled out: the tone bands as a paint seam (wall shadows); soft lobe edges alone as the tar fix (offline prototype keeps the island look)
+## Last checkpoint (HOLDER.run-1797235746, 2026-12-14T09:00:37Z)
+- done: Fixed walk_look_arrival_1.json faults at aca83fd0055e6de4681894fa7cf6b16377e64363 (invisible fixtures, tar grey 0.20, held Ash storm sweeper, Plant_TallGrass, walk_stage.json); fresh read sealed (330db61d26b7); judge errors filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_ART_FAULTS
+- next: Dispatch tick re-stages and re-judges Ignition walk on build aca83fd0055e6de4681894fa7cf6b16377e64363 while Ignition stays at his_walk
+- ruled out: vanilla roof sun shadows (x=21.792), 128-cell soil wrap, Carys Artist hair (no hat in save), charred door RGB 41.6/27.7/16.2, vanilla Steel count-1, Plant_Bush, SteamGeyser, 1x1 Wall, sandGrid/WaterShallow seams
 
 ## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -112,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 284 events (views/history.md; never read whole)
+- the full history: 287 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T08:10:03Z.1797235803324493776 (modledger.py since --mod Ignition t=2026-12-14T08:10:03Z.1797235803324493776 prints what changed after this packet)
+cursor: t=2026-12-14T09:00:37Z.1797238837318746085 (modledger.py since --mod Ignition t=2026-12-14T09:00:37Z.1797238837318746085 prints what changed after this packet)
