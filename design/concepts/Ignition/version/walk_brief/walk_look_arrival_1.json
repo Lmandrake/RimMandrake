@@ -3,33 +3,25 @@
  "arrival": 1,
  "state": "NOT READY",
  "lines": [
-  "DEFECT station 2 Plumes [named by 3 of 3: pass 1,2,3] art: open-room weather bank drawn as a straight dark L-shaped streak with blobs, not soft haze: A long, ruler-straight dark brown smear runs flat along one row of ground near the top of the map (z\u224829, x\u224810-19, clearest across the middle of this tile). It meets a right-angled upright dark streak near x\u224822-23. It looks like a stretched, painted-on streak, not drifting grey tar smoke, and has no source near it. (tile look/02_Plumes/t13_x13_z28.png, cells 13,28,4,3)",
-  "DEFECT station 4 Red sky [named by 3 of 3: pass 1,2,3] art: stray dark hollow ring on soil east of right pool: Just east of the right pool, a dark, soot-like hollow rectangle (a blurry dark ring with a lighter middle, about 3 x 5 cells) is printed on the bare soil with nothing to cast it, so it looks like a stray shadow or painted blotch beside the sunlit reference pool. (tile look/04_Red_sky/t02_x145_z55.png, cells 149,58,2,3)",
-  "DEFECT station 5 Incoming fire [named by 3 of 3: pass 1,2,3] art: stray burrow/crater pit between southern patches: There is a dark round pit with a raised pale rim and a wide shaded ring around it on the open ground between the two southern patches (upper left of the tile, about x82 z66). The LOOK line does not mention it, and it looks like a stray burrow or crater sitting in the middle of the station. (tile look/05_Incoming_fire/t04_x77_z64.png, cells 81,64,4,3)",
-  "DEFECT station 5 Incoming fire [named by 3 of 3: pass 1,2,3] art: stray soot/scorch blots north-west of north patch: Two soft dark-brown blots, like scorch or soot marks, sit on the bare soil just north-west of the north grass patch (left-centre and top-centre of the tile, also clear at the top-left of whole.png); they are the only such marks on the field and make it look as if something already burned there before the test starts. (tile look/05_Incoming_fire/t09_x65_z82.png, cells 69,82,4,3)",
-  "DEFECT station 9 Fire-start marks [named by 3 of 3: pass 1,2,3] art: fire-start ember ring draws as a ragged red blotch, not a ring: The fire-start mark under the 'Lit by lightning' caption does not read as a ring: it shows only as a ragged red speckled fringe peeking out behind that one flame, so it looks unlike every other flame in the patch (the same happens at the hot-blast mark in t01_x133_z99_c06_x133_z105.png). (tile look/09_Fire-start_marks/t00_x121_z99.png, cells 121,105,4,3)",
-  "DEFECT station 2 Plumes [named by 3 of 3: pass 1,2,3] station: fire-start mark is a bright red-orange spiky glow, not a dark scorched ember ring: The fire-start mark on the captioned grass cell (left column, above 'Lit by order (Mercer)') is a bright red-orange jagged halo drawn behind the flame, not the dark scorched ember-coal ring on the ground that the LOOK line describes, so it looks like a pasted-on red blob that only one flame has. (tile look/02_Plumes/t05_x13_z10.png, cells 21,13,4,3)",
-  "DEFECT station 3 Ash [named by 3 of 3: pass 1,2,3] station: component stack under the fall not drawn, only its count label shows: At the lower right (x72,z13), a '1' stack-count tag sits on bare soil with no item drawn above it, so the component stack under the fall is missing or invisible and only its label shows. (tile look/03_Ash/t02_x65_z10.png, cells 69,13,4,3)",
-  "DEFECT station 3 Ash [named by 3 of 3: pass 1,2,3] station: steel stack under the roofed lane not drawn, only its count label shows: In the dark roofed lane at the left of the picture (x76,z11), a '1' stack-count tag floats with no steel chunk drawn above it, so the steel stack that should stay visible and clear under the roof is not drawn. (tile look/03_Ash/t03_x77_z10.png, cells 77,10,4,3)",
-  "DEFECT station 9 Fire-start marks [named by 3 of 3: pass 1,2,3] station: hot-blast patch has no radial scorch/ash spreading west: The LOOK line says radial blast scorch/ash spreads west from the blast centre onto bare soil, but the soil west of the 'Lit by a hot blast' cell (left half of the tile) is plain, unburned ground with no scorch or ash at all. (tile look/09_Fire-start_marks/t01_x133_z99.png, cells 133,105,4,3)",
-  "DEFECT station 1 Whole fire [named by 3 of 3: pass 1,2,3]: The origin cell at (121, 12), upper left of the picture just above the 'Lit by order (Beth)' caption, shows a big flame in a bright red-orange jagged halo instead of the dark scorched ember-coal ring on the ground that the LOOK line promises; the soil under it is not darkened or scorched at all. (tile look/01_Whole_fire/t04_x113_z10.png, cells 121,10,4,3)",
-  "DEFECT station 5 Incoming fire [named by 2 of 3: pass 1,2] station: south-west patch has bare cells, not all grass: The south-west patch, which should be all green tall grass, has a bare stretch about 2 by 2 cells in its south rows (centre-left of the tile, about x74..75 z61..62), and its south edge is thinly spaced, so the patch has holes in its fuel. (tile look/05_Incoming_fire/t00_x65_z55.png, cells 73,61,4,3)",
-  "DEFECT station 2 Plumes [named by 1 of 3: pass 3] overrun: open-room weather bank does not reach the open room's doorway: At the bank's spot near (21,28), a thin dark diagonal smear (and in whole.png an L-shaped dark streak running north) leads away west and north. It does not reach the open room's doorway at (29,28), so the owner cannot see this bank drift into the open room. (tile look/02_Plumes/t13_x13_z28.png, cells 21,28,4,3)",
-  "DEFECT station 3 Ash [named by 1 of 3: pass 3] art: stray pale speckled band along the roofed area's north edge: Along the north edge of the dark roofed area runs a pale, dusty strip with scattered black specks, lighter than the ground on both sides, that fades out partway along; it looks like a stray painted band. (tile look/03_Ash/t02_x65_z10.png, cells 73,13,4,3)",
-  "DEFECT station 5 Incoming fire [named by 1 of 3: pass 1] art: faint stray dark ring outline on grass: A faint thin dark ring, about half a cell wide and with no fill, shows among the grass in the upper middle of the tile (about x75 z68). It looks like a stray outline drawn on the patch. (tile look/05_Incoming_fire/t03_x65_z64.png, cells 73,67,4,3)",
-  "DEFECT station 6 Blast [named by 1 of 3: pass 3]: Where the clean north row meets the smudged middle row (left part of the picture, about y580), dark soot blots hang down from the grout line with flat tops cut along the cell edge, so the soot stops in a straight line instead of fading out (also seen in t06_x1_z75_c02_x9_z75.png at the same row join). (tile look/06_Blast/t07_x13_z75.png, cells 13,75,4,3)",
-  "KIND overrun (sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins): 1 defect(s) at station(s) 2; check this kind at their sibling stations too",
-  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 7 defect(s) at station(s) 2, 3, 4, 5, 9; check this kind at their sibling stations too",
-  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 5 defect(s) at station(s) 2, 3, 5, 9; check this kind at their sibling stations too"
+  "DEFECT station 1 Whole fire [named by 3 of 3: pass 1,2,3] art: fire-start mark is a flat red badge, not a scorched ember ring: The fire-start mark at the origin cell (upper left of the picture) is a flat, solid bright-red disc with a dark rim and a big cartoon flame symbol. It looks like a pasted-on UI badge, not the dark scorched ember-coal ring on the ground that the LOOK line describes, and its flame does not match the small glowing flames on the cells around it. (tile look/01_Whole_fire/t32_x121_z10.png, cells 121,10,4,3)",
+  "DEFECT station 9 Fire-start marks [named by 3 of 3: pass 1,2,3] layering: hot-blast mark layered over its flame, unlike lightning mark: On the hot-blast ring (centre-right of the tile, above 'Lit by a hot blast') the flame shows faded and red-tinted under the ring, while on the lightning ring (t19) the flame draws crisp on top of the ring, so the two fire-start marks don't match in how they layer with the fire. (tile look/09_Fire-start_marks/t21_x133_z105.png, cells 133,105,4,3)",
+  "DEFECT station 2 Plumes [named by 3 of 3: pass 1,2,3] station: fire-start mark is a bright red badge, not a dark scorched ember ring: The fire-start mark at the top left of the picture, cell (21,13), is drawn as a solid bright red disc with a thick black rim, like a red badge or sticker over the grass, not the dark scorched ember-coal ring on the ground that the LOOK line describes. (tile look/02_Plumes/t35_x21_z10.png, cells 21,10,4,3)",
+  "DEFECT station 3 Ash [named by 3 of 3: pass 1,2,3] station: ash fall not drawn on exposed lane at emitter: At the ash emitter (71,13) next to the stacks, and all the way east along the exposed lane z13 (t26\u2013t29), the ground is bare brown soil with no pale speckled grey ash, though the LOOK line says the ash fall is already dusting that lane. (tile look/03_Ash/t25_x69_z13.png, cells 69,13,4,3)",
+  "DEFECT station 1 Whole fire [named by 2 of 3: pass 1,2] station: extra colonist standing in fire path on grass bank: A third colonist, McKee, stands at about (130, 24) on the north row of the grass bank, two cells west of the firebreak. That is inside the area about to burn, not with the two waiting crew the LOOK line describes at (123, 26) and (125, 26). (tile look/01_Whole_fire/t84_x129_z25.png, cells 129,25,4,3)",
+  "DEFECT station 6 Blast [named by 1 of 3: pass 1] art: faint see-through pebble spots on charred concrete: The charred south row of the concrete patch has faint pale tan pebble-like spots showing through the dark tiles (t47 centre-right of the dark row, and in t48 at its top-right and bottom edge), stray blobs that no other concrete cell shows. (tile look/06_Blast/t47_x9_z72.png, cells 9,72,4,3)",
+  "DEFECT station 9 Fire-start marks [named by 1 of 3: pass 2] art: fire-start mark drawn as flat red blotch/disc, not ember ring: The fire-start mark at the lightning patch's west edge is a flat, solid bright red disc with a hard dark outline, like a pasted-on icon badge rather than a scorched ember ring on the ground (the hot-blast mark in t21 looks the same). (tile look/09_Fire-start_marks/t19_x125_z105.png, cells 125,105,4,3)",
+  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 3 defect(s) at station(s) 1, 6, 9; check this kind at their sibling stations too",
+  "KIND layering (drawn over or under another thing wrongly; clipping): 1 defect(s) at station(s) 9; check this kind at their sibling stations too",
+  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 3 defect(s) at station(s) 1, 2, 3; check this kind at their sibling stations too"
  ],
- "why": "NOT READY Ignition on ArchSmall: look: 15 defect(s) (named by 3 of 3: 10, 2 of 3: 1, 1 of 3: 4); 0 of the last look's 0 defect(s) still named (each above; D:\\ClaudeWork\\rimmandrake\\showings\\walk_look_Ignition_20261214_100813_rm_walk_look_ignition_1797271685\\walk_look.md)",
- "build": "77fd44dbaa4165695dd5b6c29f22229270327e18",
- "sha": "a2f4ad0487546b9f0911197fd483e2e1598eaeb5",
- "game": "ArchSmall",
- "captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_Ignition_20261214_100813_rm_walk_look_ignition_1797271685",
+ "why": "NOT READY Ignition on Steve2: look: 7 defect(s) (named by 3 of 3: 4, 2 of 3: 1, 1 of 3: 2); 2 of the last look's 15 defect(s) still named (each above; D:\\RimTest\\data\\showings\\walk_look_Ignition_20261214_111250_rm_walk_look_ignition_1797275519\\walk_look.md)",
+ "build": "2b8f107a0bd22217269ed0a63286f88e81e39e5a",
+ "sha": "9ffa4db0b9199af197999ace0ce8bd5a963bc611",
+ "game": "Steve2",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_Ignition_20261214_111250_rm_walk_look_ignition_1797275519",
  "model": "opus",
- "unit": "rm-walk-look-ignition-1797271685",
- "at": "2026-12-14T10:32:18-08:00",
+ "unit": "rm-walk-look-ignition-1797275519",
+ "at": "2026-12-14T11:46:37-08:00",
  "passes": 3,
  "pass_states": [
   "NOT READY",
@@ -38,622 +30,61 @@
  ],
  "defects": [
   {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t13_x13_z28.png",
-   "cells": [
-    13,
-    28,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     13,
-     28,
-     4,
-     3
-    ],
-    [
-     21,
-     28,
-     4,
-     3
-    ],
-    [
-     1,
-     1,
-     40,
-     32
-    ]
-   ],
-   "thing": "open-room weather bank drawn as a straight dark L-shaped streak with blobs, not soft haze",
-   "kind": "art",
-   "what": "A long, ruler-straight dark brown smear runs flat along one row of ground near the top of the map (z\u224829, x\u224810-19, clearest across the middle of this tile). It meets a right-angled upright dark streak near x\u224822-23. It looks like a stretched, painted-on streak, not drifting grey tar smoke, and has no source near it.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "A long, ruler-straight dark brown smear runs flat along one row of ground near the top of the map (z\u224829, x\u224810-19, clearest across the middle of this tile). It meets a right-angled upright dark streak near x\u224822-23. It looks like a stretched, painted-on streak, not drifting grey tar smoke, and has no source near it.",
-     "file": "look/02_Plumes/t13_x13_z28.png",
-     "cells": [
-      13,
-      28,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 1,
-     "what": "Dark brown upright streaks and blobs sit on empty ground above the weather haze at x\u224822-25, z\u224828-33 (upper middle of this tile). They are browner and harder-edged than the grey tar bank and look like stray smears, not smoke that belongs to any emitter.",
-     "file": "look/02_Plumes/t13_x13_z28.png",
-     "cells": [
-      21,
-      28,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "Near the top of the picture, a straight dark horizontal bar of smoke runs across open ground west of the upper weather bank (about z 28-29, x 10-19), with an upright dark streak and a blob beside it to the east, so the smoke looks like a flat painted strip instead of drifting billows that thin at the edges.",
-     "file": "Plumes.png",
-     "cells": [
-      1,
-      1,
-      40,
-      32
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "A dark band about one cell tall runs ruler-straight and even in width across the middle of this tile (starting at x=10 in t12_c02 and running to about x=18), so it looks like a painted stroke on the ground rather than a drifting, billowing smoke or weather bank.",
-     "file": "look/02_Plumes/t13_x13_z28.png",
-     "cells": [
-      13,
-      28,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The two weather banks do not match: in front of the open room at (21,28) the bank shows as dark smudges and a dark straight streak at the top of the picture, while in front of the shut room at (21,20) it is a soft pale grey haze.",
-     "file": "Plumes.png",
-     "cells": [
-      1,
-      1,
-      40,
-      32
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Near the top of the picture, north of the play area (around x 9\u201323, z 30\u201333), there is a long thin horizontal dark stripe and a short upright dark stripe. They look like stray painted lines, not soft drifting smoke or weather banks, and nothing near them casts a shadow. No close tile in this part shows them.",
-     "file": "Plumes.png",
-     "cells": [
-      1,
-      1,
-      40,
-      32
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Across the middle of the tile, the weather bank meant to sit in front of the open room is drawn as a narrow, flat dark-brown stripe running straight east-west for about ten cells along z28. It looks like a stray painted smear, not a soft billowing bank like the pale one at (21,20).",
-     "file": "look/02_Plumes/t13_x13_z28.png",
-     "cells": [
-      13,
-      28,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Red sky",
-   "n": 4,
-   "tile": "look/04_Red_sky/t02_x145_z55.png",
-   "cells": [
-    149,
-    58,
-    2,
-    3
-   ],
-   "cells_all": [
-    [
-     149,
-     58,
-     2,
-     3
-    ],
-    [
-     121,
-     55,
-     30,
-     20
-    ]
-   ],
-   "thing": "stray dark hollow ring on soil east of right pool",
-   "kind": "art",
-   "what": "Just east of the right pool, a dark, soot-like hollow rectangle (a blurry dark ring with a lighter middle, about 3 x 5 cells) is printed on the bare soil with nothing to cast it, so it looks like a stray shadow or painted blotch beside the sunlit reference pool.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "Just east of the right pool, a dark, soot-like hollow rectangle (a blurry dark ring with a lighter middle, about 3 x 5 cells) is printed on the bare soil with nothing to cast it, so it looks like a stray shadow or painted blotch beside the sunlit reference pool.",
-     "file": "look/04_Red_sky/t02_x145_z55.png",
-     "cells": [
-      149,
-      58,
-      2,
-      3
-     ]
-    },
-    {
-     "pass": 1,
-     "what": "Just east of the right pool sits a blurred dark brown square ring, like a smudged hollow outline on the bare soil, with nothing there to cast or explain it; its top edge shows as a dark smear at the bottom of t05_x145_z64_c01_x149_z64.png.",
-     "file": "Red_sky.png",
-     "cells": [
-      121,
-      55,
-      30,
-      20
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "East of the right pool, at about x 147-150, z 56-60, a blurred, soot-dark square ring with a lighter centre is painted on the soil with no object to cast it: a stray dark mark that the LOOK line does not mention.",
-     "file": "look/04_Red_sky/t02_x145_z55.png",
-     "cells": [
-      149,
-      58,
-      2,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "Just right of the sunlit right pool, at the right edge of the picture, there is a heavily blurred, very dark hollow rectangle (a ring about one cell thick with no outline or recognisable art); its top edge also shows as a dark smudge at the bottom of t05_c01 and t05_c00, and nothing in the LOOK line explains it next to the water reference.",
-     "file": "Red_sky.png",
-     "cells": [
-      121,
-      55,
-      30,
-      20
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Just east of the sunlit reference pool, a dark, blurred, square hollow frame of darkened ground surrounds a lighter centre (also seen at the right edge of whole.png and in t02 c05). Nothing casts it and the LOOK line does not explain it, so it reads as a stray painted ring beside the pool the owner is meant to compare.",
-     "file": "look/04_Red_sky/t02_x145_z55.png",
-     "cells": [
-      149,
-      58,
-      2,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Just right of the sunlit right pool, a blurry dark hollow rectangle (a soot-like ring with a lighter middle, about 4 x 5 cells) is drawn on the bare soil with nothing there to cast it; its top edge also shows as a dark smudge at the bottom of t05_x145_z64_c01.",
-     "file": "Red_sky.png",
-     "cells": [
-      121,
-      55,
-      30,
-      20
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Incoming fire",
-   "n": 5,
-   "tile": "look/05_Incoming_fire/t04_x77_z64.png",
-   "cells": [
-    81,
-    64,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     81,
-     64,
-     4,
-     3
-    ]
-   ],
-   "thing": "stray burrow/crater pit between southern patches",
-   "kind": "art",
-   "what": "There is a dark round pit with a raised pale rim and a wide shaded ring around it on the open ground between the two southern patches (upper left of the tile, about x82 z66). The LOOK line does not mention it, and it looks like a stray burrow or crater sitting in the middle of the station.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "There is a dark round pit with a raised pale rim and a wide shaded ring around it on the open ground between the two southern patches (upper left of the tile, about x82 z66). The LOOK line does not mention it, and it looks like a stray burrow or crater sitting in the middle of the station.",
-     "file": "look/05_Incoming_fire/t04_x77_z64.png",
-     "cells": [
-      81,
-      64,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "A round black hole with a raised rim and a dark halo sits in the open ground between the two southern patches at about x82-83 z65; the LOOK line does not mention it, and it looks like a stray burrow left on the station.",
-     "file": "look/05_Incoming_fire/t04_x77_z64.png",
-     "cells": [
-      81,
-      64,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "A black hole with a sandy rim and a dark blurred ring (a crater or burrow) sits in the open soil just east of the south-west grass patch, upper left of the picture; the LOOK line does not explain it, and it looks like a stray object in the fire test area.",
-     "file": "look/05_Incoming_fire/t04_x77_z64.png",
-     "cells": [
-      81,
-      64,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Incoming fire",
-   "n": 5,
-   "tile": "look/05_Incoming_fire/t09_x65_z82.png",
-   "cells": [
-    69,
-    82,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     69,
-     82,
-     4,
-     3
-    ],
-    [
-     69,
-     85,
-     4,
-     2
-    ]
-   ],
-   "thing": "stray soot/scorch blots north-west of north patch",
-   "kind": "art",
-   "what": "Two soft dark-brown blots, like scorch or soot marks, sit on the bare soil just north-west of the north grass patch (left-centre and top-centre of the tile, also clear at the top-left of whole.png); they are the only such marks on the field and make it look as if something already burned there before the test starts.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "Two soft dark-brown blots, like scorch or soot marks, sit on the bare soil just north-west of the north grass patch (left-centre and top-centre of the tile, also clear at the top-left of whole.png); they are the only such marks on the field and make it look as if something already burned there before the test starts.",
-     "file": "look/05_Incoming_fire/t09_x65_z82.png",
-     "cells": [
-      69,
-      82,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "A round, blurred dark-brown smudge about one cell across sits alone on the bare ground in the middle of the tile (about x 71, z 86), north-west of the north grass patch, and no other bare ground has a mark like it.",
-     "file": "look/05_Incoming_fire/t09_x65_z82.png",
-     "cells": [
-      69,
-      85,
-      4,
-      2
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "A second dark-brown smudge of the same kind sits just off the north patch's north-west corner (top middle and centre-left of the tile, about x 71-72, z 83-84); the two show as stray dark dots in whole.png.",
-     "file": "look/05_Incoming_fire/t09_x65_z82.png",
-     "cells": [
-      69,
-      82,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Two soft, round, dark soot-like blots sit on the bare ground at the north-west corner of the north tall-grass patch (top centre and middle left of the picture), which the LOOK line says has no fire query, so they look like scorch left by a stray fire or a stray mark.",
-     "file": "look/05_Incoming_fire/t09_x65_z82.png",
-     "cells": [
-      69,
-      82,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Fire-start marks",
-   "n": 9,
-   "tile": "look/09_Fire-start_marks/t00_x121_z99.png",
+   "station": "Whole fire",
+   "n": 1,
+   "tile": "look/01_Whole_fire/t32_x121_z10.png",
    "cells": [
     121,
-    105,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     121,
-     105,
-     4,
-     3
-    ],
-    [
-     125,
-     105,
-     4,
-     3
-    ]
-   ],
-   "thing": "fire-start ember ring draws as a ragged red blotch, not a ring",
-   "kind": "art",
-   "what": "The fire-start mark under the 'Lit by lightning' caption does not read as a ring: it shows only as a ragged red speckled fringe peeking out behind that one flame, so it looks unlike every other flame in the patch (the same happens at the hot-blast mark in t01_x133_z99_c06_x133_z105.png).",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The fire-start mark under the 'Lit by lightning' caption does not read as a ring: it shows only as a ragged red speckled fringe peeking out behind that one flame, so it looks unlike every other flame in the patch (the same happens at the hot-blast mark in t01_x133_z99_c06_x133_z105.png).",
-     "file": "look/09_Fire-start_marks/t00_x121_z99.png",
-     "cells": [
-      121,
-      105,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The start-cell flame just above the \"Lit by lightning\" caption (lower left) has a ragged red-orange blotch around it that no other flame has; it does not read as a scorched ember ring on the ground and looks like a stray mark pasted behind the fire, and the hot-blast start cell has the same blotch.",
-     "file": "look/09_Fire-start_marks/t00_x121_z99.png",
-     "cells": [
-      125,
-      105,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The fire on the marked cell above 'Lit by lightning' is larger and has a ragged red-orange fuzzy fringe that no other fire in the patch has, so it looks like a different pasted-on sprite (the hot-blast mark cell in t01_x133_z99_c06 shows the same thing).",
-     "file": "look/09_Fire-start_marks/t00_x121_z99.png",
-     "cells": [
-      125,
-      105,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t05_x13_z10.png",
-   "cells": [
-    21,
-    13,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     21,
-     13,
-     4,
-     3
-    ]
-   ],
-   "thing": "fire-start mark is a bright red-orange spiky glow, not a dark scorched ember ring",
-   "kind": "station",
-   "what": "The fire-start mark on the captioned grass cell (left column, above 'Lit by order (Mercer)') is a bright red-orange jagged halo drawn behind the flame, not the dark scorched ember-coal ring on the ground that the LOOK line describes, so it looks like a pasted-on red blob that only one flame has.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The fire-start mark on the captioned grass cell (left column, above 'Lit by order (Mercer)') is a bright red-orange jagged halo drawn behind the flame, not the dark scorched ember-coal ring on the ground that the LOOK line describes, so it looks like a pasted-on red blob that only one flame has.",
-     "file": "look/02_Plumes/t05_x13_z10.png",
-     "cells": [
-      21,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The fire-start mark on the lit grass patch, just above the 'Lit by order (Mercer)' caption, is a bright, spiky red-orange glow ring drawn over the flame. The LOOK line asks for a dark scorched ember-coal ring on the ground, so this mark looks like a pasted-on highlight rather than a burn mark.",
-     "file": "look/02_Plumes/t05_x13_z10.png",
-     "cells": [
-      21,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The fire-start mark on the burning cell at (21,13), top left above the 'Lit by order (Mercer)' caption, is a bright red-orange spiky glowing disc around the flame, not the dark, scorched ember-coal ring on the ground that the LOOK line describes.",
-     "file": "look/02_Plumes/t05_x13_z10.png",
-     "cells": [
-      21,
-      13,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Ash",
-   "n": 3,
-   "tile": "look/03_Ash/t02_x65_z10.png",
-   "cells": [
-    69,
-    13,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     69,
-     13,
-     4,
-     3
-    ],
-    [
-     73,
-     10,
-     4,
-     3
-    ]
-   ],
-   "thing": "component stack under the fall not drawn, only its count label shows",
-   "kind": "station",
-   "what": "At the lower right (x72,z13), a '1' stack-count tag sits on bare soil with no item drawn above it, so the component stack under the fall is missing or invisible and only its label shows.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "At the lower right (x72,z13), a '1' stack-count tag sits on bare soil with no item drawn above it, so the component stack under the fall is missing or invisible and only its label shows.",
-     "file": "look/03_Ash/t02_x65_z10.png",
-     "cells": [
-      69,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "Two '1' stack-count labels float on bare ground with no item drawn: one at the upper left (x72 z13, where the component stack should be) and one in the middle right inside the dark roofed lane (x76 z11, where the roofed steel stack should be), so the component and the roofed steel stack are invisible.",
-     "file": "look/03_Ash/t02_x65_z10.png",
-     "cells": [
-      73,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "Under the steel chunk in the stack column, a lone '1' label at the lower right has no item above it: the component the LOOK line puts under the fall is missing from view.",
-     "file": "look/03_Ash/t02_x65_z10.png",
-     "cells": [
-      69,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Two '1' stack-count labels sit in and at the northwest corner of the roofed area with no item drawn above them, so the steel stack under the roofed lane (and one more stack) shows only as a number floating over empty ground before any ash has fallen.",
-     "file": "look/03_Ash/t02_x65_z10.png",
-     "cells": [
-      73,
-      10,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Ash",
-   "n": 3,
-   "tile": "look/03_Ash/t03_x77_z10.png",
-   "cells": [
-    77,
     10,
     4,
     3
    ],
    "cells_all": [
     [
-     77,
+     121,
      10,
      4,
      3
     ],
     [
-     73,
-     10,
+     121,
+     13,
      4,
      3
     ]
    ],
-   "thing": "steel stack under the roofed lane not drawn, only its count label shows",
-   "kind": "station",
-   "what": "In the dark roofed lane at the left of the picture (x76,z11), a '1' stack-count tag floats with no steel chunk drawn above it, so the steel stack that should stay visible and clear under the roof is not drawn.",
+   "thing": "fire-start mark is a flat red badge, not a scorched ember ring",
+   "kind": "art",
+   "what": "The fire-start mark at the origin cell (upper left of the picture) is a flat, solid bright-red disc with a dark rim and a big cartoon flame symbol. It looks like a pasted-on UI badge, not the dark scorched ember-coal ring on the ground that the LOOK line describes, and its flame does not match the small glowing flames on the cells around it.",
    "words": [
     {
      "pass": 1,
-     "what": "In the dark roofed lane at the left of the picture (x76,z11), a '1' stack-count tag floats with no steel chunk drawn above it, so the steel stack that should stay visible and clear under the roof is not drawn.",
-     "file": "look/03_Ash/t03_x77_z10.png",
+     "what": "The fire-start mark at the origin cell (upper left of the picture) is a flat, solid bright-red disc with a dark rim and a big cartoon flame symbol. It looks like a pasted-on UI badge, not the dark scorched ember-coal ring on the ground that the LOOK line describes, and its flame does not match the small glowing flames on the cells around it.",
+     "file": "look/01_Whole_fire/t32_x121_z10.png",
      "cells": [
-      77,
+      121,
+      10,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The fire-start mark at the origin (bottom-left of the tile, above the 'Lit by order (McKee)' caption) is a bright red-orange disc with a crisp dark rim and a big cartoon flame icon. It looks like a UI badge pasted onto the ground, not the dark scorched ring of embers and coals the LOOK line describes, and it does not match the small flames burning next to it.",
+     "file": "look/01_Whole_fire/t42_x121_z13.png",
+     "cells": [
+      121,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The fire-start mark at the upper left (121, 12) is a flat, evenly bright red disc with a hard, perfectly round charcoal outline. It looks like a UI icon pasted over the grass, not the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+     "file": "look/01_Whole_fire/t32_x121_z10.png",
+     "cells": [
+      121,
       10,
       4,
       3
@@ -661,10 +92,21 @@
     },
     {
      "pass": 2,
-     "what": "Two '1' stack-count labels float on bare ground with no item drawn: one at the upper left (x72 z13, where the component stack should be) and one in the middle right inside the dark roofed lane (x76 z11, where the roofed steel stack should be), so the component and the roofed steel stack are invisible.",
-     "file": "look/03_Ash/t02_x65_z10.png",
+     "what": "The fire-start mark at the origin cell (bottom-left, above the 'Lit by order (McKee)' caption) is a smooth, flat, bright red disc with a black rim and a stray black speck on the rim's lower left, so it looks like a red UI badge pasted on the ground, not the dark scorched ember-coal ring the LOOK line describes.",
+     "file": "look/01_Whole_fire/t42_x121_z13.png",
      "cells": [
-      73,
+      121,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The fire-start mark at the origin cell (upper left, above the 'Lit by order (McKee)' caption) is a bright, flat, red-orange filled disc with a flame icon in it that looks like a pasted UI badge, not the dark scorched ember-coal ring on the ground the LOOK line describes.",
+     "file": "look/01_Whole_fire/t32_x121_z10.png",
+     "cells": [
+      121,
       10,
       4,
       3
@@ -672,11 +114,11 @@
     },
     {
      "pass": 3,
-     "what": "Two '1' stack-count labels sit in and at the northwest corner of the roofed area with no item drawn above them, so the steel stack under the roofed lane (and one more stack) shows only as a number floating over empty ground before any ash has fallen.",
-     "file": "look/03_Ash/t02_x65_z10.png",
+     "what": "At the bottom left, the fire-start mark on the origin cell (121,12) is a flat, saturated red disc with a crisp edge, a thin dark rim and a large flame glyph on it. It looks like a pasted-on badge or icon, not the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+     "file": "look/01_Whole_fire/t42_x121_z13.png",
      "cells": [
-      73,
-      10,
+      121,
+      13,
       4,
       3
      ]
@@ -688,12 +130,12 @@
     2,
     3
    ],
-   "carried": false
+   "carried": true
   },
   {
    "station": "Fire-start marks",
    "n": 9,
-   "tile": "look/09_Fire-start_marks/t01_x133_z99.png",
+   "tile": "look/09_Fire-start_marks/t21_x133_z105.png",
    "cells": [
     133,
     105,
@@ -708,14 +150,14 @@
      3
     ]
    ],
-   "thing": "hot-blast patch has no radial scorch/ash spreading west",
-   "kind": "station",
-   "what": "The LOOK line says radial blast scorch/ash spreads west from the blast centre onto bare soil, but the soil west of the 'Lit by a hot blast' cell (left half of the tile) is plain, unburned ground with no scorch or ash at all.",
+   "thing": "hot-blast mark layered over its flame, unlike lightning mark",
+   "kind": "layering",
+   "what": "On the hot-blast ring (centre-right of the tile, above 'Lit by a hot blast') the flame shows faded and red-tinted under the ring, while on the lightning ring (t19) the flame draws crisp on top of the ring, so the two fire-start marks don't match in how they layer with the fire.",
    "words": [
     {
      "pass": 1,
-     "what": "The LOOK line says radial blast scorch/ash spreads west from the blast centre onto bare soil, but the soil west of the 'Lit by a hot blast' cell (left half of the tile) is plain, unburned ground with no scorch or ash at all.",
-     "file": "look/09_Fire-start_marks/t01_x133_z99.png",
+     "what": "On the hot-blast ring (centre-right of the tile, above 'Lit by a hot blast') the flame shows faded and red-tinted under the ring, while on the lightning ring (t19) the flame draws crisp on top of the ring, so the two fire-start marks don't match in how they layer with the fire.",
+     "file": "look/09_Fire-start_marks/t21_x133_z105.png",
      "cells": [
       133,
       105,
@@ -725,8 +167,8 @@
     },
     {
      "pass": 2,
-     "what": "The LOOK line says the hot-blast mark already has radial scorch and ash spreading west onto bare soil, but the soil west of \"Lit by a hot blast\" (left half of the picture) is clean, untouched soil with no scorch or ash at all.",
-     "file": "look/09_Fire-start_marks/t01_x133_z99.png",
+     "what": "The 'Lit by a hot blast' red disc is drawn over its cell's flame, so the flame shows faded under the red, while the 'Lit by lightning' disc has its flame drawn bright on top: the two fire-start marks are layered differently.",
+     "file": "look/09_Fire-start_marks/t21_x133_z105.png",
      "cells": [
       133,
       105,
@@ -736,11 +178,206 @@
     },
     {
      "pass": 3,
-     "what": "The LOOK line says radial blast scorch/ash spreads west onto bare soil from the hot-blast centre, but the soil west of the 'Lit by a hot blast' cell (left half of the picture) is plain, unmarked brown with no scorch or ash.",
-     "file": "look/09_Fire-start_marks/t01_x133_z99.png",
+     "what": "In the hot-blast ring (lower middle of the picture), the fire on the ring cell is drawn dull and washed out, as if under a red film, while the lightning ring in t19 shows its fire bright and crisp on top, so the two rings of the same kind do not match.",
+     "file": "look/09_Fire-start_marks/t21_x133_z105.png",
      "cells": [
       133,
       105,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "Plumes",
+   "n": 2,
+   "tile": "look/02_Plumes/t35_x21_z10.png",
+   "cells": [
+    21,
+    10,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     21,
+     10,
+     4,
+     3
+    ],
+    [
+     21,
+     13,
+     4,
+     3
+    ]
+   ],
+   "thing": "fire-start mark is a bright red badge, not a dark scorched ember ring",
+   "kind": "station",
+   "what": "The fire-start mark at the top left of the picture, cell (21,13), is drawn as a solid bright red disc with a thick black rim, like a red badge or sticker over the grass, not the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The fire-start mark at the top left of the picture, cell (21,13), is drawn as a solid bright red disc with a thick black rim, like a red badge or sticker over the grass, not the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+     "file": "look/02_Plumes/t35_x21_z10.png",
+     "cells": [
+      21,
+      10,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The fire-start mark on the lit grass cell, above the 'Lit by order (Mary)' caption at lower left, is a bright red-orange disc with a flame on it that looks like a badge, not the dark scorched ember-coal ring on the ground that the LOOK line calls for.",
+     "file": "look/02_Plumes/t45_x21_z13.png",
+     "cells": [
+      21,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The fire-start mark at the top left of the grass patch, above the 'Lit by order (Mary)' caption, is a solid bright red-orange disc with a dark rim and a flame glyph inside, pasted over the grass like an icon badge, where the LOOK line promises a dark scorched ember-coal ring on the ground.",
+     "file": "look/02_Plumes/t35_x21_z10.png",
+     "cells": [
+      21,
+      10,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The fire-start mark under the 'Lit by order (Mary)' caption, left of centre, is a bright red filled disc with a thick black rim and a flame icon in it. It looks like a pasted-on UI badge, not the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+     "file": "look/02_Plumes/t45_x21_z13.png",
+     "cells": [
+      21,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The fire-start mark at the top left of the grass patch is drawn as a solid bright red-orange disc with a thick dark rim and the flame on top, like a pasted-on badge, instead of the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+     "file": "look/02_Plumes/t35_x21_z10.png",
+     "cells": [
+      21,
+      10,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The fire-start mark at (21, 13), left of centre in the picture, is a bright saturated red disc with a thick black rim that looks like a flat icon pasted over the grass, not the dark scorched ember-coal ring on the ground that the LOOK line describes.",
+     "file": "look/02_Plumes/t45_x21_z13.png",
+     "cells": [
+      21,
+      13,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "Ash",
+   "n": 3,
+   "tile": "look/03_Ash/t25_x69_z13.png",
+   "cells": [
+    69,
+    13,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     69,
+     13,
+     4,
+     3
+    ],
+    [
+     73,
+     13,
+     4,
+     3
+    ]
+   ],
+   "thing": "ash fall not drawn on exposed lane at emitter",
+   "kind": "station",
+   "what": "At the ash emitter (71,13) next to the stacks, and all the way east along the exposed lane z13 (t26\u2013t29), the ground is bare brown soil with no pale speckled grey ash, though the LOOK line says the ash fall is already dusting that lane.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At the ash emitter (71,13) next to the stacks, and all the way east along the exposed lane z13 (t26\u2013t29), the ground is bare brown soil with no pale speckled grey ash, though the LOOK line says the ash fall is already dusting that lane.",
+     "file": "look/03_Ash/t25_x69_z13.png",
+     "cells": [
+      69,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The LOOK line says ash is already dusting the exposed lane at z 13 east of (71,13), but the lane and the stacks under the fall sit on plain brown soil with no pale grey ash speckle at all (the same holds east across t26\u2013t28).",
+     "file": "look/03_Ash/t25_x69_z13.png",
+     "cells": [
+      69,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Along the north edge of the dark roofed lane, where the ash dusting should run east from the source, the ground is bare soil identical to the clean roofed side, so the exposed lane and the clean roofed lane cannot be told apart.",
+     "file": "look/03_Ash/t26_x73_z13.png",
+     "cells": [
+      73,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The exposed lane at z 13 east of the emitter is bare brown soil with no pale speckled grey ash on it, though the LOOK line says the fall is already dusting ash eastward along this lane.",
+     "file": "look/03_Ash/t26_x73_z13.png",
+     "cells": [
+      73,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "Nothing at the emitter point (71, 13) beside the supply stacks shows an ash fall (no falling ash, haze or dusting), so the station does not look like an active ash fall before play.",
+     "file": "look/03_Ash/t25_x69_z13.png",
+     "cells": [
+      69,
+      13,
       4,
       3
      ]
@@ -757,107 +394,43 @@
   {
    "station": "Whole fire",
    "n": 1,
-   "tile": "look/01_Whole_fire/t04_x113_z10.png",
+   "tile": "look/01_Whole_fire/t84_x129_z25.png",
    "cells": [
-    121,
-    10,
+    129,
+    25,
     4,
     3
    ],
    "cells_all": [
     [
-     121,
-     10,
+     129,
+     25,
      4,
      3
     ]
    ],
-   "thing": null,
-   "kind": null,
-   "what": "The origin cell at (121, 12), upper left of the picture just above the 'Lit by order (Beth)' caption, shows a big flame in a bright red-orange jagged halo instead of the dark scorched ember-coal ring on the ground that the LOOK line promises; the soil under it is not darkened or scorched at all.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The origin cell at (121, 12), upper left of the picture just above the 'Lit by order (Beth)' caption, shows a big flame in a bright red-orange jagged halo instead of the dark scorched ember-coal ring on the ground that the LOOK line promises; the soil under it is not darkened or scorched at all.",
-     "file": "look/01_Whole_fire/t04_x113_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The fire-start mark at the origin cell (121, 12), upper left of the picture under its 'Lit by order (Beth)' caption, shows only as a bright red-orange glowing halo tight around the flame; there is no dark scorched ember-coal ring on the ground as the LOOK line describes.",
-     "file": "look/01_Whole_fire/t04_x113_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The fire-start mark at the origin cell (121,12), upper left above the 'Lit by order (Beth)' caption, shows as a ragged bright red-orange glow hugging the flame. The flame covers its centre, so it reads as a bigger burning flame rather than the dark scorched ember-coal ring on the ground that the LOOK line promises.",
-     "file": "look/01_Whole_fire/t04_x113_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Incoming fire",
-   "n": 5,
-   "tile": "look/05_Incoming_fire/t00_x65_z55.png",
-   "cells": [
-    73,
-    61,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     73,
-     61,
-     4,
-     3
-    ]
-   ],
-   "thing": "south-west patch has bare cells, not all grass",
+   "thing": "extra colonist standing in fire path on grass bank",
    "kind": "station",
-   "what": "The south-west patch, which should be all green tall grass, has a bare stretch about 2 by 2 cells in its south rows (centre-left of the tile, about x74..75 z61..62), and its south edge is thinly spaced, so the patch has holes in its fuel.",
+   "what": "A third colonist, McKee, stands at about (130, 24) on the north row of the grass bank, two cells west of the firebreak. That is inside the area about to burn, not with the two waiting crew the LOOK line describes at (123, 26) and (125, 26).",
    "words": [
     {
      "pass": 1,
-     "what": "The south-west patch, which should be all green tall grass, has a bare stretch about 2 by 2 cells in its south rows (centre-left of the tile, about x74..75 z61..62), and its south edge is thinly spaced, so the patch has holes in its fuel.",
-     "file": "look/05_Incoming_fire/t00_x65_z55.png",
+     "what": "A third colonist, McKee, stands at about (130, 24) on the north row of the grass bank, two cells west of the firebreak. That is inside the area about to burn, not with the two waiting crew the LOOK line describes at (123, 26) and (125, 26).",
+     "file": "look/01_Whole_fire/t84_x129_z25.png",
      "cells": [
-      73,
-      61,
+      129,
+      25,
       4,
       3
      ]
     },
     {
      "pass": 2,
-     "what": "The south-west patch, which the LOOK line says is all green tall grass, has bare cells in it: an empty area of soil about one by two cells in the middle of this tile (around x74-75 z61-62), and gaps along its south row (seen in whole.png).",
-     "file": "look/05_Incoming_fire/t00_x65_z55.png",
+     "what": "At the bottom left of the picture, a third colonist (McKee, the one named in the fire's 'Lit by order' caption) stands on the grass bank's top row at about (130,24), just west of the firebreak, in the fire's path. LOOK and TEST NOW describe only two colonists, waiting north of the bank at (123,26) and (125,26).",
+     "file": "look/01_Whole_fire/t84_x129_z25.png",
      "cells": [
-      73,
-      61,
+      129,
+      25,
       4,
       3
      ]
@@ -871,114 +444,51 @@
    "carried": false
   },
   {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t13_x13_z28.png",
+   "station": "Blast",
+   "n": 6,
+   "tile": "look/06_Blast/t47_x9_z72.png",
    "cells": [
-    21,
-    28,
+    9,
+    72,
     4,
     3
    ],
    "cells_all": [
     [
-     21,
-     28,
+     9,
+     72,
      4,
      3
-    ]
-   ],
-   "thing": "open-room weather bank does not reach the open room's doorway",
-   "kind": "overrun",
-   "what": "At the bank's spot near (21,28), a thin dark diagonal smear (and in whole.png an L-shaped dark streak running north) leads away west and north. It does not reach the open room's doorway at (29,28), so the owner cannot see this bank drift into the open room.",
-   "words": [
-    {
-     "pass": 3,
-     "what": "At the bank's spot near (21,28), a thin dark diagonal smear (and in whole.png an L-shaped dark streak running north) leads away west and north. It does not reach the open room's doorway at (29,28), so the owner cannot see this bank drift into the open room.",
-     "file": "look/02_Plumes/t13_x13_z28.png",
-     "cells": [
-      21,
-      28,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Ash",
-   "n": 3,
-   "tile": "look/03_Ash/t02_x65_z10.png",
-   "cells": [
-    73,
-    13,
-    4,
-    3
-   ],
-   "cells_all": [
+    ],
     [
-     73,
      13,
+     72,
      4,
      3
     ]
    ],
-   "thing": "stray pale speckled band along the roofed area's north edge",
+   "thing": "faint see-through pebble spots on charred concrete",
    "kind": "art",
-   "what": "Along the north edge of the dark roofed area runs a pale, dusty strip with scattered black specks, lighter than the ground on both sides, that fades out partway along; it looks like a stray painted band.",
-   "words": [
-    {
-     "pass": 3,
-     "what": "Along the north edge of the dark roofed area runs a pale, dusty strip with scattered black specks, lighter than the ground on both sides, that fades out partway along; it looks like a stray painted band.",
-     "file": "look/03_Ash/t02_x65_z10.png",
-     "cells": [
-      73,
-      13,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Incoming fire",
-   "n": 5,
-   "tile": "look/05_Incoming_fire/t03_x65_z64.png",
-   "cells": [
-    73,
-    67,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     73,
-     67,
-     4,
-     3
-    ]
-   ],
-   "thing": "faint stray dark ring outline on grass",
-   "kind": "art",
-   "what": "A faint thin dark ring, about half a cell wide and with no fill, shows among the grass in the upper middle of the tile (about x75 z68). It looks like a stray outline drawn on the patch.",
+   "what": "The charred south row of the concrete patch has faint pale tan pebble-like spots showing through the dark tiles (t47 centre-right of the dark row, and in t48 at its top-right and bottom edge), stray blobs that no other concrete cell shows.",
    "words": [
     {
      "pass": 1,
-     "what": "A faint thin dark ring, about half a cell wide and with no fill, shows among the grass in the upper middle of the tile (about x75 z68). It looks like a stray outline drawn on the patch.",
-     "file": "look/05_Incoming_fire/t03_x65_z64.png",
+     "what": "The charred south row of the concrete patch has faint pale tan pebble-like spots showing through the dark tiles (t47 centre-right of the dark row, and in t48 at its top-right and bottom edge), stray blobs that no other concrete cell shows.",
+     "file": "look/06_Blast/t47_x9_z72.png",
      "cells": [
-      73,
-      67,
+      9,
+      72,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "Left of Onesan's head, three pebbles are drawn blurry and half-transparent, washed out compared with the crisp orange pebbles elsewhere on the map, so they look like ghost marks rather than stones.",
+     "file": "look/06_Blast/t48_x13_z72.png",
+     "cells": [
+      13,
+      72,
       4,
       3
      ]
@@ -991,34 +501,34 @@
    "carried": false
   },
   {
-   "station": "Blast",
-   "n": 6,
-   "tile": "look/06_Blast/t07_x13_z75.png",
+   "station": "Fire-start marks",
+   "n": 9,
+   "tile": "look/09_Fire-start_marks/t19_x125_z105.png",
    "cells": [
-    13,
-    75,
+    125,
+    105,
     4,
     3
    ],
    "cells_all": [
     [
-     13,
-     75,
+     125,
+     105,
      4,
      3
     ]
    ],
-   "thing": null,
-   "kind": null,
-   "what": "Where the clean north row meets the smudged middle row (left part of the picture, about y580), dark soot blots hang down from the grout line with flat tops cut along the cell edge, so the soot stops in a straight line instead of fading out (also seen in t06_x1_z75_c02_x9_z75.png at the same row join).",
+   "thing": "fire-start mark drawn as flat red blotch/disc, not ember ring",
+   "kind": "art",
+   "what": "The fire-start mark at the lightning patch's west edge is a flat, solid bright red disc with a hard dark outline, like a pasted-on icon badge rather than a scorched ember ring on the ground (the hot-blast mark in t21 looks the same).",
    "words": [
     {
-     "pass": 3,
-     "what": "Where the clean north row meets the smudged middle row (left part of the picture, about y580), dark soot blots hang down from the grout line with flat tops cut along the cell edge, so the soot stops in a straight line instead of fading out (also seen in t06_x1_z75_c02_x9_z75.png at the same row join).",
-     "file": "look/06_Blast/t07_x13_z75.png",
+     "pass": 2,
+     "what": "The fire-start mark at the lightning patch's west edge is a flat, solid bright red disc with a hard dark outline, like a pasted-on icon badge rather than a scorched ember ring on the ground (the hot-blast mark in t21 looks the same).",
+     "file": "look/09_Fire-start_marks/t19_x125_z105.png",
      "cells": [
-      13,
-      75,
+      125,
+      105,
       4,
       3
      ]
@@ -1026,27 +536,27 @@
    ],
    "named_by": 1,
    "passes": [
-    3
+    2
    ],
-   "carried": false
+   "carried": true
   }
  ],
  "named_by": {
-  "3": 10,
+  "3": 4,
   "2": 1,
-  "1": 4
+  "1": 2
  },
  "carried": {
-  "last_defects": 0,
-  "still_named": 0,
-  "not_named": 0
+  "last_defects": 15,
+  "still_named": 2,
+  "not_named": 13
  },
  "could_not_look": [],
  "last": {
   "path": "design/concepts/Ignition/version/walk_brief/walk_look_arrival_1.json",
   "state": "NOT READY",
-  "at": "2026-12-14T09:38:46-08:00",
-  "sha": "16a6fdb2f23fdf904ae12ad640f46dd6e633d993"
+  "at": "2026-12-14T10:32:18-08:00",
+  "sha": "a2f4ad0487546b9f0911197fd483e2e1598eaeb5"
  },
- "tokens": 12183317
+ "tokens": 11217516
 }
