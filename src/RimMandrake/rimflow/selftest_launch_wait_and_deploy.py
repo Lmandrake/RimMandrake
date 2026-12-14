@@ -770,13 +770,15 @@ def t_the_real_repair_lock_takes_and_frees_this_process(fx):
 STALE = "the walk build is not the current source: the deployed walk folder X is not the source at abc (its .srchash differs)"
 
 
-def stale_tick(st, why, owed="exit not met", dec="exit_not_met"):
-    """One tick's resolve on an in-game visit that ended not met for `why` (its exit's reasons)."""
-    root = tempfile.mkdtemp(prefix="walkdeploy_")
-    os.makedirs(os.path.join(root, "design", "concepts"))
-    facts = {P: {"version": "0.1.0", "visit": 6, "live_units": [], "owed": owed, "exit": {"state": "not_met", "why": why}}}
+def stale_tick(st, why, owed="exit not met", dec="exit_not_met", root=None, now=1000.0):
+    """Resolve one tick from an ended in-game visit's exit reading."""
+    if root is None:
+        root = tempfile.mkdtemp(prefix="walkdeploy_")
+        os.makedirs(os.path.join(root, "design", "concepts"))
+    exit_state = "met" if dec == "exit_met" else "not_met"
+    facts = {P: {"version": "0.1.0", "visit": 6, "live_units": [], "owed": owed, "exit": {"state": exit_state, "why": why}}}
     rows = [{"mod": P, "stage": "in_game", "decision": dec, "visit": 6, "why": "; ".join(why[:3]), "need": "n"}]
-    rows, launches = AUT.resolve(root, {"seat": "BENCH", "max_live": 4, "steward_cap_tokens": 1_250_000}, st, facts, rows, [], 1000.0, {
+    rows, launches = AUT.resolve(root, {"seat": "BENCH", "max_live": 4, "steward_cap_tokens": 1_250_000}, st, facts, rows, [], now, {
         "designer_state": lambda m: {}, "version_locked": lambda m: True, "open_items": lambda ids, **kw: [],
         "version_evidence": lambda m: [], "designer_unit": lambda m: None, "designer_chain": lambda m: None,
         "live_endings": lambda ids: {}, "version_bugs": lambda *a, **k: [], "ticket_runs": lambda i: []})
@@ -893,6 +895,27 @@ def t_a_card_advance_blind_on_enomem_is_a_wait():
         check(bool(err_blind) and M.WAIT_MARK in err_blind and M.BLIND_MATCH in err_blind
               and AUT.wait_refusal(err_blind) and FF.fault_class(err_blind) == "wait",
               "a-card-advance-blind-on-enomem-is-a-wait: all-BLIND_MATCH refusal is WAIT_MARK/wait (%r)" % (err_blind,))
+
+        # A met tick reading can be followed by ENOMEM during the advance. Keep the books across both ticks.
+        st = {"mods": {P: {}}}
+        cfg = {"seat": "BENCH", "launch_tries": 3}
+        mod_state = st["mods"][P]
+        with patch.object(M, "advance", return_value=blind_res) as advance, patch.object(
+                AUT.RC, "published_head", return_value="a" * 40):
+            for now in (1000.0, 1060.0):
+                row, launches = stale_tick(st, ["exit met"], owed="exit met", dec="exit_met", root=root, now=now)
+                check(row.get("aut") == "autocard" and launches == [P],
+                      "a-card-advance-blind-on-enomem-is-a-wait: tick %s schedules the card (%s / %s)" % (
+                          now, row.get("decision"), launches))
+                AUT.execute(root, cfg, st, [row], launches, now, {"known": set})
+                RV.sync_system(st, lambda u: None, keep_failed=lambda book, entry: MD.still_retried(cfg, book, entry, P),
+                               now=now + 1)
+                check(not mod_state.get("form_repairs") and RV.faults(mod_state) == 0,
+                      "a-card-advance-blind-on-enomem-is-a-wait: tick %s books no form repair or system fault (%s / %s)"
+                      % (now, mod_state.get("form_repairs"), RV.faults(mod_state)))
+            check(advance.call_count == 2,
+                  "a-card-advance-blind-on-enomem-is-a-wait: the next tick retries the advance (%d calls)"
+                  % advance.call_count)
 
         # 3. STAYS GREEN: a real (non-ENOMEM) exit_met refusal is NOT a wait, carries observed text, and is a form fault
         real_res = {"ok": False, "verdict": {"refusals": [
