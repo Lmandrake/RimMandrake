@@ -607,16 +607,25 @@ def t_repairing_is_a_named_wait_never_paused():
           "repairing-is-a-named-wait-never-paused: class %s, waits_on %s" % (row.get("klass"), row.get("waits_on")))
 
 
-# scratch_clone.pool_admit's two refusals, as a launch or a rerun's result carries them (Pyrelands, 2026-11-22 3:34 PM PST)
+# scratch_clone.pool_admit's refusals, as a launch or a rerun's result carries them (Pyrelands, 2026-11-22 3:34 PM PST;
+# GimmeSomeSlack on Steve2, 2026-12-13: disk floor)
 POOL_FULL = ("RuntimeError: scratch_clone failed (exit 1): scratch_clone: FAILED: POOL REFUSED: pool full: 16 clones, "
              "cap 16 (no idle clone to reuse); finish or push one, then retry")
 POOL_GB = "RuntimeError: scratch_clone failed (exit 1): scratch_clone: FAILED: POOL REFUSED: pool at 106.88 GB, cap 80 GB"
+POOL_FLOOR = ("RuntimeError: scratch_clone failed (exit 1): scratch_clone: FAILED: POOL REFUSED: disk floor: 4.44 GB "
+              "free on the filesystem for /home/mandrake/rm/runs/clones, less the largest clone (0.0 GB), is under the "
+              "210 GB floor (slot_allocator.ops.disk_brake_free_gb in control store); free disk or remove a finished "
+              "clone, then retry")
+POOL_FLOOR_UNREADABLE = ("RuntimeError: scratch_clone failed (exit 1): scratch_clone: FAILED: POOL REFUSED: the pool's "
+                         "disk floor RM_POOL_FLOOR_GB cannot be read: ValueError: could not convert string to float: 'bad'")
 CERT = {"rows": [{"test": "T_A", "status": "REFUSED", "clause": "ran_on_this_build", "would_pass": "build b"}]}
 
 
 def t_a_pool_refusal_is_a_wait():
-    got = (FF.fault_class(POOL_FULL), FF.fault_class(POOL_GB), FF.fault_class(LOCK_FILE))
-    check(got == ("wait", "wait", "form"), "a-pool-refusal-is-a-wait: full, over its GB line, a lock file: %s" % (got,))
+    got = (FF.fault_class(POOL_FULL), FF.fault_class(POOL_GB), FF.fault_class(POOL_FLOOR),
+           FF.fault_class(POOL_FLOOR_UNREADABLE), FF.fault_class(LOCK_FILE))
+    check(got == ("wait", "wait", "wait", "form", "form"),
+          "a-pool-refusal-is-a-wait: full, over its GB line, disk floor, unreadable floor, a lock file: %s" % (got,))
 
 
 def t_a_pool_refused_repair_launch_spends_no_try():
@@ -635,23 +644,29 @@ def t_a_pool_refused_repair_launch_spends_no_try():
 
 
 def t_an_owed_pool_refusal_owes_no_repair():
-    text = ("Pyrelands: in-game visit 6: waiting on its certificate; the zero-token certificate rerun rm-cert-rerun-x on "
-            "this build ended (ok None, published nothing, error: %s); the step never reruns the same build" % POOL_FULL)
-    st = {"mods": {"FakeFlow": {}}}
-    FF.owe_repair(st["mods"]["FakeFlow"], text, "FakeFlow certificate", NOW, book="cert_rerun", key="k")
-    calls = []
-    fx = {"repair_launch": lambda *a, **k: (calls.append(a), (True, "DETACHED rm-r", "rm-r"))[1],
-          "record": lambda u: None, "live": lambda r: "running"}
-    rows = [{"mod": "FakeFlow", "decision": "launch", "why": "owed"}]
-    la = MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
-    check(la == ["FakeFlow"] and not calls and FF.open_repair(st["mods"]["FakeFlow"]) is None,
-          "an-owed-pool-refusal-owes-no-repair: launches %s, repair launches %d, open %s" % (
-              la, len(calls), FF.open_repair(st["mods"]["FakeFlow"])))
+    for label, text in (
+        ("pool_full",
+         "Pyrelands: in-game visit 6: waiting on its certificate; the zero-token certificate rerun rm-cert-rerun-x on "
+         "this build ended (ok None, published nothing, error: %s); the step never reruns the same build" % POOL_FULL),
+        ("disk_floor",
+         "the walk look of GimmeSomeSlack on this build was tried (%s\n) and no READY or NOT READY look record of it "
+         "stands; `maturation_dispatch.py clear GimmeSomeSlack --why ...` un-pauses it" % POOL_FLOOR),
+    ):
+        st = {"mods": {"FakeFlow": {}}}
+        FF.owe_repair(st["mods"]["FakeFlow"], text, "FakeFlow %s" % label, NOW, book="cert_rerun", key="k")
+        calls = []
+        fx = {"repair_launch": lambda *a, **k: (calls.append(a), (True, "DETACHED rm-r", "rm-r"))[1],
+              "record": lambda u: None, "live": lambda r: "running"}
+        rows = [{"mod": "FakeFlow", "decision": "launch", "why": "owed"}]
+        la = MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
+        check(la == ["FakeFlow"] and not calls and FF.open_repair(st["mods"]["FakeFlow"]) is None,
+              "an-owed-pool-refusal-owes-no-repair (%s): launches %s, repair launches %d, open %s" % (
+                  label, la, len(calls), FF.open_repair(st["mods"]["FakeFlow"])))
 
 
 def t_a_pool_refused_cert_rerun_starts_again():
     key = MD.stale_key(CERT)
-    for err in (POOL_FULL, POOL_GB):
+    for err in (POOL_FULL, POOL_GB, POOL_FLOOR):
         s = {"cert_rerun": {"key": key, "unit": "rm-cert-rerun-x", "at": NOW - 60, "failed": None, "tries": 1}}
         f = {"certificate": CERT, "cert_rerun_result": {"unit": "rm-cert-rerun-x", "ok": None, "published": None,
                                                          "key_after": None, "error": err}}

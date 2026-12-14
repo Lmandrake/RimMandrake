@@ -352,6 +352,61 @@ def t_the_unit_carries_the_machine_settings():
           and "RM_BIG_KINDS=scratch,helper,mod" in argv and any(a.startswith("RM_GAME_USERDATA=") for a in argv), argv)
 
 
+def t_a_wait_refusal_on_the_walk_look_retries():
+    root = fixture("wait_retry", stage="his_walk")
+    bn = M.walk_look_build(root, MOD)[0]
+    floor_err = ("scratch_clone failed (exit 1): scratch_clone: FAILED: POOL REFUSED: disk floor: 4.44 GB free on the "
+                 "filesystem for /home/mandrake/rm/runs/clones, less the largest clone (0.0 GB), is under the 210 GB "
+                 "floor (slot_allocator.ops.disk_brake_free_gb in control store); free disk or remove a finished "
+                 "clone, then retry")
+    bad_floor = ("scratch_clone failed (exit 1): scratch_clone: FAILED: POOL REFUSED: the pool's disk floor "
+                 "RM_POOL_FLOOR_GB cannot be read: ValueError: could not convert string to float: 'bad'")
+
+    def raise_floor(_item):
+        raise RuntimeError(floor_err)
+
+    def raise_bad(_item):
+        raise RuntimeError(bad_floor)
+
+    res_wait = MD.walk_look_worker(MOD, "b", "u-floor", take=raise_floor, showings=os.path.join(TMP, "showings"))
+    res_fail = MD.walk_look_worker(MOD, "b", "u-bad-floor", take=raise_bad, showings=os.path.join(TMP, "showings"))
+    check("a-wait-refusal-on-the-walk-look-retries: walk_look_worker marks POOL REFUSED disk floor as wait, unreadable "
+          "floor as fail", res_wait.get("state") == "wait" and res_fail.get("state") == "fail", (res_wait, res_fail))
+
+    s_hold = {"steward": {"k": {"unit": "u-old", "failed": None, "tries": 1}},
+              "walk_look_unit": {"unit": "u-old", "game": "stevedesktop.b", "key": "k"}}
+    r_hold = {"mod": MOD, "aut": "autowalklook", "steward_key": "k"}
+    held = A._walk_look_unit_holds(r_hold, s_hold, root, {
+        "unit_active": lambda u: False,
+        "walk_look_result": lambda m: {"unit": "u-old", "state": "fail", "text": "RuntimeError: " + floor_err}})
+    check("a-wait-refusal-on-the-walk-look-retries: an ended unit whose fail text is a wait refusal drops its try and "
+          "reads launch_wait", held and r_hold.get("decision") == "launch_wait" and "k" not in s_hold["steward"]
+          and "walk_look_unit" not in s_hold, (held, r_hold, s_hold))
+
+    key = "%s|his_walk|autowalklook|%s" % (VER, bn)
+    for label, failed_text, want_retry in (
+        ("disk_floor_wait", "RuntimeError: " + floor_err, True),
+        ("non_wait_fault", "the look reads COULD NOT LOOK", False),
+    ):
+        st = {"mods": {MOD: {"steward": {key: {"item": None, "unit": "u-prev", "at": 90,
+                                               "failed": failed_text, "landed": failed_text, "tries": 1}}}}}
+        row = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
+        facts = {MOD: {"version": VER, "live_units": [], "ended_runs": []}}
+        fx = {"designer_state": lambda m: None, "version_locked": lambda m: True,
+              "version_evidence": lambda m: None, "open_items": lambda ids, **kw: [],
+              "live_endings": lambda ids: {}, "version_bugs": lambda *a, **k: [],
+              "adopt_walk": lambda *a, **k: None, "walk_owed": lambda r, m: {"owed": {}, "why": []},
+              "walk_prep": lambda *a, **k: False, "cards_states": lambda *a, **k: {}}
+        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
+            rows_out, launches_out = A.resolve(root, {}, st, facts, [row], [], 100, fx)
+        if want_retry:
+            ok = MOD in launches_out and rows_out[0].get("decision") == "autowalklook"
+        else:
+            ok = MOD not in launches_out and rows_out[0].get("decision") == "launch_failed"
+        check("a-wait-refusal-on-the-walk-look-retries: resolve %s -> retry=%s" % (label, want_retry),
+              ok, (rows_out[0], launches_out))
+
+
 def t_a_walk_look_takes_a_freed_game_first():
     def first_free(cfg, bridge, purpose, held=None, only=None):
         for g in cfg.get("game_instances") or []:
@@ -543,7 +598,8 @@ def main():
     tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_open_lines_refuse_nothing,
              t_no_walk_config_starts_its_build, t_the_tick_stages_and_looks_on_a_free_game, t_no_free_game_is_a_wait,
              t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows,
-             t_the_unit_carries_the_machine_settings, t_a_walk_look_takes_a_freed_game_first,
+             t_the_unit_carries_the_machine_settings, t_a_wait_refusal_on_the_walk_look_retries,
+             t_a_walk_look_takes_a_freed_game_first,
              t_a_not_ready_look_sends_its_faults_to_the_builder, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_the_pipeline_staging_keeps_the_guard)

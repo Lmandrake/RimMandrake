@@ -63,6 +63,12 @@ is named at the end of this section.
   (`detached_helper.machine_setenv`: its clone pool's disk, its game paths), as a detached run does. Without them the
   first unit on Steve2 took its clone on SteveDesktop's full disk and ended `POOL REFUSED` (4.44 GB free, 2026-12-13
   9:05 PM PST).
+- **a-wait-refusal-on-the-walk-look-retries.** When `walk_look_worker` hits a wait refusal (`AUT.wait_refusal`, including
+  `POOL REFUSED: disk floor:`), it writes `state="wait"` (an unreadable floor config still writes `state="fail"`). When
+  `_walk_look_unit_holds` reads an ended non-ok unit whose text matches `wait_refusal` (as from a remote host before
+  sync), it drops the steward entry and `walk_look_unit` and sets `launch_wait`. When `maturation_autonomy.resolve` sees
+  an existing `autowalklook` steward entry whose `failed` text matches `wait_refusal`, it retries the act instead of
+  emitting `launch_failed`, while a non-wait failure (`COULD NOT LOOK`) still reads `launch_failed`.
 - **a-walk-look-takes-a-freed-game-first.** Before the tick starts its launches, each walk look it owes (`his_walk`
   first) picks its game; a free game that this tick gave a row of a mod at an earlier stage goes to the walk look, and
   that row reads `launch_wait` with the walk look named, so the next tick places it again (2026-12-13 7:52 PM PST: the

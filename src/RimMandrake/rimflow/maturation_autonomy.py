@@ -84,10 +84,11 @@ NEVER_TRANSIENT = re.compile(r"finish step never ran")
 # launch_mod's WAIT_MARK (a held bridge, his hold on the game). It is no system fault and spends no try: the tick
 # waits and launches the same thing again (design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md)
 # ... and control's admission refusal (a `./pipe` stop or limit someone chose: it ends when they lift it)
-# ... and scratch_clone.pool_admit's refusal (the pool is at its clone count or over its GB line): it ends when a run
-# returns its clone, which the next launch reuses without that check; the pool's own alarm (disk.pool_breach) owns a pool
-# that never frees (RIMMANDRAKE_UNBLOCK_PYRE_VISIT_SIX_HELD_BY_AN_ART_PICK_THAT_IS_HIS: Pyrelands' certificate rerun and
-# its form repair were refused a clone 4 times on 2026-11-22, and the repair's third refusal named the Conductor)
+# ... and scratch_clone.pool_admit's refusal (the pool is at its clone count, over its GB line, or under its disk floor):
+# it ends when a run returns its clone or disk frees, which the next launch reuses without that check; an unreadable floor
+# config (`the pool's disk floor ... cannot be read`) stays a fault of form; the pool's own alarm (disk.pool_breach) owns
+# a pool that never frees (RIMMANDRAKE_UNBLOCK_PYRE_VISIT_SIX_HELD_BY_AN_ART_PICK_THAT_IS_HIS; GimmeSomeSlack on Steve2,
+# 2026-12-13, RIMMANDRAKE_REPAIR_GIMMESOMESLACK_FORM_REFUSAL_AT_THE_RUN_SEVEN)
 # ... and control's switch read by a lane that sends work (control.off_text: "OFF (<scope>, act ct_N at ...)"), and the
 # work router's wait for a slot of the stated model ("stated model opus waits: ...: no free Claude slots"). Each ends when
 # the switch is lifted or a slot frees. Read as faults of form they owed a repair run that had nothing to repair:
@@ -100,7 +101,8 @@ NEVER_TRANSIENT = re.compile(r"finish step never ran")
 # closed: Archmagi: no free Claude slots" (2026-12-13 12:04 AM PST, RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_FOURTEEN)
 # ... and the user's hold on a machine ("<machine> is closed to new launches by ...", machine_closed.CLOSED_MARK): it ends
 # when he lifts it, and a repair run has nothing to repair (design/specs/2026-12-12-machine-closed/boundary.md)
-WAIT_REFUSAL = re.compile(r"ACCOUNT GATE \(|is (?:draining|out) \(switching plan notice|REFUSED \S+ by control:|POOL REFUSED: pool (?:full|at )"
+WAIT_REFUSAL = re.compile(r"ACCOUNT GATE \(|is (?:draining|out) \(switching plan notice|REFUSED \S+ by control:"
+                          r"|POOL REFUSED: (?:pool (?:full|at )|disk floor:)"
                           r"|\bOFF \([^()]*\bact ct_\d+ at |\bstated model \S+ waits: |\bpinned machine \S+ is closed: "
                           r"|: no free Claude slots\b|is at or over the machine's line"
                           r"|is closed to new launches by|%s"
@@ -1236,7 +1238,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
             if row["aut"] == "autowalklook" and _walk_look_unit_holds(row, s, root, fx):
                 continue
             x = (s.get("steward") or {}).get(row["steward_key"])     # _walk_look_unit_holds may drop a wait's entry
-            if x and not (x.get("failed") and transient(x.get("failed")) and tries_left(cfg, row["mod"], x.get("tries"))):
+            if x and not (x.get("failed") and (wait_refusal(x.get("failed"))
+                                               or (transient(x.get("failed")) and tries_left(cfg, row["mod"], x.get("tries"))))):
                 row.update(decision="launch_failed", aut=None,
                            why=({"autolock": "the pipeline's 0.1.0 lock of %s was tried (%s) and VERSION.json still "
                                              "reads unlocked; ",
@@ -2378,11 +2381,12 @@ def _walk_look_unit_holds(row, s, root, fx):
         wu.update(ended=True, result=res)
     res = wu.get("result") or {}
     x = (s.get("steward") or {}).get(wu.get("key"))
-    if res.get("state") == "wait":
+    if res.get("state") == "wait" or (res.get("state") != "ok" and wait_refusal(res.get("text"))):
         (s.get("steward") or {}).pop(wu.get("key"), None)
         s.pop("walk_look_unit", None)
-        row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (
-            row["mod"], res.get("text")))
+        why_fmt = ("the walk look of %s waits for a free game: %s" if res.get("state") == "wait"
+                   else "the walk look of %s waits on a cause that ends by itself: %s")
+        row.update(decision="launch_wait", aut=None, why=why_fmt % (row["mod"], res.get("text")))
         return True
     if res.get("state") == "ok" and res.get("sha") and not (fx.get("tree_holds") or _tree_holds)(root, res["sha"]):
         row.update(decision="settling", aut=None, why="the walk-look unit landed %s; this tree has not synced it yet"

@@ -95,11 +95,13 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
 - **repairing-is-a-named-wait-never-paused.** A row that reads `repairing` is class `wait`, its `waits_on` the repair,
   never `paused` (no pause alarm, no stall).
 
-- **a-pool-refusal-is-a-wait.** `scratch_clone.pool_admit`'s refusal (`POOL REFUSED: pool full` or `pool at <N> GB`)
-  is a wait refusal (`AUT.wait_refusal`; `form_fault.fault_class` gives `wait`). It ends when a run returns its clone,
-  which the next launch reuses without the count or GB check. The pool's own alarm, `disk.pool_breach`, owns a pool
-  that never frees. Pyrelands, 2026-11-22: its certificate rerun and that rerun's form repair were refused a clone 4
-  times, and the repair's third refusal named the Conductor.
+- **a-pool-refusal-is-a-wait.** `scratch_clone.pool_admit`'s capacity refusal (`POOL REFUSED: pool full`,
+  `pool at <N> GB`, or `disk floor:`) is a wait refusal (`AUT.wait_refusal`; `form_fault.fault_class` gives `wait`),
+  while an unreadable floor config (`the pool's disk floor ... cannot be read`) stays a fault of form. It ends when a
+  run returns its clone or disk frees, which the next launch reuses without the count or GB check. The pool's own alarm,
+  `disk.pool_breach`, owns a pool that never frees. Pyrelands, 2026-11-22: its certificate rerun and that rerun's form
+  repair were refused a clone 4 times, and the repair's third refusal named the Conductor; GimmeSomeSlack on Steve2,
+  2026-12-13: `POOL REFUSED: disk floor:` owed `RIMMANDRAKE_REPAIR_GIMMESOMESLACK_FORM_REFUSAL_AT_THE_RUN_SEVEN`.
 - **a-router-wait-on-the-card-look-is-a-wait.** When the work router gives a blind look no route for a cause that ends
   by itself (no Claude host with room on its plan account, a hold, a `./pipe` stop, a held game), `judge_beside.route_judge_look`
   raises `RouteWait` and `maturation_dispatch.launch_card_look` returns a text that starts with `WAIT_MARK`: a wait, no
