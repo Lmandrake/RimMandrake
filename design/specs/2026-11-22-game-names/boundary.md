@@ -24,7 +24,8 @@ This page covers only these parts of the files named; the rest of each file has 
 
 ## DOES NOT SURVIVE (not promised)
 
-- **a-third-game-on-a-machine.** A letter past `b` has no name from the owner. It reads as its bridge key
+- **a-game-past-the-named-ones-on-a-machine.** A letter that `game_names.GAMES` does not name on its machine (past `b`
+  on Archmagi, past `c` on SteveDesktop, where Steve3 is `c`) has no name from the owner. It reads as its bridge key
   (`archmagi.c`), never as another game's name.
 - **a-raw-reader-of-rm-game-instance.** `RM_GAME_INSTANCE` stays a letter. A shell that sets it to a name by hand is
   not read by `host_guard`, `model` or `game_paths`; `game_instance.py env <name>` exports the letter.
