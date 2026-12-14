@@ -168,8 +168,13 @@ namespace RimMandrake.Pyrelands
         // reprinting, and a freshly loaded plant reprints anyway.
         private int lastStage = -1;
 
-        private int CurrentStage(PlantGrowthStages ext)
+        private int CurrentStage()
         {
+            PlantGrowthStages ext = def.GetModExtension<PlantGrowthStages>();
+            if (ext == null || !PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.plantGrowthStagesEnabled)
+            {
+                return PlantGrowthStageGraphics.StageTall;
+            }
             float g = Growth;
             if (g < ext.sproutMaxGrowth)
             {
@@ -216,16 +221,7 @@ namespace RimMandrake.Pyrelands
                 {
                     return base.Graphic;
                 }
-                if (!PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.plantGrowthStagesEnabled)
-                {
-                    return base.Graphic;
-                }
-                PlantGrowthStages ext = def.GetModExtension<PlantGrowthStages>();
-                if (ext == null)
-                {
-                    return base.Graphic;
-                }
-                return PlantGrowthStageGraphics.For(def, CurrentStage(ext)) ?? base.Graphic;
+                return PlantGrowthStageGraphics.For(def, CurrentStage()) ?? base.Graphic;
             }
         }
 
@@ -235,8 +231,8 @@ namespace RimMandrake.Pyrelands
         // mesh it was last printed with until something else in its
         // section happens to dirty it. Without this the stage art would
         // change only by accident, minutes or hours late. One comparison
-        // per plant per long tick, and a reprint only on the two frames of
-        // its life where the stage actually changes.
+        // per plant per long tick, with a reprint when growth or a settings
+        // change selects a different stage.
         public override void TickLong()
         {
             base.TickLong();
@@ -244,12 +240,7 @@ namespace RimMandrake.Pyrelands
             {
                 return;
             }
-            PlantGrowthStages ext = def.GetModExtension<PlantGrowthStages>();
-            if (ext == null)
-            {
-                return;
-            }
-            int stage = CurrentStage(ext);
+            int stage = CurrentStage();
             if (stage == lastStage)
             {
                 return;
@@ -265,8 +256,7 @@ namespace RimMandrake.Pyrelands
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             base.SpawnSetup(map, respawningAfterLoad);
-            PlantGrowthStages ext = def.GetModExtension<PlantGrowthStages>();
-            lastStage = (ext != null) ? CurrentStage(ext) : -1;
+            lastStage = CurrentStage();
         }
     }
 }

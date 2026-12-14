@@ -25,7 +25,7 @@ namespace RimMandrake.Ignition.SelfTest
             public int[] Filth;
             public bool[] SootOn, HasPlant, Tree, Sown;
             public double[] HideDepth, Growth;
-            public long Reads, Changes, TickCalls, CoverCalls, ClumpFlips;
+            public long PlantRedraws, Reads, Changes, TickCalls, CoverCalls, ClumpFlips;
             public int[] CoverRedraws;
 
             public int FilthAt(int i) { Reads++; TickCalls++; return Filth[i]; }
@@ -41,7 +41,7 @@ namespace RimMandrake.Ignition.SelfTest
                 hideDepth = HideDepth[i]; tree = Tree[i]; growth = Growth[i]; sown = Sown[i];
                 return HasPlant[i];
             }
-            public void HideChanged(int i) { Changes++; TickCalls++; }
+            public void HideChanged(int i) { PlantRedraws++; Changes++; TickCalls++; }
             // the game only queues the cell for the next air step's mesh mark (HeatAshSky.FlushAshCover): not a world read
             public void CoverChanged(int i, bool clumpsFlip) { CoverCalls++; if (CoverRedraws != null) CoverRedraws[i]++; if (clumpsFlip) ClumpFlips++; }
         }
@@ -85,6 +85,30 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("ash/plant_redraw_crosses_dusting_depth", () =>
+            {
+                var w = NewWorld(1);
+                w.HasPlant[0] = true;
+                w.HideDepth[0] = 0.8;
+                w.Growth[0] = 1.0;
+                var depth = new[] { 0.34f };
+                var book = new RM_AshShow(1, Visible);
+                book.Load(depth);
+                var costs = new int[1];
+                var hides = new bool[1];
+                book.Visit(0, 0, false, depth, costs, hides, w);
+                depth[0] = 0.40f;
+                book.Visit(0, 1, false, depth, costs, hides, w);
+                TestRunner.AssertTrue(w.PlantRedraws == 1 && !hides[0], "redraw standing grass at deep ash");
+                depth[0] = 0.34f;
+                book.Visit(0, 2, true, depth, costs, hides, w);
+                TestRunner.AssertTrue(w.PlantRedraws == 2 && !hides[0], "redraw standing grass after a sweep");
+                depth[0] = 0.40f;
+                book.Load(depth);
+                depth[0] = 0f;
+                book.Visit(0, 3, true, depth, costs, hides, w);
+                TestRunner.AssertTrue(w.PlantRedraws == 3, "redraw grass swept immediately after loading");
+            });
             // His look at the 0.2.0 walk (ArchBig, 2026-12-12): "the ash on the ground is so sparse ... The ash FALL still
             // adds ash that is then rapidly also removed ... WAY more ash needs to stack up on the map and cover things".
             // The depth stayed; only five clumps a cell were drawn. The cover draws the depth itself.

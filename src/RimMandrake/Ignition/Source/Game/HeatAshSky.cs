@@ -380,9 +380,6 @@ namespace RimMandrake.Ignition
         private readonly System.Collections.Generic.HashSet<int> ashCoverDirty = new System.Collections.Generic.HashSet<int>();
         /// <summary>Cells whose clumps went under the cover or came out of it since the last air step.</summary>
         private readonly System.Collections.Generic.HashSet<int> ashClumpsDirty = new System.Collections.Generic.HashSet<int>();
-        /// <summary>Cells holding a plant whose ash depth is at or above BuryDepth (for redrawing ash-dusted tall plants on threshold crossings).</summary>
-        private readonly System.Collections.Generic.HashSet<int> ashPlantDeep = new System.Collections.Generic.HashSet<int>();
-
         /// <summary>Mark the sections of the cells whose cover changed, once each air step: a map-wide fall changes the
         /// cover of cells all over the map on every tick, and a mark on every tick would rebuild every section every
         /// frame. A cell's corners read its neighbours, so the sections beside it are marked too.</summary>
@@ -394,24 +391,6 @@ namespace RimMandrake.Ignition
             {
                 IntVec3 c = CellOf(i);
                 map.mapDrawer.MapMeshDirty(c, f, true, false);
-                bool deep = ashDepth != null && i >= 0 && i < ashDepth.Length && ashDepth[i] >= RM_AshKernel.BuryDepth;
-                bool wasDeep = ashPlantDeep.Contains(i);
-                if (deep != wasDeep)
-                {
-                    if (deep)
-                    {
-                        if (c.GetPlant(map) != null)
-                        {
-                            ashPlantDeep.Add(i);
-                            ashClumpsDirty.Add(i);
-                        }
-                    }
-                    else
-                    {
-                        ashPlantDeep.Remove(i);
-                        if (c.GetPlant(map) != null) ashClumpsDirty.Add(i);
-                    }
-                }
             }
             ashCoverDirty.Clear();
             foreach (int i in ashClumpsDirty) map.mapDrawer.MapMeshDirty(CellOf(i), MapMeshFlagDefOf.Things);
@@ -466,7 +445,12 @@ namespace RimMandrake.Ignition
                 return p != null;
             }
 
-            public void HideChanged(int i) => c.map.mapDrawer.MapMeshDirty(c.CellOf(i), MapMeshFlagDefOf.Things);
+            public void HideChanged(int i)
+            {
+                IntVec3 cell = c.CellOf(i);
+                if (cell.GetPlant(c.map) != null)
+                    c.map.mapDrawer.MapMeshDirty(cell, MapMeshFlagDefOf.Things);
+            }
 
             /// <summary>The cover is redrawn at the next air step (FlushAshCover), or at once after a sweep (OnAshCleared).</summary>
             public void CoverChanged(int i, bool clumpsFlip)
@@ -506,7 +490,6 @@ namespace RimMandrake.Ignition
                 ashFalls.Clear();
                 if (falls != null) foreach (DeclaredAshFall f in falls) if (f?.Id != null) ashFalls[f.Id] = f;
                 ashShow.Load(ashDepth);
-                ashPlantDeep.Clear();
             }
         }
 
@@ -517,8 +500,6 @@ namespace RimMandrake.Ignition
             if (!c.InBounds(map)) return;
             int idx = Idx(c);
             if (RM_AshKernel.ShouldReveal(ashDepth[idx])) RM_DunesAdapter.RevealAshAt(c, map);
-            if (ashPlantDeep.Remove(idx) && ashDepth[idx] < RM_AshKernel.BuryDepth)
-                map.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
             ClearGoneAshMounds();
             ashShow.Visit(idx, Find.TickManager.TicksGame / IgnitionMath.AirStepTicks, true, ashDepth, ashPathCost,
                           ashHidesPlant, ashShowWorld);

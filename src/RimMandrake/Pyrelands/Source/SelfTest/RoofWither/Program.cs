@@ -12,6 +12,13 @@ namespace RimMandrake.Pyrelands.RoofWither
     {
         private static int Main()
         {
+            if (!RM_RoofWitherKernel.IsDeepAshDusted(0.35f, RM_RoofWitherKernel.StageFresh)
+                || RM_RoofWitherKernel.IsDeepAshDusted(MathF.BitDecrement(0.35f), RM_RoofWitherKernel.StageFresh)
+                || RM_RoofWitherKernel.IsDeepAshDusted(0.35f, RM_RoofWitherKernel.StageWilting))
+            {
+                Console.Error.WriteLine("Expected dust only on fresh grass at the stored threshold and above.");
+                return 1;
+            }
             var o = new StringBuilder();
             string line;
             int plants = 0;

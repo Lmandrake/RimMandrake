@@ -182,7 +182,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="Exit 1 when any output is missing or stale.")
     ap.add_argument("--preview", help="Write a side-by-side preview PNG and exit.")
-    ap.add_argument("--direct", action="store_true", help="Write directly to disk without art.py install.")
+    ap.add_argument("--direct", action="store_true", help="Write generated images directly. Stale images still retire through the art ledger.")
     args = ap.parse_args(argv)
 
     if args.preview:
@@ -191,8 +191,17 @@ def main(argv=None):
         return 0
 
     rows = plan()
+    expected = {dst for _, dst, _ in rows}
+    orphans = []
+    for source in SOURCES:
+        target = source + SUFFIX
+        if os.path.isdir(os.path.join(TEX, target)):
+            orphans.extend(
+                path for name in source_files(target)
+                if (path := os.path.join(TEX, target, name)) not in expected
+            )
     if args.check:
-        stale = []
+        stale = [os.path.relpath(path, REPO) for path in orphans]
         for src, dst, seed in rows:
             want = np.asarray(bake_ash_dusted(Image.open(src), seed=seed))
             if not os.path.isfile(dst) or not np.array_equal(np.asarray(Image.open(dst).convert("RGBA")), want):
@@ -214,6 +223,9 @@ def main(argv=None):
         else:
             artledger.install_image(dst, img, reason=REASON)
         print("wrote", os.path.relpath(dst, REPO))
+    for path in orphans:
+        artledger.retire(path, reason=REASON)
+        print("retired", os.path.relpath(path, REPO))
     return 0
 
 

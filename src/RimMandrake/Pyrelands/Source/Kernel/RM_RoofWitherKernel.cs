@@ -166,11 +166,11 @@ namespace RimMandrake.Pyrelands
 
         /// <summary>Ignition fallen-ash depth at which standing grass switches to its baked deep-ash-dusted,
         /// half-submerged look (matches RM_AshKernel.BuryDepth = 0.35; below EmberGrass hideAtSnowOrSandDepth 0.80).</summary>
-        public const double DeepAshDustDepth = 0.35;
+        public const float DeepAshDustDepth = 0.35f;
 
         /// <summary>True when a living grass plant is fresh (not wilting/withered under a roof) and sits in
         /// deep fallen ash from Ignition's single ash store.</summary>
-        public static bool IsDeepAshDusted(double ashDepth, int roofStage)
+        public static bool IsDeepAshDusted(float ashDepth, int roofStage)
         {
             return roofStage == StageFresh && ashDepth >= DeepAshDustDepth;
         }
