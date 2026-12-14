@@ -94,6 +94,13 @@ def t_look_folder_is_not_a_subject(A):
                                                      ["RM_SuspensionDeck_Rope"], {}))
     check(rope == [T + "SuspensionBridge/RM_SuspensionAnchor_Rope"],
           f"look_folder_is_not_a_subject: a row outside look folders keeps its own folder, and no look folder joins it: {rope}")
+    for look in ("Scrapper", "Industrial", "Modern", "Futuristic", "Styles"):
+        own = f"{F}SuspensionBridge/{look}/RM_SuspensionDeck_Heavy"
+        mate = f"{F}SuspensionBridge/{look}/RM_SuspensionDeck_Steel"
+        other = f"{F}Faucet/{look}/RM_PipeFaucet"
+        l_idx = FakeIdx({(mod, p + ".png"): {"sha": p} for p in (own, mate, other)}, prot=())
+        got = [s["res"] for s in A.sibling_keeps(l_idx, {own}, [f"RM_SuspensionDeck_Heavy_{look}"], {})]
+        check(not got, f"look_folder_is_not_a_subject: {look} folder establishes no sibling relationship: {got}")
 
 
 def t_machine_grade_folder_is_not_a_subject(A):
