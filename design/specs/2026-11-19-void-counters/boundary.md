@@ -101,7 +101,9 @@ the void rule is `run_void.py`'s docstring and `design/RimMandrake/pipeline_tria
   `coverage_judge.plan` is the skip for an advisory verdict on unchanged inputs, `role_launch.judge_wait` returns one
   line: the verdict, the coverage brief's calibration status and its last run, and what moves it (a repair of a FAILED
   brief's words or cases, then judge_calibration_watch's calibration unit; or a change of the concept's inputs). Then
-  `chain_ask` (and so `void_route`, `chain_next` and the sweep) asks nothing, and a run-now on the concept is consumed
+  `chain_ask` (and so `void_route`, `chain_next` and the sweep) asks nothing, reading the wait before the void hold
+  that those unit ends raised, and the sweep reads it before a rejection park (two like rejections from such ends
+  are no case for the arbiter), so the wait is the line said; a run-now on the concept is consumed
   unlaunched as `judge wait`, giving its chain back. The wait is said once a day per concept as a role_hold note and
   kept in the role state's `judge_waits` (`run-status` shows it). The Designer stall reader (`ops_watch._q_designer`)
   does not count the concept. Any other plan, stale inputs, another stage, or an unreadable concept is no wait. Added

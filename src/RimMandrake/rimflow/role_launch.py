@@ -3315,10 +3315,11 @@ def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode,
     asked (owner_held)."""
     if not owner_checked and owner_held(name, rs, concept, now, act):
         return None
+    if judge_waited(name, rs, concept, now, act, item):
+        return None     # a unit would end at stage5-judge: only a calibrated coverage brief moves it (judge_wait); read
+                        # before the void hold, which those very ends raised, so the tick names the true wait
     if void_held(rs, concept, now):
         return None     # role:<Role>:system_fault was raised once by void_route; the sweep asks nothing either
-    if judge_waited(name, rs, concept, now, act, item):
-        return None     # a unit would end at stage5-judge: only a calibrated coverage brief moves it (judge_wait)
     day = day_of(now)
     key = "%s %s" % (day, concept)
     counts, stages, forward, n, cap = _chain_cap_view(rs, cfg, concept, stage, now)
@@ -3564,6 +3565,9 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=Non
             parked_record(name, rs, cfg, concept, st, None, pw, now, act)
             still_parked.add(concept)
             continue
+        if judge_waited(name, rs, concept, now, act, cfg.get("ledger_item")):
+            continue                    # its true wait (judge_wait): rejections left by units that ended at
+                                        # stage5-judge are no reason to park it for the arbiter (GelatinousSlime)
         res = [r for r in st.get("results") or [] if isinstance(r, dict)]
         reasons = None
         if res and res[-1].get("outcome") == "rejected":

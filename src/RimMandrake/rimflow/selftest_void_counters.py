@@ -516,8 +516,6 @@ def t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp):
     prior = {"judge": "rm-coverage-judge-7", "verdict": "covered", "advisory": "the coverage brief is FAILED"}
     wait_why = "advisory verdict rm-coverage-judge-7 waits for a calibrated coverage brief"
     plan = [("skip", wait_why)]
-    CJ.plan = lambda c, repo=None: plan[0]
-    CJ.prior_verdict = lambda c: prior
 
     def tick(state, req=None):
         o = SD.robs(SD.ops_status(now), off=None)
@@ -531,8 +529,22 @@ def t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp):
         waits = [a for a in acts if a.get("do") == "role_hold" and "waits" in str(a.get("why"))
                  and "WaitMod" in str(a.get("why"))]
         launches = [a for a in acts if a.get("do") in ("launch", "role_launch")]
+        seen[:] = acts
         return asks, waits, launches
+    seen = []
     try:
+        # Use the real plan for the dispatcher regression. A generic skip here hides the calibration wait and
+        # lets the sweep start another unit that stops at stage5-judge before reaching the Designer.
+        DS.write_json(os.path.join(d, "tree.json"), {"kind": "mod", "leaves": [],
+                                                   "exam_waived": {"why": "fixture: exam waived"}})
+        DS.write_json(os.path.join(d, "exam.json"), {})
+        DS.write_json(os.path.join(d, CJ.VERDICT_FILE), dict(prior, signed=False))
+        asks, waits, launches = tick({"roles": {}})
+        ok(not asks and not launches and len(waits) == 1 and "rm-coverage-judge-7" in waits[0]["why"],
+           "the real coverage plan holds the sweep on an unchanged advisory verdict (%d asks, %d waits, %d launches)"
+           % (len(asks), len(waits), len(launches)))
+        CJ.plan = lambda c, repo=None: plan[0]
+        CJ.prior_verdict = lambda c: prior
         line = getattr(RL, "judge_wait", lambda c: None)(d)
         ok(bool(line) and "FAILED" in line and "good_one_kind_enough" in line and "rm-coverage-judge-7" in line
            and "calibration:coverage_judge" in line,
@@ -549,6 +561,33 @@ def t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp):
            "wait line)" % (len(asks), len(waits)))
         rs = state["roles"].get("Operations") or {}
         ok(d in (rs.get("judge_waits") or {}), "the role state keeps the wait for run-status: %r" % rs.get("judge_waits"))
+        import run_void as RV
+        held = {"void_faults": [{"day": RL.day_of(now), "concept": d, "unit": "v%d" % i, "at": now - 600 + i,
+                                 "cause": NO_CLAUDE, "probe": RL.void_probe_argv(d, NO_CLAUDE)}
+                                for i in range(RV.SYSTEM_FAULT_LIMIT)]}
+        keep_read = RL.VOID_PROBE_READ
+        RL.VOID_PROBE_READ = lambda argv: (1, "stage5-judge --dry exited 1")
+        try:
+            vstate = {"roles": {"Operations": held}}
+            asks, waits, launches = tick(vstate)
+        finally:
+            RL.VOID_PROBE_READ = keep_read
+        ok(asks == [] and len(waits) == 1, "a concept the void hold also holds says its true wait, the calibration "
+           "(%d ask, %d wait line)" % (len(asks), len(waits)))
+        rej = {"stage": 5, "outcome": "rejected", "why": [
+            "no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"]}
+        st_rej = dict(st, results=[dict(rej, run="u1", at="2026-11-18T16:00:00Z"),
+                                   dict(rej, run="u2", at="2026-11-18T16:30:00Z")])
+        DS.write_json(DS.state_path(d), st_rej)
+        try:
+            pstate = {"roles": {}}
+            asks, waits, launches = tick(pstate)
+            parks = [a for a in seen if "arbiter" in str(a.get("why")) or "parked" in str(a.get("why"))]
+            ok(bool(DS.rejection_parked(st_rej, tmp)) and asks == [] and len(waits) == 1 and parks == [],
+               "a waiting concept whose units' ends left two like rejections says the calibration wait, not a park "
+               "for the arbiter (%d ask, %d wait line, %d park line)" % (len(asks), len(waits), len(parks)))
+        finally:
+            DS.write_json(DS.state_path(d), st)
         asks, waits, launches = tick(state)
         ok(asks == [] and waits == [], "the next tick asks nothing and says the wait no second time that day "
            "(%d ask, %d wait line)" % (len(asks), len(waits)))
