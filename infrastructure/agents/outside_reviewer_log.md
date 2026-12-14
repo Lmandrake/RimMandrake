@@ -13427,3 +13427,12 @@ Outcome: CLEAN
 - what: Read both files whole beside `follow_through.py`, `follow_through_reader.md`, and `rm-follow-through.{service,timer}`. Verified `boundary_check.py` covers 17 of 17 promises and `code_review_status.py check` reads CLEAN. Ran `selftest_follow_through.py` (ALL PASS under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`) and `step5_follow_through_accept.py` (PASS 15/15). Verified `--host local` pinning, `talk_here()`, `_headline()`, and isolated temp-dir cleanup. Found no broken promise, test gap, wrong claim, or waste. Marked both files clean.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE work-bundle-conductor-jobs-tests-earn (3 files)   Sun Dec 13 19:22:58 PST 2026
+- files: src/RimMandrake/rimflow/selftest_work_bundle.py, design/specs/2026-12-01-conductor-jobs/boundary.md, design/specs/2026-12-11-tests-earn-their-place/boundary.md
+- result: CLEAN
+- what: Read all three files whole beside `work_bundle.py`, `game_names.py`, `job_clone_return.py`, `run_codex_job.py`, `run_gemini_job.py`, `style_door.py`, and `selftest_tests_earn_their_place.py`. Verified `boundary_check.py` covers 63 of 63 promises on `work-bundles`, 8 of 8 on `conductor-jobs`, and 15 of 15 on `tests-earn-their-place`. Ran `selftest_work_bundle.py` (PASS, 0 failed), `selftest_conductor_jobs.py` (15/15 PASS under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`), and `selftest_tests_earn_their_place.py` (RESULT: PASS). Verified `code_review_status.py check` reads CLEAN on `work_bundle.py` (10 pages) and `job_clone_return.py` (2 pages), and confirmed `detached_helper.py` calls `return_ended()`. Noted leaked temp folders from `selftest_work_bundle.py` in `design/specs/2026-11-24-work-bundles/polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all three files clean (`RESULT: 0 left of 2684 matched`).
+- landed: main (3 clean records, polish line, and this log entry)
+- machine: nothing
