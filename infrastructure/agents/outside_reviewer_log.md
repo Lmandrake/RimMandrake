@@ -13418,3 +13418,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `dde3007d8 -> 80faf00ff`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 5 left of 2684 matched`: 2 `.py`, 3 `.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE follow-through-audit (2 files)   Sun Dec 13 19:15:45 PST 2026
+- files: src/RimMandrake/Utils/selftest_follow_through.py, design/specs/2026-11-23-follow-through-audit/boundary.md
+- result: CLEAN
+- what: Read both files whole beside `follow_through.py`, `follow_through_reader.md`, and `rm-follow-through.{service,timer}`. Verified `boundary_check.py` covers 17 of 17 promises and `code_review_status.py check` reads CLEAN. Ran `selftest_follow_through.py` (ALL PASS under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`) and `step5_follow_through_accept.py` (PASS 15/15). Verified `--host local` pinning, `talk_here()`, `_headline()`, and isolated temp-dir cleanup. Found no broken promise, test gap, wrong claim, or waste. Marked both files clean.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
