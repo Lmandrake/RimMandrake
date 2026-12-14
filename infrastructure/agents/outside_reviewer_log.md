@@ -13436,3 +13436,12 @@ Outcome: CLEAN
 - what: Read all three files whole beside `work_bundle.py`, `game_names.py`, `job_clone_return.py`, `run_codex_job.py`, `run_gemini_job.py`, `style_door.py`, and `selftest_tests_earn_their_place.py`. Verified `boundary_check.py` covers 63 of 63 promises on `work-bundles`, 8 of 8 on `conductor-jobs`, and 15 of 15 on `tests-earn-their-place`. Ran `selftest_work_bundle.py` (PASS, 0 failed), `selftest_conductor_jobs.py` (15/15 PASS under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`), and `selftest_tests_earn_their_place.py` (RESULT: PASS). Verified `code_review_status.py check` reads CLEAN on `work_bundle.py` (10 pages) and `job_clone_return.py` (2 pages), and confirmed `detached_helper.py` calls `return_ended()`. Noted leaked temp folders from `selftest_work_bundle.py` in `design/specs/2026-11-24-work-bundles/polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all three files clean (`RESULT: 0 left of 2684 matched`).
 - landed: main (3 clean records, polish line, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE steve-two-games-lane (1 file)   Sun Dec 13 19:33:11 PST 2026
+- files: design/specs/2026-11-23-steve-two-games-lane/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-23-steve-two-games-lane/boundary.md` whole beside `testq.py` (`EXTRA_GAMES`, `STEVE3`, `~/rmbig/runner_c`) and `selftest_testq_steve2.py`. Verified `boundary_check.py` covers 24 of 24 promises. Ran `selftest_testq_steve2.py` (`PASS: 0 failed` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed Steve3 naming, `runner_c` path, `game_instance.py env c`, `steve3.on`/`steve3.stop`, `instances/c/Saves`, and `idle_stop.down_cmd`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2684 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
