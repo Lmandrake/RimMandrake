@@ -887,6 +887,24 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designercodex-1797206814 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
+  },
+  {
+   "at": "2026-12-14T00:11:07Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "4513163 of 4000000 spent; run rm-role-designercodex-1797206990 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-14T00:11:07Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1797206990, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-14T00:13:41Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1797206990 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -1263,6 +1281,16 @@
     "no result.json (a closing message is not a result)",
     "Codex transport failed: no Codex transport result"
    ]
+  },
+  {
+   "at": "2026-12-14T00:13:41Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1797206990",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -1446,6 +1474,11 @@
   },
   {
    "run": "rm-role-designercodex-1797206814",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1797206990",
    "runner": "codex",
    "usage": "UNMEASURED"
   }
