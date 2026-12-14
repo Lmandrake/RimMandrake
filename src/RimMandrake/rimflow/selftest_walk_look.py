@@ -519,6 +519,25 @@ def t_the_verdicts_are_written_beside_the_captures():
               and "the mat is a grey square" in md and "| 7 |" in md, md[:300])
 
 
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_ready_") as d:
+        doc = _folder(d)
+        _judge(d, FakeJudge(lambda n: _clean(doc)))
+        name = "the_verdicts_are_written_beside_the_captures_when_ready"
+        try:
+            with open(os.path.join(d, WL.RECORD), encoding="utf-8") as f:
+                rec = json.load(f)
+            with open(os.path.join(d, WL.TABLE), encoding="utf-8") as f:
+                md = f.read()
+        except (OSError, ValueError) as e:
+            check(name, False, str(e))
+            return
+        verdicts = {key: verdict["verdict"] for key, verdict in rec["verdicts"].items()}
+        check(name, rec["state"] == WL.READY
+              and verdicts == {s["key"]: "CLEAN" for s in doc["stations"]}
+              and all("| %s | CLEAN |" % s["key"] in md for s in doc["stations"]),
+              "%s %s" % (verdicts, md[:300]))
+
+
 def t_the_look_runs_under_the_walk_hold():
     import judge_beside as JB
     seen = {}
