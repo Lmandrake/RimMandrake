@@ -143,6 +143,15 @@ def t_blind_diagnostic_names_session_zero_pid(w):
         w.clear()
 
 
+def t_another_instances_closing_game_keeps_its_owner(w):
+    """The cases live in selftest_game_instance_other_closing.py (the outcome check of HARNESS_REPAIR_CAUSE_8B4ECB27)."""
+    import selftest_game_instance_other_closing as OC
+    before = len(OC.FAILS)
+    OC.main()
+    check(len(OC.FAILS) == before,
+          "another-instances-closing-game-keeps-its-owner: %s" % (OC.FAILS[before:] or "all cases pass"))
+
+
 def main():
     w = F.World(REPO)
     try:
@@ -150,7 +159,8 @@ def main():
                    t_launch_refuses_elevated_desktop_session,
                    t_launch_blind_when_session_unreadable,
                    t_rw_game_up_refuses_session_zero_and_elevated,
-                   t_blind_diagnostic_names_session_zero_pid):
+                   t_blind_diagnostic_names_session_zero_pid,
+                   t_another_instances_closing_game_keeps_its_owner):
             fn(w)
     finally:
         w.close()
