@@ -13900,3 +13900,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md` whole beside `maturation_dispatch.py`, `left_open_continue.py`, `detached_helper.py`, `maturation_now.py`, `list_dispatch.py`, and `selftest_carry_stopped_visit.py`. Verified `boundary_check.py` (9 of 9 promises covered), `style_door.py` (GREEN), and `boundary_pages.d`/`pipeline_tests.d` registration. Found a Reason 2 test gap in `t_a_first_driver_that_had_no_game_is_a_system_failure`: `add_ingame` places every ended in-game run in `f["no_game"]` (with `why=None` when it had a game), so changing `void_units` to ignore `r.get("why")` voided drivers that had a game off the stage ceiling while leaving all tests green; also added an own-take (`role_unit == EK_U`) check. Confirmed FAIL on the planted `void_units` fault (`0 counted, 900000 void`) and PASS (`ALL PASS`, RC=0) under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Noted three follow-up items on already-flagged `maturation_dispatch.py` in `design/specs/2026-12-13-tick-carries-stopped-visit-on/polish.md` (`no_game_before` across visits in `void_units`, whole-job `execute` `no_game` tries/`no_game_before`, and `retried`/`resume_kw` killed-run wording). Published the test update and `polish.md` as `400568b1962e` and marked `boundary.md` and `selftest_carry_stopped_visit.py` clean (`RESULT: 1 left of 2691 matched`).
 - landed: main 400568b1962e (test update and polish.md); main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-needs-a-judged-look-boundary (1 file)   Mon Dec 14 02:55:42 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md` whole beside `walk_look.py`, `walk_stage.py`, and `selftest_walk_look.py`. Verified `boundary_check.py` (22 of 22 promises covered), `code_review_status.py check src/RimMandrake/rimflow/walk_look.py` (CLEAN, 22 of 22), `style_door.py` (GREEN), and `boundary_pages.d`/`pipeline_tests.d` registration. Ran `selftest_walk_look.py` under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (`PASS (0 fail)`). Confirmed `the-brief-names-the-base-games-no-power-bolt` and all other promises match `walk_look.BRIEF` and the code. Found no false claim, broken promise, test gap, form fault, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
