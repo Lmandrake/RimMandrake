@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T05:30:14Z",
+ "at": "2026-12-14T08:30:48Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run WreckedMachines --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,11 +8,11 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "b36381fd13eb7cc4bed54b439cbc6d88fca4389222acbda884cf630d11fbde45",
+ "fingerprint": "b5f39352765db07b9c9b602bdbe3e9aea79aef0a098521325d35b081a29dc0f6",
  "mod": "WreckedMachines",
  "notes": [],
  "schema": 1,
- "seconds": 2.73,
+ "seconds": 3.54,
  "sources": [
   "src/RimMandrake/WreckedMachines/range_scenes.py",
   "src/RimMandrake/WreckedMachines/validation.py"

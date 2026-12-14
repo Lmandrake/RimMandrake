@@ -73,6 +73,17 @@ def checks(mod):
         sent = [a for tool, a in t.calls if tool == "rimworld/load_game_ready"]
         out.append(("foreign_save_loaded_raises_nothing", len(sent) == 1 and sent[0].get("ignoreModCompatibility") is True
                     and sent[0].get("saveName") == mod.OLD_SAVE_NAME, str(sent)))
+        # a save of play with an unnamed player faction opens Dialog_NamePlayerFactionAndSettlement at 4.3 game days, which
+        # pauses the game: both journey runs read 'the range clock stopped' (ArchSmall rehearsal 2026-12-14, tick 258200)
+        tools = [tool for tool, _ in t.calls]
+        named = "jawa/name_colony" in tools and tools.index("jawa/name_colony") > tools.index("rimworld/load_game_ready")
+        out.append(("foreign_save_colony_named_after_the_load", named, str(tools)))
+        t = T(False)
+        try:
+            mod._foreign_save(t, mod.OLD_SAVE_NAME, "make it first")
+        except Exception:  # noqa: BLE001
+            pass
+        out.append(("refused_load_names_nothing", "jawa/name_colony" not in [tool for tool, _ in t.calls], str(t.calls)[:120]))
     except Exception as exc:  # noqa: BLE001
         out.append(("foreign_save_loaded_raises_nothing", False, "%s: %s" % (type(exc).__name__, str(exc)[:80])))
     return out
@@ -87,6 +98,7 @@ PLANTS = [
     ("scene_old_save bypasses _foreign_save",
      '_foreign_save(t, OLD_SAVE_NAME, OLD_SAVE_MAKER, ignoreModCompatibility=True)',
      't.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, timeoutMs=240000)'),
+    ("the colony is not named", '        named = t.bridge_call("jawa/name_colony"', '        named = {"success": True} or t.bridge_call("jawa/name_colony"'),
     ("the ignore flag is dropped", 'saveName=name, timeoutMs=240000, **load_args', 'saveName=name, timeoutMs=240000'),
 ]
 

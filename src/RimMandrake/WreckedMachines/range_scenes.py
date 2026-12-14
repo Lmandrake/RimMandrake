@@ -62,6 +62,8 @@ OTHER_LIST = {"sc_study_without_research_reinvented": "wreckedmachines_no_resear
 # Staged before every other run of its scene: PlantLighterWrecked (the mod's proof type) plants the FIRST spawned Kludged machine
 # of the control row's line on the map, and on the range every bay of a scene shares one map; staged fifth, the plant took
 # another run's Kludged alloy forge (ArchSmall rehearsal 2026-12-13). The layout and the order of the reads do not move.
+# The range is one map for every scene and scene_range stages them in range.json's order, so its scene,
+# ancient_factory_floor, stands first in range.json (selftest_wm_range).
 STAGE_FIRST = ("sc_three_looks_rows",)
 
 

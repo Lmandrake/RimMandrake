@@ -62,3 +62,16 @@ ancient_factory_floor 9/12; wrecks_in_the_world 4/6; switches_off 4/6; from_save
 - sc_caravan_wreck_home: the crew did not reach home in 40 steps of 15000 ticks; cause not read (no caravan tool). The
   fail now names each step's crew job and loaded tiles. Read it at the next rehearsal.
 Next: fresh read, restamp, full rehearsal.
+
+Rehearsal 21:43 (12-13) - 00:26 (12-14) PST on ArchSmall (scratch/wm_port3/rehearse_full_arch.log): INCOMPLETE only at
+from_saves_of_play (both journey runs UNMEASURED, no SITE). switches_off 6/6; smelter_comes_home 11/12; ancient_factory_floor
+9/12; wrecks_in_the_world 4/6. Causes and fixes:
+- the planted row: the range is ONE map for all scenes and smelter_comes_home (staged first) places every line's Kludged;
+  range.json now stages ancient_factory_floor first (with STAGE_FIRST inside it). Test red first.
+- from_saves_of_play: the journey save's player faction is unnamed: Dialog_NamePlayerFactionAndSettlement at tick 258200
+  paused the game ('the range clock stopped'). validation._foreign_save names the colony after a load. Test red first.
+- sc_repair_needs_ground: the install waited a fixed 8000 ticks while the colonist still finished floor frames; it now
+  polls up to 24 x 2500 ticks.
+- sc_caravan_wreck_home: the crew fled and lay downed on the away map (FleeAndCower, Wait_Downed): its wild animals are
+  removed with no death and the wild spawner blocked while the caravan runs.
+Next: fresh read, restamp, full rehearsal.

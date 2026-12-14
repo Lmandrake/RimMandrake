@@ -161,6 +161,8 @@ class FakeSession(object):
             return {"success": True, "pawns": [{"id": "Pawn_1"}]}
         if tool == "jawa/set_pawn_backstory":     # scene_cast.fix: the fixed cast's backstories disable no work
             return {"success": True, "disabledWorkTypes": []}
+        if tool == "jawa/wild_spawner_block":     # the bridge reads the block back
+            return {"success": True, "blocked": kw.get("action") == "block"}
         if tool == "jawa/thing_set_sample":
             if kw.get("kind") == "list":
                 return {"success": True, "thingSetMakers": [{"defName": "Reward_ItemsStandard", "mod": "ludeon.rimworld"}],

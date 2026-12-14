@@ -531,6 +531,11 @@ def test_the_planted_row_is_the_first_of_its_line_on_the_shared_map():
     bay = _bay(name)
     assert [run for run, _ in cells] == list(RS.SCENES[name]), "the layout keeps the scene's order"
     assert {run: staged["runs"][run]["rect"] for run, _ in cells} == {run: RS._sub_rect(bay, c) for run, c in cells}
+    # The range is one map for every scene, and scene_range stages the scenes in range.json's order: staged first in its
+    # own scene only, the plant still took a Kludged alloy forge that smelter_comes_home had staged before it (57906, not
+    # the control row's 58220: ArchSmall rehearsal 2026-12-14 00:26 PST). Its scene is staged first on the range.
+    first = json.loads((VERSION / "range.json").read_text())["scenes"][0]["name"]
+    assert set(RS.STAGE_FIRST) <= set(RS.SCENES[first]), "range.json stages %s first, not the scene of %s" % (first, RS.STAGE_FIRST)
 
 
 def main():

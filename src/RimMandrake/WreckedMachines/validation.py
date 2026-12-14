@@ -3262,6 +3262,13 @@ def _foreign_save(t, name, made_by, **load_args):
     ld = t.bridge_call("rimworld/load_game_ready", saveName=name, timeoutMs=240000, **load_args)
     if t._guard() and not (ld or {}).get("success", False):
         raise ExpectationFailed("UNMEASURED: the save %s did not load (%s); it is made by: %s" % (name, str(ld)[:120], made_by))
+    if t._guard():
+        # A player faction with no name opens Dialog_NamePlayerFactionAndSettlement at 4.3 game days, and that window pauses
+        # the game: both journey runs read 'the range clock stopped' at tick 258200 (ArchSmall rehearsal 2026-12-14). The
+        # colony is named as a player answers that prompt (jawa/name_colony, idempotent).
+        named = t.bridge_call("jawa/name_colony", factionName="Journey Colony", settlementName="Journey Home") or {}
+        if named.get("success") is not True:
+            raise ExpectationFailed("UNMEASURED: the colony of the save %s could not be named: %s" % (name, str(named)[:120]))
     return ld
 
 
@@ -3743,9 +3750,16 @@ def scene_repair_needs_ground(t):
             r = t.bridge_call("jawa/install_blueprint", thing=mini, x=x, z=z + 14) or {}
             if not r.get("success"):
                 raise ExpectationFailed("the wreck could not be placed on factory floor: %s" % str(r)[:200])
-            t.wait_ticks(8000)
-            stood = [r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 2, z + 12), limit=10) or {}).get("things") or []
-                     if str(r_.get("def", "")).startswith("RM_WM_")]      # the mod's machine, not the first thing in the rect
+            # The wait ends at the reading: the colonist first finishes the floor frames ordered under the standing wreck
+            # (its job read FinishFrame when one fixed wait of 8000 ticks ran out, ArchSmall rehearsal 2026-12-14), then
+            # installs. 24 steps of 2500 ticks, as the floor's own wait above.
+            stood = []
+            for _ in range(24):
+                t.wait_ticks(2500)
+                stood = [r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 2, z + 12), limit=10) or {}).get("things") or []
+                         if str(r_.get("def", "")).startswith("RM_WM_")]      # the mod's machine, not the first thing in the rect
+                if stood:
+                    break
             if not stood or not _repair_order(t, stood[0]["id"])[1]:
                 raise ExpectationFailed("the carried wreck did not install on factory floor with its order available: at the "
                                         "cell %s, order %s, the colonist's job %s" % (
@@ -3958,6 +3972,15 @@ def scene_caravan_wreck_home(t):
             if away.get("tile") == st["home_tile"] or st["home_tile"] is None:
                 raise ExpectationFailed("start: no second map on another tile (home %r, now %r)" % (st["home_tile"], away.get("tile")))
             ax, az = int(away.get("sizeX") or 200) // 2, int(away.get("sizeZ") or 200) // 2
+            # The away map is no range map, so the quiet profile does not hold its wildlife: the crew fled and lay downed
+            # and never came home (FleeAndCower, then Wait_Downed: ArchSmall rehearsal 2026-12-14). Its wild animals are
+            # removed with no death, as the journey's start does, and none come back while the caravan runs (the block is
+            # game-scoped; it ends at this chain's end, or by itself at the next load, the scene's restore).
+            wild = t.bridge_call("jawa/destroy_bulk", filter="factionlessAnimals", dryRun=False) or {}
+            block = t.bridge_call("jawa/wild_spawner_block", action="block", minutes=240) or {}
+            if wild.get("success") is False or block.get("blocked") is not True:
+                raise ExpectationFailed("UNMEASURED: start: the away map's wildlife was not held: removed %s, block %s"
+                                        % (str(wild)[:120], str(block)[:120]))
             st["w"] = _build(t, _line(t, ms, "autoloom")["wrecked"], ax, az, faction="none")
             st["crew"] = [_colonist(t, ax + 3, az + 3, hauling=True), _colonist(t, ax + 4, az + 3, hauling=True)]
             r = t.bridge_call("jawa/spawn_pawn", kindDef="Muffalo", faction="player", x=ax + 5, z=az + 3)
@@ -4028,6 +4051,7 @@ def scene_caravan_wreck_home(t):
                                            sorted(set(seen))[-6:]))
     with t.component("control_too_few_carriers_read_over"):
         if _live(t):
+            t.bridge_call("jawa/wild_spawner_block", action="release")
             m = st.get("one_carrier") or {}       # read before the caravan formed, on the same carried wreck
             if not m.get("over"):
                 raise ExpectationFailed("one colonist and the wreck read %s of %s: a carried form with no weight" % (m.get("usage"), m.get("capacity")))
