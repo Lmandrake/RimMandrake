@@ -733,6 +733,9 @@ def t_a_lane_hang_ends_only_a_windows_child_that_never_ran():
     RA.lane_beat(now=CHILD_AT + 125, root=eroot, fx=elane.fx(elog))
     check("a never-ran Windows child younger than the longest working command is left alone", not elane.killed,
           elane.killed)
+    RA.lane_beat(now=CHILD_AT + 995, root=eroot, fx=elane.fx(elog))
+    check("a Windows child with zero CPU is left alone one second before the 996 s cutoff",
+          not elane.killed, elane.killed)
     early = RA.lane_beat(now=CHILD_AT + RA.NEVER_RAN_AGE_S + 130, root=eroot, fx=elane.fx(elog))[1][LANE]
     check("a Windows child that never ran is ended at NEVER_RAN_AGE_S, while the job's silence still reads UNDECIDED "
           "(GimmeSomeSlack, 2026-12-14: 2 h 55 min until a hand ended it)",
