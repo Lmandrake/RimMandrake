@@ -8,6 +8,7 @@ namespace RimMandrake.Graffiti
 {
     /// <summary>Prints a mark in the plane of the wall face it is painted on, cut to that face, with the wall's own surface drawn back
     /// over the paint. The polygons come from RM_GraffitiKernel; this adds what needs the game: reading the wall and its atlas.</summary>
+    [StaticConstructorOnStartup]
     internal static class WallPlane
     {
         private struct Geom { public float crease, side; }

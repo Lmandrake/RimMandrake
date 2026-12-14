@@ -238,6 +238,7 @@ namespace RimMandrake.Ignition
     /// texture, so the soot lies on the pawn's own shape. The texture is RM_PawnSootKernel's code-made smudge (a dusting
     /// with darker streaks) in its neutral near-black tint; vanilla's firefoam bubbles read as round brown mud spots (the
     /// Ignition 0.2.0 walk, 2026-12-11).</summary>
+    [StaticConstructorOnStartup]
     public class RM_PawnSootDrawer : PawnOverlayDrawer
     {
         // PawnFirefoamDrawer's own scale and tiling (RimWorld 1.6/1.7 source)

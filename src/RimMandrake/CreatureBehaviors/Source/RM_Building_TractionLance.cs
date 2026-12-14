@@ -56,6 +56,7 @@ namespace RimMandrake.CreatureBehaviors
         }
     }
 
+    [StaticConstructorOnStartup]
     public class RM_Building_TractionLance : Building, IRM_TetherPullHost
     {
         private static Graphic topGraphic;

@@ -285,6 +285,7 @@ namespace RimMandrake.Utinni.Rites
     // machine. Rekko is unaffected. Sized by market value.
     // ════════════════════════════════════════════════════════════════════
 
+    [StaticConstructorOnStartup]
     [HarmonyPatch(typeof(Building), nameof(Building.GetGizmos))]
     [RimMandrake.Shared.PatchFeature("Offerings", typeof(RM_NinefoldSettings), "offeringsEnabled")]
     public static class Patch_LeaveBehind_Gizmo

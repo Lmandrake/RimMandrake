@@ -223,6 +223,8 @@ namespace RimMandrake.Ignition
 
 namespace Verse
 {
+    public class StaticConstructorOnStartup : System.Attribute { }
+
     public class MapComponent
     {
         protected readonly Map map;

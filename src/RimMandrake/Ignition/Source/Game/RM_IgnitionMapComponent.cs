@@ -7,6 +7,7 @@ using Verse;
 
 namespace RimMandrake.Ignition
 {
+    [StaticConstructorOnStartup]
     public partial class RM_IgnitionMapComponent : MapComponent
     {
         public int Width;

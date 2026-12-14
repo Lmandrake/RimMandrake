@@ -16,6 +16,7 @@ using Verse;
 
 namespace RimMandrake.Ignition
 {
+    [StaticConstructorOnStartup]
     public class SectionLayer_RMSmoke : SectionLayer
     {
         private const string CloudTex = "Things/Gas/GasCloudThickA";   // vanilla's soft gas cloud

@@ -24,6 +24,7 @@ namespace RimMandrake.TheSump
     // RimMandrake.CreatureBehaviors.RM_CompTetherPull (one pull, two buildings: this capstan and the traction
     // lance). Behaviour unchanged: this class now only supplies the capstan's gating and its Mod Settings
     // numbers through IRM_TetherPullHost, and draws its turning top. Save keys moved with the fields unchanged.
+    [StaticConstructorOnStartup]
     public class RM_CapstanTurret : Building, IRM_TetherPullHost
     {
         private static Graphic topGraphic;

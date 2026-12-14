@@ -924,6 +924,7 @@ namespace RimMandrake.RustCathedral.Hum
 	}
 
 	/// <summary>Part 4's mark: a cold-blue tarnish drawn on the cells a realised hull bolt has stood on.</summary>
+	[StaticConstructorOnStartup]
 	public class RM_MapComponent_HullBoltMarks : MapComponent
 	{
 		private static Material mat;

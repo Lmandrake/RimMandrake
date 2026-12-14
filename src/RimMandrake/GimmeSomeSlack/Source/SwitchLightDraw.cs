@@ -12,6 +12,7 @@ using Verse;
 
 namespace RimMandrake.GimmeSomeSlack
 {
+    [StaticConstructorOnStartup]
     internal static class SwitchLightDraw
     {
         private static Material[] lens, halo;

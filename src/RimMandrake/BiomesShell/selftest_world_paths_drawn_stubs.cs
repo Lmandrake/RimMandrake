@@ -81,6 +81,7 @@ namespace HarmonyLib
 namespace Verse
 {
     public class Def { public string defName; }
+    public class StaticConstructorOnStartup : System.Attribute { }
 
     public static class Log
     {

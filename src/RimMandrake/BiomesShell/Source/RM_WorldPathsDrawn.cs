@@ -33,6 +33,7 @@ namespace RimMandrake.Biomes
     //  * StoneRoad: lighter fill (RM_WorldPaths.StoneWorn), solid;
     //  * AncientAsphaltRoad / Highway: an AncientGapShare of links are not drawn at all, every layer: broken into pieces.
     // Draw order is untouched (rivers 3520/3530 + this 3535, roads 3540), so overlays below rivers stay below.
+    [StaticConstructorOnStartup]
     public static class RM_WorldPathsDrawn
     {
         public const float BankPale = 0.6f;

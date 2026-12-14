@@ -21,6 +21,7 @@ namespace RimMandrake.SolarMirrors
     // public hook, design §2.3): the grid pulls the light via AddLight inside every Recompute
     // and folds it into ShadeAt, the cached exposure and the path-cost grid, so pathing and the
     // herd patch graph see it under one GridVersion.
+    [StaticConstructorOnStartup]
     public class RM_MapComponent_MirrorLight : MapComponent, IRM_LightLayer, IRM_BeamWorld
     {
         private const float MinUseful = 0.02f;

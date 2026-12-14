@@ -50,6 +50,7 @@ namespace RimMandrake.FlameStatues
         public Graphic[] Frames => subGraphics;
     }
 
+    [StaticConstructorOnStartup]
     public class RM_CompFlamePoints : ThingComp, IThingGlower
     {
         private const float AltitudeBump = 0.03658537f;   // CompFireOverlay.PostDraw's own lift

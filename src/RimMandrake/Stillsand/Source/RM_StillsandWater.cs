@@ -248,6 +248,7 @@ namespace RimMandrake.Stillsand
     }
 
     /// <summary>Wet sand on one map: which cells are wet, and the latest pour (the swimmers' draw).</summary>
+    [StaticConstructorOnStartup]
     public class RM_MapComponent_WetSand : MapComponent
     {
         private Dictionary<IntVec3, int> wetUntil = new Dictionary<IntVec3, int>();

@@ -13,6 +13,7 @@ using Verse;
 
 namespace RimMandrake.Ignition
 {
+    [StaticConstructorOnStartup]
     public class SectionLayer_RMAshCover : SectionLayer
     {
         public const string FlagDefName = "RM_AshCover";

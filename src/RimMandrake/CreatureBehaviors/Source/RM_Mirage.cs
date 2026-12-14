@@ -104,6 +104,7 @@ namespace RimMandrake.CreatureBehaviors
         }
     }
 
+    [StaticConstructorOnStartup]
     public class RM_GameCondition_Mirage : GameCondition
     {
         private const int BreakCheckInterval = 250;
