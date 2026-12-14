@@ -128,6 +128,7 @@
     "src/RimMandrake/WreckedMachines/Source/RM_Lift.cs",
     "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachinesProof.cs",
     "src/RimMandrake/WreckedMachines/Source/RM_ProcessLists.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_LevelPictures.cs",
     "src/RimMandrake/WreckedMachines/Source/RM_WreckPlacer.cs",
     "src/RimMandrake/WreckedMachines/Source/RM_MachineRepair.cs",
     "src/RimMandrake/WreckedMachines/Source/WreckedMachinesLadder.cs",
@@ -150,7 +151,8 @@
     "src/RimMandrake/WreckedMachines/Source/SelfTest/RepairWalk.cs",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/PlacementFuzz.cs",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerTickFixture.cs",
-    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerLiftFuzz.cs"
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerLiftFuzz.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerPictureFixture.cs"
    ],
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
    "runs_today": {
@@ -286,6 +288,7 @@
     "src/RimMandrake/WreckedMachines/Source/Kernel",
     "src/RimMandrake/WreckedMachines/Source/SelfTest",
     "src/RimMandrake/WreckedMachines/Source/RM_ProcessLists.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_LevelPictures.cs",
     "src/RimMandrake/contracts/jsonl.py",
     "src/Directory.Build.targets",
     "src/Directory.Build.props",
