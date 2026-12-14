@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -195,8 +196,15 @@ def t_brief_judged_at_its_own_commit():
         gathered = M.ingame_to_run(r.root, MOD, 2, tt)[0]
         write(r.root, "src/RimMandrake/TMod/Defs/b.xml", "<b>1</b>\n")
         git(r.root, "commit", "-q", "-am", "B's change is undone before the judgment: B is untouched again")
-        rd, got, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 2, "to_run": gathered, "live_units": []}},
-                          real_brief=True)
+        facts = {MOD: {"stage": "in_game", "visit": 2, "to_run": gathered, "live_units": []}}
+        with patch.object(M, "ingame_to_run", side_effect=OSError("brief inputs unreadable")):
+            rd_failed, got_failed, _ = tick(r.root, st, facts, real_brief=True)
+        failed = rd_failed["overmeasure"]
+        check("brief-unbuildable-at-head-is-unmeasured",
+              not got_failed and failed["judged"] == 0
+              and any("could not be built at HEAD" in reason for reason in failed["unmeasured"]),
+              (got_failed, failed))
+        rd, got, _ = tick(r.root, st, facts, real_brief=True)
         om = rd["overmeasure"]
         check("brief-judged-at-its-own-commit",
               "B" in gathered and not got and om["judged"] == 1 and not om["unmeasured"], (gathered, got, om))
