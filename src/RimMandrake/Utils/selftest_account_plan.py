@@ -3398,6 +3398,9 @@ def t_status_on_a_following_machine_says_its_notice():
         first = text.splitlines()[0] if text else ""
         check(n + ": the NOW line is the notice's answer, named as from the deciding machine",
               first.startswith("NOW") and "Archmagi" in first and "refuses nothing" in first, first)
+        here = next((ln for ln in text.splitlines()[1:] if ln.startswith("HERE")), "")
+        check(n + ": HERE names the local STOP and distinguishes it from the plan",
+              "STOP" in here and "not the plan's decision" in here, text[:400])
         check(n + ": the machine's own decision is not printed as NOW", not any(
             ln.startswith("NOW") and "STOP" in ln for ln in text.splitlines()), text[:400])
     finally:

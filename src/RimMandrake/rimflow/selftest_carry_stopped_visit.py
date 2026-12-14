@@ -229,6 +229,15 @@ def t_the_continuation_guard_decides():
     check(got.get("act") == "waits" and "HELD BY OWNER" in got.get("why", "") and not kicked,
           "the-continuation-guard-decides: a switch that still holds the stopped run is a wait, nothing kicked (%s)"
           % got)
+    root = records("account_gate")
+    DH.write_record(ls_record(), root)
+    plan_dir = records("plan_account_gate")
+    Path(plan_dir, "notice.json").write_text(json.dumps({"state": "stop", "account": "steven", "at": DH.iso(NOW)}))
+    got = LOC.carry(U3, now=NOW, root=root, kicker=kick, plan_dir=plan_dir, reader=lambda t: {"state": "open"},
+                    gates=gates(), live=lambda r: False)
+    check(got.get("act") == "waits" and "the account gate" in got.get("why", "")
+          and "the account steven is out" in got.get("why", "") and not kicked,
+          "the-continuation-guard-decides: a stopped account holds the stopped driver's continuation (%s)" % got)
     root = records("none")
     DH.write_record(ls_record(continue_plan={"act": "none", "why": "the item is closed"}), root)
     got = LOC.carry(U3, now=NOW, root=root, gates=gates(), kicker=kick, plan_dir=records("plan_f"), live=lambda r: False)

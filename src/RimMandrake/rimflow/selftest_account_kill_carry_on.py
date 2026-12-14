@@ -278,7 +278,9 @@ def t_an_end_killed_after_its_result_is_a_success():
     fin = DH.read_record(unit, STATE) or {}
     check("an-end-killed-after-its-result-is-a-success: its finish records success and plans its continuation",
           str(fin.get("result")).startswith("success (") and len(plans) == 1
-          and "did not end success" not in str(plans[0].get("why")), (fin.get("result"), plans))
+          and plans[0].get("act") == "continue" and plans[0].get("target") == DS_ITEM, (fin.get("result"), plans))
+    check("an-end-killed-after-its-result-is-a-success: the finished record retains the signal",
+          fin.get("signal_after_result") == "exited 143", fin.get("signal_after_result"))
     check("an-end-killed-after-its-result-is-a-success: stop_resume never carries it (it wrote its result)",
           not DH.stop_resume_may_carry(fin.get("result"), DS_RESULT), fin.get("result"))
     empty = record("dsplainkill", "ITEM_PLAIN_KILL")
