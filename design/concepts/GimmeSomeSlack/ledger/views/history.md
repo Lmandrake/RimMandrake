@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":46960,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=0900202b67b0b5efe9f5ac5bb58c2277a9e8ec3faad044fbb79ad18ebedbd45a -->
-# GimmeSomeSlack — mod ledger history (867 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":47289,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=8c43d1c60aeb8d0455796063b347b3d1adca59321c4f9e01050558d5f0df5737 -->
+# GimmeSomeSlack — mod ledger history (868 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -868,3 +868,4 @@
 - 2026-12-14T08:10:19Z HOLDER.run-1797231845#3 lease.renew lease v0.4.0: 
 - 2026-12-14T08:30:50Z HOLDER.run-1797231845#4 lease.renew lease v0.4.0: 
 - 2026-12-14T08:42:39Z HOLDER.run-1797231845#5 session.checkpoint session v0.4.0: 
+- 2026-12-14T08:48:37Z DISPATCH#135 run.end run v0.4.0: 
