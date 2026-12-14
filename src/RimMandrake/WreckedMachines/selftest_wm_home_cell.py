@@ -18,7 +18,7 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   outside_no_build_edge  no cell within 10 of the map's edge is asked (RimWorld builds nothing there)
   beyond_edge_and_bays  a crew home at (5, 205) beside the walled bays finds a cell out on the open ground: the strip
                     between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)
-  caravan_installs_on_open_ground  the arriving caravan orders installation at the reachable grid cell
+  caravan_installs_on_open_ground  the arriving caravan orders installation of its carried wreck at the reachable grid cell
   nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_home_cell.py
 """
@@ -101,7 +101,7 @@ class CaravanArrival(Fake):
         pass
 
 
-def caravan_install_cell(mod):
+def caravan_install_orders(mod):
     game = CaravanArrival()
     machines = {"autoloom": {"wrecked": "RM_WM_Autoloom_Wrecked"}}
     with patch.multiple(mod, _start=lambda *a: machines, _floor=lambda *a: None,
@@ -111,7 +111,7 @@ def caravan_install_cell(mod):
                         _level=lambda *a: "Wrecked", _designate=lambda *a: None, _job=lambda *a: "",
                         _hold_after_load=lambda t: None):   # the storyteller hold: read back by the chain itself
         mod.scene_caravan_wreck_home(game)
-    return [(a["x"], a["z"]) for tool, a in game.calls if tool == "jawa/install_blueprint"]
+    return [(a["thing"], a["x"], a["z"]) for tool, a in game.calls if tool == "jawa/install_blueprint"]
 
 
 def checks(mod):
@@ -165,8 +165,8 @@ def checks(mod):
     got = near(t, (5, 205))
     out.append(("beyond_edge_and_bays", got == [(16, 298)], "got %s" % got[:3]))
 
-    placed = caravan_install_cell(mod)
-    out.append(("caravan_installs_on_open_ground", placed == [(16, 298)], "ordered %s" % placed))
+    orders = caravan_install_orders(mod)
+    out.append(("caravan_installs_on_open_ground", orders == [("CarriedLoom", 16, 298)], "ordered %s" % orders))
 
     try:
         ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
@@ -196,6 +196,9 @@ PLANTS = [
     ("the caravan installs in its fixed bay",
      "                for home_cell in _home_cells_near(t, at):",
      "                for home_cell in ((x + 12, z),):"),
+    ("the caravan installs the wrong wreck",
+     't.bridge_call("jawa/install_blueprint", thing=st["mini"], x=home_cell[0], z=home_cell[1])',
+     't.bridge_call("jawa/install_blueprint", thing=st["w"], x=home_cell[0], z=home_cell[1])'),
     ("an unanswered map_info still queries reach_edge",
      '    if not info.get("sizeX") or not info.get("sizeZ"):\n        return []\n', ''),
 ]
@@ -220,7 +223,8 @@ def main():
                 red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
-        if label == "the caravan installs in its fixed bay" and red != ["caravan_installs_on_open_ground"]:
+        if label in ("the caravan installs in its fixed bay", "the caravan installs the wrong wreck") and red != [
+                "caravan_installs_on_open_ground"]:
             red = []
         print("%s  plant %-40s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1
