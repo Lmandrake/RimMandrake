@@ -1251,6 +1251,23 @@ def t_the_brief_names_base_game_upright_draws_and_low_sun():
           "brief lost the fault rules that a mod's own draws answer to")
 
 
+def t_the_brief_names_run_three_base_game_looks():
+    """The judge's brief names five looks of Ignition walk look run 3 as never a fault: the faint straight line where the
+    ground's texture repeats, Odyssey's windswept sand as a soft pale patch, a building's long dawn or dusk shadow whose
+    building is out of the picture, a thing cut by the picture's edge (judged in the tile that shows it whole), and a
+    colonist who is not drafted showing no weapon (a thin colonist from the side is a narrow upright body under its
+    head); while a mod's haze, smoke, ash or soot that stops in a straight line stays a fault
+    (RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_FAULTS_RUN_THREE)."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_run_three_base_game_looks",
+          "texture repeats" in brief and "windswept sand" in brief and "out of the picture" in brief
+          and "edge of the picture" in brief and "not drafted" in brief and "thin colonist" in brief,
+          "brief missing the ground repeat line / windswept sand / off-picture shadow / crop edge / undrafted weapon")
+    check("the_brief_still_faults_a_haze_that_stops_in_a_straight_line",
+          re.search(r"haze, smoke, ash or soot[^.]*stops in a straight line[^.]*is a fault", brief) is not None,
+          "brief must keep a mod's overlay that ends in a straight edge a fault")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1264,7 +1281,8 @@ def main():
              t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale,
              t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire,
-             t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun)
+             t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun,
+             t_the_brief_names_run_three_base_game_looks)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:

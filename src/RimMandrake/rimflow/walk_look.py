@@ -257,7 +257,18 @@ a soft orange glow, the same on every burning cell, and a larger fire as a talle
 that is ordinary RimWorld art and never a fault; how many fires burn and where is judged by the LOOK line, and a ring,
 caption or mark drawn on a fire is a thing, judged as one. A soft darker band on the ground under an overhead wire, span or
 roof, along its line, that the ground texture shows through, is that thing's shadow; a line with a hard edge or a
-colour of its own is a thing, and judged as one. Dirt, rubble, plants and terrain are not faults
+colour of its own is a thing, and judged as one. Under a low sun a building's shadow reaches far, so its edge can cross
+a picture whose building is out of the picture: a straight upright or slanting step where the ground turns darker or
+lighter, with the ground's grain and specks running on unchanged across it, is that shadow and never a fault. The
+ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
+grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
+so that it is there on one side and gone on the other, is a fault. The base game's windswept sand (Odyssey) is a soft,
+pale patch blended into the ground with blurred edges and no outline: that is ordinary RimWorld art. The close tiles
+overlap, so a floor, building or patch cut by the edge of the picture shows whole in the next tile: judge it in the
+tile that shows it whole, and never call it a box or a cut-off patch for where the picture's edge cuts it. A colonist
+who is not drafted shows no weapon or tool that it carries (the base game draws it only while drafted or at work with
+it), and a thin colonist seen from the side is a narrow upright body in the colour of its clothes under its head: both
+are ordinary RimWorld art; whether the colonist should hold a tool is judged by the LOOK line. Dirt, rubble, plants and terrain are not faults
 unless they hide the station's subject. A wish for a nicer colour or a better layout
 is not a fault: name only what looks wrong.
 
