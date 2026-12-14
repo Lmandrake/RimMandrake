@@ -87,6 +87,9 @@ def _throwaway_slice(name, cpu_quota="400%", mem_max="128M", swap_max="0", io_we
     try:
         yield name
     finally:
+        # stop the slice before its file goes: a started slice whose file is gone stays loaded and active for ever
+        # (2026-12-14: 924 rm-probe-door-*.slice units stood active on Archmagi, six left by each run of this selftest)
+        subprocess.run(["systemctl", "--user", "stop", name], check=False, capture_output=True, timeout=time_budget.CALL_S)
         path.unlink(missing_ok=True)
         subprocess.run(["systemctl", "--user", "daemon-reload"], check=False, capture_output=True, timeout=time_budget.CALL_S)
 
