@@ -174,6 +174,11 @@ def blast_cases():
     got, _clock = dense.collect_all(fs, [WB], real_run=fs.play, margin=W.MARGIN)
     case("wk_blast runs with no error", not got[WB.SCENE][2], got[WB.SCENE][2])
     o = fs.rect[:2]
+    blast = [(tick, args[1]) for tick, verb, args, _ in fs.timed
+             if verb == "place" and args[0] == "RM_IgnitionFixture_HotBlastRadiusSix"]
+    blast_cell = (o[0] + WB.SRC.B[0], o[1] + WB.SRC.B[1])
+    case("wk_blast places one hot blast at its blast cell 30 ticks before the save",
+         blast == [(W.EARLY_LOOK["tick"] - 30, blast_cell)], blast)
     tag = WB.SCENE + "_"
     cells = {"sooted": WB.SRC.SOOTED, "far": WB.SRC.FAR, "animal": WB.SRC.ANIMAL}
     jobs = {a[0][len(tag):]: (a[1], k.get("cell")) for t, verb, a, k in fs.timed

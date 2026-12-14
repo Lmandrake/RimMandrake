@@ -286,8 +286,8 @@ def check_fire_start_mark_organic():
                     r, g, b, a = px[x, y]
                     if a / 255.0 < 0.5:
                         continue
-                    _, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-                    if s >= 0.5 and v >= 0.6:
+                    hue, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+                    if hue <= 1 / 6 and s >= 0.5 and v >= 0.6:
                         ember += 1
             share = ember / float(w * h)
             check("fire_start_mark_has_clean_border_and_ember_share",
