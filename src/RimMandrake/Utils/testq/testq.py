@@ -158,7 +158,8 @@ STEVE2_PREFIX = os.environ.get("TESTQ_STEVE2_PREFIX") or _prefix("b", STEVE2_HOM
 # every per-game loop of the lane (the tick, the reading, the idle stop, the companion copy) reads it.
 EXTRA_GAMES = {
     STEVE2: {"name": "Steve2", "letter": "b", "runner": REMOTE_RUNNER_B, "home": STEVE2_HOME, "prefix": STEVE2_PREFIX},
-    STEVE3: {"name": "Steve3", "letter": "c", "runner": os.environ.get("TESTQ_REMOTE_RUNNER_C", "~/rm/runner_c"),
+    # ~/rmbig is SteveDesktop's second NVMe disk (RUNBOOK): ~/rm, the first, filled to 0 bytes on 2026-12-13 with runner_c on it
+    STEVE3: {"name": "Steve3", "letter": "c", "runner": os.environ.get("TESTQ_REMOTE_RUNNER_C", "~/rmbig/runner_c"),
              "home": os.environ.get("TESTQ_STEVE3_HOME", "/mnt/d/RimTest/testq.c")},
 }
 EXTRA_GAMES[STEVE3]["prefix"] = os.environ.get("TESTQ_STEVE3_PREFIX") or _prefix("c", EXTRA_GAMES[STEVE3]["home"], STEVE3)

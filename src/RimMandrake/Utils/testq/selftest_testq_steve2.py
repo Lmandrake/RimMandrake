@@ -623,11 +623,11 @@ def t_steve3_command_carries_its_game(r):
                "idle_stop.down_cmd(testq, testq.STEVE3)]))", TESTQ_STEVE3_PREFIX=None, TESTQ_REMOTE_RUNNER_C=None,
                TESTQ_STEVE3_HOME=None)
     c, down = got if isinstance(got, list) else ("", "")
-    check(c.startswith("cd ~/rm/runner_c && ") and "game_instance.py env c) && eval" in c
+    check(c.startswith("cd ~/rmbig/runner_c && ") and "game_instance.py env c) && eval" in c
           and "TESTQ_HOME=/mnt/d/RimTest/testq.c" in c and "TESTQ_WORKER_HOST=stevedesktop.c" in c
           and "TESTQ_COMPANION_INBOX=/mnt/d/RimTest/testq/companion" in c,
           "steve3-command-carries-its-game: runner_c, env c fail-closed, its own home and host (%s)" % c)
-    check(down.startswith("cd ~/rm/runner_c && ") and "game_instance.py env c) && eval" in down
+    check(down.startswith("cd ~/rmbig/runner_c && ") and "game_instance.py env c) && eval" in down
           and down.endswith("rw_game.sh down"),
           "steve3-command-carries-its-game: the idle stop stops Steve3's own game (%s)" % down)
 

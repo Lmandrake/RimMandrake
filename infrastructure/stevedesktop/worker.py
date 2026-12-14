@@ -291,7 +291,7 @@ def pin_marker():
 
 
 def runner_clone_only():
-    """Self-heal of a dirty clone is only for the machine-owned runner clones (~/rm/runner, ~/rm/runner_b, ~/rm/runner_c), never a seat
+    """Self-heal of a dirty clone is only for the machine-owned runner clones (~/rm/runner, ~/rm/runner_b, ~/rmbig/runner_c), never a seat
     clone.
     Tests opt in by pointing TESTQ_CLONE at a scratch repo."""
     return bool(os.environ.get("TESTQ_CLONE")) or os.path.basename(CLONE.rstrip("/")) in ("runner", "runner_b", "runner_c")

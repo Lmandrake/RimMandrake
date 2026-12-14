@@ -14,7 +14,7 @@ Version 0.2.0 (item `RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE`, 2026-12-
 three games on this machine now, that's perfectly acceptable. Even 4 would be, so long as we're efficiently using the
 time") adds Steve3. Every game after Steve1 is a row of `testq.EXTRA_GAMES` (its name, letter, runner clone, worker
 home and env prefix); each Steve2 promise below holds for Steve3 with its own names (`steve3.on`, `steve3.stop`,
-`~/rm/runner_c`, `/mnt/d/RimTest/testq.c`, `game_instance.py env c`, `stevedesktop.c_paused.json`). The Steve3
+`~/rmbig/runner_c`, `/mnt/d/RimTest/testq.c`, `game_instance.py env c`, `stevedesktop.c_paused.json`). The Steve3
 promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_testq_steve2.py` (the `t_steve3_*` and `t_three_*` tests).
 
 ## ACCEPTS (the only inputs this is built for)
@@ -29,7 +29,7 @@ promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_test
 
 - **steve3-on-the-machine.** On SteveDesktop, Steve3 has its own install (`game_instance.py prepare c`, which copies
   game a's install into `D:\ClaudeWork\rimmandrake\instances\c\game`), its own runner clone (`TESTQ_REMOTE_RUNNER_C`,
-  default `~/rm/runner_c`, borrowing `~/rm/store.git`) and its own worker home (`TESTQ_STEVE3_HOME`, default
+  default `~/rmbig/runner_c` on the second NVMe disk, borrowing `~/rm/store.git`; `~/rm` had no room for a third runner clone on 2026-12-13) and its own worker home (`TESTQ_STEVE3_HOME`, default
   `/mnt/d/RimTest/testq.c`). Its bridge port is 5176 (`game_instance.port`).
 
 ## DOES NOT SURVIVE (not promised)

@@ -1,6 +1,6 @@
 ---
 name: using-stevedesktop
-description: "Use before ANY act on SteveDesktop (the second machine; games Steve1 and Steve2) that is not a plain test-lane submit: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of SteveDesktop (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
+description: "Use before ANY act on SteveDesktop (the second machine; games Steve1, Steve2 and Steve3) that is not a plain test-lane submit: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of SteveDesktop (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
 ---
 
 # Using SteveDesktop
@@ -28,12 +28,14 @@ SteveDesktop has one fast disk and one slow disk.
   and a later move of the pool off the NVMe had to be undone. Items:
   `RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK`,
   `RIMMANDRAKE_RETURN_STEVEDESKTOP_POOL_TO_NVME_HE_MOVED_IT_THERE`.
-- The owner's order of 2026-12-11 opens the hard disk to the job kinds that a measurement showed tolerant: a helper's
-  slim clone and a worker's scratch trees go to `/home/mandrake/rmbig` when `RM_BIG_KINDS` in `testcentre_env.sh` names
-  them (`work_disk.py`, the one decider). A mod run's full clone, `store.git`, the seat clones and the runners stay on
-  the NVMe. Readings: `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change placement only in
+- `/home/mandrake/rmbig` is a second fixed disk on the NVMe since 2026-12-12 (`C:\WSL\rmssd\rmbig.vhdx`, 300 GiB;
+  RUNBOOK "~/rm and ~/rmbig live on their own disks on the NVMe"), not the hard disk. The job kinds that
+  `RM_BIG_KINDS` in `testcentre_env.sh` names put their trees there (`work_disk.py`, the one decider), and Steve3's
+  runner clone `~/rmbig/runner_c` lives there because `~/rm` had no room for it (2026-12-13). `store.git`, the seat
+  clones and the runners of Steve1 and Steve2 stay on `~/rm`. Readings:
+  `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change the placement of job kinds only in
   `RM_BIG_KINDS` in `testcentre_env.sh`, never by moving a tree by hand.
-- `df -h /` inside WSL shows about 900 GB free. That is the hard disk. The hard disk is room only for the kinds above.
+- `df -h /` inside WSL shows about 900 GB free. That is the hard disk, and it is no room for work.
 - Check where a path is: `findmnt -T <path>` names the `rmssd` disk for everything under `~/rm`.
 
 ## A shortage of room is solved on the work disk
