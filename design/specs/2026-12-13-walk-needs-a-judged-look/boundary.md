@@ -98,14 +98,6 @@ and the READY decision with a fake judge process and real small capture pictures
   look that could not finish prints `NOT READY ... look: COULD NOT LOOK: <why>` and exits 2. The launch guard stays on
   for a walk that is not READY. `--stage-only` stages with no look and prints `STAGED`, never READY: only the
   stager's own live acceptance (`walk_stage.py accept`, which reads that no model ran) uses it.
-- **an-unfixed-look-gets-its-fix-run-before-a-new-look.** A NOT READY look whose build is no longer the build of now,
-  and whose fix run was never booked (no unit, item or landing in its `walk_look_faults` steward entry), gets that fix
-  run, keyed on the look's own build; the tick starts no look. A look runs 30 to 40 minutes and commits of other
-  tickets land on the mod meanwhile, so the record's build is often not the build of now when the look ends. Evidence:
-  Ignition, 2026-12-14: the look of 5:34 AM read NOT READY (17 defects) at 6:10 AM, two commits had landed during it,
-  and the tick started a new look on Steve3 at 6:11 AM with no fix run, while FlowWorks stood 42 min in the queue for a
-  game. Tests: `selftest_walk_look_gate.py::t_no_second_look_while_the_fix_run_of_the_look_is_live` and
-  `::t_a_not_ready_look_sends_its_faults_to_the_builder`.
 - **a-route-withheld-for-room-is-asked-again.** The look's captures are on disk before it asks for a judge route. When
   the router withholds the route for a cause that ends by itself (`judge_beside.RouteWait`: a machine at its load line,
   no free slot: `ROOM_CAUSE`), the look asks again each `ROUTE_ASK_S` up to `ROUTE_WAIT_S` and then judges. Past the

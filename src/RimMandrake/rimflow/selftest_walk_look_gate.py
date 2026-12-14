@@ -654,13 +654,6 @@ def t_no_second_look_while_the_fix_run_of_the_look_is_live():
     ended = at({"live_units": [], "whole_live": []})
     check("no-second-look-while-the-fix-run-of-the-look-is-live: once the fix run ended, the changed build gets its look",
           ended.get("aut") == "autowalklook", ended)
-    s_saved, s = s, {"steward": {}}
-    never = at({"live_units": [], "whole_live": []})
-    s = s_saved
-    check("no-second-look-while-the-fix-run-of-the-look-is-live: a build changed before any fix run of the NOT READY "
-          "look was booked gets that fix run, keyed on the look's own build, and no look",
-          never.get("aut") == "steward" and never.get("steward_kind") == "walk_look_faults"
-          and never.get("steward_key") == key, never)
     root2 = fixture("fix_spent", stage="his_walk")
     record(root2, "NOT READY", lines=lines)
     commit(root2, "the look")
@@ -668,6 +661,26 @@ def t_no_second_look_while_the_fix_run_of_the_look_is_live():
     check("no-second-look-while-the-fix-run-of-the-look-is-live: a fix run that ended with no change of the build starts "
           "no look (the faults' steward key, which the gate reads spent)",
           row.get("aut") == "steward" and row.get("steward_key") == key, row)
+
+
+def t_an_unfixed_look_gets_its_fix_run_before_a_new_look():
+    """Ignition, 2026-12-14 6:11 AM PST: commits of other tickets landed while the look ran; it read NOT READY and the
+    tick started a new look one minute later, with no fix run of the 17 defects."""
+    root = fixture("fix_never", stage="his_walk")
+    lines = ["station 1: tile s01_t00: a cut cord end beside the lamp"]
+    record(root, "NOT READY", lines=lines)
+    commit(root, "the look")
+    key = route(root, stage="his_walk").get("steward_key")
+    put(root, "design/concepts/%s/version/walk_stage.json" % MOD, dict(CONFIG, note="another ticket's commit"))
+    commit(root, "a change of the build that is not the fix")
+    never = route(root, stage="his_walk", s={"steward": {}})
+    check("an-unfixed-look-gets-its-fix-run-before-a-new-look: a build changed before any fix run of the NOT READY look "
+          "was booked gets that fix run, keyed on the look's own build, and no look",
+          never.get("aut") == "steward" and never.get("steward_kind") == "walk_look_faults"
+          and never.get("steward_key") == key and all(x in str(never.get("steward_need")) for x in lines), never)
+    ended = route(root, stage="his_walk", s={"steward": {key: {"item": "FIX_ITEM", "unit": "u-ended", "tries": 1}}})
+    check("an-unfixed-look-gets-its-fix-run-before-a-new-look: after a fix run was booked and ended, the changed build "
+          "gets its look", ended.get("aut") == "autowalklook", ended)
 
 
 def t_a_failed_look_is_tried_again_on_changed_pipeline_code():
@@ -1168,7 +1181,7 @@ def main():
              t_a_walk_look_never_takes_the_game_of_a_live_driver,
              t_a_visit_never_takes_the_game_of_a_starting_walk_look,
              t_a_not_ready_look_sends_its_faults_to_the_builder,
-             t_no_second_look_while_the_fix_run_of_the_look_is_live,
+             t_no_second_look_while_the_fix_run_of_the_look_is_live, t_an_unfixed_look_gets_its_fix_run_before_a_new_look,
              t_a_failed_look_is_tried_again_on_changed_pipeline_code,
              t_a_push_race_refusal_on_the_walk_look_retries, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,

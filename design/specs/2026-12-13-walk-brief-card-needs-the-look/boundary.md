@@ -108,6 +108,13 @@ is named at the end of this section.
   on Steve2 on build 13792a4b, changed only by another run's walk-config commit 31416c8227, while the fix run
   `rm-gemini-job-eebdd40b…` of the first look ran). A fix run that ended with no change of the build starts no look:
   the record is NOT READY on the build of now, so the row is the faults' steward key, which the gate reads spent.
+- **an-unfixed-look-gets-its-fix-run-before-a-new-look.** A NOT READY look whose build is no longer the build of now,
+  and whose fix run was never booked (no unit, item or landing in its `walk_look_faults` steward entry), gets that fix
+  run, keyed on the look's own build; the tick starts no look. A look runs 30 to 40 minutes and commits of other
+  tickets land on the mod meanwhile, so the record's build is often not the build of now when the look ends. Evidence:
+  Ignition, 2026-12-14: the look of 5:34 AM read NOT READY (17 defects) at 6:10 AM, two commits had landed during it,
+  and the tick started a new look on Steve3 at 6:11 AM with no fix run, while FlowWorks stood 42 min in the queue for a
+  game. Test: `selftest_walk_look_gate.py::t_an_unfixed_look_gets_its_fix_run_before_a_new_look`.
 - **a-failed-look-is-tried-again-on-changed-pipeline-code.** The act's booking names the pipeline code the tick ran
   (`code`, the rimflow tree of `maturation_dispatch.pipeline_code`). A look that failed (COULD NOT LOOK or a failed
   start) is the act again, never `launch_failed` and so never a form repair run, once the tick's code differs from the
