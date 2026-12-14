@@ -29,6 +29,11 @@ def tool(name, file):
 
 def checks():
     arg = read("JawaBenchArgGuard.cs")
+    prefix = arg.split("private static void Prefix(", 1)[1].split("private static int TicksSafe", 1)[0]
+    body_report = tool("jawa/flowworks_body_report", "JawaBenchFlowWorksNorthstarTools.cs")
+    launch_check = tool("jawa/gravship_launch_check", "JawaBenchGravshipTools.cs")
+    gravship = read("JawaBenchGravshipTools.cs")
+    flight_gate = re.search(r"private static string GravshipLaunchBlockedReason\(\)\s*\{(.*?)\n        \}", gravship, re.S)
     room = tool("jawa/room_get", "JawaBenchStatTools.cs")
     bed = tool("jawa/set_bed_owner_type", "JawaBenchBedTools.cs")
     cache = tool("jawa/world_cache_audit", "JawaBenchCacheTools.cs")
@@ -42,6 +47,37 @@ def checks():
     audit = tool("jawa/tile_cache_audit", "JawaBenchDiagnosticTools.cs")
     aware_rd = re.search(r'ResultDescription = (".*?")\)\]', aware, re.S)
     return {
+        # The stale-target throw must count as an observed call.
+        "arg_guard_counts_stale_refusals": prefix.count("Interlocked.Increment(ref Bound);") == 1
+            and 0 <= prefix.find("Interlocked.Increment(ref Bound);") < prefix.find("CheckReserved(arguments)"),
+        # A zero room cap must refuse before it can report a bedroom as unprobed.
+        "room_get_refuses_zero_limit": bool(re.search(r"if \(limit <= 0\) return Fail\(", room))
+            and room.index("if (limit <= 0)") < room.index("cell.GetRoom(map)"),
+        # An ID named explicitly and by a range is one scanned tile.
+        "world_cache_audit_scans_distinct_ids": "foreach (int id in ids.Distinct())" in cache,
+        # A pure footprint read has no observation from the index.
+        "flowworks_body_report_leaves_unchecked_agreement_null": bool(re.search(
+            r"bool\? indexAgrees = classify \? \(bool\?\)ReferenceEquals\(viaIndex, found\) : null;", body_report)),
+        # Neither launch path may admit a second launch with a landing pending.
+        "gravship_launch_check_uses_launch_flight_gate": bool(flight_gate)
+            and all(state in flight_gate.group(1) for state in
+                    ("CutsceneInProgress", "IsGravshipTravelling", "LandingAreaConfirmationInProgress"))
+            and all("var blocked = GravshipLaunchBlockedReason();" in path
+                    and "if (blocked != null) return Fail(blocked);" in path
+                    for path in (launch_check, launch)),
+        # GotoToil can update duties before throwing.
+        "lord_set_job_reports_incomplete_duty_updates": "duty updates may be incomplete" in lord.split(
+            "try { lord.GotoToil(starting); }", 1)[1]
+            and "dutyAfter = PawnDutyName(p.pawn)" in lord.split("try { lord.GotoToil(starting); }", 1)[1],
+        # A preceding override does not justify a cached label superseded by the last override.
+        "tile_cache_audit_checks_effective_hilliness": "ExpectedHillinessLabel(t)" in audit
+            and "cached == t.hilliness && !stale" in audit
+            and "bool stale = cached != expected;" in audit
+            and "t.Mutators.LastOrDefault(" in audit
+            and 'verdict = stale ? "STALE" : "by design"' in audit,
+        # Guessing from the parameter description misses an action the validator rejects.
+        "log_suppress_dispatch_accepts_testerror": bool(re.search(
+            r'if \(act != "get" && act != "suppress" && act != "restore" && act != "testerror"\)', logs)),
         # arg-guard-first-call-caveat-stale: the guard installs at registration; no reader of the caveat
         "arg_guard_states_no_lazy_first_call_caveat": "firstCallCaveat" not in arg and "LAZY (JAWABENCH_INIT_LINE_IS_LAZY_1)" not in arg,
         # arg-report-unknown-action-omits-own

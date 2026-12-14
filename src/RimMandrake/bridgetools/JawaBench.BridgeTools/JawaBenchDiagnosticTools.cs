@@ -167,8 +167,8 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/tile_cache_audit",
             Description =
-                "Compare a tile's RAW hilliness against the CACHED hilliness label the UI actually " +
-                "reads, and report every disagreement. It does NOT compare the temperature caches: it " +
+                "Compare the CACHED hilliness label the UI reads with raw hilliness and the label " +
+                "the current mutators would produce. Report disagreements with either value. It does NOT compare the temperature caches: it " +
                 "only counts tiles whose temperature cache is populated (jawa/world_cache_audit with " +
                 "includeTemps=true compares them). " +
                 "🔴 Tile caches `hillinessLabelCached`, `cachedMinTemp` and `cachedMaxTemp` " +
@@ -177,15 +177,14 @@ namespace JawaBench.BridgeTools
                 "still behaves as the old value, and every other read tool reports the raw " +
                 "one and looks clean. " +
                 "⚠️ HillinessLabel is NOT purely a cache: a TileMutatorDef carrying " +
-                "hillinessLabel overrides it by design, so a disagreement is only a defect " +
-                "when no mutator on that tile explains it. This reports which mutator " +
-                "supplied the label so the two cases can be told apart. " +
+                "hillinessLabel overrides it by design. The last explicit override determines the expected " +
+                "label. Its defName is returned, and the cache is stale if it differs from the expected label. " +
                 "Reads only; changes nothing, and reading does NOT populate the cache " +
                 "because it inspects the backing field by reflection.",
             ResultDescription =
                 "success, sweep, tilesTested, hillinessCachePopulated, disagreements (hilliness only), " +
                 "explainedByMutator, unexplainedStale, temperatureCachePopulated (a count, not a comparison), " +
-                "note, examples[] (tile, raw, cachedLabel, explainedBy, verdict).")]
+                "note, examples[] (tile, raw, cachedLabel, expectedLabel, expectedLabelMutator, explainedBy, verdict).")]
         public static async Task<object> TileCacheAudit(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -228,25 +227,23 @@ namespace JawaBench.BridgeTools
                     if (!hasCache) continue;           // never asked for, so nothing to be stale
                     populated++;
                     var cached = (Hilliness)boxed;
-                    if (cached == t.hilliness) continue;
+                    var expected = ExpectedHillinessLabel(t);
+                    bool stale = cached != expected;
+                    if (cached == t.hilliness && !stale) continue;
                     disagree++;
 
-                    // does a mutator on this tile legitimately supply that label?
-                    string byMutator = null;
-                    var st = t as SurfaceTile;
-                    if (st != null && st.mutatorsNullable != null)
-                        foreach (var m in st.mutatorsNullable)
-                            if (m != null && m.hillinessLabel == cached) { byMutator = m.defName; break; }
-
-                    if (byMutator != null) explained++; else unexplained++;
+                    var mutator = t.Mutators.LastOrDefault(m => m.hillinessLabel != Hilliness.Undefined);
+                    if (stale) unexplained++; else explained++;
                     if (rows.Count < Math.Max(1, limit))
                         rows.Add(new
                         {
                             tile = id,
                             raw = t.hilliness.ToString(),
                             cachedLabel = cached.ToString(),
-                            explainedBy = byMutator,
-                            verdict = byMutator != null ? "by design" : "STALE",
+                            expectedLabel = expected.ToString(),
+                            expectedLabelMutator = mutator?.defName,
+                            explainedBy = stale ? null : mutator?.defName,
+                            verdict = stale ? "STALE" : "by design",
                         });
                 }
 

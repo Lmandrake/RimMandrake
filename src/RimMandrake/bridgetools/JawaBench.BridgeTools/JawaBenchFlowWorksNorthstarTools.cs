@@ -117,7 +117,7 @@ namespace JawaBench.BridgeTools
                 "fluid is read off its own terrain and its capacity is that fluid's " +
                 "(LIQUID_BODY_FLUID_IDENTITY_1), never the map's ActiveFluid. classify=false is a pure read that never forms a " +
                 "body. The body is read back by walking every body's footprint, independently of the " +
-                "stock's private cell index; indexAgrees=false means the two disagree. A cell that is " +
+                "stock's private cell index. indexAgrees is false on disagreement and null when classify=false. A cell that is " +
                 "not natural liquid terrain returns classified=false, body=null (not a failure). " +
                 "cellCount is the footprint AS CLASSIFIED (receded cells stay in it); activeCellCount " +
                 "subtracts recededCount.",
@@ -165,7 +165,7 @@ namespace JawaBench.BridgeTools
 
                 bodies = FwBodies(comp, type, missing, out _);
                 object found = FwBodyContaining(bodies, c);
-                bool indexAgrees = !classify || ReferenceEquals(viaIndex, found);
+                bool? indexAgrees = classify ? (bool?)ReferenceEquals(viaIndex, found) : null;
                 FwActiveFluid(type, comp, missing, out string raw, out string effective);
                 if (missing.Count > 0)
                     return Fail("FlowWorks members not found by reflection: " + string.Join(", ", missing));

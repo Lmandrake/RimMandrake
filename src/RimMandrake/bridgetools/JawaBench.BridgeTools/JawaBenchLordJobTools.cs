@@ -281,7 +281,7 @@ namespace JawaBench.BridgeTools
                 "success, the Lord's index/loadID/faction/pawn count, jobBefore and jobAfter, " +
                 "toilBefore and toilAfter, graphToilCount, and per-pawn dutyBefore/dutyAfter " +
                 "with dutiesChanged. On a GotoToil failure: partiallyApplied true, and the " +
-                "group is in the NEW graph carrying OLD duties - say so, do not retry blindly.")]
+                "group is in the new graph and duty updates may be incomplete. Read the per-pawn duties before retrying.")]
         public static async Task<object> LordSetJob(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -510,7 +510,7 @@ namespace JawaBench.BridgeTools
                         success = false,
                         partiallyApplied = true,
                         message = "SetJob SUCCEEDED and Lord.GotoToil threw " + e.GetType().Name + ": " + e.Message +
-                                  ". The Lord is in the NEW graph with pawns still carrying duties from the OLD one. " +
+                                  ". The Lord is in the new graph and duty updates may be incomplete. " +
                                   "This is a real halfway state - do not read it as 'nothing happened'.",
                         lordIndex,
                         lordLoadID = lord.loadID,

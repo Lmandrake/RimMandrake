@@ -248,7 +248,7 @@ namespace JawaBench.BridgeTools
             string rect = null,
             [ToolParameter(Description = "Include rooms that are psychologically outdoors. Off by default - a 250x250 map is mostly one huge outdoor room and it drowns the answer.")]
             bool includeOutdoors = false,
-            [ToolParameter(Description = "Cap on distinct rooms returned. Default 40.")]
+            [ToolParameter(Description = "Positive cap on distinct rooms returned. Default 40.")]
             int limit = 40)
         {
             return await ctx.OnMain<object>(() =>
@@ -256,6 +256,7 @@ namespace JawaBench.BridgeTools
                 cancellationToken.ThrowIfCancellationRequested();
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
+                if (limit <= 0) return Fail("limit must be positive.");
 
                 var cells = new List<IntVec3>();
                 var size = map.Size;

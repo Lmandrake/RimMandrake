@@ -199,7 +199,7 @@ namespace JawaBench.BridgeTools
                 var rows = new List<object>();
 
                 bool completed = true;
-                foreach (int id in ids)
+                foreach (int id in ids.Distinct())
                 {
                     if (cancellationToken.IsCancellationRequested) { completed = false; break; }
                     if (id < 0 || id >= grid.TilesCount)

@@ -172,6 +172,8 @@ namespace JawaBench.BridgeTools
         /// </summary>
         private static void Prefix(MethodInfo method, IReadOnlyDictionary<string, object> arguments)
         {
+            Interlocked.Increment(ref Bound);
+
             // BRIDGE_TARGETS_HARDEN_STALE_AFTER_RELOAD: a caller that names the game/map its target came from is refused
             // HERE, before the tool is invoked, when that world is gone (load, new game, cull, map switch). Throwing from
             // this prefix is the same refusal path strict mode has always used. Only callers that pass the reserved keys
@@ -191,11 +193,6 @@ namespace JawaBench.BridgeTools
             {
                 if (method == null || arguments == null) return;
 
-                // Counted BEFORE the zero-argument early-out. `Bound` is reported as
-                // callsObserved ("calls observed at all"), and skipping the empty-
-                // dictionary case made it undercount every no-argument tool call -
-                // an instrument reporting a number it does not actually mean.
-                Interlocked.Increment(ref Bound);
                 if (arguments.Count == 0) return;
 
                 var declared = new HashSet<string>(

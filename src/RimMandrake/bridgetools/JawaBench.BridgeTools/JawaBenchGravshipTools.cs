@@ -217,6 +217,18 @@ namespace JawaBench.BridgeTools
             }, cancellationToken);
         }
 
+        private static string GravshipLaunchBlockedReason()
+        {
+            if (WorldComponent_GravshipController.CutsceneInProgress)
+                return "A gravship cutscene is already in progress.";
+            var ctrl = Find.GravshipController;
+            if (ctrl != null && ctrl.LandingAreaConfirmationInProgress)
+                return "A landing is awaiting confirmation - use the gravship landing tool first.";
+            if (ctrl != null && ctrl.IsGravshipTravelling)
+                return "The gravship is already travelling.";
+            return null;
+        }
+
         [Tool(
             "jawa/gravship_launch_check",
             Description =
@@ -239,7 +251,8 @@ namespace JawaBench.BridgeTools
             return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active.");
-                if (WorldComponent_GravshipController.CutsceneInProgress) return Fail("A gravship cutscene is in progress.");
+                var blocked = GravshipLaunchBlockedReason();
+                if (blocked != null) return Fail(blocked);
                 var engine = ResolveGravEngine(expectEngineId, out var err);
                 if (engine == null) return Fail(err);
                 var target = ResolveTargetTile(targetTile, layer, out var tileErr);
@@ -297,10 +310,8 @@ namespace JawaBench.BridgeTools
             return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active.");
-                var ctrl = Find.GravshipController;
-                if (WorldComponent_GravshipController.CutsceneInProgress) return Fail("A gravship cutscene is already in progress.");
-                if (ctrl != null && ctrl.IsGravshipTravelling) return Fail("The gravship is already travelling.");
-                if (ctrl != null && ctrl.LandingAreaConfirmationInProgress) return Fail("A landing is awaiting confirmation - jawa/gravship_land first.");
+                var blocked = GravshipLaunchBlockedReason();
+                if (blocked != null) return Fail(blocked);
                 var engine = ResolveGravEngine(expectEngineId, out var err);
                 if (engine == null) return Fail(err);
                 var target = ResolveTargetTile(targetTile, layer, out var tileErr);
