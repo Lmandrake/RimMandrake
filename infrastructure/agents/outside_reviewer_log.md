@@ -13678,3 +13678,11 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-24-ingame-visit-owed/boundary.md` whole beside `ops_watch.py` (`ingame_visit_owed`) and `selftest_ingame_visit_owed.py`. Verified `boundary_check.py` (14 of 14) and `style_door.py` (GREEN). Ran `selftest_ingame_visit_owed.py` under both seats (PASS in both). Confirmed `carry-wait-is-driven` matches `ops_watch.py` (`carry_waits` reads 0 `queued`; other visit and `visit_unfinished` still wait). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE walk-lineage-pushrace-signboards (3 files)   Sun Dec 13 23:14:09 PST 2026
+- files: design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md, design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read all three boundary pages whole beside `walk_stage.py`, `maturation_autonomy.py`, `walk_look.py`, and their selftests. Verified `boundary_check.py` (32/32, 19/19, 10/10) and `style_door.py` (GREEN). Ran `selftest_walk_stage.py`, `selftest_walk_look_gate.py`, and `selftest_walk_look.py` under both seats (all 6 runs passed). Confirmed `includePawns=True`, `BCG.export_lineage()`, `origin keeps moving` transient retry, and `RM_StationSign` brief exemption match their pages. Found no broken promise, test gap, wrong claim, or waste. Marked all three clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
