@@ -16,7 +16,10 @@ sees nothing (the trap that makes a byte grep read 0).
 import json
 import os
 import re
+import struct
 import sys
+
+from tool_metadata import user_strings_from_dll
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.join(HERE, "JawaBench.BridgeTools", "JawaBenchHealthCore.cs")
@@ -77,11 +80,14 @@ def preset_keys(src):
 
 def judge_dll(blob, keys):
     """-> (ok, text). The preset is ONE literal (C# folds the + chain), so the whole joined string must be present."""
-    whole = ";".join(keys).encode("utf-16-le")
+    try:
+        literals = set(user_strings_from_dll(blob))
+    except (ValueError, IndexError, struct.error) as exc:
+        return False, "could not read DLL user strings: %s" % exc
+    whole = ";".join(keys) in literals
     missing = [k for k in keys if k.encode("utf-16-le") not in blob]
     rep = "repTop".encode("utf-16-le") in blob
-    ok = not missing and whole in blob and rep
-    return ok, "keys=%d missing=%s wholePreset=%s repTop=%s" % (len(keys), missing, whole in blob, rep)
+    return whole and rep, "keys=%d missing=%s wholePreset=%s repTop=%s" % (len(keys), missing, whole, rep)
 
 
 def judge_live(profile, keys, cut=()):
@@ -98,6 +104,29 @@ def judge_live(profile, keys, cut=()):
         profile.get("preset"), len(timed), len(gss), len(pyr), missing, list(cut), profile.get("refused"))
 
 
+def _dll_fixture(*literals):
+    """A minimal PE32 metadata root with one #US stream."""
+    heap = bytearray(b"\0")
+    for value in literals:
+        entry = value.encode("utf-16-le") + b"\0"
+        length = len(entry)
+        heap.extend(bytes([length]) if length < 128 else struct.pack(">H", 0x8000 | length))
+        heap.extend(entry)
+    data = bytearray(0x220)
+    struct.pack_into("<I", data, 0x3C, 0x40)  # PE file offset
+    data[0x40:0x44] = b"PE\0\0"
+    struct.pack_into("<H", data, 0x46, 1)  # One section
+    struct.pack_into("<HH", data, 0x54, 0xE0, 0)  # Optional header size, flags
+    struct.pack_into("<H", data, 0x58, 0x10B)  # PE32
+    struct.pack_into("<II", data, 0x58 + 96 + 14 * 8, 0x2000, 0x48)  # CLI directory
+    struct.pack_into("<IIII", data, 0x58 + 0xE0 + 8, 0x400, 0x2000, 0x400, 0x180)
+    struct.pack_into("<II", data, 0x188, 0x2080, 0x20 + len(heap))  # CLI metadata directory
+    data[0x200:0x204] = b"BSJB"
+    struct.pack_into("<HII", data, 0x212, 1, 0x20, len(heap))
+    data[0x21C:0x220] = b"#US\0"
+    return bytes(data + heap)
+
+
 def self_test():
     keys = ["RimMandrake.FlowWorks.A:T", "RimMandrake.GimmeSomeSlack.B:T", "RimMandrake.Pyrelands.C:T"]
     good = {"preset": "own", "methods": [{"method": k} for k in keys], "refused": []}
@@ -105,9 +134,10 @@ def self_test():
     assert not judge_live(dict(good, methods=good["methods"][:2], refused=[keys[2]]), keys)[0]
     assert not judge_live(dict(good, preset=None), keys)[0]
     assert not judge_live(None, keys)[0]
-    blob = b"x" + ";".join(keys).encode("utf-16-le") + "repTop".encode("utf-16-le")
-    assert judge_dll(blob, keys)[0]
-    assert not judge_dll(blob.replace("repTop".encode("utf-16-le"), b""), keys)[0]
+    preset = ";".join(keys)
+    assert judge_dll(_dll_fixture(preset, "repTop"), keys)[0]
+    assert not judge_dll(_dll_fixture(preset + ";RimMandrake.Pyrelands.Extra:T", "repTop"), keys)[0]
+    assert not judge_dll(_dll_fixture(preset), keys)[0]
     assert not judge_dll(";".join(keys).encode(), keys)[0]  # ASCII is not what a .NET literal looks like
     gone = "RimMandrake.Pyrelands.Gone:T"
     assert live_keys(keys + [gone], {"RimMandrake.GimmeSomeSlack.B", "RimMandrake.Pyrelands.C"}) == (keys[1:], [gone])

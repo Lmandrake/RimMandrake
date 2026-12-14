@@ -175,6 +175,7 @@ namespace JawaBench.BridgeTools
                     var pol = JawaBenchCompanionSafety.PolicyNow();
                     if (!pol.AwarenessGenerationHook) return "refused: the " + pol.Name + " profile keeps the GeneratePawn hook off (it costs play speed)";
                     EnsureInstalled();
+                    if (GenerationHook.StartsWith("installed")) return null;
                     if (_harmony == null) return GenerationHook = "failed: no Harmony instance (" + InstallDetail + ")";
                     var m = AccessTools.Method(typeof(PawnGenerator), "GeneratePawn", new[] { typeof(PawnGenerationRequest) });
                     if (m == null) return GenerationHook = "failed: PawnGenerator.GeneratePawn(PawnGenerationRequest) not found";

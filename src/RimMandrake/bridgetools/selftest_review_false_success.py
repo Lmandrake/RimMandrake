@@ -208,6 +208,34 @@ class RoomAndClear(unittest.TestCase):
         self.assertIn('success = refusedCells.Count == 0,', body)
         self.assertIn('roof + floor every cell of the rect, the wall cells included', body)
 
+    def test_room_floor_covers_wall_cells(self):
+        from selftest_review_companion import run_csharp
+
+        body = tool("jawa/make_empty_room", "DebugGems1")
+        floor = body.split("int floored = 0;", 1)[1].split("return new", 1)[0]
+        run_csharp("""
+using System;
+using System.Collections.Generic;
+class Grid {
+    public readonly HashSet<(int x, int z)> Cells = new();
+    public void SetTerrain((int x, int z) c, object def) => Cells.Add(c);
+    public void SetRoof((int x, int z) c, object def) {}
+}
+class Program {
+    static void Main() {
+        var r = new List<(int x, int z)>();
+        for (int x = 0; x < 3; x++)
+            for (int z = 0; z < 3; z++) r.Add((x, z));
+        var map = (roofGrid: new Grid(), terrainGrid: new Grid());
+        object rDef = null, fDef = null;
+        int floored = 0;
+""" + floor + """
+        if (!map.terrainGrid.Cells.SetEquals(r))
+            throw new Exception("the room floor must include all eight wall-edge cells");
+    }
+}
+""")
+
     def test_clear_area_reads_back_what_is_gone(self):
         body = tool('jawa/clear_area', 'DebugGems1')
         self.assertIn('.Where(t => t.Destroyed)', body)

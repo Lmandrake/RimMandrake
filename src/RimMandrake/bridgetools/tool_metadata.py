@@ -65,14 +65,8 @@ def _read_compressed(data, off):
             (data[off + 2] << 8) | data[off + 3]), off + 4
 
 
-def tool_names_from_dll(path_or_bytes):
-    """Every `jawa/...` string that is the first fixed constructor argument
-    of a custom attribute in this DLL, read from the CustomAttribute table's
-    Value blob -- byte-length-exact, never a heuristic scan. Returns a set.
-    """
-    data = path_or_bytes if isinstance(path_or_bytes, (bytes, bytearray)) \
-        else open(path_or_bytes, "rb").read()
-
+def _metadata_streams(data):
+    """Return the file offset and size of each CLR metadata stream."""
     pe = struct.unpack_from('<I', data, 0x3C)[0]
     if data[pe:pe + 4] != b'PE\0\0':
         raise ValueError("not a PE image")
@@ -114,6 +108,33 @@ def tool_names_from_dll(path_or_bytes):
         name = data[p:e].decode('ascii')
         p = (e + 1 + 3) & ~3
         streams[name] = (md + off, size)
+    return streams
+
+
+def user_strings_from_dll(data):
+    """Yield complete UTF-16 strings from the CLR #US heap."""
+    start, size = _metadata_streams(data).get("#US", (0, 0))
+    end = start + size
+    cursor = start + 1  # Offset zero is reserved.
+    while cursor < end:
+        length, cursor = _read_compressed(data, cursor)
+        if length == 0:
+            break  # Heap alignment padding.
+        if cursor + length > min(end, len(data)) or length % 2 == 0:
+            raise ValueError("invalid #US entry length")
+        yield data[cursor:cursor + length - 1].decode("utf-16-le", errors="surrogatepass")
+        cursor += length  # The last byte is a metadata flag.
+
+
+def tool_names_from_dll(path_or_bytes):
+    """Every `jawa/...` string that is the first fixed constructor argument
+    of a custom attribute in this DLL, read from the CustomAttribute table's
+    Value blob -- byte-length-exact, never a heuristic scan. Returns a set.
+    """
+    data = path_or_bytes if isinstance(path_or_bytes, (bytes, bytearray)) \
+        else open(path_or_bytes, "rb").read()
+
+    streams = _metadata_streams(data)
 
     if "#~" not in streams:
         raise ValueError("no #~ tables stream (uncompressed #- metadata, "

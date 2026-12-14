@@ -26,8 +26,51 @@ else:
         fails.append("no getSettings.Invoke left (the first-time read must still create the settings)")
     if cached >= 0 and invoke >= 0 and cached > invoke:
         fails.append("reads the cache only after GetSettings was invoked")
-    if not re.search(r"\.GetType\(\)\s*!=\s*settingsType", body):   # Verse.Mod.GetSettings compares the exact type
-        fails.append("no exact-type test of the cached settings against settingsType")
+    before_invoke = body[:invoke] if invoke >= 0 else ""
+    if not re.search(r"if\s*\(cached != null && cached\.GetType\(\) != settingsType\)\s*\{\s*continue;", before_invoke):
+        fails.append("no early skip for a handle holding another settings type")
+if m and not fails:
+    from selftest_review_companion import run_csharp
+
+    run_csharp("""
+using System;
+using System.Reflection;
+using System.Collections.Generic;
+class ModSettings {}
+class OtherSettings : ModSettings { public OtherSettings() {} }
+class AerialSettings : ModSettings { public AerialSettings() {} }
+class Mod {
+    private ModSettings modSettings;
+    public int Calls;
+    public Mod(ModSettings cache) { modSettings = cache; }
+    public T GetSettings<T>() where T : ModSettings, new() {
+        Calls++;
+        if (modSettings == null) modSettings = new T();
+        return modSettings as T;
+    }
+}
+static class LoadedModManager {
+    public static List<Mod> ModHandles = new();
+}
+class Program {
+    private static object FindModSettingsInstance(Type settingsType) {
+""" + body + """
+    }
+    static void Main() {
+        var expected = new AerialSettings();
+        var empty = new Mod(null);
+        var other = new Mod(new OtherSettings());
+        var aerial = new Mod(expected);
+        LoadedModManager.ModHandles.AddRange(new[] { other, empty, aerial });
+        if (!ReferenceEquals(FindModSettingsInstance(typeof(AerialSettings)), expected) ||
+            empty.Calls != 0 || other.Calls != 0)
+            throw new Exception("the populated AerialSettings handle must win over the earlier empty one");
+        if (FindModSettingsInstance(typeof(ModSettings)) == null || empty.Calls != 1)
+            throw new Exception("an uncached class must still be created on the empty handle");
+    }
+}
+""")
+
 if fails:
     print("FAIL", *fails, sep="\n  ")
     sys.exit(1)

@@ -36,7 +36,7 @@ SAFETY: read-only except for spawning pawns, which needs a map. Nothing is
 destroyed and the game is never unpaused.
 """
 _RM_ROOT = __import__("pathlib").Path(__file__).resolve().parents[3]  # repo root, derived (not hardcoded)
-import sys, os, json, io, argparse, collections
+import sys, os, json, io, argparse, collections, math
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'Utils'))
@@ -224,15 +224,21 @@ def main(argv=None):
     note(r.get("success") is True, "room_get answered", (r.get("message") or "")[:70])
     roles = [q.get("role") for q in rooms]
     print("   roles: %s" % roles)
-    print("   temps: %s" % [round(q.get("temperature", 0), 1) for q in rooms])
+    def temperature(room):
+        value = room.get("temperature")
+        return value if type(value) in (int, float) and math.isfinite(value) else None
+
+    print("   temps: %s" % [round(t, 1) if t is not None else None for t in map(temperature, rooms)])
     want = {"Bedroom", "Barracks", "DiningRoom", "Storeroom"}
     note(len(rooms) >= 3, "criterion 1: at least three rooms", "%d found" % len(rooms))
     note(any(x in want for x in roles if x),
          "criterion 1: the game calls them house rooms",
          "matched %s" % sorted(set(roles) & want))
-    hot = [q for q in rooms if q.get("temperature", 0) > 32.0 and not q.get("isOutdoors")]
-    note(not hot, "criterion 2: every indoor room <= 32 C",
-         "over: %s" % [(q["id"], round(q["temperature"], 1)) for q in hot])
+    indoor = [(q.get("id"), temperature(q)) for q in rooms if not q.get("isOutdoors")]
+    missing_temps = [room_id for room_id, temp in indoor if temp is None]
+    hot = [(room_id, round(temp, 1)) for room_id, temp in indoor if temp is not None and temp > 32.0]
+    note(not missing_temps and not hot, "criterion 2: every indoor room <= 32 C",
+         "missing temperatures: %s, over: %s" % (missing_temps, hot))
     return done()
 
 

@@ -77,5 +77,30 @@ for name, reply, want in [
     print("%s %s -> %s" % ("ok  " if got == want else "FAIL", name, got))
     if got != want:
         bad.append(name)
+class Paused(Stub):
+    def call(self, tool, p, check=False):
+        if tool in ("jawa/fire_incident", "jawa/incident_schedule") and p.get("incidentDef") == "RaidEnemy":
+            raise RaidPausedError("PAUSED: " + tool)
+        return {}
+
+
+rows = {}
+def record_row(name, ok, detail):
+    rows[name] = "UNMEASURED" if ok is None else "PASS" if ok else "FAIL"
+    return ok
+
+
+ns.update(S=[Paused()], row=record_row, quicktest=lambda: True, playing=lambda: True,
+          tick=lambda: 0, step=lambda n: None, unhook=lambda owner: None,
+          SAVE="offline", time=types.SimpleNamespace(sleep=lambda _: None))
+calm_fns = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ("calm", "qs", "status", "things")]
+exec(compile(ast.Module(body=calm_fns, type_ignores=[]), PATH, "exec"), ns)
+ns["calm"]()
+for name in ("calm.injected_raid_is_held_and_logged", "calm.queued_raid_stays_in_the_queue",
+             "calm.allowed_raid_runs_and_is_named"):
+    if rows.get(name) != "UNMEASURED":
+        print("FAIL", name, rows.get(name))
+        bad.append(name)
+
 print("selftest_prove_three_tools_rows: %s" % ("FAIL" if bad else "PASS"))
 sys.exit(1 if bad else 0)

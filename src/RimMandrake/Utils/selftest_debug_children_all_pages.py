@@ -56,7 +56,9 @@ for wrapped in (False, True):
     b._call_one, sent = stub(wrapped)
     out = b.call("rimworld/list_debug_action_children", {"path": "Actions", "offset": 40})
     d, _ = C._reply_dict(out)
-    check("explicit-offset-one-page wrapped=%s" % wrapped, len(sent) == 1 and len(d["children"]) == 40, str(sent))
+    check("explicit-offset-one-page wrapped=%s" % wrapped,
+          sent == [{"path": "Actions", "offset": 40}]
+          and [c["label"] for c in d["children"]] == [k["label"] for k in KIDS[40:80]], str(sent))
 
 if fails:
     print("FAIL", *fails, sep="\n  ")

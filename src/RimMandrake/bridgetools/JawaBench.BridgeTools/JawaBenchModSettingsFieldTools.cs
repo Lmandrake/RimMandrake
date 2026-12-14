@@ -18,8 +18,8 @@
 // static-bool-only, JawaBenchDebugGems1.cs) to ANY type, ANY of
 // bool/int/float/double/string/enum, and BOTH static and instance fields
 // (static tried first since that's every currently-known real target;
-// instance falls back to Mod.GetSettings<T>() on the first loaded Mod
-// handle whose own assembly matches the settings type's assembly, since
+// instance prefers an exact cached settings class on an assembly-matched
+// Mod handle and uses Mod.GetSettings<T>() on an empty handle as a fallback, since
 // GetSettings<T>() logs an error and returns null if called against a mod
 // that already cached a DIFFERENT settings type - an assembly match avoids
 // that log spam rather than trying every mod handle blind).
@@ -109,6 +109,7 @@ namespace JawaBench.BridgeTools
             // red "attempted to read two different settings classes" (GimmeSomeSlack's assembly has two handles;
             // selftest_settings_handle_skips_other_class).
             FieldInfo cacheField = typeof(Mod).GetField("modSettings", BindingFlags.NonPublic | BindingFlags.Instance);
+            var emptyHandles = new List<Mod>();
             foreach (Mod mod in LoadedModManager.ModHandles)
             {
                 if (mod.GetType().Assembly != settingsType.Assembly)
@@ -120,6 +121,14 @@ namespace JawaBench.BridgeTools
                 {
                     continue;
                 }
+                if (cached != null)
+                {
+                    return cached;
+                }
+                emptyHandles.Add(mod);
+            }
+            foreach (Mod mod in emptyHandles)
+            {
                 try
                 {
                     object result = getSettings.Invoke(mod, null);
@@ -130,10 +139,7 @@ namespace JawaBench.BridgeTools
                 }
                 catch
                 {
-                    // This mod handle already cached a different settings type
-                    // (Mod.GetSettings<T>() logs and returns null in that case) -
-                    // try the next assembly-matched handle rather than surface
-                    // a misleading error for a mod we were only guessing at.
+                    // This handle could not initialize the settings. Try the next empty handle.
                 }
             }
             return null;

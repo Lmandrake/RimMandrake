@@ -39,10 +39,21 @@ for fname, head, lease in SITES:
         print("FAIL %s: method %s not found" % (fname, head))
         bad.append(fname)
         continue
-    li, pi = b.find(lease), b.find("CurrentPolicy.WildSpawnerBlock")
+    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", b, flags=re.S)
+    guard = re.search(r"if\s*\(\s*!" + re.escape(lease)
+                      + r"Current\.Game,\s*(?:now|JawaBenchTpsWatchdog\.Now)\)\s*\)\s*return "
+                      + ("true;" if lease == "Wild.Active(" else "false;"), code)
+    li = guard.start() if guard else -1
+    pi = code.find("CurrentPolicy.WildSpawnerBlock")
     ok = li >= 0 and pi >= 0 and li < pi
     print("%s %s: lease check at %d, profile check at %d" % ("ok  " if ok else "FAIL", fname, li, pi))
     if not ok:
         bad.append(fname)
+awareness = open(os.path.join(CS, "JawaBenchAwareness.cs"), encoding="utf-8").read()
+arm = body(awareness, r"internal static string EnsureGenerationHook\(string by\)")
+if not arm or not re.search(r'EnsureInstalled\(\);\s*if \(GenerationHook\.StartsWith\("installed"\)\) return null;', arm):
+    print("FAIL: an arm that triggers the early install must return before patching GeneratePawn again")
+    bad.append("early install during arm")
+
 print("selftest_calm_release_reason_order: %s" % ("FAIL" if bad else "PASS"))
 sys.exit(1 if bad else 0)

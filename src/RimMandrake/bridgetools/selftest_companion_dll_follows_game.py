@@ -19,17 +19,60 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 
 PROBE = r"""
-import json, os, sys
+import builtins, contextlib, io, json, os, sys
+from types import SimpleNamespace
+from unittest.mock import patch
 sys.path.insert(0, %(utils)r); sys.path.insert(0, %(here)r)
 import game_paths
 out = {"game_dir": game_paths.GAME_DIR, "steam_dir": game_paths.A_GAME_DIR,
        "companion": getattr(game_paths, "COMPANION_DLL", None)}
-import prove_new_tools
-out["prove_new_tools"] = prove_new_tools.GAME_DLL
-import own_preset_check
-out["own_preset_check"] = own_preset_check.GAME_DLL
-import prove_stat_and_room
-out["prove_stat_and_room"] = getattr(prove_stat_and_room, "GAME_DLL", None)
+names = ["jawa/pawn_stats", "jawa/room_get", "jawa/thing_stats"]
+class Bridge:
+    def __init__(self, **kwargs):
+        pass
+
+    def connect(self):
+        pass
+
+    def list_tools(self):
+        return [{"name": name} for name in names]
+
+class Session:
+    def __enter__(self):
+        self._rb = Bridge()
+        return self
+
+    def __exit__(self, *exc):
+        pass
+
+reads = []
+real_open = builtins.open
+
+def open_probe(path, mode="r", *args, **kwargs):
+    if isinstance(path, (str, os.PathLike)) and os.path.basename(path) == "JawaBench.BridgeTools.dll":
+        if "artifacts" in os.path.normpath(path).split(os.sep):
+            raise FileNotFoundError(path)
+        reads.append(os.fspath(path))
+        return io.BytesIO(" ".join(names).encode())
+    return real_open(path, mode, *args, **kwargs)
+
+fake_bridge = SimpleNamespace(RimBridge=Bridge, resolve_endpoint=lambda: ("offline", 1, "token"))
+fake_build = SimpleNamespace(tool_surface=lambda _: names)
+sink = io.TextIOWrapper(io.BytesIO())
+with patch("builtins.open", open_probe), contextlib.redirect_stdout(sink):
+    import prove_new_tools
+    with patch.dict(sys.modules, {"core": SimpleNamespace(Session=Session)}):
+        prove_new_tools.main(["--census"])
+    out["prove_new_tools"] = reads[:]
+    reads.clear()
+    import own_preset_check
+    own_preset_check.main(["--dll"])
+    out["own_preset_check"] = reads[:]
+    reads.clear()
+    import prove_stat_and_room
+    with patch.object(prove_stat_and_room, "rc", fake_bridge), patch.dict(sys.modules, {"build": fake_build}):
+        prove_stat_and_room.main(["--census"])
+    out["prove_stat_and_room"] = reads[:]
 print("PROBE" + json.dumps(out))
 """
 
@@ -53,7 +96,7 @@ def main():
         print("FAIL: game_paths.COMPANION_DLL is %r, want %r" % (r["companion"], want))
         bad += 1
     for k in ("prove_new_tools", "own_preset_check", "prove_stat_and_room"):
-        if norm(r[k]) != norm(want):
+        if [norm(path) for path in r[k]] != [norm(want)]:
             print("FAIL: %s reads %r, not the named game's copy %r" % (k, r[k], want))
             bad += 1
         else:
