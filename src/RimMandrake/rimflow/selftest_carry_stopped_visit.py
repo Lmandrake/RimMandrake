@@ -557,6 +557,12 @@ def t_a_first_driver_that_had_no_game_is_a_system_failure():
           "a-first-driver-that-had-no-game-is-a-system-failure: the relaunch takes the ended entry's place on the "
           "same item, spends no try and no kill try (%s)" % {k: entry.get(k) for k in (
               "item", "tries", "no_game_before", "killed_before")})
+    spend_facts = ek_facts(one, box_runs={MD.M.COL["in_game"]: {EK_U: 900_000}},
+                           run_tokens={unit: 100_000})
+    counted, void = MD.stage_spent(spend_facts, "in_game", s["ingame_auto"], s, both=True)
+    check((counted, void) == (100_000, 900_000),
+          "a-first-driver-that-had-no-game-is-a-system-failure: only the retry's spend counts toward the stage "
+          "ceiling (%s counted, %s void)" % (counted, void))
     go, row, _ = ek_decide(ek_facts(dict(one, returned=False)))
     check(go is False and row.get("decision") == "launch_retry" and not row.get("need"),
           "a-first-driver-that-had-no-game-is-a-system-failure: an ended driver whose clone is not back waits for its "

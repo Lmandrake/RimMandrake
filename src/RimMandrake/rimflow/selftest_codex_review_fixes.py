@@ -351,6 +351,9 @@ def headings():  # RIMMANDRAKE_KEY_REPEATED_SHEET_HEADINGS_SECOND_HID_FIRST
 @case
 def signexpect():  # RIMMANDRAKE_SIGN_ONLY_THE_JUDGED_TREE_HASH
     d = concept(tempfile.mkdtemp(dir=TMP), "G", {"tree.json": {"leaves": [], "title": "B"}})
+    path = os.path.join(d, "tree.json")
+    with open(path, "rb") as f:
+        unsigned = f.read()
     old = os.environ.get("RM_ROLE_UNIT")
     os.environ["RM_ROLE_UNIT"] = "rm-coverage-judge-1"
     try:
@@ -364,6 +367,8 @@ def signexpect():  # RIMMANDRAKE_SIGN_ONLY_THE_JUDGED_TREE_HASH
             os.environ["RM_ROLE_UNIT"] = old
     check(any("not the tree the judge read" in e for e in errs), "signexpect: a tree whose hash is not the judged one is "
           "refused (%s)" % errs)
+    with open(path, "rb") as f:
+        check(f.read() == unsigned, "signexpect: refusal leaves tree.json unsigned and unchanged")
 
 
 ITEM = "SOME_ITEM_TO_BUILD"
