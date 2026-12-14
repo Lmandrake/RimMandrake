@@ -852,8 +852,37 @@ def _reader(launch, model, effort, limit, rooms):
     return read
 
 
+# How long a look whose captures are on disk waits for a judge route that the router withholds for a cause that ends by
+# itself (judge_beside.RouteWait: a machine at its load line, no free slot), and how often it asks again. The danger the
+# limit guards: the look's unit holds a game while it waits, and a RouteWait can also be a hold or a ./pipe stop, which
+# no wait ends. Evidence that the wait is worth a game's time: FlowWorks, 2026-12-14 5:26 AM PST, waited 52 min for a
+# game, staged and captured 15 min on ArchSmall, then read COULD NOT LOOK at once because Archmagi stood 0.15 over its
+# line of 17.5 and SteveDesktop had no free slot; the captures were thrown away and the mod queued for a game again.
+ROUTE_WAIT_S = 1800
+ROUTE_ASK_S = 60
+
+
+def _route_with_room(route, mod, model, route_wait=None):
+    """-> (the route, seconds waited). Asks `route` again while it raises judge_beside.RouteWait, up to ROUTE_WAIT_S
+    (`route_wait`: {"limit_s", "step_s", "sleep", "clock"} for a test); then the last RouteWait goes up, with the time
+    waited in its text. Any other refusal goes up at once: it never ends by itself."""
+    import judge_beside as JB
+    w = dict(route_wait or {})
+    limit, step = w.get("limit_s", ROUTE_WAIT_S), w.get("step_s", ROUTE_ASK_S)
+    sleep, clock = w.get("sleep", time.sleep), w.get("clock", time.monotonic)
+    t0 = clock()
+    while True:
+        try:
+            return route(mod, model=model), int(clock() - t0)
+        except JB.RouteWait as e:
+            waited = clock() - t0
+            if waited + step > limit:
+                raise JB.RouteWait("%s (asked again for %d s, the limit ROUTE_WAIT_S is %d s)" % (e, waited, limit))
+            sleep(step)
+
+
 def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None, passes=None, reader=None,
-          last=False):
+          last=False, route_wait=None):
     """Judge the walk's captures in `folder` in `passes` (default: the store's walk_look.passes) independent passes:
     each station cut into crops once, one cold judge per part of at most PART_CROPS crops and per pass, each in a room
     that holds only that part's pictures; the passes' faults grouped into defects with the last landed look of `mod`
@@ -889,7 +918,7 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
                    why="no tile picture on disk")
         return _finish(folder, rec, doc)
     try:
-        routed = route(mod, model=model)
+        routed, rec["route_waited_s"] = _route_with_room(route, mod, model, route_wait)
     except Exception as e:  # noqa: BLE001 - a route that cannot be had is COULD NOT LOOK, named
         rec["why"] = "no judge route: %s" % e
         return _finish(folder, rec, doc)

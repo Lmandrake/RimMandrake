@@ -299,6 +299,61 @@ def t_the_bridge_phase_takes_the_close_tiles():
               "res=%s line=%r asked=%s" % ({k: res.get(k) for k in ("ok", "step", "why", "tiles")}, line, asked))
 
 
+def t_a_route_withheld_for_room_is_asked_again():
+    """A machine at its load line or a full slot count ends by itself: the look, whose captures are on disk, asks the
+    router again and judges; a refusal that never ends by itself, and a wait past the limit, read COULD NOT LOOK."""
+    import judge_beside as JB
+
+    def judge(spec, text, resume=None):
+        return {"returncode": 0, "text": "", "session": "s"}
+
+    def fake_wait(limit=1800):
+        now, slept = [0.0], []
+
+        def sleep(s):
+            slept.append(s)
+            now[0] += s
+        return {"limit_s": limit, "step_s": 60, "sleep": sleep, "clock": lambda: now[0]}, slept
+
+    with tempfile.TemporaryDirectory() as d:
+        _folder(d)
+        asked = []
+
+        def opens_third(*_a, **_kw):
+            asked.append(1)
+            if len(asked) < 3:
+                raise JB.RouteWait("Archmagi: 1.26 per CPU is at or over the machine's line")
+            return _route()
+        w, slept = fake_wait()
+        rec = WL.judge(d, mod="M", launch=judge, route=opens_third, workers=1, passes=1, last=None, route_wait=w)
+        check("a route withheld for room is asked again, and the look goes on to judge",
+              len(asked) == 3 and slept == [60, 60] and rec.get("route_waited_s") == 120
+              and "no judge route" not in str(rec.get("why")), str((len(asked), slept, rec.get("why"))))
+    with tempfile.TemporaryDirectory() as d:
+        _folder(d)
+        asked = []
+
+        def never(*_a, **_kw):
+            asked.append(1)
+            raise JB.RouteWait("no free Claude slots")
+        w, slept = fake_wait(limit=180)
+        rec = WL.judge(d, mod="M", launch=judge, route=never, workers=1, passes=1, last=None, route_wait=w)
+        check("a route withheld past the limit reads COULD NOT LOOK and names the wait",
+              rec["state"] == WL.COULD_NOT_LOOK and "no free Claude slots" in rec["why"] and "ROUTE_WAIT_S" in rec["why"]
+              and sum(slept) <= 180 and len(asked) == len(slept) + 1, str((rec["state"], rec["why"], slept)))
+    with tempfile.TemporaryDirectory() as d:
+        _folder(d)
+        asked = []
+
+        def fault(*_a, **_kw):
+            asked.append(1)
+            raise JB.Refused("refused: unknown model x")
+        w, slept = fake_wait()
+        rec = WL.judge(d, mod="M", launch=judge, route=fault, workers=1, passes=1, last=None, route_wait=w)
+        check("a refusal that never ends by itself is not waited for",
+              rec["state"] == WL.COULD_NOT_LOOK and len(asked) == 1 and slept == [], str((rec["state"], asked, slept)))
+
+
 def t_an_absent_capture_is_a_staging_fault():
     with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
         doc = _folder(d, drop=("t01_x28_z30",))
@@ -1271,7 +1326,7 @@ def t_the_brief_names_run_three_base_game_looks():
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
-             t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
+             t_a_route_withheld_for_room_is_asked_again, t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
              t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
              t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
              t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws,

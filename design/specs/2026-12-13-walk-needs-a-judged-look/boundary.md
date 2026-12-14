@@ -98,6 +98,13 @@ and the READY decision with a fake judge process and real small capture pictures
   look that could not finish prints `NOT READY ... look: COULD NOT LOOK: <why>` and exits 2. The launch guard stays on
   for a walk that is not READY. `--stage-only` stages with no look and prints `STAGED`, never READY: only the
   stager's own live acceptance (`walk_stage.py accept`, which reads that no model ran) uses it.
+- **a-route-withheld-for-room-is-asked-again.** The look's captures are on disk before it asks for a judge route. When
+  the router withholds the route for a cause that ends by itself (`judge_beside.RouteWait`: a machine at its load line,
+  no free slot), the look asks again each `ROUTE_ASK_S` up to `ROUTE_WAIT_S` and then judges; past the limit, or on a
+  refusal that never ends by itself, it reads COULD NOT LOOK with the cause and the time waited. The limit guards the
+  game that the look's unit holds while it waits. Evidence: FlowWorks, 2026-12-14, staged 15 min on ArchSmall after a
+  52 min wait for a game and read COULD NOT LOOK at once, with Archmagi 0.15 over its line. Test:
+  `selftest_walk_look.py::t_a_route_withheld_for_room_is_asked_again`.
 - **the-look-runs-under-the-walk-hold.** The look needs no game and no entry in `judge_look_scenes.json`; it is routed
   as an offline judge (`judge_beside.look_route`, kind `walk_look`), so `pipe off game:<g>` for the user's walk does not
   refuse it.
