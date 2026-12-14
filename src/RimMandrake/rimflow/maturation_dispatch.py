@@ -4880,7 +4880,7 @@ def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=
                     _GN.show(game), "--keep-guard", "--out", out], cwd=clone, capture_output=True, text=True,
                    stdin=subprocess.DEVNULL)    # bounded by the unit's RuntimeMaxSec
         lines = [ln for ln in (r.stdout or "").strip().splitlines() if ln.strip()]
-        last = lines[-1] if lines else (r.stderr or "").strip()[-400:]
+        last = lines[-1] if lines else (r.stderr or "").strip()
         if r.returncode == 75:
             res.update(state="wait", text="the game was taken before the walk stager's lock: %s" % last)
         else:

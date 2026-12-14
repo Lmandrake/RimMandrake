@@ -8279,7 +8279,7 @@ def walk_look_build(root, mod, rev="HEAD"):
     except (OSError, subprocess.SubprocessError) as e:
         return None, "git ls-tree %s could not be read (%s: %s)" % (rev, type(e).__name__, e)
     if r.returncode:
-        return None, "git ls-tree %s exit %d: %s" % (rev, r.returncode, (r.stderr or "").strip()[:200])
+        return None, "git ls-tree %s exit %d: %s" % (rev, r.returncode, (r.stderr or "").strip())
     lines = []
     for ln in (r.stdout or "").splitlines():
         meta, _, path = ln.partition("\t")
