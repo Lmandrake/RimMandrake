@@ -723,6 +723,56 @@ def t_an_unfixed_look_gets_its_fix_run_before_a_new_look():
           "gets its look", ended.get("aut") == "autowalklook", ended)
 
 
+def t_a_fix_run_that_landed_no_fix_is_run_again_not_looked_at():
+    """FlowWorks, 2026-12-14 7:48 AM PST: the fix run of the look of 6:51 AM (123 defects) ended in 71 s with a runner
+    error ([Errno 7] Argument list too long: agy); an art commit of another ticket had changed the build meanwhile, and
+    the tick read the errored end as a landed fix and started a new look on Steve3 at 7:56 AM."""
+    root = fixture("fix_unlanded", stage="his_walk")
+    lines = ["station 1: tile s01_t00: a cut cord end beside the lamp"]
+    record(root, "NOT READY", lines=lines)
+    commit(root, "the look")
+    key = route(root, stage="his_walk").get("steward_key")
+    put(root, "design/concepts/%s/version/walk_stage.json" % MOD, dict(CONFIG, note="another ticket's commit"))
+    commit(root, "a change of the build that is not the fix")
+    cfg = {"max_live": 2, "launch_tries": 3, "steward_cap_tokens": 1000, "fix_cap_tokens": 1000}
+
+    def at(end, tries=1, same=False):
+        s = {"steward": {key: {"item": "FIX_ITEM", "unit": "rm-gemini-job-1", "whole_job": True, "failed": None,
+                               "tries": tries, "filed": True}}}
+        f = {"live_units": [], "whole_live": [], "whole_queued": [],
+             "whole_by_item": {"FIX_ITEM": dict({"item": "FIX_ITEM", "state": "whole_returned"}, **end)}}
+        row = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
+        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
+            A._route(same or root, {}, s, f, row, VER, lambda m: None, lambda m: True, lambda *a, **k: [],
+                     fx_walk_owed=lambda r, m: {"owed": {}, "why": []})
+        gate = A._gate(cfg, s, row, 0, VER, live=[], f=f, root=root) if row.get("aut") == "steward" else None
+        return row, gate
+    for name, end in (("a runner error", {"outcome": "error", "why": "[Errno 7] Argument list too long: agy"}),
+                      ("a void", {"outcome": "void", "why": "its unit is gone with no result"}),
+                      ("a start that never came", {"outcome": "void", "never_started": True, "why": "handed back"})):
+        row, gate = at(end)
+        check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: a fix run that ended with %s starts no look; "
+              "the fix run of the look's own build goes again" % name,
+              row.get("aut") == "steward" and row.get("steward_key") == key and gate and gate[0]
+              and (row.get("retry_of") or {}).get("item") == "FIX_ITEM", (row, gate))
+    row, gate = at({"outcome": "error", "why": "[Errno 7] Argument list too long: agy"}, tries=3)
+    check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: the same fault again and again stops for the "
+          "Conductor under launch_tries, its cause in the line, and still starts no look",
+          row.get("aut") == "steward" and gate and not gate[0] and gate[1][0] == "steward_spent"
+          and "Argument list too long" in gate[1][1] and "clear" in gate[1][1], (row, gate))
+    row, gate = at({"outcome": "done", "why": "landed"})
+    check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: a fix run that returned done on a changed build "
+          "gets the look", row.get("aut") == "autowalklook", row)
+    root2 = fixture("fix_nothing", stage="his_walk")
+    record(root2, "NOT READY", lines=lines)
+    commit(root2, "the look")
+    row, gate = at({"outcome": "done", "why": "returned, committed nothing"}, same=root2)
+    check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: a fix run that returned with no commit that "
+          "changes the mod since the look's build goes again; the same build gets no second look",
+          row.get("aut") == "steward" and row.get("steward_key") == key and gate and gate[0]
+          and (row.get("retry_of") or {}).get("item") == "FIX_ITEM", (row, gate))
+
+
 def t_a_failed_look_is_tried_again_on_changed_pipeline_code():
     root = fixture("code_retry", stage="his_walk")
     bn = M.walk_look_build(root, MOD)[0]
@@ -1222,6 +1272,7 @@ def main():
              t_a_visit_never_takes_the_game_of_a_starting_walk_look,
              t_a_not_ready_look_sends_its_faults_to_the_builder,
              t_no_second_look_while_the_fix_run_of_the_look_is_live, t_an_unfixed_look_gets_its_fix_run_before_a_new_look,
+             t_a_fix_run_that_landed_no_fix_is_run_again_not_looked_at,
              t_a_failed_look_is_tried_again_on_changed_pipeline_code,
              t_a_push_race_refusal_on_the_walk_look_retries, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,

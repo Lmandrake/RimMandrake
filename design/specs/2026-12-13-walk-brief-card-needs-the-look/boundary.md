@@ -107,7 +107,17 @@ is named at the end of this section.
   changes the build, and a look then can only find the same faults (FlowWorks, 2026-12-13 10:15 PM PST: a second look
   on Steve2 on build 13792a4b, changed only by another run's walk-config commit 31416c8227, while the fix run
   `rm-gemini-job-eebdd40b…` of the first look ran). A fix run that ended with no change of the build starts no look:
-  the record is NOT READY on the build of now, so the row is the faults' steward key, which the gate reads spent.
+  the record is NOT READY on the build of now, so the row is the faults' steward key (see the next promise).
+- **a-fix-run-that-landed-no-fix-is-run-again-not-looked-at.** A fix run of a NOT READY look that ended with no
+  landed fix starts no look: its launch failed, its whole job ended with a runner error, a void or a kill or never
+  started, or the build of now is still the look's build (no commit changed the mod). The row is the fix run of the
+  look's own build again (`fix_unlanded`); the gate runs it again under `launch_tries` and then reads it
+  `steward_spent`, the cause in the line, for the Conductor. Danger of the bound: a fix run that fails the same way
+  spends a run each tick. Evidence: FlowWorks, 2026-12-14: the fix run of the look of 6:51 AM (123 defects) ended at
+  7:48 AM on "[Errno 7] Argument list too long: agy"; an art commit of another ticket (8b907e5859) had changed the
+  build, and the tick started a look of it on Steve3 at 7:56 AM. Not covered: a fix run that returned done and
+  committed nothing while another ticket changed the build reads as landed. Test:
+  `selftest_walk_look_gate.py::t_a_fix_run_that_landed_no_fix_is_run_again_not_looked_at`.
 - **an-unfixed-look-gets-its-fix-run-before-a-new-look.** A NOT READY look whose build is no longer the build of now,
   and whose fix run was never booked (no unit, item or landing in its `walk_look_faults` steward entry), gets that fix
   run, keyed on the look's own build; the tick starts no look. A look runs 30 to 40 minutes and commits of other

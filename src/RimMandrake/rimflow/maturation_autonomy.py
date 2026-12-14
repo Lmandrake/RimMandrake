@@ -2260,6 +2260,33 @@ def _faults_run_booked(s, rec, lines):
                for k, x in (s or {}).get("steward", {}).items())
 
 
+# the ends of a whole job that ran no fix to its end (gemini_lane's receipt states, the lane's void and kill)
+UNLANDED_ENDS = ("error", "void", "killed", "stalled", "hang guard", "failed")
+
+
+def _faults_run_unlanded(s, f, rec, lines, same_build):
+    """-> why, when the booked fix run of a NOT READY look ended and landed no fix; else None (none booked, or one that
+    returned on a build the look did not see). Not landed: its launch failed; its whole job ended with a runner error,
+    a void or a kill, or never started (whole_by_item); or (same_build) the build of now is still the look's build, so
+    no commit changed the mod since the look. Call it only when no fix run of the look is live (_faults_run_live)."""
+    suffix = "|walk_look_faults|%s" % _h([rec.get("build")] + list(lines))
+    for k, x in sorted((s or {}).get("steward", {}).items()):
+        if not (k.endswith(suffix) and isinstance(x, dict) and (x.get("unit") or x.get("item"))):
+            continue
+        run = x.get("unit") or x.get("item")
+        if x.get("failed") and not x.get("unit"):
+            return "its launch failed: %s" % x["failed"]
+        wj = ((f or {}).get("whole_by_item") or {}).get(x.get("item")) if x.get("item") else None
+        out = str((wj or {}).get("outcome") or "").strip().lower() if isinstance(wj, dict) else ""
+        if isinstance(wj, dict) and wj.get("state") == "whole_returned" and (wj.get("never_started")
+                                                                             or out in UNLANDED_ENDS):
+            return "its run %s ended %s: %s" % (run, "before it started" if wj.get("never_started") else out,
+                                                str(wj.get("why") or "no cause written")[:300])  # cut-ok: a reason line
+        if same_build:
+            return "its run %s ended and no commit changed the mod since the look's build" % run
+    return None
+
+
 def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
     """At the Walk brief stage (its card's exit) and at his_walk: -> True when the walk look decides the row. A READY
     record on the build of now decides nothing (False). A NOT READY record on the build of now is one steward run on its
@@ -2296,6 +2323,10 @@ def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
                                      "lines": "\n".join("- %s" % x for x in lines)})
         return True
     if wl.get("state") == "NOT READY" and rec.get("build") == bn:
+        unlanded = s is not None and not s.get("walk_look_unit") and _faults_run_unlanded(
+            s, f, rec, wl.get("lines") or [], True)
+        if unlanded:        # the gate runs it again under launch_tries, then stops for the Conductor (_gate)
+            row["fix_unlanded"] = unlanded
         return fix_run(bn, "the build of now")
     if wl.get("state") == "NOT READY" and rec.get("build"):
         who, unread = _faults_run_live(s, f, rec, wl.get("lines") or [])
@@ -2313,6 +2344,16 @@ def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
             # queue for a game). The faults are still there: the fix run goes first, keyed on the look's own build.
             return fix_run(rec["build"], "build %s, and no fix run of that look was ever booked (the commits since "
                            "are not its fix)" % str(rec["build"])[:12])
+        unlanded = s is not None and not s.get("walk_look_unit") and _faults_run_unlanded(
+            s, f, rec, wl.get("lines") or [], False)
+        if unlanded:
+            # A fix run that ended with an error is no landed fix (FlowWorks, 2026-12-14: the fix run of the look of
+            # 6:51 AM ended at 7:48 AM on "[Errno 7] Argument list too long: agy", an art commit of another ticket had
+            # changed the build, and the tick started a look of it on Steve3 at 7:56 AM that could find only the same
+            # 123 defects). The fix run goes again, keyed on the look's own build; the gate bounds it (_gate).
+            row["fix_unlanded"] = unlanded
+            return fix_run(rec["build"], "build %s, and its fix run landed no fix (%s)" % (
+                str(rec["build"])[:12], unlanded))
     row.update(aut="autowalklook", decision="autowalklook", need=None, walk_look_build=bn,
                steward_key="%s|%s|autowalklook|%s" % (ver, stage, bn),
                why="%s; the pipeline stages the walk on a free game and a fresh judge looks at every station "
@@ -2939,6 +2980,15 @@ def _gate(cfg, s, row, live_total, ver, live=None, f=None, root=None, fx=None):
         # landed); before this the Conductor cleared it by hand (maturation_dispatch.code_changed)
         if never_started_wj:
             row["retry_of"] = dict(x, tries=int(x.get("tries") or 0), never_started=True)
+        elif row.get("fix_unlanded") and not x.get("failed"):
+            # the fix run of a walk look that ended with no landed fix (walk_look_route): run again under launch_tries.
+            # Danger: a fix run that fails the same way spends a run each tick; at the limit it stops for the Conductor
+            if not tries_left(cfg, row["mod"], tries):
+                return False, ("steward_spent", "the fix run %s of the walk look ended %d time(s) with no landed fix, "
+                               "the last: %s; no look starts on a build its fix never reached. Un-pause: "
+                               "`maturation_dispatch.py clear %s --why ...` after reading it" % (
+                                   x.get("item") or x.get("unit"), tries, row["fix_unlanded"], row["mod"]))
+            row["retry_of"] = dict(x, tries=tries)
         elif not _retriable(x, cfg, row["mod"]):
             what = ("failed to launch %d times on a transient fault, the last: %s" % (tries, x["failed"])
                     if x.get("failed") and transient(x["failed"]) else "failed to launch: %s" % x["failed"]
