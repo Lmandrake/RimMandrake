@@ -1220,10 +1220,15 @@ def t_entry_that_names_its_own_file_is_read_whole():
         ok("entry-names-its-own-file: an edit of the script's own blasts() sends it back (state %s, want touched; "
            "1 case)" % res["rows"]["sc_flash"]["state"], res["rows"]["sc_flash"]["state"] == "touched", res["rows"])
         tr.edit(helper, "return 3", "return 4")
-        tr.commit("edit an unrelated helper function")
+        sibling_edit = tr.commit("edit an unrelated helper function")
         res = relate(tr, all_rows(script_edit, tests), tests)
         ok("entry-names-its-own-file: an unrelated function in a declared helper leaves the row untouched",
            res["rows"]["sc_flash"]["state"] == "untouched", res["rows"])
+        tr.edit(helper, "return 1", "return 2")
+        tr.commit("edit the helper function called by blasts")
+        res = relate(tr, all_rows(sibling_edit, tests), tests)
+        ok("entry-names-its-own-file: a helper called by the script sends the check back",
+           res["rows"]["sc_flash"]["state"] == "touched", res["rows"])
     finally:
         tr.close()
 
