@@ -91,8 +91,29 @@ def t_a_pending_restart_is_not_drift():
        "conf set, a drive still on the old size: pending the next WSL start, by name, and not a failure: %s" % (st,))
     st = G.drive_state(None, {"/mnt/c": 65536})
     ok(st[0].startswith("MISSING") and st[1] == 1, "the conf does not carry it: a failure that install repairs: %s" % (st,))
+    st = G.drive_state(65536, {"/mnt/c": 65536})
+    ok(st[0].startswith("MISSING") and st[1] == 1, "a conf carrying another msize is MISSING, not PENDING: %s" % (st,))
     st = G.drive_state(32768, None)
     ok(st[0].startswith("UNREAD") and st[1] == 0, "a mount table that cannot be read is said so: %s" % (st,))
+    script = str(Path(__file__).resolve().with_name("order7_guard.py"))
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td) / "proc"
+        fake_proc(root, G.targets())
+        (root / "mounts").write_text(MOUNTS_64)
+        wslconf = Path(td) / "wsl.conf"
+        env = dict(os.environ, RM_ORDER7_PROC=str(root), RM_ORDER7_WSLCONF=str(wslconf))
+        wslconf.write_text(CONF_NOW)
+        r = subprocess.run([sys.executable, script, "status"], env=env, capture_output=True, text=True, timeout=30)
+        ok(r.returncode == 1 and "drives MISSING:" in r.stdout,
+           "status exits 1 when sysctls are OK but conf lacks msize=32768: rc=%d %r" % (r.returncode, r.stdout))
+        wslconf.write_text(G.conf_with_msize(CONF_NOW))
+        r = subprocess.run([sys.executable, script, "status"], env=env, capture_output=True, text=True, timeout=30)
+        ok(r.returncode == 0 and "drives PENDING:" in r.stdout and "/mnt/c" in r.stdout,
+           "status exits 0 when conf carries msize=32768 and drives wait for restart: rc=%d %r" % (r.returncode, r.stdout))
+        (root / "mounts").write_text(MOUNTS_64.replace("msize=65536", "msize=32768"))
+        r = subprocess.run([sys.executable, script, "status"], env=env, capture_output=True, text=True, timeout=30)
+        ok(r.returncode == 0 and "drives OK\n" in r.stdout,
+           "status exits 0 with drives OK once every drive is on msize=32768: rc=%d %r" % (r.returncode, r.stdout))
 
 
 def t_order_four_refusals_are_counted():
