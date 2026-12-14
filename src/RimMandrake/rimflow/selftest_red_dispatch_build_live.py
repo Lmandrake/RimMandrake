@@ -372,6 +372,42 @@ def t_an_unreadable_role_registry_launches_nothing():
           and absent == {"roles": {}} and bad.startswith("OSError"), (r, absent, bad))
 
 
+def bundle_store(state, members):
+    """-> {id: record} as work_bundle.all_bundles reads it: one real new_record, in `state`."""
+    import work_bundle as WB
+    rec = WB.new_record("cause:RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM", list(members), "test", "workshop", NOW - 60)
+    rec["state"] = state
+    rec["units"] = [{"kind": "launch", "unit": "rm-detached-bench-the-bundle-lead-1797258465", "at": NOW - 50}]
+    return {rec["id"]: rec}
+
+
+def t_a_red_that_a_live_work_bundle_holds_starts_no_fixer():
+    out = {}
+    for state in ("launching", "live", "restarting", "done"):
+        reset()
+        fx, calls, facts = world({OPS_A: [PIPE], OPS_B: [PIPE.replace("alpha", "scenarios_map")]})
+        facts["bundles"] = RD.bundle_holds([OPS_A, OPS_B], bundle_store(state, ["SOME_LEAD", OPS_A]))
+        rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+        out[state] = (rd["items"][OPS_A]["decision"], rd["items"][OPS_B]["decision"], sorted(calls["launch"]),
+                      [t for t in calls["rerun"]], rd["items"][OPS_A].get("why", ""))
+    held = all(out[s][0] == "bundle" and OPS_A not in out[s][2] and [PIPE] not in out[s][3]
+               and "WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-" in out[s][4]
+               and "rm-detached-bench-the-bundle-lead-1797258465" in out[s][4]
+               for s in ("launching", "live", "restarting"))
+    check("a-red-that-a-live-work-bundle-holds-starts-no-fixer",
+          held and out["live"][1] != "bundle" and out["done"][0] != "bundle", out)
+
+
+def t_an_unreadable_bundle_store_launches_nothing():
+    reset()
+    fx, calls, facts = world({OPS_B: [PIPE]})
+    facts.update(bundles=None, bundles_why="JSONDecodeError: WB-x.json is not JSON")
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"][OPS_B]
+    check("an-unreadable-bundle-store-launches-nothing",
+          not calls["launch"] and not calls["rerun"] and r["decision"] == "blind" and "is not JSON" in r["why"], r)
+
+
 def t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer():
     """His game work pause holds the fixer of a red whose tests are in a mod outside its advancing list (that is the mod's
     game work); a pipeline red and a red of an advancing mod still launch; a pause that cannot be read launches no fixer
@@ -434,7 +470,9 @@ def main():
              t_the_role_run_ended_the_fixer_starts,
              t_a_role_run_past_its_longest_run_holds_nothing,
              t_an_unreadable_role_registry_launches_nothing,
-             t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer)
+             t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer,
+             t_a_red_that_a_live_work_bundle_holds_starts_no_fixer,
+             t_an_unreadable_bundle_store_launches_nothing)
     for t in tests:
         try:
             t()

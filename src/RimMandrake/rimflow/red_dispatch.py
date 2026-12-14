@@ -23,6 +23,10 @@ Per red item, in due order, one decision:
                 running, and its record's `seen` (every alarm key it was launched on) or its item names this item.
                 Nothing while it lives, no rerun. A registry that cannot be read reads blind; no registry is no role
                 run (RIMMANDRAKE_CLAIM_ALARM_AT_ONCE_LANE_FIXED_IT_TWICE: a second fixer, 2026-11-30)
+  bundle        a launching, live or restarting work bundle of this machine's store lists the item as a member: the
+                bundle claims only its lead, so its other members read proposed; nothing while it lives, no rerun. A store
+                that cannot be read reads blind (boundary a-red-that-a-live-work-bundle-holds-starts-no-fixer: three
+                second fixers on one bundle's members, 2026-12-14)
   green         every test of the group passed on the last night: nothing (the build cop clears the alarm)
   attempted     this night's one attempt was made: nothing
   system_wait   the last try never started or died of a system cause: it spends no attempt; the next waits SYSTEM_WAIT_S
@@ -352,6 +356,20 @@ def game_paused(iid, tests, mods, gp):
                                     LD.GAME_LIFT) if game else None
 
 
+def bundle_holds(ids, bundles):
+    """-> {item: why} for each of `ids` that a launching, live or restarting work bundle (`bundles`, {id: record} as
+    work_bundle.all_bundles reads them) lists as a member. Pure over its inputs."""
+    import work_bundle as WB
+    want, out = set(ids), {}
+    for r in bundles.values():
+        if r.get("state") not in WB.LIVE_STATES:
+            continue
+        for i in want.intersection(r.get("members") or []):
+            units = ", ".join(u.get("unit") or "?" for u in r.get("units") or []) or "its run is starting"
+            out.setdefault(i, "the work bundle %s (%s) holds it as a member: %s" % (r.get("id"), r.get("state"), units))
+    return out
+
+
 def gather():
     import ops_watch as OW
     alarms = _read(os.path.join(str(OW.ops_dir()), "alarms.json"), None)
@@ -368,6 +386,11 @@ def gather():
             facts["mods"], facts["mod_runs"] = None, None
             facts["mod_runs_why"] = "%s: %s" % (type(e).__name__, e)
         facts["game_pause"] = game_pause_fact()
+        try:    # the work bundles: a bundle claims only its lead, so its other members read proposed; could not look reads blind
+            import work_bundle as WB
+            facts["bundles"] = bundle_holds(ids, WB.all_bundles())
+        except Exception as e:  # noqa: BLE001
+            facts["bundles"], facts["bundles_why"] = None, "%s: %s" % (type(e).__name__, e)
         try:    # the Dispatcher's role runs (an Operations alarm run fixes reds too); could not look reads blind
             facts["role_runs"] = role_works(read_role_registry(), ids, time.time())
         except Exception as e:  # noqa: BLE001
@@ -473,6 +496,15 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
         if run.get("live"):
             put("live", "%s is live on it" % ", ".join(run["live"]))
             continue
+        if "bundles" in facts:
+            bh = facts["bundles"]
+            if bh is None:
+                put("blind", "the work bundle store cannot be read (%s), so a bundle could hold it"
+                    % (facts.get("bundles_why") or "unreadable"))
+                continue
+            if bh.get(iid):
+                put("bundle", "%s; no fixer while it lives" % bh[iid])
+                continue
         if "role_runs" in facts:    # a role run that works it lands its close at its end, not at its start
             rr = facts["role_runs"]
             if rr is None:

@@ -42,6 +42,8 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
 - **a-lagging-clone.** When red_dispatch's clone is not at origin/main, the rerun reads unmeasured and the fixer starts as
   before.
 
+- **a-bundle-on-another-machine.** red_dispatch reads the work bundle store of its own machine. A bundle that another
+  machine launched is not seen.
 - **a-role-run-on-another-machine.** red_dispatch reads the `runs.json` of its own machine. A role run that another
   machine's Dispatcher launched is not seen.
 - **a-role-run-that-ended-before-its-ledger-landed.** Once the Dispatcher marks the run done, the item is open on origin
@@ -87,6 +89,15 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   `ROLE_STALE_GRACE_S` holds no red.
 - **an-unreadable-role-registry-launches-nothing.** A `runs.json` that cannot be read reads blind and names the cause. No
   `runs.json` is no role run.
+- **a-red-that-a-live-work-bundle-holds-starts-no-fixer.** When a work bundle of this machine's store
+  (`work_bundle.all_bundles`) is launching, live or restarting and lists the red's item among its members, no fixer
+  starts and no rerun runs; the row reads `bundle` and names the bundle and its run. The bundle claims only its lead, so
+  its other members read `proposed` on the ledger: on 2026-12-14 at 14:27Z bundle
+  `WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-20261214-142720` held six reds, and red_dispatch started three
+  more fixers on three of them between 14:27:33Z and 14:47Z; two landed the same fix as the bundle's run. This is how
+  red_dispatch reads the bundles in its own sort (`design/specs/2026-11-24-work-bundles/boundary.md`,
+  a-hand-launch-and-a-bundle-never-take-one-ticket). A bundle that ended holds nothing: its fixers start.
+- **an-unreadable-bundle-store-launches-nothing.** A bundle store that cannot be read reads blind and names the cause.
 
 ## LIMITS
 
