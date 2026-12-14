@@ -723,7 +723,13 @@ def _colonist(t, x, z, research=None, hauling=False):
         if not pid:
             return pid
         refused = None
-        for work, priority in want:
+        import scene_cast   # Utils, on sys.path with modcheck: the fixed cast, so no random backstory, trait or age disables
+        try:                # the work the scene orders (offline stage check rule cast_random, 2026-12-13)
+            scene_cast.fix(lambda tool, **a: t.bridge_call(tool, **a), pid)
+        except scene_cast.CastFault as exc:     # a gene or hediff still disables work, or a write was refused: cast another
+            if _live(t):
+                refused = (pid, "the fixed cast", str(exc)[:160])  # cut-ok: error message of a raised fault
+        for work, priority in (want if refused is None else ()):
             out = t.bridge_call("jawa/set_work_priority", pawnId=pid, workType=work, priority=priority) or {}
             if _live(t) and priority and out.get("success") is not True:
                 refused = (pid, work, str(out)[:160])

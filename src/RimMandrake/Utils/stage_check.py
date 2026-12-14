@@ -71,6 +71,9 @@ SOW = {'jawa/set_plants', 'jawa/spawn_batch'}
 TERRAIN_TOOLS = {'jawa/set_terrain_batch'}
 POLLUTION_TOOLS = {'jawa/set_pollution'}
 WEATHER_WORDS = {'Clear'}       # values that are a word of the tool, not a def (weather_set weather='Clear' is a WeatherDef too)
+# An argument that DEF_ARGS reads as a def but that one tool reads as its own word: jawa/thing_set_sample's kind= is its mode
+# (JawaBenchWreckTools.cs), and WreckedMachines' kind='list' read RED as 'PawnKindDef list' (2026-12-13).
+TOOL_ARG_WORDS = {('jawa/thing_set_sample', 'kind'): {'list', 'thingSetMaker', 'trader'}}
 NOT_TOOL_CALLS = {'startswith', 'endswith', 'append', 'count', 'index', 'get', 'add', 'format', 'join', 'need', 'split',
                   'replace', 'print', 'str', 'repr', 'len', 'setdefault', 'remove', 'discard', 'extend', 'insert', 'pop'}
 
@@ -606,7 +609,7 @@ class Check(object):
                 dtype = DEF_ARGS.get(arg)
                 ok, v = src.consts.value(value)
                 if dtype and ok and isinstance(v, str):
-                    if dtype == 'WeatherDef' and v in WEATHER_WORDS:
+                    if dtype == 'WeatherDef' and v in WEATHER_WORDS or v in TOOL_ARG_WORDS.get((tool, arg), ()):
                         continue
                     self.def_in_game(src, value, dtype, v, '%s %s=' % (tool, arg))
             if tool in OPS_DEFS and 'ops' in args:

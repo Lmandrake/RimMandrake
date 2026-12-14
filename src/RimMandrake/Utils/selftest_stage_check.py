@@ -164,6 +164,10 @@ class Rules(unittest.TestCase):
 
     def test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop(self):
         self.assertEqual(rules("p.call('jawa/set_plants', ops='CLEAR:1,1,3,3')"), [])
+        # jawa/thing_set_sample's kind= is the tool's mode (list | thingSetMaker | trader), not a PawnKindDef: WreckedMachines'
+        # _generators read RED 'reads PawnKindDef list' (2026-12-13); the same word under another tool is still read as a def
+        self.assertNotIn('def_in_game', rules("p.call('jawa/thing_set_sample', kind='list')"))
+        self.assertIn('def_in_game', rules("p.call('jawa/spawn_pawn', kind='list', x=1, z=1)"))
         herd = '''
             def probe(p):
                 HERDS = ('Muffalo', %s)

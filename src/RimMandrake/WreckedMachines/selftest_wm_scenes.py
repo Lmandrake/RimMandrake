@@ -159,6 +159,8 @@ class FakeSession(object):
             return {"success": True, "things": [{"id": "Thing_X1", "x": 500, "z": 500, "stackCount": 1, "def": kw.get("defName")}]}
         if tool == "jawa/spawn_pawn":
             return {"success": True, "pawns": [{"id": "Pawn_1"}]}
+        if tool == "jawa/set_pawn_backstory":     # scene_cast.fix: the fixed cast's backstories disable no work
+            return {"success": True, "disabledWorkTypes": []}
         if tool == "jawa/thing_set_sample":
             if kw.get("kind") == "list":
                 return {"success": True, "thingSetMakers": [{"defName": "Reward_ItemsStandard", "mod": "ludeon.rimworld"}],
