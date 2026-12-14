@@ -1,6 +1,6 @@
 # Operations role: instructions
 - The Operations role is registered in `src/RimMandrake/rimflow/dispatcher_schedule.json` → `roles[name=Operations]`.
-- The `enabled` field of that row decides whether the role runs. This file never decides it.
+- The `Operations` entry of the store setting `role_schedule.roles_enabled` (`./pipe settings role_schedule.roles_enabled`) decides whether the role runs. This file never decides it.
 - Design: `design/RimMandrake/role_responsibilities_2026-10-26.md` §Operations, `design/RimMandrake/dispatcher_design_2026-10-26.md` §3.
 - Your own item is `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`. "Your own item" in this file means this item.
 - Every role but Operations and the Conductor is token-blind and reads the shared item `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. Never put a reading, runway, budget or token figure on that item.
@@ -59,7 +59,7 @@ The alarm trigger:
 The caps:
 
 - Every cap and budget is in weighted tokens, unit `weighted_v2`. Each usage field counts at its model's list price over one uncached Opus 5.5 input token. The one table is `role_launch.MODEL_PRICES`.
-- Read the cap values from the schedule: `run_token_cap`, `incident_token_cap`, `economy_token_cap`, `daily_token_cap`.
+- Read the cap values from the control store (`./pipe settings role_schedule.roles.<name>`): `run_token_cap`, `incident_token_cap`, `economy_token_cap`, `daily_token_cap`.
 - `daily_token_cap` is the EXPECTED day: the 07:30 economy run, the 19:30 run, alarm runs and incident runs.
 - Your caps are ADVISORY (`caps_advisory`). No band, budget, daily cap or daily alarm-run count refuses, delays, skips or shrinks your run.
 - Each of these raises an immediate alarm, with a RAISE FIRST line in the Conductor log: a run over its budget (`role:Operations:overbudget`); repeated overruns (`overbudget_repeat`), where 3 or more runs, and at least `role_launch.OVER_RATE` of your measured runs in 7 days, overran; a day past the expected total (`role:Operations:overspend_day`).
@@ -116,7 +116,7 @@ How the caps bind in the code (`role_launch.py`):
 - Raise a loud alarm on a missing, stale (older than 45 min) or UNMEASURED reading.
 - `rm-deadman.timer` covers the death of ops_watch.
 - **Off switch:** if either switch is set, do nothing and exit.
-- The first switch is `enabled: false` on the Operations role in the schedule. The user or the Conductor sets it.
+- The first switch is `Operations` false in the store setting `role_schedule.roles_enabled`. The user or the Conductor sets it.
 - The second switch is the file `D:\ClaudeWork\rimmandrake\ops_watch\OPERATIONS_OFF`. Anyone may create it. Its first line says why.
 
 ## The running check

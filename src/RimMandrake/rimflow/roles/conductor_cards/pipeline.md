@@ -46,4 +46,4 @@ waiting item with workers. Class each one DONE (close), DUPLICATE or STALE (supe
 SUCCEED (hold), CHURNING (3 or more returns that the work caused: hold, with what unsticks it), NOT WORTH THE TOUCH
 (drop, `not worth the touch: <why>`) or KEEP. End a dead ticket of any seat on sight, with its proof.
 
-The Dispatcher decides when a role runs. Propose a schedule change in `src/RimMandrake/rimflow/dispatcher_schedule.json`.
+The Dispatcher decides when a role runs. Propose a schedule change as a control store setting (`./pipe settings` lists the `role_schedule.*` names; `./pipe set` changes one).

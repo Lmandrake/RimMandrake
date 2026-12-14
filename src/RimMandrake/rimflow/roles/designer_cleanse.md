@@ -2,7 +2,7 @@
 - The definition of a bar is in `design/specs/2026-11-16-designer-cleanse-and-bar-definition.md`.
 - The launcher `designer_cleanse.py` pastes everything below the `---` line into the brief. Then it appends a CASE.
 - The CASE names the mod, its concept and source folders, its items and where its output goes.
-- The runner is Codex or Fable.
+- The runner is Codex (the default) or Claude: `designer_cleanse.py run <Mod> --runner codex|claude`.
 - Never tell the agent its spend.
 
 ---

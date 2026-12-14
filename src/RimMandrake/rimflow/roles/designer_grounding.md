@@ -27,7 +27,7 @@
 - An ask about a built capability clarifies that capability. Never put a built capability up for keeping.
 - The launcher refuses an ask whose wording offers to keep, cut, drop or remove something in two cases. The first case is an ask about a `present` capability whose `scope` is not `opened_by_owner` or `opened_by_conductor`, whatever its `offers_removal` flag says. The second case is an ask that names no inventory entry.
 - Ask the user only on a real fork: a decision that the user's words and the built code do not already settle.
-- Put the evidence against the obvious answer on the ask (Evidence-for-Ask, CHARTER §Decisions).
+- Put the evidence against the obvious answer on the ask (Evidence-for-Ask, `design/RimMandrake/delegation_policy.md` §1).
 
 ## Ends
 
@@ -40,10 +40,10 @@
 - Give the mod a deep Designer pass. Read the mod's code and spec.
 - In the pass, expand the spec and the validation strategies (site prep and controls for each scene).
 - In each pass, the Designer reads each proof script and names each scene's missing site preparation and control case.
-- Certify with the Conductor window as its recorded act (`designer.md` §Authority and provenance; `delegation_policy.md` §2), and clear up confusion. The Conductor brings the user only a question that carries its evidence (§Evidence-for-Ask).
+- Certify with the Conductor window as its recorded act (`designer.md` §Authority and provenance; `delegation_policy.md` §2), and clear up confusion. The Conductor brings the user only a question that carries its evidence (Evidence-for-Ask, `delegation_policy.md` §1).
 - File the expanded spec and validation strategies as build items for the Maturation Pipeline.
 - Name a pass item `<FOLDER>_DESIGN_FIRST_TOUCH`. `src/RimMandrake/rimflow/designer_passes.json` maps mods to their filed pass items.
 - A pass is on record when its item closes `done`, or when `design/concepts/<Folder>/tree.json` passes `gate`. To read which mods are on record, run `python3 src/RimMandrake/rimflow/first_touch.py status [<Tier/Folder>...]`.
 - Close the pass item `done` only after the build items are filed.
 - Start a pass's concept folder stage state with `designer_stage.py init`.
-- A Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). Never treat it as the user's quotation. The rules are in `designer.md`. CLAUDE.md §Only six acts stay with the user lists the acts that stay with the user.
+- A Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). Never treat it as the user's quotation. The rules are in `designer.md`. `design/RimMandrake/delegation_policy.md` §2 lists the acts that stay with the user.

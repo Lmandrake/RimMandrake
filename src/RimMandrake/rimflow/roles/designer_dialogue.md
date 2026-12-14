@@ -6,7 +6,7 @@
 
 ## What a well-defined mod has
 
-- Before you ask the user anything about a mod, read what we already hold. Ask the user only the gaps that remain. Give each ask its evidence against the obvious answer (CHARTER §Decisions, Evidence-for-Ask).
+- Before you ask the user anything about a mod, read what we already hold. Ask the user only the gaps that remain. Give each ask its evidence against the obvious answer (Evidence-for-Ask, `design/RimMandrake/delegation_policy.md` §1).
 - When you define a mod, cover these parts:
 - **Why reach for it**: the player's problem or desire before the mod.
 - **Using it**: what you do, see and hear, at first use and routine use, at a 40-colonist scale. Do not describe how it is learned.

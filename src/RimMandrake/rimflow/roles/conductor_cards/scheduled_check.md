@@ -42,7 +42,8 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
 
 ## The schedule
 The Dispatcher launches this run from the `Conductor` row of `src/RimMandrake/rimflow/dispatcher_schedule.json`
-(`quick_checks_local`, `after_role`). A check that finds no finished Operations run by `slot_late_s` is missed. The
+(`after_role`) at the times of the store setting `role_schedule.roles.quick_checks_local`. A check that finds no
+finished Operations run by `role_schedule.roles.slot_late_s` is missed. The
 Dispatcher may refuse or stop a run, and the allocator may give it fewer helpers: those acts are theirs. Say a refusal
-once in the report, and go on. Two things switch the scheduled checks off: `enabled: false` on the row, or
-the file `D:\ClaudeWork\rimmandrake\conductor\CONDUCTOR_OFF` (its first line says why). A file never stops the window.
+once in the report, and go on. Two things switch the scheduled checks off: `Conductor` false in the store setting
+`role_schedule.roles_enabled` (`./pipe set`), or the file `D:\ClaudeWork\rimmandrake\conductor\CONDUCTOR_OFF` (its first line says why). A file never stops the window.

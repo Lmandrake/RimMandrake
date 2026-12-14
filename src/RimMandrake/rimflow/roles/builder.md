@@ -39,8 +39,7 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - For a live pass: `skills/rimworld-deploy/SKILL.md`, `skills/live-debugging-proof-harness/SKILL.md`,
   `skills/rimbridge/SKILL.md`, `skills/rimworld-debug-testing/SKILL.md`, `skills/rimworld-live-review/SKILL.md`.
 - The user-level skill `test-pilot-sitting`: the method of "When you are stuck". Load it when you get there.
-- `design/RimMandrake/debug_process.md` sections 0, 2.4, 3 and 7, before the first live call of a Sitting. Its worked
-  example: `D:\ClaudeWork\rimmandrake\testpilot_causeway\PROGRESS.md`.
+- `design/RimMandrake/debug_process.md` sections 0, 2.4, 3 and 7, before the first live call of a Sitting.
 - `CLAUDE.md` §Touching code has a cost, §A live test declares its kind, §After a change, only the checks that the
   change touches run again.
 

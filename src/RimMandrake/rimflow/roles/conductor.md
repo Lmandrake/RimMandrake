@@ -30,7 +30,7 @@
 - For other kinds of work, see `skills/BY_WORK.md`.
 
 ## Where the rest is
-- The role's row is `roles[name=Conductor]` in `src/RimMandrake/rimflow/dispatcher_schedule.json`. Its `enabled` field decides whether the headless run is launched. This file never decides it.
+- The role's row is `roles[name=Conductor]` in `src/RimMandrake/rimflow/dispatcher_schedule.json`. The `Conductor` entry of the store setting `role_schedule.roles_enabled` (`./pipe settings role_schedule.roles_enabled`) decides whether the headless run is launched. This file never decides it.
 - To learn how the restart works in code, read `src/RimMandrake/rimflow/roles/conductor_restart.md`.
 - For this repo's seat-to-rung mapping, read `infrastructure/agents/Agent_Policy.md`. It points on to the fleet ladder.
 - Authority: `CLAUDE.md` §The Conductor speaks with the user's authority.
