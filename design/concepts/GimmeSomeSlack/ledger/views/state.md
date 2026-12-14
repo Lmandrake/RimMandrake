@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":46960,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=b90b9acea1aa580fe4a30307a25e8c4f1cfc83c5994a26ebe9188414d211934c -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":46960,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=abc414476b73d7efb93d6ab38987c49a52118de0cebf896b9ca07682d9da0a15 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage his_walk · 862 events in 16 shards · reducer 1
-holder lease run-1797231845, token 24, last active 2026-12-14T07:05:39Z
+version 0.4.0 · stage his_walk · 867 events in 17 shards · reducer 1
+holder lease run-1797231845, token 24, last active 2026-12-14T08:42:39Z
 holder session 7ac8241d-55db-4f5b-b9cb-59036bd74d4d, context 172232 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1797227486, 2026-12-14T06:17:28Z)
-- done: Fixed model.bridge_gate to read local SteveDesktop driver locks, added tests/promise, voided rm-walk-look-gimmesomeslack-1797227168 (void-0d6c3c56cf5e), removed bogus walk_look_arrival_2.json (780e196fca48; fresh read sealed, repair 93c687b692d1).
-- next: Dispatch tick runs a fresh walk-look unit on GimmeSomeSlack before his walk.
-- ruled out: GSS mod fault on walk_look_arrival_2: walk_stage.py stopped at modset_builder --apply before game launch or captures.
+## Last checkpoint (HOLDER.run-1797231845, 2026-12-14T08:42:39Z)
+- done: Fixed walk_look_arrival_2 mod, art-mask, and staging faults (b7a8732da4c9; fresh-read sealed repair 68879023b360; all offline checks green). Filed RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS for judge/stitch errors.
+- next: Dispatch tick runs a fresh walk-look on GimmeSomeSlack at 68879023b360 before offering his walk.
+- ruled out: Mod defects for 10 judge/stitch errors: Steve2 capture_rect seams (t00 y=672, t04 x=671), pump corner entry bar, vanilla wall/battery, span cast shadow, DrawLocalDrops foot lead, dead fallen half, Modern wall lamp art.
 
 ## Open findings (86)
 (claimed fixes, awaiting a judge, on one line each with the oldest 42 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -322,6 +322,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 42 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 862 events (views/history.md; never read whole)
+- the full history: 867 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T07:05:52Z.1797231952027289688 (modledger.py since --mod GimmeSomeSlack t=2026-12-14T07:05:52Z.1797231952027289688 prints what changed after this packet)
+cursor: t=2026-12-14T08:42:39Z.1797237759823907448 (modledger.py since --mod GimmeSomeSlack t=2026-12-14T08:42:39Z.1797237759823907448 prints what changed after this packet)

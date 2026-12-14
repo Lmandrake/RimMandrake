@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "1d3e80340b9be84d30e2378a7f06cb601ee875e7dae777c918321729030d82ce",
+  "body_sha256": "e9e64d6c5378cc13ca4cac5fc5094e3574783bddff65e2a3204c40b06e62769b",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -16,6 +16,7 @@
    "HOLDER.run-1797131452": 893,
    "HOLDER.run-1797148120": 4819,
    "HOLDER.run-1797227486": 1055,
+   "HOLDER.run-1797231845": 2013,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1010,11 +1011,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797227486",
-   "done": "Fixed model.bridge_gate to read local SteveDesktop driver locks, added tests/promise, voided rm-walk-look-gimmesomeslack-1797227168 (void-0d6c3c56cf5e), removed bogus walk_look_arrival_2.json (780e196fca48; fresh read sealed, repair 93c687b692d1).",
-   "next": "Dispatch tick runs a fresh walk-look unit on GimmeSomeSlack before his walk.",
-   "ruled_out": "GSS mod fault on walk_look_arrival_2: walk_stage.py stopped at modset_builder --apply before game launch or captures.",
-   "ts": "2026-12-14T06:17:28Z"
+   "by": "HOLDER.run-1797231845",
+   "done": "Fixed walk_look_arrival_2 mod, art-mask, and staging faults (b7a8732da4c9; fresh-read sealed repair 68879023b360; all offline checks green). Filed RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS for judge/stitch errors.",
+   "next": "Dispatch tick runs a fresh walk-look on GimmeSomeSlack at 68879023b360 before offering his walk.",
+   "ruled_out": "Mod defects for 10 judge/stitch errors: Steve2 capture_rect seams (t00 y=672, t04 x=671), pump corner entry bar, vanilla wall/battery, span cast shadow, DrawLocalDrops foot lead, dead fallen half, Modern wall lamp art.",
+   "ts": "2026-12-14T08:42:39Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1218,7 +1219,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 862,
+  "events": 867,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3726,7 +3727,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T07:05:39Z",
+   "last": "2026-12-14T08:42:39Z",
    "lease": "run-1797231845",
    "released": false,
    "token": 24
@@ -3755,6 +3756,7 @@
    "HOLDER.run-1797131452",
    "HOLDER.run-1797148120",
    "HOLDER.run-1797227486",
+   "HOLDER.run-1797231845",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"
