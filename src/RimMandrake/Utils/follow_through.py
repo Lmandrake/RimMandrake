@@ -220,17 +220,40 @@ def _conductor_cfg():
     return SR.config(SR._schedule()).get(SEAT)
 
 
-def talk_needs(lo, hi, cfg=None, now_paths=None):
-    """-> (needs, cause, notes): his typed messages in [lo, hi) in the Conductor window's transcripts, read by the
-    wake's own reader. (None, cause, notes) when nothing could be read; ([], None, notes) when he typed nothing."""
-    import wake_words as WW
+def _talk_cfg(cfg):
+    """-> (the Conductor seat's restart config, None) or (None, cause)."""
     if cfg is None:
         try:
             cfg = _conductor_cfg()
         except Exception as e:                               # noqa: BLE001 - could not look, said by name
-            return None, "the restart schedule cannot be read (%s: %s)" % (type(e).__name__, e), []
+            return None, "the restart schedule cannot be read (%s: %s)" % (type(e).__name__, e)
     if not cfg:
-        return None, "the restart schedule names no Conductor seat %s (seat_restart off?)" % SEAT, []
+        return None, "the restart schedule names no Conductor seat %s (seat_restart off?)" % SEAT
+    return cfg, None
+
+
+def talk_here(cfg=None):
+    """-> None when this machine can list the Conductor window's transcripts folder, else the cause. The reader draws
+    the talk stream where it runs, so it is launched only where this holds (the 2026-12-13 reader ran on SteveDesktop,
+    which has no such folder, and its talk stream read UNMEASURED)."""
+    import wake_words as WW
+    cfg, cause = _talk_cfg(cfg)
+    if cause:
+        return cause
+    try:
+        WW.window_transcripts(cfg, time.time())
+    except WW.Unmeasured as e:
+        return str(e)
+    return None
+
+
+def talk_needs(lo, hi, cfg=None, now_paths=None):
+    """-> (needs, cause, notes): his typed messages in [lo, hi) in the Conductor window's transcripts, read by the
+    wake's own reader. (None, cause, notes) when nothing could be read; ([], None, notes) when he typed nothing."""
+    import wake_words as WW
+    cfg, cause = _talk_cfg(cfg)
+    if cause:
+        return None, cause, []
     try:
         machine = machine_rx()
     except Exception as e:                                   # noqa: BLE001 - could not look, said by name
@@ -485,6 +508,19 @@ def _pct(x):
     return "UNMEASURED (not judged yet)" if x is None else "%.0f%%" % (100 * x)
 
 
+def _headline(rec):
+    """-> the headline's words: the lower rate, or UNMEASURED with each stream that holds it back and why."""
+    r = rec.get("rates")
+    if not r:
+        return "UNMEASURED (not judged yet)"
+    if r["headline"] is not None:
+        return _pct(r["headline"])
+    why = ["%s: %s" % (s, rec["unreadable"][s] if s in rec.get("unreadable", {}) else
+                       "could not be read" if rec["streams"].get(s) is None else "no drawn need was a need")
+           for s in r.get("unmeasured") or []]
+    return "UNMEASURED (%s)" % "; ".join(why) if why else _pct(None)
+
+
 def render(rec):
     """-> the page text. A stream that could not be read says UNMEASURED with its cause; a rate not judged says so."""
     r = rec.get("rates")
@@ -502,7 +538,7 @@ def render(rec):
         rate = r["by_stream"].get(s) if r else None
         shown = ("UNMEASURED (no drawn need was a need)" if r and s in r.get("unmeasured", []) else _pct(rate))
         L.append("- **%s**: %s of %d drawn (from %d needs in the week)" % (label, shown, len(rec["streams"][s]), size))
-    L.append("- **Headline (the lower rate)**: %s" % (_pct(r["headline"]) if r else "UNMEASURED (not judged yet)"))
+    L.append("- **Headline (the lower rate)**: %s" % _headline(rec))
     if r and r.get("unmeasured"):
         L.append("- Unmeasured streams: %s" % ", ".join(r["unmeasured"]))
     ho, ld = rec["hands_off"], rec["load"]
@@ -729,20 +765,26 @@ def reading_path():
     return os.path.join(d, "reading.json")
 
 
-def launch(date, rid, apply):
+def launch(date, rid, apply, run=None, here=None):
+    """Launch the reader pinned to this machine (--host local), and only when this machine holds the Conductor
+    window's transcripts (talk_here): the work router would otherwise place it on any machine. run, here: test doors."""
     import tempfile
     brief = _brief(date, rid)
     if not apply:
         return 0, "would launch one opus reader on %s" % rid
     d = os.path.join(os.path.dirname(reading_path()), "briefs")
     os.makedirs(d, exist_ok=True)
+    cause = (here or talk_here)()
+    if cause:
+        return 3, ("NOT LAUNCHED: the reader draws the talk stream where it runs, and this machine cannot read it (%s); "
+                   "run the tick on the machine of the Conductor window" % cause)
     fd, path = tempfile.mkstemp(prefix="%s-" % rid, suffix=".md", dir=d)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(brief)
     argv = [sys.executable, os.path.join(RIMFLOW, "detached_helper.py"), "launch", "--by-program", "follow_through", "--seat", SEAT, "--item", rid,
-            "--brief-file", path, "--model", "opus", "--budget-usd", "%g" % READER_CAP_USD]
+            "--brief-file", path, "--model", "opus", "--budget-usd", "%g" % READER_CAP_USD, "--host", "local"]
     try:
-        r = subprocess.run(argv, cwd=REPO, capture_output=True, text=True, timeout=LAUNCH_TIMEOUT_S,
+        r = (run or subprocess.run)(argv, cwd=REPO, capture_output=True, text=True, timeout=LAUNCH_TIMEOUT_S,
                            stdin=subprocess.DEVNULL, errors="replace")
     except (OSError, subprocess.TimeoutExpired) as e:
         return 99, "%s: %s" % (type(e).__name__, e)

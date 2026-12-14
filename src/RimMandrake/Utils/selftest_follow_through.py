@@ -23,6 +23,8 @@ os.environ["RM_UNDER_SELFTEST"] = "1"
 
 FAILS = []
 X = {}
+# --only <name>[,<name>]: run only those promises (a check names one case, never the whole file)
+ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv[1:-1] else []
 NOW = 1795600000.0          # 2026-11-24 PST, a fixed clock
 DAY = 86400.0
 
@@ -321,6 +323,56 @@ def t_the_page_says_unmeasured_for_each_stream_it_could_not_read():
         "a stream with only not_a_need is unmeasured, not 0")
 
 
+def t_launch_pins_the_reader_to_the_machine_that_holds_the_talk():
+    date, calls = "2026-11-29", []
+
+    def run(argv, **_k):
+        calls.append(argv)
+
+        class R(object):
+            returncode, stdout, stderr = 0, "DETACHED u", ""
+        return R()
+
+    rc, _ = F().launch(date, "X", True, run=run, here=lambda: None)
+    argv = calls[0] if calls else []
+    chk(rc == 0 and "--host" in argv and argv[argv.index("--host") + 1] == "local",
+        "the transcripts are here: the reader is launched pinned to this machine (--host local)")
+    del calls[:]
+    cause = "the window transcripts folder /x cannot be listed (FileNotFoundError)"
+    rc, text = F().launch(date, "X", True, run=run, here=lambda: cause)
+    chk(calls == [] and rc != 0 and cause in text, "the transcripts are not here: no launch, the cause said")
+    chk("cannot be listed" in (F().talk_here({"session_name": "CONDUCTOR", "clone": "/no/such/clone/ft"}) or ""),
+        "talk_here names an unlistable transcripts folder")
+    import wake_words as WW
+    saved = WW.window_transcripts
+    try:
+        WW.window_transcripts = lambda *_a, **_k: []
+        chk(F().talk_here({"session_name": "CONDUCTOR", "clone": "/c"}) is None, "a listable folder: None")
+    finally:
+        WW.window_transcripts = saved
+    chk("Conductor seat" in (F().talk_here({}) or ""), "no Conductor seat: the cause said")
+
+
+def t_the_headline_names_the_unmeasured_stream_and_its_cause():
+    rec = _rec(talk=None)
+    rec["unreadable"] = {"talk": "the window transcripts folder /x cannot be listed (FileNotFoundError)"}
+    rec["streams"]["pipe"][0].update(verdict="outcome", evidence="e")
+    rec["rates"] = {"by_stream": {"talk": None, "pipe": 0.75}, "headline": None, "unmeasured": ["talk"]}
+    line = [ln for ln in F().render(rec).splitlines() if "Headline (the lower rate)" in ln][0]
+    chk("talk" in line and "cannot be listed (FileNotFoundError)" in line and "not judged yet" not in line,
+        "an unread stream: the headline names it and its cause, not 'not judged yet'")
+    rec = _rec()
+    for x in rec["streams"]["talk"]:
+        x.update(verdict="not_a_need", evidence="e")
+    rec["streams"]["pipe"][0].update(verdict="outcome", evidence="e")
+    rec["rates"] = F().rates(F().judged_lists(rec))
+    line = [ln for ln in F().render(rec).splitlines() if "Headline (the lower rate)" in ln][0]
+    chk("talk" in line and "no drawn need was a need" in line and "not judged yet" not in line,
+        "a stream with only not_a_need: the headline names it and that cause")
+    line = [ln for ln in F().render(_rec()).splitlines() if "Headline (the lower rate)" in ln][0]
+    chk("UNMEASURED (not judged yet)" in line, "nothing judged yet: the headline still says not judged yet")
+
+
 def t_tick_files_once_launches_the_reader_once_and_is_dry_by_default():
     date = "2026-11-29"
     rp = os.path.join(X["top"], "reading.json")
@@ -382,6 +434,9 @@ def t_the_planted_need_is_read_from_outside():
 
 
 def main():
+    if ONLY and not set(ONLY) <= set(n[2:] for n in globals() if n.startswith("t_")):
+        print("FAIL --only names no test: %s" % ", ".join(ONLY))
+        return 2
     top = tempfile.mkdtemp(prefix="selftest_follow_through_")
     X["top"] = top
     saved = {k: os.environ.get(k) for k in ("RM_FOLLOW_THROUGH_ROOT", "RM_FOLLOW_THROUGH_DIR")}
@@ -402,7 +457,11 @@ def main():
                   t_judged_holds_only_when_every_need_has_a_verdict_evidence_and_the_page_has_rates,
                   t_the_page_says_unmeasured_for_each_stream_it_could_not_read,
                   t_tick_files_once_launches_the_reader_once_and_is_dry_by_default,
-                  t_the_planted_need_is_read_from_outside):
+                  t_the_planted_need_is_read_from_outside,
+                  t_launch_pins_the_reader_to_the_machine_that_holds_the_talk,
+                  t_the_headline_names_the_unmeasured_stream_and_its_cause):
+            if ONLY and t.__name__[2:] not in ONLY:
+                continue
             print("-- " + t.__name__[2:])
             try:
                 t()
