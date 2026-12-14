@@ -387,11 +387,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.08,
+    "seconds": 1.04,
     "last": "T_DISTILLATION_LOADS: PASS (11 rows, 0 not PASS)",
-    "at": "2026-12-14T08:44:16Z",
+    "at": "2026-12-14T13:21:36Z",
     "result": "PASS",
-    "build": "118068d08a65c82b80ca",
+    "build": "22a3bc76c49e35bf6d76",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -475,11 +475,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 54.95,
+    "seconds": 41.73,
     "last": "WreckedMachines lint planted-defect selftest: 21/21 ok",
-    "at": "2026-12-14T10:55:25Z",
+    "at": "2026-12-14T13:22:17Z",
     "result": "PASS",
-    "build": "074ff7d01b61d8d1d7d6",
+    "build": "49564f727c5f8dbe36cc",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
     "margins": []
    }
@@ -512,9 +512,9 @@
     "rc": 0,
     "seconds": 0.07,
     "last": "STATIC: PASS (0 findings)",
-    "at": "2026-12-14T10:55:25Z",
+    "at": "2026-12-14T13:22:18Z",
     "result": "PASS",
-    "build": "5fa48798108e417c3460",
+    "build": "9f3e107a4bd8b3ed416e",
     "command": "python3 src/RimMandrake/WreckedMachines/validation.py",
     "margins": []
    }
@@ -1228,9 +1228,9 @@
     "rc": 0,
     "seconds": 0.28,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-14T10:55:25Z",
+    "at": "2026-12-14T13:22:18Z",
     "result": "PASS",
-    "build": "f6edcfa34c411ad733e0",
+    "build": "a1756338242c5cff01f5",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1259,11 +1259,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.44,
+    "seconds": 1.41,
     "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 0 problems",
-    "at": "2026-12-14T10:55:27Z",
+    "at": "2026-12-14T13:22:19Z",
     "result": "PASS",
-    "build": "0d00d586b0aaa04a1a50",
+    "build": "047ccd6c05ca708be5c4",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
