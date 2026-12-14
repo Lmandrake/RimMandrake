@@ -97,6 +97,8 @@ NOT = {
     "conversation": {"conversations/c.md": "python3 deadmod.py\n"},
     "handoff": {"infrastructure/state/handoffs/h.md": "deadmod.py\n"},
     "a state directory of that name": {"tools/run.sh": "cat infrastructure/state/deadmod/record.json\n"},
+    "a chronicle rating quoting a past session": {"chronicle/record/full_scan/gemini/r.json":
+                                                  '{"quote": "The new `deadmod.py` falls back"}\n'},
 }
 for what, files in NOT.items():
     code, lines = verdict(files)
@@ -106,6 +108,8 @@ code, lines = verdict({PY: "x = 1\n"}, installed=({"installed:rm-x.service": "Ex
 check(code == 1 and "installed:rm-x.service" in lines[-1], "an installed unit the repo does not hold counts")
 code, lines = verdict({PY: "x = 1\n"}, installed=({"installed:crontab": "0 3 * * * python3 -m rimflow.deadmod\n"}, []))
 check(code == 1 and "installed:crontab" in lines[-1], "a crontab line counts")
+code, lines = verdict({"chronicle/tools/rate.py": "import deadmod\n"})
+check(code == 1 and "chronicle/tools/rate.py" in lines[-1], "a chronicle tool that imports the module still counts")
 code, lines = verdict({E.RIMFLOW + "/deadmod.py": "x = 1\n"})
 check(code == 1 and "still exists" in lines[-1], "the file itself still there fails")
 code, lines = verdict({PY: "x = 1\n"}, installed=({}, ["~/.config/systemd/user"]))
