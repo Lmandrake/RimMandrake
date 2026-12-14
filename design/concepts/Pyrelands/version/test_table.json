@@ -1836,6 +1836,7 @@
    "observes": "a quicktest Pyrelands map on the small list: a patch of standing ember grass is roofed by the bridge; every few game hours over the wither time the probe reads each roofed plant (hit points, its wilt stage, its inspect line) and a capture at play zoom is taken; the plants die at spread times, each dead plant's cell holds dead grass at its next read, and a colonist ordered to cut it cuts it; a plant set to 1 hit point on a roofed cell is gone one long tick later; Player.log gains 0 lines 'Exception ticking RM_FE_Plant_EmberGrass' over the scene (on the 0.1.0 build: one per plant, the red-first reading); a judge shown the captures confirms grass that reads as wilting, then dead grass",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py",
+    "src/RimMandrake/Pyrelands/roofed_grass_live.py",
     "src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs"
    ],
    "why_game": "the kill path runs inside vanilla Plant.TickLong, and the wilted and dead looks exist only in the running renderer",

@@ -52,6 +52,9 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
   run early for a later visit are read in the order they were recorded (`at`), for the visit's exit and for the latest
   visit's reading alike: an early row made before the driver's newer row never outranks it. A row with no readable
   `at` leaves the old order.
+- **an-older-early-row-never-asks-the-next-visits-block-to-list-the-check.** A check whose newest row is the earlier
+  visit's PASS, recorded after every early row stamped for the next visit, is carried into that visit like an untouched
+  check: the next visit's Exit block need not list it.
 - **a-closed-visits-newer-row-keeps-outranking-an-older-early-row.** After that visit closes (Stage 7) or the next visit
   opens, its own newer rows keep outranking an older early row stamped `before_visit` for a later visit (while a
   genuinely newer early row still wins), and a pre-visit early row alone never opens the next visit's `builder_rows`

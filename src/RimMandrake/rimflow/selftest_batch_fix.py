@@ -220,6 +220,31 @@ def t_an_open_visits_newer_row_outranks_an_older_early_row():
             (got, ex_timed.get("rows"), ex_timed.get("lines"), fallback, ex_fb))
 
 
+def t_an_older_early_row_never_asks_the_next_visits_block_to_list_the_check():
+    """Visit 3's driver lists only the checks it ran. A check whose newest row is visit 2's PASS, beside an early row
+    stamped before_visit 3 but recorded before that PASS, is carried like any untouched check: the block need not list
+    it. Pyrelands visit 3, 2026-12-13: the Test Pilot's sc_burn_line_walks row of 12-12 22:10 sat under visit 2's PASS of
+    12-13 17:02, the PASS was read as newest, and the exit still refused "sc_burn_line_walks reads nothing (left out)"."""
+    root = tree(visits=3, rows1=[row("c1"), row("c2"), row("c3")])
+    put(root, C + "version/in_game/visit_2/rows.jsonl", lines([
+        row("c1", at="2026-12-13T17:02:06-08:00", outcome="SUCCESS"),
+        row("c2", at="2026-12-13T17:03:00-08:00", outcome="SUCCESS"),
+        row("c3", at="2026-12-13T17:04:00-08:00", outcome="SUCCESS")]))
+    put(root, C + "version/in_game/early_rows.jsonl", lines([
+        row("c1", "UNMEASURED", before_visit=3, at="2026-12-12T22:10:08-08:00", outcome="APPARATUS FAULT",
+            **{"class": "HARNESS"})]))
+    put(root, C + "version/in_game/visit_3/rows.jsonl", lines([
+        row("c3", at="2026-12-13T20:37:42-08:00", outcome="SUCCESS")]))
+    save = os.path.join(root, "saves/w.rws")
+    put(root, C + "version/in_game/visit_3/SUMMARY.md",
+        "# visit 3\n\n## Exit\n```\ningame_rows: {c3: pass}\nstrange_open: 0\nsavegame: %s\nexit_met: true\n```\n" % save)
+    put(root, C + "version/in_game/visit_3/strange.jsonl", "")
+    ex = M.read_ingame_exit(root, MOD, 3)
+    left = [w for w in ex.get("why", []) if "c1" in w]
+    ok = ex.get("rows", {}).get("c1") == "PASS" and not left
+    return ok, (ex.get("state"), ex.get("rows"), left)
+
+
 def t_a_closed_visits_newer_row_keeps_outranking_an_older_early_row():
     """Closing a visit (moving to pre_human) or opening the next visit never flips recorded time order: an early row
     stamped before_visit=3 while visit 2 was open stays older than visit 2's later PASS after visit 2 closes and after
@@ -458,6 +483,7 @@ def main():
         t_an_unreadable_source_holds,
         t_a_later_early_row_counts_for_the_newest_visit,
         t_an_open_visits_newer_row_outranks_an_older_early_row,
+        t_an_older_early_row_never_asks_the_next_visits_block_to_list_the_check,
         t_a_closed_visits_newer_row_keeps_outranking_an_older_early_row,
         t_a_met_exit_waits_on_the_open_set,
         t_dispatch_batch_fix_launches_no_visit,

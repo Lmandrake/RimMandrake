@@ -1,0 +1,5 @@
+START pass_v3a 2026-12-13 20:24:23
+DONE mapgen_log@mapgen_v3 reload_rc=0 rc=1 45s 20:25:08
+DONE furnace_warmth@fw_v3 reload_rc=0 rc=1 34s 20:25:42
+DONE roofed_grass_declines@rgd_v3 reload_rc=0 rc=1 524s 20:34:26
+END pass_v3a 2026-12-13 20:34:26

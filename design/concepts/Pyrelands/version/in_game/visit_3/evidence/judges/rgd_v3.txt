@@ -1,0 +1,2 @@
+FRESH: B / WILTING: C / DEAD: A / CONFIDENCE: high
+WHY: B has tall, upright, full blades; C has a mix of upright and drooping, duller growth. A looks uniformly flattened, dry, and gray-brown.

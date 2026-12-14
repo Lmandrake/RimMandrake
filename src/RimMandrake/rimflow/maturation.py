@@ -6778,6 +6778,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             if tc is not None and here_t and all(x.get("_early") and BM._at(x) is not None and BM._at(x) < tc
                                                  for x in here_t):
                 carried_newer.append(r)
+    # a check whose newest row is the earlier visit's, newer than every early row here, is carried as well
+    carried_ids = set(carried) | {r.get("test") or r.get("id") for r in carried_newer}
     rows = [carried[t] for t in sorted(carried)] + list(rows or []) + carried_newer
     # an earlier row counts against its check only as a real FAIL: an UNMEASURED row (a run the 540 s command bound
     # split) or a FAIL the driver classed HARNESS or SITE (the check or the scene was wrong) spends nothing (standing_
@@ -6936,11 +6938,11 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                 lines_[t].update(count="unmeasured", why=detail)
     out["to_his_eye"] = [{"test": t, **ln["to_his_eye"]} for t, ln in lines_.items()
                          if ln["count"] == "to_his_eye"]
-    out["carried"] = sorted(carried)
+    out["carried"] = sorted(carried_ids)
     for t, _ in checks:
         claim = "pass" if builder_rows or t in asserted else blk["ingame_rows"].get(t)
         r = last.get(t)
-        if claim is None and t in carried and str((r or {}).get("verdict", "")).upper() == "PASS":
+        if claim is None and t in carried_ids and str((r or {}).get("verdict", "")).upper() == "PASS":
             claim = "pass"          # carried from visit r["_visit"]: this visit's block need not list it
         k = kinds[t]
         if k is not None and k["claim_free"] and lines_[t]["count"] == "pass":

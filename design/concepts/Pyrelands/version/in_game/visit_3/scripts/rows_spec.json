@@ -1,0 +1,36 @@
+[
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_v3",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 3 on Steve2 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed at a6df88cb5d by maturation.py game-repair, runner tag pass_v3a"
+ },
+ {
+  "test": "sc_furnace",
+  "label": "fw_v3",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 3 on Steve2 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed at a6df88cb5d by maturation.py game-repair, runner tag pass_v3a"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_v3",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 3 on Steve2 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed at a6df88cb5d by maturation.py game-repair, runner tag pass_v3a; fresh blind GPT judge (scripts/judge_blind.py rgd, judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) named fresh, wilting and dead right, high confidence",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them this bar's mechanic (8494cfe127)"
+  ],
+  "judges": [
+   {
+    "file": "judges/rgd_v3.txt",
+    "want": "FRESH:\\s*B\\s*/\\s*WILTING:\\s*C\\s*/\\s*DEAD:\\s*A",
+    "replaces": "__judge__"
+   }
+  ]
+ }
+]
