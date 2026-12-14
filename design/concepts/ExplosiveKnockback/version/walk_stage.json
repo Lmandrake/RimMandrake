@@ -35,7 +35,7 @@
         "Shell_HighExplosive",
         "Shell_AntigrainWarhead"
       ],
-      "look": "A high-explosive shell (west) and an antigrain warhead 26 cells east of it on bare soil. Each carries an internal CompExplosive countdown timer with no on-map timer, bar or fuse marker while paused; the countdowns run only after you press play.",
+      "look": "A high-explosive shell (west) and an antigrain warhead 26 cells east of it on bare soil, both the base game's own items in the base game's own pictures (its antigrain warhead is drawn as a grey shell). Each carries an internal CompExplosive countdown timer with no on-map timer, bar or fuse marker while paused; the countdowns run only after you press play.",
       "test_now": "Put the view between the two and press play at speed 1. About 6 s in the shell goes off, about 16 s in the warhead. The warhead's flash, fireball, screen shake and ring of bent air are plainly bigger than the shell's, and it leaves the much wider crater. Ignition (on this list) lays the single dark smoke and grey ash soot for Bomb blasts, never a second smoke or soot of Explosive Knockback's own. Load the save again to see it again."
     },
     {
@@ -64,7 +64,7 @@
         "Shell_HighExplosive",
         "Shell_AntigrainWarhead"
       ],
-      "look": "Station 2 as it stood before the blasts: the shell and the warhead on bare soil; nothing is armed.",
+      "look": "Station 2 as it stood before the blasts: the shell and the warhead on bare soil, both the base game's own items in the base game's own pictures (its antigrain warhead is drawn as a grey shell); nothing is armed.",
       "test_now": "Nothing to press: this is the before picture of station 2."
     },
     {

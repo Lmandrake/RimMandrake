@@ -608,12 +608,26 @@ def t_the_brief_exempts_walk_signboards():
           "brief lost core fault rules")
 
 
+def t_the_brief_exempts_base_game_pawn_draws():
+    """The judge's brief names the base game's own pawn draws (the shadow under a standing pawn, name labels that touch
+    when pawns share a cell, no name label on a pawn in the air) as never a fault, while keeping the fault rules
+    (ExplosiveKnockback walk look arrival 2, faults 10 to 13: RIMMANDRAKE_RECORD_KNOCKBACK_WALK_LOOK_JUDGE_ERRORS_ARRIVAL_TWO)."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_exempts_base_game_pawn_draws",
+          "shadow" in brief and "standing pawn" in brief and "name label" in brief and "share a cell" in brief
+          and "in the air" in brief,
+          "brief missing the base game's pawn shadow / touching labels / no label in flight")
+    check("the_brief_still_faults_the_mods_own_draws",
+          "placeholder or missing texture" in brief and "clipping into walls" in brief,
+          "brief lost the fault rules that a mod's own draws answer to")
+
+
 def main():
     for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
               t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
               t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
               t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
-              t_the_brief_exempts_walk_signboards):
+              t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

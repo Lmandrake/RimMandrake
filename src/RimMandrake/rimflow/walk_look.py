@@ -189,7 +189,10 @@ explain as maybe intended (an extra piece, a stub, a tuft, a different shade, a 
 under another, a joint unlike its neighbours), it is wrong: the owner decides what was intended, not you. Ordinary
 RimWorld art drawn as the base game draws it is not a fault. Both the floating text signs and the small wooden
 signboard markers on the ground (each carrying RimWorld's red forbidden X and a 'norm' quality label, placed as the
-walk's in-save signs) are the walk's own signs and are never a fault. Dirt, rubble, plants and terrain are not faults
+walk's in-save signs) are the walk's own signs and are never a fault. The base game's own pawn draws are never a fault:
+the soft dark shadow under a standing pawn, a pawn's name label under its feet, the labels of pawns that share a cell
+or stand side by side touching or running together, and no name label on a pawn in the air (the base game draws none
+while a pawn flies). Dirt, rubble, plants and terrain are not faults
 unless they hide the station's subject. A wish for a nicer colour or a better layout
 is not a fault: name only what looks wrong.
 

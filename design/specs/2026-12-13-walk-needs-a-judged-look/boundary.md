@@ -83,6 +83,11 @@ and the READY decision with a fake judge process and real small capture pictures
 - **the-brief-exempts-walk-signboards.** The judge's brief exempts both the floating text signs and the walk's in-save
   wooden signboard markers (`RM_StationSign`, carrying RimWorld's red forbidden X and `'norm'` quality label), so the
   walk's own markers are never reported as stray or dropped items.
+- **the-brief-exempts-base-game-pawn-draws.** The judge's brief names the base game's own pawn draws as never a fault:
+  the shadow under a standing pawn, the name labels of pawns that share a cell touching, and no name label on a pawn in
+  the air. The fault rules that a mod's own draws answer to stay. Evidence: ExplosiveKnockback's walk look arrival 2
+  (2026-12-13) faulted all three on stations 5, 6 and 7, where a freshly spawned colonist with no mod activity cast
+  the same shadow (`RIMMANDRAKE_RECORD_KNOCKBACK_WALK_LOOK_JUDGE_ERRORS_ARRIVAL_TWO`).
 
 ## The proof on the real tiles of 2026-12-13
 
