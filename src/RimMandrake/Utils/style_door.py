@@ -67,8 +67,8 @@ def _materialise(repo, rel):
     does not track, is left as it is and the check names what it cannot read."""
     if _exists(repo, rel):
         return
-    # timeout: a git held on a stale index lock would hold the door; the add takes well under a second
-    subprocess.run(["git", "-C", repo, "sparse-checkout", "add", "/" + rel], capture_output=True, timeout=600)
+    subprocess.run(["git", "-C", repo, "sparse-checkout", "add", "/" + rel], capture_output=True,
+                   timeout=_imp("time_budget").CALL_S)
 
 
 def bare_cuts(repo, changed):
