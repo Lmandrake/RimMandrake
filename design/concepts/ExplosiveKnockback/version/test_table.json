@@ -303,11 +303,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 27.29,
+    "seconds": 23.57,
     "last": "selftest_proof_restore_check: PASS (0 failure(s))",
-    "at": "2026-12-12T11:52:04Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "3f6b73626eb36b4a98f6",
+    "build": "ab22f89287772df9a472",
     "command": "python3 src/RimMandrake/Utils/selftest_proof_restore_check.py",
     "margins": []
    }
@@ -2425,9 +2425,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS 0 failed",
-    "at": "2026-12-14T09:39:22Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_into_pit.py",
     "margins": []
    }
@@ -2446,9 +2446,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS: 0 failed",
-    "at": "2026-12-14T09:39:22Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_goods_obstacles.py",
     "margins": []
    }
@@ -2467,9 +2467,9 @@
     "rc": 0,
     "seconds": 0.19,
     "last": "explosive knockback journal and jolt: PASS (0 faults, 23/23 planted breaks caught)",
-    "at": "2026-12-14T09:39:22Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_journal_jolt.py",
     "margins": []
    }
@@ -2537,9 +2537,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "explosive knockback pit fetch geometry: PASS (0 faults; visit-2 layout caught: True)",
-    "at": "2026-12-14T09:39:22Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_pit_fetch.py",
     "margins": []
    }
@@ -2556,11 +2556,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.02,
     "last": "PASS: 0 failed",
-    "at": "2026-12-14T09:39:22Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storeroom_bomb_pit.py",
     "margins": []
    }
@@ -2577,11 +2577,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.52,
+    "seconds": 0.46,
     "last": "PASS walk_storeroom_raid leaf: 0 failed",
-    "at": "2026-12-14T09:39:22Z",
+    "at": "2026-12-14T18:24:48Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_walk_raid.py",
     "margins": []
    }
@@ -2598,11 +2598,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.14,
+    "seconds": 1.91,
     "last": "explosive knockback blind cycle 1: PASS",
-    "at": "2026-12-14T09:39:25Z",
+    "at": "2026-12-14T18:24:50Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blind_cycle1.py",
     "margins": []
    }
@@ -2621,9 +2621,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS stage6 visit1 scenes: 0 failed",
-    "at": "2026-12-14T09:39:25Z",
+    "at": "2026-12-14T18:24:50Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage6_visit1.py",
     "margins": []
    }
@@ -3155,11 +3155,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.02,
     "last": "explosive knockback save in air judgment: PASS (0 of 14 cases wrong)",
-    "at": "2026-12-14T09:39:25Z",
+    "at": "2026-12-14T18:24:50Z",
     "result": "PASS",
-    "build": "e0f66dff26857e5a7b27",
+    "build": "33866bc1363f4e906834",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_save_in_air.py",
     "margins": []
    }
