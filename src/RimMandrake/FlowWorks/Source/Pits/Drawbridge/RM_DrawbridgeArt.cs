@@ -375,18 +375,20 @@ namespace RimMandrake.FlowWorks.Pits
 			if (m != null) return m;
 			const int S = 32;
 			var tex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-			Color rim = new Color(0.14f, 0.12f, 0.10f, 1f);
-			Color wheel = steel ? new Color(0.46f, 0.48f, 0.50f, 1f) : new Color(0.56f, 0.42f, 0.24f, 1f);
-			Color hub = new Color(0.24f, 0.22f, 0.20f, 1f);
+			Color rim = new Color(0.12f, 0.10f, 0.09f, 1f);
+			Color wheel = steel ? new Color(0.68f, 0.72f, 0.76f, 1f) : new Color(0.76f, 0.62f, 0.36f, 1f);
+			Color groove = steel ? new Color(0.34f, 0.36f, 0.38f, 1f) : new Color(0.42f, 0.31f, 0.16f, 1f);
+			Color hub = new Color(0.18f, 0.16f, 0.15f, 1f);
 			for (int ix = 0; ix < S; ix++)
 			{
 				for (int iz = 0; iz < S; iz++)
 				{
 					float dx = (ix + 0.5f) / S * 2f - 1f, dz = (iz + 0.5f) / S * 2f - 1f;
 					float dist = Mathf.Sqrt(dx * dx + dz * dz);
-					Color c = dist > 0.92f ? Color.clear
-						: dist > 0.72f ? rim
-						: dist > 0.30f ? wheel
+					Color c = dist > 0.94f ? Color.clear
+						: dist > 0.76f ? rim
+						: dist > 0.56f ? wheel
+						: dist > 0.32f ? groove
 						: hub;
 					tex.SetPixel(ix, iz, c);
 				}
@@ -403,7 +405,7 @@ namespace RimMandrake.FlowWorks.Pits
 			Material m = PulleyMat(steel);
 			if (m == null) return;
 			Vector3 pos = new Vector3(o.x + (float)sheave.X, y, o.z + (float)sheave.Z);
-			Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(0.16f, 1f, 0.16f)), m, 0);
+			Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(0.22f, 1f, 0.22f)), m, 0);
 		}
 
 		/// <summary>Where a hauling line meets this winch house's drum (DrawbridgeWinchDrums, per picture and facing), the winch's
@@ -610,11 +612,12 @@ namespace RimMandrake.FlowWorks.Pits
 			PrintRect(layer, art.PostEdge, new Vector3(back.x, postY, back.z + h * 0.5f), pw, h, 0f);
 			float z0 = front.z + h - 0.12f, z1 = back.z + h - 0.10f;
 			Material ink = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, Ink);
-			Printer_Plane.PrintPlane(layer, new Vector3(front.x, topY, (z0 + z1) * 0.5f), new Vector2(0.32f, z1 - z0), ink, 0f, false, null, null, 0f);
+			// Keep edge-on lintel distinctly narrower than the 0.34f upright posts so both matching posts read separately (St 31).
+			Printer_Plane.PrintPlane(layer, new Vector3(front.x, topY, (z0 + z1) * 0.5f), new Vector2(0.20f, z1 - z0), ink, 0f, false, null, null, 0f);
 			int m = Mathf.Max(1, Mathf.RoundToInt((z1 - z0) / 0.5f));
 			for (int k = 0; k < m; k++)
 			{
-				PrintRect(layer, art.BeamTop, new Vector3(front.x, topY + Altitudes.AltInc * 0.1f, z0 + (z1 - z0) * (k + 0.5f) / m), (z1 - z0) / m, 0.27f, 90f);
+				PrintRect(layer, art.BeamTop, new Vector3(front.x, topY + Altitudes.AltInc * 0.1f, z0 + (z1 - z0) * (k + 0.5f) / m), (z1 - z0) / m, 0.16f, 90f);
 			}
 			PrintRect(layer, art.PostEdge, new Vector3(front.x, topY + Altitudes.AltInc * 0.2f, front.z + h * 0.5f), pw, h, 0f);
 		}

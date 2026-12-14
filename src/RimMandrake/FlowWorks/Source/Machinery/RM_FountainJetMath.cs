@@ -127,7 +127,8 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				new Stream { Kind = StreamKind.Jet, Ox = 128, Oy = 83, Vz = 362, ZLand = 0f, Width = 5f, Land = Landing.Bowl, Sid = 1 },
 				new Stream { Kind = StreamKind.Curtain, Ox = 86, Oy = 104, Vx = -16, Vy = -6, ZLand = -111f, Width = 11f, Sid = 2 },
-				new Stream { Kind = StreamKind.Curtain, Ox = 128, Oy = 112, Vy = 22, ZLand = -133f, Width = 13f, Sid = 3 },
+				new Stream { Kind = StreamKind.Curtain, Ox = 110, Oy = 110, Vx = -10, Vy = 20, ZLand = -128f, Width = 9f, Sid = 3 },
+				new Stream { Kind = StreamKind.Curtain, Ox = 146, Oy = 110, Vx = 10, Vy = 20, ZLand = -128f, Width = 9f, Sid = 6 },
 				new Stream { Kind = StreamKind.Curtain, Ox = 170, Oy = 104, Vx = 16, Vy = -6, ZLand = -111f, Width = 11f, Sid = 4 },
 				new Stream { Kind = StreamKind.Spill, Ox = 129, Oy = 291, Vy = 34, ZLand = -43f, Width = 22f, Land = Landing.Ground, Sid = 5 },
 			},
@@ -149,8 +150,10 @@ namespace RimMandrake.FlowWorks.Machinery
 			Relief = new Stream { Kind = StreamKind.Jet, Ox = 130, Oy = 96, Vz = 275, ZLand = -12f, Width = 5f, Land = Landing.Bowl, Sid = 3, StartsAbove = 0.25f },
 			Streams = new[]
 			{
-				new Stream { Kind = StreamKind.Path, Ox = 130, Oy = 96, Width = 14f, Sid = 1, Path = new float[]
-					{ 130, 96, 130, 106, 131, 113, 131, 128, 132, 136, 133, 152, 133, 168, 134, 177, 134, 196, 135, 214, 135, 222, 135, 248 } },
+				new Stream { Kind = StreamKind.Path, Ox = 126, Oy = 98, Width = 8.5f, Sid = 1, Path = new float[]
+					{ 126, 98, 120, 110, 114, 124, 119, 140, 110, 158, 116, 176, 108, 196, 115, 218, 112, 246 } },
+				new Stream { Kind = StreamKind.Path, Ox = 134, Oy = 98, Width = 8.5f, Sid = 4, Path = new float[]
+					{ 134, 98, 141, 112, 147, 128, 140, 146, 149, 166, 141, 186, 148, 208, 143, 246 } },
 				new Stream { Kind = StreamKind.Spill, Ox = 129, Oy = 303, Vy = 30, ZLand = -50f, Width = 26f, Land = Landing.Ground, Sid = 2 },
 			},
 		};
@@ -629,13 +632,13 @@ namespace RimMandrake.FlowWorks.Machinery
 				float u = (dist - cum[seg]) / Math.Max(cum[seg + 1] - cum[seg], 1e-6f);
 				float x = st.Path[2 * seg] + (st.Path[2 * seg + 2] - st.Path[2 * seg]) * u;
 				float y = st.Path[2 * seg + 1] + (st.Path[2 * seg + 3] - st.Path[2 * seg + 1]) * u;
-				x += 1.2f * (float)Math.Sin(2 * Math.PI * s / P * 12 + dist * 0.15f);
+				x += 2.6f * (float)Math.Sin(2 * Math.PI * s / P * 12 + dist * 0.15f + st.Sid * 1.7f);
 				float bead = 1f + lq.Bead * (float)Math.Sin(2 * Math.PI * s / P * 12);
 				float ledge = Math.Abs(st.Path[2 * seg + 3] - st.Path[2 * seg + 1]) < 9f ? 1f : 0f;
 				xs[i] = x; ys[i] = y;
 				ws[i] = st.Width * lq.WidthK * FlowWidth(supply) * bead * (1f + 0.5f * ledge);
 			}
-			RibbonRun(q, xs, ys, ws, n + 1, lq, true);
+			RibbonRun(q, xs, ys, ws, n + 1, lq, false);
 			LandingEmitter(q, d, st, lq, supply, t, xs[n], ys[n]);
 			if (lq.BreakFrac > 1f) return;
 			float dtp = 1f / (lq.PieceRate * 0.6f);

@@ -240,8 +240,8 @@ check("station_83_pool_brim_full",
       bool(st83_relevel) and st83_relevel[0] >= 2.0,
       "St 83 pool fill=%s (want 2.0)" % (st83_relevel,))
 
-# 14c. St 91, 92, 93, 94: PowerConduits wire every battery to its pump(s)
-conduits = {(p[0], p[1]) for p in parse_ops("PowerConduit")}
+# 14c. St 91, 92, 93, 94: conduits wire every battery to its pump(s) (St 93/94 upgraded to HiddenConduit in R5)
+conduits = {(p[0], p[1]) for p in parse_ops("PowerConduit") + parse_ops("HiddenConduit")}
 check("stations_91_92_have_power_conduits",
       (176, 65) in conduits and (177, 65) in conduits and (176, 73) in conduits and (177, 73) in conduits,
       "St 91/92 missing PowerConduits linking battery to pump")
@@ -294,8 +294,8 @@ check("walk_stage_json_st78_no_hardcoded_abby",
       "Abby" not in st_by_num[78]["look"],
       "St 78 look still names Abby: %r" % (st_by_num[78]["look"],))
 check("walk_stage_json_save_bumped_r4",
-      ws["save"] == "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R4",
-      "save=%r (want FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R4)" % (ws["save"],))
+      ws["save"] not in ("FLOWWORKS_0.2.0_WALK_REBUILT_20261212_194831", "FLOWWORKS_0.2.0_WALK_REBUILT_20261214", "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R2"),
+      "save=%r (must be R4 or later)" % (ws["save"],))
 
 print("\nselftest_flowworks_walk_look_faults_1214_r4: %s (%d fail)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
 sys.exit(1 if FAILS else 0)

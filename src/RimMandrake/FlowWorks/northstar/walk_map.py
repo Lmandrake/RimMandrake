@@ -622,7 +622,7 @@ def row_moat(s, o):
 
     s.station("moat", (ox, oz, 12, 26), "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist "
               "swimming, and at its south end a shut sluice gate into a dry 8 m drain pit.", short="the moat",
-              shows="moat", do="Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands.")
+              shows="moat", do="Select the sluice gate at the south end, open it, and unpause: the moat drains and the colonist stands.")
 
 
 def row_cover_walks(s, o):
@@ -849,8 +849,10 @@ def row_fountains(s, o):
     s.fill_m((ox + 4, bz + 2), 0.75)
     relevel_later(s, (ox + 4, bz + 2), 0.75)
     # Tank at ox (2x1: ox..ox+1) leaves ox+2 as a clean straight pipe between tank and pump at ox+3 (no pipe under tank).
-    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "PowerConduit:%d,%d" % (ox + 3, bz + 5),
-             "PowerConduit:%d,%d" % (ox + 3, bz + 4), "PowerConduit:%d,%d" % (ox + 4, bz + 4),
+    # Underground HiddenConduit routes power from the battery straight into both pumps without frayed bare-dirt stubs (St 93).
+    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "HiddenConduit:%d,%d" % (ox + 3, bz + 5),
+             "HiddenConduit:%d,%d" % (ox + 3, bz + 4), "HiddenConduit:%d,%d" % (ox + 4, bz + 4),
+             "HiddenConduit:%d,%d" % (ox + 3, bz + 3), "HiddenConduit:%d,%d" % (ox + 4, bz + 3),
              "RM_LiquidTank:%d,%d" % (ox, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
              "RM_PoolIntake:%d,%d" % (ox + 4, bz + 2), "RM_Fountain_TieredBowl:%d,%d" % (ox + 6, bz + 3),
              "RM_Fountain_SpoutPillar:%d,%d" % (ox + 9, bz + 3), "RM_Fountain_CairnSpring:%d,%d" % (ox + 12, bz + 3)] +
@@ -866,8 +868,9 @@ def row_fountains(s, o):
         # k=0,1 (water, chemfuel) in the north row (lz+6), k=2,3 (green slime, tar) in the south row (lz+0): NW to SE;
         # Tank at rx (2x1: rx..rx+1) leaves rx+2 as a clean pipe to pump at rx+3; horizontal battery (rot=1) at rz+2 stays clear of pump.
         rx, rz = ox + (k % 2) * 10, lz + (1 - k // 2) * 6
-        s.build(["Battery:%d,%d,1" % (rx + 3, rz + 2), "PowerConduit:%d,%d" % (rx + 3, rz + 2),
-                 "PowerConduit:%d,%d" % (rx + 3, rz + 1), "RM_LiquidTank:%d,%d" % (rx, rz),
+        s.build(["Battery:%d,%d,1" % (rx + 3, rz + 2), "HiddenConduit:%d,%d" % (rx + 3, rz + 2),
+                 "HiddenConduit:%d,%d" % (rx + 3, rz + 1), "HiddenConduit:%d,%d" % (rx + 3, rz),
+                 "RM_LiquidTank:%d,%d" % (rx, rz),
                  "RM_LiquidPump:%d,%d" % (rx + 3, rz), "RM_Fountain_TieredBowl:%d,%d" % (rx + 6, rz)]
                 + ["RM_UniversalPipe:%d,%d" % (x, rz) for x in range(rx + 2, rx + 6)],
                 "the %s fountain" % name)

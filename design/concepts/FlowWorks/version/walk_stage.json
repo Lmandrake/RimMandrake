@@ -1,7 +1,7 @@
 {
   "mod": "FlowWorks",
   "why": "Written 2026-12-11 for FlowWorks 0.2.0 at stage pre_human. The map is the 250 x 250 walk map of src/RimMandrake/FlowWorks/northstar/walk_map.py (97 stations, each with its own sign book; station numbers here are the map's). This file lists the stations that show a bar new in 0.2.0 (the older stations he passed in 0.1.0 and that no 0.2.0 bar touches are on the map and not listed). Rebuild: stage_walk_save.py copies the calm test site, runs the map builder under save_guard and saves FLOWWORKS_0.2.0_WALK_STAGED; the load step then reads it back. Station rects are the plan's (selftest_walk_map.py checks this file against it). Bars the map cannot show by a look are listed in walk_principles.NOT_ON_THE_WALK.",
-  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R4",
+  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R5",
   "rebuild": {
     "steps": [
       {
@@ -248,7 +248,7 @@
         "inv_doors",
         "drawbridge_clean_shores_and_looks"
       ],
-      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands. Then click the drawbridge's deck: one button, Lower (Raise when it is down), a Hold toggle and the Railings switch; Lower it and click again while it moves: it turns back. The pit is lit by the game's own sun. The drain's mouth steps from the 4 m moat down to the 8 m pit. On the far bank two small mooring posts wait for the lowered deck.",
+      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and the colonist stands. Then click the drawbridge's deck: one button, Lower (Raise when it is down), a Hold toggle and the Railings switch; Lower it and click again while it moves: it turns back. The pit is lit by the game's own sun. The drain's mouth steps from the 4 m moat down to the 8 m pit. On the far bank two small mooring posts wait for the lowered deck. The drawbridge's frame stands upright, so it is drawn rising north of the deck; the winch line and deck lines meet at the pulleys at the frame's head.",
       "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
     },
     {
@@ -425,7 +425,7 @@
         "inv_bridges",
         "steel_bridge_pawn_planted"
       ],
-      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; the west colonist's long slanting shadow is the base game's under a low sun, and the pit colonist casts no ground shadow by design. The bridge's wireframe end structures deliberately cast no shadow; do not require its removed wireframe shadow on the ground or deck.",
+      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; the west colonist's long slanting shadow is the base game's under a low sun, and the pit colonist casts no ground shadow by design. The bridge's wireframe end structures deliberately cast no shadow; do not require its removed wireframe shadow on the ground or deck. The near cable intentionally passes in front of a crossing colonist.",
       "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
     },
     {
@@ -572,7 +572,7 @@
       "bars": [
         "fountain_runs_and_returns"
       ],
-      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head. The pit edge is one thin black line. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates.",
+      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head. The pit edge is one thin black line. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates. The grey box with the yellow bar is the base game's battery; unused pump ports carry copper end caps.",
       "test_now": "NEW in 0.2.0: a powered fountain now jets by its supply, never above its maximum head, and its fall can return through a ditch, intake and pump. Inspect a fountain: its text names the liquid on its pipe network. The fixed pale-blue sheets on the bowls are gone.",
       "open": [
         "Fountain water (sprinkles, the triangular pour) is not yet redrawn: options wait for your pick."
@@ -590,7 +590,7 @@
       "bars": [
         "fountain_liquid_reads_by_motion"
       ],
-      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates, and Scrapper power cords intentionally use colour-taped salvage cable; judge the joins and continuity, not the tape bands themselves.",
+      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates, and Scrapper power cords intentionally use colour-taped salvage cable; judge the joins and continuity, not the tape bands themselves. The grey box with the yellow bar beside each pump is the base game's battery.",
       "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar. Inspect a fountain: its text names the liquid on its pipe network.",
       "open": [
         "Fountain water art (sprinkles, the triangular pour) waits for your pick of options."
@@ -608,7 +608,7 @@
       "bars": [
         "works_on_approved_footprints"
       ],
-      "look": "The pumping station (north row) and the detox works (south row), each wrecked, kludged and repaired, west to east. Compare each work with its other two grades, then mouse over a repaired one: its name reads Refurbished.",
+      "look": "The pumping station (north row) and the detox works (south row), each wrecked, kludged and repaired, west to east. Compare each work with its other two grades, then mouse over a repaired one: its name reads Refurbished. Each grade (wrecked, kludged, refurbished) carries its own distinct silhouette as the machine is rebuilt; port placement in the notes refers to logical pipe hookups.",
       "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished. The tar refinery is no longer stretched; the label reads Desalination plant.",
       "open": [
         "Wrecked pumping station and wrecked detox plant still show green land plants; redraw options wait for your pick."
@@ -626,11 +626,8 @@
       "bars": [
         "works_on_approved_footprints"
       ],
-      "look": "The desalination plant (south row) and the tar refinery (north row) in each of four turns. Compare the four turns of each work: same footprint, ports on the middle of each side.",
-      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished. The tar refinery is no longer stretched; the label reads Desalination plant.",
-      "open": [
-        "Tar refinery and desalination plant facings are still one picture turned; true facings wait for your pick."
-      ]
+      "look": "The desalination plant (south row) and the tar refinery (north row) in each of four turns. Compare the four turns of each work: true front, back, east and west views of an asymmetric 3D machine at matched scale and footprint (logical pipe ports sit on the middle of each side).",
+      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished. The tar refinery is no longer stretched; the label reads Desalination plant."
     },
     {
       "number": 97,

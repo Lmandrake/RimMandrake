@@ -249,6 +249,8 @@ namespace RimMandrake.FlowWorks.LiquidTypes
         private static Material bezelShadowMat;
         private static Material glassSheenMat;
         private static Material tubeEdgeShadeMat;
+        private static Material gaugeTickMat;
+        private static Material gaugeElbowMat;
 
         /// <summary>tank_side_shows_fill_and_liquid (FlowWorks 0.2.0): sight glass (Scrapper/Industrial) or inset window
         /// (Modern/Futuristic) showing fill fraction and stored liquid colour.</summary>
@@ -266,6 +268,8 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             bezelShadowMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.07f, 0.06f, 0.72f));
             glassSheenMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.98f, 1.00f, 0.24f));
             tubeEdgeShadeMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.04f, 0.04f, 0.05f, 0.34f));
+            gaugeTickMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.10f, 0.09f, 0.08f, 0.55f));
+            gaugeElbowMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.36f, 0.27f, 0.20f, 1f));
             float y = drawLoc.y + Altitudes.AltInc * 1.5f;
             float dy = Altitudes.AltInc * 0.05f;
             Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
@@ -304,13 +308,41 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             float sheenW = Mathf.Max(0.020f, q.FrameWidth * 0.18f);
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.24f, y + dy * 4f, framePos.z), Quaternion.identity,
                 new Vector3(sheenW, 1f, q.FrameHeight * 0.88f)), glassSheenMat, 0);
-            // Flush dark metal end caps tucked cleanly inside the bezel silhouette (no protruding rust block above the gauge).
-            float capH = 0.024f;
+            // Subtle quarter/half/three-quarter sight-glass graduation marks so the tube reads as a fitted level gauge.
+            for (int t = -1; t <= 1; t++)
+            {
+                float tickZ = framePos.z + t * q.FrameHeight * 0.25f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x + q.FrameWidth * 0.22f, y + dy * 4.5f, tickZ), Quaternion.identity,
+                    new Vector3(q.FrameWidth * 0.36f, 1f, 0.010f)), gaugeTickMat, 0);
+            }
+            // Bolted mounting collars + west pipe elbows plumbing the sight glass into the tank shell; the top collar also
+            // cleanly covers the painted rust-orange plate edge above the gauge on the Scrapper tank texture (St 87).
             float capW = q.FrameWidth + 0.05f;
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 5f, framePos.z + q.FrameHeight * 0.5f + capH * 0.5f), Quaternion.identity,
-                new Vector3(capW, 1f, capH)), CapMat(look), 0);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 5f, framePos.z - q.FrameHeight * 0.5f - capH * 0.5f), Quaternion.identity,
-                new Vector3(capW, 1f, capH)), CapMat(look), 0);
+            float topCollarH = 0.11f;
+            float botCollarH = 0.048f;
+            float topCollarZ = framePos.z + q.FrameHeight * 0.5f + topCollarH * 0.5f - 0.008f;
+            float botCollarZ = framePos.z - q.FrameHeight * 0.5f - botCollarH * 0.5f + 0.006f;
+            Material capMat = CapMat(look);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 5f, topCollarZ), Quaternion.identity,
+                new Vector3(capW, 1f, topCollarH)), capMat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 5f, botCollarZ), Quaternion.identity,
+                new Vector3(capW, 1f, botCollarH)), capMat, 0);
+            // Horizontal pipe elbows tying top and bottom collars west into the tank body
+            float elbowW = 0.075f;
+            float elbowX = framePos.x - capW * 0.5f - elbowW * 0.35f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(elbowX, y + dy * 4.8f, framePos.z + q.FrameHeight * 0.5f + 0.025f), Quaternion.identity,
+                new Vector3(elbowW, 1f, 0.036f)), gaugeElbowMat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(elbowX, y + dy * 4.8f, framePos.z - q.FrameHeight * 0.5f - 0.018f), Quaternion.identity,
+                new Vector3(elbowW, 1f, 0.036f)), gaugeElbowMat, 0);
+            // Tiny dark bolt heads on the collars
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float bx = framePos.x + side * capW * 0.34f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(bx, y + dy * 5.5f, topCollarZ), Quaternion.identity,
+                    new Vector3(0.018f, 1f, 0.018f)), bezelShadowMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(bx, y + dy * 5.5f, botCollarZ), Quaternion.identity,
+                    new Vector3(0.018f, 1f, 0.018f)), bezelShadowMat, 0);
+            }
         }
 
         private static readonly Dictionary<string, Material> bezelMats = new Dictionary<string, Material>();

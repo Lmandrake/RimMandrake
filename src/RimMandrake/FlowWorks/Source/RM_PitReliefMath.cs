@@ -898,7 +898,7 @@ namespace RimMandrake.FlowWorks
 			return lit <= 0f ? 0f : (lit >= 1f ? 1f : lit);
 		}
 
-		private static readonly double FixedAmbientRatio = WallAmbient / (Ambient + Direct * Math.Sin(Elevation(FixedSun)));
+		public static readonly double FixedAmbientRatio = WallAmbient / (Ambient + Direct * Math.Sin(Elevation(FixedSun)));
 
 		/// <summary>A face's light against a lit floor under <paramref name="sun"/>: the sky light a wall always sees, plus the sun's
 		/// direct light by its facing, times the strength. At strength 0 every face draws as a face in shade. Capped at

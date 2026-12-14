@@ -113,6 +113,12 @@
         </stockLiquids>
       </li>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FacingScaleExtension">
+        <scaleEast>1.221</scaleEast>
+        <scaleWest>1.347</scaleWest>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="RM_LiquidWorksBase">
@@ -164,6 +170,10 @@
           <li>RM_DesalPlant_Wrecked</li>
         </over>
       </li>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FacingScaleExtension">
+        <scaleEast>1.076</scaleEast>
+        <scaleWest>1.258</scaleWest>
+      </li>
     </modExtensions>
   </ThingDef>
 
@@ -177,6 +187,7 @@
       <texPath>Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(4,4)</drawSize>
+      <drawOffsetWest>(-0.622,0,0)</drawOffsetWest>
     </graphicData>
     <replaceTags>
       <li>RM_DesalPlant</li>
@@ -216,6 +227,11 @@
           <li>RM_DesalPlant_Wrecked</li>
           <li>RM_DesalPlant_Kludged</li>
         </over>
+      </li>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FacingScaleExtension">
+        <scaleEast>1.114</scaleEast>
+        <scaleWest>1.275</scaleWest>
+        <westCropMinU>0.25</westCropMinU>
       </li>
     </modExtensions>
   </ThingDef>
@@ -391,8 +407,8 @@
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(5.3,5.3)</drawSize>
       <drawOffsetSouth>(-0.023291,0,1.505078)</drawOffsetSouth>
-      <drawOffsetEast>(0.015527,0,0.354980)</drawOffsetEast>
-      <drawOffsetNorth>(0.015527,0,1.386035)</drawOffsetNorth>
+      <drawOffsetEast>(0.015527,0,-0.002000)</drawOffsetEast>
+      <drawOffsetNorth>(0.015527,0,1.637000)</drawOffsetNorth>
       <drawOffsetWest>(-0.049170,0,0.349805)</drawOffsetWest>
     </graphicData>
     <replaceTags>
@@ -431,6 +447,10 @@
           <li>RM_TarRefinery_Wrecked</li>
         </over>
       </li>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FacingScaleExtension">
+        <scaleEast>0.848</scaleEast>
+        <scaleNorth>1.107</scaleNorth>
+      </li>
     </modExtensions>
   </ThingDef>
 
@@ -445,8 +465,8 @@
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(5.3,5.3)</drawSize>
       <drawOffsetSouth>(-0.056934,0,1.370508)</drawOffsetSouth>
-      <drawOffsetEast>(0.012939,0,0.318750)</drawOffsetEast>
-      <drawOffsetNorth>(0.015527,0,1.354980)</drawOffsetNorth>
+      <drawOffsetEast>(0.012939,0,-0.156000)</drawOffsetEast>
+      <drawOffsetNorth>(0.015527,0,1.562000)</drawOffsetNorth>
       <drawOffsetWest>(-0.043994,0,0.344629)</drawOffsetWest>
     </graphicData>
     <replaceTags>
@@ -485,6 +505,10 @@
           <li>RM_TarRefinery_Wrecked</li>
           <li>RM_TarRefinery_Kludged</li>
         </over>
+      </li>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FacingScaleExtension">
+        <scaleEast>0.798</scaleEast>
+        <scaleNorth>1.088</scaleNorth>
       </li>
     </modExtensions>
   </ThingDef>

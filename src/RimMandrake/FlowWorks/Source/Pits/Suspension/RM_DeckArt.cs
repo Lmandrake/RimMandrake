@@ -265,8 +265,45 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				return false;
 			}
+			PrintFuturisticSill(layer, deck, r);
 			Printer_Plane.PrintPlane(layer, deck.TrueCenter(), Vector2.one, m, angle);
 			return true;
+		}
+
+		private static Material futuristicSillMat;
+
+		/// <summary>For Futuristic steel decks whose strip ends are rounded, print a square grey-steel sill strip behind the
+		/// abutment-facing end so no dark pit triangles show between the rounded deck corners and the square pad (St 63).</summary>
+		private static void PrintFuturisticSill(SectionLayer layer, Building_SuspensionDeck deck, SuspensionBridgeRecord r)
+		{
+			if (r == null || !r.TryIndexOf(deck.Position, out _, out int i))
+			{
+				return;
+			}
+			RM_DeckArtExtension x = For(r, deck.StyleDef);
+			if (x == null || x.strip == null || !x.strip.Contains("/Futuristic/"))
+			{
+				return;
+			}
+			string piece = RM_DeckArtMath.PieceAt(i - FirstDeck(r), DeckCount(r));
+			if (piece != "root" && piece != "tip" && piece != "solo")
+			{
+				return;
+			}
+			futuristicSillMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.56f, 0.59f, 0.64f, 1f));
+			Vector3 c = deck.TrueCenter();
+			c.y = deck.def.Altitude - Altitudes.AltInc * 0.25f;
+			Vector3 dir = r.dir.FacingCell.ToVector3();
+			bool horiz = r.dir.FacingCell.x != 0;
+			Vector2 sz = horiz ? new Vector2(0.24f, x.deckWidth + 0.04f) : new Vector2(x.deckWidth + 0.04f, 0.24f);
+			if (piece == "root" || piece == "solo")
+			{
+				Printer_Plane.PrintPlane(layer, c - dir * 0.38f, sz, futuristicSillMat, 0f, false, null, null, 0f);
+			}
+			if (piece == "tip" || piece == "solo")
+			{
+				Printer_Plane.PrintPlane(layer, c + dir * 0.38f, sz, futuristicSillMat, 0f, false, null, null, 0f);
+			}
 		}
 
 		/// <summary>The strip piece a deck square of a bridge with picked art prints, and its turn: the one chooser PrintDeck and
@@ -342,6 +379,97 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 		}
 
+		private static readonly Dictionary<string, Material> scrapperPostMats = new Dictionary<string, Material>();
+		private static readonly Dictionary<string, Material> anchorPadMats = new Dictionary<string, Material>();
+		private static Material anchorBorderMat, anchorBoltMat, anchorHazardMat, anchorAccentMat;
+
+		private static Material ScrapperPostMat(string path, Material fallback)
+		{
+			if (path == null || !path.Contains("/Scrapper/"))
+			{
+				return fallback;
+			}
+			if (!scrapperPostMats.TryGetValue(path, out Material m))
+			{
+				m = ContentFinder<Texture2D>.Get(path, false) != null
+					? MaterialPool.MatFrom(path, ShaderDatabase.Cutout, new Color(0.54f, 0.42f, 0.32f, 1f))
+					: fallback;
+				scrapperPostMats[path] = m;
+			}
+			return m;
+		}
+
+		private static Material AnchorPadMat(string look)
+		{
+			string key = look ?? "";
+			if (!anchorPadMats.TryGetValue(key, out Material m))
+			{
+				Color c = key == "Industrial" ? new Color(0.54f, 0.54f, 0.53f, 1f)
+					: key == "Modern" ? new Color(0.64f, 0.65f, 0.66f, 1f)
+					: key == "Futuristic" ? new Color(0.76f, 0.79f, 0.82f, 1f)
+					: new Color(0.47f, 0.44f, 0.40f, 1f);
+				m = SolidColorMaterials.SimpleSolidColorMaterial(c);
+				anchorPadMats[key] = m;
+			}
+			return m;
+		}
+
+		/// <summary>Symmetric concrete abutment pad + backstay anchor bolt plates for posted steel/heavy suspension bridges,
+		/// replacing the pre-redesign unmirrored anchor sprite (baked X-brace &amp; painted rods) so north/south and east/west
+		/// ends match cleanly (St 64-67).</summary>
+		public static bool PrintSteelAnchorPad(SectionLayer layer, Building_SuspensionAnchor anchor)
+		{
+			Map map = anchor.Map;
+			SuspensionBridgeRecord r = map?.GetComponent<RM_MapComponent_SuspensionBridges>()?.RecordAt(anchor.Position);
+			if (r == null || r.IsDrawbridge || r.jetty || !r.TryIndexOf(anchor.Position, out int lane, out int i))
+			{
+				return false;
+			}
+			bool near = i == 0, far = i == r.length - 1;
+			if (!near && !far)
+			{
+				return false;
+			}
+			Building_SuspensionDeck first = r.Cell(0, 1).InBounds(map) ? r.Cell(0, 1).GetFirstThing<Building_SuspensionDeck>(map) : null;
+			RM_DeckArtExtension x = For(r, first?.StyleDef);
+			if (x == null || x.post == null || x.abutment != null)
+			{
+				return false;
+			}
+			string look = RM_DrawbridgeArt.LookOf(r) ?? "Scrapper";
+			anchorBorderMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.16f, 0.16f, 0.17f, 1f));
+			anchorBoltMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.24f, 0.24f, 0.26f, 1f));
+			anchorHazardMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.74f, 0.60f, 0.18f, 1f));
+			anchorAccentMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.32f, 0.66f, 0.78f, 1f));
+			Vector3 c = anchor.Position.ToVector3Shifted();
+			float y = anchor.def.Altitude;
+			// Dark bevel rim + concrete slab, 100% symmetric in all 4 rotations
+			Printer_Plane.PrintPlane(layer, new Vector3(c.x, y, c.z), new Vector2(0.98f, 0.98f), anchorBorderMat, 0f, false, null, null, 0f);
+			Printer_Plane.PrintPlane(layer, new Vector3(c.x, y + Altitudes.AltInc * 0.05f, c.z), new Vector2(0.90f, 0.90f), AnchorPadMat(look), 0f, false, null, null, 0f);
+			// Pit-facing threshold coping bar
+			Vector3 toPit = (near ? r.dir : r.dir.Opposite).FacingCell.ToVector3();
+			bool horiz = r.dir.FacingCell.x != 0;
+			Vector2 copeSz = horiz ? new Vector2(0.10f, 0.84f) : new Vector2(0.84f, 0.10f);
+			Material copeMat = look == "Industrial" ? anchorHazardMat : look == "Futuristic" ? anchorAccentMat : anchorBoltMat;
+			Printer_Plane.PrintPlane(layer, new Vector3(c.x + toPit.x * 0.40f, y + Altitudes.AltInc * 0.10f, c.z + toPit.z * 0.40f), copeSz, copeMat, 0f, false, null, null, 0f);
+			// Backstay bolt plates on the outer lanes (lane 0 & lane width-1) at the exact backstay landing line (off * backstayOut)
+			if (lane == 0)
+			{
+				Vector3 side = r.Side.ToVector3();
+				float across = (r.width - 1) * 0.5f;
+				float off = across + x.deckWidth * 0.5f + x.postOut;
+				Vector3 mid = c + side * across - toPit * x.backstayBack;
+				float outDist = off * x.backstayOut;
+				for (int s = -1; s <= 1; s += 2)
+				{
+					Vector3 bp = mid + side * (outDist * s);
+					Printer_Plane.PrintPlane(layer, new Vector3(bp.x, y + Altitudes.AltInc * 0.12f, bp.z), new Vector2(0.16f, 0.16f), anchorBorderMat, 0f, false, null, null, 0f);
+					Printer_Plane.PrintPlane(layer, new Vector3(bp.x, y + Altitudes.AltInc * 0.15f, bp.z), new Vector2(0.10f, 0.10f), anchorBoltMat, 0f, false, null, null, 0f);
+				}
+			}
+			return true;
+		}
+
 		/// <summary>The anchor at one end of a picked bridge or jetty (lane 0 prints for the whole width) prints its posts and
 		/// cables. A jetty's root carries both; each bridge end prints its own half of the main cables and hangers.</summary>
 		public static void PrintEnd(SectionLayer layer, Building_SuspensionAnchor anchor)
@@ -363,41 +491,60 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				return;   // a beam bridge's ends are its abutments (PrintAbutment): no posts, cables or backstays
 			}
-			Material post = Mat(x.post);
+			Material post = ScrapperPostMat(x.post, Mat(x.post));
 			Material cable = Mat(x.cable);
 			bool cables = cable != null && DeckComplete(map, r);
 			// RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: the posts and cables are RM_DeckEndMath.Shape's,
 			// the geometry the SelfTest sweep DeckEnds_* solves for every look, direction and length.
 			EndShape e = EndShapeOf(r, x, near, cables);
-			float H = x.postHeight;
+			bool nsBridge = !r.jetty && r.dir.FacingCell.z != 0;
+			float hScale = nsBridge ? 0.28f : 1f;
+			float H = x.postHeight * hScale;
 			Vector3[] feet = { new Vector3((float)e.footX[0], 0f, (float)e.footZ[0]), new Vector3((float)e.footX[1], 0f, (float)e.footZ[1]) };
-			var runs = new List<(Vector3 p, float h, Vector3 q, float g, float w, bool over)>();
+			// Keep E-W tower feet cleanly seated inside the concrete anchor pad (prevents Industrial north feet floating off pad edge).
+			if (!r.jetty && r.dir.FacingCell.x != 0)
+			{
+				int zOther = anchor.Position.z + r.Side.z * (r.width - 1);
+				float padMinZ = Mathf.Min(anchor.Position.z, zOther) + 0.08f;
+				float padMaxZ = Mathf.Max(anchor.Position.z, zOther) + 0.92f;
+				feet[0].z = Mathf.Clamp(feet[0].z, padMinZ, padMaxZ);
+				feet[1].z = Mathf.Clamp(feet[1].z, padMinZ, padMaxZ);
+			}
+			var runs = new List<(Vector3 p, float h, Vector3 q, float g, float w, bool over, EndRunKind kind)>();
 			int sideZ = r.Side.z;
 			foreach (EndRun run in e.runs)
 			{
-				runs.Add((new Vector3((float)run.px, 0f, (float)run.pz), (float)run.h, new Vector3((float)run.qx, 0f, (float)run.qz),
-					(float)run.g, (float)run.w, run.k != EndRunKind.Hanger && RM_SuspensionMath.RopeOverPawns(sideZ, run.s == 0 ? -1f : 1f)));
+				// On N-S bridges vertical hangers overlap along the exact X line of the side cable and thicken it over the pit (St 67).
+				if (nsBridge && run.k == EndRunKind.Hanger)
+				{
+					continue;
+				}
+				runs.Add((new Vector3((float)run.px, 0f, (float)run.pz), (float)run.h * hScale, new Vector3((float)run.qx, 0f, (float)run.qz),
+					(float)run.g * hScale, (float)run.w, run.k != EndRunKind.Hanger && RM_SuspensionMath.RopeOverPawns(sideZ, run.s == 0 ? -1f : 1f), run.k));
 			}
 			// posts: upright, rising north from the foot, the northern one first so the southern one covers it
 			if (post != null)
 			{
-				float pw = PostDrawWidth(post, H, x.postWidth);
+				float pw = PostDrawWidth(post, x.postHeight, x.postWidth) * (nsBridge ? 0.85f : 1f);
 				float postY = AltitudeLayer.BuildingOnTop.AltitudeFor();
 				foreach (Vector3 p in feet[0].z >= feet[1].z ? feet : new[] { feet[1], feet[0] })
 				{
 					Vector3 at = p;
-					at.z += H * 1.06f * 0.5f + 0.02f;
+					at.z += H * 1.06f * 0.5f;
 					at.y = postY;
 					postY += Altitudes.AltInc * 0.1f;
 					Printer_Plane.PrintPlane(layer, at, new Vector2(pw, H * 1.06f), post);
 				}
 			}
-			// a rope north of an east-west deck behind pawns, every other over them (RopeY; design.md "Over pawns")
+			// a rope north of an east-west deck behind pawns, every other over them (RopeY; design.md "Over pawns");
+			// hangers print strictly behind the deck (Building - 0.5 AltInc) so Futuristic hangers never cut across the deck surface.
 			if (cable != null)
 			{
+				float hangerY = AltitudeLayer.Building.AltitudeFor() - Altitudes.AltInc * 0.5f;
 				foreach (var run in runs)
 				{
-					Run(layer, cable, run.p, run.h, run.q, run.g, run.w, RopeY(run.over), false);
+					float ry = run.kind == EndRunKind.Hanger ? hangerY : RopeY(run.over);
+					Run(layer, cable, run.p, run.h, run.q, run.g, run.w, ry, false);
 				}
 			}
 		}

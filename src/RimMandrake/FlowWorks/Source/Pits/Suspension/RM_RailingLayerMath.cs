@@ -68,11 +68,12 @@ namespace RimMandrake.FlowWorks.Pits
 			return RailPlaneShift(deckWidth) + EdgeRailLine;
 		}
 
-		/// <summary>Vertical (Z) draw offset applied to a pawn crossing a steel bridge deck so feet remain planted on the deck surface.</summary>
+		/// <summary>Vertical (Z) draw offset applied to a pawn crossing a steel bridge deck so feet remain planted on the deck surface
+		/// and the colonist sits cleanly inside the south railing.</summary>
 		public static float PawnDeckOffsetZ(float deckWidth, float deckElevation = SteelDeckElevation)
 		{
 			float maxSafe = Math.Max(0.05f, deckWidth * 0.5f - 0.10f);
-			float off = Math.Max(0f, deckElevation) * 0.18f;
+			float off = Math.Max(0f, deckElevation) * 0.55f;
 			return off > maxSafe ? maxSafe : off;
 		}
 

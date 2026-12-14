@@ -26,12 +26,15 @@ namespace RimMandrake.FlowWorks.Sheet
 		{
 			if (vertexMat == null)
 			{
-				vertexMat = MaterialPool.MatFrom(new MaterialRequest(BaseContent.WhiteTex, ShaderDatabase.VertexColor));
+				vertexMat = new Material(MaterialPool.MatFrom(new MaterialRequest(BaseContent.WhiteTex, ShaderDatabase.VertexColor)))
+				{
+					renderQueue = RM_FaceMaterial.SheetQueue,
+				};
 			}
 			return vertexMat;
 		}
 
-		private static readonly Color DampColor = new Color(0.20f, 0.16f, 0.12f, 0.25f);
+		private static readonly Color DampColor = new Color(0.14f, 0.11f, 0.08f, 0.36f);
 		private static Color Damp() => DampColor;
 		private static readonly Color FilmColor = new Color(0.32f, 0.42f, 0.50f, 0.28f);
 		private static readonly Color SheetColor = new Color(0.24f, 0.38f, 0.52f, 0.48f);
@@ -161,6 +164,20 @@ namespace RimMandrake.FlowWorks.Sheet
 			Quad(4, 7, 8, 5);
 		}
 
+		/// <summary>Emit a whole-square quad for stepped damp ground (walk_stage: "drawn whole square by whole square,
+		/// so its edge is stepped").</summary>
+		private static void AddSteppedCell(LayerSubMesh sm, IntVec3 c, float y, Color col, float weight)
+		{
+			Color32 k = ScaleAlpha(col, weight);
+			int n = sm.verts.Count;
+			sm.verts.Add(new Vector3(c.x, y, c.z)); sm.uvs.Add(new Vector3(0f, 0f, 0f)); sm.colors.Add(k);
+			sm.verts.Add(new Vector3(c.x, y, c.z + 1f)); sm.uvs.Add(new Vector3(0f, 1f, 0f)); sm.colors.Add(k);
+			sm.verts.Add(new Vector3(c.x + 1f, y, c.z + 1f)); sm.uvs.Add(new Vector3(1f, 1f, 0f)); sm.colors.Add(k);
+			sm.verts.Add(new Vector3(c.x + 1f, y, c.z)); sm.uvs.Add(new Vector3(1f, 0f, 0f)); sm.colors.Add(k);
+			sm.tris.Add(n); sm.tris.Add(n + 1); sm.tris.Add(n + 2);
+			sm.tris.Add(n); sm.tris.Add(n + 2); sm.tris.Add(n + 3);
+		}
+
 		public override void Regenerate()
 		{
 			ClearSubMeshes(MeshParts.All);
@@ -190,6 +207,11 @@ namespace RimMandrake.FlowWorks.Sheet
 				if (col.a <= 0f) continue;
 
 				float wC = CellWeight(Map, s, eng, c, isDamp);
+				if (isDamp)
+				{
+					AddSteppedCell(sm, c, y, col, wC);
+					continue;
+				}
 				float wN = CellWeight(Map, s, eng, c + IntVec3.North, isDamp);
 				float wS = CellWeight(Map, s, eng, c + IntVec3.South, isDamp);
 				float wW = CellWeight(Map, s, eng, c + IntVec3.West, isDamp);

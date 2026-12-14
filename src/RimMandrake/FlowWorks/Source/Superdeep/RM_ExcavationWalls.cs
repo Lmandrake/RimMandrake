@@ -108,6 +108,7 @@ namespace RimMandrake.FlowWorks
 				RM_LiquidSurfaceLook look = drawNote > 0 && material && RimMandrakeFlowWorksSettings.liquidSeeThroughEnabled
 					? RM_SubmergeDraw.LookAt(map, eng, lookCell) : null;
 				bool sheet = look != null && look.seeThrough > 0f;
+				cellSheet = sheet;
 				float lv = sheet ? 0f : lvTrue;
 				// RIMMANDRAKE_DARKEN_PIT_FLOOR_BELOW_GROUND_SLATE_DRAWS_BRIGHTER: the dry floor (and the dry pit seen under a clear sheet)
 				// is the ground it was dug in, so its depth tone darkens THAT ground (a slate pit has a slate floor)
@@ -153,6 +154,7 @@ namespace RimMandrake.FlowWorks
 				}
 				if (RimMandrakeFlowWorksSettings.pitOutlineEnabled && !sheet)
 				{
+					outlineFilter = 0;
 					DrawOutline();
 				}
 				float nd = RM_UnderLiquid.Exposed(d, north, lv);
@@ -179,12 +181,20 @@ namespace RimMandrake.FlowWorks
 				}
 				if (sheet)
 				{
+					if (RimMandrakeFlowWorksSettings.pitOutlineEnabled)
+					{
+						outlineFilter = 1;
+						outlineMat = null;
+						DrawOutline();
+					}
 					WaterSurface(map, eng, c, d, lvTrue, look, north, south, west, east, nw, ne, damp, relief, y - 0.0008f, ground);
 					if (RimMandrakeFlowWorksSettings.pitOutlineEnabled)
 					{
+						outlineFilter = 2;
 						outlineMat = sheetMatDrawn;
 						DrawOutline();
 						outlineMat = null;
+						outlineFilter = 0;
 					}
 				}
 				if (!material)
@@ -210,6 +220,7 @@ namespace RimMandrake.FlowWorks
 				if (relief)
 				{
 					lipDry = note == 0;
+					drownedLip = sheet && water > 0.01f && d > water + 1e-3f;
 					ReliefCell(map, eng, c, d, sp, south, sw, se, note == 0 || sheet, sc, y, ground != null);
 					continue;
 				}
@@ -356,6 +367,9 @@ namespace RimMandrake.FlowWorks
 
 		private readonly int[] win = new int[49];
 		private bool lipDry;
+		private bool drownedLip;
+		private bool cellSheet;
+		private int outlineFilter;
 
 		private void ReliefCell(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, RM_PitReliefMath.StepPlan sp, int south, int sw, int se,
 			bool dry, float sc, float y, bool onGround)
@@ -394,7 +408,11 @@ namespace RimMandrake.FlowWorks
 			}
 			if (lipDry)
 			{
-				LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround);
+				LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround, 1f);
+			}
+			else if (drownedLip)
+			{
+				LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround, 0.55f);
 			}
 			FloorShadeStep(c, RM_PitReliefMath.StepFloorShade(d, onGround), sp, y + 0.0012f);
 			CastShadow(map, eng, c, d, sp, y + 0.0013f);
@@ -417,10 +435,102 @@ namespace RimMandrake.FlowWorks
 			Fan(RM_FaceMaterial.FaceMat(ground), q, null, true, foot);
 			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(sp.Zn), RM_PitReliefMath.FaceLight(0, sunHere), foot);
 			Fan(stone ? RM_FaceMaterial.JointMat : RM_FaceMaterial.StrataMat, Lift(q, 0.0004f), null, true, foot);
+			DrainMouthCheeks(map, eng, c, sp, y + 0.0005f);
+			MitreCrease(c, sp, y + 0.0006f);
+			FootCrease(c, sp.L, 1f - sp.R, 1f - sp.T, 1f - sp.T, true, y + 0.0006f);
 			if (scorch > 0f)
 			{
 				SootFace(c, c.x + sp.L, c.x + 1f - sp.R, foot, c.z + 1f, scorch, y + 0.0007f);
 			}
+		}
+
+		/// <summary>When a narrow channel opens into a deeper pit (n &lt; d, side &gt;= n, north-diagonal &lt; n), continue the
+		/// channel's side-bank cheeks across the recessed mouth so the mouth matches the channel width instead of jumping to a
+		/// full-cell dark rectangle (St 31 drain mouth).</summary>
+		private void DrainMouthCheeks(Map map, RM_MapComponent_Excavation eng, IntVec3 c, RM_PitReliefMath.StepPlan sp, float y)
+		{
+			if (sp.Zn >= sp.D || sp.T <= 1e-4f)
+			{
+				return;
+			}
+			float lightN = RM_PitReliefMath.FaceLight(0, sunHere);
+			if (sp.Zw >= sp.Zn && sp.Znw < sp.Zn)
+			{
+				float cw = Mathf.Min(0.45f, RM_PitLookMath.SideWidthForDrop(sp.Zn - sp.Znw));
+				if (cw > sp.Lt + 0.02f)
+				{
+					TerrainDef bankGround = RM_FaceMaterial.GroundBeside(map, eng, c, c + IntVec3.North + IntVec3.West, out bool _);
+					Vector3[] cq = { At(c, 0f, 0f, y), At(c, cw, 0f, y), At(c, cw, sp.T, y), At(c, 0f, sp.T, y) };
+					float[] cf = { 0f, 0f, 1f, 1f };
+					Fan(RM_FaceMaterial.FaceMat(bankGround), cq, null, false, c.z + 1f - sp.T);
+					FaceShadeStep(cq, cf, RM_PitReliefMath.StepK(sp.Znw), lightN, c.z + 1f - sp.T);
+					FootCrease(c, cw, cw, 1f - sp.T, 1f, false, y + 0.0002f);
+				}
+			}
+			if (sp.Ze >= sp.Zn && sp.Zne < sp.Zn)
+			{
+				float cw = Mathf.Min(0.45f, RM_PitLookMath.SideWidthForDrop(sp.Zn - sp.Zne));
+				if (cw > sp.Rt + 0.02f)
+				{
+					TerrainDef bankGround = RM_FaceMaterial.GroundBeside(map, eng, c, c + IntVec3.North + IntVec3.East, out bool _);
+					Vector3[] cq = { At(c, 1f - cw, 0f, y), At(c, 1f, 0f, y), At(c, 1f, sp.T, y), At(c, 1f - cw, sp.T, y) };
+					float[] cf = { 0f, 0f, 1f, 1f };
+					Fan(RM_FaceMaterial.FaceMat(bankGround), cq, null, false, c.z + 1f - sp.T);
+					FaceShadeStep(cq, cf, RM_PitReliefMath.StepK(sp.Zne), lightN, c.z + 1f - sp.T);
+					FootCrease(c, 1f - cw, 1f - cw, 1f - sp.T, 1f, false, y + 0.0002f);
+				}
+			}
+		}
+
+		/// <summary>Subtle crisp diagonal crease along NW and NE wall mitres so shaded corners (where north and east walls share
+		/// ambient light) keep a clear geometric seam.</summary>
+		private void MitreCrease(IntVec3 c, RM_PitReliefMath.StepPlan sp, float y)
+		{
+			if (sp.T <= 1e-4f)
+			{
+				return;
+			}
+			Color32 k = new Color32(10, 8, 7, Alpha(0.32f));
+			float hw = RM_PitReliefMath.EdgeLine * 0.42f;
+			if (sp.L > sp.Lt + 1e-4f)
+			{
+				CreaseSegment(At(c, sp.Lt, sp.HvL, y), At(c, sp.L, sp.T, y), hw, k);
+			}
+			if (sp.R > sp.Rt + 1e-4f)
+			{
+				CreaseSegment(At(c, 1f - sp.Rt, sp.HvR, y), At(c, 1f - sp.R, sp.T, y), hw, k);
+			}
+		}
+
+		/// <summary>Subtle crisp seam along a wall foot so shaded east/north walls never dissolve into cast floor shadows.</summary>
+		private void FootCrease(IntVec3 c, float x0, float x1, float z0, float z1, bool horizontal, float y)
+		{
+			if (horizontal ? (x1 - x0 <= 1e-4f) : (z1 - z0 <= 1e-4f))
+			{
+				return;
+			}
+			Color32 k = new Color32(10, 8, 7, Alpha(0.30f));
+			float hw = RM_PitReliefMath.EdgeLine * 0.36f;
+			CreaseSegment(new Vector3(c.x + x0, y, c.z + z0), new Vector3(c.x + x1, y, c.z + z1), hw, k);
+		}
+
+		private void CreaseSegment(Vector3 a, Vector3 b, float halfW, Color32 k)
+		{
+			float dx = b.x - a.x, dz = b.z - a.z;
+			float len = Mathf.Sqrt(dx * dx + dz * dz);
+			if (len < 1e-4f)
+			{
+				return;
+			}
+			float nx = -dz / len * halfW, nz = dx / len * halfW;
+			Vector3[] q =
+			{
+				new Vector3(a.x - nx, a.y, a.z - nz),
+				new Vector3(a.x + nx, a.y, a.z + nz),
+				new Vector3(b.x + nx, b.y, b.z + nz),
+				new Vector3(b.x - nx, b.y, b.z - nz),
+			};
+			Fan(RM_FaceMaterial.TintMat, q, Uniform(4, k), false, a.z);
 		}
 
 		private void SideFaceQuad(TerrainDef ground, IntVec3 c, Vector3[] q, float[] off, float full, bool east, int zTop, float scorch)
@@ -440,7 +550,9 @@ namespace RimMandrake.FlowWorks
 				System.Array.Reverse(frac);
 			}
 			Fan(RM_FaceMaterial.FaceMat(ground), q, null, false, c.z);
-			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), RM_PitReliefMath.FaceLight(east ? 2 : 1, sunHere), c.z);
+			float light = RM_PitReliefMath.FaceLight(east ? 2 : 1, sunHere);
+			float shadedK = light <= (float)RM_PitReliefMath.FixedAmbientRatio + 0.005f ? 0.84f : 1f;
+			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop) * shadedK, light, c.z);
 			if (scorch > 0f)
 			{
 				byte st = (byte)(255f * RM_WallFaceMath.FaceSoot(scorch, 0.3f, 0.5f));
@@ -457,9 +569,12 @@ namespace RimMandrake.FlowWorks
 			if (t <= 0f && cw > 0f)
 			{
 				// below a corner piece (a channel's mouth, RM_PitReliefMath.PlanStep): the strip starts along the piece's mitred foot
+				float innerZTop = 1f - (ch - Mathf.Min(cw, ch) * full / cw);
 				SideFaceQuad(ground, c,
 					new[] { At(c, 0f, 1f, y), At(c, 0f, ch, y), At(c, full, ch - Mathf.Min(cw, ch) * full / cw, y), At(c, full, 1f, y) },
 					new[] { 0f, 0f, full, full }, full, east, zTop, scorch);
+				float fx = east ? 1f - full : full;
+				FootCrease(c, fx, fx, 0f, innerZTop, false, y + 0.0006f);
 				return;
 			}
 			if (t <= 0f)
@@ -467,6 +582,8 @@ namespace RimMandrake.FlowWorks
 				SideFaceQuad(ground, c,
 					new[] { At(c, 0f, 1f, y), At(c, 0f, 0f, y), At(c, full, 0f, y), At(c, full, 1f, y) },
 					new[] { 0f, 0f, full, full }, full, east, zTop, scorch);
+				float fx = east ? 1f - full : full;
+				FootCrease(c, fx, fx, 0f, 1f, false, y + 0.0006f);
 				return;
 			}
 			// Partition the stepped side face into convex quads so east-mirroring never produces a non-convex fan that culls or overdraws NorthFaceStep.
@@ -487,6 +604,8 @@ namespace RimMandrake.FlowWorks
 				SideFaceQuad(ground, c,
 					new[] { At(c, 0f, 1f, y), At(c, 0f, t, y), At(c, full, t, y), At(c, full, 1f, y) },
 					new[] { 0f, 0f, full, full }, full, east, zTop, scorch);
+				float fx = east ? 1f - full : full;
+				FootCrease(c, fx, fx, 0f, 1f - t, false, y + 0.0006f);
 			}
 		}
 
@@ -547,7 +666,12 @@ namespace RimMandrake.FlowWorks
 			}
 			TerrainDef ground = RM_FaceMaterial.GroundBeside(map, eng, c, diag, out bool _);
 			Fan(RM_FaceMaterial.FaceMat(ground), q, null, false, c.z);
-			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), RM_PitReliefMath.FaceLight(east ? 2 : 1, sunHere), c.z);
+			float light = RM_PitReliefMath.FaceLight(east ? 2 : 1, sunHere);
+			if (cellSheet)
+			{
+				light = Mathf.Min(light, (float)RM_PitReliefMath.FixedAmbientRatio);
+			}
+			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), light, c.z);
 		}
 
 		/// <summary>A face's tone: StepK of its top x its light x (1 - FaceFade x frac), frac 0 at the top line, 1 at the foot. Under 1
@@ -578,25 +702,62 @@ namespace RimMandrake.FlowWorks
 		private readonly float[] joinLines = new float[32];
 		private readonly System.Collections.Generic.List<float[]> lipPolys = new System.Collections.Generic.List<float[]>();
 
-		/// <summary>The outline under the stepped rule (RM_PitReliefMath.JoinLines): one width for every piece; a line along an edge
-		/// spans where the higher floor touches it, so it stops at that floor's own side strip; a corner square closes each L.</summary>
+		/// <summary>The outline under the stepped rule (RM_PitReliefMath.JoinLines): one width for every piece, centered on the
+		/// grid boundary so 4-floor crosses meet without pinwheel jogs; north-edge drop gaps beside higher diagonals are bridged;
+		/// under a clear water sheet, drowned step outlines draw beneath the sheet while rim outlines draw above it.</summary>
 		private void OutlineStep(IntVec3 c, int d, int north, int south, int west, int east, int nw, int ne, int sw, int se, float water, float y)
 		{
 			Material m = outlineMat ?? RM_FaceMaterial.OutlineMat;
-			Color32 k = new Color32(0, 0, 0, 255);
-			int n = RM_PitReliefMath.JoinLines(d, north, south, west, east, nw, ne, sw, se, joinLines, water);
-			for (int i = 0; i < n; i++)
+			Color32 col = new Color32(0, 0, 0, 255);
+			float k = RM_PitReliefMath.EdgeLine;
+			float hk = 0.5f * k;
+			bool PassMatches(int shallowDepth)
 			{
-				float x0 = joinLines[4 * i], z0 = joinLines[4 * i + 1], x1 = joinLines[4 * i + 2], z1 = joinLines[4 * i + 3];
-				QuadVMat(m, c.x + x0, c.z + z0, x1 - x0, z1 - z0, y, k, k);
+				if (outlineFilter == 0) return true;
+				bool drowned = shallowDepth > water + 1e-3f;
+				return outlineFilter == 1 ? drowned : !drowned;
 			}
+			void Emit(float x0, float z0, float x1, float z1)
+			{
+				if (x1 > x0 && z1 > z0)
+				{
+					QuadVMat(m, c.x + x0, c.z + z0, x1 - x0, z1 - z0, y, col, col);
+				}
+			}
+			float a0, a1;
+			if (north < d && PassMatches(north))
+			{
+				RM_PitReliefMath.FloorEdgeSpan(RM_PitReliefMath.SideN, north, south, west, east, nw, ne, sw, se, out a0, out a1, water);
+				if (west >= north && nw < north && a0 > 0f) a0 = 0f;
+				if (east >= north && ne < north && a1 < 1f) a1 = 1f;
+				Emit(a0, 1f - hk, a1, 1f + hk);
+			}
+			if (south < d && PassMatches(south))
+			{
+				RM_PitReliefMath.FloorEdgeSpan(RM_PitReliefMath.SideS, north, south, west, east, nw, ne, sw, se, out a0, out a1, water);
+				Emit(a0, -hk, a1, hk);
+			}
+			if (west < d && PassMatches(west))
+			{
+				RM_PitReliefMath.FloorEdgeSpan(RM_PitReliefMath.SideW, north, south, west, east, nw, ne, sw, se, out a0, out a1, water);
+				Emit(-hk, 1f - a1, hk, 1f - a0);
+			}
+			if (east < d && PassMatches(east))
+			{
+				RM_PitReliefMath.FloorEdgeSpan(RM_PitReliefMath.SideE, north, south, west, east, nw, ne, sw, se, out a0, out a1, water);
+				Emit(1f - hk, 1f - a1, 1f + hk, 1f - a0);
+			}
+			if (RM_PitReliefMath.ClosesJoin(d, north, west, nw) && PassMatches(nw)) Emit(-hk, 1f - hk, hk, 1f + hk);
+			if (RM_PitReliefMath.ClosesJoin(d, north, east, ne) && PassMatches(ne)) Emit(1f - hk, 1f - hk, 1f + hk, 1f + hk);
+			if (RM_PitReliefMath.ClosesJoin(d, south, west, sw) && PassMatches(sw)) Emit(-hk, -hk, hk, hk);
+			if (RM_PitReliefMath.ClosesJoin(d, south, east, se) && PassMatches(se)) Emit(1f - hk, -hk, 1f + hk, hk);
 		}
 
 		/// <summary>The pale band of this floor along an edge where its neighbour is deeper (his "differently colored edge"), each
 		/// part laid once (RM_PitReliefMath.JoinLips).</summary>
-		private void LipBands(IntVec3 c, int d, RM_PitReliefMath.StepPlan sp, int south, int sw, int se, float y, bool onGround)
+		private void LipBands(IntVec3 c, int d, RM_PitReliefMath.StepPlan sp, int south, int sw, int se, float y, bool onGround, float alphaScale = 1f)
 		{
-			Color32 w = new Color32(255, 248, 232, Alpha(RM_PitReliefMath.StepLipAlpha(d, onGround)));
+			Color32 w = new Color32(255, 248, 232, Alpha(RM_PitReliefMath.StepLipAlpha(d, onGround) * alphaScale));
 			RM_PitReliefMath.JoinLips(d, sp.Zn, south, sp.Zw, sp.Ze, sp.Znw, sp.Zne, sw, se, sp, lipPolys);
 			foreach (float[] p in lipPolys)
 			{
@@ -1181,29 +1342,107 @@ namespace RimMandrake.FlowWorks
 					RM_PitReliefMath.AddUnderLine(p, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
 				}
 			}
+			int floorCount = sheetPieces.Count;
 			for (int i = 0; i < facePolys.Count; i++)
 			{
 				RM_PitReliefMath.AddUnderLine(facePolys[i], faceKinds[i], faceCuts[i], wx0, wx1, wz0, wz1, sheetPieces);
 			}
-			if (relief) RM_PitReliefMath.AddCornerFeet(full, d - lv, wx0, wx1, wz0, wz1, sheetPieces);
-			// ONE sheet: one colour, one alpha, over every piece
+			if (relief)
+			{
+				RM_PitReliefMath.AddCornerFeet(full, d - lv, wx0, wx1, wz0, wz1, sheetPieces);
+				AddCornerWaterBevels(full, d - lv, wx0, wx1, wz0, wz1, sheetPieces);
+			}
+			// ONE sheet: floor pieces at full levelM; drowned wall pieces taper alpha by local depth so paler walls show through clear water.
 			float levelM = lv * RM_UnderLiquid.Notch;
 			float seen = RM_UnderLiquid.Seen(look.seeThrough, levelM);
 			float wa = RM_UnderLiquid.WetAlpha;
 			float share = RM_PitReliefMath.SheetBodyShare(seen, wa);
 			Color body = RM_SubmergeDraw.BodyColour(look);
+			if (levelM > 3f)
+			{
+				float dk = Mathf.Lerp(1f, 0.54f, Mathf.Clamp01((levelM - 3f) / 3f));
+				body = new Color(body.r * dk, body.g * dk, body.b * dk, 1f);
+			}
 			Color32 sheet = new Color32((byte)(255f * body.r * share + 0.5f), (byte)(255f * body.g * share + 0.5f),
 				(byte)(255f * body.b * share + 0.5f), Alpha(RM_PitReliefMath.SheetAlpha(seen, wa)));
 			sheetMatDrawn = RM_FaceMaterial.SheetMat;
 			for (int i = 0; i < sheetPieces.Count; i++)
 			{
-				Fan(sheetMatDrawn, Verts(c, sheetPieces[i], y + 0.0005f), Uniform(sheetPieces[i].Length / 2, sheet), false, c.z);
+				Color32[] cols = i < floorCount || !relief
+					? Uniform(sheetPieces[i].Length / 2, sheet)
+					: WallSheetColors(sheetPieces[i], full, d, lv, look, body, wa);
+				Fan(sheetMatDrawn, Verts(c, sheetPieces[i], y + 0.0005f), cols, false, c.z);
 			}
 			// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: only a water-based liquid darkens the ground above its line
 			if (damp)
 			{
 				WetEdges(map, eng, c, d, lv, north, south, west, east, wx0, wx1, wz0, wz1, y);
 			}
+		}
+
+		/// <summary>Covers the boxy right-angle outer triangle left when a submerged corner pillar's CornerPoly is cut
+		/// axis-aligned at (cw, 1 - ch), restoring a crisp 45-degree mitre above the waterline (St 1 t34, t43).</summary>
+		private static void AddCornerWaterBevels(RM_PitReliefMath.StepPlan full, float deWet, float wx0, float wx1, float wz0, float wz1,
+			System.Collections.Generic.List<float[]> into)
+		{
+			for (int side = 0; side < 2; side++)
+			{
+				bool east = side == 1;
+				float w = east ? full.CneW : full.CnwW;
+				if (!(w > 0f)) continue;
+				int zDiag = east ? full.Zne : full.Znw;
+				float drop = deWet - zDiag;
+				if (drop <= 1e-4f || drop >= full.D - zDiag - 1e-4f) continue;
+				float cw = RM_PitLookMath.SideWidthForDrop(drop), ch = RM_PitLookMath.WallHeightForDrop(drop);
+				float m = Mathf.Min(cw, ch);
+				if (m <= 1e-4f) continue;
+				float[] tri = east
+					? new[] { 1f - cw, 1f - ch, 1f - cw, 1f - ch + m, 1f, 1f - ch }
+					: new[] { 0f, 1f - ch, cw, 1f - ch + m, cw, 1f - ch };
+				RM_PitReliefMath.AddUnderLine(tri, -1, 0f, wx0, wx1, wz0, wz1, into);
+			}
+		}
+
+		/// <summary>Per-vertex clear-water sheet colours on drowned wall faces: shallower near the rim/waterline so drowned walls
+		/// read visibly paler than the deeper floor under 1 m clear water (St 26, 28).</summary>
+		private static Color32[] WallSheetColors(float[] poly, RM_PitReliefMath.StepPlan full, int d, float lv,
+			RM_LiquidSurfaceLook look, Color body, float wa)
+		{
+			int nv = poly.Length / 2;
+			Color32[] cols = new Color32[nv];
+			float levelM = lv * RM_UnderLiquid.Notch;
+			float deWet = d - lv;
+			float cutN = full.T > 1e-4f ? RM_PitReliefMath.CutAt(RM_PitReliefMath.CutNorth, full.Zn, deWet) : 0f;
+			float cutW = full.L > 1e-4f ? RM_PitReliefMath.CutAt(RM_PitReliefMath.CutWest, full.Zw, deWet) : 0f;
+			float cutE = full.R > 1e-4f ? RM_PitReliefMath.CutAt(RM_PitReliefMath.CutEast, full.Ze, deWet) : 0f;
+			for (int i = 0; i < nv; i++)
+			{
+				float x = poly[2 * i], z = poly[2 * i + 1];
+				float vDepth = levelM;
+				if (full.T > cutN + 1e-4f && z > 1f - full.T - 1e-4f)
+				{
+					float frac = Mathf.Clamp01((1f - z - cutN) / (full.T - cutN));
+					vDepth = Mathf.Min(vDepth, Mathf.Lerp(0.08f, levelM, frac));
+				}
+				if (full.L > cutW + 1e-4f && x < full.L + 1e-4f)
+				{
+					float frac = Mathf.Clamp01((x - cutW) / (full.L - cutW));
+					vDepth = Mathf.Min(vDepth, Mathf.Lerp(0.08f, levelM, frac));
+				}
+				if (full.R > cutE + 1e-4f && x > 1f - full.R - 1e-4f)
+				{
+					float frac = Mathf.Clamp01(((1f - x) - cutE) / (full.R - cutE));
+					vDepth = Mathf.Min(vDepth, Mathf.Lerp(0.08f, levelM, frac));
+				}
+				float seen = RM_UnderLiquid.Seen(look.seeThrough, vDepth);
+				float share = RM_PitReliefMath.SheetBodyShare(seen, wa);
+				cols[i] = new Color32(
+					(byte)(255f * body.r * share + 0.5f),
+					(byte)(255f * body.g * share + 0.5f),
+					(byte)(255f * body.b * share + 0.5f),
+					Alpha(RM_PitReliefMath.SheetAlpha(seen, wa)));
+			}
+			return cols;
 		}
 
 		/// <summary>The dry pit's faces at level 0, each with its waterline at <paramref name="lv"/> (the dry part's reach from
