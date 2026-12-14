@@ -793,9 +793,21 @@ def t_a_look_is_three_passes_and_records_the_union():
               [p["pass"] for p in rec["pass_records"]] == [1, 2, 3] and rec["pass_states"] == [WL.NOT_READY] * 3
               and sorted(f["pass"] for f in rec["faults"]) == [1, 2, 3]
               and all("(pass %d)" % f["pass"] in f["what"] for f in rec["faults"]), str(rec.get("faults")))
-        with patch.object(WL, "_passes", return_value=3):
-            rec, _ = _judge(d, _three(doc, lambda k: _clean(doc)), passes=None)
-        check("the_number_of_passes_is_the_stores_setting", rec["passes"] == 3, str(rec.get("passes")))
+        import control as C
+        import control_settings as S
+        import control_snapshot as SNAP
+
+        db = os.path.join(d, "control.db")
+        C.init(db, seed_settings=False)
+        S.seed_fixture_store(db, steps=["steering-judges", "steering-walk-look"])
+        S.set_values({"walk_look.passes": 2}, "test the configured walk look pass count", p=db)
+        j = _three(doc, lambda k: _clean(doc))
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db}), patch.object(SNAP, "use_snapshot", return_value=False):
+            rec, _ = _judge(d, j, passes=None)
+        check("the_number_of_passes_is_the_stores_setting",
+              rec["state"] == WL.READY and rec["passes"] == 2 and rec["pass_states"] == [WL.READY] * 2
+              and [p["pass"] for p in rec["pass_records"]] == [1, 2]
+              and len(j.calls) == 2 * len(doc["stations"]), "%s, %d calls" % (rec.get("passes"), len(j.calls)))
         with patch.object(WL, "_passes", side_effect=RuntimeError("walk_look.passes: MISSING")):
             rec, _ = _judge(d, _three(doc, lambda k: _clean(doc)), passes=None)
         check("a_store_with_no_passes_setting_could_not_look",

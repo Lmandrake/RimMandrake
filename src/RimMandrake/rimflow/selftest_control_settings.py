@@ -1067,11 +1067,36 @@ def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
         assert any("planted_reader.py" in ln and "ticket_lane.code_review_pause.on" in ln for ln in lines), lines
 
 
+def _snapshot_keeps_one_revision_during_a_write(tmp):
+    import control_snapshot as SNAP
+
+    db = start(tmp)
+    revision, _ = acts(db)
+    read_revision = C.rev
+    write = None
+
+    def advance_after_revision(conn):
+        nonlocal write
+        seen = read_revision(conn)
+        if write is None:
+            # Let the writer's own revision reads use the original function.
+            with patch.object(C, "rev", read_revision):
+                write = S.set_values({ENABLED: False}, WHY, p=db)
+        return seen
+
+    with patch.object(C, "rev", side_effect=advance_after_revision):
+        copy = SNAP.build(p=db)
+    assert write is not None and write["rev"] == revision + 1 and S.setting(ENABLED, p=db) is False
+    assert (copy["rev"], copy["settings"][ENABLED]) == (revision, True), (
+        copy["rev"], copy["settings"][ENABLED], revision)
+
+
 def t_archmagi_sends_one_whole_copy(tmp):
     """Promise archmagi-sends-one-whole-copy: build() reads every setting, revision, time, owner holds and advancing
     mods from one SQLite snapshot; push() sends one whole file atomically (temp + rename), records its reading, and
     turns SSH failures/timeouts into UNMEASURED without crashing."""
     import control_snapshot as SNAP
+    _snapshot_keeps_one_revision_during_a_write(tmp)
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
         db = tmp / "archmagi.db"
         C.init(db, seed_settings=False)
