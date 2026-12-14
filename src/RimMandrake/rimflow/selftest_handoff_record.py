@@ -344,9 +344,10 @@ def t_each_example_of_section_3_routes_as_written():
         r = {"writer": "detached_helper", "ticket": "T", "ticket_state": "open", "kind": "clone kept, not returned",
              "outcome": "failed", "reason": "clone-kept", "about": "clone:/c/T", "try": t}
         assert H.route(r, TABLE)[0] == want
-    r = {"writer": "Operations", "ticket": "none", "ticket_state": "none", "about": "incident:timers-1", "try": 1,
-         "kind": "incident read", "outcome": "refused", "reason": "no-tool"}
-    assert H.route(r, TABLE)[0] == "Conductor", "an Operations refusal did not reach the Conductor"
+    r = {"writer": "Operations", "ticket": "T_OPERATIONS", "ticket_state": "open",
+         "about": "incident:timers-1", "try": 1, "kind": "incident read", "outcome": "refused", "reason": "no-tool"}
+    to, _, row = H.route(r, TABLE)
+    assert (to, row) == ("Conductor", "operations-refused"), (to, row)
 
 
 # ---- delivery --------------------------------------------------------------------------------------------------------

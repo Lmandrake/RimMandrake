@@ -71,12 +71,15 @@ def t_codex_placement_takes_the_machine_with_more_room():
     assert burst == {"SteveDesktop": 11, "Archmagi": 10}, burst
     # Real tick gather() path with Archmagi UNDER its load line: gather must still read Codex room so SteveDesktop
     # takes jobs when it has more room (seen 2026-12-13: gather skipped codex_room whenever Archmagi was under its line)
+    import account_plan as AP
     import list_dispatch as LD
     import list_effect as LE
     import probe_result as PR
+    import work_router as WR
 
     with tempfile.TemporaryDirectory(prefix="selftest_codex_host_") as tmp:
-        env_keys = ("RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR", "RM_POOL_ROOT", "RM_WORK_BUNDLE_DIR")
+        env_keys = ("RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR", "RM_POOL_ROOT",
+                    "RM_WORK_BUNDLE_DIR", "RM_HANDOFF_JOURNAL", "RM_ROUTE_JOURNAL")
         saved_env = {k: os.environ.get(k) for k in env_keys}
         for k in env_keys:
             os.environ[k] = os.path.join(tmp, k.lower())
@@ -90,18 +93,44 @@ def t_codex_placement_takes_the_machine_with_more_room():
                 seen_room.append((name, pool_more, load, cores))
                 return {"tools": True, "pool": bool(pool_more), "load": load, "cores": cores}
 
+            now = 1795800000.0
+            iid = "TEST_CODEX_HOST_PLACEMENT"
+            offer = {"state": "open", "effect": "cmd:python3 selftest_fixture.py", "verdict": "fails",
+                     "home": "pipeline:tools", "title": "Fix the fixture", "needs": "offline"}
+            launches = []
+
+            def launch(machine):
+                def record(*args, **kwargs):
+                    launches.append(machine)
+                    return 0, "ok", "test-placement-unit"
+                return record
+
+            def facts(st):
+                return dict(LD.gather(st, now), items={iid: offer})
+
+            fx = {"facts": facts, "account": lambda: (True, ""), "launch": launch("Claude"),
+                  "codex_notice": lambda: {"state": "none", "at": AP.iso(now - 60), "account": "system",
+                                           "line": 5, "pct_left": 79.0, "why": "no account can take over"},
+                  "codex_advice": lambda: {"state": "OK", "why": "Codex has room"},
+                  "codex_policy": lambda: ({"rev": 1}, None),
+                  "codex_launch": launch("Archmagi"),
+                  "codex_remote_launch": lambda name, packet: launch(name)(packet),
+                  "reap_chore": lambda *_: [], "need": lambda *_: None,
+                  "control_db": os.path.join(tmp, "control.json")}
             with patch.object(LE, "_world", lambda observe=None: w), \
                     patch.object(LD, "host_facts", lambda *a, **k: {
                         "SteveDesktop": {"live": 0, "pool_more": 10, "load": 3.0, "cores": 18, "gate": True}}), \
                     patch.object(LD, "_shipped", lambda: gcfg), \
                     patch.object(LD, "load_now", return_value=PR.value(2.0)), \
                     patch.object(LD.os, "cpu_count", return_value=14), \
-                    patch.object(CH, "room", fake_room):
-                # Archmagi's 14 cores, pinned: on SteveDesktop's 18 the local room (20.5) beat SteveDesktop's (19.5)
-                facts = LD.gather({}, 1795800000.0)
+                    patch.object(CH, "room", fake_room), \
+                    patch.object(LD, "lane_off", return_value=None), \
+                    patch.object(LD, "router_binds_on", return_value=(False, "fixture")), \
+                    patch.object(LD, "router_reading", return_value=(None, {})), \
+                    patch.object(WR, "_closed_machines", return_value=set()):
+                reading = LD.tick(gcfg, True, fx=fx, now=now)
             assert seen_room == [("SteveDesktop", 10, 3.0, 18)], seen_room
-            assert CH.place(gcfg, facts["hosts"], {"needs": "offline"},
-                            {"load": facts["load"], "cores": facts["cores"]})[0] == "SteveDesktop", facts["hosts"]
+            assert launches == ["SteveDesktop"], (launches, reading["items"])
         finally:
             for k, v in saved_env.items():
                 if v is None:
