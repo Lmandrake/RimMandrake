@@ -32,9 +32,10 @@ _SLOTS = model.project_slots()
 model.project_slots = lambda: _SLOTS     # one registry read: each call stats a file on the slow D: drive
 LONG_MOD = "TheVeryLongestConceivableModNameForTests"       # 40 chars, past every real concept name
 assert len(LONG_MOD) == 40
-KINDS = ("exit_not_met", "exit_met", "ready", "hand_step", "chain", "exam_retake", "designer_locked", "stage",
-         "builder_stalled", "cycle_unfinished", "batch_fix", "preflight_table", "live_plan", "walk_config",
-         "walk_look_faults", "some_new_kind")
+# every kind that maturation_autonomy.item_name names, read from its source: a hand list here missed walk_config and
+# walk_look_faults (2026-12-13) as it had missed batch_fix (2026-12-05), and the tip check went red each time
+NAMED_KINDS = tuple(sorted(set(re.findall(r'"(\w+)": \[', inspect.getsource(AUT.item_name)))))
+KINDS = NAMED_KINDS + ("some_new_kind",)
 NUMBERED = ("exit_not_met", "exit_met", "cycle_unfinished", "batch_fix")
 STAGED = ("ready", "hand_step", "stage")
 TESTS = ("sc_walk", "sc_first_visit_slack_line_sags_under_a_pawn_and_springs_back", "x")
@@ -128,9 +129,10 @@ def t_distinct_work_gets_distinct_names():
 
 
 def t_every_steward_kind_is_named_here():
-    """KINDS above holds every kind that maturation_autonomy.item_name names: a kind added there and missed here was
-    never run through every-tick-name-is-valid (batch_fix, added 2026-12-05, whose second run had no name)."""
-    named = set(re.findall(r'"(\w+)": \[', inspect.getsource(AUT.item_name)))
+    """KINDS above holds every kind that maturation_autonomy.item_name names (read from its source): a kind added there
+    and missed here was never run through every-tick-name-is-valid (batch_fix, added 2026-12-05, whose second run had no
+    name). The read finds at least 11 kinds, or it went blind."""
+    named = set(NAMED_KINDS)       # 11 kinds stood in item_name when the list was first read: fewer is a blind read
     missed = sorted(named - set(KINDS))
     check(len(named) >= 11 and not missed, "every-steward-kind-is-named-here: %d kinds in item_name, missed here: %s" % (
         len(named), ", ".join(missed) or "none"))

@@ -36,8 +36,10 @@ refuse"): "no filing is ever blocked; a bad name is fixed by the tool or filed w
   An in-game visit name also passes `model.RUNNER_INGAME_NAME`.
 - **distinct-work-gets-distinct-names.** With an empty known set, two different inputs (namer, mod, kind, stage,
   number) never get the same name, and the visit or cycle number stays in every name that has one.
-- **every-steward-kind-is-named-here.** The selftest's list of steward kinds holds every kind that
-  `maturation_autonomy.item_name` names, so a new kind goes through every-tick-name-is-valid. (`batch_fix` was added
+- **every-steward-kind-is-named-here.** The selftest reads its list of steward kinds from the source of
+  `maturation_autonomy.item_name`, so every kind there, a new one included, goes through every-tick-name-is-valid. The
+  read finds at least 11 kinds, or it went blind. (A hand list missed `walk_config` and `walk_look_faults` on
+  2026-12-13.) (`batch_fix` was added
   without it, and on 2026-12-05 at about 7:22 AM PST Ignition's second batch fix before visit 3 read "no free item
   name": 8 kept words plus `_RUN_<N>` is 10 words.)
 - **the-batch-fix-second-run-fits.** Ignition's batch fix before visit 3, with
