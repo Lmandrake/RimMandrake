@@ -93,3 +93,7 @@ only R9 on an empty site; removes only its old owned machine IDs and sign book; 
 and verifies the monolith and other eighteen grids unchanged. It writes a new keeper, actual 27-sign census,
 new machine IDs and all seventeen R9 photographs under a separate `20261213_R9_scene_repair` folder. The original
 396 photographs, keeper, dump and failed attempts remain historical evidence. A3 performs no full restage or dump.
+A3 explicitly loads that exact saved keeper with the existing `live_site.py --save` route before its identity checks.
+The lane can correctly restart for a deploy-plan change such as About.xml drift; the default quicktest site would
+then be the wrong scene. Loading the keeper restores the scene without restaging or re-exporting it. A changed,
+missing or incorrect keeper/map/tick/list/machine identity remains a refusal in the focused helper.
