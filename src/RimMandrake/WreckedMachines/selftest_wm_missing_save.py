@@ -24,8 +24,8 @@ import selftest_wm_scenes as WS  # noqa: E402
 class T(object):
     session = object()
 
-    def __init__(self, ok):
-        self.ok, self.calls = ok, []
+    def __init__(self, ok, naming_ok=True):
+        self.ok, self.naming_ok, self.calls = ok, naming_ok, []
 
     def _guard(self):
         return True
@@ -40,6 +40,8 @@ class T(object):
             return {"success": True, "result": "LOADED version 0.1.0 | lines 1"}
         if tool == "rimworld/load_game_ready":
             return {"success": True} if self.ok else {"success": False, "message": "No save named %s" % args.get("saveName")}
+        if tool == "jawa/name_colony":
+            return {"success": self.naming_ok}
         return {"success": True}
 
 
@@ -86,6 +88,16 @@ def checks(mod):
         out.append(("refused_load_names_nothing", "jawa/name_colony" not in [tool for tool, _ in t.calls], str(t.calls)[:120]))
     except Exception as exc:  # noqa: BLE001
         out.append(("foreign_save_loaded_raises_nothing", False, "%s: %s" % (type(exc).__name__, str(exc)[:80])))
+    name = "wm_unnamed_colony"
+    t = T(True, naming_ok=False)
+    try:
+        mod._foreign_save(t, name, "make it first")
+    except mod.ExpectationFailed as exc:
+        detail = str(exc)
+        ok = detail.startswith("UNMEASURED:") and name in detail
+        out.append(("refused_naming_is_unmeasured", ok, detail))
+    else:
+        out.append(("refused_naming_is_unmeasured", False, "raised nothing"))
     return out
 
 
@@ -99,6 +111,7 @@ PLANTS = [
      '_foreign_save(t, OLD_SAVE_NAME, OLD_SAVE_MAKER, ignoreModCompatibility=True)',
      't.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, timeoutMs=240000)'),
     ("the colony is not named", '        named = t.bridge_call("jawa/name_colony"', '        named = {"success": True} or t.bridge_call("jawa/name_colony"'),
+    ("refused colony naming is ignored", 'if named.get("success") is not True:', 'if False:'),
     ("the ignore flag is dropped", 'saveName=name, timeoutMs=240000, **load_args', 'saveName=name, timeoutMs=240000'),
 ]
 

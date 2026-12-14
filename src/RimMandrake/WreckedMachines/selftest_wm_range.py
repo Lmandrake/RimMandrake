@@ -538,6 +538,21 @@ def test_the_planted_row_is_the_first_of_its_line_on_the_shared_map():
     assert set(RS.STAGE_FIRST) <= set(RS.SCENES[first]), "range.json stages %s first, not the scene of %s" % (first, RS.STAGE_FIRST)
 
 
+def test_planted_row_keeps_its_read_order():
+    from unittest.mock import patch
+
+    import live_plan
+
+    name = "ancient_factory_floor"
+    plan = live_plan.parse((VERSION / "live_plan.md").read_text(encoding="utf-8"))["scenarios"]
+    expected = [RS.chain_of(run) for row in plan if row["name"] == name for run in row["runs"]]
+    staged = RS.stage(TwentyLines(), _bay(name))
+    with patch.object(RS.M, "read_chain", return_value={"components": [], "maps_made": False}) as reader:
+        RS.read(FakeRange(), staged)
+    actual = [call.args[2]["chain"] for call in reader.call_args_list]
+    assert actual == expected, (actual, expected)
+
+
 def main():
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     bad = 0
