@@ -210,6 +210,12 @@ def validate_job(job):
     need(isinstance(job.get("deploy"), list) and all(NAME_RE.match(str(m)) for m in job["deploy"]),
          "deploy must be a list of mod folder names")
     need(job.get("visit") is None or (isinstance(job["visit"], int) and job["visit"] >= 1), "visit must be a visit number")
+    # A visit counts a row only on its tier's list (build_match); a chain, rows or item job runs on modcheck's own list,
+    # so each row it writes reads COULD NOT LOOK after a Steve game ran the scenes: 111 rows of Pyrelands, FlowWorks and
+    # WreckedMachines visits, 2026-12-06..12 (design/RimMandrake/could_not_look_census_2026-12-13.md)
+    need(job.get("visit") is None or set(k for k in sel if sel.get(k)) == {"checks"},
+         "a visit job runs on its tier's list: its selector is checks (profile tier:<name>), never chains, rows or item, "
+         "whose run on modcheck's own list no visit counts; the visit's driver runs those checks")
     need(isinstance(job.get("proof_build", []), list) and all(NAME_RE.match(str(m)) for m in job.get("proof_build", [])),
          "proof_build must be a list of mod folder names")
     for k in ("canary", "validity"):

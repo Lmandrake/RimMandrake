@@ -1980,7 +1980,7 @@ def fill_checks(a, ids):
         spec = tests.get(t)
         if not isinstance(spec, dict) or str(spec.get("stage")) != "6":
             return "%s is no stage-6 check of %s" % (t, a.mod)
-        why = SC.not_the_lanes(spec)
+        why = SC.not_the_lanes(spec, mod=a.mod, tid=t, root=REPO)
         if why:
             return "%s is not the lane's: %s" % (t, why)
         r, why = SC.route(a.mod, t, spec, REPO)

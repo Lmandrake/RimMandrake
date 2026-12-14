@@ -23,9 +23,6 @@ Each promise has a test of its name in `src/RimMandrake/Utils/testq/selftest_sta
 
 - **the-host-lacks-a-mod.** Whether SteveDesktop holds each mod of a tier is learned at the load. The job then reads
   INVALID/LOAD, which is could not look (`RIMMANDRAKE_ASK_LANE_IN_ONE_LINE_AFTER_HOST_FACTS` reads it before).
-- **the-idle-alarm.** `steve.idle_with_takeable_min` reads chain checks only.
-- **a-chain-job-counting.** A modcheck chain job runs on modcheck's own composed list, which is no tier's list, so its
-  visit row reads COULD NOT LOOK and never replaces a row that counts.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -45,6 +42,15 @@ Each promise has a test of its name in `src/RimMandrake/Utils/testq/selftest_sta
   that several checks share (Explosive Knockback's runner batches), each check reads its own entry scene and the scenes
   named after it (`<entry>_*`, its controls), never another check's scene; another check's failed scene explains the
   runner's non-zero exit only when the runner finished (its `VERDICT` line).
+- **a-visit-job-runs-on-its-tier-only.** `schema.validate_job` refuses at submit a job that names a `visit` and selects
+  anything but `checks` (chains, rows, item): a chain job runs on modcheck's own composed list, which is no tier's list,
+  so each row it writes into a visit reads COULD NOT LOOK. A chain job with no visit (the filler's guard) is still made.
+  Measured 2026-12-13: 87 such visit jobs, 23.4 h of Steve game time (2026-11-24..12-12), 111 rows, none counted
+  (`design/RimMandrake/could_not_look_census_2026-12-13.md`).
+- **a-look-check-is-never-sent.** A check that the mod's `version/judge_look_scenes.json` names is not the lane's
+  (`stage6_checks.not_the_lanes` with the mod and the check): its verdict is a fresh judge's look beside the game, and a
+  lane job starts no judge. It gets no block, and a submit of it is refused. Measured: 71 GimmeSomeSlack rows of
+  2026-12-06..12 were lane runs of look checks, each COULD NOT LOOK.
 - **one-run-serves-all-its-checks.** Checks that one command decides run that command once.
 - **the-job-form-is-checked.** A checks job without a tier, on another lane, or with a second selector key is refused.
 - **the-worker-publishes-each-check.** The worker runs the runner on the exact tier, publishes one row per check, and
@@ -52,6 +58,12 @@ Each promise has a test of its name in `src/RimMandrake/Utils/testq/selftest_sta
 - **the-feed-sends-one-tier-at-a-time.** The visit feed queues one job whose checks share one tier and one build. A
   check that ran since the visit opened with PASS or FAIL is not sent again. A check that could not look waits and
   doubles its wait.
+- **a-check-that-could-not-look-waits-for-a-change.** A check whose last run ended DONE and could not look is not sent
+  again until something it reads changes between that job's source sha and origin/main (`repeat_guard.relevant(mod,
+  None)` and `DONE_READS`: the mod, its walk, the test harness, the companion), the filler's rule
+  (`repeat_guard.done_hold`); the feed names it in `spent` with why. A sha this checkout cannot read holds nothing, and
+  a last run that did not end DONE holds nothing. Measured 2026-12-13: 203 of 308 lane COULD NOT LOOK rows were the same
+  check again on the same mod_sha; on the done records, 95 of 246 reruns had nothing it reads changed.
 - **a-visit-row-is-written-once.** A finished visit job adds one row per check to the open visit's `rows.jsonl`, once,
   with the game's name, the job and the build identity. A visit that moved on or closed gets no row. A job that
   did not end DONE ran no check, so it writes no row: its record in the queue says why.

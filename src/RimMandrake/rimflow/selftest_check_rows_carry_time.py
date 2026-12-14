@@ -100,6 +100,38 @@ def t_an_early_row_carries_its_time():
     return timed(w) is not None, w.get("at")
 
 
+def t_a_could_not_look_row_names_its_cause():
+    """Census 2026-12-13: 67 of 496 COULD NOT LOOK rows had an empty `detail`; 58 kept a cause in another field (reading,
+    error, observed, why, note, spoiled_by) and 9 named none. `detail` is the one field a reader reads."""
+    root = root_at_visit_1()
+    no = dict(S.row("c1"), verdict="COULD NOT LOOK", outcome="COULD NOT LOOK", detail="", **IDENT)
+    bad = []
+    try:
+        M.record_visit_row(root, MOD, 1, dict(no))
+        bad.append("visit-row wrote a COULD NOT LOOK row with no cause")
+    except ValueError as e:
+        if "cause" not in str(e):
+            bad.append("visit-row refused for another reason: %s" % e)
+    w = M.record_visit_row(root, MOD, 1, dict(no, reading="mid: camera state unreadable"))
+    if w.get("detail") != "reading: mid: camera state unreadable":
+        bad.append("visit-row did not carry the cause into detail: %r" % w.get("detail"))
+    w = M.record_visit_row(root, MOD, 1, dict(no, verdict="UNMEASURED", spoiled_by="None", error="AssertionError('x')"))
+    if w.get("detail") != "error: AssertionError('x')":
+        bad.append("a spoiled_by of None is no cause, and error is: %r" % w.get("detail"))
+    early = dict(no, verdict="UNMEASURED", evidence="Transient/x.log", held=[], command="c", game="ArchBig", mod_sha="abc",
+                 site_checked=False)
+    try:
+        M.record_early_row(root, MOD, "RIMMANDRAKE_FIX_SELFTEST_LINE_ONE_OF_ONE", dict(early))
+        bad.append("live-row wrote a COULD NOT LOOK row with no cause")
+    except ValueError as e:
+        if "cause" not in str(e):
+            bad.append("live-row refused for another reason: %s" % e)
+    ok = M.record_visit_row(root, MOD, 1, dict(S.row("c1"), **IDENT))
+    if ok.get("verdict") != "PASS":
+        bad.append("a PASS row with no detail is still written")
+    return not bad, bad
+
+
 def t_the_briefs_name_the_writer_that_stamps():
     root = root_at_visit_1()
     drv = " ".join(M.ingame_brief_text(root, MOD)[0].split())
@@ -111,7 +143,7 @@ def t_the_briefs_name_the_writer_that_stamps():
 
 def main():
     tests = (t_a_driver_row_carries_its_time, t_a_driver_row_names_an_open_visit, t_a_lane_row_carries_its_time,
-             t_an_early_row_carries_its_time, t_the_briefs_name_the_writer_that_stamps)
+             t_an_early_row_carries_its_time, t_a_could_not_look_row_names_its_cause, t_the_briefs_name_the_writer_that_stamps)
     bad = 0
     for t in tests:
         try:

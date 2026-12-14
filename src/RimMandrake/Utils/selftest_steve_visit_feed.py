@@ -2,12 +2,14 @@
 """selftest_steve_visit_feed.py - an open in-game visit's testq checks go to the SteveDesktop lane ahead of filler
 (RIMMANDRAKE_ROUTE_VISIT_TESTQ_CHECKS_AHEAD_OF_FILLER; page design/specs/2026-11-22-steve-idle-takeable/boundary.md).
 
-The ticket's acceptance test: a dispatch reading naming one waiting check with its chain, the lane idle or on a filler
+The ticket's acceptance test: a dispatch reading naming one waiting script check, the lane idle or on a filler
 job on another mod, one testq tick's feed step (testq.visit_feed_step), and then ops_watch.c_steve_takeable must read
 state `busy`. Before the fix the tick had no such step and the reading stayed `waiting` (live: 633 min, 2026-11-23).
-The fixtures are selftest_steve_idle_takeable.py's (temp dirs; nothing live is read). modcheck's preview is stubbed
-(the fixture's chains are not real chains) and so is the is-it-on-origin/main check; the rest of `testq.py submit`
-runs as it is: the owner's hold, the job schema, the duplicate check, the pending record."""
+The fixtures are selftest_steve_idle_takeable.py's (temp dirs; nothing live is read). The fixture's checks are in no
+real test table, so the feed's pick (visit_feed.pick_checks) and submit's fill from the table (testq.fill_checks) are
+stubbed, as are modcheck's preview and the is-it-on-origin/main check; the rest of `testq.py submit` runs as it is: the
+owner's hold, the job schema, the tier check, the duplicate check, the pending record. Chain checks are not the feed's
+(design/RimMandrake/could_not_look_census_2026-12-13.md): every check here goes by its script."""
 import json
 import os
 import shutil
@@ -60,6 +62,17 @@ F.reset = reset
 T.preview = lambda mod, sel: {"refusal": None, "rows": None, "drivers": [], "chains": list(sel.get("chains") or []),
                               "driver_chains": None, "floor_uncovered": None}
 T.published = lambda sha: True
+sys.path.insert(0, str(HERE / "testq"))
+import visit_feed as VF  # noqa: E402
+
+
+def _fill(a, ids):
+    a.profile = a.profile or "tier:" + F.TIER["tier"]     # the fixture's checks are on F.TIER, in no test table
+    return None
+
+
+T.fill_checks = _fill
+VF.pick_checks = lambda mod, groups, root, n: sorted(groups[sorted(groups)[0]])[:n]     # one tier, at most N checks
 
 
 def step():
@@ -100,10 +113,9 @@ def t_a_check_the_host_cannot_run_is_not_sent():
     os.remove(str(F.TMP / "testq" / "host_facts.json"))
     out = step() or {}
     check(out.get("state") == "unmeasured" and not visit_jobs(), "a-check-the-host-cannot-run-is-not-sent: no facts file -> %s" % out.get("state"))
-    import visit_feed as VF
     F.facts(mods=["brrainz.harmony", "brrainz.rimbridgeserver", "owlchemist.cherrypicker"])     # no lwm.deepstorage
     ws = {"ExplosiveKnockback": {"opened": 0, "visit": 1, "groups": {("explosiveknockback_visit", "proof"): ["a"], ("flowworks", "release"): ["b"]}}}
-    got = VF.facts_gate({}, ws, NOW, T.REPO)
+    got = VF.facts_gate(ws, NOW, T.REPO)
     check(list(got.get("ExplosiveKnockback", {})) == ["a"] and "lwm.deepstorage is absent" in str(got)
           and list(ws["ExplosiveKnockback"]["groups"]) == [("flowworks", "release")],
           "a-check-the-host-cannot-run-is-not-sent: only the script check whose tier lacks a mod is held (%s)" % got)
@@ -119,7 +131,7 @@ def t_a_check_the_host_cannot_run_is_not_sent():
 
 
 def t_a_waiting_check_is_queued_ahead_of_filler():
-    # the ticket's case: one waiting check (p0, chain pc0) on Pyrelands visit 6, the lane idle
+    # the ticket's case: one waiting check (p0) on Pyrelands visit 6, the lane idle
     F.reset()
     F.dispatch(F.one())
     step()
@@ -129,10 +141,10 @@ def t_a_waiting_check_is_queued_ahead_of_filler():
           % (p.get("m"), (p.get("x") or {}).get("state")))
     js = visit_jobs()
     j = js[0] if js else {}
-    check(len(js) == 1 and j.get("mod") == "Pyrelands" and "pc0" in (j.get("selector") or {}).get("chains", [])
+    check(len(js) == 1 and j.get("mod") == "Pyrelands" and "p0" in (j.get("selector") or {}).get("checks", [])
           and j.get("lane") == "stevedesktop" and j.get("requested_by") == "BENCH.visit"
           and j.get("priority", 0) > 20 and not j.get("owner_gate"),
-          "a-waiting-check-is-queued-ahead-of-filler: one ready job on Pyrelands pc0, by BENCH.visit, above the "
+          "a-waiting-check-is-queued-ahead-of-filler: one ready job on Pyrelands p0, by BENCH.visit, above the "
           "filler's priority (%s)" % {k: j.get(k) for k in ("mod", "selector", "requested_by", "priority", "lane")})
     check(T.fill_plan("CrackedLands", 4, 50, now=NOW)["verdict"] == "busy",
           "a-waiting-check-is-queued-ahead-of-filler: the filler then queues nothing (fill_plan busy)")
@@ -162,7 +174,7 @@ def t_a_visit_opening_with_an_offset_reads():
     b = F.one()
     b["Pyrelands"]["opened"] = time.strftime("%Y-%m-%dT%H:%M:%S-08:00", time.gmtime(NOW - 3600 - 8 * 3600))
     F.dispatch(b)
-    F.done(F.job("J-early", "Pyrelands", ["pc0"]), "DONE", NOW - 2 * 3600)      # before that opening: drains nothing
+    F.done(F.job("J-early", "Pyrelands", ["p0"]), "DONE", NOW - 2 * 3600)      # before that opening: drains nothing
     out = step() or {}
     check(out.get("state") == "queued" and len(visit_jobs()) == 1,
           "a-visit-opening-with-an-offset-reads: %s queues its waiting check (%s)" % (b["Pyrelands"]["opened"],
@@ -191,10 +203,11 @@ def t_the_owners_hold_and_gate_still_stop_a_check():
           % len(visit_jobs()))
     F.reset()
     F.dispatch(F.one())
-    F.pending(F.job("J-gate", "Pyrelands", ["pc0"], owner_gate="his look first"))
+    F.pending(F.job("J-gate", "Pyrelands", ["p0"], owner_gate="his look first"))
     step()
     check(not visit_jobs()[1:] and all(j.get("owner_gate") for j in visit_jobs()),
-          "the-owners-hold-and-gate-still-stop-a-check: a chain whose job waits on his gate is not sent again")
+          "the-owners-hold-and-gate-still-stop-a-check: a check whose job waits on his gate is not sent again (%s)"
+          % [j.get("id") for j in visit_jobs()])
     F.reset()
     b = F.one()
     b["Pyrelands"]["blocked"] = ["a Conductor hold stands on stage 6"]
@@ -213,52 +226,52 @@ def t_the_owners_hold_and_gate_still_stop_a_check():
 def t_nothing_waits_nothing_is_sent():
     F.reset()
     F.dispatch(F.one())
-    F.done(F.job("J-a", "Pyrelands", ["pc0"]), "DONE", NOW - 20 * 60)
+    _ran("J-a", "DONE", None, NOW - 20 * 60, rows=[{"row": "p0", "verdict": "PASS"}])
     step()
-    check(not visit_jobs(), "nothing-waits-nothing-is-sent: a chain DONE since the opening is drained")
+    check(not visit_jobs(), "nothing-waits-nothing-is-sent: a check read PASS since the opening is drained")
     F.reset()
     F.dispatch(F.one())
-    F.done(F.job("J-early", "Pyrelands", ["pc0"]), "DONE", NOW - 2 * 3600)      # before the opening (1 h ago)
+    _ran("J-early", "DONE", None, NOW - 2 * 3600, rows=[{"row": "p0", "verdict": "PASS"}])  # before the opening (1 h ago)
     step()
     check(len(visit_jobs()) == 1, "nothing-waits-nothing-is-sent: a run before the opening drains nothing")
     # two refusals of the job itself since the opening: not sent a third time (the filler brake's two-in-a-row evidence)
     F.reset()
     F.dispatch(F.one())
     for jid, at in (("J-i1", NOW - 40 * 60), ("J-i2", NOW - 20 * 60)):
-        F.done(F.job(jid, "Pyrelands", ["pc0"], by="BENCH.visit"), "INVALID", at)
+        F.done(F.job(jid, "Pyrelands", ["p0"], by="BENCH.visit"), "INVALID", at)
         p = F.TMP / "testq" / "done" / (jid + ".json")
         rec = T.read_json(str(p))
         rec["result"]["cause"] = "BLOCKED_SELECTION"
         F.wjson(p, rec)
     out = step() or {}
-    check(not visit_jobs() and "pc0" in json.dumps(out.get("spent") or {}),
-          "nothing-waits-nothing-is-sent: a chain that failed twice since the opening is named, not sent (%s)"
+    check(not visit_jobs() and "p0" in json.dumps(out.get("spent") or {}),
+          "nothing-waits-nothing-is-sent: a check that failed twice since the opening is named, not sent (%s)"
           % out.get("spent"))
-    # a DONE run whose rows for the chain were all UNMEASURED (no site) drains nothing, and twice stops it
+    # a DONE run whose row for the check was UNMEASURED (no site) drains nothing, and twice stops it
     F.reset()
     F.dispatch(F.one())
     p = F.TMP / "testq" / "done" / "J-dry.json"
-    F.wjson(p, {"job": F.job("J-dry", "Pyrelands", ["pc0"]), "result": {
+    F.wjson(p, {"job": F.job("J-dry", "Pyrelands", ["p0"]), "result": {
         "outcome": "DONE", "started": F.iso(NOW - 900), "finished": F.iso(NOW - 600),
-        "rows": [{"chain": "pc0", "row": "<chain setup>", "verdict": "UNMEASURED", "detail": "UNMEASURED SITE"}]}})
+        "rows": [{"chain": "checks", "row": "p0", "verdict": "UNMEASURED", "detail": "UNMEASURED SITE"}]}})
     step()
     check(len(visit_jobs()) == 1, "nothing-waits-nothing-is-sent: a DONE run that measured nothing drains nothing (%d)"
           % len(visit_jobs()))
     F.reset()
     F.dispatch(F.one())
     for k in (1, 2):
-        F.wjson(F.TMP / "testq" / "done" / ("J-dry%d.json" % k), {"job": F.job("J-dry%d" % k, "Pyrelands", ["pc0"]),
+        F.wjson(F.TMP / "testq" / "done" / ("J-dry%d.json" % k), {"job": F.job("J-dry%d" % k, "Pyrelands", ["p0"]),
                 "result": {"outcome": "DONE", "started": F.iso(NOW - 900 * k), "finished": F.iso(NOW - 600 * k),
-                           "rows": [{"chain": "pc0", "row": "x", "verdict": "UNMEASURED"}]}})
+                           "rows": [{"chain": "checks", "row": "p0", "verdict": "UNMEASURED"}]}})
     out = step() or {}
     check(not visit_jobs() and out.get("state") == "backoff" and not (out.get("spent") or {}).get("Pyrelands"),
           "nothing-waits-nothing-is-sent: two DONE runs that measured nothing hold it back, spent nothing (%s %s)"
           % (out.get("state"), out.get("spent")))
     F.reset()
     F.dispatch(F.one())
-    F.wjson(F.TMP / "testq" / "done" / "J-meas.json", {"job": F.job("J-meas", "Pyrelands", ["pc0"]), "result": {
+    F.wjson(F.TMP / "testq" / "done" / "J-meas.json", {"job": F.job("J-meas", "Pyrelands", ["p0", "p1"]), "result": {
         "outcome": "DONE", "started": F.iso(NOW - 900), "finished": F.iso(NOW - 600),
-        "rows": [{"chain": "pc0", "row": "x", "verdict": "FAIL"}, {"chain": "pc0", "row": "y", "verdict": "UNMEASURED"}]}})
+        "rows": [{"chain": "checks", "row": "p0", "verdict": "FAIL"}, {"chain": "checks", "row": "p1", "verdict": "UNMEASURED"}]}})
     step()
     check(not visit_jobs(), "nothing-waits-nothing-is-sent: a DONE run with a FAIL row drains the check")
     # the stop file and a pause stop it
@@ -274,19 +287,19 @@ def t_nothing_waits_nothing_is_sent():
     check(not visit_jobs(), "nothing-waits-nothing-is-sent: a paused lane gets no job")
 
 
-def _refused(jid, cause, fin, chains=("pc0",)):
-    """A done record the worker refused before the chain ran (live: Steve2's `Steve2 is running; it rewrites Prefs.xml
+def _refused(jid, cause, fin, checks=("p0",)):
+    """A done record the worker refused before the check ran (live: Steve2's `Steve2 is running; it rewrites Prefs.xml
     on exit`, REFUSED LOAD, 46 of 53 Steve2 jobs 2026-11-23)."""
     p = F.TMP / "testq" / "done" / (jid + ".json")
-    F.wjson(p, {"job": F.job(jid, "Pyrelands", list(chains), by="BENCH.visit"), "host": "stevedesktop.b",
+    F.wjson(p, {"job": F.job(jid, "Pyrelands", list(checks), by="BENCH.visit"), "host": "stevedesktop.b",
                 "result": {"outcome": "REFUSED", "cause": cause, "note": "Steve2 is running; it rewrites Prefs.xml",
                            "started": F.iso(fin - 60), "finished": F.iso(fin)}})
     os.utime(p, (fin, fin))
 
 
 def t_a_lane_refusal_does_not_spend_a_check():
-    # live 2026-11-23: four FlowWorks visit jobs refused LOAD on Steve2 at 15:57-16:03Z spent six chains; the feed
-    # read `quiet` for six hours with the checks never run. A refusal before the chain ran measured nothing about it.
+    # live 2026-11-23: four FlowWorks visit jobs refused LOAD on Steve2 at 15:57-16:03Z spent six checks; the feed
+    # read `quiet` for six hours with the checks never run. A refusal before the check ran measured nothing about it.
     for cause in sorted(T.ARCH_BOUNCE | {"SYNC"}):
         F.reset()
         F.dispatch(F.one())
@@ -294,16 +307,16 @@ def t_a_lane_refusal_does_not_spend_a_check():
         _refused("J-r2", cause, NOW - 40 * 60)
         out = step() or {}
         js = visit_jobs()
-        check(out.get("state") == "queued" and len(js) == 1 and "pc0" in js[0]["selector"]["chains"]
-              and "pc0" not in json.dumps(out.get("spent") or {}),
-              "a-lane-refusal-does-not-spend-a-check: two REFUSED %s runs since the opening still queue pc0 (%s, %s)"
+        check(out.get("state") == "queued" and len(js) == 1 and "p0" in js[0]["selector"]["checks"]
+              and "p0" not in json.dumps(out.get("spent") or {}),
+              "a-lane-refusal-does-not-spend-a-check: two REFUSED %s runs since the opening still queue p0 (%s, %s)"
               % (cause, out.get("state"), out.get("spent")))
     # just refused: held back a while (not resent into the same refusal every tick), and named, never `quiet`
     F.reset()
     F.dispatch(F.one())
     _refused("J-r3", "LOAD", NOW - 60)
     out = step() or {}
-    check(not visit_jobs() and out.get("state") == "backoff" and "pc0" in json.dumps(out.get("backoff") or {}),
+    check(not visit_jobs() and out.get("state") == "backoff" and "p0" in json.dumps(out.get("backoff") or {}),
           "a-lane-refusal-does-not-spend-a-check: a check refused 1 min ago waits out its backoff, named (%s %s)"
           % (out.get("state"), out.get("backoff")))
     F.reset()
@@ -318,12 +331,20 @@ def t_a_lane_refusal_does_not_spend_a_check():
     _refused("J-r5", "PREFLIGHT", NOW - 50 * 60)
     _refused("J-r6", "PREFLIGHT", NOW - 40 * 60)
     out = step() or {}
-    check(not visit_jobs() and (out.get("spent") or {}).get("Pyrelands") == {"pc0": 2},
+    check(not visit_jobs() and (out.get("spent") or {}).get("Pyrelands") == {"p0": 2},
           "a-lane-refusal-does-not-spend-a-check: two REFUSED PREFLIGHT runs still stop it (%s)" % out.get("spent"))
 
 
+def _ran_job(j, at, rows):
+    F.done(dict(j), "DONE", at)
+    p = F.TMP / "testq" / "done" / (j["id"] + ".json")
+    rec = T.read_json(str(p))
+    rec["result"]["rows"] = rows
+    p.write_text(json.dumps(rec))
+
+
 def _ran(jid, outcome, cause, at, rows=None, cancelled=False):
-    F.done(F.job(jid, "Pyrelands", ["pc0"], by="BENCH.visit"), outcome, at)
+    F.done(F.job(jid, "Pyrelands", ["p0"], by="BENCH.visit"), outcome, at)
     p = F.TMP / "testq" / "done" / (jid + ".json")
     rec = T.read_json(str(p))
     rec["result"].update(cause=cause, rows=rows or [])
@@ -332,37 +353,37 @@ def _ran(jid, outcome, cause, at, rows=None, cancelled=False):
     p.write_text(json.dumps(rec))
 
 
-def t_visit_feed_spends_a_chain_only_on_its_own_fault():
-    """One failure classifier: an outcome that is not the chain's own spends nothing, and is named."""
-    tag = "visit-feed-spends-a-chain-only-on-its-own-fault"
-    dry = [{"chain": "pc0", "row": "r", "verdict": "UNMEASURED"}]
+def t_visit_feed_spends_a_check_only_on_its_own_fault():
+    """One failure classifier: an outcome that is not the check's own spends nothing, and is named."""
+    tag = "visit-feed-spends-a-check-only-on-its-own-fault"
+    dry = [{"chain": "checks", "row": "p0", "verdict": "UNMEASURED"}]
     for label, kw, word in (("two INTERRUPTED/CRASH", dict(outcome="INTERRUPTED", cause="CRASH"), "KILLED"),
                             ("two INVALID/GAME_DIED", dict(outcome="INVALID", cause="GAME_DIED"), "UNRESOLVED"),
                             ("two INVALID/CANARY", dict(outcome="INVALID", cause="CANARY"), "APPARATUS FAULT"),
                             ("two DONE, every row UNMEASURED", dict(outcome="DONE", cause=None, rows=dry),
                              "COULD NOT LOOK")):
         F.reset()
-        F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, {"p0": ["pc0"]})})
+        F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, ["p0"])})
         _ran("J-x1", at=NOW - 5 * 3600, **kw)
         _ran("J-x2", at=NOW - 4 * 3600, **kw)
         out = step() or {}
         js = visit_jobs()
-        check(out.get("state") == "queued" and len(js) == 1 and "pc0" in js[0]["selector"]["chains"]
-              and "pc0" not in json.dumps(out.get("spent") or {})
-              and ((out.get("faults") or {}).get("Pyrelands") or {}).get("pc0") == {word: 2},
+        check(out.get("state") == "queued" and len(js) == 1 and "p0" in js[0]["selector"]["checks"]
+              and "p0" not in json.dumps(out.get("spent") or {})
+              and ((out.get("faults") or {}).get("Pyrelands") or {}).get("p0") == {word: 2},
               "%s: %s spend nothing, named %s (%s, spent %s, faults %s)"
               % (tag, label, word, out.get("state"), out.get("spent"), out.get("faults")))
-    # each such run in a row doubles the wait, so a chain the lane cannot measure never spins it
+    # each such run in a row doubles the wait, so a check the lane cannot measure never spins it
     F.reset()
-    F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, {"p0": ["pc0"]})})
+    F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, ["p0"])})
     for k, at in enumerate((4 * 3600, 3 * 3600, 25 * 60)):
         _ran("J-y%d" % k, "INTERRUPTED", "CRASH", NOW - at)
     out = step() or {}
-    check(not visit_jobs() and out.get("state") == "backoff" and "pc0" in json.dumps(out.get("backoff") or {})
-          and (out.get("faults") or {}).get("Pyrelands", {}).get("pc0") == {"KILLED": 3},
+    check(not visit_jobs() and out.get("state") == "backoff" and "p0" in json.dumps(out.get("backoff") or {})
+          and (out.get("faults") or {}).get("Pyrelands", {}).get("p0") == {"KILLED": 3},
           "%s: three in a row wait 40 min, named, never `quiet` (%s %s)" % (tag, out.get("state"), out.get("backoff")))
     F.reset()
-    F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, {"p0": ["pc0"]})})
+    F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, ["p0"])})
     for k in range(9):
         _ran("J-z%d" % k, "INTERRUPTED", "CRASH", NOW - 5 * 3600 + k * 600)
     _ran("J-z9", "INTERRUPTED", "CRASH", NOW - 2 * 3600 - 60)
@@ -370,11 +391,11 @@ def t_visit_feed_spends_a_chain_only_on_its_own_fault():
     check(out.get("state") == "queued", "%s: the wait is never longer than FAULT_BACKOFF_MAX_S (%s)" % (tag, out.get("state")))
     # an outcome nobody can class spends nothing and is named
     F.reset()
-    F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, {"p0": ["pc0"]})})
+    F.dispatch({"Pyrelands": F.entry(6, NOW - 6 * 3600, ["p0"])})
     _ran("J-w1", "EXPLODED", None, NOW - 5 * 3600)
     _ran("J-w2", "EXPLODED", None, NOW - 4 * 3600)
     out = step() or {}
-    check(out.get("state") == "queued" and (out.get("faults") or {}).get("Pyrelands", {}).get("pc0") == {"UNCLASSED": 2},
+    check(out.get("state") == "queued" and (out.get("faults") or {}).get("Pyrelands", {}).get("p0") == {"UNCLASSED": 2},
           "%s: an unknown outcome spends nothing and is named (%s %s)" % (tag, out.get("state"), out.get("faults")))
 
 
@@ -408,9 +429,9 @@ def t_mods_take_turns():
     step()
     first = [j["mod"] for j in visit_jobs()]
     js = visit_jobs()
-    for j in js:        # the first job ran DONE on other chains: nothing of it drains, the turn passes
+    for j in js:        # the first job ran DONE and read its checks; Pyrelands' other checks still wait, the turn passes
         os.remove(str(F.TMP / "testq" / "pending" / (j["id"] + ".json")))
-        F.done(dict(j), "DONE", NOW - 30)
+        _ran_job(j, NOW - 30, [{"chain": "checks", "row": k, "verdict": "PASS"} for k in j["selector"]["checks"]])
     step()
     second = [j["mod"] for j in visit_jobs()]
     check(first == ["Pyrelands"] and second == ["FlowWorks"],
@@ -650,7 +671,7 @@ def t_site_saves_refresh_host_facts_after_copy():
 
 def main():
     for t in (t_a_waiting_check_is_queued_ahead_of_filler, t_a_check_the_host_cannot_run_is_not_sent, t_a_visit_opening_with_an_offset_reads, t_the_owners_hold_and_gate_still_stop_a_check,
-              t_nothing_waits_nothing_is_sent, t_a_lane_refusal_does_not_spend_a_check, t_visit_feed_spends_a_chain_only_on_its_own_fault, t_could_not_look_sends_nothing, t_mods_take_turns,
+              t_nothing_waits_nothing_is_sent, t_a_lane_refusal_does_not_spend_a_check, t_visit_feed_spends_a_check_only_on_its_own_fault, t_could_not_look_sends_nothing, t_mods_take_turns,
               t_filler_prefers_advancing_mods, t_site_saves_ship_when_the_registry_changes,
               t_site_saves_refresh_host_facts_after_copy,
               t_the_feed_runs_after_reconcile_before_admission):

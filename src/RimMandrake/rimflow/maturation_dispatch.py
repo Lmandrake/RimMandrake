@@ -9972,9 +9972,13 @@ def builder_pass_units(st, mod, locks):
 def ingame_testq(root, facts, holds, st=None, locks=None):
     """-> {mod: entry} for every in-game mod this tick read (the reading's `ingame_testq` block; page
     design/specs/2026-11-22-steve-idle-takeable/boundary.md): visit, opened, owed, blocked, held (the owner's hold),
-    hold_unreadable, ran_in_visit (testq checks with a row in this visit's own folder) and checks {id: [chains]}: the
-    checks the visit runs (to_run) that carry a testq block with chains, less those with a row of this visit; scripts {id: {tier, build}}: those that go by
-    their own script (testq/stage6_checks.py). bridge_checks lists checks with no testq block and no row in this visit.
+    hold_unreadable, ran_in_visit (testq checks with a row in this visit's own folder) and scripts {id: {tier, build}}:
+    the checks the visit runs (to_run) whose testq block goes by their own script on a tier (testq/stage6_checks.py), less
+    those with a row of this visit. bridge_checks lists the checks the visit's driver owes: those with no testq block and
+    no row in this visit, and those whose block names only modcheck chains and that have no row that counts in this
+    visit. A chain job runs on modcheck's own list, which is no tier's list, so the lane never takes such a check for a
+    visit (111 COULD NOT LOOK rows, 2026-12-06..12; design/RimMandrake/could_not_look_census_2026-12-13.md); its key
+    `checks` is gone from the block.
     ops_watch reads this block (ingame_facts costs 5-16 s a mod, measured 2026-11-22; the tick already pays it).
     A mod that could not be read carries `error`, never an empty list."""
     out = {}
@@ -9994,26 +9998,25 @@ def ingame_testq(root, facts, holds, st=None, locks=None):
                 raise ValueError("visit_%s/rows.jsonl is there and cannot be read" % n)
             ran = {r.get("test") or r.get("id") for r in own if isinstance(r, dict) and not M.BM.LK.spoiled(r)} - {None, ""}
             tq = set(f.get("testq") or [])
-            waiting, scripts = {}, {}
+            chain_only, scripts = [], {}
             for k in f.get("to_run") or []:
                 q = (tests.get(k) or {}).get("testq") if isinstance(tests.get(k), dict) else None
                 if k in tq and isinstance(q, dict) and k not in ran:
-                    ch = [c for c in q.get("chains") or [] if isinstance(c, str) and c]
-                    if ch:
-                        waiting[k] = ch
-                    elif isinstance(q.get("check"), dict) and q["check"].get("tier"):
+                    if isinstance(q.get("check"), dict) and q["check"].get("tier"):
                         scripts[k] = {"tier": str(q["check"]["tier"]), "build": str(q["check"].get("build") or "release")}
+                    elif any(isinstance(c, str) and c for c in q.get("chains") or []):
+                        chain_only.append(k)        # the driver's: a chain job's row counts in no visit
             h = (holds or {}).get(OH.key(mod))
             out[mod] = {"visit": n, "opened": f.get("opened"), "owed": f.get("owed"),
                         "blocked": list(f.get("blocked") or []), "held": bool(h),
                         "hold_unreadable": bool(h and h.get("unreadable")), "ran_in_visit": sorted(ran & tq),
-                        "checks": waiting, "scripts": scripts}
+                        "scripts": scripts}
             units, bp_why = builder_pass_units(st, mod, locks)
             if bp_why:
                 out[mod]["builder_pass_unread"] = bp_why
-            elif units and (waiting or scripts):      # its early rows are not on main yet: the lane waits for them
-                out[mod]["builder_pass"] = {"units": units, "held_back": sorted(set(waiting) | set(scripts))}
-                out[mod]["checks"], out[mod]["scripts"] = {}, {}
+            elif units and scripts:      # its early rows are not on main yet: the lane waits for them
+                out[mod]["builder_pass"] = {"units": units, "held_back": sorted(scripts)}
+                out[mod]["scripts"] = {}
             if tt is None:
                 out[mod]["error"] = "version/test_table.json: %s" % terr
                 continue
@@ -10027,7 +10030,7 @@ def ingame_testq(root, facts, holds, st=None, locks=None):
                     except FileNotFoundError:
                         recorded = {}     # a visit without rows has yet to record its checks
                     bridge = [k for k in bridge if k not in recorded]
-                out[mod]["bridge_checks"] = bridge
+                out[mod]["bridge_checks"] = bridge + [k for k in chain_only if k not in bridge]
             except (OSError, ValueError, KeyError, AttributeError, TypeError) as e:
                 out[mod]["bridge_checks_error"] = "%s: %s" % (type(e).__name__, e)
         except Exception as e:      # noqa: BLE001  one mod unread is said, the others still read

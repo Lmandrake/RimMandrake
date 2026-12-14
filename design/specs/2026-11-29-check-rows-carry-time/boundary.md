@@ -39,6 +39,11 @@ The question: when an in-game check row is written, does the row say when?
   what is missing.
 - **a-lane-row-carries-its-time.** Each new row that `visit_rows.write` appends holds `at`, the ISO time it was written.
 - **an-early-row-carries-its-time.** Each row that `live-row` writes holds `at`.
+- **a-could-not-look-row-names-its-cause.** `visit-row` and `live-row` (`maturation.no_look_cause`) write a COULD NOT
+  LOOK row (its outcome, or with no outcome its verdict COULD NOT LOOK or UNMEASURED) only with its cause in `detail`, the
+  one field a reader reads: an empty `detail` takes the first of reading, error, why, observed, note, spoiled_by and
+  unrepaired that holds text, as "<field>: <text>"; a row with none is refused and writes nothing. Measured 2026-12-13:
+  67 of 496 COULD NOT LOOK rows had an empty `detail`; 60 held their cause in another field and 7 in none.
 - **the-briefs-name-the-writer-that-stamps.** The visit brief (`ingame_brief_text`) and the share brief
   (`share_lines`) tell the driver to write each row with `maturation.py visit-row`, which stamps its time.
 

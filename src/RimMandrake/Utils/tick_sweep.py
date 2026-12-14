@@ -39,7 +39,7 @@ _ENV = {"RM_MATURATION_DISPATCH_DIR": "state", "RM_WORK_BUNDLE_DIR": "state/work
         "RM_CONTROL_DB": "control.db", "RM_DISPATCHER_STATE": "dispatcher",
         "RM_REFUSAL_DIR": "refusals", "RM_OPS_WATCH_DIR": "ops_watch", "RM_JUDGE_CALIBRATION": "no_calibration.json",
         "RM_OWNER_HOLD_FILE": "owner_hold.json", "MATURATION_BRIEF_DIR": "briefs", "RM_LIST_DISPATCH_DIR": "list_dispatch",
-        "RIMFLOW_LEDGER": "ledger.jsonl"}
+        "RIMFLOW_LEDGER": "ledger.jsonl", "TESTQ_QUEUE": "testq"}     # the feed reads the queue's pending owner gates
 os.environ.update({k: str(ROOT / v) for k, v in _ENV.items()}, RM_UNDER_SELFTEST="1")
 for _k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR"):
     os.makedirs(os.environ[_k], exist_ok=True)
@@ -116,8 +116,8 @@ class Mod:
         self.version = kw.get("version", "0.1.0")
         self.visit = kw.get("visit", 3)
         self.why = list(kw.get("why") or [])        # the exit's reasons (in_game)
-        self.checks = dict(kw.get("checks") or {})  # {check: [chains]} the visit owes through testq
-        self.measured = set()                        # chains measured PASS in this visit
+        self.checks = list(kw.get("checks") or [])  # the script checks the visit owes through testq (one tier)
+        self.measured = set()                        # checks the lane read PASS in this visit
         self.opened = kw.get("opened")
         self.passed_at = kw.get("passed_at")
         self.tickets = list(kw.get("tickets") or [])     # open mod_work ticket ids
@@ -142,7 +142,7 @@ class World:
         self.lane_queue, self.lane_now, self.lane_done = [], None, []
         self.moved = {}             # mod -> last time it moved
         self.events = []            # what happened, for a stuck case's story
-        self.chain_tries = {}       # (mod, chain) -> [outcome]
+        self.chain_tries = {}       # (mod, check) -> [outcome]  (the sweep's "chain" kind: a spent lane check)
 
     # -- the world's own holds (a cause that ends by itself; the stall clock does not run in them)
     def account_open(self, t):
@@ -182,7 +182,7 @@ class World:
             f = {"mod": name, "stage": m.stage, "version": m.version, "visit": m.visit, "live_units": self.live_units(name),
                  "last_end": self.last_end(name), "run_tokens": {}, "stage_runs": {}, "blocked": [], "killed": [], "hand_steps": None}
             if m.stage == "in_game":
-                owed = [k for k, ch in m.checks.items() if not set(ch) <= m.measured]
+                owed = [k for k in m.checks if k not in m.measured]
                 why = list(m.why) + ["check %s owes a run" % k for k in owed]
                 f.update(owed="exit met" if not why else "run" if owed else "exit not met",
                          exit={"state": "met" if not why else "not_met", "why": why, "build_match": None},
@@ -297,14 +297,14 @@ class World:
                 res = {"outcome": "REFUSED", "cause": "LOAD", "finished": iso(j["end"])}
             else:
                 res = {"outcome": "DONE", "finished": iso(j["end"]),
-                       "rows": [{"chain": c, "verdict": "PASS"} for c in j["chains"]]}
+                       "rows": [{"chain": "checks", "row": c, "verdict": "PASS"} for c in j["checks"]]}
                 if m:
-                    m.measured.update(j["chains"])
-            for c in j["chains"]:
+                    m.measured.update(j["checks"])
+            for c in j["checks"]:
                 self.chain_tries.setdefault((j["mod"], c), []).append(res["outcome"])
-            self.lane_done.append({"job": {"mod": j["mod"], "selector": {"chains": list(j["chains"])},
+            self.lane_done.append({"job": {"mod": j["mod"], "selector": {"checks": list(j["checks"])},
                                            "requested_by": "visit_feed"}, "result": res, "finished": iso(j["end"])})
-            self.move(j["mod"], "lane job %s %s" % (",".join(j["chains"]), res["outcome"]))
+            self.move(j["mod"], "lane job %s %s" % (",".join(j["checks"]), res["outcome"]))
         if not self.lane_now and self.lane_queue:
             j = self.lane_queue.pop(0)
             j.update(start=t, end=t + LANE_JOB_S, refused=self.lane_refuses(t))
@@ -322,7 +322,7 @@ class World:
 
     def in_lane(self, mod):
         return {c for j in self.lane_queue + ([self.lane_now] if self.lane_now else []) if j["mod"] == mod
-                for c in j["chains"]}
+                for c in j["checks"]}
 
 
 def stand_ins(w):
@@ -386,18 +386,19 @@ def stand_ins(w):
 # ---------------------------------------------------------------- the readers around the tick
 
 def feed_step(w, rd):
-    """The visit feed's real waiting() on the tick's own ingame_testq block; what it keeps is sent to Steve's lane (the
-    send is stood in: one job per check). -> spent {mod: {chain: n}}."""
+    """The visit feed's real waiting_scripts() on the tick's own ingame_testq block; what it keeps is sent to Steve's
+    lane (the send is stood in: one job per tier and build of a mod, the checks not already in the lane).
+    -> spent {mod: {check: n or why}}."""
     blk = rd.get("ingame_testq")
     if not isinstance(blk, dict):
         return {}
-    out, spent, backoff, faults = VF.waiting(w.t, blk, recs=list(w.lane_done))
+    out, spent, backoff = VF.waiting_scripts(w.t, blk, list(w.lane_done))
     for mod, e in out.items():
         busy = w.in_lane(mod)
-        for k, chains in e["checks"].items():
-            left = [c for c in chains if c not in busy]
+        for key, ids in sorted(e["groups"].items()):
+            left = [k for k in ids if k not in busy]
             if left:
-                w.lane_queue.append({"mod": mod, "check": k, "chains": left})
+                w.lane_queue.append({"mod": mod, "tier": key, "checks": left})
     w._lane(w.t)
     return {m: v for m, v in spent.items() if m != "unread"}
 
@@ -477,7 +478,7 @@ def run_regime(reg, hours=24, trace=False):
         if m.stage == "in_game":
             m.opened = m.opened or iso(T0 - 600)
             _write(os.path.join(mdir, "test_table.json"),
-                   {"tests": {k: {"testq": {"chains": ch}} for k, ch in m.checks.items()}})
+                   {"tests": {k: {"stage": 6, "testq": {"check": {"tier": "flowworks"}}} for k in m.checks}})
         if m.stage == "passed":
             _write(os.path.join(mdir, "stage_record.json"), {"stage": "passed", "version": m.version,
                                                               "since": iso(m.passed_at if m.passed_at else T0)})
@@ -572,7 +573,7 @@ BASES = {
     # in_game, the exit refused only by the stale walk build: the tick's deploy unit owns it (9f802d6866)
     "stale": [{"name": "Ek", "stage": "in_game", "why": [STALE]}],
     # in_game, the exit owing testq checks that Steve's lane measures (the visit feed sends them)
-    "visit": [{"name": "Fw", "stage": "in_game", "checks": {"c1": ["x1"], "c2": ["x2", "x3"]}}],
+    "visit": [{"name": "Fw", "stage": "in_game", "checks": ["x1", "x2", "x3"]}],
     # in_game, every check met: the steward confirms the exit
     "met": [{"name": "Mt", "stage": "in_game"}],
     # offline_build on its road back: the hold's open items are the holder's work (2026-11-25 road-back boundary)

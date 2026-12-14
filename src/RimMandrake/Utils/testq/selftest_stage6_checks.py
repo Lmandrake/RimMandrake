@@ -86,7 +86,7 @@ def t_the_four_mods_are_takeable():
         n = sum(1 for v in TABLES[m]["placed"].values() if v[0] == SC.TAKEABLE)
         have = B.blocks_of(TABLES[m]["tt"])
         fits = [k for k, t in TABLES[m]["tt"]["tests"].items() if isinstance(t, dict) and str(t.get("stage")) == "6"
-                and not SC.not_the_lanes(t) and TABLES[m]["placed"][k][0] != SC.NO_LOOK]
+                and not SC.not_the_lanes(t, mod=m, tid=k, root=ROOT) and TABLES[m]["placed"][k][0] != SC.NO_LOOK]
         if PA.standing(m, ROOT)[0] is None:
             # back before the blind challenge (a next version in build): testq_blocks writes no block, so the blocks stay
             # as the judge saw them, and a check added since waits for the next pass (seen 2026-11-26: Pyrelands 0.2.0
@@ -112,6 +112,25 @@ def t_a_full_list_check_is_never_sent():
     check(p["a"][0] == SC.NOT_LANE, "a-full-list-check-is-never-sent: not by a chain either")
     p = SC.place("ExplosiveKnockback", {"a": ek("barrage", "   (a game on Archmagi; any list)")}, root=ROOT)
     check(p["a"][0] == SC.NOT_LANE, "a-full-list-check-is-never-sent: a check bound to an Archmagi game stays there")
+
+
+def t_a_look_check_is_never_sent():
+    """2026-12-06..12: 71 GimmeSomeSlack rows read COULD NOT LOOK because the lane ran checks whose verdict is a fresh
+    judge's look beside the game (version/judge_look_scenes.json): sc_wall_lamp_looks 18 times, sc_look_menu_icons 14,
+    sc_pole_south_of_tree 13. A lane job starts no judge, so each run counted nothing."""
+    n = "a-look-check-is-never-sent: "
+    tt = TABLES["GimmeSomeSlack"]["tt"]["tests"]
+    with open(os.path.join(ROOT, "design", "concepts", "GimmeSomeSlack", "version", "judge_look_scenes.json")) as f:
+        looks = sorted(k for k in json.load(f)["scenes"] if k in tt)
+    p = SC.place("GimmeSomeSlack", {k: tt[k] for k in looks}, root=ROOT)
+    check(looks and all(p[k][0] == SC.NOT_LANE and "judge" in p[k][1] for k in looks),
+          n + "each check the judge-look contract names is not the lane's (%s)" % {k: p[k][0] for k in looks})
+
+    class A:
+        mod, profile, deploy, proof_build = "GimmeSomeSlack", None, None, None
+    why = T.fill_checks(A(), looks[:1])
+    check("not the lane's" in str(why) and "judge" in str(why), n + "and a submit of one is refused (%s)" % why)
+    check(not set(looks) & set(B.blocks_of(TABLES["GimmeSomeSlack"]["tt"])), n + "and no committed block names one")
 
 
 def t_no_entry_point_is_could_not_look():
@@ -380,6 +399,26 @@ def t_the_job_form_is_checked():
     check("not the lane's" in (T.fill_checks(B(), ["LOOK_BLIND_READER"]) or ""), "the-job-form-is-checked: a check that is not the lane's is refused")
 
 
+def t_a_visit_job_runs_on_its_tier_only():
+    """2026-12-11/12: the feed sent Pyrelands visit 2 and WreckedMachines visit 1 their chains as visit jobs; each ran on
+    modcheck's own list, no tier's list, and wrote 58 COULD NOT LOOK rows (111 in all) after a Steve game ran the scenes."""
+    n = "a-visit-job-runs-on-its-tier-only: "
+
+    def refused(sel, **kw):
+        try:
+            S.make_job("Pyrelands", sel, "commission", "BENCH", "abcdef1", **kw)
+            return None
+        except S.SchemaError as e:
+            return str(e)
+    why = refused({"chains": ["burn_line"]}, visit=2)
+    check(bool(why) and "tier" in why, n + "a chain job for a visit is refused at submit (%s)" % why)
+    check(all(refused(s, visit=2) for s in ({"rows": ["r1"]}, {"item": ["X"]})),
+          n + "so is a rows or item job for a visit")
+    check(refused({"chains": ["burn_line"]}) is None, n + "a chain job with no visit (the filler's guard) is still made")
+    check(refused({"checks": ["sc_a"]}, visit=2, profile="tier:pyrelands", lane="stevedesktop") is None,
+          n + "a checks job on a tier for a visit is made")
+
+
 def worker():
     d = os.path.join(ROOT, "infrastructure", "stevedesktop")
     if d not in sys.path:
@@ -505,6 +544,45 @@ def rec(checks, verdicts, outcome="DONE", cause=None, fin=NOW - 100, mod="FlowWo
                        "rows": [{"chain": "checks", "row": k, "verdict": v} for k, v in verdicts.items()]}}
 
 
+def t_a_check_that_could_not_look_waits_for_a_change(fw):
+    """2026-12-06..12: 203 of 308 lane COULD NOT LOOK rows were the same check run again on the same mod_sha (GSS
+    sc_wall_lamp_looks 18 times, P_GSN_prelaunch_cords_fail_on_landed_map 15). The filler held such a chain since
+    2026-11-29 (repeat_guard.done_hold); the visit feed sent it again after each wait."""
+    RG = VF.guard()
+    n = "a-check-that-could-not-look-waits-for-a-change: "
+    real = RG.git
+    said = {"diff": ""}
+
+    def git(*a):
+        if a[0] == "cat-file":
+            return "" if "abc1234" in a[2] else None
+        if a[0] == "rev-parse":
+            return "fff9999"
+        if a[0] == "diff":
+            return said["diff"]
+        return None
+
+    def old(v, sha="abc1234", fin=NOW - 3000):
+        r = rec(["a"], {"a": v}, fin=fin)
+        r["job"]["source_sha"] = sha
+        return r
+    RG.git = git
+    try:
+        w, sp, bo = feed({"a": fw}, [old("UNMEASURED")])
+        check(w == {} and "a" not in bo.get("FlowWorks", {}) and "nothing it reads changed" in str(sp.get("FlowWorks", {}).get("a")),
+              n + "a DONE run that could not look, with nothing it reads changed since, is not sent again (%s)" % sp)
+        said["diff"] = "src/RimMandrake/FlowWorks/northstar/concept_scenes.py"
+        w, sp, _ = feed({"a": fw}, [old("UNMEASURED")])
+        check("FlowWorks" in w and not sp, n + "a commit to what it reads sends it again")
+        said["diff"] = ""
+        w, sp, _ = feed({"a": fw}, [old("UNMEASURED", sha="0000000")])
+        check("FlowWorks" in w, n + "a source sha this checkout cannot read holds nothing (blind)")
+        w, sp, _ = feed({"a": fw}, [old("UNMEASURED"), rec(["a"], {}, "INVALID", "LOAD", fin=NOW - 2000)])
+        check("FlowWorks" in w, n + "a last run that did not end DONE (the machine's fault) holds nothing")
+    finally:
+        RG.git = real
+
+
 def t_the_feed_sends_one_tier_at_a_time():
     n = "the-feed-sends-one-tier-at-a-time: "
     fw = {"tier": "flowworks", "build": "release"}
@@ -520,12 +598,12 @@ def t_the_feed_sends_one_tier_at_a_time():
     check(b2["FlowWorks"]["a"] > bo["FlowWorks"]["a"], n + "and doubles its wait")
     w, _, _ = feed({"a": fw}, [rec(["a"], {"a": "UNMEASURED"}, fin=NOW - 3000)])
     check("FlowWorks" in w, n + "and is sent again after it")
+    t_a_check_that_could_not_look_waits_for_a_change(fw)
     w, sp, _ = feed({"a": fw}, [rec(["a"], {}, "REFUSED", "PREFLIGHT"), rec(["a"], {}, "REFUSED", "PREFLIGHT")])
     check(w == {} and sp["FlowWorks"]["a"] == 2, n + "two refusals of the job's own form spend it (%s)" % sp)
     for k, v in (("held", True), ("blocked", ["x"]), ("owed", "exit met"), ("owed", "exit not met")):
         e = dict(F.entry(9, NOW - 3600, {"a": ["c1"]}), scripts={"a": fw}, **{k: v})
         check(VF.waiting_scripts(NOW, {"FlowWorks": e}, [])[0] == {}, n + "%s=%s scripts sends nothing" % (k, v))
-        check(VF.waiting(NOW, {"FlowWorks": e}, [])[0] == {}, n + "%s=%s chains sends nothing" % (k, v))
     tests = TABLES["FlowWorks"]["tt"]["tests"]
     ids = [k for k, b in B.blocks_of(TABLES["FlowWorks"]["tt"]).items()      # the group's own tier and build only
            if b.get("check") == {"tier": "flowworks", "build": "release"}]
@@ -856,6 +934,11 @@ MUTANTS = {
     "exit_block_written": ("visit_rows.py", "    if exit_written(root, mod, n):", "    if False:"),
     "no_identity_counts": ("visit_rows.py", "    if lacks and v != NO_LOOK:", "    if False:"),
     "invalid_counts": ("visit_rows.py", '        if res.get("outcome") != "DONE":', "        if False:"),
+    "visit_chain_job_made": ("schema.py", 'need(job.get("visit") is None or set(k for k in sel if sel.get(k)) == {"checks"},',
+                             "need(True,"),
+    "look_sent": ("stage6_checks.py", "    if mod and tid and tid in judged_looks(mod, root):", "    if False:"),
+    "resent_unchanged": ("visit_feed.py", "            if why:\n                spent.setdefault(mod, {})[k] = why",
+                         "            if False:\n                spent.setdefault(mod, {})[k] = why"),
 }
 
 
@@ -996,8 +1079,9 @@ def main():
         return mutants()
     TABLES.update(tables())
     for t in (t_each_check_is_placed_once, t_the_four_mods_are_takeable, t_a_full_list_check_is_never_sent,
-              t_no_entry_point_is_could_not_look, t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
-              t_one_run_serves_all_its_checks, t_the_job_form_is_checked, t_the_worker_publishes_each_check,
+              t_a_look_check_is_never_sent, t_no_entry_point_is_could_not_look, t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
+              t_one_run_serves_all_its_checks, t_the_job_form_is_checked, t_a_visit_job_runs_on_its_tier_only,
+              t_the_worker_publishes_each_check,
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
               t_a_late_lane_row_joins_the_next_visit_as_an_early_row, t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,

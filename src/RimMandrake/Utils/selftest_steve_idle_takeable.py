@@ -79,8 +79,9 @@ def facts(at=None, **kw):
     wjson(TMP / "testq" / "host_facts.json", {"at": NOW - 600 if at is None else at, "facts": dict(FACTS, **kw)})
 
 
-def job(jid, mod, chains, by="BENCH", **kw):
-    j = {"id": jid, "mod": mod, "selector": {"chains": chains}, "requested_by": by, "lane": "stevedesktop",
+def job(jid, mod, checks, by="BENCH", **kw):
+    """A checks job (the only form a visit job takes: testq/schema.py) of MOD naming CHECKS."""
+    j = {"id": jid, "mod": mod, "selector": {"checks": checks}, "requested_by": by, "lane": "stevedesktop",
          "owner_gate": None, "not_before": None, "schema": "testq.job/1"}
     j.update(kw)
     return j
@@ -100,21 +101,28 @@ def done(j, outcome, fin):
     os.utime(p, (fin, fin))
 
 
+# The fixture checks run on the flowworks tier: a real modset_builder tier whose mods the fixture's host facts hold
+# (the pyrelands tier also wants void.charactereditor, which FACTS lacks, so host_facts would hold every check).
+TIER = {"tier": "flowworks", "build": "release"}
+
+
 def entry(visit, opened, checks, owed="run", blocked=(), held=False, hold_unreadable=False):
+    """One mod's ingame_testq entry; CHECKS (ids) wait in `scripts` (maturation_dispatch.ingame_testq), each on TIER."""
     return {"visit": visit, "opened": iso(opened), "owed": owed, "blocked": list(blocked), "held": held,
-            "hold_unreadable": hold_unreadable, "ran_in_visit": [], "checks": checks}
+            "hold_unreadable": hold_unreadable, "ran_in_visit": [], "bridge_checks": [],
+            "scripts": {k: dict(TIER) for k in checks}}
 
 
 def today(opened=NOW - 6 * 3600):
     """Today's case: Pyrelands visit 6 with 28 waiting checks, FlowWorks visit 8 with 6."""
-    return {"Pyrelands": entry(6, opened, {"p%02d" % i: ["pc%02d" % i] for i in range(28)}),
-            "FlowWorks": entry(8, opened, {"f%d" % i: ["fc%d" % i] for i in range(6)})}
+    return {"Pyrelands": entry(6, opened, ["p%02d" % i for i in range(28)]),
+            "FlowWorks": entry(8, opened, ["f%d" % i for i in range(6)])}
 
 
 def one(checks=None):
-    """Pyrelands visit 6 opened 1 h ago with one waiting check (p0: chain pc0, unless given); FlowWorks read, none."""
-    return {"Pyrelands": entry(6, NOW - 3600, {"p0": ["pc0"]} if checks is None else checks),
-            "FlowWorks": entry(8, NOW - 3600, {})}
+    """Pyrelands visit 6 opened 1 h ago with one waiting check (p0, unless given); FlowWorks read, none."""
+    return {"Pyrelands": entry(6, NOW - 3600, ["p0"] if checks is None else checks),
+            "FlowWorks": entry(8, NOW - 3600, [])}
 
 
 def dispatch(block, age=60, drop=False):
@@ -147,16 +155,21 @@ def t_the_dispatch_reading_names_each_waiting_check():
              "b": {"kind": "live", "stage": "6", "testq": {"chains": ["cb1", "cb2"], "by": "testq_blocks.py"}},
              "c": {"kind": "live", "stage": "6"},
              "d": {"kind": "live", "stage": "6", "testq": {"chains": ["cd"], "by": "testq_blocks.py"}},
-             "e": {"kind": "live", "stage": "6", "testq": {"chains": ["ce"], "by": "testq_blocks.py"}}}
+             "e": {"kind": "live", "stage": "6", "testq": {"chains": ["ce"], "by": "testq_blocks.py"}},
+             "f": {"kind": "live", "stage": "6", "testq": {"chains": ["cf"], "by": "testq_blocks.py"}},
+             "s": {"kind": "live", "stage": "6", "testq": {"check": {"tier": "fx"}, "by": "testq_blocks.py"}}}
     for m in ("Fx", "Hx"):
         wjson(root / "design" / "concepts" / m / "version" / "test_table.json", {"tests": tests})
     vd = root / "design" / "concepts" / "Fx" / "version" / "in_game"
     for k, t in ((1, "e"), (2, "d")):
         (vd / ("visit_%d" % k)).mkdir(parents=True, exist_ok=True)
         (vd / ("visit_%d" % k) / "rows.jsonl").write_text(json.dumps({"test": t, "verdict": "FAIL"}) + "\n")
+    with open(vd / "visit_2" / "rows.jsonl", "a") as fh:     # a chain job's row: it counts nothing, so f is still owed
+        fh.write(json.dumps({"test": "f", "verdict": "COULD NOT LOOK", "outcome": "COULD NOT LOOK",
+                             "by": "testq/visit_rows.py", "detail": "a chain job runs on modcheck's own mod list"}) + "\n")
     wjson(os.environ["RM_OWNER_HOLD_FILE"], {"holds": [{"mod": "Hx", "date": "2026-11-22", "said": "hold it"}]})
     f_in = {"stage": "in_game", "visit": 2, "opened": "2026-11-22T08:54:05-08:00", "owed": "run", "blocked": [],
-            "to_run": ["a", "b", "c", "d", "e"], "testq": ["a", "b", "d", "e"], "live_units": []}
+            "to_run": ["a", "b", "c", "d", "e", "f", "s"], "testq": ["a", "b", "d", "e", "f", "s"], "live_units": []}
     facts = {"Fx": dict(f_in), "Hx": dict(f_in), "Ox": {"stage": "offline_build", "live_units": []}}
     saved = MD.decide
 
@@ -176,9 +189,13 @@ def t_the_dispatch_reading_names_each_waiting_check():
           "the-dispatch-reading-names-each-waiting-check: every in-game mod the tick read, no other (%s)"
           % (sorted(b) if isinstance(b, dict) else b))
     fx = (b or {}).get("Fx") or {}
-    check(fx.get("checks") == {"a": ["ca"], "b": ["cb1", "cb2"], "e": ["ce"]},
-          "the-dispatch-reading-names-each-waiting-check: to_run with a testq block, less the visit's own rows "
-          "(d ran in visit 2; e's row is visit 1's): %s" % fx.get("checks"))
+    check(fx.get("scripts") == {"s": {"tier": "fx", "build": "release"}} and "checks" not in fx,
+          "the-dispatch-reading-names-each-waiting-check: the lane is offered only the check that runs on its tier "
+          "(%s)" % {k: fx.get(k) for k in ("scripts", "checks")})
+    check(fx.get("bridge_checks") == ["c", "a", "b", "e", "f"],
+          "a-chain-check-is-the-visit-drivers: a check whose block names only chains is owed by the visit's driver, less "
+          "the visit's own rows that count (d ran in visit 2; e's row is visit 1's; f's chain-job row counts nothing): %s"
+          % fx.get("bridge_checks"))
     check(fx.get("visit") == 2 and fx.get("opened") == f_in["opened"] and fx.get("owed") == "run"
           and fx.get("held") is False and fx.get("blocked") == [] and fx.get("ran_in_visit") == ["d"],
           "the-dispatch-reading-names-each-waiting-check: visit, opening, owed, hold, blocked, ran: %s"
@@ -232,13 +249,13 @@ def t_a_builder_run_holding_a_game_holds_back_the_lane():
         return (rd.get("ingame_testq") or {}).get("Fx") or {}
 
     got = tick([lock(None, "FREE")])
-    check(got.get("checks") == {"a": ["ca"], "b": ["cb"]}
-          and got.get("scripts") == {"script": {"tier": "offline", "build": "release"}},
-          "builder-run-holds-back-the-lane: the tick advertises chains and the script without a held game (%s)" % got)
+    SCRIPT = {"script": {"tier": "offline", "build": "release"}}
+    check("checks" not in got and got.get("scripts") == SCRIPT and got.get("bridge_checks") == ["a", "b"],
+          "builder-run-holds-back-the-lane: the tick offers the script without a held game; the chain checks are the "
+          "driver's (%s)" % got)
     got = tick([lock(), lock(None, "FREE", "b")])
-    check(got.get("checks") == {} and got.get("scripts") == {}
-          and got.get("builder_pass") == {"units": [U], "held_back": ["a", "b", "script"]},
-          "builder-run-holds-back-the-lane: the tick holds back both chain checks and the script (%s)" % got)
+    check(got.get("scripts") == {} and got.get("builder_pass") == {"units": [U], "held_back": ["script"]},
+          "builder-run-holds-back-the-lane: the tick holds back the script (%s)" % got)
     for what, st, locks in (
             ("the run holds no game now", runs(), [lock(None, "FREE")]),
             ("another unit holds the game", runs(), [lock("rm-detached-bench-other-2")]),
@@ -246,10 +263,10 @@ def t_a_builder_run_holding_a_game_holds_back_the_lane():
             ("the run has ended", runs(ended=2.0), [lock()]),
             ("no ledger run", {"mods": {"Fx": {}}}, [lock()])):
         got = read(st, locks)
-        check(got.get("checks") == {"a": ["ca"], "b": ["cb"]} and not got.get("builder_pass"),
-              "builder-run-holds-back-the-lane: %s: both checks still wait (%s)" % (what, got.get("checks")))
+        check(got.get("scripts") == SCRIPT and not got.get("builder_pass"),
+              "builder-run-holds-back-the-lane: %s: the script still waits (%s)" % (what, got.get("scripts")))
     got = read(runs(), [{"game": "a", "state": "UNKNOWN", "code": 2, "cause": "the lock is unreadable"}])
-    check(got.get("checks") == {"a": ["ca"], "b": ["cb"]} and "unreadable" in str(got.get("builder_pass_unread")),
+    check(got.get("scripts") == SCRIPT and "unreadable" in str(got.get("builder_pass_unread")),
           "builder-run-holds-back-the-lane: a lock that could not be read sends as before and says so (%s)" % (
               got.get("builder_pass_unread"),))
     long_cause = "the lock is unreadable: " + ("x" * 200) + " TAIL_MARKER"
@@ -285,15 +302,15 @@ def t_idle_or_filler_with_takeable_waiting_alarms():
     p = read("opened 45 min ago")
     check(abs((p.get("v") or 0) - 45.0) < 0.2, "idle-or-filler-with-takeable-waiting-alarms: counts from the opening "
           "(45 min; %s)" % p.get("v"))
-    # (4) an INVALID run of a chain drains nothing; the lane took that work, so the idle clock restarts at its finish
+    # (4) an INVALID run of a check drains nothing; the lane took that work, so the idle clock restarts at its finish
     reset()
     dispatch(one())
-    done(job("J-inv", "Pyrelands", ["pc0"], by="BENCH.filler"), "INVALID", NOW - 50 * 60)
-    p = read("one check, its chain INVALID")
+    done(job("J-inv", "Pyrelands", ["p0"], by="BENCH.filler"), "INVALID", NOW - 50 * 60)
+    p = read("one check, its job INVALID")
     check((p.get("x") or {}).get("state") == "waiting" and abs((p.get("v") or 0) - 50.0) < 0.2,
           "idle-or-filler-with-takeable-waiting-alarms: an INVALID run leaves the check waiting, the clock from that "
           "run's finish (50 min): %s" % p.get("v"))
-    # (4b) a filler job on another mod's chain does not restart the clock
+    # (4b) a filler job on another mod's check does not restart the clock
     reset()
     dispatch(one())
     done(job("J-other", "CrackedLands", ["claim_crew"], by="BENCH.filler"), "DONE", NOW - 20 * 60)
@@ -323,7 +340,7 @@ def t_idle_or_filler_with_takeable_waiting_alarms():
 def t_nothing_takeable_is_quiet():
     cases = []
     reset()
-    dispatch({"Pyrelands": entry(6, NOW - 6 * 3600, {}), "FlowWorks": entry(8, NOW - 6 * 3600, {})})
+    dispatch({"Pyrelands": entry(6, NOW - 6 * 3600, []), "FlowWorks": entry(8, NOW - 6 * 3600, [])})
     cases.append(("no check waits", read("no check waits")))
     reset()
     b = today()
@@ -344,13 +361,13 @@ def t_nothing_takeable_is_quiet():
     dispatch(b)
     cases.append(("exit not met (awaiting steward)", read("exit not met (awaiting steward)")))
     reset()
-    dispatch(one({"p0": ["pc0", "pc1"], "p1": ["pc2"]}))
-    done(job("J-a", "Pyrelands", ["pc0", "pc2"], by="BENCH.filler"), "DONE", NOW - 40 * 60)
-    done(job("J-b", "Pyrelands", ["pc1"]), "DONE", NOW - 20 * 60)
-    cases.append(("every chain DONE since opening", read("every chain DONE since opening")))
+    dispatch(one(["p0", "p1", "p2"]))
+    done(job("J-a", "Pyrelands", ["p0", "p2"], by="BENCH.filler"), "DONE", NOW - 40 * 60)
+    done(job("J-b", "Pyrelands", ["p1"]), "DONE", NOW - 20 * 60)
+    cases.append(("every check DONE since opening", read("every check DONE since opening")))
     reset()
     dispatch(one())
-    pending(job("J-gate", "Pyrelands", ["pc0"], owner_gate="his look first"))
+    pending(job("J-gate", "Pyrelands", ["p0"], owner_gate="his look first"))
     cases.append(("gated by the owner", read("gated by the owner")))
     reset()
     dispatch({})
@@ -362,17 +379,25 @@ def t_nothing_takeable_is_quiet():
               "nothing-takeable-is-quiet: %s reads 0 quiet (%s %s %s)" % (label, p.get("m"), p.get("v"),
                                                                        (p.get("x") or {}).get("state")))
     reset()
-    dispatch(one({"p0": ["pc0", "pc1"]}))
-    done(job("J-partial", "Pyrelands", ["pc0"]), "DONE", NOW - 20 * 60)
-    p = read("only one of two chains DONE since opening")
+    dispatch(one(["p0", "p1"]))
+    done(job("J-partial", "Pyrelands", ["p0"]), "DONE", NOW - 20 * 60)
+    p = read("only one of two checks DONE since opening")
     x = p.get("x") or {}
     check(p.get("m") == "MEASURED" and x.get("state") == "waiting" and x.get("waiting") == {"Pyrelands": 1},
-          "nothing-takeable-is-quiet: a check with one unfinished chain still waits (%s)" % p)
-    # the mutant's guard: a chain DONE BEFORE the opening drains nothing
+          "nothing-takeable-is-quiet: a check no DONE job named still waits beside one that ran (%s)" % p)
+    # a check whose testq block names only chains is the visit driver's (bridge_checks): the lane takes nothing of it
+    reset()
+    b = one([])
+    b["Pyrelands"]["bridge_checks"] = ["p0", "p1"]
+    dispatch(b)
+    p = read("only bridge checks owed")
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and (p.get("x") or {}).get("state") == "quiet",
+          "nothing-takeable-is-quiet: a check the visit driver owes (bridge_checks) waits for no lane (%s)" % p)
+    # the mutant's guard: a check DONE BEFORE the opening drains nothing
     reset()
     dispatch(one())
-    done(job("J-early", "Pyrelands", ["pc0"]), "DONE", NOW - 2 * 3600)
-    p = read("chain DONE before the opening")
+    done(job("J-early", "Pyrelands", ["p0"]), "DONE", NOW - 2 * 3600)
+    p = read("check DONE before the opening")
     check((p.get("x") or {}).get("state") == "waiting", "nothing-takeable-is-quiet: a run before the visit opened "
           "drains nothing (%s)" % (p.get("x") or {}).get("state"))
 
@@ -389,17 +414,17 @@ def t_commissioned_or_takeable_work_is_busy():
     cases.append(("a ready commissioned job waits", read("a ready commissioned job waits")))
     reset()
     dispatch(today())
-    running(job("J-fillp", "Pyrelands", ["pc03"], by="BENCH.filler"))
-    cases.append(("filler runs a waiting chain", read("filler runs a waiting chain")))
+    running(job("J-fillp", "Pyrelands", ["p03"], by="BENCH.filler"))
+    cases.append(("filler runs a waiting check", read("filler runs a waiting check")))
     reset()
     dispatch(one())
-    pending(job("J-fillq", "Pyrelands", ["pc0"], by="BENCH.filler"))
-    cases.append(("ready filler waits on a waiting chain", read("ready filler waits on a waiting chain")))
+    pending(job("J-fillq", "Pyrelands", ["p0"], by="BENCH.filler"))
+    cases.append(("ready filler waits on a waiting check", read("ready filler waits on a waiting check")))
     # Steve2 (testq.STEVE2, the lane's second game) runs the visit's job: that is the lane's work too (live 2026-11-23:
     # the four FlowWorks visit jobs ran on stevedesktop.b while this read the lane as waiting)
     reset()
     dispatch(today())
-    jb = job("J-b", "Pyrelands", ["pc03"], by="BENCH.visit")
+    jb = job("J-b", "Pyrelands", ["p03"], by="BENCH.visit")
     wjson(TMP / "testq" / "running" / "J-b.json", {"attempt": "J-b.a1", "job": jb, "cancel": False,
                                                     "host": "stevedesktop.b"})
     cases.append(("Steve2 runs the visit's job", read("Steve2 runs the visit's job")))
@@ -441,7 +466,7 @@ def t_could_not_look_is_unmeasured():
         label = "the %s dir unreadable" % directory
         cases.append((label, read(label)))
     reset()
-    dispatch({"Pyrelands": entry(6, NOW - 3600, {})})     # FlowWorks at in_game, missing from the reading
+    dispatch({"Pyrelands": entry(6, NOW - 3600, [])})     # FlowWorks at in_game, missing from the reading
     cases.append(("an in-game mod missing, none known", read("an in-game mod missing, none known")))
     for label, p in cases:
         check(p.get("m") == "UNMEASURED" and p.get("v") is None,
@@ -506,10 +531,10 @@ def t_an_early_row_the_visit_owes_again_still_goes_to_the_lane():
     f_in = {"stage": "in_game", "visit": 2, "opened": "2026-12-09T19:34:00-08:00", "owed": "run", "blocked": [],
             "to_run": ["a", "b", "s"], "testq": ["a", "b", "s"], "live_units": []}
     got = MD.ingame_testq(str(root), {"Fx": dict(f_in)}, {}, st={"mods": {}}, locks=[]).get("Fx") or {}
-    check(got.get("checks") == {"a": ["ca"]} and got.get("scripts") == {"s": {"tier": "flowworks", "build": "release"}}
+    check(got.get("bridge_checks") == ["a"] and got.get("scripts") == {"s": {"tier": "flowworks", "build": "release"}}
           and got.get("ran_in_visit") == ["b"],
-          "an-early-row-the-visit-owes-again-still-goes-to-the-lane: a and s wait for the lane, b ran in the visit (%s)"
-          % {k: got.get(k) for k in ("checks", "scripts", "ran_in_visit", "error")})
+          "an-early-row-the-visit-owes-again-still-goes-to-the-lane: s waits for the lane and a for the visit's driver, "
+          "b ran in the visit (%s)" % {k: got.get(k) for k in ("bridge_checks", "scripts", "ran_in_visit", "error")})
 
 
 def replay_code_at(sha):

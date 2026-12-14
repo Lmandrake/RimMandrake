@@ -21,7 +21,7 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   offline build; `seats.idle_with_work_min` reads only Claude seats.
 - **The 30 min line.** The owner's brief for the Steve lane: "Steve lane stalled over 30 min" (the same line as
   `steve.unowned_stall_min`). The clock starts at the later of the visit's opening and the last finish of a lane job
-  that was work: one not filler, or one on a waiting check's chain (the lane took that work, whatever its outcome). So
+  that was work: one not filler, or one whose selector `checks` names a waiting check (the lane took that work, whatever its outcome). So
   a lane that just finished real work is not idle yet. A filler job on another mod does not stop the clock: filler is
   what the lane does when it has nothing to do (measured over 960 filler jobs: median 4.1 min, max 32.2 min).
 - **The reading's age (30 min, `MATURATION_READING_MAX_AGE_S`).** The dispatch tick writes the block every 60 s; an
@@ -40,22 +40,26 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   run that read only UNMEASURED rows reads `quiet` here while the feed sends the check again after its wait.
 - **the-arch-games.** An in-game visit owed with no Claude driver on ArchBig or ArchSmall is not read here (item
   `RIMMANDRAKE_WATCH_INGAME_VISIT_OWED_NO_DRIVER_UNSEEN`).
-- **a-chain-that-ran-and-failed.** A check counts as drained only when each of its chains has a DONE record for the
-  mod since the visit opened. An INVALID, INTERRUPTED or REFUSED run leaves it waiting.
+- **a-check-that-ran-and-failed.** A check counts as drained when a DONE job of the mod since the visit opened named
+  it in its selector `checks`, whatever its rows read. An INVALID, INTERRUPTED or REFUSED run leaves it waiting.
+- **a-chain-only-check.** A check whose testq block names only modcheck chains is not the lane's: a chain job runs on
+  modcheck's own list, which no visit counts (`design/RimMandrake/could_not_look_census_2026-12-13.md`). The reading
+  lists it in `bridge_checks`, owed by the visit's driver; it is in neither `scripts` nor this point.
 
 ## PROMISES (each one is owed a test of the same name)
 
 - **the-dispatch-reading-names-each-waiting-check.** The tick's `ingame_testq` block names every in-game mod the tick
-  read, with its visit, opening, owed word, owner hold, blocked state and the waiting checks with their chains: the
-  checks the visit runs (`to_run`) that carry a testq block, less those with a row in the visit's own folder.
+  read, with its visit, opening, owed word, owner hold, blocked state and `scripts`, the waiting checks with their tier
+  and build: the checks the visit runs (`to_run`) whose testq block names a tier, less those with a row in the visit's
+  own folder. The block has no `checks` key.
 - **idle-or-filler-with-takeable-waiting-alarms.** With the lane idle, braked or on a filler job, and a takeable check
   waiting, the point reads MEASURED, the minutes since the clock start, state `waiting`, and the count per mod. Over 30
   min the rule raises its alarm.
 - **nothing-takeable-is-quiet.** The point reads 0, state `quiet`, when no check waits: none carries a testq block, the
-  mod is on the owner's hold, the visit is blocked or its exit is written (`exit met` or `exit not met`), each chain ran
-  DONE since the visit opened, or the only job for it is gated by the owner.
+  mod is on the owner's hold, the visit is blocked or its exit is written (`exit met` or `exit not met`), a DONE job named
+  each check since the visit opened, or the only job for it is gated by the owner.
 - **commissioned-or-takeable-work-is-busy.** The point reads 0, state `busy`, when the lane runs (or has ready in its
-  queue) a job that is not filler, or any job on a waiting check's mod and chain. The lane is both games on
+  queue) a job that is not filler, or any job whose selector `checks` names a waiting check of its mod. The lane is both games on
   SteveDesktop (hosts `stevedesktop` and `stevedesktop.b`): on 2026-11-23 the visit's jobs ran on Steve2 and the point,
   reading Steve1 only, counted their checks as waiting.
 - **could-not-look-is-unmeasured.** The point reads UNMEASURED when the dispatch reading is missing, stale or has no
@@ -69,29 +73,31 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   builder that moved it on) holds an Arch game (the lock's `role_unit` is the run's unit), the reading's `checks` and
   `scripts` of that mod are empty and `builder_pass` names the run's units and the checks held back: the run writes early
   rows that reach main only when it lands, so the lane would run the same checks on the same build (FlowWorks 0.2.0
-  visit 2, 2026-12-09: 39 checks twice, over-measure alarm). The visit's own driver, an ended run, a run holding no game
+  visit 2, 2026-12-09: 39 checks twice, over-measure alarm). Since 2026-12-13 the block has no `checks`; only `scripts`
+  is held back. The visit's own driver, an ended run, a run holding no game
   and a lock that could not be read hold nothing back (the last says `builder_pass_unread`). Not promised: a job already
   queued or running, or a gap between the builder's two games.
 
 ## ROUTING PROMISES (each one is owed a test of the same name in selftest_steve_visit_feed.py)
 
 - **a-waiting-check-is-queued-ahead-of-filler.** With a takeable check waiting and the lane idle or on a filler job on
-  another mod, one tick's feed step queues ONE ready job on the SteveDesktop lane for that mod and chain. The job is
+  another mod, one tick's feed step queues ONE ready `checks` job on the SteveDesktop lane for that mod, on the checks'
+  tier (`visit_feed._send_scripts`). The job is
   requested by `BENCH.visit` at priority 40, above the filler's 20. Then `c_steve_takeable` reads `busy` and
   `fill_plan` reads `busy`, so no filler job is queued. While a visit job is pending or running, the step reads `busy`
   and queues nothing.
 - **a-visit-opening-with-an-offset-reads.** A visit opening in local time with its offset (the form maturation writes)
   reads. An opening that cannot be read is named (`unmeasured`), never `quiet`.
 - **the-owners-hold-and-gate-still-stop-a-check.** A mod on his hold (the reading's flag, or the live hold list at
-  submit), a blocked visit, a visit whose exit is written (`exit met` or `exit not met`), and a chain whose job waits on
-  his gate are never sent.
-- **nothing-waits-nothing-is-sent.** A check is drained when each of its chains ran DONE for the mod since the visit
-  opened, with a PASS or FAIL row. A run before the opening drains nothing. A chain whose jobs
+  submit), a blocked visit, a visit whose exit is written (`exit met` or `exit not met`), and a check whose pending job
+  waits on his gate are never sent.
+- **nothing-waits-nothing-is-sent.** A check is drained when a DONE `checks` job since the visit opened read PASS or
+  FAIL for it. A run before the opening drains nothing. A check whose jobs
   failed twice by their own fault since the opening (`failure_class.py`: BAD REQUEST) is named in `spent` and not sent
-  again. A run whose outcome is not the chain's own (killed, INVALID, DONE with only UNMEASURED rows) spends nothing
+  again. A run whose outcome is not the check's own (killed, INVALID, DONE with only UNMEASURED rows) spends nothing
   (`design/specs/2026-11-23-one-failure-classifier/boundary.md`). `fill.stop` and a pause stop the feed.
-- **a-lane-refusal-does-not-spend-a-check.** A run the lane refused before the chain ran (REFUSED for a cause in
-  `testq.ARCH_BOUNCE` or SYNC) is not one of those failures: two of them still leave the chain sent. A chain refused so
+- **a-lane-refusal-does-not-spend-a-check.** A run the lane refused before the check ran (REFUSED for a cause in
+  `testq.ARCH_BOUNCE` or SYNC) is not one of those failures: two of them still leave the check sent. A check refused so
   within the last 10 min (`BOUNCE_BACKOFF_S`) is held back, named in `backoff`; with nothing else waiting the step reads
   `backoff`, never `quiet`. A refusal for a cause about the job (PREFLIGHT, BLOCKED_SELECTION) still counts.
 - **could-not-look-sends-nothing.** A missing, stale (over 30 min) or blockless dispatch reading sends nothing and

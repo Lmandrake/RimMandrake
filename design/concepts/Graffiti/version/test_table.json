@@ -608,13 +608,7 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor",
-   "testq": {
-    "chains": [
-     "spree_variety"
-    ],
-    "by": "testq_blocks.py"
-   }
+   "scenario": "dn_spree_corridor"
   },
   "sc_wall_closeup": {
    "id": "sc_wall_closeup",
@@ -708,13 +702,7 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout",
-   "testq": {
-    "chains": [
-     "gallery"
-    ],
-    "by": "testq_blocks.py"
-   }
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_beauty_pair": {
    "id": "sc_beauty_pair",

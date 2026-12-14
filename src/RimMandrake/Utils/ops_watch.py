@@ -13,8 +13,8 @@ rimflow/dispatcher_schedule.json "measure":
                          account for it (fleet_stop_h), each account's runway were the fleet moved there (moved_runway)
              codex       sim/csuite_codex_limits.readings(): the weekly window's used %, reset, runway
              steve       testq steward.json / steward_watch.json / done/*.json: state, fault, heartbeat, INVALID streak;
-                         idle_with_takeable_min (the lane idle or on filler while in-game visit checks with a testq
-                         block wait: the dispatch reading's ingame_testq block + running/ + pending/); a filing pass also runs testq/brake_release.py, which ACTS: one canary job on a known-cause brake
+                         idle_with_takeable_min (the lane idle or on filler while in-game visit checks the lane can
+                         take wait: the dispatch reading's ingame_testq `scripts` + running/ + pending/); a filing pass also runs testq/brake_release.py, which ACTS: one canary job on a known-cause brake
              testing     testq done jobs (Steve lane, per job) + testing_metrics history (archmagi, per day):
                          busy hours on runs that caught nothing (no FAIL, no finding, no close within 24 h)
              disk        free GB on / (WSL ext4), C:, D:; D: used GB (agent storage growth); scratch under the reaper
@@ -1196,11 +1196,15 @@ FILLER_BY = "BENCH.filler"      # testq/archmagi_switch.py FILLER: the requester
 def c_steve_takeable(now, rules, ctx):
     """steve.idle_with_takeable_min (RIMMANDRAKE_WATCH_STEVE_LANE_IDLE_WHILE_VISIT_CHECKS_WAIT; page
     design/specs/2026-11-22-steve-idle-takeable/boundary.md): minutes the SteveDesktop lane has sat idle, braked or on
-    filler while an in-game visit's check with a testq block waits for it. Measured 2026-11-22: 5.5 h (21:14Z-02:45Z)
-    with 28 Pyrelands and 6 FlowWorks checks waiting, no reading fired. Four answers: 0 `busy` (a commissioned job, or
-    any job on a waiting check's chain, runs or is ready); 0 `quiet` (nothing takeable waits); the minutes `waiting`
-    since the later of the visit's opening and the last finish of a commissioned or takeable job; UNMEASURED when the
-    dispatch reading (maturation_dispatch ingame_testq), the owner's hold or the queue could not be read."""
+    filler while an in-game visit's check that the lane can take waits for it. Measured 2026-11-22: 5.5 h (21:14Z-02:45Z)
+    with 28 Pyrelands and 6 FlowWorks checks waiting, no reading fired. The lane can take a check the reading names in
+    `scripts` (it runs by its own script on its tier, so its row counts in the visit); a check whose testq block names
+    only modcheck chains is the visit driver's (`bridge_checks`; design/RimMandrake/could_not_look_census_2026-12-13.md)
+    and waits for no lane. A check is drained by a DONE job of the mod since the opening whose selector `checks` names
+    it. Four answers: 0 `busy` (a commissioned job, or any job whose selector `checks` names a waiting check, runs or is
+    ready); 0 `quiet` (nothing takeable waits); the minutes `waiting` since the later of the visit's opening and the last
+    finish of a commissioned or takeable job; UNMEASURED when the dispatch reading (maturation_dispatch ingame_testq),
+    the owner's hold or the queue could not be read."""
     unit = "min idle with takeable checks waiting"
     rf = str(HERE.parent / "rimflow")
     if rf not in sys.path:
@@ -1235,8 +1239,7 @@ def c_steve_takeable(now, rules, ctx):
             continue
         if e.get("held") or e.get("blocked") or e.get("owed") in ("exit met", "exit not met"):
             continue        # his hold, a blocked visit, a visit whose exit is written: nothing to take
-        ch = {k: [c for c in v if isinstance(c, str)] for k, v in (e.get("checks") or {}).items() if isinstance(v, list)}
-        ch = {k: v for k, v in ch.items() if v}
+        ch = {k for k in (e.get("scripts") or {}) if isinstance(k, str)} if isinstance(e.get("scripts"), dict) else set()
         if not ch:
             continue
         t0 = epoch(e.get("opened"))
@@ -1262,12 +1265,12 @@ def c_steve_takeable(now, rules, ctx):
             host = (r.get("host") if state == "running" else j.get("host")) or "stevedesktop"   # testq.host_of
             jobs.append((state, host, j))
 
-    def chains(j):
+    def checks(j):
         s = j.get("selector") if isinstance(j.get("selector"), dict) else {}
-        return {c for c in s.get("chains") or [] if isinstance(c, str)}
+        return {c for c in s.get("checks") or [] if isinstance(c, str)}
 
     def on_waiting(j, w):
-        return set().union(*w.get(j.get("mod"), {}).values()) & chains(j) if j.get("mod") in w else set()
+        return w.get(j.get("mod"), set()) & checks(j)
 
     def ready(j):           # testq.ready: no owner gate, its not_before passed, on the Steve lane
         nb = epoch(j.get("not_before")) if j.get("not_before") else None
@@ -1276,8 +1279,7 @@ def c_steve_takeable(now, rules, ctx):
     # a check whose job waits on the owner's gate is his, not the lane's: it does not wait for the lane
     for state, host, j in jobs:
         if state == "pending" and j.get("owner_gate") and j.get("mod") in waiting:
-            g = chains(j)
-            waiting[j["mod"]] = {k: v for k, v in waiting[j["mod"]].items() if not (set(v) & g)}
+            waiting[j["mod"]] -= checks(j)
     # The done history scan uses glob, which treats an unreadable directory as empty.
     done_dir = qhome() / "done"
     try:
@@ -1285,7 +1287,7 @@ def c_steve_takeable(now, rules, ctx):
             pass
     except OSError as e:
         return {STEVE_TAKEABLE_KEY: U("testq %s unreadable: %s" % (done_dir, e), unit)}
-    # a check is drained when each of its chains ran DONE for the mod since the visit opened
+    # a check is drained when a DONE job of the mod since the visit opened named it
     bad = list(ctx.get("steve_jobs_bad") or [])
     since = min(opened.values()) if opened else now - 7 * DAY
     done = ctx.get("steve_jobs") if since >= now - 7 * DAY and ctx.get("steve_jobs") is not None else None
@@ -1295,9 +1297,9 @@ def c_steve_takeable(now, rules, ctx):
     for fin, d in done:
         j = d.get("job") or {}
         if outcome_of(d) == "DONE" and j.get("mod") in opened and fin >= opened[j["mod"]]:
-            ran.setdefault(j["mod"], set()).update(chains(j))
+            ran.setdefault(j["mod"], set()).update(checks(j))
     for mod in list(waiting):
-        waiting[mod] = {k: v for k, v in waiting[mod].items() if not set(v) <= ran.get(mod, set())}
+        waiting[mod] -= ran.get(mod, set())
         if not waiting[mod]:
             del waiting[mod]
     counts = {m: len(v) for m, v in waiting.items()}
@@ -1327,7 +1329,7 @@ def c_steve_takeable(now, rules, ctx):
             start = fin
     v = round(max(0.0, now - start) / 60.0, 1)
     run = [j for state, host, j in jobs if state == "running" and host in lane_hosts]
-    said = "SteveDesktop %s for %.0f min, %s; %s waiting with a testq block (%s)" % (
+    said = "SteveDesktop %s for %.0f min, %s; %s lane checks waiting (%s)" % (
         "on filler %s (%s)" % (run[0].get("id"), run[0].get("mod")) if run else "idle", v, steward,
         sum(counts.values()), ", ".join("%s %d" % (m, n) for m, n in sorted(counts.items())))
     x = dict(state="waiting", waiting=counts, steward=steward, running=run[0].get("id") if run else None,

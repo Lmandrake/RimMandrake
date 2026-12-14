@@ -2606,14 +2606,14 @@
     "why": "live: this run is offline only; entry exists in the code"
    },
    "tier": "gimmesomeslack",
+   "cheaper_why": "Its five claims are five reads of one staged cut on one map: the wire-down alert, its jump, the colonist's restring job and the rejoined span all act on that same cut span, and the alert toggle is read last on it. One scene per claim would stage the same cut, the same alert and the same job five times for the same readings. The restring rule and its timing are decided offline (AerialMath.RestringTicks and the restring selftests); only the alert window, the camera jump and the job driver need the running game, and they cannot be read without the cut they act on. (Visit 3, 2026-12-13.)",
    "testq": {
     "check": {
      "tier": "gimmesomeslack",
      "build": "release"
     },
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "Its five claims are five reads of one staged cut on one map: the wire-down alert, its jump, the colonist's restring job and the rejoined span all act on that same cut span, and the alert toggle is read last on it. One scene per claim would stage the same cut, the same alert and the same job five times for the same readings. The restring rule and its timing are decided offline (AerialMath.RestringTicks and the restring selftests); only the alert window, the camera jump and the job driver need the running game, and they cannot be read without the cut they act on. (Visit 3, 2026-12-13.)"
+   }
   },
   "sc_tap_theft": {
    "id": "sc_tap_theft",
@@ -3175,14 +3175,7 @@
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
    },
-   "cheaper_why": "The rows read one site staged once (a few ticks, the small list). The offline T_WALL_LAMP_LOOKS_OFFLINE reads the pixels, the def and the rule, but not what the running Graphic class hands the renderer; the points-out row reads that (drawn picture, mirror, offset) from the same cstyles answer the other rows read, at no extra staging. A scene of its own would stage the same wall and lamps again.",
-   "testq": {
-    "check": {
-     "tier": "gimmesomeslack",
-     "build": "release"
-    },
-    "by": "testq_blocks.py"
-   }
+   "cheaper_why": "The rows read one site staged once (a few ticks, the small list). The offline T_WALL_LAMP_LOOKS_OFFLINE reads the pixels, the def and the rule, but not what the running Graphic class hands the renderer; the points-out row reads that (drawn picture, mirror, offset) from the same cstyles answer the other rows read, at no extra staging. A scene of its own would stage the same wall and lamps again."
   },
   "LOOK_STAGE8": {
    "id": "LOOK_STAGE8",
@@ -10097,13 +10090,6 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
-   },
-   "testq": {
-    "check": {
-     "tier": "gimmesomeslack",
-     "build": "release"
-    },
-    "by": "testq_blocks.py"
    }
   },
   "sc_ignition_wind_sway_live": {

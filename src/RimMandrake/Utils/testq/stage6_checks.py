@@ -233,8 +233,20 @@ ROUTES = (
 )
 
 
-def not_the_lanes(spec, paused=None):
-    """-> why a check is not SteveDesktop's at all, or None."""
+def judged_looks(mod, root=REPO):
+    """-> the check ids MOD's version/judge_look_scenes.json names: each one's verdict is a fresh judge's look beside the
+    game (judge_beside.py), which no lane job starts. An absent file names none; an unreadable one raises."""
+    p = os.path.join(root, "design", "concepts", str(mod), "version", "judge_look_scenes.json")
+    if not os.path.isfile(p):
+        return set()
+    with open(p, encoding="utf-8") as f:
+        return set((json.load(f) or {}).get("scenes") or {})
+
+
+def not_the_lanes(spec, paused=None, mod=None, tid=None, root=REPO):
+    """-> why a check is not SteveDesktop's at all, or None. With MOD and TID: a check the mod's judge-look contract names
+    is a look (judged_looks): 71 GimmeSomeSlack rows of 2026-12-06..12 were lane runs of such checks, each COULD NOT LOOK
+    (design/RimMandrake/could_not_look_census_2026-12-13.md)."""
     BM, RP = _rimflow("build_match"), _rimflow("raid_pause")
     kind = str(spec.get("kind") or "")
     if BM.is_full(spec):
@@ -245,6 +257,8 @@ def not_the_lanes(spec, paused=None):
         return RP.WORD
     if re.search(r"\ba game on Archmagi\b", _cmd(spec)):
         return "its command names a game on Archmagi (a frame time of that machine)"
+    if mod and tid and tid in judged_looks(mod, root):
+        return "a look: a fresh judge decides it beside the game (version/judge_look_scenes.json), and a lane job starts no judge"
     return None
 
 
@@ -276,7 +290,7 @@ def place(mod, tests, chains_of=None, root=REPO, paused=None):
     for tid, spec in tests.items():
         if not isinstance(spec, dict) or str(spec.get("stage")) != "6":
             continue
-        why = not_the_lanes(spec, paused)
+        why = not_the_lanes(spec, paused, mod, tid, root)
         if why:
             out[tid] = (NOT_LANE, why)
             continue
@@ -583,7 +597,7 @@ def run(mod, tier, ids, outdir, timeout=28800, root=REPO, sh_=sh, tests=None, id
             put(t, "UNMEASURED", "no check of this name in the test table at this commit")
             continue
         r, why = route(mod, t, spec, root)
-        why = not_the_lanes(spec) or why
+        why = not_the_lanes(spec, mod=mod, tid=t, root=root) or why
         if why or r["tier"] != tier:
             put(t, "UNMEASURED", why or "its tier is %s, the load is %s" % (r["tier"], tier))
             continue

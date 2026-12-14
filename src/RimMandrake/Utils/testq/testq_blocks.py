@@ -47,7 +47,13 @@ def suite_facts(mod, root):
     import runner
     d = os.path.join(root, "src", "RimMandrake", mod)
     if not os.path.isdir(d):
-        d = runner.find_mod_dir(mod)
+        try:
+            d = runner.find_mod_dir(mod)
+        except RuntimeError as e:
+            if "no mod folder named" not in str(e):
+                raise
+            return [], {}   # a concept with no mod folder of its own (DirectSun's code is in CreatureBehaviors): no suite
+            #                 of chains; its checks go by their own scripts. It crashed `check` on 2026-12-13.
     try:
         suite = runner.load_validation(d)
     except RuntimeError as e:

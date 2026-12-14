@@ -198,9 +198,9 @@ def t_a_held_companion_is_queued_not_dropped():
 def t_a_check_the_host_cannot_run_is_not_sent():
     import visit_feed as VF
     import testq as T
-    w = {"FlowWorks": {"opened": 0, "visit": 1, "checks": {"k": ["c"]}}}
+    w = {"FlowWorks": {"opened": 0, "visit": 1, "groups": {("flowworks", "release"): ["k"]}}}
     json.dump({"at": 100, "facts": F}, open(os.path.join(os.environ["TESTQ_QUEUE"], "host_facts.json"), "w"))
-    got = VF.facts_gate(w, {}, 110, T.REPO)
+    got = VF.facts_gate(w, 110, T.REPO)
     check(not w and "absent" in str(got) and "could not look" not in str(got), "a check the host cannot run is not sent (the rest: selftest_steve_visit_feed.py) %s" % got)
 
 

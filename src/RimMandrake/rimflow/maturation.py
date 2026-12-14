@@ -8060,6 +8060,30 @@ def early_visit(root, mod):
 LIVE_GATE = None     # a test's planted complete gate; default: authorization for all rows, saved range for PASS
 
 
+# where a row writer kept why it could not look, in the order read: the census of 2026-12-13 found 58 of 67 COULD NOT
+# LOOK rows with an empty `detail` held their cause in one of these (design/RimMandrake/could_not_look_census_2026-12-13.md)
+NO_LOOK_CAUSES = ("reading", "error", "why", "observed", "note", "spoiled_by", "unrepaired")
+
+
+def no_look_cause(r):
+    """A COULD NOT LOOK row (its outcome; with no outcome, its verdict COULD NOT LOOK or UNMEASURED) names its cause in
+    `detail`, the one field a reader reads: an empty `detail` takes the first cause field that holds text
+    ("<field>: <text>"). -> R.
+    Raises ValueError when the row names no cause at all (9 rows of the census named none)."""
+    o = LK.norm(r.get("outcome"))
+    if o != LK.NO_LOOK and (o or str(r.get("verdict") or "").strip().upper() not in (LK.NO_LOOK, "UNMEASURED")):
+        return r
+    if str(r.get("detail") or "").strip():
+        return r
+    for k in NO_LOOK_CAUSES:
+        v = r.get(k)
+        if v not in (None, "", "None", [], {}):
+            r["detail"] = "%s: %s" % (k, v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+            return r
+    raise ValueError("a COULD NOT LOOK row names its cause: put why it could not look in `detail` (what failed, and "
+                     "the record that shows it)")
+
+
 def record_early_row(root, mod, item, row, by="BENCH", tt=None):
     """Appends one live run that a builder or fixer made outside a visit to version/in_game/early_rows.jsonl (item
     RIMMANDRAKE_RUN_LIVE_CHECKS_IN_BUILDER_RUN_WHEN_GAME_FREE). `row` is the row a Stage 6 driver writes in rows.jsonl,
@@ -8094,6 +8118,7 @@ def record_early_row(root, mod, item, row, by="BENCH", tt=None):
     if bad:
         raise ValueError("a live row needs: %s. The identity fields are the JSON line `%s` prints after the deploy "
                          "(pass it as --identity)" % ("; ".join(bad), IDENTITY_CMD % mod))
+    no_look_cause(r)
     r.update({"item": item, "by": by, "at": iso(now_ts()), "before_visit": early_visit(root, mod)})
     p = os.path.join(mod_dir(root, mod), EARLY_FILE)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -8121,7 +8146,7 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
     bad = [k for k in ("test", "verdict") if not str(row.get(k) or "").strip()]
     if bad:
         raise ValueError("a visit row needs: %s" % ", ".join(bad))
-    r = dict(row)
+    r = no_look_cause(dict(row))
     if _ts(r.get("at")) is None:
         r["at"] = iso(now_ts())
     r.setdefault("by", by)

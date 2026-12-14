@@ -1093,12 +1093,6 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
-   },
-   "testq": {
-    "chains": [
-     "scene_three_looks_rows"
-    ],
-    "by": "testq_blocks.py"
    }
   },
   "sc_marks_agree": {
