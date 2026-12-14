@@ -23,7 +23,8 @@ namespace RimMandrake.Ignition
             if (!RM_IgnitionSettings.smokeAndVentilationEnabled || smokeHead == null || !c.InBounds(map)) return null;
             bool paints = SectionLayer_RMSmoke.CellPaint(this, c.x, c.z, out _, out _, out _, out _);
             int i = Idx(c);
-            return RM_SmokePaint.HoverWord(RM_SmokePaint.Shown(smokeHead[i], smokeOverhead[i], smokeRoofLayer[i]),
+            bool indoor = SpaceIdAt(c) != 0;
+            return RM_SmokePaint.HoverWord(RM_SmokePaint.Shown(smokeHead[i], indoor ? 0.0 : smokeOverhead[i], smokeRoofLayer[i]),
                                          smokeMaterial[i], paints);
         }
     }

@@ -212,16 +212,18 @@ namespace RimMandrake.Ignition
                 WindSample over = windAt(new IntVec3((int)Math.Round(p.X), 0, (int)Math.Round(p.Y)));
                 Vector3 tailAt = DrawPoint(embers.TrailPosition(fl, t, TailTicks, over));
                 Vector3 smokeAt = DrawPoint(embers.TrailPosition(fl, t, SmokeTicks, over));
-                // Separate co-launched embers within a cell by a deterministic per-flight offset so paired embers never fuse
-                // into dumbbell orbs or forked spikes, and anchor weak-wind tails smoothly behind the wind + rise vector so
-                // opposite scatter never sends two sparks into an unnatural V spike (walk_look_arrival_1, St 1 & 2).
+                // Measure how far the spark actually flew from its launch cell so newly launched sparks never poke a
+                // long straight tail backwards upwind across their flame, grass or caption (walk_look_arrival_1, St 1 & 2).
+                Vector3 launchAt = DrawPoint(embers.TrailPosition(fl, t, Math.Max(0, t - fl.LaunchedTick), over));
+                float flown = Vector3.Distance(headAt, launchAt);
+                float maxTail = Mathf.Clamp(flown * 0.50f, TailMinLength, 0.34f);
+                float maxSmoke = Mathf.Clamp(flown * 0.65f, SmokeMinLength, 0.44f);
+                // Separate co-launched embers gently within a cell and nudge slightly downwind/upward so sparks emerge
+                // clear of the flame instead of projecting upwind behind it.
                 uint h = unchecked((uint)fl.Serial * 2654435761u);
-                float jx = (((h & 0xFFu) / 255f) - 0.5f) * 0.44f;
-                float jz = ((((h >> 8) & 0xFFu) / 255f) - 0.5f) * 0.36f;
+                float jx = (((h & 0xFFu) / 255f) - 0.5f) * 0.22f;
+                float jz = ((((h >> 8) & 0xFFu) / 255f) - 0.5f) * 0.18f;
                 var sep = new Vector3(jx, 0f, jz);
-                headAt += sep;
-                tailAt += sep;
-                smokeAt += sep;
                 if (over.Strength > 0.05)
                 {
                     Vector3 flow = new Vector3((float)(over.Vx / over.Strength), 0f, (float)(over.Vy / over.Strength) + 0.55f);
@@ -229,12 +231,31 @@ namespace RimMandrake.Ignition
                     if (flowMag > 0.001f)
                     {
                         Vector3 flowDir = flow / flowMag;
-                        float tailLen = Mathf.Max(TailMinLength, Vector3.Distance(headAt, tailAt));
-                        float smokeLen = Mathf.Max(SmokeMinLength, Vector3.Distance(headAt, smokeAt));
-                        tailAt = Vector3.Lerp(tailAt, headAt - flowDir * tailLen, 0.70f);
-                        smokeAt = Vector3.Lerp(smokeAt, headAt - flowDir * smokeLen, 0.70f);
+                        sep += flowDir * 0.08f;
+                        headAt += sep;
+                        tailAt += sep;
+                        smokeAt += sep;
+                        tailAt = Vector3.Lerp(tailAt, headAt - flowDir * maxTail, 0.70f);
+                        smokeAt = Vector3.Lerp(smokeAt, headAt - flowDir * maxSmoke, 0.70f);
+                    }
+                    else
+                    {
+                        headAt += sep;
+                        tailAt += sep;
+                        smokeAt += sep;
                     }
                 }
+                else
+                {
+                    headAt += sep;
+                    tailAt += sep;
+                    smokeAt += sep;
+                }
+                // Strictly bound both trailing endpoints to maxTail / maxSmoke so no streak ever overruns its flame.
+                Vector3 tailVec = headAt - tailAt;
+                if (tailVec.magnitude > maxTail) tailAt = headAt - tailVec.normalized * maxTail;
+                Vector3 smokeVec = headAt - smokeAt;
+                if (smokeVec.magnitude > maxSmoke) smokeAt = headAt - smokeVec.normalized * maxSmoke;
                 AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);
                 AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);
                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,
@@ -271,7 +292,7 @@ namespace RimMandrake.Ignition
         /// <summary>How far up the screen one unit of flight height draws (the flight rises toward the top of the view).</summary>
         private const float HeightToScreen = 0.32f;
         private const int TailTicks = 10, SmokeTicks = 36;
-        private const float HeadSize = 0.24f, TailWidth = 0.14f, SmokeWidth = 0.50f, TailMinLength = 0.30f, SmokeMinLength = 0.95f;
+        private const float HeadSize = 0.24f, TailWidth = 0.14f, SmokeWidth = 0.34f, TailMinLength = 0.14f, SmokeMinLength = 0.18f;
         private const int SmokePicture = 0, TailPicture = 1, HeadPicture = 2, Pictures = 3;
         private static readonly float SmokeAlt = AltitudeLayer.MoteOverhead.AltitudeFor();
         private static readonly float TailAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.01f;

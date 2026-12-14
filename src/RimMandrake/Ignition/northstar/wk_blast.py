@@ -18,10 +18,10 @@ import walk_v020 as V  # noqa: E402
 BAR, SCENE, FEATURE = "blast_show_soot_on_things", "wk_blast", None
 STATION = SRC.STATION
 BLAST_AT = 570
-# 4 x 3 PavedTile (concrete tiles, renderPrecedence 230 with crisp tile seams) north-east of the shed's NE corner:
-# sc_blast's 2 x 2 smooth Concrete (renderPrecedence 70) was buried by surrounding Soil FadeRough bleed (prec 340)
-# and dark charred paint + Filth_Ash, leaving no visible floor patch in walk_look_arrival_1.json (2026-12-14).
-FLOOR_RECT = (10, 15, 4, 3)
+# 4 x 4 PavedTile (concrete tiles, renderPrecedence 230 with crisp tile seams) north-east of the shed's NE corner:
+# extends north past the blast soot edge so the south rows are charred dark, the middle row is smudged lighter, and
+# the far north row stays clean unpainted concrete grey (walk_look_arrival_1.json, 2026-12-14).
+FLOOR_RECT = (10, 15, 4, 4)
 
 
 def contract():

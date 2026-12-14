@@ -66,32 +66,32 @@ def build():
             n_fine = _vnoise(dx + 7.3, dy + 5.9, 14.0, 53)
 
             # Irregular charred ash/soot ground scorch fading smoothly into soil
-            rr = r + 0.14 * n_edge
-            scorch = _smooth((0.92 - rr) / 0.24)
+            rr = r + 0.18 * n_edge
+            scorch = _smooth((0.86 - rr) / 0.24)
             if scorch <= 0.01:
                 continue
 
-            # Hollow dark-charred center with a cohesive outer scorched-ember crack ring (r ~ 0.52..0.80):
-            # avoids a bright solid orange disc/badge or glowing halo burst over burning grass, while staying
-            # clearly legible as an organic ground scorch ring on both bare soil and blast-charred grass.
-            ring_dist = abs(rr - 0.62)
+            # Organic dark charred ground bed with fractured smoldering coal fissures (r ~ 0.36..0.64):
+            # broken into irregular ember patches by FBM cracks so it reads as charred earth and glowing coals
+            # rather than a continuous stuck-on orange-red target ring around live flames (walk_look_arrival_1, St 2).
+            ring_dist = abs(rr - 0.55)
             ring_band = _smooth(1.0 - ring_dist / 0.27)
-            # Organic charcoal cracks breaking the ring subtly without creating a hard vector circle
-            cracks = 0.74 + 0.26 * _smooth((n_coal - 0.16) / 0.42)
-            inner_fade = _smooth((rr - 0.30) / 0.15)
-            flecks = _smooth((0.88 - rr) / 0.18) * inner_fade * _smooth((n_fine - 0.64) / 0.22) * 0.80
+            # Strong angular/organic charcoal breaks so the scorch has dark soot gaps between glowing coal cracks
+            cracks = 0.44 + 0.56 * _smooth((n_coal - 0.18) / 0.34)
+            inner_fade = _smooth((rr - 0.26) / 0.14)
+            flecks = _smooth((0.84 - rr) / 0.18) * inner_fade * _smooth((n_fine - 0.54) / 0.22) * 0.90
 
             ember = _clamp(max(ring_band * cracks * inner_fade, flecks))
-            # Soft charred soot ground beneath the ring, fading smoothly in the middle so flames/soil breathe through
-            center_soot = _smooth((0.88 - rr) / 0.28) * (0.36 + 0.18 * n_coal)
-            alpha = _clamp(max(center_soot * scorch, ember * 0.92))
+            # Dark charred soot ground beneath the coals, fading smoothly into soil at outer edge and center
+            center_soot = _smooth((0.86 - rr) / 0.26) * (0.34 + 0.22 * n_coal)
+            alpha = _clamp(max(center_soot * scorch, ember * 0.86))
             if alpha <= 0.01:
                 continue
 
-            # Dark charred soot/ash (32, 24, 20) warming into muted smoldering coal-orange (224, 98, 20), no neon yellow disc
-            cr = 32 + (224 - 32) * ember
-            cg = 24 + (98 - 24) * ember
-            cb = 20 + (20 - 20) * ember
+            # Deep charred charcoal soot (28, 22, 19) warming into smoldering ember-coal (214, 94, 22)
+            cr = 28 + (214 - 28) * ember
+            cg = 22 + (94 - 22) * ember
+            cb = 19 + (22 - 19) * ember
             px[x, y] = (int(_clamp(cr, 0, 255)), int(_clamp(cg, 0, 255)), int(_clamp(cb, 0, 255)),
                         int(_clamp(alpha * 255, 0, 255)))
 

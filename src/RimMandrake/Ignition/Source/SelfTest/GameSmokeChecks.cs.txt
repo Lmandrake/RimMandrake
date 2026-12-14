@@ -65,6 +65,43 @@ switch (args[0])
         for (int j = 0; j < 2; j++)
             if (!tarLayer.HasPaintedSheet("RM_IgnitionSmokeFlow" + j))
                 throw new Exception("Dense tar smoke is missing textured flow sheet " + j + " with visible alpha.");
+        // Shut room isolation (walk_look_arrival_1, Station 2 Plumes t67): an outdoor weather bank passing over a closed
+        // room's roof (smokeOverhead > 0) and hitting its closed door (BlocksAir = true) must paint zero haze inside the
+        // clean shut room and zero smoke on the closed door cell.
+        var shutMap = new Map();
+        var shutComp = new RM_IgnitionMapComponent(shutMap);
+        shutComp.FinalizeInit();
+        int weather = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather);
+        int outCell = 3 + 5 * shutMap.Size.x;
+        int doorCell = 4 + 5 * shutMap.Size.x;
+        int inCell = 5 + 5 * shutMap.Size.x;
+        shutComp.smokeHead[outCell] = 0.8f;
+        shutComp.smokeMaterial[outCell] = weather;
+        shutComp.smokeHead[doorCell] = 0.6f;
+        shutComp.smokeMaterial[doorCell] = weather;
+        shutComp.BlockedCells.Add((4, 5));
+        shutComp.smokeOverhead[inCell] = 0.5f;
+        shutComp.smokeMaterial[inCell] = weather;
+        shutComp.ClosedRoomCells.Add((5, 5));
+        if (SectionLayer_RMSmoke.CellPaint(shutComp, 4, 5, out _, out _, out _, out _))
+            throw new Exception("Closed door cell (4,5) must not paint smoke.");
+        if (SectionLayer_RMSmoke.CellPaint(shutComp, 5, 5, out _, out _, out _, out _))
+            throw new Exception("Clean shut room cell (5,5) must not paint roof-overhead outdoor smoke.");
+        var shutLayer = new SectionLayer_RMSmoke(new Section(shutMap));
+        shutLayer.Regenerate();
+        foreach (var (mat, mesh) in shutLayer.SubMeshes)
+        {
+            if (mat.name == null || !mat.name.StartsWith("RM_IgnitionSmokeFlow")) continue;
+            for (int q = 0; q + 3 < mesh.verts.Count; q += 4)
+            {
+                if (mesh.verts[q].x == 5f && mesh.verts[q].z == 5f)
+                {
+                    bool anyAlpha = mesh.colors[q].a > 0 || mesh.colors[q + 1].a > 0 || mesh.colors[q + 2].a > 0 || mesh.colors[q + 3].a > 0;
+                    if (anyAlpha)
+                        throw new Exception("Flow sheet leaked visible haze into clean shut room cell (5,5).");
+                }
+            }
+        }
         break;
     case "room":
     case "paused":
@@ -200,6 +237,10 @@ namespace RimMandrake.Ignition
         private void UpdateFireSound() { }
         private void EndFireSound() { }
         public WindSample WindAt(IntVec3 c) => WeatherWind;   // the ember draw's wind reader (Wind.cs has the real one)
+        public readonly HashSet<(int, int)> BlockedCells = new HashSet<(int, int)>();
+        public readonly HashSet<(int, int)> ClosedRoomCells = new HashSet<(int, int)>();
+        internal bool BlocksAirAt(int x, int z) => BlockedCells.Contains((x, z));
+        public int SpaceIdAt(IntVec3 c) => ClosedRoomCells.Contains((c.x, c.z)) ? 1 : 0;
     }
 
     static class RM_DunesAdapter

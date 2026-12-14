@@ -186,10 +186,10 @@ def blast_cases():
     want = {n: ("Wait", (o[0] + c[0], o[1] + c[1] - 1)) for n, c in cells.items()}
     case("wk_blast leaves each pawn waiting and facing south before the save", jobs == want, (jobs, want))
     floor = fs.specs.get("wk_blast_floor")
-    case("wk_blast stages a 4x3 PavedTile floor patch covering SRC.FLOOR",
+    case("wk_blast stages a 4x4 PavedTile floor patch covering SRC.FLOOR through clean concrete",
          floor is not None and floor[0] == "terrain"
          and floor[1].get("terrain") == "PavedTile"
-         and floor[1].get("rect") == (10, 15, 4, 3),
+         and floor[1].get("rect") == (10, 15, 4, 4),
          floor)
 
 

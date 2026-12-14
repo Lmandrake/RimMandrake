@@ -151,7 +151,7 @@ namespace RimMandrake.Ignition
                 for (int j = 0; j < 2; j++)
                 {
                     LayerSubMesh fm = GetSubMesh(SheetMat(j));
-                    AddSheet(fm, own, w, altitude, j);
+                    AddSheet(fm, comp, own, w, altitude, j);
                     flowVerts += fm.verts.Count;
                     if (fm.verts.Count > 0) fm.FinalizeMesh(MeshParts.All);
                 }
@@ -166,14 +166,17 @@ namespace RimMandrake.Ignition
         /// <summary>One flow sheet over this section's cells: a cell-sized quad per cell that touches smoke, each corner's
         /// opacity the mean sheet opacity (RM_SmokePaint.FlowSheetAlpha) of the four cells that meet there and its colour
         /// theirs weighted by opacity, so the sheet fades out at the plume's edge and meets the next section with no seam;
-        /// texture coordinates in world space (RM_SmokePaint.FlowUV), panned by the material's offset.</summary>
-        private static void AddSheet(LayerSubMesh sm, CellRect own, int w, float altitude, int layer)
+        /// closed rooms (SpaceIdAt > 0) never average outdoor smoke across walls or shut doors; texture coordinates in
+        /// world space (RM_SmokePaint.FlowUV), panned by the material's offset.</summary>
+        private static void AddSheet(LayerSubMesh sm, RM_IgnitionMapComponent comp, CellRect own, int w, float altitude, int layer)
         {
             var ca = new double[4];
             var cc = new Color32[4];
             for (int z = own.minZ; z <= own.maxZ; z++)
                 for (int x = own.minX; x <= own.maxX; x++)
                 {
+                    if (comp.BlocksAirAt(x, z)) continue;
+                    int cellSpace = comp.SpaceIdAt(new IntVec3(x, 0, z));
                     bool lit = false;
                     for (int k = 0; k < 4; k++)
                     {
@@ -182,7 +185,10 @@ namespace RimMandrake.Ignition
                         for (int dz = -1; dz <= 0; dz++)
                             for (int dx = -1; dx <= 0; dx++)
                             {
-                                int b = (cz + dz - own.minZ + 1) * w + (cx + dx - own.minX + 1);
+                                int nx = cx + dx, nz = cz + dz;
+                                int nbSpace = comp.InBounds(nx, nz) ? comp.SpaceIdAt(new IntVec3(nx, 0, nz)) : 0;
+                                if ((cellSpace > 0 || nbSpace > 0) && nbSpace != cellSpace) continue;
+                                int b = (nz - own.minZ + 1) * w + (nx - own.minX + 1);
                                 double a1 = bufA1[b], a2 = bufA2[b], op = a1 + a2;
                                 if (!(op > 0)) continue;
                                 sa += RM_SmokePaint.FlowSheetAlpha(op);
@@ -224,23 +230,28 @@ namespace RimMandrake.Ignition
                                (byte)Math.Round(255 * Math.Max(0.0, Math.Min(1.0, alpha))));
         }
 
-        /// <summary>What one cell paints: up to two materials (RM_SmokePaint.Mix), each with its opacity.</summary>
+        /// <summary>What one cell paints: up to two materials (RM_SmokePaint.Mix), each with its opacity.
+        /// Walls and closed doors (BlocksAirAt) never paint smoke, and enclosed spaces (SpaceIdAt != 0) paint only their
+        /// interior head and roof-layer smoke so outdoor puffs passing over a sealed roof never show inside a clean room.</summary>
         internal static bool CellPaint(RM_IgnitionMapComponent comp, int x, int z, out int m1, out double a1, out int m2, out double a2)
         {
             m1 = m2 = -1; a1 = a2 = 0;
             int i = comp.Idx(x, z);
-            if (i < 0 || i >= comp.smokeHead.Length) return false;
-            double shown = RM_SmokePaint.Shown(comp.smokeHead[i], comp.smokeOverhead[i], comp.smokeRoofLayer[i]);
+            if (i < 0 || i >= comp.smokeHead.Length || comp.BlocksAirAt(x, z)) return false;
+            int cellSpace = comp.SpaceIdAt(new IntVec3(x, 0, z));
+            double shown = RM_SmokePaint.Shown(comp.smokeHead[i], cellSpace != 0 ? 0.0 : comp.smokeOverhead[i], comp.smokeRoofLayer[i]);
             if (!(shown > IgnitionMath.VisibleThreshold)) return false;
             for (int dz = -1; dz <= 1; dz++)
                 for (int dx = -1; dx <= 1; dx++)
                 {
                     int k = (dz + 1) * 3 + dx + 1;
                     int nx = x + dx, nz = z + dz;
-                    if (!comp.InBounds(nx, nz)) { nbMat[k] = -1; nbShown[k] = 0; continue; }
+                    if (!comp.InBounds(nx, nz) || comp.BlocksAirAt(nx, nz)) { nbMat[k] = -1; nbShown[k] = 0; continue; }
+                    int nbSpace = comp.SpaceIdAt(new IntVec3(nx, 0, nz));
+                    if ((cellSpace > 0 || nbSpace > 0) && nbSpace != cellSpace) { nbMat[k] = -1; nbShown[k] = 0; continue; }
                     int j = comp.Idx(nx, nz);
                     nbMat[k] = comp.smokeMaterial[j];
-                    nbShown[k] = RM_SmokePaint.Shown(comp.smokeHead[j], comp.smokeOverhead[j], comp.smokeRoofLayer[j]);
+                    nbShown[k] = RM_SmokePaint.Shown(comp.smokeHead[j], nbSpace != 0 ? 0.0 : comp.smokeOverhead[j], comp.smokeRoofLayer[j]);
                 }
             nbMat[4] = comp.smokeMaterial[i];
             nbShown[4] = shown;

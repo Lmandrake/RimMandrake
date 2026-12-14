@@ -7,13 +7,13 @@
   <ColorDef>
     <defName>RM_IgnitionSoot_Charred</defName>
     <label>soot-charred</label>
-    <color>(58, 52, 49)</color>
+    <color>(36, 33, 32)</color>
     <colorType>Misc</colorType>
   </ColorDef>
   <ColorDef>
     <defName>RM_IgnitionSoot_Smudged</defName>
     <label>soot-smudged</label>
-    <color>(74, 67, 64)</color>
+    <color>(80, 74, 71)</color>
     <colorType>Misc</colorType>
   </ColorDef>
 </Defs>

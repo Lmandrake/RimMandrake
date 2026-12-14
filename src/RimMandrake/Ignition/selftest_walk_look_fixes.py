@@ -37,6 +37,8 @@ COMPS_GAME_CS = os.path.join(HERE, "Source", "Game", "Comps.cs")
 MAKE_EMBER_PY = os.path.join(HERE, "make_ember_textures.py")
 MAKE_MARK_PY = os.path.join(HERE, "make_fire_start_mark_texture.py")
 WALK_STAGE_JSON = os.path.join(REPO, "design", "concepts", "Ignition", "version", "walk_stage.json")
+BLAST_GAME_CS = os.path.join(HERE, "Source", "Game", "Blast.cs")
+MARK_XML = os.path.join(HERE, "Defs", "ThingDefs", "RM_Ignition_FireStartMark.xml")
 
 USER_SPAWNED_VISIBLE = frozenset({
     "RM_IgnitionFixture_AshFall",
@@ -192,6 +194,10 @@ def check_walk_stage_prose():
     check("station6_blast_names_paved_tile_and_lingering_smoke",
           "paved" in s6 and "gone when the save loads" not in s6 and "lingering" in s6,
           s6)
+    s6_test = by_name["Blast"]["test_now"].lower()
+    check("station6_blast_names_4x4_floor_and_granite_room_north_wall_char",
+          "4 x 4" in s6 and "4 x 4" in s6_test and "north wall" in s6 and "north wall" in s6_test,
+          (s6, s6_test))
 
     s9 = by_name["Fire-start marks"]["look"].lower()
     s9_test = by_name["Fire-start marks"]["test_now"].lower()
@@ -269,6 +275,14 @@ def check_soot_wall_paint_colors():
           and ch[0] < sm[0] <= 82 and ch[1] < sm[1] <= 75 and ch[2] < sm[2] <= 72
           and (sm[0] - sm[1]) >= 5 and sm[1] >= sm[2],
           "Smudged=%r Charred=%r (want darker warm charcoal between charred and granite)" % (sm, ch))
+    check("soot_charred_vs_smudged_has_visible_fade_contrast",
+          sm is not None and ch is not None
+          and (sm[0] - ch[0]) >= 38 and (sm[0] / float(max(1, ch[0]))) >= 1.9,
+          "Smudged=%r Charred=%r (need Smudged-Charred >= 38 and ratio >= 1.9x so near-dark vs far-smudge reads clearly)" % (sm, ch))
+    btxt = open(BLAST_GAME_CS, encoding="utf-8").read()
+    check("blast_skips_ash_filth_on_sooted_built_floors",
+          "FloorTakesSoot" in btxt,
+          "Blast.cs still spawns Filth_Ash blotches over built concrete floors that already take floor soot")
 
 
 def check_campfire_and_ash_cover():
@@ -306,10 +320,12 @@ def check_ember_textures_no_border_wrap():
         sm_im = Image.open(os.path.join(td, "RM_EmberSmoke.png")).convert("RGBA")
         sm_px = [p for p in getattr(sm_im, "get_flattened_data", sm_im.getdata)() if p[3] >= 40]
         mean_lum = sum((0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]) / 255.0 for p in sm_px) / max(1, len(sm_px))
+        mean_rb = sum((p[0] - p[2]) for p in sm_px) / float(max(1, len(sm_px)))
         max_sm_a = max((p[3] for p in sm_px), default=0)
-        check("ember_smoke_streamer_is_readable_grey_over_soil",
-              mean_lum >= 0.55 and max_sm_a >= 190,
-              "RM_EmberSmoke mean_lum=%.3f max_alpha=%d (want >=0.55, >=190)" % (mean_lum, max_sm_a))
+        check("ember_smoke_streamer_is_warm_grey_brown_not_cold_blue_streak",
+              0.42 <= mean_lum <= 0.68 and mean_rb >= 18.0 and 110 <= max_sm_a <= 175,
+              "RM_EmberSmoke mean_lum=%.3f mean(R-B)=%.1f max_alpha=%d (want warm smoky grey-brown, R-B>=18, soft alpha 110..175)"
+              % (mean_lum, mean_rb, max_sm_a))
         st_im = Image.open(os.path.join(td, "RM_EmberStreak.png")).convert("RGBA")
         max_st_a = max((p[3] for p in getattr(st_im, "get_flattened_data", st_im.getdata)()), default=0)
         check("ember_streak_is_soft_not_hard_saturated_spike",
@@ -322,6 +338,7 @@ def check_ember_textures_no_border_wrap():
     mhs = re.search(r"HeadSize\s*=\s*([0-9.]+)f", ctxt)
     mtw = re.search(r"TailWidth\s*=\s*([0-9.]+)f", ctxt)
     mht = re.search(r"HeightToScreen\s*=\s*([0-9.]+)f", ctxt)
+    msm = re.search(r"SmokeMinLength\s*=\s*([0-9.]+)f", ctxt)
     check("ember_draw_uses_postlight_smoke_and_compact_sparks",
           "TransparentPostLight" in ctxt and "SetEmberSmokeBrightness" in ctxt
           and mhs is not None and float(mhs.group(1)) <= 0.28
@@ -329,6 +346,10 @@ def check_ember_textures_no_border_wrap():
           and mht is not None and float(mht.group(1)) >= 0.25,
           "HeadSize=%s TailWidth=%s HeightToScreen=%s postlight=%s"
           % (mhs and mhs.group(1), mtw and mtw.group(1), mht and mht.group(1), "TransparentPostLight" in ctxt))
+    check("ember_smoke_length_clamped_to_flight_no_upwind_overhang",
+          msm is not None and float(msm.group(1)) <= 0.25 and "flown" in ctxt,
+          "SmokeMinLength=%s has_flown_clamp=%s (want <=0.25f and flight-distance clamp so sparks never poke upwind past flames)"
+          % (msm and msm.group(1), "flown" in ctxt))
 
 
 def check_fire_start_mark_organic():
@@ -373,9 +394,22 @@ def check_fire_start_mark_organic():
                                 core_ember += 1
             core_share = core_ember / float(max(1, core_total))
             check("fire_start_mark_has_clean_border_and_hollow_ember_ring",
-                  border_a == 0 and 0.16 <= share <= 0.30 and core_share <= 0.12,
-                  "border_alpha=%d ember_share=%.3f core_ember_share=%.3f (want ring 0.16..0.30, hollow core <=0.12)"
+                  border_a == 0 and 0.155 <= share <= 0.24 and core_share <= 0.12,
+                  "border_alpha=%d ember_share=%.3f core_ember_share=%.3f (want organic coal bed 0.155..0.24, hollow core <=0.12)"
                   % (border_a, share, core_share))
+    mark_root = ET.parse(MARK_XML).getroot()
+    ds = (mark_root.findtext("ThingDef/graphicData/drawSize") or "").strip().strip("()")
+    dims = [float(p.strip()) for p in ds.split(",")[:2]] if ds else [1.0, 1.0]
+    check("fire_start_mark_drawsize_tucks_under_flame",
+          max(dims) <= 0.78,
+          "RM_FireStartMark drawSize=%r (want <= 0.78 so it does not form a wide stuck-on ring around live grass flames)" % (dims,))
+
+
+def check_shut_room_haze_isolation():
+    gtxt = open(SMOKE_PAINT_GAME_CS, encoding="utf-8").read()
+    check("smoke_paint_skips_blocking_cells_and_overhead_inside_rooms",
+          "BlocksAirAt(" in gtxt and "SpaceIdAt(" in gtxt,
+          "SmokePaint.cs must skip air-blocking cells (closed doors/walls) and roof-overhead puffs inside closed rooms")
 
 
 def main():
@@ -387,6 +421,7 @@ def main():
     check_campfire_and_ash_cover()
     check_ember_textures_no_border_wrap()
     check_fire_start_mark_organic()
+    check_shut_room_haze_isolation()
     check_walk_stage_prose()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_look_fixes: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

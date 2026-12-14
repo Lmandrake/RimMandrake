@@ -203,6 +203,9 @@ namespace RimMandrake.Ignition
             return room != null && roomKeyById.TryGetValue(room.ID, out int key) ? key : 0;
         }
 
+        /// <summary>Whether a cell blocks air at pawn height (a solid wall or a closed door).</summary>
+        internal bool BlocksAirAt(int x, int z) => gameMap != null && gameMap.BlocksAir(new Cell2(x, z));
+
         private void BuildRooms(int t)
         {
             roomDescs.Clear();

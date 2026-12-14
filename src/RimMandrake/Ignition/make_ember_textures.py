@@ -92,37 +92,41 @@ def streak(w=128, h=32, seed=7):
 
 
 def smoke(w=256, h=64, seed=11):
-    """Readable billowing grey smoke streamer: wispy rounded puffs trailing from the spark, bright enough over soil."""
+    """Soft billowing warm soot-grey smoke wisp trailing from the spark: warm grey-brown (R > G > B) so it never reads
+    as a cold bluish-grey or bluish-white painted line over warm dawn soil or orange firelight."""
     rnd = random.Random(seed)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     px = img.load()
     mid = (h - 1) / 2.0
-    puffs = [(rnd.uniform(0.14, 0.84), rnd.uniform(-0.16, 0.16), rnd.uniform(0.09, 0.15)) for _ in range(14)]
+    puffs = [(rnd.uniform(0.16, 0.84), rnd.uniform(-0.22, 0.22), rnd.uniform(0.11, 0.17)) for _ in range(16)]
     for x in range(3, w - 3):
         t = (x - 3) / float(w - 7)
         # Smooth rounded taper at both ends: soft wispy fade on left (tail) and gentle pinch into the spark on right (head)
-        left_fade = (t / 0.28) ** 1.3 if t < 0.28 else 1.0
-        right_fade = ((1.0 - t) / 0.16) ** 0.9 if t > 0.84 else 1.0
+        left_fade = (t / 0.34) ** 1.4 if t < 0.34 else 1.0
+        right_fade = ((1.0 - t) / 0.20) ** 1.0 if t > 0.80 else 1.0
         env_x = min(1.0, left_fade) * min(1.0, right_fade)
-        sway = 0.12 * math.sin(t * 9.0 + 0.6) * (0.4 + 0.6 * (1.0 - t))
+        sway = 0.15 * math.sin(t * 8.5 + 0.6) * (0.35 + 0.65 * (1.0 - t))
         for y in range(3, h - 3):
             v = (y - mid) / (mid - 3.0)
             # Soft radial vertical bell so smoke never hits a flat top/bottom border
-            y_bell = max(0.0, 1.0 - v * v) ** 1.8
-            width = 0.16 + 0.36 * math.sin(t * math.pi * 0.88)
+            y_bell = max(0.0, 1.0 - v * v) ** 1.9
+            width = 0.22 + 0.42 * math.sin(t * math.pi * 0.88)
             dv = abs(v - sway) / max(width, 0.08)
-            body = max(0.0, 1.0 - dv * dv) ** 1.5 * (0.35 + 0.65 * t)
+            body = max(0.0, 1.0 - dv * dv) ** 1.6 * (0.28 + 0.72 * t)
             puff = 0.0
             for (pt, pv, pr) in puffs:
-                dd = math.hypot((t - pt) * 2.2, (v - (pv * (0.4 + 0.6 * t) + sway)) * 1.15) / (pr * 2.2)
+                dd = math.hypot((t - pt) * 2.0, (v - (pv * (0.4 + 0.6 * t) + sway)) * 1.05) / (pr * 2.3)
                 if dd < 1.0:
-                    puff = max(puff, (1.0 - dd * dd) ** 1.6 * (0.45 + 0.55 * t))
-            a = min(1.0, (body * 0.72 + puff * 0.78) * env_x * y_bell)
+                    puff = max(puff, (1.0 - dd * dd) ** 1.5 * (0.40 + 0.60 * t))
+            a = min(1.0, (body * 0.58 + puff * 0.78) * env_x * y_bell)
             if a > 0.0:
-                # Warm-neutral light-to-mid smoke grey (196..154), never green-led (R >= G >= B)
-                shade = int(lerp(154, 196, 0.35 * (1.0 - t) + 0.65 * puff))
-                px[x, y] = (min(255, shade + 4), shade, max(0, shade - 4), int(a * 225))
-    return _clear_border(img.filter(ImageFilter.GaussianBlur(1.4)), 2)
+                # Warm smoky grey-brown (R ~ 138..168, G ~ 116..142, B ~ 94..116): R - B >= 42 eliminates cold blue cast
+                mix = 0.35 * (1.0 - t) + 0.65 * puff
+                r = int(lerp(138, 168, mix))
+                g = int(lerp(116, 142, mix))
+                b = int(lerp(94, 116, mix))
+                px[x, y] = (r, g, b, int(a * 160))
+    return _clear_border(img.filter(ImageFilter.GaussianBlur(1.8)), 2)
 
 
 def main(out):
