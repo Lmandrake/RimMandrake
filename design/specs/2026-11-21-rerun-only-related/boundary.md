@@ -292,6 +292,12 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   anywhere in it relates. The shared file an `entry` lives in is not read whole: its entry is the seed there (F1 of the
   in-game grill, design/specs/2026-12-05-in-game-acceptance-grill; owner order of 2026-12-05, void only the scenes a
   change touches).
+- **python-guarded-block-relates-by-name.** The branches of a top-level `if` that defines a function or class (scenes
+  under `if Suite is not None:`) relate by name as top-level statements do; the `if`'s test, and any other statement in
+  the block, stays module setup, so a change there relates to every check of the file. A name bound in more than one
+  place of such a block (in both branches) is one symbol, and a change to any of its bindings touches it. (DirectSun,
+  2026-12-13: a change to two scenes and one new helper of live_direct_sun_scenes.py read 16 of 18 checks as having no
+  readable relation; with this, 8 touched, 0 unreadable, 10 untouched.)
 - **declaration-edit-relates-under-both-declarations.** A test-table entry whose only change is what it declares
   (`reads`, `exercises`) runs the same scene: it relates under the union of its old and new declarations, never as a
   changed check (Ignition's c3c3acdd narrowed every live check's `reads` and voided 17 of 17; after, 0).

@@ -1228,6 +1228,83 @@ def t_entry_that_names_its_own_file_is_read_whole():
         tr.close()
 
 
+GUARDED_0 = """try:
+    from modcheck import Suite
+except ImportError:
+    Suite = None
+
+
+def helper(t):
+    return 1
+
+
+def other_helper(t):
+    return 2
+
+
+if Suite is not None:
+    suite = Suite("Planted")
+    LIMIT = 3
+
+    @suite.chain("scene_a")
+    def scene_a(t):
+        return helper(t) + LIMIT
+
+    @suite.chain("scene_b")
+    def scene_b(t):
+        return other_helper(t)
+
+    @suite.chain("scene_c")
+    def scene_c(t):
+        return helper(t)
+else:
+    suite = None
+
+
+def main():
+    return suite
+"""
+
+
+def t_python_guarded_block_relates_by_name():
+    """Scenes defined under `if Suite is not None:` (DirectSun's live_direct_sun_scenes.py, 2026-12-13: a change to two
+    scenes read 16 of 18 checks as having no readable relation) relate by name, as top-level defs do."""
+    path = "src/RimMandrake/Planted/validation.py"
+    tests = {"sc_" + k: {"file": path, "entry": "scene_" + k, "kind": "live_minimal"} for k in "abc"}
+    cases = (
+        ("one nested scene", [("return other_helper(t)", "return other_helper(t) + 1")], ["sc_b"], ["sc_a", "sc_c"]),
+        ("a shared helper", [("    return 1\n", "    return 5\n")], ["sc_a", "sc_c"], ["sc_b"]),
+        ("a nested constant", [("LIMIT = 3", "LIMIT = 4")], ["sc_a"], ["sc_b", "sc_c"]),
+        ("a new helper one scene calls", [("\n\nif Suite is not None:", "\n\ndef fresh(t):\n    return 9\n\n\n"
+                                          "if Suite is not None:"),
+                                         ("return other_helper(t)", "return other_helper(t) + fresh(t)")],
+         ["sc_b"], ["sc_a", "sc_c"]),
+        ("the guard's test", [("if Suite is not None:", "if Suite:")], None, []),
+        ("an opaque statement in the block", [("    LIMIT = 3\n", "    LIMIT = 3\n    suite.preconditions = False\n")],
+         None, []),
+        ("the else branch", [("else:\n    suite = None", "else:\n    suite = object()")], ["sc_a", "sc_b", "sc_c"], []),
+        ("a name both branches bind", [('Suite("Planted")', 'Suite("Other")')], ["sc_a", "sc_b", "sc_c"], []),
+    )
+    for name, edits, touched, untouched in cases:
+        tr = Tree()
+        try:
+            tr.write(path, GUARDED_0)
+            tr.set_table(tests)
+            old = tr.commit("three scenes under a guard")
+            for a, b in edits:
+                tr.edit(path, a, b)
+            tr.commit(name)
+            res = relate(tr, all_rows(old, tests), tests)
+            if touched is None:     # the change cannot be related: every check stays owed
+                good = not res["untouched"] and not res["touched"]
+            else:
+                good = res["touched"] == touched and res["untouched"] == untouched and not res["unreadable"]
+            ok("python-guarded-block-relates-by-name: %s" % name, good,
+               {t: res["rows"][t].get("why") for t in res["rows"]})
+        finally:
+            tr.close()
+
+
 def t_own_scene_script_is_read_whole():
     """F1 of the in-game grill (0cff8e86): a scene's own script holds collect()/decide(), which the scene library calls
     by convention, so no name reaches them; an edit there is the check's own edit and sends it back. The shared entry
@@ -3182,6 +3259,7 @@ def main():
     t_module_docstring_relates_only_to_its_readers()
     t_entry_anchors_in_its_own_file()
     t_own_scene_script_is_read_whole()
+    t_python_guarded_block_relates_by_name()
     t_entry_that_names_its_own_file_is_read_whole()
     t_declaration_edit_relates_under_both_declarations()
     t_import_setup_follows_the_scene()

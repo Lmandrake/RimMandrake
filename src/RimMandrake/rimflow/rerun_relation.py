@@ -842,12 +842,58 @@ def _script_guard(st):
                for name, value in ((a, b), (b, a)))
 
 
+def _guarded_block(st):
+    """A top-level `if` (not the __main__ guard) whose branches define a function or class: a block of scenes under
+    `if Suite is not None:` (DirectSun's live_direct_sun_scenes.py, 2026-12-13). Another conditional stays opaque."""
+    if not isinstance(st, ast.If) or _script_guard(st):
+        return False
+    return any(isinstance(b, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for b in st.body + st.orelse)
+
+
+def _flatten_guarded(body):
+    """-> (statements, names bound in a guarded block): each guarded block's branch statements stand in its place, and
+    a stub of its test (`if <test>: pass [else: pass]`) stays with the module setup, so a change to the test relates
+    whole (python-guarded-block-relates-by-name)."""
+    out, nested = [], set()
+    for st in body:
+        if not _guarded_block(st):
+            out.append(st)
+            continue
+        out.append(ast.If(test=st.test, body=[ast.Pass()], orelse=[ast.Pass()] if st.orelse else []))
+        for b in st.body + st.orelse:
+            out.append(b)
+            if isinstance(b, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                nested.add(b.name)
+            elif isinstance(b, (ast.Assign, ast.AnnAssign)):
+                for t in (b.targets if isinstance(b, ast.Assign) else [b.target]):
+                    nested |= {n.id for n in ast.walk(t) if isinstance(n, ast.Name)}
+    return out, nested
+
+
+class _Merging(dict):
+    """A symbol table in which a second binding of a name a guarded block binds (or of one of its keyed entries) joins
+    the first: a change to either binding changes the symbol."""
+
+    def __init__(self, names, start):
+        super().__init__(start)
+        self.names = names
+
+    def __setitem__(self, key, val):
+        if key.split("[", 1)[0] in self.names and key in self:
+            was = dict.__getitem__(self, key)
+            if was is not val and not val[0].startswith("module write "):     # a module write holds its old value
+                val = (was[0] + "\n" + val[0], was[1] | val[1], was[2] | val[2])
+        dict.__setitem__(self, key, val)
+
+
 def py_symbols(text):
     """-> {symbol: (dump, refs, strings)} or None when the text does not parse. Symbols: each top-level def or class by
     name; each assignment to one name by that name, a dict literal of constant keys also key by key ('N[k]') and a
     tuple, list or set literal of strings element by element; each
     imported name; '<call f>' for a bare f() that only registers another file's chains; '<module>' for every other top-level
-    statement together."""
+    statement together. The branches of a top-level `if` that defines a function or class are read as top-level
+    statements, and its test is module setup; a name bound in such a block more than once (in both branches) is one
+    symbol of every binding (_flatten_guarded)."""
     global _PARSED_AST
     if _PARSED_AST is not None and _PARSED_AST[0] == text:
         tree = _PARSED_AST[1]
@@ -863,10 +909,13 @@ def py_symbols(text):
     registry = None
     if ast.get_docstring(tree, clean=False) is not None:
         out["__doc__"] = (ast.dump(tree.body[0]), set(), set())
-    defs = {st.name: st for st in tree.body if isinstance(st, ast.FunctionDef)}
-    imports = [st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))]
+    body, nested = _flatten_guarded(_strip_doc(tree.body))
+    defs = {st.name: st for st in body if isinstance(st, ast.FunctionDef)}
+    imports = [st for st in body if isinstance(st, (ast.Import, ast.ImportFrom))]
     top = _aliases(imports)
-    for st in _strip_doc(tree.body):
+    if nested:
+        out = _Merging(nested, out)
+    for st in body:
         previous_registry, registry = registry, None
         if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             body = _strip_doc(list(st.body))
@@ -954,7 +1003,7 @@ def py_symbols(text):
         # Own scripts already reach their local bindings. Do not export a local
         # main() name into every imported module's namespace.
         out["<main>"] = (dump, refs - out.keys(), strs)
-    return out
+    return dict(out)
 
 
 def py_changed(old, new):
