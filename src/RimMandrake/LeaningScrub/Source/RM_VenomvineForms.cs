@@ -269,6 +269,10 @@ namespace RimMandrake.LeaningScrub
         private Dictionary<Thing, int> firstSeen = new Dictionary<Thing, int>();
         private List<Thing> tmpKeys;
         private List<int> tmpValues;
+        // Clocks of save-compressible items, by def and cell, waiting for the first sweep after a load.
+        private Dictionary<string, int> pendingByCell = new Dictionary<string, int>();
+        private List<string> cellLocators;
+        private List<int> cellTicks;
         private IntVec3 cachedPos = IntVec3.Invalid;
 
         public RM_CompProperties_Hoard Props => (RM_CompProperties_Hoard)props;
@@ -310,6 +314,7 @@ namespace RimMandrake.LeaningScrub
                     new TargetInfo(cachedPos, map), MessageTypeDefOf.PositiveEvent, false);
             }
             firstSeen.Clear();
+            pendingByCell.Clear();
         }
 
         // Called by the MapComponent's slow sweep.
@@ -356,6 +361,11 @@ namespace RimMandrake.LeaningScrub
                 {
                     seenById[ids[k]] = s;
                 }
+                else if (pendingByCell.Count > 0 && RM_FormsKernel.HoardRestoreClock(pendingByCell,
+                             RM_FormsKernel.HoardLocator(items[k].def.defName, items[k].Position.x, items[k].Position.z), out int restored))
+                {
+                    seenById[ids[k]] = restored;
+                }
             }
             Dictionary<int, IntVec3> cellById = new Dictionary<int, IntVec3>();
             for (int k = 0; k < items.Count; k++)
@@ -392,7 +402,7 @@ namespace RimMandrake.LeaningScrub
                     firstSeen.Remove(items[k]);
                 }
             }
-            Prune(false);
+            Prune();
         }
 
         // The corpse stays where it fell; its clothes and weapons go into the cane.
@@ -423,7 +433,7 @@ namespace RimMandrake.LeaningScrub
             }
         }
 
-        private void Prune(bool saving)
+        private void Prune()
         {
             if (firstSeen.Count == 0)
             {
@@ -434,7 +444,7 @@ namespace RimMandrake.LeaningScrub
             {
                 Thing t = kv.Key;
                 if (t == null || !RM_FormsKernel.HoardKeyKept(t.Spawned, t.Map == parent.Map,
-                        (t.Position - parent.Position).LengthHorizontalSquared, saving, t.def.saveCompressible))
+                        (t.Position - parent.Position).LengthHorizontalSquared))
                 {
                     (gone ??= new List<Thing>()).Add(t);
                 }
@@ -451,21 +461,65 @@ namespace RimMandrake.LeaningScrub
         public override void PostExposeData()
         {
             base.PostExposeData();
-            if (Scribe.mode == LoadSaveMode.Saving && parent.Spawned)
+            Dictionary<Thing, int> book = firstSeen;
+            if (Scribe.mode == LoadSaveMode.Saving)
             {
-                // A key destroyed since the last sweep saves as a null reference, and so does a save-compressible item
-                // (the map compressor writes it with no load id); a null dictionary key is a Log.Error on load ("Null key
-                // while loading dictionary"): drop both first.
-                Prune(true);
+                // A key destroyed since the last sweep saves as a null reference: drop it. A save-compressible item is saved
+                // with no load id (its key would load null, a Log.Error): write its clock by def and cell, and keep it live.
+                if (parent.Spawned)
+                {
+                    Prune();
+                }
+                book = new Dictionary<Thing, int>();
+                cellLocators = new List<string>();
+                cellTicks = new List<int>();
+                foreach (KeyValuePair<Thing, int> kv in firstSeen)
+                {
+                    if (RM_FormsKernel.HoardSavesByReference(kv.Key.def.saveCompressible))
+                    {
+                        book[kv.Key] = kv.Value;
+                    }
+                    else
+                    {
+                        cellLocators.Add(RM_FormsKernel.HoardLocator(kv.Key.def.defName, kv.Key.Position.x, kv.Key.Position.z));
+                        cellTicks.Add(kv.Value);
+                    }
+                }
+                foreach (KeyValuePair<string, int> kv in pendingByCell)
+                {
+                    cellLocators.Add(kv.Key);
+                    cellTicks.Add(kv.Value);
+                }
             }
             Scribe_Deep.Look(ref held, "rmHoardHeld", this);
-            Scribe_Collections.Look(ref firstSeen, "rmHoardFirstSeen", LookMode.Reference, LookMode.Value,
+            Scribe_Collections.Look(ref book, "rmHoardFirstSeen", LookMode.Reference, LookMode.Value,
                 ref tmpKeys, ref tmpValues);
+            Scribe_Collections.Look(ref cellLocators, "rmHoardSeenCells", LookMode.Value);
+            Scribe_Collections.Look(ref cellTicks, "rmHoardSeenCellTicks", LookMode.Value);
+            if (Scribe.mode != LoadSaveMode.Saving)
+            {
+                firstSeen = book;
+            }
+            else
+            {
+                cellLocators = null;
+                cellTicks = null;
+            }
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 held ??= new ThingOwner<Thing>(this);
                 firstSeen ??= new Dictionary<Thing, int>();
                 firstSeen.RemoveAll(kv => kv.Key == null);
+                pendingByCell = new Dictionary<string, int>();
+                if (cellLocators != null && cellTicks != null)
+                {
+                    for (int i = 0; i < cellLocators.Count && i < cellTicks.Count; i++)
+                    {
+                        pendingByCell[cellLocators[i]] = cellTicks[i];
+                    }
+                }
+                cellLocators = null;
+                cellTicks = null;
             }
         }
 

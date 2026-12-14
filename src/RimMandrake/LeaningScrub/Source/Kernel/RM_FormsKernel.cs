@@ -101,9 +101,33 @@ namespace RimMandrake.LeaningScrub
         // A first-seen key stays while its item lies spawned against the stand (distance squared <= 2) on the stand's map.
         // On a save a save-compressible key goes too: the map compressor writes that item with no load id, and its key
         // would load null ("Null key while loading dictionary", Steve1 2026-12-13); it is first seen again after the load.
-        public static bool HoardKeyKept(bool spawned, bool sameMap, int distSq, bool saving, bool saveCompressible)
+        public static bool HoardKeyKept(bool spawned, bool sameMap, int distSq)
         {
-            return spawned && sameMap && distSq <= 2 && !(saving && saveCompressible);
+            return spawned && sameMap && distSq <= 2;
+        }
+
+        // A save-compressible item is saved with no load id, so a reference to it loads null ("Null key while loading
+        // dictionary ... rmHoardFirstSeen", Steve1 rehearsal 49, 2026-12-13). The save writes such a clock by def and cell;
+        // the live book keeps it, so an autosave resets nothing, and the first sweep after a load gives it back.
+        public static bool HoardSavesByReference(bool saveCompressible)
+        {
+            return !saveCompressible;
+        }
+
+        public static string HoardLocator(string defName, int x, int z)
+        {
+            return defName + "@" + x + "," + z;
+        }
+
+        public static bool HoardRestoreClock(Dictionary<string, int> pending, string locator, out int tick)
+        {
+            if (pending != null && pending.TryGetValue(locator, out tick))
+            {
+                pending.Remove(locator);
+                return true;
+            }
+            tick = 0;
+            return false;
         }
 
         // Items are visited in order. `take(id)` does the engine work and returns how many things it added to the hoard

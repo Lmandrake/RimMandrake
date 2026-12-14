@@ -77,13 +77,23 @@ class Program
    var loop=new NativeRearingLoop();loop.map.mapPawns.AllPawnsSpawned.Add(pawn);Messages.Count=0;loop.SweepRearing(now);
    Check(rear.rearedUntilTick==int.MaxValue&&Messages.Count==1&&pawn.Visibility.Count==1,"representable last-tick rear lost original alert/reveal");
   }
-  // The hoard's first-seen book keeps an item key only while it lies spawned against the stand on its map, and drops a
-  // save-compressible key when the game saves: the map compressor writes such an item with no load id, so its key
-  // loads null ("Null key while loading dictionary ... rmHoardFirstSeen", Steve1 2026-12-13, rehearsal 49).
+  // The hoard's first-seen book keeps an item key only while it lies spawned against the stand on its map. A save-compressible
+  // item is saved with no load id, so its key would load null ("Null key while loading dictionary ... rmHoardFirstSeen",
+  // Steve1 rehearsal 49, 2026-12-13): the save writes it by def and cell instead, and the live book keeps every clock, so an
+  // autosave resets nothing and a reload gives the chunk its saved clock back.
   foreach(bool spawned in new[]{false,true})foreach(bool sameMap in new[]{false,true})foreach(int dist in new[]{0,1,2,3,8})
-  foreach(bool saving in new[]{false,true})foreach(bool compressible in new[]{false,true})
-   Check(RM_FormsKernel.HoardKeyKept(spawned,sameMap,dist,saving,compressible)==(spawned&&sameMap&&dist<=2&&!(saving&&compressible)),
-         "hoard key spawned="+spawned+" sameMap="+sameMap+" distSq="+dist+" saving="+saving+" compressible="+compressible);
+   Check(RM_FormsKernel.HoardKeyKept(spawned,sameMap,dist)==(spawned&&sameMap&&dist<=2),"hoard key spawned="+spawned+" sameMap="+sameMap+" distSq="+dist);
+  foreach(bool compressible in new[]{false,true})Check(RM_FormsKernel.HoardSavesByReference(compressible)==!compressible,"hoard save form compressible="+compressible);
+  {
+   string chunk=RM_FormsKernel.HoardLocator("ChunkGranite",5,7);
+   Check(chunk!=RM_FormsKernel.HoardLocator("ChunkGranite",7,5)&&chunk!=RM_FormsKernel.HoardLocator("ChunkSlate",5,7),"hoard locator names def and cell");
+   var pending=new System.Collections.Generic.Dictionary<string,int>{{chunk,100}};int tick;
+   Check(RM_FormsKernel.HoardRestoreClock(pending,chunk,out tick)&&tick==100&&pending.Count==0,"hoard chunk clock restored once");
+   Check(!RM_FormsKernel.HoardRestoreClock(pending,chunk,out tick)&&!RM_FormsKernel.HoardRestoreClock(null,chunk,out tick),"hoard restored clock is not given twice");
+   var book=new System.Collections.Generic.Dictionary<int,int>{{9,100}};int grow=500;
+   int took=RM_FormsKernel.HoardSweep(book,1,new[]{9},new[]{false},100+grow,grow,0,5,false,true,id=>1);
+   Check(took==1,"hoard takes a reloaded chunk at its saved first-seen tick plus the grow-in, not grow-in after the load");
+  }
   Console.WriteLine("Forms native timing worst="+bad+"; limit=0; cases="+cases+"; first="+first);return bad==0?0:1;
  }
 }
