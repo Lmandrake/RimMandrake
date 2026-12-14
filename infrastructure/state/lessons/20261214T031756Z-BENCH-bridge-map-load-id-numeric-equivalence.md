@@ -1,0 +1,3 @@
+The same live RimBridge map can be reported as numeric map_info.mapId 0 and camera_state.mapId Map_0. The WreckedMachines photo proof initially refused this unchanged paused scene, while exact keeper, tick and machine identities matched. Canonicalize only the documented numeric unique ID and exact Map_<digits> load ID forms; continue rejecting missing, unknown and genuinely different map IDs. Regression tests preserve both equivalence and wrong-map rejection. Actual same-scene A2 then completed 396 photographs with exit 0 on ca84f429f1e0d54500dedeb59cdda03148902e36; the earlier red A1 remains historical evidence.
+item: RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE
+home: skills/rimbridge/references/traps/camera.md
