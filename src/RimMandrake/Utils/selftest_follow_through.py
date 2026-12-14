@@ -361,6 +361,17 @@ def t_the_headline_names_the_unmeasured_stream_and_its_cause():
     line = [ln for ln in F().render(rec).splitlines() if "Headline (the lower rate)" in ln][0]
     chk("talk" in line and "cannot be listed (FileNotFoundError)" in line and "not judged yet" not in line,
         "an unread stream: the headline names it and its cause, not 'not judged yet'")
+    date = rec["week_ending"]
+    for x in rec["streams"]["pipe"]:
+        x.update(verdict="outcome", evidence="e")
+    rec["rates"] = F().rates(F().judged_lists(rec))
+    F()._write(F().record_path(date), json.dumps(rec))
+    F()._write(F().page_path(date), F().render(rec))
+    rc, text = F().judged(date)
+    chk(rc == 0 and "talk: " in text and "cannot be listed" in text and "not judged yet" not in text,
+        "judged says the same headline as the page: %s" % text)
+    rc, out = _main("rates", "--week-ending", date, "--write")
+    chk(rc == 0 and "talk: " in out and "not judged yet" not in out, "rates --write says the same headline: %s" % out)
     rec = _rec()
     for x in rec["streams"]["talk"]:
         x.update(verdict="not_a_need", evidence="e")
@@ -398,6 +409,17 @@ def t_tick_files_once_launches_the_reader_once_and_is_dry_by_default():
     chk([(c[0], c[2]) for c in calls] == [("file", True), ("file", True), ("launch", True)] and
         calls[0][1] == F().planted_id("2026-12-06") and calls[1][1] == F().reader_id(date),
         "apply: plant next week's need, file this week's reader, launch")
+    del calls[:]
+
+    def fail_reader_file(args, apply):
+        if args[1] == F().reader_id(date):
+            return 99, "rimflow write timed out before filing the reader"
+        return cli(args, apply)
+
+    r = F().tick(apply=True, date=date, now=NOW, fx=dict(base, world=World(), cli=fail_reader_file))
+    chk(any(x["action"] == "file_reader" and x["rc"] == 99 for x in r["actions"]),
+        "a failed reader filing is recorded")
+    chk(all(c[0] != "launch" for c in calls), "a failed reader filing prevents launch")
     filed = World(It(F().planted_id("2026-12-06")), It(F().reader_id(date)))
     for runs, want in (({"n": 1, "live": []}, "reader_ran"), ({"n": 1, "live": ["u"]}, "reader_live"),
                        ({"n": None, "live": None}, "blind")):

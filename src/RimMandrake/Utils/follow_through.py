@@ -637,7 +637,7 @@ def judged(date, root=None):
         return 1, "no page at %s (%s)" % (page_path(date, root), type(e).__name__)
     if page != render(rec):
         return 1, "the page is not the record's: run follow_through.py rates --week-ending %s --write" % date
-    return 0, "judged: headline %s" % _pct(now["headline"])
+    return 0, "judged: headline %s" % _headline(rec)
 
 
 # ---- the tick: file the reader item and the planted need, launch the reader -----------------------------------------
@@ -738,6 +738,7 @@ def tick(apply=False, date=None, now=None, fx=None):
     gate = fx["gate"] if "gate" in fx else _gates(rid, now)
     cli = fx.get("cli", _cli)
     out = []
+    reader_file_rc = 0
     for act, detail in plan_tick(date, world, runs, gate):
         rc, text = 0, detail
         if act == "plant":
@@ -749,6 +750,10 @@ def tick(apply=False, date=None, now=None, fx=None):
                             "--effect", "cmd:python3 src/RimMandrake/Utils/follow_through.py judged --week-ending %s"
                             % date, "--caused-by", ITEM, "--why", "the weekly follow-through audit (plan.md step 5)"],
                            apply)
+            reader_file_rc = rc
+        elif act == "launch" and reader_file_rc:
+            act = "launch_skipped"
+            detail = text = "reader filing failed (rc=%s); retry on the next tick" % reader_file_rc
         elif act == "launch":
             rc, text = (fx.get("launch") or launch)(date, rid, apply)
         out.append({"action": act, "detail": detail, "rc": rc, "out": text})
@@ -862,7 +867,7 @@ def main(argv=None):
     if a.write:
         _write(record_path(date), json.dumps(rec, indent=1, ensure_ascii=False))
         _write(page_path(date), text)
-        print("WROTE rates: headline %s" % _pct(rec["rates"]["headline"]))
+        print("WROTE rates: headline %s" % _headline(rec))
     else:
         print(text)
     return 0
