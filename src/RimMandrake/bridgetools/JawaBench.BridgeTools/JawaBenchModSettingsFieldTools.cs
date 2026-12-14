@@ -105,9 +105,18 @@ namespace JawaBench.BridgeTools
                 return null;
             }
             MethodInfo getSettings = getSettingsOpen.MakeGenericMethod(settingsType);
+            // A handle that already holds another settings class is skipped unasked: Mod.GetSettings<T> would log a
+            // red "attempted to read two different settings classes" (GimmeSomeSlack's assembly has two handles;
+            // selftest_settings_handle_skips_other_class).
+            FieldInfo cacheField = typeof(Mod).GetField("modSettings", BindingFlags.NonPublic | BindingFlags.Instance);
             foreach (Mod mod in LoadedModManager.ModHandles)
             {
                 if (mod.GetType().Assembly != settingsType.Assembly)
+                {
+                    continue;
+                }
+                object cached = cacheField != null ? cacheField.GetValue(mod) : null;
+                if (cached != null && cached.GetType() != settingsType)
                 {
                     continue;
                 }
