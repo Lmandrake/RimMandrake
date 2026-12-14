@@ -128,6 +128,7 @@ PULSE_SHIPPED = 250
 
 S_FW = "RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings"
 S_RIVER = "RimMandrake.FlowWorks.ManyWaters.RiverSteamSettings"
+S_SHEET = "RimMandrake.FlowWorks.Sheet.RM_SheetSettings"
 
 # The toggles this script's scenes rely on, at their shipped defaults. O2 checks them against a C# census of
 # every settings class (which must itself equal site_spec.SETTINGS); the census, not this table, is the floor.
@@ -1586,6 +1587,12 @@ def phase_site(L, args):
         # six flow rows read red by 2-7 dL a cell (9704 vs 9697); with it off all six PASS. Refill has its own proofs
         # (deep_lake_proof.py, depth_rebuild_proofs.py); this site is about flow. Restored at the end.
         L.sset(S_FW, "refillEnabled", False)
+        # HARNESS (RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS, 2026-12-14): the canal film (RM_FilmMath, on by default since
+        # 2026-12-05) wets the Soil round every wet canal each pulse and debits the canal what the ground took, so every flow
+        # row beside Soil reads low against an oracle with no film ground (P2 of prove_flowworks_pulse.py read [2803,2803]
+        # against [3334,3333]). This site's oracle carries none (a FilmGround needs each square's sheet kind and soak); the
+        # film against the oracle is P2's own check. This site is about flow. Restored at the end.
+        L.sset(S_SHEET, "canalFilmEnabled", False)
         for r in rects:
             c = B.call("jawa/clear_area", rect="%d,%d,%d,%d" % r, dryRun=False)
             if not c.get("success"):
