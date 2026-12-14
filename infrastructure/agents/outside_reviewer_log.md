@@ -13972,3 +13972,21 @@ Outcome: CLEAN
 - what: Read `handoff_routes.json` whole beside `design/specs/2026-12-06-pipeline-integration/boundary.md`, `handoff_record.py`, and `selftest_handoff_record.py`. Verified 26 writers match `writers_since`, 141 unique kinds, 19 routed reasons, and 47 rows. Confirmed `elsewhere-no-ticket` precedes `elsewhere`, `boundary_check.py` covers 29 of 29, and `style_door.py` reads GREEN. Ran `selftest_handoff_record.py` under both seats, plus `selftest_handoff_record_writers.py`, `selftest_handoff_record_bundle.py`, `selftest_detached_end_record.py`, and `selftest_clone_return.py` (ALL PASS). Confirmed `handoff_record.py replay --check` holds (`REPLAY HOLDS`, RC=0). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 5 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE run-alive-boundary-and-selftest (2 files)   Mon Dec 14 04:47:03 PST 2026
+- files: design/specs/2026-11-23-run-alive/boundary.md, src/RimMandrake/rimflow/selftest_run_alive.py
+- result: PROBLEM
+- what: Read `boundary.md` and `selftest_run_alive.py` whole beside `run_alive.py` and `rm-run-alive.service`. Found a Reason 3 wrong page claim on `boundary.md` line 133: LIMITS stated `CMD_S` is 120 s, while `run_alive.py:43` sets `CMD_S = 300` (`time_budget` class `rimflow`, run by `rm-run-alive.service` every 5 min). Also found a Reason 2 test gap in `t_a_lane_hang_ends_only_a_windows_child_that_never_ran`: the `--dry` check ran after a live kill and log write, so `--dry` never guarded kill or log. Updated `boundary.md` to 300 s and updated the `--dry` test to run on a fresh `NO SIGN OF WORK` beat. Confirmed FAIL on a planted `--dry` kill leak, PASS (120/120) under both seats, `boundary_check.py` 22 of 22, and `style_door.py` GREEN. Published both edits as `0285e24fe294`, flagged `boundary.md`, and marked `selftest_run_alive.py` clean (`RESULT: 0 left of 2691 matched`).
+- landed: main 0285e24fe294 (page fix and test update); main (1 flag, 1 clean record, and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stop-hold-three-harnesses (3 files)   Mon Dec 14 04:47:03 PST 2026
+- files: design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md, src/RimMandrake/rimflow/selftest_stop_hold.py, .agents/hooks.json
+- result: CLEAN
+- what: Read `boundary.md`, `selftest_stop_hold.py`, and `.agents/hooks.json` whole beside `stop_hold.py`. Verified `boundary_check.py` (7 of 7), `code_review_status.py check stop_hold.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_stop_hold.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (ALL PASS). Confirmed `.agents/hooks.json` climbs to the clone root before invoking `stop_hold.py --harness agy`, matching `hook_command_for` and `hook_cwd`. Confirmed `MAX_BLOCKS = 3` and `CANARY_TIMEOUT_S = 1800` match `stop_hold.py`. Found no broken promise, test gap, wrong claim, or waste. Marked all three files clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
