@@ -95,3 +95,11 @@ code and layout failed: sc_second_study 'the Kludged cell's study did not open t
   RimWorld's no-build edge (10 cells). _home_cells_near asks buildable cells only, the near ring and then a coarse grid
   over the open ground, nearest first.
 Open, chance: sc_second_study and sc_repair_needs_ground (each passed one rehearsal and failed the next).
+
+Rehearsal 05:28-09:25 PST (12-14) on ArchSmall: INCOMPLETE; spoiled mostly by the site: ArchSmall's main thread silent 64 s
+(GAME_BROKEN frames_stopped) in three smelter runs, and thing_set_sample timed out even at 25 runs (ArchBig ran DirectSun's
+rehearsals beside it; drvfs reads returned ENOMEM). ancient_factory_floor 12/12, switches_off 6/6, from_saves_of_play 2/2.
+Fixed: the caravan crew fled and lay downed again with the wildlife gone: the storyteller's incidents land on the away map;
+the chain now applies the journey's hold (_hold_after_load). sc_repair_needs_ground's idle colonist (2 of 3 rehearsals):
+theory, a random Construction skill under the factory floor's prerequisite (not read: the mod files could not be searched
+from this host); _colonist now sets Construction 10 (as JOURNEY_SKILLS) and the floor's fail names the skill.

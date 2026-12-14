@@ -713,6 +713,7 @@ def _floor(t, terrain, x, z, w, h):
             raise ExpectationFailed("staging: %s could not be laid at (%d,%d) %dx%d: %s" % (terrain, x, z, w, h, str(r)[:200]))
 
 
+COLONIST_CONSTRUCTION = 10   # the Construction skill a staged colonist gets (_colonist), as JOURNEY_SKILLS gives it
 COLONIST_TRIES = 3     # a colonist unable to take the run's work stands aside drafted and another is made; the danger is
                        # an endless roll: ~1 in 10 colonists cannot construct (3 of 30 staged, 2026-12-11)
 
@@ -743,6 +744,14 @@ def _colonist(t, x, z, research=None, hauling=False):
         except scene_cast.CastFault as exc:     # a gene or hediff still disables work, or a write was refused: cast another
             if _live(t):
                 refused = (pid, "the fixed cast", str(exc)[:160])  # cut-ok: error message of a raised fault
+        # a random Construction skill can sit below a floor's or a building's skill prerequisite: sc_repair_needs_ground's
+        # colonist stood idle (GotoWander) beside unbuilt factory-floor blueprints in two of three rehearsals (ArchSmall
+        # 2026-12-14), and passed in the third. The colonist gets the skill a player would pick for this work, as the
+        # journey's colonists do (JOURNEY_SKILLS).
+        if refused is None and _live(t):
+            sk = t.bridge_call("jawa/set_pawn_skill", pawn=pid, skill="Construction", level=COLONIST_CONSTRUCTION) or {}
+            if sk.get("success") is False or sk.get("levelRaw") not in (None, COLONIST_CONSTRUCTION):
+                refused = (pid, "Construction skill %d" % COLONIST_CONSTRUCTION, str(sk)[:160])  # cut-ok: error message of a raised fault
         for work, priority in (want if refused is None else ()):
             out = t.bridge_call("jawa/set_work_priority", pawnId=pid, workType=work, priority=priority) or {}
             if _live(t) and priority and out.get("success") is not True:
@@ -3761,8 +3770,10 @@ def scene_repair_needs_ground(t):
                     break
             if _level(t, st["a"]) != "Wrecked" or not _repair_order(t, st["a"])[1]:
                 ground = (t.bridge_call("jawa/get_terrain_batch", rects="%d,%d,7,7" % (x - 15, z - 3)) or {}).get("distinctTerrains")
-                raise ExpectationFailed("floor under the standing wreck: order %s, level %r, ground now %s, colonist's job %s" % (
-                    _repair_order(t, st["a"])[:3], _level(t, st["a"]), ground, _job(t, st.get("pid"))[:80]))
+                skill = (t.bridge_call("jawa/set_pawn_skill", pawn=st.get("pid"), skill="Construction") or {}).get("levelRaw")
+                raise ExpectationFailed("floor under the standing wreck: order %s, level %r, ground now %s, colonist's job %s, "
+                                        "Construction %s" % (_repair_order(t, st["a"])[:3], _level(t, st["a"]), ground,
+                                                             _job(t, st.get("pid"))[:80], skill))
     with t.component("carried_onto_factory_floor"):
         if _live(t):
             _designate(t, "Uninstall", st["c"])
@@ -4008,6 +4019,11 @@ def scene_caravan_wreck_home(t):
             if wild.get("success") is False or block.get("blocked") is not True:
                 raise ExpectationFailed("UNMEASURED: start: the away map's wildlife was not held: removed %s, block %s"
                                         % (str(wild)[:120], str(block)[:120]))
+            # With the wildlife gone the crew still fled and lay downed (ArchSmall rehearsal 2026-12-14 09:25): the storyteller
+            # sends its incidents to the away map, a player map the range's quiet profile does not hold. The journey's hold
+            # (storyteller, random mental states and diseases off, incident queue cleared, read back) holds it for the trip;
+            # a load (the scene's restore) turns those settings back on.
+            _hold_after_load(t)
             st["w"] = _build(t, _line(t, ms, "autoloom")["wrecked"], ax, az, faction="none")
             st["crew"] = [_colonist(t, ax + 3, az + 3, hauling=True), _colonist(t, ax + 4, az + 3, hauling=True)]
             r = t.bridge_call("jawa/spawn_pawn", kindDef="Muffalo", faction="player", x=ax + 5, z=az + 3)

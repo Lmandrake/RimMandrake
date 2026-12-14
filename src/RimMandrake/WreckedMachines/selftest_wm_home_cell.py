@@ -108,7 +108,8 @@ def caravan_install_cell(mod):
                         _gen_map=lambda t, **kw: setattr(t, "tile", 2),
                         _go_to_tile=lambda t, tile: setattr(t, "tile", tile),
                         _build=lambda *a, **kw: "Loom", _colonist=lambda t, x, z, **kw: "Pawn%d" % x,
-                        _level=lambda *a: "Wrecked", _designate=lambda *a: None, _job=lambda *a: ""):
+                        _level=lambda *a: "Wrecked", _designate=lambda *a: None, _job=lambda *a: "",
+                        _hold_after_load=lambda t: None):   # the storyteller hold: read back by the chain itself
         mod.scene_caravan_wreck_home(game)
     return [(a["x"], a["z"]) for tool, a in game.calls if tool == "jawa/install_blueprint"]
 
