@@ -554,6 +554,15 @@ def t_ready_only_with_every_verdict_and_no_fault():
                   and any("COULD NOT LOOK at ground_cords_modern (part 2 of 2)" in x for x in rec["lines"]),
                   str(rec["lines"]))
 
+            fj = FakeJudge(lambda n: _clean(split_doc) if n == 1 else "not json")
+            with patch.object(WL, "PART_CROPS", part_size), patch.object(WL, "_malformed_limit", return_value=2):
+                rec, _ = _judge(split, fj)
+            check("a_clean_part_does_not_cover_an_unreadable_part_of_the_same_station",
+                  rec["state"] == WL.COULD_NOT_LOOK
+                  and "ground_cords_modern (part 2 of 2)" in (rec.get("why") or "")
+                  and [c["resume"] for c in fj.calls] == [None, None, "sess-2", "sess-3"],
+                  "%s resumes=%s" % (rec.get("lines"), [c["resume"] for c in fj.calls]))
+
             other_part_crop = crop_names[-1]
 
             def fault_on_other_part(n):
