@@ -97,5 +97,5 @@ compress. Ours on `C:` is only `C:\WSL\rmssd\` and `C:\SteveDesktop\`. The check
 - A Steve game can stand on another mod's list that an earlier lane job left (Steve2: 37 mods without
   ExplosiveKnockback; `scene.open` refused MOD_NOT_LOADED). Before the first scene, read the list
   (`testq/tier_load.py check --tier <tier>`); if it is wrong, stop the game, run `modset_builder.py --tier <tier>
-  --apply` and relaunch. Origin can also move a listed mod's DLL during a visit (`scene.py` refused WRONG_BUILD), and
+  --apply` and relaunch. Another run's landing on origin/main can also change a listed mod's DLL during a visit (`scene.py` refused WRONG_BUILD), and
   `maturation.py game-repair` redeploys it.

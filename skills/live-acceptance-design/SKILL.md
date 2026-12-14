@@ -17,7 +17,7 @@ The evidence behind every number below is in `references/history.md`.
 
 ## Where these rules hold
 
-- They hold for every mod whose live checks run on the quiet range or in scene chains, and most strongly for a mod with
+- These rules hold for every mod whose live checks run on the quiet range or in scene chains, and most strongly for a mod with
   many scenes, many maps and hazards that act by themselves (venom, fire, sleepers, lures, spreading plants).
 - For a mod with one or two scenes and no hazard of its own, the coupling and the randomness cost little: DirectSun's
   rehearsal 9 read 0 range faults in about 65 minutes. The rules still hold there, but the gain is small.
@@ -30,7 +30,7 @@ The evidence behind every number below is in `references/history.md`.
 ## The lessons
 
 - **The apparatus fails far more often than the mod.** LeaningScrub visit 1: 60 rehearsal attempts in 26 hours on one
-  game and one Opus run gave 0 counted rows. They found 66 root faults: 2 in the mod (a 99.7 s tick and a save that
+  game and one Opus run gave 0 counted rows. The 60 attempts found 66 root faults: 2 in the mod (a 99.7 s tick and a save that
   wrote null keys), 61 in our scripts or staging, 1 reading, 2 environment stops. GimmeSomeSlack and FlowWorks on
   2026-10-11: 1 mod fault in 12 findings. Plan a first pass to find apparatus faults cheaply. The mod faults come after.
 - **A fault that blocks everything multiplies the cost.** One downed pawn on one of 24 maps, in one of 11 null
@@ -67,9 +67,9 @@ The evidence behind every number below is in `references/history.md`.
    together (`src/RimMandrake/rimflow/roles/builder.md` §The live plan): dense inside a scene, independent between scenes.
    A dense scene carries many bars on one staging, so its staging must be the most deterministic.
 3. **Use a fixed cast, never a random one.** The scene library's fixed cast (`src/RimMandrake/Utils/scene_cast.py`)
-   gives each humanlike two backstories that disable no work, age 30 and no work-disabling trait. Also heal every cast
-   pawn and every staged animal at stage, lock the apparel of a pawn whose apparel a null census counts, clear wild
-   animals on every range map after its census, and stage later rehearsals from the saved cast fixture. A scene keeps a
+   gives each humanlike two backstories that disable no work, age 30 and no work-disabling trait. Heal every cast pawn
+   and every staged animal at stage. Lock the apparel of a pawn whose apparel a null census counts. Clear wild animals
+   on every range map after its census. Stage later rehearsals from the saved cast fixture. A scene keeps a
    random pawn (`story='random'`) only when its bar is about pawn variety, and says so in its contract.
 4. **Hold the mod's hazards between scenes and lift them for each read.** Declare the held switches (`hold_settings`)
    and the natural churn (filth, plant spread on side maps) in `design/concepts/<Mod>/version/range.json`; never
@@ -83,7 +83,7 @@ The evidence behind every number below is in `references/history.md`.
    not yet run live on 2026-12-14). Start a judge (`judge_beside.py`) only on a scene whose gate reads FIXTURE_READY.
    **Visit the clean scenes while the others are repaired; never wait for the whole range.** A visit of selected scenes
    (`range_live.py visit <Mod> --game <Game> --scene <S>`) reads only those scenes' fingerprints and the null readings
-   that touch them. It still needs the saved range, with every scene attempted and timed in the rehearsal. So once one
+   that touch them. The selected visit still needs the saved range, with every scene attempted and timed in the rehearsal. So once one
    full rehearsal has run, write rows for every scene whose own gate reads FIXTURE_READY, then repair the rest. On the
    recorded LeaningScrub passes r50 and r51b, 6 of 7 scenes had clean gates of their own.
 6. **Repair every fault of a pass in one batch.** Each repair is test first (red on the parent, green after). Then one
@@ -92,7 +92,7 @@ The evidence behind every number below is in `references/history.md`.
 7. **Freeze your own process while a pass runs.** Hold the game through one `game_lock.py run` over the whole sequence
    of scripts (repair, build, deploy, list swap, launch, rehearse), and never release it for a short gap. Write notes, bridge
    takes and summary lines from a separate scratch clone, never from the run clone. Make no publish from the run clone,
-   and start no fresh reader in it, between the rehearsal that the visit uses and the last `maturation.py live-row`.
+   and start in it no a fresh code reader (`fresh_reader.py`, which commits its repair into the clone it runs in), between the rehearsal that the visit uses and the last `maturation.py live-row`.
    Start fresh reads of range or scene code after that rehearsal.
 8. **Check what the game runs before you write a row.** `scene.py` refuses a missing mod or a wrong build by itself
    (MOD_NOT_LOADED, WRONG_BUILD), and `range_live.py` refuses a loaded list that differs from the configured one. A
@@ -100,7 +100,7 @@ The evidence behind every number below is in `references/history.md`.
    (`python3 src/RimMandrake/Utils/testq/tier_load.py check --tier <tier>`) and the build
    (`python3 src/RimMandrake/rimflow/build_match.py loaded`) yourself. After a hand-swapped list,
    run `maturation.py game-repair <Mod> --game <Game> --kind visit`. Before a rerun batch after a change to shared scene
-   code, deploy and take a fresh identity, or the reruns do not count.
+   code, deploy (`maturation.py game-repair`) and take a fresh build identity (`build_match.py identity`), or the reruns do not count.
 9. **Write a first-pass FAIL as UNRESOLVED until it is diagnosed.** The Stage 6 reader counts a MOD FAILURE row against
    the check under any later PASS.
 10. **Read the first fault, not the last traceback.** A rehearsal's cleanup can raise a second error that hides the
@@ -117,14 +117,14 @@ The evidence behind every number below is in `references/history.md`.
   scene modules, no chain that builds on another chain's leftovers.
 - Never rerun the whole range to test a fix to one scene. Use `--scene`.
 - Never restart a long attempt for each single fault. List every fault in one pass.
-- Never publish, and never let a fresh reader commit, in the run clone while a rehearsal or visit depends on its HEAD.
+- Never publish, and never let a fresh code reader (`fresh_reader.py`, which commits its repair into the clone it runs in) commit, in the run clone while a rehearsal or visit depends on its HEAD.
 - Never trust a settings hold across a load or a map switch.
 - Never chain a game-state change after a command that can refuse with `;` (`./game down; modset_builder --apply`):
   chain with `&&`, and take the game before any ModsConfig write.
 - Never stage a def by a guessed name, or a def that the Cherry Picker SHIP list cuts. A cut def fails with no log line
   (a cut armor was never worn) or passes live and then never ships. `stage_check.py` refuses both.
 - Never rerun live rows only because a record, hash or stamp voided them. First compare what the game returned.
-- Never land a fix to a shared scene wrapper in the middle of a visit without budgeting the rerun of every check that
+- Never land a fix to a shared scene wrapper in the middle of a visit unbudgeted. Such a fix reruns every check that
   the wrapper reaches. Read `maturation.py next <Mod>` after a trial build to see which rows the fix voids. Repair in
   the chain's own functions, and put the shared fix in `polish.md` until the visit is decided. A fix outside every
   locked bar goes to the next-version list.
@@ -231,7 +231,7 @@ After each attempt, compare the attempt with the attempts before it.
   a family that was already fixed once. Go on.
 - **Not converging:** two or more new roots per pass, with families that come back as new instances. Stop repairing
   instances. Change the design of the pass instead: split the coupled scenes, fix the random source, add the missing
-  hold, or move the scene to a smaller save.
+  settings hold of the mod's hazards, or move the scene to a smaller save.
 - **Not finding the mod:** three passes in a row with no MOD root. The pass is now testing our apparatus. Write a
   PROGRESS note with the root table (attempt, class, family) and the design change, and run `rimflow pilot <ID>`: three
   non-pass runs in a row send the item to a Test Pilot (`CLAUDE.md` §How we debug).

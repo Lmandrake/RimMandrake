@@ -105,7 +105,8 @@ records PARTIAL and does not satisfy saved-range acceptance. Then run the defaul
 `rehearse MOD --game GAME` to measure all planned scenarios for a current COMPLETE
 production rehearsal.
 
-The gate and the fingerprint are read for each scene (a44ed666ff). A null interferer on a map (or, on a shared map, a
+The range's visit gate (its null readings and their interferers) and its code stamp (a hash of each scene module and
+its repo imports) are read for each scene (a44ed666ff). A null interferer on a map (or, on a shared map, a
 bay rect) that one scene owns refuses only that scene. An interferer with no map, a game-wide log error, or one on
 map 0 still refuses every scene. A fix to one scene's module and its repo imports makes only that scene stale; a fix to
 shared range code makes every scene stale. A current saved cast is loaded, not generated again, and the record says
@@ -129,8 +130,9 @@ at midnight with its cast asleep. A colonist that "stands still" with its Rest n
 the Rest trend before you theorise about jobs.
 
 **When a rehearsal stops SITE, read the first fault.** Its cleanup (the calm profile's release, the session close) can
-raise a second error that hides the first. Read the record's `why` and the null readings' interferers in the waitalive
-`out` file, not the last traceback line.
+raise a second error that hides the first. Read the record's `why` and the null readings' interferers in the `out` file that
+`waitalive.py run` writes for the job (`<waitalive data folder>/<unit>/<job>/out`; on SteveDesktop the folder is
+`/mnt/d/RimTest/data/waitalive`), not the last traceback line.
 
 Rehearsal defaults to Normal. Only `rehearse` accepts alternate clocks through
 `--speed {Fast,Superfast,Ultrafast,Step}`. All rehearsals check readability and
@@ -154,8 +156,8 @@ non-pass runs even when their rehearsal leaves the range incomplete.
 Run pipeline visits with
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
 The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
-visit with `--scene` reads only the selected scenes' fingerprints and the null readings that touch them, though every
-scene must have its timed attempt in the rehearsal record (a44ed666ff;
+visit with `--scene` reads only the selected scenes' code stamps and the null readings that touch them. Every scene
+must still have its timed attempt in the rehearsal record (a44ed666ff;
 `design/specs/2026-12-12-range-check-acceptance/boundary.md`). So visit each scene whose own gate is clean while the
 others are repaired. Use standalone
 scene commands in the live plan as recipes and context for individual collectors.
@@ -509,7 +511,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Pre-p
    - Use "presumed, unproven" for a row that you did not trace.
    - Do not quietly fold an untraced row into the nearest proven row.
 2. **Fix harness and site faults as a CLASS, not one at a time.**
-   - Repair every fault of one pass in one batch, each test first, then one publish and one deploy (the user,
+   - Repair every fault of one pass in one batch, each test first, then one `./publish` of the repairs and one deploy (the user,
      2026-12-13: test everything, then repair them all at once).
    - A full-list run surfaces 2–4 new harness assumptions per ~15-minute run.
    - Before the second run, do one fresh-context read-only audit of the whole fragility class. One such audit found 8 at once.
@@ -556,13 +558,13 @@ How to tell the classes apart, the 2026-10-11 tally and the modcheck/walk traps:
   - A loose `.py` in the mod root IS hashed.
   - Finish every mod-folder edit before the run that you will record.
 - **A control differs in one thing only.** A control run on another mod list is no control when the two games also
-  differ in what a script did to them before the look: a plain world view logged 250 cloud-layer errors in 4 s on the
+  differ in their history. Before the look, a script had changed one of the two games: a plain world view logged 250 cloud-layer errors in 4 s on the
   DirectSun game and none on the minimal list, and the cause was a scene's `jawa/world_commit`, not a mod of the list.
   Start both arms from the main menu on the same list, change one thing, and name that thing in the note.
 - **Rows count only on the build that the game loaded.** Before you write rows, read `build_match.py loaded` and the
   list (`testq/tier_load.py check --tier <tier>`): a list-mate's DLL rebuild mid-visit made a whole pass of SUCCESS rows
   not count (Ignition). After a change to a mod's shared scene code, deploy (`maturation.py game-repair`) and take a
-  fresh identity before the rerun batch: 27 Pyrelands reruns on the old deploy counted only after the next deploy. When
+  fresh build identity (`build_match.py identity`) before the rerun batch: 27 Pyrelands reruns on the old deploy counted only after the next deploy. When
   the deploy is unchanged and only the scene file changed after the identity was taken, re-record the run with the
   scene commit as `mod_sha` (ExplosiveKnockback visit 6).
 - **A first-pass FAIL written before diagnosis carries outcome UNRESOLVED**, never MOD FAILURE: the Stage 6 reader counts

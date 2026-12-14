@@ -406,12 +406,12 @@ More traps for this section: [references/traps.md](references/traps.md) § 7b. �
   subagent's verified UtinniPatches deploy was overwritten within minutes by another clone that deployed from an older sha.
   - Before you call a fix live, run the deploy dry run again from a clone AT the fix sha.
   - A clean plan (no `~`, `+`, `-` or `H` lines for your files) is the proof. The earlier report is not.
-- 🔴 **During a live visit, the deployed payload must match the commit that the run reads.** A judge look compares the
+- 🔴 **During a Stage 6 in-game visit (a run that plays a mod's live scenes to write verdict rows), the deployed payload must match the commit that the run reads.** A judge look compares the
   deployed composed carrier (the source paths that the visit's judge reads) with the run clone's HEAD and refuses every
   later read when the file lists differ ("the deployed payload has a different file list from <HEAD>"). Two causes
   measured on LeaningScrub visit 1: the run's own publishes synced its clone to a newer HEAD (4 scenes refused), and a
-  deploy shipped `src/.../.pytest_cache` (6 of 7 scenes refused; the deploy guard now excludes tool caches, 9dcfded631).
-  Write notes from a scratch clone during a visit, and never deploy a tool cache.
+  deploy shipped a `.pytest_cache` folder from the mod's source tree (6 of 7 scenes refused; the deploy guard now excludes tool caches, 9dcfded631).
+  Write ledger notes, and make every other publish, from a scratch clone during a visit, and never deploy a tool cache.
 
 More traps for this section: [references/traps.md](references/traps.md) § 8. After deploying.
 
