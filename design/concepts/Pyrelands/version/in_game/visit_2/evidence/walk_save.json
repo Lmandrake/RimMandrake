@@ -1,0 +1,254 @@
+{
+ "name": "PYRELANDS_0.3.0_VISIT2_WALK_SIGNED",
+ "windows": [
+  [
+   176,
+   20
+  ],
+  [
+   80,
+   32
+  ],
+  [
+   164,
+   52
+  ],
+  [
+   204,
+   52
+  ],
+  [
+   36,
+   56
+  ],
+  [
+   80,
+   80
+  ],
+  [
+   124,
+   80
+  ],
+  [
+   224,
+   84
+  ],
+  [
+   168,
+   96
+  ],
+  [
+   64,
+   112
+  ]
+ ],
+ "front": 32,
+ "spark": 1,
+ "ash": [
+  "24",
+  "24",
+  "24"
+ ],
+ "advance": null,
+ "labels": {
+  "1": "changed since your last look",
+  "2": "changed since your last look",
+  "3": "changed since your last look",
+  "4": null,
+  "4a": null,
+  "6": "changed since your last look",
+  "7": "changed since your last look",
+  "5": "changed since your last look"
+ },
+ "label_why": [],
+ "notes": [],
+ "signs_placed": 8,
+ "signs_refused": [],
+ "shots": [
+  [
+   "1",
+   "burn front",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_1_burn_front.png"
+  ],
+  [
+   "2",
+   "creatures",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_2_creatures.png"
+  ],
+  [
+   "3",
+   "scorch-fruit",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_3_scorch-fruit.png"
+  ],
+  [
+   "4",
+   "roofed grass START",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_4_roofed_grass_START.png"
+  ],
+  [
+   "4",
+   "roofed grass AFTER",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_4_roofed_grass_AFTER.png"
+  ],
+  [
+   "6",
+   "one spark",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_6_one_spark.png"
+  ],
+  [
+   "7",
+   "grass under ash",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_7_grass_under_ash.png"
+  ],
+  [
+   "5",
+   "charred ruin",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit2_walk\\station_5_charred_ruin.png"
+  ]
+ ],
+ "pens": {
+  "ok": false,
+  "why": "COULD NOT STAGE: no free 86x52 block away from the stations",
+  "rows": [],
+  "not_loaded": []
+ },
+ "storyteller": {
+  "storytellerDef": "Cassandra",
+  "difficultyDef": "Peaceful",
+  "threatScale": 0.1
+ },
+ "save": {
+  "ok": true,
+  "new": [
+   "PYRELANDS_0.3.0_VISIT2_WALK_SIGNED.rws"
+  ],
+  "changed": [],
+  "gone": [],
+  "name": "PYRELANDS_0.3.0_VISIT2_WALK_SIGNED",
+  "tool": true,
+  "signs": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\JawaBenchReviewSigns\\PYRELANDS_0.3.0_VISIT2_WALK_SIGNED.txt"
+ },
+ "look_record": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS.det\\design\\concepts\\Pyrelands\\look_cells\\PYRELANDS_0.3.0_VISIT2_WALK_SIGNED.json",
+ "stations": [
+  [
+   "1",
+   "burn front",
+   [
+    186,
+    37
+   ],
+   [
+    176,
+    20,
+    20,
+    16
+   ]
+  ],
+  [
+   "2",
+   "creatures",
+   [
+    90,
+    49
+   ],
+   [
+    80,
+    32,
+    20,
+    16
+   ]
+  ],
+  [
+   "3",
+   "scorch-fruit",
+   [
+    174,
+    64
+   ],
+   [
+    168,
+    54,
+    12,
+    12
+   ]
+  ],
+  [
+   "4",
+   "roofed grass START",
+   [
+    207,
+    64
+   ],
+   [
+    204,
+    55,
+    13,
+    9
+   ]
+  ],
+  [
+   "4",
+   "roofed grass AFTER",
+   [
+    221,
+    64
+   ],
+   [
+    217,
+    55,
+    8,
+    9
+   ]
+  ],
+  [
+   "6",
+   "one spark",
+   [
+    46,
+    73
+   ],
+   [
+    36,
+    56,
+    20,
+    16
+   ]
+  ],
+  [
+   "7",
+   "grass under ash",
+   [
+    90,
+    93
+   ],
+   [
+    80,
+    83,
+    21,
+    9
+   ]
+  ],
+  [
+   "5",
+   "charred ruin",
+   [
+    195,
+    81
+   ],
+   [
+    187,
+    69,
+    16,
+    12
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "colonists": [
+  "Human69531",
+  "Human69535",
+  "Human69538"
+ ],
+ "colonyTile": 21430,
+ "food": {
+  "colonists": [
+   "Human69531",
+   "Human69535",
+   "Human69538"
+  ],
+  "packs": 108,
+  "stacks": 11
+ },
+ "mapId": 1,
+ "mapInfo": {
+  "mapBiome": "RM_Pyrelands",
+  "mapId": 1,
+  "outdoorTempNow": 50.509037,
+  "season": "PermanentSummer",
+  "tile": 83626
+ },
+ "named": [
+  83626
+ ],
+ "pick": {
+  "candidatesChecked": 1,
+  "centre": 83626,
+  "lat": 0.2762,
+  "long": 3.381,
+  "patch": [
+   83626,
+   83625,
+   39254,
+   65902,
+   39259,
+   83627,
+   7279,
+   83624,
+   16148,
+   83638,
+   83639,
+   65897,
+   65901,
+   4322,
+   95569,
+   95570,
+   39260,
+   83628,
+   83629
+  ],
+  "was": {
+   "biome": "AridShrubland",
+   "hilliness": "Flat",
+   "lat": 0.2762,
+   "long": 3.381,
+   "mutatorCount": 1,
+   "riverCount": 0,
+   "roadCount": 0,
+   "waterCovered": false
+  }
+ },
+ "quietMap": {
+  "arrivals": [],
+  "controls": [
+   {
+    "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+    "name": "threat_structures_cleared",
+    "readBack": {
+     "errors": [],
+     "kept": 0,
+     "removed": [],
+     "threatsAfter": 0
+    },
+    "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared"
+   },
+   {
+    "hides": "combat interactions with the mod's things",
+    "name": "hostiles_removed",
+    "readBack": {
+     "acted": 0,
+     "residue": []
+    },
+    "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)"
+   },
+   {
+    "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+    "name": "proximity_letters_sent",
+    "readBack": {
+     "letters": [],
+     "unsentAfter": 0
+    },
+    "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')"
+   }
+  ],
+  "events": [],
+  "keepDefs": [],
+  "notSuppressed": [
+   "active quests and their parts (never ended by default: ending a quest changes the world)",
+   "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+   "existing game conditions, map/world/game components and mod tickers",
+   "hives and other pawn-spawning structures, births, egg hatching, breeders",
+   "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+   "weather transitions, fires, existing hostile behaviour"
+  ],
+  "note": "enableStoryteller is not saved with the game: re-apply after any load",
+  "problems": [],
+  "profile": "quiet_site",
+  "row": "pyrelands_walk_base",
+  "suite": "isolated",
+  "topic": null,
+  "verify": null
+ },
+ "retiled": 19,
+ "retired": {
+  "colonists": 3,
+  "faction": "PlayerColony",
+  "retired": [
+   {
+    "hadMap": true,
+    "id": 108,
+    "label": "Colony",
+    "tile": 21430
+   }
+  ]
+ },
+ "save": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\NS_Pyrelands_site_1_417df172fdb5_v030walk.rws",
+ "saveName": "NS_Pyrelands_site_1_417df172fdb5_v030walk",
+ "tag": "v030walk",
+ "ticksGameNoon": 377500,
+ "why": "untuned walk base: build_site without isolate, reload or settle",
+ "world": {
+  "planetCoverage": 0.3,
+  "seedString": "district"
+ }
+}

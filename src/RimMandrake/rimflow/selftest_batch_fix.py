@@ -178,6 +178,27 @@ def t_a_later_early_row_counts_for_the_newest_visit():
             (f.get("to_run"), bare.get("to_run"), before["rows"], after["rows"], counts))
 
 
+
+def t_an_open_visits_newer_row_outranks_an_older_early_row():
+    """An early row stamped for a later visit is read after the open visit's own rows only when it was made after them.
+    Pyrelands, 2026-12-13: a Test Pilot sitting inside open visit 2 recorded sc_burn_line_walks UNMEASURED (HARNESS) at
+    2026-12-12 22:10 with before_visit 3 (visit 2's folder already held evidence); the visit 2 driver's PASS at
+    2026-12-13 17:02, on the repaired harness, was then read as older, and the exit refused the check. While the newest
+    visit is open, its rows and the later-stamped early rows are read in the order they were recorded (`at`)."""
+    root = tree(visits=2, rows1=[row("c1"), row("c2"), row("c3")])
+    put(root, C + "version/in_game/early_rows.jsonl", lines([
+        row("c1", "UNMEASURED", before_visit=3, at="2026-12-12T22:10:08-08:00", outcome="APPARATUS FAULT",
+            **{"class": "HARNESS"}),
+        row("c2", "FAIL", before_visit=3, at="2026-12-13T18:00:00-08:00")]))
+    put(root, C + "version/in_game/visit_2/rows.jsonl", lines([
+        row("c1", at="2026-12-13T17:02:06-08:00", outcome="SUCCESS"),
+        row("c2", at="2026-12-13T17:03:00-08:00", outcome="SUCCESS")]))
+    got = {}
+    for n in (2, None):     # the exit reads visit 2; the UNRUN reader (unrun_owed) reads the latest visit (n None)
+        last = M.BM.carried_rows(root, MOD, n)
+        got[n] = {t: (last[t].get("verdict"), last[t].get("at")) for t in ("c1", "c2")}
+    return (all(g["c1"][0] == "PASS" and g["c2"][0] == "FAIL" for g in got.values()), got)
+
 def t_a_met_exit_waits_on_the_open_set():
     """Every check counted (exit met) with his early look unresolved: the version does not go on to his walk past his
     own findings; the batch fix comes first. With no open set the exit stays met."""
@@ -369,6 +390,7 @@ def main():
         t_an_owed_fresh_read_holds_only_the_pass_tag,
         t_an_unreadable_source_holds,
         t_a_later_early_row_counts_for_the_newest_visit,
+        t_an_open_visits_newer_row_outranks_an_older_early_row,
         t_a_met_exit_waits_on_the_open_set,
         t_dispatch_batch_fix_launches_no_visit,
         t_dispatch_exit_not_met_names_the_open_set,

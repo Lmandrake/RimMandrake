@@ -53,6 +53,7 @@ tiers: {name: [packageIds]}}); selftests use it, and every reading made with it 
 """
 import errno
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -1548,7 +1549,32 @@ def _visit_rows(root, mod, n, *, strict, have=None):
         if rows is None and strict:
             raise ValueError("visit_%d/rows.jsonl is there and cannot be read" % k)
         out += [(k, r) for r in rows or []]
+    on_disk = max(have + [0])
+    open_n = n if newest else (on_disk if n is None and on_disk else None)
+    if open_n and M.visit_open(root, mod, open_n):
+        out = _open_visit_in_time_order(out, open_n)
     return out
+
+
+def _at(r):
+    """-> a row's `at` as an aware datetime, or None when it has none or it does not parse."""
+    try:
+        t = datetime.datetime.fromisoformat(str(r.get("at")).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else None
+
+
+def _open_visit_in_time_order(out, n):
+    """The open visit n's own rows and the early rows stamped for a later visit, in the order they were recorded. A later
+    stamp says a row was made after visit n's driver wrote, but a driver that writes on after it makes the stamp's order
+    wrong (Pyrelands visit 2, 2026-12-13: a sitting's UNMEASURED of 12-12 22:10, stamped visit 3, outranked the driver's
+    PASS of 12-13 17:02). A row with no readable `at` leaves the old order (could not look: no reordering)."""
+    i = next((j for j, (k, r) in enumerate(out) if k > n or (k == n and not r.get("_early"))), len(out))
+    tail = out[i:]
+    if not tail or any(_at(r) is None for _k, r in tail):
+        return out
+    return out[:i] + sorted(tail, key=lambda kr: _at(kr[1]))
 
 
 def carried_rows(root, mod, n=None):

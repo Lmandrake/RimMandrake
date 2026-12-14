@@ -48,6 +48,10 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
 - **an-unreadable-source-holds.** A source that cannot be read holds the pass and is named.
 - **a-later-early-row-counts-for-the-newest-visit.** A row run early for a later visit counts for the newest visit,
   across versions and games.
+- **an-open-visits-newer-row-outranks-an-older-early-row.** While the newest visit is open, its own rows and the rows
+  run early for a later visit are read in the order they were recorded (`at`), for the visit's exit and for the latest
+  visit's reading alike: an early row made before the driver's newer row never outranks it. A row with no readable
+  `at` leaves the old order.
 - **a-met-exit-waits-on-the-open-set.** A met exit with an open set owes "fix", not the next stage.
 - **dispatch-batch-fix-launches-no-visit.** Owed "fix": Dispatch puts `batch_fix` and launches no live visit.
 - **a-look-fault-beside-a-live-driver-starts-the-fix.** While the visit's in-game driver is live and the open set
