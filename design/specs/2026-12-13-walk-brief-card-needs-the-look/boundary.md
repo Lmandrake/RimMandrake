@@ -10,8 +10,9 @@ its builder a day earlier. Cost: the card becomes a live act (one game for each 
 build that arrives (about 3.4 million weighted tokens for the nine stations of Gimme Some Slack).
 
 Code: `src/RimMandrake/rimflow/maturation.py` (`walk_look_build`, `walk_look_read`, the exit clause `walk_look`),
-`src/RimMandrake/rimflow/maturation_autonomy.py` (`walk_look_route`, the act `autowalklook`),
-`src/RimMandrake/rimflow/maturation_dispatch.py` (`walk_look_unit`, `walk_look_worker`, the command `walk-look-unit`),
+`src/RimMandrake/rimflow/maturation_autonomy.py` (`walk_look_route`, the act `autowalklook`, `walk_looks_first`),
+`src/RimMandrake/rimflow/maturation_dispatch.py` (`walk_look_unit`, `walk_look_state`, `walk_look_worker`, the commands
+`walk-look-unit`, `walk-look-start` and `walk-look-state`; the tick calls `walk_looks_first` before its launches),
 `src/RimMandrake/Utils/walk_stage.py` (`--keep-guard`). Tests: `src/RimMandrake/rimflow/selftest_walk_look_gate.py`
 (one `t_` test per promise below, with its name).
 
@@ -49,6 +50,20 @@ is named at the end of this section.
 - **the-tick-stages-and-looks-on-a-free-game.** At `pre_human` with the earlier cards complete, a readable config and no
   READY record on the build of now, the tick starts the walk-look unit on a free game (`maturation_dispatch.pick_game`):
   `walk_stage.py <Mod> --game <g> --keep-guard`, then it lands the record. While the unit runs the row is `live`.
+- **a-walk-look-may-take-a-stevedesktop-game.** The walk look's games are the visit's: this machine's `game_instances`
+  first, then `host_games` (SteveDesktop's), a host game whose machine the host work switch or the machine close refuses
+  given as `only` (`maturation_dispatch.host_switch_refusal`). On a SteveDesktop game the unit starts on that machine
+  (`walk-look-start` over its door, in its seat clone after `./sync`), and the tick reads the unit's state and result
+  there (`walk-look-state`). The record lands from there, so the tick reads it as it reads a record of this machine
+  (2026-12-13 8:08 PM PST: three walk looks waited 91 to 110 min for ArchBig or ArchSmall while Steve2 read FREE).
+- **the-unit-reaches-windows.** The unit gets a working WSL interop socket (`detached_helper.unit_interop`) and the
+  Windows dirs on its PATH (`detached_helper.unit_path`): `walk_stage.py` runs `python.exe` for each bridge phase, and the
+  tick's own service has neither (its PATH is `~/.local/bin:/usr/local/bin:/usr/bin:/bin`, read 2026-12-13).
+- **a-walk-look-takes-a-freed-game-first.** Before the tick starts its launches, each walk look it owes (`his_walk`
+  first) picks its game; a free game that this tick gave a row of a mod at an earlier stage goes to the walk look, and
+  that row reads `launch_wait` with the walk look named, so the next tick places it again (2026-12-13 7:52 PM PST: the
+  tick gave ArchBig to a LeaningScrub share at Stage 6 while three walk looks at `his_walk` waited). A game a running
+  unit holds is never taken, and two walk looks never pick one game.
 - **no-free-game-is-a-wait.** With no free game, or a unit whose game was taken before its lock (exit 75), the row
   reads `launch_wait` with each game's reason, and the next tick tries again: never `blocked`, `launch_failed`, `owner`
   or a spent try.
@@ -74,3 +89,7 @@ The unit end to end on a real game: `python3 src/RimMandrake/rimflow/maturation_
 <ArchBig|ArchSmall> --seat BENCH --unit <name>` stages the walk, runs the judge, lands
 `version/walk_brief/walk_look_arrival_<N>.json` and leaves the launch guard on; `walk_stage.py <Mod> --game <g>
 --keep-guard` alone shows the READY line with `guard kept on`.
+On a SteveDesktop game, the start that the tick runs there over its door: `ssh mandrake@stevedesktop-wsl 'cd ~/rm/bench &&
+./sync && python3 src/RimMandrake/rimflow/maturation_dispatch.py walk-look-start <Mod> --game Steve2 --seat BENCH'`; the
+tick then reads `walk-look-state <Mod> --unit <unit>` there. The tiles and `walk_look.md` stay on that machine (the
+record's `captures` and `game` name it).

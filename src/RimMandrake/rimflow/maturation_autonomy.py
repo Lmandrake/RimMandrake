@@ -2260,14 +2260,75 @@ def _walk_look_held(st, rows, mod):
     return held
 
 
-def walk_look_launch(cfg, st, rows, row, now, fx=None):
-    """The act autowalklook: a free game (maturation_dispatch.pick_game), then the walk-look unit on it. No free game,
-    or a start that failed for a cause that ends by itself, is a wait that books nothing: the next tick tries again."""
+def walk_look_games(cfg):
+    """-> (cfg with the walk look's games, {game: why not} or None): a visit's placement (maturation_dispatch.hand_place):
+    this machine's game_instances first, then host_games (SteveDesktop's), a host game whose machine the host work switch
+    or the machine close refuses given as `only`."""
     import maturation_dispatch as MD
+    games = list(cfg.get("game_instances") or ["a"])
+    games += [g for g in MD.host_games(cfg) if g not in games]
+    only = {g: w for g, w in ((g, MD.host_switch_refusal(g)) for g in games) if w}
+    return dict(cfg, game_instances=games), only or None
+
+
+def _stage_rank(stage):
+    return M.WORDS.index(stage) if stage in M.WORDS else None
+
+
+def walk_looks_first(cfg, st, rows, launches, fx=None):
+    """A walk look takes a freed game before a mod at an earlier stage: before the tick's launches, each walk look owed
+    (his_walk first) picks its game (walk_look_pick, which walk_look_launch then starts on). A game this tick gave a row
+    of a mod at an earlier stage is free to the look; that row then reads launch_wait, the look named, and leaves the
+    launches, so the next tick places it again (2026-12-13 7:52 PM PST: the tick gave ArchBig to a LeaningScrub share at
+    Stage 6 while three walk looks at his_walk waited). A game a running unit holds is never taken, and two walk looks
+    never pick one game. -> launches."""
+    import maturation_dispatch as MD
+    import game_names as GN
+    fx = fx or {}
+    looks = sorted((r for r in rows if r.get("aut") == "autowalklook" and r["mod"] in launches),
+                   key=lambda r: r.get("stage") != "his_walk")
+    if not looks:
+        return launches
+    gcfg, only = walk_look_games(cfg)
+    picked = {}
+    for row in looks:
+        mod, rank = row["mod"], _stage_rank(row.get("stage"))
+        bump = {r["game"]: r for r in rows if rank is not None and r.get("mod") != mod and r.get("game")
+                and r.get("decision") in LAUNCH and r["mod"] in launches and r.get("aut") != "autowalklook"
+                and _stage_rank(r.get("stage")) is not None and _stage_rank(r.get("stage")) < rank}
+        ids = {id(r) for r in bump.values()}
+        held = _walk_look_held(st, [r for r in rows if id(r) not in ids], mod)
+        for g, m in picked.items():
+            held.setdefault(g, "(this tick: %s's walk look)" % m)
+        game, whys = (fx.get("pick_game") or MD.pick_game)(gcfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
+                                                           held=held, only=only)
+        row["walk_look_pick"] = (game, whys)
+        if not game:
+            continue
+        picked[game] = mod
+        r2 = bump.get(game)
+        if r2 is not None:
+            launches = [m for m in launches if m != r2["mod"]]
+            r2.update(decision="launch_wait", aut=None, waits_on="%s's walk look on %s" % (mod, GN.show(game)),
+                      why="%s goes first to %s's walk look (a walk look takes a freed game before a mod at an earlier "
+                          "stage); the next tick places this again; it was: %s" % (GN.show(game), mod, r2.get("why")))
+    return launches
+
+
+def walk_look_launch(cfg, st, rows, row, now, fx=None):
+    """The act autowalklook: a free game (its walk_looks_first pick, else maturation_dispatch.pick_game over
+    walk_look_games), then the walk-look unit on it, on the game's own machine. No free game, or a start that failed for
+    a cause that ends by itself, is a wait that books nothing: the next tick tries again."""
+    import maturation_dispatch as MD
+    import game_names as GN
     fx = fx or {}
     mod, s, key = row["mod"], st["mods"][row["mod"]], row["steward_key"]
-    game, whys = (fx.get("pick_game") or MD.pick_game)(cfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
-                                                       held=_walk_look_held(st, rows, mod))
+    pick = row.pop("walk_look_pick", None)
+    if pick is None:
+        gcfg, only = walk_look_games(cfg)
+        pick = (fx.get("pick_game") or MD.pick_game)(gcfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
+                                                     held=_walk_look_held(st, rows, mod), only=only)
+    game, whys = pick
     if not game:
         row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (
             mod, "; ".join(whys) or "no game is configured"))
@@ -2283,7 +2344,17 @@ def walk_look_launch(cfg, st, rows, row, now, fx=None):
     if unit:
         s["walk_look_unit"] = {"unit": unit, "game": game, "key": key, "at": now}
     row.update(decision="live" if unit else "launch_failed", aut=None, waits_on=unit, game=game,
-               why="the pipeline stages %s's walk and a fresh judge looks: %s" % (mod, text))
+               why="the pipeline stages %s's walk on %s and a fresh judge looks: %s" % (mod, GN.show(game), text))
+
+
+def _walk_look_state(mod, unit, game, fx):
+    """-> (running: True, False or None; the unit's result when it ended): the selftests' stand-ins (fx unit_active,
+    walk_look_result), else maturation_dispatch.walk_look_state on the machine of the unit's game."""
+    import maturation_dispatch as MD
+    if "unit_active" in fx or "walk_look_result" in fx:
+        active = (fx.get("unit_active") or MD.unit_active)(unit)
+        return active, ((fx.get("walk_look_result") or MD.walk_look_result)(mod) if active is False else None)
+    return (fx.get("walk_look_state") or MD.walk_look_state)(mod, unit, game)
 
 
 def _walk_look_unit_holds(row, s, root, fx):
@@ -2291,17 +2362,17 @@ def _walk_look_unit_holds(row, s, root, fx):
     unit landed a record this tree does not hold yet, or when its game was taken before its lock (a wait: the entry is
     dropped, so the next tick tries again). An ended unit's failure or COULD NOT LOOK is written on its entry, which the
     act's one-try rule then reads; False when the act is to be tried or read as tried."""
-    import maturation_dispatch as MD
     wu = s.get("walk_look_unit")
     if not isinstance(wu, dict) or not wu.get("unit"):
         return False
     unit = wu["unit"]
     if not wu.get("ended"):
-        if (fx.get("unit_active") or MD.unit_active)(unit) is not False:
-            row.update(decision="live", aut=None, waits_on="%s (the walk look on %s)" % (unit, wu.get("game")),
+        active, got = _walk_look_state(row["mod"], unit, wu.get("game"), fx)
+        if active is not False:
+            import game_names as GN
+            row.update(decision="live", aut=None, waits_on="%s (the walk look on %s)" % (unit, GN.show(wu.get("game"))),
                        why="the walk-look unit %s stages %s's walk and a fresh judge looks" % (unit, row["mod"]))
             return True
-        got = (fx.get("walk_look_result") or MD.walk_look_result)(row["mod"])
         res = got if isinstance(got, dict) and got.get("unit") == unit else {
             "state": "fail", "text": "the walk-look unit %s ended and left no result" % unit}
         wu.update(ended=True, result=res)

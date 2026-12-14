@@ -536,7 +536,7 @@ def t_the_stager_prints_ready_only_after_the_look():
         ):
             out = io.StringIO()
             with (
-                patch.dict(os.environ, env),
+                patch.dict(os.environ, dict(env, RM_HOST="archmagi")),   # game a reads ArchBig on any machine
                 patch.object(game_lock, "check_game", return_value="a"),
                 patch.object(game_lock, "run", side_effect=AssertionError("offline test must not take the game lock")),
                 patch.object(WS, "load_config", return_value=cfg),

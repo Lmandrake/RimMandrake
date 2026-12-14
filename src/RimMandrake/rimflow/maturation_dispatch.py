@@ -4817,13 +4817,20 @@ def walk_look_result(mod):
     return r if isinstance(r, dict) else None
 
 
-def walk_look_unit(mod, game, seat="BENCH", now=None):
-    """Start `maturation_dispatch.py walk-look-unit MOD --game G` as its own transient user unit. -> (rc, text, unit)."""
+def walk_look_unit(mod, game, seat="BENCH", now=None, runner=subprocess.run):
+    """Start `maturation_dispatch.py walk-look-unit MOD --game G` as its own transient user unit. -> (rc, text, unit).
+    Another machine's game (Steve2 read on Archmagi): the unit starts on that machine (walk_look_remote_start), whose
+    stager drives its own game. The unit gets a working WSL interop socket and the Windows dirs on its PATH: walk_stage.py
+    runs python.exe for each bridge phase, and the tick's service has neither."""
+    if _GN.elsewhere(game):
+        return walk_look_remote_start(mod, game, seat, runner=runner)
     unit = "rm-walk-look-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
     log = os.path.join(walk_look_dir(), "%s.log" % mod)
+    soc = DH.unit_interop()
     argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % WALK_LOOK_MAX_S, "-p", "Nice=10",
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
-            "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
+            "--setenv", "PATH=" + DH.unit_path(os.environ.get("PATH", "/usr/bin:/bin"), sys.executable),
+            *(["--setenv", "WSL_INTEROP=" + soc] if soc else []), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
             "--", sys.executable, os.path.abspath(__file__), "walk-look-unit", mod, "--game", game, "--seat", seat,
             "--unit", unit]
     import control as C     # the one admission point (control.py)
@@ -4836,6 +4843,60 @@ def walk_look_unit(mod, game, seat="BENCH", now=None):
         return r.returncode, "systemd-run exit %d: %s" % (r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()), None
     return 0, "STARTED %s: walk_stage.py %s --game %s --keep-guard, then its look record landed (log %s)" % (
         unit, mod, _GN.show(game), log), unit
+
+
+def _remote_json(game, cmd, runner, sync=False):
+    """-> (the last JSON line that `cmd` printed in the seat clone of game's machine, as a dict, or None; the text). The
+    command runs over the machine's door (run_host); sync: after `./sync` (run_host.in_bench), as a remote launch does."""
+    import run_host
+    far = _GN.elsewhere(game)
+    target = run_host.door(far[0]) if far else None
+    if not target:
+        return None, "no door to the machine of %s (run_host.HOSTS)" % _GN.show(game)
+    line = run_host.in_bench(cmd) if sync else "cd %s && %s" % (run_host.BENCH, cmd)
+    try:
+        r = runner(run_host._ssh(target, line), capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                   timeout=1800)  # budget: class=call
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "%s over %s: %s: %s" % (_GN.show(game), target, type(e).__name__, e)
+    text = ((r.stdout or "") + (r.stderr or "")).strip()
+    for ln in reversed((r.stdout or "").splitlines()):
+        if ln.strip().startswith("{"):
+            try:
+                got = json.loads(ln)
+            except ValueError:
+                continue
+            if isinstance(got, dict):
+                return got, text
+    return None, "exit %s over %s: %s" % (r.returncode, target, " | ".join(text.splitlines()[-3:]) or "no output")
+
+
+def walk_look_remote_start(mod, game, seat="BENCH", runner=subprocess.run):
+    """The walk-look unit of another machine's game, started there: `walk-look-start` in its seat clone after `./sync`.
+    -> (rc, text, unit); a start that printed nothing readable is a failure that names what it printed."""
+    import run_host
+    got, text = _remote_json(game, "python3 src/RimMandrake/rimflow/maturation_dispatch.py walk-look-start %s --game %s "
+                             "--seat %s" % (shlex.quote(mod), shlex.quote(_GN.show(game)), shlex.quote(seat)), runner,
+                             sync=True)
+    host = run_host.NAMES.get(_GN.elsewhere(game)[0], "its machine")
+    if not got:
+        return 1, "%s: the walk-look start there printed no result: %s" % (host, text), None
+    rc, unit = int(got.get("rc") or 0), got.get("unit")
+    return (rc if rc or unit else 1), "%s: %s" % (host, got.get("text")), (unit if rc == 0 else None)
+
+
+def walk_look_state(mod, unit, game, runner=subprocess.run):
+    """-> (running: True, False or None when it could not look; the last result for mod or None) of a walk-look unit,
+    read on the machine of its game (`walk-look-state` there for another machine's game)."""
+    if not _GN.elsewhere(game):
+        active = unit_active(unit)
+        return active, (walk_look_result(mod) if active is False else None)
+    got, _text = _remote_json(game, "python3 src/RimMandrake/rimflow/maturation_dispatch.py walk-look-state %s --unit %s"
+                              % (shlex.quote(mod), shlex.quote(unit)), runner)
+    if not got or got.get("active") not in (True, False):
+        return None, None
+    res = got.get("result")
+    return got["active"], (res if isinstance(res, dict) else None)
 
 
 def walk_look_record(mod, n, rc, last, look, build, bwhy, sha, game, out, unit, at):
@@ -10775,6 +10836,9 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     for r in rows:      # a killed run's missing stop steps, before its retry (RIMMANDRAKE_RETRY_RUN_KILLED_BY_ACCOUNT_SWITCH_CYCLE_KEPT)
         if r.get("reap"):
             r["why"] += "; " + ((fx.get("reap") or reap_run)(r["reap"]) if apply else "would reap %s" % r["reap"])
+    # a walk look takes a freed game before a mod at an earlier stage (design/specs/2026-12-13-walk-brief-card-needs-the-
+    # look/boundary.md, a-walk-look-takes-a-freed-game-first): its pick is made before any launch of this tick
+    launches = AUT.walk_looks_first(cfg, st, rows, launches, fx)
     execute(root, cfg, st, rows, [m for m in launches if not _aut(rows, m)], now, fx)
     AUT.execute(root, cfg, st, rows, [m for m in launches if _aut(rows, m)], now, fx)
     if apply:
@@ -11278,6 +11342,16 @@ def main(argv=None):
     wu.add_argument("--game", required=True)
     wu.add_argument("--unit", required=True)
     wu.add_argument("--seat", default="BENCH")
+    ws = sub.add_parser("walk-look-start", help="start MOD's walk-look unit on this machine's game G; prints {rc, text, "
+                                                "unit} as one JSON line (the tick runs it here over the door for a game "
+                                                "of this machine)")
+    ws.add_argument("mod")
+    ws.add_argument("--game", required=True)
+    ws.add_argument("--seat", default="BENCH")
+    wq = sub.add_parser("walk-look-state", help="MOD's walk-look unit UNIT on this machine: prints {active, result} as one "
+                                                "JSON line (active true, false, or null when it could not look)")
+    wq.add_argument("mod")
+    wq.add_argument("--unit", required=True)
     pz = sub.add_parser("pause", help="pause the whole pipeline (or MOD): nothing starts until resume or --until; live "
                                       "runs finish unless --stop-live")
     pz.add_argument("mod", nargs="?", help="one mod only (default: every pipeline path)")
@@ -11344,6 +11418,14 @@ def main(argv=None):
         res = preflight_worker(o.mod, o.unit, seat=o.seat)
         print(json.dumps(res, indent=1))
         return 0 if res["state"] == "ok" else 1
+    if o.cmd == "walk-look-start":
+        rc, text, unit = walk_look_unit(o.mod, o.game, o.seat)
+        print(json.dumps({"rc": rc, "text": text, "unit": unit}))
+        return 0
+    if o.cmd == "walk-look-state":
+        active = unit_active(o.unit)
+        print(json.dumps({"active": active, "result": walk_look_result(o.mod) if active is False else None}))
+        return 0
     if o.cmd == "walk-look-unit":
         res = walk_look_worker(o.mod, o.game, o.unit, seat=o.seat)
         print(json.dumps(res, indent=1))

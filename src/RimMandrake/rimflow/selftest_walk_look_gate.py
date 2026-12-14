@@ -28,6 +28,7 @@ import maturation_dispatch as MD    # noqa: E402
 MOD, VER = "WalkGate", "0.1.0"
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="walk_look_gate_")
+os.environ["RM_HOST"] = "archmagi"     # the tick's machine: Steve1 and Steve2 are another machine's games here
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "dispatch")
 CONFIG = {"save": "WALK", "stations": [
     {"name": "the cord", "rect": [1, 1, 4, 4], "look": "one cord from the wall to the lamp",
@@ -198,7 +199,7 @@ def t_the_tick_stages_and_looks_on_a_free_game():
           row.get("aut") == "autowalklook" and row.get("steward_key", "").endswith(bn), row)
     st = {"mods": {MOD: {}}}
     picked = []
-    fx = {"pick_game": lambda cfg, bridge, purpose, held=None: (picked.append(held) or ("b", [])),
+    fx = {"pick_game": lambda cfg, bridge, purpose, held=None, only=None: (picked.append(held) or ("b", [])),
           "walk_look_unit": lambda mod, game, seat: (0, "STARTED rm-walk-look-x", "rm-walk-look-x")}
     A.walk_look_launch({}, st, [row, {"mod": "Other", "game": "a", "decision": "launch"}], row, 100, fx)
     s = st["mods"][MOD]
@@ -226,7 +227,7 @@ def t_no_free_game_is_a_wait():
     root = fixture("wait")
     row = route(root)
     st = {"mods": {MOD: {}}}
-    fx = {"pick_game": lambda cfg, bridge, purpose, held=None: (None, ["ArchBig: driven by rm-x", "ArchSmall: his hold"]),
+    fx = {"pick_game": lambda cfg, bridge, purpose, held=None, only=None: (None, ["ArchBig: driven by rm-x", "ArchSmall: his hold"]),
           "walk_look_unit": lambda *a: (_ for _ in ()).throw(AssertionError("no unit without a game"))}
     A.walk_look_launch({}, st, [row], row, 100, fx)
     check("no-free-game-is-a-wait: no free game reads launch_wait with each game's reason, nothing booked",
@@ -239,6 +240,127 @@ def t_no_free_game_is_a_wait():
         "unit": "u1", "state": "wait", "text": "the game was taken before the walk stager's lock"}})
     check("no-free-game-is-a-wait: a unit whose game was taken before its lock is a wait, its try not spent",
           held and r2.get("decision") == "launch_wait" and "k" not in s["steward"] and "walk_look_unit" not in s, (r2, s))
+
+
+class Ran:
+    """A subprocess.run stand-in: records argv, answers with one stdout and exit code."""
+
+    def __init__(self, out, rc=0):
+        self.out, self.rc, self.calls = out, rc, []
+
+    def __call__(self, argv, **kw):
+        self.calls.append(argv)
+        return subprocess.CompletedProcess(argv, self.rc, self.out, "")
+
+
+def t_a_walk_look_may_take_a_stevedesktop_game():
+    root = fixture("steve")
+    row = route(root)
+    st = {"mods": {MOD: {}}}
+    seen = []
+
+    def pick(cfg, bridge, purpose, held=None, only=None):
+        seen.append((list(cfg.get("game_instances") or []), dict(only or {})))
+        return "stevedesktop.b", ["ArchBig: driven by rm-x", "ArchSmall: driven by rm-y"]
+    cfg = {"game_instances": ["a", "b"], "host_games": ["stevedesktop", "stevedesktop.b"]}
+    with patch.object(MD, "host_switch_refusal", lambda g: "SteveDesktop is closed" if g == "stevedesktop" else None):
+        A.walk_look_launch(cfg, st, [row], row, 100, {"pick_game": pick, "walk_look_unit": lambda mod, game, seat: (
+            0, "SteveDesktop: STARTED rm-walk-look-walkgate-9", "rm-walk-look-walkgate-9")})
+    s = st["mods"][MOD]
+    check("a-walk-look-may-take-a-stevedesktop-game: the look picks over this machine's games, then host_games; a closed "
+          "host game is refused by name", seen == [(["a", "b", "stevedesktop", "stevedesktop.b"],
+                                                    {"stevedesktop": "SteveDesktop is closed"})], seen)
+    check("a-walk-look-may-take-a-stevedesktop-game: the unit on Steve2 is booked with its game",
+          row.get("decision") == "live" and s.get("walk_look_unit", {}).get("game") == "stevedesktop.b", (row, s))
+    import control as C
+    ran = Ran('STARTING\n{"rc": 0, "text": "STARTED rm-walk-look-walkgate-9: walk_stage.py", "unit": "rm-walk-look-walkgate-9"}\n')
+    with patch.object(C, "launch_unit", side_effect=AssertionError("a SteveDesktop game's unit starts there")):
+        rc, text, unit = MD.walk_look_unit(MOD, "stevedesktop.b", "BENCH", runner=ran)
+    cmd = " ".join(ran.calls[0]) if ran.calls else ""
+    check("a-walk-look-may-take-a-stevedesktop-game: its unit starts on SteveDesktop over its door, in the seat clone "
+          "after ./sync", rc == 0 and unit == "rm-walk-look-walkgate-9" and "mandrake@stevedesktop-wsl" in cmd
+          and "./sync" in cmd and "walk-look-start WalkGate --game Steve2 --seat BENCH" in cmd and "SteveDesktop" in text,
+          (rc, text, unit, cmd))
+    rc, text, unit = MD.walk_look_unit(MOD, "stevedesktop.b", "BENCH", runner=Ran("COULD NOT LAUNCH: the host's seat "
+                                                                                    "clone could not sync\n", rc=75))
+    check("a-walk-look-may-take-a-stevedesktop-game: a start that failed there names why and starts nothing",
+          rc != 0 and unit is None and "could not sync" in text, (rc, text, unit))
+    res = {"mod": MOD, "unit": "rm-walk-look-walkgate-9", "state": "ok", "sha": "abc1234", "look": "READY", "text": "x"}
+    ran = Ran(json.dumps({"active": False, "result": res}) + "\n")
+    got = MD.walk_look_state(MOD, "rm-walk-look-walkgate-9", "stevedesktop.b", runner=ran)
+    check("a-walk-look-may-take-a-stevedesktop-game: the tick reads its unit and result on SteveDesktop",
+          got == (False, res) and "walk-look-state WalkGate --unit rm-walk-look-walkgate-9" in " ".join(ran.calls[0]),
+          (got, ran.calls))
+    got = MD.walk_look_state(MOD, "u", "stevedesktop.b", runner=Ran("", rc=255))
+    check("a-walk-look-may-take-a-stevedesktop-game: a state that cannot be read there is could not look, never ended",
+          got == (None, None), got)
+    seen = []
+    with patch.object(MD, "walk_look_state", lambda m, u, g: seen.append(g) or (False, res)):
+        r3 = {"mod": MOD, "aut": "autowalklook", "steward_key": "k"}
+        s3 = {"steward": {"k": {"unit": res["unit"], "failed": None, "tries": 1}},
+              "walk_look_unit": {"unit": res["unit"], "game": "stevedesktop.b", "key": "k"}}
+        held = A._walk_look_unit_holds(r3, s3, root, {"tree_holds": lambda r, sha: True})
+    check("a-walk-look-may-take-a-stevedesktop-game: an ended unit there is read as one here: its result booked",
+          not held and seen == ["stevedesktop.b"] and "walk_look_unit" not in s3 and s3["steward"]["k"]["landed"] == "x"
+          and not s3["steward"]["k"]["failed"], (held, seen, s3))
+    out = io.StringIO()
+    with patch.object(MD, "walk_look_unit", lambda mod, game, seat: (0, "STARTED u7", "u7")), \
+            contextlib.redirect_stdout(out):
+        rc = MD.main(["walk-look-start", MOD, "--game", "Steve2", "--seat", "BENCH"])
+    line = [x for x in out.getvalue().splitlines() if x.startswith("{")]
+    check("a-walk-look-may-take-a-stevedesktop-game: walk-look-start prints the start as one JSON line",
+          rc == 0 and line and json.loads(line[-1]) == {"rc": 0, "text": "STARTED u7", "unit": "u7"}, out.getvalue())
+    out = io.StringIO()
+    with patch.object(MD, "unit_active", lambda u: False), patch.object(MD, "walk_look_result", lambda m: res), \
+            contextlib.redirect_stdout(out):
+        rc = MD.main(["walk-look-state", MOD, "--unit", "u7"])
+    line = [x for x in out.getvalue().splitlines() if x.startswith("{")]
+    check("a-walk-look-may-take-a-stevedesktop-game: walk-look-state prints the unit's state and result as one JSON line",
+          rc == 0 and line and json.loads(line[-1]) == {"active": False, "result": res}, out.getvalue())
+
+
+def t_the_unit_reaches_windows():
+    import control as C
+    import detached_helper as DH
+    fake = Launched()
+    with patch.object(C, "launch_unit", fake), patch.object(DH, "unit_interop", lambda: "/run/WSL/9_interop"), \
+            patch.object(DH, "unit_path", lambda base, exe: "/usr/bin:/mnt/c/Users/x/AppData/Local/Microsoft/WindowsApps"):
+        rc, text, unit = MD.walk_look_unit(MOD, "b", "BENCH", now=6)
+    argv = fake.calls[0][0] if fake.calls else []
+    check("the-unit-reaches-windows: the unit gets a working interop socket and the Windows dirs on its PATH",
+          rc == 0 and "WSL_INTEROP=/run/WSL/9_interop" in argv
+          and "PATH=/usr/bin:/mnt/c/Users/x/AppData/Local/Microsoft/WindowsApps" in argv, argv)
+
+
+def t_a_walk_look_takes_a_freed_game_first():
+    def first_free(cfg, bridge, purpose, held=None, only=None):
+        for g in cfg.get("game_instances") or []:
+            if g not in (held or {}) and g not in (only or {}):
+                return g, []
+        return None, ["every game: %s" % sorted(held or {})]
+    look1 = {"mod": "Ignition", "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "k1"}
+    look2 = {"mod": "FlowWorks", "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "k2"}
+    share = {"mod": "LeaningScrub", "stage": "in_game", "decision": "launch", "game": "a", "why": "a share"}
+    later = {"mod": "Other", "stage": "his_walk", "decision": "launch", "game": "b", "why": "a deploy at his walk"}
+    rows = [share, later, look1, look2]     # the advancing list's order: Ignition first
+    st = {"mods": {"Ignition": {}, "FlowWorks": {}, "LeaningScrub": {}, "Other": {},
+                   "Busy": {"walk_look_unit": {"unit": "rm-walk-look-busy-1", "game": "c"}}}}
+    cfg = {"game_instances": ["a", "b", "c"]}
+    launches = A.walk_looks_first(cfg, st, rows, ["LeaningScrub", "Other", "FlowWorks", "Ignition"],
+                                  {"pick_game": first_free})
+    check("a-walk-look-takes-a-freed-game-first: a game this tick gave a mod at an earlier stage goes to the walk look; "
+          "that row waits a tick, the look named", look1.get("walk_look_pick", (None,))[0] == "a"
+          and share.get("decision") == "launch_wait" and "Ignition" in share.get("why", "")
+          and "LeaningScrub" not in launches, (look1, share, launches))
+    check("a-walk-look-takes-a-freed-game-first: a row at the same stage keeps its game; a running unit's game and the "
+          "first look's game are never picked again", later.get("decision") == "launch" and "Other" in launches
+          and look2.get("walk_look_pick", ("x",))[0] is None, (later, look2))
+    st["mods"]["Ignition"] = {}
+    A.walk_look_launch(cfg, st, rows, look1, 100, {
+        "pick_game": lambda *a, **k: (_ for _ in ()).throw(AssertionError("the pick was made")),
+        "walk_look_unit": lambda mod, game, seat: (0, "STARTED u1", "u1")})
+    check("a-walk-look-takes-a-freed-game-first: the look starts on the game it was given, read once",
+          look1.get("decision") == "live" and st["mods"]["Ignition"].get("walk_look_unit", {}).get("game") == "a", look1)
 
 
 def t_a_not_ready_look_sends_its_faults_to_the_builder():
@@ -391,6 +513,7 @@ def t_the_pipeline_staging_keeps_the_guard():
 def main():
     tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_open_lines_refuse_nothing,
              t_no_walk_config_starts_its_build, t_the_tick_stages_and_looks_on_a_free_game, t_no_free_game_is_a_wait,
+             t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows, t_a_walk_look_takes_a_freed_game_first,
              t_a_not_ready_look_sends_its_faults_to_the_builder, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_the_pipeline_staging_keeps_the_guard)
