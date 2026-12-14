@@ -66,6 +66,12 @@ LIVE_COUNTDOWN = {SMALL: 300, BIG: 900}
 # a shell's throw lands in under 60 ticks and every fleck of the show is gone in 120 (scene_blast_show.py SETTLE 300);
 # the limits are 10 x that, and a station that does not reach its state is refused by name (exit 1)
 SETTLE = 400
+# budget: danger=Ignition blast smoke puffs from AFTER stations still drift as a faint grey haze at 890 ticks
+# (walk_look_arrival_2 run 2, station 2 t05_x26_z21.png: 12 Blast airPuffs at x=23..28 with peak 0.0236 > VisibleThreshold
+# 0.013); measured need: Ignition RM_BlastAftermathKernel (LingerSteps=10, AirStepTicks=60) + RM_PlumeKernel (keep=0.946,
+# DiluteFloor=0.0005) drops all puffs of a radius-2.9 HE blast to 0 at air step 43 (2580 ticks); 2700 ticks clears them
+SMOKE_SETTLE = 2700
+SMOKE_SETTLE_CHUNK = 900
 FLIGHT_MAX = 600
 LAUNCH_MAX = 40
 # budget: danger=a site where every try kills a colonist holds the build for ever; measured need: 3 deaths in 7 throws (walk
@@ -349,7 +355,7 @@ def main(argv):
         B.call("jawa/destroy_bulk", filter="nonColonists", dryRun=False)     # wild animals off the map: they would walk in
         B.call("jawa/incident_queue_clear")
         B.call("jawa/weather_set", weather="Clear", lockWeather=True)
-        SR.daylight(_RB(), ticks_after=2 * SETTLE + 200)
+        SR.daylight(_RB(), ticks_after=2 * SETTLE + SMOKE_SETTLE + 300)
         # the ground of every station: bare soil open to the sky, nothing on it (a crater is laid on soil; a scar on rock or
         # a floor is a scorch, scene_blast_show.py V_SCAR_KIND)
         area = (6, 6, 104, 120)
@@ -375,6 +381,13 @@ def main(argv):
         note("B2 AFTER", after)
         t_after = throw(THROW_Z["AFTER"], play_through=True)
         note("T2 AFTER", t_after)
+        # let Ignition's Blast smoke plumes from both AFTER blasts disperse completely before saving
+        rem = SMOKE_SETTLE
+        while rem > 0:
+            step = min(SMOKE_SETTLE_CHUNK, rem)
+            B.ticks(step)
+            rem -= step
+        note("AFTER smoke settled", SMOKE_SETTLE)
         # their START twins, nothing armed
         note("B2 START", show_site(SHOW_Z["START"], None))
         cs = colonist(THROW_X + THROW_DX, THROW_Z["START"])

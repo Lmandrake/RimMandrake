@@ -20,7 +20,7 @@
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/RM_KnockbackBlast/Crater</texPath>
+      <texPath>Things/Filth/RM_KnockbackBlast/CraterLarge</texPath>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>
@@ -48,7 +48,7 @@
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/RM_KnockbackBlast/Crater</texPath>
+      <texPath>Things/Filth/RM_KnockbackBlast/CraterLarge</texPath>
       <drawSize>5</drawSize>
     </graphicData>
     <statBases>
@@ -76,7 +76,7 @@
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/RM_KnockbackBlast/Crater</texPath>
+      <texPath>Things/Filth/RM_KnockbackBlast/CraterLarge</texPath>
       <drawSize>7</drawSize>
     </graphicData>
     <statBases>
@@ -104,7 +104,7 @@
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/RM_KnockbackBlast/Crater</texPath>
+      <texPath>Things/Filth/RM_KnockbackBlast/CraterLarge</texPath>
       <drawSize>10</drawSize>
     </graphicData>
     <statBases>

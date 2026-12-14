@@ -343,4 +343,59 @@ namespace RimMandrake.ExplosiveKnockback
             RM_Patch_PawnFlyer_KnockbackLanding.BreakCoverUnderLanding(__state);
         }
     }
+
+    /// <summary>Turns a thrown pawn and its flyer to face the cardinal throw direction (destCell - start) at takeoff.
+    /// PawnFlyer.MakeFlyer copies pawn.Rotation untouched, so a spawned colonist facing north flew east drawn from behind
+    /// (walk_look_arrival_2 run 2, station 5). Scoped to RM_PawnFlyer_Knockback so vanilla flyers are untouched.</summary>
+    [HarmonyPatch(typeof(PawnFlyer), nameof(PawnFlyer.MakeFlyer))]
+    public static class RM_Patch_PawnFlyer_KnockbackFacing
+    {
+        private static readonly AccessTools.FieldRef<PawnFlyer, Vector3> StartVec =
+            AccessTools.FieldRefAccess<PawnFlyer, Vector3>("startVec");
+
+        public static void Postfix(ThingDef flyingDef, Pawn pawn, IntVec3 destCell, PawnFlyer __result)
+        {
+            if (flyingDef != RM_KnockbackDefOf.RM_PawnFlyer_Knockback || __result == null || pawn == null)
+            {
+                return;
+            }
+            IntVec3 start = StartVec(__result).ToIntVec3();
+            int dx = destCell.x - start.x;
+            int dz = destCell.z - start.z;
+            if (dx == 0 && dz == 0)
+            {
+                return;
+            }
+            Rot4 facing = Mathf.Abs(dx) >= Mathf.Abs(dz)
+                ? (dx > 0 ? Rot4.East : Rot4.West)
+                : (dz > 0 ? Rot4.North : Rot4.South);
+            pawn.Rotation = facing;
+            __result.Rotation = facing;
+        }
+    }
+
+    /// <summary>Holds the throw facing while the pawn is airborne inside RM_PawnFlyer_Knockback so Pawn_RotationTracker
+    /// (e.g. drafted -> South) cannot overwrite it mid-flight or after reload.</summary>
+    [HarmonyPatch(typeof(Pawn_RotationTracker), nameof(Pawn_RotationTracker.UpdateRotation))]
+    public static class RM_Patch_RotationTracker_KnockbackHoldFacing
+    {
+        public static bool Prefix(Pawn ___pawn)
+        {
+            return !(___pawn?.ParentHolder is PawnFlyer flyer && flyer.def == RM_KnockbackDefOf.RM_PawnFlyer_Knockback);
+        }
+    }
+
+    /// <summary>Suppresses the airborne pawn's standing sun-shadow prism (Graphic_Shadow) while inside RM_PawnFlyer_Knockback.
+    /// PawnFlyer.DynamicDrawPhaseAt draws the pawn at the raised effectivePos (where pawn.Flying is false, so DrawShadowInternal
+    /// drew a standing Graphic_Shadow in mid-air) and PawnFlyer.DrawAt also draws SkyfallerShadowCircle at groundPos, stacking
+    /// into a long narrow vertical dark streak (walk_look_arrival_2 run 2, station 5). Skipping DrawShadowInternal leaves only
+    /// PawnFlyer's soft round ground shadow, matching vanilla PawnRenderer's own pawn.Flying branch.</summary>
+    [HarmonyPatch(typeof(PawnRenderer), "DrawShadowInternal")]
+    public static class RM_Patch_PawnRenderer_KnockbackNoStandingShadow
+    {
+        public static bool Prefix(Pawn ___pawn)
+        {
+            return !(___pawn?.ParentHolder is PawnFlyer flyer && flyer.def == RM_KnockbackDefOf.RM_PawnFlyer_Knockback);
+        }
+    }
 }

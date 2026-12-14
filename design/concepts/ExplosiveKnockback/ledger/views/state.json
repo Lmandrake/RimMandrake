@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "632bfa561299c3726dcca7f273cf015b385c13121432d2fcd76e07ab99458146",
+  "body_sha256": "30e039c62bbf74e26eb8428070bd8b3984facc2948a715525e612c58827b2bf7",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -38,6 +38,7 @@
    "HOLDER.run-1797187506": 5220,
    "HOLDER.run-1797221847": 3980,
    "HOLDER.run-1797230317": 1074,
+   "HOLDER.run-1797238260": 1197,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -797,11 +798,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797230317",
-   "done": "walk_look_arrival_2 fixes: 1024px CraterLarge_1..3 for 14/20Wide scars; walk_build THROW_DX=1 + mid-arc step; walk_stage.json silent countdown, ash/crater wording, save bump; walk_look BRIEF wooden signboards; filed judge-error & Ignition BombSuper items",
-   "next": "Dispatch tick runs next walk-look unit on the new build",
-   "ruled_out": "Faults 7,10,11,12,13 are vanilla Core art/UI/noon shadows; Faults 3,6 blotches around HE crater are Ignition Filth_Ash (21 tiles), not EK soot",
-   "ts": "2026-12-14T07:07:24Z"
+   "by": "HOLDER.run-1797238260",
+   "done": "walk_look_arrival_2 run 2 (6 faults): unified all 6 Crater_*Wide defs onto CraterLarge_1..3 (0 white sparks); walk_build SMOKE_SETTLE=2700 ticks clears Ignition Blast airPuffs; RM_PawnFlyerPatches faces throw dir, holds facing, skips mid-air Graphic_Shadow; rebuilt DLL+srchash; bumped walk_stage save",
+   "next": "Dispatch tick runs affected checks and next walk-look unit on the new build",
+   "ruled_out": "Fault 2 grey haze was 12 lingering Ignition Blast airPuffs (x=23..28, max_pk 0.0236 > 0.013 at 890 ticks); Fault 6 dark streak was mid-air Graphic_Shadow stacked over PawnFlyer SkyfallerShadowCircle",
+   "ts": "2026-12-14T09:25:50Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -997,7 +998,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 966,
+  "events": 968,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2636,7 +2637,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T08:52:19Z",
+   "last": "2026-12-14T09:25:50Z",
    "lease": "run-1797238260",
    "released": false,
    "token": 50
@@ -2698,6 +2699,7 @@
    "HOLDER.run-1797187506",
    "HOLDER.run-1797221847",
    "HOLDER.run-1797230317",
+   "HOLDER.run-1797238260",
    "JUDGE.judge-1794890427",
    "JUDGE.judge-1795437145",
    "JUDGE.judge-1795662842",

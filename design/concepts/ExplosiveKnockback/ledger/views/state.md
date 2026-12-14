@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":79000,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"HOLDER.run-1797169572":4618,"HOLDER.run-1797178606":1211,"HOLDER.run-1797187506":5220,"HOLDER.run-1797221847":3980,"HOLDER.run-1797230317":1074,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=8b499ae0304e6a1eb7cd4aee7963ae33cba9afa51f6b7d1c42d254552a662dad -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":79000,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"HOLDER.run-1797074301":1934,"HOLDER.run-1797148551":5362,"HOLDER.run-1797157120":1022,"HOLDER.run-1797169572":4618,"HOLDER.run-1797178606":1211,"HOLDER.run-1797187506":5220,"HOLDER.run-1797221847":3980,"HOLDER.run-1797230317":1074,"HOLDER.run-1797238260":1197,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=1c2ad8c5cc3241bbe68d944ffb5e65395f371d9c683add191ba8956fd7abb703 -->
 # ExplosiveKnockback — mod ledger packet
-version 0.3.0 · stage pre_human · 966 events in 39 shards · reducer 1
-holder lease run-1797238260, token 50, last active 2026-12-14T08:52:19Z
+version 0.3.0 · stage pre_human · 968 events in 40 shards · reducer 1
+holder lease run-1797238260, token 50, last active 2026-12-14T09:25:50Z
 holder session be5f754f-6cd8-46c9-8f26-a103aae3f163, context 499805 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797230317, 2026-12-14T07:07:24Z)
-- done: walk_look_arrival_2 fixes: 1024px CraterLarge_1..3 for 14/20Wide scars; walk_build THROW_DX=1 + mid-arc step; walk_stage.json silent countdown, ash/crater wording, save bump; walk_look BRIEF wooden signboards; filed judge-error & Ignition BombSuper items
-- next: Dispatch tick runs next walk-look unit on the new build
-- ruled out: Faults 7,10,11,12,13 are vanilla Core art/UI/noon shadows; Faults 3,6 blotches around HE crater are Ignition Filth_Ash (21 tiles), not EK soot
+## Last checkpoint (HOLDER.run-1797238260, 2026-12-14T09:25:50Z)
+- done: walk_look_arrival_2 run 2 (6 faults): unified all 6 Crater_*Wide defs onto CraterLarge_1..3 (0 white sparks); walk_build SMOKE_SETTLE=2700 ticks clears Ignition Blast airPuffs; RM_PawnFlyerPatches faces throw dir, holds facing, skips mid-air Graphic_Shadow; rebuilt DLL+srchash; bumped walk_stage save
+- next: Dispatch tick runs affected checks and next walk-look unit on the new build
+- ruled out: Fault 2 grey haze was 12 lingering Ignition Blast airPuffs (x=23..28, max_pk 0.0236 > 0.013 at 890 ticks); Fault 6 dark streak was mid-air Graphic_Shadow stacked over PawnFlyer SkyfallerShadowCircle
 
 ## Open findings (43)
 (claimed fixes, awaiting a judge, on one line each with the oldest 41 open findings, named without their 'finding:': `modledger.py show --mod ExplosiveKnockback finding:<NAME>`)
@@ -247,6 +247,6 @@ spend recorded: USD 178.61, 171672717 tokens
 - claimed fixes in brief: 2 on one line (name and sha), their claim, test and fix by `show`
 - open findings in brief: the oldest 41 on one line, their fix and accept by `modledger.py show --mod ExplosiveKnockback <subject>`
 - his answers and the bars' texts in brief (cut at 160 and 60 chars)
-- the full history: 966 events (views/history.md; never read whole)
+- the full history: 968 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T08:52:25Z.1797238345355672675 (modledger.py since --mod ExplosiveKnockback t=2026-12-14T08:52:25Z.1797238345355672675 prints what changed after this packet)
+cursor: t=2026-12-14T09:25:50Z.1797240350874839569 (modledger.py since --mod ExplosiveKnockback t=2026-12-14T09:25:50Z.1797240350874839569 prints what changed after this packet)

@@ -1,7 +1,7 @@
 {
   "mod": "ExplosiveKnockback",
   "why": "The walk of Explosive Knockback 0.3.0: one fresh quicktest map that src/RimMandrake/ExplosiveKnockback/walk_build.py builds on the release build of the small list (tier explosiveknockback_visit, which carries Ignition through RimMandrake: Baroque Biomes), with a station for each new or changed bar of 0.3.0 that his eye decides. blast_show_scales_with_damage and blast_smoke_and_soot_are_ignitions: a high-explosive shell beside an antigrain warhead, LIVE (countdowns that run when he presses play: the flash, fireball, shake and ripple last under 2 s and only a live blast shows them), AFTER and its START twin. blast_show_switches_off_clean: a sign, the Mod Settings screen is not on a map. landing_impact_survives_reload: a colonist thrown by a shell is in the air in this save and a second colonist stands where it comes down; the same throw played through before the save is its AFTER, with a START twin. On this list every blast carries impact factor 1, so the station shows a landing on a pawn across a reload; the zero-impact throw (a Kinetic Arms weapon, not on this list) is decided by T_LANDING_IMPACT_RELOAD_OFFLINE and sc_save_in_air. The 0.2.0 throw stations stand on the visit-4 walk save EK_V030_VISIT4_WALK_20261213 (21 stations, on ArchBig), unchanged in 0.3.0. No visit of 0.3.0 left a fault open (visit 4: strange_open 0). Rects are walk_build.py's on the quicktest's 250 x 250 map.",
-  "save": "EK_0.3.0_WALK_REBUILT_20261214",
+  "save": "EK_0.3.0_WALK_REBUILT_20261214_R2",
   "rebuild": {
     "why": "one fresh quicktest map, every station built by walk_build.py, which saves EK_0.3.0_WALK; the load step loads it back",
     "steps": [
