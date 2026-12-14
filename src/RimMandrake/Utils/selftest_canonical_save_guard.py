@@ -64,6 +64,24 @@ def t_a_document_it_cannot_read_is_not_an_empty_list():
         except CS.Unreadable:
             refused = True
         ok &= say(refused and not os.listdir(d), "an absent document is refused, and nothing is written")
+    with tempfile.TemporaryDirectory() as d:
+        doc = os.path.join(d, CS.DOC)
+        generated = os.path.join(d, CS.GENERATED)
+        os.makedirs(os.path.dirname(doc), exist_ok=True)
+        os.makedirs(os.path.dirname(generated), exist_ok=True)
+        with open(doc, "w", encoding="utf-8") as f:
+            f.write(cases["a path"])
+        saved = b"existing guard list\r\n"
+        with open(generated, "wb") as f:
+            f.write(saved)
+        try:
+            CS.write(d)
+            refused = False
+        except CS.Unreadable as e:
+            refused = CS.DOC in str(e)
+        with open(generated, "rb") as f:
+            ok &= say(refused and f.read() == saved,
+                      "a malformed document is refused by name and the existing list is preserved")
     return ok
 
 

@@ -63,6 +63,10 @@ namespace JawaBench.BridgeTools
             var owner = census.GetProperty("mods")[0];
             var loose = owner.GetProperty("top")[0];
             var unowned = census.GetProperty("other")[0];
+            Check(owner.GetProperty("packageId").GetString() == mod.PackageId &&
+                  loose.GetProperty("name").GetString() == "loose" &&
+                  unowned.GetProperty("name").GetString() == "unowned",
+                "the census reports the loose texture under its mod and the unowned texture under other");
             var buckets = census.GetProperty("buckets");
             Check(new[] { totals, owner, loose, unowned }.All(row =>
                     row.GetProperty("gpuBytes").ValueKind == JsonValueKind.Null &&

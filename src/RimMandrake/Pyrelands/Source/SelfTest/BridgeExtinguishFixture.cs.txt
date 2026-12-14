@@ -26,7 +26,9 @@ sealed class Map
     public Map thingGrid => this;
     public readonly (int x, int z) Size = (20, 20);
     // Model the reported failure: no Verse Fire remains, but Ignition still has state.
-    public List<object> ThingsListAtFast(IntVec3 cell) => new List<object>();
+    public Fire LiveFire;
+    public List<object> ThingsListAtFast(IntVec3 cell) =>
+        LiveFire != null && cell == new IntVec3(8, 0, 11) ? new List<object> { LiveFire } : new List<object>();
 }
 
 record struct IntVec3(int x, int y, int z);
@@ -57,9 +59,16 @@ static class DamageDefOf { public static readonly object Extinguish = new object
 record DamageInfo(object Def, float Amount);
 sealed class Fire
 {
-    public bool Destroyed => false;
-    public void TakeDamage(DamageInfo damage) => throw new InvalidOperationException();
-    public void Destroy() => throw new InvalidOperationException();
+    public bool Destroyed { get; private set; }
+    public bool TookExtinguishDamage { get; private set; }
+
+    public void TakeDamage(DamageInfo damage)
+    {
+        TookExtinguishDamage = ReferenceEquals(damage.Def, DamageDefOf.Extinguish) && damage.Amount > 0;
+        if (TookExtinguishDamage) Destroy();
+    }
+
+    public void Destroy() => Destroyed = true;
 }
 
 static partial class Bridge
@@ -106,6 +115,12 @@ static partial class Bridge
         }
         if (!cleared || front.Fires.ContainsKey(source) || !landed.SequenceEqual(new long[] { 2 }))
             throw new InvalidOperationException("MapFire failed to clear only the in-rect front and ember through landing");
+        map.LiveFire = new Fire();
+        dynamic liveResult = await MapFire(new IRimBridgeContext(), CancellationToken.None, "extinguish", "8,11,1,1");
+        if (!liveResult.success || liveResult.firesExtinguished != 1
+            || !map.LiveFire.TookExtinguishDamage || !map.LiveFire.Destroyed)
+            throw new InvalidOperationException("MapFire did not apply Extinguish damage to the live fire");
+
         Console.WriteLine("PASS: in-rect front and ember cleared through landing");
     }
 }

@@ -98,7 +98,8 @@ internal static class Program
         {
             await TestWaterDepthAlignedAndRestored(tmpDir);
             await TestNullCameraFailsCleanlyAndDisarms(tmpDir);
-            await TestMapChangeFailsCleanlyAndDoesNotWrite(tmpDir);
+            await TestMapChangeFailsCleanlyAndDoesNotWrite(tmpDir, afterEndOfFrame: false);
+            await TestMapChangeFailsCleanlyAndDoesNotWrite(tmpDir, afterEndOfFrame: true);
             await TestStaleTokenAfterEndOfFrameDoesNotWrite(tmpDir);
             await TestReadPixelsExceptionCleansUpTextureAndState(tmpDir);
         }
@@ -194,13 +195,20 @@ internal static class Program
         Check(PropBool(res2, "success"), "null camera: subsequent capture must not be blocked by artboardBusy, got " + PropStr(res2, "error"));
     }
 
-    private static async Task TestMapChangeFailsCleanlyAndDoesNotWrite(string tmpDir)
+    private static async Task TestMapChangeFailsCleanlyAndDoesNotWrite(string tmpDir, bool afterEndOfFrame)
     {
         ResetWorld(out _, out _, out _, out _);
-        string png = Path.Combine(tmpDir, "map_changed.png");
+        string phase = afterEndOfFrame ? "after_end_of_frame" : "before_end_of_frame";
+        string png = Path.Combine(tmpDir, $"map_changed_{phase}.png");
         var ctx = new FakeContext();
         Task<object> task = JawaBenchTerrainTools.ArtboardCapture(
             ctx, CancellationToken.None, x: 26, z: 136, w: 9, h: 9, ppc: 64, path: png, frames: 2, target: "frame");
+
+        if (afterEndOfFrame)
+        {
+            DriveToEndOfFrame(Find.CameraDriver, out bool hitEof);
+            Check(hitEof, "map change: coroutine must reach WaitForEndOfFrame");
+        }
 
         Find.CurrentMap = new Map();
         DriveToCompletion(Find.CameraDriver);

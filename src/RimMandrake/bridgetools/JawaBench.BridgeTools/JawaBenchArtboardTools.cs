@@ -655,6 +655,10 @@ namespace JawaBench.BridgeTools
                     {
                         result = Fail("capture token superseded before frame read.");
                     }
+                    else if (Find.CurrentMap != map)
+                    {
+                        result = Fail("the current map changed during the capture.");
+                    }
                     else
                     {
                         ft = new Texture2D(W, H, TextureFormat.RGB24, false);
