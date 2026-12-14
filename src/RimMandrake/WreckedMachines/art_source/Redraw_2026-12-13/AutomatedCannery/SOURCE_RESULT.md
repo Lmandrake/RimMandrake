@@ -1,0 +1,5 @@
+AutomatedCannery source art ready:16 native grade/facing PNGs, all16 existing validator checks pass, and all16 independently KEEP by Gemini4Neon. First read kept13, then a focused repair read kept the3 repaired targets: Wrecked west input-rail color, Kludged west extra fifth gear, Refurbished north extra top-center port. The other13 accepted hashes stayed unchanged. Both formal records are well-formed; the first refusal and final repair pass were submitted with no alarms/repair_due.
+
+Acceptance and actual hashes: ACCEPTED.json. Final human/play scale panels: review_32_r2.png and review_128_r2.png. Judge records: judge.json and focused_judge.json. Exact prompts/raw generations:23 each; outside absolute paths: OUTSIDE_OUTPUTS.md and outside_outputs.json. Initial bytes for repaired targets remain in before_repairs/ and all first-read bindings are sealed in first_read_bindings.json.
+
+No code, defs, Textures, gameplay checks or shared ledger changed. Root owns installation, texPath binding, publication and live facing-grid staging. Live game not seen.

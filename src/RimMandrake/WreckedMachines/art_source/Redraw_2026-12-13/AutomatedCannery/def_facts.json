@@ -1,0 +1,31 @@
+{
+  "subject": "VFEFactory_AutomatedCannery",
+  "kind": "thing",
+  "drawSize": [
+    4,
+    6
+  ],
+  "footprint": [
+    3,
+    5
+  ],
+  "north_south_canvas": [
+    512,
+    768
+  ],
+  "east_west_canvas": [
+    768,
+    512
+  ],
+  "east_west_drawSize": [
+    6,
+    4
+  ],
+  "east_west_footprint": [
+    5,
+    3
+  ],
+  "pixels_per_cell": 128,
+  "no_star_wars_canon": true,
+  "source_xml": "1.6/Mods/VanillaCookingExpanded/Defs/ThingDefs_Buildings/Buildings_Factories_VCE.xml"
+}

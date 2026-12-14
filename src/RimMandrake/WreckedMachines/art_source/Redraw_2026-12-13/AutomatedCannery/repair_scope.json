@@ -1,0 +1,19 @@
+{
+  "changed": [
+    "Wrecked_west.png",
+    "Kludged_west.png",
+    "Refurbished_north.png"
+  ],
+  "unchanged_keep_count": 13,
+  "unchanged_keeps_verified": true,
+  "first_judge_bundle": "e4da06ede613c7b05d0751a3d214eafc528b5f0d2b4281d8e02c41e7a3d7c402",
+  "retained_prechange_files": "before_repairs/",
+  "judge_submission": {
+    "ok": true,
+    "calibration": "CALIBRATED",
+    "counted": true,
+    "may_judge": true,
+    "alarms": [],
+    "repair_due": []
+  }
+}

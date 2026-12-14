@@ -1,0 +1,188 @@
+{
+  "key": "VFEFactory_AutomatedCannery",
+  "defName": "VFEFactory_AutomatedCannery",
+  "line": "cannery",
+  "short": "AutomatedCannery",
+  "tiers": [
+    "wrecked",
+    "kludged"
+  ],
+  "kind": "cannery: a rack of jars between two coiled spring columns, a round cutting disc at the front, a control panel, belts in and out",
+  "dead": "the jar rack is empty and broken, a spring column collapsed",
+  "alive": "the rack holds fresh jars and the collapsed spring column is replaced with a mismatched one",
+  "belts": true,
+  "canvas_scale": 1,
+  "owner": {
+    "packageId": "VanillaExpanded.VFEFactory",
+    "mod_dir": "3686924415"
+  },
+  "thingDef": {
+    "def_file": "1.6/Mods/VanillaCookingExpanded/Defs/ThingDefs_Buildings/Buildings_Factories_VCE.xml",
+    "label": "automated cannery",
+    "texPath": "Things/Building/Factories/AutomatedCannery/AutomatedCannery",
+    "graphicClass": "Graphic_Multi",
+    "drawSize": "(4,6)",
+    "size": "(3,5)",
+    "research": [
+      "VFE_ComplexFactories",
+      "VCE_Canning"
+    ],
+    "costList": {
+      "Steel": "270",
+      "ComponentIndustrial": "4"
+    }
+  },
+  "expected_files": [
+    "AutomatedCannery_north.png",
+    "AutomatedCannery_east.png",
+    "AutomatedCannery_south.png",
+    "AutomatedCannery_west.png"
+  ],
+  "facing_fallbacks": {},
+  "unfilled": [],
+  "other_layers": [],
+  "restored_present": [
+    "AutomatedCannery_north.png",
+    "AutomatedCannery_east.png",
+    "AutomatedCannery_south.png",
+    "AutomatedCannery_west.png"
+  ],
+  "measurements": {
+    "AutomatedCannery_north.png": {
+      "file": "AutomatedCannery_north.png",
+      "width": 512,
+      "height": 768,
+      "bbox": [
+        53,
+        46,
+        459,
+        716
+      ],
+      "bbox_wh": [
+        407,
+        671
+      ],
+      "opaque_px": 247259,
+      "semi_px": 1414,
+      "coverage_pct": 63.24,
+      "coloured_px": 34567,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.4,
+      "light_pct": 0.6,
+      "detached_px": 0,
+      "body_bbox": [
+        53,
+        46,
+        459,
+        716
+      ],
+      "body_bbox_wh": [
+        407,
+        671
+      ]
+    },
+    "AutomatedCannery_east.png": {
+      "file": "AutomatedCannery_east.png",
+      "width": 768,
+      "height": 512,
+      "bbox": [
+        52,
+        52,
+        701,
+        460
+      ],
+      "bbox_wh": [
+        650,
+        409
+      ],
+      "opaque_px": 245443,
+      "semi_px": 1674,
+      "coverage_pct": 62.85,
+      "coloured_px": 27942,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.5,
+      "light_pct": 0.7,
+      "detached_px": 0,
+      "body_bbox": [
+        52,
+        52,
+        701,
+        460
+      ],
+      "body_bbox_wh": [
+        650,
+        409
+      ]
+    },
+    "AutomatedCannery_south.png": {
+      "file": "AutomatedCannery_south.png",
+      "width": 512,
+      "height": 768,
+      "bbox": [
+        62,
+        52,
+        458,
+        701
+      ],
+      "bbox_wh": [
+        397,
+        650
+      ],
+      "opaque_px": 243327,
+      "semi_px": 1447,
+      "coverage_pct": 62.25,
+      "coloured_px": 34928,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.3,
+      "light_pct": 0.7,
+      "detached_px": 0,
+      "body_bbox": [
+        62,
+        52,
+        458,
+        701
+      ],
+      "body_bbox_wh": [
+        397,
+        650
+      ]
+    },
+    "AutomatedCannery_west.png": {
+      "file": "AutomatedCannery_west.png",
+      "width": 768,
+      "height": 512,
+      "bbox": [
+        68,
+        52,
+        715,
+        460
+      ],
+      "bbox_wh": [
+        648,
+        409
+      ],
+      "opaque_px": 244181,
+      "semi_px": 1919,
+      "coverage_pct": 62.59,
+      "coloured_px": 27618,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.4,
+      "light_pct": 0.7,
+      "detached_px": 0,
+      "body_bbox": [
+        68,
+        52,
+        715,
+        460
+      ],
+      "body_bbox_wh": [
+        648,
+        409
+      ]
+    }
+  }
+}

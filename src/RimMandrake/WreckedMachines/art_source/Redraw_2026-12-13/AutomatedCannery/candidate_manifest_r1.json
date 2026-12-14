@@ -1,0 +1,194 @@
+[
+  {
+    "grade": "Pristine",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+    "sha256": "54527c322547de095e4fa6199373f9054e3d850954979958f64c0023e9b425fc",
+    "pixel_sha256": "616ea34a928ec5310e5fcb11cdf5cee24e406b179e14e71fbcff193a5461c7ea",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Pristine",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_east.png",
+    "sha256": "f4dd4edaf59aeec2d58875666f7a9ab3d35ff78855c6e78b239ef5973cb8271e",
+    "pixel_sha256": "a6bbfa916045768dc3c290a04ac40265140518689b6822ea0d7f37f6b9eeae4f",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Pristine",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_north.png",
+    "sha256": "54dda3246504a08b718667d46077869b0862c1e4812bd9cb35cba83018bcf1a3",
+    "pixel_sha256": "7c7d5a777902eb4047393850b932722d28f85220900c92c691b19d6397666b52",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Pristine",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_west.png",
+    "sha256": "aeb06a7e61626fc35a08a2ca9343d115ff70c09bcadc94465c1e7e449b9fe146",
+    "pixel_sha256": "a6a83e6cf31e63c5f37b177e3a81bde0936b9c1cdd5f3a638c78cdc9c2fb2a42",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_south.png",
+    "sha256": "4e926bfcfc25e02438abc7d5298493ab1e21c8f9b360f5c68d6b7cfc43b2f9be",
+    "pixel_sha256": "cd9f28de714d298f1acfcd5e07f193c63b7c7bf28487d6dd033f3fef3c4fd29f",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_east.png",
+    "sha256": "e95495e13ddbc90fdb8bc2f1eed535dcb151daf4e777c2ff4766ef7e17a81fc2",
+    "pixel_sha256": "a4b5d599473f1f86ffa80ee3177b170635399b32408aad9f440abdc7196bebac",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_north.png",
+    "sha256": "818b7ea30e7972dfedbe4edc705b6a4ed44051c4610fd64400978b1786479f64",
+    "pixel_sha256": "23ccf7abc4934ddae77533f531551ef43d84ac319118b516cdb0c9413999c852",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_west.png",
+    "sha256": "4731f0919637b6d88313059e12658adc013083e4ef2476c059cb30f038fe8c2a",
+    "pixel_sha256": "faf526a3ffb5dca2ab8794dcfbad1569f9cb0878137f0945c4069851cf738a07",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Kludged",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png",
+    "sha256": "a36f8cbb54d04abf41ec428ce30b083ec5f18b8c2233a43e9d06b9b816a24955",
+    "pixel_sha256": "9b80cb4ce73548a46b7994f90aef47ead89e04de80ba436f8eab560def87ab28",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Kludged",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_east.png",
+    "sha256": "72b092d59cf3af4353020c7051d667da539d59599b7a9dea85239a1eb88fe599",
+    "pixel_sha256": "d8c652d67d94718f385e0503e82c8d275b781bf9ac9828c50cf112adafde7a20",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Kludged",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_north.png",
+    "sha256": "e0741c7e81b9ce072e79f0d3892332f67e814b2277212d3af9c4ee36a546687a",
+    "pixel_sha256": "619beeb0f42f0e0b9ead1ad756be848a125e2116c2d0ed2f035a898c38a04ee1",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Kludged",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_west.png",
+    "sha256": "0f8c0364e8278ecd0e5de873e797b3fa453175cc21f6eb55034b2d2b57db4761",
+    "pixel_sha256": "043facce2898ea8194d26006d3ff4225315e8f39c2015938c7152c5b2d564468",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png",
+    "sha256": "560b7f20965957a0ef04891b0259e2c7d8a6c7c6a50fccc4b2e780fe6aee282c",
+    "pixel_sha256": "45dc5d8f78cefb83c3177c117408e649755473850ad1bbd825e00a438dece617",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_east.png",
+    "sha256": "1b3c34241ce724019b8a81b4c47890325b9dfc42ea84a53eaeefc82c560520e2",
+    "pixel_sha256": "c4186ff9ec5a44a959084e6c404940514db2725e0f15bfafa18dc0ee6da71c5a",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_north.png",
+    "sha256": "be8d8b055a58b0097e8f98a2102a2d5ef741f37a1eb24e992a843f58e733f854",
+    "pixel_sha256": "721de6fbdf0fc95cc41f58ff4abbf9bd76c50c201ecd33717554d47613c7397f",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ]
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_west.png",
+    "sha256": "962250b72fffb1fef18c806ffcfbf7353032419101d227a35cef334162ee5b8c",
+    "pixel_sha256": "bb61737f8e92276406b7b80e474aaf23a14e439c6d3c2c5cc5920c0753c4973b",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+Pristine_west.png
+AutomatedCannery_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.6%   solid px 246,089
+  subject   648x409 at (68,52)  aspect 1.584
+  centroid  (384,256)
+  alpha mix clear 37.41% | fringe 0.00% | mid 0.48% | solid 62.10%
+  corners   [0, 0, 0, 0]
+  sha256    06768641387c1f72
+
+Pristine_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.7%   solid px 242,780
+  subject   648x408 at (68,47)  aspect 1.588
+  centroid  (382,257)
+  alpha mix clear 37.34% | fringe 0.92% | mid 0.52% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a6a83e6cf31e63c5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.92% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_south.png
+AutomatedCannery_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.2%   solid px 244,767
+  subject   397x650 at (62,52)  aspect 0.611
+  centroid  (256,384)
+  alpha mix clear 37.75% | fringe 0.00% | mid 0.36% | solid 61.88%
+  corners   [0, 0, 0, 0]
+  sha256    da6402b24d30ed57
+
+Wrecked_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  57.0%   solid px 224,257
+  subject   397x625 at (59,77)  aspect 0.635
+  centroid  (256,401)
+  alpha mix clear 40.44% | fringe 2.53% | mid 0.61% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    cd9f28de714d298f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.53% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_south.png
+AutomatedCannery_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.2%   solid px 244,767
+  subject   397x650 at (62,52)  aspect 0.611
+  centroid  (256,384)
+  alpha mix clear 37.75% | fringe 0.00% | mid 0.36% | solid 61.88%
+  corners   [0, 0, 0, 0]
+  sha256    da6402b24d30ed57
+
+Pristine_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.1%   solid px 244,267
+  subject   394x650 at (60,52)  aspect 0.606
+  centroid  (256,385)
+  alpha mix clear 37.11% | fringe 0.77% | mid 0.45% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    616ea34a928ec531
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.77% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_east.png
+AutomatedCannery_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.8%   solid px 247,109
+  subject   650x409 at (52,52)  aspect 1.589
+  centroid  (383,256)
+  alpha mix clear 37.15% | fringe 0.00% | mid 0.42% | solid 62.42%
+  corners   [0, 0, 0, 0]
+  sha256    06d3585ea104fee3
+
+Pristine_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  58.6%   solid px 230,335
+  subject   650x395 at (51,53)  aspect 1.646
+  centroid  (390,259)
+  alpha mix clear 40.52% | fringe 0.91% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a6bbfa916045768d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.91% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_north.png
+AutomatedCannery_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.2%   solid px 248,640
+  subject   407x671 at (53,46)  aspect 0.607
+  centroid  (255,378)
+  alpha mix clear 36.76% | fringe 0.01% | mid 0.34% | solid 62.88%
+  corners   [0, 0, 0, 0]
+  sha256    752e51f7821cb158
+
+Pristine_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.6%   solid px 246,298
+  subject   407x669 at (52,46)  aspect 0.608
+  centroid  (255,379)
+  alpha mix clear 36.05% | fringe 1.31% | mid 0.39% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    7c7d5a777902eb40
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.31% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

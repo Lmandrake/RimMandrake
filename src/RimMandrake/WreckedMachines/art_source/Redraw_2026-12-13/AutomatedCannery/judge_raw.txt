@@ -1,0 +1,350 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/design/RimMandrake/art_judge_brief.md@7be65984c756804a2fe9bb46fac3d350fbacfbed",
+  "subject": "VFEFactory_AutomatedCannery",
+  "verdicts": [
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA brushed-steel redraw with brass indexing disc on gear, two 3x3 can banks flanking central 5-can sealing spine, four horizontal sprockets, outer U-shaped can carrier track, cold unlit 4-button control pad, slotted motor housing, bottom-left and bottom-right amber input aprons pointing inward, and top green output conveyor pointing up; crisp metallic contrast at both 128 and 32 px/cell with clean alpha and no black outline.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Faithful painterly upgrade over donor art matching Smelter_Pristine_south_cold material language and cold/unlit discipline."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_east.png",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA genuine east view drawn from the consistent southern ~35-degree orthographic camera (southern rim of brass indexing disc, upright cans, southern gear pedestals and lower frame bevel visible); top-right and bottom-right amber input aprons point inward toward motor grille, left green output conveyor points left; cold unlit 4-button pad, four sprockets, two 3x3 can banks, clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Matches donor east geometry and footprint within 2 px."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_north.png",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA genuine north view in southern orthographic camera (southern cylindrical rim of upper indexing disc, upright cans, southern face of lower sealing cabinet); top-left and top-right amber input aprons point inward, bottom green output conveyor points down, plain recessed dark frame behind top motor grille; cold unlit 4-button pad, four sprockets, clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Clean genuine north view, not a 180-degree rotation."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_west.png",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA genuine west view in southern orthographic camera; top-left and bottom-left amber input aprons point inward toward left motor grille, right green output conveyor points right; four sprockets, two 3x3 can banks, central 4-can spine, cold unlit 4-button pad, clean alpha, matches donor west asymmetry and footprint.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Genuine redraw, not a rotated east/south copy."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_south.png",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA heavily rusted dead hulk with jagged holes showing clean transparency, cracked indexing disc with missing wedge, gutted sealing cabinet exposing dead wire tangle, bent empty can racks with two dented rusty stray cans, shattered lower-left sprocket, torn motor grille, bottom-left/bottom-right amber input aprons with amber rails and inward arrows, and top green output conveyor pointing up.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Strong silhouette contrast against brown ground at 32 px/cell; matches Smelter_Wrecked_south decay register."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_east.png",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA genuine east wrecked view in southern orthographic camera; top-right and bottom-right torn input aprons have weathered amber rails and amber inward arrows, left output has weathered green rails and green arrow pointing left; broken indexing disc, gutted cabinet with dead wires, four sprockets with bottom-left crushed, empty bent racks with two rusty cans, clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Matches Wrecked_south palette, decay, and scale."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_north.png",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA genuine north wrecked view in southern orthographic camera; top-left and top-right torn input aprons have weathered amber rails and amber inward arrows, bottom output has weathered green rails and green arrow pointing down; cracked indexing disc, gutted cabinet, four sprockets with bottom-right collapsed, bent empty racks with three stray cans, clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Consistent palette and genuine north perspective."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_west.png",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "REDO",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette.",
+      "seen": "768x512 RGBA genuine west wrecked view with right green output conveyor and amber inward triangles on top-left and bottom-left input aprons, but all four side trim rails flanking both left input aprons are painted weathered green (matching the green output rails on the right) rather than weathered amber/orange as on Wrecked_south, Wrecked_east, Wrecked_north, and donor AutomatedCannery_west.",
+      "notes": "Port color-coding bug contradicts the subject constraint of two amber input aprons and one green output and breaks cross-facing palette agreement (C2) against Wrecked_south/east/north. All other aspects (decay, perspective, footprint, alpha) are solid.",
+      "redo_brief": "Repaint all four side trim rails of the top-left and bottom-left input aprons on Wrecked_west.png from green to weathered cold amber/orange matching Wrecked_east.png while keeping green trim exclusively on the right output conveyor."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA obviously jury-rigged cannery built over corroded hulk: corrugated rusty sheet strapped with baling wire over exposed colored wires on the sealing cabinet, salvaged hex knob, wire-bound tracks and bent racks carrying crooked dented rusty cans, riveted iron wedges and bolted square teeth patching the indexing disc, crooked replacement gear shimmed on wooden blocks at lower-left sprocket (4 sprockets total), chain-strapped torn radiator over motor housing, bottom-left/right amber inputs inward, top green output up.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Clearly reads obviously wrong and barely working like Smelter_Kludged_south_cold. Minor note (non-blocking): top output chute lip sits 16 px higher than donor (y=36 vs 52) while main body aligns with the footprint."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_east.png",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA genuine east kludged view in southern orthographic camera; corrugated rusty patch strapped over exposed wires, crooked wooden-shimmed gear replacing bottom-left sprocket (4 sprockets total), scrap-patched indexing disc with bolted tooth blocks, wire-tied tracks and crooked cans, chain-patched torn input belts and radiator grille on right; top-right/bottom-right amber inputs inward, left green output left.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Strong obviously-wrong repair storytelling and exact footprint match."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_north.png",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA genuine north kludged view in southern orthographic camera; corrugated rusty patch strapped over lower sealing cabinet with rotary dial, wooden-shimmed replacement gear at upper-left-middle sprocket (4 sprockets total), scrap-patched indexing disc, wire-bound tracks with crooked rusted cans, crooked chain-strapped radiator grille at top motor housing; top-left/top-right amber inputs inward, bottom green output down.",
+      "notes": "Passes B1, B1a, B2, B3, B4, C2, C3, C3a, D1-D4, E1, E2, E4. Genuine north view, consistent with Kludged_south and Kludged_east."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_west.png",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "REDO",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette.",
+      "seen": "768x512 RGBA genuine west kludged view with correct left amber inputs and right green output, corrugated cabinet patch, and patched indexing disc, but all four normal bearing/sprocket supports (top-center, bottom-center, top-right, bottom-right) remain intact while an extra misplaced fifth circular gear propped on wooden shims is pasted on top of the lower-left curved indexing-disc shroud where no sprocket exists on any other facing or grade.",
+      "notes": "Breaks machine identity (four bearing/sprocket supports, preserve actual geometry and connected functional machine parts) and disagrees structurally with Kludged_south, Kludged_east, and Kludged_north, each of which replaces one of the four sprockets rather than adding a disconnected fifth gear onto the indexing-disc housing.",
+      "redo_brief": "Remove the misplaced fifth wooden-shimmed gear from the lower-left indexing-disc shroud on Kludged_west.png and instead apply the kludged sprocket repair to one of the four actual bearing/sprocket mounts (such as the bottom-center sprocket) to match the four-sprocket geometry of the other facings."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x768 RGBA competent wrong-tech refurbishment cleanly distinct from Pristine: riveted copper/steel patch plates over weathered steel chassis, cream-enameled analog control panel with brass pressure gauge, rotary dial, copper conduit pipes in true perspective, and external coil relay box, segmented brass-rimmed indexing disc, four brass gears on cast-iron bases, brass-collared outer can carrier track, linked chain-slat belts, brass-framed motor grille, bottom-left/right amber inputs inward, top green output up.",
+      "notes": "Passes B1, B1a, B2, B3, B4, B5, C2, C3, C3a, C6, D1-D4, E1, E2, E4. Strong competent wrong-tech aesthetic matching Smelter_Refurbished_south_cold intent and crisp legibility at 32 px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_east.png",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA genuine east refurbished view in southern orthographic camera; cream analog gauge/dial/copper-conduit control cabinet at left beside green output conveyor pointing left, top-right/bottom-right amber input aprons pointing inward with linked chain belts and solid right edge behind motor grille, four brass sprockets, two 3x3 can banks, segmented brass/iron indexing disc, clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, B5, C2, C3, C3a, C6, D1-D4, E1, E2, E4. Exact donor footprint match and cohesive wrong-tech craftsmanship."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_north.png",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "REDO",
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette.",
+      "seen": "512x768 RGBA genuine north refurbished view with correct bottom green output conveyor and top-left/top-right amber inputs, but directly above the top brass-framed motor grille sits a spurious second linked-slat conveyor belt flanked by painted green side rails (matching the bottom output trim color and visible even at 32 px/cell), whereas donor AutomatedCannery_north, Pristine_north, Wrecked_north, Kludged_north, and the other Refurbished facings have only a plain recessed structural lip there and a single green output.",
+      "notes": "Directly violates the subject constraint of two amber input aprons and ONE green output (north green output bottom DOWN) and breaks cross-facing structural/palette agreement (C2), causing the north facing to read as having two green output conveyors.",
+      "redo_brief": "Remove the spurious green-trimmed linked conveyor belt at the top center above the motor housing on Refurbished_north.png and replace it with a plain riveted weathered-steel recessed housing bar matching Pristine_north.png and donor AutomatedCannery_north.png."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_west.png",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "768x512 RGBA genuine west refurbished view in southern orthographic camera; top-left and bottom-left amber input aprons pointing inward with linked chain belts, right green output conveyor pointing right beside cream analog gauge/dial/copper-conduit control cabinet, four brass sprockets, two 3x3 can banks, segmented brass/iron indexing disc, clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, B5, C2, C3, C3a, C6, D1-D4, E1, E2, E4. Minor non-blocking observation: the narrow dark recessed slot at far-left behind the motor grille carries faint dark steel link texture, but has no green trim or arrow and does not read as a port at 32 or 128 px/cell."
+    }
+  ],
+  "overall": "13 KEEP, 3 REDO (Wrecked_west.png, Kludged_west.png, Refurbished_north.png). The redraw achieves high painterly quality, clean alpha, genuine 4-facing orthographic drawings (zero image rotations), cold/unlit discipline, strong 32 px/cell legibility, and clear tier separation matching the Smelter prototype across Pristine, Wrecked, Kludged, and Refurbished. Only three localized cross-facing functional/structural errors require targeted fixes: green-painted input apron rails on Wrecked_west, a misplaced fifth wooden-shimmed gear on the indexing-disc shroud of Kludged_west, and a spurious second green-trimmed conveyor belt on the top input side of Refurbished_north.",
+  "proposals": [
+    "Add an explicit building-port functional layout clause (e.g. C7) to art_judge_brief.md stating that directional input/output ports, their color coding (amber inputs vs green outputs), and major functional sub-assembly counts must match the def/subject layout across all facings, so port-color and ghost-port bugs do not have to be routed solely through general C2.",
+    "Broaden C3 wording from 'A building's south facing is drawn from the measured building camera' to 'All four building facings are drawn from the measured southern building camera', matching how C3 is applied alongside C3a on four-facing machines.",
+    "Non-blocking polish for any future pass: tighten Kludged_south top output overhang (currently y=36 vs donor y=52), replace the faint chain-link texture inside the recessed far-left back bar of Refurbished_west with plain dark steel, and align Refurbished_north input rollers with the linked chain-slat belts used on the other three Refurbished facings."
+  ],
+  "not_seen": [
+    "Star Wars canon reference folder (not applicable: generic industrial VFEFactory_AutomatedCannery has no Star Wars canon entry).",
+    "Maker PLAN, prompts, acceptance notes, validation logs, and any maker verdict (deliberately unread per blind-judge instructions).",
+    "In-game RimWorld runtime render on live terrain or live placement rotation preview (judged from native RGBA sprites and 128/32 px/cell review panels per brief)."
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "e4da06ede613c7b05d0751a3d214eafc528b5f0d2b4281d8e02c41e7a3d7c402",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_south.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/restored/AutomatedCannery_south.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_32.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png"
+        ]
+      },
+      {
+        "clause": "B5",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png"
+        ]
+      },
+      {
+        "clause": "C6",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_east.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_32.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/def_facts.json",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_east.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/def_facts.json",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/restored/AutomatedCannery_south.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/restored/AutomatedCannery_south.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/restored/AutomatedCannery_west.png"
+        ],
+        "observed": "On Wrecked_west.png, all four side trim rails flanking the top-left and bottom-left input aprons are painted weathered green (matching the green output conveyor rails on the right), whereas Wrecked_south, Wrecked_east, Wrecked_north, all Pristine/Kludged/Refurbished west facings, and donor AutomatedCannery_west paint those two input aprons' rails amber/orange and reserve green trim exclusively for the single output conveyor.",
+        "would_pass": "Both top-left and bottom-left input aprons on Wrecked_west.png carry weathered cold amber/orange side trim rails matching Wrecked_east.png alongside their amber inward arrows, with green trim appearing only on the right output conveyor.",
+        "smallest_fix": {
+          "what": "Repaint or regenerate only the four input-apron side trim rails on Wrecked_west.png from weathered green to weathered amber/orange matching Wrecked_east.png.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Cross-facing palette agreement (C2) is objective and essential on multi-port industrial buildings where amber vs green port trim communicates input vs output direction across rotations.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_128.png"
+        ],
+        "observed": "On Kludged_west.png, all four normal bearing/sprocket supports (top-center, bottom-center, top-right, bottom-right) are present and intact, while a misplaced fifth circular gear propped on wooden shims sits directly on top of the lower-left curved indexing-disc shroud where no sprocket mount exists on donor AutomatedCannery_west, Pristine_west, Wrecked_west, Refurbished_west, or the other three Kludged facings.",
+        "would_pass": "Kludged_west.png preserves the four bearing/sprocket support layout and unobstructed lower-left indexing-disc shroud matching the other facings, with any jury-rigged replacement gear mounted at one of the four actual sprocket positions (e.g. bottom-center).",
+        "smallest_fix": {
+          "what": "Remove the extra fifth gear and wooden shims from the lower-left indexing-disc shroud on Kludged_west.png, restoring the rusted curved shroud plate and relocating the kludged sprocket repair to the bottom-center sprocket support.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Requiring facings to agree on proportions and core structural geometry (C2) prevents duplicated or floating sub-assemblies from appearing when the player rotates a building.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/review_32.png"
+        ],
+        "observed": "At the top center of Refurbished_north.png (directly above the brass-framed slotted motor housing between the two amber input aprons), a spurious second linked-slat conveyor belt flanked by painted green side rails is drawn, making the north facing read as having two green output conveyors (one top, one bottom) even at 32 px/cell, unlike Pristine_north, Wrecked_north, Kludged_north, donor AutomatedCannery_north, and the other three Refurbished facings.",
+        "would_pass": "The top center gap behind the motor housing on Refurbished_north.png is a plain weathered-steel recessed structural lip with no belt and no green trim, leaving only the single green output conveyor at the bottom pointing down.",
+        "smallest_fix": {
+          "what": "Replace the spurious green-trimmed conveyor belt at the top center above the motor grille on Refurbished_north.png with a plain weathered-steel housing edge matching Pristine_north.png and donor AutomatedCannery_north.png.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Cross-facing structural and palette consistency (C2) is sound and directly protects gameplay readability so a single-output factory never appears to sprout a second green output port on one rotation.",
+        "new_since": "first"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "final_count": 16,
+  "validation_green": 16,
+  "raw_count": 23,
+  "prompt_count": 23,
+  "outside_source_count": 26,
+  "all_outside_count": 49,
+  "unchanged_keep_count": 13,
+  "changed_after_final_judgment": false,
+  "canvas_match": true,
+  "donor_reuse": false,
+  "refurbished_original_reuse": false,
+  "problems": []
+}

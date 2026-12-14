@@ -1,0 +1,173 @@
+{
+  "generator": "builtin image_gen",
+  "outputs": [
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-ae5c82f6-b6da-4632-89c4-c725278833fb.png",
+      "prompt": "Pristine_south_camera_repair.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-9be0c73c-24b2-4c33-9328-67ad489bb2d1.png",
+      "prompt": "Pristine_east_camera_repair.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-711e3957-1f3f-42a7-b260-99f85893108a.png",
+      "prompt": "Pristine_north_camera_repair.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-25cd700f-9a6a-45e8-a4fa-0f012a074065.png",
+      "prompt": "Pristine_west_camera_repair.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-0c447c60-89ea-48e5-85ab-e5f93a769a6c.png",
+      "prompt": "Wrecked_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-26ebe9b7-a378-4763-a9e3-e0c965e92614.png",
+      "prompt": "Wrecked_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-e6e9ddf2-9f57-423a-a4d2-340f5a0e68e5.png",
+      "prompt": "Wrecked_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-19ed3e26-ddba-46a7-9247-47e5255148bc.png",
+      "prompt": "Wrecked_west.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Independent first-read localized repair: Wrecked_west_focused_r2.prompt.txt"
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-c990bed2-9042-4809-9115-fcf7e9ff915e.png",
+      "prompt": "Kludged_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-820e1d32-34d4-48d9-8a9b-ecb2fc2238ad.png",
+      "prompt": "Kludged_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-6cdf92ff-975e-4433-a992-758e5e2cd976.png",
+      "prompt": "Kludged_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-81220284-6233-43c5-8f13-6ddd51a698c2.png",
+      "prompt": "Kludged_west.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Independent first-read localized repair: Kludged_west_focused_r2.prompt.txt"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2fff2a2a-b10b-4203-8b58-9b2fc98a6a5c.png",
+      "prompt": "Refurbished_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-d20cbc93-52bd-4bd4-93d9-3c8dd9a2eb86.png",
+      "prompt": "Refurbished_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-cabff737-bd9d-4ca3-82d4-574468e09ed9.png",
+      "prompt": "Refurbished_north.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Independent first-read localized repair: Refurbished_north_focused_r2.prompt.txt"
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-4c634aa4-dc2b-4147-a5be-00054da14cff.png",
+      "prompt": "Refurbished_west.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-14851d7d-b4dc-430a-9325-88deee72afd2.png",
+      "prompt": "Pristine_south.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Initial large indexing-disc top looked too round/upright; targeted imagegen camera repair made top a shallow horizontal ellipse before worn grades/blind review."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-08c4b619-c7b3-4131-a9e5-100a01967ab8.png",
+      "prompt": "Pristine_east.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Initial large indexing-disc top looked too round/upright; targeted imagegen camera repair made top a shallow horizontal ellipse before worn grades/blind review."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-455fb5a9-fa6f-454b-b51b-db4a87a48844.png",
+      "prompt": "Pristine_north.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Initial large indexing-disc top looked too round/upright; targeted imagegen camera repair made top a shallow horizontal ellipse before worn grades/blind review."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-a56ac71f-ad2d-40ce-b1d5-ed1cc013af14.png",
+      "prompt": "Pristine_west.prompt.txt",
+      "selected": false,
+      "superseded_reason": "Initial large indexing-disc top looked too round/upright; targeted imagegen camera repair made top a shallow horizontal ellipse before worn grades/blind review."
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-45786928-bb1f-47d5-a009-d9e02e565869.png",
+      "prompt": "Wrecked_west_focused_r2.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-54a4b1a8-fa09-4dcf-8b15-0f3907b51905.png",
+      "prompt": "Kludged_west_focused_r2.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-ab7684f8-9ed5-44ef-8bee-30da062a030e.png",
+      "prompt": "Refurbished_north_focused_r2.prompt.txt",
+      "selected": true
+    }
+  ]
+}

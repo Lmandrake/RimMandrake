@@ -1,0 +1,22 @@
+AutomatedCannery_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.2%   solid px 244,767
+  subject   397x650 at (62,52)  aspect 0.611
+  centroid  (256,384)
+  alpha mix clear 37.75% | fringe 0.00% | mid 0.36% | solid 61.88%
+  corners   [0, 0, 0, 0]
+  sha256    da6402b24d30ed57
+
+Kludged_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.3%   solid px 249,049
+  subject   405x663 at (54,36)  aspect 0.611
+  centroid  (256,380)
+  alpha mix clear 35.66% | fringe 1.00% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    9b80cb4ce73548a4
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.00% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

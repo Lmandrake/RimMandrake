@@ -1,0 +1,16 @@
+{
+  "changes": [
+    "Filled caller-owned criterion_hash from exact supplied C2 text.",
+    "Combined three same-C2 refusal records as required by the formal one-record-per-clause schema; observations/fixes preserved verbatim.",
+    "new_since changed names this newly generated subject input; first was malformed because this whole multi-machine ticket already has prior refusals.",
+    "Attached four omitted but supplied/inspected input paths to existing passed C3a evidence; individual native verdicts and donor comparisons already appear in reader observations."
+  ],
+  "added_evidence": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_north.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/restored/AutomatedCannery_east.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/restored/AutomatedCannery_north.png"
+  ],
+  "verdicts_changed": false,
+  "pictures_changed": false
+}

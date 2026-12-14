@@ -1,0 +1,26 @@
+AutomatedCannery_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.2%   solid px 244,767
+  subject   397x650 at (62,52)  aspect 0.611
+  centroid  (256,384)
+  alpha mix clear 37.75% | fringe 0.00% | mid 0.36% | solid 61.88%
+  corners   [0, 0, 0, 0]
+  sha256    da6402b24d30ed57
+
+Kludged_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  56.6%   solid px 222,531
+  subject   397x604 at (59,98)  aspect 0.657
+  centroid  (257,411)
+  alpha mix clear 42.57% | fringe 0.84% | mid 0.51% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e6304769ab80ab44
+
+REJECT subject height is 604px against the reference's 650px (-7%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 0.657 against the reference's 0.611 - the art was squashed, not redrawn.
+REJECT subject origin y=98 against the reference's 52 - the subject sits in a different place on the canvas.
+WARN   0.84% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+3 blocking problem(s) - do not deploy this.
