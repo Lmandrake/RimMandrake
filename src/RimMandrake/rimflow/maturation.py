@@ -2995,6 +2995,13 @@ FIX_IN_SITTING_RULE = "\n".join([
     "- **The pass comes first** (owner, 2026-12-03: \"These two processes shouldn't even be coupled.\"): run every "
     "scenario of this pass and record each row before any fix; the mod does not change inside the pass. Then make the "
     "fixes below as one batch, test first, redeploy once, and run again only the checks that the batch touches.",
+    "- **Give the game back while you repair offline** (measured 2026-12-13: run holds sat 21.9 h idle in three days "
+    "while their runs repaired with the game held; design/specs/2026-12-13-held-game-use/measurement.md). Before the "
+    "offline batch, a tip check or a fresh read, run `python3 src/RimMandrake/rimflow/game_lock.py give-back <Game> "
+    "--mod <Mod> --why \"<the batch>\"`: it releases the game and keeps it for this mod for 30 min. For the rerun, run "
+    "`python3 src/RimMandrake/rimflow/game_lock.py take-back <Game> --mod <Mod> --for \"<the rerun>\"`. If the "
+    "reservation lapsed and another run took the game, take another free game, or record the checks UNRUN. A scene "
+    "staged for a judge (`judge_beside.py`) is not given back before the judge decides.",
     "- **A mod fault with a known fix is fixed in the sitting**, whatever showed it (a failed check, a log line, a config "
     "error, a strange thing): first a test that is red on the parent build and green on the fix, then the fix, then run "
     "again the checks that the fix touches (`rerun_relation.py --mod <Mod>` names them). A fault of the mod of this "

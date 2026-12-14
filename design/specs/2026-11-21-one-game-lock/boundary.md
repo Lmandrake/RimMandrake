@@ -12,7 +12,8 @@ Item: `RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE`, written 202
 it's available or not. Seems like right now it's the Wild West. ... A single point of reference and truth? And most
 importantly, a token free lightning fast way to query, claim, and release."* Each promise has a test of its name in
 `src/RimMandrake/rimflow/selftest_game_lock.py`. This page covers only the parts of the files named above; the rest of
-each file has its own page or none.
+each file has its own page or none. `give_back`, `take_back`, their verbs and the `query all` line that names the other
+machine's games are on `design/specs/2026-12-13-held-game-use/boundary.md`.
 
 ## The one record, and why it is this one
 

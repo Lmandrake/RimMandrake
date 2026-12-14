@@ -538,8 +538,25 @@ def _whole_jobs():
     return {"runs": live, "errors": dict(errors) if isinstance(errors, dict) else {}}
 
 
+def _held():
+    """-> the one line of the held reading (held_idle.summary): which held game does no bridge work. Read only; it is
+    printed in the record, never a finding (design/specs/2026-12-13-held-game-use/boundary.md)."""
+    import held_idle
+    return held_idle.summary()
+
+
+def held_lines(src):
+    """-> [the held games line] when the reading has the `held` source, else []. A source that could not be read says so."""
+    h = (src or {}).get("held")
+    if h is None:
+        return []
+    if isinstance(h, Blind):
+        return ["held games: COULD NOT LOOK (%s)" % h.cause]
+    return [_one(h, 600)]
+
+
 READERS = {"lane": _lane, "maturation": _maturation, "switches": _switches, "world": _world, "pauses": _pauses,
-           "account": _account, "assets": _assets, "whole_jobs": _whole_jobs}
+           "account": _account, "assets": _assets, "whole_jobs": _whole_jobs, "held": _held}
 
 
 def read_sources(readers=None):
@@ -630,12 +647,13 @@ def tick(sources=None, now=None, root=None, post=None):
     """One firing: read, keep the streaks, post the due findings. -> (rc, lines): rc 3 when the check failed, else 0."""
     now = time.time() if now is None else now
     root = root or state_root()
+    src = None
     try:
         src = read_sources() if sources is None else sources
         res = findings(src, now)
     except Exception as e:  # noqa: BLE001 - FAILED is its own answer, never "nothing found"
         res = {"failed": "%s: %s" % (type(e).__name__, _one(e, 400)), "findings": [], "blind": []}
-    lines = verdict_lines(res)
+    lines = held_lines(src) + verdict_lines(res)
     verdict = lines[-1]
     st = load_state(root)
     if res.get("failed"):
@@ -689,11 +707,13 @@ def main(argv=None, sources=None, now=None):
     argv = sys.argv[1:] if argv is None else argv
     cmd = argv[0] if argv else ""
     if cmd == "read":
+        src = None
         try:
-            res = findings(read_sources() if sources is None else sources, time.time() if now is None else now)
+            src = read_sources() if sources is None else sources
+            res = findings(src, time.time() if now is None else now)
         except Exception as e:  # noqa: BLE001
             res = {"failed": "%s: %s" % (type(e).__name__, _one(e, 400)), "findings": [], "blind": []}
-        print("\n".join(verdict_lines(res)))
+        print("\n".join(held_lines(src) + verdict_lines(res)))
         return answer_rc(res)
     if cmd == "tick":
         rc, lines = tick(sources=sources, now=now)

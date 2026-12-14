@@ -5598,10 +5598,23 @@ def capture_state(root, mod, commit, game, scene, state, despite=None):
 
 
 def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despite=None):
+    """The look holds its game's look marker (driver_lock.look_mark) for its whole life: the builder does not give the
+    game back while the judge looks, and the held reading reads the silent hold as a look
+    (design/specs/2026-12-13-held-game-use/boundary.md)."""
+    import game_lock as GL
+    import driver_lock
+
+    g, shown = _held_game(game)
+    path = GL.lock_path(g)
+    if not path:
+        return _live_look(root, mod, commit, model, runner, g, shown, scene, take=take, despite=despite)
+    with driver_lock.look_mark(path, mod, scene):
+        return _live_look(root, mod, commit, model, runner, g, shown, scene, take=take, despite=despite)
+
+
+def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, despite=None):
     import scene_world
     from scene_core import Fault
-
-    g, game = _held_game(game)
 
     def scene_at(pin):
         return scene_contract_at(root, mod, pin, scene)

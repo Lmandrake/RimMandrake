@@ -31,6 +31,7 @@ The check reads the sources behind `./now`, `list_dispatch.py status`, `./acct s
 | `account` | the lane's account gate (`list_dispatch.account_gate`: the switching plan's drain, then the account pick) |
 | `assets` | the machines block of the lane reading (load against each line) and the free games (`game_lock.query_all`) |
 | `whole_jobs` | live whole-job runs on Archmagi and SteveDesktop (`whole_jobs.fleet_runs`: `rm-gemini-job-*` and `rm-codex-job-*`, whose `item.txt` names the ticket) |
+| `held` | the held reading's one line (`held_idle.summary`): printed before the verdict and kept in the record's `lines`, never a finding; promised on `design/specs/2026-12-13-held-game-use/boundary.md` |
 
 ## The finding kinds
 

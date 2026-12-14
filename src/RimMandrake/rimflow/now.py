@@ -7,6 +7,7 @@ WHY. In the 7 days to 2026-11-26 the Conductor windows made 935 state polls (`de
 
 WHAT. One command prints, each line stamped with the local Pacific time of its reading:
   * locks, pipe, accounts: the readers of the run-end wake (`run_end_wake.default_readers`);
+  * held games: each held game of this machine read WORKING, IDLE or UNDECIDED by its bridge calls (held_idle.py);
   * runs: each detached run whose record is launching or running, with its age (a unit that is gone reads DEAD);
   * queue: the head of the Conductor's queue (seat BENCH), in `priority.rank()` order, read from the ledger only.
 A reader that raises, returns None or does not answer before the deadline reads COULD NOT LOOK with its name and cause;
@@ -90,6 +91,8 @@ def readers():
     r = dict(W.default_readers())
     from to_his_eye import counts
     r["to his eye"] = counts
+    import held_idle            # which held game does no bridge work (design/specs/2026-12-13-held-game-use/boundary.md)
+    r["held games"] = held_idle.lines
     r["runs"] = live_runs
     r["queue"] = queue_head
     return r

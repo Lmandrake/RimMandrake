@@ -18,6 +18,9 @@ an old-style release frees it.
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
     game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] [--despite-hold WHY] -- CMD [ARGS...]  hold for CMD's life
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
+    game_lock.py give-back <Game> --mod <Mod> --why "<the offline batch>"   release this run's hold, kept for <Mod>
+    game_lock.py take-back <Game> --mod <Mod> --for "<the rerun>"           take it again for <Mod>
+                         (page design/specs/2026-12-13-held-game-use/boundary.md)
 
 `run` aims CMD at the game it holds: a shell that names another game (or none, for ArchSmall) gets that game's
 environment (game_instance.env: RM_GAME_INSTANCE, its lock, bridge port and token) for CMD.
@@ -545,6 +548,82 @@ def release(g, force=None, seat=None, path=None):
                 "RELEASED (forced: %s)" % force if r["ok"] else "NOT RELEASED: %s" % r["why"])
 
 
+# --- the give-back and the take-back (design/specs/2026-12-13-held-game-use/boundary.md) ---------------------------
+# Run holds were idle 40.4 h in three days, 21.9 h of it while a run kept its game through an offline repair
+# (measurement.md beside the page). A run gives the game back before an offline batch and takes it back for the rerun;
+# the reservation keeps it for the run's mod meanwhile, and lapses at driver_lock.RESERVE_S for a waiting run.
+GIVE_BACK = 'python3 src/RimMandrake/rimflow/game_lock.py give-back %s --mod %s --why "<the offline batch>"'
+TAKE_BACK = 'python3 src/RimMandrake/rimflow/game_lock.py take-back %s --mod %s --for "<the rerun>"'
+
+
+def _run_mod(mod):
+    return (mod or os.environ.get("RM_CONTROL_MOD") or "").strip() or None
+
+
+def give_back(g, mod=None, why=None, path=None):
+    """Release this run's hold of game g and keep the game for `mod` (driver_lock.reserve) so the same run takes it back
+    first. Refused while a judge look runs on it (driver_lock.look_reading), and for a hold that is not this process
+    tree's. -> {ok, code, line}."""
+    mod = _run_mod(mod)
+    try:
+        g = check_game(g)
+        path = path or lock_path(g)
+    except Exception as e:  # noqa: BLE001
+        return _res(False, EX_BLIND, g, "COULD NOT LOOK: no lock path: %s: %s" % (type(e).__name__, e))
+    name = game_names.show(g)
+    if not mod:
+        return _res(False, EX_BLIND, g, "NOT GIVEN BACK: name the mod it is kept for (--mod <Mod>, or the run's "
+                    "RM_CONTROL_MOD); nothing changed")
+    if not path:
+        return _res(False, EX_BLIND, g, "COULD NOT LOOK: no lock path on this machine; nothing changed")
+    cur, problem = _read_lock(path)
+    if problem:
+        return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s; nothing changed" % (path, problem))
+    if cur is None:
+        return _res(True, EX_FREE, g, "already FREE: no hold to give back; nothing reserved")
+    if not in_my_tree(cur.get("identity")):
+        alive, how = driver_lock._alive(cur)
+        if not alive and cur.get("seat") != "OWNER":
+            return _res(True, EX_FREE, g, "already FREE (its last holder, %s, is gone): nothing reserved" % how)
+        return _res(False, EX_HIS if cur.get("seat") == "OWNER" else EX_HELD, g,
+                    "NOT GIVEN BACK: held by %s for %r, not this run; nothing changed" % (cur.get("seat"),
+                                                                                       cur.get("purpose")))
+    look = driver_lock.look_reading(path)
+    if look:
+        return _res(False, EX_HELD, g, "NOT GIVEN BACK: a judge look runs on this game (%s, scene %s, since %s); keep "
+                    "the game until the judge decides; nothing changed" % (
+                        look.get("mod"), look.get("scene"), time.strftime("%H:%M %Z", time.localtime(look.get("at")))))
+    kept = driver_lock.reservation(path)
+    other = kept if kept and not kept["expired"] and kept.get("mod") != mod else None
+    rec = None if other else driver_lock.reserve(path, mod, "give-back: %s" % (why or "-"),
+                                                 unit=os.environ.get("RM_ROLE_UNIT"))
+    r = release(g, path=path)
+    if not r["ok"]:
+        if rec:
+            driver_lock.unreserve(path, mod)
+        return _res(False, r["code"], g, "NOT GIVEN BACK: %s" % r["line"].split(": ", 1)[-1])
+    if other:
+        return _res(True, EX_FREE, g, "GIVEN BACK: released; it stays kept for %s's visit until %s (a deploy kept it), "
+                    "so take another free game for the rerun" % (
+                        other["mod"], time.strftime("%H:%M %Z", time.localtime(other["until"]))))
+    return _res(True, EX_FREE, g, "GIVEN BACK: released and kept for %s until %s; take it again with `%s`" % (
+        mod, time.strftime("%H:%M %Z", time.localtime(rec["until"])), TAKE_BACK % (name, mod)))
+
+
+def take_back(g, mod=None, purpose=None, seat=None):
+    """Take game g again for `mod` after a give-back: a claim for that mod, so its reservation passes and ends. A game
+    another run took after the reservation lapsed is refused as a held one is. -> {ok, code, line}."""
+    mod = _run_mod(mod)
+    if not mod:
+        return _res(False, EX_BLIND, g, "NOT TAKEN BACK: name the mod it was kept for (--mod <Mod>, or the run's "
+                    "RM_CONTROL_MOD)")
+    r = claim(g, purpose or "%s: the rerun after a give-back" % mod, seat=seat, for_mod=mod)
+    if not r["ok"] and r["code"] == EX_HELD:
+        r["line"] += ("; the reservation lapsed or another run took the game: take another free game (`python3 "
+                      "src/RimMandrake/rimflow/game_lock.py query all`), or record the checks UNRUN")
+    return r
+
+
 def _res(ok, code, g, text, **kw):
     d = {"ok": ok, "code": code, "game": g, "line": "%s: %s" % (game_names.show(g), text)}
     d.update(kw)
@@ -765,15 +844,17 @@ def _query_main(args):
             return EX_BLIND
     if game.lower() == "all":
         rs = query_all()
+        here = game_names.machine()
+        far = [k for _n, k, m, _l in game_names.GAMES if m != here]
+        how = ("through the SteveDesktop test lane (infrastructure/stevedesktop/RUNBOOK.md)" if here == "archmagi"
+               else "on Archmagi (ssh mandrake@archmagi-wsl)")
         if as_json:
-            print(json.dumps({"games": rs, "remote": {h: "through the SteveDesktop test lane "
-                                                      "(infrastructure/stevedesktop/RUNBOOK.md)"
-                                                      for h in REMOTE_GAMES}}, default=str))
+            print(json.dumps({"games": rs, "remote": {h: how for h in far}}, default=str))
         else:
             for r in rs:
                 print(r["line"])
-            print("SteveDesktop games (%s): through the test lane, not read from here"
-                  % ", ".join(game_names.show_key(h) for h in REMOTE_GAMES))
+            print("Games of the other machine (%s): not read from here; %s"
+                  % (", ".join(game_names.show_key(h) for h in far), how))
         return EX_BLIND if any(r["code"] == EX_BLIND for r in rs) else 0
     r = query(game)
     _emit(r, as_json)
@@ -792,6 +873,17 @@ def main(argv=None):
     q.add_argument("--json", action="store_true")
     m = sub.add_parser("mine")
     m.add_argument("game")
+    gb = sub.add_parser("give-back", help="release this run's hold and keep the game for its mod (RESERVE_S)")
+    gb.add_argument("game")
+    gb.add_argument("--mod", default=None, help="the mod the game is kept for (default: RM_CONTROL_MOD)")
+    gb.add_argument("--why", required=True, help="the offline batch the game is given back for")
+    gb.add_argument("--json", action="store_true")
+    tb = sub.add_parser("take-back", help="take a given-back game again for its mod")
+    tb.add_argument("game")
+    tb.add_argument("--mod", default=None, help="the mod it was kept for (default: RM_CONTROL_MOD)")
+    tb.add_argument("--for", dest="purpose", required=True)
+    tb.add_argument("--seat", default=None)
+    tb.add_argument("--json", action="store_true")
     for name in ("claim", "release", "run"):
         s = sub.add_parser(name)
         s.add_argument("game")
@@ -827,6 +919,10 @@ def main(argv=None):
         return r["code"]
     if a.cmd == "release":
         r = release(a.game, force=a.force, seat=a.seat)
+        _emit(r, a.json)
+        return r["code"]
+    if a.cmd in ("give-back", "take-back"):
+        r = give_back(a.game, a.mod, a.why) if a.cmd == "give-back" else take_back(a.game, a.mod, a.purpose, a.seat)
         _emit(r, a.json)
         return r["code"]
     if not cmd:

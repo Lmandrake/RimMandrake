@@ -527,6 +527,49 @@ def unreserve(path, mod=None):
         return False
 
 
+# A live judge look's marker beside the lock (judge_beside.live_look): the game it reads is not given back, and the held
+# reading (held_idle.py) reads the hold as a look, never idle. Page: design/specs/2026-12-13-held-game-use/boundary.md.
+LOOK_SUFFIX = ".look"
+
+
+@contextlib.contextmanager
+def look_mark(path, mod, scene):
+    """Hold `<lock>.look` naming this process, `mod` and `scene` for the block; removed after (only while it is still
+    ours). A marker that cannot be written costs only the reading, never the look."""
+    me = _fence_identity()
+    body = {"mod": mod, "scene": scene, "at": time.time(), "identity": me}
+    p = path + LOOK_SUFFIX
+    try:
+        _replace(p, body)
+    except OSError:
+        pass
+    try:
+        yield body
+    finally:
+        try:
+            with open(p, encoding="utf-8") as fh:
+                if same_process((json.load(fh) or {}).get("identity"), me):
+                    os.remove(p)
+        except (OSError, ValueError, AttributeError):
+            pass
+
+
+def look_reading(path):
+    """-> the live look marker of lock `path` ({mod, scene, at, identity}), or None: none, unreadable, or its process
+    is gone. A marker whose process cannot be inspected counts while younger than STALE_HEARTBEAT_S."""
+    try:
+        with open(path + LOOK_SUFFIX, encoding="utf-8") as fh:
+            rec = json.load(fh)
+        if not isinstance(rec, dict) or not isinstance(rec.get("identity"), dict):
+            return None
+    except (OSError, ValueError):
+        return None
+    alive = process_alive(rec["identity"])
+    if alive is None:
+        alive = isinstance(rec.get("at"), (int, float)) and time.time() - rec["at"] < STALE_HEARTBEAT_S
+    return rec if alive else None
+
+
 def reserved_against(path, mod, seat):
     """-> why a take by a run of `mod` is refused, or None. Only a run of another mod is refused, while the reservation
     stands: the user's OWNER take, a run with no mod (a hand or Conductor take) and a --force take pass, as does every

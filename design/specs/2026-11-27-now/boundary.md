@@ -12,7 +12,8 @@ wake's own readers and the block keep their promises on `design/specs/2026-11-23
 
 - **a-reader.** A function with no argument that returns text, a list of lines, an empty answer or None. The readers of
   the screen are `locks`, `pipe` and `accounts` (`run_end_wake.default_readers`), `runs` (`live_runs`) and `queue`
-  (`queue_head`).
+  (`queue_head`), and `held games` (`held_idle.lines`, promised on
+  `design/specs/2026-12-13-held-game-use/boundary.md`).
 - **the-run-records.** `detached_helper.all_records()`: one record per run, with `unit`, `item`, `model`, `status`,
   `at` and an optional `host`. `detached_helper.live_status` says whether its unit is gone.
 - **the-ledger.** `cli.load()` and `priority.rank(world, "BENCH", "v1", {})`, the order that `rimflow next` offers.
