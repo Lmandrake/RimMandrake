@@ -1,0 +1,38 @@
+PASS B_PART_FIRE_AND_FLASH: fire_and_flash built: switch, defs, own art, code | worst all present | limit nothing missing | cases 8
+PASS B_PART_SCREEN_SHAKE: screen_shake built: switch, defs, own art, code | worst all present | limit nothing missing | cases 4
+PASS B_PART_AIR_RIPPLE: air_ripple built: switch, defs, own art, code | worst all present | limit nothing missing | cases 3
+PASS B_PART_CRATER_SCAR: crater_scar built: switch, defs, own art, code | worst all present | limit nothing missing | cases 15
+PASS B_SHAKE_SLIDER: a screen shake strength slider from none (0) to double (2), default 1 | worst present | limit saved, drawn 0..2, reset | cases 1
+PASS B_MARKS_LAST: how long scars last (scars alone): a choice short (0) / normal (1) / long (2), default normal | worst label 'How long scars last: ', read by ['RM_KnockbackShow.cs'] | limit saved, drawn, reset; label names scars and no soot; read only by RM_KnockbackShow.cs | cases 1
+PASS B_HOOK: a prefix and a postfix on Explosion.StartExplosion, apart from the knockback hook | worst RM_KnockbackShow.cs | limit one file with both | cases 13
+PASS B_VISUAL_ONLY: the hook writes only the three visual fields of the explosion (no damage, radius, cell or throw) | worst writes ['doVisualEffects', 'preExplosionSpawnSingleThingDef', 'screenShakeFactor'] | limit subset of ['doVisualEffects', 'preExplosionSpawnSingleThingDef', 'screenShakeFactor'] | cases 3
+PASS B_RIPPLE_RATE: the ripple def's growthRate equals the kernel's RippleGrowthPerSecond (the ring's width is its life times that rate) | worst def 30, kernel 30 | limit equal | cases 1
+PASS B_SCAR_DEFS: a scar def per kernel width and kind; rain washes them, time wears them, a colonist cleans them | worst 12 defs | limit 12 defs, all true | cases 12
+PASS B_NO_DIGIT_THINGDEF: no ThingDef of the mod has a name that ends in a digit (a config error at every load) | worst none | limit none | cases 14
+PASS B_SCAR_LIFETIME: the lifetime multiplier applies once per scar instance | worst existing scar excluded | limit short and long applied once | cases 2
+PASS B_FLYING_GOODS_LABEL: the flying goods tooltip describes the off setting | worst On (the default): a thrown stack flies an arc, spinning, and lands where the throw ends. Off: goods are left unthrown. | limit goods left unthrown | cases 1
+PASS B_SCAR_NAMES_LOAD: the code lays the defs by their Wide names, and a save that holds a 0.2.0 name (no Wide) loads the renamed def | worst ScarDefName True, old-name postfix True | limit both | cases 2
+PASS B_NO_DONOR: nothing in the mod names a donor explosion mod or its defs | worst none | limit none | cases 1
+PASS G_FILES_GONE: RM_KnockbackSoot.cs, the soot HediffDef file and the charred-colour patch are gone | worst none left | limit none | cases 4
+PASS G_SWITCHES_GONE: the Mod Settings hold no Smoke, Soot on things or Soot on pawns switch (declared, saved, drawn, reset or named on screen) | worst none left | limit none | cases 4
+PASS G_CODE_GONE: the shipped C# draws no smoke and lays no soot | worst none left | limit none | cases 9
+PASS G_PLANTED_VANILLA_SMOKE: a planted vanilla smoke call fails G_CODE_GONE | worst caught | limit caught | cases 1
+PASS G_DEFS_GONE: no def of the mod (Defs/ or a patch's added def) is a smoke or a soot | worst none | limit none | cases 20
+PASS G_ART_GONE: no smoke or soot picture is left under Textures/ | worst none | limit none | cases 25
+PASS K_S_SCALE: every sized part at least 1.2x for twice the power | worst 1.414 at ripple width Bomb/Soil r0.5 x0.5 d0 vs Bomb/Soil r0.5 x1 d0 | limit >= 1.2 | cases 68184
+PASS K_S_SCALE_COUNTS: no count (lobes, sparks, bits, scar class) falls for a bigger blast | worst 0 | limit 0 | cases 68184
+PASS K_S_SCAR_DRAWN: the drawn scar: never smaller at twice the power, larger at four times (inside the drawn range of 3 to 20 cells) | worst 0 - | limit 0 | cases 198
+PASS K_S_SCAR_INSIDE: a scar is cut to the largest width that stays on the blast's side of a wall; none is cut on open ground | worst 0 - | limit 0 | cases 72
+PASS K_S_PAIR: grenade vs antigrain: the antigrain is bigger in every part | worst flash 11.4/296.5 lobes 3/6 shake 0.044/2.535 ring 3.8/98.8 scar 4.6/119.3 class 1/5 | limit all bigger | cases 2
+PASS K_S_SHAKE: shake >= 0, falls with distance, none beyond reach, none at slider none, slider multiplies | worst 0 - | limit 0 | cases 9312
+PASS K_S_SHAKE_FAR_SMALL: a blast of power <= 1 at 30 cells or more adds no shake | worst 0.0000 | limit 0 | cases 9312
+PASS K_S_SHAKE_ORDER: mortar shakes harder than grenade at 10 cells; a grenade at 0 harder than at 20 | worst grenade 0.0444 mortar 0.0932 near 0.1000 far 0.0111 | limit mortar > grenade, near > far > 0 | cases 4
+PASS K_S_SHAKE_TRAUMA: shakes add by the root of their squares: a lone kick whole, a barrage not summed | worst 0 -; ten kicks of 0.05 -> 0.1581 | limit 0; 0.1581 | cases 37
+PASS K_S_SWITCH: each part off shows none of that part and leaves the rest; all off leaves the vanilla blast whole | worst 0 - | limit 0 | cases 2160
+PASS K_S_KIND_GROUND: harmless types untouched; flame: no dirt, no crater; others keep their flecks; water: no scar; stone and floor: scorch; soil: crater; off view: no fire, still a scar | worst 0 - | limit 0 | cases 1152
+PASS K_S_ANCHOR: flash = vanilla's radius x 6 at normal damage; a mortar's scar is 7 cells (vanilla's mark), drawn at 7 | worst flash off by 0.0000; mortar scar 7.000 class 2 | limit 0 and 7, drawn at 7 | cases 12
+PASS K_S_ONE_MEASURE: power is the throw's own damage ratio times area | worst power(on) 2.000 ratio 2.000 power(off) 1.000 | limit equal; 1 | cases 2
+PASS K_S_NO_SMOKE_OR_SOOT: the compiled show plan and its switches hold no smoke part and no soot part (Ignition owns them) | worst none | limit none | cases 28
+PASS K_S_ONLY_KEPT_PARTS: the plan's fields and switches are exactly the kept parts' (flash, fireball, shake, ripple, crater scar): none added, none lost | worst no unknown; none lost | limit exactly 21 plan + 7 switch fields | cases 28
+PASS K_S_KEPT_PARTS_SHOW: a frag grenade on soil in view still shows flash, fireball, shake, ripple and a crater scar | worst flash 11.4 lobes 3 shake 0.100 ring 3.8 scar 4.6 | limit all five > 0 | cases 5
+PASS blast show: 0 of 37 line(s) failing

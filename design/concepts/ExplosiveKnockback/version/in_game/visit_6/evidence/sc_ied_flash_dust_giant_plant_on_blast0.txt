@@ -1,0 +1,13 @@
+INFO held off for the run: RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings.canopyGroundTint (was True)
+blast 0 at 30,110: flat grey 0.01%, near white 16%; shot D:\RimTest\data\scratch\ied_dust_v6_0.png
+blast 1 at 44,110: flat grey 0.00%, near white 26%; shot D:\RimTest\data\scratch\ied_dust_v6_1.png
+blast 2 at 58,110: flat grey 0.00%, near white 60%; shot D:\RimTest\data\scratch\ied_dust_v6_2.png
+blast 3 at 72,110: flat grey 0.00%, near white 54%; shot D:\RimTest\data\scratch\ied_dust_v6_3.png
+blast 4 at 86,110: flat grey 0.00%, near white 50%; shot D:\RimTest\data\scratch\ied_dust_v6_4.png
+blast 5 at 100,110: flat grey 0.01%, near white 60%; shot D:\RimTest\data\scratch\ied_dust_v6_5.png
+blast 6 at 114,110: flat grey 0.01%, near white 52%; shot D:\RimTest\data\scratch\ied_dust_v6_6.png
+blast 7 at 128,110: flat grey 0.01%, near white 55%; shot D:\RimTest\data\scratch\ied_dust_v6_7.png
+blast 8 at 142,110: flat grey 0.00%, near white 54%; shot D:\RimTest\data\scratch\ied_dust_v6_8.png
+blast 9 at 156,110: flat grey 0.00%, near white 59%; shot D:\RimTest\data\scratch\ied_dust_v6_9.png
+VERDICT UNMEASURED: a blast showed no flash (near-white ['16%', '26%', '60%', '54%', '50%', '60%', '52%', '55%', '54%', '59%']): could not look
+[bridge split] 61.2 s wall: load 0.0 / ticks 52.1 / reads 0.0 / other 4.3 / outside calls 4.8 s

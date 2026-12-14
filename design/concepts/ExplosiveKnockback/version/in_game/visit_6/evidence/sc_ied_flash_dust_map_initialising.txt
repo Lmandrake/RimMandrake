@@ -1,0 +1,2 @@
+VERDICT UNMEASURED: could not hold RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings.canopyGroundTint off (REFUSED: set is off under the CAMPAIGN profile (loaded save unknown (the TPS lifecycle has not entered this game (still loading, or the sampler faulted)), so it may be canonical: campaign); change a campaign game's settings in the Mod Settings dialog. list and get stay available.)
+[bridge split] 1.1 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.2 / outside calls 0.9 s

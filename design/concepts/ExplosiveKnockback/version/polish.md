@@ -72,3 +72,9 @@ His words, 2026-11-24 (OWNER:1795565769863524396): *"Include all polish items to
   - Creature Behaviors' canopy ground tint stays up to 2000 ticks over ground whose trees were felled or cleared (its shade grid recomputes on a timer, and a plant despawn asks for no recompute); in the game frame it sits under the blast, but a player sees shade where no tree stands (visit 2, run five). Another mod's polish.
   - the dying fireball edges read olive (judges 7 and 9); the clods read as square specks at play zoom; the antigrain's debris stays bunched near the centre (judges 8 and 9).
   - the EMP pad: the game frame shows a grey-white cloud that the off-screen capture does not draw (judges 8 and 9); no bar reads EMP smoke.
+- 2026-12-14, in-game visit 6 of 0.3.0 (candidates from the art judges' Polish; none moved by his confirmation; evidence version/in_game/visit_6/evidence/art_judge_sc_blast_show_2.md and art_judge_sc_settings_sweep_show_switches_2.md, _3.md):
+  - he_water shows fire and sparks but no water splash in the show's own frames; a splash would read better (no bar asks for one).
+  - the fireball of he_rough and fire_soil sits a little off the pad centre in the 15-tick frames.
+  - the soil clods are uniform round dark blobs; mixed sizes would read better; the 20-wide antigrain crater is more regular and ring-like than the ragged smaller craters.
+  - sc_settings_sweep_show_switches: the off_ripple pad's own ripple absence is hidden under the fireball at ticks 4 and 8; a ripple4 shot of off_ripple with fire also off would make that pad self-evident (the ripple's on and off states are seen on off_fire and all_off).
+  - sc_settings_sweep_show_switches: the off-screen `_blast` shots of off_fire and all_off equal their `_settled` shots (the artboard capture holds no flecks); the on-screen flash1 shots carry that evidence.
