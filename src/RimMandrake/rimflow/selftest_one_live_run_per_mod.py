@@ -295,8 +295,10 @@ def t_a_live_run_holds_the_mod_at_every_stage():
     w.recs.pop(unit)
     w.gone.add(unit)
     freed = w.tick(NOW + 60)
-    out.append(("pruned void, unit gone", None, w.completed == [program_acts["pre_human"]],
-                "pre_human read %s with acts %s" % (freed.get("decision"), w.completed)))
+    out.append(("pruned void, unit gone", None, w.completed == [program_acts["pre_human"]]
+                and freed.get("live") == [],
+                "pre_human read %s with live units %s and acts %s" % (
+                    freed.get("decision"), freed.get("live"), w.completed)))
     return all(x[2] for x in out), [x for x in out if not x[2]]
 
 

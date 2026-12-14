@@ -8,6 +8,7 @@ Item: RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER
 import ast
 import os
 import re
+from collections import Counter
 from pathlib import Path
 
 PROVIDERS = ("claude", "gemini", "codex")
@@ -418,9 +419,31 @@ def validate_entry(kind, spec):
     return errs
 
 
-def _module_functions(path):
-    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
-    return {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
+def _audit_autonomy_launch_sites(tree):
+    # These shared launch sites serve the steward and both fixer kinds.
+    registered = {("_execute_one", "do_launch"): 1, ("_execute_whole_one", "send_mod_build"): 1}
+    seen = Counter()
+    failures = []
+    for fn in tree.body:
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for call in ast.walk(fn):
+            if not isinstance(call, ast.Call):
+                continue
+            if isinstance(call.func, ast.Name):
+                launcher = call.func.id
+            elif isinstance(call.func, ast.Attribute):
+                launcher = call.func.attr
+            else:
+                continue
+            if launcher not in ("launch_brief", "do_launch", "do_send", "send_mod_build"):
+                continue
+            site = (fn.name, launcher)
+            seen[site] += 1
+            if seen[site] > registered.get(site, 0):
+                failures.append("maturation_autonomy.py:%d: unregistered autonomy launch %s in %s" %
+                                (call.lineno, launcher, fn.name))
+    return failures
 
 
 def audit_dispatcher_launch_kinds(repo_root):
@@ -429,10 +452,13 @@ def audit_dispatcher_launch_kinds(repo_root):
     root = Path(repo_root)
     failures = []
     fn_cache = {}
+    trees = {}
 
     def funcs_of(rel):
         if rel not in fn_cache:
-            fn_cache[rel] = _module_functions(root / rel)
+            tree = ast.parse((root / rel).read_text(encoding="utf-8"))
+            trees[rel] = tree
+            fn_cache[rel] = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
         return fn_cache[rel]
 
     # 1. Validate every registered LLM launch kind and verify its functions exist.
@@ -457,6 +483,10 @@ def audit_dispatcher_launch_kinds(repo_root):
         for fn in zspec.get("functions") or ():
             if fn not in have:
                 failures.append("zero_token.%s: function %s missing from %s" % (zkind, fn, mod_rel))
+
+    autonomy = trees.get("src/RimMandrake/rimflow/maturation_autonomy.py")
+    if autonomy is not None:
+        failures.extend(_audit_autonomy_launch_sites(autonomy))
 
     # 3. Scan maturation_dispatch.py for every C.launch_unit(..., {"family": "..."}) family.
     md_src = (root / "src/RimMandrake/rimflow/maturation_dispatch.py").read_text(encoding="utf-8")

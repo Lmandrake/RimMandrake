@@ -10,6 +10,8 @@ Item: RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER
 """
 import os
 import sys
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -82,11 +84,11 @@ def check_all_launch_kinds():
         "dispatcher": "maturation_dispatch",
         "functions": ("fake_fn",),
         "needs": "offline",
-        "route_setting": None,
+        "route_setting": LP.SETTING,
         "providers": ("claude",),
         "reservation": None,
     })
-    if not bad_err:
+    if not any("no non-Claude provider route" in err for err in bad_err):
         failures.append("validate_entry failed to reject an unrouted, unreserved Claude-only launch kind")
 
     # Positive check: synthetic reserved kind with evidence+date passes validate_entry().
@@ -95,15 +97,33 @@ def check_all_launch_kinds():
         "functions": ("fake_fn",),
         "needs": "offline",
         "route_setting": "router.reservations",
-        "providers": ("codex",),
+        "providers": ("claude",),
         "reservation": {
-            "provider": "codex",
-            "evidence": "Owner ruling 2026-12-07: only Codex makes graphics.",
+            "provider": "claude",
+            "evidence": "Owner ruling 2026-12-07: this job requires a Claude Code session.",
             "date": "2026-12-07",
         },
     })
     if res_err:
         failures.append("validate_entry wrongly rejected an evidence-backed reservation: %s" % res_err)
+
+    # Add a second direct brief launch inside an existing registered function.
+    autonomy = Path(REPO) / "src/RimMandrake/rimflow/maturation_autonomy.py"
+    read_text = Path.read_text
+
+    def read_with_extra_launch(path, *args, **kwargs):
+        source = read_text(path, *args, **kwargs)
+        if path == autonomy:
+            launch = '        rc, text2, unit = MD.booked_host(hkw, do_launch('
+            if launch not in source:
+                raise AssertionError("could not plant the extra autonomy launch")
+            source = source.replace(launch, '        do_launch(item, brief, model, row["cap"])\n' + launch, 1)
+        return source
+
+    with patch.object(Path, "read_text", read_with_extra_launch):
+        extra = LP.audit_dispatcher_launch_kinds(REPO)
+    if not any("unregistered autonomy launch" in err for err in extra["failures"]):
+        failures.append("audit missed a second autonomy brief launch in _execute_one")
 
     return not failures, failures
 
