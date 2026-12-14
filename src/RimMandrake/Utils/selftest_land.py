@@ -87,6 +87,39 @@ def main() -> int:
         check("r.txt" in git(o, "ls-tree", "--name-only", "main"), "the racing commit is kept under ours")
         hook.unlink()
 
+        # RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWELVE (2026-12-13): origin moved 6 times in a row
+        # during a fleet burst (more than the old 5-try cap). A confirmed move of origin keeps retrying until it lands.
+        hook.write_text(
+            f"#!/bin/sh\n"
+            f"n=$(cat {td}/burst 2>/dev/null || echo 0)\n"
+            f"[ \"$n\" -ge 6 ] && exit 0\n"
+            f"n=$((n + 1)); echo \"$n\" > {td}/burst\n"
+            f"(cd {peer} && git pull -q --ff-only origin main && echo \"b$n\" > \"burst_$n.txt\" && "
+            f"git add \"burst_$n.txt\" && git commit -qm \"burst $n\" && git push -q --no-verify origin HEAD:main) >/dev/null 2>&1\n"
+            f"exit 0\n")
+        hook.chmod(0o755)
+        Path(seat, "burst_mine.txt").write_text("mine\n")
+        r = land(seat, "-m", "burst mine", "burst_mine.txt", env={"LAND_SYNC": "0", "LAND_RACE_PAUSE_MAX_S": "0"})
+        origin_files = set(git(o, "ls-tree", "--name-only", "main").splitlines())
+        check(r.returncode == 0 and r.stdout.startswith("PUBLISHED ") and "burst_mine.txt" in origin_files
+              and {f"burst_{i}.txt" for i in range(1, 7)} <= origin_files
+              and "rebuilding on the new tip (try 7)" in r.stderr,
+              f"confirmed push races past 5 keep rebuilding and land (rc={r.returncode}, stderr={r.stderr.strip()[-160:]!r})")
+        hook.unlink()
+
+        # A push rejected without origin advancing (e.g. remote pre-receive refusal) still stops at the unconfirmed limit
+        # and leaves origin untouched instead of looping forever.
+        tip = git(o, "rev-parse", "main")
+        remote_hook = Path(o, "hooks", "pre-receive")
+        remote_hook.write_text("#!/bin/sh\necho 'protected branch refusal' >&2\nexit 1\n")
+        remote_hook.chmod(0o755)
+        Path(seat, "unmoved_reject.txt").write_text("blocked\n")
+        r = land(seat, "-m", "blocked", "unmoved_reject.txt",
+                 env={"LAND_SYNC": "0", "LAND_RACE_PAUSE_MAX_S": "0", "LAND_UNCONFIRMED_MAX": "2"})
+        check(r.returncode == 2 and "without origin moving" in r.stderr and git(o, "rev-parse", "main") == tip,
+              f"unconfirmed rejection with origin unmoved stops at limit (rc={r.returncode}, stderr={r.stderr.strip()[-160:]!r})")
+        remote_hook.unlink()
+
         # OPS_TIMER_REPAIR_PRXC_XKGA: the race in the pre-push lint's words. Origin moves after the build, and the
         # ledger lint refuses the stale commit against the newer tip (NOT_APPEND), not git's "rejected": rm-seat-tidy
         # died "push failed" on it six times on Archmagi on 2026-11-23/24. A refusal while origin moved is the race.

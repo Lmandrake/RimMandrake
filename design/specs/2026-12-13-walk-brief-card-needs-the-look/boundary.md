@@ -69,6 +69,13 @@ is named at the end of this section.
   sync), it drops the steward entry and `walk_look_unit` and sets `launch_wait`. When `maturation_autonomy.resolve` sees
   an existing `autowalklook` steward entry whose `failed` text matches `wait_refusal`, it retries the act instead of
   emitting `launch_failed`, while a non-wait failure (`COULD NOT LOOK`) still reads `launch_failed`.
+- **a-push-race-refusal-on-the-walk-look-retries.** A `land.sh` push-race exhaustion (`REFUSED: push rejected <N> times:
+  origin keeps moving`) matches `maturation_autonomy.transient`, so `maturation_autonomy.resolve` retries an existing
+  `autowalklook` steward entry whose `failed` text carries that refusal (under `launch_tries`) instead of emitting
+  `launch_failed` and opening a form repair run (Ignition, 2026-12-13 22:40 PST,
+  `RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWELVE`). A `land.sh` refusal with origin unmoved (`REFUSED: push
+  rejected <N> times without origin moving` or `REFUSED: push failed`) does not match `transient` and still reads
+  `launch_failed`.
 - **a-walk-look-takes-a-freed-game-first.** Before the tick starts its launches, each walk look it owes (`his_walk`
   first) picks its game; a free game that this tick gave a row of a mod at an earlier stage goes to the walk look, and
   that row reads `launch_wait` with the walk look named, so the next tick places it again (2026-12-13 7:52 PM PST: the

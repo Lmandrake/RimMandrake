@@ -14,7 +14,8 @@
 # reads the landing tree's pipeline_tests.d) is REFUSED and names ./publish: land.sh runs no door checks, and a
 # second door would drift from publish.py's (RIMMANDRAKE_GATE_HELPER_LAND_SH_RED_LINT_SLIPPED_PAST). An unreadable
 # list is COULD NOT LOOK, exit 5, and nothing lands. Page: design/specs/2026-11-28-land-sh-helper-door/boundary.md.
-# Env: LAND_REPO (default: the clone the cwd is in), LAND_REMOTE (origin), LAND_BRANCH (main), LAND_SYNC (1).
+# Env: LAND_REPO (default: the clone the cwd is in), LAND_REMOTE (origin), LAND_BRANCH (main), LAND_SYNC (1),
+# LAND_RACE_PAUSE_MAX_S (4), LAND_UNCONFIRMED_MAX (5).
 # LAND_EXPECT (optional): lines "<blob> <path>", the content the caller made its change from (`absent`: no such path).
 # Each build checks origin's tip: a path whose blob there is another one is REFUSED (exit 2) and nothing lands, so
 # a change made on a stale clone never overwrites a newer origin. Page: design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md.
@@ -140,19 +141,40 @@ push_landing() {
   fi
 }
 
+PAUSE_MAX=${LAND_RACE_PAUSE_MAX_S:-4}
+UNCONFIRMED_MAX=${LAND_UNCONFIRMED_MAX:-5}
 TRY=0
+UNCONFIRMED=0
 while :; do
   build "$@"
   door
   push_landing 2>"$TMPB.push" && break
   # the race also comes in a pre-push hook's words (the ledger lint's NOT_APPEND against the newer tip): any refusal
   # while origin moved off UP is the race, whatever it says; a refusal with origin standing still is a verdict
-  NOW=$(git ls-remote "$REM" "refs/heads/$BR" 2>/dev/null | cut -f1)
-  if ! grep -q -e rejected -e non-fast-forward -e "fetch first" -e "stale info" "$TMPB.push" && { [ -z "$NOW" ] || [ "$NOW" = "$UP" ]; }; then
+  NOW=$(git ls-remote "$REM" "refs/heads/$BR" 2>/dev/null | awk 'NR==1 {print $1}')
+  MOVED=0
+  if [ -n "$NOW" ] && [ "$NOW" != "$UP" ]; then
+    MOVED=1
+  fi
+  if [ "$MOVED" -eq 0 ] && ! grep -q -e rejected -e non-fast-forward -e "fetch first" -e "stale info" "$TMPB.push"; then
     cat "$TMPB.push" >&2; die "push failed"
   fi
-  TRY=$((TRY + 1)); [ "$TRY" -lt 5 ] || { cat "$TMPB.push" >&2; die "push rejected $TRY times: origin keeps moving"; }
-  echo "land.sh: origin moved during the push; rebuilding on the new tip (try $((TRY + 1)))" >&2; sleep "$TRY"
+  TRY=$((TRY + 1))
+  if [ "$MOVED" -eq 1 ]; then
+    # confirmed race (origin advanced past UP): retry while origin makes progress, matching publish.py (MAX_TRIES
+    # bounds only rejections with no observed advance; Ignition's walk look lost 5 races in 26 s on 2026-12-13)
+    UNCONFIRMED=0
+    echo "land.sh: origin moved during the push; rebuilding on the new tip (try $((TRY + 1)))" >&2
+  else
+    # rejection without an observed advance of origin (e.g. protected branch or remote hook): bound retries so a
+    # permanent refusal never loops forever
+    UNCONFIRMED=$((UNCONFIRMED + 1))
+    [ "$UNCONFIRMED" -lt "$UNCONFIRMED_MAX" ] || { cat "$TMPB.push" >&2; die "push rejected $UNCONFIRMED times without origin moving"; }
+    echo "land.sh: push rejected without a readable move of origin; retrying (try $((TRY + 1)))" >&2
+  fi
+  PAUSE=$TRY
+  if [ "$PAUSE" -gt "$PAUSE_MAX" ]; then PAUSE=$PAUSE_MAX; fi
+  if [ "$PAUSE" -gt 0 ]; then sleep "$PAUSE"; fi
 done
 git update-ref "refs/remotes/$REM/$BR" "$N" 2>/dev/null || true
 if [ "${LAND_SYNC:-1}" != 0 ] && [ "$REM" = origin ] && [ "$BR" = main ] && [ -f "$HERE/seat_sync.py" ]; then

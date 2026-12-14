@@ -554,6 +554,46 @@ def t_a_failed_look_is_tried_again_on_changed_pipeline_code():
               "repair run)" % (label, want_retry), ok, (rows_out[0], launches_out))
 
 
+def t_a_push_race_refusal_on_the_walk_look_retries():
+    """RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWELVE (2026-12-13 22:40 PST): land.sh lost 5 push races
+    in 26 s landing Ignition's walk look on Steve2 and refused 'push rejected 5 times: origin keeps moving'. That
+    transient push race retries under launch_tries instead of emitting launch_failed; a non-moving rejection still fails."""
+    root = fixture("push_race_retry", stage="his_walk")
+    bn = M.walk_look_build(root, MOD)[0]
+    key = "%s|his_walk|autowalklook|%s" % (VER, bn)
+    race_err = (
+        "land.sh exit 2: land.sh: origin moved during the push; rebuilding on the new tip (try 2)\n"
+        "To github-rimmandrake-write:Lmandrake/RimMandrake.git\n"
+        " ! [remote rejected]       8d2f36c3bc35b1db51b01c2315d18398c400a51f -> main "
+        "(cannot lock ref 'refs/heads/main': is at 1f43db72976478c6ba786ce4a97f729beba2d2c8 but expected "
+        "f0924de2ca1189ecf680b8d64c7526de412b63f0)\n"
+        "error: failed to push some refs to 'github-rimmandrake-write:Lmandrake/RimMandrake.git'\n"
+        "REFUSED: push rejected 5 times: origin keeps moving"
+    )
+    unmoved_err = "land.sh exit 2: REFUSED: push rejected 5 times without origin moving"
+    plain_err = "land.sh exit 2: REFUSED: push failed"
+    check("a-push-race-refusal-on-the-walk-look-retries: origin-keeps-moving matches transient; non-moving refusals do not",
+          A.transient(race_err) and not A.transient(unmoved_err) and not A.transient(plain_err),
+          (A.transient(race_err), A.transient(unmoved_err), A.transient(plain_err)))
+    facts = {MOD: {"version": VER, "live_units": [], "ended_runs": []}}
+    fx = {"designer_state": lambda m: None, "version_locked": lambda m: True, "version_evidence": lambda m: None,
+          "open_items": lambda ids, **kw: [], "live_endings": lambda ids: {}, "version_bugs": lambda *a, **k: [],
+          "adopt_walk": lambda *a, **k: None, "walk_owed": lambda r, m: {"owed": {}, "why": []}}
+    for label, err, want_retry in (
+        ("push race exhaustion", race_err, True),
+        ("unconfirmed non-moving rejection", unmoved_err, False),
+    ):
+        st = {"mods": {MOD: {"steward": {key: {"item": None, "unit": "u-race", "at": 90, "failed": err,
+                                               "landed": err, "tries": 1}}}}}
+        r = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
+        with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False):
+            rows_out, launches_out = A.resolve(root, {}, st, facts, [r], [], 100, fx)
+        ok = (MOD in launches_out and rows_out[0].get("decision") == "autowalklook") if want_retry else (
+            MOD not in launches_out and rows_out[0].get("decision") == "launch_failed")
+        check("a-push-race-refusal-on-the-walk-look-retries: %s -> retry=%s" % (label, want_retry),
+              ok, (rows_out[0], launches_out))
+
+
 def t_a_ready_look_completes_the_card():
     root = fixture("ready")
     record(root, "READY")
@@ -752,7 +792,8 @@ def main():
              t_a_walk_look_takes_a_freed_game_first,
              t_a_not_ready_look_sends_its_faults_to_the_builder,
              t_no_second_look_while_the_fix_run_of_the_look_is_live,
-             t_a_failed_look_is_tried_again_on_changed_pipeline_code, t_a_ready_look_completes_the_card,
+             t_a_failed_look_is_tried_again_on_changed_pipeline_code,
+             t_a_push_race_refusal_on_the_walk_look_retries, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_a_multiline_staging_fault_still_lands_not_ready,
              t_the_pipeline_staging_keeps_the_guard)

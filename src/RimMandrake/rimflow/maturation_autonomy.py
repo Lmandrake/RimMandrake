@@ -71,9 +71,10 @@ WAIT = {"live", "settling", "driver_busy", "bridge_held", "slots_full", "slots_u
         # design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md): a named wait, never a pause
         "carry_on", "carried_on", "carry_waits"}
 # a launch that never started on one of these is retried (measured 2026-11-15: a git index.lock at publish, then the
-# launcher's "not on origin/main" refusal, read as a spent steward run)
+# launcher's "not on origin/main" refusal, read as a spent steward run; 2026-12-13: land.sh push-race exhaustion on
+# Ignition's walk look, RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWELVE)
 TRANSIENT = re.compile(r"index\.lock|is not on origin/main|ingest\.lock stayed busy|publish stopped|another "
-                       r"ingest/publish holds|systemd-run did not answer")
+                       r"ingest/publish holds|systemd-run did not answer|push rejected \d+ times: origin keeps moving")
 # a refusal no retry can pass: the clone is held by a run whose finish never ran (detached_helper.clone_holders). It
 # read transient when the filing's own publish line said "publish stopped", and three tries went in two minutes
 # (RIMMANDRAKE_UNSTICK_DISPATCH_CLONE_PUBLISH_LINT_REFUSES_HEAD, 2026-11-16)
