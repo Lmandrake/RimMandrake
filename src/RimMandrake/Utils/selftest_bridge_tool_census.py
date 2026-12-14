@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 tmp = tempfile.mkdtemp(prefix="st_tool_census_")
@@ -118,6 +119,20 @@ if T is not None:
     code, out = run("2026-12-14", [os.path.join(tmp, "no_such.jsonl")])
     case("an unreadable log reads COULD NOT READ, exit 2", code == 2 and "COULD NOT READ" in out, (code, out))
 
+    write([new1])
+    code, out = run("2026-12-14", [log, os.path.join(tmp, "no_such.jsonl")])
+    case("an unreadable log alongside a counted log reads PARTIAL, exit 2",
+         code == 2 and "COULD NOT READ" in out and "PARTIAL" in out, (code, out))
+
+    out = io.StringIO()
+    with patch.object(C, "SESSION_LOG", log), patch.object(T, "companion_tools", return_value=catalog), \
+         patch.object(T.subprocess, "run", side_effect=subprocess.TimeoutExpired("agent_storage.py", 60)), \
+         redirect_stdout(out):
+        code = T.main(["--since", "2026-12-14"])
+    case("fallback log discovery timeout alongside a counted log reads PARTIAL, exit 2",
+         code == 2 and "1 with per-tool counts" in out.getvalue() and "COULD NOT READ" in out.getvalue()
+         and "PARTIAL" in out.getvalue(), (code, out.getvalue()))
+
     # a box's own logs: the data root of this process, and the agent-storage fallback that rmpaths takes when a process
     # runs with RM_DATA_ROOT unset (SteveDesktop, 2026-12-14: rows under both D:\RimTest\data and D:\ClaudeWork\rimmandrake)
     fallback = os.path.join(tmp, "storage", "rimmandrake")
@@ -127,11 +142,12 @@ if T is not None:
     real_run = T.subprocess.run
     T.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=fallback + "\n", stderr="")
     try:
-        logs = T.own_logs()
+        logs, discovery_error = T.own_logs()
     finally:
         T.subprocess.run = real_run
     case("own logs: this process's session log and the agent-storage fallback's",
-         logs == [SESS, os.path.join(fallback, "scratch", "bridge_sessions.jsonl")], logs)
+         discovery_error is None and logs == [SESS, os.path.join(fallback, "scratch", "bridge_sessions.jsonl")],
+         (logs, discovery_error))
 
 print("selftest_bridge_tool_census: %s" % ("PASS" if not bad else "FAIL"))
 sys.exit(1 if bad else 0)

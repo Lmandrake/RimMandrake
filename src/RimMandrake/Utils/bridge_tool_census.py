@@ -15,7 +15,7 @@ deepfire/ method in JawaBench.BridgeTools) that no counted session called. Retir
 
 Exit 0 = every session row since the date carries per-tool counts and every log was read: the zero list is complete.
 Exit 2 = it is not: PARTIAL (some rows since the date carry only a total, written by a client from before the counts),
-COULD NOT READ (a log), or UNMEASURED (no row carries counts). The zero list is then printed but is not proof of disuse.
+COULD NOT READ (a log or its location), or UNMEASURED (no row carries counts). The zero list is then printed but is not proof of disuse.
 """
 import argparse
 import datetime as dt
@@ -36,7 +36,7 @@ def companion_tools():
 
 
 def own_logs():
-    """This box's session logs: the one this process's data root names (rimbridge_client.SESSION_LOG), and the one under
+    """Return this box's session log paths and any fallback discovery error. Read the log this process's data root names (rimbridge_client.SESSION_LOG), and the one under
     the agent-storage fallback that rmpaths takes for a process with RM_DATA_ROOT unset, when that file exists and is
     another file. SteveDesktop, 2026-12-14: 9606 rows under D:\\RimTest\\data and 22 under D:\\ClaudeWork\\rimmandrake."""
     os.environ.setdefault("RM_BRIDGE_SPLIT", "0")
@@ -47,13 +47,17 @@ def own_logs():
     try:
         p = subprocess.run([sys.executable or "python3", rmpaths.AGENT_STORAGE, rmpaths.PROJECT], capture_output=True,
                            text=True, timeout=60)   # the helper answers in well under a second; the limit guards a hang
-        root = p.stdout.strip() if p.returncode == 0 else ""
-    except (OSError, subprocess.SubprocessError):
-        root = ""
-    fallback = os.path.join(root, "scratch", "bridge_sessions.jsonl") if root else ""
-    if fallback and os.path.isfile(fallback) and not any(os.path.samefile(fallback, x) for x in logs if os.path.exists(x)):
+    except (OSError, subprocess.SubprocessError) as e:
+        return logs, "agent-storage fallback (%s: %s)" % (type(e).__name__, e)
+    root = p.stdout.strip()
+    if p.returncode != 0:
+        return logs, "agent-storage fallback (helper exited %d)" % p.returncode
+    if not root:
+        return logs, "agent-storage fallback (helper returned no path)"
+    fallback = os.path.join(root, "scratch", "bridge_sessions.jsonl")
+    if os.path.isfile(fallback) and not any(os.path.samefile(fallback, x) for x in logs if os.path.exists(x)):
         logs.append(fallback)
-    return logs
+    return logs, None
 
 
 def read_rows(src):
@@ -91,8 +95,12 @@ def main(argv=None, catalog=None):
     a = ap.parse_args(argv)
     since = dt.datetime.strptime(a.since, "%Y-%m-%d").strftime("%Y-%m-%dT00:00:00Z")
     srcs = list(a.log)
+    blind = []
     if catalog is None:          # a test passes its own catalog and logs; a run reads this box's own log too
-        srcs = [x for x in own_logs() if x not in srcs] + srcs
+        local_logs, discovery_error = own_logs()
+        if discovery_error:
+            blind.append(discovery_error)
+        srcs = [x for x in local_logs if x not in srcs] + srcs
         catalog = companion_tools()
     for r in a.remote:
         host, _, path = r.partition("=")
@@ -100,7 +108,7 @@ def main(argv=None, catalog=None):
     if not catalog:
         print("UNMEASURED: no companion tool parsed from %s" % TOOLS_DIR)
         return 2
-    calls, counted, uncounted, blind, first = {}, 0, 0, [], None
+    calls, counted, uncounted, first = {}, 0, 0, None
     for src in srcs:
         name = "%s:%s" % src if isinstance(src, tuple) else src
         rows, why = read_rows(src)
