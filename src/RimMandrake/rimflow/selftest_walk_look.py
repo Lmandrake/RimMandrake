@@ -1196,6 +1196,10 @@ def t_ready_needs_every_pass_clean_at_every_station():
               rec["state"] == WL.NOT_READY and rec["pass_states"] == [WL.READY, WL.NOT_READY, WL.READY]
               and rec["verdicts"]["ground_cords_modern"]["verdict"] == "FAULT"
               and rec["defects"][0]["named_by"] == 1 and rec["defects"][0]["passes"] == [2], str(rec.get("lines")))
+        check("the_fix_list_includes_the_defect_named_only_by_pass_two",
+              any(line.startswith("DEFECT station 1 ground_cords_modern [named by 1 of 3: pass 2]")
+                  and "a stub (tile look/01_ground_cords_modern/t00_x16_z30.png," in line for line in rec["lines"]),
+              str(rec["lines"]))
     import maturation as M
     with tempfile.TemporaryDirectory(prefix="st_walk_look_read_") as root:
         p = os.path.join(root, M.rel("M", M.WALK_LOOK % 1))
