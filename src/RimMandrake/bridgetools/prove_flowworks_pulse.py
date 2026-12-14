@@ -119,6 +119,11 @@ for bad in (0, 501):
     check("P1 count=%d refused" % bad, r.get("success") is False, r)
 
 # P2 source + strip + 3 pulses
+# The film needs ground that soaks round the strip; the quicktest colony's flagstone does not (Steve3, lane job
+# J20261214T104718Z-af6fbd: no film square formed, so the film half of P2 read nothing). Soil over the whole 9x5 block makes
+# the film pass act on every run; the soak itself is still read from the game below.
+r = call("jawa/set_terrain_batch", ops="Soil:%d,%d,9,5" % (source[0] - 1, source[1] - 2), clearOverlays=True)
+check("P2 paint the 9x5 block Soil", r.get("success") and r.get("cellsChanged") is not None, r)
 r = call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,1,1" % source)
 check("P2 paint source %s" % (source,), r.get("success") and r.get("cellsChanged") == 1, r)
 b = call("jawa/flowworks_body_report", x=source[0], z=source[1], classify=True)
@@ -152,7 +157,8 @@ def read_field(ty, field):
 # the game's SoakCmPerDay of its terrain at the pulse in force. Read before the pulses.
 film_on = str(read_field(S_SHEET, "canalFilmEnabled")).lower() == "true"
 ledger0 = kv(static("ProofSheetLedger", "-"))
-terrain = {(r["x"], r["z"]): r.get("terrain") for r in rect.get("rows", [])}
+block_rect = call("jawa/flowworks_excavation_rect", x=source[0] - 1, z=source[1] - 2, w=9, h=5)
+terrain = {(r["x"], r["z"]): r.get("terrain") for r in block_rect.get("rows", [])}
 soak_cm, soak_milli = {}, {}
 block = [(source[0] + i, source[1] + j) for i in range(-1, 8) for j in (-2, -1, 0, 1, 2)]
 for c in block:
@@ -216,6 +222,9 @@ if film is not None:
         len(live_film), sum(live_film.values()), len(film.dl), sum(film.dl.values())))
     check("P2 the film the game holds == the oracle's film (%d squares, %d dL)" % (len(film.dl), sum(film.dl.values())),
           live_film == film.dl, sorted(set(live_film.items()) ^ set(film.dl.items()))[:12])
+    # without a film the two halves above cannot tell this oracle from one with no film pass (SITE, not a pass of the film)
+    check("P2 the film pass acted: the canal paid the ground (%d dL), a film stands" % film.taken,
+          film.taken > 0 and bool(film.dl), (film.taken, film.dl))
 # A receded cell is no longer liquid terrain, so body_report AT it answers body=null; read the
 # body by id from the pulse tool's own per-pulse bodies[] instead.
 bid = (b.get("body") or {}).get("id")
