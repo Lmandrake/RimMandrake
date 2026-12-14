@@ -13647,3 +13647,18 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 78fb89290 -> 0b837b260`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 7 left of 2691 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE joint-walk-and-boundary (1 file)   Sun Dec 13 22:52:25 PST 2026
+- files: src/RimMandrake/rimflow/selftest_joint_walk.py, design/specs/2026-11-28-joint-walk/boundary.md
+- result: PROBLEM
+- what: Read `selftest_joint_walk.py` whole beside `design/specs/2026-11-28-joint-walk/boundary.md` and `maturation.py`. Found a Reason 3 false claim in `each-mod-keeps-its-build-check`. The page claimed a build mismatch refuses that mod only on `passed`. Under `maturation.py joint-walk <file.json>`, `joint_walk` calls `record_owner_pass` and records the mismatch in `version/passes/<version>.json` `unchecked.notes` instead. Fixed `boundary.md`, flagged it, noted unused locals in `polish.md`, and marked `selftest_joint_walk.py` clean. Both seats passed 16 of 16 promises, `boundary_check.py` read 14 of 14, and `style_door.py` read GREEN.
+- landed: main (boundary fix, polish line, flag, clean record, and this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE rerun-lock-walk-batch (6 files)   Sun Dec 13 22:52:25 PST 2026
+- files: src/RimMandrake/rimflow/selftest_rerun_relation.py, design/specs/2026-11-21-rerun-only-related/boundary.md, design/specs/2026-11-21-one-game-lock/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_maturation_now_walk.py.json
+- result: CLEAN
+- what: Read all six files whole beside `rerun_relation.py`, `model.py`, `walk_stage.py`, `maturation_autonomy.py`, and their selftests. Verified `boundary_check.py` (61/61, 26/26, 30/30, 18/18) and `style_door.py` (GREEN). Ran `selftest_rerun_relation.py` (0/264 fail), `selftest_game_lock.py` (0 fail), `selftest_walk_stage.py` (0 fail), `selftest_walk_look_gate.py` (0 fail), `selftest_maturation_now_walk.py` (ALL PASS), and `selftest_shared_lists.py` (ALL PASS) under both seats. Verified `publish.selected_pipeline` selects `selftest_maturation_now_walk.py` for `maturation_now.py` and `maturation.py`. Found no broken promise, test gap, wrong claim, or waste. Marked all six files clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (6 clean records and this log entry)
+- machine: nothing

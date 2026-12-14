@@ -51,8 +51,9 @@ mods at `his_walk`. The live part (deploy, load, captures) is the code of the on
 - **a-fail-of-one-mod-leaves-the-other.** A fail, a refusal or an exception on one mod leaves the stage of the other mod
   unchanged, and that mod's own verdict is still applied.
 - **a-pending-verdict-moves-nothing.** A mod with verdict `pending` stays at `his_walk`.
-- **each-mod-keeps-its-build-check.** Before a `passed` verdict, the mod's build in the joint savegame must be the build
-  that its own walk identity names; a mismatch refuses that mod only.
+- **each-mod-keeps-its-build-check.** For a `passed` verdict, `joint_build_why` checks the mod's build in the joint
+  savegame against its own walk identity. A mismatch does not refuse the owner's pass; it is recorded on that mod's
+  pass note (`version/passes/<version>.json`, `unchecked.notes`) through `record_owner_pass`.
 - **grid-key-names-each-mod.** The grid key of a joint savegame has one row per station, each row with its mod. The
   stations of one mod stay together, in the order of the mods named.
 - **station-numbers-do-not-change.** Each station's number in the joint grid key equals its number in its mod's own
