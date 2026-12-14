@@ -434,14 +434,12 @@ def t_the_planted_need_is_read_from_outside():
 
 
 def main():
-    if ONLY and not set(ONLY) <= set(n[2:] for n in globals() if n.startswith("t_")):
-        print("FAIL --only names no test: %s" % ", ".join(ONLY))
-        return 2
     top = tempfile.mkdtemp(prefix="selftest_follow_through_")
     X["top"] = top
     saved = {k: os.environ.get(k) for k in ("RM_FOLLOW_THROUGH_ROOT", "RM_FOLLOW_THROUGH_DIR")}
     os.environ["RM_FOLLOW_THROUGH_ROOT"] = os.path.join(top, "root")
     os.environ["RM_FOLLOW_THROUGH_DIR"] = os.path.join(top, "state")
+    ran = []
     try:
         for t in (t_sample_draws_n_the_same_for_a_seed_and_keeps_none,
                   t_rates_count_outcome_and_disposed_and_the_headline_is_the_lower,
@@ -462,6 +460,7 @@ def main():
                   t_the_headline_names_the_unmeasured_stream_and_its_cause):
             if ONLY and t.__name__[2:] not in ONLY:
                 continue
+            ran.append(t.__name__[2:])
             print("-- " + t.__name__[2:])
             try:
                 t()
@@ -474,6 +473,8 @@ def main():
             else:
                 os.environ[k] = v
         shutil.rmtree(top, ignore_errors=True)
+    if ONLY and set(ONLY) - set(ran):
+        chk(False, "--only names no test: %s" % ", ".join(sorted(set(ONLY) - set(ran))))
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
