@@ -1,7 +1,59 @@
 {
-  "fingerprint": "4a057af2ee542ee835cad97d2eded4a78c402bbd564e8d474d05c9288a60feaa",
-  "state": "INCOMPLETE",
-  "written": 1797184925.4212866,
+  "schema": 1,
+  "mod": "LeaningScrub",
+  "fingerprint": "ae5f98c6d3c80b11b65a6b1c24e9cdcd569691d1fdc14409d705c1c66ddbb519",
+  "state": "SITE",
+  "at": 1797211792.825881,
+  "written": 1797212981.0248315,
+  "game": "Steve1",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1",
+  "rehearsal_speed": "Normal",
+  "why": "SITE: after downed: ['30:RM_Fuzzrunner690683', '33:RM_Ribbonwhip632631']; new thing: 13:RM_LureFruit873487, 15:Corpse_RM_Rollbug873474, 15:RM_LureFruit873664, 16:RM_LureFruit873516, 16:RM_LureFruit873653, 17:RM_LureFruit873534, 18:Corpse_RM_Ribbonwhip873479, 18:RM_LureFruit873644, 19:RM_LureFruit873657, 20:RM_LureFruit873442, 20:RM_LureFruit873545, 20:RM_LureFruit873546, 20:RM_LureFruit873591, 20:RM_LureFruit873640, 21:RM_LureFruit873656, 30:Corpse_RM_Fuzzrunner873482, 33:RM_LureFruit873655, 34:RM_LureFruit873504, 34:RM_LureFruit873600, 35:RM_LureFruit873658, 3:Corpse_RM_Thornhold873462, 3:Corpse_RM_Thornhold873464, 3:RM_SleeperVenomvineAwake873467, 3:RM_SleeperVenomvineAwake873469, 3:RM_SleeperVenomvineAwake873470; thing removed: 3:RM_SleeperVenomvine355011, 3:RM_SleeperVenomvine355122, 3:RM_SleeperVenomvine355233",
+  "time_scope": "global",
+  "loaded_mods": {
+    "hash": "c1c72353ed470bbcca0924852fc7a705f37a72caad344b67c783716d3cc73f09"
+  },
+  "saved": {},
+  "null": {
+    "state": "PASS",
+    "map_ids": {
+      "weather_plain": 1,
+      "home_routes_expedition": 2,
+      "vine_rooms": 3,
+      "sweetline_economy": 4,
+      "fire_accountability": 5,
+      "loaded_colony": 6,
+      "runway_ecology": 7
+    }
+  },
+  "null_before_save": {
+    "state": "SITE",
+    "map_ids": {
+      "weather_plain": 1,
+      "home_routes_expedition": 2,
+      "vine_rooms": 3,
+      "sweetline_economy": 4,
+      "fire_accountability": 5,
+      "loaded_colony": 6,
+      "runway_ecology": 7,
+      "weather_plain__wind_3_first": 9,
+      "weather_plain__wind_58092_second": 10,
+      "home_routes_expedition__home.island.112483": 13,
+      "home_routes_expedition__home.island.55366": 14,
+      "home_routes_expedition__home.island.32805": 15,
+      "sweetline_economy__sweetline.33127": 16,
+      "sweetline_economy__sweetline.96977": 17,
+      "sweetline_economy__sweetline.36700": 18,
+      "sweetline_economy__sweetline.102016": 19,
+      "sweetline_economy__sweetline.77317": 20,
+      "sweetline_economy__sweetline.36642": 21,
+      "sweetline_economy__sweetline.115356": 30,
+      "loaded_colony__payload_cast_0": 33,
+      "loaded_colony__payload_cast_1": 34,
+      "loaded_colony__payload_cast_2": 35,
+      "runway_ecology__runway_ecology.ripple": 36,
+      "runway_ecology__stall_original": 37
+    }
+  },
   "scenes": {}
 }

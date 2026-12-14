@@ -32,6 +32,7 @@ class Sweetline(unittest.TestCase):
                 s.calls.append((tool,a))
                 if tool=='jawa/spawn_pawn':
                     return dict(success=s.spawn_ok,spawnedCount=1 if s.spawn_ok else 0,pawns=[dict(id='Keeper1',x=a['x'],z=a['z'])] if s.spawn_ok else [])
+                if tool=='jawa/set_pawn_backstory':return dict(success=True,disabledWorkTypes=[])   # the fixed cast's read-back
                 return dict(success=True)
         frame=dict(size=[250,250],trees=[dict(id='t1',cell=[10,12]),dict(id='t2',cell=[30,230])])
         port=FakePort();held=self.M._hold_nonhome(port,frame,dict(trees=[dict(id='t1'),dict(id='t2')]))
@@ -40,6 +41,7 @@ class Sweetline(unittest.TestCase):
         self.assertEqual(tools[0],'jawa/spawn_pawn');self.assertEqual(port.calls[0][1]['kindDef'],'Colonist');self.assertEqual(port.calls[0][1]['faction'],'Player')
         walls=[a for t,a in port.calls if t=='jawa/build_batch'];self.assertEqual(len(walls),1);self.assertEqual(len(walls[0]['ops'].split(';')),8)
         self.assertIn(('jawa/set_draft',dict(pawnId='Keeper1',drafted=True)),port.calls)
+        self.assertIn('jawa/set_pawn_backstory',tools)   # the keeper is the fixed cast (scene_cast), never a random colonist
         with self.assertRaises(self.M.G.Unmeasured):self.M._hold_nonhome(FakePort(spawn_ok=False),frame,dict(trees=[dict(id='t1')]))
     def test_generation_record_requires_native_originals(self):
         row=dict(native=True,map=7,tile=23,preexisting=[],trees=[dict(id='tree',name='Original')],fits_tested=4,fits_accepted=1,settings=dict(sweetlineTreeMapChance=1.,sweetlineStationsEnabled=True,modEnabled=True))
