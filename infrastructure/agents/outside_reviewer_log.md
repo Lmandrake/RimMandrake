@@ -14238,3 +14238,13 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 9fdb6d93d -> c93314347`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2694 matched`: `design/specs/2026-12-13-desktop-session-launch-guard/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_no_game_held_at_launch.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE desktop-session-launch-guard-boundary (2 files)   Mon Dec 14 09:23:33 PST 2026
+- files: design/specs/2026-12-13-desktop-session-launch-guard/boundary.md, src/RimMandrake/Utils/selftest_game_instance_other_closing.py
+- result: TEST GAP
+- what: Read `boundary.md` whole beside `game_instance.py`, `rw_game.sh`, `selftest_desktop_session_launch_guard.py`, and `selftest_game_instance_other_closing.py`. Verified `boundary_check.py` (6 of 6), `code_review_status.py check game_instance.py` (CLEAN), and `style_door.py` (GREEN). Found a Reason 2 test gap in `another-instances-closing-game-keeps-its-owner`: no test checked `_SEEN` eviction when a process leaves the list. Added that check to `selftest_game_instance_other_closing.py`. Verified FAIL on the planted eviction fault and PASS under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Published the test update as `420f0327fafd` and marked both files clean (`RESULT: 4 left of 2697 matched`).
+- landed: main 420f0327fafd (test update); main (2 clean records and this log entry)
+- machine: nothing
