@@ -130,6 +130,24 @@ class RateTest(unittest.TestCase):
             r.rate("gemini", Door(answer()))
             self.assertEqual(sorted(os.listdir(r.out / "gemini")), ["r1.json"])
 
+    def test_interrupted_rating_update_preserves_the_previous_rating(self):
+        def partial_dump(doc, stream, **kwargs):
+            stream.write("{")
+            raise OSError("interrupted rating write")
+
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            self.assertEqual(r.rate("gemini", Door("no json here")), "unreadable")
+            rating = r.out / "gemini" / "r1.json"
+            previous = rating.read_bytes()
+
+            with patch.object(FS.json, "dump", side_effect=partial_dump):
+                with self.assertRaisesRegex(OSError, "interrupted rating write"):
+                    r.rate("gemini", Door(answer()))
+
+            self.assertEqual(rating.read_bytes(), previous)
+            self.assertEqual(sorted(os.listdir(rating.parent)), ["r1.json"])
+
 
 class ReaderLoopTest(unittest.TestCase):
     def run_reader(self, repo, recs, door, gap=0):
