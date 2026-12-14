@@ -219,6 +219,23 @@ class PropertyConsumer(unittest.TestCase):
                     if fault=='dropped_frame':v['native']['frames']=[]
             if fault=='same_rng':r['seeds']=['1']*4
             self.assertTrue(bias_offences(r,m),fault)
+    def test_bias_rejects_later_ignition_selected_over_first(self):
+        from fire_family_protocol import bias_offences
+        m, data = bias_fixture()
+        arm = data['rounds'][0]['arms']['on']
+        native = arm['native']
+        native['frames'].insert(0, dict(native['frames'][0], tick=0))
+        earlier = copy.deepcopy(native['calls'][0])
+        x, z = earlier['cell']
+        earlier['tick'] = 0
+        earlier['starts'][0]['cell'] = [x, z + 1]
+        earlier['candidates'][0]['cell'] = [x, z + 1]
+        native['calls'].insert(0, earlier)
+
+        self.assertTrue(bias_offences(data, m))
+        arm['first_neighbours'][0] = dict(call=earlier, ignition=earlier['starts'][0])
+        self.assertEqual(bias_offences(data, m), [])
+
     def test_stamping_reads_native_approach_stomp_source_damage_and_controls(self):
         from fire_family_protocol import stamping_offences
         m,positive,controls=stamping_fixture();self.assertEqual(stamping_offences(positive,controls,m),[])
@@ -400,6 +417,7 @@ def t_shared_property_consumer():
 def t_native_bias_and_stamping():
     t=PropertyConsumer()
     t.test_bias_rechecks_actual_native_ignitions_and_all_original_beds()
+    t.test_bias_rejects_later_ignition_selected_over_first()
     t.test_stamping_reads_native_approach_stomp_source_damage_and_controls()
 
 

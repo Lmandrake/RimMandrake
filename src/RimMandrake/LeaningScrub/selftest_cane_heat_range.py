@@ -106,11 +106,34 @@ class CaneHeat(unittest.TestCase):
             port = FakePort(plant=plant)
             out = H.read(port, port.manifest())
             self.assertEqual(out['value'], want, out['evidence'])
-            orders = [(t, a['jobDef']) for t, tool, a in port.calls if tool == 'jawa/ordered_job' and a['jobDef'] == 'Refuel']
+            orders = [(t, a) for t, tool, a in port.calls if tool == 'jawa/ordered_job' and a['jobDef'] == 'Refuel']
             self.assertEqual(len({t for t, _ in orders}), 1, 'the three refuels start in one tick')
+            self.assertEqual(
+                [(a['pawnId'], a['targetAId'], a['targetBId'], a['count']) for _, a in orders],
+                [(port.haulers[arm], port.fires[arm], port.manifest()['stacks'][arm], 1) for arm in H.ARMS],
+            )
             first_temp = min(t for t, tool, _ in port.calls if tool == 'jawa/cell_temperature')
             last_goto = max(port.goto_at.values())
             self.assertGreaterEqual(first_temp, last_goto, 'the window starts after every hauler is out')
+
+    def test_mismatched_start_is_unmeasured_before_advancing_window(self):
+        class UnevenPort(FakePort):
+            def call(self, tool, **args):
+                result = super().call(tool, **args)
+                if tool == 'jawa/cell_temperature':
+                    if args['cell'] == '%d,%d' % tuple(self.m['cane']['probe']):
+                        result['temperature'] = 28.0
+                    elif self.tick == 2 * self.TRIP + 2 * H.POLL:
+                        result['temperature'] = 21.0
+                    else:
+                        result['temperature'] = 22.6
+                return result
+
+        port = UnevenPort()
+        out = H.read(port, port.manifest())
+        self.assertEqual(out['value'], 'UNMEASURED')
+        self.assertEqual(out['evidence']['start'], dict(cane=28.0, wood=21.0, wood2=21.0))
+        self.assertEqual(port.tick, 2 * port.TRIP + 2 * H.POLL)
 
     def test_hauler_left_inside_is_unmeasured_never_a_verdict(self):
         port = FakePort(hauler_stays=True)
@@ -125,7 +148,12 @@ class CaneHeat(unittest.TestCase):
         out = S.loaded_readings(payload, walk, dict(value='FAIL', evidence=dict(heat=1)))
         self.assertEqual((out['cane_fuel']['value'], out['premium_dead_cane']['value']), ('FAIL', 'FAIL'))
         self.assertEqual((out['colony_walk']['value'], out['dead_cane_fuel']['value']), ('PASS', 'PASS'))
-        self.assertEqual(S.loaded_readings(payload, walk)['cane_fuel']['value'], 'PASS')
+        for walk_value, expected in (('PASS', 'UNMEASURED'), ('FAIL', 'FAIL')):
+            out = S.loaded_readings(payload, dict(walk, value=walk_value))
+            for bar in ('cane_fuel', 'premium_dead_cane'):
+                self.assertEqual(out[bar]['value'], expected)
+                self.assertIn('rebuild', out[bar]['evidence'][1]['why'])
+            self.assertEqual(out['dead_cane_fuel']['value'], walk_value)
 
 
 def t_test_heat_decides_both_cane_bars_and_nothing_else():
@@ -148,10 +176,14 @@ def t_test_hauler_left_inside_is_unmeasured_never_a_verdict():
     CaneHeat('test_hauler_left_inside_is_unmeasured_never_a_verdict').test_hauler_left_inside_is_unmeasured_never_a_verdict()
 
 
+def t_test_mismatched_start_is_unmeasured_before_advancing_window():
+    CaneHeat('test_mismatched_start_is_unmeasured_before_advancing_window').test_mismatched_start_is_unmeasured_before_advancing_window()
+
+
 def main():
     tests = [t_test_rooms_fit_the_colony_corner_and_miss_walk_fixtures, t_test_verdict_reads_both_ways,
              t_test_read_is_green_on_the_real_factor_and_red_on_the_plant, t_test_hauler_left_inside_is_unmeasured_never_a_verdict,
-             t_test_heat_decides_both_cane_bars_and_nothing_else]
+             t_test_mismatched_start_is_unmeasured_before_advancing_window, t_test_heat_decides_both_cane_bars_and_nothing_else]
     bad = 0
     for t in tests:
         try:

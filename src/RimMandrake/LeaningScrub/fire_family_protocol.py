@@ -200,15 +200,27 @@ def bias_offences(result,manifest):
                 require(wind==now,'paired first-neighbour geometry changed heading')
                 centers=v['original_centers'];require(len(centers)==16 and set(centers.values())==set(range(16)),'native original-center IDs incomplete or aliased')
                 selected=v['first_neighbours'];require(len(selected)==16 and {int(k) for k in selected}==set(range(16)),'not all sixteen original fuel beds produced an observed eligible first ignition')
+                first={}
+                tick_set=set(ticks)
+                for call in native['calls']:
+                    if call['event']!='spread' or call['game_tick'] is not True or call['tick'] not in tick_set:continue
+                    index=centers.get(call['fire'])
+                    if index is None or index in first:continue
+                    cell=beds[index]['cell']
+                    if call['cell']!=cell:continue
+                    candidates={tuple(c['cell']) for c in call['candidates']
+                                if type(c['chance']) in (int,float) and math.isfinite(c['chance']) and c['chance']>0}
+                    for started in call['starts']:
+                        target=started['cell']
+                        if (started['returned'] is True and tuple(target) in candidates
+                                and max(abs(target[k]-cell[k]) for k in (0,1))==1):
+                            first[index]=(call,started)
+                            break
                 for index,row in selected.items():
                     index=int(index);call=row['call'];started=row['ignition'];cell=beds[index]['cell'];target=started['cell']
-                    require(call in native['calls'] and call['event']=='spread' and call['game_tick'] is True and call['tick'] in ticks,'counted ignition lacks an actual native spread caller/frame')
-                    require(centers.get(call['fire'])==index and call['cell']==cell,'spread substituted its original center fire/cell')
+                    require(first.get(index)==(call,started),'counted ignition differs from the first eligible native ignition of bed %d' % index)
                     require(type(call['native_body']) is bool and str(call['rand_before']).isdigit() and str(call['rand_after']).isdigit(),'spread caller/RNG observations missing')
-                    require(started in call['starts'] and started['returned'] is True,'counted candidate was never ignited by native TryStartFireIn')
-                    require(any(c['cell']==target and type(c['chance']) in (int,float) and math.isfinite(c['chance']) and c['chance']>0 for c in call['candidates']),'counted ignition lacks actual positive native flammability query')
                     dx,dz=target[0]-cell[0],target[1]-cell[1]
-                    require(max(abs(dx),abs(dz))==1,'long-range spark counted as first adjacent ignition')
                     counts[arm]['hits']+=1;counts[arm]['down']+=int(dx*wind[0]+dz*wind[1]>0);counts[arm]['beds'].add(index)
         n_down=sum(dx*wind[0]+dz*wind[1]>0 for dx in (-1,0,1) for dz in (-1,0,1) if dx or dz)
         require(type(result['actual_bias']) in (int,float) and math.isfinite(result['actual_bias']) and 0<=result['actual_bias']<=1,'actual production bias unreadable')

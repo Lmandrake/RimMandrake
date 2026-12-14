@@ -22,6 +22,7 @@ import colony_walk as W
 ROOM = 10                       # outer side; 8x8 inside
 GAP = 1
 WINDOW = 300                    # ticks: five heat pushes (21 each); the 8x8 wood room rises about 1.6 C and stays under the 28 C cap
+START_SPREAD = 0.5              # C: maximum starting difference across the three rooms
 POLL = 30
 LIMIT = 3000                    # a refuel trip of a few cells is about 300 ticks; ten times that ends the wait
 ARMS = ('cane', 'wood', 'wood2')
@@ -161,11 +162,15 @@ def read(port, m):
                                         lambda: all(c == home[a] for a, c in ((a, _cells(port, [haulers[a]])[haulers[a]]) for a in ARMS)))
         port.advance(POLL * 2)     # the doors close behind the haulers
         t0 = {a: _temp(port, layout[a]['probe']) for a in ARMS}
+        evidence['start'] = t0
+        spread = max(t0.values()) - min(t0.values())
+        if spread > START_SPREAD:
+            raise Unmeasured('starting room temperatures differ by %.2f C (limit %.2f C)' % (spread, START_SPREAD))
         port.advance(WINDOW)
         t1 = {a: _temp(port, layout[a]['probe']) for a in ARMS}
         W.require(all(_fuel(port, fires[a]) > 0 for a in ARMS), 'a heat arm fire burned out inside the window')
         rises = {a: t1[a] - t0[a] for a in ARMS}
-        evidence.update(start=t0, end=t1, rises=rises)
+        evidence.update(end=t1, rises=rises)
         value, why = verdict(rises, factor)
     except Unmeasured as ex:
         value, why = 'UNMEASURED', str(ex)

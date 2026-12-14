@@ -285,8 +285,10 @@ def loaded_readings(payload,walk,heat=None):
     for bar in ('colony_walk','gale_turbines','smother_craft','smother_claim','sweetline_felt_bank','dependable_home_routes','ordered_crossing_policy','premium_dead_cane','dead_cane_fuel','cane_fuel'):
         out[bar]=walk
     # The walk reads fuel credit and burn but no heat: the cane heat rooms decide the heat clause of both cane bars.
-    if heat is not None:
-        for bar in ('cane_fuel','premium_dead_cane'):out[bar]=merge({bar:walk},{bar:heat})[bar]
+    if heat is None:
+        heat=dict(value='UNMEASURED',evidence=dict(why='saved colony lacks the cane heat rooms; rebuild the range',command=COMMAND+'loaded_colony'))
+    for bar in ('cane_fuel','premium_dead_cane'):
+        out[bar]=merge({bar:walk},{bar:heat})[bar]
     walk_value=walk['value']
     if 'floor_runtime' in floors:
         walk_value=max((walk_value,floors['floor_runtime']['value']),key=VALUES.index)
