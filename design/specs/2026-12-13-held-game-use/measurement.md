@@ -76,3 +76,22 @@ repairs.
 
 Scripts and their outputs: `scripts/` (rebuilt holds `holds.py`, the join `join.py` → `join_out.txt` and
 `hold_detail.json`, silent stretches `gaps.py`, VictoriaMetrics query `vmq.py`).
+
+## Memory of the SteveDesktop games, and whether a fourth fits
+
+Readings on SteveDesktop (Windows `Win32_OperatingSystem`, `Get-Process` private bytes), 2026-12-13:
+
+| time (PST) [measured] | Steve1 | Steve2 | Steve3 | WSL VM (vmmem) | Windows free of 128 GB |
+|---|---|---|---|---|---|
+| 4:50 PM (the Conductor's read) | up | up | none | not read | 35 GB |
+| 5:07 PM | 11.3 GB (LeaningScrub run, long session) | 3.4 GB (just started) | none | not read | 37.4 GB |
+| 7:58 PM | 20.9 GB (same run, after about 2 h more) | 2.9 GB (just started) | loading | not read | 30.0 GB |
+| 8:14 PM | 2.1 GB (restarted at 8:12 PM) | 3.4 GB (35-mod tier list) | 3.8 GB (37-mod tier list, after its first job) | 59.2 GB (cap 62 GB) | 43.6 GB |
+
+A game on a tier list holds about 3 to 4 GB just after a job; a long live session on one game reached 20.9 GB. A
+fourth game on a tier list fits: with the WSL VM at its 62 GB cap, three tier-list games at 4 GB and one long
+session at 21 GB, about 128 - 62 - 33 = 33 GB stays free [guess ~80%: Windows' own use and a fourth game's long
+session are not measured]. Two long sessions of 21 GB at once leave about 16 GB. A full list on any Steve game is not
+measured. A fourth game needs one more row in `game_names.GAMES` and `testq.EXTRA_GAMES`, `game_instance.py prepare d`,
+a runner clone on `~/rmbig` and a `.on` switch (RUNBOOK); its install is about 3.2 GB on D: and its runner clone about
+6.7 GB on `~/rmbig`.

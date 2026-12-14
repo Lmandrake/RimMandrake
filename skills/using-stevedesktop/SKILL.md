@@ -35,7 +35,7 @@ SteveDesktop has one fast disk and one slow disk.
   clones and the runners of Steve1 and Steve2 stay on `~/rm`. Readings:
   `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change the placement of job kinds only in
   `RM_BIG_KINDS` in `testcentre_env.sh`, never by moving a tree by hand.
-- `df -h /` inside WSL shows about 900 GB free. That is the hard disk, and it is no room for work.
+- `df -h /` inside WSL shows about 900 GB free on the hard disk, and the hard disk is no room for work.
 - Check where a path is: `findmnt -T <path>` names the `rmssd` disk for everything under `~/rm`.
 
 ## A shortage of room is solved on the work disk
