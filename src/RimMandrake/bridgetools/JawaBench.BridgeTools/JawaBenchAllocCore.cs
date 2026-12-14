@@ -69,7 +69,8 @@ namespace JawaBench.BridgeTools
                 {
                     if (Absent != null || Reads.Count < MinTrials) return Unmeasured;
                     if (MedianRead == 0) return Blind;
-                    return Math.Abs(Ratio - 1.0) <= Tolerance ? Pass : Off;
+                    double ratio = Ratio;
+                    return ratio >= 1.0 - Tolerance && ratio <= 1.0 + Tolerance ? Pass : Off;
                 }
             }
 
@@ -183,9 +184,10 @@ namespace JawaBench.BridgeTools
         internal static string Classify(Landing l)
         {
             if (!string.IsNullOrEmpty(l.ExplicitCaller)) return "explicit";
-            double pause = Math.Max(l.FrameMs, l.HostMs);
-            return pause >= SlowGcMs ? "implicit-slow" : "implicit-fast";
+            return IsSlow(l) ? "implicit-slow" : "implicit-fast";
         }
+
+        private static bool IsSlow(Landing l) => Math.Max(l.FrameMs, l.HostMs) >= SlowGcMs;
 
         internal static string RenderLanding(Landing l)
         {
@@ -194,9 +196,51 @@ namespace JawaBench.BridgeTools
                  + " allocSincePrevMB=" + F(l.AllocSincePrev / 1048576.0, 1) + (l.ExplicitCaller == null ? "" : " caller=" + l.ExplicitCaller);
         }
 
+        internal sealed class LandingWindow
+        {
+            private readonly int _limit;
+            private readonly List<Landing> _displayed;
+            // The report needs slow landings after the display fills to compute the trigger and its medians.
+            private readonly List<Landing> _overflowSlow = new List<Landing>();
+            private int _count;
+
+            internal LandingWindow(int limit)
+            {
+                _limit = limit;
+                _displayed = new List<Landing>(limit);
+            }
+
+            internal IReadOnlyList<Landing> Displayed => _displayed;
+
+            internal void Add(Landing landing)
+            {
+                _count++;
+                if (_displayed.Count < _limit) _displayed.Add(landing);
+                else if (IsSlow(landing)) _overflowSlow.Add(landing);
+            }
+
+            internal void Clear()
+            {
+                _count = 0;
+                _displayed.Clear();
+                _overflowSlow.Clear();
+            }
+
+            private IEnumerable<Landing> ForTrigger()
+            {
+                foreach (var landing in _displayed) yield return landing;
+                foreach (var landing in _overflowSlow) yield return landing;
+            }
+
+            internal string Trigger(bool explicitHooked) => JawaBenchAllocCore.Trigger(ForTrigger(), _count, explicitHooked);
+        }
+
         /// <summary>The trigger line: the slow landings' classes counted, and for implicit ones the heap they fired at.
         /// explicitHooked false (a GC.Collect hook failed) turns an implicit or mixed verdict into unknown.</summary>
-        internal static string Trigger(IList<Landing> ls, bool explicitHooked = true)
+        internal static string Trigger(IList<Landing> ls, bool explicitHooked = true) =>
+            Trigger(ls, ls.Count, explicitHooked);
+
+        private static string Trigger(IEnumerable<Landing> ls, int count, bool explicitHooked)
         {
             int slow = 0, expl = 0, full = 0;
             var callers = new Dictionary<string, int>();
@@ -204,14 +248,13 @@ namespace JawaBench.BridgeTools
             var allocs = new List<long>();
             foreach (var l in ls)
             {
+                if (!IsSlow(l)) continue;
                 string k = Classify(l);
-                bool isSlow = Math.Max(l.FrameMs, l.HostMs) >= SlowGcMs;
-                if (!isSlow) continue;
                 slow++;
                 if (k == "explicit") { expl++; callers.TryGetValue(l.ExplicitCaller, out int n); callers[l.ExplicitCaller] = n + 1; }
                 else { full++; heaps.Add(l.HeapBefore); allocs.Add(l.AllocSincePrev); }
             }
-            if (slow == 0) return "NONE: no landing >= " + SlowGcMs + " ms in the window (" + ls.Count + " landings)";
+            if (slow == 0) return "NONE: no landing >= " + SlowGcMs + " ms in the window (" + count + " landings)";
             var sb = new StringBuilder("slow=" + slow + " explicit=" + expl + " implicitSlow=" + full);
             foreach (var kv in callers) sb.Append(" caller[").Append(kv.Key).Append("]=").Append(kv.Value);
             if (full > 0) sb.Append(" implicitMedianHeapMB=").Append(F(Median(heaps) / 1048576.0, 1)).Append(" implicitMedianAllocSincePrevMB=").Append(F(Median(allocs) / 1048576.0, 1));

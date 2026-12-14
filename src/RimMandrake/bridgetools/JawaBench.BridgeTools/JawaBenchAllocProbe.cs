@@ -10,7 +10,8 @@
 //              moved and any GC.Collect call since the previous frame (its caller). TEST profile only (it patches methods).
 //   read       the calibration, the per-system table (bytes/tick, sorted), the landings and the trigger line.
 //   stop       hooks inert at once (patches stay: unpatching an executing hot method is the hazard).
-// Every hook is main-thread only, allocation-free on the hot path, and turns itself off after a fault.
+// Tick metering is main-thread only and allocation-free on the hot path. Slow GC records beyond the
+// displayed rows can grow the trigger history. Hooks turn themselves off after a fault.
 
 using System;
 using System.Collections.Generic;
@@ -56,7 +57,7 @@ namespace JawaBench.BridgeTools
             || mb == AccessTools.Method(typeof(TickManager), "DoSingleTick") || mb == AccessTools.Method(typeof(Root), nameof(Root.Update));
 
         // landings (main thread)
-        private static readonly List<A.Landing> Landings = new List<A.Landing>(MaxLandings);   // never grows inside a hook
+        private static readonly A.LandingWindow Landings = new A.LandingWindow(MaxLandings);
         private static int _lastGc;
         private static long _lastHeap, _lastFrameTs, _heapAfterPrevGc;
         private static string _hostKey, _pendingExplicit;
@@ -368,7 +369,7 @@ namespace JawaBench.BridgeTools
                 string expl = _pendingExplicit;
                 long ft = Interlocked.Read(ref _foreignTs);             // MinValue = none (never subtract it: it wraps)
                 if (expl == null && ft != long.MinValue && now - ft < 2 * Stopwatch.Frequency) expl = "(foreign thread)";
-                if (g != _lastGc && Landings.Count < MaxLandings)
+                if (g != _lastGc)
                 {
                     Landings.Add(new A.Landing
                     {
@@ -449,7 +450,7 @@ namespace JawaBench.BridgeTools
                 controlBytesPerMs = A.F(ControlPerSw * f / 1000.0, 1),
                 gameTicks = _gameTicks, tick = A.Row("DoSingleTick", TickMeter, _gameTicks, ControlPerSw, f),
                 systems = shown.ToArray(), systemsMetered = _keys.Length, systemsWithCalls = rows.Count,
-                landings = Landings.Select(A.RenderLanding).ToArray(), trigger = A.Trigger(Landings, _explicitHooked), explicitHooked = _explicitHooked,
+                landings = Landings.Displayed.Select(A.RenderLanding).ToArray(), trigger = Landings.Trigger(_explicitHooked), explicitHooked = _explicitHooked,
                 explicitHooks = ExplicitHooks.ToArray(), explicitCalls = Interlocked.Read(ref _explicitCalls),
                 refused = Refused.ToArray(), foreignThreadCalls = Interlocked.Read(ref _foreign),
                 faults = Interlocked.Read(ref _faults), lastFault = LastFault,

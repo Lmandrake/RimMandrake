@@ -29,11 +29,14 @@ CORE = os.path.join(BT, "JawaBench.BridgeTools", "JawaBenchAllocCore.cs")
 PROBE = os.path.join(BT, "JawaBench.BridgeTools", "JawaBenchAllocProbe.cs")
 PROJ = os.path.join(BT, "AllocProbeSelfTest", "AllocProbeSelfTest.csproj")
 UNITS = ["CalExactLargePasses", "CalExactSmallPasses", "CalBlindReadsBlind", "CalDoubleReadsOff", "CalJustOutsideTolerance",
-         "CalControlSubtracted", "CalAbsentUnmeasured", "CalGcTrialsDiscarded", "ObjectBytesPerRuntime", "TrustedNeedsEveryProbe",
-         "MeterGcCallsCarryNoBytes", "MonotonicCounterKeepsBytesOfGcCalls", "TrustOrderPrefersTheThreadCounter", "RowScalesToAllCalls", "ClassifyLandings", "TriggerNamesTheCause"]
+         "CalInclusiveTolerance", "CalControlSubtracted", "CalAbsentUnmeasured", "CalGcTrialsDiscarded", "ObjectBytesPerRuntime", "TrustedNeedsEveryProbe",
+         "MeterGcCallsCarryNoBytes", "MonotonicCounterKeepsBytesOfGcCalls", "TrustOrderPrefersTheThreadCounter", "RowScalesToAllCalls", "ClassifyLandings", "TriggerNamesTheCause", "TriggerSeesBeyondDisplayLimit"]
 
 MUTANTS = [
     ("tolerance_20pct", "internal const double Tolerance = 0.10;", "internal const double Tolerance = 0.20;", "CalJustOutsideTolerance"),
+    ("accept_undercount", "ratio >= 1.0 - Tolerance && ratio <= 1.0 + Tolerance",
+     "ratio <= 1.0 + Tolerance", "CalInclusiveTolerance"),
+    ("drop_slow_overflow", "else if (IsSlow(landing)) _overflowSlow.Add(landing);", "", "TriggerSeesBeyondDisplayLimit"),
     ("no_control", "c.Nets.Add((d - b) - (b - a));", "c.Nets.Add(d - b);", "CalControlSubtracted"),
     ("gc_trials_kept", "if (gcCount() != g0) { c.Discarded++; continue; }", "", "CalGcTrialsDiscarded"),
     ("blind_as_off", "if (MedianRead == 0) return Blind;", "", "CalBlindReadsBlind"),
@@ -138,10 +141,16 @@ def judges():
     return fails
 
 
-def wiring():
-    src = read(PROBE)
-    need = ['"jawa/alloc_probe"', "A.Calibrate(", "A.Trusted(", "A.Row(", "A.Trigger(", "GC.GetTotalMemory(false)",
-            "GetAllocatedBytesForCurrentThread", "GetMonoUsedSizeLong", "JawaBenchSafetyCore.Test"]
+def wiring(src=None):
+    if src is None:
+        src = read(PROBE)
+    need = ['"jawa/alloc_probe"', "A.Calibrate(", "A.Trusted(", "A.Row(", "GC.GetTotalMemory(false)",
+            "GetAllocatedBytesForCurrentThread", "GetMonoUsedSizeLong", "JawaBenchSafetyCore.Test",
+            "_monotonic = A.Monotonic(Trusted);",
+            "ms[__state.Idx].Add(h1 - __state.H0, t1 - __state.T0, gc, _monotonic);",
+            "TickMeter.Add(_count() - __state.H0, t1 - __state.T0, gc, _monotonic);",
+            "if (g != _lastGc)\n                {\n                    Landings.Add(new A.Landing",
+            "landings = Landings.Displayed.Select(A.RenderLanding).ToArray(), trigger = Landings.Trigger(_explicitHooked)"]
     return ["companion source lacks %s" % n for n in need if n not in src]
 
 

@@ -49,6 +49,17 @@ namespace JawaBench.BridgeTools
                 var ok = Cal(() => (long)(0.92 * GC.GetAllocatedBytesForCurrentThread()), A.LargePayload, A.LargeCount);
                 return hi.Verdict == A.Off && ok.Verdict == A.Pass ? null : hi.Render() + " | " + ok.Render();
             });
+            U("CalInclusiveTolerance", () =>
+            {
+                foreach (var (bytes, want) in new[] { (88, A.Off), (90, A.Pass), (110, A.Pass) })
+                {
+                    long total = 0;
+                    var c = A.Calibrate("test", "boundary", () => total, () => 0,
+                        real => { if (real) total += bytes; }, 100, 5, 5);
+                    if (c.Verdict != want) return bytes + " bytes: " + c.Render();
+                }
+                return null;
+            });
             U("CalControlSubtracted", () =>
             {
                 // another thread's steady allocation lands in both halves of a trial: a counter that adds 1 MB per read
@@ -121,6 +132,17 @@ namespace JawaBench.BridgeTools
                 var i = new A.Landing { FrameMs = 18 };
                 string s = A.Classify(e) + "," + A.Classify(f) + "," + A.Classify(h) + "," + A.Classify(i);
                 return s == "explicit,implicit-slow,implicit-slow,implicit-fast" ? null : s;
+            });
+            U("TriggerSeesBeyondDisplayLimit", () =>
+            {
+                var window = new A.LandingWindow(400);
+                for (int i = 0; i < 400; i++) window.Add(new A.Landing { FrameMs = 10 });
+                window.Add(new A.Landing { FrameMs = 150, ExplicitCaller = "a:b" });
+                window.Add(new A.Landing { FrameMs = 120, HeapBefore = 900L << 20 });
+                string trigger = window.Trigger(true);
+                return window.Displayed.Count == 400 && trigger.Contains("slow=2 explicit=1 implicitSlow=1")
+                    && trigger.Contains("caller[a:b]=1") && trigger.Contains("implicitMedianHeapMB=900.0")
+                    && trigger.Contains("verdict=mixed") ? null : trigger;
             });
             U("TriggerNamesTheCause", () =>
             {
