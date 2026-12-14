@@ -234,9 +234,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "c47b44b6714f6204688f818cfce5e0aa3e456b12",
-      "at": "2026-12-14T05:14:49Z",
-      "why": "in-game visit 3: exit met (42 of 42 in-game checks PASS on checked sites; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\PYRELANDS_0.3.0_VISIT2_WALK_SIGNED.rws)",
+      "commit": "6fa70120aecebd9467bac2ea14cc91acf671e9c9",
+      "at": "2026-12-14T09:36:08Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.3.0"
     }
   }
