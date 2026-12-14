@@ -14341,3 +14341,11 @@ Outcome: CLEAN
 - what: Read both boundary pages whole beside `stop_resume.py`, `detached_helper.py`, `control.py`, `account_plan_machines.py`, `maturation_dispatch.py`, `left_open_continue.py`, and their selftests. Found a Reason 1 broken promise (`an-account-end-kill-is-its-own-stop`) in `stop_resume.py`. Under `account-plan.timer` (`./acct pass`), `rm-detached-*-return`, and `rm-maturation-dispatch.timer` (`maturation_dispatch.py tick`), `stop_resume.scan` returned `[]` on `if not stops` before checking `own_stop`. On a following machine with no recent switch in `acct_log`, an escalated account-end kill was never parked or resumed. `carry_killed` then returned `none`, pausing the visit as `visit_unfinished`. Added failing tests in `selftest_account_kill_carry_on.py` first, plus a kept-clone check. Fixed `stop_resume.scan` to inspect `recent_records` for `own_stop` when `stops` is empty. Verified `selftest_account_kill_carry_on.py` (both seats), `selftest_stop_resume.py`, `selftest_carry_stopped_visit.py`, `boundary_check.py` (10 of 10 each), and `style_door.py` (GREEN). Published the fix as `116ce76b1bc7`, flagged `stop_resume.py`, and marked the other three files clean (`RESULT: 1 left of 2697 matched`).
 - landed: main 116ce76b1bc7 (code fix and test update); main (1 flag, 3 clean records, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE walk-needs-a-judged-look-boundary (1 file)   Mon Dec 14 11:26:02 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (30 of 30) and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed the pebbles-under-grass wording matches `walk_look.py:271-273` and `t_the_brief_names_base_game_pebbles_and_shirt_hems`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2697 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
