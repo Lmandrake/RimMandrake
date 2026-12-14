@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_range_live.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_range.py",
+    "src/RimMandrake/Utils/range_live.py",
+    "src/RimMandrake/Utils/range_map_driver.py",
+    "src/RimMandrake/Utils/range_maps.py",
+    "src/RimMandrake/Utils/selftest_range_live.py",
+    "src/RimMandrake/Utils/selftest_scene_range.py",
+    "src/RimMandrake/LeaningScrub/saved_range.py",
+    "design/concepts/LeaningScrub/version/range.json",
+    "design/specs/2026-12-10-quiet-range/evidence/r49.json",
+    "design/specs/2026-12-10-quiet-range/evidence/r50.json",
+    "design/specs/2026-12-10-quiet-range/evidence/r51b.json",
+    "design/specs/2026-12-10-quiet-range/evidence/leaningscrub_nulls.json"
+  ]
+}

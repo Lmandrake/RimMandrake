@@ -455,3 +455,27 @@ a bridge or a game. The planted records do not certify a saved RimWorld scene.
 - **test_mixed_case_pass_still_requires_complete_saved_range**: case-insensitive
   PASS keeps the complete-range requirement. Danger: lowercase text could otherwise
   bypass an acceptance guard while the row validator still recognizes PASS.
+
+## Scene gates and saved cast (2026-12-14)
+
+Accepts: complete or incomplete rehearsal records, explicit scene selections, and the original map identities.
+Offline simulation: yes; recorded null cuts and scripted drivers decide attribution, freshness and generator calls.
+Evidence: `design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md`: r50 dirtied map 2 and r51b map 3.
+Evidence against: eight of 66 roots crossed scenes; a passing scene gate does not prove absence of such coupling.
+
+## PROMISES
+
+- **test_recorded_nulls_gate_only_the_owning_scene**: r50 refuses home_routes_expedition, r51b refuses vine_rooms,
+  and six other scenes remain FIXTURE_READY. r49 game-wide errors, unlocated faults and map 0 refuse all scenes.
+  Shared-map faults belong to the bay containing their position; outside or ambiguous positions refuse all.
+- **test_scene_fingerprints_follow_imports**: a scene module or its repository imports stale only its readers;
+  shared range code stales every scene. The global fingerprint remains available for whole-range acceptance.
+- **test_scene_rehearsal_stages_only_selected_maps**: --scene builds, stages and saves only that scene's maps;
+  the diagnostic record does not replace the production rehearsal.
+- **test_saved_cast_rehearsal_calls_no_generators**: a current saved cast is loaded and rebound without staging
+  or pawn/animal generation. New casts are healed, apparel locked, wildlife cleared on every range map before
+  saving; records say whether staging generated a cast. A stale cast requires a new fixture.
+
+Life cycles: build and stage once, settle the cast, save, load and read; a later current rehearsal loads the saved
+cast. A selected visit checks every recorded null for effects on its scenes before acting and after each reload.
+Does not survive: lost maps, unavailable save bytes on the game host, or an unread census; those refuse.

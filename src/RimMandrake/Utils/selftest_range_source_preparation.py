@@ -38,6 +38,7 @@ class Preparation(unittest.TestCase):
               patch.object(driver,'quiet'),
               patch.object(driver,'snapshot',return_value=clean),
               patch.object(driver,'advance'),
+              patch.object(driver,'settle_cast',return_value={'transport':'no cast in this source preparation fixture'}),
               patch.object(driver,'save',side_effect=lambda name:dict(save=name,confirmed=True,defs='d1',sha256='0'*64,path=name+'.rws'))):
             yield
 

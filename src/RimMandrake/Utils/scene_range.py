@@ -141,7 +141,9 @@ def null_reading(before, after):
     if removed - tolerated:
         found.append('thing removed: ' + ', '.join(sorted(removed - tolerated)))
     churn = dict(new=sorted(new & tolerated), removed=sorted(removed & tolerated))
-    return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after, churn=churn)
+    identities = (new | removed | {i for snap in (before, after) for key in ('fires','hostiles','downed') for i in snap.get(key, [])})
+    positions = {i: pos for snap in (before, after) for i, pos in snap.get('positions', {}).items() if i in identities}
+    return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after, churn=churn, positions=positions)
 
 
 def hold(driver, spec):
@@ -262,7 +264,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
     before any staging end it; `stopped` then names the cause."""
     validate(spec)
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={}, faults=[],
-                  fault_list=[], stopped=None, save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
+                  fault_list=[], stopped=None, save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time(),
+                  cast_fixture=dict(generated=False, settled=None))
     if spec.get('maps'):record['time_scope']='global'
     if scene_name is not None:
         if scene_name not in {row['name'] for row in spec['scenes']}:
@@ -270,6 +273,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         record['selected_scene'] = scene_name
         if save is None:
             record['save'] += '_DIAGNOSTIC'
+    if scene_name is not None:
+        spec = selected_spec(spec, scene_name)
     phase = 'prepare'
     try:
         # A range that is not quiet before any staging stops here: each bay staged on it would stand in the interferer.
@@ -277,6 +282,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         bays = {b['name']: b for b in M.layout(spec)}
         staged, stage_times = {}, {}
         reusable = previous and previous.get('fingerprint') == current and previous.get('staged') and previous.get('saved', {}).get('confirmed')
+        record['cast_fixture']['generated'] = not bool(reusable)
         for scene in spec['scenes']:
             name = scene['name']
             phase = 'stage'
@@ -303,6 +309,11 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             hold(driver, spec)
             stage_times[name] = time.monotonic() - started
         record['staged'] = staged
+        if not reusable and hasattr(driver, 'settle_cast') and staged:
+            cast = driver.settle_cast(staged)
+        else:
+            cast = (previous or {}).get('cast_fixture', {}).get('settled')
+        record['cast_fixture'] = dict(generated=not bool(reusable), settled=cast)
         phase = 'save'
         driver.quiet()
         prior = [row['id'] for row in record['fault_list']]
@@ -390,6 +401,16 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
     return record
 
 
+def selected_spec(spec, scene_name):
+    """The staging spec of one diagnostic, never the production record's declared scope."""
+    selected = dict(spec, scenes=[row for row in spec['scenes'] if row['name'] == scene_name])
+    if not selected['scenes']:
+        raise RangeFault('unknown range scene: ' + scene_name)
+    if spec.get('maps'):
+        selected['maps'] = [row for row in spec['maps'] if row['name'] == selected['scenes'][0]['map']]
+    return selected
+
+
 def confirmed_save(driver, save):
     saved = driver.save(save)
     if saved.get('confirmed') is not True:
@@ -397,13 +418,75 @@ def confirmed_save(driver, save):
     return saved
 
 
-def record_reading(record, spec, current, *, selection=None, purpose='acceptance'):
+def null_affected(reading, spec, saved):
+    """Scenes affected by a null; an unread or unlocated fault affects every scene.
+
+    Legacy full records and the compact null cuts carry the same named interferers.
+    Errors and weather are game-wide even when a multi-map census prefixed a map ID.
+    """
+    import ast
+    import re
+    all_scenes = {scene['name'] for scene in spec['scenes']}
+    if reading.get('state') == 'PASS':
+        return set()
+    faults = reading.get('interferers')
+    if not isinstance(faults, list) or not faults:
+        return all_scenes
+    affected = set()
+    maps = saved.get('maps', {})
+    for fault in faults:
+        match = re.fullmatch(r'(?:before|after) (fire|hostile|downed): (.*)|(?:new thing|thing removed): (.*)', fault)
+        if not match:
+            return all_scenes
+        try:
+            ids = ast.literal_eval(match[2]) if match[2] else match[3].split(', ')
+        except (ValueError, SyntaxError):
+            return all_scenes
+        if not isinstance(ids, list) or not ids:
+            return all_scenes
+        for identity in ids:
+            candidates = list(spec['scenes'])
+            if spec.get('maps'):
+                map_id, sep, _ = str(identity).partition(':')
+                if not sep or not map_id.isdigit() or int(map_id) == 0:
+                    return all_scenes
+                owned = [row for row in maps.values() if row.get('mapId') == int(map_id)]
+                if len(owned) != 1:
+                    return all_scenes
+                owner = owned[0]
+                if owner.get('owner_scene') in all_scenes:
+                    affected.add(owner['owner_scene'])
+                    continue
+                candidates = [scene for scene in candidates if scene.get('map') == owner.get('name')]
+                if len(candidates) == 1:
+                    affected.add(candidates[0]['name'])
+                    continue
+            position = reading.get('positions', {}).get(identity)
+            if position is None:
+                return all_scenes
+            bays = {bay['name']: bay for bay in M.layout(spec)}
+            owners = []
+            for scene in candidates:
+                x, z, w, h = bays[scene['name']]['rect']
+                if x <= position[0] < x+w and z <= position[1] < z+h:
+                    owners.append(scene['name'])
+            if len(owners) != 1:
+                return all_scenes
+            affected.add(owners[0])
+    return affected
+
+
+def record_reading(record, spec, current, *, selection=None, purpose='acceptance', scene_name=None, scene_fingerprints=None):
     why = []
     if purpose not in ('acceptance','visit') or (purpose=='visit' and selection is not None):
         return dict(state='REFUSED',why=['unknown or incompatible range reading purpose'])
     if not isinstance(record, dict):
         return dict(state='REFUSED', why=['no rehearsal record'])
     declared={scene['name']:set(scene['bars']) for scene in spec['scenes']}
+    scoped = selection is not None or scene_name is not None
+    selected = set(selection or ([scene_name] if scene_name else declared))
+    if not selected <= set(declared):
+        return dict(state='REFUSED', why=['unknown range scene'])
     if selection is not None:
         if (not isinstance(selection,dict) or not selection
                 or any(name not in declared or not isinstance(bars,list) or not bars
@@ -420,7 +503,11 @@ def record_reading(record, spec, current, *, selection=None, purpose='acceptance
         if not isinstance(record.get('staged'),dict) or set(record['staged'])!=set(declared):why.append('fixture requires every original staged scenario')
     elif record.get('state') != 'COMPLETE':
         why.append('rehearsal ' + str(record.get('state')))
-    if record.get('fingerprint') != current:
+    if scoped and scene_fingerprints is not None:
+        for name in selected:
+            if record.get('scene_fingerprints', {}).get(name) != scene_fingerprints.get(name):
+                why.append(name + ': scene fingerprint is stale; rebuild and rehearse')
+    elif record.get('fingerprint') != current:
         why.append('range fingerprint is stale; rebuild and rehearse')
     if record.get('saved', {}).get('confirmed') is not True:
         why.append('no confirmed range save')
@@ -430,21 +517,24 @@ def record_reading(record, spec, current, *, selection=None, purpose='acceptance
             all_ids={name:row['mapId'] for name,row in maps.items()}
             primary={slot['name']:all_ids[slot['name']] for slot in spec['maps']}
             for key in ('null','null_before_save','null_before_first_scene','null_after_final_load'):
-                if record.get(key,{}).get('map_ids')!=(primary if key=='null' else all_ids):why.append(key+': no null over every original map slot')
+                if record.get(key,{}).get('map_ids') not in ((primary, all_ids) if key=='null' else (all_ids,)):
+                    why.append(key+': no null over every original map slot')
             for scene in spec['scenes']:
                 if record.get('scenes',{}).get(scene['name'],{}).get('null_after_load',{}).get('map_ids')!=all_ids:
                     why.append(scene['name']+': post-load null missed original map slots')
         except (ValueError,TypeError,KeyError) as ex:why.append('saved original map slots unread: '+str(ex))
-    if record.get('null', {}).get('state') != 'PASS' or record.get('null_before_save', {}).get('state') != 'PASS':
+    def clean(reading):
+        return not (null_affected(reading, spec, record.get('saved', {})) & selected) if scoped else reading.get('state') == 'PASS'
+    if not clean(record.get('null', {})) or not clean(record.get('null_before_save', {})):
         why.append('no clean null run before staging and saving')
-    if record.get('null_before_first_scene', {}).get('state') != 'PASS':
+    if not clean(record.get('null_before_first_scene', {})):
         why.append('no clean null after loading the staged range')
-    if record.get('null_after_final_load', {}).get('state') != 'PASS':
+    if not clean(record.get('null_after_final_load', {})):
         why.append('no clean null after loading the final range save')
     for scene in spec['scenes']:
         row = record.get('scenes', {}).get(scene['name'], {})
         readings = row.get('readings', {})
-        if row.get('null_after_load', {}).get('state') != 'PASS':
+        if not clean(row.get('null_after_load', {})):
             why.append(scene['name'] + ': no clean null after loading')
         elapsed=row.get('wall_seconds')
         if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed < 0:
@@ -469,7 +559,7 @@ def atomic_record(path, record):
     os.replace(tmp, path)
 
 
-def restore_range(driver, save, ticks, *, row=None, spec=None):
+def restore_range(driver, save, ticks, *, row=None, spec=None, scene_name=None, saved=None):
     try:
         driver.load(save)
         driver.quiet()
@@ -479,14 +569,16 @@ def restore_range(driver, save, ticks, *, row=None, spec=None):
         raise RangeFault('SITE: original range restore failed: '+type(exc).__name__+': '+str(exc)) from exc
     if row is not None:
         row['null_after_load'] = reading
-    if reading['state'] != 'PASS':
+    affected = null_affected(reading, spec, saved or {}) if scene_name else set()
+    dirty = scene_name in affected if scene_name else reading['state'] != 'PASS'
+    if dirty:
         raise RangeFault('SITE: ' + '; '.join(reading['interferers']))
     return reading
 
 
-def visit(driver, spec, current, record, scene_name=None):
+def visit(driver, spec, current, record, scene_name=None, *, scene_fingerprints=None):
     """Load the rehearsed range and read saved bays. No builder or staging call is reachable."""
-    reading = record_reading(record, spec, current, purpose='visit')
+    reading = record_reading(record, spec, current, purpose='visit', scene_name=scene_name, scene_fingerprints=scene_fingerprints)
     if reading['state'] != 'FIXTURE_READY':
         raise RangeFault('; '.join(reading['why']))
     if scene_name and scene_name not in {s['name'] for s in spec['scenes']}:
@@ -494,7 +586,7 @@ def visit(driver, spec, current, record, scene_name=None):
     out = dict(state='COMPLETE', fingerprint=current, scenes={})
     if spec.get('maps'):out['time_scope']='global'
     if spec.get('maps'):driver.restore_maps(record['saved']['maps'],record.get('staged'))
-    null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
+    null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec, scene_name=scene_name, saved=record['saved'])
     for scene in spec['scenes']:
         if scene_name and scene['name'] != scene_name:
             continue
@@ -508,5 +600,5 @@ def visit(driver, spec, current, record, scene_name=None):
                    or not values[bar].get('evidence') for bar in scene['bars']):
                 out['state'] = 'INCOMPLETE'
         finally:
-            null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
+            null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec, scene_name=scene_name, saved=record['saved'])
     return out

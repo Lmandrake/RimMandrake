@@ -140,7 +140,7 @@ class FixtureVisits(unittest.TestCase):
         for authority,fixture in ((RC.GATE_REFUSED,READY),(RC.CNL,READY),(RC.GATE_OPEN,'REFUSED'),(RC.GATE_OPEN,'COULD NOT LOOK')):
             with tempfile.TemporaryDirectory() as tmp,patch.object(L,'ROOT',Path(tmp)),patch.object(L,'config',return_value=spec()),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=Path(tmp)/'range.json'),patch.object(RC,'live_gate',return_value=dict(state=authority,why=['authority'])) as auth,patch.object(L,'read_gate',return_value=dict(state=fixture,why=['fixture'])) as gate,patch.object(L,'runtime_mod_list',side_effect=AssertionError('game before gates')),patch.object(L,'put_back_standalone_settings') as game,contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(L.main(['visit','Example','--game','ArchBig','--scene','quiet']),2);game.assert_not_called()
-                if authority==RC.GATE_OPEN:self.assertEqual(gate.call_args.kwargs,{'purpose':'visit'})
+                if authority==RC.GATE_OPEN:self.assertEqual(gate.call_args.kwargs,{'purpose':'visit','scene_name':'quiet'})
                 else:gate.assert_not_called()
 
 

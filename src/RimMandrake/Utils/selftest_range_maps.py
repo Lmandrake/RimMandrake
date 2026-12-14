@@ -213,6 +213,8 @@ class SlotSession:
                 self.controls=[dict(name='needs_hold',status='HELD' if self.held else 'OFF'),dict(name='weather',status='HELD' if profile.get('except')!='weather' else 'EXCEPTED')]
             if args['action']=='leave':self.calm=False
             return dict(success=True,armed=self.calm,controls=copy.deepcopy(self.controls),mapIds=[int(i) for i in (self.calm_scope or '').split(',') if i],weatherExceptMapId=self.weather_except)
+        if tool=='jawa/destroy_bulk':return dict(success=True,dryRun=True,matchedCount=0,destroyed=[])
+        if tool=='jawa/lock_apparel':return dict(success=True,items=[])
         if tool=='jawa/list_pawns':return dict(success=True,pawns=[] if args.get('faction')=='hostile' else copy.deepcopy(self.pawns[self.current]))
         if tool=='jawa/list_things':return dict(success=True,isCompleteList=True,things=[copy.deepcopy(t) for t in self.things[self.current] if 'group' not in args or t.get('group')==args['group']])
         if tool=='jawa/weather_get':return dict(success=True,currentWeather=self.weather[self.current])

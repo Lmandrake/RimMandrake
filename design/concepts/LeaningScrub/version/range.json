@@ -126,7 +126,10 @@
         "raid_weight",
         "scent"
       ],
-      "allow_map_edge": true
+      "allow_map_edge": true,
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/weather_plain_range.py"
+      ]
     },
     {
       "name": "home_routes_expedition",
@@ -161,7 +164,10 @@
         "home_routes",
         "ordered_travel"
       ],
-      "allow_map_edge": true
+      "allow_map_edge": true,
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/home_scene_range.py"
+      ]
     },
     {
       "name": "sweetline_economy",
@@ -198,6 +204,9 @@
         "tree_healing",
         "tree_bank",
         "tree_traces"
+      ],
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/sweetline_range.py"
       ]
     },
     {
@@ -226,6 +235,9 @@
         "fire_bias",
         "stamping",
         "maker"
+      ],
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/fire_family_range.py"
       ]
     },
     {
@@ -269,6 +281,9 @@
         "premium_dead_cane",
         "smother_claim",
         "cane_fuel"
+      ],
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/loaded_payload_range.py"
       ]
     },
     {
@@ -333,6 +348,9 @@
         "sleeper",
         "smother_craft",
         "smother_claim"
+      ],
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/ecology_range.py"
       ]
     },
     {
@@ -374,7 +392,10 @@
         "hollow",
         "crown"
       ],
-      "allow_map_edge": true
+      "allow_map_edge": true,
+      "scene_inputs": [
+        "src/RimMandrake/LeaningScrub/vine_rooms_range.py"
+      ]
     }
   ],
   "preparation": {

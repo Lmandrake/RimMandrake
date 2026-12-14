@@ -614,7 +614,7 @@ class RangeTests(unittest.TestCase):
                 driver.read(spec()['scenes'][0], staged)
             self.assertEqual(bind.call_count, 1)
 
-    def test_selected_rehearsal_stages_every_bay_and_isolates_the_production_record(self):
+    def test_selected_rehearsal_stages_one_bay_and_isolates_the_production_record(self):
         from contextlib import redirect_stdout
         from io import StringIO
         from unittest.mock import patch
@@ -650,7 +650,7 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(diagnostic['fingerprint'], 'current')
         self.assertEqual(diagnostic['loaded_mods'], {'hash': 'list'})
         self.assertEqual(diagnostic['saved']['save'], 'RM_Range_Example_DIAGNOSTIC')
-        self.assertEqual(set(diagnostic['staged']), {'quiet', 'burn'})
+        self.assertEqual(set(diagnostic['staged']), {'burn'})
         self.assertEqual([call for call in game.calls if call[0] == 'read'], [('read', 'burn')])
         self.assertEqual(diagnostic['scenes']['burn']['readings']['c']['value'], 'FAIL')
         self.assertGreaterEqual(diagnostic['scenes']['burn']['wall_seconds'], 0)
@@ -2023,7 +2023,31 @@ def t_test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent():
     RangeTests('test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent').debug()
 
 
+def t_test_recorded_nulls_gate_only_the_owning_scene():
+    from selftest_range_live import SceneGateTests
+    SceneGateTests("test_recorded_nulls_gate_only_the_owning_scene").debug()
+
+
+def t_test_scene_fingerprints_follow_imports():
+    from selftest_range_live import SceneGateTests
+    SceneGateTests("test_scene_fingerprints_follow_imports").debug()
+
+
+def t_test_scene_rehearsal_stages_only_selected_maps():
+    from selftest_range_live import SceneGateTests
+    SceneGateTests("test_scene_rehearsal_stages_only_selected_maps").debug()
+
+
+def t_test_saved_cast_rehearsal_calls_no_generators():
+    from selftest_range_live import SceneGateTests
+    SceneGateTests("test_saved_cast_rehearsal_calls_no_generators").debug()
+
+
 def main():
+    t_test_recorded_nulls_gate_only_the_owning_scene()
+    t_test_scene_fingerprints_follow_imports()
+    t_test_scene_rehearsal_stages_only_selected_maps()
+    t_test_saved_cast_rehearsal_calls_no_generators()
     # The boundary checker follows explicit named entries; discovery also runs every newer regression.
     t_test_null_names_interferers()
     t_test_declared_churn_is_recorded_never_an_interferer()

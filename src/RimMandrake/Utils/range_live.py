@@ -86,7 +86,21 @@ def preparation_paths(root,spec):
     return out
 
 
-def input_hash(root, mod, spec):
+def shared_paths(root):
+    root = Path(root)
+    utils = root / 'src/RimMandrake/Utils'
+    bridge = root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools'
+    return ([utils / name for name in ('scene_range.py','range_live.py','range_maps.py','range_map_driver.py',
+                                      'scene.py','scene_names.py','scene_world.py','stage_map.py','scene_stations.py')]
+            + [bridge / name for name in ('JawaBenchRangeTools.cs','JawaBenchSocietyTools.cs','JawaBenchMapTools.cs',
+                                         'JawaBenchMapInfoTools.cs','JawaBenchCalmProfile.cs','JawaBenchRangeMapCore.cs')])
+
+
+def scene_fingerprints(root, mod, spec):
+    return {row['name']: input_hash(root, mod, spec, scene_name=row['name']) for row in spec['scenes']}
+
+
+def input_hash(root, mod, spec, *, scene_name=None):
     """Hash repository inputs, including patches and assemblies of small-list local mods."""
     import scene
     root = Path(root)
@@ -106,18 +120,16 @@ def input_hash(root, mod, spec):
         paths.update(folder.rglob('*.xml'))
         paths.update(folder.rglob('*.srchash'))
     for row in spec['scenes']:
-        module = root / row['module']
-        paths.add(module)
-        imports = scene.scene_imports(str(module), str(root))
-        paths.update(Path(p) for p in imports[0])
-        if imports[2]:
-            raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
-    paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'range_maps.py', 'range_map_driver.py', 'scene.py', 'scene_names.py', 'scene_world.py', 'stage_map.py', 'scene_stations.py'))
-    paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
-    paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs')
-    paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs')
-    paths.update(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools' / name for name in
-                 ('JawaBenchMapInfoTools.cs','JawaBenchCalmProfile.cs','JawaBenchRangeMapCore.cs'))
+        if scene_name is not None and row['name'] != scene_name:
+            continue
+        for relative in [row['module'], *row.get('scene_inputs', [])]:
+            module = root / relative
+            paths.add(module)
+            imports = scene.scene_imports(str(module), str(root))
+            paths.update(Path(p) for p in imports[0])
+            if imports[2]:
+                raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
+    paths.update(shared_paths(root))
     if mod == 'Ignition':
         paths.add(root / 'src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py')
     # Stable logical names, so two clones read the same fingerprint.
@@ -280,7 +292,7 @@ def summary_path(root, mod):
 def gate_summary(record):
     """The fields live-gate reads, small enough to commit: the full record (up to 9 MB) stays on the game's machine."""
     keep = ('schema', 'mod', 'fingerprint', 'state', 'at', 'written', 'game', 'command', 'rehearsal_speed',
-            'selected_scene', 'why','time_scope', 'fault_list', 'stopped')
+            'selected_scene', 'why','time_scope', 'fault_list', 'stopped', 'scene_fingerprints', 'cast_fixture')
     out = {k: record[k] for k in keep if k in record}
     if isinstance(record.get('loaded_mods'), dict):
         out['loaded_mods'] = {'hash': record['loaded_mods'].get('hash')}
@@ -288,7 +300,7 @@ def gate_summary(record):
         out['saved'] = {k: record['saved'][k] for k in ('save', 'confirmed', 'sha256', 'defs', 'path','maps','time_scope') if k in record['saved']}
     for k in ('null', 'null_before_save', 'null_before_first_scene', 'null_after_final_load'):
         if isinstance(record.get(k), dict):
-            out[k] = {field:record[k][field] for field in ('state','map_ids') if field in record[k]}
+            out[k] = {field:record[k][field] for field in ('state','map_ids','interferers','positions') if field in record[k]}
     scenes = {}
     for name, row in (record.get('scenes') or {}).items():
         row = row if isinstance(row, dict) else {}
@@ -296,9 +308,11 @@ def gate_summary(record):
         readings = {bar: {'value': r.get('value'), 'evidence': str(r.get('evidence') or '')[:200]}  # cut-ok: gate summary
                     for bar, r in (row.get('readings') or {}).items() if isinstance(r, dict)}
         scenes[name] = {k: v for k, v in (('state', row.get('state')), ('wall_seconds', row.get('wall_seconds')),
-                                          ('null_after_load', {key:value for key,value in (row.get('null_after_load') or {}).items() if key in ('state','map_ids')}),
+                                          ('null_after_load', {key:value for key,value in (row.get('null_after_load') or {}).items() if key in ('state','map_ids','interferers','positions')}),
                                           ('readings', readings)) if v is not None}
     out['scenes'] = scenes
+    if isinstance(record.get('staged'), dict):
+        out['staged'] = {name: {} for name in record['staged']}
     return out
 
 
@@ -353,7 +367,7 @@ def port_path(mod):
             'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % (mod, mod))
 
 
-def read_gate(root, mod, plan=None, *, check=None, purpose='acceptance'):
+def read_gate(root, mod, plan=None, *, check=None, purpose='acceptance', scene_name=None):
     command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
     try:
         if purpose not in ('acceptance','visit') or (purpose=='visit' and check is not None):
@@ -392,7 +406,8 @@ def read_gate(root, mod, plan=None, *, check=None, purpose='acceptance'):
                 return dict(state='REFUSED',why=['check has no complete declared bar scope: '+str(check)],path=command)
         current = input_hash(root, mod, spec)
         record = newest_record(root, mod)
-        reading = R.record_reading(record, spec, current, selection=selection, purpose=purpose)
+        reading = R.record_reading(record, spec, current, selection=selection, purpose=purpose, scene_name=scene_name,
+                                   scene_fingerprints=scene_fingerprints(root, mod, spec) if record.get('scene_fingerprints') else None)
         if not record.get('loaded_mods', {}).get('hash'):
             return dict(state='REFUSED', why=['no measured loaded mod list; rehearse again'], path=command)
         if reading['state'] in ('OK','FIXTURE_READY'):
@@ -433,8 +448,12 @@ def _new_log_rows(old, new):
 class _SingleMapDriver:
     def __init__(self, session, spec, rehearsal_speed="Normal"):
         self.s, self.spec = session, spec
+        if session is not None:
+            session.range_spec = spec
         self.rehearsal_speed = rehearsal_speed
         self.modules = {}
+        self.generated_cast = set()
+        self._capture_cast = False
         self.loaded_defs = None
         self.log_seen = []
         self.expected_pins = None
@@ -682,7 +701,9 @@ class _SingleMapDriver:
         return dict(fires=[t['id'] for t in things['things'] if t.get('def') == 'Fire'],
                     things=[t['id'] for t in things['things']], hostiles=[p['id'] for p in hostile['pawns']],
                     downed=[p['id'] for p in pawns['pawns'] if p.get('downed')], errors=errors, weather=current_weather,
-                    churn=churn, churn_ids=sorted(i for g in everywhere for i in churn[g]))
+                    churn=churn, churn_ids=sorted(i for g in everywhere for i in churn[g]),
+                    positions={row['id']: [row['x'], row['z']] for row in things['things'] + pawns['pawns']
+                               if type(row.get('x')) is int and type(row.get('z')) is int})
 
     def hold_settings(self, rows):
         """Write each held setting and read it back; the first hold of a field keeps its value from before the hold."""
@@ -780,17 +801,31 @@ class _SingleMapDriver:
         def observed_call(tool, **args):
             if tool not in ('jawa/range_environment', 'jawa/calm_profile'):
                 self.refresh_environment()
-            return original_call(tool, **args)
+            result = original_call(tool, **args)
+            if self._capture_cast and tool == 'jawa/spawn_pawn':
+                made = result.get('readBack', {}).get('made') if isinstance(result, dict) else None
+                if not isinstance(made, list):
+                    raise R.RangeFault('generated cast identity unread')
+                for row in made:
+                    pawn = row.get('id')
+                    if pawn:
+                        healed = original_call('jawa/pawn_health', pawn=pawn, action='healAll', confirmDestructive=True)
+                        if not isinstance(healed, dict) or healed.get('success') is not True:
+                            raise R.RangeFault('cast pawn heal refused: ' + str(pawn))
+                        self.generated_cast.add(pawn)
+            return result
         self.s._call = observed_call
         return original_call
 
     def stage(self, scene, bay):
         before = set(self.s._aliases)
         # A range of many bays stages for longer than the pin lease: the stage renews as the read does.
+        self._capture_cast = True
         original_call = self._renewing_call()
         try:
             data = self.module(scene).stage(self.s, bay)
         finally:
+            self._capture_cast = False
             if original_call is not None:
                 self.s._call = original_call
         aliases = {name: value for name, value in self.s._aliases.items() if name not in before}
@@ -809,6 +844,49 @@ class _SingleMapDriver:
             compressible.update(row['defName'] for row in out['defs'] if row['fields']['saveCompressible'])
         locators = {id_: [row['def'], row['x'], row['z']] for id_, row in things.items() if row['def'] in compressible}
         return dict(data=data, aliases=aliases, rect=rect, compressed=locators)
+
+    def settle_cast(self, staged):
+        """Lock the staged apparel and clear uncast wildlife on every original range map.
+
+        Generation is healed immediately, before scenes add deliberate wounds or conditions.
+        Those authored conditions survive this settling pass and the saved fixture.
+        """
+        cast = set(self.generated_cast)
+        for row in staged.values():
+            for value in row.get('aliases', {}).values():
+                cast.update(value if isinstance(value, list) else [value])
+        removed, locked = [], []
+        maps = list(getattr(self, 'slot_maps', {}).values()) or [None]
+        active = getattr(self, '_active_map', None)
+        try:
+            for record in maps:
+                if record is not None:
+                    self._select(record)
+                pawns = self.call('jawa/list_pawns', limit=2147483647).get('pawns')
+                if not isinstance(pawns, list):
+                    raise R.RangeFault('cast fixture pawn census unread')
+                wild = self.call('jawa/destroy_bulk', filter='factionlessAnimals', dryRun=True)
+                candidates = wild.get('destroyed')
+                if (wild.get('dryRun') is not True or not isinstance(candidates, list)
+                        or len(candidates) != wild.get('matchedCount')):
+                    raise R.RangeFault('cast fixture wildlife census unread')
+                for pawn in candidates:
+                    identity = pawn['id']
+                    if identity not in cast:
+                        self.call('jawa/pawn_force_incapacitate', pawn=identity, action='vanish')
+                        removed.append(identity)
+                for pawn in pawns:
+                    if pawn['id'] not in cast:
+                        continue
+                    result = self.call('jawa/lock_apparel', pawn=pawn['id'], all=True, locked=True)
+                    items = result.get('items')
+                    if not isinstance(items, list) or any(item.get('isLockedNow') is not True for item in items):
+                        raise R.RangeFault('cast fixture apparel lock unread: ' + pawn['id'])
+                    locked.append(pawn['id'])
+        finally:
+            if active is not None:
+                self._select(self.slot_maps[active])
+        return dict(healed=sorted(self.generated_cast), apparel_locked=locked, wildlife_removed=removed)
 
     def bind_saved_aliases(self, staged):
         import scene_names
@@ -961,16 +1039,24 @@ def main(argv=None):
             if gate['state'] != report_cards.GATE_OPEN:
                 raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
             if args.verb == 'visit':
-                saved = read_gate(ROOT, args.mod, purpose='visit')
+                saved = read_gate(ROOT, args.mod, purpose='visit', scene_name=args.scene)
                 if saved['state'] != 'FIXTURE_READY':
                     raise R.RangeFault('saved range: ' + '; '.join(saved.get('why') or ['not complete'])
                                        + '; path to pass: ' + str(saved.get('path') or port_path(args.mod)))
+        fingerprints = scene_fingerprints(ROOT, args.mod, spec)
+        if selected is not None:
+            spec = R.selected_spec(spec, selected)
         import scene
         previous = json.loads(read_path.read_text()) if read_path.exists() else None
         loaded = runtime_mod_list(args.game)
         if args.verb in ('rehearse', 'visit', 'plant-fire'):
             put_back_standalone_settings(args.game)
         fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
+        if (args.verb == 'visit' and args.scene and previous and previous.get('scene_fingerprints')
+                and previous.get('scene_fingerprints', {}).get(args.scene) == fingerprints.get(args.scene)):
+            fresh = not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded or previous.get('game') != args.game
+        if selected is not None and previous and previous.get('selected_scene') != selected:
+            fresh = True
         empty_save = 'RM_Range_' + args.mod + '_EMPTY'
         if not fresh:
             try:
@@ -1005,7 +1091,7 @@ def main(argv=None):
             try:
                 if args.verb == 'visit':
                     driver.loaded_defs = previous['saved'].get('defs')
-                    out = R.visit(driver, spec, current, previous, args.scene)
+                    out = R.visit(driver, spec, current, previous, args.scene, scene_fingerprints=fingerprints if previous.get('scene_fingerprints') else None)
                 elif args.verb == 'plant-fire':
                     R.prepare(driver, spec, None, current)
                     bay = M.layout(spec)[0]['rect']
@@ -1015,7 +1101,7 @@ def main(argv=None):
                     out = R.rehearse(driver, spec, current, previous, scene_name=selected)
                 else:
                     out = R.rehearse(driver, spec, current, previous)
-                out.update(game=args.game, command=command, loaded_mods=loaded)
+                out.update(game=args.game, command=command, loaded_mods=loaded, scene_fingerprints=fingerprints)
                 if args.verb == 'rehearse':
                     out['rehearsal_speed'] = args.speed
                     if isinstance(driver.control_renewals, int):

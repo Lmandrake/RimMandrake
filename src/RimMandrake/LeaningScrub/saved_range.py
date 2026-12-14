@@ -97,16 +97,14 @@ def fire_readings(raw):
     return out
 
 
+SCENE_MODULES = {'weather_plain': 'weather_plain_range', 'home_routes_expedition': 'home_scene_range', 'vine_rooms': 'vine_rooms_range', 'sweetline_economy': 'sweetline_range', 'fire_accountability': 'fire_family_range', 'runway_ecology': 'ecology_range', 'loaded_colony': 'loaded_payload_range'}
+
+
 def _module(name):
-    if name=='weather_plain':import weather_plain_range as module
-    elif name=='home_routes_expedition':import home_scene_range as module
-    elif name=='vine_rooms':import vine_rooms_range as module
-    elif name=='sweetline_economy':import sweetline_range as module
-    elif name=='fire_accountability':module=FIRE
-    elif name=='runway_ecology':import ecology_range as module
-    elif name=='loaded_colony':module=PAYLOAD
-    else:raise ValueError('unknown original saved scene '+str(name))
-    return module
+    import importlib
+    if name not in SCENE_MODULES:
+        raise ValueError('unknown original saved scene ' + str(name))
+    return importlib.import_module(SCENE_MODULES[name])
 
 
 def _spec():
@@ -188,7 +186,7 @@ def _stage(session,bay):
     # Primary maps have already passed the driver's fresh-generation guard and
     # were emptied before the null. Validate exact native tile/size/ID again.
     import range_maps
-    p=PAYLOAD.Port(session,bay['rect']);configured=range_maps.inputs(_spec())
+    p=PAYLOAD.Port(session,bay['rect']);configured=range_maps.inputs(getattr(session,'range_spec',None) or _spec())
     original_map=PAYLOAD._identity(PAYLOAD.Port(session,bay['rect']).map(),name)
     cleanup=FLIGHTS.prune_owned(p,owned_records(FLIGHTS.census(p),configured))
     if name=='loaded_colony':

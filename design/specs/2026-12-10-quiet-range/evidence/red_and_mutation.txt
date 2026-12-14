@@ -1,0 +1,4 @@
+RED before change: original global gate refuses r50 weather_plain; expected FIXTURE_READY. Baseline HEAD scene_range.record_reading, scope keyword removed for old API.
+ 'REFUSED' != 'FIXTURE_READY'
+MUTATION KILLED: every dirty map attributed to every scene; recorded r50 test fails.
+GREEN: current gate gives r50 and r51b six ready scenes and r49 zero ready scenes.

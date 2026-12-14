@@ -149,6 +149,7 @@ class MapSlotsMixin:
                                 if c['maps']=='all' or row['identity'].get('owner_scene') for id_ in row.get('churn',{}).get(c['group'],[]))
         weather={name:row['weather'] for name,row in maps.items()}
         out['weather']='Clear' if all(w=='Clear' for w in weather.values()) else weather
+        out['positions']={str(row['identity']['mapId'])+':'+identity:position for row in maps.values() for identity,position in row.get('positions',{}).items()}
         out['maps']=maps
         out['time_scope']='global'
         return out

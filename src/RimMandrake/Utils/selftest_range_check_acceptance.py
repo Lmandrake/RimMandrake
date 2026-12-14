@@ -75,6 +75,12 @@ class CheckAcceptance(unittest.TestCase):
                     self.assertEqual(L.read_gate(root,'Example',check=check)['state'],'REFUSED')
                 record['scenes']['burn']['readings']['c']=dict(value='PASS',evidence='actual permitted original native observation')
                 self.assertEqual(gate('check_ac')['state'],RC.GATE_OPEN)
+                # The real acceptance entry point gates all scenes of a check's deciding bars.
+                x,z,_,_=R.layout(spec()['scenes'])[1]['rect']
+                record['null_before_save'].update(state='SITE',interferers=["before downed: ['pawn']"],positions={'pawn':[x+1,z+1]})
+                self.assertEqual(gate('check_a')['state'],RC.GATE_OPEN)
+                self.assertEqual(gate('check_ac')['state'],RC.GATE_REFUSED)
+                record['null_before_save']['state']='PASS'
                 with patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_REFUSED,why=['build not complete'],path='finish build')):
                     self.assertEqual(gate('check_a')['state'],RC.GATE_REFUSED)
 
@@ -83,8 +89,13 @@ def t_check_uses_its_own_bars():
 def t_whole_fixture_stays_required():
     case=CheckAcceptance();case.test_whole_fixture_stays_required();case.test_every_original_map_remains_in_each_null_scope()
 def t_whole_range_is_unchanged():CheckAcceptance().test_whole_range_is_unchanged()
+def t_test_check_gate_reads_every_deciding_scene():
+    from selftest_range_live import SceneGateTests
+    SceneGateTests("test_check_gate_reads_every_deciding_scene").debug()
+
 def main():
     try:
+        t_test_check_gate_reads_every_deciding_scene()
         t_check_uses_its_own_bars();t_whole_fixture_stays_required();t_whole_range_is_unchanged()
     except BaseException:
         print('saved check acceptance worst=1 failing group; limit=0; cases=5');raise
