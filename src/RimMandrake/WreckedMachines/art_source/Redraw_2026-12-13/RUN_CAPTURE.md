@@ -53,10 +53,18 @@ python3 src/RimMandrake/Utils/defdump_db_tick.py tick --root RETURNED_DEFDUMP_RO
 ```
 
 `scale_panel.Resolver(db_path=Path(RETURNED_DEFDUMP_ROOT)/'defs.sqlite')` reads that normal imported database directly.
-The default resolver instead reads `game_paths.DUMP_ROOT/defs.sqlite`; the serving clone can import the returned
-capture there and run the same tick command. Preserve the capture's tier/fingerprint attribution and the frozen
-official capture. `scale_panel` uses this database directly, not `game_defs`' full-list index. Cross-check Original
-and Refurbished routes against `rotation_walk.json` before building the existing art sheet.
+The default resolver instead reads `game_paths.DUMP_ROOT/defs.sqlite`. To isolate the sheet, return the actual worker
+instance's `Config/ModsConfig.xml` too. Its userdata directory is the parent of `DefDump` in the endpoint's real
+`capturePath`; convert the logged Windows path to WSL form and rsync that exact `Config/ModsConfig.xml` from Steve.
+Hash the returned file, and compare its ordered `activeMods` package IDs (case-insensitively) with
+`rotation_walk.json`'s `running.packageIds`. A mismatch is a changed load/config, not a usable capture attribution.
+This config is a separate returned artifact; the capture ZIP does not promise to contain it.
+
+Place that actual Config directory beside the returned DefDump and set `RM_GAME_USERDATA` to their parent for the
+sheet process. `game_paths` then resolves both the dump and ModsConfig inside the isolated snapshot. Run the importer
+above and the existing sheet builder in that environment. This preserves Archmagi's current config and frozen
+official dump. `scale_panel` uses this database directly, not `game_defs`' full-list index. Cross-check Original and
+Refurbished routes against `rotation_walk.json` before building the existing art sheet.
 
 When an Archmagi game is released, copy the review `.rws` into that game's `game_paths.SAVES` and its `.signs.txt`
 into `JawaBenchReviewSigns/<save>.txt`, then load it on the same tooling tier. Use the supported game/bridge lock
