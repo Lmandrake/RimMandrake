@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -283,7 +284,15 @@ def t_stuck_seat_maintenance_unstuck(tmp):
     ok(dead_lock.exists() and counts(stuck)["packs"] >= 6 and rows["Stuck"].get("would_unlock")
        and rows["Stuck"].get("would_pack"),
        "stuck_seat_maintenance_unstuck: a plan names the dead lock and the pack, and changes nothing")
-    reading = CP.run([], apply=True, now=now, packs_at=5, state=tmp / "state_stuck", seat_clones=clones)
+    real_pack = CP.pack
+
+    def pack_under_lock(clone):
+        ok((clone / ".git/objects/maintenance.lock").is_file(),
+           "stuck_seat_maintenance_unstuck: maintenance.lock is held when repacking starts")
+        real_pack(clone)
+
+    with patch.object(CP, "pack", side_effect=pack_under_lock):
+        reading = CP.run([], apply=True, now=now, packs_at=5, state=tmp / "state_stuck", seat_clones=clones)
     rows = {Path(r["clone"]).name: r for r in reading["seat_clones"]}
     cs, cb = counts(stuck), counts(busy)
     ok(not dead_lock.exists() and rows["Stuck"].get("unlocked"),
@@ -304,12 +313,47 @@ def t_stuck_seat_maintenance_unstuck(tmp):
        "stuck_seat_maintenance_unstuck: no seat clone's config is written")
 
 
+def t_unit_named_seat_stays_under_seat_maintenance(tmp):
+    root = tmp / "overlap"
+    seat = make_repo(root / "roles" / "Busy")
+    add_packs(seat, 6)
+    lock = seat / ".git/objects/maintenance.lock"
+    lock.touch()
+    units = tmp / "overlap_units"
+    units.mkdir()
+    (units / "seat.service").write_text("[Service]\nWorkingDirectory=%s\n" % seat)
+    config = (seat / ".git/config").read_bytes()
+    reading = CP.run(CP.timer_clones([units], root=root), apply=True, packs_at=5,
+                     state=tmp / "state_overlap", seat_clones=CP.role_clones(root))
+    ok((seat / ".git/config").read_bytes() == config,
+       "unit_named_seat_stays_under_seat_maintenance: seat config stays unchanged")
+    ok(lock.exists() and counts(seat)["packs"] == 6 and reading["seat_clones"][0].get("maintenance_running"),
+       "unit_named_seat_stays_under_seat_maintenance: the busy seat is left to its maintenance")
+    ok(CP.exit_code(reading) == 0,
+       "unit_named_seat_stays_under_seat_maintenance: a unit did name a clone")
+
+
+def t_seat_pack_failure_fails_run(tmp):
+    root = tmp / "seat_failure"
+    timer = make_repo(root / "timer")
+    seat = make_repo(root / "roles" / "BrokenPack")
+    add_packs(seat, 6)
+    with patch.object(CP, "pack", side_effect=RuntimeError("seat repack failed")):
+        reading = CP.run([timer], apply=True, packs_at=5, state=tmp / "state_seat_failure",
+                         seat_clones=CP.role_clones(root))
+    ok(reading["clones"][0]["held"] and not reading["clones"][0].get("failed")
+       and reading["seat_clones"][0].get("failed"),
+       "seat_pack_failure_fails_run: the seat failure is recorded and the timer clone succeeds")
+    ok(CP.exit_code(reading) == 1, "seat_pack_failure_fails_run: a failed seat repack exits 1")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="selftest_clone_pack_"))
     try:
         for t in (t_hold_stops_auto_packing, t_timer_clones_from_unit_files, t_dead_temp_files_go_live_ones_stay,
                   t_seat_clones_lose_dead_temps_only, t_stuck_seat_maintenance_unstuck,
-                  t_pack_when_git_would_have, t_one_failure_does_not_stop_the_rest):
+                  t_pack_when_git_would_have, t_one_failure_does_not_stop_the_rest,
+                  t_unit_named_seat_stays_under_seat_maintenance, t_seat_pack_failure_fails_run):
             try:
                 t(tmp)
             except Exception as e:     # a test that raises is a failure of that test, the others still run

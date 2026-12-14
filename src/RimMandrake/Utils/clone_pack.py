@@ -261,9 +261,13 @@ def seat_upkeep(clones, apply, now, loose_at=LOOSE_AT, packs_at=PACKS_AT):
 
 def run(clones, apply=False, now=None, loose_at=LOOSE_AT, packs_at=PACKS_AT, state=None, seat_clones=()):
     now = time.time() if now is None else now
-    reading = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(now)), "apply": apply,
-               "clones": [one(Path(c), apply, now, loose_at, packs_at) for c in clones],
-               "seat_clones": seat_upkeep([Path(c) for c in seat_clones], apply, now, loose_at, packs_at)}
+    clones = [Path(c) for c in clones]
+    seat_clones = [Path(c) for c in seat_clones]
+    seats = set(seat_clones)
+    reading = {"timer_clones_found": bool(clones),
+               "at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(now)), "apply": apply,
+               "clones": [one(c, apply, now, loose_at, packs_at) for c in clones if c not in seats],
+               "seat_clones": seat_upkeep(seat_clones, apply, now, loose_at, packs_at)}
     if apply:
         d = Path(state) if state else state_dir()
         d.mkdir(parents=True, exist_ok=True)
@@ -274,9 +278,9 @@ def run(clones, apply=False, now=None, loose_at=LOOSE_AT, packs_at=PACKS_AT, sta
 
 
 def exit_code(reading):
-    if not reading["clones"]:
-        return 3
-    return 1 if any(r.get("failed") for r in reading["clones"]) else 0
+    if any(r.get("failed") for key in ("clones", "seat_clones") for r in reading.get(key, [])):
+        return 1
+    return 0 if reading.get("timer_clones_found", bool(reading["clones"])) else 3
 
 
 def line(r):
