@@ -8,13 +8,13 @@ The top part, **the mod as it stands**, is rewritten at every stage change and s
 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Code exists:
   `src/RimMandrake/ExplosiveKnockback/`.
-- **Stage now:** Stage 7, the walk brief, since 2026-12-13 2:52 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-13 7:55 PM PST (`version/stage_record.json`).
 - **Bars:** 59 (30 inventory rows of `record.json` + 29 leaves of `tree.json`). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`).
 - **Measured 2026-11-14 12:45 PST:** 53 of 59 bars have at least one test that runs today; 47 have every deciding test
   runnable; 41 have all their offline deciding tests green. All 15 offline tests are built (13 PASS, 2 known red,
   unchanged). In-game scenes: 56, entry exists 50, absent 6. Every in-game scene is UNRUN (Stage 6); commands in the table.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 2:52 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 7:55 PM PST).
 - **Open questions:** see "Questions" at the end of the history.
 
 ### The vision (his root paragraph, approved by card 2026-11-11, OWNER:1794468835221748501)
@@ -675,4 +675,12 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - Card commit: e475e03d452b29a0bfebb1fe0971136f4a1ff9a2
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-13 8:42 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 8:42 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-13 7:55 PM PST, stage change: Walk brief (Stage 7) to In-game acceptance (Stage 6) (by DISPATCH)
+
+- Why: in-game checks are owed before he walks (sc_blast_show, sc_gas_chain_pawn_on_cover, sc_ied_flash_dust, sc_lookup_sources, sc_pawn_arc_bruise_sizes, sc_pawn_arc_carried_thing, sc_pawn_arc_sandbag_no_contact, sc_pawn_land_on_pawn_sizes, sc_save_in_air, sc_scar_inside_walls, sc_scar_section_corner, sc_settings_sweep_show_switches, sc_storeroom_mortar_rebound_legs, sc_walk_frames): the Maturation tick opens the next visit for only these (RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)
+- Checks passed: order, by, version, hold.
+- Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-13 2:52 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 2:52 PM PST).
 - Record: `version/stage_record.json`.
