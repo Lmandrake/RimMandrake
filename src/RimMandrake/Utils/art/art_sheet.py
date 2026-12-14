@@ -792,7 +792,7 @@ addEventListener('DOMContentLoaded', () => {
         else if (k === 'redo') DEC[id].slots[g.key] = S.stampBuild(it_, { state: 'redraw', slot_id: (g.slot || {}).id || null, at: DEC[id].decidedAt });
         else delete DEC[id].slots[g.key];
       }
-      queue(id);
+      queue(id); patchRow(id); paintCounts();
     }
   };
   /* The template's patchRow repaints only the buttons; the picked-column frame and the purge
@@ -1784,6 +1784,7 @@ window.artEnsureVariants = (it, rec) => {
   if (rec && Array.isArray(rec.variants) && !rec.variantsDefault) { const ns = window.artNoSelect(it); rec.variants = rec.variants.filter(l => !ns.has(l)); }
 };
 const SLX = window.SLX = {};
+SLX.installedReview = () => typeof CFG !== 'undefined' && !!CFG.reviewInstalled;
 const _ok = (msg) => ({ ok: true, msg: msg || '' }), _no = m => ({ ok: false, msg: m });
 SLX.lane = (it, gk) => (it.graphics || []).find(g => g.key === gk);
 SLX.v2 = rec => {
@@ -1822,6 +1823,29 @@ SLX.decisionIsHis = rec => {
   return rec.prefill != null && rec.prefill !== '' && d !== rec.prefill;
 };
 SLX.prefillOnly = rec => (!SLX.decisionIsHis(rec) && ((rec || {}).decision || '').trim()) || '';
+SLX.installedReviewCounts = (items, decisions) => {
+  const out = {decided: 0, suggestions: 0, redraw: 0, hold: 0, notes: 0};
+  for (const it of items) {
+    const d = decisions[it.id] || {};
+    if (SLX.decisionIsHis(d)) out.decided++; else if (d.decision) out.suggestions++;
+    if (d.decision === 'redo' || Object.values(d.slots || {}).some(s => s.state === 'redraw')) out.redraw++;
+    if (d.decision === 'hold') out.hold++;
+    if (String(d.note || '').trim()) out.notes++;
+  }
+  return out;
+};
+addEventListener('DOMContentLoaded', () => {
+  if (!SLX.installedReview()) return;
+  window.paintPosture = () => {
+    document.getElementById('posturePanel').innerHTML = '<h3>Review installed art</h3><div>' + esc(CFG.posture.explain) + '</div>';
+  };
+  window.paintCounts = () => {
+    const c = SLX.installedReviewCounts(ITEMS, DEC);
+    document.getElementById('progress').innerHTML = `${c.decided}/${ITEMS.length} decisions by you · ${c.suggestions} installed suggestions · ${c.redraw} redraw requests · ${c.hold} holds · ${c.notes} notes`;
+    window.paintPosture();
+  };
+});
+
 SLX.state = (it, rec, g) => {
   const s = ((rec || {}).slots || {})[g.key];
   if (s && s.state && !s.migrated) return s;
@@ -2192,8 +2216,8 @@ const _itemBody = it => {
   const need = SLX.needsYou(it, d), confl = SLX.conflicts(it, d);
   const shownL = new Set(lanes.flatMap(l => l.cols.map(c => c.letter)));
   const legacyUnshown = (d.legacyVariants || []).filter(L => !shownL.has(L));
-  const rowHead = `<div class="sl-rowhead">${need.length ? `<span class="sl-chip need">needs you: ${esc(need.join(' · '))}</span>` : confl.length ? '' : '<span class="sl-chip done">nothing here needs you — unchanged slots keep what the game draws</span>'}${confl.map(x => `<span class="sl-chip bad">${esc(x)}</span>`).join('')}${SLX.legacyOpen(d).length ? `<span class="sl-chip old" title="old variant ticks from before 2026-10-10 that may have been the machine's default: each ships nothing until you say keep (its keep / drop is on the picture)">old tick ${esc(SLX.legacyOpen(d).join(', '))}: keep or drop?</span>` : ''}${legacyUnshown.map(L => SLX.legacyHtml(it, d, L)).join('')}</div>`;
-  const donorAbs = it.donorAbsent ? `<div class="bs-canonp"><div class="bs-head bs-chead"><b>donor column</b><span>${esc(it.donorAbsent)}</span></div></div>` : '';
+  const rowHead = `<div class="sl-rowhead">${need.length ? `<span class="sl-chip need">needs you: ${esc(need.join(' · '))}</span>` : confl.length ? '' : (SLX.installedReview() ? '<span class="sl-chip">Installed suggestion — add requested revisions in notes</span>' : '<span class="sl-chip done">nothing here needs you — unchanged slots keep what the game draws</span>')}${confl.map(x => `<span class="sl-chip bad">${esc(x)}</span>`).join('')}${SLX.legacyOpen(d).length ? `<span class="sl-chip old" title="old variant ticks from before 2026-10-10 that may have been the machine's default: each ships nothing until you say keep (its keep / drop is on the picture)">old tick ${esc(SLX.legacyOpen(d).join(', '))}: keep or drop?</span>` : ''}${legacyUnshown.map(L => SLX.legacyHtml(it, d, L)).join('')}</div>`;
+  const donorAbs = it.donorAbsent && !SLX.installedReview() ? `<div class="bs-canonp"><div class="bs-head bs-chead"><b>donor column</b><span>${esc(it.donorAbsent)}</span></div></div>` : '';
   const canon = it.canon ? `<div class="bs-canonp"><div class="bs-head bs-chead"><b>canon</b><span>${it.canon.base ? 'entry for the base species: ' + esc(it.canon.base) : 'reference — not pickable'}</span></div>
       <div class="bs-cimgs">${it.canon.imgs.map(u => `<div class="thumb bs-cthumb" data-zoom="${u}" data-cap="canon reference · ${esc(it.canon.dir)}"><img src="${u}" loading="lazy" alt=""></div>`).join('') || '<span class="sub">entry has no images</span>'}</div>
       <div class="bs-must"><b>Must show</b><pre>${esc(it.canon.must || '(this entry lists no Must show)')}</pre>${it.canon.ruling ? `<b>Your ruling on the entry</b><pre>${esc(it.canon.ruling)}</pre>` : ''}<details><summary>visual brief</summary><pre>${esc(it.canon.brief)}</pre></details></div></div>` : '';
@@ -2222,7 +2246,7 @@ const _itemBody = it => {
   const inner = `<div class="ac-body bs-body" style="${it.band ? 'border-left:6px solid ' + it.band + ';padding-left:8px' : ''}">
     <div class="bs-meta"><div class="effect">${esc(it.effect)}</div>
     ${it.fresh ? `<div class="bs-fresh bs-fresh-${it.fresh.state}">${esc(it.fresh.text)}</div>` : ''}
-    <div class="marks"><span class="mark bs-tier bs-${it.tier}">${esc(it.tierText)}</span>${it.canonTag ? `<span class="mark bs-nocanon">${esc(it.canonTag)}</span>` : ''}${it.flags.filter(f => f !== 'NO ART YET').map(f => `<span class="mark contested">${esc(f)}</span>`).join('')}${pf}</div>
+    <div class="marks"><span class="mark bs-tier bs-${it.tier}">${esc(SLX.installedReview() ? "installed redraw" : it.tierText)}</span>${it.canonTag && !SLX.installedReview() ? `<span class="mark bs-nocanon">${esc(it.canonTag)}</span>` : ''}${it.flags.filter(f => f !== 'NO ART YET').map(f => `<span class="mark contested">${esc(f)}</span>`).join('')}${pf}</div>
     ${desc}${sibHtml}${window.artQuestionHtml(it, d)}${links}${elsewhere}${noncanon}${rul}${window.artFollowedHtml(d)}${purgedNote}${noart}</div>
     <div class="bs-content"><div class="bs-graphics">${rowHead}${lanes.map(sec).join('')}${window.artAsksHtml(it, d)}</div>${scaleBlock(it)}${donorAbs}${canon}</div></div>`;
   return re ? `<details class="bs-ruled"${it.ruledOpen || d.at || d.decidedAt ? ' open' : ''}>${reHead}${inner}</details>` : inner;
@@ -2274,7 +2298,7 @@ function scaleBlock(it) {
   const pg = (it.graphics || []).find(g => g.primary);
   const each = (pg ? pg.cols : []).filter(c => c.scale && c.scale.img);
   const all = each.length > 1 ? `<details class="bs-scall" open><summary class="sub">every set at its true scale beside the human (${each.length}) — click one to enlarge</summary>${each.map(c => `<div class="bs-scone${c.letter === s.set ? ' on' : ''}" data-zoom="${c.scale.full}" data-cap="${esc(it.label)} · set ${esc(c.letter)} · ${esc(c.scale.face)} · max zoom ${c.scale.zoomFullPpc || '?'} px/cell (human | this), then normal play 32 and zoomed out 18"><b>${esc(c.letter)}</b> <span class="sub">${c.scale.ppc} px/cell</span><img src="${c.scale.img}" loading="lazy" alt=""></div>`).join('')}</details>` : '';
-  const refs = (s.refs || []).length ? `<details class="bs-scall bs-refs" open><summary class="sub">${s.refs.every(r => r.old) ? '<b>OLD — the picture of yours that was replaced (the IN GAME column above is the NEW one)</b> — not pickable here; REVERT in the question puts it back; same true scale beside the human' : '<b>read-only reference pictures</b> (installed context or a staged option) — not pickable as a column, never installed from here; same true scale beside the human'}</summary>${s.refs.map(r => r.missing ? `<div class="sub">missing: ${esc(r.path)}</div>` : `<div class="bs-scone" data-zoom="${r.full}" data-cap="${r.old ? 'OLD (your replaced kept picture)' : 'REFERENCE ONLY (not pickable)'} · ${esc(r.path)}"><span class="sub">${r.old ? 'OLD · ' : ''}${esc(r.path.split('/').pop())}</span><img src="${r.img}" loading="lazy" alt=""></div>`).join('')}</details>` : '';
+  const refs = (s.refs || []).length ? `<details class="bs-scall bs-refs" open><summary class="sub">${s.refs.every(r => r.old) ? '<b>OLD — the picture of yours that was replaced (the IN GAME column above is the NEW one)</b> — not pickable here; REVERT in the question puts it back; same true scale beside the human' : (it.referenceLabel ? '<b>' + esc(it.referenceLabel) + '</b> — not pickable; same true scale beside the human' : '<b>read-only reference pictures</b> (installed context or a staged option) — not pickable as a column, never installed from here; same true scale beside the human')}</summary>${s.refs.map(r => r.missing ? `<div class="sub">missing: ${esc(r.path)}</div>` : `<div class="bs-scone" data-zoom="${r.full}" data-cap="${r.old ? 'OLD (your replaced kept picture)' : 'REFERENCE ONLY (not pickable)'} · ${esc(r.path)}"><span class="sub">${r.old ? 'OLD · ' : ''}${esc(r.label || r.path.split('/').pop())}</span><img src="${r.img}" loading="lazy" alt=""></div>`).join('')}</details>` : '';
   return `<div class="bs-scale"><div class="bs-head bs-schead"><b>in-game size</b><span>vanilla human beside it at the same scale · max zoom ${s.zoomPpc ? s.zoomPpc + ' px/cell' : ''}${s.zoomFitted ? ' (shrunk to fit)' : ''}${s.zoomCropped ? ' (cropped, not shrunk)' : ''} + normal play 32 · click to enlarge</span></div>${pic}${all}${refs}
     <div class="bs-scl bs-scsize" title="${esc(sizeTip)}">${size}</div>${res}
     <div class="bs-scsrc ${s.status === 'measured' ? '' : 'bs-fallback'}" title="${esc(s.source)}">${s.status === 'measured' ? 'MEASURED' : 'FALLBACK'} · ${esc(s.source)}</div></div>`;
@@ -2513,6 +2537,11 @@ details.bs-desc[open]>summary::after{content:" ▴ less";color:#e8b64c;font-size
 
 def _fill_template(cfg: dict, items: list, render: str, title: str) -> str:
     tpl = (SKILL / "sheet_template.html").read_text()
+    if cfg.get("schema") == 2:
+        old = "const isDecided = id => !!decisionOf(id);"
+        if old not in tpl:
+            raise ValueError("review template changed: owner-provenance navigation hook is absent")
+        tpl = tpl.replace(old, "const isDecided = id => window.SLX ? window.SLX.decisionIsHis(decOf(id)) : !!decisionOf(id);", 1)
     tpl = re.sub(r'(<script id="CONFIG" type="application/json">)(.*?)(</script>)',
                  lambda m: m.group(1) + "\n" + json.dumps(cfg, indent=1).replace("</", "<\\/") + "\n" + m.group(3), tpl, count=1, flags=re.S)
     tpl = re.sub(r'(<script id="ITEMS" type="application/json">)(.*?)(</script>)',
@@ -2779,7 +2808,7 @@ def _reference_panels(row: dict, size: dict, imgdir: Path) -> list[dict]:
         comp, full = imgdir / f"scale_{stem}.png", imgdir / f"scale_{stem}_full.png"
         if not (comp.exists() and full.exists()):
             SP.render_panel(b, esize, comp, full)
-        out.append({"path": rel, "img": f"{imgdir.name}/{comp.name}", "full": f"{imgdir.name}/{full.name}",
+        out.append({"path": rel, **({"label": ent["label"]} if isinstance(ent, dict) and ent.get("label") else {}), "img": f"{imgdir.name}/{comp.name}", "full": f"{imgdir.name}/{full.name}",
                     "old": Path(rel).name.startswith("kept_")})   # shadow.py kept_references: the owner's kept picture a redraw replaced
     return out
 
@@ -3413,6 +3442,8 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
                         lab, kd = "CATCH ITEM", "item"
                     slot_ = {"label": lab, "kind": kd, "required": gi == 0, "also": []}
                 slot_["desc"] = SLOT_DESC.get(slot_["kind"], "")
+                presentation = (r.get("graphic_labels") or {}).get(g["res"]) or {}
+                slot_.update({k: presentation[k] for k in ("label", "desc") if k in presentation})
                 if _sl and _sl.get("pool"):
                     g["pool"] = True
             gitems.append({
@@ -3518,6 +3549,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
             "prefillShort": _prefill_short(source, why),
             "prefill": letter, "prefillWhy": why, "prefillSource": source,
             "contested": source in ("inferred", "none"), "inferred": source == "inferred",
+            "referenceLabel": r.get("reference_label") or "",
             "prefillPicks": picks, "graphics": gitems, "thumbs": thumbs, "fulls": fulls, "canon": canon,
             "letters": row_letters(gitems),
             "dependsOn": (key[:-len("Catch")] if key.endswith("Catch") and key[:-len("Catch")] in {x["key"] for x in rows}
@@ -3707,6 +3739,12 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         cfg["subtitle"] = f"{len(ordered)} subjects · {sum(len(g['cols']) for it in ordered for g in it['graphics'])} picture sets"
         cfg["criterion"] = "Rows grouped by subject. Columns show current art first, then renders and history; column order describes recency, not quality."
         cfg["posture"]["explain"] = "Choose a complete picture set for each graphic, or request a redraw. Use notes for other changes."
+    if b.get("installed_review"):
+        cfg["reviewInstalled"] = True
+        cfg["briefHtml"] = b.get("lead_html", "")
+        cfg["criterion"] = "Rows group the four coexisting grades of each machine. Each row reviews its currently installed set."
+        cfg["invented"] = ["Current installed pictures are agent suggestions. Your notes and redraw requests ask for revisions; returning an untouched row accepts it."]
+        cfg["posture"]["explain"] = "Review each installed appearance and request changes in notes or with redraw. All four grades ship together. Returning an untouched row accepts it."
     if Q:
         cfg["question"] = {"key": Q["key"], "label": Q["label"], "explain": Q.get("explain", ""),
                            "options": [[str(v), t] for v, t in Q["options"]]}

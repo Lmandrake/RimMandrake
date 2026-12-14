@@ -86,6 +86,9 @@ def synthetic():
               and (Path(td).parent / sized[1]["img"]).exists(),
               "a sized reference entry renders its own panel at its own size")
         check(set(sized[1]) == {"path", "img", "full", "old"} and sized[1]["path"] == rel, "a sized entry reports its path only")
+        labelled = A._reference_panels({"key": "ST_Row", "reference_textures": [dict(wide, label="South complete resting assembly")]}, size, Path(td))
+        check(labelled[0].get("label") == "South complete resting assembly" and "faces" not in labelled[0],
+              "an explicit assembly caption survives as read-only metadata, never a selectable set")
 
 
 def built_sheets():
