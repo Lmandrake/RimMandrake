@@ -11,6 +11,7 @@ BUILD_PY=<path> runs it against another copy of build.py placed in THIS director
 its own path); that is how it was watched failing on the base: 6 of 8 checks FAIL there (2026-11-15), and the
 four x.B4/x.B6 checks added 2026-11-19: 3 FAIL on the base build.py (the untracked-export case already passed).
 """
+import argparse
 import contextlib
 import importlib.util
 import io
@@ -270,7 +271,7 @@ def gm_tools_by_default(B):
     check("""Condition="'$(JawaGmTools)' == ''">true</JawaGmTools>""" in proj, "csproj_gm_tools_by_default")
 
 
-def committed_tool_removal(B, tmp):
+def committed_tool_removal(tmp):
     """RIMMANDRAKE_REPAIR_DIRECTSUN_FORM_REFUSAL_AT_THE_RUN_TWO: when the game's DLL and the new build are both clean
     builds of commits in git history with the game's commit a strict ancestor of ours and --gm on, tools absent from
     the new build were deleted in committed history. build.py repairs the form refusal automatically (NOTE (form,
@@ -529,8 +530,20 @@ def main():
 
         # 6. the bytes written are the verified bytes, not a re-read of the path (x.B3)
         reset()
-        code, out = run(B, dll)
-        check(code is None and open(target, "rb").read() == new, "deploys_the_built_bytes", (code, out[-200:]))
+        replacement = b"MZ peer build bytes " * 50
+
+        def replace_source_after_read(data):
+            if data == new:
+                peer = os.path.join(tmp, "peer.dll")
+                with open(peer, "wb") as f:
+                    f.write(replacement)
+                os.replace(peer, dll)
+            return set()
+
+        with patch.object(B, "tool_surface", side_effect=replace_source_after_read):
+            code, out = run(B, dll)
+        check(code is None and open(dll, "rb").read() == replacement
+              and open(target, "rb").read() == new, "deploys_the_built_bytes", (code, out[-200:]))
 
         # 7. a stale sibling in the deploy dir is named in the plan (x.B9)
         open(os.path.join(B.DEPLOY_DIR, "JawaBench.Old.dll"), "wb").write(b"MZ stale")
@@ -542,7 +555,7 @@ def main():
         game_a_deploy_ignores_game_b(B)
         own_take_is_no_hold(B)
         gm_tools_by_default(B)
-        committed_tool_removal(B, tmp)
+        committed_tool_removal(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("build deploy: %d failure(s)" % len(fails))
@@ -550,4 +563,11 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--committed-tool-removal", action="store_true",
+                        help="run the tool-removal fixture without the staged build checks")
+    if parser.parse_args().committed_tool_removal:
+        with tempfile.TemporaryDirectory(prefix="selftest_tool_removal_") as tmp:
+            committed_tool_removal(tmp)
+        sys.exit(1 if fails else 0)
     sys.exit(main())
