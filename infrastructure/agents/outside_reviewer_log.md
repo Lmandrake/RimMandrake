@@ -13445,3 +13445,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-23-steve-two-games-lane/boundary.md` whole beside `testq.py` (`EXTRA_GAMES`, `STEVE3`, `~/rmbig/runner_c`) and `selftest_testq_steve2.py`. Verified `boundary_check.py` covers 24 of 24 promises. Ran `selftest_testq_steve2.py` (`PASS: 0 failed` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed Steve3 naming, `runner_c` path, `game_instance.py env c`, `steve3.on`/`steve3.stop`, `instances/c/Saves`, and `idle_stop.down_cmd`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2684 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE scene-library (1 file)   Sun Dec 13 19:35:38 PST 2026
+- files: design/specs/2026-11-23-scene-library/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-23-scene-library/boundary.md` whole beside `scene_world.py` (`wait_out_enomem`, `_TraceSegment`, `read_trace`, `save`) and `selftest_scene_library.py`. Verified `boundary_check.py` covers 27 of 27 promises and `code_review_status.py check scene.py` reads CLEAN across 5 pages. Ran `selftest_scene_library.py` (22/22 + 67/67 passed under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`), `selftest_scene_conversion.py` (21/21), and `selftest_scene_stage_station.py` (7/7). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2684 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
