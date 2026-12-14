@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":39224,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"STEWARD":1256} body_sha256=0b692505ba7bed82eed572d590225499d0637dde38f603637a95e0a8d29ba70a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":39868,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"STEWARD":1256} body_sha256=d59e0fb1394625eddb5753332aca15938f61e4ba6bc132c9db5571a11ee3954c -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage his_walk · 316 events in 27 shards · reducer 1
-holder lease run-1797269943, token 29, last active 2026-12-14T18:00:20Z
+version 0.2.0 · stage his_walk · 318 events in 27 shards · reducer 1
+holder lease run-1797273155, token 30, last active 2026-12-14T18:33:55Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1797269943, 2026-12-14T18:00:20Z)
@@ -112,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 316 events (views/history.md; never read whole)
+- the full history: 318 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T18:05:47Z.1797271547553872040 (modledger.py since --mod Ignition t=2026-12-14T18:05:47Z.1797271547553872040 prints what changed after this packet)
+cursor: t=2026-12-14T18:33:55Z.1797273235300106009 (modledger.py since --mod Ignition t=2026-12-14T18:33:55Z.1797273235300106009 prints what changed after this packet)
