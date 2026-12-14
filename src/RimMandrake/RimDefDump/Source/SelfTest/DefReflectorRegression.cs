@@ -18,11 +18,13 @@ namespace RimMandrake.RimDefDump.SelfTest
             public new UnityEngine.Texture2D icon = new UnityEngine.Texture2D();
         }
 
+        private sealed class InspectWindow : Window { }
+
         // Live game state hanging off a def once a game is loaded (MainButtonDef Inspect's tabWindowInt ->
         // lastSelectedThing -> holdingOwner wrote 358 MB of "<maxdepth:Plant>"; Archmagi 2026-12-13).
         private sealed class LiveHoldingDef : Def
         {
-            public Window tabWindowInt = new Window();
+            public Window tabWindowInt = new InspectWindow();
             public Thing lastSelectedThing = new Thing();
             public ThingOwner holdingOwner = new ThingOwner();
             public Map map = new Map();
