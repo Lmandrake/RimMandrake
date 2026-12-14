@@ -15,9 +15,9 @@ from rimdrive.fake import FakeWorld, pawn_row, hediff
 
 
 class SporeWorld(FakeWorld):
-    def __init__(self, source_x=108, gas=True):
+    def __init__(self, source_x=108, gas=True, *, source_z=100):
         super().__init__(pawns=[pawn_row("Nora", x=100, z=100)])
-        self.ground = [{"category": "Plant", "x": source_x, "z": 100, "emitter": True}]
+        self.ground = [{"category": "Plant", "x": source_x, "z": source_z, "emitter": True}]
         if gas:
             self.ground.append({"category": "Gas", "x": 100, "z": 100})
 
@@ -47,9 +47,11 @@ def settle(world):
 
 class BystanderSpores(unittest.TestCase):
     def test_setup_removes_emitters_across_their_reach(self):
-        for x in (92, 95, 103, 105, 108):
-            with self.subTest(source_x=x):
-                world = SporeWorld(x, gas=False)
+        sources = ((92, 100), (95, 100), (103, 100), (105, 100), (108, 100),
+                   (100, 92), (100, 108))
+        for x, z in sources:
+            with self.subTest(source_x=x, source_z=z):
+                world = SporeWorld(x, gas=False, source_z=z)
                 settle(world)
                 self.assertFalse(world.burn_down(), "ambient source left in reach of drafted Nora")
                 self.assertEqual([], world.pawns["Nora"]["health"]["hediffs"])
