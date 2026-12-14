@@ -958,6 +958,27 @@ def t_a_query_reads_an_inherited_take_as_mine():
     check(mine not in r.stdout, "query with the generation of a dead holder: not this process's", (r.returncode, r.stdout))
 
 
+def t_a_claim_under_an_inherited_take_is_reentrant():
+    """`claim <g>` from a job that inherited the live lock's generation for g (a waitalive.py job of the holder: its own
+    session, outside the tree) is the holder's own take, reentrant, as `query` and `mine` read it; a different
+    generation or game is still refused. Met 2026-12-13: maturation.py game-repair under waitalive.py, run by the
+    visit's own driver, read Steve3 'held by another run' (RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_FIVE_RUN_TWO)."""
+    bx = Box()
+    s = sleeper()
+    write_lock(bx.a, "BENCH", s.pid, "the visit's own take")
+    r = bx.gl("claim", "a", "--for", "repair", RM_HOST_GUARD_GEN="7", RM_HOST_GUARD_GAME="a")
+    check(r.returncode == 0 and "already held by this process tree" in r.stdout,
+          "claim with this game's live generation inherited: reentrant", (r.returncode, r.stdout, r.stderr))
+    held = json.load(open(bx.a, encoding="utf-8"))
+    check(held.get("identity", {}).get("pid") == s.pid and held.get("purpose") == "the visit's own take",
+          "the reentrant claim leaves the holder's record as it was", held)
+    r = bx.gl("claim", "a", "--for", "repair", RM_HOST_GUARD_GEN="8", RM_HOST_GUARD_GAME="a")
+    check(r.returncode == 75, "claim with another generation: held", (r.returncode, r.stdout, r.stderr))
+    r = bx.gl("claim", "a", "--for", "repair", RM_HOST_GUARD_GEN="7", RM_HOST_GUARD_GAME="b")
+    check(r.returncode == 75, "claim with ANOTHER game's generation: held", (r.returncode, r.stdout, r.stderr))
+    kill(s)
+
+
 def t_run_aims_cmd_at_the_game_it_holds():
     """`run <g> -- CMD` from a shell that names no game, or another game: CMD is aimed at g (RM_GAME_INSTANCE, its
     driver lock, its bridge port and token), so a command that reads the environment drives the game it holds.
@@ -1077,6 +1098,7 @@ def main():
     t_run_releases_on_exit_crash_and_sigterm()
     t_mine_says_whether_this_process_drives_the_game()
     t_a_query_reads_an_inherited_take_as_mine()
+    t_a_claim_under_an_inherited_take_is_reentrant()
     t_run_aims_cmd_at_the_game_it_holds()
     t_run_names_in_wslenv_only_what_it_hands_on()
     t_run_passes_the_data_root_to_cmd()

@@ -470,7 +470,8 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     if problem and not force:
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s (look at it, then --force \"<why>\" "
                     "breaks it, recorded)" % (path, problem))
-    if cur and in_my_tree(cur.get("identity")) and driver_lock._alive(cur)[0]:
+    inherited = bool(cur) and inherited_take(cur, g)   # a waitalive.py job of the holder carries its take this way
+    if cur and (inherited or in_my_tree(cur.get("identity"))) and driver_lock._alive(cur)[0]:
         if identity is None or driver_lock.same_process(identity, cur.get("identity")):
             driver_lock.heartbeat(path, cur["identity"])
         return _res(True, EX_FREE, g, "already held by this process tree (%s pid %s, gen %s)" % (
