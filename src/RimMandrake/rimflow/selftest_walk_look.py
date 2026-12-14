@@ -495,9 +495,13 @@ def t_ready_only_with_every_verdict_and_no_fault():
                   "%s resumes=%s" % (rec.get("why"), [c["resume"] for c in fj.calls]))
 
         fj = FakeJudge(lambda n: _clean(doc), read_all=False)
-        rec, _ = _judge(d, fj)
+        with patch.object(WL, "_malformed_limit", return_value=2):
+            rec, _ = _judge(d, fj)
+        resumes = [c["resume"] for c in fj.calls]
         check("a_tile_the_judge_never_opened_is_not_ready",
-              rec["state"] != WL.READY and any("never opened" in x for x in rec["lines"]), str(rec.get("lines")))
+              rec["state"] == WL.NOT_READY and resumes == [None, "sess-1", "sess-2", None, "sess-4", "sess-5"]
+              and any("never opened tile t00_x16_z30_c01_x20_z30 (" in x for x in rec["lines"]),
+              "state=%s resumes=%s lines=%s" % (rec["state"], resumes, rec["lines"][:2]))
 
 
 def _first_crop(doc, key):
