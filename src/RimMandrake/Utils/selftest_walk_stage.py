@@ -631,14 +631,13 @@ def t_a_label_can_be_put_where_it_does_not_cover_a_neighbour():
     labels, _ = W.walk_labels([("M", cfg)], read=_lb_read)
     check("label_at_moves_the_label", (labels[0]["x"], labels[0]["z"]) == (12, 40) and
           (labels[1]["x"], labels[1]["z"]) == (33, 16), str([(l["x"], l["z"]) for l in labels]))
-    import tempfile as _t
-    d = _t.mkdtemp()
-    for bad in ([1], "x", [1.5, 2]):
-        path = os.path.join(d, "w.json")
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump({"save": "S", "stations": [dict(cfg["stations"][0], label_at=bad)]}, f)
-        error = raises_stop(W.load_config, "M", path)
-        check("a_bad_label_at_is_refused", error is not None and "label_at" in error.why, str(bad))
+    with tempfile.TemporaryDirectory() as d:
+        for bad in ([1], "x", [1.5, 2]):
+            path = os.path.join(d, "w.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"save": "S", "stations": [dict(cfg["stations"][0], label_at=bad)]}, f)
+            error = raises_stop(W.load_config, "M", path)
+            check("a_bad_label_at_is_refused", error is not None and "label_at" in error.why, str(bad))
 
 
 def t_a_label_holds_look_test_now_and_open():
@@ -1386,6 +1385,38 @@ def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
               os.path.exists(W.rebuild_stamp_path(S, "FRESH"))
               and W.save_decision(LIST, S, "FRESH", rebuild_hash=h2)[:2] == ("load", "FRESH"),
               "got=%s" % (got,))
+
+        # Run.stage wires rebuild_digest into save_decision and writes the sidecar beside the rebuilt save.
+        import game_instance
+        stage_here = os.path.join(d, "stage_here")
+        stage_saves = os.path.join(stage_here, "Saves")
+        save(stage_here, "WALK", LIST)
+        R = W.Run("M", "ArchBig", os.path.join(d, "stage_out"))
+        R.letter, R.want, R.spec = "a", list(LIST), {"tier": "t"}
+
+        def fake_phase(job):
+            save(stage_here, "WALK_REBUILT_1", LIST)
+            save(stage_here, "WALK", LIST)
+            return {"ok": True, "save": "WALK_REBUILT_1"}
+
+        with (
+            patch.object(W, "REPO", repo),
+            patch.object(W, "userdata", return_value=stage_here),
+            patch.object(game_instance, "instances", return_value=["a"]),
+            patch.object(W, "_win", side_effect=str),
+            patch.object(R, "phase", side_effect=fake_phase) as phase_mock,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            R.stage(cfg)
+        dispatched = phase_mock.call_args.args[0] if phase_mock.call_count == 1 else {}
+        check("stage_rebuilds_unstamped_save_and_writes_rebuild_stamp",
+              dispatched.get("action") == "rebuild"
+              and W.read_rebuild_stamp(stage_saves, "WALK_REBUILT_1") == h2
+              and W.read_rebuild_stamp(stage_saves, "WALK") == h2,
+              "action=%s rebuilt_stamp=%s cfg_stamp=%s" % (
+                  dispatched.get("action"),
+                  W.read_rebuild_stamp(stage_saves, "WALK_REBUILT_1"),
+                  W.read_rebuild_stamp(stage_saves, "WALK")))
     finally:
         shutil.rmtree(d)
 
