@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "dff73e4bd3ee0b564a2ae77bd51acb8240e7af20882ab09d07b804c8e8483982",
+  "body_sha256": "22d93e2b9d97044b4de08eda7a0e90f545917f12a1fb7a91df491d0de62f6a28",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -18,6 +18,7 @@
    "HOLDER.run-1797227486": 1055,
    "HOLDER.run-1797231845": 2013,
    "HOLDER.run-1797239269": 1678,
+   "HOLDER.run-1797268262": 1075,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1012,11 +1013,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797239269",
-   "done": "Fixed all 23 walk_look_arrival_2 run-3 mod, art, and staging faults (ad9edb1960dd; fresh-read sealed repair a75dc0189498; T_CORE 6226/6226, WalkFaultChecks 75/75, AerialSelfTest 370/370, all Python selftests green). Filed RIMMANDRAKE_FIX_WALK_LOOK_ARRIVAL_TWO_JUDGE_MISREADS for 13 judge/stitch errors.",
-   "next": "Dispatch tick runs a fresh walk-look on GimmeSomeSlack at a75dc0189498 before offering his walk.",
-   "ruled_out": "Mod defects for 13 non-mod items: 4 pre-6f14070429 capture_rect stitch seams (x=672/y=384 on St 1, 7, 8, 9), St 5 SpanShadow, St 1 vanilla NeedsPower lightning overlay and constant 6px blue cord width, St 3 Modern WallLamp_north art, St 4 pump corner entry bar, St 6 Scrapper mismatched insulators, St 7 Scrapper Strand_ScrapTaped texture, St 8 unsparking dead cut tips in water.",
-   "ts": "2026-12-14T10:30:28Z"
+   "by": "HOLDER.run-1797268262",
+   "done": "Fixed walk_save.py 60s destroy_batch timeout (unroof first + ten 250x25 strips) and maturation.py walk_look_build rebuild-script hashing (06c65e624f5a; fresh read sealed 4bf8044945a1; new build 3b577e6cb834).",
+   "next": "Dispatch tick runs a fresh walk-look on GimmeSomeSlack at build 3b577e6cb834 before offering his walk.",
+   "ruled_out": "GimmeSomeSlack C# defect: Steve3 stalled 149.9s (137 GCs, timed out at 60004ms) on tick 1 inside walk_save.py map clear before any GSS pieces existed.",
+   "ts": "2026-12-14T17:44:03Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1220,7 +1221,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 879,
+  "events": 881,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3728,7 +3729,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T17:12:24Z",
+   "last": "2026-12-14T17:44:03Z",
    "lease": "run-1797268262",
    "released": false,
    "token": 27
@@ -3759,6 +3760,7 @@
    "HOLDER.run-1797227486",
    "HOLDER.run-1797231845",
    "HOLDER.run-1797239269",
+   "HOLDER.run-1797268262",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"
