@@ -241,7 +241,9 @@ def inventory(root, names, installed=None):
     """-> ({name: [(kind, file, line)]}, [unread]): a module naming itself, and this tool and its selftest, are no entry."""
     names = set(names)
     word = _word_rx(names)
-    quick = re.compile("|".join(map(re.escape, sorted(names))))
+    alt = "|".join(map(re.escape, sorted(names)))
+    quick = re.compile(alt)
+    json_argv = re.compile(r'(?<=[\[,])\s*"-m"\s*,\s*"(?:rimflow\.)?(%s)"(?=\s*[,\]])' % alt)
     out = {n: [] for n in names}
     skip = {RIMFLOW + "/entrypoint_inventory.py", RIMFLOW + "/selftest_entrypoint_inventory.py"}
     for rel in tracked(root):
@@ -256,6 +258,8 @@ def inventory(root, names, installed=None):
             found = [(k, ln, n) for n, k, ln in scan_py(text, names, word)]
         else:
             found = [(kind, text.count("\n", 0, m.start()) + 1, m.group(1) or m.group(2)) for m in word.finditer(text)]
+            if rel.endswith(".json"):
+                found += [(kind, text.count("\n", 0, m.start(1)) + 1, m.group(1)) for m in json_argv.finditer(text)]
         for k, ln, n in found:
             if n != own:
                 out[n].append((k, rel, ln))

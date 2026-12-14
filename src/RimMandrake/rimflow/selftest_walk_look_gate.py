@@ -349,7 +349,8 @@ def t_the_unit_carries_the_machine_settings():
     argv = fake.calls[0][0] if fake.calls else []
     check("the-unit-carries-the-machine-settings: the unit carries the machine's own settings (its clone pool's disk, its "
           "game paths), as a detached run does", "RM_BIG_ROOT=/home/mandrake/rmbig" in argv
-          and "RM_BIG_KINDS=scratch,helper,mod" in argv and any(a.startswith("RM_GAME_USERDATA=") for a in argv), argv)
+          and "RM_BIG_KINDS=scratch,helper,mod" in argv
+          and "RM_GAME_USERDATA=/mnt/c/Users/sjlewis/rimworld-userdata" in argv, argv)
 
 
 def t_a_wait_refusal_on_the_walk_look_retries():

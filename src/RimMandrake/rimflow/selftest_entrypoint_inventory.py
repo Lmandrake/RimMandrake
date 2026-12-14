@@ -82,6 +82,11 @@ for what, files in REACH.items():
     code, lines = verdict(files)
     check(code == 1 and any(next(iter(files)) in l for l in lines), "reached through %s: %s" % (what, lines[:1]))
 
+schedule = "src/x/dispatcher_schedule.json"
+code, lines = verdict({schedule: '{"argv": ["python3", "-m", "rimflow.deadmod"]}\n'})
+check(code == 1 and f"deadmod reached by run {schedule}:1" in lines,
+      "split python -m arguments in a JSON schedule count: %s" % lines)
+
 for path in ("CLAUDE.md", "infrastructure/state/lessons/l.md", "skills/s/SKILL.md"):
     code, lines = verdict({path: "Run python3 a/deadmod.py.\n"})
     check(code == 0 and any(line.startswith(f"WARNING: rule prose {path}:") for line in lines),
