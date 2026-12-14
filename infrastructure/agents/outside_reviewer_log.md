@@ -14026,3 +14026,12 @@ Outcome: CLEAN
 - what: Read `selftest_stop_hold.py` whole beside `design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md` and `stop_hold.py`. Verified `boundary_check.py` (7 of 7), `code_review_status.py check stop_hold.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_stop_hold.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (ALL PASS). Confirmed `_timeout_with_child_holding_pipes` verifies prompt timeout, route-down mark, and alarm with a child holding pipes. Found no broken promise, test gap, live write, wrong claim, or waste. Marked clean (`RESULT: 1 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE door-cgroup-selftest (1 file)   Mon Dec 14 05:09:28 PST 2026
+- files: src/RimMandrake/Utils/selftest_door_cgroup.py
+- result: CLEAN
+- what: Read `selftest_door_cgroup.py` whole beside `design/specs/2026-12-09-door-checks-cgroup/boundary.md` and `door_cgroup.py`. Verified `boundary_check.py` (7 of 7), `code_review_status.py check door_cgroup.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_door_cgroup.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (GREEN, 0 red). Confirmed `_throwaway_slice` stops each `rm-probe-door-*-<pid>.slice` before unlink and leaves zero per-PID slices in systemd. Found no broken promise, test gap, live write, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
