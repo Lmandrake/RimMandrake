@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "a693a576fa6b40967536ed961e7b00f0b193d9de27cf501ab912f9312bc18c47",
+  "body_sha256": "97c65e104a848e045c63152dea32318d3c52d59157f86f6d44de191e1b0a88ea",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -36,7 +36,7 @@
    "HOLDER.run-1797169572": 4618,
    "HOLDER.run-1797178606": 1211,
    "HOLDER.run-1797187506": 5220,
-   "HOLDER.run-1797221847": 2610,
+   "HOLDER.run-1797221847": 3980,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -796,11 +796,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797178606",
-   "done": "stewarded visit 3 (0 mod-wrong, 0 undecided bars); fixed two-deciders bug (9708bb4f8298, fresh-read repair 9bc1c01684eb) so ingame_to_run and overmeasure respect scene_verdicts.exit_veto; moved EK in_game -> in_game (visit 4)",
-   "next": "land RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE for clean scene_runs verdicts and run sc_barrage_perf on any free game (f3e8475916) in visit 4",
-   "ruled_out": "loosening scene_verdicts.py for EXPLORED/tainted/unmapped runs; duplicate port ticket; offline_build road back (zero mod faults)",
-   "ts": "2026-12-13T16:43:05Z"
+   "by": "HOLDER.run-1797221847",
+   "done": "in-game visit 5 on Steve3: 14 of 14 owed checks PASS, owed cases L1-NK1..3 stand on visit-1 PASS rows, walk save EK_0.3.0_WALK_REBUILT_20261213_193944 checked; pipeline fix a014e784a7 (game_lock inherited take); record a8ff502c061f",
+   "next": "Conductor: maturation.py advance ExplosiveKnockback --to pre_human --steward-confirms (exit met read on Archmagi)",
+   "ruled_out": "brown squares under burning vent gas are not EK (filed RIMMANDRAKE_IDENTIFY_BROWN_SQUARES_UNDER_BURNING_VENT_GAS)",
+   "ts": "2026-12-14T06:06:06Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -996,7 +996,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 954,
+  "events": 957,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2635,7 +2635,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T05:42:03Z",
+   "last": "2026-12-14T06:06:06Z",
    "lease": "run-1797221847",
    "released": false,
    "token": 48
