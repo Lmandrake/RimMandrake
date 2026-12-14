@@ -4911,6 +4911,17 @@ def walk_look_state(mod, unit, game, runner=subprocess.run):
     return got["active"], (res if isinstance(res, dict) else None)
 
 
+def _walk_stage_verdict_line(stdout, stderr=""):
+    """-> walk_stage.py's verdict line from stdout (or collapsed stderr when stdout is empty). If a NOT READY or READY
+    verdict spanned multiple lines (such as a raw RimWorld exception stack trace), join from the last verdict-headed
+    line onward into one space-collapsed line so walk_look_record never loses the NOT READY prefix."""
+    lines = [ln.strip() for ln in (stdout or "").strip().splitlines() if ln.strip()]
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].startswith(("READY ", "NOT READY ")):
+            return " ".join(lines[i:])
+    return lines[-1] if lines else " ".join((stderr or "").strip().split())
+
+
 def walk_look_record(mod, n, rc, last, look, build, bwhy, sha, game, out, unit, at):
     """-> the walk look record the unit lands (maturation.WALK_LOOK), from walk_stage.py's exit, its last line and the
     look's walk_look.json (or None). READY only on exit 0 with a READY look; NOT READY from the look's faults, or from
@@ -4924,7 +4935,7 @@ def walk_look_record(mod, n, rc, last, look, build, bwhy, sha, game, out, unit, 
     elif look and look.get("state") == "NOT READY" and look.get("lines"):    # a NOT READY naming no fault is no look
         state, lines, why = "NOT READY", [str(x) for x in look.get("lines") or []], last
     elif rc == 1 and str(last).startswith("NOT READY"):
-        state, lines, why = "NOT READY", [str(last)], "a staging step failed before the look"
+        state, lines, why = "NOT READY", [" ".join(str(last).split())], "a staging step failed before the look"
     else:
         state, lines, why = "COULD NOT LOOK", [], "walk_stage.py exit %s: %s" % (rc, last or "(no output)")
     return {"mod": mod, "arrival": n, "state": state, "lines": lines, "why": why, "build": build, "sha": sha,
@@ -4954,8 +4965,7 @@ def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=
         r = runner([sys.executable, os.path.join("src", "RimMandrake", "Utils", "walk_stage.py"), mod, "--game",
                     _GN.show(game), "--keep-guard", "--out", out], cwd=clone, capture_output=True, text=True,
                    stdin=subprocess.DEVNULL)    # bounded by the unit's RuntimeMaxSec
-        lines = [ln for ln in (r.stdout or "").strip().splitlines() if ln.strip()]
-        last = lines[-1] if lines else (r.stderr or "").strip()
+        last = _walk_stage_verdict_line(r.stdout, r.stderr)
         if r.returncode == 75:
             res.update(state="wait", text="the game was taken before the walk stager's lock: %s" % last)
         else:

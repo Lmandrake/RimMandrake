@@ -1009,7 +1009,7 @@ def stage_main(a):
     try:
         letter = game_lock.check_game(a.game)
     except Exception as e:  # noqa: BLE001 - an unknown name is refused by name
-        print("NOT READY %s on %s: game: %s" % (a.mod, a.game, e))
+        print("NOT READY %s on %s: game: %s" % (a.mod, a.game, _one_line(e)))
         return EX_FAULT
     game = game_names.show(letter)
     if os.environ.get(AIMED_ENV) != letter:
@@ -1080,7 +1080,7 @@ def stage_main(a):
         fe = (getattr(R, "phase_result", None) or {}).get("first_exception")
         if fe:
             print("first exception: %s" % fe, flush=True)
-        print("NOT READY %s on %s: %s: %s" % (a.mod, game, e.step, e.why), flush=True)
+        print("NOT READY %s on %s: %s: %s" % (a.mod, game, e.step, _one_line(e.why)), flush=True)
         _write_record(out, R, ok=False, why="%s: %s" % (e.step, e.why))
         return e.code
     total = sum(x["s"] for x in R.rows)

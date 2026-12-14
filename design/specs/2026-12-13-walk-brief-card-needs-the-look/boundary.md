@@ -90,6 +90,12 @@ is named at the end of this section.
   when `walk_stage.py` exits 0 and the look reads READY), a NOT READY line of a staging step that failed before the look
   (a staging fault is the builder's), or COULD NOT LOOK (exit 2 or anything else), with the build of the commit it
   staged, and lands it; exit 75 lands nothing and reads `wait`.
+- **a-multiline-staging-fault-still-lands-not-ready.** When `walk_stage.py` exits 1 after printing a `NOT READY` verdict
+  whose reason spans multiple lines (such as a RimWorld `SaveableFromNode` stack trace), `walk_look_worker` joins from
+  the last `NOT READY ` line onward into one line and `walk_look_record` collapses newlines in direct `NOT READY` input
+  so the record lands `NOT READY` with the full fault line for the builder instead of `COULD NOT LOOK` with only the
+  last trace line; an exit 1 crash with no `NOT READY ` line and an exit 2 multi-line `NOT READY` still land
+  `COULD NOT LOOK`.
 - **the-pipeline-staging-keeps-the-guard.** `walk_stage.py --keep-guard` prints READY with `guard kept on` and leaves
   the launch guard on: the walk is not offered to him yet.
 

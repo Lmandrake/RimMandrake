@@ -108,6 +108,10 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   shell gets) or an unset or dead `WSL_INTEROP`, `walk_stage.py` repairs the environment in place by finding `python.exe`
   in the Windows Python install dirs and picking a live `/run/WSL/*_interop` socket, printing a `NOTE (form, repaired):`
   line and continuing; only when no `python.exe` exists on `PATH` or in those dirs does it stop with exit 2.
+- **a-not-ready-line-stays-one-line.** When a staging stop or game-name error carries a multi-line reason (such as a
+  RimWorld `SaveableFromNode` stack trace from `jawa/first_exception`), `walk_stage.py` collapses whitespace in its
+  printed `NOT READY` verdict so the final stdout line still starts with `NOT READY <Mod> on <game>: <step>:` and names
+  the whole fault, while `walk_stage.json` keeps the raw `why`.
 - **despite-hold-stages-under-a-pipe-hold.** With `pipe off game:<g>` set (as `conductor_cards/walk.md` orders before
   staging a walk), `walk_stage.py` (and `walk_stage.py joint`) with `--despite-hold "<why>"` passes the pipe hold at
   `game_lock.run`, `deploy_custom_mods.py --apply`, `game_instance.py stop` and `game_instance.py launch`, leaves the

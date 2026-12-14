@@ -1099,6 +1099,68 @@ def t_a_bare_wsl_path_still_finds_windows_python():
               err is not None and err.code == W.EX_BLIND and "python.exe" in err.why, str(err))
 
 
+def t_a_not_ready_line_stays_one_line():
+    # RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_FIFTEEN (2026-12-13): walk_stage.py printed a multi-line
+    # RimWorld SaveableFromNode exception after NOT READY, so the last stdout line was the XML Subnode and
+    # walk_look_worker recorded COULD NOT LOOK instead of NOT READY.
+    import io
+    import game_lock
+    multiline_why = (
+        "SaveableFromNode exception: System.ArgumentException: Can't load abstract class Verse.MapComponent\r\n"
+        "[Ref 4AA1F715]\n"
+        "   at Verse.ScribeExtractor.SaveableFromNode[T](XmlNode subNode, Object[] ctorArgs)\n"
+        "Subnode:\n"
+        "<li Class=\"RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn\" /> (tick 677500)"
+    )
+
+    def run_stop(stop_err, check_game_err=None):
+        with tempfile.TemporaryDirectory(prefix="st_not_ready_one_line_") as d:
+            env = {W.AIMED_ENV: "a", W.HELD_ENV: "1",
+                   W.LIST_ENV: json.dumps({"want": [], "spec": {"tier": "t"}, "rows": []})}
+            buf = io.StringIO()
+            with (
+                patch.dict(os.environ, env),
+                patch.object(game_lock, "check_game",
+                             side_effect=check_game_err if check_game_err else (lambda g: "a")),
+                patch.object(game_lock, "run", side_effect=AssertionError("offline test must not take the game lock")),
+                patch.object(W, "load_config", return_value={"save": "S", "stations": [{"name": "s", "rect": [1, 2, 3, 4]}]}),
+                patch.object(W, "walk_labels", return_value=([], [])),
+                patch.object(W, "test_now_stale", return_value=None),
+                patch.object(W.Run, "deploy"),
+                patch.object(W.Run, "game_up"),
+                patch.object(W.Run, "stage", side_effect=stop_err),
+                patch.object(sys, "stdout", buf),
+            ):
+                rc = W.main(["Pyrelands", "--game", "ArchBig", "--out", d])
+            rec_path = os.path.join(d, "walk_stage.json")
+            rec = json.load(open(rec_path, encoding="utf-8")) if os.path.exists(rec_path) else None
+            return rc, buf.getvalue(), rec
+
+    rc, out, rec = run_stop(W.Stop("exception", multiline_why, W.EX_FAULT))
+    lines = [ln for ln in out.splitlines() if ln.strip()]
+    last = lines[-1] if lines else ""
+    check("multiline_exception_prints_single_not_ready_line",
+          rc == W.EX_FAULT and last.startswith("NOT READY Pyrelands on ArchBig: exception: ")
+          and "SaveableFromNode exception" in last and "RM_MapComponent_ThresholdSmokeColumn" in last,
+          "rc=%s last=%r out=%r" % (rc, last, out))
+    check("walk_stage_json_keeps_raw_multiline_why",
+          isinstance(rec, dict) and rec.get("ok") is False and "\n" in str(rec.get("why") or "")
+          and "RM_MapComponent_ThresholdSmokeColumn" in str(rec.get("why") or ""), str(rec))
+
+    rc2, out2, _ = run_stop(W.Stop("stations", "every station is bare", W.EX_FAULT))
+    lines2 = [ln for ln in out2.splitlines() if ln.strip()]
+    check("single_line_stop_stays_unchanged",
+          rc2 == W.EX_FAULT and lines2[-1] == "NOT READY Pyrelands on ArchBig: stations: every station is bare",
+          "rc=%s lines=%r" % (rc2, lines2))
+
+    rc3, out3, _ = run_stop(None, check_game_err=ValueError("unknown game\nsecond line"))
+    lines3 = [ln for ln in out3.splitlines() if ln.strip()]
+    check("multiline_game_error_prints_single_not_ready_line",
+          rc3 == W.EX_FAULT and len(lines3) == 1
+          and lines3[0] == "NOT READY Pyrelands on ArchBig: game: unknown game second line",
+          "rc=%s lines=%r" % (rc3, lines3))
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -1106,6 +1168,7 @@ def main():
               t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_bare_wsl_path_still_finds_windows_python,
+              t_a_not_ready_line_stays_one_line,
               t_a_station_past_the_map_edge_is_clamped,
               t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
               t_an_empty_stage_is_not_ready, t_a_station_holds_what_its_scene_staged,

@@ -560,6 +560,76 @@ def t_the_unit_lands_what_it_saw():
           res)
 
 
+def t_a_multiline_staging_fault_still_lands_not_ready():
+    # RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_FIFTEEN (2026-12-13): walk_stage.py exited 1 after printing
+    # a multi-line SaveableFromNode exception under NOT READY; walk_look_worker took only lines[-1] (the XML Subnode),
+    # so walk_look_record wrote COULD NOT LOOK instead of NOT READY and paused Pyrelands as a form refusal.
+    root = fixture("multiline_fault")
+    head = git(root, "rev-parse", "HEAD")
+    bn = M.walk_look_build(root, MOD)[0]
+    p = os.path.join(root, "design", "concepts", MOD, M.WALK_LOOK % 1)
+
+    multiline_stdout = (
+        "step list 0.1s 20 mods\n"
+        "first exception: SaveableFromNode exception: System.ArgumentException: Can't load abstract class Verse.MapComponent\n"
+        "NOT READY %s on ArchBig: exception: SaveableFromNode exception: System.ArgumentException: "
+        "Can't load abstract class Verse.MapComponent\r\n"
+        "[Ref 4AA1F715]\n"
+        "   at Verse.ScribeExtractor.SaveableFromNode[T](XmlNode subNode, Object[] ctorArgs)\n"
+        "Subnode:\n"
+        "<li Class=\"RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn\" /> (tick 677500)\n" % MOD
+    )
+
+    def run_worker(rc, stdout, stderr=""):
+        if os.path.exists(p):
+            os.remove(p)
+
+        def runner(argv, **kw):
+            if argv[:1] == ["git"]:
+                return subprocess.CompletedProcess(argv, 0, head + "\n", "")
+            if any(str(a).endswith("walk_stage.py") for a in argv):
+                out = argv[argv.index("--out") + 1]
+                os.makedirs(out, exist_ok=True)
+                return subprocess.CompletedProcess(argv, rc, stdout, stderr)
+            return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+
+        res = MD.walk_look_worker(MOD, "a", "u-ml-%d" % rc, take=lambda item: (root, ""), runner=runner,
+                                  showings=os.path.join(TMP, "showings"))
+        rec = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        return res, rec
+
+    res, rec = run_worker(1, multiline_stdout)
+    line0 = (rec.get("lines") or [""])[0]
+    check("a-multiline-staging-fault-still-lands-not-ready: exit 1 multi-line NOT READY lands NOT READY with full single-line fault",
+          res["state"] == "ok" and res["look"] == "NOT READY" and rec.get("state") == "NOT READY"
+          and rec.get("build") == bn and len(rec.get("lines") or []) == 1
+          and line0.startswith("NOT READY %s on ArchBig: exception: " % MOD)
+          and "SaveableFromNode exception" in line0 and "RM_MapComponent_ThresholdSmokeColumn" in line0
+          and "\n" not in line0 and "\r" not in line0, (res, rec))
+    row = route(root)
+    check("a-multiline-staging-fault-still-lands-not-ready: the landed NOT READY routes to the builder fault steward",
+          row.get("aut") == "steward" and row.get("steward_kind") == "walk_look_faults"
+          and "RM_MapComponent_ThresholdSmokeColumn" in str(row.get("steward_need")), row)
+
+    res_crash, rec_crash = run_worker(1, "step list ...\n", "Traceback (most recent call last):\nRuntimeError: boom\n")
+    check("a-multiline-staging-fault-still-lands-not-ready: exit 1 traceback without NOT READY still lands COULD NOT LOOK",
+          res_crash["state"] == "ok" and res_crash["look"] == "COULD NOT LOOK"
+          and rec_crash.get("state") == "COULD NOT LOOK" and rec_crash.get("lines") == [], (res_crash, rec_crash))
+
+    res_blind, rec_blind = run_worker(2, "NOT READY %s on ArchBig: look: COULD NOT LOOK: no judge\ndetail line 2\n" % MOD)
+    check("a-multiline-staging-fault-still-lands-not-ready: exit 2 multi-line NOT READY stays COULD NOT LOOK with full why",
+          res_blind["state"] == "ok" and res_blind["look"] == "COULD NOT LOOK"
+          and rec_blind.get("state") == "COULD NOT LOOK" and rec_blind.get("lines") == []
+          and "COULD NOT LOOK: no judge" in str(rec_blind.get("why"))
+          and "detail line 2" in str(rec_blind.get("why")), (res_blind, rec_blind))
+
+    direct = MD.walk_look_record(MOD, 1, 1, "NOT READY %s on ArchBig: exception: line1\nline2" % MOD, None, bn, None,
+                                 head, "a", "/tmp/out", "u-direct", "now")
+    check("a-multiline-staging-fault-still-lands-not-ready: walk_look_record collapses newlines in direct NOT READY input",
+          direct.get("state") == "NOT READY" and direct.get("lines") == ["NOT READY %s on ArchBig: exception: line1 line2" % MOD],
+          direct)
+
+
 def t_the_pipeline_staging_keeps_the_guard():
     import game_lock
     import walk_stage as WS
@@ -602,6 +672,7 @@ def main():
              t_a_walk_look_takes_a_freed_game_first,
              t_a_not_ready_look_sends_its_faults_to_the_builder, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
+             t_a_multiline_staging_fault_still_lands_not_ready,
              t_the_pipeline_staging_keeps_the_guard)
     try:
         for t in tests:
