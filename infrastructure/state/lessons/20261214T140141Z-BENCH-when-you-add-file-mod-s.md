@@ -1,0 +1,2 @@
+When you add a file to a mod's SelfTest csproj (or any file a check compiles or opens), add it to the reads of every test_table.json row whose command builds or opens it. The publish gate refuses a folder read (design/specs/2026-12-04-tests-name-their-part/boundary.md), so no row covers new files on its own. If you miss one, the judge room test (selftest_*_room.py) and the judge's room go red on the missing file (AutofarmerPictureFixture.cs and RM_LevelPictures.cs in T_SALVAGE_RULE, 2026-12-14).
+item: SELFTEST_FIX_REPAIR_WALK_ROOM_YLUA
