@@ -342,7 +342,7 @@ def t_a_route_withheld_for_room_is_asked_again():
         rec = WL.judge(d, mod="M", launch=judge, route=never, workers=1, passes=1, last=None, route_wait=w)
         check("a route withheld past the limit reads COULD NOT LOOK and names the wait",
               rec["state"] == WL.COULD_NOT_LOOK and "no free Claude slots" in rec["why"] and "ROUTE_WAIT_S" in rec["why"]
-              and sum(slept) <= 180 and len(asked) == len(slept) + 1, str((rec["state"], rec["why"], slept)))
+              and slept == [60, 60, 60] and len(asked) == 4, str((rec["state"], rec["why"], slept)))
     with tempfile.TemporaryDirectory() as d:
         _folder(d)
         asked = []
