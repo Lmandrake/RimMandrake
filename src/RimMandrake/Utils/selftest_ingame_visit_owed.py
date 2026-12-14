@@ -287,25 +287,35 @@ def t_visit_writer_wait_is_busy():
 
 
 def t_slow_lock_query_is_unmeasured():
-    """A hung lock query cannot consume the sense beat beyond its shared 250 ms query budget."""
+    """could-not-look-is-unmeasured, the lock query's budget: the Arch lock query is a python start (game_lock.py query
+    all --json): 0.134 s at load 4 on SteveDesktop (2026-12-14), and past a 0.25 s budget under run_selftests.py's six
+    workers, where the first sample read UNMEASURED and planned-stop-is-quiet read waiting/50 where 60 was owed. A query
+    that needs 0.6 s is given its time and reads MEASURED; a query still running at its budget reads UNMEASURED, with
+    no value, and is given no more than OW.INGAME_LOCK_QUERY_S."""
     run = subprocess.run
-    lock_timeouts = []
-    dispatch()
+    rd = dispatch()
+    for need, hangs in ((0.6, False), (None, True)):
+        lock_timeouts = []
 
-    def slow(cmd, **kw):
-        if Path(cmd[1]).name == "game_lock.py":
-            timeout = kw.get("timeout")
-            lock_timeouts.append(timeout)
-            if timeout is not None and timeout < 0.6:
-                raise subprocess.TimeoutExpired(cmd, timeout)
-        return run(cmd, **kw)
+        def slow(cmd, **kw):
+            if Path(cmd[1]).name == "game_lock.py":
+                timeout = kw.get("timeout")
+                lock_timeouts.append(timeout)
+                if hangs or timeout is None or timeout < need:
+                    raise subprocess.TimeoutExpired(cmd, timeout)   # the query would still be running at its budget
+            return run(cmd, **kw)
 
-    with patch.object(subprocess, "run", side_effect=slow):
-        p = point()
-    check(len(lock_timeouts) == 1 and lock_timeouts[0] is not None and 0 < lock_timeouts[0] <= 0.25
-          and p.get("m") == "UNMEASURED" and p.get("v") is None,
-          "could-not-look-is-unmeasured: a slow lock query uses at most 250 ms and yields no value (%s, %s/%s)"
-          % (lock_timeouts, p.get("m"), p.get("v")))
+        with patch.object(subprocess, "run", side_effect=slow):
+            p = waited(rd, 60) if not hangs else point()
+        bounded = bool(lock_timeouts) and all(t is not None and 0 < t <= OW.INGAME_LOCK_QUERY_S for t in lock_timeouts)
+        if hangs:
+            check(bounded and p.get("m") == "UNMEASURED" and p.get("v") is None,
+                  "could-not-look-is-unmeasured: a lock query still running at its budget yields no value (%s, %s/%s)"
+                  % (lock_timeouts, p.get("m"), p.get("v")))
+        else:
+            check(bounded and p.get("m") == "MEASURED" and state(p) == "waiting" and p.get("v") == 60,
+                  "could-not-look-is-unmeasured: a lock query that needs 0.6 s reads waiting at 60 min (%s/%s/%s)"
+                  % (p.get("m"), state(p), p.get("v")))
 
 
 def pause_state(scope="all"):

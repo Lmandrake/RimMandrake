@@ -88,8 +88,10 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   queued (Archmagi load 20.6 over its 17.5 line, no Gemini sign-in on SteveDesktop); the alarm probed systemd for
   `whole-job:<item>`, read it not found, and called the visit undriven.
 - **could-not-look-is-unmeasured.** An incomplete, stale or unreadable dispatch reading, or unreadable lock state
-  when work is owed, reads UNMEASURED. The lock and unit queries share a 250 ms budget and use only the time left
-  on the sense beat.
+  when work is owed, reads UNMEASURED. The lock and unit queries share one budget (`ops_watch.INGAME_LOCK_QUERY_S`,
+  3 s: about 20 times a measured python start of `game_lock.py query all --json`; a 250 ms budget read UNMEASURED
+  under load, 2026-12-14) and use only the time left on the sense beat; a query still running at its budget reads
+  UNMEASURED.
 - **alarm-crosses-and-reopens.** Over 30 minutes raises one fixed alarm. A repeat reopens that item and writes a line
   in the Conductor log, as on the first crossing.
 
