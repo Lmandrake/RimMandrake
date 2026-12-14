@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "a9f7a487511366d0c841a8cc9847bfb46d3234b32daac3989fae84c4b8cbe680",
+  "body_sha256": "cedcd93020f7748219febae12599d1351efa6c7c2d97980cec45c2e82a205574",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -24,6 +24,7 @@
    "HOLDER.run-1797002106": 4180,
    "HOLDER.run-1797016048": 882,
    "HOLDER.run-1797235746": 1517,
+   "HOLDER.run-1797244683": 1553,
    "STEWARD": 1256
   }
  },
@@ -284,11 +285,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797235746",
-   "done": "Fixed walk_look_arrival_1.json faults at aca83fd0055e6de4681894fa7cf6b16377e64363 (invisible fixtures, tar grey 0.20, held Ash storm sweeper, Plant_TallGrass, walk_stage.json); fresh read sealed (330db61d26b7); judge errors filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_ART_FAULTS",
-   "next": "Dispatch tick re-stages and re-judges Ignition walk on build aca83fd0055e6de4681894fa7cf6b16377e64363 while Ignition stays at his_walk",
-   "ruled_out": "vanilla roof sun shadows (x=21.792), 128-cell soil wrap, Carys Artist hair (no hat in save), charred door RGB 41.6/27.7/16.2, vanilla Steel count-1, Plant_Bush, SteamGeyser, 1x1 Wall, sandGrid/WaterShallow seams",
-   "ts": "2026-12-14T09:00:37Z"
+   "by": "HOLDER.run-1797244683",
+   "done": "Fixed 12 walk_look_arrival_1 faults at 1f09f4e22a / DLL b8cf6c8e66d8 (tar FlowSheetColor, diagonal charcoal soot, HeadTint/AnimalTint, clamped ember PNGs, charred-coal mark, wk_whole_fire/wk_red_sun, 4x3 PavedTile, walk_stage.json); fresh read sealed 9bd2db34cbe6 (43e73666b2)",
+   "next": "Dispatch tick re-stages and re-judges Ignition walk on build b8cf6c8e66d853075cc43f5bc6756d722be5a0a4 while Ignition stays at his_walk",
+   "ruled_out": "vanilla roof/pawn sun shadows, SectionLayer_Sand 3x3 cache steps, soil UV wrap seams, Steel count-1, Plant_Bush, Fire sprites, SteamGeyser outside St4, charred Door55547 RGB 38.9/25.9/15.2 (filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_FAULTS_RUN_TWO)",
+   "ts": "2026-12-14T11:24:41Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -380,7 +381,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 290,
+  "events": 293,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -738,7 +739,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T10:38:53Z",
+   "last": "2026-12-14T11:24:41Z",
    "lease": "run-1797244683",
    "released": false,
    "token": 25
@@ -782,6 +783,7 @@
    "HOLDER.run-1797002106",
    "HOLDER.run-1797016048",
    "HOLDER.run-1797235746",
+   "HOLDER.run-1797244683",
    "STEWARD"
   ],
   "spend_tokens": 0,
