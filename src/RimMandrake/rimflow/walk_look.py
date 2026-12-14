@@ -268,8 +268,9 @@ colour of its own is a thing, and judged as one. Inside a walled, roofed room, t
 uniformly to the walls with a straight edge along the walls: that is ordinary RimWorld indoor lighting, never a fault. Under a low sun a building's shadow reaches far, so its edge can cross
 a picture whose building is out of the picture: a straight upright or slanting step where the ground turns darker or
 lighter, with the ground's grain and specks running on unchanged across it, is that shadow and never a fault. The
-base game's terrain scatter pebbles are small rounded beige stones, alone or clustered on bare soil, a pit floor or
-partly under a pipe: that is ordinary RimWorld art, never a stray blob or broken pipe fitting. The
+base game's terrain scatter pebbles are small rounded beige stones, alone or clustered on bare soil, a pit floor,
+partly under a pipe, or partly under grass, where the blades cover the stone's middle so only a faint dark rounded rim
+shows among the tuft: that is ordinary RimWorld art, never a stray blob, ring outline or broken pipe fitting. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
 grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
 so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun

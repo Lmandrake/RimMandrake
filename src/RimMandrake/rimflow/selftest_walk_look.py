@@ -1466,6 +1466,9 @@ def t_the_brief_names_base_game_pebbles_and_shirt_hems():
           re.search(r"pebbles[^.]*beige[^.]*pit[^.]*pipe[^.]*ordinary rimworld art", brief) is not None
           and re.search(r"male[^.]*shirt hem[^.]*orange v[^.]*ordinary rimworld art", brief) is not None,
           "delivered prompt must identify vanilla ground pebbles and the orange V at a Male shirt hem")
+    check("the_brief_names_pebbles_partly_under_grass",
+          re.search(r"pebbles[^.]*partly under grass[^.]*rounded rim[^.]*ordinary rimworld art", brief) is not None,
+          "delivered prompt must identify a vanilla pebble whose middle grass blades cover, leaving a faint rim")
     check("the_brief_keeps_stray_mod_paint_and_placeholders_a_fault",
           "a stray painted line or blob" in brief and "placeholder or missing texture" in brief,
           "vanilla art guidance must retain the rules for stray mod paint and placeholder textures")

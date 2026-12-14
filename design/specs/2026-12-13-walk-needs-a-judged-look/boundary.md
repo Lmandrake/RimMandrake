@@ -176,10 +176,14 @@ and the READY decision with a fake judge process and real small capture pictures
   the new brief and station lines named none of them again (`RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_TWO`).
 
 - **the-brief-names-base-game-pebbles-and-shirt-hems.** The delivered prompt identifies small rounded beige terrain
-  pebbles (including on pit floors or under pipes) and the vanilla Male body's orange V at the shirt hem as ordinary
-  RimWorld art. Stray mod paint and placeholder textures still answer to the fault rules. Evidence: FlowWorks arrival
-  4 run four, recorded on `RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_FOUR`: stations 60, 86, 88 and 97
-  faulted vanilla pebbles, and station 2 faulted the shirt hem also visible at station 86.
+  pebbles (including on pit floors, under pipes, or partly under grass, where blades cover the stone's middle and
+  leave only a faint dark rounded rim) and the vanilla Male body's orange V at the shirt hem as ordinary RimWorld art.
+  Stray mod paint and placeholder textures still answer to the fault rules. Evidence: FlowWorks arrival 4 run four,
+  recorded on `RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_FOUR`: stations 60, 86, 88 and 97 faulted
+  vanilla pebbles, and station 2 faulted the shirt hem also visible at station 86. Ignition arrival 1 run six
+  (`RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_GRASS`): station 5 faulted a "faint stray dark ring outline"
+  at (75,68), where the save holds only `Plant_TallGrass` on vanilla `Soil` and the crop shows a scatter pebble's rim
+  through the tuft.
 - **flowworks-station-lines-identify-intentional-draws.** The delivered FlowWorks station LOOK lines locate the dug
   ridge separately from the undug pillar at station 1. Station 88 distinguishes the grey central monitor at (148,71)
   from the brass sprinkler at (150,71) on continuous pipe. Station 62 describes the near cable in front of a pawn.
