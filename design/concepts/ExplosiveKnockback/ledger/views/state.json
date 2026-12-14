@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "bfe53d9d61ee7434f82c9f5abbe97bb68a90eb99b2aa571fb295cdb3a2ba82b4",
+  "body_sha256": "150c94f2181098f629bbe135a4930c1ba7bc2979ea0554a7c4b7ae0ca20c04cd",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -39,7 +39,7 @@
    "HOLDER.run-1797221847": 3980,
    "HOLDER.run-1797230317": 1074,
    "HOLDER.run-1797238260": 1197,
-   "HOLDER.run-1797245559": 4366,
+   "HOLDER.run-1797245559": 5454,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -799,11 +799,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797238260",
-   "done": "walk_look_arrival_2 run 2 (6 faults): unified all 6 Crater_*Wide defs onto CraterLarge_1..3 (0 white sparks); walk_build SMOKE_SETTLE=2700 ticks clears Ignition Blast airPuffs; RM_PawnFlyerPatches faces throw dir, holds facing, skips mid-air Graphic_Shadow; rebuilt DLL+srchash; bumped walk_stage save",
-   "next": "Dispatch tick runs affected checks and next walk-look unit on the new build",
-   "ruled_out": "Fault 2 grey haze was 12 lingering Ignition Blast airPuffs (x=23..28, max_pk 0.0236 > 0.013 at 890 ticks); Fault 6 dark streak was mid-air Graphic_Shadow stacked over PawnFlyer SkyfallerShadowCircle",
-   "ts": "2026-12-14T09:25:50Z"
+   "by": "HOLDER.run-1797245559",
+   "done": "visit 6: 16 checks PASS on Steve3; blast_show and show_switches scenes repaired (HARNESS 385036dbd4, c2466f5180), planted red, art judges KEEP yes, 2 sealed PASS repaired_check looks; strange 13 (1 filed); SUMMARY visit_6",
+   "next": "exit waits on walk save EK_0.3.0_WALK_REBUILT_20261214_R2 (walk_stage.py --rebuild, Archmagi) and steward confirm; Ignition changed 05:05",
+   "ruled_out": "Ignition-absent live half: no tier loads EK without Ignition (Bestiary needs Baroque Biomes needs Ignition)",
+   "ts": "2026-12-14T13:20:53Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -999,7 +999,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 990,
+  "events": 992,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2638,7 +2638,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T13:14:42Z",
+   "last": "2026-12-14T13:20:53Z",
    "lease": "run-1797245559",
    "released": false,
    "token": 52
