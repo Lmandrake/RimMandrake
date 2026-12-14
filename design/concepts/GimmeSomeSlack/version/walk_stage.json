@@ -254,7 +254,7 @@
    ],
    "open": [],
    "question": "Does a colonist do the wire work before power changes?",
-   "look": "Does a colonist do the wire work before power changes? By the owner's rulings (2026-10-23 and 2026-11-08), the battery's ground feed cord slides under the battery's base with no protruding plug and joins the south-west mast beneath its foot, while overhead wires attach to the masts' crossarm insulators.",
+   "look": "Does a colonist do the wire work before power changes? By the owner's rulings (2026-10-23 and 2026-11-08), the battery's ground feed cord slides under the battery's base with no protruding plug and joins the south-west mast beneath its foot, while overhead wires attach to the masts' crossarm insulators. Each overhead cord is the same width from its insulator to its loose end; where a cord passes in front of the dark wooden crossarm, the crossarm behind it is not part of the cord's width.",
    "test_now": "Use the south three masts: link, cancel, relink, then unlink. Power follows the finished jobs. At the separate north pair, order Retract broken wires."
   }
  ]
