@@ -133,6 +133,9 @@ class Fake:
         return 55.0 * math.sin(math.radians(s.elev())) * ex * s.weather_factor()
     def call(s, tool, **kw):
         if tool == BREAK: return {'success': True}
+        # the fixed cast of every spawned colonist (scene_cast.fix, c7e479e279): a toy colonist can do every work
+        if tool == 'jawa/set_pawn_backstory': return {'success': True, 'disabledWorkTypes': []}
+        if tool == 'jawa/pawn_traits': return {'success': True, 'traits': []}
         if tool == 'jawa/running_mods': return {'success': True, 'packageIds': pk}
         if tool == 'jawa/static_call':
             m = kw['method']
