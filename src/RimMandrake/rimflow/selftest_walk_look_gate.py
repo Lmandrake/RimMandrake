@@ -716,6 +716,28 @@ def t_the_unit_lands_what_it_saw():
           res)
 
 
+    def stage_then_advance(argv, **kw):
+        if argv[:1] == ["git"]:
+            return subprocess.run(argv, **kw)
+        if any(str(a).endswith("walk_stage.py") for a in argv):
+            out = argv[argv.index("--out") + 1]
+            put(out, "walk_look.json", {"state": "READY", "lines": []})
+            put(root, "src/RimMandrake/%s/Assemblies/WalkGate.dll" % MOD, "dll 2")
+            commit(root, "a new DLL after staging the old build")
+            return subprocess.CompletedProcess(argv, 0, "READY WalkGate on ArchSmall\n", "")
+        return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+
+    res = MD.walk_look_worker(MOD, "b", "u-head-advanced", take=lambda item: (root, ""), runner=stage_then_advance,
+                              showings=os.path.join(TMP, "showings"))
+    rec = json.load(open(p)) if os.path.exists(p) else {}
+    current_build, _ = M.walk_look_build(root, MOD)
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    check("the-unit-lands-what-it-saw: a READY look keeps the staged build when HEAD advances",
+          res.get("state") == "ok" and rec.get("state") == "READY" and rec.get("sha") == head
+          and rec.get("build") == bn and current_build is not None and current_build != bn
+          and "walk_look" in clauses(ev), (res, rec, current_build, clauses(ev)))
+
+
 def t_a_multiline_staging_fault_still_lands_not_ready():
     # RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_FIFTEEN (2026-12-13): walk_stage.py exited 1 after printing
     # a multi-line SaveableFromNode exception under NOT READY; walk_look_worker took only lines[-1] (the XML Subnode),
