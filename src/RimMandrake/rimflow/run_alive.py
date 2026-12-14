@@ -587,13 +587,19 @@ _UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 if _UTILS not in sys.path:
     sys.path.append(_UTILS)
 import two_readings as TR  # noqa: E402
+import fulltext  # noqa: E402
 
 WORKS, UNDECIDED, NO_SIGN = "WORKS", "UNDECIDED", "NO SIGN OF WORK"
 LANE_UNITS = ("rm-codex-job-*", "rm-gemini-job-*")
 LANE_UNIT_RX = re.compile(r"\brm-(?:codex|gemini)-job-[A-Za-z0-9_.-]*[A-Za-z0-9]")
 AGENT_NAMES = ("agy", "codex", "gemini", "claude")
-LANE_WORKS_SILENT_S = 996       # the longest measured working command that may show no sign (a walk staging, a game load)
-LANE_HANG_SILENT_S = 15548      # the FlowWorks dotnet.exe of 2026-12-13: 4 h 19 min, Windows CPU 0 s
+# budget: danger=a working job read as hung (set below a working job's measured silence); ends no work: the reading of a
+# budget: working job (a walk staging that loads a game, 996 s), one end of the two readings; nothing ends at it
+LANE_WORKS_SILENT_S = 996
+# budget: danger=a working job's Windows child ended (the low side) or a hung job holding its mod for hours (the high
+# budget: side); evidence=the FlowWorks dotnet.exe of 2026-12-13, 4 h 19 min at Windows CPU 0 s; longest=996s (a walk
+# budget: staging that loads a game, Archmagi Claude transcripts of the week to 2026-12-14)
+LANE_HANG_SILENT_S = 15548
 WIN_RAN_CPU_S = 0.31            # a Windows exe that ran: the least of three powershell.exe Start-Sleep readings
 WIN_HUNG_CPU_S = 0.0            # the Windows exe that never ran: 0 s, 3 MB
 CPU_SIGN_S = 0.05               # the least CPU gain that is work, not a waiting process's stray tick
@@ -855,7 +861,8 @@ def win_procs(images, runner=subprocess.run):
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("powershell.exe: %s" % e)
     if r.returncode:
-        raise CouldNotLook("powershell.exe: exit %d: %s" % (r.returncode, (r.stderr or r.stdout or "").strip()[:300]))
+        raise CouldNotLook("powershell.exe: exit %d: %s" % (r.returncode, fulltext.fit((r.stderr or r.stdout or "").strip(),
+                                                                                     300)))
     try:
         got = json.loads((r.stdout or "").strip() or "[]")
     except ValueError as e:
