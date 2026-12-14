@@ -1606,7 +1606,7 @@ def t_a_member_sent_to_the_live_game_has_an_outcome():
     from unittest.mock import patch
     filed, sent, returned = (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW + offset))
                              for offset in (-5, 5, 10))
-    destinations = {"N2": "bridge", "N3": "harvest"}
+    destinations = {"N2": "bridge", "N3": "harvest", "N4": "game-up"}
     events = [{"id": iid, "seat": "BENCH", "event": "file", "ts": filed, "title": "Needs handoff fixture",
                "kind": "task", "for": "BENCH"} for iid in ("N1", *destinations)]
     events.extend({"id": iid, "seat": "BENCH", "event": "needs", "ts": sent, "to": destination}
