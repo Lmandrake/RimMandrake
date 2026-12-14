@@ -1,33 +1,19 @@
 {
  "mod": "Pyrelands",
- "why": "walk_stage.py reads this: the 0.2.0 walk save (visit 1, saved 2026-11-29 10:07 AM PST on ArchSmall), how to rebuild it, and the stations to capture. Stations 01-07: walk_brief/arrival_1.md's table (= visit_1/evidence/walk_save.json `stations`). pen_01-16: the 16 creature pens, rects from walk_pens.layout at the staging block 40,189 (86x52), checked against the pen signs in the save's sign sidecar. Station 8 (smoke) is map-wide weather: it has its own companion save, PYRELANDS_0.2.0_VISIT1_WALK_SIGNED_SMOKE, made by visit_1/scripts/walk_smoke.py; walk_stage.py does not stage it.",
- "save": "PYRELANDS_0.2.0_VISIT1_WALK_SIGNED",
+ "why": "walk_stage.py reads this: the 0.3.0 walk save (visit 2, saved 2026-12-13 17:09 PST on ArchBig, tier pyrelands), how to rebuild it, and the stations to capture. Stations 01-07: visit_2/evidence/walk_save.json `stations` (rect = its fourth field). No pens: the 0.3.0 walk save holds none (walk_pens.py found no free 86x52 block away from the stations, visit_2/evidence/walk_save.json `pens`); the 16 kinds were approved at 0.1.0 (PYRELANDS_REVIEW). Station 8 (smoke) is map-wide weather: its companion save PYRELANDS_0.3.0_VISIT2_WALK_SIGNED_SMOKE is made by visit_2/scripts/walk_smoke.py; walk_stage.py does not stage it. Until 2026-12-13 this file named the 0.2.0 walk and rebuilt it from NS_Pyrelands_site_1_417df172fdb5_v020v1small (saved 2026-11-29), which names a class Ignition 0.2.0 removed: the walk look ended NOT READY at its load.",
+ "save": "PYRELANDS_0.3.0_VISIT2_WALK_SIGNED",
  "rebuild": {
-  "why": "the steps that made the walk save: reload the visit site (tile 190, tag v020v1small), then walk_save.py stages the stations, signs and pens and saves a keeper. walk_save.py also rewrites visit_1/evidence/walk_save.json and the walk captures.",
+  "why": "the steps that made the 0.3.0 walk save: load the untuned walk base NS_Pyrelands_site_1_417df172fdb5_v030walk (made on the 0.3.0 build by visit_2/scripts/walk_base.py, tile 83626; run that script again to remake it), then visit_2/scripts/walk_save.py stages the stations and signs and saves. walk_save.py also rewrites visit_2/evidence/walk_save.json and the walk captures.",
   "steps": [
    {
-    "run": "src/RimMandrake/Pyrelands/northstar_site.py",
-    "args": [
-     "--site",
-     "1",
-     "--fingerprint",
-     "417df172fdb5e402",
-     "--tag",
-     "v020v1small",
-     "--reload-only",
-     "--tile",
-     "190",
-     "--map-id",
-     "1",
-     "--out",
-     "{out}/site_reload.json"
-    ]
+    "load": "NS_Pyrelands_site_1_417df172fdb5_v030walk"
    },
    {
-    "run": "design/concepts/Pyrelands/version/in_game/visit_1/scripts/walk_save.py",
+    "run": "design/concepts/Pyrelands/version/in_game/visit_2/scripts/walk_save.py",
     "args": [
      "PYRELANDS_WALK_REBUILT_STAGED"
-    ]
+    ],
+    "loads": []
    }
   ],
   "save_as": "PYRELANDS_WALK_REBUILT"
@@ -36,7 +22,7 @@
   {
    "name": "01_burn_front",
    "rect": [
-    28,
+    176,
     20,
     20,
     16
@@ -45,8 +31,8 @@
   {
    "name": "02_creatures",
    "rect": [
-    68,
-    20,
+    80,
+    32,
     20,
     16
    ]
@@ -54,8 +40,8 @@
   {
    "name": "03_scorch_fruit",
    "rect": [
-    112,
-    22,
+    168,
+    54,
     12,
     12
    ]
@@ -63,8 +49,8 @@
   {
    "name": "04_roofed_grass_START",
    "rect": [
-    228,
-    43,
+    204,
+    55,
     13,
     9
    ]
@@ -72,8 +58,8 @@
   {
    "name": "04a_roofed_grass_AFTER",
    "rect": [
-    241,
-    43,
+    217,
+    55,
     8,
     9
    ]
@@ -81,8 +67,8 @@
   {
    "name": "05_charred_ruin",
    "rect": [
-    167,
-    63,
+    187,
+    69,
     16,
     12
    ]
@@ -90,8 +76,8 @@
   {
    "name": "06_one_spark",
    "rect": [
-    100,
-    52,
+    36,
+    56,
     20,
     16
    ]
@@ -99,154 +85,10 @@
   {
    "name": "07_grass_under_ash",
    "rect": [
-    32,
-    75,
+    80,
+    83,
     21,
     9
-   ]
-  },
-  {
-   "name": "pen_01_RSW_Gizka",
-   "rect": [
-    40,
-    187,
-    10,
-    12
-   ]
-  },
-  {
-   "name": "pen_02_RSW_Nuna",
-   "rect": [
-    52,
-    187,
-    10,
-    12
-   ]
-  },
-  {
-   "name": "pen_03_RM_FireHawk",
-   "rect": [
-    64,
-    187,
-    10,
-    12
-   ]
-  },
-  {
-   "name": "pen_04_RSW_Iriaz",
-   "rect": [
-    76,
-    187,
-    10,
-    12
-   ]
-  },
-  {
-   "name": "pen_05_RM_FireWasp",
-   "rect": [
-    88,
-    187,
-    10,
-    12
-   ]
-  },
-  {
-   "name": "pen_06_RSW_Anooba",
-   "rect": [
-    100,
-    187,
-    10,
-    12
-   ]
-  },
-  {
-   "name": "pen_07_RM_Sytheclaw",
-   "rect": [
-    112,
-    187,
-    12,
-    14
-   ]
-  },
-  {
-   "name": "pen_08_RM_Ashwallow",
-   "rect": [
-    40,
-    201,
-    12,
-    14
-   ]
-  },
-  {
-   "name": "pen_09_RM_Emberscythe",
-   "rect": [
-    54,
-    201,
-    12,
-    14
-   ]
-  },
-  {
-   "name": "pen_10_RM_Flamefang",
-   "rect": [
-    68,
-    201,
-    12,
-    14
-   ]
-  },
-  {
-   "name": "pen_11_RM_Ullai",
-   "rect": [
-    82,
-    201,
-    12,
-    14
-   ]
-  },
-  {
-   "name": "pen_12_RSW_Orray",
-   "rect": [
-    96,
-    201,
-    14,
-    16
-   ]
-  },
-  {
-   "name": "pen_13_RM_Barbslinger",
-   "rect": [
-    112,
-    201,
-    14,
-    16
-   ]
-  },
-  {
-   "name": "pen_14_RSW_Dalgo",
-   "rect": [
-    40,
-    217,
-    14,
-    16
-   ]
-  },
-  {
-   "name": "pen_15_RSW_Zeer",
-   "rect": [
-    56,
-    217,
-    16,
-    18
-   ]
-  },
-  {
-   "name": "pen_16_RM_FurnaceBeast",
-   "rect": [
-    74,
-    217,
-    22,
-    24
    ]
   }
  ]

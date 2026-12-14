@@ -67,6 +67,7 @@ class SecondLook(unittest.TestCase):
         self.assertEqual(config["rebuild"]["steps"], [{
             "run": "src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py",
             "args": ["{out}", "--paused-walk", config["save"]],
+            "loads": [config["save"]],
         }])
 
 

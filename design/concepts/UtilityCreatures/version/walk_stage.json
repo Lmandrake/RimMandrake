@@ -14,7 +14,8 @@
         "run": "design/concepts/UtilityCreatures/version/in_game/visit_1/walk_save.py",
         "args": [
           "UtilityCreatures_0.1.0_walk_STAGED"
-        ]
+        ],
+        "loads": []
       },
       {
         "load": "UtilityCreatures_0.1.0_walk_STAGED"

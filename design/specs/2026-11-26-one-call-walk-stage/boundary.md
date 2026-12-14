@@ -108,6 +108,14 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   shell gets) or an unset or dead `WSL_INTEROP`, `walk_stage.py` repairs the environment in place by finding `python.exe`
   in the Windows Python install dirs and picking a live `/run/WSL/*_interop` socket, printing a `NOTE (form, repaired):`
   line and continuing; only when no `python.exe` exists on `PATH` or in those dirs does it stop with exit 2.
+- **no-save-that-names-a-removed-class-is-loaded.** At the decide step each save the staging will load is read for the
+  classes of ours that it names (`save_classes.py`): the walk save itself (a save that names a class the source no longer
+  holds is rebuilt, not loaded), each `{load}` step before the first `run` step, and each `run` step's `loads` (a list,
+  `[]` for none, `{game}` for the staged game; a `run` step without `loads` is a bad config). A rebuild save that names
+  such a class stops the staging there, exit 1, naming the save and the class; a save not on the game is a COULD NOT
+  READ row, not a fault. Why: the Pyrelands walk look of 2026-12-13 21:27 PST rebuilt for minutes and then ended NOT
+  READY on the one exception its 2026-11-29 site save logged at load (a class Ignition 0.2.0 removed). The fix is a save
+  made on the current build, never a filter on the exception and never code that converts old saves.
 - **a-not-ready-line-stays-one-line.** When a staging stop or game-name error carries a multi-line reason (such as a
   RimWorld `SaveableFromNode` stack trace from `jawa/first_exception`), `walk_stage.py` collapses whitespace in its
   printed `NOT READY` verdict so the final stdout line still starts with `NOT READY <Mod> on <game>: <step>:` and names

@@ -11,6 +11,9 @@
           "src/RimMandrake/Ignition/northstar/walk_turn_north.py",
           "--game",
           "ArchSmall"
+        ],
+        "loads": [
+          "RM_Stage_{game}_dense"
         ]
       },
       {

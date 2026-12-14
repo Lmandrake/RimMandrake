@@ -313,11 +313,11 @@ def t_joint_cli_reports_an_untagged_pass(tmp):
 # --- the grid key ---------------------------------------------------------------------------------------------------
 CFG_A = {"save": "WALK_A", "stations": [{"name": "01_a_first", "rect": [10, 10, 5, 5]},
                                          {"name": "02_a_second", "rect": [20, 10, 5, 5]}],
-         "rebuild": {"steps": [{"run": "src/a/review.py", "args": ["--build", "--fresh-map"]}], "save_as": "A_REBUILT"}}
+         "rebuild": {"steps": [{"run": "src/a/review.py", "args": ["--build", "--fresh-map"], "loads": []}], "save_as": "A_REBUILT"}}
 CFG_B = {"save": "WALK_B", "stations": [{"name": "01_b_first", "rect": [100, 100, 5, 5]},
                                          {"name": "02_b_second", "rect": [110, 100, 5, 5]},
                                          {"name": "03_b_third", "rect": [120, 100, 5, 5]}],
-         "rebuild": {"steps": [{"run": "src/b/stand.py", "args": []}, {"ticks": 60}], "save_as": "B_REBUILT"}}
+         "rebuild": {"steps": [{"run": "src/b/stand.py", "args": [], "loads": []}, {"ticks": 60}], "save_as": "B_REBUILT"}}
 
 
 def t_grid_key_names_each_mod(tmp):
@@ -346,7 +346,7 @@ def t_joint_config_refuses_overlap(tmp):
             return e.why
         return None
     over = dict(CFG_B, stations=[{"name": "01_b_first", "rect": [12, 12, 5, 5]}])
-    fresh_late = dict(CFG_B, rebuild={"steps": [{"run": "src/b/review.py", "args": ["--fresh-map"]}], "save_as": "B"})
+    fresh_late = dict(CFG_B, rebuild={"steps": [{"run": "src/b/review.py", "args": ["--fresh-map"], "loads": []}], "save_as": "B"})
     whys = [refused([(A, CFG_A), (B, over)]), refused([(A, CFG_A), (B, fresh_late)]), refused([(A, CFG_A), (A, CFG_A)]),
             refused([(A, CFG_A)])]
     ok_cfg = WS.joint_config([(A, CFG_A), (B, CFG_B)])

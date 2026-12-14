@@ -21,7 +21,8 @@
     "args": [
      "{out}",
      "--fresh-map"
-    ]
+    ],
+    "loads": []
    }
   ]
  },

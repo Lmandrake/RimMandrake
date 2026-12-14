@@ -53,9 +53,9 @@
   durationTicksRange (INVENTED, spec's own "12-24 in-game hours" = 30000-
   60000 ticks), then explicitly calls TerrainGrid.Notify_TerrainBurned on
   its own cell (NOT automatic without a real Fire instance — see that
-  class's header) before self-destructing. marksColumnSource true feeds
-  RM_MapComponent_ThresholdSmokeColumn (new this pass) for the spec's own
-  "distant column... while >= N blaze cells live" cosmetic, INVENTED N=20.
+  class's header) before self-destructing. marksColumnSource is read by
+  nothing: Ignition 0.2.0 draws the smoke column over large fires, and the
+  column map component it fed was removed (dbb3ca19ed).
 
   CompReleaseGas: stock, GasType.BlindSmoke (verified,
   RimWorld/CompReleaseGas.cs / Verse/GasType.cs) — already blocks shooting

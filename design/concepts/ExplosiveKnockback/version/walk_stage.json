@@ -13,7 +13,8 @@
           "EK_0.3.0_WALK",
           "--record-as",
           "EK_0.3.0_WALK_REBUILT"
-        ]
+        ],
+        "loads": []
       },
       {
         "load": "EK_0.3.0_WALK"

@@ -24,6 +24,9 @@ The steps, each timed and printed as one `step` line:
   save      walk_stage.json's `save`: loaded when its header's mods are the list (a list that only adds harness mods,
             such as the zoom mod or Character Editor, is the same list: the load is re-saved once as <save>_SMALL);
             else, or with --rebuild, its `rebuild` steps run and the result is saved as a new keeper.
+            A save that names a class of ours the source no longer holds (save_classes.py) is never loaded: the walk
+            save is rebuilt, and a save the rebuild loads (a {load} before its first run step, a run step's `loads`)
+            stops the staging at decide, naming the save.
   hostiles  jawa/kill_hostiles (corpses too), then a read: 0 hostile pawns.
   pause     paused, and the tick does not move over 2 s.
   windows   each load window answered by quiet_site's modal broker (VEF's new-faction dialog: 'Do nothing'); a window
@@ -255,6 +258,12 @@ def load_config(mod, path=None, root=REPO):
                                                    isinstance(s.get("ticks"), int) or
                                                    (isinstance(s.get("load"), str) and s["load"].strip())):
                     bad.append("rebuild step %d is neither {run, args} nor {ticks} nor {load: <save>}" % i)
+                elif "run" in s and not (isinstance(s.get("loads"), list) and all(isinstance(n, str) and n.strip()
+                                                                                  for n in s["loads"])):
+                    # danger: a save a run step loads unseen is not read for removed classes at decide (Pyrelands
+                    # 2026-12-13: northstar_site.py reloaded a site of 2026-11-29); [] says it loads none
+                    bad.append("rebuild step %d (run) needs `loads`: the saves it loads that it did not write, [] for "
+                               "none" % i)
     if bad:
         raise Stop("config", "%s: %s" % (p, "; ".join(bad)))
     if c.get("layout"):
@@ -296,20 +305,34 @@ def save_mods(path, head=4 << 20):
     return [norm(x) for x in re.findall(r"<li>\s*([^<]+?)\s*</li>", m.group(1))]
 
 
-def save_decision(want, saves_dir, save, rebuild=False):
+def _gone(path):
+    """-> the classes of ours that a save names and the source does not hold (save_classes.py); [] when unreadable."""
+    import save_classes
+    return save_classes.absent(path)[1]
+
+
+def save_decision(want, saves_dir, save, rebuild=False, gone=_gone):
     """-> (action, name, why). action: load (the save is on the list), load_resave (it lacks only harness mods: load
-    it, save it once as <save>_SMALL), or rebuild. A <save>_SMALL already on the list is loaded first."""
+    it, save it once as <save>_SMALL), or rebuild. A <save>_SMALL already on the list is loaded first. A save that names a
+    class the source no longer holds is never loaded: its load logs an exception, which is NOT READY (rebuild)."""
     w = set(want)
     if rebuild:
         return "rebuild", None, "asked (--rebuild)"
     for name in (save + "_SMALL", save):
-        mods = save_mods(os.path.join(saves_dir, name + ".rws"))
+        path = os.path.join(saves_dir, name + ".rws")
+        mods = save_mods(path)
         if mods is None:
             continue
         s = set(mods)
+        lack, more = w - s, s - w
+        if s == w or (not more and lack and all(m in HARNESS for m in lack)):
+            stale = gone(path)
+            if stale:
+                why = "%s.rws names %d class(es) the source no longer holds (%s): its load would log an exception" % (
+                    name, len(stale), ", ".join(stale))
+                continue
         if s == w:
             return "load", name, "its header holds the list (%d mods)" % len(w)
-        lack, more = w - s, s - w
         if not more and lack and all(m in HARNESS for m in lack):
             return "load_resave", name, "its header lacks only harness mods: %s" % ", ".join(sorted(lack))
         why = "the header of %s.rws differs from the list: lacks %s; has also %s" % (
@@ -317,6 +340,37 @@ def save_decision(want, saves_dir, save, rebuild=False):
     else:
         why = locals().get("why") or "%s.rws is not in %s" % (save, saves_dir)
     return "rebuild", None, why
+
+
+def rebuild_loads(rebuild, game=None):
+    """-> the saves a rebuild loads that it did not write: each {load} step before its first run step, and each run
+    step's `loads` ({game} is the staged game's name). A {load} after a run step loads what that step wrote."""
+    out, ran = [], False
+    for st in (rebuild or {}).get("steps") or []:
+        if "run" in st:
+            ran = True
+            out += [str(n).replace("{game}", game or "{game}") for n in st.get("loads") or []]
+        elif "load" in st and not ran:
+            out.append(st["load"])
+    return out
+
+
+def check_loads(names, saves_dir):
+    """-> one row per save the staging will load; Stop(EX_FAULT) naming each save that names a class the source no
+    longer holds (the walk would stop at its load after the whole rebuild: Pyrelands, 2026-12-13). A save not on this
+    game is a COULD NOT READ row, not a fault: the step that loads it names its absence itself."""
+    import save_classes
+    rows, bad = [], []
+    for n in names:
+        v, gone, k = save_classes.absent(os.path.join(saves_dir, n + ".rws"))
+        if v == "ABSENT":
+            bad.append("%s.rws names %s" % (n, ", ".join(gone)))
+        rows.append("%s %s%s" % (v, n, "" if v != "CLEAN" else " (%d class(es) of ours, each in the source)" % k))
+    if bad:
+        raise Stop("save", "the rebuild loads a save made before the build removed a class: %s. Make it again on the "
+                   "current build (rebuild it, or load and save it once), never a filter: "
+                   "python3 src/RimMandrake/Utils/save_classes.py check <its .rws>" % "; ".join(bad))
+    return rows
 
 
 def resave_name(save):
@@ -912,6 +966,13 @@ class Run:
         if action == "rebuild" and not cfg.get("rebuild"):
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))
+        if action == "rebuild":
+            loads = rebuild_loads(cfg["rebuild"], self.game)
+            for n in loads:
+                got = bring_save([n], here, others)
+                if got:
+                    self.row("bring", "copied from the other game: %s" % ", ".join(_win(x) for x in got))
+            self.row("classes", "; ".join(check_loads(loads, saves)) or "the rebuild loads no save it did not write")
         job = stage_job(cfg, action, name, self.mod, game=self.game, despite=self.despite)
         job["labels"] = getattr(self, "labels", None) or []
         job["look"] = look_entries(cfg, job["labels"], joint=bool(self.mods))

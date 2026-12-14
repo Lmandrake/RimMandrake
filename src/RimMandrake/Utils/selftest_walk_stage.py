@@ -5,6 +5,7 @@ Promises: design/specs/2026-11-26-one-call-walk-stage/boundary.md. Each test is 
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -95,9 +96,9 @@ def t_a_rebuild_runs_on_the_named_game():
     # rebuild was refused NO_GAME on the stopped ArchSmall and the walk was NOT READY
     cfg = {"save": "WALK", "stations": [{"name": "a", "rect": [1, 1, 1, 1]}],
            "rebuild": {"save_as": "WALK_REBUILT", "steps": [
-        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "x.py", "--game", "ArchSmall"]},
-        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "y.py", "--game=archsmall", "--plant", "p"]},
-        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "z.py"]}]}}
+        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "x.py", "--game", "ArchSmall"], "loads": []},
+        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "y.py", "--game=archsmall", "--plant", "p"], "loads": []},
+        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "z.py"], "loads": []}]}}
     try:
         job = W.stage_job(cfg, "rebuild", None, "M", game="ArchBig")
         args = [s["args"] for s in job["rebuild"]["steps"]]
@@ -165,7 +166,7 @@ def t_a_bad_config_is_refused_by_name():
         e = raises_stop(W.load_config, "M", p)
         check("unreadable_config_could_not_look", e is not None and e.code == W.EX_BLIND)
         good = {"save": "S", "stations": [{"name": "a", "rect": [1, 2, 3, 4]}],
-                "rebuild": {"steps": [{"run": "x.py", "args": []}, {"ticks": 10}], "save_as": "R"}}
+                "rebuild": {"steps": [{"run": "x.py", "args": [], "loads": []}, {"ticks": 10}], "save_as": "R"}}
         json.dump(good, open(p, "w"))
         check("good_config_loads", raises_stop(W.load_config, "M", p) is None)
         for name, bad, reason in (
@@ -484,7 +485,7 @@ def t_a_rebuild_keeps_the_save_its_scene_wrote():
     try:
         p = os.path.join(d, "walk_stage.json")
         cfg = {"save": "S", "stations": [{"name": "a", "rect": [1, 2, 3, 4]}],
-               "rebuild": {"steps": [{"run": "x.py", "args": []}, {"load": "S_EARLY"}], "save_as": "R"}}
+               "rebuild": {"steps": [{"run": "x.py", "args": [], "loads": []}, {"load": "S_EARLY"}], "save_as": "R"}}
         json.dump(cfg, open(p, "w"))
         check("a_load_step_is_a_good_config", raises_stop(W.load_config, "M", p) is None)
         json.dump(dict(cfg, rebuild={"steps": [{"load": ""}], "save_as": "R"}), open(p, "w"))
@@ -492,7 +493,7 @@ def t_a_rebuild_keeps_the_save_its_scene_wrote():
     finally:
         shutil.rmtree(d)
     other = {"save": "T", "stations": [{"name": "b", "rect": [50, 2, 3, 4]}],
-             "rebuild": {"steps": [{"run": "y.py", "args": []}], "save_as": "R2"}}
+             "rebuild": {"steps": [{"run": "y.py", "args": [], "loads": []}], "save_as": "R2"}}
     e = raises_stop(W.joint_config, [("O", other), ("M", cfg)])
     check("a_later_load_step_in_a_joint_walk_is_refused", e is not None and "M" in e.why, str(e))
 
@@ -958,7 +959,7 @@ def t_a_rebuild_child_gets_the_hold_reason():
             f.write("import json, os\njson.dump({'despite': os.environ.get(%r)}, open(%r, 'w'))\n"
                     % (getattr(WS, "DESPITE_ENV", "RM_DESPITE_HOLD"), marker))
         cfg = {"save": "S", "stations": [{"name": "a", "rect": [1, 1, 10, 10]}],
-               "rebuild": {"steps": [{"run": stub, "args": []}], "save_as": "R"}}
+               "rebuild": {"steps": [{"run": stub, "args": [], "loads": []}], "save_as": "R"}}
         job = WS.stage_job(cfg, "rebuild", None, "M", game="ArchBig", despite="the user's walk")
         check("a_stage_job_carries_the_hold_reason", job.get("despite") == "the user's walk", str(job.get("despite")))
         job = dict(job, repo=d, out=d)
@@ -1137,7 +1138,8 @@ def t_a_not_ready_line_stays_one_line():
             return rc, buf.getvalue(), rec
 
     rc, out, rec = run_stop(W.Stop("exception", multiline_why, W.EX_FAULT))
-    lines = [ln for ln in out.splitlines() if ln.strip()]
+    # the patched letter "a" names ArchBig on Archmagi and Steve1 on SteveDesktop: the game's name is not what is tested
+    lines = [re.sub(r"^NOT READY Pyrelands on \S+: ", "NOT READY Pyrelands on ArchBig: ", ln) for ln in out.splitlines() if ln.strip()]
     last = lines[-1] if lines else ""
     expected = "NOT READY Pyrelands on ArchBig: exception: " + " ".join(multiline_why.split())
     check("multiline_exception_prints_single_not_ready_line",
@@ -1148,17 +1150,70 @@ def t_a_not_ready_line_stays_one_line():
           str(rec))
 
     rc2, out2, _ = run_stop(W.Stop("stations", "every station is bare", W.EX_FAULT))
-    lines2 = [ln for ln in out2.splitlines() if ln.strip()]
+    lines2 = [re.sub(r"^NOT READY Pyrelands on \S+: ", "NOT READY Pyrelands on ArchBig: ", ln) for ln in out2.splitlines() if ln.strip()]
     check("single_line_stop_stays_unchanged",
           rc2 == W.EX_FAULT and lines2[-1] == "NOT READY Pyrelands on ArchBig: stations: every station is bare",
           "rc=%s lines=%r" % (rc2, lines2))
 
     rc3, out3, _ = run_stop(None, check_game_err=ValueError("unknown game\nsecond line"))
-    lines3 = [ln for ln in out3.splitlines() if ln.strip()]
+    lines3 = [re.sub(r"^NOT READY Pyrelands on \S+: ", "NOT READY Pyrelands on ArchBig: ", ln) for ln in out3.splitlines() if ln.strip()]
     check("multiline_game_error_prints_single_not_ready_line",
           rc3 == W.EX_FAULT and len(lines3) == 1
           and lines3[0] == "NOT READY Pyrelands on ArchBig: game: unknown game second line",
           "rc=%s lines=%r" % (rc3, lines3))
+
+
+STALE_CLASS = "RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn"   # removed at dbb3ca19ed
+
+
+def stale_save(d, name, mods, classes=(STALE_CLASS,)):
+    os.makedirs(os.path.join(d, "Saves"), exist_ok=True)
+    with open(os.path.join(d, "Saves", name + ".rws"), "w", encoding="utf-8") as f:
+        f.write("<?xml version=\"1.0\"?>\n<savegame><meta><gameVersion>1.6</gameVersion><modIds>%s</modIds></meta>"
+                "<game><maps><li><components>%s</components></li></maps></game></savegame>" % (
+                    "".join("<li>%s</li>" % m for m in mods), "".join("<li Class=\"%s\" />" % c for c in classes)))
+
+
+def t_no_save_that_names_a_removed_class_is_loaded():
+    """The Pyrelands walk look of 2026-12-13 21:27 PST: its rebuild reloaded a site save of 2026-11-29 that names a class
+    Ignition 0.2.0 removed; the load logged one exception and the staging ended NOT READY after its whole rebuild. The
+    decide step reads each save the staging will load first, and no such save is loaded."""
+    d = tempfile.mkdtemp()
+    try:
+        S = os.path.join(d, "Saves")
+        stale_save(d, "WALK", LIST)
+        a, n, why = W.save_decision(LIST, S, "WALK")
+        check("a_walk_save_naming_a_removed_class_is_rebuilt_not_loaded",
+              a == "rebuild" and STALE_CLASS in why, "%s %s %s" % (a, n, why))
+        stale_save(d, "BASE", LIST)
+        cfg = {"save": "WALK", "stations": [{"name": "a", "rect": [1, 2, 3, 4]}],
+               "rebuild": {"steps": [{"load": "BASE"}, {"run": "x.py", "args": [], "loads": ["RM_Stage_{game}_dense"]},
+                                     {"load": "WRITTEN_BY_X"}], "save_as": "R"}}
+        check("a_rebuild_loads_what_stands_before_it_writes",
+              W.rebuild_loads(cfg["rebuild"], "ArchBig") == ["BASE", "RM_Stage_ArchBig_dense"],
+              str(W.rebuild_loads(cfg["rebuild"], "ArchBig")))
+        e = raises_stop(W.check_loads, ["BASE", "RM_Stage_ArchBig_dense"], S)
+        check("a_rebuild_base_naming_a_removed_class_stops_at_decide",
+              e is not None and e.code == W.EX_FAULT and "BASE" in e.why and STALE_CLASS in e.why, str(e))
+        save(d, "FRESH", LIST)
+        rows = W.check_loads(["FRESH", "NOT_HERE"], S)
+        check("a_clean_base_passes_and_a_missing_one_is_named_not_a_fault",
+              any("FRESH" in r and "CLEAN" in r for r in rows) and any("NOT_HERE" in r and "COULD NOT READ" in r for r in rows),
+              str(rows))
+        p = os.path.join(d, "walk_stage.json")
+        json.dump(dict(cfg, rebuild={"steps": [{"run": "x.py", "args": []}], "save_as": "R"}), open(p, "w"))
+        e = raises_stop(W.load_config, "M", p)
+        check("a_run_step_must_say_which_saves_it_loads", e is not None and "loads" in e.why, str(e))
+        for f in sorted(os.listdir(os.path.join(W.REPO, "design", "concepts"))):
+            if os.path.isfile(W.config_path(f)):
+                e = raises_stop(W.load_config, f)
+                check("real_config_loads_" + f, e is None, str(e))
+        py = W.load_config("Pyrelands")
+        check("pyrelands_rebuild_starts_from_the_030_walk_base",
+              W.rebuild_loads(py["rebuild"], "ArchBig") == ["NS_Pyrelands_site_1_417df172fdb5_v030walk"],
+              str(W.rebuild_loads(py["rebuild"], "ArchBig")))
+    finally:
+        shutil.rmtree(d)
 
 
 def main():
@@ -1180,7 +1235,7 @@ def main():
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
-              t_a_rebuild_arms_the_exception_tap_at_its_load):
+              t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

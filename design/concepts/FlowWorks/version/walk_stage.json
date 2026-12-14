@@ -9,6 +9,9 @@
         "args": [
           "FLOWWORKS_0.2.0_WALK_STAGED",
           "{out}/walk_map"
+        ],
+        "loads": [
+          "RM_TestSite_calm_v3"
         ]
       },
       {

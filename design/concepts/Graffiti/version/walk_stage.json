@@ -13,7 +13,8 @@
           "GRAFFITI_0.1.0_WALK",
           "--record-as",
           "GRAFFITI_0.1.0_WALK_REBUILT"
-        ]
+        ],
+        "loads": []
       },
       {
         "load": "GRAFFITI_0.1.0_WALK"
