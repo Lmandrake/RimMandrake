@@ -38,26 +38,26 @@ def held(hours, seat="BENCH", purpose="RIMMANDRAKE_BUILD_QUIET_TEST_MAPS: codex 
 
 
 FREE = json.dumps({"state": "FREE", "generation": 3}, indent=1)
-A, B = OW.STEVE_HOLD_GAMES
+A, B, C = OW.STEVE_HOLD_GAMES      # Steve1, Steve2, Steve3; C is FREE below unless a case names it
 
 # ---- the reading from probe outputs
-r = OW.c_steve_holds(NOW, {A: held(9.0), B: FREE})[OW.STEVE_HOLD_KEY]
+r = OW.c_steve_holds(NOW, {A: held(9.0), B: FREE, C: FREE})[OW.STEVE_HOLD_KEY]
 check("a 9 h hold of Steve1 reads 9 h, MEASURED, naming the game, seat and purpose",
       r["m"] == "MEASURED" and abs(r["v"] - 9.0) < 0.01 and r["x"]["games"][A]["seat"] == "BENCH"
       and "QUIET_TEST_MAPS" in r["x"]["games"][A]["purpose"] and r["x"]["games"][B]["state"] == "FREE", r)
-r = OW.c_steve_holds(NOW, {A: held(10 / 60.0), B: held(0.5)})[OW.STEVE_HOLD_KEY]
+r = OW.c_steve_holds(NOW, {A: held(10 / 60.0), B: held(0.5), C: FREE})[OW.STEVE_HOLD_KEY]
 check("short holds read the longest of them (0.5 h), under any line worth an alarm", r["m"] == "MEASURED"
       and abs(r["v"] - 0.5) < 0.01, r)
-r = OW.c_steve_holds(NOW, {A: FREE, B: FREE})[OW.STEVE_HOLD_KEY]
+r = OW.c_steve_holds(NOW, {A: FREE, B: FREE, C: FREE})[OW.STEVE_HOLD_KEY]
 check("both games free reads 0, MEASURED", r["m"] == "MEASURED" and r["v"] == 0, r)
-r = OW.c_steve_holds(NOW, {A: json.dumps({"state": "STALE", "seat": "X", "acquired": "2026-12-11T02:00:00Z"}), B: FREE})
+r = OW.c_steve_holds(NOW, {A: json.dumps({"state": "STALE", "seat": "X", "acquired": "2026-12-11T02:00:00Z"}), B: FREE, C: FREE})
 check("a STALE lock (its holder gone) still counts: the game is not free to take until someone clears it",
       abs(r[OW.STEVE_HOLD_KEY]["v"] - 12.0) < 0.01, r)
-r = OW.c_steve_holds(NOW, {A: json.dumps({"state": "HELD", "seat": "X"}), B: FREE})[OW.STEVE_HOLD_KEY]
+r = OW.c_steve_holds(NOW, {A: json.dumps({"state": "HELD", "seat": "X"}), B: FREE, C: FREE})[OW.STEVE_HOLD_KEY]
 check("a held lock with no acquired time is UNMEASURED, never 0", r["m"] == "UNMEASURED" and "acquired" in r["why"], r)
-r = OW.c_steve_holds(NOW, {A: "steve runner on stevedesktop has no game_instance.py: update it", B: FREE})[OW.STEVE_HOLD_KEY]
+r = OW.c_steve_holds(NOW, {A: "steve runner on stevedesktop has no game_instance.py: update it", B: FREE, C: FREE})[OW.STEVE_HOLD_KEY]
 check("an unreadable status is UNMEASURED, naming the game", r["m"] == "UNMEASURED" and A in r["why"], r)
-r = OW.c_steve_holds(NOW, {A: held(9.0), B: "unreadable status"})[OW.STEVE_HOLD_KEY]
+r = OW.c_steve_holds(NOW, {A: held(9.0), B: "unreadable status", C: FREE})[OW.STEVE_HOLD_KEY]
 check("an unreadable game makes the maximum UNMEASURED even when the other game is held",
       r["m"] == "UNMEASURED" and B in r["why"], r)
 r = OW.c_steve_holds(NOW, {A: FREE})[OW.STEVE_HOLD_KEY]
@@ -77,15 +77,16 @@ class Done:
 
 def fake_run(argv, **kw):
     calls.append((argv, kw))
-    return Done("hold-start %s\n%s\nhold-end\nhold-start %s\n%s\nhold-end\n" % (A, held(9.0), B, FREE))
+    return Done("hold-start %s\n%s\nhold-end\nhold-start %s\n%s\nhold-end\nhold-start %s\n%s\nhold-end\n" % (
+        A, held(9.0), B, FREE, C, FREE))
 
 
 got = OW.steve_hold_probe(run=fake_run, deadline=None)
 check("probe: one ssh reads both games' locks through host_guard status --json",
-      len(calls) == 1 and calls[0][0][0] == "ssh" and calls[0][0][-1].count("host_guard.py status --json") == 2
-      and "RM_GAME_INSTANCE=b" in calls[0][0][-1], calls)
+      len(calls) == 1 and calls[0][0][0] == "ssh" and calls[0][0][-1].count("host_guard.py status --json") == 3
+      and "RM_GAME_INSTANCE=b" in calls[0][0][-1] and "RM_GAME_INSTANCE=c" in calls[0][0][-1], calls)
 check("probe: each game's output comes back under its own name", json.loads(got[A])["state"] == "HELD"
-      and json.loads(got[B])["state"] == "FREE", got)
+      and json.loads(got[B])["state"] == "FREE" and json.loads(got[C])["state"] == "FREE", got)
 check("probe: its ssh is bounded", 0 < calls[0][1]["timeout"] <= OW.STEVE_HOLD_MAX_S, calls[0][1])
 calls.clear()
 check("probe: a beat with less room than STEVE_HOLD_MIN_S runs no ssh and gives None",
