@@ -2473,7 +2473,9 @@ def walk_look_launch(cfg, st, rows, row, now, fx=None):
         row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (
             mod, "; ".join(whys) or "no game is configured"))
         return
-    rc, text, unit = (fx.get("walk_look_unit") or MD.walk_look_unit)(mod, game, cfg.get("seat", "BENCH"))
+    # a real start keeps the game for its unit until walk_stage.py takes it (MD.keep_chosen_game)
+    rc, text, unit = (fx["walk_look_unit"](mod, game, cfg.get("seat", "BENCH")) if "walk_look_unit" in fx
+                      else MD.walk_look_unit(mod, game, cfg.get("seat", "BENCH"), keep=MD.keep_game))
     unit = unit if rc == 0 else None
     if not unit and wait_refusal(text):
         row.update(decision="launch_wait", aut=None, why="the walk look of %s waits on a cause that ends by itself: %s"

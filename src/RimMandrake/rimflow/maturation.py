@@ -5684,7 +5684,9 @@ def bridge_rules(purpose, mod, seat):
 
 BRIDGE_RULES = (
     "- Take the bridge first, delegated: `python3 src/RimMandrake/rimflow/cli.py bridge take --idle-ok --for \"%s\" "
-    "--seat %s`. Refused (another seat or a live driver holds it): stop, write a note, report \"bridge held\". Never "
+    "--seat %s`, with a Bash timeout of 3420000 ms: the game your launch chose is kept for this run, and while another "
+    "process still holds it the take waits for it. Refused (another seat or a live driver holds it): stop, write a "
+    "note, report \"bridge held\". Never "
     "`--force` a hold that is not stale, and never take his OWNER hold.",
     "- Keep the hold fresh: a ledger event at least every 40 minutes (a note on your item), or another window may take "
     "it as stale.",
@@ -8666,8 +8668,8 @@ def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=No
             if r["state"] == "UNKNOWN":
                 return False, "NOT TAKEABLE  " + r["line"]
             if r.get("seat") != "OWNER":
-                if r["state"] == "HELD":
-                    return False, "NOT TAKEABLE  " + r["line"]
+                if r["state"] == "HELD" or (r.get("kept_for_run") and not r.get("kept_mine")):
+                    return False, "NOT TAKEABLE  " + r["line"]      # kept: a launch chose it for its run
                 return True, "TAKEABLE  " + r["line"]
     argv = ([sys.executable, cmd] if cmd else [sys.executable, os.path.join(HERE, "cli.py")]) + [
         "bridge", "idle", "--for", purpose, "--seat", seat]
@@ -8723,7 +8725,7 @@ def remote_idle(game, runner=subprocess.run):
         return False, "NOT TAKEABLE  %s: its lock could not be read over %s (rc %s): %s" % (
             name, target, r.returncode, ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:200])  # cut-ok: terminal display of the last line of a failed ssh read
     line = q.get("line") or "%s: %s" % (name, q.get("state"))
-    if q.get("state") == "FREE" and not q.get("pipe_hold"):
+    if q.get("state") == "FREE" and not q.get("pipe_hold") and not q.get("kept_for_run"):
         return True, "TAKEABLE  " + line
     return False, "NOT TAKEABLE  " + line
 

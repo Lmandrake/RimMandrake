@@ -311,7 +311,7 @@ def t_a_walk_look_may_take_a_stevedesktop_game():
           not held and seen == ["stevedesktop.b"] and "walk_look_unit" not in s3 and s3["steward"]["k"]["landed"] == "x"
           and not s3["steward"]["k"]["failed"], (held, seen, s3))
     out = io.StringIO()
-    with patch.object(MD, "walk_look_unit", lambda mod, game, seat: (0, "STARTED u7", "u7")), \
+    with patch.object(MD, "walk_look_unit", lambda mod, game, seat, **kw: (0, "STARTED u7", "u7")), \
             contextlib.redirect_stdout(out):
         rc = MD.main(["walk-look-start", MOD, "--game", "Steve2", "--seat", "BENCH"])
     line = [x for x in out.getvalue().splitlines() if x.startswith("{")]

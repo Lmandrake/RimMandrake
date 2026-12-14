@@ -552,30 +552,120 @@ def _reserved_path(path):
 
 
 def reservation(path, now=None):
-    """-> the game's reservation {mod, purpose, at, until, unit, expired} or None. A reservation is a courtesy that a
-    deploy leaves for the visit it served, so a record that cannot be read holds nothing (its tick sweep removes it)."""
+    """-> the game's reservation {mod, purpose, at, until, unit, attempt, expired} or None. A reservation is a courtesy
+    that a deploy leaves for the visit it served (a mod keep), or that a launch leaves for the run it starts (a run keep:
+    `attempt`, keep_for_run), so a record that cannot be read holds nothing (its tick sweep removes it)."""
     try:
         with open(_reserved_path(path), encoding="utf-8") as fh:
             d = json.load(fh)
-        if not isinstance(d, dict) or not d.get("mod") or not isinstance(d.get("until"), (int, float)):
-            raise ValueError("no mod or no end")
+        if (not isinstance(d, dict) or not (d.get("mod") or d.get("attempt"))
+                or not isinstance(d.get("until"), (int, float))):
+            raise ValueError("no mod, no run or no end")
     except (OSError, ValueError):
         return None
     return dict(d, expired=(now if now is not None else time.time()) >= d["until"])
 
 
-def reserve(path, mod, purpose, unit=None, ttl=None, now=None):
+def reserve(path, mod, purpose, unit=None, ttl=None, now=None, attempt=None, keeper=None):
     """Keep the game of lock `path` for `mod`'s visit until `ttl` (RESERVE_S) from now. Written by a deploy while it still
-    holds the lock, so the game is never free and unreserved between the deploy and its visit. -> the record."""
+    holds the lock, so the game is never free and unreserved between the deploy and its visit. attempt: a run keep
+    (keep_for_run), for that one launch attempt only. -> the record."""
     at = now if now is not None else time.time()
     body = {"mod": mod, "purpose": purpose, "unit": unit, "at": at, "until": at + (ttl if ttl is not None else RESERVE_S)}
+    if attempt:
+        body.update(attempt=attempt, keeper=keeper)
     _replace(_reserved_path(path), body)
     return body
 
 
-def unreserve(path, mod=None):
-    """Drop the reservation (only `mod`'s when given). -> True when one was removed."""
+# --- the run keep: the game a launch chose is kept for the run it starts, until that run takes it -----------------------
+# Danger guarded: between a launch's choice of a free game and its run's first take (the Dispatch step files the item,
+# writes the brief, a host syncs and makes the clone: 8:37 to 8:42 AM PST 2026-12-14, Steve2) any other taker won the
+# game, and the run ended with no check run (RIMMANDRAKE_THE_GAME_THE_DISPATCH_STEP_CHOSE_FOR_A_RUN). The keep names the
+# launch attempt (RM_ATTEMPT_ID, which the launched unit carries); only a take of that attempt, his OWNER take or a
+# --force take passes it. It ends at the run's take, when its unit or (before the unit) its launcher process is gone,
+# or at RESERVE_S (the same bound and evidence as a deploy's keep).
+ATTEMPT_ENV = "RM_ATTEMPT_ID"
+DEAD_UNIT_STATES = ("inactive", "failed", "not-found")
+
+
+def my_attempt():
+    """-> this run's launch attempt (RM_ATTEMPT_ID), or None."""
+    return (os.environ.get(ATTEMPT_ENV) or "").strip() or None
+
+
+def _unit_state(unit):
+    """-> the unit's systemd ActiveState here, or "unknown" (could not look: never proof of death)."""
+    try:
+        r = subprocess.run(["systemctl", "--user", "show", "-p", "ActiveState", "-p", "LoadState", unit],
+                           capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)  # budget: class=call
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    vals = dict(x.split("=", 1) for x in (r.stdout or "").splitlines() if "=" in x)
+    if vals.get("LoadState") == "not-found":
+        return "not-found"
+    return vals.get("ActiveState") or "unknown"
+
+
+def run_keep_dead(rec, unit_state=None):
+    """-> why a run keep holds nothing any more (its unit, or before the unit its launcher, is gone), or None."""
+    if rec.get("unit"):
+        st = (unit_state or _unit_state)(rec["unit"])
+        return "its run %s is %s" % (rec["unit"], st) if st in DEAD_UNIT_STATES else None
+    keeper = rec.get("keeper")
+    if isinstance(keeper, dict) and process_alive(keeper) is False:
+        return "its launcher (pid %s) ended before a run started" % keeper.get("pid")
+    return None
+
+
+def run_keep(path, now=None, unit_state=None, rec=False):
+    """-> the standing run keep of lock `path` ({attempt, unit, mod, purpose, until, ...}) or None: none, a mod keep,
+    expired, or its run dead or never started (then the record is removed here, so a stale keep idles no game). rec: the
+    reservation already read (one read of the record per query)."""
+    rec = reservation(path, now=now) if rec is False else rec
+    if not rec or not rec.get("attempt"):
+        return None
+    if rec["expired"] or run_keep_dead(rec, unit_state):
+        unreserve(path, attempt=rec["attempt"])
+        return None
+    return rec
+
+
+def keep_for_run(path, attempt, purpose, mod=None, unit=None, keeper=None, ttl=None, now=None):
+    """Keep the game of lock `path` for launch `attempt` (a run keep). Another standing keep (a deploy's for another mod,
+    or another run's) is never overwritten. -> (True, record) or (False, why it was not kept)."""
+    if not attempt:
+        return False, "no launch attempt to keep it for"
+    cur = reservation(path, now=now)
+    if cur and not cur["expired"] and cur.get("attempt") != attempt:
+        other = run_keep(path, now=now) if cur.get("attempt") else (None if cur.get("mod") == mod else cur)
+        if other:
+            return False, "already kept for %s until %s" % (_keep_who(other), _hhmm(other["until"]))
+    if cur and cur.get("attempt") == attempt:
+        unit = unit or cur.get("unit")
+        keeper = keeper if keeper is not None else cur.get("keeper")
+        now = now if now is not None else time.time()
+        ttl = ttl if ttl is not None else max(0, cur["until"] - now)
+    return True, reserve(path, mod, purpose, unit=unit, ttl=ttl, now=now, attempt=attempt, keeper=keeper)
+
+
+def _keep_who(rec):
+    return "run %s" % (rec.get("unit") or "attempt %s" % rec.get("attempt")) if rec.get("attempt") else \
+        "%s's visit" % rec.get("mod")
+
+
+def _hhmm(t):
+    return time.strftime("%H:%M %Z", time.localtime(t))
+
+
+def unreserve(path, mod=None, attempt=None):
+    """Drop the reservation (only `mod`'s when given; only that run's keep when `attempt` is given). A run keep is
+    dropped by its own attempt only, never by a mod. -> True when one was removed."""
     rec = reservation(path)
+    if attempt and rec and rec.get("attempt") != attempt:
+        return False
+    if not attempt and rec and rec.get("attempt"):
+        return False
     if mod and rec and rec["mod"] != mod:
         return False
     try:
@@ -628,13 +718,23 @@ def look_reading(path):
     return rec if alive else None
 
 
-def reserved_against(path, mod, seat):
-    """-> why a take by a run of `mod` is refused, or None. Only a run of another mod is refused, while the reservation
-    stands: the user's OWNER take, a run with no mod (a hand or Conductor take) and a --force take pass, as does every
-    `pipe off` (read before this, game_lock.pipe_hold)."""
-    if not mod or seat == "OWNER":
+def reserved_against(path, mod, seat, attempt=None):
+    """-> why a take by a run of `mod` is refused, or None. A run keep (keep_for_run) refuses every take but its own
+    attempt's; a mod keep refuses only a run of another mod, while it stands: the user's OWNER take, a run with no mod (a
+    hand or Conductor take) and a --force take pass, as does every `pipe off` (read before this, game_lock.pipe_hold)."""
+    if seat == "OWNER":
+        return None
+    kept = run_keep(path)
+    if kept:
+        if attempt and attempt == kept["attempt"]:
+            return None
+        return ("the game is kept for %s (%s) until %s: a launch chose it for that run, which has not taken it yet; "
+                "take another free game" % (_keep_who(kept), kept.get("purpose") or "-", _hhmm(kept["until"])))
+    if not mod:
         return None
     rec = reservation(path)
+    if rec and rec.get("attempt"):
+        return None
     if not rec or rec["expired"] or rec["mod"] == mod:
         return None
     return "the game is kept for %s's visit until %s (its deploy just ended there: %s); a run of %s waits for that visit" % (
@@ -645,11 +745,14 @@ def acquire(path, seat, purpose, identity, force=None, spare_owner=False, owner_
     """-> {ok, generation, why, broke, holder, reserved}. force: a reason string to break a live or unreadable lock.
     for_mod: the mod this take is for, else the run's RM_CONTROL_MOD: a game a deploy kept for another mod is refused."""
     mod = for_mod or os.environ.get("RM_CONTROL_MOD") or None
+    attempt = my_attempt()
     if not force:
-        why = reserved_against(path, mod, seat)
+        why = reserved_against(path, mod, seat, attempt)
         if why:
             return {"ok": False, "why": why, "reserved": True}
     res = _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat)
+    if res.get("ok") and attempt:
+        unreserve(path, attempt=attempt)    # the run it was kept for has taken it
     if res.get("ok") and mod:
         unreserve(path, mod)        # the mod it was kept for has taken it
     return res
@@ -757,7 +860,7 @@ def refusal(path, identity):
         return None
     if problem:
         return "driver lock %s is %s" % (path, problem)
-    kept = lambda: reserved_against(path, os.environ.get("RM_CONTROL_MOD") or None, None)  # noqa: E731  as acquire does
+    kept = lambda: reserved_against(path, os.environ.get("RM_CONTROL_MOD") or None, None, my_attempt())  # noqa: E731  as acquire does
     if cur is None:
         return kept()
     if same_process(cur["identity"], identity):

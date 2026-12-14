@@ -327,8 +327,13 @@ def query(g, pipe=True, path=None):
     else:
         r.update(state="FREE", code=EX_FREE, generation=driver_lock._last_gen(path))
     kept = driver_lock.reservation(path)
+    if kept and kept.get("attempt"):
+        kept = driver_lock.run_keep(path, rec=kept)
     if kept and not kept["expired"]:
         r["kept_for"] = kept
+        if kept.get("attempt"):
+            r["kept_for_run"] = kept.get("unit") or kept["attempt"]
+            r["kept_mine"] = kept["attempt"] == driver_lock.my_attempt()
     if hold:
         r["pipe_hold"] = hold
         if r["code"] in (EX_FREE, EX_HELD):
@@ -380,7 +385,11 @@ def line(r):
             out += "; pipe off game:%s: %s" % (n, r["pipe_hold"])
     else:
         out = "%s: FREE%s" % (n, " (%s)" % r["note"] if r.get("note") else "")
-    if r.get("kept_for"):
+    if r.get("kept_for", {}).get("attempt"):
+        out += "; kept for %s (%s) until %s: a launch chose it for that run" % (
+            driver_lock._keep_who(r["kept_for"]), r["kept_for"].get("purpose") or "-",
+            time.strftime("%H:%M %Z", time.localtime(r["kept_for"]["until"])))
+    elif r.get("kept_for"):
         out += "; kept for %s's visit until %s (a deploy ended there)" % (
             r["kept_for"]["mod"], time.strftime("%H:%M %Z", time.localtime(r["kept_for"]["until"])))
     if r.get("cause") and st != "UNKNOWN":
@@ -503,6 +512,36 @@ def reserve(g, mod, purpose, unit=None, path=None):
     if not path:
         raise OSError("no lock path on this machine")
     return driver_lock.reserve(path, mod, purpose, unit=unit)
+
+
+def keep(g, attempt, purpose, mod=None, unit=None, keeper=None, path=None):
+    """Keep game g for launch `attempt` until its run takes it (driver_lock.keep_for_run): what every launch that chose a
+    game writes before its run exists. -> {ok, code, line}; never raises (a keep that cannot be written is said; the
+    launch goes on as before)."""
+    try:
+        g = check_game(g)
+        path = path or lock_path(g)
+    except Exception as e:  # noqa: BLE001
+        return _res(False, EX_BLIND, str(g), "NOT KEPT: no lock path: %s: %s" % (type(e).__name__, e))
+    if not path:
+        return _res(False, EX_BLIND, g, "NOT KEPT: no lock path on this machine")
+    try:
+        ok, rec = driver_lock.keep_for_run(path, attempt, purpose, mod=mod, unit=unit, keeper=keeper)
+    except OSError as e:
+        return _res(False, EX_BLIND, g, "NOT KEPT: %s" % e)
+    if not ok:
+        return _res(False, EX_HELD, g, "NOT KEPT: %s" % rec)
+    return _res(True, EX_FREE, g, "KEPT for %s until %s" % (
+        driver_lock._keep_who(rec), time.strftime("%H:%M %Z", time.localtime(rec["until"]))), kept=rec)
+
+
+def unkeep(g, attempt, path=None):
+    """Drop game g's keep for launch `attempt` (its launch failed). -> True when one was removed; never raises."""
+    try:
+        path = path or lock_path(check_game(g))
+        return bool(path) and driver_lock.unreserve(path, attempt=attempt)
+    except Exception:  # noqa: BLE001  a keep left behind ends by itself (dead launcher, RESERVE_S)
+        return False
 
 
 def reservation(g, path=None):
@@ -884,6 +923,13 @@ def main(argv=None):
     tb.add_argument("--for", dest="purpose", required=True)
     tb.add_argument("--seat", default=None)
     tb.add_argument("--json", action="store_true")
+    kp = sub.add_parser("keep", help="keep a game for a launch attempt until its run takes it (a launcher's act)")
+    kp.add_argument("game")
+    kp.add_argument("--attempt", required=True, help="the launch attempt (the run's RM_ATTEMPT_ID)")
+    kp.add_argument("--for", dest="purpose", required=True)
+    kp.add_argument("--mod", default=None)
+    kp.add_argument("--unkeep", action="store_true", help="drop that attempt's keep (its launch failed)")
+    kp.add_argument("--json", action="store_true")
     for name in ("claim", "release", "run"):
         s = sub.add_parser(name)
         s.add_argument("game")
@@ -919,6 +965,14 @@ def main(argv=None):
         return r["code"]
     if a.cmd == "release":
         r = release(a.game, force=a.force, seat=a.seat)
+        _emit(r, a.json)
+        return r["code"]
+    if a.cmd == "keep":
+        if a.unkeep:
+            gone = unkeep(a.game, a.attempt)
+            r = _res(True, EX_FREE, check_game(a.game), "UNKEPT" if gone else "no keep of that attempt")
+        else:
+            r = keep(a.game, a.attempt, a.purpose, mod=a.mod)
         _emit(r, a.json)
         return r["code"]
     if a.cmd in ("give-back", "take-back"):

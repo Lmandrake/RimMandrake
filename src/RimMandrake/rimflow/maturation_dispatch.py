@@ -4637,7 +4637,7 @@ def game_reservations(games):
             rec = None if _GN.elsewhere(g) else GL.reservation(g)
         except Exception:       # noqa: BLE001  could not look: no claim (the one-tick claim of game_deploy_first stays)
             rec = None
-        if rec:
+        if rec and not rec.get("attempt"):     # a run keep ends by its own rule (driver_lock.run_keep), not here
             out[g] = rec
     return out
 
@@ -4872,22 +4872,26 @@ def walk_look_result(mod):
     return r if isinstance(r, dict) else None
 
 
-def walk_look_unit(mod, game, seat="BENCH", now=None, runner=subprocess.run):
+def walk_look_unit(mod, game, seat="BENCH", now=None, runner=subprocess.run, keep=None):
     """Start `maturation_dispatch.py walk-look-unit MOD --game G` as its own transient user unit. -> (rc, text, unit).
     Another machine's game (Steve2 read on Archmagi): the unit starts on that machine (walk_look_remote_start), whose
     stager drives its own game. The unit gets a working WSL interop socket and the Windows dirs on its PATH: walk_stage.py
     runs python.exe for each bridge phase, and the tick's service has neither. It carries the machine's own settings
     (detached_helper.machine_setenv): without RM_BIG_ROOT a unit on SteveDesktop took its clone on the full disk and was
-    refused (POOL REFUSED, 4.44 GB free, 2026-12-13 9:05 PM PST)."""
+    refused (POOL REFUSED, 4.44 GB free, 2026-12-13 9:05 PM PST). keep: keep_game for a real start (the tick's and the
+    host's walk-look-start): the game is kept for the unit until walk_stage.py takes it; None keeps nothing."""
     if _GN.elsewhere(game):
         return walk_look_remote_start(mod, game, seat, runner=runner)
     unit = "rm-walk-look-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
     log = os.path.join(walk_look_dir(), "%s.log" % mod)
+    # the game chosen for the look is kept for its unit until walk_stage.py takes it (keep_chosen_game)
+    attempt = keep_chosen_game({"game": game}, mod, "%s walk look (%s)" % (mod, unit), keep)
     soc = DH.unit_interop()
     argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % WALK_LOOK_MAX_S, "-p", "Nice=10",
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
             "--setenv", "PATH=" + DH.unit_path(os.environ.get("PATH", "/usr/bin:/bin"), sys.executable),
             *(["--setenv", "WSL_INTEROP=" + soc] if soc else []), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
+            *(["--setenv", "RM_ATTEMPT_ID=" + attempt] if attempt else []),
             *DH.machine_setenv(), "--", sys.executable, os.path.abspath(__file__), "walk-look-unit", mod, "--game", game, "--seat", seat,
             "--unit", unit]
     import control as C     # the one admission point (control.py)
@@ -4895,7 +4899,15 @@ def walk_look_unit(mod, game, seat="BENCH", now=None, runner=subprocess.run):
         r = C.launch_unit(argv, {"family": "walk_look", "unit": unit, "mod": mod, "game": game}, capture_output=True,
                           text=True, timeout=1800, stdin=subprocess.DEVNULL)  # budget: class=call
     except (OSError, subprocess.SubprocessError) as e:
-        return 1, "systemd-run failed: %s: %s" % (type(e).__name__, e), None
+        r = e
+    if attempt:     # started: the keep lives while the unit does; else no run will take it, and the game is free at once
+        import game_lock as GL
+        if isinstance(r, Exception) or r.returncode:
+            GL.unkeep(game, attempt)
+        else:
+            GL.keep(game, attempt, "%s walk look (%s)" % (mod, unit), mod=mod, unit=unit)
+    if isinstance(r, Exception):
+        return 1, "systemd-run failed: %s: %s" % (type(r).__name__, r), None
     if r.returncode:
         return r.returncode, "systemd-run exit %d: %s" % (r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()), None
     return 0, "STARTED %s: walk_stage.py %s --game %s --keep-guard, then its look record landed (log %s)" % (
@@ -4926,6 +4938,56 @@ def _remote_json(game, cmd, runner, sync=False):
             if isinstance(got, dict):
                 return got, text
     return None, "exit %s over %s: %s" % (r.returncode, target, " | ".join(text.splitlines()[-3:]) or "no output")
+
+
+def keep_game(game, attempt, purpose, mod=None, runner=subprocess.run):
+    """Keep `game` for launch `attempt` until its run takes it (game_lock.keep; on another machine's game, over its door,
+    as remote_idle reads it). -> (True, line) or (False, why not kept). The launch goes on either way: the run's host
+    keeps it again at its launch (detached_helper.keep_chosen_game)."""
+    import game_lock as GL
+    if not _GN.elsewhere(game):
+        import driver_lock
+        r = GL.keep(game, attempt, purpose, mod=mod, keeper=driver_lock._fence_identity())
+        return r["ok"], r["line"]
+    got, text = _remote_json(game, "python3 src/RimMandrake/rimflow/game_lock.py keep %s --attempt %s --for %s%s --json" % (
+        shlex.quote(_GN.show(game)), shlex.quote(attempt), shlex.quote(purpose),
+        " --mod %s" % shlex.quote(mod) if mod else ""), runner)
+    return (bool(got.get("ok")), got.get("line") or text) if got else (False, text)
+
+
+def unkeep_game(game, attempt, runner=subprocess.run):
+    """Drop the keep of a launch that started no run (keep_game). -> True when one was removed or none stood there."""
+    import game_lock as GL
+    if not _GN.elsewhere(game):
+        return GL.unkeep(game, attempt) or True
+    got, _text = _remote_json(game, "python3 src/RimMandrake/rimflow/game_lock.py keep %s --attempt %s --for - --unkeep "
+                              "--json" % (shlex.quote(_GN.show(game)), shlex.quote(attempt)), runner)
+    return bool(got and got.get("ok"))
+
+
+def real_launcher(fx):
+    """True when this tick's launch starts a real run: no launch stand-in (fx["launch"]) and no stand-in detached helper
+    (MATURATION_DETACHED_HELPER, the selftests'). Only a real run's game is kept (a stand-in's game is no live game)."""
+    return "launch" not in fx and not os.environ.get("MATURATION_DETACHED_HELPER")
+
+
+def keep_chosen_game(row, mod, purpose, keeper):
+    """The Dispatch step keeps the game it chose (row["game"]) for the run it launches, before the item is filed: from
+    the choice to the run's first take no other taker wins it (RIMMANDRAKE_THE_GAME_THE_DISPATCH_STEP_CHOSE_FOR_A_RUN:
+    Steve2 read free at 8:37 AM PST 2026-12-14 was taken by a hand-launched worker at 8:40, and the visit found no game
+    at 8:42). -> the launch attempt (its run carries RM_ATTEMPT_ID), or None when no keep was written. keeper: keep_game
+    or a stand-in (game, attempt, purpose, mod) -> (ok, line); None keeps nothing (a selftest's launch stand-in)."""
+    import uuid
+    game = row.get("game")
+    if not game or not keeper:
+        return None
+    attempt = uuid.uuid4().hex
+    try:
+        ok, line = keeper(game, attempt, purpose, mod)
+    except Exception as e:  # noqa: BLE001  a keep that cannot be written never stops the launch
+        ok, line = False, "%s: %s" % (type(e).__name__, e)
+    row["game_kept"] = line
+    return attempt if ok else None
 
 
 def walk_look_remote_start(mod, game, seat="BENCH", runner=subprocess.run):
@@ -9128,6 +9190,10 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             why = ("delegated: maturation_dispatch.py; in-game visit %s is owed (no visit_%s folder), nothing live or "
                    "recorded on it, no other live-game driver, the bridge takeable, measured %s" % (
                        row.get("visit"), row.get("visit"), pac(now)))
+            # the game it chose is kept for this run from now until the run takes it (keep_chosen_game)
+            attempt = keep_chosen_game(row, mod, "%s in-game visit %s (the Dispatch step's launch)" % (
+                mod, row.get("visit")), fx.get("keep") or (keep_game if real_launcher(fx) else None)) \
+                if _takes(do_launch, "env") else None
             # launched or failed, it is the visit's automatic run (the owner's condition), unless it never started on a
             # transient fault: then the next tick tries the same item again, up to launch_tries
             ok, item, unit, text, entry = launch_counted(
@@ -9136,12 +9202,15 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 lambda it: do_file(it, title, why, needs="game-up"), do_publish,
                 lambda it: launch_holder(mod, s, row, row["cap"], it, **dict(
                     resume_kw(row), game=row.get("game", "a"),
+                    **({"env": {"RM_ATTEMPT_ID": attempt}} if attempt else {}),
                     **({"router_route": row["router_route"]} if row.get("router_route") and _takes(do_launch, "router_route") else {}),
                     **({"game_items": list(row["game_items"])} if row.get("game_items") else {}),
                     **({"continue_on_cap": CS.setting("mod_pipeline.ingame_continue_on_cap")} if _takes(do_launch, "continue_on_cap") else {}),
                     **({"repaired": row["game_repaired"]} if row.get("game_repaired") else {}))))
             if row.get("game_repaired") and not entry.get("wait"):
                 s.pop("game_deploy", None)      # used: a launch that waits keeps it for the next tick
+            if attempt and not ok:      # no run will take it: the game is free again at once
+                (fx.get("unkeep") or unkeep_game)(row["game"], attempt)
             if ok:
                 row.update(decision="launched", unit=unit, item=item, why=text)
                 known.add(item) if isinstance(known, set) else None
@@ -11662,7 +11731,7 @@ def main(argv=None):
         print(json.dumps(res, indent=1))
         return 0 if res["state"] == "ok" else 1
     if o.cmd == "walk-look-start":
-        rc, text, unit = walk_look_unit(o.mod, o.game, o.seat)
+        rc, text, unit = walk_look_unit(o.mod, o.game, o.seat, keep=keep_game)
         print(json.dumps({"rc": rc, "text": text, "unit": unit}))
         return 0
     if o.cmd == "walk-look-state":

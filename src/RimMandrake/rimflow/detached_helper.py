@@ -2675,10 +2675,40 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
     held = hold_until_returned(dest, runner, sleep, now, kept_ok=bool(clone), notes=notes)
     if held:
         return 2, held
-    with clone_lock(dest):
-        code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks,
-                                    pf, env, resume=resume, extra=extra, admit=admit)
+    kept = None
+    if runner is subprocess.run:    # a test's fake runner never writes a live game's keep (keep_chosen_game's own test)
+        env, kept = keep_chosen_game(env, item, notes)
+    code = 1
+    try:
+        with clone_lock(dest):
+            code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest,
+                                        skip_launch_checks, pf, env, resume=resume, extra=extra, admit=admit)
+    finally:
+        if kept and code != 0:      # no run will take it: the game is free again at once
+            kept["unkeep"]()
     return code, "\n".join([text] + notes) if notes else text
+
+
+def keep_chosen_game(env, item, notes, gl=None):
+    """A launch that names a game (RM_GAME_INSTANCE: the Dispatch step's choice, a walk look's, a hand launch's) keeps
+    it for this launch attempt before the clone is made, so no other taker wins it before the run's first take
+    (driver_lock.keep_for_run; RIMMANDRAKE_THE_GAME_THE_DISPATCH_STEP_CHOSE_FOR_A_RUN: Steve2 was taken 9 s after this
+    launch began, and the run found no game). The attempt (RM_ATTEMPT_ID) is set in env so the unit carries it.
+    -> (env, {game, attempt, unkeep} or None). A keep that cannot be written is a note; the launch goes on."""
+    game = ((env or {}).get("RM_GAME_INSTANCE") or "").strip()
+    if not game:
+        return env, None
+    if gl is None:
+        import game_lock as gl
+    env = dict(env)
+    attempt = env.setdefault("RM_ATTEMPT_ID", uuid.uuid4().hex)
+    import driver_lock
+    purpose = "%s (%s)" % (item, env.get("RM_CONTROL_MOD") or "hand launch")
+    r = gl.keep(game, attempt, purpose, mod=env.get("RM_CONTROL_MOD"), keeper=driver_lock._fence_identity())
+    if not r["ok"]:
+        notes.append("NOTE: the game %s is not kept for this run: %s" % (game, r["line"]))
+        return env, None
+    return env, {"game": game, "attempt": attempt, "unkeep": lambda: gl.unkeep(game, attempt)}
 
 
 def control_spec(rec, unit, item, model, seat):
@@ -2909,6 +2939,8 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         else:
             rec["status"] = "running"
             write_record(rec, root)
+        if runner is subprocess.run:    # a test's fake runner started no unit
+            game_kept_by_unit(rec, unit)
         if rec.get("despite_load"):
             load_warn = record_despite_load_note(rec, unit, clone, root, runner)
             if load_warn:
@@ -2921,6 +2953,24 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
                                                            if skip_launch_checks else []))))
     except Exception as e:  # noqa: BLE001
         return raised_launch(rec, unit, root, runner, e)
+
+
+def game_kept_by_unit(rec, unit, gl=None):
+    """The started unit now carries the keep of its game (keep_chosen_game): from here the keep lives while the unit
+    does, not while this launcher does. Never raises."""
+    env = rec.get("env") or {}
+    game, attempt = (env.get("RM_GAME_INSTANCE") or "").strip(), env.get("RM_ATTEMPT_ID")
+    if not (game and attempt):
+        return None
+    try:
+        if gl is None:
+            import game_lock as gl
+        kept = gl.reservation(game)
+        if not kept or kept.get("attempt") != attempt:
+            return None         # never kept, or the run took it already
+        return gl.keep(game, attempt, kept.get("purpose"), mod=kept.get("mod"), unit=unit)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _clean_why(value):

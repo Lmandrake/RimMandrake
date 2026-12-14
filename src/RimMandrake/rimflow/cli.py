@@ -4219,6 +4219,33 @@ def lock_reading(hk=None):
     return game_lock.query(g, pipe=False, path=path) if path else None
 
 
+# A run whose game a launch kept for it (driver_lock.keep_for_run) and that finds the game held (a holder that took it
+# before the keep was written) waits for it instead of ending with no game. budget: danger=a run that waits for good;
+# ends no work: the wait ends when the keep ends (driver_lock.RESERVE_S from the launch's choice, or the keep's run
+# taking it), and the take then answers as before. A poll every 15 s reads one lock file (~1 ms).
+KEEP_POLL_S = 15
+
+
+def wait_for_kept_game(hk, sleep=time.sleep, read=None):
+    """Wait while bridge `hk`'s game is kept for this run (RM_ATTEMPT_ID) and another live process holds it. -> the
+    seconds waited, or None when there was nothing to wait for."""
+    attempt = driver_lock.my_attempt()
+    if not attempt:
+        return None
+    read = read or lock_reading
+    waited = 0
+    while True:
+        r = read(hk)
+        kept = (r or {}).get("kept_for") or {}
+        if not r or kept.get("attempt") != attempt or r.get("state") != "HELD" or r.get("mine"):
+            return waited or None
+        if not waited:
+            print("bridge take: %s is kept for this run until %s and held now; waiting for it (%s)" % (
+                hk or "the game", time.strftime("%H:%M %Z", time.localtime(kept["until"])), r.get("line")), flush=True)
+        sleep(KEEP_POLL_S)
+        waited += KEEP_POLL_S
+
+
 def lock_holder(r, evs=None):
     """-> the seat a lock reading names as holding its game (a live holder, or his OWNER lock live or not), else None.
     evs (the replayed ledger): his OWNER lock whose process is gone and which he deliberately released after it was
@@ -5092,6 +5119,8 @@ def cmd_bridge(args, seat):
         die(str(e))
     if args.action in ("take", "idle"):
         _refuse_pipe_hold(hk, getattr(args, "despite", None))
+    if args.action == "take" and not args.force:
+        wait_for_kept_game(hk)
     if getattr(args, "mine", False):
         # `release --mine` (ralph_a loop, ralph_loop_design §1.2): free the bridge ONLY if this seat holds it. A
         # plain release frees anyone's hold (recorded); a loop's after-every-pass release must never cut across
