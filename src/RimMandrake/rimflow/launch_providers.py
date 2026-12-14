@@ -151,6 +151,17 @@ LAUNCH_KINDS = {
         "providers": ("claude", "gemini", "codex"),
         "reservation": None,
     },
+    # the walk look unit (walk_stage.py stages, then walk_look.py judge): its judge is routed by judge_beside.look_route
+    "maturation.walk_look": {
+        "dispatcher": "maturation_dispatch",
+        "module": "src/RimMandrake/rimflow/maturation_dispatch.py",
+        "functions": ("walk_look_unit", "walk_look_worker"),
+        "needs": "game-up",
+        "route_setting": "router.launch_providers",
+        "fallback_cfg_key": None,
+        "providers": ("claude", "gemini", "codex"),
+        "reservation": None,
+    },
     "maturation.in_game_visit": {
         "dispatcher": "maturation_dispatch",
         "module": "src/RimMandrake/rimflow/maturation_dispatch.py",
@@ -330,6 +341,7 @@ MATURATION_UNIT_FAMILY_MAP = {
     "card_look": ("llm", "maturation.card_look"),
     "look_cal": ("llm", "maturation.look_cal"),
     "watch_cal": ("llm", "maturation.look_cal"),
+    "walk_look": ("llm", "maturation.walk_look"),
 }
 
 

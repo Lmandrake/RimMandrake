@@ -148,6 +148,9 @@ class World:
                    (MD.PC, "off", lambda **k: None), (MD.OH, "load", lambda: {}),
                    (M, "read_preflight_exit", lambda *a: (True, "fixture preflight")),
                    (M, "walk_stage_why", lambda *a: None),
+                   # the walk look is not what these tests read: it stands READY (selftest_walk_look_gate.py reads it)
+                   (M, "walk_look_read", lambda *a, **k: {"path": "x", "state": "READY", "lines": [], "record": {},
+                                                          "build_now": "b", "ready": True, "why": []}),
                    (control, "queue_apply", lambda a: a), (control, "heartbeat", lambda *a: None),
                    (control, "game_held", lambda g: None)):
             rd = MD.tick(self.root, dict(CFG), True, fx=fx, now=now)

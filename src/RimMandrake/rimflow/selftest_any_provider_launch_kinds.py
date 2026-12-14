@@ -58,6 +58,7 @@ def check_all_launch_kinds():
         "maturation.blind_cycle",
         "maturation.card_look",
         "maturation.look_cal",
+        "maturation.walk_look",
         "maturation.in_game_visit",
         "maturation.in_game_share",
         "list.work",
