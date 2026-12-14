@@ -286,6 +286,26 @@ def t_visit_writer_wait_is_busy():
               % (life, row.get("waits_on"), expected, got))
 
 
+def t_slow_lock_query_is_measured():
+    """lock-query-outlasts-a-loaded-python-start: the Arch lock query is a python start (game_lock.py query all --json).
+    0.134 s at load 4 on SteveDesktop (2026-12-14), and past the old 0.25 s budget under run_selftests.py's six workers:
+    the first sample read UNMEASURED, and planned-stop-is-quiet read waiting/50 where 60 was owed. A query that takes
+    0.6 s still reads MEASURED."""
+    run = subprocess.run
+    rd = dispatch()
+
+    def slow(cmd, **kw):
+        if "game_lock.py" in " ".join(str(c) for c in cmd) and kw.get("timeout") is not None and kw["timeout"] < 0.6:
+            raise subprocess.TimeoutExpired(cmd, kw["timeout"])   # the query would still be starting at its budget
+        return run(cmd, **kw)
+
+    with patch.object(subprocess, "run", side_effect=slow):
+        p = waited(rd, 60)
+    check(p.get("m") == "MEASURED" and state(p) == "waiting" and p.get("v") == 60,
+          "lock-query-outlasts-a-loaded-python-start: a 0.6 s lock query reads waiting at 60 min, got %s/%s/%s"
+          % (p.get("m"), state(p), p.get("v")))
+
+
 def pause_state(scope="all"):
     """The pause the tick reads: the whole pipeline's, or one mod's (pipeline_pause.state's shape)."""
     e = {"why": "his order: no new work starts until Archmagi's load falls", "by": "BENCH@Archmagi", "at": NOW - 3600,
@@ -786,6 +806,7 @@ def main():
     t_zero_token_rerun_wait_is_busy()
     t_zero_token_deploy_wait_is_busy()
     t_visit_writer_wait_is_busy()
+    t_slow_lock_query_is_measured()
     try:
         t_remote_driver_is_busy()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest

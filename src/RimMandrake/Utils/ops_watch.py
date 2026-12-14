@@ -4228,7 +4228,10 @@ def c_wrapup(now, rules, ctx):
 
 from mod_next import READING_MAX_AGE_S as MATURATION_READING_MAX_AGE_S  # noqa: E402  one dead-tick age for page and alarm
 INGAME_VISIT_OWED_KEY = "maturation.ingame_visit_owed_no_driver_min"
-INGAME_LOCK_QUERY_S = 0.25              # a local snapshot, below the 15 s sense beat even for a lock caught mid-write
+# budget: danger=a hung lock query holds the sense pass; evidence=game_lock.py query all --json, a python start, took 0.134 s
+# budget: at load 4 on SteveDesktop (2026-12-14) and passed the old 0.25 s under run_selftests.py's six workers (the
+# budget: visit read UNMEASURED); longest=0.134s, about 20x; the beat's own deadline still caps it (beat_deadline)
+INGAME_LOCK_QUERY_S = 3.0
 
 
 def planned_stop(rd, mod):
