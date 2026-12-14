@@ -40,7 +40,7 @@ def reader_model():
     return (os.environ.get("FRESH_READER_GEMINI_MODEL") or "").strip() or GL.DEFAULT_MODEL
 
 
-from agy_transport import local_agy, agy_args
+from agy_transport import PROMPT_FILE, agy_args, local_agy, prompt_file_instruction, prompt_fits
 
 def agy_host():
     """-> the ssh target of the host that holds agy: RM_FRESH_READER_AGY_HOST, else live_line.HOSTS' Archmagi."""
@@ -96,7 +96,13 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
     room (an agy argument cannot hold a packet of a megabyte, and agy reads no prompt from stdin)."""
     model = model or reader_model()
     prompt = (brief or beside.BRIEF) + "\n" + READ_RULE
-    body = json.dumps(packet)
+    if prompt_fits(prompt):
+        body = json.dumps(packet)
+    else:
+        # Keep the blind room to one file even when the brief cannot ride in argv.
+        body = json.dumps({"brief": prompt, "packet": packet})
+        prompt = (f"Read {PACKET_FILE} whole and nothing else. Its brief field contains your complete instructions. "
+                  "Follow those instructions using the packet field as the blind packet.")
     env = judge.clean_env()
     env["AUGUR_JOB_NAME"] = name or "Fresh reader: Gemini call"
     exe = local_agy()
@@ -131,7 +137,7 @@ src=%(src)s; url=$(git -C "$src" remote get-url origin) || exit 98
 key=$(git -C "$src" config core.sshCommand)
 git clone -q --shared --no-checkout "$src" "$d/r" && cd "$d/r" && git remote set-url origin "$url" \
   && { [ -z "$key" ] || git config core.sshCommand "$key"; } && git fetch -q origin main && git checkout -q %(sha)s || exit 99
-PATH="$HOME/.local/bin:$PATH" agy %(args)s > "$d/reply.json" 2> "$d/err.txt"; rc=$?
+%(spill)sPATH="$HOME/.local/bin:$PATH" agy %(args)s > "$d/reply.json" 2> "$d/err.txt"; rc=$?
 git add -A >/dev/null 2>&1
 printf '\n===REPLY===\n'; cat "$d/reply.json"; printf '\n===ERR===\n'; cat "$d/err.txt"; printf '\n===RC %%s===\n===PATCH===\n' "$rc"
 git diff --cached --binary %(sha)s
@@ -259,11 +265,17 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
         raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
     model = (record.get("reader") or {}).get("model") or reader_model()
     prompt = beside.repair_prompt(root, sha, findings, stops, land=PATCH_LAND)
+    spill = ""
+    stdin = {}
+    if not prompt_fits(prompt):
+        spill = 'cat > "$d/%s" || exit 97\n' % PROMPT_FILE
+        stdin["input"] = prompt
+        prompt = prompt_file_instruction("../" + PROMPT_FILE)
     args = " ".join(shlex.quote(a) for a in agy_args(prompt, model, resume=record["session"]))
-    script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args}
+    script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args, "spill": spill}
     result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
                      "Gemini repair (agy over ssh to %s)" % host, capture_output=True, text=True,
-                     timeout=time_budget.PUBLISH_S)
+                     timeout=time_budget.PUBLISH_S, **stdin)
     if result.returncode:
         raise CouldNotLook("Gemini repair (agy over ssh to %s) exited %s: %s" % (
             host, result.returncode, (result.stderr or "").strip() or "no output"))
@@ -300,8 +312,9 @@ def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
     for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
                 "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
         env.pop(var, None)
-    result = run_agy(runner, [exe, *agy_args(prompt, model, resume=record["session"])], "Gemini repair (agy)",
-                     cwd=str(root), env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                     timeout=time_budget.PUBLISH_S)
+    with tempfile.TemporaryDirectory(prefix="gemini-repair-") as folder:
+        result = run_agy(runner, [exe, *agy_args(prompt, model, resume=record["session"], folder=folder)],
+                         "Gemini repair (agy)", cwd=str(root), env=env, stdin=subprocess.DEVNULL,
+                         capture_output=True, text=True, timeout=time_budget.PUBLISH_S)
     session, answer = parse_reply(result, "Gemini repair (agy)")
     return beside.finish_repair(root, branch, head, record, session, contract_lines(answer))

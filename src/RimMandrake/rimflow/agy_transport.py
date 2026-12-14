@@ -15,22 +15,30 @@ ARG_PROMPT_MAX = 100_000
 PROMPT_FILE = "agy_prompt_whole.md"
 
 
-def prompt_argument(prompt, folder, name=PROMPT_FILE):
-    """-> the string that rides agy's one prompt argument. A prompt under ARG_PROMPT_MAX bytes rides whole. A longer
-    one is written whole to <folder>/<name>, and the argument tells the model to read that file first."""
-    if len(prompt.encode("utf-8")) < ARG_PROMPT_MAX:
-        return prompt
-    path = os.path.join(os.path.abspath(folder), name)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(prompt)
+def prompt_fits(prompt):
+    return len(prompt.encode("utf-8")) < ARG_PROMPT_MAX
+
+
+def prompt_file_instruction(path):
     return ("Your whole brief is in one file, because it is too long for this line: %s\n"
             "Read that file completely before any other act, in parts if your reader cuts a long file, to its last "
             "line. Then do what the file says. The file is your brief; this line only points at it." % path)
 
 
+def prompt_argument(prompt, folder, name=PROMPT_FILE):
+    """Pass a short prompt inline or write the complete oversized prompt to a file in folder."""
+    if prompt_fits(prompt):
+        return prompt
+    if folder is None:
+        raise ValueError("an oversized agy prompt requires a spill folder")
+    path = os.path.join(os.path.abspath(folder), name)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(prompt)
+    return prompt_file_instruction(path)
+
+
 def agy_args(prompt, model, resume=None, folder=None):
-    if folder is not None:
-        prompt = prompt_argument(prompt, folder)
+    prompt = prompt_argument(prompt, folder)
     args = ["--print=" + prompt, "--model", model, "--output-format", "json", "--dangerously-skip-permissions"]
     return args + (["--conversation", resume] if resume else [])
 

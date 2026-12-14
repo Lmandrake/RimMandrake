@@ -7,6 +7,7 @@ prompt of any size, and the model still gets every byte of it (in a file the arg
 PASS reading: no argv string at or over agy_transport.ARG_PROMPT_MAX bytes, and the file that the short argument names
 holds the brief byte for byte. FAIL reading: a 170 KB prompt reaches argv whole, or the file lacks part of it."""
 import os
+from pathlib import Path
 import subprocess
 import sys
 import tempfile
@@ -50,6 +51,13 @@ with tempfile.TemporaryDirectory() as tmp:
     args = AT.agy_args(BIG, "gemini-x", folder=tmp)
     check("agy_args: no argument at or over the bound", longest(args) < AT.ARG_PROMPT_MAX, longest(args))
 
+    try:
+        AT.agy_args(BIG, "gemini-x")
+    except ValueError as exc:
+        check("agy_args: oversized prompt requires a spill directory", "folder" in str(exc), exc)
+    else:
+        check("agy_args: oversized prompt requires a spill directory", False)
+
     # the whole-job runner (the caller that failed)
     import run_gemini_job as RJ
     job, clone = os.path.join(tmp, "job"), os.path.join(tmp, "clone")
@@ -72,9 +80,9 @@ with tempfile.TemporaryDirectory() as tmp:
     if seen:
         check("run_gemini_job: no argument at or over the bound", longest(seen[0]) < AT.ARG_PROMPT_MAX, longest(seen[0]))
         p = named_file(seen[0][2])
-        text = open(p, encoding="utf-8").read() if p else ""
+        expected = ("job %s clone %s\n" % (job, clone) + BIG).encode("utf-8")
         check("run_gemini_job: the named file holds the whole brief with {job} and {clone} filled",
-              text.endswith("END-OF-BRIEF-7f3a") and text.startswith("job %s clone %s" % (job, clone)))
+              bool(p) and Path(p).read_bytes() == expected)
 
     # the lane's single-call runner
     import gemini_lane as GL
