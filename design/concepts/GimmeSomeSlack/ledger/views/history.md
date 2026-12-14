@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":47946,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=631f424447d07d3b587952bd43b75b8b54d7a2d8186e1bd826ac81a39abe721c -->
-# GimmeSomeSlack — mod ledger history (870 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":47946,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"HOLDER.run-1797239269":1678,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=6b7adbf118c70d48a6e5cd0b233474037da2c3ea02729335d018fc2edaec896a -->
+# GimmeSomeSlack — mod ledger history (873 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -871,3 +871,6 @@
 - 2026-12-14T08:48:37Z DISPATCH#135 run.end run v0.4.0: 
 - 2026-12-14T09:09:24Z DISPATCH#136 lease.grant lease v0.4.0: 
 - 2026-12-14T09:09:37Z DISPATCH#137 run.start run v0.4.0: 
+- 2026-12-14T09:39:13Z HOLDER.run-1797239269#1 lease.renew lease v0.4.0: 
+- 2026-12-14T10:03:46Z HOLDER.run-1797239269#2 lease.renew lease v0.4.0: 
+- 2026-12-14T10:30:28Z HOLDER.run-1797239269#3 session.checkpoint session v0.4.0: 

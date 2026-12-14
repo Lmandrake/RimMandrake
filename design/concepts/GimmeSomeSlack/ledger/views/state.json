@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "9e632b58fe852e95e4ee059e559f7b796fa0cfb72703448f88360e458228cdb8",
+  "body_sha256": "510c88724d81f2b05239aec4dd713b42a575820b4f5f0069a6c186ae229875d1",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -17,6 +17,7 @@
    "HOLDER.run-1797148120": 4819,
    "HOLDER.run-1797227486": 1055,
    "HOLDER.run-1797231845": 2013,
+   "HOLDER.run-1797239269": 1678,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1011,11 +1012,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797231845",
-   "done": "Fixed walk_look_arrival_2 mod, art-mask, and staging faults (b7a8732da4c9; fresh-read sealed repair 68879023b360; all offline checks green). Filed RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS for judge/stitch errors.",
-   "next": "Dispatch tick runs a fresh walk-look on GimmeSomeSlack at 68879023b360 before offering his walk.",
-   "ruled_out": "Mod defects for 10 judge/stitch errors: Steve2 capture_rect seams (t00 y=672, t04 x=671), pump corner entry bar, vanilla wall/battery, span cast shadow, DrawLocalDrops foot lead, dead fallen half, Modern wall lamp art.",
-   "ts": "2026-12-14T08:42:39Z"
+   "by": "HOLDER.run-1797239269",
+   "done": "Fixed all 23 walk_look_arrival_2 run-3 mod, art, and staging faults (ad9edb1960dd; fresh-read sealed repair a75dc0189498; T_CORE 6226/6226, WalkFaultChecks 75/75, AerialSelfTest 370/370, all Python selftests green). Filed RIMMANDRAKE_FIX_WALK_LOOK_ARRIVAL_TWO_JUDGE_MISREADS for 13 judge/stitch errors.",
+   "next": "Dispatch tick runs a fresh walk-look on GimmeSomeSlack at a75dc0189498 before offering his walk.",
+   "ruled_out": "Mod defects for 13 non-mod items: 4 pre-6f14070429 capture_rect stitch seams (x=672/y=384 on St 1, 7, 8, 9), St 5 SpanShadow, St 1 vanilla NeedsPower lightning overlay and constant 6px blue cord width, St 3 Modern WallLamp_north art, St 4 pump corner entry bar, St 6 Scrapper mismatched insulators, St 7 Scrapper Strand_ScrapTaped texture, St 8 unsparking dead cut tips in water.",
+   "ts": "2026-12-14T10:30:28Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1219,7 +1220,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 870,
+  "events": 873,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3727,7 +3728,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T09:09:24Z",
+   "last": "2026-12-14T10:30:28Z",
    "lease": "run-1797239269",
    "released": false,
    "token": 25
@@ -3757,6 +3758,7 @@
    "HOLDER.run-1797148120",
    "HOLDER.run-1797227486",
    "HOLDER.run-1797231845",
+   "HOLDER.run-1797239269",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"
