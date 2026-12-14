@@ -59,16 +59,27 @@ namespace RimMandrake.Ignition
                 for (int k = g - 1; g > 0 && k >= 0 && k >= g - 6; k--)
                     if (original[k].Calls(currentMap)) { start = k; break; }
                 CodeInstruction numRef = null;
-                for (int k = g + 1; g >= 0 && k < original.Count; k++)
+                MethodInfo drawGas = AccessTools.Method(typeof(MouseoverReadout), "DrawGas",
+                    new[] { typeof(GasType), typeof(byte), typeof(float).MakeByRefType() });
+                if (start >= 0 && drawGas != null && g + 1 < original.Count)
                 {
-                    if ((original[k].opcode == OpCodes.Ldloca_S || original[k].opcode == OpCodes.Ldloca)
-                        && original[k].operand is LocalBuilder lb && lb.LocalType == typeof(float))
+                    CodeInstruction branch = original[g + 1];
+                    if ((branch.opcode == OpCodes.Brfalse || branch.opcode == OpCodes.Brfalse_S)
+                        && branch.operand is Label skipGas)
                     {
-                        numRef = new CodeInstruction(original[k].opcode, original[k].operand);
-                        break;
+                        for (int k = g + 2; k < original.Count && !original[k].labels.Contains(skipGas); k++)
+                        {
+                            if (!original[k].Calls(drawGas)) continue;
+                            // The offset is DrawGas's last argument, loaded immediately before the call.
+                            CodeInstruction argument = original[k - 1];
+                            if ((argument.opcode == OpCodes.Ldloca_S || argument.opcode == OpCodes.Ldloca)
+                                && argument.operand is LocalBuilder lb && lb.LocalType == typeof(float))
+                                numRef = new CodeInstruction(argument.opcode, argument.operand);
+                            break;
+                        }
                     }
                 }
-                if (g < 0 || start < 0 || numRef == null)
+                if (numRef == null)
                 {
                     Log.Warning("[Ignition] the smoke hover word found no place in the mouseover readout; the readout stays vanilla.");
                     return original;

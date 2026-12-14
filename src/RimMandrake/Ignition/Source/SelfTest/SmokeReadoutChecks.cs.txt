@@ -41,9 +41,10 @@ static class SmokeReadoutChecks
         comp.smokeMaterial[index] = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
 
         const float startingOffset = 5f;
-        var method = new DynamicMethod("ReadoutGasCheck", typeof(float), new[] { typeof(IntVec3) });
+        var method = new DynamicMethod("ReadoutGasCheck", typeof(float), new[] { typeof(IntVec3) }, typeof(MouseoverReadout));
         ILGenerator il = method.GetILGenerator();
         LocalBuilder offset = il.DeclareLocal(typeof(float));
+        LocalBuilder unrelated = il.DeclareLocal(typeof(float));
         Label end = il.DefineLabel();
         var loadResult = new CodeInstruction(OpCodes.Ldloc, offset);
         loadResult.labels.Add(end);
@@ -56,8 +57,13 @@ static class SmokeReadoutChecks
             new CodeInstruction(OpCodes.Ldarg_0),
             new CodeInstruction(OpCodes.Callvirt, AccessTools.Method(typeof(GasGrid), nameof(GasGrid.AnyGasAt))),
             new CodeInstruction(OpCodes.Brfalse, end),
+            new CodeInstruction(OpCodes.Ldloca_S, unrelated),
+            new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(MouseoverReadout), nameof(MouseoverReadout.UpdateOtherOffset))),
+            new CodeInstruction(OpCodes.Ldnull), // MouseoverReadout instance
+            new CodeInstruction(OpCodes.Ldc_I4_0), // GasType.BlindSmoke
+            new CodeInstruction(OpCodes.Ldc_I4_0), // gas density
             new CodeInstruction(OpCodes.Ldloca_S, offset),
-            new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(MouseoverReadout), nameof(MouseoverReadout.DrawGas))),
+            new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(MouseoverReadout), "DrawGas")),
             loadResult,
             new CodeInstruction(OpCodes.Ret),
         };
@@ -85,11 +91,13 @@ static class SmokeReadoutChecks
 
 namespace Verse
 {
+    public enum GasType { BlindSmoke }
     public class GasGrid { public bool AnyGasAt(IntVec3 cell) => false; }
     public class MouseoverReadout
     {
         public void MouseoverReadoutOnGUI() { }
-        public static void DrawGas(ref float offset) => throw new Exception("No vanilla gas at this cell.");
+        public static void UpdateOtherOffset(ref float offset) => offset += 1f;
+        private void DrawGas(GasType gasType, byte density, ref float offset) => throw new Exception("No vanilla gas at this cell.");
     }
     public static class UI
     {
