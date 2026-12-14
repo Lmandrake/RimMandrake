@@ -157,7 +157,7 @@ def check(cond, what):
         raise AssertionError(what)
 
 
-def test_list_names_save_place_bars_and_last_result(w):
+def t_test_list_names_save_place_bars_and_last_result(w):
     rc = w.main("list", MOD)
     t = w.text()
     check(rc == 0, "list exits 0")
@@ -170,7 +170,7 @@ def test_list_names_save_place_bars_and_last_result(w):
           "an AFTER twin is never a row of its own")
 
 
-def test_scene_part_picks_its_checks(w):
+def t_test_scene_part_picks_its_checks(w):
     runs = ["sc_lamp_glow", "sc_wire_sag", "sc_rejoin_clears_cut_wire"]
     check(S.pick_checks("lamp_glow", runs, {})[0] == ["sc_lamp_glow"], "an exact scene part picks its check")
     check(S.pick_checks("wire", runs, {})[0] == ["sc_wire_sag"], "a prefix picks the check that starts with it")
@@ -180,7 +180,7 @@ def test_scene_part_picks_its_checks(w):
     check(S.pick_checks("", runs, {})[0] == runs, "the scenario's own save runs every check")
 
 
-def test_load_ends_paused_on_the_place_and_prints_the_claims(w):
+def t_test_load_ends_paused_on_the_place_and_prints_the_claims(w):
     f = Fake(w.mine)
     rc = w.main("load", MOD, "lamp_glow", "--game", "ArchSmall", driver=f)
     t = w.text()
@@ -200,14 +200,14 @@ def test_load_ends_paused_on_the_place_and_prints_the_claims(w):
     check("HOSTILES on the map: 1" in t, "the hostiles on the map are counted")
 
 
-def test_load_refuses_a_missing_mod_before_any_load(w):
+def t_test_load_refuses_a_missing_mod_before_any_load(w):
     f = Fake(w.mine, running=("ludeon.rimworld",))
     rc = w.main("load", MOD, "lamp_glow", "--game", "ArchSmall", driver=f)
     check(rc == S.EXIT["REFUSED"] and "mandrake.rm.fakemod" in w.text(), "a missing mod refuses and is named")
     check("rimworld/load_game_ready" not in [c[0] for c in f.calls], "no load is made")
 
 
-def test_every_time_act_is_named_with_tick_and_clock(w):
+def t_test_every_time_act_is_named_with_tick_and_clock(w):
     f = Fake(w.mine, loaded=SAVE)
     lines = []
     r = S.time_act(f, "pause", lines.append)
@@ -221,7 +221,7 @@ def test_every_time_act_is_named_with_tick_and_clock(w):
     check("time pause" in open(S.log_path(w.root, MOD, SAVE)).read(), "the time act is in the step log")
 
 
-def test_run_prints_each_step_before_and_after(w):
+def t_test_run_prints_each_step_before_and_after(w):
     f = Fake(w.mine, loaded=SAVE)
     rc = w.main("run", MOD, SAVE, "--game", "ArchSmall", driver=f)
     t = w.text()
@@ -234,7 +234,7 @@ def test_run_prints_each_step_before_and_after(w):
           "the check runs by the table's command, made runnable: %s" % f.commands)
 
 
-def test_step_mode_stops_after_each_step_and_next_goes_on(w):
+def t_test_step_mode_stops_after_each_step_and_next_goes_on(w):
     f = Fake(w.mine, loaded=SAVE)
     rc = w.main("run", MOD, SAVE, "--game", "ArchSmall", "--step", driver=f)
     check(rc == 0 and "STOPPED PAUSED after step 1 of 2" in w.text() and not f.commands, "--step runs one step")
@@ -245,7 +245,7 @@ def test_step_mode_stops_after_each_step_and_next_goes_on(w):
     check(rc == 0 and "Every step of" in w.text() and len(f.commands) == 1, "next after the last step says so")
 
 
-def test_every_end_is_paused_with_no_reload(w):
+def t_test_every_end_is_paused_with_no_reload(w):
     f = Fake(w.mine, loaded=SAVE, cmd=lambda argv: (1, "scene_lamp_glow: FAIL"))
     rc = w.main("run", MOD, SAVE, "--game", "ArchSmall", driver=f)
     check(rc == S.EXIT[S.FAIL] and f.paused, "a failed run ends paused")
@@ -256,7 +256,7 @@ def test_every_end_is_paused_with_no_reload(w):
     check("the command LOADED a map" in w.text(), "a command that loads a save is seen and said")
 
 
-def test_scene_not_loaded_cannot_look(w):
+def t_test_scene_not_loaded_cannot_look(w):
     f = Fake(w.mine, loaded="SomeOtherSave")
     rc = w.main("run", MOD, SAVE, "--game", "ArchSmall", driver=f)
     t = w.text()
@@ -265,7 +265,7 @@ def test_scene_not_loaded_cannot_look(w):
     check(not f.commands, "no check runs on a scene that does not stand")
 
 
-def test_command_verdict_reads_rows_then_exit_code(w):
+def t_test_command_verdict_reads_rows_then_exit_code(w):
     v = S.verdict_of
     check(v(0, "sc_lamp_glow: FAIL, 3 rows", ["sc_lamp_glow"], [])[0] == S.FAIL, "a row line beats exit 0")
     check(v(1, "x\nscene_lamp_glow: PASS", ["sc_lamp_glow"], ["--scene", "scene_lamp_glow"])[0] == S.PASS, "PASS rows")
@@ -294,7 +294,7 @@ def test_command_verdict_reads_rows_then_exit_code(w):
     check(rc == S.EXIT[S.CANNOT] and "bridge function" in w.text() and not f.commands, "no command: CANNOT LOOK")
 
 
-def test_step_log_has_one_line_per_step(w):
+def t_test_step_log_has_one_line_per_step(w):
     p = S.log_path(w.root, MOD, SAVE)
     before = open(p).read().count("\n| 20") if os.path.exists(p) else 0
     f = Fake(w.mine, loaded=SAVE)
@@ -305,12 +305,12 @@ def test_step_log_has_one_line_per_step(w):
     check("last result: 20" in w.text(), "list shows the last logged result")
 
 
-TESTS = [test_list_names_save_place_bars_and_last_result, test_scene_part_picks_its_checks,
-         test_load_ends_paused_on_the_place_and_prints_the_claims, test_load_refuses_a_missing_mod_before_any_load,
-         test_every_time_act_is_named_with_tick_and_clock, test_run_prints_each_step_before_and_after,
-         test_step_mode_stops_after_each_step_and_next_goes_on, test_every_end_is_paused_with_no_reload,
-         test_scene_not_loaded_cannot_look, test_command_verdict_reads_rows_then_exit_code,
-         test_step_log_has_one_line_per_step]
+TESTS = [t_test_list_names_save_place_bars_and_last_result, t_test_scene_part_picks_its_checks,
+         t_test_load_ends_paused_on_the_place_and_prints_the_claims, t_test_load_refuses_a_missing_mod_before_any_load,
+         t_test_every_time_act_is_named_with_tick_and_clock, t_test_run_prints_each_step_before_and_after,
+         t_test_step_mode_stops_after_each_step_and_next_goes_on, t_test_every_end_is_paused_with_no_reload,
+         t_test_scene_not_loaded_cannot_look, t_test_command_verdict_reads_rows_then_exit_code,
+         t_test_step_log_has_one_line_per_step]
 
 
 def main():
