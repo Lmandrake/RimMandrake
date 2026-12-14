@@ -6,7 +6,7 @@ design/RimMandrake/vv_methods/water_scenes_2026-10-16.scenes.json REDRAWN for le
 scene S5 with level-water numbers"); the expected figures are the ones design/RimMandrake/flowworks_level_surface_2026-10-17.md
 §1 worked by hand (36,000 = 2,000 x [9(h+2) + 10(h+0.5)] -> h = -5/19 m; 4,000 = 2,000 x [(h+2) + 10(h+0.5)] -> h = -5/11 m).
 Then property families on random scenes: conservation to the decilitre every pulse, bounds, one surface per body once
-still (the R9 bar's offline twin: under 1 cm, here under 1 mm), solve idempotence, a falling pond SPLITTING at a sill and
+still (the R9 bar's offline twin: within 1 dL a square, the bar's own figure), solve idempotence, a falling pond SPLITTING at a sill and
 a rising one MERGING over it.
 
     python3 src/RimMandrake/FlowWorks/northstar/selftest_level_water.py [--n N]
@@ -44,6 +44,9 @@ def total(o):
         if not b["limitless"]:
             t += b.get("dl", int(round(b.get("stock", 0) * U)))
     return t
+
+
+ONE_DL_M = lw.M_PER_UNIT * (1 + 1e-9)   # one dL over one square, in metres of surface: the one-surface bar's figure
 
 
 def m(dl):
@@ -416,13 +419,13 @@ def s5():
     check("S5.A 3x3 2 m pond (36,000 L) + ten 0.5 m squares: all ten wet at 0.237 m", depths == [0.237] * 10, str(depths))
     check("S5.A ... the pond stands 1.737 m deep (surface 0.263 m down)", abs(surf + 5.0 / 19) < 1e-3, "%.4f" % surf)
     check("S5.A ... litres conserved to the decilitre at every pulse", cons)
-    check("S5.A ... one surface: worst body gap under 1 mm", worst_gap(o) < 0.001, "%.5f m" % worst_gap(o))
+    check("S5.A ... one surface: worst body gap within 1 dL a square", worst_gap(o) <= ONE_DL_M, "%.6f m" % worst_gap(o))
     o, canal, t0, cons = s5_pond(1, 4)
     depths = [round(m(o.W[c]), 4) for c in canal]
     check("S5.B one 2 m pond square (4,000 L) + ten 0.5 m squares: all ten wet at 4.5 cm",
           all(abs(d - 0.0455) < 0.0006 for d in depths), str(depths))
     check("S5.B ... litres conserved to the decilitre", cons and total(o) == t0)
-    check("S5.B ... worst body gap under 1 mm", worst_gap(o) < 0.001, "%.5f m" % worst_gap(o))
+    check("S5.B ... worst body gap within 1 dL a square", worst_gap(o) <= ONE_DL_M, "%.6f m" % worst_gap(o))
     # E: a 6x6 basin, 1 m deep, 8,000 L authored as four centre squares at 1 m: levels to 0.111 m everywhere
     o = oracle(8, 8)
     basin = [(x, z) for x in range(1, 7) for z in range(1, 7)]
@@ -559,11 +562,11 @@ def fuzz(n):
             if run_still(o, 600) < 600:
                 still += 1
                 g = worst_gap(o)
-                if g >= 0.001:
-                    bad.append("seed %d: still water, worst body gap %.4f m" % (seed, g))
+                if g > ONE_DL_M:
+                    bad.append("seed %d: still water, worst body gap %.6f m" % (seed, g))
             elif not limitless and o.sink_band is None:
                 bad.append("seed %d: never settled (no source, no sink)" % seed)
-    check("fuzz: %d random scenes: conservation to the dL and bounds every pulse; one surface (< 1 mm) in all %d that "
+    check("fuzz: %d random scenes: conservation to the dL and bounds every pulse; one surface (within 1 dL a square) in all %d that "
           "came to rest (the rest feed a sink from a source: moving water)" % (n, still), not bad and still > n // 2,
           "; ".join(bad[:5]) or "only %d came to rest" % still)
 
