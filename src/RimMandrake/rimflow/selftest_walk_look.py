@@ -359,6 +359,19 @@ def t_ready_only_with_every_verdict_and_no_fault():
               rec["state"] == WL.READY and len(fj.calls) == 3 and fj.calls[1]["resume"] == "sess-1",
               "%s calls=%d" % (rec.get("why"), len(fj.calls)))
 
+        def missing_tile(n):
+            a = one_fault(n)
+            del a["stations"][0]["faults"][0]["tile"]
+            return a
+
+        fj = FakeJudge(missing_tile)
+        with patch.object(WL, "_malformed_limit", return_value=2):
+            rec, _ = _judge(d, fj)
+        check("a_fault_without_a_tile_is_retried_then_could_not_look",
+              rec["state"] == WL.COULD_NOT_LOOK and "ground_cords_modern" in rec["why"]
+              and [c["resume"] for c in fj.calls] == [None, "sess-1", "sess-2", None],
+              "%s resumes=%s" % (rec.get("why"), [c["resume"] for c in fj.calls]))
+
         def unchecked(n):
             a = _clean(doc)
             if n == 1:

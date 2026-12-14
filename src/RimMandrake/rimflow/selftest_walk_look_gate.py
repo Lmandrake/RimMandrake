@@ -140,6 +140,13 @@ def t_the_walk_needs_a_ready_look_on_the_build_of_now():
     check("the-walk-needs-a-ready-look-on-the-build-of-now: a changed walk config is a new build",
           not M.walk_look_read(root, MOD)["ready"])
     record(root, "READY")
+    put(root, "design/concepts/%s/version/small_list.json" % MOD, {"tier": "small", "want": ["WalkGate"]})
+    commit(root, "a new small list")
+    got = M.walk_look_read(root, MOD)
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: a changed small list is a new build",
+          not got["ready"] and "walk_look" in clauses(ev), (got["why"], clauses(ev)))
+    record(root, "READY")
     with patch.object(M, "walk_look_build", return_value=(None, "git could not be read")):
         got = M.walk_look_read(root, MOD)
     check("the-walk-needs-a-ready-look-on-the-build-of-now: a build that cannot be read is not met",
