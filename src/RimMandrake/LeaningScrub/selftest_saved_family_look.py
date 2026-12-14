@@ -154,7 +154,10 @@ class Family(unittest.TestCase):
                 elif fault=='id':h.native.rows[2][0]['id']='SubstituteB'
                 elif fault=='outside':h.native.rows[2][0]['x']=99
                 else:h.native.drift=True
-                with self.assertRaises((F.LookFault,F.J.CouldNotLook)):guard.capture('before',{'native':{}})
+                with self.assertRaises((F.LookFault,F.J.CouldNotLook)) as cm:
+                    guard.capture('before',{'native':{}})
+                if fault=='tick':
+                    self.assertIn('moved: tick',str(cm.exception))
                 self.assertEqual(h.native.current,1);self.assertEqual(guard.live.states,{})
     def test_raw_trace_is_copied_hashed_and_cannot_change_after_capture(self):
         with harness() as h:
