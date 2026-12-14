@@ -91,3 +91,10 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 
 - Attempt 6 (r47f) staged all seven scenes and stopped SITE in `null_before_save`. The damage log shows every hit at one tick (27360): the contact-venom pass scratched the vine_rooms residents standing on their own vines, the Twitcher lash killed two immune Thornhold residents, and natural thickets scratched wildlife on the generated side maps (maps 15-34). Plus natural life on those maps: lure fruit, venom pools, rubble and plant spread.
 - Class: SITE/HARNESS. The hold between staging and reading leaves the mod's hazards on, while every vine_rooms reader sets its own hazard regime. Fix designed next: the range holds declared mod hazards off between scenes and lifts them for each read.
+
+## Progress 17:00
+
+- The quiet range now holds declared mod settings between scenes and lifts them for each read. It also records declared natural churn (filth everywhere, plants on generated side maps) in the null reading instead of failing on it (c424a09de6, f46752dce0; boundary `design/specs/2026-12-10-quiet-range/boundary.md`). LeaningScrub's `range.json` declares contact venom and the ten vine-form switches as held.
+- Attempt 7 stopped at once: the hold's settings writes lacked the session driver (NOT_THE_DRIVER). Fixed test first at a00d94f932.
+- Fresh reads of this run's five code fixes are done; each reader landed a test-gap or fix repair (e6e6aa3c76, 31a1494e68, 691d726d9c, e5624d8bff, 9dba5952ef).
+- Attempt 8 running on Steve1.
