@@ -1,0 +1,1 @@
+rimworld/list_debug_action_children answers in pages (40 of 443 under Actions on 1.7, page.nextOffset); RimBridge.call now joins every page when no offset is given, but a raw socket caller still sees page one and reads a present debug action as missing.

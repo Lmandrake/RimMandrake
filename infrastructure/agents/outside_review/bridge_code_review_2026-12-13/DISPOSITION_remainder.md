@@ -155,6 +155,22 @@ Game: Steve2 (SteveDesktop, instance b), RimWorld 1.7, Steve2's small list plus 
   red, then green. Live after the redeploy: three `list` reads (Aerial, GSS, Aerial) and a full GSS ui run logged 0
   ERROR lines and 0 exceptions; a marker line written through `Verse.Log.Warning` proved the log was being written.
 
+- The fresh read of this run's code (`fresh_reader.py read --fix 542ba7ed4f`) repaired it in `3c0a2df736`.
+  - `jawa/mod_settings_field` now finds an exact cached match on any handle before it creates the class on an uncached one.
+  - The awareness generation hook is not installed twice.
+  - `own_preset_check` compares a whole user string; `prove_stat_and_room` requires each indoor temperature.
+  - Five test gaps are closed.
+  Companion `3c0a2df736` was deployed to Steve2 and read again on a fresh quicktest colony:
+  - census 463 of 463;
+  - the 20-tool smoke answered every call, 20 of 21 with `success:true`. `jawa/ordered_job` read a true `success:false`:
+    the Goto ended at once and the pawn's job read `Wait`; a reachable cell read `success:true`;
+  - three settings `list` reads (Aerial, GSS, Aerial) succeeded;
+  - the GSS abort and `jawa/gss_stage` readings PASS again;
+  - `Player.log` past the mark: 0 ERROR, 0 exceptions, 0 `OperationCanceledException` and 0 `TaskCanceledException`,
+    with a marker line seen.
+- Steve2 was left closed, with companion `3c0a2df736` deployed, the release Explosive Knockback DLL back in its Mods
+  folder and its original `ModsConfig.xml` restored.
+
 ## Instruments that could not look on SteveDesktop (not caused by this run)
 
 - `selftest_clear_ui_hud.py` fails its engine half because `Assembly-CSharp.dll` is not at

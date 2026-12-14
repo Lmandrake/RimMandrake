@@ -1,0 +1,1 @@
+Verse.Mod.GetSettings<T> logs a red error when the handle already holds another settings class; an assembly with two Mod handles (GimmeSomeSlack) needs the exact cached match found first (jawa/mod_settings_field, 3c0a2df736).
