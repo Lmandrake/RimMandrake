@@ -14,7 +14,7 @@ def sample(h, out, ta, tb, tc, ra, rb, rc, hurt_a):
     def p(r, hurt, t, outdoor, exposed):
         return {"resistance": "%.3f" % r, "hurting": str(hurt), "ambient": "%.2f" % t, "safeMax": "38.0", "prisoner": "True",
                 "heatstroke": "0.010", "outdoorRoom": str(outdoor), "exposed": str(exposed), "hour": "%.2f" % h}
-    return {"hour": h, "out": out, "TA": ta, "TB": tb, "TC": tc, "depthA": [8, 8], "depthB": [8, 8],
+    return {"hour": h, "out": out, "TA": ta, "TB": tb, "TC": tc, "depthA": [8, 8], "depthB": [8, 8], "fillA": 0, "fillB": 0,
             "PA": p(ra, hurt_a, ta, True, True), "PB": p(rb, False, tb, False, False), "PC": p(rc, False, tc, False, False)}
 
 
@@ -74,6 +74,10 @@ def main():
     r = base()   # run 8: rain filled the open pit
     r["samples"][3]["fillA"] = 5
     check(judge(r)["PEX_A2_open_pit_tracks_noon"][0] == "UNMEASURED", "a flooded open pit is UNMEASURED")
+    r = base()   # bridge review 2026-12-13: the pit report sends waterDl, not fillRaw; an unread pit is not a dry pit
+    for x in r["samples"]:
+        x["fillA"] = None
+    check(judge(r)["PEX_A2_open_pit_tracks_noon"][0] == "UNMEASURED", "an unread pit water level is UNMEASURED, never PASS")
     r = base()   # the normal cell's prisoner loses as much: the pit is not what wore it down
     for k, s in enumerate(r["samples"]):
         s["PC"]["resistance"] = "%.3f" % (12.0 - 0.5 * k)

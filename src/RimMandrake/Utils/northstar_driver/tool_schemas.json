@@ -3076,6 +3076,7 @@
   "jawa/set_forbidden": {
    "parameters": [
     "forbidden",
+    "ids",
     "rect"
    ],
    "required": [],

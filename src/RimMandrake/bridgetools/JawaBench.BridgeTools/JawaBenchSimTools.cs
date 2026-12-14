@@ -98,7 +98,7 @@ namespace JawaBench.BridgeTools
                 "the biome and (for a pocket map) the map generator def, so it cannot be assigned.",
             ResultDescription =
                 "success, resolved cell, ok (whether TryGetTemperatureForCell found a direct or " +
-                "fallback reading), temperature, and outdoorTemp/seasonalTemp for comparison.")]
+                "fallback reading), temperature (null when ok is false: no reading was taken), and outdoorTemp/seasonalTemp for comparison.")]
         public static async Task<object> CellTemperature(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -134,13 +134,13 @@ namespace JawaBench.BridgeTools
                     success = true,
                     cell = new { x = c.x, z = c.z },
                     ok,
-                    temperature = temp,
+                    temperature = ok ? (float?)temp : null,
                     outdoorTemp = map.mapTemperature.OutdoorTemp,
                     seasonalTemp = map.mapTemperature.SeasonalTemp,
                     note = ok
                         ? null
                         : "TryGetTemperatureForCell found neither a direct air reading nor an impassable " +
-                          "thing to read around at this cell; 'temperature' falls back to the map default (21C).",
+                          "thing to read around at this cell (rock, or a cell with no room); 'temperature' is null, not the 21C default.",
                     ticksGame = TicksGameSafe(),
                 };
             });

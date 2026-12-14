@@ -45,7 +45,7 @@ namespace JawaBench.BridgeTools
                 "- it never silently skips. Multi-cell buildings are counted once. " +
                 "No commit call needed afterwards; ChangePaint dirties the mesh itself.",
             ResultDescription =
-                "success; painted / removed / alreadyThatColor counts; verified (paint " +
+                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success; painted / removed / alreadyThatColor counts; verified (paint " +
                 "read back from Building.PaintColorDef, not assumed); notPaintable count " +
                 "+ first examples; filtered count when defName is set; census[] rows of " +
                 "def/color/count in census mode.")]
@@ -120,7 +120,7 @@ namespace JawaBench.BridgeTools
                         .GroupBy(b => new { def = b.def.defName, color = b.PaintColorDef == null ? "(unpainted)" : b.PaintColorDef.defName })
                         .Select(g => new { g.Key.def, g.Key.color, count = g.Count() })
                         .OrderByDescending(g => g.count).ToList();
-                    return (object)new { success = true, mode = "census", cellsInScope = targets.Count,
+                    return (object)new { success = true, cellsOffMap = RectOffMap(rect, map), mode = "census", cellsInScope = targets.Count,
                                          buildings = buildings.Count, census = rows, ticksGame = TicksGameSafe() };
                 }
 
@@ -143,7 +143,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     mode = removePaint ? "remove" : "paint",
                     color = cd == null ? null : cd.defName,
                     cellsInScope = targets.Count,

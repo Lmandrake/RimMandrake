@@ -142,7 +142,7 @@ namespace JawaBench.BridgeTools
                 "PollutionGrid.SetPolluted itself silently no-ops on ModLister.CheckBiotech " +
                 "failure, which would otherwise report success while changing nothing.",
             ResultDescription =
-                "success, rect, cellsRequested, cellsEverPollutable, cellsChanged (only cells " +
+                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, rect, cellsRequested, cellsEverPollutable, cellsChanged (only cells " +
                 "whose state actually flipped - SetPolluted no-ops a cell already at the " +
                 "target state), totalPollutionAfter, totalPollutionPercentAfter.")]
         public static async Task<object> SetPollution(
@@ -180,7 +180,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     cellsRequested = requested,
                     cellsEverPollutable = everPollutable,

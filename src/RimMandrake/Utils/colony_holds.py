@@ -88,6 +88,7 @@ def hold(call, map_size, rect, margin, cast=()):
         h["unbound"].append({"id": "things of station %s" % (tuple(rect),), "why": "not all set forbidden: %s" % (f.get("message") or f)})
     else:
         h["forbidden"] = f.get("changed", 0)
+    h["flipped"] = f.get("flipped")         # the things the take forbade; None from an older companion that names none
     return h
 
 
@@ -98,8 +99,17 @@ def release(call, h, rect):
         r = call(SETTINGS, pawnId=p["id"], area=p["was"] or "none")
         if r.get("success") is not True or r.get("area") != p["was"]:
             lines.append("NOT RESTORED: pawn %s should be on area %r and reads %r" % (p["id"], p["was"], r.get("area")))
-    f = call(FORBID, rect="%d,%d,%d,%d" % tuple(rect), forbidden=False)
-    if f.get("success") is not True:
+    flipped = h.get("flipped")
+    if flipped is None:
+        # an older companion named no thing; allowing the whole station also allows what the colony had forbidden
+        f = call(FORBID, rect="%d,%d,%d,%d" % tuple(rect), forbidden=False)
+        lines.append("NOT RESTORED: the companion is an older build that names no thing it forbade, so every thing of "
+                     "station %s was allowed, including things forbidden before the scene" % (tuple(rect),))
+    elif flipped:
+        f = call(FORBID, rect="%d,%d,%d,%d" % tuple(rect), forbidden=False, ids=",".join(str(i) for i in flipped))
+    else:
+        f = {"success": True}
+    if f.get("success") is not True or f.get("failedVerify"):
         lines.append("NOT RESTORED: the things of station %s are still forbidden: %s" % (tuple(rect), f.get("message") or f))
     c = call(PAINT, area=h["area"], ops=ops(h["rects"]), value=False)
     if c.get("success") is not True:

@@ -104,7 +104,10 @@ def preflight(s, chains=None):
         x, z = (mm.get("sizeX") or 250) // 2, (mm.get("sizeZ") or 250) // 2
         r = s.call("jawa/cell_temperature", cell="%d,%d" % (x, z)) or {}
         temp = r.get("temperature")
-        if temp is None or not (8.0 <= float(temp) <= 38.0):
+        if temp is None or r.get("ok") is False:
+            bad.append("temperature: the map centre %d,%d gives no reading (ok false: rock, or no room there); "
+                       "the site's temperature is unmeasured: %s" % (x, z, str(r)[:140]))
+        elif not (8.0 <= float(temp) <= 38.0):
             bad.append("temperature: the map centre reads %r C; plants are dormant outside ~8-38 C, so "
                        "nothing can charge. Start a temperate quicktest map." % (temp,))
     except Exception as ex:

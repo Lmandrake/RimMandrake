@@ -941,7 +941,7 @@ namespace JawaBench.BridgeTools
                 "rect. " +
                 "⚠️ Fire SPREAD cannot be forced - Fire.TrySpread is protected. A fireSize " +
                 "above 1.0 makes spread far likelier, which is the only lever.",
-            ResultDescription = "success, cellsTried, firesStarted, firesExtinguished, cellsFailed, " +
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, cellsTried, firesStarted, firesExtinguished, cellsFailed, " +
                 "errors[] (a capped SAMPLE - cellsFailed is the true count, errorsTruncated says when it was cut).")]
         public static async Task<object> MapFire(
             IRimBridgeContext ctx,
@@ -1030,7 +1030,7 @@ namespace JawaBench.BridgeTools
                 {
                     // success = no cell failed (2026-09-09 hardening): a fully-failed batch
                     // (cellsFailed == cellsTried from real exceptions) was reporting true.
-                    success = failed == 0, action, cellsTried = tried,
+                    success = failed == 0, cellsOffMap = RectOffMap(rect, map), action, cellsTried = tried,
                     firesStarted = started, firesExtinguished = doused,
                     ignitionFrontExtinguished = ignitionFrontCleared,
                     ignitionEmbersCleared = ignitionEmbersCleared,

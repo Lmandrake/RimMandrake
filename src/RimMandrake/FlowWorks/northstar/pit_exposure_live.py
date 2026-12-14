@@ -107,14 +107,15 @@ def verdicts(res, row):
     full = [NOTCHES, NOTCHES]
     shallow = [s["hour"] for s in samples if s.get("depthA") != full or s.get("depthB") != full
                or s.get("fillA") not in (0, None) or s.get("fillB") not in (0, None)]   # a dry pit, full depth
-    unread = [s["hour"] for s in samples if None in (s.get("TA"), s.get("TB"), s.get("out"))]
+    # an unread pit water level (None) is not a dry pit: the reply that once said fillRaw now says waterDl (review 2026-12-13)
+    unread = [s["hour"] for s in samples if None in (s.get("TA"), s.get("TB"), s.get("out"), s.get("fillA"), s.get("fillB"))]
     # a sample's label is the hour asked for; the game's own hour sits a fixed zone offset from it (e.g. 5.77 for 6:00).
     # An offset that moves means a step failed or the game changed between resumes: the labels lie
     offs = [s["hour"] - fnum(s["PA"].get("hour")) for s in samples if fnum(s["PA"].get("hour")) is not None]
     drift = len(offs) < 2 or max(offs) - min(offs) > 0.1
     if not (s0 and s12) or unread or drift:
         row("PEX_A2_open_pit_tracks_noon", "UNMEASURED", "HARNESS",
-            {"why": "a sample has no temperature read" if unread or not (s0 and s12) else "sample hours drift from the game clock",
+            {"why": "a sample has no temperature or pit water read" if unread or not (s0 and s12) else "sample hours drift from the game clock",
              "hours_unread": unread[:6], "offsets": [round(o, 2) for o in offs][:16]})
     elif shallow or s12["PA"].get("exposed") != "True" or s12["PA"].get("outdoorRoom") != "True" \
             or s12["PB"].get("outdoorRoom") != "False":
@@ -465,9 +466,9 @@ def main():
         for pit, cells in (res["site"].get("pit_cells") or {}).items():
             reps = [B.call("jawa/flowworks_pit_report", x=c[0], z=c[1]) or {} for c in cells]
             ds = [r.get("depthRaw") for r in reps if r.get("depthRaw") is not None]
-            fs = [r.get("fillRaw") for r in reps if r.get("fillRaw") is not None]
+            fs = [r.get("waterDl") for r in reps if r.get("waterDl") is not None]
             s["depth" + pit] = [min(ds), max(ds)] if ds else None
-            s["fill" + pit] = max(fs) if fs else None
+            s["fill" + pit] = max(fs) if fs and len(fs) == len(reps) else None     # a cell not read leaves the pit unread
         cen = (B.call("jawa/pawn_census") or {}).get("pawns") or []
         s["colonists"] = {p.get("id"): {"mental": p.get("inMentalState"), "job": (p.get("job") or {}).get("def"),
                                         "mood": round(fnum((p.get("needs") or {}).get("mood"), -1), 2)}

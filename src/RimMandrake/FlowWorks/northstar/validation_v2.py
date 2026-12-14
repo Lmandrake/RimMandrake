@@ -2398,7 +2398,7 @@ def phase_P(L, args):
         def alive(rep, pid):        # a dead or downed pawn is not evidence about the trap: say so in the row
             pw = _pit_pawn(rep, pid)
             return "pawn %s fill %s" % ("off-cell" if pw is None else "dead" if pw.get("dead") else
-                                        "downed" if pw.get("downed") else "ok", rep.get("fillRaw"))
+                                        "downed" if pw.get("downed") else "ok", rep.get("waterDl"))
         a, wc = spawn_col("P_walk"), SCENES["P_walk"]["cells"][0]
         L.sset(S_FW, "superdeepCapturesOwnFaction", True)
         try:
@@ -3288,7 +3288,7 @@ class MockBridge(object):
                              requiredWidth=required_width(p["bs"]), captured=self.captured(p), jumper=False,
                              held=self.held(p),
                              lipCells=len(lip), lipReachable=0 if tr else len(lip), canReachMapEdge=not tr))
-        return dict(success=True, cell=dict(x=x, z=z), depthRaw=self.o.D.get(c, 0), fillRaw=self.o.F.get(c, 0),
+        return dict(success=True, cell=dict(x=x, z=z), depthRaw=self.o.D.get(c, 0), waterDl=self.o.F.get(c, 0),
                     isSuperdeep=self.d4(c), pitWidth=measured_pit_width(self.pit_cells(), c) if self.d4(c) else 0,
                     hasLadder=c in self.ladders, hasSpikes=None, room=None, pawns=rows,
                     legacyHolders=[dict(id="X", def_="RM_SuperdeepPit")] if ("pit_holder_spawned" in self.faults and self.d4(c)) else [],

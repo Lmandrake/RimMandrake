@@ -605,6 +605,8 @@ It does not survive (not promised): a pawn standing inside the station at the ta
 | Each colony pawn and animal is held; a cast pawn is not. | `every_colony_pawn_and_animal_is_held_but_not_the_cast` |
 | The station's things are set forbidden. | `the_things_of_the_station_are_set_forbidden` |
 | The close gives each pawn its own area back, and the things their state; a pawn not restored is named. | `close_gives_each_pawn_its_own_area_back_and_the_things_theirs`, `a_failed_restore_is_named` |
+| The close allows again only the things that the take forbade (the ids `jawa/set_forbidden` returns in `flipped`); a thing that was forbidden before the take stays forbidden. A companion that returns no `flipped` list is an older build: the close then allows the whole station and names that on a NOT RESTORED line. | `the_close_allows_only_what_the_take_forbade`, `an_older_companion_with_no_flipped_list_is_named` |
+| `jawa/set_forbidden` returns `flipped`, the ids of the things whose value it changed, and with `ids` acts only on those things of the rect. | `selftest_review_false_success.py` `SetForbidden` |
 | A pawn the area cannot bind is named on the receipt and is not counted held. | `a_pawn_the_area_cannot_bind_is_named_not_counted` |
 | A map that cannot be read, or a station that fills the map, holds nothing and says so by name. | `an_unreadable_map_is_could_not_look_and_makes_nothing`, `a_station_on_the_map_edge_still_leaves_a_free_area` |
 | `s.stage` on a colony station takes the hold, and the receipt line says how many pawns are held. | `the_scene_takes_the_hold_on_a_colony_station_and_the_receipt_says_so` |

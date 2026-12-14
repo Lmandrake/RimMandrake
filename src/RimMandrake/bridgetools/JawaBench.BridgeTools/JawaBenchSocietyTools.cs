@@ -621,7 +621,8 @@ namespace JawaBench.BridgeTools
                 "the parent of 'suggestedMapParent' (e.g. Orbit layer + AsteroidBasic) when none stands. Refused when the " +
                 "parent class is not a SpaceMapParent, the def is not a mineable, or a map already stands on the tile.",
             ResultDescription =
-                "success, tile, layer, mapParentDef, parentFaction, parentCreated, preciousResource, biome, biomeWas, wasAlreadyGenerated, mapSize{x,z}, mapIndex " +
+                "success (false when a finalize step threw: the map still stands, and mapId names it), message, tile, layer, mapParentDef, " +
+                "parentFaction, parentCreated, preciousResource, biome, biomeWas, wasAlreadyGenerated, mapSize{x,z}, mapIndex " +
                 "(Find.Maps position), pawnCount, thingCount, mapFinalize{failedSteps, steps[]}.")]
         public static async Task<object> WorldTileMapGenerate(
             IRimBridgeContext ctx,
@@ -860,7 +861,10 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = finalizeFailed == 0,
+                    message = finalizeFailed == 0 ? null
+                        : "The map was generated (mapId " + map.uniqueID + ") but " + finalizeFailed + " finalize step(s) threw; " +
+                          "see mapFinalize.steps. The map may draw or path stale until jawa/map_commit succeeds.",
                     tile,
                     layer = layerDef != null ? layerDef.defName : "Surface",
                     biome = map.Biome != null ? map.Biome.defName : null,

@@ -57,10 +57,32 @@ namespace JawaBench.BridgeTools
             if (b.Length != 4 || !int.TryParse(b[0].Trim(), out x) || !int.TryParse(b[1].Trim(), out z)
                 || !int.TryParse(b[2].Trim(), out w) || !int.TryParse(b[3].Trim(), out h))
             { err = "Bad rect '" + rect + "', expected 'x,z,w,h'."; return false; }
-            if (w < 1) w = 1;
-            if (h < 1) h = 1;
+            if (w < 1 || h < 1) { err = "Rect '" + rect + "' has no size: w and h must be at least 1."; return false; }
+            if (InMapArea(x, z, w, h, map) == 0)
+            { err = "Rect '" + rect + "' lies wholly outside the " + map.Size.x + "x" + map.Size.z + " map."; return false; }
+            // A rect partly off the map is clipped to the map (callers pass '0,0,250,250' to mean the whole map). Every
+            // rect tool's reply carries cellsOffMap = RectOffMap(rect, map), so a count over the clipped rect is never read
+            // as the whole request (tryrect-clips-rect-silently).
             r = new CellRect(x, z, w, h).ClipInsideMap(map);
             return true;
+        }
+
+        // Cells of x,z,w,h that lie on the map, counted without CellRect (whose Width on a rect clipped to nothing is not 0).
+        private static long InMapArea(int x, int z, int w, int h, Map map)
+        {
+            long ix = System.Math.Max(0L, System.Math.Min((long)x + w, map.Size.x) - System.Math.Max(x, 0));
+            long iz = System.Math.Max(0L, System.Math.Min((long)z + h, map.Size.z) - System.Math.Max(z, 0));
+            return ix * iz;
+        }
+
+        // Cells of the rect as the caller gave it that TryRect clipped away: 0 when the whole rect is on the map.
+        private static long RectOffMap(string rect, Map map)
+        {
+            var b = (rect ?? "").Split(',');
+            int x, z, w, h;
+            if (b.Length != 4 || !int.TryParse(b[0].Trim(), out x) || !int.TryParse(b[1].Trim(), out z)
+                || !int.TryParse(b[2].Trim(), out w) || !int.TryParse(b[3].Trim(), out h) || w < 1 || h < 1) return 0;
+            return (long)w * h - InMapArea(x, z, w, h, map);
         }
 
         // ================================================================
@@ -176,7 +198,7 @@ namespace JawaBench.BridgeTools
                 "terrain, plus whether the cell counts as substructure. The existing " +
                 "jawa/get_terrain_batch only ever reads the TOP layer, so it cannot see a " +
                 "floor laid over substructure. Read-only.",
-            ResultDescription = "success, count, cells[] with top/under/foundation/temp/base/color/isSubstructure.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, count, cells[] with top/under/foundation/temp/base/color/isSubstructure.")]
         public static async Task<object> GetTerrainLayers(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -234,7 +256,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     cellsScanned = scanned,
                     cellsMatchingFilter = matched,
                     returned = outp.Count,
@@ -259,7 +281,7 @@ namespace JawaBench.BridgeTools
                 "⚠️ SetFoundation errors if the cell already has UNDER-terrain, so cells " +
                 "with a floor over natural ground are reported as refused rather than " +
                 "silently skipped. Odyssey only. Call jawa/map_commit afterwards.",
-            ResultDescription = "success, changed, refused[], and a read-back sample.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, changed, refused[], and a read-back sample.")]
         public static async Task<object> SetSubstructureBatch(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -347,7 +369,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     action, changed,
                     cellsInRect = r.Area,
                     cellsWithNoFoundation = nothingToRemove,
@@ -371,7 +393,7 @@ namespace JawaBench.BridgeTools
                 "recolours the floor with a ColorDef. layer='removeTop' strips one layer off " +
                 "the stack (floor -> under -> foundation) with the engine's own guard. " +
                 "Call jawa/map_commit afterwards.",
-            ResultDescription = "success, changed, refused[], read-back sample.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, changed, refused[], read-back sample.")]
         public static async Task<object> SetTerrainLayer(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -493,7 +515,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, layer = L, changed, cellsInRect = r.Area,
+                    success = true, cellsOffMap = RectOffMap(rect, map), layer = L, changed, cellsInRect = r.Area,
                     refusedCount = refusedTotal,
                     refusedListTruncated = refusedTotal > refused.Count,
                     refused,
@@ -521,7 +543,7 @@ namespace JawaBench.BridgeTools
                 "'floodUnfog' reveals the contiguous room/area containing a cell the way " +
                 "walking into it would. Revealing is usually a prerequisite for " +
                 "photographing anything the colony has not visited.",
-            ResultDescription = "success, action, cellsChanged, fogged/unfogged counts after.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, action, cellsChanged, fogged/unfogged counts after.")]
         public static async Task<object> SetFog(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -592,7 +614,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, action = A,
+                    success = true, cellsOffMap = RectOffMap(rect, map), action = A,
                     cellsChanged = Math.Abs(fogged - foggedBefore),
                     foggedCellsBefore = foggedBefore,
                     foggedCellsNow = fogged, mapArea = map.Area,
@@ -608,7 +630,7 @@ namespace JawaBench.BridgeTools
                 "twins. kind='snow' or 'sand'; mode='set' writes an absolute depth 0-1, " +
                 "'add' offsets it, 'radial' piles it in a circle the way weather does. " +
                 "Sand is Odyssey-only and the gate is REPORTED, not thrown.",
-            ResultDescription = "success, kind, cellsChanged, sample depths after.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, kind, cellsChanged, sample depths after.")]
         public static async Task<object> SetWeatherBuildup(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -756,7 +778,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, kind, mode = M, cellsChanged = changed,
+                    success = true, cellsOffMap = RectOffMap(rect, map), kind, mode = M, cellsChanged = changed,
                     cellsUnchanged = unchanged,
                     refusedCount = refusedTotal,
                     refusedListTruncated = refusedTotal > refused.Count,
@@ -774,7 +796,7 @@ namespace JawaBench.BridgeTools
                 "and a count per cell over a rect. This is how a map is given an ore body " +
                 "that was never generated. Reading is free; writing is how you author what " +
                 "a site is worth mining.",
-            ResultDescription = "success, cellsChanged, sample of def+count after.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, cellsChanged, sample of def+count after.")]
         public static async Task<object> SetDeepResource(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -847,7 +869,7 @@ namespace JawaBench.BridgeTools
                 }
                 return (object)new
                 {
-                    success = true, cellsChanged = changed, cellsUnchanged = unchangedCells,
+                    success = true, cellsOffMap = RectOffMap(rect, map), cellsChanged = changed, cellsUnchanged = unchangedCells,
                     cellsInRect = r.Area,
                     problemCount = problemsTotal,
                     problemListTruncated = problemsTotal > problems.Count,
@@ -1278,7 +1300,7 @@ namespace JawaBench.BridgeTools
                 "GenSpawn.CanSpawnAt, so you get the real reason ('needs even ground', " +
                 "'would block interaction spot') instead of discovering it as a failed spawn. " +
                 "Read-only.",
-            ResultDescription = "success, cells[] each with canPlace, reason, canSpawn, occupants[].")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, cells[] each with canPlace, reason, canSpawn, occupants[].")]
         public static async Task<object> BuildCheck(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -1332,7 +1354,7 @@ namespace JawaBench.BridgeTools
                 }
                 return (object)new
                 {
-                    success = true, def = td.defName, stuff = sd != null ? sd.defName : null,
+                    success = true, cellsOffMap = RectOffMap(rect, map), def = td.defName, stuff = sd != null ? sd.defName : null,
                     acceptableCells = ok, tested = cells.Count,
                     cellsInRect = r.Area, truncated = cells.Count < r.Area,
                     godMode, cells,
@@ -1454,7 +1476,7 @@ namespace JawaBench.BridgeTools
                 "cell - see skippedWrongType in the result). " +
                 "⚠️ AddDesignation logs a red error on double-add, so this queries first.",
             ResultDescription =
-                "success, added, removed, alreadyPresent, skippedWrongType (Things in the rect "
+                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, added, removed, alreadyPresent, skippedWrongType (Things in the rect "
                 + "that are not a valid target for this DesignationDef, e.g. a plant under a "
                 + "Deconstruct rect), targetType and targetedThings (which of the two readings "
                 + "of the rect was used), problems[], totalNow.")]
@@ -1594,7 +1616,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, action = A, designation = dd.defName,
+                    success = true, cellsOffMap = RectOffMap(rect, map), action = A, designation = dd.defName,
                     added, removed, alreadyPresent = already, alreadyAbsent, skippedWrongType, claimed,
                     targetType = dd.targetType.ToString(), targetedThings = wantThings,
                     note = targetNote,
@@ -1646,7 +1668,7 @@ namespace JawaBench.BridgeTools
                 "takes loose items, filth and pawnless clutter. " +
                 "⚠️ Captures are SESSION-ONLY - they are not written to DefDatabase and do " +
                 "not survive a restart, deliberately.",
-            ResultDescription = "success, name, size, thingCount, and the captured contents summary.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, name, size, thingCount, and the captured contents summary.")]
         public static async Task<object> PrefabCapture(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -1710,7 +1732,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     name,
                     defName = pf.defName,
                     size = new { x = pf.size.x, z = pf.size.z },
@@ -1882,7 +1904,7 @@ namespace JawaBench.BridgeTools
                 "action='add' | 'clear'. Density is 0-255 per cell. " +
                 "Gas is what makes a room read as poisoned or burning without setting " +
                 "anything on fire.",
-            ResultDescription = "success, cellsChanged, and the gas type used.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, cellsChanged, and the gas type used.")]
         public static async Task<object> SetGas(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -2007,7 +2029,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, action, gasType = gt.ToString(), cellsChanged = changed,
+                    success = true, cellsOffMap = RectOffMap(rect, map), action, gasType = gt.ToString(), cellsChanged = changed,
                     cellsUnchanged = unchanged,
                     cellsInRect = r.Area,
                     refusedCount = refusedTotal,
@@ -2035,7 +2057,7 @@ namespace JawaBench.BridgeTools
                 "One zone holds ONE water-body type (Zone_Fishing.FishType reads Cells[0]); a cell " +
                 "of the other type is refused, never mixed in. Read the zone back with the fishing tool. " +
                 "📌 The 1.6 name is Area_SnowOrSandClear, renamed from Area_SnowClear.",
-            ResultDescription = "success, zones[] or areas[] with cell counts.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, zones[] or areas[] with cell counts.")]
         public static async Task<object> MapZones(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -2196,7 +2218,7 @@ namespace JawaBench.BridgeTools
                         notes.Add("ONLY " + z.Cells.Count + " of " + wanted1 + " cells were accepted - see refusedCells");
                     return (object)new
                     {
-                        success = true, action = A, created = z.label,
+                        success = true, cellsOffMap = RectOffMap(rect, map), action = A, created = z.label,
                         cells = z.Cells.Count, cellsRequested = wanted1,
                         refusedCount = wanted1 - z.Cells.Count, refusedCells,
                         notes, zones = zoneList(), ticksGame = TicksGameSafe()
@@ -2308,7 +2330,7 @@ namespace JawaBench.BridgeTools
                     }
                     return (object)new
                     {
-                        success = true, action = A, zone = z.label,
+                        success = true, cellsOffMap = RectOffMap(rect, map), action = A, zone = z.label,
                         cellsAttempted = r.Area, cellsAccepted = n,
                         zoneCellsBefore = before2, zoneCellsAfter = z.Cells.Count,
                         refusedCount = refusedTotal2,
@@ -2356,7 +2378,7 @@ namespace JawaBench.BridgeTools
                     }
                     return (object)new
                     {
-                        success = true, action = A, area = target.Label,
+                        success = true, cellsOffMap = RectOffMap(rect, map), action = A, area = target.Label,
                         cellsInRect = r.Area, cellsChanged = n, cellsAlreadySet = alreadyThatValue,
                         trueCount = target.TrueCount, ticksGame = TicksGameSafe(),
                     };

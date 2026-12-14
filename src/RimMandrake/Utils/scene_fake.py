@@ -185,7 +185,7 @@ class FakeGame(object):
                 self.areas[a["pawnId"]] = None if a["area"] in ("none", "clear") else a["area"]
             return {"success": True, "area": self.areas.get(a["pawnId"])}
         if tool == "jawa/set_forbidden":
-            return {"success": True, "changed": 1}
+            return {"success": True, "changed": 1, "flipped": [1]}
         if tool == "jawa/list_pawns":
             return {"success": True, "pawns": [dict(p) for p in self.pawns_on.get(a.get("rect"), [])]}
         if tool == "jawa/pawn_force_incapacitate":

@@ -158,7 +158,7 @@ namespace JawaBench.BridgeTools
                 "tool reports what it PUSHED, not an internal trace of what resolved. A symbol " +
                 "with no matching RuleDef resolver logs a Warning and does nothing, silently - " +
                 "not a failure this tool can detect from outside BaseGen's own log.",
-            ResultDescription = "success, symbol, rect, note (the silent-no-resolver caveat, always present).")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, symbol, rect, note (the silent-no-resolver caveat, always present).")]
         public static async Task<object> RunBaseGenSymbol(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -190,7 +190,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     symbol = symbol.Trim(),
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     note = "A symbol with no matching RuleDef resolver logs a Warning and does " +

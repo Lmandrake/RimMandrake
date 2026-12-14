@@ -395,6 +395,8 @@ def compound_failure(t):
             if _live(t):
                 for nm, (cx, cz) in (("A", (ax + 5, az + 5)), ("B", (bx + 5, bz + 5))):
                     tmp = _ok(t.bridge_call("jawa/cell_temperature", cell="%d,%d" % (cx, cz)), "cell_temperature")
+                    if tmp.get("temperature") is None:
+                        _fail("UNMEASURED: room %s has no temperature reading at %d,%d: %r" % (nm, cx, cz, tmp))
                     if float(tmp.get("temperature")) < 70.0:
                         _fail("room %s is at %.1f C, the suit's extreme-heat threshold is 70: the heat hazard is "
                               "not active" % (nm, float(tmp.get("temperature"))))

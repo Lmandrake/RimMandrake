@@ -23,6 +23,8 @@ class Game:
         self.pawns = {p["id"]: dict(p, area=p.get("area")) for p in pawns}
         self.areas, self.forbid = {}, {}
         self.refuse_area = set()
+        self.things = {"101": False, "102": False, "103": True}     # 103 was forbidden by the colony before the scene
+        self.older_companion = False                                 # an older build returns no `flipped`
 
     def __call__(self, tool, **a):
         if tool == C.LIST_PAWNS:
@@ -47,7 +49,15 @@ class Game:
             return {"success": True, "area": p["area"]}
         if tool == C.FORBID:
             self.forbid[a["rect"]] = a["forbidden"]
-            return {"success": True, "changed": 3}
+            ids = a.get("ids")
+            pick = [i for i in self.things if ids is None or i in ids.split(",")]
+            flipped = [i for i in pick if self.things[i] != a["forbidden"]]
+            for i in pick:
+                self.things[i] = a["forbidden"]
+            r = {"success": True, "changed": len(pick), "failedVerify": 0}
+            if not self.older_companion:
+                r["flipped"] = flipped
+            return r
         raise AssertionError(tool)
 
 
@@ -102,6 +112,24 @@ def the_things_of_the_station_are_set_forbidden():
     g = Game(PAWNS)
     h = hold(g)
     assert g.forbid == {"20,20,10,8": True} and h["forbidden"] == 3, (g.forbid, h)
+
+
+def the_close_allows_only_what_the_take_forbade():
+    g = Game(PAWNS)
+    h = hold(g)
+    assert g.things == {"101": True, "102": True, "103": True}, g.things
+    lines = C.release(g, h, RECT)
+    assert lines == [], lines
+    assert g.things == {"101": False, "102": False, "103": True}, "a thing the colony had forbidden was allowed: %s" % g.things
+
+
+def an_older_companion_with_no_flipped_list_is_named():
+    g = Game(PAWNS)
+    g.older_companion = True
+    h = hold(g)
+    lines = C.release(g, h, RECT)
+    assert len(lines) == 1 and lines[0].startswith("NOT RESTORED") and "older" in lines[0], lines
+    assert g.things == {"101": False, "102": False, "103": False}, g.things
 
 
 def a_pawn_the_area_cannot_bind_is_named_not_counted():

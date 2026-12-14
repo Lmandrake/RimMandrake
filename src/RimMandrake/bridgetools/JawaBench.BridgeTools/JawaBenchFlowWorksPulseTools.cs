@@ -432,7 +432,7 @@ namespace JawaBench.BridgeTools
                 "Building_OpenPit (must be empty after the retirement). Also the map's descent " +
                 "counter and the last descents (pawn@cell tick fall damage).",
             ResultDescription =
-                "success, cell, mapId, depthRaw, fillRaw, isSuperdeep, pitWidth, hasLadder, hasSpikes " +
+                "success, cell, mapId, depthRaw, waterDl (the cell's water in decilitres; 0 is dry), isSuperdeep, pitWidth, hasLadder, hasSpikes " +
                 "(null: no spikes def yet), room{id, role, isPrisonCell, cellCount, touchesMapEdge}, " +
                 "pawns[{id, def, spawned, dead, downed, faction, bodySize, requiredWidth, captured, " +
                 "jumper, held, lipCells, lipReachable, canReachMapEdge}], legacyHolders[{id, def, type}], " +

@@ -79,7 +79,7 @@ namespace JawaBench.BridgeTools
                 "use jawa/set_terrain_layer for that. Destructive default is OFF: dryRun " +
                 "defaults true and only reports what would be destroyed.",
             ResultDescription =
-                "success, dryRun, rect, roofedCellsBefore, destroyedCount, destroyed[] " +
+                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, dryRun, rect, roofedCellsBefore, destroyedCount, destroyed[] " +
                 "(thingId, def, label, category) - populated in both modes.")]
         public static async Task<object> ClearArea(
             IRimBridgeContext ctx,
@@ -109,14 +109,14 @@ namespace JawaBench.BridgeTools
                 }
 
                 if (dryRun)
-                    return new { success = true, dryRun = true, rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height }, roofedCellsBefore = roofedBefore, destroyedCount = toDestroy.Count, destroyed = toDestroy, ticksGame = TicksGameSafe() };
+                    return new { success = true, cellsOffMap = RectOffMap(rect, map), dryRun = true, rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height }, roofedCellsBefore = roofedBefore, destroyedCount = toDestroy.Count, destroyed = toDestroy, ticksGame = TicksGameSafe() };
 
                 try { GenDebug.ClearArea(r, map); }
                 catch (Exception e) { return Fail("GenDebug.ClearArea threw " + e.GetType().Name + ": " + e.Message, new { destroyed = toDestroy }); }
 
                 return new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     dryRun = false,
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     roofedCellsBefore = roofedBefore,
@@ -140,7 +140,7 @@ namespace JawaBench.BridgeTools
                 "def.CanSpawnAt(cell, rot, map) check (Verse/GenSpawn.cs) - so this tool spawns " +
                 "cell-by-cell itself instead of delegating to GenDebug.SpawnArea, and " +
                 "cellsFilled counts only cells whose Spawn() actually returned a spawned Thing.",
-            ResultDescription = "success, rect, thingDef, cellsRequested, cellsFilled, failed[] (x, z, reason).")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, rect, thingDef, cellsRequested, cellsFilled, failed[] (x, z, reason).")]
         public static async Task<object> SpawnFillArea(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -173,7 +173,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     thingDef = def.defName,
                     cellsRequested = r.Area,
@@ -192,7 +192,7 @@ namespace JawaBench.BridgeTools
                 "RoofConstructed/WoodPlankFloor: GenDebug.ClearArea the rect first, then wall " +
                 "every edge cell (one random non-corner edge cell becomes a door instead), " +
                 "then roof + floor every interior cell. Player-faction walls and door.",
-            ResultDescription = "success, rect, wallDef, floorDef, doorAt, cellsWalled, cellsFloored.")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, rect, wallDef, floorDef, doorAt, cellsWalled, cellsFloored.")]
         public static async Task<object> MakeEmptyRoom(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -255,7 +255,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     wallDef = wDef.defName,
                     floorDef = fDef.defName,

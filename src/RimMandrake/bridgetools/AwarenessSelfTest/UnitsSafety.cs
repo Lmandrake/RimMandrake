@@ -92,6 +92,19 @@ namespace JawaBench.BridgeTools
             check(denied > 0 && denied < tools.Count / 5, "campaign_denies_a_small_set", denied + " of " + tools.Count);
             check(tools.All(t => S.Allowed(t, S.Test)), "test_profile_allows_every_tool");
             check(S.Allowed(S.HandshakeTool, S.Campaign), "handshake_is_always_allowed");
+            // campaign-per-operation-gate-untested (Bridge review 2026-12-13): each per-operation CAMPAIGN refusal of
+            // Allowed() refuses its one writing operation and lets its read through; a 'return true' on any case goes red.
+            foreach (var (tool, deniedOp, allowedOp) in new[]
+            {
+                ("jawa/rand_trace", "arm", "read"), ("jawa/job_trace", "arm", "read"), ("jawa/mod_settings_fields", "set", "read"),
+                ("jawa/alloc_probe", "calibrate", "read"), ("jawa/log_autoopen_suppress", "testerror", "get"),
+                ("jawa/render_state", "set", "read"),
+            })
+            {
+                check(!S.Allowed(tool, S.Campaign, deniedOp), "campaign_refuses_" + tool.Substring(5) + "_" + deniedOp, tool + " " + deniedOp + " allowed in CAMPAIGN");
+                check(S.Allowed(tool, S.Campaign, allowedOp), "campaign_allows_" + tool.Substring(5) + "_" + allowedOp, tool + " " + allowedOp + " refused in CAMPAIGN");
+                check(S.Allowed(tool, S.Test, deniedOp), "test_allows_" + tool.Substring(5) + "_" + deniedOp, tool + " " + deniedOp + " refused in TEST");
+            }
             check(S.Allowed("jawa/some_new_authoring_tool", S.Campaign), "unlisted_tool_stays_available_in_campaign");
             check(S.RefusalText("jawa/static_call", "no profile file").Contains("companion_profile.json") && S.RefusalText("jawa/static_call", "x").Contains("debug-invoke"),
                   "refusal_names_family_and_how_to_enable", S.RefusalText("jawa/static_call", "x"));

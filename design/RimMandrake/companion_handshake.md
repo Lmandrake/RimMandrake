@@ -59,6 +59,10 @@ slowdown it explains. The real verdict needs the C0-C5 restart protocol
 - A tool that is not listed stays available. The unit test (`UnitsSafety.cs`) checks three things against the
   real source census: every listed name exists, the user's must-stay authoring tools are allowed, and the
   must-be-off tools are refused.
+- Six tools are refused per operation, not whole: `rand_trace` (all but `read` and `off`), `job_trace` (`arm`),
+  `mod_settings_fields` (all but `read`), `alloc_probe` (`calibrate`), `log_autoopen_suppress` (`testerror`) and
+  `render_state` (all but `read`). `UnitsSafety.cs` checks each refused operation, each allowed read, and that the test
+  profile allows both (`campaign_refuses_<tool>_<op>`, `campaign_allows_<tool>_<op>`, `test_allows_<tool>_<op>`).
 - `jawa/awareness action=arm` in campaign installs nothing that writes: disk rows were cut 2026-11-25, and the
   `GeneratePawn` hook stays off.
 - A new game was loaded from no save, so it is **test** with no file. A loaded save is **test** when the file says test

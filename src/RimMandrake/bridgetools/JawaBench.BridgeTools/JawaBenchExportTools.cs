@@ -43,7 +43,7 @@ namespace JawaBench.BridgeTools
                 "Terrain layers and floor colour are a separate read - the five-layer " +
                 "terrain tool covers those.",
             ResultDescription =
-                "success, count, truncated flag, things[] rows as described.")]
+                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, count, truncated flag, things[] rows as described.")]
         public static async Task<object> ExportThings(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -83,7 +83,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true,
+                    success = true, cellsOffMap = RectOffMap(rect, map),
                     rect = new { r.minX, minZ = r.minZ, width = r.Width, height = r.Height },
                     count = rows.Count,
                     truncated,

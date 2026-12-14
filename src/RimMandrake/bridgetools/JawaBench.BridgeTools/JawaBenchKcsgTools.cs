@@ -116,7 +116,7 @@ namespace JawaBench.BridgeTools
                 "layoutType='symbol': places ONE SymbolDef at 'point' (building, item, pawn " +
                 "spawner, whatever that symbol resolves to). Refuses by name if KCSG is not " +
                 "loaded (VanillaExpandedFramework's core mod) rather than a null-reference.",
-            ResultDescription = "success, layoutType, defName, at (rect or point), and for " +
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, layoutType, defName, at (rect or point), and for " +
                 "layoutType='structure' also requested (the rect you asked for). On any " +
                 "refusal or a throw inside KCSG: success=false plus a message naming it.")]
         public static async Task<object> KcsgPlace(
@@ -198,7 +198,7 @@ namespace JawaBench.BridgeTools
                     }
                     catch (Exception e) { return Fail("KCSG generation threw " + e.GetType().Name + ": " + (e.InnerException?.Message ?? e.Message)); }
 
-                    return new { success = true, layoutType = "structure", defName = layoutDef.defName, at = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height }, requested, ticksGame = TicksGameSafe() };
+                    return new { success = true, cellsOffMap = RectOffMap(rect, map), layoutType = "structure", defName = layoutDef.defName, at = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height }, requested, ticksGame = TicksGameSafe() };
                 }
 
                 if (lt == "settlement")
@@ -236,7 +236,7 @@ namespace JawaBench.BridgeTools
                     }
                     catch (Exception e) { return Fail("SettlementGenUtils.Generate threw " + e.GetType().Name + ": " + (e.InnerException?.Message ?? e.Message)); }
 
-                    return new { success = true, layoutType = "settlement", defName = sld.defName, at = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height }, ticksGame = TicksGameSafe() };
+                    return new { success = true, cellsOffMap = RectOffMap(rect, map), layoutType = "settlement", defName = sld.defName, at = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height }, ticksGame = TicksGameSafe() };
                 }
 
                 if (lt == "tiled")
