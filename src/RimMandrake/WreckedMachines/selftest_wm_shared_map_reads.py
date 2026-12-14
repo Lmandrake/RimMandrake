@@ -16,6 +16,7 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   installs_own_wreck   the ground-repair chain orders the install of its own carried wreck on a shared map
   race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
   both_at_stage        each repair is cancelled once, at its own stage, in the order the stages came
+  scene_cancels_both   the repair scene itself sends the cancel orders at those stages
   never_names_level    a stage never seen raises UNMEASURED naming the wreck, its last line and its level
   cell_from_crate      with no cell among the sampled generators, the security crate is read up to CELL_PASSES passes and a
                        pass that gives the cell adds it; a crate that never gives it adds nothing
@@ -28,6 +29,7 @@ import os
 import sys
 import tempfile
 from contextlib import contextmanager
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,6 +104,48 @@ def ground_repair_install(mod):
     return [args['thing'] for tool, args in game.calls if tool == 'jawa/install_blueprint']
 
 
+class CancellationScene(Fake):
+    session = object()
+
+    def __init__(self, timeline):
+        super().__init__(timeline)
+        self.cancelled = []
+        self._current = SimpleNamespace(detail="")
+
+    @contextmanager
+    def component(self, name):
+        yield
+
+    def phase(self, wid):
+        if any(target == wid for target, _, _ in self.cancelled):
+            return ("none", "", "Wrecked")
+        return super().phase(wid)
+
+    def bridge_call(self, tool, **args):
+        if tool == "rimworld/execute_gizmo":
+            wid = args["gizmoId"]
+            self.cancelled.append((wid, self.tick, self.phase(wid)[0]))
+            return {"success": True}
+        if tool == "jawa/list_pawns":
+            return {"success": True, "pawns": []}
+        return super().bridge_call(tool, **args)
+
+
+def scene_cancellation(mod, timeline):
+    game = CancellationScene(timeline)
+    wrecks = iter(("w0", "w1", "w2", "control"))
+    with patch.multiple(mod, _start=lambda *a: {}, _finish_first=lambda *a: None,
+                        _ground_wreck=lambda *a, **kw: next(wrecks), _items=lambda *a: None,
+                        _colonist=lambda *a: "Pawn", _give_repair=lambda *a: None,
+                        _gizmos=lambda t, wid: [("Cancel repair", False, "", wid)]):
+        try:
+            mod.scene_repair_cancelled(game)
+        except mod.ExpectationFailed as exc:
+            return False, str(exc)
+    expected = [("w0", 0, "ordered"), ("w2", 500, "working"), ("w1", 3000, "delivering")]
+    return game.cancelled == expected, "ordered %s" % game.cancelled
+
+
 def checks(mod):
     """[(name, ok, reading)] of every case against the module `mod`."""
     out = []
@@ -132,6 +176,9 @@ def checks(mod):
     out.append(("race_caught", ("w2", 500, "working") in cancelled, "cancelled %s, raised %s" % (cancelled, err)))
     out.append(("both_at_stage", [c[0] for c in cancelled] == ["w2", "w1"] and cancelled[1][1] == 3000,
                 "cancelled %s" % cancelled))
+
+    ok, reading = scene_cancellation(mod, dict(timeline, control=[(3500, "none", "", "Kludged")]))
+    out.append(("scene_cancels_both", ok, reading))
 
     t = Fake({"w9": [(0, "delivering", "", "Wrecked")]})
     try:
@@ -185,6 +232,10 @@ PLANTS = [
     ("repair_needs_ground delegates to a map-wide lookup",
      '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
      '                mini = next((r_.get("id") for r_ in _counted_forms(t) if "Wrecked" in str(r_)), None)'),
+    ("the scene watches its repairs sequentially",
+     '            _cancel_at_stages(t, (("delivered", st["w"][1]), ("working", st["w"][2])), cancel)',
+     '            _cancel_at_stages(t, (("delivered", st["w"][1]),), cancel)\n'
+     '            _cancel_at_stages(t, (("working", st["w"][2]),), cancel)'),
     ("only the first awaited repair is watched", "        for want, wid in list(left):", "        for want, wid in list(left)[:1]:"),
     ("a cancelled repair stays awaited", "                left.remove((want, wid))\n", ""),
     ("the never-seen message drops the level", "last %s, level %s", "last %s%.0s"),
@@ -218,6 +269,8 @@ def main():
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
         if label == "repair_needs_ground delegates to a map-wide lookup" and red != ["installs_own_wreck"]:
+            red = []
+        if label == "the scene watches its repairs sequentially" and red != ["scene_cancels_both"]:
             red = []
         print("%s  plant %-42s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1

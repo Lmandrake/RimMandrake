@@ -125,9 +125,15 @@ class TwentyLines(FakeRange):
 
 def _cells_of(tool, args):
     """The cells a staging write names: build_batch/spawn_batch ops 'def:x,z[,...]', set_terrain_batch ops 'x,z',
-    spawn_pawn x/z."""
+    spawn_pawn x/z and the opposite corners of each destroy_batch rectangle."""
     if tool == "jawa/spawn_pawn" and "x" in args:
         return [(int(args["x"]), int(args["z"]))]
+    if tool == "jawa/destroy_batch":
+        corners = []
+        for rect in args["rects"].split(";"):
+            x, z, width, height = map(int, rect.split(","))
+            corners.extend(((x, z), (x + width - 1, z + height - 1)))
+        return corners
     if tool in ("jawa/build_batch", "jawa/spawn_batch", "jawa/set_terrain_batch"):
         out = []
         for op in str(args.get("ops") or "").split(";"):
@@ -142,7 +148,7 @@ def test_every_staged_write_lies_in_its_sub_bay():
     """sc_three_looks_rows laid its twenty rows six cells apart from a 68-cell sub-bay: the rows reached 90 cells past
     its anchor, into another run's sub-bay, and RM_WM_NeutroamineSynthesizer_Kludged did not stand at (390,220) after
     its build (rehearsal 2026-12-12). Every placing write of a staged run names cells inside its own sub-bay."""
-    bad, wrote = [], set()
+    bad, wrote, cleared = [], set(), set()
     for name in RS.SCENES:
         session = TwentyLines()
         bay = _bay(name)
@@ -156,10 +162,13 @@ def test_every_staged_write_lies_in_its_sub_bay():
                           if not (sx <= c[0] < sx + sw and sz <= c[1] < sz + sh)})
             if any(_cells_of(r["tool"], r["args"]) for r in row["record"] if r["tool"] == "jawa/build_batch"):
                 wrote.add(run)
+            if any(r["tool"] == "jawa/destroy_batch" for r in row["record"]):
+                cleared.add(run)
             if out:
                 bad.append("%s/%s (side %d) writes outside its sub-bay at anchor offsets %s..%s"
                            % (name, run, sw, out[0], out[-1]))
     assert not bad, bad
+    assert "sc_three_looks_rows" in cleared, "the art row clear was never exercised"
     # The fake game answers enough for these runs to build; a run that stops before its builds is not read by this test.
     blind = {"sc_three_looks_rows", "sc_cell_and_emanator", "sc_marks_agree", "sc_every_machine_onboarded",
              "sc_carry_wreck_home"} - wrote
