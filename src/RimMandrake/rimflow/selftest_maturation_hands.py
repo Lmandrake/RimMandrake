@@ -1121,6 +1121,59 @@ def conductor_acts_main():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def lane_and_resume_main():
+    """Three programs' launches that read as hand runs on 2026-12-13 (five open hand acts, one day):
+    a Gemini whole job of a direct line that the Workshop lane sent (state.json codex_lane.items.<ID>.unit; ExplosiveKnockback
+    and Pyrelands visit 2), a run that stop_resume.py started after an account switch killed its predecessor (the new
+    record's resumed_from; DirectSun), and the rm-attempt-<id> marker of a remote launch beside its real unit
+    (LeaningScrub counted once as the marker and once as the run)."""
+    if MH is None:
+        ok(False, "lane_and_resume: maturation_hands.py exists")
+        return
+    root = tempfile.mkdtemp(prefix="mat_hands_lane_resume_")
+    was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
+    was_ld = os.environ.get("RM_LIST_DISPATCH_DIR")
+    os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(root, "state")
+    os.environ["RM_LIST_DISPATCH_DIR"] = os.path.join(root, "ld")
+    try:
+        os.makedirs(os.environ["RM_LIST_DISPATCH_DIR"])
+        with open(os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json"), "w") as f:
+            json.dump({"items": {"I1": {"attempts": [{"unit": "rm-detached-lane-claude"}]}},
+                       "codex_lane": {"items": {
+                           "I2": {"unit": "rm-gemini-job-direct", "direct": True, "state": "whole_returned"},
+                           "I3": {"unit": "rm-gemini-job-nondirect", "direct": False, "state": "whole_returned"},
+                           "I4": {"unit": None, "direct": True, "state": "queued"}}}}, f)
+        units = MH.lane_units()
+        ok(units is not None and "rm-detached-lane-claude" in units, "lane 1: a lane attempt is still the lane's run", units)
+        ok(units is not None and "rm-gemini-job-direct" in units,
+           "lane 2: the unit of a direct line's whole job that the lane sent is the lane's run", units)
+        ok(units is not None and "rm-gemini-job-nondirect" not in units and None not in units,
+           "lane 3: a whole job with no direct line, and a send with no unit yet, are not read as the lane's", units)
+        MD.sdir()
+        os.makedirs(os.path.join(root, "design", "concepts", "F", "version"))
+        item = "RIMMANDRAKE_DRIVE_F_IN_GAME_VISIT_TWO"
+        recs = {"rm-detached-resumed": {"resumed_from": "rm-detached-killed"},
+                "rm-detached-hand": {"resumed_from": None, "continued_from": None},
+                "rm-attempt-abc123": {"pending_receipt": True}}
+        st = {"hands": {"since": NOW - 3600, "last_tick": NOW - 60, "fold_at": NOW - 10}, "mods": {"F": {}}}
+        runs = ["rm-detached-resumed", "rm-detached-hand", "rm-attempt-abc123", "rm-gemini-job-direct"]
+        facts = {"F": {"runs_seen": [{"unit": u, "item": item, "at": NOW - 600, "end": NOW - 60} for u in runs]}}
+        MH.observe(root, dict(CFG, advancing=["F"]), st, facts, NOW, {"needs_conductor": []},
+                   {"events": lambda: [], "known": lambda: {item}, "record": recs.get})
+        ids = {a["id"] for a in MH.read_acts()}
+        ok("run-rm-detached-resumed" not in ids, "resume 1: a run stop_resume.py started (resumed_from) is no hand run", ids)
+        ok("run-rm-detached-hand" in ids, "resume 2: a run with no parent and no resume is a hand run", ids)
+        ok("run-rm-attempt-abc123" not in ids, "attempt 1: a remote launch's rm-attempt marker is no run", ids)
+        ok("run-rm-gemini-job-direct" not in ids, "lane 4: collect records no hand run for the lane's whole job", ids)
+    finally:
+        for k, v in (("RM_MATURATION_DISPATCH_DIR", was), ("RM_LIST_DISPATCH_DIR", was_ld)):
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def cli_main():
     result = subprocess.run([sys.executable, __file__, "--only", "his-walk"], capture_output=True, text=True)
     ok(result.returncode != 0 and "his-walk" in result.stderr and "all PASS" not in result.stdout,
@@ -1131,7 +1184,7 @@ def cli_main():
 SECTIONS = (("stalled", stalled_main), ("stop", stop_main), ("retry", retry_main), ("refund", refund_main), ("briefs", briefs_main),
             ("acts", acts_main), ("chores", chores_main), ("false_hands", false_hands_main),
             ("road_back", road_back_main), ("fold_later", fold_later_main), ("reclass", reclass_main),
-            ("continued", continued_main), ("his_walk", his_walk_main),
+            ("continued", continued_main), ("lane_and_resume", lane_and_resume_main), ("his_walk", his_walk_main),
             ("clock", clock_main), ("conductor_acts", conductor_acts_main), ("cli", cli_main))
 
 if __name__ == "__main__":
