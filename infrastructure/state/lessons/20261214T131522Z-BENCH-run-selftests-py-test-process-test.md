@@ -1,0 +1,2 @@
+run_selftests.py is a test process (test_process.under_test matches its argv), so every settings read inside it, the control store included, returns the frozen fixture: machine_load_per_core read 1.0 there while the store held 1.25 (2026-12-14). Read a live setting in the parent (nightly_scope.run) and hand it down in the environment.
+item: RIMMANDRAKE_THE_NIGHTLY_SELFTEST_SWEEP_NO_LONGER_HOLDS_MODS
