@@ -39,12 +39,13 @@ class FakeBridge:
     """In-memory RimBridge fake for walk_build.py: records every call and returns plausible answers."""
 
     def __init__(self, *, biome="RM_Pyrelands", natural_charred_walls=6, fire_after=True,
-                 paint_ok=True, save_ok=True):
+                 paint_ok=True, save_ok=True, refuse_ash_sign=False):
         self.biome = biome
         self.natural_charred_walls = natural_charred_walls
         self.fire_after = fire_after
         self.paint_ok = paint_ok
         self.save_ok = save_ok
+        self.refuse_ash_sign = refuse_ash_sign
         self.calls = []
         self.spawned_pawns = []
         self.placed_signs = []
@@ -97,8 +98,13 @@ class FakeBridge:
         if tool == "jawa/review_sign":
             if kw.get("action") == "place":
                 ops = [ln for ln in str(kw.get("ops") or "").split("\n") if ln.strip()]
+                refused = []
+                if self.refuse_ash_sign:
+                    ash_sign = next(op for op in ops if op.startswith("110|69|SIGN 7 "))
+                    ops.remove(ash_sign)
+                    refused.append(ash_sign + " -> could not place")
                 self.placed_signs = ops
-                return {"success": True, "placed": ops, "refused": [], "count": len(ops)}
+                return {"success": not refused, "placed": ops, "refused": refused, "count": len(ops)}
             return {"success": True}
         if tool == "jawa/storyteller_swap":
             return {"success": True, "after": {"storytellerDef": kw.get("storytellerDef"),
@@ -203,10 +209,25 @@ def t_walk_build_refuses_broken_states():
             shutil.rmtree(d)
 
 
+def t_walk_build_does_not_save_with_refused_station_sign():
+    WB = _import_walk_build()
+    fb = FakeBridge(refuse_ash_sign=True)
+    with tempfile.TemporaryDirectory() as out:
+        err = None
+        try:
+            WB.build(fb, out, prepare_map=_fake_prepare_map(fb), record_look=False)
+        except WB.Refused as e:
+            err = str(e)
+        check("refuses_missing_ash_station_sign_before_save",
+              err is not None and "SIGN 7" in err and not fb.saved,
+              "refusal=%r saved=%r" % (err, fb.saved))
+
+
 def main():
     for t in (t_pyrelands_walk_config_needs_no_preexisting_save,
               t_walk_build_stages_all_stations_untuned_on_fake_bridge,
-              t_walk_build_refuses_broken_states):
+              t_walk_build_refuses_broken_states,
+              t_walk_build_does_not_save_with_refused_station_sign):
         try:
             t()
         except Exception as e:  # noqa: BLE001

@@ -342,6 +342,9 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
     pr = RM.place_signs(session, signs)
     rec["signs_placed"] = len(pr.get("placed") or [])
     rec["signs_refused"] = pr.get("refused") or []
+    if rec["signs_refused"] or rec["signs_placed"] < len(signs):
+        raise Refused("placed %d of %d walk signs: %s"
+                      % (rec["signs_placed"], len(signs), rec["signs_refused"]))
 
     # Clean hostiles, unfog every station, pause, and save.
     _call(session, "jawa/incident_queue_clear")
