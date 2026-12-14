@@ -1,0 +1,3302 @@
+{
+"A1.1": {
+"n": 1,
+"tile": "t00_x14_z15_c07_x18_z21.png",
+"cells": [
+18,
+21,
+4,
+3
+],
+"what": "Across the one-cell channel, the L-shelf's east wall (left, x about 772-805) shows a light brown face band, but the stair block's west wall (right, at the black line near x 958) has no face band, only a dark shadow, although both are the same 2 m drop to the same floor."
+},
+"A1.2": {
+"n": 1,
+"tile": "t00_x14_z15_c04_x18_z18.png",
+"cells": [
+18,
+18,
+4,
+3
+],
+"what": "At the stair block's south-west corner (x about 915-958, y about 395-460), a light pointed foot wedge sticks out below the corner with no matching face band above it, unlike the L-shelf's continuous face and foot just to its left."
+},
+"A1.3": {
+"n": 1,
+"tile": "t03_x14_z24_c07_x18_z30.png",
+"cells": [
+18,
+30,
+4,
+3
+],
+"what": "At the moat's east wall (upper half, left of the vertical black line at x about 765), Doug's higher floor shows no light face band on the moat side, only shadow, while the moat's west rim wall and the other walls show a light face band."
+},
+"A1.4": {
+"n": 1,
+"tile": "t02_x38_z15_c03_x38_z18.png",
+"cells": [
+38,
+18,
+4,
+3
+],
+"what": "In the wet half, the same channel shows a brown face on both walls (x about 390-408 and 555-575), so the stair block's west wall is drawn in the east half but missing in the dry west half."
+},
+"A1.5": {
+"n": 1,
+"tile": "t05_x38_z24_c06_x38_z30.png",
+"cells": [
+38,
+30,
+4,
+3
+],
+"what": "Raised blocks in the water end differently at the waterline: at top left, the island's wall stub is cut square with its foot drowned, but at top right, the pillar's wall still shows a brown bevelled foot tapering to a point above the water sheet."
+},
+"A1.6": {
+"n": 1,
+"tile": "t08_x38_z33_c01_x42_z33.png",
+"cells": [
+42,
+33,
+4,
+3
+],
+"what": "Both lower corners of the pillar in the water show brown bevelled feet sitting on the waterline, the corners that should be drowned under the water sheet the way they are on the island next to it."
+},
+"A1.7": {
+"n": 1,
+"tile": "t05_x38_z24_c04_x42_z27.png",
+"cells": [
+42,
+27,
+4,
+3
+],
+"what": "The ridge's south end has the same wall height above water as the island, but its two lower corners show brown bevelled feet above the water where the island's corners are square and drowned."
+},
+"A1.8": {
+"n": 1,
+"tile": "t10_x26_z42_c05_x34_z45.png",
+"cells": [
+34,
+45,
+4,
+3
+],
+"what": "At each outside corner where a raised step's lip turns (left at x190 and right at x960, just below y580), a small dark pointed wedge hangs below the corner, past the black line, instead of ending flush."
+},
+"A1.9": {
+"n": 1,
+"tile": "t11_x38_z42_c04_x42_z45.png",
+"cells": [
+42,
+45,
+4,
+3
+],
+"what": "Mel's 6 m pit (lower right) is a bright blue while the shallower 4 m step above it is a dark navy, so in the wet half deeper water looks lighter, the opposite of the dry half's 'deeper is darker'."
+},
+"A1.10": {
+"n": 1,
+"tile": "t09_x14_z42_c06_x14_z48.png",
+"cells": [
+14,
+48,
+4,
+2
+],
+"what": "The outer pit edge (top and left) is a bare black line with no light lip band, while every inner step edge in the same picture has a grey-white lip band beside its black line."
+},
+"B1.1": {
+"n": 1,
+"tile": "t00_x14_z15_c04_x18_z18.png",
+"cells": [
+18,
+18,
+4,
+3
+],
+"what": "Across the one-cell channel the two 2 m blocks have mismatched side walls: the left block's east face is a light strip with a light foot, but the right block's west face is only a dark shadow band, with a lone light diagonal foot wedge at its bottom (around x 920-958, y 400-460) that has no face strip above it."
+},
+"B1.2": {
+"n": 1,
+"tile": "t02_x38_z15_c03_x38_z18.png",
+"cells": [
+38,
+18,
+4,
+3
+],
+"what": "Below the waterline at the south-east corners of the two raised blocks (under the brown face strips at x\u2248385-410 and x\u2248770-795), a faint paler pointed tail shows through the water down to about y 460, the very tail the fix says is gone."
+},
+"B1.3": {
+"n": 1,
+"tile": "t02_x38_z15_c04_x42_z18.png",
+"cells": [
+42,
+18,
+4,
+3
+],
+"what": "In the wet half the deeper water (the 6 m stair floor above the line at y 380) is drawn brighter and lighter blue than the shallow water over the 4 m floor below it, so the depth reads backwards compared with the dry half, where deeper means darker."
+},
+"B1.4": {
+"n": 1,
+"tile": "t07_x26_z33_c02_x34_z33.png",
+"cells": [
+34,
+33,
+4,
+3
+],
+"what": "Matvei's island ends its side and south faces in square, flat corners at the waterline, while the pillar, ridge and peninsula all have chamfered corners, and a faint pale wedge shows through the water under each bottom corner of the island (bottom left and bottom right of the brown block)."
+},
+"B1.5": {
+"n": 1,
+"tile": "t08_x38_z33_c06_x38_z39.png",
+"cells": [
+38,
+39,
+4,
+3
+],
+"what": "At the middle of the picture where the two north step floors meet the water, the left floor's south face stops at the black line while its side strip between the floors stops above it, so a small square of water shows in the corner where the two faces should join."
+},
+"B1.6": {
+"n": 1,
+"tile": "t06_x14_z33_c06_x14_z39.png",
+"cells": [
+14,
+39,
+4,
+3
+],
+"what": "On the left, the brown rim wall face bends outward in a smooth curve (around y\u2248580-680) where the floor below it changes depth, so it looks like a wavy smear instead of a clean step or mitred corner."
+},
+"B1.7": {
+"n": 1,
+"tile": "t11_x38_z42_c03_x38_z45.png",
+"cells": [
+38,
+45,
+4,
+3
+],
+"what": "At each step's outer bottom corner (here at x195 and x960 just below the y578 line) a small pale pointed tail pokes down past the end of the black edge line onto the floor below."
+},
+"B1.8": {
+"n": 1,
+"tile": "t10_x26_z42_c07_x30_z48.png",
+"cells": [
+30,
+48,
+4,
+2
+],
+"what": "The pit rim and the ground divider edges (black lines at x380 and x578 and along the top) have no pale lip band, while the step edge beside them (x945-960) has the pale lip plus black line, so same-kind pit edges are drawn two different ways."
+},
+"B1.9": {
+"n": 1,
+"tile": "t11_x38_z42_c04_x42_z45.png",
+"cells": [
+42,
+45,
+4,
+3
+],
+"what": "In the wet half the deeper 6 m water (lower right) is a brighter blue than the shallow water over the 3.5 m step above it, which is dark navy. That reverses the dry half's deeper-is-darker shading, so the higher floor can't be read from the picture."
+},
+"C1.1": {
+"n": 1,
+"tile": "t00_x14_z15_c04_x18_z18.png",
+"cells": [
+18,
+18,
+4,
+3
+],
+"what": "In the channel at the right-middle of the picture, the two walls are the same 2 m drop but do not match: the left wall (L-shelf) shows a lit tan band, while the right wall (staircase block, just left of its black line) shows only a dark shadow and no band. The same thing shows in t00_c07 and t03_c01."
+},
+"C1.2": {
+"n": 1,
+"tile": "t03_x14_z24_c07_x18_z30.png",
+"cells": [
+18,
+30,
+4,
+3
+],
+"what": "The higher top-right floor's west face, just left of the vertical black line in the top half, is only a dark shadow with no tan wall band, while the ridge's west face nearby has a lit tan band."
+},
+"C1.3": {
+"n": 1,
+"tile": "t02_x38_z15_c04_x42_z18.png",
+"cells": [
+42,
+18,
+4,
+3
+],
+"what": "Across the middle of the picture, the black edge line between the flooded 6 m and 4 m floors is drawn crisp on top of the water, while the grey lip just below it is dimmed under the water, so the line looks painted on the water surface."
+},
+"C1.4": {
+"n": 1,
+"tile": "t07_x26_z33_c02_x34_z33.png",
+"cells": [
+34,
+33,
+4,
+3
+],
+"what": "The flooded island under Matvei ends square at the waterline, while the pillar, ridge and peninsula nearby end in bevelled corners. A faint pale tab shows through the water below each of its two bottom corners (lower left at x\u2248152-190 and lower right at x\u2248765-805, y\u2248652-695), like two loose stubs hanging under the block."
+},
+"C1.5": {
+"n": 1,
+"tile": "t11_x38_z42_c04_x42_z45.png",
+"cells": [
+42,
+45,
+4,
+3
+],
+"what": "The deep 6 m water of Mel's pit (bottom right) is a brighter, lighter blue than the shallow water over the drowned steps above it (dark navy), so depth reads backwards and the deeper floor looks higher."
+},
+"C1.6": {
+"n": 1,
+"tile": "t11_x38_z42_c04_x42_z45.png",
+"cells": [
+42,
+45,
+4,
+3
+],
+"what": "Under the water the edges' light lip bands are tinted blue, but their black lines (the vertical at the right and the horizontal across the middle) are crisp pure black on top of the water sheet, as if pasted over the water."
+},
+"C1.7": {
+"n": 1,
+"tile": "t09_x14_z42_c03_x14_z45.png",
+"cells": [
+14,
+45,
+4,
+3
+],
+"what": "The west rim edge at the left is a bare black line with no light lip band, while the inner step edge across the middle has a light lip band on its higher side, so edges of the same pit are drawn two ways."
+},
+"C1.8": {
+"n": 1,
+"tile": "t10_x26_z42_c05_x34_z45.png",
+"cells": [
+34,
+45,
+4,
+3
+],
+"what": "Below the outside corners of both raised blocks (at the left and right ends of the horizontal lip lines, about y590), a small pointed wedge hangs down into the lower floor where no edge continues."
+},
+"A2.1": {
+"n": 2,
+"tile": "t00_x56_z18_c00_x56_z18.png",
+"cells": [
+56,
+18,
+3,
+3
+],
+"what": "The pit wall shows only as a faint shade band along the top and right edges, while the left and bottom edges have no wall or shade at all, so the hole looks lopsided and hardly has any depth."
+},
+"A2.2": {
+"n": 2,
+"tile": "t00_x56_z18_c00_x56_z18.png",
+"cells": [
+56,
+18,
+3,
+3
+],
+"what": "The colonist in the centre of the pit is drawn whole and at full size with no part hidden behind the near rim, so she does not look like she is standing lower, down in a 0.5 m hole."
+},
+"B2.1": {
+"n": 2,
+"tile": "t00_x56_z18_c00_x56_z18.png",
+"cells": [
+56,
+18,
+3,
+3
+],
+"what": "The 0.5 m pit shows no readable wall: there is only a very faint darker strip inside the top and left edges, so the hole looks like a flat darker square inside a black outline, not a sunken pit."
+},
+"B2.2": {
+"n": 2,
+"tile": "t00_x56_z18_c00_x56_z18.png",
+"cells": [
+56,
+18,
+3,
+3
+],
+"what": "The colonist in the centre of the pit is drawn whole and at full height, with nothing hidden by a pit wall, so she does not look like she is standing low inside a hole."
+},
+"B2.3": {
+"n": 2,
+"tile": "t00_x56_z18_c00_x56_z18.png",
+"cells": [
+56,
+18,
+3,
+3
+],
+"what": "Just inside the black line on the right and bottom sides there is a faint narrow band of a different shade that does not match the shading on the top and left, so the pit's inner shading is uneven."
+},
+"C2.1": {
+"n": 2,
+"tile": "t00_x56_z18_c00_x56_z18.png",
+"cells": [
+56,
+18,
+3,
+3
+],
+"what": "The pit's side walls don't match: there's a clearly darker strip inside the right (east) edge, but the left (west) edge has almost none, so the 0.5 m wall looks lopsided instead of even all the way round."
+},
+"A3.1": {
+"n": 3,
+"tile": "t00_x61_z18_c00_x61_z18.png",
+"cells": [
+61,
+18,
+3,
+3
+],
+"what": "The inside wall strip along the right (east) edge of the pit is a paler tan than the shaded strip on the left (west) edge, so the two side walls do not match."
+},
+"A3.2": {
+"n": 3,
+"tile": "t00_x61_z18_c00_x61_z18.png",
+"cells": [
+61,
+18,
+3,
+3
+],
+"what": "At the top corners, especially the top-right, the side wall strips run straight up through the dark north wall band to the black edge, so a stray vertical stripe crosses the band instead of the walls meeting at a clean corner."
+},
+"C3.1": {
+"n": 3,
+"tile": "t00_x61_z18_c00_x61_z18.png",
+"cells": [
+61,
+18,
+3,
+3
+],
+"what": "In the bottom-right corner, outside the pit, there is a smooth pale beige blob with no outline that doesn't match the soil texture or any base-game item, so it reads as a stray painted blob."
+},
+"B4.1": {
+"n": 4,
+"tile": "t00_x66_z18_c00_x66_z18.png",
+"cells": [
+66,
+18,
+3,
+3
+],
+"what": "The pit's two side walls don't match: the left strip is clearly lighter than the right, and the top-left corner has a diagonal seam that the top-right corner doesn't have, so the hole looks lopsided."
+},
+"C4.1": {
+"n": 4,
+"tile": "t00_x66_z18_c00_x66_z18.png",
+"cells": [
+66,
+18,
+3,
+3
+],
+"what": "The pit's two back corners do not match: the top-left corner where the north and west walls meet has a diagonal mitre line, but the top-right corner appears to be a plain square joint where the east wall strip simply starts below the north band."
+},
+"A5.1": {
+"n": 5,
+"tile": "t00_x71_z18_c00_x71_z18.png",
+"cells": [
+71,
+18,
+3,
+3
+],
+"what": "The pit walls don't match from left to right: the top-left corner has a diagonal bevel seam and a lit west wall, but the top-right corner has no seam and the east wall is only a dark smear, so the hole looks lopsided."
+},
+"B5.1": {
+"n": 5,
+"tile": "t00_x71_z18_c00_x71_z18.png",
+"cells": [
+71,
+18,
+3,
+3
+],
+"what": "The pit's side walls don't match: the left wall is a lit soil strip meeting the top wall at a sharp diagonal corner seam, while the right wall is only a blurred dark shadow with no corner seam at the top right, so the pit looks lopsided."
+},
+"C5.1": {
+"n": 5,
+"tile": "t00_x71_z18_c00_x71_z18.png",
+"cells": [
+71,
+18,
+3,
+3
+],
+"what": "The pit walls don't match each other: the west wall is a lit strip mitred into the north wall at the top-left corner, but the east side has no wall strip, only a dark shade, and the top-right corner has no mitre, so the pit looks lopsided."
+},
+"C5.2": {
+"n": 5,
+"tile": "t00_x71_z18_c00_x71_z18.png",
+"cells": [
+71,
+18,
+3,
+3
+],
+"what": "At the bottom-left corner of the pit, the west wall strip ends in a small uneven step where it meets the bottom black line, instead of stopping cleanly."
+},
+"A6.1": {
+"n": 6,
+"tile": "t00_x76_z18_c00_x76_z18.png",
+"cells": [
+76,
+18,
+3,
+3
+],
+"what": "The pit's top-left corner has a diagonal seam between the north and west walls, but the top-right corner has none. The north wall runs straight into the east wall there, so the two back corners are drawn differently."
+},
+"A6.2": {
+"n": 6,
+"tile": "t00_x76_z18_c00_x76_z18.png",
+"cells": [
+76,
+18,
+3,
+3
+],
+"what": "The west wall strip is pale and streaky, while the east wall strip is a flat darker brown, so the two side walls of the same pit don't match."
+},
+"A6.3": {
+"n": 6,
+"tile": "t00_x76_z18_c00_x76_z18.png",
+"cells": [
+76,
+18,
+3,
+3
+],
+"what": "The colonist in the middle of the dark pit floor is drawn at full brightness with no shade on him, so he looks pasted on top of the hole instead of standing low inside a 4 m pit."
+},
+"B6.1": {
+"n": 6,
+"tile": "t00_x76_z18_c00_x76_z18.png",
+"cells": [
+76,
+18,
+3,
+3
+],
+"what": "The pit's top-left corner has a diagonal mitre where the far wall meets the left wall, but the top-right corner has none: the far wall runs flat over the right wall, and the right wall is darker than the left. The two sides of the same pit don't match."
+},
+"C6.1": {
+"n": 6,
+"tile": "t00_x76_z18_c00_x76_z18.png",
+"cells": [
+76,
+18,
+3,
+3
+],
+"what": "The pit's two top corners are drawn differently: at top left the west wall meets the north wall in a diagonal mitre, but at top right the east wall just starts square under the north wall's flat end with no bevel, and the east wall's shade doesn't match the west wall's, so the walls look mismatched and lopsided."
+},
+"A7.1": {
+"n": 7,
+"tile": "t00_x81_z18_c00_x81_z18.png",
+"cells": [
+81,
+18,
+3,
+3
+],
+"what": "The pit's two back corners don't match: the top-left corner has a diagonal mitre seam where the left wall meets the top wall, but at the top-right the top wall just runs across above the right wall with no seam, so the right wall looks unfinished or pasted on."
+},
+"B7.1": {
+"n": 7,
+"tile": "t00_x81_z18_c00_x81_z18.png",
+"cells": [
+81,
+18,
+3,
+3
+],
+"what": "At the top-left corner the west wall meets the north wall with a diagonal mitre seam, but at the top-right corner the east wall just runs into the north wall with no seam, so the two corners of the pit don't match."
+},
+"B7.2": {
+"n": 7,
+"tile": "t00_x81_z18_c00_x81_z18.png",
+"cells": [
+81,
+18,
+3,
+3
+],
+"what": "The colonist in the centre of the pit has a light-blue body squeezed into a thin column, much narrower than the head, so the pawn looks squashed sideways."
+},
+"C7.1": {
+"n": 7,
+"tile": "t00_x81_z18_c00_x81_z18.png",
+"cells": [
+81,
+18,
+3,
+3
+],
+"what": "The pit's walls do not match each other. The top-left corner has a diagonal mitre seam and a lighter left wall, but at the top-right corner the top wall just runs on into a right wall of the same shade with no seam, so the hole looks lopsided."
+},
+"A8.1": {
+"n": 8,
+"tile": "t00_x56_z26_c00_x56_z26.png",
+"cells": [
+56,
+26,
+4,
+3
+],
+"what": "The LOOK line says the colonist is 'her', but the colonist on the left of the picture is a bearded man named Stomp, so what the station shows does not match its own description."
+},
+"B8.1": {
+"n": 8,
+"tile": "t00_x56_z26_c00_x56_z26.png",
+"cells": [
+56,
+26,
+4,
+3
+],
+"what": "A long, straight, hard-edged dark band runs diagonally from under the colonist Stomp down to the left edge of the picture, like a long cast shadow that nothing on the map explains, rather than the small soft shadow the base game draws under a standing pawn."
+},
+"C8.1": {
+"n": 8,
+"tile": "t00_x56_z26_c00_x56_z26.png",
+"cells": [
+56,
+26,
+4,
+3
+],
+"what": "The LOOK line describes the colonist as 'her', but the pawn in the left middle of the tile has a full beard and reads as male, so the scene does not match the LOOK line."
+},
+"A26.1": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "The knob at the top of the gate post sticks up past the canal's black top edge onto the dirt outside the canal."
+},
+"A26.2": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "The canal is outlined by a plain solid black rectangle stroke, which looks like a debug or placeholder box rather than real canal banks."
+},
+"A26.3": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "Inside the blue water on the left, a lighter strip along the top and at the west end shows the dry bed's inner rectangle through the water, so the water looks like a see-through overlay rather than filling the canal."
+},
+"B26.1": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "The whole canal is boxed in by a thick, pure black rectangular outline that looks like a debug or selection frame, not a canal bank."
+},
+"B26.2": {
+"n": 26,
+"tile": "t00_x14_z58_c02_x14_z61.png",
+"cells": [
+14,
+61,
+4,
+2
+],
+"what": "The top of the sluice post (centre bottom of the picture) has a small dark knob that sticks up past the canal's top edge onto the ground above."
+},
+"B26.3": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "The water half has a light band along its inner top and left edges while the dry half has a dark shadow band, so the two halves of the same canal are shaded differently."
+},
+"B26.4": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "Darker soil patches with hard, cell-aligned rectangular edges sit above and below the canal, which looks like a stray overlay rather than natural ground."
+},
+"C26.1": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "The whole canal is framed by a thick, plain pure-black rectangle with no bank art, so it looks like a placeholder or debug box rather than the edge of a canal."
+},
+"C26.2": {
+"n": 26,
+"tile": "t00_x14_z58_c00_x14_z58.png",
+"cells": [
+14,
+58,
+4,
+3
+],
+"what": "The knob on top of the wooden gate post sticks up through the canal's black top outline, past the edge it should stop at (top middle of the picture)."
+},
+"A27.1": {
+"n": 27,
+"tile": "t00_x21_z58_c00_x21_z58.png",
+"cells": [
+21,
+58,
+4,
+3
+],
+"what": "The south end of the dry channel (bottom of the canal) has no bevel band across it: the light side strips just run into the black outline. The water's north end has a bevelled band with angled corners, so the two ends of the same canal look finished differently."
+},
+"B27.1": {
+"n": 27,
+"tile": "t00_x21_z58_c00_x21_z58.png",
+"cells": [
+21,
+58,
+4,
+3
+],
+"what": "At the bottom of the dry trench, the light edge strips and the dark floor stop flat against the black outline with no end rim, while the north end of the water channel has a bevelled rim across its end, so the south end of the canal looks cut off instead of finished."
+},
+"A28.1": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The north piece of the sluice gate sticks up past the canal's north edge onto the dry dirt, over the black outline, instead of sitting inside the canal."
+},
+"A28.2": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The gate is two separate pieces that don't match: a carved post at the top and a plain stub at the bottom, with open water between them and no panel or frame across the channel."
+},
+"A28.3": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The canal is drawn as a flat blue box with a thick black outline and a lighter strip with a hard seam along its north inside edge, so it looks like a placeholder rectangle, not water in a dug channel."
+},
+"A28.4": {
+"n": 28,
+"tile": "t00_x28_z58_c02_x28_z61.png",
+"cells": [
+28,
+61,
+4,
+2
+],
+"what": "Square, cell-aligned darker and lighter patches with hard straight edges sit on the dirt right next to the canal and look like a stray overlay box."
+},
+"B28.1": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The gate's upper wooden post sticks up past the canal's black top edge onto the dry dirt (top centre of the picture), while the lower block stays inside the canal, so the gate overhangs the canal on one side only."
+},
+"B28.2": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The canal is drawn as a flat blue rectangle with a thick hard black outline and square ends, so it looks like a placeholder box laid on the dirt instead of water set into the ground."
+},
+"C28.1": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The north gate post sticks up about a third of a cell past the canal's black north edge onto the dirt, drawn over the outline. The south block ends inside the water at the south edge, so the gate looks lopsided and its two ends meet the canal differently."
+},
+"C28.2": {
+"n": 28,
+"tile": "t00_x28_z58_c00_x28_z58.png",
+"cells": [
+28,
+58,
+4,
+3
+],
+"what": "The two gate pieces at the centre of the canal don't match: a detailed carved post at the north and a plain wooden block at the south, as if one is a placeholder."
+},
+"A31.1": {
+"n": 31,
+"tile": "t01_x56_z61_c08_x64_z67.png",
+"cells": [
+64,
+67,
+4,
+3
+],
+"what": "Small, thin orange slivers like tiny stray planks or posts sit on the bare east shore just outside the moat edge (left edge of the picture, near the top and middle; also in t02_x56_z70_c02_x64_z70.png). They look like leftover landing pieces, which goes against the TEST NOW line."
+},
+"A31.2": {
+"n": 31,
+"tile": "t00_x56_z52_c04_x60_z55.png",
+"cells": [
+60,
+55,
+4,
+3
+],
+"what": "The dark bed of the drain channel is narrower than the cut through the pit rim below it and ends in a stray pale grey line (top centre), so the channel does not run cleanly into the pit."
+},
+"A31.3": {
+"n": 31,
+"tile": "t01_x56_z61_c06_x56_z67.png",
+"cells": [
+56,
+67,
+4,
+3
+],
+"what": "The winch rope runs straight into the side of the lower drawbridge post partway down with no fitting, while the other ropes tie to the post caps (upper right)."
+},
+"A31.4": {
+"n": 31,
+"tile": "t02_x56_z70_c00_x56_z70.png",
+"cells": [
+56,
+70,
+4,
+3
+],
+"what": "The upper drawbridge post is a pale strip with grey bands and no grain, unlike the grained, iron-capped post stacked right below it (right edge)."
+},
+"A31.5": {
+"n": 31,
+"tile": "t00_x56_z52_c05_x64_z55.png",
+"cells": [
+64,
+55,
+4,
+3
+],
+"what": "At the pit's NE corner the north and east rim strips meet with no bevel seam (upper left), unlike the mitred NW corner in t00_x56_z52_c03_x56_z55.png."
+},
+"B31.1": {
+"n": 31,
+"tile": "t02_x56_z70_c01_x60_z70.png",
+"cells": [
+60,
+70,
+4,
+3
+],
+"what": "Small upright orange slivers stand loose on the dirt just east of the moat's east edge (right side of the picture, and again at the bottom right), attached to nothing. They look like stray bits or edge-on loose pieces of the drawbridge, and TEST NOW says those should be gone."
+},
+"B31.2": {
+"n": 31,
+"tile": "t00_x56_z52_c07_x60_z58.png",
+"cells": [
+60,
+58,
+4,
+3
+],
+"what": "Below the sluice gate, the dry channel's dark floor is narrower than the water strip above the gate and ends in a thin light-grey line. The cut through the pit rim beneath it is a wider dark block, so the channel does not run cleanly into the drain pit."
+},
+"B31.3": {
+"n": 31,
+"tile": "t02_x56_z70_c01_x60_z70.png",
+"cells": [
+60,
+70,
+4,
+3
+],
+"what": "The drawbridge's hinge-side post line on the left is made of two unlike pieces: a pale, grainless column with grey straps sits on a darker grained post with iron brackets. The south end has the bracketed post and the north end only a small cap, so it looks pasted together."
+},
+"C31.1": {
+"n": 31,
+"tile": "t01_x56_z61_c08_x64_z67.png",
+"cells": [
+64,
+67,
+4,
+3
+],
+"what": "Small thin orange-and-dark slivers float on bare dirt just east of the moat's east lip (top-left of the picture, and again in t02_x56_z70_c01/c02), connected to nothing. They look like loose leftover bridge bits on the far shore."
+},
+"C31.2": {
+"n": 31,
+"tile": "t00_x56_z52_c07_x60_z58.png",
+"cells": [
+60,
+58,
+4,
+3
+],
+"what": "Below the sluice gate, the drain channel is a narrow dark slot ending in a stray light-grey bar, which then meets a wider dark block with notched corners cut into the pit lip (bottom centre). The slot and the block do not match in width and do not join as one channel."
+},
+"C31.3": {
+"n": 31,
+"tile": "t00_x56_z52_c05_x64_z55.png",
+"cells": [
+64,
+55,
+4,
+3
+],
+"what": "The top-right corner of the drain pit's lip is square with no bevel, while the top-left corner (t00_x56_z52_c03) has a slanted bevel. The moat's north corners (t02_x56_z70_c07 vs c08) differ in the same way, so the rim corners don't match each other."
+},
+"A60.1": {
+"n": 60,
+"tile": "t00_x14_z159_c00_x14_z159.png",
+"cells": [
+14,
+159,
+4,
+3
+],
+"what": "The tower mast at the left end (and the matching one at the right end) is clean pale white/ivory lattice, which does not match the rusty brown chains and rusty green deck it holds up in this Scrapper look."
+},
+"A60.2": {
+"n": 60,
+"tile": "t00_x14_z159_c01_x18_z159.png",
+"cells": [
+18,
+159,
+2,
+3
+],
+"what": "The anchor block at the right end (and the one at the left end) is a plain clean grey box with an X brace and no rust or wear, so it looks pasted on next to the rusty Scrapper bridge."
+},
+"B60.1": {
+"n": 60,
+"tile": "t00_x14_z159_c00_x14_z159.png",
+"cells": [
+14,
+159,
+4,
+3
+],
+"what": "The left pylon (and the matching right one) is a clean off-white post and the anchor box under it is a clean grey block with no rust. Next to the rusted green Scrapper deck and rust-brown chains, they look pasted in from a different look."
+},
+"B60.2": {
+"n": 60,
+"tile": "t00_x14_z159_c00_x14_z159.png",
+"cells": [
+14,
+159,
+4,
+3
+],
+"what": "A hard, even black line is drawn as a full rectangle around the pit, including a straight line across the dirt under the pit's bottom edge. It reads as a debug or placeholder outline, not part of the pit art."
+},
+"C60.1": {
+"n": 60,
+"tile": "t00_x14_z159_c00_x14_z159.png",
+"cells": [
+14,
+159,
+4,
+3
+],
+"what": "The pylon at the left end is a thin, clean white lattice strip. It is pale and smooth against the rust-brown chains and rusted green deck, so it looks pasted on rather than part of a Scrapper bridge, and the right pylon is the same."
+},
+"C60.2": {
+"n": 60,
+"tile": "t00_x14_z159_c01_x18_z159.png",
+"cells": [
+18,
+159,
+2,
+3
+],
+"what": "The anchor box at the right end is a plain flat grey square with an X drawn on it. It has none of the rust or scrap texture of the deck, so it reads as a placeholder box, and the left anchor box is the same."
+},
+"C60.3": {
+"n": 60,
+"tile": "t00_x14_z159_c00_x14_z159.png",
+"cells": [
+14,
+159,
+4,
+3
+],
+"what": "A hard thin black rectangle outlines the whole pit, including vertical lines down past the deck end plates, so it looks like a stray drawn frame rather than a pit edge."
+},
+"A61.1": {
+"n": 61,
+"tile": "t00_x22_z159_c01_x26_z159.png",
+"cells": [
+26,
+159,
+2,
+3
+],
+"what": "At the right end of the deck (x\u2248378), one grey hanger rod runs straight from the far cable at the top, across the whole deck, to the near railing. It is far longer than all the other hangers, which stop at their own railing, and the left end has nothing like it, so it looks like a stray line."
+},
+"B61.1": {
+"n": 61,
+"tile": "t00_x22_z159_c00_x22_z159.png",
+"cells": [
+22,
+159,
+4,
+3
+],
+"what": "The pit is drawn as a flat dark square inside a thin, plain black rectangular outline that runs all around it (x about 385 to 1148, y about 195 to 765), so it looks like a placeholder box, not a 4 m pit."
+},
+"B61.2": {
+"n": 61,
+"tile": "t00_x22_z159_c00_x22_z159.png",
+"cells": [
+22,
+159,
+4,
+3
+],
+"what": "The backstays running from the left tower tops down to the anchor block's corners are thin, smooth plain lines, clearly thinner and a different texture from the twisted rope main cables they continue from at the tower top."
+},
+"B61.3": {
+"n": 61,
+"tile": "t00_x22_z159_c01_x26_z159.png",
+"cells": [
+26,
+159,
+2,
+3
+],
+"what": "The upper backstay ends at the block's top corner (about x 555, y 388) beside the small anchor plate instead of joining it, and the left block shows the same gap."
+},
+"B61.4": {
+"n": 61,
+"tile": "t00_x22_z159_c01_x26_z159.png",
+"cells": [
+26,
+159,
+2,
+3
+],
+"what": "At the right end of the deck (about x 375), a hanger rod looks like it runs from the upper cable past the far railing and on down across the deck to the near railing; the left end has no matching rod."
+},
+"C61.1": {
+"n": 61,
+"tile": "t00_x22_z159_c00_x22_z159.png",
+"cells": [
+22,
+159,
+4,
+3
+],
+"what": "At the left tower tops, both main cables suddenly change from thick twisted rope to thin plain dark lines as they run down to the anchor block, so each backstay does not match the cable it continues (the right side in the other tile has the same fault)."
+},
+"C61.2": {
+"n": 61,
+"tile": "t00_x22_z159_c01_x26_z159.png",
+"cells": [
+26,
+159,
+2,
+3
+],
+"what": "The thin backstay lines end on the outer corners of the right anchor block without one clear matching anchor fitting; the upper one meets a small plate but the lower one just stops at the block corner, and on the left neither has a fitting."
+},
+"C61.3": {
+"n": 61,
+"tile": "t00_x22_z159_c00_x22_z159.png",
+"cells": [
+22,
+159,
+4,
+3
+],
+"what": "The pit is framed by a hard, thin black rectangle outline drawn over the dirt and running under the bridge ends, which looks like a debug or placeholder frame rather than a terrain edge."
+},
+"A62.1": {
+"n": 62,
+"tile": "t00_x30_z159_c00_x30_z159.png",
+"cells": [
+30,
+159,
+4,
+3
+],
+"what": "The near suspension cable passes behind Santana's head and neck (it goes into her hair on the left and comes out at her chin on the right), but the near railing on the same side is drawn in front of her, so she looks like she is standing in front of the near cable and behind the near rail at once."
+},
+"B62.1": {
+"n": 62,
+"tile": "t00_x30_z159_c00_x30_z159.png",
+"cells": [
+30,
+159,
+4,
+3
+],
+"what": "The near (lower) cable goes behind Santana: it disappears across her face and neck and shows again on both sides, while the near railing covers her legs, so the two near-side parts are drawn at different depths."
+},
+"B62.2": {
+"n": 62,
+"tile": "t00_x30_z159_c00_x30_z159.png",
+"cells": [
+30,
+159,
+4,
+3
+],
+"what": "Below the near railing under Santana, a strip of her black outline and dark shape shows past the railing's lower edge, so the railing does not fully cover her legs."
+},
+"C62.1": {
+"n": 62,
+"tile": "t00_x30_z159_c00_x30_z159.png",
+"cells": [
+30,
+159,
+4,
+3
+],
+"what": "The vertical hanger rods from the far (top) cable do not stop at the far railing: they run down through the whole mesh walkway to the near railing, so they look like bars cutting across the deck."
+},
+"C62.2": {
+"n": 62,
+"tile": "t00_x30_z159_c00_x30_z159.png",
+"cells": [
+30,
+159,
+4,
+3
+],
+"what": "The near suspension cable sags from mid-pylon down onto the middle of the walkway, cutting across the colonist's neck and chest, and it has no hangers, so it seems to float across the deck instead of holding up the near railing."
+},
+"A63.1": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "The vertical hangers drop from the upper (far) cable straight across the white deck and walkway down to the near railing, crossing over the lower cable, instead of ending at the far deck edge; the lower (near) cable has no hangers of its own."
+},
+"A63.2": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "A faint pale diagonal wedge is painted on the deck just left of the colonist's body, a stray shade that the rest of the deck surface does not have."
+},
+"A63.3": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "Mal's body is drawn whole down to the near railing, which only touches her feet, so the near railing does not visibly cover her legs as the TEST NOW line says it should."
+},
+"B63.1": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "The vertical hanger lines do not stop at a railing: they run straight across the whole white deck and over both cyan strips, so the walking surface looks scored with lines."
+},
+"B63.2": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "A hard thin black rectangle is drawn around the pit and stands well clear of the dark pit at the top and sides, so it looks like a debug or selection box rather than part of the pit."
+},
+"B63.3": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "A stray pale grey diagonal wedge is painted on the deck just left of Mal, above the lower cyan strip, and nothing like it appears anywhere else on the deck."
+},
+"B63.4": {
+"n": 63,
+"tile": "t00_x38_z159_c01_x42_z159.png",
+"cells": [
+42,
+159,
+2,
+3
+],
+"what": "On each abutment the upper anchor cable ends at the slab's outer corner, beside the small anchor square, while the lower cable ends at its fitting, so the two anchors join the slab in different ways."
+},
+"C63.1": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "The vertical cyan hanger lines run from the upper main cable straight down across the whole white deck to the near railing, so they are drawn over the walking surface instead of ending at the deck edges, and they pass through the lower main cable without joining it."
+},
+"C63.2": {
+"n": 63,
+"tile": "t00_x38_z159_c00_x38_z159.png",
+"cells": [
+38,
+159,
+4,
+3
+],
+"what": "A thin solid black rectangle frames the pit from above the deck to below the pit floor, like a stray debug outline."
+},
+"C63.3": {
+"n": 63,
+"tile": "t00_x38_z159_c01_x42_z159.png",
+"cells": [
+42,
+159,
+2,
+3
+],
+"what": "The pit's wall shading does not match on both sides: the top-left corner has a slanted light wall (c00) but the top-right corner is a plain square, and the bottom edge has no wall at all."
+},
+"A64.1": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "The landing pad at the south end is clean, smooth grey steel with a blue-grey frame and cream posts, so it looks pasted on from another look and does not match the rusty green Scrapper deck it joins."
+},
+"A64.2": {
+"n": 64,
+"tile": "t00_x52_z164_c01_x52_z167.png",
+"cells": [
+52,
+167,
+3,
+3
+],
+"what": "At the top of the picture, both rusty chain railings run past the north edge of the grey landing and stop in mid-air over the dirt, not tied to any post."
+},
+"A64.3": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "Both chains hang down over the sides of the south landing's frame and end loose beside its feet, drawn over the landing instead of ending at a fitting."
+},
+"A64.4": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "Cream-white railing bars stand on both sides of the landing right next to the rusty chains, a different material and colour from the Scrapper railing."
+},
+"B64.1": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "The south landing pad is a clean light grey box with cross-bracing, so it does not match the rusty green Scrapper deck it is attached to and looks pasted on."
+},
+"B64.2": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "At the bottom of the bridge, both rusty chain railings run past the end of the landing pad and hang loose over the dirt with no anchor."
+},
+"B64.3": {
+"n": 64,
+"tile": "t00_x52_z164_c01_x52_z167.png",
+"cells": [
+52,
+167,
+3,
+3
+],
+"what": "At the top of the bridge, both chain railings start above the north landing pad and float over bare dirt with nothing holding them."
+},
+"B64.4": {
+"n": 64,
+"tile": "t00_x52_z164_c01_x52_z167.png",
+"cells": [
+52,
+167,
+3,
+3
+],
+"what": "Thin white rail pieces show from under the rusty chains along both sides of the landing pad, a different colour from the chains they sit under."
+},
+"C64.1": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "The south landing pad is a plain, clean light-grey box with thin X bracing that matches none of the rusty green Scrapper deck it joins, so it looks pasted on from another look."
+},
+"C64.2": {
+"n": 64,
+"tile": "t00_x52_z164_c01_x52_z167.png",
+"cells": [
+52,
+167,
+3,
+3
+],
+"what": "Thin cream-white railing bars show along both sides of the north grey landing pad, beside and under the rusty chains, in a colour and material that differ from the chain railings."
+},
+"C64.3": {
+"n": 64,
+"tile": "t00_x52_z164_c00_x52_z164.png",
+"cells": [
+52,
+164,
+3,
+3
+],
+"what": "The rusty side chains run past the end of the south landing pad onto the dirt and end hanging loose without reaching any post or anchor; the north chains do the same above their pad."
+},
+"A65.1": {
+"n": 65,
+"tile": "t00_x57_z164_c01_x57_z167.png",
+"cells": [
+57,
+167,
+3,
+3
+],
+"what": "At the north end, the two dark braided railing cables stick out about half a cell past the top edge of the pale landing and end in bare dirt with no anchor."
+},
+"A65.2": {
+"n": 65,
+"tile": "t00_x57_z164_c00_x57_z164.png",
+"cells": [
+57,
+164,
+3,
+3
+],
+"what": "The end landings are pale grey concrete with light blue-grey X-truss and thin pale rails, which does not match the dark diamond-plate Industrial deck, and their pale rails run side by side with the dark braided cables as a second, mismatched railing."
+},
+"B65.1": {
+"n": 65,
+"tile": "t00_x57_z164_c01_x57_z167.png",
+"cells": [
+57,
+167,
+3,
+3
+],
+"what": "At the north end the two dark side cables carry on past the landing pad's top edge and its anchor feet and end loose on the bare dirt under the sign, while at the south end they stop neatly at the anchor feet."
+},
+"B65.2": {
+"n": 65,
+"tile": "t00_x57_z164_c00_x57_z164.png",
+"cells": [
+57,
+164,
+3,
+3
+],
+"what": "The landing pad at the end of the bridge is a pale smooth concrete-grey slab with silver railings, a different colour, texture and railing type from the dark diamond-plate deck and dark cable railings it joins, so it looks pasted on rather than part of the steel bridge."
+},
+"C65.1": {
+"n": 65,
+"tile": "t00_x57_z164_c00_x57_z164.png",
+"cells": [
+57,
+164,
+3,
+3
+],
+"what": "The south landing pad is a pale grey-white slab with silver tube railings that look pasted onto the end of the dark industrial steel bridge and don't match its deck or its cable railing."
+},
+"C65.2": {
+"n": 65,
+"tile": "t00_x57_z164_c00_x57_z164.png",
+"cells": [
+57,
+164,
+3,
+3
+],
+"what": "At the south pit edge the dark cable ropes run on past the bridge and slant across the pale landing, next to the silver tube railings, so two different railings overlap at the joint."
+},
+"C65.3": {
+"n": 65,
+"tile": "t00_x57_z164_c01_x57_z167.png",
+"cells": [
+57,
+167,
+3,
+3
+],
+"what": "At the north end the dark cable ropes stick up past the pale landing slab and end in mid-air, beside the mismatched silver tube railings, instead of ending at the bridge."
+},
+"A66.1": {
+"n": 66,
+"tile": "t00_x62_z164_c01_x62_z167.png",
+"cells": [
+62,
+167,
+3,
+3
+],
+"what": "At the north landing, both railings stick out past the plate's north edge onto bare dirt and end in mid-air with no feet, while the south landing's railings stop at the plate's edge on small feet."
+},
+"B66.1": {
+"n": 66,
+"tile": "t00_x62_z164_c01_x62_z167.png",
+"cells": [
+62,
+167,
+3,
+3
+],
+"what": "At the top of the picture, both railing posts stick out about half a cell north past the north landing plate over bare dirt and end in bare tips. At the south end (other tile) the railings stop at the landing edge on square foot plates, so the two ends of the bridge do not match."
+},
+"B66.2": {
+"n": 66,
+"tile": "t00_x62_z164_c00_x62_z164.png",
+"cells": [
+62,
+164,
+3,
+3
+],
+"what": "The pit's south wall has no lighter sloped rim: the dark floor runs straight up to the black outline at the bottom of the pit. The north and west walls show a sloped band, so the pit edges look unlike each other."
+},
+"C66.1": {
+"n": 66,
+"tile": "t00_x62_z164_c01_x62_z167.png",
+"cells": [
+62,
+167,
+3,
+3
+],
+"what": "At the north end the two side railing cables run past the landing's north edge and posts for about half a cell into the dirt, ending in loose tips by the sign. At the south end (t00_x62_z164_c00_x62_z164.png) they stop neatly at the landing corners."
+},
+"A67.1": {
+"n": 67,
+"tile": "t00_x67_z164_c01_x67_z167.png",
+"cells": [
+67,
+167,
+3,
+3
+],
+"what": "At the north end, the grey railing struts and the beaded side cables run almost a full cell past the abutment's north edge onto bare dirt and end in loose pointed tips beside the sign. At the south end, the same parts stop on the abutment."
+},
+"A67.2": {
+"n": 67,
+"tile": "t00_x67_z164_c00_x67_z164.png",
+"cells": [
+67,
+164,
+3,
+3
+],
+"what": "The side cables are a dark, almost black beaded strip with cyan specks. They do not match the thin grey railing struts they join or the white-and-cyan deck, so they look like a noisy dotted line pasted beside the bridge rather than part of it."
+},
+"B67.1": {
+"n": 67,
+"tile": "t00_x67_z164_c01_x67_z167.png",
+"cells": [
+67,
+167,
+3,
+3
+],
+"what": "At the north end, the grey side stays and the cyan-dotted cables run past the far (top) edge of the landing platform and end on bare dirt, about one cell beyond it."
+},
+"B67.2": {
+"n": 67,
+"tile": "t00_x67_z164_c01_x67_z167.png",
+"cells": [
+67,
+167,
+3,
+3
+],
+"what": "The north landing platform has its cross-brace on the far side, away from the deck, while the south platform has its brace next to the deck, so the two ends of the bridge do not match."
+},
+"B67.3": {
+"n": 67,
+"tile": "t00_x67_z164_c00_x67_z164.png",
+"cells": [
+67,
+164,
+3,
+3
+],
+"what": "At the south end the cables thin to faint dotted lines and the stays stop inside the platform; this does not match the north end, where the cables and stays run past the platform."
+},
+"C67.1": {
+"n": 67,
+"tile": "t00_x67_z164_c01_x67_z167.png",
+"cells": [
+67,
+167,
+3,
+3
+],
+"what": "At the top of the picture, the north ends of the chain cables and grey railing struts run past the abutment's far edge onto bare dirt and end on nothing, while at the south end they stop on the abutment."
+},
+"A78.1": {
+"n": 78,
+"tile": "t00_x85_z140_c02_x85_z143.png",
+"cells": [
+85,
+143,
+4,
+3
+],
+"what": "The vertical hangers under the far chain all stop in mid-air short of the deck's top rail, so they float instead of holding up the deck."
+},
+"A78.2": {
+"n": 78,
+"tile": "t00_x85_z140_c03_x89_z143.png",
+"cells": [
+89,
+143,
+4,
+3
+],
+"what": "The near chain runs across the deck with no hangers, while the far chain has them, so the two cables of one bridge are built differently."
+},
+"A78.3": {
+"n": 78,
+"tile": "t00_x85_z140_c02_x85_z143.png",
+"cells": [
+85,
+143,
+4,
+3
+],
+"what": "The pylon is a thin, clean, near-white needle with no base, standing on the pit outline; it clashes with the rusty deck and chains and looks pasted on."
+},
+"A78.4": {
+"n": 78,
+"tile": "t00_x85_z140_c03_x89_z143.png",
+"cells": [
+89,
+143,
+4,
+3
+],
+"what": "The anchor box is a flat, plain, light-grey square with an X frame and no rust; it does not look made to go with the rusty green bridge it anchors."
+},
+"A78.5": {
+"n": 78,
+"tile": "t00_x85_z140_c04_x85_z146.png",
+"cells": [
+85,
+146,
+4,
+3
+],
+"what": "A hard pure-black stroke outlines the whole pit just outside its rim, like a drawn selection box rather than part of the terrain art."
+},
+"A78.6": {
+"n": 78,
+"tile": "t00_x85_z140_c02_x85_z143.png",
+"cells": [
+85,
+143,
+4,
+3
+],
+"what": "A wide dark diagonal band runs from Abby and the west anchor box down to the lower left across the ground, a stray long shadow that nothing else in the scene casts."
+},
+"B78.1": {
+"n": 78,
+"tile": "t00_x85_z140_c02_x85_z143.png",
+"cells": [
+85,
+143,
+4,
+3
+],
+"what": "A long, straight-edged dark shadow band runs from beside Abby and the bottom-left corner of the west anchor box diagonally to the lower-left edge of the picture, and continues into the top-left of t00_x85_z140_c00_x85_z140.png; no other bridge part casts anything like it."
+},
+"C78.1": {
+"n": 78,
+"tile": "t00_x85_z140_c02_x85_z143.png",
+"cells": [
+85,
+143,
+4,
+3
+],
+"what": "The south suspension chain runs from the middle of the west pylon diagonally down across the green deck to the south rail, so it cuts over the walkway, while the north chain sags above the deck on vertical hangers; the two cables of one bridge are drawn and attached differently."
+},
+"C78.2": {
+"n": 78,
+"tile": "t00_x85_z140_c03_x89_z143.png",
+"cells": [
+89,
+143,
+4,
+3
+],
+"what": "The east end mirrors the same problem: the chain from the middle of the pylon slices diagonally across the deck surface down to the south rail, with no hangers, unlike the hung north chain above it."
+},
+"A83.1": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "The pump's feed to the reel is a plain, flat, untextured brown strip that looks nothing like the copper pipe; it is in full view between the pump and the reel, and its lower edge shows from under the reel's base plate, although the reel is supposed to hide its feed pipe."
+},
+"A83.2": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "The pump joins its lines in different ways: the west pipe and east strip go through flanged stubs, but the banded cord to the battery comes straight out from under the pump body below and right of centre, with no fitting."
+},
+"A83.3": {
+"n": 83,
+"tile": "t00_x100_z150_c07_x104_z156.png",
+"cells": [
+104,
+156,
+4,
+3
+],
+"what": "The pump's north stub stops short of the pool, leaving bare ground between them, so the pump does not visibly draw from the pool."
+},
+"A83.4": {
+"n": 83,
+"tile": "t00_x100_z150_c07_x104_z156.png",
+"cells": [
+104,
+156,
+4,
+3
+],
+"what": "The pool is a plain flat blue square with a hard black outline and a brown band inside its top edge, so it looks like a placeholder box rather than water."
+},
+"A83.5": {
+"n": 83,
+"tile": "t00_x100_z150_c07_x104_z156.png",
+"cells": [
+104,
+156,
+4,
+3
+],
+"what": "Hard-edged, cell-sized dark squares form a stepped patch around the pool and the west tank, like a blocky overlay on the ground."
+},
+"A83.6": {
+"n": 83,
+"tile": "t00_x100_z150_c01_x104_z150.png",
+"cells": [
+104,
+150,
+4,
+3
+],
+"what": "The banded cord goes straight into the top-right corner of the battery with no fitting or plug."
+},
+"B83.1": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "The reel's feed pipe is not hidden: a flat, plain brown bar shows between the pump's east flange and the reel and sticks out past the bottom-left of the reel base, unlike the copper pipe and against the TEST NOW line."
+},
+"B83.2": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "The pump's connections are of different kinds: the west pipe meets it through a flange, but the power cable comes straight out from under its bottom-right with no fitting, and the east side is a plain bar."
+},
+"B83.3": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "The power cable from the pump to the battery changes colour along its length (orange-red ends, black middle, coloured bands) and loops in a full circle, so it looks pieced together."
+},
+"C83.1": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "The feed from the pump's east flange to the reel is a flat, plain brown bar, wider and duller than the copper pipe on the west and with no fittings. It is still in plain view between the pump and the reel, and it shows from under the reel's base plate at its bottom-left, though the test says the reel now hides its feed pipe under its base."
+},
+"C83.2": {
+"n": 83,
+"tile": "t00_x100_z150_c04_x104_z153.png",
+"cells": [
+104,
+153,
+4,
+3
+],
+"what": "Each line joins the pump in a different way: the copper pipe goes through the west flange, the brown bar butts straight against the east flange, and the power cable slides in diagonally beside the south stub instead of through it."
+},
+"C83.3": {
+"n": 83,
+"tile": "t00_x100_z150_c07_x104_z156.png",
+"cells": [
+104,
+156,
+4,
+3
+],
+"what": "The pump's north stub points at the pool it draws from but stops short of the pool's edge and touches nothing."
+},
+"C83.4": {
+"n": 83,
+"tile": "t00_x100_z150_c01_x104_z150.png",
+"cells": [
+104,
+150,
+4,
+3
+],
+"what": "The banded power cable runs straight into the top-right corner of the battery with no plug or fitting, so its end looks stuck onto the box."
+},
+"A86.1": {
+"n": 86,
+"tile": "t00_x56_z34_c00_x56_z34.png",
+"cells": [
+56,
+34,
+4,
+3
+],
+"what": "The pit's top-left inner corner has a diagonal mitred seam between the north and west walls, but the top-right corner is a flat butt joint where the east wall strip starts under the north band, so the corners of one pit do not match."
+},
+"A86.2": {
+"n": 86,
+"tile": "t00_x56_z34_c00_x56_z34.png",
+"cells": [
+56,
+34,
+4,
+3
+],
+"what": "The east inner wall has a dark shadow band on the floor in front of it that the west wall does not have, so the two side walls of the pit look different."
+},
+"A86.3": {
+"n": 86,
+"tile": "t00_x56_z34_c00_x56_z34.png",
+"cells": [
+56,
+34,
+4,
+3
+],
+"what": "The pit is framed by a hard, solid black rectangle about 4 px thick that looks like a drawn box pasted over the dirt, not a natural edge of a hole in the ground."
+},
+"B86.1": {
+"n": 86,
+"tile": "t00_x56_z34_c00_x56_z34.png",
+"cells": [
+56,
+34,
+4,
+3
+],
+"what": "The pit's walls are drawn unevenly: the top-left corner has a clean diagonal mitre where the top and left walls meet, but the top-right corner has none, and the right wall has a blurry shadow seam instead of the crisp edge on the left wall, so the two sides of the pit don't match."
+},
+"C86.1": {
+"n": 86,
+"tile": "t00_x56_z34_c00_x56_z34.png",
+"cells": [
+56,
+34,
+4,
+3
+],
+"what": "The pit's walls are drawn in mismatched ways: the top and left walls are light bevels meeting at a mitred top-left corner, the right wall is only a soft dark shadow, the bottom has no wall at all, and the top-right and bottom-left corners have no matching corner cut."
+},
+"C86.2": {
+"n": 86,
+"tile": "t00_x56_z34_c00_x56_z34.png",
+"cells": [
+56,
+34,
+4,
+3
+],
+"what": "A thick, hard black rectangle is drawn around the whole pit on top of the soil, so the hole looks like a pasted-on box instead of ground that was dug into."
+},
+"A87.1": {
+"n": 87,
+"tile": "t00_x140_z60_c00_x140_z60.png",
+"cells": [
+140,
+60,
+4,
+3
+],
+"what": "The gauge window's frame is drawn over the right vertical strap. It hides the middle of the strap while the strap's top cap and foot stick out above and below, so the gauge looks pasted over the strap rather than fitted beside it. The same happens on all four tanks."
+},
+"A87.2": {
+"n": 87,
+"tile": "t00_x140_z60_c02_x148_z60.png",
+"cells": [
+148,
+60,
+4,
+3
+],
+"what": "The gauge is a flat, unshaded rectangle with straight edges on the round, shaded tank side, so it looks stuck onto the surface rather than part of the tank."
+},
+"B87.1": {
+"n": 87,
+"tile": "t00_x140_z60_c01_x144_z60.png",
+"cells": [
+144,
+60,
+4,
+3
+],
+"what": "The sight-glass on each tank is a flat, crisp, unshaded rectangle laid over the curved, painted, rusty cylinder, with its right edge jammed into the right strap, so it looks pasted on instead of part of the tank."
+},
+"B87.2": {
+"n": 87,
+"tile": "t01_x152_z60_c00_x152_z60.png",
+"cells": [
+152,
+60,
+2,
+3
+],
+"what": "On the tar tank (east), the dark fill reaches well under half the window, lower than the half-full water tank's level, and looks narrower than the glass, with a lighter strip beside it, so it does not read as 'half full' the way the water tank does."
+},
+"C87.1": {
+"n": 87,
+"tile": "t00_x140_z60_c02_x148_z60.png",
+"cells": [
+148,
+60,
+4,
+3
+],
+"what": "The gauge window on each tank is a flat, unshaded rectangle laid over the curved drum. It crosses the panel seam and lies against or over the right strap, so it looks pasted on rather than built into the tank."
+},
+"C87.2": {
+"n": 87,
+"tile": "t01_x152_z60_c00_x152_z60.png",
+"cells": [
+152,
+60,
+2,
+3
+],
+"what": "The tar gauge on the east tank shows dark fill only in about the lower 40%, narrower than the window with a grey strip on its left. It doesn't read as half full and doesn't match how the water fill fills the window."
+},
+"C87.3": {
+"n": 87,
+"tile": "t00_x140_z60_c00_x140_z60.png",
+"cells": [
+140,
+60,
+4,
+3
+],
+"what": "The empty tank's gauge glass is a blue-grey close to the water colour, so at a glance the empty tank looks like it holds liquid."
+},
+"A88.1": {
+"n": 88,
+"tile": "t00_x140_z70_c02_x148_z70.png",
+"cells": [
+148,
+70,
+4,
+3
+],
+"what": "The round brass central monitor (centre of the picture) has the pipe going straight into its edge with no fitting, while the fountain and sprinkler on the same pipe each join through orange flange rings, so the monitor looks pasted onto the pipe."
+},
+"A88.2": {
+"n": 88,
+"tile": "t00_x140_z70_c02_x148_z70.png",
+"cells": [
+148,
+70,
+4,
+3
+],
+"what": "The pipe carries two different stray grey collars, a bolted grey clamp at the left edge and a plain grey band just left of the monitor, which match neither each other nor the plain copper seam elsewhere on the run."
+},
+"A88.3": {
+"n": 88,
+"tile": "t00_x140_z70_c01_x144_z70.png",
+"cells": [
+144,
+70,
+4,
+3
+],
+"what": "At the sprinkler head (right side) each orange flange is followed straight away by a grey cap and a thinner, lighter double-rod piece, so the sprinkler's run does not match the pipe it sits on and its ends do not look made for the flanges."
+},
+"B88.1": {
+"n": 88,
+"tile": "t00_x140_z70_c02_x148_z70.png",
+"cells": [
+148,
+70,
+4,
+3
+],
+"what": "The sprinkler head's horizontal body between the two orange collars (left side of the picture) is thinner and darker than the copper pipe it sits on and ends in grey caps, so it looks like a narrower bar pasted into the pipe."
+},
+"B88.2": {
+"n": 88,
+"tile": "t00_x140_z70_c02_x148_z70.png",
+"cells": [
+148,
+70,
+4,
+3
+],
+"what": "The pipe has two grey bands that don't match: a bolted clamp at the far left and a plain grey sleeve just right of the sprinkler. Neither matches the other or the orange collars used at the devices."
+},
+"C88.1": {
+"n": 88,
+"tile": "t00_x140_z70_c01_x144_z70.png",
+"cells": [
+144,
+70,
+4,
+3
+],
+"what": "At the right of the picture, the sprinkler head's horizontal arms are thin rods with dark end caps laid flat on top of the pipe, so it looks like a second rod pasted over the pipe instead of a head the pipe feeds into."
+},
+"C88.2": {
+"n": 88,
+"tile": "t00_x140_z70_c00_x140_z70.png",
+"cells": [
+140,
+70,
+4,
+3
+],
+"what": "The water tank has an open brass nozzle stub on its left end cap that is not connected to anything; the chemfuel tank has the same unused stub on its right end."
+},
+"C88.3": {
+"n": 88,
+"tile": "t00_x140_z70_c00_x140_z70.png",
+"cells": [
+140,
+70,
+4,
+3
+],
+"what": "At the right of the picture, the pipe has a bare light seam line across it where every other pipe join uses a grey bolted sleeve, so this joint does not match the others."
+},
+"A89.1": {
+"n": 89,
+"tile": "t00_x140_z80_c04_x144_z83.png",
+"cells": [
+144,
+83,
+4,
+3
+],
+"what": "The water pour is drawn as flat, hard-edged squares on the cell grid: a blue centre square with four grey arm squares in a different colour, joined by straight seams. It looks like a debug overlay, not poured water that bulges and spreads."
+},
+"A89.2": {
+"n": 89,
+"tile": "t01_x152_z80_c00_x152_z80.png",
+"cells": [
+152,
+80,
+4,
+3
+],
+"what": "The tar pour is a flat, dark brown plus made of exact grid squares with sharp corners and no rounded or spreading edge. It looks like a painted placeholder block, not a fresh tar spill."
+},
+"A89.3": {
+"n": 89,
+"tile": "t00_x140_z80_c04_x144_z83.png",
+"cells": [
+144,
+83,
+4,
+3
+],
+"what": "The 'rice plant' is a tiny, bright green spiky blob stuck on the right edge of the water's east arm cell and hanging out past it onto dry soil. It does not read as a rice plant and is not placed on a cell."
+},
+"B89.1": {
+"n": 89,
+"tile": "t00_x140_z80_c04_x144_z83.png",
+"cells": [
+144,
+83,
+4,
+3
+],
+"what": "The water pour on the left is drawn as five hard-edged flat squares on the cell grid. The centre is blue and the four arms are a different grey-brown tint, so it looks like a debug tile overlay, not a freshly poured, bulging puddle."
+},
+"B89.2": {
+"n": 89,
+"tile": "t01_x152_z80_c02_x152_z83.png",
+"cells": [
+152,
+83,
+4,
+3
+],
+"what": "The tar pour is a flat dark-brown plus of perfectly square cells with straight pixel edges and no rim or sheen, so it reads as a placeholder overlay, not poured tar."
+},
+"B89.3": {
+"n": 89,
+"tile": "t00_x140_z80_c04_x144_z83.png",
+"cells": [
+144,
+83,
+4,
+3
+],
+"what": "The rice plant is a tiny flat green blob stuck on the right edge of the water's east cell, across the cell border, not a recognisable rice plant standing in its own cell."
+},
+"C89.1": {
+"n": 89,
+"tile": "t00_x140_z80_c04_x144_z83.png",
+"cells": [
+144,
+83,
+4,
+3
+],
+"what": "The water pour is a cross of flat, hard-edged one-cell squares (blue centre, grey north, south and east arms). It looks like a debug grid overlay, not freshly poured water bulging out."
+},
+"C89.2": {
+"n": 89,
+"tile": "t00_x140_z80_c03_x140_z83.png",
+"cells": [
+140,
+83,
+4,
+3
+],
+"what": "The west arm of the water cross (right edge of this tile, middle row) is a dark-brown square with no grey tint, so it does not match the pour's other three grey arms."
+},
+"C89.3": {
+"n": 89,
+"tile": "t01_x152_z80_c02_x152_z83.png",
+"cells": [
+152,
+83,
+4,
+3
+],
+"what": "The tar pour is a solid dark-brown plus sign of five square cells with ruler-straight edges and right-angle corners. It reads as a plain painted shape rather than a glossy, spreading pour of tar."
+},
+"C89.4": {
+"n": 89,
+"tile": "t00_x140_z80_c04_x144_z83.png",
+"cells": [
+144,
+83,
+4,
+3
+],
+"what": "The rice plant is a tiny green tuft in the lower right of the east wet cell, and its tip pokes past the wet square's edge onto dry soil. It is too small to read as a rice plant beside the water."
+},
+"A90.1": {
+"n": 90,
+"tile": "t00_x140_z108_c04_x144_z111.png",
+"cells": [
+144,
+111,
+4,
+3
+],
+"what": "The living colonist in the tar has no sign of its own: only a bare 'Chef' name label floats in the lower-right corner of the black tar with nothing drawn above it. The LOOK line asks the owner to check the living colonist's own sign, and there isn't one."
+},
+"B90.1": {
+"n": 90,
+"tile": "t00_x140_z108_c04_x144_z111.png",
+"cells": [
+144,
+111,
+4,
+3
+],
+"what": "In the lower right of the tar pit, the living colonist shows only a bare 'Chef' name label on the black tar. It has no pawn and no sign of its own, while the two bodies each get a grey still-sign blob."
+},
+"B90.2": {
+"n": 90,
+"tile": "t01_x152_z108_c01_x152_z111.png",
+"cells": [
+152,
+111,
+4,
+3
+],
+"what": "The clear-water pit has a lighter blue band along its top, left and right inner edges, a visible seam in the water surface that the tar pit beside it does not have."
+},
+"C90.1": {
+"n": 90,
+"tile": "t00_x140_z108_c04_x144_z111.png",
+"cells": [
+144,
+111,
+4,
+3
+],
+"what": "The living colonist in the tar pit has no sign of their own. Only a bare 'Chef' name label floats in the pit's lower right corner, with no sign, body or marker above it, but the LOOK line asks for the living colonist's own sign."
+},
+"C90.2": {
+"n": 90,
+"tile": "t00_x140_z108_c03_x140_z111.png",
+"cells": [
+140,
+111,
+4,
+3
+],
+"what": "The tar inside the pit is one flat black fill with no texture or surface detail, so it looks like an empty or placeholder black box next to the textured water pit."
+},
+"A91.1": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "The power cord plugs straight into the pump's left pipe flange, while the pipe to the tank comes out of the pump body between the top and right flanges with no fitting, so the two joins on the pump are of different kinds."
+},
+"A91.2": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "The second cord from the battery loops out to the left and then runs under the battery's bottom-left corner and shadow before it reaches the pump, so it looks like it passes under the box."
+},
+"A91.3": {
+"n": 91,
+"tile": "t00_x175_z61_c05_x183_z64.png",
+"cells": [
+183,
+64,
+4,
+3
+],
+"what": "A single silver-grey clamp sits on the copper pipe right of the pit (right edge of the picture); it does not match the dark brown pit collars, and the run has no other clamp like it."
+},
+"A91.4": {
+"n": 91,
+"tile": "t00_x175_z61_c00_x175_z61.png",
+"cells": [
+175,
+61,
+4,
+3
+],
+"what": "In the pool's top-left cell the water starts lower and further in than in the rest of the pool, leaving a stepped dirt notch in the corner."
+},
+"B91.1": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "The power cable goes straight into the pump's left pipe flange, while the pipe to the tank comes out of the pump body between the top and right flanges with no flange, so the pump's joins don't match."
+},
+"B91.2": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "Of the battery's two cables, one enters the side notch and the other loops out from behind the battery's left edge and runs under its lower-left corner, so they join the battery in different ways."
+},
+"B91.3": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "The curved pipe from the pump to the near tank is thicker and greener than the thin copper ground pipe it belongs with."
+},
+"B91.4": {
+"n": 91,
+"tile": "t00_x175_z61_c05_x183_z64.png",
+"cells": [
+183,
+64,
+4,
+3
+],
+"what": "Inside the pit the pipe jogs sideways downward between the collars and back up, instead of continuing the straight line of the pipe outside the pit."
+},
+"B91.5": {
+"n": 91,
+"tile": "t00_x175_z61_c05_x183_z64.png",
+"cells": [
+183,
+64,
+4,
+3
+],
+"what": "The inner 1x1 cut in the middle of the pit is a plain light-grey square frame that looks pasted on and doesn't match the shaded walls of the outer pit."
+},
+"B91.6": {
+"n": 91,
+"tile": "t01_x187_z61_c00_x187_z61.png",
+"cells": [
+187,
+61,
+4,
+3
+],
+"what": "A grey metal clamp band sits on the copper pipe left of the S-bend up to the far tank; it is a different colour and texture from the rest of the pipe."
+},
+"B91.7": {
+"n": 91,
+"tile": "t00_x175_z61_c00_x175_z61.png",
+"cells": [
+175,
+61,
+4,
+3
+],
+"what": "The top-left cell of the water pool leaves a dirt notch along the top and a strip down the left edge that the other cells don't have, so the water edge breaks at the cell seam."
+},
+"C91.1": {
+"n": 91,
+"tile": "t00_x175_z61_c02_x183_z61.png",
+"cells": [
+183,
+61,
+4,
+3
+],
+"what": "Inside the pit the pipe turns into plain smooth darker copper, while outside the pit edge it has the orange-green speckled texture, so the stretch in the pit looks like a different pipe."
+},
+"C91.2": {
+"n": 91,
+"tile": "t00_x175_z61_c05_x183_z64.png",
+"cells": [
+183,
+64,
+4,
+3
+],
+"what": "The 1-cell inner cut under the pipe has a light grey stone rim that does not match the soft shaded dirt walls of the surrounding pit."
+},
+"C91.3": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "The pump takes its power cord on its west flange, but the pipe to the tank comes out of the hub body between the north and east flanges instead of through a flange."
+},
+"C91.4": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "Two battery cords join differently: one goes straight into the west connector, while the other loops from it, passes under the battery body and comes out at its bottom edge."
+},
+"C91.5": {
+"n": 91,
+"tile": "t00_x175_z61_c03_x175_z64.png",
+"cells": [
+175,
+64,
+4,
+3
+],
+"what": "The battery is a plain flat yellow rectangle in a grey frame that looks like placeholder art, and it casts a hard-edged dark slab of shadow larger than itself."
+},
+"C91.6": {
+"n": 91,
+"tile": "t00_x175_z61_c00_x175_z61.png",
+"cells": [
+175,
+61,
+4,
+3
+],
+"what": "The water pit's top-left cell has a brown notch where the water edge sits lower than along the rest of its top row."
+},
+"C91.7": {
+"n": 91,
+"tile": "t00_x175_z61_c01_x179_z61.png",
+"cells": [
+179,
+61,
+4,
+3
+],
+"what": "Hard-edged, cell-aligned darker and lighter rectangles cover the dirt between the water pit and the dug pit, like pasted shading patches."
+},
+"A92.1": {
+"n": 92,
+"tile": "t00_x175_z69_c00_x175_z69.png",
+"cells": [
+175,
+69,
+4,
+3
+],
+"what": "The water square's texture does not fill its outline: a dirt-coloured step notch shows along its top-left corner, at the top left of the blue box."
+},
+"A92.2": {
+"n": 92,
+"tile": "t00_x175_z69_c03_x175_z72.png",
+"cells": [
+175,
+72,
+4,
+3
+],
+"what": "The grey box above the pump shows a flat, plain yellow rectangle that looks like a placeholder, not real art."
+},
+"A92.3": {
+"n": 92,
+"tile": "t00_x175_z69_c03_x175_z72.png",
+"cells": [
+175,
+72,
+4,
+3
+],
+"what": "The pump's pipe to the tank leaves the body diagonally between the top and right stubs, while the hose enters the left stub through its flange. The right and bottom stubs stay open, so the joins on this one device do not match."
+},
+"A92.4": {
+"n": 92,
+"tile": "t00_x175_z69_c02_x183_z69.png",
+"cells": [
+183,
+69,
+4,
+3
+],
+"what": "The visible pipe stops in flat, square ends on bare dirt on each side of the buried squares (at the left edge and right of centre in the top row), with no cap or fitting where it goes into the ground, so the line looks broken."
+},
+"A92.5": {
+"n": 92,
+"tile": "t00_x175_z69_c05_x183_z72.png",
+"cells": [
+183,
+72,
+4,
+3
+],
+"what": "The pipe in the cut has thick dark-brown collars at both trench walls and a darker body. They do not match the thin grey clamps and lighter copper of the same line just to the right."
+},
+"A92.6": {
+"n": 92,
+"tile": "t00_x175_z69_c02_x183_z69.png",
+"cells": [
+183,
+69,
+4,
+3
+],
+"what": "The two clamps on the right run are different designs (one bolted, one a plain band), side by side on the same straight pipe at the top right."
+},
+"A92.7": {
+"n": 92,
+"tile": "t00_x175_z69_c01_x179_z69.png",
+"cells": [
+179,
+69,
+4,
+3
+],
+"what": "A hard-edged darker rectangle of dirt sits beside the water square in the left half of the picture, with nothing there to cast it."
+},
+"B92.1": {
+"n": 92,
+"tile": "t00_x175_z69_c03_x175_z72.png",
+"cells": [
+175,
+72,
+4,
+3
+],
+"what": "At the pump (centre right), the hose joins through the left stub's fitting, but the pipe to the tank leaves the hub body between two stubs, and the top, right and bottom stubs are open and join nothing."
+},
+"B92.2": {
+"n": 92,
+"tile": "t00_x175_z69_c02_x183_z69.png",
+"cells": [
+183,
+69,
+4,
+3
+],
+"what": "Outside the cut, the surface pipe stops dead at the left and starts again at the right with flat cut-off ends and no fitting or cap showing where it goes underground."
+},
+"B92.3": {
+"n": 92,
+"tile": "t00_x175_z69_c02_x183_z69.png",
+"cells": [
+183,
+69,
+4,
+3
+],
+"what": "The pipe inside the cut is darker and has thick dark-brown flanges at both walls, wider than the pipe and unlike the grey coupling bands on the surface pipe to its right."
+},
+"B92.4": {
+"n": 92,
+"tile": "t00_x175_z69_c02_x183_z69.png",
+"cells": [
+183,
+69,
+4,
+3
+],
+"what": "The surface pipe to the right of the cut has grey bolted couplings, while the same pipe to the left of the cut (top left, and in c01) has none, so the two halves of one line do not match."
+},
+"B92.5": {
+"n": 92,
+"tile": "t00_x175_z69_c00_x175_z69.png",
+"cells": [
+175,
+69,
+4,
+3
+],
+"what": "The blue pool fill does not fill its black outline evenly: there is a dirt notch at the top-left cell and a dirt strip down the left edge."
+},
+"B92.6": {
+"n": 92,
+"tile": "t00_x175_z69_c01_x179_z69.png",
+"cells": [
+179,
+69,
+4,
+3
+],
+"what": "A hard-edged darker rectangle of ground, 2 cells wide by 3 tall, sits just right of the pool and looks pasted onto the dirt."
+},
+"B92.7": {
+"n": 92,
+"tile": "t00_x175_z69_c03_x175_z72.png",
+"cells": [
+175,
+72,
+4,
+3
+],
+"what": "The box above the pump is a grey frame around a flat, untextured bright-yellow rectangle that looks like placeholder art, and no cord joins it."
+},
+"C92.1": {
+"n": 92,
+"tile": "t00_x175_z69_c02_x183_z69.png",
+"cells": [
+183,
+69,
+4,
+3
+],
+"what": "The pipe shown in the cut (middle of the picture) is a dull flat dark brown, while the pipe runs on either side are bright copper with green patina, so the visible buried piece doesn't look like the same pipe."
+},
+"C92.2": {
+"n": 92,
+"tile": "t00_x175_z69_c03_x175_z72.png",
+"cells": [
+175,
+72,
+4,
+3
+],
+"what": "The pump cross-fitting (lower middle) takes the hose through its left flanged stub, but the pipe to the tank comes straight out of the hub body between stubs, and the top, right and bottom stubs are open flanges with nothing attached."
+},
+"C92.3": {
+"n": 92,
+"tile": "t01_x187_z69_c02_x187_z72.png",
+"cells": [
+187,
+72,
+4,
+3
+],
+"what": "The far tank's gauge (right) is already almost full of water before the test, fuller than the source tank, so the owner can't see the far tank gain water when they unpause."
+},
+"C92.4": {
+"n": 92,
+"tile": "t00_x175_z69_c00_x175_z69.png",
+"cells": [
+175,
+69,
+4,
+3
+],
+"what": "The blue water square has a brown notch at its top-left corner: there the water starts lower and further right than along the rest of the top edge, and there are lighter seam bands along the top and right edges."
+},
+"C92.5": {
+"n": 92,
+"tile": "t00_x175_z69_c03_x175_z72.png",
+"cells": [
+175,
+72,
+4,
+3
+],
+"what": "The box at upper middle has a plain flat solid-yellow panel with no shading or detail, which looks like a placeholder texture."
+},
+"A93.1": {
+"n": 93,
+"tile": "t00_x175_z100_c03_x175_z103.png",
+"cells": [
+175,
+103,
+4,
+3
+],
+"what": "The first pump is joined two ways: the elbow from the tank's right end fitting goes straight into the pump's round body, not a flange, while the other pipe comes out from under the tank skid into the pump's left flange."
+},
+"A93.2": {
+"n": 93,
+"tile": "t00_x175_z100_c04_x179_z103.png",
+"cells": [
+179,
+103,
+4,
+3
+],
+"what": "The intake at the ditch's left end is a thin pale cross drawn flat on the water. It is far thinner and paler than the copper flange of the pump above it, and its right arm fades into a streak, so it looks like a placeholder."
+},
+"A93.3": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "The ditch is a plain dark-blue bar with a heavy black box outline. It sits on the soil like a UI rectangle, not a dug channel."
+},
+"A93.4": {
+"n": 93,
+"tile": "t00_x175_z100_c06_x175_z106.png",
+"cells": [
+175,
+106,
+4,
+3
+],
+"what": "Both power cords leave the battery's left socket. One loops all the way around the box, past the empty right socket, and goes under the box's lower-right corner."
+},
+"A93.5": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "The pipe between the pillar and the cairn has a grey metal coupling block that no other stretch of the copper run has."
+},
+"A93.6": {
+"n": 93,
+"tile": "t01_x187_z100_c01_x187_z103.png",
+"cells": [
+187,
+103,
+4,
+3
+],
+"what": "The cairn spring's jet is a blue streak painted down the front of the stacked stone tiers instead of rising from the top."
+},
+"A93.7": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "The blue drips coming out of the fountain basins' front notches stop in mid-air above bare soil and never reach the ditch they should be falling into."
+},
+"B93.1": {
+"n": 93,
+"tile": "t00_x175_z100_c04_x179_z103.png",
+"cells": [
+179,
+103,
+4,
+3
+],
+"what": "The ditch intake is a thin pale cross of lines drawn on the water under the second pump, much thinner and paler than the copper pipe it should continue, with no real intake fitting."
+},
+"B93.2": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "The ditch along the bottom is a flat dark-blue rectangle with a hard black box outline, a plain box rather than a ditch cut into the ground."
+},
+"B93.3": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "Under the spout pillar and the cairn spring, a blue jet spike points down out of each basin's front rim, sticking out past the basin edge and over the pipe line (the tiered bowl in c04 has the same spike)."
+},
+"B93.4": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "The copper pipe between the pillar and the cairn has a grey metal clamp section in its middle that matches no other part of the pipe run."
+},
+"B93.5": {
+"n": 93,
+"tile": "t00_x175_z100_c03_x175_z103.png",
+"cells": [
+175,
+103,
+4,
+3
+],
+"what": "The tank joins the first pump with two different pipes: a curved one from the end flange enters the pump's upper-left side instead of its top port, and a straight one comes out from under the tank's base bracket."
+},
+"B93.6": {
+"n": 93,
+"tile": "t00_x175_z100_c06_x175_z106.png",
+"cells": [
+175,
+106,
+4,
+3
+],
+"what": "The battery's cords join in different ways: one at the west side connector, one drops straight onto the tank top, and the east cord runs past the east connector and goes under the first pump."
+},
+"C93.1": {
+"n": 93,
+"tile": "t00_x175_z100_c03_x175_z103.png",
+"cells": [
+175,
+103,
+4,
+3
+],
+"what": "Pump 1 (centre right) takes the tank's pipes in two different ways: one curves from the tank's right flange into the top of the pump's body with no fitting, and the other comes out from under the tank's base into the pump's left fitting."
+},
+"C93.2": {
+"n": 93,
+"tile": "t00_x175_z100_c06_x175_z106.png",
+"cells": [
+175,
+106,
+4,
+3
+],
+"what": "The cable to the pump leaves the battery's left port and loops over the top and down the right side of the battery, past its unused right port."
+},
+"C93.3": {
+"n": 93,
+"tile": "t00_x175_z100_c04_x179_z103.png",
+"cells": [
+179,
+103,
+4,
+3
+],
+"what": "The ditch (bottom) is a plain flat dark-blue box with a heavy black outline, and the intake on it is a thin pale cross, far thinner than pump 2's copper stub that ends at the ditch's edge above it."
+},
+"C93.4": {
+"n": 93,
+"tile": "t00_x175_z100_c05_x183_z103.png",
+"cells": [
+183,
+103,
+4,
+3
+],
+"what": "Each fountain has a bright blue spike sticking down through the front rim of its basin, and the pipe between the pillar and the cairn has a grey steel coupling that matches no other joint."
+},
+"C93.5": {
+"n": 93,
+"tile": "t01_x187_z100_c01_x187_z103.png",
+"cells": [
+187,
+103,
+4,
+3
+],
+"what": "The cairn spring's jet is a straight blue line painted down the front of the stone tiers and out below the basin rim."
+},
+"A94.1": {
+"n": 94,
+"tile": "t00_x175_z112_c06_x175_z118.png",
+"cells": [
+175,
+118,
+4,
+3
+],
+"what": "At the junction below the grey box, the north arm runs into the box's bottom edge, and a second loose curved pipe drops from the box's lower-left corner beside that arm. The junction's pipes join in different ways (flanges east and west, into the box edge north, loose alongside), so the joint looks tangled and not made to fit."
+},
+"A94.2": {
+"n": 94,
+"tile": "t01_x187_z112_c00_x187_z112.png",
+"cells": [
+187,
+112,
+4,
+3
+],
+"what": "A thin black banded hose loops from the left side of the grey box down behind the tank's right end. It does not match the copper pipework, and the tank's own east nozzle is left unconnected while the feed pipe comes out from under the tank base instead."
+},
+"B94.1": {
+"n": 94,
+"tile": "t00_x175_z112_c06_x175_z118.png",
+"cells": [
+175,
+118,
+4,
+3
+],
+"what": "The tall box next to each tank is a flat, unshaded yellow rectangle in a grey-blue frame. It looks like a placeholder icon among the painted tanks and pipes, and it has a hard-edged dark shadow block sticking out up and to its left."
+},
+"B94.2": {
+"n": 94,
+"tile": "t01_x187_z112_c00_x187_z112.png",
+"cells": [
+187,
+112,
+4,
+3
+],
+"what": "Each tank joins its network in mixed ways. A black hose loops from the tank's top-right behind the box. A copper elbow comes from under the tank's skid into the junction, with a thin green-grey hose showing beside it. The tank's own right nozzle stops in mid-air and joins nothing."
+},
+"B94.3": {
+"n": 94,
+"tile": "t00_x175_z112_c00_x175_z112.png",
+"cells": [
+175,
+112,
+4,
+3
+],
+"what": "The pipe from the box's lower-left corner bends into the junction's upper-left side between ports. The junction's top stub ends against the box's bottom edge, and its bottom stub points at bare ground, so neither joins anything."
+},
+"B94.4": {
+"n": 94,
+"tile": "t00_x175_z112_c04_x179_z115.png",
+"cells": [
+179,
+115,
+4,
+3
+],
+"what": "The water pipe to the fountain (like the chemfuel and tar pipes) has a grey band partway along that the green slime pipe does not have, so the four pipes do not match."
+},
+"C94.1": {
+"n": 94,
+"tile": "t00_x175_z112_c06_x175_z118.png",
+"cells": [
+175,
+118,
+4,
+3
+],
+"what": "A hose curls from the top of the tank's right end into the box's left side and vanishes behind the box with no fitting, while the copper pipe enters the bottom of the same box through an elbow, so the box is fed in two different ways."
+},
+"C94.2": {
+"n": 94,
+"tile": "t00_x175_z112_c06_x175_z118.png",
+"cells": [
+175,
+118,
+4,
+3
+],
+"what": "On the water set this hose is reddish brown, while on the other three sets the same hose is black, so the four matching sets do not match."
+},
+"C94.3": {
+"n": 94,
+"tile": "t01_x187_z112_c00_x187_z112.png",
+"cells": [
+187,
+112,
+4,
+3
+],
+"what": "Below each tank, the four-way junction's south arm is a capped stub that connects to nothing, and thin dark lines bunch beside the copper elbow under the tank's right end."
+},
+"C94.4": {
+"n": 94,
+"tile": "t00_x175_z112_c01_x179_z112.png",
+"cells": [
+179,
+112,
+4,
+3
+],
+"what": "The slime fountain's feed pipe has no grey sleeve band, but the matching pipes on the water, chemfuel and tar sets all have one partway along."
+},
+"A95.1": {
+"n": 95,
+"tile": "t00_x200_z100_c07_x204_z106.png",
+"cells": [
+204,
+106,
+4,
+3
+],
+"what": "The kludged pumping station (right) has a large open pipe mouth standing straight up out of the top of the pump. Neither the wrecked nor the repaired grade has this port, so the ports change from grade to grade."
+},
+"A95.2": {
+"n": 95,
+"tile": "t00_x200_z100_c06_x200_z106.png",
+"cells": [
+200,
+106,
+4,
+3
+],
+"what": "The wrecked pumping station ends on the east in a bare motor with no pipe end, while the kludged and repaired grades both have an east port; also, its rusty post at the east end hangs down below the skid."
+},
+"B95.1": {
+"n": 95,
+"tile": "t01_x212_z100_c04_x212_z106.png",
+"cells": [
+212,
+106,
+4,
+3
+],
+"what": "The pump's pipe ports are not the same from grade to grade. The kludged pump (t00 c07/c08) has open flanged mouths on the west, the east and the top, but the repaired pump here has a closed white pipe loop that ends in two upturned red valve wheels and no open inlet or outlet, and the wrecked pump shows no port at all."
+},
+"C95.1": {
+"n": 95,
+"tile": "t00_x200_z100_c08_x208_z106.png",
+"cells": [
+208,
+106,
+4,
+3
+],
+"what": "The kludged pumping station (upper left) has a vertical open-mouthed pipe sticking up above its top, plus round open mouths drawn face-on at both ends of its side-on bottom pipe. The wrecked and repaired grades have no ports there, so the port placement does not match across grades."
+},
+"C95.2": {
+"n": 95,
+"tile": "t00_x200_z100_c07_x204_z106.png",
+"cells": [
+204,
+106,
+4,
+3
+],
+"what": "The kludged pumping station (right edge, carrying into the next tile) is visibly narrower (about 2.5 cells) than the wrecked and repaired grades (about 2.8 cells), so it does not seem to keep one footprint through every grade."
+},
+"C95.3": {
+"n": 95,
+"tile": "t01_x212_z100_c00_x212_z100.png",
+"cells": [
+212,
+100,
+4,
+3
+],
+"what": "In the repaired detox works, the upper right basin is filled with grey gravel and the lower right basin with light beige sand, so the two matching basins have different fills."
+},
+"C95.4": {
+"n": 95,
+"tile": "t00_x200_z100_c06_x200_z106.png",
+"cells": [
+200,
+106,
+4,
+3
+],
+"what": "On the wrecked pumping station, an upright post under the motor (right side) reaches down below the bottom edge of the plank skid."
+},
+"B96.1": {
+"n": 96,
+"tile": "t02_x224_z116_c02_x224_z119.png",
+"cells": [
+224,
+119,
+4,
+3
+],
+"what": "The south-turned desalination plant has no blue elbow and grated intake box, while all three other turns have one, so the four turns do not show the same machine."
+},
+"B96.2": {
+"n": 96,
+"tile": "t01_x212_z116_c04_x216_z119.png",
+"cells": [
+216,
+119,
+4,
+3
+],
+"what": "On the west-turned desalination plant (and likewise the east and north turns), the grated intake box sits at a corner (bottom-left) and hangs past the base frame onto the dirt, instead of a port on the middle of a side inside the footprint."
+},
+"B96.3": {
+"n": 96,
+"tile": "t03_x200_z125_c02_x208_z125.png",
+"cells": [
+208,
+125,
+4,
+3
+],
+"what": "The north-turned tar refinery stands on a short, wide base about 2 cells deep, and its column and blue side plate rise past the base's top edge over bare dirt; it is drawn about a cell taller and on a different base shape than the south turn, so the footprints do not match."
+},
+"B96.4": {
+"n": 96,
+"tile": "t04_x212_z125_c01_x216_z125.png",
+"cells": [
+216,
+125,
+4,
+3
+],
+"what": "The west-turned tar refinery's base sits about one cell lower on the map than the east turn's base in the same row (compare t03_x200_z125_c00), so the art is offset differently from turn to turn."
+},
+"C96.1": {
+"n": 96,
+"tile": "whole.png",
+"cells": [
+200,
+116,
+29,
+15
+],
+"what": "The second tar refinery in the north row (turn 2) is visibly taller and wider than the fourth (turn 4): its base reaches about one cell further south and is about a third of a cell wider, so the two upright turns do not share one footprint and turn 2 looks stretched."
+},
+"C96.2": {
+"n": 96,
+"tile": "t02_x224_z116_c02_x224_z119.png",
+"cells": [
+224,
+119,
+4,
+3
+],
+"what": "The fourth desalination plant (turn 4) has no blue elbow pipe and no grey mesh intake box, which the other three turns all show at one corner, so this turn looks incomplete next to its neighbours."
+},
+"C96.3": {
+"n": 96,
+"tile": "t01_x212_z116_c04_x216_z119.png",
+"cells": [
+216,
+119,
+4,
+3
+],
+"what": "In turns 1, 2 and 3 the desalination plant's mesh intake box sticks out past the edge of the steel frame (here past the west end), instead of sitting inside the building's frame."
+},
+"C96.4": {
+"n": 96,
+"tile": "t04_x212_z125_c01_x216_z125.png",
+"cells": [
+216,
+125,
+4,
+3
+],
+"what": "The third tar refinery (turn 3) has a base about a third of a cell longer than the first (turn 1), with a wider blue end plate and a different tank end, so the two wide turns do not match."
+},
+"A97.1": {
+"n": 97,
+"tile": "t01_x215_z149_c04_x219_z152.png",
+"cells": [
+219,
+152,
+4,
+3
+],
+"what": "Every deck is drawn as two one-cell strips stacked together, so a doubled rail or seam runs right down the middle of the walkway (the riveted bars across the centre of the industrial deck show it most clearly), and it reads as two narrow bridges instead of one deck with railings on its edges."
+},
+"A97.2": {
+"n": 97,
+"tile": "t01_x215_z149_c03_x215_z152.png",
+"cells": [
+215,
+152,
+4,
+3
+],
+"what": "The north line of each bridge starts at the bare cap of the tall frame column, with no pulley there and no line from the winch, and runs over about a cell of open trench beyond the deck's north edge, so it does not run from the drum over a pulley to the tip."
+},
+"A97.3": {
+"n": 97,
+"tile": "t01_x215_z149_c00_x215_z149.png",
+"cells": [
+215,
+149,
+4,
+3
+],
+"what": "The winch cable reaches the west side of the short frame post below its top, while the deck line leaves from the top east corner, and there is no pulley where they meet (only the modern post has one), so the cable looks like it ends at the post rather than passing over a pulley."
+},
+"A97.4": {
+"n": 97,
+"tile": "t02_x215_z158_c00_x215_z158.png",
+"cells": [
+215,
+158,
+4,
+3
+],
+"what": "The modern frame is a silver column stacked on a dark slate-blue post, two pieces of one frame in different colours, and the post's pulley cap overlaps the column's foot."
+},
+"B97.1": {
+"n": 97,
+"tile": "t00_x215_z140_c00_x215_z140.png",
+"cells": [
+215,
+140,
+4,
+3
+],
+"what": "On the timber bridge's short post (upper middle), the winch rope ends on the post's west face well below the cap, and the deck rope starts from the east side under the cap; no pulley shows, so the line breaks at the post instead of running over a pulley (the same happens on all five bridges)."
+},
+"B97.2": {
+"n": 97,
+"tile": "t01_x215_z149_c04_x219_z152.png",
+"cells": [
+219,
+152,
+4,
+3
+],
+"what": "The industrial deck is two copies of a one-cell strip stacked together, so its riveted edge rail shows again as a double bar across the middle of the deck; the modern, futuristic, scrapper and timber decks have the same centre seam."
+},
+"B97.3": {
+"n": 97,
+"tile": "t00_x215_z140_c01_x219_z140.png",
+"cells": [
+219,
+140,
+4,
+3
+],
+"what": "The timber deck has no railing on either long edge, only bare plank ends, although the LOOK says each deck carries its railing (the scrapper deck in t00 c07 has none either)."
+},
+"B97.4": {
+"n": 97,
+"tile": "t00_x215_z140_c04_x219_z143.png",
+"cells": [
+219,
+143,
+4,
+3
+],
+"what": "The upper rope starts at the top of the tall post, crosses open trench beside the deck and goes to the north-east peg, but no winch drum feeds it, which goes against the LOOK line that every line runs from the winch's drum."
+},
+"C97.1": {
+"n": 97,
+"tile": "t01_x215_z149_c03_x215_z152.png",
+"cells": [
+215,
+152,
+4,
+3
+],
+"what": "No deck carries a railing along its edges; instead a tall strapped column stands upright on the west shore, beside the open trench, sticking out about a cell north of the deck (here the Industrial one above the hazard-striped deck), and its line runs over empty trench to the peg."
+},
+"C97.2": {
+"n": 97,
+"tile": "t01_x215_z149_c06_x215_z155.png",
+"cells": [
+215,
+155,
+4,
+3
+],
+"what": "The line from the winch drum stops against the west face of the frame post, partway down, and the deck line starts at the post's top east corner higher up; there is no pulley between them, so the line does not run unbroken from drum to tip (the same break shows on all five bridges)."
+},
+"A98.1": {
+"n": 98,
+"tile": "t00_x148_z40_c04_x152_z43.png",
+"cells": [
+152,
+43,
+4,
+3
+],
+"what": "The damp ground around the water hole (lower left) is a patchwork of hard-edged dark squares with lighter undamped squares mixed in right next to the hole (top middle), not a solid damp ring about two cells wide."
+},
+"A98.2": {
+"n": 98,
+"tile": "t01_x160_z40_c03_x160_z43.png",
+"cells": [
+160,
+43,
+4,
+3
+],
+"what": "Around the slime hole (left edge) the damp soil is the same blocky checkerboard: separate dark and light whole-cell squares with sharp seams between them instead of evenly damp ground."
+},
+"A98.3": {
+"n": 98,
+"tile": "t00_x148_z40_c05_x156_z43.png",
+"cells": [
+156,
+43,
+4,
+3
+],
+"what": "The slime fill is a blurry green cloud with no ripple lines or inner frame, so it does not match the water and chemfuel holes beside it."
+},
+"A98.4": {
+"n": 98,
+"tile": "t00_x148_z40_c03_x148_z43.png",
+"cells": [
+148,
+43,
+4,
+3
+],
+"what": "The water hole (lower right) shows a lighter strip just inside its top and side rims, like a second inner frame pasted inside the black border."
+},
+"B98.1": {
+"n": 98,
+"tile": "t00_x148_z40_c04_x152_z43.png",
+"cells": [
+152,
+43,
+4,
+3
+],
+"what": "The damp ground round the holes is drawn as hard-edged single-cell squares in mixed darker and lighter shades, so it looks like a patchy checkerboard with sharp seams rather than a soft darker ring of damp soil."
+},
+"B98.2": {
+"n": 98,
+"tile": "t00_x148_z40_c07_x152_z46.png",
+"cells": [
+152,
+46,
+4,
+2
+],
+"what": "Loose square blocks of darker soil with sharp straight edges sit apart in open ground south of the holes, so they look like pasted-on tiles."
+},
+"B98.3": {
+"n": 98,
+"tile": "t00_x148_z40_c03_x148_z43.png",
+"cells": [
+148,
+43,
+4,
+3
+],
+"what": "The water hole has a lighter inner band along the inside of its top, left and right frame edges; the chemfuel hole has the same band (t01_x160_z40_c04_x164_z43.png), but the slime hole between them does not, so the three holes do not match."
+},
+"C98.1": {
+"n": 98,
+"tile": "t00_x148_z40_c04_x152_z43.png",
+"cells": [
+152,
+43,
+4,
+3
+],
+"what": "The damp ground round the water is a patchy checker of hard-edged dark squares: dry cells sit right against the water's north edge (top left of the picture) and between damp cells, instead of an even darker band about two squares wide."
+},
+"C98.2": {
+"n": 98,
+"tile": "t00_x148_z40_c03_x148_z43.png",
+"cells": [
+148,
+43,
+4,
+3
+],
+"what": "The soil west and north of the water has three square-edged shades: a lighter block at the top left, normal soil and darker squares, so the ground looks like pasted-on tiles rather than soil that is wetter near the water."
+},
+"C98.3": {
+"n": 98,
+"tile": "t00_x148_z40_c05_x156_z43.png",
+"cells": [
+156,
+43,
+4,
+3
+],
+"what": "The slime pool is a blurry green cloud with no wavy lines and no lighter strip inside its edge, so it does not match the water and chemfuel pools beside it, which share one style."
+}
+}

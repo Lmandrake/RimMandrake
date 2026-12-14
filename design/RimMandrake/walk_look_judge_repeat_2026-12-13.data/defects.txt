@@ -1,0 +1,147 @@
+# one line per distinct defect: station | short label | fault ids (a fault may sit in two lines when its own words name both)
+1 | stair block west wall has no face band across the channel | A1.1 A1.4 B1.1 C1.1
+1 | SW corner foot wedge with no face band above | A1.2 B1.1
+1 | moat/higher floor west face only shadow, no band | A1.3 C1.2
+1 | waterline corners: island square vs pillar/ridge bevelled feet | A1.5 A1.6 A1.7 B1.4 C1.4
+1 | pale tail through water at SE corners of raised blocks (t02) | B1.2
+1 | step outer corner wedge hangs below lip | A1.8 B1.7 C1.8
+1 | deeper water drawn lighter than shallow | A1.9 B1.3 B1.9 C1.5
+1 | outer pit rim has no lip band, inner steps do | A1.10 B1.8 C1.7
+1 | square of water in corner where two faces should join | B1.5
+1 | rim wall face bends in a wavy curve | B1.6
+1 | black edge line crisp on top of the water | C1.3 C1.6
+2 | 0.5 m wall faint/lopsided | A2.1 B2.1 B2.3 C2.1
+2 | colonist whole, not standing low | A2.2 B2.2
+3 | side walls/corners do not match | A3.1 A3.2
+3 | pale blob outside the pit | C3.1
+4 | side walls/corners do not match | B4.1 C4.1
+5 | side walls/corners do not match | A5.1 B5.1 C5.1
+5 | bottom-left wall strip ends in a step | C5.2
+6 | side walls/corners do not match | A6.1 A6.2 B6.1 C6.1
+6 | colonist at full brightness, pasted on | A6.3
+7 | side walls/corners do not match | A7.1 B7.1 C7.1
+7 | pawn body squashed sideways | B7.2
+8 | LOOK says her, pawn is a bearded man | A8.1 C8.1
+8 | long hard shadow band from the pawn | B8.1
+26 | gate post knob sticks past the canal edge | A26.1 B26.2 C26.2
+26 | canal boxed by plain black rectangle | A26.2 B26.1 C26.1
+26 | light band inside the water half | A26.3 B26.3
+26 | cell-aligned darker soil patches | B26.4
+27 | south end of dry channel has no end bevel | A27.1 B27.1
+28 | north gate post sticks past the canal edge | A28.1 B28.1 C28.1
+28 | the two gate pieces do not match | A28.2 C28.2
+28 | canal a flat box with black outline | A28.3 B28.2
+28 | cell-aligned soil patches beside the canal | A28.4
+31 | orange slivers on the east shore | A31.1 B31.1 C31.1
+31 | drain channel narrower than the cut, stray grey line | A31.2 B31.2 C31.2
+31 | winch rope into the post side with no fitting | A31.3
+31 | upper drawbridge post pale, grainless, unlike the lower | A31.4 B31.3
+31 | pit NE rim corner has no bevel | A31.5 C31.3
+60 | pylons clean white against rusty bridge | A60.1 B60.1 C60.1
+60 | anchor blocks clean grey boxes | A60.2 B60.1 C60.2
+60 | black rectangle outline round the pit | B60.2 C60.3
+61 | one hanger rod runs across the whole deck | A61.1 B61.4
+61 | pit framed by black rectangle | B61.1 C61.3
+61 | backstays thin plain lines, unlike the cables | B61.2 C61.1
+61 | backstays end at block corner without a fitting | B61.3 C61.2
+62 | near cable drawn behind the colonist, rail in front | A62.1 B62.1 C62.2
+62 | colonist outline shows below the near railing | B62.2
+62 | hanger rods run across the whole deck | C62.1
+63 | hangers run across the whole deck | A63.1 B63.1 C63.1
+63 | stray pale diagonal wedge on the deck | A63.2 B63.3
+63 | near railing does not cover Mal's legs | A63.3
+63 | black rectangle round the pit | B63.2 C63.2
+63 | upper anchor cable ends at slab corner, not the fitting | B63.4
+63 | pit wall corners shaded unlike each other | C63.3
+64 | south landing clean grey, pasted on | A64.1 B64.1 C64.1
+64 | chains run past the north landing, float | A64.2 B64.3 C64.3
+64 | chains run past the south landing, hang loose | A64.3 B64.2 C64.3
+64 | cream-white rail bars beside the chains | A64.4 B64.4 C64.2
+65 | north cables stick out past the landing | A65.1 B65.1 C65.3
+65 | landing pale concrete, pasted on | A65.2 B65.2 C65.1
+65 | two railings side by side at the joint | A65.2 C65.2
+66 | north railings stick out past the plate | A66.1 B66.1 C66.1
+66 | pit south wall has no rim | B66.2
+67 | north end struts and cables run past the abutment | A67.1 B67.1 C67.1
+67 | beaded side cables unlike the struts | A67.2
+67 | north and south cross-braces on opposite sides | B67.2
+67 | south cables thin to faint dotted lines | B67.3
+78 | hangers stop short of the deck rail | A78.1
+78 | near chain has no hangers, cuts across the deck | A78.2 C78.1 C78.2
+78 | pylon a clean white needle | A78.3
+78 | anchor box plain light grey | A78.4
+78 | black stroke round the pit | A78.5
+78 | long diagonal shadow band from Abby | A78.6 B78.1
+83 | reel feed a flat brown bar, in view | A83.1 B83.1 C83.1
+83 | pump joins its lines in different ways | A83.2 B83.2 C83.2
+83 | pump north stub stops short of the pool | A83.3 C83.3
+83 | pool a flat blue placeholder box | A83.4
+83 | cell-sized dark squares round the pool | A83.5
+83 | cord into the battery corner with no fitting | A83.6 C83.4
+83 | power cable changes colour and loops | B83.3
+86 | pit walls/corners do not match | A86.1 A86.2 B86.1 C86.1
+86 | thick black rectangle round the pit | A86.3 C86.2
+87 | gauge window flat, pasted over the strap | A87.1 A87.2 B87.1 C87.1
+87 | tar fill reads under half | B87.2 C87.2
+87 | empty tank's glass looks like water | C87.3
+88 | central monitor joins the pipe with no fitting | A88.1
+88 | two unlike grey collars on the pipe | A88.2 B88.2
+88 | sprinkler body thinner, pasted into the pipe | A88.3 B88.1 C88.1
+88 | unused nozzle stubs on the tank ends | C88.2
+88 | one pipe join a bare seam, not a sleeve | C88.3
+89 | water pour hard grid squares | A89.1 B89.1 C89.1
+89 | tar pour hard grid plus | A89.2 B89.2 C89.3
+89 | rice plant tiny blob across the cell edge | A89.3 B89.3 C89.4
+89 | west arm of water cross brown, unlike the others | C89.2
+90 | living colonist in the tar has no sign | A90.1 B90.1 C90.1
+90 | water pit lighter band inside its edges | B90.2
+90 | tar a flat black placeholder fill | C90.2
+91 | pump: cord into a flange, pipe out of the body | A91.1 B91.1 C91.3
+91 | battery cord loops under the battery | A91.2 B91.2 C91.4
+91 | lone grey clamp on the copper pipe east of the pit | A91.3 B91.6
+91 | pool top-left cell notch | A91.4 B91.7 C91.6
+91 | curved pipe to the near tank thicker and greener | B91.3
+91 | pipe jogs sideways inside the pit | B91.4
+91 | inner cut a light grey frame unlike the pit walls | B91.5 C91.2
+91 | pipe inside the pit a different texture | C91.1
+91 | battery a flat yellow placeholder, slab shadow | C91.5
+91 | hard-edged shading patches on the dirt | C91.7
+92 | water square top-left notch | A92.1 B92.5 C92.4
+92 | box above the pump a flat yellow placeholder | A92.2 B92.7 C92.5
+92 | pump: pipe out of the body, open stubs | A92.3 B92.1 C92.2
+92 | surface pipe ends flat with no cap at the buried squares | A92.4 B92.2
+92 | pipe in the cut darker, thick brown collars | A92.5 B92.3 C92.1
+92 | two clamp designs side by side | A92.6
+92 | couplings right of the cut, none left of it | B92.4
+92 | hard-edged darker dirt rectangle by the water | A92.7 B92.6
+92 | far tank already nearly full | C92.3
+93 | pump 1 joined two ways | A93.1 B93.5 C93.1
+93 | ditch intake a thin pale cross | A93.2 B93.1 C93.3
+93 | ditch a plain blue box with black outline | A93.3 B93.2 C93.3
+93 | battery cord loops round the box | A93.4 B93.6 C93.2
+93 | lone grey coupling between pillar and cairn | A93.5 B93.4 C93.4
+93 | cairn jet painted down the stone front | A93.6 C93.5
+93 | blue drip/spike out of each basin's front | A93.7 B93.3 C93.4
+94 | junction stubs join box edge or nothing | A94.1 B94.3 C94.3
+94 | black hose loops behind the box; tank nozzle unconnected | A94.2 B94.2 C94.1
+94 | box a flat yellow placeholder | B94.1
+94 | grey band on three feed pipes, not the slime one | B94.4 C94.4
+94 | water set's hose reddish, others black | C94.2
+95 | kludged pump's top port absent on the other grades | A95.1 B95.1 C95.1
+95 | wrecked pump has no east port | A95.2 B95.1
+95 | wrecked pump's post hangs below the skid | A95.2 C95.4
+95 | kludged pump narrower | C95.2
+95 | repaired detox basins hold different fills | C95.3
+96* | south-turned desal lacks elbow and intake | B96.1 C96.2
+96* | desal intake box sticks past the frame | B96.2 C96.3
+96* | upright refinery turns differ in footprint | B96.3 C96.1
+96* | wide refinery turns differ in footprint | B96.4 C96.4
+97 | deck two strips with a centre seam | A97.1 B97.2
+97 | north line from a bare column over open trench, no drum | A97.2 B97.4 C97.1
+97 | winch cable stops on the post, no pulley | A97.3 B97.1 C97.2
+97 | modern frame two colours | A97.4
+97 | decks carry no railing | B97.3 C97.1
+98 | damp ground a hard-edged checkerboard | A98.1 A98.2 B98.1 C98.1 C98.2
+98 | slime fill a blurry cloud | A98.3 C98.3
+98 | water hole lighter inner band | A98.4 B98.3
+98 | loose dark soil squares south of the holes | B98.2
