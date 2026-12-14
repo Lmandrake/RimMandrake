@@ -1893,22 +1893,23 @@ def pv_run(item, at, mod=PV_MOD, **extra):
 def t_a_later_driver_of_the_same_visit_stops_the_continuation():
     """The continuation step of a visit's driver launches nothing when a later in-game driver of the same mod was
     launched after the run began (another item: the Dispatch step's next RUN_<N>); a later share run of the visit, or a
-    later driver of another mod, does not stop it."""
+    later driver of another mod, does not stop it. A share can continue beside a later driver."""
     base = T0 + 113000
     three = "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_RUN_THREE"
     four = "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_RUN_FOUR"
-    for what, later, want_launch in (
-            ("a later driver of the same mod", lambda b: pv_run(four, b + 1300, status="running"), False),
-            ("a later share run of the same visit",
-             lambda b: pv_run("RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_SHARE", b + 1300, status="running"), True),
-            ("a later driver of another mod",
+    share = "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_SHARE"
+    for what, prior, later, want_launch in (
+            ("a later driver of the same mod", three, lambda b: pv_run(four, b + 1300, status="running"), False),
+            ("a later share run of the same visit", three, lambda b: pv_run(share, b + 1300, status="running"), True),
+            ("a later driver of another mod", three,
              lambda b: pv_run("RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_THREE", b + 1300, mod="DirectSun",
-                              status="running"), True)):
+                              status="running"), True),
+            ("a later driver beside a share run", share, lambda b: pv_run(four, b + 1300, status="running"), True)):
         base += 10000
-        rec = pv_run(three, base)
+        rec = pv_run(prior, base)
         g = game_gates()
         g["landed"] = lambda rec, now: (1, "test: one work commit landed", ["0123456789"])
-        p = LOC.plan(rec, {"state": "doing", "notes": [dict(note(NO_GAME, base + 240), id=three)]}, {},
+        p = LOC.plan(rec, {"state": "doing", "notes": [dict(note(NO_GAME, base + 240), id=prior)]}, {},
                      now=base + 700, gates=g)
         r = DH.read_record(rec["unit"])
         r["continue_plan"] = p
