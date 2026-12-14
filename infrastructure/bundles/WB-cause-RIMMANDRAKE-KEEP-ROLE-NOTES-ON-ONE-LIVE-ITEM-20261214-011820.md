@@ -15,4 +15,11 @@ fixture was written and read red: a pending cooperative stop whose record one ti
 the mod under a working unit. Fix in maturation_dispatch.own_live: a voided run with no record frees the mod only when
 its unit is measured gone. Both readings seen (unreadable case red on base; pruned-void case red when the fix over-reaches).
 
-State: all three fixed, offline green (run_selftests --only, 8/8). Next: publish, fresh reader, close.
+Also: selftest_tick_names.py reads KINDS from item_name's source (e8df7804e77d), so a new steward kind is checked with no
+hand edit (planted unfittable kind: every-tick-name-is-valid red).
+
+Fresh read: Codex, sealed at /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/1c9b779192febfcdbddf413f1c87d858e1d02173;
+its repair 1a0ce7d596e2 (launch audit reads maturation_autonomy launch sites; stronger fixtures). All green after it.
+
+State: DONE. Archmagi tip check 2026-12-14T01:46:32Z on e8df7804e77d reads all three green; pointer moved to
+a2bf4f966d48. All three members closed at a2bf4f966d48 (--ring-class true-reading).
