@@ -1021,6 +1021,38 @@ def t_row_sha_holds_the_test_table_it_ran():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_row_sha_holds_another_mods_file_a_check_reads():
+    """Pyrelands visit 5 (2026-12-14): sc_smoke_weather_chokes declares Ignition's Air.cs in its reads; Air.cs changed
+    (a7bd2998a2) after Pyrelands' last commit, the visit deployed and ran the newer Air.cs, yet identity stamped
+    Pyrelands' older commit, so the relation read 'Air.cs changed since' and ordered the run again. A row's mod_sha
+    covers every path a check of the test table declares, another mod's file included."""
+    root = tempfile.mkdtemp(prefix="build_match_runsha_reads_")
+    try:
+        def git(*a):
+            return subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, check=True).stdout.strip()
+
+        def commit(path, text):
+            p = os.path.join(root, path)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as f:
+                f.write(text)
+            git("add", path)
+            git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", path)
+            return git("rev-parse", "HEAD")
+        git("init", "-q")
+        commit("src/RimMandrake/O/Air.cs", "class A {}")
+        commit("design/concepts/M/version/test_table.json",
+               json.dumps({"tests": {"sc_x": {"reads": ["src/RimMandrake/O/Air.cs"]}}}))
+        src = commit("src/RimMandrake/M/About/About.xml", "<ModMetaData/>")
+        air = commit("src/RimMandrake/O/Air.cs", "class A { int b; }")
+        commit("src/RimMandrake/O/Other.cs", "class C {}")
+        got = B.run_sha(root, "M")
+        check(got and air.startswith(got) and not src.startswith(got),
+              "a row's sha holds another mod's file that a check reads, and no file that no check reads (%s)" % got)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def t_check_visit_skips_unused_source_sha():
     import maturation as M
     walk = {"mod_hash": "h", "game_build": "g", "active_mods": ["core"], "deployed_folder": "deployed"}
@@ -1347,6 +1379,7 @@ def main():
     try:
         t_digest_streams_with_retry_safety()
         t_row_sha_holds_the_test_table_it_ran()
+        t_row_sha_holds_another_mods_file_a_check_reads()
         t_check_visit_skips_unused_source_sha()
         t_mod_list_failure_read_once()
         t_visit_rows_read_early_once()

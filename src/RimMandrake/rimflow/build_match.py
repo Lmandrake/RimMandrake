@@ -568,10 +568,19 @@ def run_sha(root, mod):
     """The commit a row ran: the newest commit of what rerun_relation reads at a row's mod_sha (the mod's source, its
     test_table.json and exercises.json). source_sha alone named a commit older than a test-table change the run had
     already carried, so the relation read 'its test-table entry changed' after every such change (GimmeSomeSlack
-    visit 3, 2026-12-13)."""
+    visit 3, 2026-12-13). It also holds each path a check of the test table declares (another mod's file included):
+    without them a row run on a newer Ignition Air.cs was stamped with Pyrelands' older commit, and the relation
+    ordered the run again (Pyrelands visit 5, 2026-12-14)."""
     design = ["design/concepts/%s/version/test_table.json" % mod, RR.DECLARATIONS % mod]
     try:
-        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--"] + _mod_src_rels(root, mod) + design,
+        with open(os.path.join(root, design[0]), encoding="utf-8") as f:
+            tests = (json.load(f) or {}).get("tests") or {}
+        reads = sorted({p for s in tests.values() if isinstance(s, dict) for p in RR.declared(s, mod, root)[0]
+                        if RR.in_repo(p) and os.path.exists(os.path.join(root, p))})
+    except (OSError, ValueError, AttributeError):
+        reads = []      # no readable test table: the source and the design files alone, as before
+    try:
+        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--"] + _mod_src_rels(root, mod) + design + reads,
                            capture_output=True, text=True, timeout=60)  # budget: danger=a hung git log holds the row's identity read; evidence=SteveDesktop 2026-12-13, run_sha and source_sha of GimmeSomeSlack together 0.10 s; longest=0.1s (one measured run)
         return r.stdout.strip() or None
     except (OSError, subprocess.SubprocessError):

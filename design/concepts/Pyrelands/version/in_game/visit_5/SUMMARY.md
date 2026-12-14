@@ -10,6 +10,7 @@ Driver: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_FIVE_RUN_THREE (detached run r
 - Sky clause: a fresh blind GPT judge (`scripts/judge_blind.py swc`; `judge_beside.py` has no readable scene contract for this mod, as `version/judge_look_scenes.json` is absent) shown only the full-smoke capture read `WEATHER: CHOKING SMOKE / CONFIDENCE: high` (`evidence/judges/swc_v5_sky.txt`).
 - Site asserted after the runs: reload plus `preflight_pyrelands.py --gate B --tile 4326`: GATE B CLEAN, 5 rows (`evidence/gateB_v030.json`).
 - Rows written with `scripts/rows.py` through `maturation.py visit-row`: P_mapgen_log PASS SUCCESS, sc_smoke_weather_chokes PASS SUCCESS. No FAIL, no UNMEASURED, no fix in the sitting, no check removed.
+- Pipeline defect found at the exit read, fixed in this run, test first: `build_match.run_sha` stamped a row's `mod_sha` with the newest commit of the mod's own source and design files only, so the sc_smoke_weather_chokes row read b1beb8f83b although the deploy (5740b44805) carried Ignition's newer `Air.cs` (a7bd2998a2, 05:05), which the check declares; the relation then ordered the run again. `run_sha` now also covers every path a check of the test table declares (`selftest_build_match.py` t_row_sha_holds_another_mods_file_a_check_reads: red on the parent, green on the fix). The same run's row was written again as `swc_v5_deploy_sha` with the identity read at the run and `mod_sha` 5740b44805 (no new run; the verdict and evidence are unchanged).
 - Bridge released 05:50 PST; Steve2 left up on the pyrelands tier, healthy.
 
 ## The owed cases
