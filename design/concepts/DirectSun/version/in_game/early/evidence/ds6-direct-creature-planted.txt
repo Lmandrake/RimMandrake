@@ -1,0 +1,5 @@
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 17.556 at long 1.2693); the map may be dark
+PASS scene_creature_lee_moves/start_harrok_on_strip 
+PASS scene_creature_lee_moves/lee_moves_with_creature 
+FAIL scene_creature_lee_moves/foil_moving_shade_off ExpectationFailed: with movingShadeEnabled off cells near harrok still read shade: [(45, 41)]
+PLANTED dead switch movingShadeEnabled

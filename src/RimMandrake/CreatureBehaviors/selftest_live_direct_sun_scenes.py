@@ -1338,6 +1338,70 @@ def the_moving_shade_is_read_in_the_tick_of_its_refresh():
     assert not bad, "%d reading(s) of a stepping harrok are not PASS, first: %s" % (len(bad), bad[:2])
 
 
+def the_harrok_stands_clear_of_other_shade_when_its_lee_is_read():
+    """The mod names the strongest cause at a cell and puts 'moving shade' last on a tie (RM_SunHeatMath.ShadeCauseWord),
+    and a harrok wanders: one that has strayed beside the tent has its down-sun cell in the tent's shade, and the readout
+    there is the tent's on the real build too ("readout mismatches: moving->'shade tent'", read on ArchBig 2026-12-13
+    with the harrok beside the tent). The scene reads which cells round the harrok's place no other cause shades before
+    any harrok stands, sends a strayed harrok back, and reads UNMEASURED when it will not stay clear."""
+    class Straying(Fake):
+        """After its first wait the harrok stands two cells up-sun of the tent; an order brings it back."""
+        strayed = False
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/safe_advance' and s.harroks and s.tents and not s.strayed and kw.get('ticks', 0) >= 60:
+                (tx, tz) = sorted(s.tents)[0]
+                for h in s.harroks: s.pos[h] = (tx - 2, tz)
+                s.strayed = True
+            return r
+    chain = dict(M.suite.chains)["scene_readouts_name_cause"]
+    g = Straying()
+    t = TestContext(g)
+    with SE._VirtualClock(), contextlib.redirect_stdout(io.StringIO()):
+        chain(t)
+    bad = [(c.name, c.verdict, str(c.detail)[:120]) for c in t.components if c.verdict != "PASS"]
+    assert g.strayed and not bad and len(t.components) == 3, "a harrok that strayed beside the tent: %s" % (bad or [c.name for c in t.components])
+
+    class Stubborn(Straying):
+        """It goes back beside the tent whatever it is ordered."""
+        def call(s, tool, **kw):
+            if tool == 'jawa/order_pawn' and kw['pawnId'] in s.harroks:
+                return {'success': True}
+            return Straying.call(s, tool, **kw)
+    t = TestContext(Stubborn())
+    with SE._VirtualClock(), contextlib.redirect_stdout(io.StringIO()):
+        chain(t)
+    got = {c.name: (c.verdict, str(c.detail)[:140]) for c in t.components}
+    assert got.get("start_all_causes", ("", ""))[0] == "UNMEASURED" and "FAIL" not in [v for v, _ in got.values()], (
+        "a harrok that will not leave the tent's shade is the site's, not a FAIL: %s" % got)
+
+    class ShadedPlace(Fake):
+        """A wall stands on the harrok's place before any harrok does: its lee lies on the place's down-sun cell."""
+        def call(s, tool, **kw):
+            if tool == 'jawa/spawn_pawn' and kw.get('kindDef') == 'RM_Harrok':
+                assert (kw['x'], kw['z']) not in s.walls, "the harrok was spawned on a place read shaded"
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/set_plants' and not getattr(s, 'walled', False):
+                s.walled = True
+                s.walls.add(s.harrok_place_wall)
+            return r
+    g = ShadedPlace()
+    orig_spawn = {}
+    class Find(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/spawn_pawn' and kw.get('kindDef') == 'RM_Harrok': orig_spawn['at'] = (kw['x'], kw['z'])
+            return Fake.call(s, tool, **kw)
+    with SE._VirtualClock(), contextlib.redirect_stdout(io.StringIO()):
+        chain(TestContext(Find()))
+    g.harrok_place_wall = orig_spawn['at']
+    t = TestContext(g)
+    with SE._VirtualClock(), contextlib.redirect_stdout(io.StringIO()):
+        chain(t)
+    got = {c.name: (c.verdict, str(c.detail)[:140]) for c in t.components}
+    assert got.get("start_all_causes", ("", ""))[0] == "UNMEASURED" and "before any harrok" in got["start_all_causes"][1], (
+        "a harrok's place that another cause shades is the site's: %s" % got)
+
+
 def advance_goes_on_after_a_part():
     """A part of an advance that ran ticks goes on, whatever its state reads; a part that runs none stops the scene
     (scene_mountain_band_drawn, visit 1, Steve2 2026-12-11: 420 of 4200 ticks, the state a dict of the game's state)."""
@@ -1396,6 +1460,7 @@ KNOWN_OPEN = {}
 def main():
     bad = []
     for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, the_moving_shade_is_read_in_the_tick_of_its_refresh,
+                  the_harrok_stands_clear_of_other_shade_when_its_lee_is_read,
                   shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
                   air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison,
                   outcrop_stands_out_of_the_band, ridge_stands_beside_the_massif_under_a_sun_along_z,

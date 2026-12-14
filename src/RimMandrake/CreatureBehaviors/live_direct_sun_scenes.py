@@ -89,6 +89,12 @@ selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission
   between the cell and the shade read. Check: selftest_live_direct_sun_scenes.py
   the_moving_shade_is_read_in_the_tick_of_its_refresh (a harrok that steps between refreshes; red on the old read with
   the rehearsal's own text, and on a read one tick early or late).
+- CAUSE (2026-12-13, SITE): the same check can read "moving->'shade tent'" (or another cause's word) with no mod
+  fault: the mod names the strongest cause at a cell and 'moving shade' last on a tie, and a harrok that wandered
+  beside the tent has its down-sun cell in the tent's shade (read on ArchBig with the moving row off, where '' was
+  expected). The readouts scene reads which cells round the harrok's place no other cause shades before it spawns the
+  harrok, sends a strayed one back, and reads UNMEASURED when it will not stay clear
+  (the_harrok_stands_clear_of_other_shade_when_its_lee_is_read).
 - RULED OUT (2026-12-13): the same reading is not the mod missing a caster at times: sc_creature_lee_moves read PASS in
   the rehearsal that read the readout empty, and the moving row off reads FAIL as planted.
 - RULED OUT (2026-12-13): 'jawa/safe_advance: OSError: [Errno 12] Cannot allocate memory' (a check lost in a rehearsal
@@ -2242,17 +2248,35 @@ if Suite is not None:
                 (c_roof[0], c_roof[1] - 1) + c_wall + c_tent + c_mast + m_pts[1]), stuff="Steel", faction="player")
             call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % c_roof)
             call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_tree + c_lee), growth=0.8, clearFirst=False)
+            looked(A.advance, s, RECOMPUTE)
+            # The mod names the strongest cause at a cell, 'moving shade' last on a tie (RM_SunHeatMath.ShadeCauseWord),
+            # so the harrok's lee is read only on a cell that no other cause shades. Which cells round its place those
+            # are is read here, before any harrok stands: a read that owes nothing to the moving shade.
+            near = [(c_harrok[0] + i, c_harrok[1] + k) for i in range(-6, 7) for k in range(-6, 7)]
+            _, before = sun(s, near)
+            clear = {c for c in near if c in before and not (before[c] or {}).get("cause") and not (before[c] or {}).get("shade")}
+            c_place = ray_cells(c_harrok, mt["dir"], 1)[0]
+            need(c_place in clear, "the cell %s down-sun of the harrok's place %s is shaded before any harrok stands: %s" % (
+                c_place, c_harrok, before.get(c_place)))
             sp = call(s, "jawa/spawn_pawn", kindDef="RM_Harrok", x=c_harrok[0], z=c_harrok[1], faction="player", count=1)
             need(sp.get("pawns"), "harrok failed to spawn")
             harrok = sp["pawns"][0].get("id") or sp["pawns"][0].get("thingId")
-            looked(A.advance, s, RECOMPUTE)
             # the moving cell is read from where the harrok stands now, after one moving-shade refresh (60 ticks): it
             # wanders, and the cell down-sun of its spawn read '' (DirectSun visit 1, Steve2 2026-12-11)
             looked(A.advance, s, 90)
-            at_moving_refresh(s)            # no advance from here to the readout: the lee lies by this cell
-            pos = where(s, harrok)
-            need(pos is not None, "the harrok's cell is unreadable")
-            c_moving = ray_cells(pos, mt["dir"], 1)[0]
+            for _ in range(3):
+                at_moving_refresh(s)        # no advance from here to the readout: the lee lies by this cell
+                pos = where(s, harrok)
+                need(pos is not None, "the harrok's cell is unreadable")
+                c_moving = ray_cells(pos, mt["dir"], 1)[0]
+                if c_moving in clear:
+                    break
+                # it strayed to where another cause shades its down-sun cell (beside the tent: "moving->'shade tent'"
+                # with the moving row off, ArchBig 2026-12-13): back to its place, then read again
+                walk_trace(s, harrok, c_harrok, drafted=None, ticks=1800)
+            else:
+                unmeasured("the harrok does not stay clear of the other shade: at %s its down-sun cell %s is not one of "
+                           "the cells read unshaded round its place %s (the site, not the mod)" % (pos, c_moving, c_harrok))
             hc, cot = 0.5 * 3.0, 1.0 / math.tan(math.radians(mt["E"]))
             c_canopy = (int(round(c_tree[0] + mt["dir"][0] * min(16.0, hc * cot))),
                         int(round(c_tree[1] + mt["dir"][1] * min(16.0, hc * cot))))

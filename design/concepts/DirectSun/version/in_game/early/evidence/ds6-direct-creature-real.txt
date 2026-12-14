@@ -1,0 +1,9 @@
+drop 2 99572 {"success": true, "message": "Map 2 (Northstar Base) removed; 3 -> 2 map(s).", "removedMap": {"index": 2, "mapId": 4, "t
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 17.556 at long 1.2693); the map may be dark
+tile_in_band (25.0, 45.0) -> (99572, 34.99851088406911)
+PASS scene_creature_lee_moves/start_harrok_on_strip 
+PASS scene_creature_lee_moves/lee_moves_with_creature 
+PASS scene_creature_lee_moves/foil_moving_shade_off 
+log errors []
+revert standalone settings {"entries": [], "overlay": "none", "clean": false, "tainted": true, "spoiled": false, "saveDirty": true, "processDirty": false, "stationDirty": false, "priorJournal": "{\"after\":false,\"before\":true
+maps [(0, 89435), (1, 10249), (2, 99572)]

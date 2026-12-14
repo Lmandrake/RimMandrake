@@ -1,0 +1,5 @@
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 17.556 at long 1.2693); the map may be dark
+PASS scene_readouts_name_cause/start_all_causes 
+FAIL scene_readouts_name_cause/readouts_and_inspect_lines ExpectationFailed: readout mismatches: moving->''
+UNMEASURED scene_readouts_name_cause/foil_light_off_clears_crop_line upstream failed -- this chain's state is meaningless
+PLANTED movingShadeEnabled=False restored True
