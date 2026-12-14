@@ -142,6 +142,27 @@ class RangeTests(unittest.TestCase):
         plain = Game()  # a range that holds nothing never asks the driver to hold
         self.assertEqual(R.rehearse(plain, spec(), 'p')['state'], 'COMPLETE')
 
+    def test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick(self):
+        # The bridge puts a driver's settings back when its session closes, and a load closes the session: a scene whose
+        # staging reloads leaves the held settings off (Steve1 2026-12-13, rehearsal 47 attempt 8: lure fruit and sleeper
+        # wakes in null_before_save with lure and sleeper held off).
+        class ReloadingStage(Game):
+            def hold_settings(self, rows): self.calls.append(('hold',))
+            def lift_settings(self): self.calls.append(('lift',))
+            def stage(self, scene, bay):
+                out = Game.stage(self, scene, bay)
+                self.calls.append(('lift',))
+                return out
+        held = dict(spec(), hold_settings=[dict(type='T', field='contact', value='False', why='a staged cast stands on its vines')])
+        game = ReloadingStage()
+        record = R.rehearse(game, held, 'h')
+        self.assertEqual(record['state'], 'COMPLETE', record.get('why'))
+        state = None
+        for call in game.calls:
+            if call[0] == 'hold': state = 'held'
+            elif call[0] == 'lift': state = 'lifted'
+            elif call[0] in ('advance', 'stage', 'save'): self.assertEqual(state, 'held', (call, game.calls))
+
     def test_driver_hold_reads_back_and_lift_gives_the_first_value_back(self):
         import range_live as L
         settings = {('T', 'contact'): 'True'}
@@ -1677,6 +1698,10 @@ def t_test_declared_churn_is_recorded_never_an_interferer():
 
 def t_test_held_settings_are_on_through_every_null_and_off_for_every_read():
     RangeTests('test_held_settings_are_on_through_every_null_and_off_for_every_read').test_held_settings_are_on_through_every_null_and_off_for_every_read()
+
+
+def t_test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick():
+    RangeTests('test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick').test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick()
 
 
 def t_test_driver_hold_reads_back_and_lift_gives_the_first_value_back():

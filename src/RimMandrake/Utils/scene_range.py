@@ -217,6 +217,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             staged[scene['name']] = previous['staged'][scene['name']] if reusable else driver.stage(scene, bays[scene['name']])
             # The quiet profile holds the needs of the pawns its arm saw: hold this bay's new cast through the later stages.
             driver.quiet()
+            # A load closes the bridge session, and the bridge puts the driver's settings back: a stage that reloads lifts the hold.
+            hold(driver, spec)
             stage_times[scene['name']] = time.monotonic() - started
         record['staged'] = staged
         driver.quiet()

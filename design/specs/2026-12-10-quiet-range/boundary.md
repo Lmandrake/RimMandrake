@@ -30,6 +30,9 @@ protocol, never an observation of RimWorld.
   to the values from before the hold for every scene read, in rehearsals and visits.
   **test_driver_hold_reads_back_and_lift_gives_the_first_value_back**: each write is read back,
   a write that does not read back is SITE, and the driver's close gives the first values back.
+  **test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick**: a load closes the bridge
+  session and the bridge puts the driver's settings back, so the hold is written again after each
+  stage, before any later stage, null interval or save.
 - **test_fire_bays_are_separated**: bays have a stone wall and nonflammable floor;
   fire, smoke and explosion bays stand apart with a firebreak. Quiet bays cluster.
 - **test_fingerprint_changes**: mod-list, def, scene code, plan or layout changes
