@@ -1,0 +1,1 @@
+A commit's Direct: line counts only as a git trailer: put it alone in the last paragraph of the message, after a blank line. A Direct: line inside a body paragraph is not parsed (git log %(trailers)), so direct_record.landed_direct and the per-mod count of direct fixes miss the commit (548c717e45, 2026-12-14).
