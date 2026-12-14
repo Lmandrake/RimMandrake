@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-05-1634-032cc86c",
+ "record_path": "conversations/2026-11-05-1634-032cc86c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T04:19:56-0800",
+   "seconds": 902.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "b63b67c43d09c5a5070100826c55e6d3788e0f0639c42f09d92bbc1b8a22fdcc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- **Added:** if your colonists pick scorch-fruit during one of the Tribes' events, the Tribes warn them, then attack to drive them off. It is a defence of the fruit, not a raid.\",\n      \"line\": 339\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Now writing the revised root, record entries, turn_02, log and result.\",\n      \"line\": 319\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Stage 1 is closed for PyrelandsMechanics, and the work is published as `0bc2202d0b`. The root paragraph is rewritten to your 2026-11-05 card answer and approved as `OWNER:1793895903357725756`. `designer_stage.py check` accepts the result.\",\n      \"line\": 335\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 90,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Tribes design revision\",\n    \"Scorch-fruit defence\",\n    \"Arson debt removal\",\n    \"Retaliation for attacking Tribes\",\n    \"Design stage validation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793896435]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Added:** if your colonists pick scorch-fruit during one of the Tribes' events, the Tribes warn them, then attack to drive them off. It is a defence of the fruit, not a raid.\",\n      \"line\": 339\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Build new:** the fruit defence. Today a rite party that turns hostile simply leaves, and nothing warns or drives a picker off.\",\n      \"line\": 345\n    }\n  ],\n  \"project_state\": \"PyrelandsMechanics completed its root-design stage with validated, committed documents; removing arson debt and adding fruit defence remained future implementation work, with design questions still open.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7df94d537565f23281a7bdfb0e7d44d5601bb114f57dc3014649a1709f0d7e86",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Added:** if your colonists pick scorch-fruit during one of the Tribes' events, the Tribes warn them, then attack to drive them off. It is a defence of the fruit, not a raid.",
+    "line": 339
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Now writing the revised root, record entries, turn_02, log and result.",
+    "line": 319
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Stage 1 is closed for PyrelandsMechanics, and the work is published as `0bc2202d0b`. The root paragraph is rewritten to your 2026-11-05 card answer and approved as `OWNER:1793895903357725756`. `designer_stage.py check` accepts the result.",
+    "line": 335
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 90,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Tribes design revision",
+   "Scorch-fruit defence",
+   "Arson debt removal",
+   "Retaliation for attacking Tribes",
+   "Design stage validation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793896435]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "- **Added:** if your colonists pick scorch-fruit during one of the Tribes' events, the Tribes warn them, then attack to drive them off. It is a defence of the fruit, not a raid.",
+    "line": 339
+   },
+   {
+    "who": "agent",
+    "text": "- **Build new:** the fruit defence. Today a rite party that turns hostile simply leaves, and nothing warns or drives a picker off.",
+    "line": 345
+   }
+  ],
+  "project_state": "PyrelandsMechanics completed its root-design stage with validated, committed documents; removing arson debt and adding fruit defence remained future implementation work, with design questions still open."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T04:19:56-0800",
+ "seconds": 902.9,
+ "state": "good"
+}
