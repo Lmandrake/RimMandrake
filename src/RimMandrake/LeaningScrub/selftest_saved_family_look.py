@@ -296,9 +296,19 @@ def t_immutable_temporal_evidence():
 def t_official_sealed_boundary():
     t=Family();t.test_requires_sealed_original_before_handoff_and_records_refusal_honestly();t.test_official_ledger_and_state_artifacts_must_still_match_at_boundary();t.test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision();t.test_phase_group_narrows_contract_and_requires_canonical_phase_observation_seal()
 
+def t_moved_capture_names_its_part():
+    """Rehearsal 52 (Steve1, 2026-12-14): weather_plain refused 'original scene moved during capture' with no part named."""
+    a=dict(tick=5,process=1,build=['b','f'],settings={'x':1},stations={'s1':[1],'s2':[2]})
+    b=dict(a,settings={'x':2},stations={'s1':[1],'s2':[3]})
+    got=F.moved_parts(a,b)
+    assert got=='settings, stations:s2',got
+    assert F.moved_parts(a,dict(a))=='nothing',F.moved_parts(a,dict(a))
+    assert F.moved_parts(None,a)=='parts unread',F.moved_parts(None,a)
+
+
 def main():
     try:
-        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary):test()
+        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part):test()
     except BaseException:
         import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=17');return 1
     print('saved family look worst=0 transport faults limit=0 cases=17');return 0

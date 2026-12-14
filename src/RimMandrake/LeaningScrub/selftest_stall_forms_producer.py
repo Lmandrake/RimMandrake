@@ -145,7 +145,7 @@ class StageSession:
         elif tool=='jawa/get_pawns_batch':return dict(success=True,rows=[dict(ok=True,pawn={'skills':[dict(skill=s,disabled=False) for s in ('Plants','Crafting')]})])
         elif tool=='jawa/set_work_priority':return dict(success=True,readBack=args['priority'])
         elif tool=='jawa/pen_pin':return dict(success=True,pawns=[dict(pawn=i,job='Wait') for i in args['pawns'].split(',')])
-        elif tool not in ('jawa/pawn_need','jawa/comp_set','jawa/set_pawn_skill','jawa/map_commit'):raise AssertionError(tool)
+        elif tool not in ('jawa/pawn_need','jawa/pawn_health','jawa/comp_set','jawa/set_pawn_skill','jawa/map_commit'):raise AssertionError(tool)
         return dict(success=True)
 
 
@@ -354,6 +354,10 @@ class Protocol(unittest.TestCase):
         self.assertFalse(any(r['def_']=='RM_Zellik' for r in session.objects.values()))
         self.assertEqual(len(variant['ground_pawns']),2);self.assertEqual(set(variant['cases']),{'stall_predation','ix_conceal_hunt'})
         self.assertEqual(sum(tool=='jawa/pawn_force_incapacitate' for tool,_ in session.calls),1)
+        # Rehearsal 52 (Steve1, 2026-12-14): a generated Hare carried an old Gunshot and the preflight refused the stage.
+        # Hunter and both prey are healed whole before the preflight reads their health.
+        healed=[a['pawn'] for tool,a in session.calls if tool=='jawa/pawn_health' and a.get('action')=='healAll' and a.get('confirmDestructive') is True]
+        self.assertEqual(len(healed),3)
         walls={tuple(v['at']) for step in session.stages for v in step.get('things',{}).values() if v['thing']=='Wall'}
         planted=set()
         for tool,request in session.calls:

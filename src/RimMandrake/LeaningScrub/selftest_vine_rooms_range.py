@@ -721,6 +721,14 @@ class NativeContact(unittest.TestCase):
         for room in staged['rooms']:
             for lane in room['lanes']:
                 self.assertIn(lane['actors']['thread'],aged);self.assertIn(lane['actors']['resident'],aged)
+        # Rehearsal 52 (Steve1, 2026-12-14): a generated frail resident with a bad back went down from one contact pass.
+        # Every cast pawn of the vine rooms is healed whole before any reading, and the heal must read back.
+        healed={a['pawn'] for t,a in session.calls if t=='jawa/pawn_health' and a.get('action')=='healAll' and a.get('confirmDestructive') is True}
+        for room in staged['rooms']:
+            for lane in room['lanes']:
+                self.assertLessEqual(set(lane['actors'].values()),healed)
+            for key in ('lash_actor','rear_actor'):
+                if key in room:self.assertIn(room[key],healed)
         for room in staged['rooms']:
             for lane in room['lanes']:
                 immune=lane['actors']['immune'];plant=lane['immune_plant']

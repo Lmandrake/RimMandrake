@@ -19,6 +19,16 @@ def need(ok,why):
 
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
+def moved_parts(before,after):
+    """-> which fingerprint parts differ ('settings, stations:<name>'), so a moved capture names what moved."""
+    if not isinstance(before,dict) or not isinstance(after,dict):return 'parts unread'
+    out=[]
+    for key in sorted(set(before)|set(after)):
+        if key=='stations' and isinstance(before.get(key),dict) and isinstance(after.get(key),dict):
+            out+=['stations:'+n for n in sorted(set(before[key])|set(after[key])) if before[key].get(n)!=after[key].get(n)]
+        elif before.get(key)!=after.get(key):out.append(key)
+    return ', '.join(out) or 'nothing'
+
 def at(value,path):
     need(isinstance(path,list) and path,'published selector path absent')
     try:
@@ -155,7 +165,10 @@ class FamilyLive(J.LiveEvidence):
         if name in self.binding['stations']:return self.census(name)
         raise LookFault('undeclared native state read: '+str(name))
     def scene_fingerprint(self):
-        return digest(dict(tick=self.read_tick(),process=self.process(),build=self.identity(),settings=self.settings(),stations={n:self.census(n) for n in self.binding['states'][self.state]['stations']}))
+        parts=dict(tick=self.read_tick(),process=self.process(),build=self.identity(),settings=self.settings(),stations={n:self.census(n) for n in self.binding['states'][self.state]['stations']})
+        value=digest(parts);seen=getattr(self,'fingerprint_parts',{});seen[value]=parts
+        self.fingerprint_parts=dict(list(seen.items())[-4:])   # the last few, so a moved capture can name the part
+        return value
     def look_input_context(self):
         """Validated semantic native inputs, excluding outer worker/transport data."""
         from look_input_identity import pixel_identity
@@ -228,7 +241,9 @@ class FamilyLook:
         stations=self.binding['states'][state]['stations'];contract=dict(self.binding['contract'],captures={n:self.binding['stations'][n]['rect'] for n in stations},state_reads=['map']+stations)
         old=self.live.contract;self.live.contract=contract
         try:
-            evidence=J.gather_live_evidence(contract,self.live,self.identity[0]);need(self.live.read_tick()==tick and self.live.scene_fingerprint()==evidence['scene_fp_start'],'original scene moved during capture')
+            evidence=J.gather_live_evidence(contract,self.live,self.identity[0]);end_tick=self.live.read_tick();end=self.live.scene_fingerprint()
+            parts=getattr(self.live,'fingerprint_parts',{})
+            need(end_tick==tick and end==evidence['scene_fp_start'],'original scene moved during capture: tick %s->%s; moved: %s'%(tick,end_tick,moved_parts(parts.get(evidence['scene_fp_start']),parts.get(end))))
             caps=[dict(c,sha256=J.sha256_file(c['path'])) for c in evidence['captures']]
             copied=[]
             for index,file in enumerate(files):

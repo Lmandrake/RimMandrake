@@ -249,3 +249,10 @@ Rehearsal 51b still reading.
 - 02:33 r51b still running: ecology families all worst=None (shokka..crust); bridge lock ours since 00:16, holder alive; note f3e57f8e22.
 - 02:59 r51b past ecology roll (all ecology worst=None); waiting for the record to name the cause.
 - 03:14 r51b INCOMPLETE. Causes: (HARNESS) deploy shipped src .pytest_cache, so the judge payload read refused 6 of 7 scenes; (SITE) vine_rooms staged before Sweetline/fire/payload/ecology stages, whose reloads drop the session hold, so the saved range held 2 armed residents downed by their own vines and a woken young Sleeper (vine read: 'original contact identity absent'). Batch fix: deploy_def_guard excludes .pytest_cache/.mypy_cache; vine_rooms stages last; payload refusal names files; RUNNER worker passes for_mod. All red first, then green.
+- 03:29 published 9dcfded631; game-repair deployed it (gen 3556), Steve1 up pid 41592; take gen 3557 (12699c9351); r52 started 03:28. RUNNER filing refusal resolved --did-it 9dcfded631; fresh_reader: no paths need a fresh read.
+- 03:46 r52 staging (18 min in); Player.log active; note c0274facc5.
+- 03:54 r52 maps built, range save/load in progress.
+- 04:12 r52 still staging (loads at 04:09); out silent since 03:29 as in r51b staging.
+- 04:29 r52 staging 1h, alive (cpu 5m51s); waitalive wrapper ended STILL RUNNING; watching pid 1154789.
+- 04:38 r52 reading: scene log worst=0, prior base worst=0, route station worst=None (cause in record).
+- 04:51 r52 SITE, stopped (poisoned) at home_routes_expedition restore. Causes: (HARNESS) judge_look_scenes.json producer hashes stale since 12-12 (16/17 files), so phase_observation refused 'committed phase producer source changed'; (SITE) one vine contact pass after load downed a generated frail resident (Human870051: Frail, BadBack, cataracts, old head gunshot); (HARNESS) runway_ecology stall stage refused a generated Hare with an old Gunshot; weather_plain 'scene moved during capture' (part unnamed). Batch: regenerated document + selftest_phase_producers_current; healAll vine cohort/lash/rear actors and stall hunter+prey at stage; capture refusal names the moved part.

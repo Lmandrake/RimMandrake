@@ -85,6 +85,9 @@ def _stage_hunter_variant(session,bay,m,state):
     made=session.stage(cast={prefix+k:v for k,v in cast.items()},things={})
     ids={key:_ids(made[prefix+key])[0] for key in cast};state['hunter']=ids['hunter']
     for identity in ids.values():
+        # A generated animal can carry an old wound (rehearsal 52, Steve1 2026-12-14: a Hare with a Gunshot), which the
+        # grounded preflight rightly refuses: the cast is healed whole before any reading.
+        P.checked(port,'jawa/pawn_health',pawn=identity,action='healAll',confirmDestructive=True)
         for need in ('Food','Rest'):P.checked(port,'jawa/pawn_need',pawn=identity,action='need',need=need,level=1.)
         P.checked(port,'jawa/ordered_job',pawnId=identity,jobDef='Wait_Wander',jobTag='Misc',waitTicks=0)
     # Scene aliases take letters, digits and _ only: the cage offsets are named 0..2, not -1..1.

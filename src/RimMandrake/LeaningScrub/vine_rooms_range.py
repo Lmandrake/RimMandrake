@@ -850,6 +850,13 @@ def _stage_crown_variant(session,p,room,tag):
             with path.open('x') as stream:json.dump(seal,stream,sort_keys=True,indent=2);stream.write('\n')
 
 
+def _heal(p,pawn):
+    """Heal a cast pawn whole. A generated pawn can carry old wounds and chronic conditions: in rehearsal 52 (Steve1,
+    2026-12-14) a frail resident with a bad back went down from one contact pass and the saved range read SITE."""
+    out=p.call('jawa/pawn_health',pawn=pawn,action='healAll',confirmDestructive=True)
+    need(isinstance(out,dict) and out.get('success') is True,'cast pawn heal refused: '+str(out)[:300])
+
+
 def stage(session,bay):
     x,z,w,h=bay['rect'];need(w>=SIZE[0] and h>=SIZE[1],'vine rooms require declared224x224 station')
     p=Port(session,bay['rect']);initial=native(p);rooms=[];pawns=[]
@@ -892,6 +899,7 @@ def stage(session,bay):
                 # An older adult answers FORWARD-ONLY (DebugSetAge never ages down): already an adult, nothing to change.
                 need(aged.get('success') is True or 'FORWARD-ONLY' in str(aged.get('message','')),'cohort adult age refused: '+str(aged)[:300])
             for pawn in cohort.values():
+                _heal(p,pawn)
                 for need_name in ('Food','Rest'):p.call('jawa/pawn_need',pawn=pawn,action='need',need=need_name,level=1.)
                 p.call('jawa/pawn_gear',pawn=pawn,action='clear',clearWhat='all')
             pawns.extend(cohort.values())
@@ -901,6 +909,7 @@ def stage(session,bay):
         if form=='RM_TwitcherVenomvine':
             extra=session.stage(cast={tag+'_lash_actor':dict(kind='Elephant',at=(rx+12,rz+46),faction='player')})
             room['lash_actor']=_ids(extra[tag+'_lash_actor'])[0];room['lash_home']=[rx+12,rz+46];pawns.append(room['lash_actor'])
+            _heal(p,room['lash_actor'])
             for need_name in ('Food','Rest'):p.call('jawa/pawn_need',pawn=room['lash_actor'],action='need',need=need_name,level=1.)
         if form=='RM_StranglerVenomvine':
             room['unwrappable']=plant(form,[rx+34,rz+46],1.)
@@ -915,6 +924,7 @@ def stage(session,bay):
         if form=='RM_RearingVenomvine':
             made=session.stage(cast={tag+'_concealed_pusher':dict(kind='Colonist',at=(rx+12,rz+46),faction='none')})
             room['rear_actor']=_ids(made[tag+'_concealed_pusher'])[0];room['rear_home']=[rx+12,rz+46];pawns.append(room['rear_actor'])
+            _heal(p,room['rear_actor'])
             for need_name in ('Food','Rest'):p.call('jawa/pawn_need',pawn=room['rear_actor'],action='need',need=need_name,level=1.)
             p.call('jawa/pawn_gear',pawn=room['rear_actor'],action='clear',clearWhat='all')
             # Native Anomaly invisibility has no timed expiry or Ripple-owned
