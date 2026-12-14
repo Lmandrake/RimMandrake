@@ -14268,3 +14268,13 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (28 of 28), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Confirmed `the-brief-names-eastward-dusk-wall-shadows` matches `walk_look.py:252-256` and `selftest_walk_look.py` (PASS, 0 fail under both seats). Read `rimflow.selftest_no_game_held_at_launch.py.json` whole beside `selftest_no_game_held_at_launch.py`, `left_open_continue.py::no_game`, and `driver_lock.py::held_at`. Verified `tests_name_their_part.py file` (0 refused), `style_door.py` (GREEN), and `selftest_no_game_held_at_launch.py` (ALL PASS under both seats). Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2697 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE walk-order-and-walk-brief-card-boundaries (2 files)   Mon Dec 14 09:43:06 PST 2026
+- files: design/specs/2026-12-10-walk-order/boundary.md, design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md
+- result: CLEAN
+- what: Read `walk-order/boundary.md` whole beside `walk_save.py`, `walk_order.py`, and `selftest_walk_order.py`. Verified `boundary_check.py` (6 of 6), `code_review_status.py check walk_order.py` (CLEAN), `style_door.py` (GREEN), and `selftest_walk_order.py` (PASS under both seats). Confirmed `walk_clear_unroofs_first_and_chunks_destroy` matches `walk_save.py:49-83`. Read `walk-brief-card-needs-the-look/boundary.md` whole beside `maturation.py` (`_walk_rebuild_scripts`, `walk_look_build`) and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (25 of 25), `style_door.py` (GREEN), and `selftest_walk_look_gate.py` (PASS under both seats). Confirmed `a-changed-rebuild-script-is-a-new-build` matches `maturation.py:8329-8422`. Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2697 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
