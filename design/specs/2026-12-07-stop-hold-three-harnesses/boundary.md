@@ -80,6 +80,11 @@ scripts against isolated scratch directories and scratch repositories.
   stderr and lets the run end without crashing. An unwritable block counter prints `did not run` to stderr and lets the
   run end. Unordered ticket sets under one `--caused-by` parent (`order_signals.unordered_sets`) are held on all three
   harnesses.
+- **agy-hook-runs-from-its-hooks-folder.** agy runs a Stop hook with its working folder at `.agents/` (a probe with the
+  real agy on Archmagi, 2026-12-14). The committed and the installed agy command climb to the clone first (`cd
+  "$(git rev-parse --show-toplevel)"`), and the start canary runs agy's hook from `.agents/`, so a command that works
+  only from the clone root fails the canary. (The relative command failed 4,249 times in Archmagi's agy logs to
+  2026-12-14 and never held an agy job; found by `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`.)
 
 ## LIMITS
 

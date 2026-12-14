@@ -243,8 +243,18 @@ def hook_command_for(root, harness, script=None):
         return "python3 %s --harness %s" % (shlex.quote(str(script)), harness)
     rel_script = Path("src") / "RimMandrake" / "rimflow" / "stop_hold.py"
     if (base / rel_script).is_file():
+        if harness == "agy":    # agy runs a hook from the folder of .agents/hooks.json (hook_cwd): climb to the clone
+            return 'cd "$(git rev-parse --show-toplevel)" && python3 %s --harness agy' % rel_script.as_posix()
         return "python3 %s --harness %s" % (rel_script.as_posix(), harness)
     return "python3 %s --harness %s" % (shlex.quote(str(HERE / "stop_hold.py")), harness)
+
+
+def hook_cwd(root, harness):
+    """-> the folder a harness runs its Stop hook in. agy: the folder of .agents/hooks.json (a probe on Archmagi,
+    2026-12-14, printed `<clone>/.agents`; a relative command then failed 4,249 times in Archmagi's agy logs).
+    Claude and Codex: the clone."""
+    path = hook_config_path(root, harness)
+    return path.parent if harness == "agy" and path.parent.is_dir() else Path(root)
 
 
 def stop_commands_in_config(data, harness):
@@ -603,7 +613,7 @@ def start_canary(harness, clone, *, host=None, state_dir=None, route_down_path=N
         try:
             with subprocess.Popen(
                 ["/bin/sh", "-c", cmd],
-                cwd=str(clone_path),
+                cwd=str(hook_cwd(clone_path, harness)),
                 env=env,
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,

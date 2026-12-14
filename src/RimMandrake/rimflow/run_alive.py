@@ -2,14 +2,18 @@
 """run_alive.py: a detached run's sign of life and its mod lease come from the running process, not from the agent's hand
 (RIMMANDRAKE_TIE_LIFE_SIGN_TO_PROCESS_484_HAND_NOTES; page design/specs/2026-11-23-run-alive/boundary.md).
 
-    run_alive.py beat            one look at every live run (rm-run-alive.timer, every 5 min). exit 0 looked, 1 could not
-    run_alive.py beat --dry      decide and print; renew nothing, write nothing
+    run_alive.py beat            one look at every live run (rm-run-alive.timer, every 5 min). exit 0 looked, 1 could not;
+                                 then the lane look: each `codex_lane.py work` job of this machine (WORKS, UNDECIDED or
+                                 NO SIGN OF WORK, with its evidence)
+    run_alive.py beat --dry      decide and print; renew nothing, end nothing, write nothing
     run_alive.py show            the last reading
 
-It launches nothing, stops nothing, files nothing and writes no rimflow note. It renews a live run's mod lease with the
+Its look at a detached run launches nothing, stops nothing, files nothing and writes no rimflow note. The lane look's only
+acts are one NEEDS CONDUCTOR line per hung job and the end of a Windows child that never ran (page §PROMISES). It renews a live run's mod lease with the
 run's own writer and token, in the run's own clone, and keeps `<unit>.alive.json` beside the run record.
 """
 import argparse
+import base64
 import glob
 import json
 import os
@@ -573,6 +577,427 @@ def relay_host_ends(runner=subprocess.run, me=None):
     return "\n".join(out)
 
 
+# ---- the lane look ------------------------------------------------------------------------------------------------
+# A codex_lane job (`codex_lane.py work` in a unit rm-codex-job-* or rm-gemini-job-*, an agent CLI below it) has no Claude
+# transcript, and until 2026-12-14 nothing read whether it worked: the tick read its record `sent` as live. FlowWorks' fix
+# run waited 4 h 19 min on a dotnet.exe that never ran (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD; page
+# design/specs/2026-11-23-run-alive/boundary.md, version 0.2.0, whose LIMITS name each number's danger and evidence).
+
+_UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+if _UTILS not in sys.path:
+    sys.path.append(_UTILS)
+import two_readings as TR  # noqa: E402
+
+WORKS, UNDECIDED, NO_SIGN = "WORKS", "UNDECIDED", "NO SIGN OF WORK"
+LANE_UNITS = ("rm-codex-job-*", "rm-gemini-job-*")
+LANE_UNIT_RX = re.compile(r"\brm-(?:codex|gemini)-job-[A-Za-z0-9_.-]*[A-Za-z0-9]")
+AGENT_NAMES = ("agy", "codex", "gemini", "claude")
+LANE_WORKS_SILENT_S = 996       # the longest measured working command that may show no sign (a walk staging, a game load)
+LANE_HANG_SILENT_S = 15548      # the FlowWorks dotnet.exe of 2026-12-13: 4 h 19 min, Windows CPU 0 s
+WIN_RAN_CPU_S = 0.31            # a Windows exe that ran: the least of three powershell.exe Start-Sleep readings
+WIN_HUNG_CPU_S = 0.0            # the Windows exe that never ran: 0 s, 3 MB
+CPU_SIGN_S = 0.05               # the least CPU gain that is work, not a waiting process's stray tick
+CLOCK_SLACK_S = 2               # /proc/stat btime is whole seconds
+JOB_ROOT = os.path.join(os.path.expanduser("~"), "rm", "runs", "conductor_jobs")
+POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+TASKKILL = "/mnt/c/Windows/System32/taskkill.exe"
+LANE_LOOK = ("the job's own transcript and the process tree of its unit, read by a person (run_alive.py show; "
+             "systemctl --user status <unit>)")
+
+
+def lane_path(unit, root=None):
+    return os.path.join(root or DH.state_dir(), "run_alive", "lanes", unit + ".json")
+
+
+def read_lane(unit, root=None):
+    """-> the last lane look of `unit`, or None when none is on file. CouldNotLook when the file cannot be read."""
+    p = lane_path(unit, root)
+    if not os.path.lexists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as fh:
+            got = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise CouldNotLook("%s: %s" % (p, e))
+    if not isinstance(got, dict):
+        raise CouldNotLook("%s: not an object" % p)
+    return got
+
+
+def _ago(s):
+    s = int(max(0, s))
+    return "%d h %d min" % (s // 3600, s % 3600 // 60) if s >= 3600 else "%d min" % (s // 60) if s >= 60 else "%d s" % s
+
+
+def _pac(t):
+    return time.strftime("%-I:%M %p", time.localtime(t))
+
+
+def _short(argv, n=90):
+    s = " ".join(argv)
+    return s if len(s) <= n else s[:n - 3] + "..."
+
+
+def is_interop(argv):
+    """A process WSL runs for a Windows exe: argv `/init <path>.exe ...`."""
+    return len(argv) >= 2 and argv[0] == "/init" and argv[1].lower().endswith(".exe")
+
+
+def match_win(proc, wins):
+    """-> the Windows process of an interop command `proc` ({"argv", "start"}) among `wins` (each {"pid", "name",
+    "created", "cpu_s", "ws", "cmd"}): the same image, every argument after the program in its command line, started at or
+    after the Linux process (CLOCK_SLACK_S); of several, the one that started nearest. None when none does. Pure."""
+    argv = proc["argv"]
+    image = os.path.basename(argv[1].replace("\\", "/")).lower()
+    args = argv[3:]
+    hits = [w for w in wins if str(w.get("name") or "").lower() == image
+            and isinstance(w.get("created"), (int, float)) and w["created"] >= proc["start"] - CLOCK_SLACK_S
+            and all(a in str(w.get("cmd") or "") for a in args)]
+    return min(hits, key=lambda w: w["created"] - proc["start"]) if hits else None
+
+
+def lane_decide(f, prev, now):
+    """One lane job's reading. f: {"unit", "started", "unit_cpu_s", "newest_at", "newest_path", "procs": {pid: {"argv",
+    "ppid", "cpu_s", "start", "win": {...}|None, "win_why"}}, "main_pid"}; prev: the last look's file or None.
+    -> {"reading", "why", "silence_s", "last_work_at", "last_work_why", "commands", "ends", "evidence"}. Pure."""
+    procs, main = f["procs"], f.get("main_pid")
+
+    def above(p):
+        seen = set()
+        p = procs[p]["ppid"]
+        while p in procs and p not in seen:
+            seen.add(p)
+            yield p
+            p = procs[p]["ppid"]
+
+    def named(d):
+        a = d["argv"]
+        return bool(a) and any(os.path.basename(x) in AGENT_NAMES for x in a[:2])
+    agents = [p for p in procs if p != main and named(procs[p])]
+    tops = [p for p in agents if not set(agents).intersection(above(p))]
+    agent = min(tops) if tops else None
+    root = agent if agent is not None else main
+    # a named agent below the top one (codex.js spawning its native `codex` on an older Node) is the agent, not a command
+    cmds = sorted(p for p in procs if p != main and p not in agents and procs[p]["argv"] and root in set(above(p)))
+    pc = (prev or {}).get("commands") or {}
+    key = lambda p: "%d@%d" % (p, int(procs[p]["start"]))   # noqa: E731  a pid reused by a new process is a new key
+    marks = [(f.get("started") or 0, "its start"), (f.get("newest_at") or 0, "a file written in its clone (%s)" %
+                                                     f.get("newest_path"))]
+    blind = []
+    if prev and isinstance(prev.get("last_work_at"), (int, float)):
+        marks.append((prev["last_work_at"], prev.get("last_work_why") or "the last look's sign"))
+    else:
+        marks.append((now, "no earlier look on file: its CPU then is unknown, so this look counts as a sign"))
+    rows, ends = {}, []
+    for p in cmds:
+        d, k = procs[p], key(p)
+        was = pc.get(k)
+        marks.append((d["start"], "command %d started (%s)" % (p, _short(d["argv"], 60))))
+        if was is None and prev and d["cpu_s"] > CPU_SIGN_S:
+            marks.append((now, "command %d used %.2f s CPU, new since the last look" % (p, d["cpu_s"])))
+        elif was is not None and d["cpu_s"] - (was.get("cpu_s") or 0) > CPU_SIGN_S:
+            marks.append((now, "command %d gained %.2f s CPU since the last look" % (p, d["cpu_s"] - was["cpu_s"])))
+        w = d.get("win")
+        if is_interop(d["argv"]):
+            if not w:
+                blind.append("the Windows side of interop command %d could not be read (%s)" % (
+                    p, d.get("win_why") or "no Windows process matched it"))
+            elif was is not None and isinstance(was.get("win_cpu_s"), (int, float)):
+                if w["cpu_s"] - was["win_cpu_s"] > CPU_SIGN_S:
+                    marks.append((now, "Windows pid %d of command %d gained %.2f s CPU since the last look" % (
+                        w["pid"], p, w["cpu_s"] - was["win_cpu_s"])))
+            elif w["cpu_s"] > CPU_SIGN_S:
+                marks.append((now, "Windows pid %d of command %d used %.2f s CPU, first read now" % (w["pid"], p,
+                                                                                                   w["cpu_s"])))
+        rows[k] = {"pid": p, "argv": _short(d["argv"]), "start": d["start"], "cpu_s": d["cpu_s"],
+                   "interop": is_interop(d["argv"]), "win_pid": w["pid"] if w else None,
+                   "win_cpu_s": w["cpu_s"] if w else None, "win_mb": int((w.get("ws") or 0) / (1 << 20)) if w else None}
+    last_at, last_why = max(marks, key=lambda m: m[0])
+    last_at = min(last_at, now)
+    silence = now - last_at
+    ev = ["unit CPU %.1f s at %s, %.1f s now" % (
+        (prev or {}).get("first_unit_cpu_s", f.get("unit_cpu_s") or 0.0), _pac((prev or {}).get("first_looked_at", now)),
+        f.get("unit_cpu_s") or 0.0),
+          "newest file in its clone at %s (%s ago)" % (_pac(f["newest_at"]), _ago(now - f["newest_at"]))
+          if f.get("newest_at") else "newest file in its clone: none read",
+          "agent %s pid %d CPU %.1f s" % (os.path.basename(procs[agent]["argv"][0]), agent, procs[agent]["cpu_s"])
+          if agent is not None else "agent: none found"]
+    for r in rows.values():
+        s = "command pid %d `%s` age %s CPU %.2f s" % (r["pid"], r["argv"], _ago(now - r["start"]), r["cpu_s"])
+        if r["interop"]:
+            s += ", Windows pid %d CPU %.2f s %d MB" % (r["win_pid"], r["win_cpu_s"], r["win_mb"]) if r["win_pid"] \
+                else ", Windows side not read"
+        ev.append(s)
+    evidence = "; ".join(ev)
+    if not cmds:
+        reading, why = WORKS, "no command runs: the agent is between commands"
+        last_at, last_why, silence = now, why, 0.0
+    else:
+        v, said = TR.decide(silence, LANE_WORKS_SILENT_S, LANE_HANG_SILENT_S, LANE_LOOK, "silence (s)")
+        reading = {TR.PASS: WORKS, TR.FAIL: NO_SIGN}.get(v, UNDECIDED)
+        if reading == NO_SIGN and blind:
+            reading = UNDECIDED
+        why = "silent %s since %s (%s); %s" % (_ago(silence), _pac(last_at), last_why, said)
+        if blind:
+            why += "; " + "; ".join(blind)
+        if reading == NO_SIGN:
+            for k, r in rows.items():
+                if not (r["interop"] and r["win_pid"]):
+                    continue
+                ran, _ = TR.decide(r["win_cpu_s"], WIN_RAN_CPU_S, WIN_HUNG_CPU_S, LANE_LOOK, "Windows CPU (s)")
+                old, _ = TR.decide(now - r["start"], LANE_WORKS_SILENT_S, LANE_HANG_SILENT_S, LANE_LOOK, "age (s)")
+                if ran == TR.FAIL and old == TR.FAIL:
+                    ends.append(dict(r, key=k))
+    return {"reading": reading, "why": "%s: %s. Evidence: %s" % (reading, why, evidence), "silence_s": silence,
+            "last_work_at": last_at, "last_work_why": last_why, "commands": rows, "ends": ends, "evidence": evidence}
+
+
+# -- the lane facts, each read from this machine --
+
+def lane_units(runner=subprocess.run):
+    """-> {unit: {"main_pid", "cpu_s", "started", "job", "clone"}} of each active lane unit of this machine. CouldNotLook
+    when systemd cannot say."""
+    try:
+        r = runner(["systemctl", "--user", "show"] + list(LANE_UNITS) + [
+            "--timestamp=unix", "-p", "Id,ActiveState,MainPID,CPUUsageNSec,ExecMainStartTimestamp,ExecStart",
+            "--no-pager"], capture_output=True, text=True, timeout=CMD_S, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise CouldNotLook("systemctl show %s: %s" % (" ".join(LANE_UNITS), e))
+    if r.returncode:
+        raise CouldNotLook("systemctl show %s: %s" % (" ".join(LANE_UNITS), (r.stderr or "").strip()))
+    out = {}
+    for sec in (r.stdout or "").strip().split("\n\n"):
+        props = dict(ln.split("=", 1) for ln in sec.splitlines() if "=" in ln)
+        unit = (props.get("Id") or "").removesuffix(".service")
+        if not LANE_UNIT_RX.fullmatch(unit) or props.get("ActiveState") != "active":
+            continue
+        m = re.search(r"--job (/\S+)", props.get("ExecStart", ""))
+        st = props.get("ExecMainStartTimestamp", "")
+        cpu = props.get("CPUUsageNSec", "")
+        out[unit] = {"main_pid": int(props.get("MainPID") or 0) or None,
+                     "cpu_s": int(cpu) / 1e9 if cpu.isdigit() else None,
+                     "started": float(st[1:]) if st.startswith("@") else None, "job": m.group(1) if m else None}
+        out[unit]["clone"] = lane_clone(unit, out[unit]["job"])
+    return out
+
+
+def lane_clone(unit, job):
+    """-> the job's clone: the first line of clone.txt in its conductor_jobs folder or its --job folder; None if neither."""
+    for d in (os.path.join(JOB_ROOT, unit.rsplit("-", 1)[-1]), job):
+        try:
+            with open(os.path.join(d or "", "clone.txt"), encoding="utf-8") as fh:
+                c = fh.readline().strip()
+            if c:
+                return c
+        except OSError:
+            continue
+    return None
+
+
+def newest_file(unit, info):
+    """-> (mtime, path) of the newest file of the job's clone (its .git left out) and its conductor_jobs folder.
+    CouldNotLook when the clone is not known or not there. About 2 s for a 55,000-file clone (Archmagi, 2026-12-14)."""
+    clone = info.get("clone")
+    if not clone or not os.path.isdir(clone):
+        raise CouldNotLook("the job's clone is not known or not there: %r" % clone)
+    best = (0.0, None)
+    for top in (clone, os.path.join(JOB_ROOT, unit.rsplit("-", 1)[-1])):
+        for d, dirs, files in os.walk(top):
+            if ".git" in dirs:
+                dirs.remove(".git")
+            for n in files:
+                p = os.path.join(d, n)
+                try:
+                    m = os.lstat(p).st_mtime
+                except OSError:
+                    continue
+                if m > best[0]:
+                    best = (m, p)
+    return best
+
+
+def _btime(proc="/proc"):
+    with open(proc + "/stat", encoding="ascii") as fh:
+        for ln in fh:
+            if ln.startswith("btime "):
+                return float(ln.split()[1])
+    raise CouldNotLook("no btime in %s/stat" % proc)
+
+
+def read_proc_cpu(pid, proc="/proc"):
+    """-> {"argv", "ppid", "cpu_s", "start"} of a process (start: epoch seconds); ENDED-like when it ended."""
+    try:
+        with open("%s/%d/cmdline" % (proc, pid), "rb") as fh:
+            argv = [a.decode("utf-8", "replace") for a in fh.read().split(b"\0") if a]
+        with open("%s/%d/stat" % (proc, pid), encoding="utf-8", errors="replace") as fh:
+            rest = fh.read().rsplit(")", 1)[1].split()
+    except (FileNotFoundError, ProcessLookupError):
+        return {"argv": [], "ppid": 0, "cpu_s": 0.0, "start": 0.0}
+    except (OSError, ValueError, IndexError) as e:
+        raise CouldNotLook("process %d: %s" % (pid, e))
+    hz = os.sysconf("SC_CLK_TCK")
+    return {"argv": argv, "ppid": int(rest[1]), "cpu_s": (int(rest[11]) + int(rest[12])) / hz,
+            "start": _btime(proc) + int(rest[19]) / hz}
+
+
+def win_procs(images, runner=subprocess.run):
+    """-> [{"pid", "name", "created", "cpu_s", "ws", "cmd"}] of every Windows process of the given image names.
+    CouldNotLook when Windows cannot be read."""
+    flt = " or ".join("Name='%s'" % n.replace("'", "''") for n in sorted(images))
+    script = ('$ErrorActionPreference="Stop"; ConvertTo-Json -Compress -InputObject @(Get-CimInstance Win32_Process '
+              '-Filter "%s" | ForEach-Object { [pscustomobject]@{pid=$_.ProcessId; name=$_.Name; created=('
+              '[DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds() / 1000.0; cpu_s=($_.KernelModeTime + '
+              '$_.UserModeTime) / 1e7; ws=$_.WorkingSetSize; cmd=$_.CommandLine} })' % flt)
+    enc = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
+    try:
+        r = runner([POWERSHELL, "-NoProfile", "-NonInteractive", "-EncodedCommand", enc], capture_output=True, text=True,
+                   timeout=CMD_S, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise CouldNotLook("powershell.exe: %s" % e)
+    if r.returncode:
+        raise CouldNotLook("powershell.exe: exit %d: %s" % (r.returncode, (r.stderr or r.stdout or "").strip()[:300]))
+    try:
+        got = json.loads((r.stdout or "").strip() or "[]")
+    except ValueError as e:
+        raise CouldNotLook("powershell.exe: not JSON: %s" % e)
+    return [w for w in (got if isinstance(got, list) else [got]) if isinstance(w, dict)]
+
+
+def win_kill(wpid, runner=subprocess.run):
+    """-> (ended, text): taskkill.exe /PID <wpid> /F. Never raises."""
+    try:
+        r = runner([TASKKILL, "/PID", str(int(wpid)), "/F"], capture_output=True, text=True, timeout=CMD_S,
+                   stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, "taskkill.exe: %s" % e
+    return r.returncode == 0, " ".join(((r.stdout or "") + (r.stderr or "")).split())
+
+
+def lane_fx(runner=subprocess.run):
+    """The real readers and acts of the lane look."""
+    import publish_watchdog as PW
+    return {"units": lambda: lane_units(runner), "pids": lambda unit: cgroup_pids(unit + ".service", runner),
+            "proc": read_proc_cpu, "newest": newest_file, "win": lambda images: win_procs(images, runner),
+            "kill": lambda wpid: win_kill(wpid, runner), "log": PW.conductor_log_path()}
+
+
+def _tell(text, now, log, head="NEEDS CONDUCTOR"):
+    """One line (head NEEDS CONDUCTOR), where this machine has a Conductor log. -> what happened, in words."""
+    if not log or not os.path.isdir(os.path.dirname(log)):
+        return "not written: this machine has no Conductor log (%s)" % log
+    try:
+        DH.conductor_line(text, now, log, head=head)
+    except Exception as e:  # noqa: BLE001  a log that cannot be written never stops the look
+        return "not written: %s: %s" % (type(e).__name__, e)
+    return "written %s" % log
+
+
+def lane_look(unit, info, now, root=None, fx=None, dry=False):
+    """One lane job's look. -> what it wrote (or, dry, would write)."""
+    fx = fx or lane_fx()
+    prev, why = _try(read_lane, unit, root)
+    out = {"of": unit, "looked_at": now, "unit_cpu_s": info.get("cpu_s"), "clone": info.get("clone")}
+    if why:
+        out["earlier_look"] = "could not look: " + why
+    try:
+        procs = {}
+        for p in fx["pids"](unit):
+            d = fx["proc"](p)
+            if d["argv"]:
+                procs[p] = d
+        newest_at, newest_path = fx["newest"](unit, info)
+        inter = [p for p, d in procs.items() if is_interop(d["argv"])]
+        if inter:
+            images = {os.path.basename(procs[p]["argv"][1].replace("\\", "/")).lower() for p in inter}
+            wins, wwhy = _try(fx["win"], images)
+            for p in inter:
+                procs[p]["win"] = match_win(procs[p], wins) if wins is not None else None
+                procs[p]["win_why"] = wwhy or ("no Windows process of its image and arguments started after it"
+                                               if procs[p]["win"] is None else None)
+    except CouldNotLook as e:
+        out.update(reading="blind", why="could not look: %s" % e)
+        if prev:
+            for k in ("last_work_at", "last_work_why", "commands", "first_looked_at", "first_unit_cpu_s", "told",
+                      "ended"):
+                if k in prev:
+                    out[k] = prev[k]
+        if not dry:
+            os.makedirs(os.path.dirname(lane_path(unit, root)), exist_ok=True)
+            _write(lane_path(unit, root), out)
+        return out
+    f = {"unit": unit, "started": info.get("started"), "unit_cpu_s": info.get("cpu_s"), "newest_at": newest_at,
+         "newest_path": newest_path, "procs": procs, "main_pid": info.get("main_pid")}
+    d = lane_decide(f, prev, now)
+    prev = prev or {}
+    out.update(reading=d["reading"], why=d["why"], silence_s=d["silence_s"], last_work_at=d["last_work_at"],
+               last_work_why=d["last_work_why"], commands=d["commands"],
+               first_looked_at=prev.get("first_looked_at", now),
+               first_unit_cpu_s=prev.get("first_unit_cpu_s", info.get("cpu_s")),
+               told=prev.get("told"), ended=list(prev.get("ended") or []))
+    done, said = {e.get("key") for e in out["ended"]}, []
+    for e in d["ends"]:
+        if e["key"] in done:
+            continue
+        ok, text = (True, "dry: not called") if dry else fx["kill"](e["win_pid"])
+        out["ended"].append({"key": e["key"], "pid": e["pid"], "win_pid": e["win_pid"], "at": now, "ok": ok,
+                             "text": text})
+        said.append("%s Windows pid %d (interop command %d `%s`, age %s, Windows CPU %.2f s, %d MB): it never ran, so "
+                    "the job's command returns with an error and the job goes on; taskkill: %s" % (
+                        "ended" if ok else "could NOT end", e["win_pid"], e["pid"], e["argv"], _ago(now - e["start"]),
+                        e["win_cpu_s"], e["win_mb"], text))
+    if d["reading"] == NO_SIGN and not prev.get("told"):
+        text = "%s (lane job %s): %s%s" % (unit, info.get("job") or "?", d["why"],
+                                            "".join(". " + s for s in said))
+        out["told"] = {"at": now, "how": "dry: not written" if dry else _tell(text, now, fx.get("log"))}
+    elif said and not dry:          # a child ended after the run's one line: its end is said once, on its own line
+        _tell("%s: %s" % (unit, ". ".join(said)), now, fx.get("log"), head="RUN ALIVE")
+    if not dry:
+        os.makedirs(os.path.dirname(lane_path(unit, root)), exist_ok=True)
+        _write(lane_path(unit, root), out)
+    return out
+
+
+def lane_beat(now=None, root=None, fx=None, dry=False):
+    """-> (exit code, {unit: look}, text). 0: every active lane job was looked at; 1: the units could not be listed."""
+    now = now or time.time()
+    fx = fx or lane_fx()
+    try:
+        units = fx["units"]()
+    except CouldNotLook as e:
+        return 1, {}, "LANE LOOK: COULD NOT LOOK: %s" % e
+    rows = {}
+    for unit, info in sorted(units.items()):
+        try:
+            rows[unit] = lane_look(unit, info, now, root, fx, dry)
+        except Exception as e:  # noqa: BLE001  one job's surprise never stops the look at the others
+            rows[unit] = {"of": unit, "reading": "blind", "why": "could not look: %s: %s" % (type(e).__name__, e)}
+    text = "lane look: %d active lane jobs" % len(rows)
+    return 0, rows, "\n".join([text] + ["  %s  %s" % (u, r["why"]) for u, r in rows.items()])
+
+
+def with_lane_notes(text, now=None, root=None):
+    """The tick's "waiting on" text with each lane unit's reading of the last LIVE_S after its name. Never raises."""
+    try:
+        now = now or time.time()
+        out = text
+        for unit in dict.fromkeys(LANE_UNIT_RX.findall(text or "")):
+            got, _ = _try(read_lane, unit, root)
+            if not got or not isinstance(got.get("looked_at"), (int, float)) or not 0 <= now - got["looked_at"] <= LIVE_S:
+                continue
+            r = got.get("reading")
+            if r == WORKS:
+                note = "[works: last sign %s ago, %s]" % (_ago(now - (got.get("last_work_at") or now)),
+                                                          got.get("last_work_why"))
+            elif r in (NO_SIGN, UNDECIDED):
+                note = "[%s]" % got.get("why")
+            else:
+                note = "[lane look: %s]" % got.get("why")
+            out = out.replace(unit, "%s %s" % (unit, note), 1)
+        return out
+    except Exception:  # noqa: BLE001  a note is never worth a tick
+        return text
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -585,7 +1010,9 @@ def main(argv=None):
         print(text)
         if not a.dry:
             print(relay_host_ends())
-        return rc
+        lrc, _, ltext = lane_beat(dry=a.dry)
+        print(ltext)
+        return rc or lrc
     try:
         with open(reading_path(), encoding="utf-8") as fh:
             print(fh.read())

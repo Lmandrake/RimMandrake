@@ -565,6 +565,193 @@ def t_the_beat_relays_host_ends():
     check("a host that raises is said", "stevedesktop FAILED: OSError: boom" in text, text)
 
 
+# ---- the lane look (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD) -----------------------------------------------
+# The record of 2026-12-13/14 on Archmagi: FlowWorks' fix run rm-gemini-job-91aa... (`codex_lane.py work`, agy) started
+# 11:19 PM PST, wrote its last file at 11:37 PM, and at 11:37:55 PM started `dotnet.exe ...SelfTest.dll --only ...`
+# through interop (Linux pid 1300377, Windows pid 8064), which read CPU 0 s and 3 MB after 4 h 19 min. The Conductor
+# found it at 3:57 AM by hand. The tick read the job "live" from its record alone.
+
+LANE = "rm-gemini-job-91aa6f9ca9db44238e5f50c2ea12864f"
+L0 = 1797232744.0                   # 2026-12-13 11:19:04 PM PST, the unit's start
+LAST_FILE = L0 + 1084               # 11:37:08 PM, the job's last file
+CHILD_AT = L0 + 1131                # 11:37:55 PM, the dotnet.exe child
+HAND_FIND = CHILD_AT + 15548        # 4 h 19 min later (3:57 AM): the Conductor's taskkill
+DLL = r"D:\ClaudeWork\rimmandrake\build\FlowWorks\src\RimMandrake\FlowWorks\Source\SelfTest\bin\Release\net8.0\RimMandrakeFlowWorks.SelfTest.dll"
+
+
+class Lane:
+    """The fakes of one lane job: systemd's unit, its control group, /proc, the clone's newest file, the Windows side."""
+    def __init__(self, child_cpu=0.0, win_cpu=0.0, win_ws=3 << 20, unit_cpu=211.0, newest=LAST_FILE, win_blind=False,
+                 children=True, child_at=CHILD_AT):
+        self.unit_cpu, self.newest, self.win_blind = unit_cpu, newest, win_blind
+        self.procs = {1037640: {"argv": ["/usr/bin/python3", "codex_lane.py", "work", "--job", "/j"], "ppid": 292,
+                                "cpu_s": 23.0, "start": L0},
+                      1043982: {"argv": ["/home/m/.local/bin/agy", "--print", "Own the whole ticket"], "ppid": 1037640,
+                                "cpu_s": 147.0, "start": L0 + 40}}
+        if children:
+            self.procs[1300377] = {"argv": ["/init", "/mnt/c/Users/M/.dotnet/dotnet.exe", "/mnt/c/Users/M/.dotnet/dotnet.exe",
+                                            DLL, "--only", "DeckEnds,RailingLayer,TankGauge"], "ppid": 1043982,
+                                   "cpu_s": child_cpu, "start": child_at}
+        self.wins = [{"pid": 8064, "name": "dotnet.exe", "created": child_at + 0.4, "cpu_s": win_cpu, "ws": win_ws,
+                      "cmd": '"C:\\Users\\M\\.dotnet\\dotnet.exe" %s --only DeckEnds,RailingLayer,TankGauge' % DLL},
+                     {"pid": 9999, "name": "dotnet.exe", "created": child_at - 3600, "cpu_s": 0.0, "ws": 3 << 20,
+                      "cmd": '"C:\\Users\\M\\.dotnet\\dotnet.exe" %s --only DeckEnds,RailingLayer,TankGauge' % DLL}]
+        self.killed = []
+
+    def fx(self, log):
+        def win(images):
+            if self.win_blind:
+                raise RA.CouldNotLook("powershell.exe: exit 1: the interop launch timed out")
+            return [w for w in self.wins if w["name"] in images]
+        return {"units": lambda: {LANE: {"main_pid": 1037640, "cpu_s": self.unit_cpu, "started": L0, "job": "/j",
+                                         "clone": "/clone"}},
+                "pids": lambda unit: list(self.procs),
+                "proc": lambda pid: dict(self.procs[pid]),
+                "newest": lambda unit, info: (self.newest, "/clone/src/RimMandrake/FlowWorks/Assemblies/x.dll"),
+                "win": win,
+                "kill": lambda wpid: self.killed.append(wpid) or (True, "SUCCESS: The process with PID %d has been terminated." % wpid),
+                "log": log}
+
+
+def lane_root(name):
+    r = os.path.join(TMP, "lanes_" + name)
+    os.makedirs(r, exist_ok=True)
+    return r
+
+
+def lane_lines(log):
+    if not os.path.exists(log):
+        return []
+    with open(log, encoding="utf-8") as fh:
+        return [ln for ln in fh.read().splitlines() if ln.strip()]
+
+
+def lane_hang(name, **kw):
+    """Looks every 5 min from the first look after the dead child's start until the hand find; -> (root, fake, rows)."""
+    root, lane = lane_root(name), Lane(**kw)
+    log = os.path.join(root, "conductor.md")
+    rows = []
+    t = CHILD_AT + 125
+    while t <= HAND_FIND:
+        rows.append(RA.lane_beat(now=t, root=root, fx=lane.fx(log))[1])
+        lane.unit_cpu += 0.4                    # the agent's own idle polls: the unit's CPU is never quite flat
+        lane.procs[1043982]["cpu_s"] += 0.4
+        t += 300
+    return root, lane, log, rows
+
+
+def t_a_lane_job_with_a_dead_child_reads_no_sign_of_work():
+    root, lane, log, rows = lane_hang("dead")
+    got = RA.read_lane(LANE, root)
+    first = next((i for i, r in enumerate(rows) if r[LANE]["reading"] == RA.NO_SIGN), None)
+    check("the FlowWorks record reads NO SIGN OF WORK before the hand find (it read live for 4 h 19 min)",
+          got and got["reading"] == RA.NO_SIGN and first is not None, got and got.get("why"))
+    if first is None:
+        return
+    at = CHILD_AT + 125 + 300 * first
+    check("the first NO SIGN OF WORK comes on the hanging side of the two readings, about 3 h in, never early",
+          10000 <= at - (CHILD_AT + 125) <= 11000, at - CHILD_AT)
+    early = [r[LANE]["reading"] for r in rows[:first]]
+    check("before it, the job reads WORKS, then UNDECIDED, and nothing else",
+          set(early) <= {RA.WORKS, RA.UNDECIDED} and RA.UNDECIDED in early and early[0] == RA.WORKS, early)
+    ev = got["why"]
+    for part in ("unit CPU", "211.0 s", "newest file in its clone", "pid 1300377", "dotnet.exe", "CPU 0.00 s",
+                 "Windows pid 8064", "3 MB", "agent agy"):
+        check("its evidence names %s" % part, part in ev, ev)
+
+
+def t_a_lane_job_that_works_reads_works():
+    for what, kw, step in (
+            ("a command that gains Linux CPU", {}, lambda L: L.procs[1300377].__setitem__("cpu_s", L.procs[1300377]["cpu_s"] + 2.0)),
+            ("an interop command whose Windows side gains CPU", {"win_cpu": 1.0},
+             lambda L: L.wins[0].__setitem__("cpu_s", L.wins[0]["cpu_s"] + 3.0)),
+            ("a file written in its clone", {}, lambda L: setattr(L, "newest", L.newest + 300)),
+            ("a new command", {}, lambda L: L.procs.__setitem__(len(L.procs) + 2000000, {
+                "argv": ["python3", "winbuild.py"], "ppid": 1043982, "cpu_s": 0.0, "start": L.t}))):
+        root, lane = lane_root("works_" + what.replace(" ", "_")), Lane(**kw)
+        log = os.path.join(root, "conductor.md")
+        t, readings = CHILD_AT + 125, []
+        while t <= HAND_FIND:
+            lane.t = t
+            step(lane)
+            readings.append(RA.lane_beat(now=t, root=root, fx=lane.fx(log))[1][LANE]["reading"])
+            t += 300
+        check("%s reads WORKS at every look for 4 h 19 min" % what, set(readings) == {RA.WORKS}, sorted(set(readings)))
+        check("%s ends nothing and tells no one" % what, not lane.killed and not lane_lines(log), (lane.killed, lane_lines(log)))
+    root, lane = lane_root("nocmd"), Lane(children=False)
+    got = RA.lane_beat(now=HAND_FIND, root=root, fx=lane.fx(os.path.join(root, "c.md")))[1][LANE]
+    check("an agent with no command reads WORKS (between commands)", got["reading"] == RA.WORKS and "no command" in got["why"],
+          got)
+
+
+def t_a_lane_reading_never_guesses_the_windows_side():
+    root, lane, log, rows = lane_hang("winblind", win_blind=True)
+    got = RA.read_lane(LANE, root)
+    readings = {r[LANE]["reading"] for r in rows}
+    check("an unreadable Windows side holds the reading at UNDECIDED at most", RA.NO_SIGN not in readings and
+          got["reading"] == RA.UNDECIDED, readings)
+    check("it names the cause", "could not be read" in got["why"] and "interop launch timed out" in got["why"], got["why"])
+    check("it ends nothing and tells no one", not lane.killed and not lane_lines(log), (lane.killed, lane_lines(log)))
+
+
+def t_a_lane_hang_tells_the_conductor_once():
+    root, lane, log, rows = lane_hang("tell")
+    lines = lane_lines(log)
+    told = [ln for ln in lines if "NEEDS CONDUCTOR" in ln]
+    check("one NEEDS CONDUCTOR line for the run, however many looks read it", len(told) == 1, lines)
+    check("the line names the run, NO SIGN OF WORK and its evidence",
+          told and LANE in told[0] and "NO SIGN OF WORK" in told[0] and "Windows pid 8064" in told[0], told)
+    root, lane = lane_root("undecided"), Lane()
+    RA.lane_beat(now=CHILD_AT + 125, root=root, fx=lane.fx(os.path.join(root, "c.md")))
+    got = RA.lane_beat(now=CHILD_AT + 7000, root=root, fx=lane.fx(os.path.join(root, "c.md")))[1][LANE]
+    check("UNDECIDED rings nothing and ends nothing", got["reading"] == RA.UNDECIDED and not lane.killed and
+          not lane_lines(os.path.join(root, "c.md")), got)
+
+
+def t_a_lane_hang_ends_only_a_windows_child_that_never_ran():
+    root, lane, log, rows = lane_hang("end")
+    check("the dead dotnet.exe is ended on the Windows side, once, by its Windows pid", lane.killed == [8064], lane.killed)
+    got = RA.read_lane(LANE, root)
+    check("the look file records the end", any(e.get("win_pid") == 8064 for e in got.get("ended") or []), got.get("ended"))
+    check("the Conductor is told of the end", any("ended" in ln and "8064" in ln for ln in lane_lines(log)), lane_lines(log))
+    root, lane, log, rows = lane_hang("ran", win_cpu=0.53, win_ws=67 << 20)
+    check("a Windows child that ran is never ended", not lane.killed, lane.killed)
+    root, lane = lane_root("dry"), Lane()
+    log = os.path.join(root, "c.md")
+    RA.lane_beat(now=CHILD_AT + 125, root=root, fx=lane.fx(log))
+    RA.lane_beat(now=HAND_FIND, root=root, fx=lane.fx(log))      # a write: the look before
+    keep = RA.read_lane(LANE, root)
+    got = RA.lane_beat(now=HAND_FIND + 300, root=root, fx=lane.fx(log), dry=True)[1][LANE]
+    check("--dry reads, ends nothing and writes nothing", got["reading"] == RA.NO_SIGN and lane.killed == [8064]
+          and RA.read_lane(LANE, root) == keep, (got["reading"], lane.killed))
+    wp = RA.match_win(lane.procs[1300377], lane.wins)
+    check("the Windows side is the process of its image and arguments that started nearest after it",
+          wp and wp["pid"] == 8064, wp)
+
+
+def t_the_tick_line_shows_the_lane_reading():
+    root, lane, log, rows = lane_hang("tick")
+    text = "waiting on %s" % LANE
+    said = RA.with_lane_notes(text, now=HAND_FIND, root=root)
+    check("the tick's waiting line carries NO SIGN OF WORK and its evidence", said.startswith(text) and
+          "[NO SIGN OF WORK:" in said and "Windows pid 8064" in said, said)
+    check("a look older than an hour adds nothing", RA.with_lane_notes(text, now=HAND_FIND + 7200, root=root) == text)
+    with open(RA.lane_path(LANE, root), "w") as fh:
+        fh.write("{not json")
+    check("an unreadable look file adds nothing and raises nothing", RA.with_lane_notes(text, now=HAND_FIND, root=root) == text)
+    check("a line with no lane unit is unchanged", RA.with_lane_notes("waiting on rm-detached-x", now=HAND_FIND, root=root)
+          == "waiting on rm-detached-x")
+    import maturation_autonomy as MA
+    keep = RA.with_lane_notes
+    try:
+        RA.with_lane_notes = lambda txt, now=None, root=None: txt + " [NO SIGN OF WORK: planted]"
+        row = {"mod": "FlowWorks", "decision": "live", "waits_on": LANE, "why": "the fix run is live"}
+        MA._klass({}, {}, row, NOW, {})
+    finally:
+        RA.with_lane_notes = keep
+    check("maturation_autonomy's waiting line goes through it", "[NO SIGN OF WORK: planted]" in row.get("status", ""), row)
+
+
 def main():
     tests = (t_a_live_run_keeps_its_lease, t_a_long_wait_is_not_hung, t_a_dead_run_loses_its_lease,
              t_a_hung_run_loses_its_lease, t_a_blind_beat_changes_nothing, t_a_run_on_another_host_is_not_gone,
@@ -572,7 +759,10 @@ def main():
              t_the_alive_line_is_the_runs_own, t_one_file_beside_the_record, t_the_status_shows_it,
              t_the_ledger_gets_it_once, t_one_run_never_stops_the_others,
              t_a_beat_that_could_not_look_writes_no_reading, t_the_brief_asks_only_while_no_timer_lives,
-             t_it_raises_no_alarm, t_the_beat_relays_host_ends)
+             t_it_raises_no_alarm, t_the_beat_relays_host_ends,
+             t_a_lane_job_that_works_reads_works, t_a_lane_job_with_a_dead_child_reads_no_sign_of_work,
+             t_a_lane_reading_never_guesses_the_windows_side, t_a_lane_hang_tells_the_conductor_once,
+             t_a_lane_hang_ends_only_a_windows_child_that_never_ran, t_the_tick_line_shows_the_lane_reading)
     for fn in tests:
         try:
             fn()

@@ -3,7 +3,7 @@
     "Stop": [
       {
         "type": "command",
-        "command": "python3 src/RimMandrake/rimflow/stop_hold.py --harness agy"
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 src/RimMandrake/rimflow/stop_hold.py --harness agy"
       }
     ]
   }

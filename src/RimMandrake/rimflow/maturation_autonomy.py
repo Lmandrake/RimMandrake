@@ -3052,6 +3052,13 @@ def _klass(cfg, s, row, now, queue):
             on = row.get("why")
         row["waits_on"] = on
         k, txt = "wait", "waiting on %s" % (on or "nothing running (%s)" % dec)
+        # a lane job's own reading (run_alive's lane look) after its name: NO SIGN OF WORK with its evidence, where the
+        # record alone read live for 4 h 19 min (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD)
+        try:
+            import run_alive as RA
+            txt = RA.with_lane_notes(txt)
+        except Exception:  # noqa: BLE001  a note is never worth a tick
+            pass
     elif dec == "owner":
         k, txt = "owner", "OWNER %s" % row.get("why")
     elif dec in ("control_off", "not_advancing"):   # `pipe off` (pipeline_control.py), or the one-mod rule

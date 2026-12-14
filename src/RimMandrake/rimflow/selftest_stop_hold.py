@@ -684,6 +684,37 @@ def t_unreadable_refusals_or_unwritable_counter_never_loops():
                   (rc, parsed, err))
 
 
+def t_agy_hook_runs_from_its_hooks_folder():
+    """agy runs a Stop hook with its cwd in the folder of .agents/hooks.json (a probe on Archmagi, 2026-12-14, printed
+    `<ws>/.agents`), so the repo's relative command failed 4,249 times in Archmagi's agy logs and never held a job.
+    The canary runs agy's hook from that folder, and the committed command holds from there."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ws = Path(tmp) / "clone"
+        ws.mkdir()
+        _init_git_repo(ws)
+        (ws / ".agents").mkdir()
+        seen = Path(tmp) / "cwd.txt"
+        (ws / ".agents" / "hooks.json").write_text(json.dumps({"stop_hold": {"Stop": [{"type": "command", "command":
+            "pwd > %s; python3 %s --harness agy" % (seen, HERE / "stop_hold.py")}]}}), encoding="utf-8")
+        state = Path(tmp) / "state"
+        SH.start_canary("agy", ws, host="TestHost", state_dir=str(state), route_down_path=str(Path(tmp) / "down.json"))
+        got = seen.read_text(encoding="utf-8").strip() if seen.is_file() else None
+        check("agy: the canary runs the hook from the hooks.json folder, as agy does",
+              got == str((ws / ".agents").resolve()), got)
+        os.symlink(REPO / "src", ws / "src")
+        (ws / ".agents" / "hooks.json").write_text((REPO / ".agents" / "hooks.json").read_text(encoding="utf-8"),
+                                                   encoding="utf-8")
+        res = SH.start_canary("agy", ws, host="TestHost", state_dir=str(state),
+                              route_down_path=str(Path(tmp) / "down.json"))
+        check("agy: the committed .agents/hooks.json command holds from the hooks.json folder", res.get("ok") is True, res)
+        cmd = SH.hook_command_for(ws, "agy")
+        (ws / ".agents" / "hooks.json").write_text(json.dumps({"stop_hold": {"Stop": [{"type": "command",
+                                                                                     "command": cmd}]}}), encoding="utf-8")
+        res = SH.start_canary("agy", ws, host="TestHost", state_dir=str(state),
+                              route_down_path=str(Path(tmp) / "down.json"))
+        check("agy: the installed command holds from the hooks.json folder", res.get("ok") is True, (cmd, res))
+
+
 def main():
     tests = (
         t_each_harness_holds_on_unanswered_refusal_and_allows_clean_end,
@@ -692,6 +723,7 @@ def main():
         t_augur_tap_still_writes_session_record_with_hold_installed,
         t_repo_hooks_installed_codex_trust_flags_and_no_claude_bare,
         t_unreadable_refusals_or_unwritable_counter_never_loops,
+        t_agy_hook_runs_from_its_hooks_folder,
     )
     want = set(sys.argv[1:])
     for fn in tests:

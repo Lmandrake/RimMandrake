@@ -1,9 +1,11 @@
-# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.1.0
+# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/run_alive.py`, its timer `src/RimMandrake/Utils/systemd/rm-run-alive.timer` (every 5 min),
 the `ALIVE:` part of `detached_helper.finish` and `detached_helper.status`, and the two renewal texts of a holder's brief
 (`maturation_dispatch.renew_line`, `modledger.holder_brief`).
-Item: `RIMMANDRAKE_TIE_LIFE_SIGN_TO_PROCESS_484_HAND_NOTES`.
+Item: `RIMMANDRAKE_TIE_LIFE_SIGN_TO_PROCESS_484_HAND_NOTES`. Version 0.2.0 adds the lane look (a `codex_lane.py work`
+job's sign of work): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`; its reading also goes into the tick's
+"waiting on" line (`maturation_autonomy._klass`, through `run_alive.with_lane_notes`).
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_alive.py`. The item's acceptance test is
 `design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py`.
 
@@ -20,6 +22,15 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - **a-transcript.** The run's session transcript in its clone's project folder, and the transcripts of its subagents
   under the folder of that session. Any of them that grows is a sign of life.
 
+- **a-lane-job.** A unit `rm-codex-job-*` or `rm-gemini-job-*` that is active on this machine (`systemctl --user
+  show`: `MainPID`, `CPUUsageNSec`, `ExecMainStartTimestamp`). Its clone is the first line of `clone.txt` in
+  `~/rm/runs/conductor_jobs/<hash>/` or in the `--job` folder of its `codex_lane.py work` command. Its agent is the
+  topmost process of its control group whose program is `agy`, `codex`, `gemini` or `claude`; its commands are every
+  process below the agent. An interop command is a process whose argv is `/init <path>.exe ...` (WSL runs a Windows exe
+  so; measured 2026-12-14 on SteveDesktop and Archmagi). Its Windows side is the `Win32_Process` of the same image
+  whose command line holds the Linux argv after the program and which started at or after the Linux process (two
+  seconds of slack: `/proc/stat` gives boot time in whole seconds); of several, the one that started nearest.
+
 ## DOES NOT SURVIVE (not promised)
 
 - **a-command-that-itself-hangs.** A command that never ends is a long wait. The run keeps its lease while it runs.
@@ -33,6 +44,14 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
   that the agent wrote by hand would.
 - **a-lease-held-outside-a-detached-run.** A holder started by hand with no run record is not looked at. Its brief keeps
   the renewal lines.
+
+- **a-lane-agent-with-no-command.** A lane job whose agent runs no command reads WORKS: the agent is between commands
+  and a hung model call is the provider CLI's own matter. The hang this page sees is a dead command.
+- **a-lane-job-on-another-machine.** Each machine's beat looks at its own lane jobs. A SteveDesktop job's reading stays on
+  SteveDesktop: the tick on Archmagi shows no note for it, and SteveDesktop has no Conductor log, so its NEEDS CONDUCTOR
+  line is not written (the lane file says so).
+- **a-lane-job-before-its-first-look.** A job with no earlier look on file has no CPU then: its first look counts as a
+  sign of work. After a deploy a hang is seen about three hours after the first look, not after the hang began.
 
 ## PROMISES (each one is owed a check of the same name)
 
@@ -63,11 +82,31 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
   absent, unreadable or older than an hour. Only a fresh reading takes them out.
 - **a-beat-that-could-not-look-writes-no-reading.** When the run records cannot be listed, the beat exits 1 and leaves the
   old reading, which then goes stale.
-- **it-raises-no-alarm.** It stops no run, writes no rimflow note and posts nothing.
+- **it-raises-no-alarm.** Its look at a detached run stops no run, writes no rimflow note and posts nothing. (The lane
+  look's only two acts, one Conductor line and the end of a Windows child that never ran, are promised above.)
 - **the-beat-relays-host-ends.** After its look, each beat (not `--dry`) writes the `DETACHED RUN ENDED` line of each run
   that ended on another host and has none here (`run_host.relay_ends`, page
   `design/specs/2026-11-24-run-on-steve/boundary.md`). A host never relays to itself. A host that raises is said in the
   beat's output; the beat's exit code stands. The relay writes the Conductor log only: no note, no post.
+
+- **a-lane-job-that-works-reads-works.** A lane job whose commands gained CPU since the last look (Linux, or the Windows
+  side of an interop command), or that wrote a file in its clone, or started a command, reads WORKS with that sign.
+- **a-lane-job-with-a-dead-child-reads-no-sign-of-work.** A lane job whose last sign of work (its start, the newest file
+  in its clone, the start of its newest command, a CPU gain seen by a look) stands on the hanging side of the two
+  readings reads `NO SIGN OF WORK` with its evidence: the unit's CPU seconds then and now, the newest file time in its
+  clone, and each command with its age and CPU and the Windows side of an interop command. Between the two readings it
+  reads UNDECIDED and does nothing.
+- **a-lane-reading-never-guesses-the-windows-side.** An interop command whose Windows side cannot be read holds the
+  reading at UNDECIDED at most, with the cause, and nothing is ended.
+- **a-lane-hang-tells-the-conductor-once.** The first `NO SIGN OF WORK` look of a job writes one `NEEDS CONDUCTOR` line in
+  the Conductor log (where this machine has one); later looks of that job write none.
+- **a-lane-hang-ends-only-a-windows-child-that-never-ran.** On `NO SIGN OF WORK`, an interop command whose Windows CPU
+  stands on the never-ran side of its two readings and whose age stands on the hanging side is ended on the Windows
+  side (`taskkill.exe /PID <n> /F`), once, so that the job's own command returns with an error and the job goes on. The
+  job, its agent and every Linux process are never killed. `--dry` ends nothing and writes nothing.
+- **the-tick-line-shows-the-lane-reading.** The tick's "waiting on" text names, after each lane unit, that unit's
+  reading from a look of the last hour: `[NO SIGN OF WORK: ...]` with its evidence, `[UNDECIDED: ...]`, or
+  `[works: ...]`. No fresh look adds nothing, and a look file that cannot be read never stops the tick.
 
 ## LIMITS
 
@@ -78,4 +117,17 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - `LIVE_S` 3600 s: a reading older than this is not a live timer. The danger is a brief with no renewal lines while no
   program renews (GimmeSomeSlack blind cycle 5, 2026-11-16 1:03 AM PST, lost its closing checkpoint to a lapsed lease).
 - `START_S` 120 s: a run this young whose Claude is not up yet is blind, not gone (`detached_helper.LAUNCH_GRACE_S`).
+- Lane silence, two readings (`src/RimMandrake/Utils/two_readings.py`): works `LANE_WORKS_SILENT_S` 996 s, the longest
+  measured working command that may show no sign (a walk staging that loads a game, Archmagi Claude transcripts of the
+  week to 2026-12-14; the longest `winbuild.py` command read 504 s); hangs `LANE_HANG_SILENT_S` 15548 s, the FlowWorks
+  fix run of 2026-12-13 (`dotnet.exe` through interop, 4 h 19 min, Windows CPU 0 s). The reading is WORKS up to
+  5,847 s of silence, NO SIGN OF WORK from about 10,700 s (2 h 58 min), UNDECIDED between. The danger on the low side is a
+  working run's child ended; on the high side a hung run that holds its mod for hours.
+- Windows CPU of an interop command, two readings: ran `WIN_RAN_CPU_S` 0.31 s, the least of three readings of a
+  `powershell.exe Start-Sleep` a few seconds after its start, 2026-12-14 (0.53 s and 0.59 s on SteveDesktop, 0.31 s on
+  Archmagi; 67 to 75 MB); never ran `WIN_HUNG_CPU_S` 0 s (the FlowWorks `dotnet.exe`, 3 MB). A command is ended only
+  below about 0.10 s. The danger on the high side is the end of a Windows process that is working.
+- `CPU_SIGN_S` 0.05 s: the least CPU gain that counts as work. The danger is a waiting process's stray clock tick read
+  as work; a waiting interop relay and its waiting shell measured 0 ticks over 24 s (SteveDesktop, 2026-12-14).
+- `CLOCK_SLACK_S` 2 s: `/proc/stat` btime is whole seconds, so a Linux start can read up to a second late.
 - `CMD_S` 120 s on each subprocess, and `TimeoutStartSec` 10 min on the unit: hang guards.
