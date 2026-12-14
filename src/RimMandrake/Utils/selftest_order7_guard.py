@@ -9,9 +9,11 @@ size, a drive that waits for a restart read as a failure, and an order:4 refusal
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import order7_guard as G  # noqa: E402
@@ -106,9 +108,57 @@ def t_order_four_refusals_are_counted():
     ok(r["new_order4_failures"] is None, "an unreadable kernel log is None, not 0 refusals")
 
 
+def t_install_writes_a_missing_conf_and_preserves_crlf():
+    def fake_root(command):
+        if command.startswith("printf "):
+            return 0, ""
+        result = subprocess.run(["sh", "-c", command], capture_output=True, text=True)
+        return result.returncode, result.stderr
+
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "wsl.conf"
+        backup = path.with_suffix(".conf.rm-before-msize")
+        with patch.multiple(G, WSL_CONF=path, STATE=path.parent, as_root=fake_root, cmd_status=lambda: 0):
+            rc = G.cmd_install()
+            ok(rc == 0 and path.exists() and G.conf_msize(G.read_conf()) == G.MSIZE and not backup.exists(),
+               "install creates an absent configuration without a backup")
+
+            original = b'[automount]\r\noptions = "metadata"\r\n\r\n[boot]\r\nsystemd=true\r\n'
+            path.write_bytes(original)
+            rc = G.cmd_install()
+            expected = original.replace(b'"metadata"', b'"metadata,msize=32768"')
+            ok(rc == 0 and path.read_bytes() == expected and backup.read_bytes() == original,
+               "install preserves CRLF and backs up the original bytes")
+
+
+def t_timer_counts_refusals_across_the_log_snapshot():
+    before_cutoff = "[400.100000] page allocation failure: order:4\n"
+    after_cutoff = "[400.300000] page allocation failure: order:4\n"
+    readings = []
+    samples = []
+
+    def sample_uptime():
+        samples.append(None)
+        return 400.2 if not readings else 500.0
+
+    def snapshot():
+        return (before_cutoff + after_cutoff if samples else ""), None
+
+    want = G.targets()
+    with patch.multiple(G, current=lambda _: want, uptime=sample_uptime, read_dmesg=snapshot,
+                        read_conf=lambda: "", order7_blocks=dict, drive_mounts=dict, boot_id=lambda: "b1",
+                        last_reading=lambda: readings[-1] if readings else None, write_reading=readings.append):
+        G.cmd_run(no_apply=True)
+        G.cmd_run(no_apply=True)
+
+    counts = [reading["new_order4_failures"] for reading in readings]
+    ok(counts == [1, 1], "the timer counts each refusal once across its cutoff: %s" % counts)
+
+
 def main():
     for t in (t_the_sysctls_are_read_and_drift_is_named, t_the_conf_carries_the_small_buffer, t_a_live_mount_names_its_buffer, t_a_pending_restart_is_not_drift,
-              t_order_four_refusals_are_counted):
+              t_order_four_refusals_are_counted, t_install_writes_a_missing_conf_and_preserves_crlf,
+              t_timer_counts_refusals_across_the_log_snapshot):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that cannot run is a failure by name
@@ -143,7 +193,7 @@ def t_the_sysctls_are_read_and_drift_is_named():
         ok(G.dmesg_failures(DMESG, 200.5) == [300.0], "a line at the last reading's uptime is not counted again")
         r = G.build_reading(want, want, z, 400.12, {"uptime_s": 200.5, "boot_id": "b1"}, DMESG, None, None, "b1")
         ok(r["new_order7_failures"] == 1 and r["sysctl_ok"] is True, "same boot: only the new failure counts")
-        r = G.build_reading(want, want, z, 150.0, {"uptime_s": 9999.0, "boot_id": "b1"}, DMESG, None, None, "b1")
+        r = G.build_reading(want, want, z, 350.0, {"uptime_s": 9999.0, "boot_id": "b1"}, DMESG, None, None, "b1")
         ok(r["new_order7_failures"] == 3 and r["counted_after_uptime_s"] == 0.0, "reboot (uptime fell) counts from 0")
         r = G.build_reading(want, want, z, 400.12, {"uptime_s": 200.5, "boot_id": "b0"}, DMESG, None, None, "b1")
         ok(r["new_order7_failures"] == 3, "new boot_id with a larger uptime still counts from 0")

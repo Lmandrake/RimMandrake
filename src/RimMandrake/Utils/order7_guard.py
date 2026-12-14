@@ -22,6 +22,7 @@ Root comes from `wsl.exe -u root` (no sudo without a password here). RM_ORDER7_P
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -93,12 +94,12 @@ def uptime(proc=None):
     return float((proc / "uptime").read_text().split()[0])
 
 
-def dmesg_failures(text, after, order=7):
-    """Kernel timestamps of the failures of that order strictly after `after` seconds of uptime."""
+def dmesg_failures(text, after, order=7, *, through=float("inf")):
+    """Kernel timestamps of failures of that order in (after, through] seconds of uptime."""
     out = []
     for line in text.splitlines():
         m = FAIL_RX.match(line)
-        if m and int(m.group(2)) == order and float(m.group(1)) > after:
+        if m and int(m.group(2)) == order and after < float(m.group(1)) <= through:
             out.append(float(m.group(1)))
     return out
 
@@ -155,25 +156,29 @@ def conf_with_msize(text, msize=MSIZE):
         return text
     lines = text.splitlines(keepends=True)
     i, m = _automount_options(text)
+    newline = next((ending for line in lines if (ending := line[len(line.rstrip("\r\n")):])), "\n")
     if m:
         opts = [o for o in m.group(3).split(",") if o.strip()]
         opts = [("msize=%d" % msize if o.strip().startswith("msize=") else o) for o in opts]
         if not any(o.strip().startswith("msize=") for o in opts):
             opts.append("msize=%d" % msize)
-        lines[i] = '%s"%s"\n' % (m.group(1), ",".join(opts))
+        ending = lines[i][len(lines[i].rstrip("\r\n")):]
+        lines[i] = '%s"%s"%s' % (m.group(1), ",".join(opts), ending)
     elif i is not None:
-        lines[i] = lines[i] if lines[i].endswith("\n") else lines[i] + "\n"
-        lines.insert(i + 1, 'options = "msize=%d"\n' % msize)
+        lines[i] = lines[i] if lines[i].endswith(("\r", "\n")) else lines[i] + newline
+        lines.insert(i + 1, 'options = "msize=%d"' % msize + newline)
     else:
-        if lines and not lines[-1].endswith("\n"):
-            lines[-1] += "\n"
-        lines += (["\n"] if lines and lines[-1].strip() else []) + ["[automount]\n", 'options = "msize=%d"\n' % msize]
+        if lines and not lines[-1].endswith(("\r", "\n")):
+            lines[-1] += newline
+        lines += ([newline] if lines and lines[-1].strip() else [])
+        lines += ["[automount]" + newline, 'options = "msize=%d"' % msize + newline]
     return "".join(lines)
 
 
 def read_conf(path=None):
     try:
-        return Path(path or WSL_CONF).read_text()
+        with Path(path or WSL_CONF).open(newline="") as stream:
+            return stream.read()
     except FileNotFoundError:
         return ""
     except OSError:
@@ -239,8 +244,8 @@ def build_reading(want, have, zones, up, prev, dmesg_text, dmesg_err, applied, b
     same_boot = bool(prev) and prev.get("boot_id") == boot and boot is not None
     if same_boot and isinstance(prev.get("uptime_s"), (int, float)) and prev["uptime_s"] <= up:
         since = float(prev["uptime_s"])    # same boot: count only what is new; a reboot counts from 0
-    fails = None if dmesg_text is None else dmesg_failures(dmesg_text, since)
-    fails4 = None if dmesg_text is None else dmesg_failures(dmesg_text, since, order=4)
+    fails = None if dmesg_text is None else dmesg_failures(dmesg_text, since, through=up)
+    fails4 = None if dmesg_text is None else dmesg_failures(dmesg_text, since, order=4, through=up)
     return {
         "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "uptime_s": up,
@@ -278,9 +283,11 @@ def cmd_run(no_apply):
         rc, text = as_root(apply_cmd(want))
         applied = {"rc": rc, "drift": d, "out": text}
         have = current(want)
+    # Snapshot after the cutoff so newer messages can be counted on the next run.
+    up = uptime()
     text, err = read_dmesg()
     conf = read_conf()
-    reading = build_reading(want, have, order7_blocks(), uptime(), last_reading(), text, err, applied,
+    reading = build_reading(want, have, order7_blocks(), up, last_reading(), text, err, applied,
                             boot_id(), conf_msize=None if conf is None else conf_msize(conf), mounts=drive_mounts())
     write_reading(reading)
     print("order7_guard: sysctl_ok=%s order7_free=%d new_failures=%s new_order4=%s drives=%s%s" % (
@@ -326,8 +333,11 @@ def cmd_install():
         STATE.mkdir(parents=True, exist_ok=True)
         tmp = STATE / "wsl.conf.new"
         tmp.write_text(new)
-        rc, text = as_root("cp -p %s %s.rm-before-msize && cp %s %s && chmod 644 %s" % (
-            WSL_CONF, WSL_CONF, tmp, WSL_CONF, WSL_CONF))
+        conf_path = shlex.quote(str(WSL_CONF))
+        backup_path = shlex.quote(str(WSL_CONF) + ".rm-before-msize")
+        new_path = shlex.quote(str(tmp))
+        rc, text = as_root(f'{{ [ ! -e {conf_path} ] || cp -p {conf_path} {backup_path}; }}'
+                           f' && cp {new_path} {conf_path} && chmod 644 {conf_path}')
         print("install wsl.conf rc=%d %s" % (rc, text))
         if rc != 0 or read_conf() != new:
             print("install: %s does not hold the new text" % WSL_CONF)
