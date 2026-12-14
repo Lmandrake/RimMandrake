@@ -1,0 +1,415 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "subject": "VFEFactory_AutomatedDistillery",
+  "short_name": "AutomatedDistillery",
+  "canon_applies": false,
+  "def_facts": {
+    "donor": "VFEFactory_AutomatedDistillery",
+    "footprint": [3, 3],
+    "drawSize": [4, 4],
+    "graphicClass": "Graphic_Multi",
+    "canvas": [512, 512],
+    "nativePxPerCell": 128
+  },
+  "inputs_read": [
+    "design/RimMandrake/art_judge_brief.md",
+    "design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md",
+    "src/RimMandrake/WreckedMachines/MACHINES.md",
+    "infrastructure/state/items/RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md",
+    "infrastructure/state/ledger/events/OWNER.jsonl (lines 12892, 12896)",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+    "Transient/wm_redraw_donors/AutomatedDistillery/restored/AutomatedDistillery_south.png",
+    "Transient/wm_redraw_donors/AutomatedDistillery/restored/AutomatedDistillery_east.png",
+    "Transient/wm_redraw_donors/AutomatedDistillery/restored/AutomatedDistillery_north.png",
+    "Transient/wm_redraw_donors/AutomatedDistillery/restored/AutomatedDistillery_west.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_east.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_north.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_west.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_east.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_north.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/scale_facts.json",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/validation.txt",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_south_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_east_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_north_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_west_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_south_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_east_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_north_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/review_west_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Pristine_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Pristine_east.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Pristine_north.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Pristine_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Wrecked_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Wrecked_east.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Wrecked_north.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Wrecked_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Kludged_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Kludged_east.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Kludged_north.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Kludged_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Refurbished_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Refurbished_east.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Refurbished_north.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/Refurbished_west.png"
+  ],
+  "unread_inputs": [
+    "AutomatedDistillery/{Pristine,Wrecked,Kludged,Refurbished}_{south,east,north,west}_master.png (16 high-res masters; not needed because geometry, belts, alpha, and detail were fully legible on all 16 native 512x512 PNGs and 128px/32px strips)",
+    "AutomatedDistillery/{Pristine,Wrecked,Kludged,Refurbished}_{south,east,north,west}_scale.png and *_scale_full.png (individual per-sprite scale sheets; equivalent true-scale 128px/cell and 32px/cell views were inspected in review_{south,east,north,west}_{128,32}.png)",
+    "Excluded per blind-read isolation contract: PLAN.md, *.prompt.txt, PREJUDGE_REPAIR.md, raw_outputs.json, *_r1* drafts, *_pre_flow* drafts, judge.log, judge.prompt.txt, validation_repair.txt, validation_Kludged_north_r2.txt, validation_Kludged_north_single_scale.txt, fit_north.txt, baseline_missing_pristine.txt"
+  ],
+  "summary": {
+    "total": 16,
+    "keep": 16,
+    "redo": 0,
+    "unsure": 0,
+    "note": "All 16 candidates pass every bound criterion in art_judge_brief.md, MACHINES.md, and the owner's ticket requirements against the Smelter prototype. Note that validation.txt predates the final Kludged_{east,north,west}.png files on disk; current SHA256s, dimensions, alpha channels, corners, and bounding boxes were verified directly on all 16 current PNGs."
+  },
+  "verdicts": [
+    {
+      "picture": "Pristine_south.png",
+      "sha256": "944c484ab9dd3bfbd4033daeeaf8c0467963bce9994cb3711bbaeb35967c176e",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Newly drawn, painterly brushed-steel and metallic-copper improvement over VFEFactory_AutomatedDistillery_south following Smelter_Pristine_south_cold; no heavy black cartoon keyline (B1/B1a). Exact donor layout: boiler dome bottom-left with riveted flange, twin handles, cap and upright chimney; spiral copper condenser coil top-center; cylindrical tank right; unobstructed top-left green belt (arrow up) and bottom-right orange belt (arrow up). Completely cold and unlit. Clean alpha (512x512, corners [0,0,0,0], bbox 377x417 at (66,47) matching donor 379x417 at (65,47), 56.1% coverage), proper ~35 deg orthographic building camera (C3), legible bold shapes at 32px/cell (review_south_32.png) and 128px/cell (review_south_128.png)."
+    },
+    {
+      "picture": "Pristine_east.png",
+      "sha256": "a3c9f8b5cdfafaecfc3782f4c99722a5218a17558783565ebf2589a6b278982c",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (not a 2D rotation; C3/C3a) with upright chimney, top-front lighting, and front-edge chassis thickness matching donor east. Brushed steel boiler bottom-right with front handle and side coil port, horizontal copper condenser coil left-center, steel tank top, clear bottom-left green belt (arrow left) and top-right orange belt (arrow left). Matches Pristine_south palette, proportions, and Smelter_Pristine finish; completely cold and unlit, no cartoon keyline. Clean alpha (512x512, corners [0,0,0,0], bbox 411x400 at (49,48) vs donor 411x401 at (49,47), 58.5% coverage), crisp at 32px/cell and 128px/cell."
+    },
+    {
+      "picture": "Pristine_north.png",
+      "sha256": "29144c2c30cd338ba27434610d9e4daa7b3b1d5586bdba851b5bdbb1ebd56c88",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) matching donor north: boiler top-right with upright chimney extending cleanly above the 3x3 top edge, twin handles, unlit pale mechanical gauge and dark open porthole; copper coil bottom-center; steel tank left; clear top-left orange belt (arrow down) and bottom-right green belt (arrow down) with louvered chute. Completely cold and unlit, painterly Smelter_Pristine steel/copper register with no black keyline. Clean alpha (512x512, corners [0,0,0,0], bbox 379x438 at (65,16) vs donor 379x453 at (65,11), 56.0% coverage), cohesive with Pristine south/east/west and crisp at 32px/cell and 128px/cell."
+    },
+    {
+      "picture": "Pristine_west.png",
+      "sha256": "e50157bbb1205140304578bd5c77a60f5440a8c4d5e94d1712b0f411c5ac40fd",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) matching donor west: boiler top-left with upright chimney, front handle and side porthole; horizontal copper condenser coil right-center; steel tank bottom; clear top-right green belt (arrow right) and bottom-left orange belt (arrow right). Completely cold and unlit, exact brushed-steel/copper cohesion with Pristine south/east/north, no black keyline. Clean alpha (512x512, corners [0,0,0,0], bbox 410x431 at (49,17) vs donor 411x431 at (49,17), 59.0% coverage), readable at 32px/cell and 128px/cell."
+    },
+    {
+      "picture": "Wrecked_south.png",
+      "sha256": "701d0e8b0f96223bad1fb920a6ddf8495d47907fd0f0ee10609127eba324ab30",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Unmistakably dead and broken open following Smelter_Wrecked_south and MACHINES.md: material is genuinely removed (large jagged breach in boiler dome revealing dark hollow interior and curved ribs, collapsed/blown-out condenser tank end, severed corroded copper coil fragments with verdigris, smashed bottom-right orange belt with torn corner and broken slats, bent top-left green intake rollers). Completely cold and unlit; dark hollow breaches prevent mud at 32px/cell (review_south_32.png). Stays inside donor outline with clean alpha (512x512, corners [0,0,0,0], bbox 379x406 at (65,48) vs donor 379x417 at (65,47), 54.4% coverage), proper ~35 deg camera and recognizable distillery silhouette."
+    },
+    {
+      "picture": "Wrecked_east.png",
+      "sha256": "9767697569311b7b95294e0263d99290068070572ef4f3658d3b7397277e0cdd",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Dead and broken open in its own perspective drawing (C3/C3a): gaping jagged dome breach exposing dark internal ribs, snapped verdigris copper coil rings, crumpled tank with blown-out right end cavity, smashed top-right orange belt housing and broken bottom-left green belt rollers. Completely cold and unlit, cohesive rusted-steel/verdigris palette with Wrecked_south, clean alpha inside donor footprint (512x512, corners [0,0,0,0], bbox 411x396 at (48,51) vs donor 411x401 at (49,47), 56.8% coverage), high-contrast readability at 32px/cell and 128px/cell."
+    },
+    {
+      "picture": "Wrecked_north.png",
+      "sha256": "b276f3ce2660d2196afcec71b863cb0565e5ad5e3ae15ee02a79470db50ad321",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Dead and broken open in its own perspective drawing (C3/C3a): large jagged breach in top-right boiler dome revealing hollow dark interior and curved ribs, broken corroded copper coil arcs, crushed tank with open bottom cavity, smashed top-left orange belt corner and wrecked bottom-right green belt with broken chute. Completely cold and unlit, stays within donor outline with clean alpha (512x512, corners [0,0,0,0], bbox 379x432 at (64,19) vs donor 379x453 at (65,11), 54.5% coverage), strong cohesion with Wrecked south/east/west and legible at 32px/cell."
+    },
+    {
+      "picture": "Wrecked_west.png",
+      "sha256": "1af10e3349cd6f7c5231642e4ba754b603fcda4b5f3595358645a435fd0fc1b8",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Dead and broken open in its own perspective drawing (C3/C3a): large jagged breach in top-left boiler dome showing dark hollow ribs, three corroded snapped coil half-rings and open broken elbow pipe, crushed tank with blown-out right cavity, smashed bottom-left orange belt corner and corroded top-right green belt rollers. Completely cold and unlit, clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 411x424 at (48,19) vs donor 411x431 at (49,17), 56.9% coverage), cohesive with Wrecked south/east/north and readable at 32px/cell."
+    },
+    {
+      "picture": "Kludged_south.png",
+      "sha256": "b46f05e6ed89370f891303d4b7f624b764da28c614bf643b72f94254ddb1d91c",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Hits owner Kludged requirement and Smelter_Kludged_south_cold directly: unmistakably precarious, obviously wrong, barely-working repair with unresolved cracks and damage in view (jagged scavenged grey-green metal plate held over cracked boiler breach by crude iron straps and knotted rope; bent-fin salvaged olive car radiator lashed into a nailed wood plank frame with rope; corrugated black flexible hoses; dented cracked tank with cracked bolted olive cap; stitched leather and nailed wooden-slat orange output belt). Completely cold and unlit (removes the glowing amber bulbs of the old sibling). Both green intake belt (top-left, arrow up) and orange output belt (bottom-right, arrow up) are completely clear. Clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 379x413 at (65,45) vs donor 379x417 at (65,47), 55.8% coverage); pale scrap patch, wood frame, and hoses read crisply at 32px/cell and stay sharply distinct from both Wrecked and Refurbished."
+    },
+    {
+      "picture": "Kludged_east.png",
+      "sha256": "da3e7f3aafe5c4697ff5f7a1309ee5df7afe2afe7b22db14d84f3fe578bc904d",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) matching Kludged_south's precarious, barely-working vocabulary: jagged grey-green scrap plate strapped and rope-tied over unresolved boiler cracks, bent-fin olive vehicle radiator lashed with rope in a nailed wood frame, corrugated black hoses, crushed rusted tank with rope-lashed olive scrap patch on its broken right end, broken intake chute corner, and wooden-slat top-right orange belt. Completely cold and unlit. Both green intake belt (bottom-left, arrow left) and orange output belt (top-right, arrow left) are clear and unobstructed. Clean alpha inside donor footprint (512x512, corners [0,0,0,0], bbox 411x395 at (48,50) vs donor 411x401 at (49,47), 57.1% coverage), clear at 32px/cell. Non-blocking note: retains the corroded left copper elbow and ties the right tank patch with rope rather than a bolted cap; acceptable under owner's cross-facing variation ruling."
+    },
+    {
+      "picture": "Kludged_north.png",
+      "sha256": "7ea295674194f21030ecbb1e3ea414825b30861d493d68923ae85b145164c595",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) with cohesive Kludged construction: ragged scrap plate strapped and rope-tied across unresolved cracks on the top-right boiler (leaving gauge and porthole intact and unlit), rope-lashed wood-framed bent-fin car radiator bottom-center, corrugated black hoses, dented/punctured tank left with cracked bolted olive endcap, unresolved holes in the intake chute, and wooden-slat top-left orange belt. Completely cold and unlit; both orange belt (top-left, arrow down) and green belt (bottom-right, arrow down) are clear and readable. Clean alpha inside donor footprint (512x512, corners [0,0,0,0], bbox 379x434 at (65,18) vs donor 379x453 at (65,11), 55.4% coverage), legible at 32px/cell."
+    },
+    {
+      "picture": "Kludged_west.png",
+      "sha256": "aa34e57a79610f46acd79471e34d79233af18f5f48d3a6885a66dd8be34de77a",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) with cohesive Kludged construction: ragged scrap plate strapped and rope-tied over unresolved boiler cracks top-left, rope-lashed wood-framed bent-fin car radiator right-center, corrugated black hoses, heavily dented/cracked tank bottom with cracked bolted olive cap, chipped output housing corner, and wooden-slat bottom-left orange belt. Completely cold and unlit; both green intake belt (top-right, arrow right) and orange output belt (bottom-left, arrow right) are unobstructed and clear. Clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 411x431 at (49,17) matching donor 411x431 at (49,17), 58.9% coverage), legible at 32px/cell."
+    },
+    {
+      "picture": "Refurbished_south.png",
+      "sha256": "2a3c3e16eef3b06303e8f1f0a4a0fee5c359a9f130056ca2666d9d9e6ee66fd8",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Beautiful, competent, permanent wrong-technology repair unmistakably distinct from Original/Pristine and donor, matching Smelter_Refurbished_south_cold's craft bar: factory brushed-steel dome is rebuilt as a hand-riveted copper pot-still dome; spiral coil is replaced by a riveted copper-and-brass 5-tube ceramic/pale-metal heat exchanger with spoked brass handwheel valve and brass piping; patinated steel tank with bolted brass endplate sits on the salvaged weathered factory deck. Completely cold and unlit (heat-exchanger tubes are shaded matte/satin pale cylinders with no glow or bloom). Both green intake belt (top-left, arrow up) and orange output belt (bottom-right, arrow up) are clean and unobstructed. Clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 379x416 at (65,43) vs donor 379x417 at (65,47), 56.5% coverage), rich legibility at 32px/cell and 128px/cell. Non-blocking note: outer bedplate corners retain slightly heavier aged cracks than east/north/west, still consistent with Smelter_Refurbished's scarred chassis."
+    },
+    {
+      "picture": "Refurbished_east.png",
+      "sha256": "593644588074d6b341f1250c2568954d4c4cd91afea41d320ef6ff9fed73b102",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) cohesive with Refurbished_south: riveted copper pot-still dome bottom-right with brass valve feed into the riveted copper/brass 5-tube heat exchanger left-center, brass elbow pipe to patinated steel tank top, and clear metal-roller green intake (bottom-left, arrow left) and orange output (top-right, arrow left) belts. Completely cold and unlit, unmistakably distinct from Pristine_east at both 128px/cell and 32px/cell. Clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 409x401 at (49,47) vs donor 411x401 at (49,47), 58.4% coverage)."
+    },
+    {
+      "picture": "Refurbished_north.png",
+      "sha256": "d7382a8046d0aa4f525e2be34fba188b003fbeaf85cbb3b9151efd13e80c9237",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) cohesive with Refurbished south/east/west: riveted copper pot-still dome top-right with mechanical gauge and dark open porthole, brass pipe with spoked handwheel valve into the riveted copper/brass 5-tube heat exchanger bottom-center, brass elbow to patinated steel tank left with bolted brass endplate, and clear metal-roller orange output (top-left, arrow down) and green intake (bottom-right, arrow down) belts. Completely cold and unlit, clearly distinct from Pristine_north at 128px/cell and 32px/cell. Clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 379x444 at (64,13) vs donor 379x453 at (65,11), 57.2% coverage). Non-blocking note: top flue tip above the copper chimney collar is weathered grey steel rather than copper; coherent with the mixed steel/copper refurbished palette and invisible as an issue at play zoom."
+    },
+    {
+      "picture": "Refurbished_west.png",
+      "sha256": "d208fc49fd48993c5a83ed1af631f4d3a407aa98335c413bd86d940f9c7062ae",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Separate perspective drawing (C3/C3a) cohesive with Refurbished south/east/north: riveted copper pot-still dome top-left with side porthole, brass pipe and spoked wheel valve into the riveted copper/brass 5-tube heat exchanger right-center, brass elbow to patinated steel tank bottom, and clear metal-roller green intake (top-right, arrow right) and orange output (bottom-left, arrow right) belts. Completely cold and unlit, unmistakably distinct from Pristine_west at both 128px/cell and 32px/cell. Clean alpha inside donor bounds (512x512, corners [0,0,0,0], bbox 409x431 at (51,17) vs donor 411x431 at (49,17), 59.6% coverage)."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "40d64d80c5235080d8261eff1c0f53ecdf264ad3",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "review_south_32.png", "review_east_32.png", "review_north_32.png", "review_west_32.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C6",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "review_south_32.png", "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "validation.txt",
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png",
+          "validation.txt"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "WM_WRECKED",
+        "evidence": [
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png"
+        ]
+      },
+      {
+        "clause": "WM_KLUDGED",
+        "evidence": [
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png"
+        ]
+      },
+      {
+        "clause": "WM_REFURBISHED",
+        "evidence": [
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "WM_ORIGINAL",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png"
+        ]
+      },
+      {
+        "clause": "WM_COLD_UNLIT",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "WM_CLEAR_BELTS",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      }
+    ],
+    "refusals": [],
+    "polish": [
+      {
+        "evidence": "Refurbished_north.png",
+        "what": "Top flue tip above the copper chimney collar is rendered as weathered grey steel while south/east/west use copper; non-blocking because mixed steel/copper is coherent with Refurbished and unnoticeable at play zoom."
+      },
+      {
+        "evidence": "Refurbished_south.png",
+        "what": "Outer bedplate corners retain slightly heavier aged cracks than east/north/west; non-blocking and consistent with Smelter_Refurbished_south_cold's scarred base chassis."
+      },
+      {
+        "evidence": "Kludged_east.png",
+        "what": "Retains the corroded left copper elbow and ties the right tank patch with rope rather than using a bolted cap as in south/north/west; non-blocking under the owner's dropped cross-facing wound correspondence ruling."
+      }
+    ]
+  }
+}

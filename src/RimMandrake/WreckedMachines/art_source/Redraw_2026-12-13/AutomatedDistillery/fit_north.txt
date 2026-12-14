@@ -1,0 +1,10 @@
+AutomatedDistillery
+  Kludged / AutomatedDistillery_north.png
+     canvas   1254x1254  ->  512x512
+     silhouette 1013x1122 (AR 0.903) vs reference 379x453 (AR 0.837) — skew 7.9%
+     body     core fills 99% x 101% of the reference body
+     stretch  NOT DONE: the stretch x 0.3741 y 0.4037 would correct skew 7.91% but moves the overlap only from IoU 0.940 to 0.969 (needs +0.030): the box differs by a part, not by proportion; one factor, as before
+     register IoU 0.940 at scale 1.02, placed 387x428 at (60,20)
+     WROTE    AutomatedDistillery_north.png   (original preserved in Kludged/_raw/)
+
+1 fitted, 0 refused, 0 not supplied yet.

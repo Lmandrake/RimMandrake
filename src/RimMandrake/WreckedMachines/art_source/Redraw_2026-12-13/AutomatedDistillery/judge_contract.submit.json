@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "errors": [],
+  "counted": true,
+  "cached": [],
+  "repair_due": [],
+  "alarms": [],
+  "calibration": "CALIBRATED",
+  "advisory": false,
+  "pointer": "refusals.jsonl:8871",
+  "may_judge": false
+}
