@@ -704,6 +704,14 @@ def t_carry_wait_is_driven():
           and (p.get("x") or {}).get("queued") == "FlowWorks",
           "carry-wait-is-driven: a visit the carry step holds waiting reads 0 queued naming FlowWorks (%s/%s/%r)"
           % (state(p), p.get("v"), (p.get("x") or {}).get("queued")))
+    # A continuation waiting for a game can still starve without any check running.
+    (OW.ops_dir() / OW.VISIT_PROGRESS).unlink(missing_ok=True)
+    s0 = stuck(NOW, dict(rd, at=NOW))
+    s = stuck(NOW + 5 * 3600, dict(rd, at=NOW + 5 * 3600))
+    check(s0.get("m") == "MEASURED" and state(s0) == "owed" and s0.get("v") == 0
+          and s.get("m") == "MEASURED" and state(s) == "owed" and s.get("v") == 5,
+          "carry-wait-is-driven: the no-progress clock still counts a carry wait (%s/%s)"
+          % (state(s), s.get("v")))
     rd = dispatch()
     rd["mods"]["FlowWorks"].update(decision="carry_waits", waits_on=unit, visit=1)
     p = waited(rd, 60)
