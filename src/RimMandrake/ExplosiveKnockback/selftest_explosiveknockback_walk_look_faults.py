@@ -162,13 +162,12 @@ class WalkLookFaultsTest(unittest.TestCase):
             tp = defs[name].findtext("graphicData/texPath").strip()
             self.assertEqual(tp, "Things/Filth/RM_KnockbackBlast/CraterLarge",
                              "%s should use dedicated high-res CraterLarge art, got %r" % (name, tp))
-            if tex_root.is_dir():
-                pngs = sorted((tex_root / tp).glob("*.png"))
-                self.assertGreaterEqual(len(pngs), 3, "%s: expected >=3 CraterLarge variants, got %d" % (name, len(pngs)))
-                for p in pngs:
-                    with Image.open(p) as im:
-                        w, h = im.size
-                    self.assertGreaterEqual(min(w, h), 1024, "%s: %s is %dx%d, want >=1024x1024" % (name, p.name, w, h))
+            pngs = sorted((tex_root / tp).glob("*.png"))
+            self.assertGreaterEqual(len(pngs), 3, "%s: expected >=3 CraterLarge variants, got %d" % (name, len(pngs)))
+            for p in pngs:
+                with Image.open(p) as im:
+                    w, h = im.size
+                self.assertGreaterEqual(min(w, h), 1024, "%s: %s is %dx%d, want >=1024x1024" % (name, p.name, w, h))
         # Stays green: small craters (3..10Wide) keep the original Crater folder
         for name in ("RM_KnockbackBlastCrater_3Wide", "RM_KnockbackBlastCrater_7Wide"):
             self.assertEqual(defs[name].findtext("graphicData/texPath").strip(), "Things/Filth/RM_KnockbackBlast/Crater")

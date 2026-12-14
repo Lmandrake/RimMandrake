@@ -410,6 +410,27 @@ def t_ready_only_with_every_verdict_and_no_fault():
                   and any("COULD NOT LOOK at ground_cords_modern (part 2 of 2)" in x for x in rec["lines"]),
                   str(rec["lines"]))
 
+            last_tile = split_doc["stations"][0]["tiles"][-1]
+            last_crops = WL.tiles(last_tile["rect"], WL.CROP_W, WL.CROP_H)
+            x, z, _, _ = last_crops[-1]
+            other_part_crop = "%s_c%02d_x%d_z%d.png" % (last_tile["name"], len(last_crops) - 1, x, z)
+
+            def fault_on_other_part(n):
+                if n > 3:
+                    return _clean(split_doc)
+                answer = one_fault(n)
+                answer["stations"][0]["faults"][0]["tile"] = other_part_crop
+                return answer
+
+            fj = FakeJudge(fault_on_other_part)
+            with patch.object(WL, "PART_CROPS", count - 1), patch.object(WL, "_malformed_limit", return_value=2):
+                rec, _ = _judge(split, fj)
+            check("a_fault_on_another_parts_crop_is_retried_then_could_not_look",
+                  rec["state"] == WL.COULD_NOT_LOOK and not rec["faults"]
+                  and "ground_cords_modern (part 1 of 2)" in rec["why"]
+                  and [c["resume"] for c in fj.calls] == [None, "sess-1", "sess-2", None],
+                  "%s resumes=%s" % (rec.get("why"), [c["resume"] for c in fj.calls]))
+
         fj = FakeJudge(lambda n: _clean(doc), read_all=False)
         rec, _ = _judge(d, fj)
         check("a_tile_the_judge_never_opened_is_not_ready",
