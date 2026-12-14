@@ -14,8 +14,16 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797205292.2958736,
+ "last_act_at": 1797208227.348988,
  "mod_switches": {
+  "Cauldron": {
+   "act": "ct_001008",
+   "at_pacific": "2026-12-13 04:30:26 PM PST",
+   "control": true,
+   "date": "2026-12-13",
+   "mod": "Cauldron",
+   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
   "ColdStorage": {
    "act": "ct_000910",
    "at_pacific": "2026-12-10 10:27:42 AM PST",
@@ -23,6 +31,30 @@
    "date": "2026-12-10",
    "mod": "ColdStorage",
    "said": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+  },
+  "Contagion": {
+   "act": "ct_001009",
+   "at_pacific": "2026-12-13 04:30:26 PM PST",
+   "control": true,
+   "date": "2026-12-13",
+   "mod": "Contagion",
+   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  "FeverWood": {
+   "act": "ct_001010",
+   "at_pacific": "2026-12-13 04:30:27 PM PST",
+   "control": true,
+   "date": "2026-12-13",
+   "mod": "FeverWood",
+   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  "GelatinousSlime": {
+   "act": "ct_001011",
+   "at_pacific": "2026-12-13 04:30:27 PM PST",
+   "control": true,
+   "date": "2026-12-13",
+   "mod": "GelatinousSlime",
+   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -40,6 +72,14 @@
    "date": "2026-11-18",
    "mod": "PyrelandsMechanics",
    "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
+  },
+  "Stillsand": {
+   "act": "ct_001012",
+   "at_pacific": "2026-12-13 04:30:27 PM PST",
+   "control": true,
+   "date": "2026-12-13",
+   "mod": "Stillsand",
+   "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   }
  },
  "owner_holds": {
@@ -50,10 +90,10 @@
    "store": true
   }
  },
- "rev": 1007,
+ "rev": 1012,
  "schema": 1,
- "sent_at": 1797206122.9677262,
- "sent_at_utc": "2026-12-13T23:55:22Z",
+ "sent_at": 1797208824.0913625,
+ "sent_at_utc": "2026-12-14T00:40:24Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -796,6 +836,16 @@
  "source_host": "Archmagi",
  "switches": [
   {
+   "act": "ct_001008",
+   "at_pacific": "2026-12-13 04:30:26 PM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
+   "scope": "mod:Cauldron",
+   "until": null,
+   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  {
    "act": "ct_000910",
    "at_pacific": "2026-12-10 10:27:42 AM PST",
    "date": "2026-12-10",
@@ -804,6 +854,36 @@
    "scope": "mod:ColdStorage",
    "until": null,
    "why": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+  },
+  {
+   "act": "ct_001009",
+   "at_pacific": "2026-12-13 04:30:26 PM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
+   "scope": "mod:Contagion",
+   "until": null,
+   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  {
+   "act": "ct_001010",
+   "at_pacific": "2026-12-13 04:30:27 PM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
+   "scope": "mod:FeverWood",
+   "until": null,
+   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  {
+   "act": "ct_001011",
+   "at_pacific": "2026-12-13 04:30:27 PM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
+   "scope": "mod:GelatinousSlime",
+   "until": null,
+   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
    "act": "ct_000665",
@@ -834,6 +914,16 @@
    "scope": "mod:PyrelandsMechanics",
    "until": null,
    "why": "his hold: We are not ready to do faction work yet. The tribes sleep until we start faction work much later."
+  },
+  {
+   "act": "ct_001012",
+   "at_pacific": "2026-12-13 04:30:27 PM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "I'd like to spend our tokens on improving the way we develop mods with the existing running ones before we just admit more into the pipeline.",
+   "scope": "mod:Stillsand",
+   "until": null,
+   "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   }
  ]
 }
