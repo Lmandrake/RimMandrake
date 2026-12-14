@@ -1042,6 +1042,32 @@ def t_inherited_run_checks_the_game_and_hold():
                   "inherited hold from %r refuses game %s with stop %s" % (source, target, hold), got)
 
 
+def t_each_hold_leaves_a_history_line():
+    """RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE (2026-12-13): the lock kept only its current holder, so how long each
+    game was held, and by whom, could be rebuilt for the last 3 days only as a lower bound from ledger takes, testq jobs and
+    run records. Each new hold and each release now appends one line beside the lock (driver_lock.HISTORY_SUFFIX); a
+    re-entrant claim (a heartbeat renewal) adds none, and a history that cannot be written never refuses a take."""
+    bx = Box()
+    s = sleeper()
+    hist = bx.b + ".holds.jsonl"
+    r1 = bx.gl("claim", "b", "--for", "history one", pid=s.pid)
+    r2 = bx.gl("claim", "b", "--for", "history one again", pid=s.pid)
+    r3 = bx.gl("release", "b", pid=s.pid)
+    rows = [json.loads(x) for x in open(hist)] if os.path.exists(hist) else []
+    check(r1.returncode == 0 and r2.returncode == 0 and r3.returncode == 0
+          and [x.get("event") for x in rows] == ["take", "release"]
+          and rows[0].get("purpose") == "history one" and rows[0].get("seat") == "BENCH"
+          and rows[0].get("generation") == rows[1].get("generation") and rows[1].get("held_s") is not None,
+          "a take and its release are two lines; the re-entrant claim adds none", rows)
+    check(not os.path.exists(bx.a + ".holds.jsonl"), "game b's hold writes no line in game a's history")
+    os.remove(hist)
+    os.makedirs(hist)                    # a history that cannot be written
+    r = bx.gl("claim", "b", "--for", "history blocked", pid=s.pid)
+    check(r.returncode == 0 and bx.lock(bx.b) and bx.lock(bx.b)["purpose"] == "history blocked",
+          "an unwritable history never refuses the take", r.stdout + r.stderr)
+    kill(s)
+
+
 def main():
     t_a_query_answers_under_100_ms()        # first: the cases below spawn and kill dozens of processes
     t_one_record_per_game()
@@ -1069,6 +1095,7 @@ def main():
     t_a_windows_python_client_checks_the_lock_in_under_50_ms()
     t_the_two_last_glance_file_readers_read_every_game_from_the_lock()
     t_the_handoff_and_flowworks_p_b1_read_the_lock_and_nothing_prints_a_glance_file()
+    t_each_hold_leaves_a_history_line()
     for p in SLEEPERS:
         if p.poll() is None:
             p.kill()

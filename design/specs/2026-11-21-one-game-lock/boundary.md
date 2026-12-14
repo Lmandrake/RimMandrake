@@ -62,7 +62,8 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **one-record-per-game.** A claim of game g writes only g's lock: no ledger event, no other game's lock. `query`,
+- **one-record-per-game.** A claim of game g writes only g's lock (and the line of g's hold history beside it): no
+  ledger event, no other game's lock. `query`,
   `claim` and `release` use no ledger replay, no git, no model and no network for this machine's games.
 - **two-claimers-race-and-exactly-one-wins.** Of claimers that start together, one exits 0 and the lock names it; every
   other exits 75.
@@ -109,6 +110,11 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
 - **an-old-style-hold-is-seen-and-an-old-style-release-frees-it.** A take made through `host_guard.py take` or
   `driver_lock.acquire` (what `rimflow bridge take` calls) reads HELD with its purpose; `host_guard.py release` frees it;
   `host_guard.py status` reads a claim made here.
+- **each-hold-leaves-a-history-line.** Each new hold of game g, by any door, appends one JSON line (`take`: seat,
+  purpose, generation, holder pid and host) to `<g's lock>.holds.jsonl`, and its release one more (`release`, with
+  `held_s`); a re-entrant claim adds none; a history that cannot be written never refuses the take. Past 4 MB the file
+  moves to `.holds.jsonl.1`. (2026-12-13: the lock kept only its current holder, so three days of holds could be
+  rebuilt only as a lower bound; RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE.)
 - **release-frees-only-this-process-trees-hold.** `release` of another tree's live hold exits 75 and touches nothing;
   `--force "<why>"` cuts it; the holder or a child of it releases its own; a free game reads `already FREE`, exit 0.
 - **a-query-answers-under-100-ms.** On quiet WSL, `game_lock.py query a` takes under 100 ms as a fresh command.

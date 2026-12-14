@@ -46,6 +46,36 @@ FENCE_WAIT_S = 15.0
 RESERVE_S = 1800  # budget: danger=a mod whose driver never starts keeps a game from all others; ends no work, frees a game
 
 
+# The hold history beside each lock: one JSON line per new hold ("take") and per release, so how long each game was held,
+# by whom and for what can be read afterwards (RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE: the lock kept only its
+# current holder, and three days of holds could be rebuilt only as a lower bound). A heartbeat renewal writes nothing.
+HISTORY_SUFFIX = ".holds.jsonl"
+# budget: danger=a history that grows with no bound fills the data root; ends no work: past it the file moves to .1 (one
+# old copy kept) and a new one starts. Evidence: a take and a release are ~400 bytes; 4 MB holds about 10,000 holds.
+HISTORY_MAX_BYTES = 4 * 1024 * 1024
+
+
+def _history(path, event, body, **extra):
+    """Append one line to path's hold history. Never raises: a history that cannot be written loses its line, never the
+    take or the release it records."""
+    try:
+        h = path + HISTORY_SUFFIX
+        try:
+            if os.path.getsize(h) > HISTORY_MAX_BYTES:
+                os.replace(h, h + ".1")
+        except OSError:
+            pass
+        ident = (body or {}).get("identity") or {}
+        row = {"at": _now(), "event": event, "seat": (body or {}).get("seat"), "purpose": (body or {}).get("purpose"),
+               "generation": (body or {}).get("generation"), "pid": ident.get("pid"), "host": ident.get("host"),
+               "acquired": (body or {}).get("acquired")}
+        row.update(extra)
+        with open(h, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, sort_keys=True) + "\n")
+    except Exception:  # noqa: BLE001 - the history is a record, never a gate
+        pass
+
+
 class FenceBusy(Exception):
     pass
 
@@ -612,6 +642,7 @@ def _acquire(path, seat, purpose, identity, force, spare_owner, owner_heartbeat,
             _create(path, body)
         except FileExistsError:
             continue
+        _history(path, "take", body, broke=bool(broke) or None, took_from=(body.get("took_from") or {}).get("seat"))
         return {"ok": True, "generation": body["generation"], "broke": broke, "why": "taken"}
     return {"ok": False, "why": "driver lock contended: gave up after 20 attempts"}
 
@@ -766,7 +797,16 @@ def _release(path, seat, identity, force, spare_owner=False, owner_heartbeat=Non
         os.remove(aside)
     except OSError:
         pass
+    _history(path, "release", cur, held_s=_held_s(cur), forced=force or None)
     return {"ok": True, "why": "released" + (" (forced: %s)" % force if force else "")}
+
+
+def _held_s(cur):
+    """-> seconds since cur's `acquired`, or None when it cannot be read."""
+    try:
+        return int(time.time() - calendar.timegm(time.strptime(str((cur or {}).get("acquired")), "%Y-%m-%dT%H:%M:%SZ")))
+    except (TypeError, ValueError):
+        return None
 
 
 def status(path):

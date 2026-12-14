@@ -1,0 +1,21 @@
+game held_h work_in_held_h reading_h(work in held) idle_in_held_h idle% reading% work_outside_held_h | rows
+ArchBig 26.7 15.6 6.8 (6.8 incl testq non-call min) 11.1 41% 25% 13.7 | 179 58 0 0
+ArchSmall 33.2 26.4 0.9 (0.9 incl testq non-call min) 6.8 20% 2% 11.2 | 20 6 0 0
+Steve1 42.9 22.6 6.5 (15.2 incl testq non-call min) 20.4 47% 35% 5.4 | 213 81 63 10
+Steve2 40.1 18.0 12.1 (20.1 incl testq non-call min) 22.2 55% 50% 1.5 | 906 141 85 16
+0 {'driver': 744, 'job': 860}
+driver-hold idle total h 42.5 in gaps>=10min 24.0
+Steve1 12-13 10:27-12-13 17:00 ledger    LeaningScrub       held 6.5 work 1.9 prod 0.0 idle 4.7 gaps>=10m 6(4.0h) longest 1.9h takes 11 window end
+ArchBig 12-13 02:19-12-13 09:30 ledger    WreckedMachines    held 7.2 work 4.4 prod 1.6 idle 2.8 gaps>=10m 6(1.8h) longest 0.7h takes 1 released
+Steve2 12-12 05:43-12-12 09:33 ledger    GimmeSomeSlack     held 3.9 work 1.4 prod 1.1 idle 2.4 gaps>=10m 4(1.8h) longest 1.0h takes 14 released
+ArchSmall 12-11 11:07-12-11 14:21 ledger    FlowWorks          held 3.2 work 0.8 prod 0.5 idle 2.4 gaps>=10m 5(1.6h) longest 0.6h takes 8 released
+Steve2 12-13 02:32-12-13 05:46 ledger    None               held 3.2 work 1.0 prod 0.1 idle 2.2 gaps>=10m 4(0.9h) longest 0.3h takes 10 released
+Steve1 12-12 06:31-12-12 15:18 ledger    DirectSun          held 8.8 work 6.7 prod 0.0 idle 2.1 gaps>=10m 5(1.5h) longest 0.5h takes 11 run end
+ArchBig 12-10 13:22-12-10 19:04 run-bound Pyrelands          held 2.1 work 0.0 prod 0.0 idle 2.1 gaps>=10m 1(2.1h) longest 2.1h takes None None
+Steve2 12-11 23:10-12-12 02:16 ledger    ExplosiveKnockback held 3.1 work 1.4 prod 0.6 idle 1.8 gaps>=10m 4(1.2h) longest 0.5h takes 9 released
+Steve2 12-11 17:02-12-11 21:11 ledger    DirectSun          held 4.2 work 2.5 prod 1.3 idle 1.7 gaps>=10m 2(0.6h) longest 0.4h takes 9 released
+Steve2 12-13 00:01-12-13 02:07 ledger    ExplosiveKnockback held 2.1 work 0.6 prod 0.3 idle 1.5 gaps>=10m 5(1.2h) longest 0.3h takes 6 released
+Steve1 12-12 23:59-12-13 02:17 ledger    GimmeSomeSlack     held 2.3 work 0.9 prod 0.7 idle 1.4 gaps>=10m 3(0.9h) longest 0.3h takes 5 released
+ArchBig 12-12 20:20-12-12 22:21 ledger    Pyrelands          held 2.0 work 0.7 prod 0.0 idle 1.3 gaps>=10m 4(1.1h) longest 0.3h takes 1 released
+Steve2 12-13 10:48-12-13 13:47 ledger    ExplosiveKnockback held 3.0 work 1.8 prod 1.6 idle 1.2 gaps>=10m 1(0.2h) longest 0.2h takes 7 released
+ArchBig 12-10 19:21-12-10 23:57 ledger    Pyrelands          held 4.6 work 3.4 prod 1.5 idle 1.2 gaps>=10m 3(0.6h) longest 0.2h takes 1 released
