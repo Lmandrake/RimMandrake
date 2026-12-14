@@ -454,6 +454,7 @@ DRAWN_CSPROJ = '''<Project Sdk="Microsoft.NET.Sdk">
 # (name, what breaks, text in RM_WorldPathsDrawn.cs, its replacement). Each must occur exactly once and must turn
 # check_drawing red. A, C, D are the blind checker's (2026-11-03, at 3a54a06d).
 DRAWN_MUTANTS = (
+    ("R", "regeneration never publishes a graph", "graphs.Add(__instance, g);", ""),
     ("A", "ancient highway not broken", "{ m.width = 0f; gap = true; }", "{ gap = true; }"),
     ("C", "no mid highlight", "if (dry > 0f) return;", "return;"),
     ("D", "dirt not worn", "m.width = n.width * DirtWornWidth", "m.width = n.width"),
@@ -583,6 +584,7 @@ def drawn_cases(rng):
             hi(1, 1, "water", 0, 0.0)
             hi(0, 1, "water", 1, 0.0)
             hi(1, 0, "water", 1, 0.0)
+    want[("REGEN", "graph")] = (1, 1)
     return cmds, want
 
 
@@ -647,7 +649,10 @@ def check_drawing(out, want):
             continue
         seen.add(key)
         w = want[key]
-        if p[0] == "ROAD":
+        if p[0] == "REGEN":
+            if tuple(map(int, p[2:])) != w:
+                fails.append("river regeneration must publish taper and highlight: %s" % line)
+        elif p[0] == "ROAD":
             ret, smooth, links, kind, layer = w
             got = pairs(p[4:])
             if (int(p[2]), int(p[3])) != (ret, smooth) or not close(got, links):

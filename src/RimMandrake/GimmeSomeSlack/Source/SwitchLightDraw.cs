@@ -20,7 +20,6 @@ namespace RimMandrake.GimmeSomeSlack
         private static List<ThingDef> switchDefs;
         /// <summary>One frame's net reads; emptied every frame and by GssSessionReset (it holds the last game's PowerNets).</summary>
         internal static readonly Dictionary<PowerNet, bool> liveThisFrame = new Dictionary<PowerNet, bool>();
-        private static readonly bool[] sides = new bool[4];
 
         /// <summary>Lamps drawn last frame, by state (the probe's switchlights read reports them).</summary>
         public static int LastGreen, LastRed, LastDark;
@@ -48,15 +47,16 @@ namespace RimMandrake.GimmeSomeSlack
         {
             Map map = sw.Map;
             closed = sw.TransmitsPowerNow;
-            bool own = closed && Live(sw.PowerComp?.PowerNet);
-            int i = 0;
-            foreach (IntVec3 c in GenAdj.CellsAdjacentCardinal(sw))
+            powered = closed && Live(sw.PowerComp?.PowerNet);
+            if (!powered)
             {
-                if (i >= sides.Length) break;
-                sides[i++] = c.InBounds(map) && Live(map.powerNetGrid.TransmittedPowerNetAt(c));
+                foreach (IntVec3 c in GenAdj.CellsAdjacentCardinal(sw))
+                {
+                    if (!c.InBounds(map) || !Live(map.powerNetGrid.TransmittedPowerNetAt(c))) continue;
+                    powered = true;
+                    break;
+                }
             }
-            for (; i < sides.Length; i++) sides[i] = false;
-            powered = SwitchLight.AnySidePowered(own, sides);
             return SwitchLight.Of(settingOn, closed, powered);
         }
 

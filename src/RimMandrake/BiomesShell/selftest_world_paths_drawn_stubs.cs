@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace UnityEngine
@@ -236,10 +237,39 @@ namespace DrawnHarness
             return nodes;
         }
 
+        static ConditionalWeakTable<WorldDrawLayer_Rivers, RM_RiverGraph.Result> Graphs =>
+            (ConditionalWeakTable<WorldDrawLayer_Rivers, RM_RiverGraph.Result>)T.GetField("graphs", All).GetValue(null);
+
         static void SetGraph(WorldDrawLayer_Rivers rl, RM_RiverGraph.Result g)
         {
-            object table = T.GetField("graphs", All).GetValue(null);
-            table.GetType().GetMethod("AddOrUpdate").Invoke(table, new object[] { rl, g });
+            Graphs.Remove(rl);
+            Graphs.Add(rl, g);
+        }
+
+        static void CheckRegeneration()
+        {
+            RM_WorldPaths.applied = RM_WorldPaths.drawnRivers = true;
+            var planet = new PlanetLayer { TilesCount = 3 };
+            var riverDef = new RiverDef { widthOnWorld = 2f };
+            for (int i = 0; i < planet.TilesCount; i++)
+            {
+                var tile = new SurfaceTile { water = i == 2, potentialRivers = new List<SurfaceTile.RiverLink>() };
+                if (i > 0) tile.potentialRivers.Add(new SurfaceTile.RiverLink { neighbor = new PlanetTile(i - 1, planet), river = riverDef });
+                if (i < 2) tile.potentialRivers.Add(new SurfaceTile.RiverLink { neighbor = new PlanetTile(i + 1, planet), river = riverDef });
+                planet.tiles[i] = tile;
+            }
+            var layer = new WorldDrawLayer_Rivers { planetLayer = planet };
+            var head = new PlanetTile(0, planet);
+            var nodes = new List<Dir> { new Dir { neighbor = new PlanetTile(1, planet), width = 2f } };
+            var water = new Color32(80, 100, 120, 255);
+            T.GetMethod("RegeneratePrefix", All).Invoke(null, new object[] { layer });
+            Color32 color = RM_WorldPathsDrawn.River(layer, false, head, ref nodes, water, water);
+            float want = 2f * (RM_RiverGraph.HeadMin + (1f - RM_RiverGraph.HeadMin) * 0.5f / RM_RiverGraph.TaperTiles);
+            bool tapered = Math.Abs(nodes[0].width - want) < 0.0001f;
+            var mesh = new LayerSubMesh { material = RM_WorldPaths.WaterMaterial };
+            T.GetMethod("HighlightPostfix", All).Invoke(null, new object[] { layer, mesh, head, nodes, color, true });
+            O.Append("REGEN graph ").Append(tapered ? 1 : 0).Append(' ').Append(layer.calls.Count).Append('\n');
+            RM_WorldPaths.applied = RM_WorldPaths.drawnRivers = false;
         }
 
         static void Main(string[] a)
@@ -247,6 +277,7 @@ namespace DrawnHarness
             var h = new Harmony();
             T.GetMethod("Patch", All).Invoke(null, new object[] { h, new Material { name = "roads", renderQueue = 3540 }, 3530 });
             O.Append("PATCHED ").Append(string.Join(",", h.patched)).Append('\n');
+            CheckRegeneration();
             MethodInfo road = T.GetMethod("RoadPrefix", All), hiPost = T.GetMethod("HighlightPostfix", All), river = T.GetMethod("River", All);
             foreach (string raw in File.ReadAllLines(a[0]))
             {
@@ -294,7 +325,7 @@ namespace DrawnHarness
                     rl.calls.Clear();
                     var g = p[3] == "1" ? new RM_RiverGraph.Result() : null;
                     if (g != null) { float dry = float.Parse(p[5], Inv); if (dry > 0f) g.dryness[tile] = dry; SetGraph(rl, g); }
-                    else T.GetField("graphs", All).GetValue(null).GetType().GetMethod("Remove").Invoke(T.GetField("graphs", All).GetValue(null), new object[] { rl });
+                    else Graphs.Remove(rl);
                     var before = new List<Color32>();
                     foreach (LayerSubMesh m in rl.subMeshes.Values) before.AddRange(m.colors);
                     var mat = p[2] == "water" ? RM_WorldPaths.WaterMaterial : new Material { name = "bank" };

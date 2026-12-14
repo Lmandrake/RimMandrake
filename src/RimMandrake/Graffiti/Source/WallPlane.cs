@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -528,7 +529,7 @@ namespace RimMandrake.Graffiti
 
         // ---------------------------------------------------------------- someone's head, painted
 
-        private static readonly Dictionary<int, Texture2D> Portraits = new Dictionary<int, Texture2D>();
+        private static readonly ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>> Portraits = new ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>>();
 
         /// <summary>A colonist's head as a hand would put it on a wall: one can through one card cut from the game's own portrait. The lights are
         /// solid paint, the middle values a thin dusting, and every dark (the game's outline, the eyes, the shadows) bare wall, so hair, face and
@@ -540,8 +541,8 @@ namespace RimMandrake.Graffiti
         internal static Texture2D PaintedPortrait(Pawn pawn, int pigment)
         {
             if (pawn == null) return null;
-            int key = pawn.thingIDNumber * 16 + (pigment & 15);
-            if (Portraits.TryGetValue(key, out Texture2D done)) return done;
+            var portraits = Portraits.GetOrCreateValue(pawn);
+            if (portraits.TryGetValue(pigment, out Texture2D done)) return done;
             Texture2D made = null;
             try
             {
@@ -641,7 +642,7 @@ namespace RimMandrake.Graffiti
             {
                 Log.WarningOnce("[Graffiti] couldn't paint a portrait of " + pawn.LabelShort + ": " + e.Message, pawn.thingIDNumber ^ 0x48454144);
             }
-            Portraits[key] = made;
+            portraits[pigment] = made;
             return made;
         }
 

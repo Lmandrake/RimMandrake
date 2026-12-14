@@ -210,6 +210,9 @@ namespace RimMandrake.RustCathedral.Hum
 		}
 
 		public static IntVec3 NearestHullCell(Map map, IntVec3 from, float maxDist = 9999f)
+			=> NearestHullCell(map, from, maxDist, null);
+
+		internal static IntVec3 NearestHullCell(Map map, IntVec3 from, float maxDist, Pawn walker)
 		{
 			IntVec3 best = IntVec3.Invalid;
 			float bestD = maxDist * maxDist;
@@ -217,7 +220,7 @@ namespace RimMandrake.RustCathedral.Hum
 			for (int i = 0; i < cells.Count; i++)
 			{
 				float d = (cells[i] - from).LengthHorizontalSquared;
-				if (d < bestD)
+				if (d < bestD && (walker == null || walker.CanReach(cells[i], PathEndMode.OnCell, Danger.Deadly)))
 				{
 					bestD = d;
 					best = cells[i];
@@ -511,8 +514,8 @@ namespace RimMandrake.RustCathedral.Hum
 			{
 				return;
 			}
-			IntVec3 back = RM_HullBolts.NearestHullCell(p.Map, p.Position);
-			if (back.IsValid && p.CanReach(back, PathEndMode.OnCell, Danger.Deadly))
+			IntVec3 back = RM_HullBolts.NearestHullCell(p.Map, p.Position, 9999f, p);
+			if (back.IsValid)
 			{
 				Job job = JobMaker.MakeJob(JobDefOf.Goto, back);
 				job.locomotionUrgency = LocomotionUrgency.Jog;

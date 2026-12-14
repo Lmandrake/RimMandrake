@@ -463,7 +463,7 @@ namespace RimMandrake.SolarMirrors
 
             bool anyEffect = RM_SolarMirrorsSettings.shadeEffect || RM_SolarMirrorsSettings.glowEffect
                              || RM_SolarMirrorsSettings.blindingDefence || RM_SolarMirrorsSettings.solarFurnace
-                             || RM_SolarMirrorsSettings.beamRender > 0;
+                             || RM_SolarMirrorsSettings.roomHeat || RM_SolarMirrorsSettings.beamRender > 0;
             bool sunUp = TrySun(out Vector3 sun, out float daylight);
             for (int k = 0; k < count; k++)
             {

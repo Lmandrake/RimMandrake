@@ -5,12 +5,12 @@ DANGER GUARDED: each of 15 types in 11 mod DLLs logged one such line on every lo
 not read clean and a real load fault was buried among them (RIMMANDRAKE_MARK_ELEVEN_MODS_ASSET_STATICS_LOADED_CLEAN; the
 FlowWorks twin, RIMMANDRAKE_MARK_FLOWWORKS_MATERIAL_CLASSES_STATIC_LOADED, has its own test beside FlowWorks).
 Stillsand, the eleventh, is held back while its pipe switch reads OFF (RIMMANDRAKE_MARK_STILLSAND_WETSAND_STATIC_LOADED).
-READS: the 10 DLLs in DLLS below (winbuild.py stamps each with .srchash), the game's Assembly-CSharp.dll and
+READS: the 10 DLLs in CONTROLS below (winbuild.py stamps each with .srchash), the game's Assembly-CSharp.dll and
 UnityEngine.CoreModule.dll, src/RimMandrake/Utils/static_asset_lint.py.
 PASS reading: the lint prints CLEAN for every DLL. FAIL reading: one NAMED line per type (14 on the builds before the fix).
 UNMEASURED: the game's DLLs or a mod DLL cannot be read (the lint prints COULD NOT LOOK); exit 0 with that word.
-Positive control, per DLL: the type that was fixed must be read with its [StaticConstructorOnStartup] and its static asset
-field, and the lint must name it once its attribute is struck from the rows. A reader that drops static fields or the
+Positive controls: the listed fixed types must be read with their [StaticConstructorOnStartup] and static asset
+fields, and the lint must name each once its attribute is struck from the rows. A reader that drops static fields or the
 attribute, or a lint that names nothing, turns the control red, so the CLEAN cannot come from a lint that sees nothing.
 """
 import os
@@ -23,11 +23,13 @@ import static_asset_lint as S  # noqa: E402
 
 SRC = os.path.normpath(os.path.join(HERE, "..", ".."))
 # (DLL under src/, the type fixed in it, its static asset field, the field's asset type as the lint reads it)
-DLLS = [
+CONTROLS = [
     ("RimMandrake/BiomesShell/Assemblies/RimMandrake.Biomes.dll",
      "RimMandrake.Biomes.RM_WorldPathsDrawn", "highlightMat", "UnityEngine.Material"),
     ("RimMandrake/CreatureBehaviors/Assemblies/RimMandrake.CreatureBehaviors.dll",
      "RimMandrake.CreatureBehaviors.RM_GameCondition_Mirage", "bandMat", "UnityEngine.Material"),
+    ("RimMandrake/CreatureBehaviors/Assemblies/RimMandrake.CreatureBehaviors.dll",
+     "RimMandrake.CreatureBehaviors.RM_Building_TractionLance", "topGraphic", "Verse.Graphic"),
     ("RimMandrake/FlameStatues/Assemblies/RimMandrake.FlameStatues.dll",
      "RimMandrake.FlameStatues.RM_CompFlamePoints", "fireFrames", "RimMandrake.FlameStatues.RM_FireFrames"),
     ("RimMandrake/GimmeSomeSlack/Assemblies/RimMandrakeGimmeSomeSlack.dll",
@@ -72,7 +74,7 @@ def control(dll, ctype, field, ftype, types):
 
 
 def main():
-    paths = [os.path.join(SRC, rel) for rel, _t, _f, _ft in DLLS]
+    paths = list(dict.fromkeys(os.path.join(SRC, rel) for rel, _t, _f, _ft in CONTROLS))
     rc = S.main(paths)
     if rc == 2:
         print("UNMEASURED, not a pass or a fail: the game's DLLs or a mod DLL could not be read")
@@ -80,18 +82,18 @@ def main():
     types = S.L.load_index([os.path.join(S.L.game_managed(), d)
                             for d in ("Assembly-CSharp.dll", "UnityEngine.CoreModule.dll")])["types"]
     bad = []
-    for path, (_rel, ctype, field, ftype) in zip(paths, DLLS):
-        bad += control(path, ctype, field, ftype, types)
+    for rel, ctype, field, ftype in CONTROLS:
+        bad += control(os.path.join(SRC, rel), ctype, field, ftype, types)
     if bad:
         for b in bad:
             print("FAIL " + b)
         return 1
-    print("control ok: in each of %d DLLs the fixed type reads attributed with its asset field and is named when struck"
-          % len(DLLS))
+    print("control ok: %d fixed types read attributed with their asset fields and are named when struck"
+          % len(CONTROLS))
     if rc:
         print("FAIL: the types above would log 'probably needs a StaticConstructorOnStartup attribute' on every load")
         return 1
-    print("PASS: no type in the %d DLLs is named by the game's StaticConstructorOnStartup startup check" % len(DLLS))
+    print("PASS: no type in the %d DLLs is named by the game's StaticConstructorOnStartup startup check" % len(paths))
     return 0
 
 
