@@ -214,7 +214,7 @@ class SlotSession:
             if args['action']=='leave':self.calm=False
             return dict(success=True,armed=self.calm,controls=copy.deepcopy(self.controls),mapIds=[int(i) for i in (self.calm_scope or '').split(',') if i],weatherExceptMapId=self.weather_except)
         if tool=='jawa/list_pawns':return dict(success=True,pawns=[] if args.get('faction')=='hostile' else copy.deepcopy(self.pawns[self.current]))
-        if tool=='jawa/list_things':return dict(success=True,isCompleteList=True,things=copy.deepcopy(self.things[self.current]))
+        if tool=='jawa/list_things':return dict(success=True,isCompleteList=True,things=[copy.deepcopy(t) for t in self.things[self.current] if 'group' not in args or t.get('group')==args['group']])
         if tool=='jawa/weather_get':return dict(success=True,currentWeather=self.weather[self.current])
         if tool=='jawa/drain_log':return dict(success=True,messages=[])
         if tool=='jawa/build_batch':
@@ -342,6 +342,23 @@ class LiveMapProtocol(unittest.TestCase):
         driver._arm_map_controls(scene)
         self.assertCountEqual(session.held,['PrimaryEdge','BranchEdge'])
 
+    def test_auxiliary_churn_counts_only_on_generated_maps(self):
+        import stage_map
+        session,spec,driver,_=self.auxiliary_driver(declare=True)
+        spec['churn']=[dict(group='Plant',maps='auxiliary',why='natural plant spread on a generated map')]
+        with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):out=R.rehearse(driver,spec,'same')
+        self.assertEqual(out['state'],'COMPLETE',out)
+        aux=next(r['mapId'] for r in driver.slot_maps.values() if r.get('owner_scene'))
+        primary=next(r['mapId'] for r in driver.slot_maps.values() if not r.get('owner_scene'))
+        before=driver.snapshot()
+        session.things[aux].append({'id':'Grass_new','def':'Grass','group':'Plant'})
+        reading=R.null_reading(before,driver.snapshot())
+        self.assertEqual(reading['state'],'PASS',reading['interferers'])
+        self.assertEqual(reading['churn']['new'],['%d:Grass_new'%aux])
+        session.things[primary].append({'id':'Grass_staged','def':'Grass','group':'Plant'})
+        reading=R.null_reading(before,driver.snapshot())
+        self.assertEqual(reading['state'],'SITE')
+        self.assertIn('%d:Grass_staged'%primary,' '.join(reading['interferers']))
     def test_inactive_map_interferer_is_not_hidden_by_active_map(self):
         import stage_map
         session,spec,driver=self.driver()

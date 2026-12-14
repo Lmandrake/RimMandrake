@@ -382,5 +382,85 @@
     "inputs": [
       "design/concepts/LeaningScrub/version/evidence/persistence/prior_source.json"
     ]
-  }
+  },
+  "hold_settings": [
+    {
+      "type": "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+      "field": "contactVenomEnabled",
+      "value": "False",
+      "why": "The vine_rooms cast stands on its own vines between staging and reading; each vine reader sets its own regime (rehearsal 47 attempt 6, Steve1 2026-12-13: one venom pass at tick 27360 downed a resident and killed two immune residents in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "twitcherLashEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "sleeperEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "rearingEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "crownMobEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "stranglerEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "weeperEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "lureEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "venomvineCreepEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "walkingEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    },
+    {
+      "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+      "field": "sheddingEnabled",
+      "value": "False",
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+    }
+  ],
+  "churn": [
+    {
+      "group": "Filth",
+      "maps": "all",
+      "why": "Blood, rubble and litter come and go on living biome maps and on the bleeding sweetline healing cast; no reading takes its starting filth from the hold (rehearsal 47 attempt 6)."
+    },
+    {
+      "group": "Plant",
+      "maps": "auxiliary",
+      "why": "Wild plants spread on the generated side maps (rehearsal 47 attempt 6: six new plants on one side map in 250 ticks); the staged primary maps stay strict."
+    }
+  ]
 }

@@ -11,6 +11,8 @@ FIREBREAK = 8  # bare stone wider than vanilla's short fire-spread reach; destru
 DISTURBS = {'fire', 'smoke', 'wind', 'weather', 'time', 'temperature', 'explosion', 'liquid', 'none'}
 DANGEROUS = {'fire', 'smoke', 'explosion'}
 CENSUS = {'fire': 'fires', 'hostile': 'hostiles', 'downed': 'downed', 'error': 'errors'}
+CHURN_GROUPS = {'Filth', 'Plant'}
+CHURN_MAPS = {'all', 'auxiliary'}
 
 
 class RangeFault(RuntimeError):
@@ -35,6 +37,14 @@ def validate(spec):
         if 'interferers' not in scene:
             raise RangeFault('each scene declares its interferers')
         interferers(scene['interferers'], dict(fires=[], hostiles=[], downed=[], errors=[], weather='Clear'))
+    for row in spec.get('hold_settings', []):
+        if (not isinstance(row, dict) or set(row) != {'type', 'field', 'value', 'why'}
+                or any(not isinstance(row[k], str) or not row[k].strip() for k in row)):
+            raise RangeFault('each held setting names its type, field, value and why')
+    for row in spec.get('churn', []):
+        if (not isinstance(row, dict) or set(row) != {'group', 'maps', 'why'} or row['group'] not in CHURN_GROUPS
+                or row['maps'] not in CHURN_MAPS or not isinstance(row['why'], str) or not row['why'].strip()):
+            raise RangeFault('each churn entry names a group of %s, maps of %s and why' % (sorted(CHURN_GROUPS), sorted(CHURN_MAPS)))
     try:
         M.declarations(spec)
         if spec.get('maps'):M.layout(spec)
@@ -121,13 +131,29 @@ def null_reading(before, after):
                 found.append('%s %s: %s' % (label, name, snap[key]))
     if before.get('weather') != after.get('weather'):
         found.append('weather: %s -> %s' % (before.get('weather'), after.get('weather')))
+    # A declared churn group (the range's `churn`) is natural life of the maps: its comings and goings are recorded in
+    # `churn`, never dropped, and never decide the null. Every other new or removed thing is an interferer.
+    tolerated = set(before.get('churn_ids', [])) | set(after.get('churn_ids', []))
     new = set(after.get('things', [])) - set(before.get('things', []))
-    if new:
-        found.append('new thing: ' + ', '.join(sorted(new)))
     removed = set(before.get('things', [])) - set(after.get('things', []))
-    if removed:
-        found.append('thing removed: ' + ', '.join(sorted(removed)))
-    return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after)
+    if new - tolerated:
+        found.append('new thing: ' + ', '.join(sorted(new - tolerated)))
+    if removed - tolerated:
+        found.append('thing removed: ' + ', '.join(sorted(removed - tolerated)))
+    churn = dict(new=sorted(new & tolerated), removed=sorted(removed & tolerated))
+    return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after, churn=churn)
+
+
+def hold(driver, spec):
+    """Put the range's held settings on (the mod's own hazards that act on a staged cast while nobody reads it)."""
+    if spec.get('hold_settings'):
+        driver.hold_settings(spec['hold_settings'])
+
+
+def lift(driver, spec):
+    """Give the held settings their values from before the hold: a scene reads under the settings it ships with."""
+    if spec.get('hold_settings'):
+        driver.lift_settings()
 
 
 def fingerprint(paths, facts):
@@ -160,6 +186,7 @@ def prepare(driver, spec, previous, current):
         driver.load(previous['save'])
     # No clear=true after a load: a reload-triggered front must remain visible to the null run.
     driver.quiet()
+    hold(driver, spec)
     reading = null_run(driver, spec['null_ticks'])
     if reading['state'] != 'PASS':
         raise RangeFault('SITE: ' + '; '.join(reading['interferers']))
@@ -197,7 +224,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         if record['null_before_save']['state'] != 'PASS':
             raise RangeFault('SITE: ' + '; '.join(record['null_before_save']['interferers']))
         record['saved'] = confirmed_save(driver, record['save'])
-        record['null_before_first_scene'] = restore_range(driver, record['save'], spec['null_ticks'])
+        record['null_before_first_scene'] = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
         for scene in spec['scenes']:
             if scene_name is not None and scene['name'] != scene_name:
                 continue
@@ -205,6 +232,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             row = record['scenes'][scene['name']] = dict(readings={},faults=[])
             try:
                 driver.quiet(scene)
+                lift(driver, spec)
                 readings = driver.read(scene, staged[scene['name']])
                 if isinstance(readings,dict):row['readings']=readings
                 else:row['faults'].append('scene reader returned '+type(readings).__name__+' instead of bar readings')
@@ -213,7 +241,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
                 row['faults'].append(type(exc).__name__+': '+str(exc))
             finally:
                 row['wall_seconds']=time.monotonic()-started+stage_times[scene['name']]
-                restore_range(driver, record['save'], spec['null_ticks'], row=row)
+                restore_range(driver, record['save'], spec['null_ticks'], row=row, spec=spec)
             readings=row['readings']
             missing = set(scene['bars']) - set(readings)
             unread = [bar for bar, reading in readings.items() if not isinstance(reading, dict)
@@ -224,7 +252,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         # The last restore ran a clean null on the staged bays, after all scene acts.
         record['rehearsal_fixture'] = record['saved']
         record['saved'] = confirmed_save(driver, record['save'])
-        record['null_after_final_load'] = restore_range(driver, record['save'], spec['null_ticks'])
+        record['null_after_final_load'] = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
         if record['faults']:
             record['why']='; '.join(record['faults'])
         elif scene_name is None:
@@ -317,10 +345,11 @@ def atomic_record(path, record):
     os.replace(tmp, path)
 
 
-def restore_range(driver, save, ticks, *, row=None):
+def restore_range(driver, save, ticks, *, row=None, spec=None):
     try:
         driver.load(save)
         driver.quiet()
+        hold(driver, spec or {})
         reading = null_run(driver, ticks)
     except Exception as exc:
         raise RangeFault('SITE: original range restore failed: '+type(exc).__name__+': '+str(exc)) from exc
@@ -341,12 +370,13 @@ def visit(driver, spec, current, record, scene_name=None):
     out = dict(state='COMPLETE', fingerprint=current, scenes={})
     if spec.get('maps'):out['time_scope']='global'
     if spec.get('maps'):driver.restore_maps(record['saved']['maps'],record.get('staged'))
-    null = restore_range(driver, record['save'], spec['null_ticks'])
+    null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
     for scene in spec['scenes']:
         if scene_name and scene['name'] != scene_name:
             continue
         try:
             driver.quiet(scene)
+            lift(driver, spec)
             started = time.monotonic()
             values = driver.read(scene, record['staged'][scene['name']])
             out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started)
@@ -354,5 +384,5 @@ def visit(driver, spec, current, record, scene_name=None):
                    or not values[bar].get('evidence') for bar in scene['bars']):
                 out['state'] = 'INCOMPLETE'
         finally:
-            null = restore_range(driver, record['save'], spec['null_ticks'])
+            null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
     return out

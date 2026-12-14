@@ -98,6 +98,73 @@ class RangeTests(unittest.TestCase):
         self.assertNotEqual(reading['state'], 'PASS')
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
+    def test_declared_churn_is_recorded_never_an_interferer(self):
+        before = dict(census(), things=['wall1', 'blood1'], churn_ids=['blood1'])
+        after = dict(census(), things=['wall1', 'blood2', 'sapling'], churn_ids=['blood2', 'sapling'])
+        reading = R.null_reading(before, after)
+        self.assertEqual(reading['state'], 'PASS')
+        self.assertEqual(reading['churn'], dict(new=['blood2', 'sapling'], removed=['blood1']))
+        # Churn ids from the snapshots alone are tolerated: a staged thing that left is still named.
+        staged_gone = dict(after, things=['blood2', 'sapling'])
+        reading = R.null_reading(before, staged_gone)
+        self.assertEqual(reading['state'], 'SITE')
+        self.assertIn('thing removed: wall1', reading['interferers'])
+        undeclared = dict(after, things=after['things'] + ['corpse1'])
+        self.assertIn('new thing: corpse1', R.null_reading(before, undeclared)['interferers'])
+        for bad in ([dict(group='Pawn', maps='all', why='x')], [dict(group='Filth', maps='some', why='x')],
+                    [dict(group='Filth', maps='all')], [dict(type='T', field='f', value='False')],
+                    [dict(type='T', field='', value='False', why='x')]):
+            key = 'churn' if 'group' in bad[0] else 'hold_settings'
+            with self.subTest(bad=bad), self.assertRaises(R.RangeFault):
+                R.validate(dict(spec(), **{key: bad}))
+
+    def test_held_settings_are_on_through_every_null_and_off_for_every_read(self):
+        class HoldGame(Game):
+            def hold_settings(self, rows): self.calls.append(('hold', tuple(r['field'] for r in rows)))
+            def lift_settings(self): self.calls.append(('lift',))
+        held = dict(spec(), hold_settings=[dict(type='T', field='contact', value='False', why='a staged cast stands on its vines')])
+
+        def check(calls):
+            state = None
+            for call in calls:
+                if call[0] == 'hold': state = 'held'
+                elif call[0] == 'lift': state = 'lifted'
+                elif call[0] in ('advance', 'stage', 'save'): self.assertEqual(state, 'held', (call, calls))
+                elif call[0] == 'read': self.assertEqual(state, 'lifted', (call, calls))
+            self.assertIn(('read', 'quiet'), calls)
+        game = HoldGame()
+        record = R.rehearse(game, held, 'h')
+        self.assertEqual(record['state'], 'COMPLETE', record.get('why'))
+        check(game.calls)
+        game = HoldGame()
+        self.assertEqual(R.visit(game, held, 'h', record)['state'], 'COMPLETE')
+        check(game.calls)
+        plain = Game()  # a range that holds nothing never asks the driver to hold
+        self.assertEqual(R.rehearse(plain, spec(), 'p')['state'], 'COMPLETE')
+
+    def test_driver_hold_reads_back_and_lift_gives_the_first_value_back(self):
+        import range_live as L
+        settings = {('T', 'contact'): 'True'}
+        writes = []
+
+        class Fake(L._SingleMapDriver):
+            def call(self, tool, **a):
+                key = (a['typeName'], a['field'])
+                if a['action'] == 'set':
+                    writes.append((key, a['value']))
+                    settings[key] = a['value'] if a['field'] != 'stuck' else 'True'
+                    return dict(success=True)
+                return dict(success=True, value=settings.get(key, 'True'))
+        d = Fake(None, dict(scenes=[]))
+        rows = [dict(type='T', field='contact', value='False', why='x')]
+        d.hold_settings(rows); d.hold_settings(rows)
+        self.assertEqual(settings[('T', 'contact')], 'False')
+        self.assertEqual(d.shipped_settings, {('T', 'contact'): 'True'})
+        d.lift_settings()
+        self.assertEqual(settings[('T', 'contact')], 'True')
+        with self.assertRaisesRegex(R.RangeFault, 'read back'):
+            d.hold_settings([dict(type='T', field='stuck', value='False', why='x')])
+
     def test_fire_bays_are_separated(self):
         for disturbance in ('fire', 'smoke', 'explosion'):
             with self.subTest(disturbance=disturbance):

@@ -144,6 +144,9 @@ class MapSlotsMixin:
             self._select(self.slot_maps[active]);self.expected_pins=old_expected
         out={key:[str(row['identity']['mapId'])+':'+id_ for row in maps.values() for id_ in row[key]]
              for key in ('fires','things','hostiles','downed','errors')}
+        # Churn of a group declared for 'auxiliary' maps counts only on the maps a scene generated (owner_scene).
+        out['churn_ids']=sorted(str(row['identity']['mapId'])+':'+id_ for row in maps.values() for c in self.spec.get('churn',[])
+                                if c['maps']=='all' or row['identity'].get('owner_scene') for id_ in row.get('churn',{}).get(c['group'],[]))
         weather={name:row['weather'] for name,row in maps.items()}
         out['weather']='Clear' if all(w=='Clear' for w in weather.values()) else weather
         out['maps']=maps

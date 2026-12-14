@@ -429,6 +429,7 @@ class _SingleMapDriver:
         self.active_scene = None
         self._renew_before = 0.0
         self.control_renewals = 0
+        self.shipped_settings = {}  # (type, field) -> the value before the range's hold, given back by lift_settings
         self.bays = {b['name']: b for b in R.layout(spec['scenes'])} if spec.get('scenes') else {}
 
     def call(self, tool, **args):
@@ -641,9 +642,38 @@ class _SingleMapDriver:
             raise R.RangeFault('weather read errors: ' + str(weather['readErrors']))
         if not isinstance(current_weather, str):
             raise R.RangeFault('range weather unread: ' + str(weather))
+        churn = {}
+        for group in sorted({row['group'] for row in self.spec.get('churn', [])}):
+            out = self.call('jawa/list_things', group=group, limit=100000)
+            if out.get('isCompleteList') is not True or not isinstance(out.get('things'), list):
+                raise R.RangeFault('range churn census of %s truncated or unread' % group)
+            churn[group] = [t['id'] for t in out['things']]
+        everywhere = {row['group'] for row in self.spec.get('churn', []) if row['maps'] == 'all'}
         return dict(fires=[t['id'] for t in things['things'] if t.get('def') == 'Fire'],
                     things=[t['id'] for t in things['things']], hostiles=[p['id'] for p in hostile['pawns']],
-                    downed=[p['id'] for p in pawns['pawns'] if p.get('downed')], errors=errors, weather=current_weather)
+                    downed=[p['id'] for p in pawns['pawns'] if p.get('downed')], errors=errors, weather=current_weather,
+                    churn=churn, churn_ids=sorted(i for g in everywhere for i in churn[g]))
+
+    def hold_settings(self, rows):
+        """Write each held setting and read it back; the first hold of a field keeps its value from before the hold."""
+        for row in rows:
+            key = (row['type'], row['field'])
+            if key not in self.shipped_settings:
+                got = self.call('jawa/mod_settings_field', typeName=row['type'], action='get', field=row['field'])
+                if 'value' not in got:
+                    raise R.RangeFault('held setting %s.%s unread' % key)
+                self.shipped_settings[key] = got['value']
+            self._write_setting(key, row['value'])
+
+    def lift_settings(self):
+        for key, value in self.shipped_settings.items():
+            self._write_setting(key, value)
+
+    def _write_setting(self, key, value):
+        self.call('jawa/mod_settings_field', typeName=key[0], action='set', field=key[1], value=str(value))
+        back = self.call('jawa/mod_settings_field', typeName=key[0], action='get', field=key[1]).get('value')
+        if str(back).lower() != str(value).lower():
+            raise R.RangeFault('SITE: setting %s.%s read back %r, not %r' % (key[0], key[1], back, value))
 
     def advance(self, ticks):
         out = self.s.run(until=ticks, limit=ticks + 60, speed='Normal')
@@ -813,7 +843,9 @@ class _SingleMapDriver:
                 current_hand.call = original_call  # An overlay rearmed the hand during this read.
 
     def close(self):
-        try: self.call('jawa/range_environment', action='release')
+        try:
+            try: self.lift_settings()  # the shipped values come back even when the run broke mid-scene
+            finally: self.call('jawa/range_environment', action='release')
         finally:
             status = self.call('jawa/calm_profile', action='read')
             if status.get('armed') or status.get('awaitingGame'):

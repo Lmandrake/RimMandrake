@@ -18,6 +18,18 @@ protocol, never an observation of RimWorld.
 - **test_null_names_interferers**: a clean, complete census passes. Fire, hostile,
   downed pawn, new thing, error and weather changes fail with the interferer named,
   including a fire present before the interval. Missing readings never pass.
+- **test_declared_churn_is_recorded_never_an_interferer**: a range may declare `churn`, a
+  thing group (Filth or Plant) on all maps or on the generated auxiliary maps only, each with
+  its why. A new or removed thing of a declared group is listed in the null's `churn` and does
+  not decide the null; every other new or removed thing is still an interferer. A malformed
+  declaration refuses. **test_auxiliary_churn_counts_only_on_generated_maps** (map slots): an
+  auxiliary-only group leaves the staged primary maps strict.
+- **test_held_settings_are_on_through_every_null_and_off_for_every_read**: a range may declare
+  `hold_settings` (type, field, value, why): mod behaviour that acts on a staged cast while
+  nobody reads it. The hold is on for staging, every null interval and every save, and is lifted
+  to the values from before the hold for every scene read, in rehearsals and visits.
+  **test_driver_hold_reads_back_and_lift_gives_the_first_value_back**: each write is read back,
+  a write that does not read back is SITE, and the driver's close gives the first values back.
 - **test_fire_bays_are_separated**: bays have a stone wall and nonflammable floor;
   fire, smoke and explosion bays stand apart with a firebreak. Quiet bays cluster.
 - **test_fingerprint_changes**: mod-list, def, scene code, plan or layout changes
