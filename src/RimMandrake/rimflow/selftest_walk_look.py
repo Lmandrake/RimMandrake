@@ -573,6 +573,37 @@ def t_ready_only_with_every_verdict_and_no_fault():
               "state=%s resumes=%s lines=%s" % (rec["state"], resumes, rec["lines"][:2]))
 
 
+def t_each_judge_part_holds_at_most_forty_crops():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_part_limit_") as d:
+        doc = _folder(d, stations=[dict(STATIONS[0], rect=[16, 30, 60, 9])])
+        station = doc["stations"][0]
+        station["overview"] = "station.png"
+        _capture(os.path.join(d, station["overview"]), station["rect"], 0)
+        WL.write_stations(d, doc)
+        expected_crops = {
+            "%s_c%02d_x%d_z%d.png" % (tile["name"], k, x, z)
+            for tile in station["tiles"]
+            for k, (x, z, _, _) in enumerate(WL.tiles(tile["rect"], WL.CROP_W, WL.CROP_H))
+        }
+        judge = FakeJudge(lambda n: _clean(doc))
+        rooms = []
+
+        def inspect_room(spec, prompt, resume=None):
+            rooms.append(set(os.listdir(spec["cwd"])))
+            return judge(spec, prompt, resume)
+
+        rec, _ = _judge(d, inspect_room)
+        crops = [room - {"whole.png"} for room in rooms]
+        check("each_judge_part_holds_at_most_forty_crops",
+              rec["state"] == WL.READY and len(expected_crops) == 45
+              and [len(part) for part in crops] == [40, 5]
+              and set().union(*crops) == expected_crops
+              and all("whole.png" in room for room in rooms)
+              and all(call["resume"] is None for call in judge.calls)
+              and len({call["spec"]["cwd"] for call in judge.calls}) == 2,
+              "state=%s crops per launch=%s" % (rec["state"], [len(part) for part in crops]))
+
+
 def _first_crop(doc, key):
     t = [s for s in doc["stations"] if s["key"] == key][0]["tiles"][0]
     c = WL.tiles(t["rect"], WL.CROP_W, WL.CROP_H)[0]
@@ -1341,7 +1372,8 @@ def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
              t_a_route_withheld_for_room_is_asked_again, t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
-             t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
+             t_ready_only_with_every_verdict_and_no_fault, t_each_judge_part_holds_at_most_forty_crops,
+             t_the_verdicts_are_written_beside_the_captures,
              t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
              t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws,
              t_a_look_is_three_passes_and_records_the_union, t_the_record_lists_defects_with_named_by,
