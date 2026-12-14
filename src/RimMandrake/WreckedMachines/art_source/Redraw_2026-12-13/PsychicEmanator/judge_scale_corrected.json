@@ -1,0 +1,185 @@
+{
+  "subject": "PsychicEmanator",
+  "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "review_type": "independent_focused_true_scale_art_read",
+  "status": "PASS",
+  "summary": "All four PsychicEmanator grades (Wrecked, Kludged, Refurbished, Pristine) read cleanly at true scale (128 px/cell beside vanilla human, 32 px/cell normal play, and 18 px/cell distant zoom) with tight cross-grade registration, firm ground contact inside the 1x1 footprint, clean alpha, cold/unlit surfaces, and unmistakable progression matching the Smelter prototype and owner criteria.",
+  "def_facts": {
+    "graphicClass": "Graphic_Single",
+    "drawSize": [2, 2],
+    "footprint": [1, 1],
+    "rotatable": false,
+    "rotation_grid_owed": false,
+    "native_canvas_px": [256, 256],
+    "px_per_cell": 128,
+    "star_wars_canon_applicable": false
+  },
+  "scale_facts_verified": {
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/scale_facts.json",
+    "all_grades_zoomPpc": 128,
+    "all_grades_zoomFullPpc": 128,
+    "all_grades_zoomFitted": false,
+    "all_grades_zoomCropped": false,
+    "all_grades_fullPx": [1358, 420]
+  },
+  "owner_criteria": {
+    "ticket_path": "infrastructure/state/items/RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md",
+    "ledger_event": "infrastructure/state/ledger/events/OWNER.jsonl:12892",
+    "owner_said_verbatim": "Wrecked Machines walk: Refurbished devices should NOT look like the original, they should be beautifully re-rendered as still \"repaired with the wrong tech\" but competently. They should NOT just be the original art re-used, as that looks cartoonish. In general, your Kludged artwork looks more like Refurbished, and the Kludged should look obviously wrong or even having extended problems remaining (barely working). The original art should also be redone to be improved as was in the Smelter example, that is the prototype excellent example to follow. Otherwise all tests pass. Walk done. It would be wise to look at the rotations in similar grids when they are available, ok if they are not yet."
+  },
+  "references_inspected": [
+    {
+      "role": "vanilla_donor",
+      "path": "/mnt/d/ClaudeWork/rimmandrake/scratch/vanilla_tex/ludeon.rimworld.core/PsychicEmanator.png",
+      "sha256": "8e6d92e8797d28538c030f450f2c61916a80026926ecfec70f65f95e7ef5260b"
+    },
+    {
+      "role": "smelter_prototype_wrecked",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+      "sha256": "60467b30cfed736dd305bcf20c8d898db58bc8abd1a58e1ceb5305630823721c"
+    },
+    {
+      "role": "smelter_prototype_kludged_cold",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+      "sha256": "d3b6f1c2dd10790bb3076e4df9c06d8c5bd95b5fa5f3cc9444705f1bf2602d0f"
+    },
+    {
+      "role": "smelter_prototype_refurbished_cold",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+      "sha256": "c3c4ede074db1bc864691399b881aa04325ffaae034083a62222a30382c48bed"
+    },
+    {
+      "role": "smelter_prototype_pristine_cold",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+      "sha256": "d60a69ca81cbf03748608069038e1e388c62b7351a53b492c50f78b4e4f999cc"
+    }
+  ],
+  "unread_inputs": [
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.json (excluded by prompt: prior judge output)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.log (excluded by prompt: prior judge log)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.prompt.txt (excluded by prompt: prior judge prompt)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/PLAN.md (excluded by prompt: maker plan)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked.prompt.txt (excluded by prompt: maker prompt)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged.prompt.txt (excluded by prompt: maker prompt)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished.prompt.txt (excluded by prompt: maker prompt)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine.prompt.txt (excluded by prompt: maker prompt)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/raw_outputs.json (excluded by prompt: maker generation metadata)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/validation.txt (excluded by prompt: maker validation output)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/{Wrecked,Kludged,Refurbished,Pristine}_master.png (not needed; no ambiguous pixels in native 256x256 or *_scale_full.png)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/{Wrecked,Kludged,Refurbished,Pristine}_scale.png (compact panels; full *_scale_full.png panels inspected instead)",
+    "Git history old panels and prior revisions (excluded by prompt)"
+  ],
+  "verdicts": [
+    {
+      "grade": "Wrecked",
+      "facing": "single",
+      "verdict": "KEEP",
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked.png",
+      "native_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked.png",
+      "native_sha256": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549",
+      "panel_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked_scale_full.png",
+      "panel_sha256": "1716841c1ef5b9b2cf3f258445e21724b42989131f9c999d3592c2259c1415cf",
+      "observations_128": "At 128 px/cell beside the vanilla human, the sprite stands ~145 px tall (bbox x=83..170, y=35..179), matching the vanilla PsychicEmanator's proportions and vertical projection above the 1x1 yellow footprint box while both level foot pads sit firmly inside the lower 1x1 box (y=175..179, center x=127.0). Damage reads unmistakably as a broken machine: a jagged bite is sheared out of the upper-left reflector fin, a large torn breach exposes hollow curved interior ribs on the upper-right fin with RimWorld ground cleanly showing through the gaps, the central crown is broken/notched, rusted dents scar the housing, loose dark copper wires hang beneath the crossbar, and the right A-frame leg is visibly bent/crumpled. Surfaces are dark corroded iron/rust, completely cold and unlit (no glowing pixels), painterly with no heavy cartoon keyline, and clean alpha with zero halo, backdrop, or baked ground shadow.",
+      "observations_32": "At 32 px/cell normal play and 32x4 nearest, the dark charcoal-rust silhouette separates sharply from the warm tan ground (mean luma 61 vs ground 125; no grey mud). The missing notch on the upper-left dish, the gaping dark/ground-pierced hole in the upper-right dish, and the bent right leg remain immediately legible as a wrecked machine, and remain distinct even at 18 px/cell distant zoom.",
+      "notes": "Meets owner criterion for Wrecked (broken machine after Smelter_Wrecked_south.png) and art_judge_brief B1/B1a/B2/B3/B4/C3/D1/D2/D3/D4/E1/E4. Interior alpha sits at 251-253 (opaque in presentation, zero visible bleed or stray alpha >3px)."
+    },
+    {
+      "grade": "Kludged",
+      "facing": "single",
+      "verdict": "KEEP",
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged.png",
+      "native_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged.png",
+      "native_sha256": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff",
+      "panel_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged_scale_full.png",
+      "panel_sha256": "c02d0cbef663b32cf715610d835b85f59421d31739e028349bbcb052f2651580",
+      "observations_128": "At 128 px/cell beside the vanilla human, the sprite registers tightly to the same stance and footprint (bbox x=82..171, y=36..180; feet planted flat at y=176..180, center x=126.5 inside the yellow 1x1 box). It reads as obviously wrong and barely working with extended problems remaining in view, echoing Smelter_Kludged_south_cold.png: the upper-left fin's top jagged bite remains unpatched while a crooked, stained pale sheet-metal scrap plate is strapped awkwardly across the lower fin with rusty iron bands; the upper-right breach is hastily covered with sagging, uneven wire mesh tied with twine and mismatched green tabs while open holes still show ground through; the broken central crown remains notched; thick mismatched jumper hoses loop externally across the front into a strapped, cloth-wrapped makeshift block; and the bent right leg is crudely splinted with a dented olive scrap plate bound in crisscrossing twine. Completely cold/unlit, painterly, no drawn black keyline, clean alpha with zero halo, backdrop, or ground shadow.",
+      "observations_32": "At 32 px/cell normal play and 32x4 nearest, the silhouette reads clearly against the tan soil (mean luma 73 vs ground 125; no grey mud). The crooked pale scrap patch on the left dish, darkened irregular mesh patch on the right dish, bulky center jumper-wrap, and lashed olive-tan splint on the right leg clearly separate Kludged from both Wrecked and Refurbished at play zoom and distant 18 px/cell zoom.",
+      "notes": "Meets owner criterion for Kludged (obviously wrong, barely working, extended problems remaining, distinct from Refurbished) and art_judge_brief B1/B1a/B2/B3/B4/C3/D1/D2/D3/D4/E1/E4. Zero stray alpha >3px outside solid."
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "single",
+      "verdict": "KEEP",
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished.png",
+      "native_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished.png",
+      "native_sha256": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb",
+      "panel_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished_scale_full.png",
+      "panel_sha256": "c176c4a2db1bcbc1f125f9602e1a318f07709a31306d6cf2f4abaaf8cba508dd",
+      "observations_128": "At 128 px/cell beside the vanilla human, the sprite shares exact stance, scale, and ground contact with its siblings (bbox x=82..171, y=38..178; feet planted flat at y=174..178, center x=126.5 inside the yellow 1x1 box). It reads as a competent, crafted, beautiful wrong-technology rebuild completely distinct from Original/Pristine and from Kludged: the left reflector fin is cleanly rebuilt with riveted hammered copper plates, the right reflector fin is replaced by a neat, structured brass/bronze curved lattice dish cleanly fitted into the frame, the central crown is properly capped, a finely machined external copper-and-brass coil manifold with symmetrical copper feed pipes mounts squarely across the center, and the right leg is competently sleeved in riveted olive-drab heavy industrial plating (matching the repair-material language of Smelter_Refurbished_south_cold.png) while the left leg retains cleaned original metal with a subtle dent. Warm highlights on the copper dish and brass coils read strictly as cold metallic specular reflections, completely unlit with no emissive glow; painterly finish with no cartoon black keyline; clean alpha with no backdrop, halo, or ground shadow.",
+      "observations_32": "At 32 px/cell normal play and 32x4 nearest, the warm copper left reflector, structured golden-brass right lattice, copper/brass center coil block, and olive-drab right leg pop clearly against the tan soil (mean luma 85.5 vs ground 125; clear bold shapes, no grey mud) and remain immediately distinguishable from both Kludged and Pristine at 32 px/cell and 18 px/cell.",
+      "notes": "Meets owner criterion for Refurbished (competent, beautiful wrong-technology repair, never original art reused) and art_judge_brief B1/B1a/B2/B3/B4/C3/D1/D2/D3/D4/E1/E4. Minor alpha=1 dust (25 px >3px outside solid) is 0.4% opacity and completely invisible."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "single",
+      "verdict": "KEEP",
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine.png",
+      "native_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine.png",
+      "native_sha256": "0ded35df47b1961f0e5c7a6295e0c0429226929250e429b8148d2b9e2525e727",
+      "panel_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine_scale_full.png",
+      "panel_sha256": "34d04aa92408bd29dc8010d19e62937dd019f82eb2313fcc0dcb6fa459917f98",
+      "observations_128": "At 128 px/cell beside the vanilla human, the sprite matches the vanilla PsychicEmanator donor silhouette and scale (bbox x=84..168, y=35..179 vs donor x2 equivalent x=80..170, y=30..180) with level feet planted squarely inside the yellow 1x1 footprint box (y=175..179, center x=126.0). It is a clean, high-detail original redraw after Smelter_Pristine_south_cold.png: symmetrical machined brushed-steel butterfly parabolic reflectors with crisp radial ribs and corner fasteners, sleek dark gunmetal central housing with triangular emblem, recessed louver vents, warm bronze/copper band, tidy twin copper conduits under the horizontal crossbar, and clean symmetrical chamfered A-frame legs. Completely cold/unlit (no glowing indicators or bloom), painterly metallic shading without the donor's thick black outline, and clean alpha with no backdrop, halo, or baked ground shadow.",
+      "observations_32": "At 32 px/cell normal play and 32x4 nearest, the bright symmetrical brushed-steel upper reflectors (p90 luma 159) and dark gunmetal lower frame and legs separate crisply from the warm tan ground (no grey mud). It reads instantaneously as the intact, sleek original machine, clearly improved over the flat vanilla donor and sharply distinct from Refurbished even at 18 px/cell distant zoom.",
+      "notes": "Meets owner criterion for Original/Pristine (improved redraw after Smelter_Pristine_south_cold.png, distinct from Refurbished) and art_judge_brief B1/B1a/B2/B3/B4/C3/D1/D2/D3/D4/E1/E4. Faint alpha 1-3 pixels inside/near the silhouette bbox (max 1.2% opacity) are completely invisible on the ground panels."
+    }
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png"]
+      },
+      {
+        "clause": "B1a",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png"]
+      },
+      {
+        "clause": "B2",
+        "evidence": ["Wrecked_scale_full.png", "Kludged_scale_full.png", "Refurbished_scale_full.png", "Pristine_scale_full.png"]
+      },
+      {
+        "clause": "B3",
+        "evidence": ["Wrecked_scale_full.png", "Kludged_scale_full.png", "Refurbished_scale_full.png", "Pristine_scale_full.png"]
+      },
+      {
+        "clause": "B4",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png"]
+      },
+      {
+        "clause": "C3",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png"]
+      },
+      {
+        "clause": "D1",
+        "evidence": ["Wrecked_scale_full.png", "Kludged_scale_full.png", "Refurbished_scale_full.png", "Pristine_scale_full.png", "scale_facts.json"]
+      },
+      {
+        "clause": "D2",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png", "scale_facts.json"]
+      },
+      {
+        "clause": "D3",
+        "evidence": ["Wrecked_scale_full.png", "Kludged_scale_full.png", "Refurbished_scale_full.png", "Pristine_scale_full.png"]
+      },
+      {
+        "clause": "D4",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png", "Wrecked_scale_full.png", "Kludged_scale_full.png", "Refurbished_scale_full.png", "Pristine_scale_full.png"]
+      },
+      {
+        "clause": "E1",
+        "evidence": ["Wrecked.png", "Kludged.png", "Refurbished.png", "Pristine.png"]
+      },
+      {
+        "clause": "E4",
+        "evidence": ["Wrecked_scale_full.png", "Kludged_scale_full.png", "Refurbished_scale_full.png", "Pristine_scale_full.png"]
+      }
+    ],
+    "refusals": []
+  },
+  "proposals": []
+}

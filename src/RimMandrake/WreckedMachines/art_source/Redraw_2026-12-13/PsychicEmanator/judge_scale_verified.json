@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "grades": 4,
+  "native_and_panel_hashes": [
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked.png",
+      "sha256": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Wrecked_scale_full.png",
+      "sha256": "1716841c1ef5b9b2cf3f258445e21724b42989131f9c999d3592c2259c1415cf"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged.png",
+      "sha256": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Kludged_scale_full.png",
+      "sha256": "c02d0cbef663b32cf715610d835b85f59421d31739e028349bbcb052f2651580"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished.png",
+      "sha256": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Refurbished_scale_full.png",
+      "sha256": "c176c4a2db1bcbc1f125f9602e1a318f07709a31306d6cf2f4abaaf8cba508dd"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine.png",
+      "sha256": "0ded35df47b1961f0e5c7a6295e0c0429226929250e429b8148d2b9e2525e727"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/Pristine_scale_full.png",
+      "sha256": "34d04aa92408bd29dc8010d19e62937dd019f82eb2313fcc0dcb6fa459917f98"
+    }
+  ],
+  "reference_hashes_verified": 5,
+  "picture_bytes_changed": false,
+  "required_inputs_unavailable": []
+}
