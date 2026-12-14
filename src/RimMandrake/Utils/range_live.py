@@ -469,6 +469,7 @@ def guard_load_tick(session, rows):
             session._load_tick_hold = True
             try:
                 for row in rows:
+                    # restore-check: ok a throw here runs end_hold() in the except below, which reverts every hold written
                     out = session._call('jawa/mod_settings_field', typeName=row['type'], action='set', field=row['field'],
                                         value=str(row['value']))
                     if not (isinstance(out, dict) and out.get('success') is True):
