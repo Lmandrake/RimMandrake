@@ -31,18 +31,26 @@ def _ok(reply):
     return isinstance(reply, dict) and reply.get('success') is True and not reply.get('error')
 
 
-def fix(call, pawn):
-    """Make `pawn` the fixed cast. call(tool, **args) -> reply. -> evidence {pawn, backstory, age, traits_removed,
-    disabled}. Raises CastFault when a write is refused or a work type stays disabled."""
+def _read_disabled_work(call, pawn):
     story = call('jawa/set_pawn_backstory', pawn=pawn, **KNOWN_GOOD)
     if not _ok(story):
         raise CastFault('HARNESS: the fixed backstory of %s was refused: %s' % (pawn, story))
+    disabled = story.get('disabledWorkTypes')
+    if (story.get('disabledWorkTypesError') or not isinstance(disabled, list)
+            or any(not isinstance(work, str) or not work for work in disabled)):
+        raise CastFault('HARNESS: could not read disabled work types for %s: %s' % (pawn, story))
+    return disabled
+
+
+def fix(call, pawn):
+    """Make `pawn` the fixed cast. call(tool, **args) -> reply. -> evidence {pawn, backstory, age, traits_removed,
+    disabled}. Raises CastFault when a write is refused or a work type stays disabled."""
+    disabled = _read_disabled_work(call, pawn)
     age = call('jawa/set_pawn_age', pawn=pawn, biologicalYears=float(AGE_YEARS), chronologicalYears=float(AGE_YEARS),
                allowBackwards=True)
     if not _ok(age):
         raise CastFault('HARNESS: the fixed age of %s was refused: %s' % (pawn, age))
     removed = []
-    disabled = list(story.get('disabledWorkTypes') or [])
     while disabled and len(removed) < MAX_TRAIT_REMOVALS:
         listed = call('jawa/pawn_traits', pawn=pawn, action='list')
         traits = [t.get('def') if isinstance(t, dict) else t for t in (listed.get('traits') or [])] if _ok(listed) else []
@@ -53,8 +61,7 @@ def fix(call, pawn):
         if not _ok(gone):
             raise CastFault('HARNESS: trait %s of %s could not be removed: %s' % (traits[0], pawn, gone))
         removed.append(traits[0])
-        again = call('jawa/set_pawn_backstory', pawn=pawn, **KNOWN_GOOD)
-        disabled = list(again.get('disabledWorkTypes') or []) if _ok(again) else disabled
+        disabled = _read_disabled_work(call, pawn)
     if disabled:
         raise CastFault('HARNESS: %s still has disabled work types %s after the fixed backstory and %d trait removal(s): '
                         'a gene or hediff disables them; cast another pawn' % (pawn, disabled, len(removed)))

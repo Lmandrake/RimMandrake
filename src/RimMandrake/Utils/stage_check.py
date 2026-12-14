@@ -274,12 +274,12 @@ def _rel(root, path):
     return os.path.relpath(os.path.abspath(path), root).replace(os.sep, '/')
 
 
-def _named_files(root, command):
-    """-> repo files (.py) that a test-table command names: its script and a --plan file; library drivers excluded."""
+def _named_files(command):
+    """-> repo files (.py) that a test-table command names: its script and a --plan file, before any usage notes."""
     out = []
-    for word in re.split(r'[\s,]+', str(command or '')):
+    for word in re.split(r'[\s,]+', str(command or '').split(' (', 1)[0]):
         word = word.strip('"\'').replace('\\', '/')
-        if word.endswith('.py') and os.path.isfile(os.path.join(root, word)):
+        if word.endswith('.py'):
             out.append(word)
     return out
 
@@ -307,7 +307,7 @@ def scene_sources(root, mod):
         rows = tests.values() if isinstance(tests, dict) else tests
         for row in rows:
             if str(row.get('stage')) == '6':
-                entries.update(_named_files(root, row.get('command')))
+                entries.update(_named_files(row.get('command')))
     except FileNotFoundError:
         if spec is None:
             raise CouldNotLook('%s has neither a range.json nor a test_table.json: no scene to read' % mod)
@@ -317,8 +317,7 @@ def scene_sources(root, mod):
     for rel in sorted(entries):
         path = os.path.join(root, rel)
         if not os.path.isfile(path):
-            notes.append('named but absent: ' + rel)
-            continue
+            raise CouldNotLook('named scene source is absent or unreadable: ' + rel)
         seen, _old, unreadable = scene.scene_imports(path, root)
         notes.extend('unreadable import: ' + u for u in unreadable)
         files.update(_rel(root, p) for p in seen)

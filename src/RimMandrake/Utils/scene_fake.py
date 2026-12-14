@@ -198,6 +198,8 @@ class FakeGame(object):
             return {"success": False, "message": "targetB was given without targetA. Give targetAId, or targetAX and targetAZ."}
         if tool in ("jawa/damage", "jawa/ordered_job"):
             return {"success": True, "accepted": True}
+        if tool == "jawa/set_pawn_backstory":
+            return {"success": True, "disabledWorkTypes": []}
         return {"success": True, "tool": tool}
 
     # ---- the hands of the conversion ticket

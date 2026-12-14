@@ -364,6 +364,12 @@ class RangeTests(unittest.TestCase):
 
     def test_rehearsal_checks_the_null_interval_between_scenes(self):
         class BetweenSceneFireGame(Game):
+            def read(self, scene, staged):
+                readings = super().read(scene, staged)
+                if scene['name'] == 'burn':
+                    raise R.RangeFault('SITE: fire interfered with burn')
+                return readings
+
             def advance(self, ticks):
                 super().advance(ticks)
                 if self.calls[-3:-1] == [('load', 'RM_Range_Example'), ('quiet', None)] and [
@@ -377,7 +383,9 @@ class RangeTests(unittest.TestCase):
         self.assertIn('between_scene_fire', record['why'])
         restore = [r for r in record['fault_list'] if r['phase'] == 'restore']
         self.assertEqual((restore[0]['scene'], restore[0]['class']), ('quiet', 'SITE'))
-        # The next scene is read in the same pass, on a range whose null read dirty: its faults are not independent.
+        read_faults = [r for r in record['fault_list'] if r['phase'] == 'read']
+        self.assertEqual([(r['scene'], r['independent'], r['after']) for r in read_faults],
+                         [('burn', False, [restore[0]['id']])])
         self.assertEqual([call for call in game.calls if call[0] == 'read'], [('read', 'quiet'), ('read', 'burn')])
         self.assertEqual(R.record_reading(record, spec(), 'hash')['state'], 'REFUSED')
 

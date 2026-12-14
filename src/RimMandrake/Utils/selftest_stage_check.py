@@ -216,6 +216,23 @@ class FixedCast(unittest.TestCase):
         with self.assertRaisesRegex(scene_cast.CastFault, 'refused'):
             scene_cast.fix(lambda tool, **a: dict(success=False, message='no story tracker'), 'Muffalo1')
 
+    def test_fix_refuses_unread_disabled_work_types(self):
+        for reply in (dict(success=True),
+                      dict(success=True, disabledWorkTypes='Hauling'),
+                      dict(success=True, disabledWorkTypes=[], disabledWorkTypesError='work scan failed')):
+            for after_removal in (False, True):
+                with self.subTest(reply=reply, after_removal=after_removal):
+                    stories = iter([dict(success=True, disabledWorkTypes=['Hauling']), reply]
+                                   if after_removal else [reply])
+
+                    def call(tool, **args):
+                        if tool == 'jawa/set_pawn_backstory':
+                            return next(stories, reply)
+                        return dict(success=True, traits=[{'def': 'Pyromaniac'}])
+
+                    with self.assertRaisesRegex(scene_cast.CastFault, 'disabled work types'):
+                        scene_cast.fix(call, 'Human9')
+
     def test_humanlike_reads_the_facts(self):
         self.assertIs(scene_cast.humanlike('Colonist'), True)
         self.assertIs(scene_cast.humanlike('Muffalo'), False)
@@ -312,6 +329,30 @@ class Record(unittest.TestCase):
             json.dump([dict(file='src/RimMandrake/Example/live_one.py', rule='tool_arg_range', match='ticks=9')], fh)
         self.assertEqual(S.run(self.root, 'Example', facts=FACTS, catalogue=self.cat, defs=Defs())['state'], S.CNL)
 
+    def test_a_missing_declared_scene_could_not_look(self):
+        base = os.path.dirname(S.record_path(self.root, 'Example'))
+        missing = 'src/RimMandrake/Example/missing.py'
+        for entry in ('range', 'preparation', 'script', 'plan'):
+            with self.subTest(entry=entry):
+                spec = dict(scenes=[dict(module=missing)]) if entry == 'range' else {}
+                if entry == 'preparation':
+                    spec['preparation'] = dict(module=missing)
+                with open(os.path.join(base, 'range.json'), 'w') as fh:
+                    json.dump(spec, fh)
+                command = 'bridge: src/RimMandrake/Example/live_one.py stage'
+                if entry == 'script':
+                    extra = 'python3 ' + missing
+                elif entry == 'plan':
+                    extra = command + ' --plan ' + missing
+                else:
+                    extra = command
+                with open(os.path.join(base, 'test_table.json'), 'w') as fh:
+                    json.dump(dict(tests=[dict(stage=6, command=c) for c in (command, extra)]), fh)
+                rec = S.run(self.root, 'Example', facts=FACTS, catalogue=self.cat, defs=Defs())
+                self.assertEqual(rec['state'], S.CNL)
+                self.assertIn(missing, rec['why'])
+                self.assertEqual(S.read(self.root, 'Example', run_now=False)['state'], S.CNL)
+
     def test_a_mod_with_no_scene_could_not_look(self):
         os.remove(os.path.join(self.root, 'design', 'concepts', 'Example', 'version', 'test_table.json'))
         rec = S.run(self.root, 'Example', facts=FACTS, catalogue=self.cat, defs=Defs())
@@ -339,6 +380,14 @@ def t_test_never_run_then_green_then_stale_then_red():
 
 def t_test_a_record_of_another_build_runs_the_check_now_and_keeps_it():
     _case(Record, 'test_a_record_of_another_build_runs_the_check_now_and_keeps_it')
+
+
+def t_test_a_missing_declared_scene_could_not_look():
+    _case(Record, 'test_a_missing_declared_scene_could_not_look')
+
+
+def t_test_fix_refuses_unread_disabled_work_types():
+    _case(FixedCast, 'test_fix_refuses_unread_disabled_work_types')
 
 
 def t_test_a_mod_with_no_scene_could_not_look():
@@ -425,6 +474,7 @@ def main():
         t_test_never_run_then_green_then_stale_then_red,
         t_test_a_record_of_another_build_runs_the_check_now_and_keeps_it,
         t_test_a_mod_with_no_scene_could_not_look,
+        t_test_a_missing_declared_scene_could_not_look,
         t_test_a_waiver_file_beside_the_mod_turns_a_matched_fault_into_a_note,
         t_test_a_range_mod_reads_its_range_modules_and_their_imports,
         t_test_def_in_game_names_a_cut_or_absent_def_and_a_kind_whose_race_is_cut,
@@ -441,6 +491,7 @@ def main():
         t_test_the_fixed_backstories_disable_no_work_in_the_committed_facts,
         t_test_humanlike_reads_the_facts,
         t_test_fix_reads_back_and_removes_traits_while_work_stays_disabled,
+        t_test_fix_refuses_unread_disabled_work_types,
         t_a_humanlike_cast_is_the_fixed_cast,
         t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate,
     ]
