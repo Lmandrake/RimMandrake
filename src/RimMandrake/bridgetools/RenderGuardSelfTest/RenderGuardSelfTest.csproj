@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchRenderGuard.cs" />
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchMainQueue.cs" />
     <Reference Include="0Harmony">
       <HintPath>$(HarmonyDir)\0Harmony.dll</HintPath>
     </Reference>

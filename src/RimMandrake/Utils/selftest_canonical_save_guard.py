@@ -96,7 +96,7 @@ def t_a_companion_build_brings_the_list_up_to_date():
             build.REPO_ROOT = real
     # main() calls it before the sources are judged and compiled
     seen, keep = [], {}
-    for name, ret in (("regenerate_canonical_saves", None), ("source_dirty", []), ("build", "x"), ("aim", None), ("verify_bundle", None),
+    for name, ret in (("regenerate_canonical_saves", None), ("source_dirty", []), ("build", "x"), ("aim", None), ("version_refusal", None), ("verify_bundle", None),
                       ("verify_src_hash", None), ("verify_gm_gate", None), ("verify_shared_closures", None), ("plan_deploy", None)):
         keep[name] = getattr(build, name)
         setattr(build, name, lambda *a, _n=name, _r=ret, **k: (seen.append(_n), _r)[1])

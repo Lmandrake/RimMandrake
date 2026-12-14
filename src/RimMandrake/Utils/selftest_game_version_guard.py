@@ -721,8 +721,10 @@ def t_companion_probes_report_only_measured_values(tmp):
         return (subprocess.check_output(["wslpath", "-w", path], text=True).strip()
                 if dotnet.endswith(".exe") else path)
 
+    # JawaBenchMainQueue.cs is the real main-thread door (ctx.OnMain) that the texture census calls; the fixture
+    # compiles it rather than a stub copy, so a change to the door is read here too.
     sources = ["BridgeProbeSelfTest/Program.cs", "JawaBench.BridgeTools/JawaBenchTextureMemoryTools.cs",
-               "JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs"]
+               "JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs", "JawaBench.BridgeTools/JawaBenchMainQueue.cs"]
     items = "".join("<Compile Include=%s />" % quoteattr(build_path(os.path.join(bridge, f))) for f in sources)
     project = os.path.join(tmp, "bridge_probe_fixture", "probe.csproj")
     _write(project, '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'

@@ -295,6 +295,8 @@ namespace RimBridgeServer.Sdk
     {
         public Task<T> InvokeAsync<T>(Func<T> body) => Task.FromResult(body());
         public Task<T> InvokeAsync<T>(Func<T> body, CancellationToken ct) => Task.FromResult(body());
+        public Task InvokeAsync(Action body) { body(); return Task.CompletedTask; }
+        public Task InvokeAsync(Action body, CancellationToken ct) { body(); return Task.CompletedTask; }
     }
     public sealed class FakeContext : IRimBridgeContext { public MainThread MainThread { get; } = new MainThread(); }
 }

@@ -97,14 +97,15 @@ def test_map_fire_clears_live_kernel_state(text=None):
         stage.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="bridge_extinguish_", dir=stage) as tmp:
         project = Path(tmp) / "Fixture.csproj"
-        sources = sorted((ignition / "Kernel").glob("*.cs")) + [ignition / "SelfTest/FakeWorld.cs", fixture]
+        door = Path(ROOT) / "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMainQueue.cs"   # ctx.OnMain
+        sources = sorted((ignition / "Kernel").glob("*.cs")) + [ignition / "SelfTest/FakeWorld.cs", fixture, door]
         if on_windows:
             (Path(tmp) / "src").mkdir()
             for i, src in enumerate(sources):
                 shutil.copyfile(src, Path(tmp) / "src" / ("%03d_%s" % (i, src.name)))
             includes = ["src\\*.txt"]   # the copied .cs files sit in the project folder: the SDK compiles them by default
         else:
-            includes = [str(ignition / "Kernel/*.cs"), str(ignition / "SelfTest/FakeWorld.cs"), str(fixture)]
+            includes = [str(ignition / "Kernel/*.cs"), str(ignition / "SelfTest/FakeWorld.cs"), str(fixture), str(door)]
         project.write_text(
             '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
             '<TargetFramework>net8.0</TargetFramework><RollForward>Major</RollForward></PropertyGroup><ItemGroup>'
@@ -113,6 +114,7 @@ def test_map_fire_clears_live_kernel_state(text=None):
         (Path(tmp) / "Bridge.cs").write_text(
             "using System; using System.Collections; using System.Collections.Generic; using System.Linq; "
             "using System.Reflection; using System.Threading; using System.Threading.Tasks; "
+            "using RimBridgeServer.Sdk; using JawaBench.BridgeTools; "
             "static partial class Bridge {\n" + methods.group() + "\n" + entry.group() + "\n}", encoding="utf-8")
         env = {
             **os.environ,
