@@ -187,11 +187,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 80.53,
+    "seconds": 87.16,
     "last": "Pyrelands lint planted-defect selftest: 31/31 ok",
-    "at": "2026-12-14T09:31:20Z",
+    "at": "2026-12-14T12:33:13Z",
     "result": "PASS",
-    "build": "cffb091f90e71ceca1de",
+    "build": "4f4e0b7e08aec976acb7",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py",
     "margins": []
    },
@@ -500,11 +500,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 129.18,
+    "seconds": 130.7,
     "last": "PASS: 14 def facts hold, 26 of 26 mutants red, the clean copy green",
-    "at": "2026-12-12T06:26:58Z",
+    "at": "2026-12-14T12:35:23Z",
     "result": "PASS",
-    "build": "3092c881b8de4aacf349",
+    "build": "e4b6f796d4a339ab47ed",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_defs_offline.py",
     "margins": []
    },
@@ -527,11 +527,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.87,
+    "seconds": 0.85,
     "last": "PASS: the three cut legs stay cut, 9 of 9 mutants red, the clean copy green",
-    "at": "2026-12-12T06:26:59Z",
+    "at": "2026-12-14T12:35:24Z",
     "result": "PASS",
-    "build": "685755d9db749eee4c3e",
+    "build": "06b7b4d262e3e6cb333b",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_cut_stays_cut.py",
     "margins": []
    },
@@ -1607,11 +1607,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.71,
+    "seconds": 0.72,
     "last": "PASS: payload FindMod-guarded on its own target, mutator ports mapped, text generic, no cross-biome section; 9 of 9 mutants red, the clean copy green",
-    "at": "2026-12-12T06:27:11Z",
+    "at": "2026-12-14T12:35:25Z",
     "result": "PASS",
-    "build": "98a2c50ef75742c2a795",
+    "build": "9227e6fb208427277ef0",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py",
     "margins": []
    },
@@ -1629,11 +1629,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.48,
+    "seconds": 1.7,
     "last": "PASS",
-    "at": "2026-12-14T09:31:30Z",
+    "at": "2026-12-14T12:35:27Z",
     "result": "PASS",
-    "build": "f52cfdd8b8572af59fde",
+    "build": "349acbf46d86a636ec07",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -1656,11 +1656,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.77,
+    "seconds": 5.72,
     "last": "selftest_pyrelands_venom_staging: 0 of 76 checks failed",
-    "at": "2026-12-14T09:31:36Z",
+    "at": "2026-12-14T12:35:32Z",
     "result": "PASS",
-    "build": "344175970baffa390f59",
+    "build": "cae7af0dbbdde4fcb382",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
     "margins": []
    },
@@ -1685,11 +1685,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.19,
+    "seconds": 0.15,
     "last": "selftest_pyrelands_venom_dose: 0 of 9 checks failed",
-    "at": "2026-12-13T04:17:47Z",
+    "at": "2026-12-14T12:35:33Z",
     "result": "PASS",
-    "build": "c61469fab02d5856e310",
+    "build": "69ea5668b33804d7a473",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_dose.py",
     "margins": []
    },
@@ -1885,9 +1885,9 @@
     "rc": 0,
     "seconds": 0.08,
     "last": "PASS 6/6",
-    "at": "2026-12-14T09:31:36Z",
+    "at": "2026-12-14T12:35:33Z",
     "result": "PASS",
-    "build": "e9e22a232940ca56185c",
+    "build": "8f1d2ce7e3189c3dadc5",
     "command": "python3 src/RimMandrake/rimflow/acceptance/pyre_smoke_weather_accept.py",
     "margins": []
    },
