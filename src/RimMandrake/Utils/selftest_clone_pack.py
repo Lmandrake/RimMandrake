@@ -262,11 +262,53 @@ def t_seat_clones_lose_dead_temps_only(tmp):
        "seat_clones_lose_dead_temps_only: a seat clone's config is not written")
 
 
+def t_stuck_seat_maintenance_unstuck(tmp):
+    """A killed `git maintenance` leaves an empty .git/objects/maintenance.lock that git never expires; the seat's own
+    auto-gc then refuses for good (DesignerCodex: 2115 packs, 48 GB .git, 2026-12-14; OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF)."""
+    base = tmp / "stuckroot"
+    now = time.time()
+    stuck = make_repo(base / "roles" / "Stuck")
+    add_packs(stuck, 6)
+    busy = make_repo(base / "roles" / "Busy")
+    add_packs(busy, 6)
+    tidy = make_repo(base / "roles" / "Tidy")
+    dead_lock = stuck / ".git/objects/maintenance.lock"
+    live_lock = busy / ".git/objects/maintenance.lock"
+    for f, age_h in ((dead_lock, 13), (live_lock, 1)):
+        f.write_bytes(b"")
+        os.utime(f, (now - age_h * 3600, now - age_h * 3600))
+    clones = CP.role_clones(base)
+    plan = CP.run([], apply=False, now=now, packs_at=5, state=tmp / "state_stuck_plan", seat_clones=clones)
+    rows = {Path(r["clone"]).name: r for r in plan["seat_clones"]}
+    ok(dead_lock.exists() and counts(stuck)["packs"] >= 6 and rows["Stuck"].get("would_unlock")
+       and rows["Stuck"].get("would_pack"),
+       "stuck_seat_maintenance_unstuck: a plan names the dead lock and the pack, and changes nothing")
+    reading = CP.run([], apply=True, now=now, packs_at=5, state=tmp / "state_stuck", seat_clones=clones)
+    rows = {Path(r["clone"]).name: r for r in reading["seat_clones"]}
+    cs, cb = counts(stuck), counts(busy)
+    ok(not dead_lock.exists() and rows["Stuck"].get("unlocked"),
+       "stuck_seat_maintenance_unstuck: a maintenance.lock held 13 h is removed")
+    ok(rows["Stuck"].get("packed") and cs["packs"] < 6,
+       "stuck_seat_maintenance_unstuck: the stuck seat clone over the pack threshold is packed (packs %d)" % cs["packs"])
+    ok(not (stuck / ".git/objects/maintenance.lock").exists(),
+       "stuck_seat_maintenance_unstuck: the lock the pack took is given back")
+    fs = subprocess.run(["git", "-C", str(stuck), "fsck", "--connectivity-only", "--no-progress"], capture_output=True,
+                        text=True, timeout=TB.CALL_S)
+    ok(fs.returncode == 0 and git(stuck, "rev-list", "--count", "HEAD") == "3",
+       "stuck_seat_maintenance_unstuck: the packed seat clone still reads its whole history (fsck rc %d)" % fs.returncode)
+    ok(live_lock.exists() and not rows["Busy"].get("packed") and cb["packs"] >= 6,
+       "stuck_seat_maintenance_unstuck: a lock held 1 h stays and that clone is not packed beside its own maintenance")
+    ok(not rows["Tidy"].get("packed") and not rows["Tidy"].get("unlocked"),
+       "stuck_seat_maintenance_unstuck: a tidy seat clone is left alone")
+    ok(all(git(c, "config", "--local", "gc.auto", check=False) == "" for c in (stuck, busy, tidy)),
+       "stuck_seat_maintenance_unstuck: no seat clone's config is written")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="selftest_clone_pack_"))
     try:
         for t in (t_hold_stops_auto_packing, t_timer_clones_from_unit_files, t_dead_temp_files_go_live_ones_stay,
-                  t_seat_clones_lose_dead_temps_only,
+                  t_seat_clones_lose_dead_temps_only, t_stuck_seat_maintenance_unstuck,
                   t_pack_when_git_would_have, t_one_failure_does_not_stop_the_rest):
             try:
                 t(tmp)

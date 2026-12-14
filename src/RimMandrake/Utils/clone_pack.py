@@ -9,7 +9,8 @@ Inside the Maturation Pipeline tick's 1 GB unit that packing swapped 7.1 GB and 
     clone_pack.py show              the timer clones that the unit files name, with their counts; writes nothing
     clone_pack.py hold [ROOT ...]   write gc.auto=0 and maintenance.auto=false into each clone (none = every timer clone)
     clone_pack.py run [--apply]     each timer clone: hold, delete dead tmp_* files, pack when git itself would have;
-                                    write reading.json. Plan unless --apply. Exit 0 all done, 1 a clone failed,
+                                    each seat clone (roles/*): delete dead tmp_* files and a dead maintenance.lock,
+                                    pack under git's lock when over git's thresholds; write reading.json. Plan unless --apply. Exit 0 all done, 1 a clone failed,
                                     3 no unit file named a clone (could not look at any)
 """
 import json
@@ -39,6 +40,12 @@ PACK_CONFIG = ("-c", "pack.threads=4", "-c", "pack.windowMemory=256m")
 # A tmp_pack_*/tmp_obj_* that nobody wrote for this long is a killed git's leftover: a live writer writes it without a
 # pause. Ends no work (it only decides what is garbage).
 DEAD_TEMP_S = 6 * 3600
+# A seat clone's objects/maintenance.lock held this long is a killed maintenance's leftover: git writes it empty, takes
+# it at the start and never expires it, so the seat's auto-gc refuses for good (Designer from 2026-12-05, DesignerCodex
+# from 2026-12-09: 2115 packs, a 48 GB .git; OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF). Danger of a line too short: a
+# second pack beside a live maintenance. Evidence: the longest pack measured took 765 s (PACK_S); git itself drops a
+# gc.pid after 12 h.
+DEAD_LOCK_S = 12 * 3600
 import time_budget as TB  # noqa: E402
 CALL_S = TB.CALL_S       # the hang guard of one quick git call (config, rev-parse, count-objects)
 # budget: danger=a hung repack holds the hourly unit, and no other clone is packed; evidence=the longest pack, bench's
@@ -181,24 +188,71 @@ def one(root, apply, now, loose_at, packs_at):
 
 
 def role_clones(root=None):
-    """-> the seat clones under root/roles (a real .git directory). Only their dead temp files are swept: a seat's
-    config and packs belong to the seat. Danger guarded: killed fetches left 28.7 GB of tmp_pack_* in two seat clones
-    (2026-12-04 to 2026-12-10) and drove the root disk under the 210 GB pool floor (ops_watch disk.root_free_gb)."""
+    """-> the seat clones under root/roles (a real .git directory). A seat's config belongs to the seat and is never
+    written; its own git maintenance packs it. This run only repairs that maintenance when it is stuck (seat_upkeep).
+    Danger guarded: killed fetches left 28.7 GB of tmp_pack_* in two seat clones (2026-12-04 to 2026-12-10) and drove
+    the root disk under the 210 GB pool floor (ops_watch disk.root_free_gb)."""
     base = Path(root or ROOT) / "roles"
     return sorted(d for d in base.glob("*") if (d / ".git").is_dir()) if base.is_dir() else []
 
 
-def sweep_dead(clones, apply, now):
+def lock_age_s(objects, now):
+    """-> seconds since git took objects/maintenance.lock, or None when no lock is held."""
+    try:
+        return now - (objects / "maintenance.lock").stat().st_mtime
+    except FileNotFoundError:
+        return None
+
+
+def take_lock(objects):
+    """Take git's own maintenance lock (O_EXCL), so the seat's auto-maintenance stands aside while this packs.
+    -> True when taken, False when a git maintenance holds it."""
+    try:
+        os.close(os.open(objects / "maintenance.lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644))
+        return True
+    except FileExistsError:
+        return False
+
+
+def seat_upkeep(clones, apply, now, loose_at=LOOSE_AT, packs_at=PACKS_AT):
+    """Each seat clone: delete its dead tmp_* files; remove a maintenance.lock held DEAD_LOCK_S (git never expires it,
+    so a killed maintenance stops the seat's auto-gc for good); pack it, under git's own lock, when it is over git's
+    thresholds and no maintenance holds the lock. Its config is never written."""
     rows = []
     for c in clones:
-        row = {"clone": str(c), "deleted": [], "bytes": 0}
+        row = {"clone": str(c), "deleted": [], "bytes": 0, "packed": False}
         try:
-            dead = dead_temps(objects_dir(c), now)
+            objects = objects_dir(c)
+            dead = dead_temps(objects, now)
             row["bytes"] = sum(f.stat().st_size for f in dead if f.exists())
             if apply:
                 for f in dead:
                     f.unlink(missing_ok=True)
             row["deleted" if apply else "would_delete"] = [str(f) for f in dead]
+            age = lock_age_s(objects, now)
+            if age is not None and age >= DEAD_LOCK_S:
+                row["lock_age_h"] = round(age / 3600, 1)
+                if apply:
+                    (objects / "maintenance.lock").unlink(missing_ok=True)
+                    row["unlocked"] = True
+                else:
+                    row["would_unlock"] = True
+                    age = None                      # the plan reads the lock as gone, as --apply would leave it
+            row["before"] = counts(c)
+            if needs_pack(row["before"], loose_at, packs_at):
+                if not apply:
+                    row["would_pack" if age is None else "maintenance_running"] = True
+                elif take_lock(objects):
+                    try:
+                        t0 = time.monotonic()
+                        pack(c)
+                        row["seconds"] = round(time.monotonic() - t0, 1)
+                        row["packed"] = True
+                    finally:
+                        (objects / "maintenance.lock").unlink(missing_ok=True)
+                    row["after"] = counts(c)
+                else:
+                    row["maintenance_running"] = True
         except (RuntimeError, OSError, subprocess.SubprocessError) as e:
             row["failed"] = "%s: %s" % (type(e).__name__, e)
         rows.append(row)
@@ -209,7 +263,7 @@ def run(clones, apply=False, now=None, loose_at=LOOSE_AT, packs_at=PACKS_AT, sta
     now = time.time() if now is None else now
     reading = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(now)), "apply": apply,
                "clones": [one(Path(c), apply, now, loose_at, packs_at) for c in clones],
-               "seat_clones": sweep_dead([Path(c) for c in seat_clones], apply, now)}
+               "seat_clones": seat_upkeep([Path(c) for c in seat_clones], apply, now, loose_at, packs_at)}
     if apply:
         d = Path(state) if state else state_dir()
         d.mkdir(parents=True, exist_ok=True)
@@ -276,9 +330,17 @@ def main(argv):
             print(line(r))
         for r in reading["seat_clones"]:
             n = len(r.get("deleted") or r.get("would_delete") or [])
-            if r.get("failed") or n:
-                print("seat clone %s: %s" % (r["clone"], r.get("failed") or "%s %d dead tmp file(s), %d bytes" % (
-                    "deleted" if r.get("deleted") else "would delete", n, r["bytes"])))
+            said = [r["failed"]] if r.get("failed") else []
+            if n:
+                said.append("%s %d dead tmp file(s), %d bytes" % ("deleted" if r.get("deleted") else "would delete", n,
+                                                                  r["bytes"]))
+            if r.get("unlocked") or r.get("would_unlock"):
+                said.append("%s a maintenance.lock held %s h" % ("removed" if r.get("unlocked") else "would remove",
+                                                                  r["lock_age_h"]))
+            if r.get("packed") or r.get("would_pack"):
+                said.append(line(r).split(": ", 1)[1])
+            if said:
+                print("seat clone %s: %s" % (r["clone"], "; ".join(said)))
         rc = exit_code(reading)
         print({0: "OK", 1: "FAILED: a clone failed", 3: "COULD NOT LOOK: no unit file named a clone"}[rc])
         return rc

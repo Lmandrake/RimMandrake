@@ -44,6 +44,15 @@ call of `clone_pack.hold` at the top of `sync_clone` in `src/RimMandrake/rimflow
 - **Dead temporary files.** A `tmp_pack_*` in `objects/pack/` or a `tmp_obj_*` in `objects/??/` that nobody wrote for
   6 hours is the leftover of a killed git process, and `run` deletes it. A git process that writes such a file writes
   it without a pause, so a file that has not changed for 6 hours has no writer.
+- **Seat clones.** Each clone under `/home/mandrake/rm/roles/` (`role_clones()`) belongs to its seat: `run` never
+  writes its config, and its own git maintenance packs it. `run` repairs that maintenance when it is stuck. It deletes
+  the dead temporary files, as above. It removes an `objects/maintenance.lock` held for 12 hours or more: git writes
+  that lock empty at the start of a maintenance run and never expires it. A maintenance that was killed while it held
+  the lock stops the seat's automatic packing for good. On 2026-12-14 Designer had been stuck since 2026-12-05 and
+  DesignerCodex since 2026-12-09: 2115 packs and 10 GB of loose objects, a 48 GB `.git`
+  (OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF). When a seat clone is over git's own thresholds (above), `run` takes git's
+  maintenance lock itself, packs the clone the same way, and gives the lock back. When a maintenance holds a younger
+  lock, the clone is left to that maintenance.
 - **Reading.** Each `run` writes `reading.json` in `$RM_CLONE_PACK_STATE` (default
   `~/.local/state/rimmandrake/clone_pack/`): for each clone, the hold, the counts before and after, the files deleted,
   whether it packed, the seconds it took, and any failure. The command exits 1 when a clone failed. The other clones
@@ -75,6 +84,12 @@ the temporary files and lowered pack thresholds; nothing in the design needs the
   one that is younger, and keeps every real pack.
 - **pack-when-git-would-have.** `run` packs a clone over the loose-object or pack-count threshold, leaves a clone
   under both thresholds unpacked, and a packed clone still reads its whole history (`git fsck --connectivity-only`).
+- **seat-clones-lose-dead-temps-only.** A dir under `roles/` with a `.git` directory is a seat clone. A plan deletes
+  nothing. `--apply` deletes a dead `tmp_pack_*` and keeps a live one, and writes no seat config.
+- **stuck-seat-maintenance-unstuck.** A seat clone's `maintenance.lock` held 13 hours is removed, and the clone, over
+  the pack threshold, is packed under a lock that is given back, and it still reads its whole history. A lock held
+  1 hour stays, and that clone is not packed. A tidy seat clone is left alone. A plan changes nothing. No seat config
+  is written.
 - **one-failure-does-not-stop-the-rest.** A clone that git cannot read is reported failed in the reading, the other
   clones are still held and packed, and the command exits 1.
 
@@ -90,6 +105,9 @@ The tick's side, that `sync_clone` holds before it fetches, is the promise `sync
   373 M of swap (2026-11-27). Ten times that is more than the machine. The memory of the delta search is set by
   `pack.windowMemory` and `pack.threads`, which end no work.
 - The 6-hour age of a dead temporary file ends no work; its danger is written above (Dead temporary files).
+- `DEAD_LOCK_S` (12 hours) is the age at which a seat clone's `maintenance.lock` counts as dead. Danger of a line too
+  short: a second pack beside a live maintenance. Evidence: the longest pack measured took 765 s, and git itself
+  ignores a `gc.pid` older than 12 hours.
 
 ## PROOF
 
