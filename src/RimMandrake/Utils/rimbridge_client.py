@@ -1645,7 +1645,30 @@ class RimBridge:
                     self._safe_advance_ok = gate._safe_advance_ok
                     result = TS.advance(gated_call, n, session=gate, timeout_ms=timeout_ms)
                     return _rewrap(reply, result, _reply_dict(reply)[1])
+        if tool == "rimworld/list_debug_action_children" and "offset" not in (params or {}):
+            return self._debug_children_all_pages(params, check)
         return self._call_one(tool, params, check)
+
+    def _debug_children_all_pages(self, params, check):
+        """The server pages a debug-tree level (40 of 443 under Actions on 1.7); a caller that gives no offset gets
+        every child, and the joined reply's page reads whole (selftest_debug_children_all_pages)."""
+        out = self._call_one("rimworld/list_debug_action_children", params, check)
+        d, wrapped = _reply_dict(out)
+        if not isinstance(d, dict):
+            return out
+        kids = list(d.get("children") or [])
+        nxt = (d.get("page") or {}).get("nextOffset")
+        while type(nxt) is int and nxt > 0:
+            more, _ = _reply_dict(self._call_one("rimworld/list_debug_action_children",
+                                                 dict(params or {}, offset=nxt), check))
+            if not isinstance(more, dict) or not more.get("children"):
+                break   # the joined page keeps nextOffset, so a reader sees the read stopped short
+            kids += more["children"]
+            nxt = (more.get("page") or {}).get("nextOffset")
+        d = dict(d, children=kids)
+        if isinstance(d.get("page"), dict):
+            d["page"] = dict(d["page"], returned=len(kids), nextOffset=nxt)
+        return _rewrap(out, d, wrapped)
 
     def _call_one(self, tool, params=None, check=True):
         """tools/call. NOTHING here stops you calling a destructive tool.

@@ -486,7 +486,10 @@ class BehaviourBatch(unittest.TestCase):
         text = source('GssPlaytest')
         self.assertIn('if (Equals(now, was)) now = (int)was + 1;', text)
         self.assertIn('notRead.Add(', text)
-        self.assertIn('new { flips, notRead }', text)
+        # the detail is a PD dictionary, which the journal writes as JSON; an anonymous object was written by ToString as
+        # "{ flips = System.Collections.Generic.List`1[System.String], ... }" and named nothing (Steve2, 2026-12-14)
+        self.assertIn('PD("flips", flips, "notRead", notRead)', text)
+        self.assertNotIn('new { flips, notRead }', text)
 
     def test_aborted_scene_is_disposed(self):  # aborted-scene-iterator-never-disposed
         text = source('GssPlaytest')

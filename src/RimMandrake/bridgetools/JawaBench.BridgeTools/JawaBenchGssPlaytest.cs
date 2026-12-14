@@ -1084,7 +1084,7 @@ namespace JawaBench.BridgeTools
             foreach (PWait x in GFrames(2)) yield return x;
             // The check names what it drove: bool, float, int and enum fields, each to a value that differs. Others are listed NOT READ.
             Check("every bool, float, int and enum settings field changed and restored without a red error", flips.Count == 0,
-                new { flips, notRead });
+                PD("flips", flips, "notRead", notRead));   // a PD dictionary: the journal writes it as JSON (an anonymous object was written by ToString)
 
             // ── the settings window, drawn by the game on each tab
             var mod = LoadedModManager.GetMod<GSS.GimmeSomeSlackMod>();
