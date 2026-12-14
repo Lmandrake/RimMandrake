@@ -45,7 +45,7 @@ One pass finds every fault (the Conductor's order of 2026-12-13: test everything
   rehearsal goes on: every scene stages though an earlier one faulted, the staged range is saved, every staged scene
   is read, and the whole list is in the record, in the committed summary and printed one line each
   (`range_live.fault_lines`). A scene whose staging faulted is not read. The record is never COMPLETE and never a
-  fixture while a fault stands (the visit reading needs every scene staged and every null clean). The class is the
+  whole-range fixture while a fault stands. Selected visits attribute null faults by scene as specified below. The class is the
   fault's first word (SITE:, MOD:, HARNESS:); a fault that names none is HARNESS by default (`class_basis: default`):
   staging and reading code is the harness's until a repair shows otherwise.
 - **test_a_staging_fault_that_poisons_stops_and_says_so**: the one stop is a fault that poisons what follows: after a
@@ -75,11 +75,12 @@ One pass finds every fault (the Conductor's order of 2026-12-13: test everything
 - **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
   and prevents a successful range record. Every load gets a new null interval.
 - **test_gate_requires_current_saved_rehearsals**: the default saved-range gate and
-  a production visit require every scenario's complete rehearsal on the current
-  saved range. A PASS early row for one explicit check reads its actual deciding
+  a whole-range acceptance require every scenario's complete rehearsal on the current
+  saved range. Visits require the saved fixtures and original scenario attempts; selected visits read the
+  fingerprints and null attribution of their selected scenes. A PASS early row for one explicit check reads its actual deciding
   bars, including all scenes those bars exercise; an unrelated unread bar leaves
   the global rehearsal INCOMPLETE. That row still requires every original scenario
-  attempt, current saved identity and all whole-range nulls, as declared in
+  attempt, current saved identity and every null affecting the selected scenes, as declared in
   `../2026-12-12-range-check-acceptance/boundary.md`. UNRUN and unreadable original
   fixtures never satisfy either gate. Game authorization precedes rehearsal.
 - **test_interferer_refuses_before_stage**: scene.open checks a declared list before

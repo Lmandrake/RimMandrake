@@ -1,25 +1,24 @@
 contained in rm-harness.slice (max 24G), 6 workers
-KNOWN PASS src/RimMandrake/LeaningScrub/selftest_saved_range.py inputs unchanged since 2026-12-14 06:07 (70a2ba0c79), 0.7s not spent
-[1/6] PASS          0.2s  src/RimMandrake/Utils/selftest_range_fixture_visits.py
-[2/6] PASS          0.2s  src/RimMandrake/Utils/selftest_range_live.py
-[3/6] PASS          0.2s  src/RimMandrake/Utils/selftest_range_check_acceptance.py
-[4/6] PASS          0.3s  src/RimMandrake/Utils/selftest_range_source_preparation.py
-[5/6] PASS          0.8s  src/RimMandrake/Utils/selftest_scene_range.py
-[6/6] PASS          7.0s  src/RimMandrake/Utils/selftest_range_maps.py
+[1/7] PASS          0.3s  src/RimMandrake/Utils/selftest_range_check_acceptance.py
+[2/7] PASS          0.5s  src/RimMandrake/Utils/selftest_range_source_preparation.py
+[3/7] PASS          0.5s  src/RimMandrake/Utils/selftest_range_live.py
+[4/7] PASS          0.9s  src/RimMandrake/LeaningScrub/selftest_saved_range.py
+[5/7] PASS          0.5s  src/RimMandrake/Utils/selftest_range_fixture_visits.py
+[6/7] PASS          2.0s  src/RimMandrake/Utils/selftest_scene_range.py
+[7/7] PASS         13.8s  src/RimMandrake/Utils/selftest_range_maps.py
 evidence: 0 eligible, 0 SKIPPED as unchanged, 0 PASS recorded, 0 PASS not recordable — runner bff0f731a1a22882
 cache: 0 CACHED PASS, 0 declared test(s) ran
-known results: 1/7 answered from the ledger (selftests.cache_hit_share 0.143), 1s not spent; 6 ran, 0 recorded, 0 checked against a stored PASS, 0 known red
-  ran (3): an input changed: src/RimMandrake/Utils/selftest_range_check_acceptance.py <- env CODEX_TOOL_CALL_ID; src/RimMandrake/Utils/selftest_range_fixture_visits.py <- env CODEX_TOOL_CALL_ID; src/RimMandrake/Utils/selftest_range_live.py <- env CODEX_TOOL_CALL_ID
-  ran (3): no record
-  not recordable (5): changed during the run: src/RimMandrake/Utils/selftest_range_check_acceptance.py, src/RimMandrake/Utils/selftest_range_fixture_visits.py, src/RimMandrake/Utils/selftest_range_live.py, src/RimMandrake/Utils/selftest_range_maps.py ...
+known results: 0/7 answered from the ledger (selftests.cache_hit_share 0.000), 0s not spent; 7 ran, 4 recorded, 0 checked against a stored PASS, 0 known red
+  ran (7): no record
+  not recordable (2): changed during the run: src/RimMandrake/Utils/selftest_range_maps.py, src/RimMandrake/Utils/selftest_scene_range.py
   not recordable (1): unobserved: src/RimMandrake/Utils/selftest_range_source_preparation.py
-PASS          0.0s  src/RimMandrake/LeaningScrub/selftest_saved_range.py
-PASS          0.2s  src/RimMandrake/Utils/selftest_range_check_acceptance.py
-PASS          0.2s  src/RimMandrake/Utils/selftest_range_fixture_visits.py
-PASS          0.2s  src/RimMandrake/Utils/selftest_range_live.py
-PASS          7.0s  src/RimMandrake/Utils/selftest_range_maps.py
-PASS          0.3s  src/RimMandrake/Utils/selftest_range_source_preparation.py
-PASS          0.8s  src/RimMandrake/Utils/selftest_scene_range.py
+PASS          0.9s  src/RimMandrake/LeaningScrub/selftest_saved_range.py
+PASS          0.3s  src/RimMandrake/Utils/selftest_range_check_acceptance.py
+PASS          0.5s  src/RimMandrake/Utils/selftest_range_fixture_visits.py
+PASS          0.5s  src/RimMandrake/Utils/selftest_range_live.py
+PASS         13.8s  src/RimMandrake/Utils/selftest_range_maps.py
+PASS          0.5s  src/RimMandrake/Utils/selftest_range_source_preparation.py
+PASS          2.0s  src/RimMandrake/Utils/selftest_scene_range.py
 
-PASS 7/7  FAIL 0/7  UNMEASURED 0/7  CRASH 0/7  SKIPPED 0/7  (wall 7.0s) — contained in rm-harness.slice (max 24G), 6 workers
+PASS 7/7  FAIL 0/7  UNMEASURED 0/7  CRASH 0/7  SKIPPED 0/7  (wall 14.3s) — contained in rm-harness.slice (max 24G), 6 workers
 RESULT: GREEN (green = FAIL 0 and CRASH 0)
