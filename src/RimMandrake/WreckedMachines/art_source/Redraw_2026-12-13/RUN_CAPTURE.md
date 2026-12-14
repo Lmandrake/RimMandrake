@@ -87,20 +87,22 @@ When an Archmagi game is released, copy the review `.rws` into that game's `game
 into `JawaBenchReviewSigns/<save>.txt`, then load it on the same tooling tier. Use the supported game/bridge lock
 workflow. Until then, returned screenshots, readbacks and the dump can be inspected offline without touching a held game.
 
-A3 is the focused R9 scene repair after the independent runtime reader found a protected VoidMonolith occluding
-one cell. It requires the exact A2 keeper and unchanged paused scene; inspects spare fourth-strip sites; rebuilds
-only R9 on an empty site; removes only its old owned machine IDs and sign book; teleports the same scale human;
-and verifies the monolith and other eighteen grids unchanged. It writes a new keeper, actual 27-sign census,
-new machine IDs and all seventeen R9 photographs under a separate `20261213_R9_scene_repair` folder. The original
-396 photographs, keeper, dump and failed attempts remain historical evidence. A3 performs no full restage or dump.
-A3 explicitly loads that exact saved keeper with the existing `live_site.py --save` route before its identity checks.
-The lane can correctly restart for a deploy-plan change such as About.xml drift. With this file’s deploy clauses,
-an absent explicit site leaves the game at the menu; it cannot restore the saved review scene. Loading the keeper restores the scene without restaging or re-exporting it. A changed,
-missing or incorrect keeper/map/tick/list/machine identity remains a refusal in the focused helper.
+A3 recaptures R9 in place after the original keeper's invalid overlap is normalized by RimWorld's load pass.
+The original saved VoidMonolith18489 overlapped a machine. The actual producer log shows
+`Map.FinalizeLoading -> GenSpawn.Refund -> Tried to destroy non-destroyable thing VoidMonolith18489`;
+after loading, the protected object is absent from the spawned R9 census. A3 builds, removes and moves nothing.
+It verifies exactly the existing sixteen machines and one R9 sign book in the rectangle, all387 machine art
+bindings/locations, the ordered23mod list, and all27 persisted sign books. A foreign or missing object refuses.
 
-RimWorld 1.7.5028 `Verse.Game.LoadGame` (Game.cs:637–644) executes `DoSingleTick` before pausing on load.
-The original keeper/tick14001 stays immutable. A3 verifies an explicit post-load tick14002 record copy against
-the original keeper hash, every grid/single machine identity and the ordered list; then re-reads all387 machines’
-art bindings/locations and saves a new `POSTLOAD_14002` checkpoint before moving R9. It accepts no tick range.
-The final review combines379 unaffected historical frames at14001 with17 repaired R9 frames at14002 and the
-new final keeper. The checkpoint is an intermediate recovery artifact, not another owner-facing option.
+A3's explicit site uses the existing `live_site.py --save` route to load the original exact keeper. A deploy-plan
+change such as About.xml drift can restart the lane; an absent site leaves this deploy proof at the menu.
+RimWorld1.7.5028 `Verse.Game.LoadGame` (Game.cs:637–644) executes `DoSingleTick` before pausing on load.
+The original keeper and tick14001 record remain immutable. An explicit record copy expects exactly14002,
+with no accepted tick range. The helper saves a new clean keeper before photographing the17 R9 frames.
+
+It then plain-loads that NEW keeper through the same supported loader and verifies the explicit next tick14003,
+all387 machine art/locations, exact R9 objects and27books again. The new log segment must contain no errors or
+broken cross-references. The original invalid-on-load keeper,396pictures and every failed setup attempt remain
+historical. The final look uses the new clean keeper,379unaffected historical pictures at14001 and17R9pictures
+at14002, with the structural identity proof connecting them. All R9 output is separate under
+`20261213_R9_scene_repair`; no full restage, export or art change is performed.

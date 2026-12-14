@@ -7,26 +7,9 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import repair_r9_scene
-from repair_r9_scene import relocated_grid, require_clear
 
 
 class RepairGuards(unittest.TestCase):
-    def test_translates_owned_grid_without_mutating_historical_record(self):
-        old = {'key': 'R9', 'rect': [84,44,32,32], 'cells': [dict(x=96,z=56,thingId='owned',grade='kludged')]}
-        frozen = copy.deepcopy(old)
-        new = relocated_grid(old, [48,216,32,32])
-        self.assertEqual(old, frozen)
-        self.assertEqual((new['cells'][0]['x'],new['cells'][0]['z']), (60,228))
-        self.assertNotIn('thingId',new['cells'][0])
-
-    def test_clear_site_rejects_protected_building_item_pawn_and_partial_read(self):
-        for row in ({'def':'VoidMonolith'}, {'def':'Steel'}, {'def':'Human'}):
-            with self.assertRaises(RuntimeError): require_clear({'success':True,'things':[row]}, {'success':True,'pawns':[]})
-        for reply in ({}, {'success':False,'things':[]}, {'success':True,'things':[],'truncated':True}):
-            with self.assertRaises(RuntimeError): require_clear(reply, {'success':True,'pawns':[]})
-        with self.assertRaises(RuntimeError): require_clear({'success':True,'things':[]}, {'success':True,'pawns':[{'id':'Human1'}]})
-        require_clear({'success':True,'things':[]}, {'success':True,'pawns':[]})
-
     def test_post_load_identity_advances_only_the_copied_tick_record(self):
         old = {'runtime_graphics_all_lines': {'ticksGame': 14001}, 'grids': [{'key': 'R9'}]}
         frozen = copy.deepcopy(old)
@@ -72,16 +55,23 @@ class RepairGuards(unittest.TestCase):
                     with self.assertRaisesRegex(RuntimeError, 'old R9'):
                         repair_r9_scene.main()
 
-    def test_clear_site_rejects_mismatched_counts_without_truncation_flag(self):
-        things = {'success': True, 'things': [], 'truncated': False,
-                  'countMatched': 1, 'countReturned': 0}
-        with self.assertRaises(RuntimeError):
-            require_clear(things, {'success': True, 'pawns': []})
+    def test_clear_r9_requires_exact_owned_objects_and_complete_census(self):
+        good = {'success': True, 'things': [{'id': 'machine'}, {'id': 'book'}],
+                'countMatched': 2, 'countReturned': 2, 'truncated': 0}
+        repair_r9_scene.require_owned_r9(good, {'machine', 'book'})
+        for bad in (dict(good, things=good['things']+[{'id':'VoidMonolith18489'}]),
+                    dict(good, countMatched=3), dict(good, truncated=1),
+                    dict(good, things=[{'id':'book'}])):
+            with self.assertRaises(RuntimeError):
+                repair_r9_scene.require_owned_r9(bad, {'machine', 'book'})
 
-    def test_only_live_classified_plant_and_filth_may_be_cleared(self):
-        reply = {'success':True,'things':[{'def':'Plant_Grass'}, {'def':'Filth_RubbleRock'}]}
-        require_clear(reply, {'success':True,'pawns':[]}, {'Plant_Grass':'Plant', 'Filth_RubbleRock':'Filth'})
-        with self.assertRaises(RuntimeError):
-            require_clear(reply, {'success':True,'pawns':[]}, {'Plant_Grass':'Plant'})
+    def test_reloaded_graphic_read_rejects_changed_texture_or_location(self):
+        row = dict(id='machine', defName='M', cell={'x': 96, 'z': 56},
+                   textureName='M_east', textureSize={'w':768,'h':768}, badTex=False)
+        good = {'success':True, 'isCompleteList':True, 'things':[row]}
+        repair_r9_scene.require_same_graphics([row], good)
+        for changed in (dict(row, cell={'x':95,'z':56}),dict(row,textureName='wrong')):
+            with self.assertRaises(RuntimeError):
+                repair_r9_scene.require_same_graphics([row],dict(good,things=[changed]))
 
 if __name__ == '__main__': unittest.main()
