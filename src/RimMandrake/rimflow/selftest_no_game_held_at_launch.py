@@ -32,7 +32,7 @@ orig = LOC.in_game_run
 LOC.in_game_run = lambda rec: True
 try:
     no_rows = lambda rec, since, until: {"ArchSmall": []}
-    why, reading = LOC.no_game(REC, 2000.0, {"holds": no_rows, "held_at": lambda rec, g, t: TAKE})
+    why, reading = LOC.no_game(REC, 2000.0, {"holds": no_rows, "held_at": lambda rec, g, t: TAKE if t == REC["at"] else None})
     check(bool(why) and "held at its launch" in why and reading is None,
           "held-before-launch: the run took no game in its life (%s | %s)" % (why, reading))
     why, reading = LOC.no_game(REC, 2000.0, {"holds": no_rows, "held_at": lambda rec, g, t: None})
