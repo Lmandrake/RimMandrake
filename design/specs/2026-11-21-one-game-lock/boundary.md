@@ -121,7 +121,6 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   lines of one span, oldest first, or None when the span cannot be read: no lock path, no history, a line or time it
   cannot read, or a history whose first line is later than `since`. An empty list means no take or release in the
   span. Its reader is `left_open_continue.no_game` (RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS).
-  Test: the `history:` cases of `selftest_driver_lock.py`.
 - **release-frees-only-this-process-trees-hold.** `release` of another tree's live hold exits 75 and touches nothing;
   `--force "<why>"` cuts it; the holder or a child of it releases its own; a free game reads `already FREE`, exit 0.
 - **a-query-answers-under-100-ms.** On quiet WSL, `game_lock.py query a` takes under 100 ms as a fresh command.

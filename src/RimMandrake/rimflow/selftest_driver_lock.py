@@ -131,42 +131,11 @@ def main():
     good.append(case("owner identity finds a real process", D.my_identity()["pid"] > 1, D.my_identity()))
 
     good += reserve_cases()
-    good += history_cases()
     good += fence_cases()
     good += win_probe_cases()
     good += cli_cases()
     print("%d/%d" % (sum(good), len(good)))
     return 0 if all(good) else 1
-
-
-def history_cases():
-    """The hold history names the run and clone of each take, and holds() reads one span of it, or None when the span
-    cannot be read (left_open_continue.no_game: RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS)."""
-    from unittest.mock import patch
-    good = []
-    path = os.path.join(tempfile.mkdtemp(), "DRIVER_LOCK.json")
-    good.append(case("history: a lock with no history reads None (could not look), never no holds",
-                     D.holds(path, 0, time.time()) is None))
-    good.append(case("history: no lock path reads None", D.holds(None, 0, time.time()) is None))
-    with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-x-1"}), \
-            patch.object(D, "process_alive", return_value=True):
-        r = D.acquire(path, "BENCH", "a visit", ident(os.getpid()))
-    rows = [json.loads(x) for x in open(path + D.HISTORY_SUFFIX)]
-    good.append(case("history: a take names the run that took it and its clone", r["ok"] and rows
-                     and rows[-1].get("role_unit") == "rm-detached-bench-x-1" and rows[-1].get("clone") == D.TAKER_CLONE,
-                     rows[-1:]))
-    import calendar
-    t = calendar.timegm(time.strptime(rows[0]["at"], "%Y-%m-%dT%H:%M:%SZ"))
-    got = D.holds(path, t, t + 60)
-    good.append(case("history: a span from its first line reads its rows",
-                     isinstance(got, list) and [x.get("event") for x in got] == ["take"], got))
-    good.append(case("history: a span that begins before the history reads None (what came before is unknown)",
-                     D.holds(path, t - 60, t + 60) is None))
-    good.append(case("history: a span with no row in it reads an empty list", D.holds(path, t + 10, t + 20) == []))
-    with open(path + D.HISTORY_SUFFIX, "a") as f:
-        f.write("not json\n")
-    good.append(case("history: a line it cannot read makes the span unread", D.holds(path, t, t + 60) is None))
-    return good
 
 
 def reserve_cases():

@@ -1089,6 +1089,35 @@ def t_each_hold_leaves_a_history_line():
     kill(s)
 
 
+def t_a_span_of_the_hold_history_is_read_or_said_unread():
+    """RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS (2026-12-13): left_open_continue.no_game reads whether a
+    visit driver took a game in its life from the hold history. A take line names the run (role_unit) and clone that
+    took it; driver_lock.holds reads one span, or None when the span cannot be read (never an empty list for unknown)."""
+    import calendar
+    from unittest.mock import patch
+    import driver_lock as D
+    path = os.path.join(tempfile.mkdtemp(), "DRIVER_LOCK.json")
+    check(D.holds(path, 0, time.time()) is None, "a lock with no history reads None (could not look), never no holds")
+    check(D.holds(None, 0, time.time()) is None, "no lock path reads None")
+    me = {"pid": os.getpid(), "start": 100.0, "boot_id": "boot-1", "platform": "wsl", "host": "archmagi"}
+    with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-x-1"}), patch.object(D, "process_alive",
+                                                                                         return_value=True):
+        r = D.acquire(path, "BENCH", "a visit", me)
+    rows = [json.loads(x) for x in open(path + D.HISTORY_SUFFIX)]
+    check(r["ok"] and rows and rows[-1].get("role_unit") == "rm-detached-bench-x-1"
+          and rows[-1].get("clone") == D.TAKER_CLONE, "a take line names the run that took it and its clone", rows[-1:])
+    t = calendar.timegm(time.strptime(rows[0]["at"], "%Y-%m-%dT%H:%M:%SZ"))
+    got = D.holds(path, t, t + 60)
+    check(isinstance(got, list) and [x.get("event") for x in got] == ["take"], "a span from its first line reads its rows",
+          got)
+    check(D.holds(path, t - 60, t + 60) is None,
+          "a span that begins before the history reads None (what came before is unknown)")
+    check(D.holds(path, t + 10, t + 20) == [], "a span with no line in it reads an empty list")
+    with open(path + D.HISTORY_SUFFIX, "a") as f:
+        f.write("not json\n")
+    check(D.holds(path, t, t + 60) is None, "a line it cannot read makes the span unread")
+
+
 def t_bridge_gate_reads_each_local_games_lock():
     """model.bridge_gate judges any game on the local machine (ArchBig/ArchSmall on Archmagi; Steve1/Steve2/Steve3 on
     SteveDesktop) by its own driver lock when readable, while another machine's game stays judged by the ledger."""
@@ -1129,6 +1158,7 @@ def main():
     t_the_two_last_glance_file_readers_read_every_game_from_the_lock()
     t_the_handoff_and_flowworks_p_b1_read_the_lock_and_nothing_prints_a_glance_file()
     t_each_hold_leaves_a_history_line()
+    t_a_span_of_the_hold_history_is_read_or_said_unread()
     t_bridge_gate_reads_each_local_games_lock()
     for p in SLEEPERS:
         if p.poll() is None:
