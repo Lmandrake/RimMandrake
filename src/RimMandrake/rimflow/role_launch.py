@@ -1851,6 +1851,9 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 import pipeline_pause as PP     # a request asked before the hold or pause, or by hand: consumed, not run
                 refuse_now(rs, "pipeline paused" if PP.blocks(req["concept"], now) else "owner hold", now)
                 return
+            if req.get("concept") and judge_waited(name, rs, concept_dir(cfg, req["concept"]), now, act, req.get("item")):
+                refuse_now(rs, "judge wait", now)       # consumed, said once: a unit would end at stage5-judge
+                return
             due = [run_now_job(cfg, req, now)]
         if not due:
             return
@@ -2321,7 +2324,7 @@ def covered_slot(rs, today, now, window_s=COVER_WINDOW_S):
 # so none is re-asked in a loop. Every other refusal (the stage machine, caps, ops reading) keeps its chain: the
 # sweep re-asks a ready concept every tick, and the daily chain cap is the brake on that ask-and-refuse loop
 # (design/specs/2026-11-19-void-counters/boundary.md)
-CHAIN_BACK_ON = ("expired", "pipeline paused", "owner hold", "off switch")
+CHAIN_BACK_ON = ("expired", "pipeline paused", "owner hold", "off switch", "judge wait")
 
 
 def refuse_now(rs, how, now, job=None):
@@ -2539,6 +2542,70 @@ def stage5_judge(concept, runner=None, dry=False):
     # --timeout: coverage_judge.TIMEOUT_S (1500 s) is 3.2 times the longest judge (462 s); its file is the calibrated brief,
     # and an edit of one number there costs a paid calibration
     return run(["python3", judge, "run", concept, "--timeout", str(JUDGE_TIMEOUT_S)], stdin=subprocess.DEVNULL, timeout=6 * 3600).returncode  # budget: danger=a hung step holds the unit; evidence=none; longest=462s (the longest coverage judge run, 2026-11-24)
+
+
+def judge_wait(concept):
+    """-> None, or the one line that says why `concept` waits and what moves it. At stage 5 (not locked) the coverage
+    judge's plan is the skip for an advisory verdict on unchanged inputs: a unit asked now would end at stage5-judge
+    before any model, and its harvest would class it void_system (claude) or a transport failure (codex) and run it
+    again (Contagion and GelatinousSlime 2026-12-13: four units in 26 min). Only a CALIBRATED coverage brief or a change
+    of the concept's inputs ends that skip, so it is a wait, never a launch
+    (RIMMANDRAKE_FIX_DESIGNER_UNITS_END_AT_ADVISORY_JUDGE_SKIP). The plan is read, not copied: the skip's reason must be
+    the advisory wait's own. An unreadable concept, plan or registry is None: the launch goes on and its steps say why."""
+    import designer_stage as DS
+    try:
+        st = DS.load_state(concept)
+        if not isinstance(st, dict) or st.get("stage") != 5 or st.get("status") == "locked":
+            return None
+        import coverage_judge as CJ
+        prior = CJ.prior_verdict(concept)
+        if not prior or prior.get("stale_inputs"):
+            return None
+        what, why = CJ.plan(concept)
+        if what != "skip" or why != "advisory verdict %s waits for a calibrated coverage brief" % prior.get("judge"):
+            return None
+        import refusal_contract as RC
+        fam = CJ.CONTRACT_FAMILY
+        cal = RC.status(fam)
+        last = (RC.load_calibration()["families"].get(fam) or {}).get("last_run") or {}
+        stale = RC.stale(fam)
+    except Exception:  # noqa: BLE001 - could not look: no wait is claimed, the launch goes on as before
+        return None
+    if cal == "FAILED" and not stale:
+        mover = ("a repair of the brief's words or its planted cases (alarm REFUSAL_NOTHING_COULD_EVER_PASS "
+                 "calibration:%s, routed to the Conductor), then judge_calibration_watch's calibration unit" % fam)
+    else:
+        mover = "judge_calibration_watch's calibration unit at the brief's current words"
+    return ("the %s verdict %s (%s) is advisory on unchanged inputs, so a unit would end at stage5-judge before any "
+            "model; it waits for the coverage brief to read CALIBRATED (%s %s%s). Moved by %s, or by a change of the "
+            "concept's inputs (the judge then looks again)" % (
+                prior.get("verdict") or "unread", prior.get("judge"), "unsigned" if not prior.get("signed") else "signed",
+                fam, cal, ", last calibration %s: %s" % (last.get("at"), last.get("cases")) if last.get("at") else "",
+                mover))
+
+
+def judge_waited(name, rs, concept, now, act, item=None):
+    """True when `concept` waits on a calibrated coverage brief (judge_wait): nothing is chained or launched on it. The
+    wait is kept in rs["judge_waits"] (run-status shows it) and said once a day per concept as a role_hold note, never
+    an alarm: the calibration's own alarm already stands."""
+    line = judge_wait(concept)
+    waits = {k: v for k, v in (rs.get("judge_waits") or {}).items() if k != concept}
+    if not line:
+        if rs.get("judge_waits"):
+            rs["judge_waits"] = waits
+        return False
+    old = (rs.get("judge_waits") or {}).get(concept) or {}
+    waits[concept] = {"since": old.get("since") if old.get("why") == line else now, "why": line}
+    rs["judge_waits"] = waits
+    day = day_of(now)
+    mark = "%s %s" % (day, concept)
+    said = [k for k in rs.get("judge_wait_said") or [] if str(k).startswith(day + " ")]
+    if mark not in said:
+        act(do="role_hold", role=name, ticket=item, note=True, why="%s: %s waits, not chained or launched: %s" % (
+            name, os.path.basename(os.path.normpath(str(concept))), line))
+        said.append(mark)
+    rs["judge_wait_said"] = said
+    return True
 
 
 PRE_DONE_EXIT = 79     # a pre-step that did the run's work itself: the unit ends 0 and the model never starts
@@ -3250,6 +3317,8 @@ def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode,
         return None
     if void_held(rs, concept, now):
         return None     # role:<Role>:system_fault was raised once by void_route; the sweep asks nothing either
+    if judge_waited(name, rs, concept, now, act, item):
+        return None     # a unit would end at stage5-judge: only a calibrated coverage brief moves it (judge_wait)
     day = day_of(now)
     key = "%s %s" % (day, concept)
     counts, stages, forward, n, cap = _chain_cap_view(rs, cfg, concept, stage, now)
@@ -4719,7 +4788,8 @@ def main(argv=None):
             return 2
         rs = (st.get("roles") or {}).get(a.role) or {}
         print(json.dumps({"pending": rs.get("run_now"), "last": rs.get("run_now_last"),
-                          "running": [x for x in rs.get("runs") or [] if x.get("state") == "running"]}, indent=1))
+                          "running": [x for x in rs.get("runs") or [] if x.get("state") == "running"],
+                          "judge_waits": rs.get("judge_waits") or {}}, indent=1))
         return 0
     now = time.time()
     if not a.cancel:

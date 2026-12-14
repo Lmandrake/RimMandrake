@@ -484,6 +484,111 @@ def t_the_dry_check_reads_the_stage_5_judge_step_without_a_judge(tmp):
        % line)
 
 
+def t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp):
+    """Contagion and GelatinousSlime 2026-12-13: four units in 26 min each ended at stage5-judge on an advisory verdict
+    that only a CALIBRATED coverage brief can move, and each was voided or retried. The wait is read at the decide."""
+    import designer_stage as DS
+    import role_launch as RL
+    import coverage_judge as CJ
+    import selftest_dispatcher as SD
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import ops_watch as OW
+    now = SD.at_local("10:15")
+    root = os.path.join(tmp, "wait_concepts")
+    d = os.path.join(root, "WaitMod")
+    DS.init(d, "WaitMod")
+    st = DS.load_state(d)
+    st.update(stage=5, status="ready", history=st["history"] + [
+        {"at": "2026-11-18T17:00:00Z", "stage": 5, "what": "open", "why": "run rm-role-designer-1, stage 5"}])
+    DS.write_json(DS.state_path(d), st)
+    import refusal_contract as RC
+    cal = os.path.join(tmp, "wait_calibration.json")
+    row = {"status": "FAILED", "brief": [], "hash": RC.brief_hash([]), "last_run": {
+        "at": "2026-12-12T06:03:38Z", "cases": "came out the other way: good_one_kind_enough"}}
+
+    def registry(r):
+        with open(cal, "w") as f:
+            json.dump({"families": {CJ.CONTRACT_FAMILY: r}}, f)
+    registry(row)
+    keep_env = os.environ.get("RM_JUDGE_CALIBRATION")
+    os.environ["RM_JUDGE_CALIBRATION"] = cal
+    keep = CJ.plan, CJ.prior_verdict
+    prior = {"judge": "rm-coverage-judge-7", "verdict": "covered", "advisory": "the coverage brief is FAILED"}
+    wait_why = "advisory verdict rm-coverage-judge-7 waits for a calibrated coverage brief"
+    plan = [("skip", wait_why)]
+    CJ.plan = lambda c, repo=None: plan[0]
+    CJ.prior_verdict = lambda c: prior
+
+    def tick(state, req=None):
+        o = SD.robs(SD.ops_status(now), off=None)
+        o["stage_concepts"] = lambda: [(d, DS.load_state(d), now - 7200)]
+        acts = []
+        if req:
+            state["roles"].setdefault("Operations", {})["run_now"] = req
+        role = SD.operations(chain_stages=True, runs_local=[], economy_pass_local=None)
+        RL.decide_roles({"roles": [role]}, state, o, now, lambda **k: acts.append(k), set(), None)
+        asks = [a for a in acts if a.get("do") == "role_hold" and "next stage chained" in str(a.get("why"))]
+        waits = [a for a in acts if a.get("do") == "role_hold" and "waits" in str(a.get("why"))
+                 and "WaitMod" in str(a.get("why"))]
+        launches = [a for a in acts if a.get("do") in ("launch", "role_launch")]
+        return asks, waits, launches
+    try:
+        line = getattr(RL, "judge_wait", lambda c: None)(d)
+        ok(bool(line) and "FAILED" in line and "good_one_kind_enough" in line and "rm-coverage-judge-7" in line
+           and "calibration:coverage_judge" in line,
+           "judge_wait names the advisory verdict, the brief's FAILED calibration and its open alarm: %r" % line)
+        registry(dict(row, hash="moved-words"))
+        line = RL.judge_wait(d)
+        ok(bool(line) and "judge_calibration_watch's calibration unit at the brief's current words" in line,
+           "a FAILED brief whose words moved since names the watch's calibration unit as its mover: %r" % line)
+        registry(row)
+        state = {"roles": {}}
+        asks, waits, launches = tick(state)
+        ok(asks == [] and len(waits) == 1,
+           "the sweep asks no run for a concept waiting on a calibrated coverage brief, and says the wait (%d ask, %d "
+           "wait line)" % (len(asks), len(waits)))
+        rs = state["roles"].get("Operations") or {}
+        ok(d in (rs.get("judge_waits") or {}), "the role state keeps the wait for run-status: %r" % rs.get("judge_waits"))
+        asks, waits, launches = tick(state)
+        ok(asks == [] and waits == [], "the next tick asks nothing and says the wait no second time that day "
+           "(%d ask, %d wait line)" % (len(asks), len(waits)))
+        key = "%s %s" % (RL.day_of(now), d)
+        req = {"at": now, "by": "Conductor", "mode": "run", "concept": d, "why": "by hand", "chain_key": key,
+               "chain_stage": "5"}
+        state["roles"]["Operations"].update(chain_day={key: 1}, chain_stages_day={key: ["5"]})
+        asks, waits, launches = tick(state, req)
+        rs = state["roles"]["Operations"]
+        ok(not launches and "run_now" not in rs and (rs.get("run_now_last") or {}).get("outcome") == "refused: judge wait"
+           and rs["chain_day"].get(key) == 0,
+           "a run-now on the waiting concept is consumed unlaunched and gives its chain back (%r, chain %r)" % (
+               (rs.get("run_now_last") or {}).get("outcome"), rs.get("chain_day")))
+        state_file = os.path.join(tmp, "wait_dispatcher_state.json")
+        with open(state_file, "w") as f:
+            json.dump({"roles": {}}, f)
+        q = {"root": root, "repo": tmp, "state_file": state_file, "runs_dir": os.path.join(tmp, "no_runs")}
+        plist = OW._q_designer(q, now, {}, None)[0]
+        ok(plist == [], "the stall reader does not count a concept waiting on the calibration (%r)" % plist)
+        for p, why in ((("judge", "no coverage signature")), ("skip", "already signed at tree abc"),
+                       ("skip", "the exam does not pass: x")):
+            plan[0] = (p, why)
+            ok(RL.judge_wait(d) is None, "a plan of %s (%s) is no calibration wait" % (p, why))
+        plan[0] = ("skip", wait_why)
+        prior["stale_inputs"] = ["tree.json"]
+        ok(RL.judge_wait(d) is None, "an advisory verdict on stale inputs is no calibration wait (a judge looks again)")
+        prior.pop("stale_inputs")
+        st.update(stage=4)
+        DS.write_json(DS.state_path(d), st)
+        ok(RL.judge_wait(d) is None, "a concept at stage 4 is no calibration wait")
+        plist = OW._q_designer(q, now, {}, None)[0]
+        ok(len(plist) == 1, "the stall reader still counts a ready concept that does not wait (%r)" % plist)
+    finally:
+        CJ.plan, CJ.prior_verdict = keep
+        if keep_env is None:
+            os.environ.pop("RM_JUDGE_CALIBRATION", None)
+        else:
+            os.environ["RM_JUDGE_CALIBRATION"] = keep_env
+
+
 # ---- a stage-5 unit that ended at its coverage judge ----------------------------------------------------------------
 
 NO_RESULT_WHY = "no result.json (a closing message is not a result)"
@@ -667,6 +772,7 @@ def main():
         t_a_dry_check_that_passes_lifts_the_void_hold(tmp)
         t_a_held_concept_with_no_dry_check_gets_one_trial_after_a_growing_wait(tmp)
         t_the_dry_check_reads_the_stage_5_judge_step_without_a_judge(tmp)
+        t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp)
         t_an_unsigned_judge_look_is_the_judges_result(tmp)
         t_a_unit_with_no_look_of_its_own_stays_void(tmp)
         t_a_void_judge_look_is_reclassed_by_its_verb(tmp)

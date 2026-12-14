@@ -3907,7 +3907,8 @@ def _q_designer(q, now, pcache, cpath):
     ready concept the launcher holds on the per-concept daily chain cap (role_launch.chain_capped; the dispatcher's
     state.json, RIMMANDRAKE_SKIP_CHAIN_CAPPED_CONCEPTS_IN_DESIGNER_STALL) is not pending either; an unreadable
     dispatcher state is blind. Nor is a codex-lane concept whose asked DesignerCodex run the launcher holds at Codex's
-    leave line (role_launch.codex_held; queues-20261210073517)."""
+    leave line (role_launch.codex_held; queues-20261210073517), nor one that waits on a calibrated coverage brief
+    (role_launch.judge_wait: the calibration's own alarm stands)."""
     rf = str(HERE.parent / "rimflow")
     if rf not in sys.path:
         sys.path.insert(0, rf)
@@ -4002,6 +4003,8 @@ def _q_designer(q, now, pcache, cpath):
             continue      # held on the daily chain cap: role:<Role>:chain_cap already said so once (the same rule)
         if codex_held(st, f.parent):
             continue      # held at Codex's leave line: role:DesignerCodex:codex_stop already said so once (the same rule)
+        if RL.judge_wait(str(f.parent)):
+            continue      # waits on a calibrated coverage brief (role_launch.judge_wait, the same rule): its alarm stands
         hs = [h for h in (st.get("history") or []) if isinstance(h, dict)]
         last = _iso_epoch(hs[-1].get("at")) if hs else None
         if last is None and run_at is None:

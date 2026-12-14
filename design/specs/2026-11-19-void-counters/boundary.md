@@ -97,6 +97,16 @@ the void rule is `run_void.py`'s docstring and `design/RimMandrake/pipeline_tria
   for a judge plan, because a look is the judge's result and never a void; 1 for error, stopped, parked and ceiling;
   for a skip, 1 only when an advisory verdict on unchanged inputs stands, else 0. `prelaunch_dry` exits 2 (could not
   look) on an unreadable stage, or where the stage has no pre-launch step.
+- **a-concept-waiting-on-a-calibrated-coverage-brief-starts-no-unit.** At stage 5 (not locked), when
+  `coverage_judge.plan` is the skip for an advisory verdict on unchanged inputs, `role_launch.judge_wait` returns one
+  line: the verdict, the coverage brief's calibration status and its last run, and what moves it (a repair of a FAILED
+  brief's words or cases, then judge_calibration_watch's calibration unit; or a change of the concept's inputs). Then
+  `chain_ask` (and so `void_route`, `chain_next` and the sweep) asks nothing, and a run-now on the concept is consumed
+  unlaunched as `judge wait`, giving its chain back. The wait is said once a day per concept as a role_hold note and
+  kept in the role state's `judge_waits` (`run-status` shows it). The Designer stall reader (`ops_watch._q_designer`)
+  does not count the concept. Any other plan, stale inputs, another stage, or an unreadable concept is no wait. Added
+  2026-12-13 by `RIMMANDRAKE_FIX_DESIGNER_UNITS_END_AT_ADVISORY_JUDGE_SKIP` (Contagion and GelatinousSlime: four units
+  in 26 min ended at stage5-judge, voided or retried as a Codex transport failure).
 - **an-unsigned-judge-look-is-the-judges-result.** A stage-5 Designer unit that ended at its coverage judge step, with
   no result.json, no claude result and no transcript, is the judge's look when the concept's `coverage_verdict.json`
   is unsigned, its judge started inside the unit's window, and its round did not die of a system cause
