@@ -130,4 +130,4 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - `CPU_SIGN_S` 0.05 s: the least CPU gain that counts as work. The danger is a waiting process's stray clock tick read
   as work; a waiting interop relay and its waiting shell measured 0 ticks over 24 s (SteveDesktop, 2026-12-14).
 - `CLOCK_SLACK_S` 2 s: `/proc/stat` btime is whole seconds, so a Linux start can read up to a second late.
-- `CMD_S` 120 s on each subprocess, and `TimeoutStartSec` 10 min on the unit: hang guards.
+- `CMD_S` 300 s on each subprocess (`time_budget` class `rimflow`), and `TimeoutStartSec` 10 min on the unit: hang guards.

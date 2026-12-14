@@ -719,11 +719,11 @@ def t_a_lane_hang_ends_only_a_windows_child_that_never_ran():
     root, lane = lane_root("dry"), Lane()
     log = os.path.join(root, "c.md")
     RA.lane_beat(now=CHILD_AT + 125, root=root, fx=lane.fx(log))
-    RA.lane_beat(now=HAND_FIND, root=root, fx=lane.fx(log))      # a write: the look before
     keep = RA.read_lane(LANE, root)
-    got = RA.lane_beat(now=HAND_FIND + 300, root=root, fx=lane.fx(log), dry=True)[1][LANE]
-    check("--dry reads, ends nothing and writes nothing", got["reading"] == RA.NO_SIGN and lane.killed == [8064]
-          and RA.read_lane(LANE, root) == keep, (got["reading"], lane.killed))
+    got = RA.lane_beat(now=HAND_FIND, root=root, fx=lane.fx(log), dry=True)[1][LANE]
+    check("--dry on a fresh NO SIGN OF WORK reads, ends nothing and writes nothing",
+          got["reading"] == RA.NO_SIGN and not lane.killed and not lane_lines(log)
+          and RA.read_lane(LANE, root) == keep, (got["reading"], lane.killed, lane_lines(log)))
     wp = RA.match_win(lane.procs[1300377], lane.wins)
     check("the Windows side is the process of its image and arguments that started nearest after it",
           wp and wp["pid"] == 8064, wp)
