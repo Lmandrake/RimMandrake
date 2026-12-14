@@ -2,7 +2,7 @@
 
 Written 2026-12-14 about 11:30 AM PST by the Designer, a detached helper on the line
 `RIMMANDRAKE_BRING_HIM_UTILITYCREATURES_S_NEXT_VERSION_SCOPE`. This page opens nothing and locks nothing.
-The Conductor decides on it (`design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning).
+The user picks the scope: his words of 2026-12-14, 11:23 AM PST: "Make sure to ask me design decisions to pick the next versions. That is not an automated process."
 
 ## Why this version, and what it must prove
 
@@ -66,9 +66,10 @@ Recommended scope: **blocks 0, 1, 2 and 3.** Three new bars. Expected time to pa
   they're interrupted for stupid reasons, it's wrong. If they're uninterruptable and even die because they're too
   over-focused on work, that's also wrong."
 - **What 0.1.0 does.** The command sits at `Animal_PreMain` in the think tree, above vanilla's medical rest, rescue,
-  seek-allowed-area and lay-egg givers. The animal yields only to hunger below 25% and rest below 15%
-  (`src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs`, `NeedsUrgentBreak`). So a badly hurt digger digs on
-  until a need takes it (Polish list, `version/polish.md`, line on `ThinkTreeDefs_UtilityCreatures.xml`). This is the
+  seek-allowed-area and lay-egg givers. The driver yields by itself only to hunger below 25% and rest below 15%
+  (`src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs`, `NeedsUrgentBreak`). The interruptions that vanilla
+  forces (downed, a mental state, fleeing) already end the command, with their own give-up texts
+  (`RM_OrderKernel.FormatGiveUpText`). A wound is in neither list. So a badly hurt digger digs on until a need takes it (Polish list, `version/polish.md`, line on `ThinkTreeDefs_UtilityCreatures.xml`). This is the
   "over-focused" case of the user's words.
 - **What the player sees in 0.2.0.**
   - A beast that becomes badly hurt during a command leaves the command and goes to rest, as a vanilla animal with
@@ -89,7 +90,7 @@ Recommended scope: **blocks 0, 1, 2 and 3.** Three new bars. Expected time to pa
   - `giveup_names_cause`: "A player who reads a beast's give-up line reads the real cause: hurt, hungry, exhausted,
     or commands switched off."
 - **Size.** Small to medium: one kernel function and its table, one change in the job giver and the two drivers, the
-  text of each give-up reason, one new give-up reason value. No art, no new def but the reason text.
+  text of each give-up reason, two new give-up reason values (hurt; commands switched off). No art, no new def but the reason text.
 - **Recommendation: IN.** It is the user's own ask from the walk, it touches the command code that the command bars of 0.1.0
   read, and it is small.
 
@@ -180,7 +181,7 @@ pipeline's verdicts on this mod can be believed. This is the "meaningful tests i
 `RM_CompUtilityCreature.cs`, `RM_Designator_UtilityCommand.cs`, `RM_MapComponent_UtilitySigns.cs`,
 `RM_UtilityCreaturesProof.cs` and `UtilityCreaturesMod.cs` (`version/next_version/README.md`). The player sees
 nothing. The 0.1.0 live scenes read these files, and 0.2.0 does not change them. Medium to large. Recommendation:
-LATER, in the version that next changes one of these files. The Conductor may move it IN if the pipeline check needs
+LATER, in the version that next changes one of these files. The user may move it IN if the pipeline check needs
 a larger offline part.
 
 ### Block 5. The two species' real look, name and home (LATER, 0.3.0; the user decides)
@@ -250,11 +251,12 @@ and fill steps with no change of its own.
 
 No mark. The version changes rules and the text of one line; no new art, drawing code or new screen.
 
-## What the Conductor decides on this page
+## What the user decides on this page
 
-- Open 0.2.0 with blocks 0, 1, 2 and 3 (recommended), with the three bars `yield_to_real_need`, `giveup_names_cause`
-  and `shared_stand_cleared` drafted from the bar text above at the lock.
+- Which blocks open 0.2.0: blocks 0, 1, 2 and 3 (recommended), with the three bars `yield_to_real_need`,
+  `giveup_names_cause` and `shared_stand_cleared` drafted from the bar text above at the lock, or another set.
 - Whether block 4 moves IN (recommended: no).
-- Put the species question of block 5 to the user as a card, with the recommendation 0.3.0.
+- The species question of block 5, with the recommendation 0.3.0.
+- The Conductor writes his answer into `version/VERSION.json` as `scope_answer` and opens the version on it.
 - The blind round of 0.2.0 challenges only the checks of the three new bars (`CLAUDE.md` §Each mod version gets one
   blind round, on new tests only). Every old bar is proved again by its old checks in the live pass.

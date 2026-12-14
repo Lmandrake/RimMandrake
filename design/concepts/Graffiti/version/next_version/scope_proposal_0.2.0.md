@@ -1,8 +1,8 @@
 # Graffiti 0.2.0: scope proposal
 
 Written 2026-12-14 by the Designer for this page (detached BENCH helper of
-`RIMMANDRAKE_BRING_HIM_GRAFFITI_S_NEXT_VERSION_SCOPE_PROPOSAL`). Nothing on this page is decided. The Conductor decides
-on it. Until that decision, `VERSION.json` stays at 0.1.0 and no bar moves.
+`RIMMANDRAKE_BRING_HIM_GRAFFITI_S_NEXT_VERSION_SCOPE_PROPOSAL`). Nothing on this page is decided. The user picks the scope: his words of 2026-12-14, 11:23 AM PST: "Make sure to ask me design decisions to pick the next versions. That is not an automated process."
+Until his pick, `VERSION.json` stays at 0.1.0 and no bar moves.
 
 ## Why this version, and why now
 
@@ -17,7 +17,8 @@ project has: a mod that is known to pass. 0.2.0 is therefore two things at once:
 
 1. **For the player:** the four repairs and clearer marks that 0.1.0's own tests and visits found, all small.
 2. **For the project:** a run of today's pipeline over a mod that passed under the older pipeline. Every one of the 47
-   old bars is proven again, live, on today's machinery. A failure of an old check that passed on 2026-12-06 is
+   old bars is proven again on today's machinery: the 30 live checks live, the other bars by their offline checks
+   and looks. A failure of an old check that passed on 2026-12-06 is
    evidence about the pipeline, not about Graffiti, unless the version's own change touches it.
 
 **Version number: 0.2.0.** The scope takes one Divergent entry from the [next-version list](README.md) (the any-mark
@@ -39,7 +40,8 @@ Design Versions use Semantic Versioning).
 | The vandal set without its brown smudge | six vandal marks read as paint, not overpaint | medium | **yes** | **yes** | LATER |
 | A second picture for 34 single-picture marks | more variety on a big wall | large | **yes** | no | LATER |
 
-The recommended version is the eight IN blocks. It is worth playing because the player's own orders and the
+Which blocks go in is the user's pick. The column "only the user decides" names a choice inside a block beyond that
+pick. The recommended version is the eight IN blocks. It is worth playing because the player's own orders and the
 ugliness promise stop failing in the two cases that tests found, and four marks that read as blobs now read as
 pictures. It is small: the mod changes are four small code edits (one of them a cherry-pick of a tested fix), no new
 mechanic, no new art to make. It can pass in days: the last full live pass of these checks took about 50 minutes on
@@ -246,11 +248,13 @@ on load) goes offline and `sc_marks_survive_reload` stays its live check, and th
 
 **Size:** small, each a few lines.
 
-**Recommendation:** IN, all three. Each was checked against today's code on 2026-12-14.
-- **Clamp a non-finite raider push on load.** `RM_GraffitiMod.cs` line 69 loads `raiderPressurePush` with no clamp;
-  `RaiderPressure.cs` passes it to `PressureFactor` unread. A NaN or infinite value becomes `PushDefault`; an
-  out-of-range value is clamped to `PushMin..PushMax`. Offline check: a fuzz case over NaN, plus and minus infinity
-  and out-of-range values, red today. Old checks it could break: `sc_settings`, `sc_pressure_points_read`.
+**Recommendation:** IN, the first two; the third is LATER unless the ship gate is used. Each was checked against
+today's code on 2026-12-14.
+- **Clamp a non-finite raider push on load.** `RM_GraffitiMod.cs` line 69 loads `raiderPressurePush` with no clamp.
+  `RM_GraffitiKernel.PressureFactor` clamps it to 1..`PushMax`, so a finite out-of-range value or an infinity is
+  already held; only NaN passes the clamp (every comparison with NaN is false) and reaches the raid points. The fix: a
+  NaN becomes `PushDefault` on load. Offline check: a fuzz case over NaN, red today; plus and minus infinity and
+  out-of-range values are the cases that stay green. Old checks it could break: `sc_settings`, `sc_pressure_points_read`.
 - **Hold the joy pick fixed in `sc_own_fun`.** The Conductor's call of 2026-12-06 ([polish list](../polish.md)):
   after the joy is set to 0.2, order the pick with `jawa/order level=giver giver=RM_PaintGraffitiJoy` so the mod's
   `CanBeGivenTo` and `TryGiveJob` decide. Today `scenes/dn_spree_corridor.py` holds no such order (grep, 2026-12-14),
@@ -318,6 +322,7 @@ The closes and drops above are the Conductor's acts; this page makes none of the
 
 - **The pass at his walk**, as for every version (one of his six acts). The walk adds one station for each changed bar:
   the any-mark orders, the weathered scrawl beside its tally, and the confrontation after an undraft.
-- **The vandal redraw**, only if the Conductor brings it into scope (above).
+- **Which blocks go in**: the eight IN blocks, a smaller set, or more (his words of 2026-12-14).
+- **The vandal redraw**, only if he brings it into scope (above).
 
 Nothing else on this page waits for him.

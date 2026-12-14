@@ -1,8 +1,8 @@
 # Wrecked Machines 0.2.0: scope proposal
 
 Written 2026-12-14 by the Designer (detached BENCH helper of line
-`RIMMANDRAKE_BRING_HIM_WRECKEDMACHINES_S_NEXT_VERSION_SCOPE`). This page proposes a scope. It opens nothing: the
-Conductor decides on it, and the scope answer then goes into `../VERSION.json` as `scope_answer`
+`RIMMANDRAKE_BRING_HIM_WRECKEDMACHINES_S_NEXT_VERSION_SCOPE`). This page proposes a scope. It opens nothing.
+The user picks the scope: his words of 2026-12-14, 11:23 AM PST: "Make sure to ask me design decisions to pick the next versions. That is not an automated process." His answer then goes into `../VERSION.json` as `scope_answer`
 (`src/RimMandrake/rimflow/roles/designer.md` §A mod's next Design Version). No bar of 0.1.0 moves.
 
 ## Why now
@@ -27,8 +27,8 @@ Conductor decides on it, and the scope answer then goes into `../VERSION.json` a
   walk said of the mechanics: "Otherwise all tests pass." He refused the pictures (`OWNER:1797200262478153335`).
 - **Main is already past the passed version.** The redraw item
   `RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE` closed at `1b030dceac` (2026-12-14 04:10Z): 292 new
-  pictures for 19 machines in every level and facing, installed in `src/RimMandrake/WreckedMachines/Textures/` with 19
-  `Patches/WreckedMachines_*Redraw.xml` files; the Smelter's 16 approved pictures stay. Its pick sheet and keeper save
+  pictures for 19 machines in every level and facing, installed in `src/RimMandrake/WreckedMachines/Textures/` with 17
+  `Patches/WreckedMachines_*Redraw.xml` files and the power cell and emanator art patches; the Smelter's 16 approved pictures stay. Its pick sheet and keeper save
   `WRECKEDMACHINES_REDRAW_20261213_R9_FIXED` wait for the user's picks
   (`src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/LOOK.md`). The Kludged emanator was redrawn again at
   `f7c7caf378`.
@@ -97,7 +97,8 @@ Legend: **New art**: the block needs pictures that do not exist today. **His cal
   cold pictures (`install_cold.py` halved the cold pictures; the layers must match). The suggested motion numbers are
   in `art_smelter_lights_2026-11-30.md` (they are not bars).
 - **New art.** No. The 12 layers exist and passed `lights.py check` and two judge rounds.
-- **His call.** No. He picked the style. His walk decides how it looks.
+- **His call.** Whether the block is in 0.2.0 (the scope pick). He picked the style already. His walk decides how
+  it looks.
 - **What "working" reads.** The comp draws the layer only when the machine has power and a process is running. The
   builder reads the running state from the factory mod's processor comp, which this mod already patches
   (`CompAdvancedResourceProcessor`, `Source/RM_ProcessLists.cs`). [guess ~70%] that this comp exposes a running state
@@ -134,15 +135,16 @@ Legend: **New art**: the block needs pictures that do not exist today. **His cal
 
 ### Block C. A relic's value is left out of colony wealth — RECOMMENDED
 
-- **What the player sees.** Restoring machines does not make the colony a bigger target. A repaired machine adds
-  nothing to the colony wealth that raids are sized by, and still sells for its value.
+- **What the player sees.** Restoring machines does not make the colony a bigger target. A Wrecked, Kludged or
+  Refurbished machine adds nothing to the colony wealth that raids are sized by, and still sells for its value. A
+  machine restored to the original counts as the base game counts it.
 - **Source.** `README.md` entry "A relic's value is left out of colony wealth" (the bench's note of his card of
   2026-10-03; record decisions `d_feasible_wealth`, `d_wealth_next_version`). Today it is the 0.1.0 bar
   `inv_wealth_exclusion` with scope `later`.
 - **Size.** Small. One Harmony patch where the game counts building wealth. It covers this mod's Wrecked, Kludged and
   Refurbished defs, read from the machine lines; the original (the factory mod's or the base game's machine) still
   counts, because the base game counts it.
-- **New art.** No. **His call.** No: the scope is the Conductor's act.
+- **New art.** No. **His call.** Whether the block is in 0.2.0 (the scope pick); nothing else.
 - **The bar (proposed).** `relic_brings_no_raids`: "A repaired machine standing in the colony does not raise the
   colony's wealth, so restoring machines does not bring bigger raids; the machine keeps its trade value."
 - **How it is tested.**
@@ -196,7 +198,7 @@ Legend: **New art**: the block needs pictures that do not exist today. **His cal
   three new checks; a kind A live scene; his walk. The old bars are proved again where the change touches them (the
   lists under each block, selected by `rerun_relation.py`), and the live pass runs the old scenes on the quiet range
   for the first time.
-- **If the Conductor wants it smaller,** cut Block C first: A and B are what the user named as 0.2.0.
+- **If he wants it smaller,** cut Block C first: A and B are what the user named as 0.2.0.
 - **Early look.** A and B change what the player sees. When the scope opens, the Designer writes
   `Early look: 0.2.0 (the redrawn machines in every facing; the smelter's fire by level)` into `../../plan.md`.
 
@@ -213,6 +215,6 @@ Legend: **New art**: the block needs pictures that do not exist today. **His cal
 
 ## Decisions on this page
 
-- **The Conductor:** open 0.2.0 with Blocks A to D, or a smaller set (`--per-ruling
-  RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`).
-- **The user:** his picks on the redraw sheet (Block A). Nothing else on this page waits for him.
+- **The user:** which blocks open 0.2.0 (A to D, or a smaller set), by his answer to the design questions
+  (`design/RimMandrake/next_version_design_questions_2026-12-14.md`); and his picks on the redraw sheet (Block A).
+- **The Conductor:** writes his answer into `../VERSION.json` as `scope_answer` and opens the version on it.
