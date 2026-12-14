@@ -237,10 +237,13 @@ def read_ledger(rules):
         if e.get("event") != "finding":
             continue
         if e.get("type") not in rules["finding_types"]:
-            if isinstance(e.get("name"), str) and e["name"] in first and isinstance(e.get("id"), str):
-                key = finding_key(e, first)
-                if key in finds and finds[key]["id"] == e["id"]:
-                    retyped[key] = e                    # a retype is an outcome for this item's finding
+            if isinstance(e.get("name"), str) and e["name"] in first:
+                # a retype is an outcome for the finding of its name. Its id is the retyper's host item, not always the
+                # finding's: the item's own finding when the name is shared by several items, else the one finding
+                cands = [k for k in finds if k == e["name"] or k.startswith(e["name"] + "@")]
+                key = next((k for k in cands if finds[k]["id"] == e.get("id")), cands[0] if len(cands) == 1 else None)
+                if key is not None:
+                    retyped[key] = e
             continue
         if not all(isinstance(e.get(k), str) and e.get(k) for k in ("name", "id", "why")) \
                 or not ISO_RE.match(str(e.get("ts"))):

@@ -626,6 +626,15 @@ try:
     _open = FF.no_outcome(_retyped, _d)
     check(_open == {"J_2AC601", "J_2AC601@IT_C"},
           "U4 retyping the second item's finding closes only that finding (open: %s)" % sorted(_open))
+    # U5 (OPS_FINDINGS_DIAGNOSE_XZLM, 2026-12-14: 3 retyped findings read untriaged after 9a358aab4d): Operations retypes
+    # a finding under ITS OWN host item, not the item the finding was filed on; a name held by one finding is closed by it
+    _one = _j3[:1] + [dict(_j3[0], type="TRACKED", seat="CONDUCTOR", id="OPS_HOST", ts=ts(29, 1))]
+    _f, _sp, _st = _rl(_one)
+    _t = FF.fold(_f, _sp, _st, [], [], RULES, ts(29, 20))
+    with open(os.path.join(_d, FF.REPORT), "w", encoding="utf-8") as _o:
+        _o.write(FF.render_report(_t))
+    _open = FF.no_outcome(_one, _d)
+    check(_open == set(), "U5 a retype filed under another item closes the one finding of that name (open: %s)" % sorted(_open))
 except FF.Unmeasured as e:
     check(False, "U3 no_outcome keys the shared name the fold's way (UNMEASURED: %s)" % e)
 finally:
