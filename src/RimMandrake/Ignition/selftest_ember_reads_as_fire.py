@@ -27,9 +27,13 @@ import colorsys
 import os
 import re
 import sys
+import tempfile
+
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from make_ember_textures import main as generate_textures  # noqa: E402
 from selftest_fire_start_mark_visible import read_png_rgba  # noqa: E402
 
 from selftest_game_methods import method, run  # noqa: E402
@@ -184,6 +188,19 @@ def check_streak(mod):
     check(run(probe), "streamer: launch, northbound, and diagonal streak endpoints")
 
 
+def check_generated_smoke() -> None:
+    # A blank generator output can pass the installed-art checks until the PNG is reinstalled.
+    with tempfile.TemporaryDirectory() as out:
+        generate_textures(out)
+        with Image.open(os.path.join(out, "RM_EmberSmoke.png")) as smoke:
+            alpha = smoke.getchannel("A")
+            visible_columns = {
+                i % smoke.width for i, a in enumerate(alpha.tobytes())
+                if a >= VISIBLE and 2 <= i % smoke.width < smoke.width - 2
+            }
+    check(len(visible_columns) > 1, "streamer: generated smoke is visible across multiple interior columns")
+
+
 def check_pictures(mod: str) -> None:
     for n in PICTURES:
         px = pixels(mod, n)
@@ -218,6 +235,7 @@ def main() -> int:
     mod = os.path.join(os.path.abspath(a.root), "src", "RimMandrake", "Ignition")
     check_source(mod)
     check_streak(mod)
+    check_generated_smoke()
     check_pictures(mod)
     print("%s: %d check(s) failed" % ("RED" if FAILS else "GREEN", len(FAILS)))
     return 1 if FAILS else 0
