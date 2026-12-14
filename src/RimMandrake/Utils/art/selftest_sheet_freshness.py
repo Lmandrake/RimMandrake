@@ -193,8 +193,13 @@ def main() -> int:
         check("RM_Beast" in FR.verify_html(p3, ctx)["stale"],
               "the same pictures labelled IN GAME under the old texPath are flagged too (no file there holds them)")
         gb = Path(A.__file__).read_text()
-        check("FR.fresh_resources(r, _fw)" in gb and "FR.embed(" in gb,
-              "art_sheet.generate_biome re-resolves every row from src and embeds the FRESHNESS block before the gate")
+        import ast
+        calls = [n for n in ast.walk(ast.parse(gb)) if isinstance(n, ast.Call)]
+        refreshed = any(isinstance(n.func, ast.Attribute) and n.func.attr == "fresh_resources"
+                        and len(n.args) >= 2 and ast.unparse(n.args[0]) == "r"
+                        and ast.unparse(n.args[1]) == "_fw" for n in calls)
+        check(refreshed and "FR.embed(" in gb,
+              "art_sheet.generate_biome re-resolves every row from its selected source and embeds the FRESHNESS block before the gate")
         kept = A._kept_cols([{"letter": "A"}], {"columns": {"B": {"south": "x"}}, "labels": {"B": "IN GAME — ModX"}}, {"B"})
         check(kept and not kept[0]["label"].startswith("IN GAME"), "a kept set no longer installed never says IN GAME")
 

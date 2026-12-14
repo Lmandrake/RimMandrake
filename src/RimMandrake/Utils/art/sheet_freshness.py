@@ -8,7 +8,7 @@
 THE INVARIANT (ART_SHEET_REDESIGN_FRESH_OR_REFUSE, owner 2026-10-12: "it needs some kind of hook or ensurance that it's
 not serving stale information. By construction, by design, by hashes"): every picture a served sheet labels as
 installed IS the bytes installed now, every picture installed now for a texPath the sheet shows IS on the sheet as
-installed, and every texPath our defs draw (src XML, never a dump or census) is a graphic on the sheet. Candidates
+installed, and every texPath our defs draw (src XML by default, or an explicit measured runtime snapshot) is a graphic on the sheet. Candidates
 (renders, history, donor originals) are content-addressed by sha256 and cannot go stale.
 
 Nothing here is a cache. `verify` re-measures, on every call: our mods' Textures folders on disk (sha256 of each file),
@@ -114,12 +114,48 @@ def src_texpaths(defs, world) -> dict:
     return out
 
 
-def fresh_resources(row: dict, world) -> tuple[list, list]:
-    """A census row's art.resources re-resolved from src now. Returns (resources, notes). The census (an Oct-7 list
-    while this was written) is a cache: where src disagrees, src wins and the row says so."""
+def validate_runtime_bindings(binding: dict) -> None:
+    """Explicit building-sheet snapshot: the Config must name the database's exact ordered load and capture."""
+    import sqlite3
+    import xml.etree.ElementTree as ET
+    db, cfg = Path(binding["database"]), Path(binding["mods_config"])
+    if not db.is_file() or not cfg.is_file():
+        raise ValueError("runtime bindings require an existing imported database and actual ModsConfig.xml")
+    with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as con:
+        captured = dict(con.execute("select key,value from provenance")).get("captured_utc")
+        ordered = [p.lower() for (p,) in con.execute("select package_id from mods order by load_order")]
+    active = [x.text.strip().lower() for x in ET.parse(cfg).getroot().find("activeMods") if (x.text or "").strip()]
+    if not captured or captured != binding.get("captured_utc"):
+        raise ValueError("runtime bindings capture identity disagrees with the imported database")
+    if not active or active != ordered:
+        raise ValueError("runtime bindings Config is not the database's exact ordered loaded mod list")
+
+
+def runtime_texpaths(defs, database: Path) -> dict:
+    """Post-patch direct graphicData routes of the explicitly captured ThingDefs; never fall back to unpatched XML."""
+    import sqlite3
+    out = {}
+    with sqlite3.connect(f"file:{database}?mode=ro", uri=True) as con:
+        for name in defs:
+            found = con.execute("select json from defs where def_name=? and def_type='ThingDef'", (name,)).fetchone()
+            if not found:
+                raise ValueError(f"runtime bindings: ThingDef {name} absent from the captured database")
+            fields = json.loads(found[0])["fields"]
+            if fields.get("race"):
+                raise ValueError(f"runtime bindings: {name} is a creature; this mode requires direct ThingDef graphicData")
+            tp = (fields.get("graphicData") or {}).get("texPath")
+            if not tp:
+                raise ValueError(f"runtime bindings: {name} has no captured graphicData.texPath")
+            out[tp] = "body"
+    return out
+
+
+def fresh_resources(row: dict, world, runtime_database: Path | None = None) -> tuple[list, list]:
+    """Re-resolve the cached routes from source XML, or an explicitly selected measured post-patch snapshot."""
     res = list((row.get("art") or {}).get("resources") or [])
     defs = [x for x in dict.fromkeys([row.get("key"), row.get("port"), *(row.get("defNames") or [])]) if x]
-    now = {tp: role for tp, role in src_texpaths(defs, world).items()
+    source = runtime_texpaths(defs, runtime_database) if runtime_database else src_texpaths(defs, world)
+    now = {tp: role for tp, role in source.items()
            if not tp.lower().endswith(("_dessicated", "_desiccated", "_corpse"))}
     if not now:
         return res, []
@@ -127,10 +163,11 @@ def fresh_resources(row: dict, world) -> tuple[list, list]:
     if set(have) == set(now):
         return res, []
     keep = [have[tp] for tp in have if tp in now]
-    add = [{"res": tp, "role": role, "joined_by": "def (src XML at build)", "subjects": defs}
+    origin = "captured post-patch runtime" if runtime_database else "src XML at build"
+    add = [{"res": tp, "role": role, "joined_by": "def (" + origin + ")", "subjects": defs}
            for tp, role in now.items() if tp not in have]
     gone = sorted(set(have) - set(now))
-    note = (f"{row.get('key')}: census texPaths {sorted(have)} are STALE; our defs draw {sorted(now)} (src XML)"
+    note = (f"{row.get('key')}: census texPaths {sorted(have)} are STALE; our defs draw {sorted(now)} ({origin})"
             + (f" — dropped {gone}" if gone else ""))
     return keep + add, [note]
 
@@ -146,7 +183,8 @@ def _git_head() -> str:
         return ""
 
 
-def build_manifest(items: list, sheet_dir: Path, census_rows: list, inputs: dict | None = None) -> dict:
+def build_manifest(items: list, sheet_dir: Path, census_rows: list, inputs: dict | None = None,
+                   runtime_bindings: dict | None = None) -> dict:
     by_key = {r.get("key"): r for r in census_rows or []}
     rows = {}
     for it in items:
@@ -167,7 +205,7 @@ def build_manifest(items: list, sheet_dir: Path, census_rows: list, inputs: dict
         if p.is_file():
             ins[k] = {"path": str(p.relative_to(L.REPO_ROOT)) if p.is_relative_to(L.REPO_ROOT) else str(p),
                       "sha256": _sha_file(p)}
-    return {"schema": SCHEMA, "built": L.now(), "git_head": _git_head(), "rows": rows, "thumbs": thumbs, "inputs": ins}
+    return {"schema": SCHEMA, "built": L.now(), "git_head": _git_head(), "rows": rows, "thumbs": thumbs, "inputs": ins, "runtime_bindings": runtime_bindings}
 
 
 def embed(html: str, manifest: dict) -> str:
@@ -224,9 +262,18 @@ def verify_items(items: list, sheet_dir: Path, ctx: Ctx, manifest: dict | None =
     """{row id: [reasons]} for every STALE row ({} = fresh), plus "_sheet" for sheet-level problems."""
     stale: dict = {}
     mrows = (manifest or {}).get("rows") or {}
+    runtime = (manifest or {}).get("runtime_bindings")
+    runtime_database = Path(runtime["database"]) if runtime else None
 
     def bad(k, why):
         stale.setdefault(k, []).append(why)
+
+    if runtime:
+        try:
+            validate_runtime_bindings(runtime)
+        except Exception as exc:
+            bad("_sheet", f"runtime snapshot identity is invalid: {exc}")
+            return stale
 
     for it in items:
         rid = it.get("id", "?")
@@ -258,7 +305,12 @@ def verify_items(items: list, sheet_dir: Path, ctx: Ctx, manifest: dict | None =
         # 2. every texPath our defs draw is on the row
         defs = (mrows.get(rid) or {}).get("defs") if rid in mrows else \
             [x for x in dict.fromkeys([rid, _desc_def(it)]) if x]
-        want = {tp for tp in src_texpaths(defs or [], ctx.world)
+        try:
+            wanted = runtime_texpaths(defs or [], runtime_database) if runtime_database else src_texpaths(defs or [], ctx.world)
+        except Exception as exc:
+            bad(rid, f"runtime graphic routes cannot be read: {exc}")
+            continue
+        want = {tp for tp in wanted
                 if not tp.lower().endswith(("_dessicated", "_desiccated", "_corpse"))}
         have = {g["res"] for g in graphics if _real(g.get("res"))} | \
             {str(g.get("res"))[6:] for g in graphics if str(g.get("res") or "").startswith("_flip:")}

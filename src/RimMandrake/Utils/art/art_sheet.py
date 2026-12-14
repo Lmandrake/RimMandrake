@@ -99,15 +99,16 @@ def _active(path: Path) -> list[str]:
     return [li.text.strip().lower() for li in root.find("activeMods") if (li.text or "").strip()]
 
 
-def load_order():
+def load_order(config: Path | None = None):
     """packageId(lower) -> load index, plus a fingerprint line. The LIVE ModsConfig.xml when it is the
     owner's real list; when a small test list is swapped in (it decides nothing about what he plays),
     the captured FULL.LATEST list instead — otherwise every one of our mods reads 'not loaded' and no
     column can be IN GAME."""
     act, src = [], None
-    if MODSCONFIG.is_file():
-        act, src = _active(MODSCONFIG), "live ModsConfig.xml"
-    if len(act) < MIN_REAL_LIST and FULL_LIST.is_file():
+    chosen = config or MODSCONFIG
+    if chosen.is_file():
+        act, src = _active(chosen), (f"explicit snapshot Config {chosen}" if config else "live ModsConfig.xml")
+    if config is None and len(act) < MIN_REAL_LIST and FULL_LIST.is_file():
         live_n = len(act)
         act = _active(FULL_LIST)
         src = f"ModsConfig.FULL.LATEST.xml (live list has {live_n} mods — a test list)"
@@ -2999,7 +3000,14 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         if letter_memory else {}
     idx = L.Index()
     slots = L.scan_def_slots()
-    order, fp = load_order()
+    runtime = b.get("runtime_bindings")
+    if runtime:
+        import sheet_freshness as FR
+        FR.validate_runtime_bindings(runtime)
+        import scale_panel
+        if Path(runtime["database"]).resolve() != Path(scale_panel.DB).resolve():
+            raise ValueError("runtime bindings database must match scale_panel: set RM_GAME_USERDATA to the snapshot userdata")
+    order, fp = load_order(Path(runtime["mods_config"]) if runtime else None)
     rows = b["rows"]
     tidy_notes: dict = {}          # row key -> what rationalize_row tidied (shown on that row only)
     # FRESHNESS BY CONSTRUCTION (ART_SHEET_REDESIGN_FRESH_OR_REFUSE): the census is a CACHED location list (census.json was
@@ -3009,7 +3017,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
     import sheet_freshness as FR
     _fw = _world()
     for r in rows:
-        _new, _notes = FR.fresh_resources(r, _fw)
+        _new, _notes = FR.fresh_resources(r, _fw, Path(runtime["database"]) if runtime else None)
         if _notes:
             r.setdefault("art", {})["resources"] = _new
             for n in _notes:
@@ -3734,7 +3742,10 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
                 "subjects_sheet": bool(b.get("subjects")),
                 "ground": GROUND_LOG.get(biome)}
     _html = FR.embed(_fill_template(cfg, ordered, render, cfg["title"]),
-                     FR.build_manifest(ordered, out_html.parent, rows, {"textures_manifest": b["textures_manifest"]} if b.get("textures_manifest") else {}))
+                     FR.build_manifest(ordered, out_html.parent, rows,
+                                       ({"textures_manifest": b["textures_manifest"]} if b.get("textures_manifest") else {})
+                                       | ({"runtime_database": runtime["database"], "runtime_mods_config": runtime["mods_config"]} if runtime else {}),
+                                       runtime_bindings=runtime))
     try:
         gate_checks = SG.enforce(_html, gate_ctx, out_html, allow_failing)
     finally:
