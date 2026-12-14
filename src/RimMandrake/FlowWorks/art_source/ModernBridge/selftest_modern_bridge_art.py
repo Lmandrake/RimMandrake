@@ -7,8 +7,8 @@ Pins:
   - repaint() takes the red and the blue fixture and every installed Modern bridge piece to a pass, never touches alpha, and is
     idempotent (a second pass moves under 1% of opaque pixels), so geometry fitted to the art cannot move;
   - wood, concrete and silver are left alone (a grey and a wood fixture come back unchanged);
-  - the installed set (installed 2026-11-05 on the owner's item words) is REPORTED by default and HARD-CHECKED with
-    MODERN_BRIDGE_INSTALLED=1: every piece AND deck atlas out of pipe red/blue, no pink red-highlight residue over 1%,
+  - every installed piece passes the pipe-colour check by default;
+  - MODERN_BRIDGE_INSTALLED=1 also checks deck atlases for pipe colour, every piece and atlas for pink residue under 1%,
     the three FLAG polish rows of modern_bridge_sheet_2026-10-24 fixed by measurement (gate and tower carry the darker
     blue-grey accent; the leaf's long edge has accent rails that contrast with its core; the wreck has rust), and every
     installed picture judged ACCEPT by the art-eval pipeline (run ART_RUN's decisions.jsonl names its sha)."""
@@ -106,16 +106,20 @@ def main():
         out, _ = MB.repaint(im, name)
         if not MB.is_bridge_coloured(out):
             fails.append(f"repaint leaves the {name} fixture pipe-coloured {MB.plumbing_colour(out)}")
+    gate = fixture((200, 80, 32))
+    out, _ = MB.repaint(gate, f"{MB.DRAW}/RM_DrawbridgeGate_Closed_Modern_south.png")
+    if not MB.is_bridge_coloured(out):
+        fails.append(f"repaint leaves the Modern gate fixture pipe-coloured {MB.plumbing_colour(out)}")
     for name, im in (("grey", grey), ("wood", wood)):
         out, _ = MB.repaint(im, name)
         d = np.abs(np.asarray(out, int) - np.asarray(im, int)).max()
         if d > 2:
             fails.append(f"repaint moved the {name} fixture (max diff {d})")
 
+    check_installed = os.environ.get("MODERN_BRIDGE_INSTALLED") == "1"
     rels = MB.pieces()
     if len(rels) < 30:
         fails.append(f"only {len(rels)} Modern bridge pieces found (expected the 41-piece set): path drift?")
-    still_red = []
     for rel in rels:
         im = Image.open(MB.TEX / rel).convert("RGBA")
         out, _ = MB.repaint(im, rel)
@@ -128,12 +132,10 @@ def main():
         moved = (np.abs(np.asarray(again, int) - np.asarray(out, int))[..., :3].max(-1) > 2) & op
         if moved.sum() > 0.01 * op.sum():   # half-weighted edge pixels may move (<1%); a wood field may not (was 25% at 16..34 deg)
             fails.append(f"{rel}: repaint not idempotent ({int(moved.sum())}/{int(op.sum())} opaque px move on a 2nd pass)")
-        if not MB.is_bridge_coloured(im):
-            still_red.append(rel)
-    if os.environ.get("MODERN_BRIDGE_INSTALLED") == "1":
+        if not check_installed and not MB.is_bridge_coloured(im):
+            fails.append(f"installed {rel} pipe-coloured {MB.plumbing_colour(im)}")
+    if check_installed:
         fails += installed_checks()
-    elif still_red:
-        print("REPORT", f"installed Modern bridge pieces still pipe-coloured: {len(still_red)}/{len(rels)}")
     for f in fails:
         print("FAIL", f)
     print("ALL OK" if not fails else f"{len(fails)} FAIL")

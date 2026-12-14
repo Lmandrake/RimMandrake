@@ -9,7 +9,7 @@ hue and value with its saturation clamped to that blue-grey (clamp_blue).
 
 A recolour, as art_source/ModernStyle/waterworks_blue.py: only colour moves, alpha is copied byte for byte, so every piece
 keeps the geometry the deck atlases, drawbridge leaf math and anchor seats were fitted to. Per pixel a red weight (waterworks_blue's, with a
-narrower hue band that spares wood) blends the original with
+narrower hue band that spares wood, plus a gate-only override for saturated pipe red) blends the original with
   hue  STEEL_H, sat STEEL_S (almost neutral: paint, not a colour statement),
   val  VAL_0 + VAL_K * v (a mid grey below the concrete, so the frame still reads against the deck),
 then a low-frequency grime field. Non-red pixels are untouched, so a second pass moves under 1% of pixels (half-weighted edges)
@@ -83,13 +83,21 @@ def atlas_jobs(tex=TEX):
     return out
 
 
-def red_weight(rgb):
+def pipe_red(dist, saturation, value):
+    return (dist < RED_DEG) & (saturation > RED_SAT) & (value > VAL_MIN)
+
+
+def red_weight(rgb, steel_gate=False):
     """Per-pixel weight in [0, 1]: how much a pixel is the bridge red (waterworks_blue.red_weight with the narrower band)."""
     mx, mn = rgb.max(-1), rgb.min(-1)
     s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
     h = WB._hue(rgb, mx, mn)
     dist = np.minimum(h, 1.0 - h)
-    return (1.0 - WB._ramp(dist, RED_CORE, RED_EDGE)) * WB._ramp(s, RSAT_LO, RSAT_HI)
+    weight = (1.0 - WB._ramp(dist, RED_CORE, RED_EDGE)) * WB._ramp(s, RSAT_LO, RSAT_HI)
+    if steel_gate:
+        # Gates have no timber to protect in the orange-red edge of the detector band.
+        weight[pipe_red(dist * 360, s, mx)] = 1.0
+    return weight
 
 
 def clamp_blue(rgb):
@@ -110,7 +118,7 @@ def repaint(im, name):
     """Return (RGBA image, info). `name` seeds the grime (use the relative path) so output is reproducible."""
     src = np.asarray(im.convert("RGBA"))
     rgb = src[..., :3].astype(float) / 255.0
-    w = red_weight(rgb)
+    w = red_weight(rgb, steel_gate=Path(name).name.startswith("RM_DrawbridgeGate_"))
     mx = rgb.max(-1)
     rng = np.random.default_rng(zlib.crc32(name.encode()))
     scale = max(src.shape[:2]) / 256.0
@@ -138,7 +146,7 @@ def plumbing_colour(im, alpha_min=128):
     s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
     deg = WB._hue(rgb, mx, mn) * 360
     lit = (mx > VAL_MIN) & op
-    red = lit & (s > RED_SAT) & (np.minimum(deg, 360 - deg) < RED_DEG)
+    red = op & pipe_red(np.minimum(deg, 360 - deg), s, mx)
     blue = lit & (s > BLUE_SAT) & (deg >= BLUE_LO) & (deg <= BLUE_HI)
     n = float(op.sum())
     return float(red.sum()) / n, float(blue.sum()) / n
