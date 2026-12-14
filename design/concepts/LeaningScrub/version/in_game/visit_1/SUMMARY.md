@@ -202,3 +202,50 @@ Rehearsal 50 ended INCOMPLETE with seven faults, all classed HARNESS or SITE (no
 - vine_rooms: the idle check before Begin also demanded completeness, so a Failure that an earlier capture left on the map refused it. Fixed, and the refusal now names failure and errors.
 - null_before_save "new thing: 2:RUT_WickingWrap191199": the staged growth worker Human191198 took off its wrap. Fixed: the worker's apparel is locked at staging.
 Each fix was red on HEAD before it went green. Next: publish, redeploy, rehearsal 51.
+
+## Progress 00:20
+
+Redeployed 3010e481aa on Steve1 (gen 3555). Rehearsal 51 started 00:19. Ledger writes come from a scratch clone during the run.
+
+## Progress 00:35
+
+Rehearsal 51 first try (00:19) answered NO_GAME: a FlowWorks testq filler job took Steve1 during the 4-minute release (00:13), stopped it gracefully, deployed 3 FlowWorks files from a03aa598a3 and left the game down. A second game-repair put the deploy back (FlowWorks bytes match this clone) and `game_instance.py launch Steve1` started the game. Rehearsal 51b started 00:27.
+
+## Progress 00:46
+
+Rehearsal 51b running (loading and staging the range). Found the cause of the RUNNER close: the testq worker took the guard without naming its job's mod, so the keep for LeaningScrub never refused it. Fixed test-first (worker passes for_mod; selftest_steve_worker red then green); it lands after the last visit-row.
+
+## Progress 00:55
+
+Rehearsal 51b staging (game log current).
+
+## Progress 01:15
+
+Rehearsal 51b still staging/reading (started 00:27). Bridge take renewed 00:56 (gen 3555 kept).
+
+## Progress 01:24
+
+Rehearsal 51b reading scenes. The Sweetline families again stopped at once (worst=None); the reason comes with the record.
+
+## Progress 01:41
+
+Rehearsal 51b past the Sweetline families; reading the next scenes.
+
+## Progress 01:49
+
+Rehearsal 51b still reading (fire/persistence scenes).
+
+## Progress 02:06
+
+Rehearsal 51b still reading (game log current).
+
+## Progress 02:15
+
+Rehearsal 51b still reading. Fresh read of 137066f183 started from the scratch clone.
+
+## Progress 02:23
+
+Rehearsal 51b still reading.
+- 02:33 r51b still running: ecology families all worst=None (shokka..crust); bridge lock ours since 00:16, holder alive; note f3e57f8e22.
+- 02:59 r51b past ecology roll (all ecology worst=None); waiting for the record to name the cause.
+- 03:14 r51b INCOMPLETE. Causes: (HARNESS) deploy shipped src .pytest_cache, so the judge payload read refused 6 of 7 scenes; (SITE) vine_rooms staged before Sweetline/fire/payload/ecology stages, whose reloads drop the session hold, so the saved range held 2 armed residents downed by their own vines and a woken young Sleeper (vine read: 'original contact identity absent'). Batch fix: deploy_def_guard excludes .pytest_cache/.mypy_cache; vine_rooms stages last; payload refusal names files; RUNNER worker passes for_mod. All red first, then green.

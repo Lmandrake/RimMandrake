@@ -78,6 +78,8 @@ def main():
         os.remove(os.path.join(dep, "Defs", "A.xml"))
         r = read()
         ok("different file list" in str(r), "a missing file no hold names still refuses (%s)" % r)
+        # the refusal names the file, so nobody diffs the payload by hand (rehearsal 51b: an unnamed .pytest_cache)
+        ok("missing: Defs/A.xml" in str(r), "the refusal names the missing file (%s)" % r)
         put(dep, "Defs/A.xml", "<Defs>changed</Defs>")
         r = read()
         ok("differs from" in str(r), "a deployed file that differs from the commit still refuses (%s)" % r)

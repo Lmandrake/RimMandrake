@@ -78,7 +78,8 @@ def def_type(tag):
 # copy raised false DUP/VANISHED refusals (DEPLOY_GUARD_FIX_EXCLUDE_DIR_MISMATCH).
 # It lives here, not in deploy_custom_mods, because that module imports game_paths.
 DEPLOY_EXCLUDE_DIRS = frozenset({"Source", "__pycache__", ".git", "art_candidates",
-                                 "art_source", "_artsrc", "obj", "bin", ".vs"})
+                                 "art_source", "_artsrc", "obj", "bin", ".vs",
+                                 ".pytest_cache", ".mypy_cache"})   # tool caches: never payload (selftest_deploy_exclude_dirs_shared)
 
 
 # Folders of a mod that never hold a def file: the guard reads XML under <load root>/Defs/ only. A load root is

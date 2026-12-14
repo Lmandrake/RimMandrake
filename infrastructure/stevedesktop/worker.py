@@ -2221,7 +2221,9 @@ class Attempt:
             import host_guard
             if os.environ.get("TESTQ_TEST_BEFORE_ACQUIRE"):     # selftest seam: a driver arriving in the race gap
                 subprocess.run(os.environ["TESTQ_TEST_BEFORE_ACQUIRE"], shell=True, check=False)
-            with host_guard.held(SEAT, "testq " + self.aid):
+            # The job names its mod: a game that a deploy kept for another mod's visit refuses the job (Steve1,
+            # 2026-12-14: a FlowWorks filler took the game kept for LeaningScrub's visit, stopped it and left it down).
+            with host_guard.held(SEAT, "testq " + self.aid, for_mod=self.job.get("mod")):
                 self.say("guard held; runner %s" % self.res["runner_sha"])
                 tier = S.is_proofs(self.job) or S.is_checks(self.job)
                 run = self.run_checks if S.is_checks(self.job) else self.run_proofs if tier else self.run_modcheck

@@ -933,4 +933,14 @@ class NativeContact(unittest.TestCase):
         self.assertEqual(V.band(2.4,None,None,True),'free')
 
 
+class RangeStagingOrder(unittest.TestCase):
+    """The vine rooms stand their cast on armed vines. A later stage that reloads drops the bridge session, which puts the
+    shipped vine settings back while that stage ticks every map: rehearsal 51b (Steve1, 2026-12-14) saved the range
+    with two armed residents downed by their own vines and a young Sleeper woken, so every restore read SITE and the
+    vine read could not find its contact plant. No stage may run after the vine rooms are staged."""
+    def test_vine_rooms_is_staged_last(self):
+        spec=json.loads((Path(__file__).resolve().parents[3]/'design/concepts/LeaningScrub/version/range.json').read_text())
+        self.assertEqual(spec['scenes'][-1]['name'],'vine_rooms')
+
+
 if __name__=='__main__':unittest.main()

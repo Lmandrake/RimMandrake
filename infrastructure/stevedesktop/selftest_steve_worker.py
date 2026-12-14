@@ -166,7 +166,7 @@ def main():
         import control as C
         base_cdb = os.path.join(tmp, "base_control.db")
         C.init(base_cdb)
-        env = {k: v for k, v in os.environ.items() if k not in ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "AGENT_SEAT")}   # SteveDesktop's worker has no seat env
+        env = {k: v for k, v in os.environ.items() if k not in ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "AGENT_SEAT", "RM_CONTROL_MOD")}   # SteveDesktop's worker has no seat or mod env
         env.update(TESTQ_HOME=home, TESTQ_SHEET_DIR=sheets, TESTQ_MODS_DIR=mods, TESTQ_SKIP_PULL="1",
                    TESTQ_NO_SYSTEMD="1", TESTQ_CMD_DEPLOY="true", TESTQ_CMD_LOAD="true", TESTQ_CMD_DOWN="true",
                    TESTQ_CMD_PROBE="true", TESTQ_PROBE_GAP_S="0", TESTQ_CMD_COMPOSE="true",  # the kept game answers unless a case says not
@@ -217,6 +217,18 @@ def main():
                   and (("game stopped so the next job cold-starts" in (res.get("note") or "")) == want),
                   "a-spoiled-kept-game-goes-down-before-the-next-job: %s -> %s: %s" % (mode, "down" if want else "kept", (res.get("note") or "")[-120:]))
             w(["ack", "--attempt", o.get("attempt", "x")])
+        # 0b. a-game-kept-for-another-mods-visit-refuses-the-job: Steve1, 2026-12-14, a FlowWorks filler job took the game
+        # a deploy had kept for LeaningScrub's visit, stopped it and left it down (the worker's take named no mod)
+        import driver_lock as DL
+        DL.reserve(lock, "OtherMod", "a deploy kept this game for OtherMod's visit")
+        down = os.path.join(tmp, "kept_game_down")
+        rc, o = w(["start"], job(), TESTQ_CMD_DOWN="echo down >> %s" % down)
+        res = wait_result(o.get("attempt", "x"))
+        check(res.get("outcome") == "REFUSED" and res.get("cause") == "GUARD_HELD" and not os.path.exists(down)
+              and "OtherMod" in (res.get("note") or ""),
+              "a-game-kept-for-another-mods-visit-refuses-the-job: %s %s: %s" % (res.get("outcome"), res.get("cause"), (res.get("note") or "")[-160:]))
+        w(["ack", "--attempt", o.get("attempt", "x")])
+        DL.unreserve(lock)
         # 1. a clean attempt
         j = job()
         rc, o = w(["start"], j)

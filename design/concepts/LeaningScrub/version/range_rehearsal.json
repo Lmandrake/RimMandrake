@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "mod": "LeaningScrub",
-  "fingerprint": "6b874e7da26f2a9b80fcb57435be795a1faa176646aa1af58ba05305b1570610",
+  "fingerprint": "290e20968dcc734e1e71c88537be234ee8eee132f929f2f37490e628f0e4c459",
   "state": "INCOMPLETE",
-  "at": 1797225956.3061879,
-  "written": 1797234058.7059314,
+  "at": 1797237012.5749097,
+  "written": 1797246061.9494472,
   "game": "Steve1",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1",
   "rehearsal_speed": "Normal",
-  "why": "null_before_save: null_before_save SITE fault: SITE: new thing: 2:RUT_WickingWrap191199; weather_plain: Refused: the deployed payload has a different file list from f217c61d4013cc4895d8c2617476159021ec2107; deploy and load that commit; missing readings ['gale_drawing', 'gale_dust', 'gale_exposure', 'gale_raid_weight', 'lean_heading', 'plant_lean', 'raid_weight', 'scent', 'upwind_scent', 'weather_calendar', 'wind_audio', 'wind_plain', 'wind_sound', 'wind_vaporator']; unread []; home_routes_expedition: ValueError: capture start refused: FAIL use pawnThingId,positiveDeclaredFrameCount; missing readings ['creep', 'dependable_home_routes', 'gale_turbines', 'home_routes', 'island_land', 'ordered_crossing_policy', 'ordered_travel', 'vine_creep', 'vine_growth_exemption', 'vine_islands', 'walking', 'working_wind']; unread []; vine_rooms: Unmeasured: native vine event stream incomplete; missing readings ['crown', 'crown_mob', 'dripping', 'dripping_harvest', 'hoard', 'hollow', 'hollow_passage', 'lure', 'quench', 'rearing', 'shedding', 'strangler', 'sworn', 'twitcher', 'vine_contact', 'vine_hazard', 'weeper']; unread []; sweetline_economy: missing readings []; unread ['sweetline_landmark', 'sweetline_canopy', 'sweetline_shed', 'sweetline_scratching', 'sweetline_felt_bank', 'felt_comfort', 'sweetline_visits', 'sweetline_scratching_healing', 'tree_landmark', 'tree_shed', 'tree_scratch', 'tree_healing', 'tree_bank', 'tree_traces']; fire_accountability: Refused: the deployed payload has a different file list from b054773fb654f68dd640b0c71412a7cd7e4fe00d; deploy and load that commit; missing readings ['calling_pyre', 'downwind_fire', 'fire_bias', 'fire_maker_witness_trail', 'fire_stamping', 'maker', 'stamping']; unread []; loaded_colony: Refused: the deployed payload has a different file list from b054773fb654f68dd640b0c71412a7cd7e4fe00d; deploy and load that commit; missing readings ['acoustic_payload', 'bark_wardens_removed', 'biome_cast', 'cane_fuel', 'colony_walk', 'cuts', 'dead_cane_fuel', 'dependable_home_routes', 'farmer_camps_removed', 'gale_turbines', 'native_cast', 'ordered_crossing_policy', 'premium_dead_cane', 'proximity_hatch', 'ruin_injections', 'save_aliases', 'scavenger_camps', 'settings', 'smother_claim', 'smother_craft', 'sweetline_felt_bank']; unread []; runway_ecology: Refused: the deployed payload has a different file list from 91d9452a2c1011b671f20da7982481e6b5b39fa6; deploy and load that commit; missing readings ['arm_food', 'arm_regrowth', 'bloom', 'concealment', 'cruststar', 'cruststar_grazing_ecology', 'fuzzviper', 'fuzzviper_ambush', 'lee_reveal', 'pillowmoss', 'pillowmoss_wet_spot', 'ribbon_route', 'ribbonwhip_canopy_route', 'ribbonwhip_wind_concealment', 'ripple', 'rollbug', 'rollbug_carrion', 'runway_bloom', 'shirrel_flight', 'shirrel_flight_art', 'shirrel_glide', 'shokka', 'shokka_ambush', 'sleeper', 'smother_claim', 'smother_craft', 'stall_freeze', 'stall_hunter', 'stall_predation', 'stall_wait', 'surrik', 'surrik_crustswim', 'tanglefuzz', 'tanglefuzz_den_ecology', 'thornhold_den', 'thornhold_den_stand', 'thornhold_quill', 'thornhold_quills', 'vissler_arm_food', 'vissler_finite_arm_regrowth', 'windbreak_lee']; unread []",
+  "why": "restore: restore SITE fault: SITE: before downed: ['3:Human355820']; after downed: ['3:Human355820']; weather_plain: restore SITE fault: SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']; weather_plain: Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit; missing readings ['gale_drawing', 'gale_dust', 'gale_exposure', 'gale_raid_weight', 'lean_heading', 'plant_lean', 'raid_weight', 'scent', 'upwind_scent', 'weather_calendar', 'wind_audio', 'wind_plain', 'wind_sound', 'wind_vaporator']; unread []; home_routes_expedition: restore SITE fault: SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']; home_routes_expedition: Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit; missing readings ['creep', 'dependable_home_routes', 'gale_turbines', 'home_routes', 'island_land', 'ordered_crossing_policy', 'ordered_travel', 'vine_creep', 'vine_growth_exemption', 'vine_islands', 'walking', 'working_wind']; unread []; vine_rooms: restore SITE fault: SITE: before downed: ['3:Human349845']; after downed: ['3:Human349845']; vine_rooms: Unmeasured: native vine event stream incomplete: failure=original contact identity absent: RM_SleeperVenomvine355604; errors=[]; missing readings ['crown', 'crown_mob', 'dripping', 'dripping_harvest', 'hoard', 'hollow', 'hollow_passage', 'lure', 'quench', 'rearing', 'shedding', 'strangler', 'sworn', 'twitcher', 'vine_contact', 'vine_hazard', 'weeper']; unread []; sweetline_economy: restore SITE fault: SITE: before downed: ['3:Human349845']; after downed: ['3:Human349845']; sweetline_economy: missing readings []; unread ['sweetline_landmark', 'sweetline_canopy', 'sweetline_shed', 'sweetline_scratching', 'sweetline_felt_bank', 'felt_comfort', 'sweetline_visits', 'sweetline_scratching_healing', 'tree_landmark', 'tree_shed', 'tree_scratch', 'tree_healing', 'tree_bank', 'tree_traces']; fire_accountability: restore SITE fault: SITE: before downed: ['3:Human355820']; after downed: ['3:Human355820']; fire_accountability: Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit; missing readings ['calling_pyre', 'downwind_fire', 'fire_bias', 'fire_maker_witness_trail', 'fire_stamping', 'maker', 'stamping']; unread []; loaded_colony: restore SITE fault: SITE: before downed: ['3:Human349845']; after downed: ['3:Human349845']; loaded_colony: Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit; missing readings ['acoustic_payload', 'bark_wardens_removed', 'biome_cast', 'cane_fuel', 'colony_walk', 'cuts', 'dead_cane_fuel', 'dependable_home_routes', 'farmer_camps_removed', 'gale_turbines', 'native_cast', 'ordered_crossing_policy', 'premium_dead_cane', 'proximity_hatch', 'ruin_injections', 'save_aliases', 'scavenger_camps', 'settings', 'smother_claim', 'smother_craft', 'sweetline_felt_bank']; unread []; runway_ecology: restore SITE fault: SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']; runway_ecology: Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit; missing readings ['arm_food', 'arm_regrowth', 'bloom', 'concealment', 'cruststar', 'cruststar_grazing_ecology', 'fuzzviper', 'fuzzviper_ambush', 'lee_reveal', 'pillowmoss', 'pillowmoss_wet_spot', 'ribbon_route', 'ribbonwhip_canopy_route', 'ribbonwhip_wind_concealment', 'ripple', 'rollbug', 'rollbug_carrion', 'runway_bloom', 'shirrel_flight', 'shirrel_flight_art', 'shirrel_glide', 'shokka', 'shokka_ambush', 'sleeper', 'smother_claim', 'smother_craft', 'stall_freeze', 'stall_hunter', 'stall_predation', 'stall_wait', 'surrik', 'surrik_crustswim', 'tanglefuzz', 'tanglefuzz_den_ecology', 'thornhold_den', 'thornhold_den_stand', 'thornhold_quill', 'thornhold_quills', 'vissler_arm_food', 'vissler_finite_arm_regrowth', 'windbreak_lee']; unread []; restore: restore SITE fault: SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']",
   "time_scope": "global",
   "fault_list": [
     {
       "id": 1,
-      "phase": "null_before_save",
+      "phase": "restore",
       "scene": null,
-      "why": "SITE: new thing: 2:RUT_WickingWrap191199",
+      "why": "SITE: before downed: ['3:Human355820']; after downed: ['3:Human355820']",
       "class": "SITE",
       "class_basis": "named",
       "independent": true,
@@ -25,61 +25,169 @@
       "id": 2,
       "phase": "read",
       "scene": "weather_plain",
-      "why": "Refused: the deployed payload has a different file list from f217c61d4013cc4895d8c2617476159021ec2107; deploy and load that commit",
+      "why": "Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit",
       "class": "HARNESS",
       "class_basis": "default",
-      "independent": true,
-      "after": []
+      "independent": false,
+      "after": [
+        1
+      ]
     },
     {
       "id": 3,
-      "phase": "read",
-      "scene": "home_routes_expedition",
-      "why": "ValueError: capture start refused: FAIL use pawnThingId,positiveDeclaredFrameCount",
-      "class": "HARNESS",
-      "class_basis": "default",
-      "independent": true,
-      "after": []
+      "phase": "restore",
+      "scene": "weather_plain",
+      "why": "SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        1
+      ]
     },
     {
       "id": 4,
       "phase": "read",
-      "scene": "vine_rooms",
-      "why": "Unmeasured: native vine event stream incomplete",
+      "scene": "home_routes_expedition",
+      "why": "Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit",
       "class": "HARNESS",
       "class_basis": "default",
-      "independent": true,
-      "after": []
+      "independent": false,
+      "after": [
+        3
+      ]
     },
     {
       "id": 5,
-      "phase": "read",
-      "scene": "fire_accountability",
-      "why": "Refused: the deployed payload has a different file list from b054773fb654f68dd640b0c71412a7cd7e4fe00d; deploy and load that commit",
-      "class": "HARNESS",
-      "class_basis": "default",
-      "independent": true,
-      "after": []
+      "phase": "restore",
+      "scene": "home_routes_expedition",
+      "why": "SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        3
+      ]
     },
     {
       "id": 6,
       "phase": "read",
-      "scene": "loaded_colony",
-      "why": "Refused: the deployed payload has a different file list from b054773fb654f68dd640b0c71412a7cd7e4fe00d; deploy and load that commit",
+      "scene": "vine_rooms",
+      "why": "Unmeasured: native vine event stream incomplete: failure=original contact identity absent: RM_SleeperVenomvine355604; errors=[]",
       "class": "HARNESS",
       "class_basis": "default",
-      "independent": true,
-      "after": []
+      "independent": false,
+      "after": [
+        5
+      ]
     },
     {
       "id": 7,
+      "phase": "restore",
+      "scene": "vine_rooms",
+      "why": "SITE: before downed: ['3:Human349845']; after downed: ['3:Human349845']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        5
+      ]
+    },
+    {
+      "id": 8,
+      "phase": "restore",
+      "scene": "sweetline_economy",
+      "why": "SITE: before downed: ['3:Human349845']; after downed: ['3:Human349845']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        7
+      ]
+    },
+    {
+      "id": 9,
       "phase": "read",
-      "scene": "runway_ecology",
-      "why": "Refused: the deployed payload has a different file list from 91d9452a2c1011b671f20da7982481e6b5b39fa6; deploy and load that commit",
+      "scene": "fire_accountability",
+      "why": "Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit",
       "class": "HARNESS",
       "class_basis": "default",
-      "independent": true,
-      "after": []
+      "independent": false,
+      "after": [
+        8
+      ]
+    },
+    {
+      "id": 10,
+      "phase": "restore",
+      "scene": "fire_accountability",
+      "why": "SITE: before downed: ['3:Human355820']; after downed: ['3:Human355820']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        8
+      ]
+    },
+    {
+      "id": 11,
+      "phase": "read",
+      "scene": "loaded_colony",
+      "why": "Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        10
+      ]
+    },
+    {
+      "id": 12,
+      "phase": "restore",
+      "scene": "loaded_colony",
+      "why": "SITE: before downed: ['3:Human349845']; after downed: ['3:Human349845']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        10
+      ]
+    },
+    {
+      "id": 13,
+      "phase": "read",
+      "scene": "runway_ecology",
+      "why": "Refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        12
+      ]
+    },
+    {
+      "id": 14,
+      "phase": "restore",
+      "scene": "runway_ecology",
+      "why": "SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        12
+      ]
+    },
+    {
+      "id": 15,
+      "phase": "restore",
+      "scene": null,
+      "why": "SITE: before downed: ['3:Human349845', '3:Human355820']; after downed: ['3:Human349845', '3:Human355820']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        14
+      ]
     }
   ],
   "stopped": null,
@@ -89,8 +197,8 @@
   "saved": {
     "save": "RM_Range_LeaningScrub",
     "confirmed": true,
-    "sha256": "4076d6b767e2d0d76ec5c451fdce7b0cd1f014231a19874ca711d31e48032576",
-    "defs": "8d778e1d3b10e643a6339df6ff92ea59723ad403f2e5a0a35fd5088c6ed6a90e",
+    "sha256": "a58d14e0b38de53d61b824db66cb00efd27b88e92f9605aa7a29960553c563d0",
+    "defs": "d84d01342f6980a3ada3a2d1f93db40eaad118bde2eb7f7a0af707a662984626",
     "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_LeaningScrub.rws",
     "maps": {
       "weather_plain": {
@@ -366,7 +474,7 @@
     }
   },
   "null_before_save": {
-    "state": "SITE",
+    "state": "PASS",
     "map_ids": {
       "weather_plain": 1,
       "home_routes_expedition": 2,
@@ -395,7 +503,7 @@
     }
   },
   "null_before_first_scene": {
-    "state": "PASS",
+    "state": "SITE",
     "map_ids": {
       "weather_plain": 1,
       "home_routes_expedition": 2,
@@ -424,7 +532,7 @@
     }
   },
   "null_after_final_load": {
-    "state": "PASS",
+    "state": "SITE",
     "map_ids": {
       "weather_plain": 1,
       "home_routes_expedition": 2,
@@ -454,9 +562,9 @@
   },
   "scenes": {
     "weather_plain": {
-      "wall_seconds": 129.51718009599426,
+      "wall_seconds": 137.4778551509953,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,
@@ -487,9 +595,9 @@
       "readings": {}
     },
     "home_routes_expedition": {
-      "wall_seconds": 362.13528187799966,
+      "wall_seconds": 436.27351775400166,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,
@@ -520,9 +628,9 @@
       "readings": {}
     },
     "vine_rooms": {
-      "wall_seconds": 333.4889234419825,
+      "wall_seconds": 352.4555170990061,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,
@@ -553,9 +661,9 @@
       "readings": {}
     },
     "sweetline_economy": {
-      "wall_seconds": 1167.0886970310094,
+      "wall_seconds": 1607.5847159680125,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,
@@ -586,66 +694,66 @@
       "readings": {
         "sweetline_landmark": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "sweetline_canopy": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "sweetline_shed": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "sweetline_scratching": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "sweetline_felt_bank": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "felt_comfort": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "sweetline_visits": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "sweetline_scratching_healing": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "tree_landmark": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "tree_shed": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "tree_scratch": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "tree_healing": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "tree_bank": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         },
         "tree_traces": {
           "value": "UNMEASURED",
-          "evidence": "{'native': {'why': \"Steve1 has no instance folder: it is Steam's install, in its usual place\", 'worst': None, 'limit': 0, 'cases': 0, 'original_map': 4, 'unfinished_capture': {'common': {'schema': 1, "
+          "evidence": "{'native': {'why': 'loaded identity refused: the deployed payload has a different file list from 3010e481aa946ad23c1ad737cb4d6aee3f6a0369; deploy and load that commit', 'worst': None, 'limit': 0, 'cas"
         }
       }
     },
     "fire_accountability": {
-      "wall_seconds": 241.3970617360028,
+      "wall_seconds": 238.0877562250098,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,
@@ -676,9 +784,9 @@
       "readings": {}
     },
     "loaded_colony": {
-      "wall_seconds": 2306.899359509989,
+      "wall_seconds": 2002.6723898249911,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,
@@ -709,9 +817,9 @@
       "readings": {}
     },
     "runway_ecology": {
-      "wall_seconds": 1636.3563751399925,
+      "wall_seconds": 2427.747043566007,
       "null_after_load": {
-        "state": "PASS",
+        "state": "SITE",
         "map_ids": {
           "weather_plain": 1,
           "home_routes_expedition": 2,

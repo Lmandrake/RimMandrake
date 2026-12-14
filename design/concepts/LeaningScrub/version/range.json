@@ -164,47 +164,6 @@
       "allow_map_edge": true
     },
     {
-      "name": "vine_rooms",
-      "map": "vine_rooms",
-      "size": [
-        224,
-        224
-      ],
-      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
-      "disturbs": [
-        "weather",
-        "wind",
-        "time",
-        "fire"
-      ],
-      "interferers": [
-        "hostile",
-        "downed",
-        "error"
-      ],
-      "reads_needs": true,
-      "bars": [
-        "vine_hazard",
-        "dripping_harvest",
-        "twitcher",
-        "hollow_passage",
-        "crown_mob",
-        "rearing",
-        "hoard",
-        "quench",
-        "sworn",
-        "shedding",
-        "strangler",
-        "weeper",
-        "lure",
-        "vine_contact",
-        "dripping",
-        "hollow",
-        "crown"
-      ],
-      "allow_map_edge": true
-    },
-    {
       "name": "sweetline_economy",
       "map": "sweetline_economy",
       "size": [
@@ -375,6 +334,47 @@
         "smother_craft",
         "smother_claim"
       ]
+    },
+    {
+      "name": "vine_rooms",
+      "map": "vine_rooms",
+      "size": [
+        224,
+        224
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "weather",
+        "wind",
+        "time",
+        "fire"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "vine_hazard",
+        "dripping_harvest",
+        "twitcher",
+        "hollow_passage",
+        "crown_mob",
+        "rearing",
+        "hoard",
+        "quench",
+        "sworn",
+        "shedding",
+        "strangler",
+        "weeper",
+        "lure",
+        "vine_contact",
+        "dripping",
+        "hollow",
+        "crown"
+      ],
+      "allow_map_edge": true
     }
   ],
   "preparation": {
@@ -388,67 +388,67 @@
       "type": "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
       "field": "contactVenomEnabled",
       "value": "False",
-      "why": "The vine_rooms cast stands on its own vines between staging and reading; each vine reader sets its own regime (rehearsal 47 attempt 6, Steve1 2026-12-13: one venom pass at tick 27360 downed a resident and killed two immune residents in the hold)."
+      "why": "The vine_rooms cast stands on its own vines between staging and reading; each vine reader sets its own regime (rehearsal 47 attempt 6, Steve1 2026-12-13: one venom pass at tick 27360 downed a resident and killed two immune residents in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "twitcherLashEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "sleeperEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "rearingEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "crownMobEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "stranglerEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "weeperEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "lureEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "venomvineCreepEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "walkingEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     },
     {
       "type": "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
       "field": "sheddingEnabled",
       "value": "False",
-      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold)."
+      "why": "A vine form acts on the staged vine rooms and on the generated maps between scenes; the vine readers enable each form themselves (rehearsal 47 attempt 6: lash kills, sleepers woke, lure fruit and venom pools appeared in the hold). The vine_rooms scene stages last: a later stage that reloads drops the session, which puts the shipped values back (rehearsal 51b, Steve1 2026-12-14)."
     }
   ],
   "churn": [

@@ -5162,9 +5162,15 @@ def deployed_commit(root, mod, commit, folder, started, *, expected_folder=None,
     try:
         for label, top, expected, keep in parts:
             files = [(rel, path) for rel, path in BM._files(top) if D.shippable(rel) and keep(rel) and unheld(top, rel)]
-            if set(expected) != {rel for rel, _ in files}:
-                raise Refused("the deployed payload%s has a different file list from %s; deploy and load that commit"
-                              % (" of " + label.rstrip("/") if label else "", commit))
+            deployed_rels = {rel for rel, _ in files}
+            if set(expected) != deployed_rels:
+                def named(rels):            # the first few names, so the refusal says which files differ
+                    rels = sorted(rels)
+                    return ", ".join(rels[:5]) + (" and %d more" % (len(rels) - 5) if len(rels) > 5 else "") or "none"
+                raise Refused("the deployed payload%s has a different file list from %s (missing: %s; extra: %s); "
+                              "deploy and load that commit"
+                              % (" of " + label.rstrip("/") if label else "", commit,
+                                 named(set(expected) - deployed_rels), named(deployed_rels - set(expected))))
             dirs = {top}
             for rel, path in files:
                 parent = os.path.dirname(path)

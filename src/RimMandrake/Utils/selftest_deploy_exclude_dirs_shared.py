@@ -28,7 +28,9 @@ def check(name, ok, detail=""):
 
 def main():
     check("one set: deploy EXCLUDE_DIRS is the guard's set", D.EXCLUDE_DIRS is G.DEPLOY_EXCLUDE_DIRS)
-    for d in ("art_candidates", "art_source", "_artsrc", ".vs", "Source", "obj", "bin"):
+    # .pytest_cache: a selftest run left it in LeaningScrub's source, the deploy shipped it, and the judge's payload
+    # read then refused every LeaningScrub rehearsal-51b scene on Steve1 (2026-12-14, "different file list")
+    for d in ("art_candidates", "art_source", "_artsrc", ".vs", "Source", "obj", "bin", ".pytest_cache", ".mypy_cache"):
         check("set holds %s" % d, d in D.EXCLUDE_DIRS)
     with tempfile.TemporaryDirectory() as tmp:
         rels = ["Defs/Real.xml"] + ["%s/Defs/Stray.xml" % d for d in sorted(D.EXCLUDE_DIRS)]

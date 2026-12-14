@@ -299,9 +299,10 @@ class Refused(RuntimeError):
 
 
 @contextlib.contextmanager
-def held(seat, purpose, force=None, owner_cleared=None):
-    """Hold this machine's game guard for the block. Raises Refused when another driver holds it."""
-    r = acquire(seat, purpose, force=force, owner_cleared=owner_cleared)
+def held(seat, purpose, force=None, owner_cleared=None, for_mod=None):
+    """Hold this machine's game guard for the block. Raises Refused when another driver holds it, or when a deploy kept
+    the game for another mod's visit than for_mod (driver_lock.reserved_against)."""
+    r = acquire(seat, purpose, force=force, owner_cleared=owner_cleared, for_mod=for_mod)
     if not r["ok"]:
         raise Refused(r["why"])
     prev = os.environ.get(ENV_GEN)
