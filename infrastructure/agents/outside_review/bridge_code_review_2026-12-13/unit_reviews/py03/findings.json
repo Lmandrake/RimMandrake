@@ -1,0 +1,312 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit py03: 23 Python proof and selftest files under src/RimMandrake/bridgetools and src/RimMandrake/Utils (list in /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/py03.txt)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 subagent (bridge scan, unit py03)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent running a live proof (prove_*.py) by hand or in a detached run, on a game it holds; it waits minutes and closes a ticket on the printed rows and exit code",
+   "the nightly run_selftests.py sweep (6000 s per test) and agents running one selftest_*.py before a commit; minutes",
+   "the live game itself only through the tools these scripts call; no script here adds main-thread work beyond the tool it proves"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a proof row or selftest that cannot go red for the promise it names (a named broken implementation passes), a verdict a ticket close rests on that is wrong, or code proven dead by a complete search; a loud FAIL or crash a person reads and reruns, a missing guard no recorded run tripped, and (by RimMandrake's rule) every rare failure and every unproved concern are polish. A recorded run where the missing guard cost a map or closed an item wrongly would move a polish line to a Problem.",
+   "polish_pedantic": "Polish would mislead the next agent who runs or edits a proof (a stale count, an exit code that means something other than its docstring says, a guard that is absent, a timeout that crashes instead of reporting); pedantic has no effect on any run, verdict or reader (unclosed file handles in a test, unused imports, an import placed mid-file)."
+  },
+  "coverage": {
+   "read": [
+    "all 23 files of the unit, whole (5037 lines)",
+    "callees read to trace claims: JawaBenchHealthTools.cs (jawa/health reply shape), JawaBenchHealthCore.cs commit bc6032c051, JawaBenchSafetyCore.cs campaign lists, JawaBenchCanonicalSaves.cs, scene.py open(), winbuild.py dotnet_exe and _interop_tries, build.py plan_deploy and ARTIFACT_DIR, rimbench/core.py Session, prove_run_until.py tick, selftest_review_companion.py source/section, selftest_tool_metadata_stale.py, run_selftests.py timeouts",
+    "ledger rows for RIMMANDRAKE_DEPLOY_COMPANION_SAFETY_FIXES_FOUR_COMMITS_WAIT, RIMMANDRAKE_FIX_FRAMEHIST_JSON_SLOW_ARRAY, DEEPFIRE_PROXY_BLOCKS_STORAGE_1",
+    "skill pages skills/rimbridge/SKILL.md and infrastructure/state/CANONICAL_SAVE.md (canonical-save guard)"
+   ],
+   "ran": [
+    "prove_new_tools.py --selftest on this Mac: rc 1, 'SELFTEST FAILED -- 1 scenario(s) misbehaved', every scenario 'CANNOT MEASURE -- could not read C:\\...\\JawaBench.BridgeTools.dll'",
+    "prove_new_tools.selftest() with ALL_TOOLS replaced by the 461 [Tool] names declared in source: rc 0, and the 'STALE companion -- only the old 7' scenario printed 'Unexpected subset', never 'Only the old seven'",
+    "prove_ordered_rescue.py --selfcheck: 7 of 7, rc 0",
+    "selftest_bridge_hooks.py --no-cs: 31 files, 68 sites, 151 hooks, mutants 13/13 caught, RESULT PASS",
+    "selftest_deepfire_log_check.py, selftest_prove_stage_map_rows.py, Utils/selftest_bridge_hours.py, selftest_prove_alloc_probe_paths.py, selftest_prove_middenshell_home.py, selftest_review_policy.py (7 tests), selftest_review_tools.py (8 tests), Utils/selftest_bridge_reconcile_auto.py (20/20): all rc 0",
+    "reference search for companion_identity.known across every .py in /Users/mandrake/dev/RimMandrake and every file in /Users/mandrake/dev naming companion_identity",
+    "check of all 26 selftest_wreck_reads plant anchors: each occurs once in the core; all 22 plant unit names exist in the harness"
+   ],
+   "could_not_look": [
+    "every live row of the 12 prove_*.py scripts; no RimWorld or bridge on this Mac; a live run on a test-profile game",
+    "the C# harness builds and units of selftest_scene_gates.py, selftest_wreck_reads.py, selftest_order_wait.py and selftest_bridge_hooks.py without --no-cs; no WSL or dotnet.exe here; a run on Archmagi WSL",
+    "selftest_build_deploy.py; needs the WSL staged route and spawns processes, not plainly read-only and fast; a run on Archmagi WSL",
+    "the tool list inside the deployed JawaBench DLL; the game install is not on this Mac; source-declared names were used as its stand-in",
+    "the Windows user name on SteveDesktop, which decides whether selftest_bridge_hooks.py's fixed dotnet.exe paths ever miss; a directory listing there"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "framehist-row-cannot-fail",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the row (lines 87-100) against the jawa/health reply in JawaBenchHealthTools.cs lines 81-90 (frameHist is an anonymous object whose `merged` member is a JSON string), and against bc6032c051, the fix the row was written to prove live (one `sb.Append(']')` in FrameHist.Json, which feeds `merged`)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_companion_safety_fixes.py",
+    "lines": "87-100",
+    "symbol": "main"
+   },
+   "promise": "framehist_json_parses: health's frameHist parses as JSON (module docstring, line 15)",
+   "quote": "for v in (r.get(\"frameHist\"), (r.get(\"window\") or {}).get(\"frameHist\") if isinstance(r.get(\"window\"), dict) else None):\n        if isinstance(v, (dict, list)):\n            ok = True",
+   "concrete_case": "Revert bc6032c051 (drop the closing ']' of FrameHist.Json's slow array): frameHist.merged becomes invalid JSON text, but frameHist itself still arrives as a dict, so the isinstance branch sets ok=True and the row prints PASS. The row never parses the string the bug lived in. RIMMANDRAKE_FIX_FRAMEHIST_JSON_SLOW_ARRAY's close names this row as its live proof, and RIMMANDRAKE_DEPLOY_COMPANION_SAFETY_FIXES_FOUR_COMMITS_WAIT is closed on this script's output.",
+   "why": "The live row that certifies the frameHist JSON fix passes on any frameHist object, so it cannot go red for the bug it names; only the offline HealthSelfTest parse check really guards that bug.",
+   "smallest_fix": "make the row json.loads(frameHist['merged']) (and every other string member), PASS only when those parse, UNMEASURED when frameHist or merged is absent",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "the script has no offline selftest; the fix needs a stub reply with a broken merged string seen red first",
+   "class_reason": "the docstring states the promise to the agent that closes the deploy item, a reader outside this file, and a named broken implementation passes, so this is promise-untested under the 2026-12-12 ruling; the offline HealthSelfTest still guards the bug, which keeps it below a wrong-result Problem"
+  },
+  {
+   "name": "selftest-takes-tool-list-from-the-game",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "ran `prove_new_tools.py --selftest` on this Mac (rc 1, every scenario CANNOT MEASURE); then ran selftest() with ALL_TOOLS set to the 461 [Tool] names declared in source: rc 0, and the stale scenario printed 'Unexpected subset', not 'Only the old seven'",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_new_tools.py",
+    "lines": "1116-1121",
+    "symbol": "selftest"
+   },
+   "promise": "`python3 ... --selftest    # no game needed` (line 80); `--selftest: run against a stub. No game, no socket.` (line 1180); header lines 38-40: 'a subset matching the old seven means a stale companion'",
+   "quote": "ALL_TOOLS = tools_in_binary()\n...\nself._tools = ALL_TOOLS if tools is None else tools\n...\n(\"STALE companion -- only the old 7\", dict(tools=ALL_TOOLS[:7]), 1,\n         \"old seven\"),",
+   "concrete_case": "Two effects of one cause, the stub reading the deployed DLL: (1) on any machine without the game install the selftest fails, rc 1, against correct code (measured here). (2) Where the DLL is present, ALL_TOOLS is sorted, so ALL_TOOLS[:7] is jawa/act_batch .. jawa/animal_train, none of OLD_SEVEN; delete the `elif jawa <= OLD_SEVEN` diagnosis branch (lines 259-263) and the selftest still passes, because the scenario needs only one failure and never checks its fourth field 'old seven' (bound to `_`). The file's own comment at lines 164-167 warns that a slice of the sorted list 'would silently mean something else'.",
+   "why": "The selftest's stub takes its tool list from the deployed DLL, so it fails off-game and its stale-companion scenario never reaches the stale-companion diagnosis it is named for.",
+   "smallest_fix": "give _StubSession a fixed fixture list (OLD_SEVEN plus a few newer names) when the selftest runs, use sorted(OLD_SEVEN) for the stale scenario, and assert each scenario's expected text appears in its captured output",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "the selftest is the only test of this file; the fix is seen red by deleting the OLD_SEVEN branch before and after"
+  },
+  {
+   "name": "companion-identity-known-is-dead",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "grep for `.known(` over every .py in /Users/mandrake/dev/RimMandrake (one hit: selftest_tool_metadata_stale.py:148), every import of companion_identity (14 importers, none calls CI.known), no getattr/string dispatch of the name, no CLI verb, and no file in /Users/mandrake/dev outside RimMandrake names companion_identity; the production call `CI.known(self.books, bc)` added with it in 4ca2cfb99d no longer exists in the tree",
+   "action": "return",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/companion_identity.py",
+    "lines": "144-150",
+    "symbol": "known"
+   },
+   "quote": "def known(repo_root, rev):\n    \"\"\"True when `rev` names a commit repo_root's object store holds.\"\"\"",
+   "concrete_case": "Complete reference search, scope stated in verified_how: the only caller of companion_identity.known is the fail-closed assertion in selftest_tool_metadata_stale.py line 148, which keeps it alive. design/specs/2026-11-23-bridge-v2/review_2026-12-01_python_dispositions.md still describes it as called by verdict(..., cover=True), which it is not.",
+   "why": "companion_identity.known has no caller but its own test, so every reader of the freshness contract reads and keeps a function nothing runs.",
+   "smallest_fix": "delete known() and the `k_ok` half of the assertion in selftest_tool_metadata_stale.py lines 147-149",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_tool_metadata_stale.py and the stevedesktop companion selftests cover the remaining functions; nothing exercises known() beyond its own assertion",
+   "class_reason": "returned, not fixed in place, because the test that keeps it alive is another component's selftest, not companion_identity's own test file"
+  },
+  {
+   "name": "dotnet-probe-duplicates-winbuild",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_bridge_hooks.py",
+    "lines": "327-328",
+    "symbol": "cs_units"
+   },
+   "why": "cs_units decides 'no dotnet.exe' from two fixed paths, while winbuild.dotnet_exe also honours WINBUILD_DOTNET, any user's .dotnet and PATH; a machine with only those reads UNMEASURED (and scene_gates with it).",
+   "needed_measurement": "list dotnet.exe locations on SteveDesktop and every lane machine; a FAIL UNMEASURED from this test where winbuild finds dotnet would promote it"
+  },
+  {
+   "name": "deepfire-proxy-blind-exits-as-failed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_deepfire_proxy_storage.py",
+    "lines": "77-111"
+   },
+   "why": "Its docstring says exit 2 = could not run, but raise SystemExit('<text>') (no debug actions, unparseable report, a blind deepfire_log_check) exits 1, the code for 'an assertion failed'; no automated reader of the code found."
+  },
+  {
+   "name": "deepfire-proxy-header-says-not-run",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_deepfire_proxy_storage.py",
+    "lines": "1"
+   },
+   "why": "The first line reads 'NOT YET RUN'; the ledger records 'LIVE 2026-09-30: prove_deepfire_proxy_storage.py 17/17 PASS'."
+  },
+  {
+   "name": "stat-and-room-header-quotes-233",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_stat_and_room.py",
+    "lines": "20"
+   },
+   "why": "The header says 'Expect 233 jawa/ tools' while line 45 says the number is measured and the literal rotted; source now declares 461."
+  },
+  {
+   "name": "no-throwaway-guard-before-destroying",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_debug_action_menu.py",
+    "lines": "57"
+   },
+   "why": "not handled: prove_debug_action_menu, prove_destroy_pawns_live and prove_deepfire_proxy_storage clear map cells with no test-profile or canonical-save check; no recorded run hit a colony.",
+   "class_reason": "rare misuse, polish by RimMandrake's rule; destroy_batch stays on under CAMPAIGN (MustStayInCampaign)"
+  },
+  {
+   "name": "startup-types-replaces-the-loaded-game",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_startup_types.py",
+    "lines": "29-67"
+   },
+   "why": "With no docstring or flag it always calls rimworld/start_debug_game_ready, discarding whatever game is loaded, and exits 0 even when jawa/startup_types fails; its --selftest prints OK and tests nothing."
+  },
+  {
+   "name": "harness-timeout-crashes-not-unmeasured",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_wreck_reads.py",
+    "lines": "112-116"
+   },
+   "why": "not handled: the timeout=180 hang guard raises TimeoutExpired, which except (OSError, SystemExit) misses, so a looping plant ends in a traceback, not UNMEASURED; same at selftest_scene_gates.py:73."
+  },
+  {
+   "name": "order-wait-temp-dirs-at-repo-root",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_order_wait.py",
+    "lines": "157"
+   },
+   "why": "not handled: TemporaryDirectory(prefix='order-wait-', dir=ROOT) builds in the shared checkout's root, which no .gitignore covers (git check-ignore rc 1); a killed run leaves an untracked tree there."
+  },
+  {
+   "name": "census-cannot-measure-recorded-as-fail",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_new_tools.py",
+    "lines": "195-199"
+   },
+   "why": "The comment says an unreadable DLL is 'Not a pass and not a fail', but the code records check(..., False), so summarise prints it as one FAIL and exits 1, the same code as a real deploy gap."
+  },
+  {
+   "name": "destroy-pawns-pause-unchecked",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_destroy_pawns_live.py",
+    "lines": "46"
+   },
+   "why": "The comment says the game is paused so the pawn cannot leave RECT, but the jawa/set_game_speed reply is never read; a refused pause would show up later as a confusing row FAIL."
+  },
+  {
+   "name": "ordered-rescue-crash-exits-as-row-fail",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_ordered_rescue.py",
+    "lines": "241-336",
+    "symbol": "run"
+   },
+   "why": "not handled: an exception inside the session block (a bridge error in R.run or read_trace) propagates as a traceback with exit 1, which the docstring defines as 'a row FAIL', not 2, 'no verdict'."
+  },
+  {
+   "name": "unclosed-file-handles-in-tests",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_build_deploy.py"
+   },
+   "why": "open(...).write/read without close (here and selftest_bridge_hooks.py line 265)."
+  },
+  {
+   "name": "unused-imports",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_stat_and_room.py",
+    "lines": "39"
+   },
+   "why": "json and collections are imported and unused."
+  },
+  {
+   "name": "import-mid-module",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_deepfire_proxy_storage.py",
+    "lines": "119-121"
+   },
+   "why": "import os as _os and a second sys.path insert sit mid-module."
+  },
+  {
+   "name": "walk-unpauses-with-a-live-hostile",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_new_tools.py",
+    "lines": "849-865",
+    "symbol": "prove_pawns"
+   },
+   "why": "With --pawns --walk, prove_order_pawn unpauses the game while the spawned hostile is still alive, against the SAFETY rule on unpausing with fresh hostiles.",
+   "rejection_reason": "on record as deliberate: the prove_order_pawn docstring (lines 708-712) and the --walk help name exactly this risk and keep it opt-in"
+  },
+  {
+   "name": "dll-scan-counts-prose-names",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_new_tools.py",
+    "lines": "142-159",
+    "symbol": "tools_in_binary"
+   },
+   "why": "A 7-bit scan of the DLL might count a jawa/ name quoted only in another tool's Description as a tool, making the census expect a tool that does not exist.",
+   "rejection_reason": "measured: every jawa/[a-z_]{3,40} token inside a [Tool(...)] attribute in source is a declared tool (0 of 461 undeclared), and all 461 names fit the regex; the 5 undeclared tokens sit outside [Tool] attributes (comments, or method-body strings stored UTF-16 in #US), which the 7-bit scan does not read"
+  },
+  {
+   "name": "patch-switch-canonical-name-stale",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_patch_switch.py",
+    "lines": "26"
+   },
+   "why": "CANONICAL = 'ASHKARR_DEV_START_2026-10-20' might no longer be a canonical name, so row 6 would test nothing.",
+   "rejection_reason": "canonical_saves.read() still lists ASHKARR_DEV_START_2026-10-20 first, as does JawaBenchCanonicalSaves.Names; the last recorded run reads row 6 PASS CANONICAL_SAVE"
+  }
+ ]
+}

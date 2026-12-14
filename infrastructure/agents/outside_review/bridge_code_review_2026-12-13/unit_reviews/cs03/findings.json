@@ -1,0 +1,345 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "unit cs03 of the RimMandrake Bridge (JawaBench companion): 13 files listed in /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/cs03.txt",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 (bridge-scan unit agent)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving the live game through a GABP tool call; it waits on the main-thread hop of each call (seconds budget, client timeout up to 600 s in the skill sample)",
+   "the game itself: every tool body runs inside ctx.MainThread.InvokeAsync, so its cost is a frame stall",
+   "jawa/game_comp_timing mode=run: the caller waits up to maxSeconds (default 120, max 3600) by design",
+   "SceneRunnerSelfTest and TpsMathSelfTest: run by selftest_scene_runner_core.py / selftest_tps_record.py on a machine with dotnet.exe"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a live map write, or a reply an agent acts on, that is wrong or reads as complete when it is not, shown by a named input traced through these lines; anything whose harm rests on engine, KCSG or SDK behaviour I could not read is an open question, and an unhandled rare fault whose effect the reply still exposes is polish.",
+   "polish_pedantic": "Polish has a plausible effect on how a caller reads a reply, on a later editor misled by a stale comment, or on a rare failure; an equivalent alternative, a naming or ordering choice, or a cost of a few milliseconds per manual call is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 13 unit files whole: JawaBenchMapTools.cs (2762 lines), JawaBenchKcsgTools.cs, JawaBenchGameCompTiming.cs, SceneRunnerSelfTest/Program.cs, JawaBenchDrawCensusTools.cs, JawaBenchPawnRenderTools.cs, JawaBenchShotSettleTools.cs, JawaBenchPipeTools.cs, JawaBenchShadeGridTools.cs, JawaBenchHealthTools.cs, JawaBenchReceipt.cs, TpsMathSelfTest/UnitsLifecycle.cs, JawaBenchStaticCallThingResolver.cs",
+    "skills/rimbridge-companion/SKILL.md (sections 0-5) and references/traps.md sections 3 and 5",
+    "callers and callees traced: JawaBenchNorthstarTools.cs RunningMods (JawaBenchReceipt.Build), JawaBenchTpsSampler.cs:911 (JawaBenchDrawSettle.Install), JawaBenchHealth.cs ArmNow, RM_MapComponent_ShadeGrid.cs and RM_MapComponent_PinnedSun.cs members, RM_SunHeatMath.DirectSunOffsetC, Utils/selftest_scene_runner_core.py, Utils/selftest_tps_record.py CS_UNITS, Utils/rimplace/contract.py"
+   ],
+   "ran": [
+    "grep counts, comment lines excluded: 34 `await ctx.MainThread.InvokeAsync` calls in 9 tool files, 5 pass cancellationToken",
+    "grep: TryRect callers across JawaBench.BridgeTools (10 files)",
+    "grep: Python callers of jawa/connect_cells (none found in src/) and jawa/build_batch"
+   ],
+   "could_not_look": [
+    "KCSG behaviour on a rect partly off the map and whether StructureLayoutDef exposes a `Sizes` property; vendor/mod_sources on this Mac holds only SOURCES.md; read LayoutUtils.cs, GenOption.cs and StructureLayoutDef.cs in the vendored VEF tree on Archmagi",
+    "RimWorld 1.6 engine semantics of CellRect.Width/Area on an empty clipped rect, TerrainGrid.SetTempTerrain refusals and GenStuff.DefaultStuffFor; no decompiled source on this Mac; read via RimSage",
+    "RimBridgeServer.Sdk IMainThread.InvokeAsync behaviour when no CancellationToken is passed; SDK source not in the repo; read the SDK or test a cancelled call",
+    "SceneRunnerSelfTest and TpsMathSelfTest were not run: no dotnet on this Mac; run selftest_scene_runner_core.py and selftest_tps_record.py on Archmagi"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "tryrect-clips-rect-silently",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read TryRect (MapTools 51-64) and every caller's reply in MapTools: each reports cellsInRect/cellsRequested from the clipped rect; grep shows TryRect is called from 10 files",
+   "action": "return",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "51-64",
+    "symbol": "TryRect"
+   },
+   "quote": "if (w < 1) w = 1;\nif (h < 1) h = 1;\nr = new CellRect(x, z, w, h).ClipInsideMap(map);\nreturn true;\n...\nint wanted1 = r.Area;\nif (z.Cells.Count < wanted1)\n    notes.Add(\"ONLY \" + z.Cells.Count + \" of \" + wanted1 + \" cells were accepted - see refusedCells\");\n...\nvar requested = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height };",
+   "concrete_case": "jawa/set_terrain_layer layer=under rect='95,10,10,10' on a 100-wide map: TryRect clips to 5x10, the reply says cellsInRect:50, changed:50, refusedCount:0, success:true, so a caller diffing changed against cellsInRect sees a complete write of a 100-cell request that wrote 50. Same shape: map_zones createZone reports cellsRequested from the clipped rect, so its 'ONLY n of m' note never counts off-map cells; kcsg_place's `requested` (documented 'reports the rect you gave') reports the clipped rect; w=0 or h<0 is silently made 1. Whether a rect wholly off the map yields Area 0 or a bogus positive is COULD NOT LOOK (CellRect.Width on an inverted rect).",
+   "promise": "rimbridge-companion SKILL.md design rule 1: 'Report refusals; never catch {}... Return cellsRequested, refusedCount and a refused[] list with a reason per item'; jawa/kcsg_place Description: \"'requested' reports the rect you gave\"",
+   "why": "Every rect tool counts its work against a rect TryRect has already clipped and coerced, so off-map cells vanish from every count and the reply reads as complete.",
+   "smallest_fix": "Have TryRect refuse (return false with the map size) a rect with w<1, h<1 or any cell outside the map, as connect_cells already does for its endpoints; or keep clipping but return the requested area and add cellsOffMap to each reply.",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "TryRect has callers in 10 companion files; a refusal changes behaviour for any scene that relies on clipping (e.g. a capture rect at the map edge), so each caller's prove_* script must be re-run live.",
+   "class_reason": "Returned, not fixed: the helper is shared across 10 files and a refusal changes a shared tool contract."
+  },
+  {
+   "name": "unknown-stuff-silently-defaulted",
+   "class": "problem",
+   "reason": "wrong-result",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read connect_cells 2444-2447 and its replies 2671-2758 (no stuff field), build_check 1304-1306; compared with build_batch 934-938, which refuses an unknown stuff",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "2444-2447",
+    "symbol": "ConnectCells"
+   },
+   "quote": "ThingDef sd = null;\nif (!string.IsNullOrEmpty(stuff)) sd = DefDatabase<ThingDef>.GetNamedSilentFail(stuff.Trim());\nif (td.MadeFromStuff && sd == null) sd = GenStuff.DefaultStuffFor(td);\n...\nThingDef sd = null;\nif (!string.IsNullOrEmpty(stuff)) sd = DefDatabase<ThingDef>.GetNamedSilentFail(stuff.Trim());\nif (td.MadeFromStuff && sd == null) sd = GenStuff.DefaultStuffFor(td);",
+   "concrete_case": "jawa/connect_cells thing=Wall stuff='Granit' (a typo for BlocksGranite) mode=mine dryRun=false: the unknown name resolves to null, the default stuff is used, the wall is laid irreversibly in that stuff, and neither the dry run nor the commit reply names a stuff, so the caller never learns its stuff was ignored. jawa/build_check with the same typo tests the default stuff and reports it in `stuff`, but returns success with no warning.",
+   "promise": "jawa/connect_cells parameter: 'Stuff for the thing, if it needs it.'; rimbridge-companion SKILL.md: 'Never guess a defName' (build_batch refuses 'No stuff ThingDef' for the same input)",
+   "why": "connect_cells and build_check replace an unknown stuff name with the def's default stuff without saying so, where build_batch refuses it.",
+   "smallest_fix": "In both tools, refuse a non-empty stuff that does not resolve: return Fail(\"No stuff ThingDef '...'\", DefSuggestions<ThingDef>(stuff)) as build_batch does, and add the stuff used to connect_cells' replies.",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "No test covers either tool's stuff path; write a live prove call with a misspelled stuff first and see it return success before the fix."
+  },
+  {
+   "name": "kcsg-structure-recentred-on-clipped-rect",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read KcsgPlace structure branch 151-201: TryRect clips first, CenteredOn uses the clipped rect's centre, and nothing checks the resized rect against the map before CleanRect/Generate",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchKcsgTools.cs",
+    "lines": "151-198",
+    "symbol": "KcsgPlace"
+   },
+   "quote": "if (!TryRect(rect, map, out r, out err)) return Fail(err);\n...\nr = CellRect.CenteredOn(r.CenterCell, sizes.x, sizes.z);\n...\ngetMineable.Invoke(null, new object[] { r, map });\ncleanRect.Invoke(null, new object[] { layoutDef, map, r, true });\ngenerate.Invoke(null, new object[] { layoutDef, r, map, null, false });",
+   "concrete_case": "layoutType=structure, a 20x20 layout, rect='240,100,20,20' on a 250-wide map: TryRect clips to x 240..249 (centre x 245), CenteredOn makes x 235..254, so the structure is centred 5 cells west of the rect given and 5 columns of it lie off the map when CleanRect and Generate run. What KCSG does with the off-map columns is COULD NOT LOOK.",
+   "promise": "jawa/kcsg_place Description: \"places a named StructureLayoutDef centred on 'rect'\"; code comment 164-166: 'Re-size from the layout, centred on what the caller asked for'",
+   "why": "The layout rect is centred on the clipped rect, not the rect given, and is never checked against the map before an irreversible clean-and-generate.",
+   "smallest_fix": "Parse the rect without clipping for the centre, build the layout-sized rect from it, and refuse when that rect is not wholly inside the map (name the map size).",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "No test covers kcsg_place; a live prove call near the map edge with a known layout must be written and seen wrong first."
+  },
+  {
+   "name": "kcsg-sizes-guard-fails-open",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "unverified",
+   "evidence_kind": "prediction",
+   "open_check": "case",
+   "action": "measure",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchKcsgTools.cs",
+    "lines": "168-171",
+    "symbol": "KcsgPlace"
+   },
+   "quote": "var sizesProp = defType.GetProperty(\"Sizes\", KcsgInst);\nif (sizesProp != null && sizesProp.GetValue(layoutDef) is IntVec2 sizes\n    && sizes.x > 0 && sizes.z > 0)\n    r = CellRect.CenteredOn(r.CenterCell, sizes.x, sizes.z);",
+   "concrete_case": "If StructureLayoutDef exposes its size as a field `sizes` (the comment at 155-156 writes it lower-case) or a property not yet computed (0), GetProperty returns null or the check fails, the resize is skipped, and the caller's arbitrary rect reaches CleanRect, which the comment at 157-160 says throws IndexOutOfRange part-way through cleaning with things already destroyed.",
+   "promise": "code comment 154: 'The rect MUST be the layout's own size... neither call below tolerates any other size'",
+   "why": "The guard that the comment calls mandatory is skipped, not refused, when the size cannot be read.",
+   "needed_measurement": "Read StructureLayoutDef in the vendored VEF source (Archmagi) for a public `Sizes` property and when it is set; whatever the answer, a refusal when sizes cannot be read is the one-line fix.",
+   "class_reason": "Inside RimMandrake an unproved concern is returned as polish (project-appendices.md); kept here as an open Problem because the case is stated and only the member name is unchecked."
+  },
+  {
+   "name": "invokeasync-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs"
+   },
+   "why": "29 of 34 InvokeAsync calls in this unit pass no cancellationToken (MapTools 16/16, Kcsg 3/3, GameCompTiming 6/6 incl. its finally cleanup, ShotSettle 2/2, Pipe, ShadeGrid), against traps.md 'always pass cancellationToken'.",
+   "needed_measurement": "Read RimBridgeServer.Sdk InvokeAsync: does a cancelled or timed-out caller's queued write still run later, and can the GameCompTiming finally await hang while frames are stopped?"
+  },
+  {
+   "name": "gamecomp-stage-depth-stuck-after-fault",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGameCompTiming.cs",
+    "lines": "70-82",
+    "symbol": "StagePre"
+   },
+   "why": "not handled: a throw in Core.NoteTick/StageBegin after ++StageDepth leaves __state 0, so StageFin never decrements and every later stage call reads Nested for the session; hookFaults shows it."
+  },
+  {
+   "name": "shadegrid-member-miss-throws",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchShadeGridTools.cs",
+    "lines": "31-37,123-155",
+    "symbol": "ReadMember"
+   },
+   "why": "ReadMember throws MissingMemberException out of the tool for a CreatureBehaviors build lacking SunHeatActive/IsDirectional/SunShadowDirection, where canopy/cause on the same path are reported null."
+  },
+  {
+   "name": "shadegrid-header-names-removed-heat-kind",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchShadeGridTools.cs",
+    "lines": "3-5"
+   },
+   "why": "The header promises 'effective heat kind', which line 124 says no longer exists (DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES); a next editor reads a field that is not reported."
+  },
+  {
+   "name": "pawn-render-invoke-uncaught",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnRenderTools.cs",
+    "lines": "107-114",
+    "symbol": "PawnRenderNodes"
+   },
+   "why": "ParallelGetPreRenderResults is invoked with an assumed 4-argument shape and no try; a signature change throws out of the tool instead of the 'the read cannot see' refusal used beside it."
+  },
+  {
+   "name": "research-reset-ungated-no-opt-in",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchKcsgTools.cs",
+    "lines": "360-385",
+    "symbol": "ResearchReinventedReset"
+   },
+   "why": "jawa/research_reinvented_reset wipes all research of the save in one call with no confirm flag and no JAWA_GM_TOOLS gate, against design rule 4 'destructive defaults to off'; its description calls this deliberate, no owner record found."
+  },
+  {
+   "name": "research-reset-count-is-all-defs",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchKcsgTools.cs",
+    "lines": "379-383"
+   },
+   "why": "projectsResetCount is the count of every ResearchProjectDef, not of projects that had progress, so it reads as work done whatever the save held."
+  },
+  {
+   "name": "material-queue-refused-field-always-null",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnRenderTools.cs",
+    "lines": "164-165,218"
+   },
+   "why": "`refused` is documented 'why a set was refused' but is hard-coded null; a refusal returns Fail before it, so the field can never carry a reason."
+  },
+  {
+   "name": "designate-counters-per-cell-thing-pair",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "1552-1570",
+    "symbol": "DesignateBatch"
+   },
+   "why": "Thing designations count per (cell, thing): a 2x2 building counts alreadyPresent up to 4 times, and remove counts every unrelated thing in the rect as alreadyAbsent."
+  },
+  {
+   "name": "createzone-refusedcells-no-truncation-flag",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "2130-2196",
+    "symbol": "MapZones"
+   },
+   "why": "createZone caps refusedCells at 12 with no refusedListTruncated flag, which paintZone and the other batch writers in this file report."
+  },
+  {
+   "name": "paintarea-label-first-match",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "2337"
+   },
+   "why": "paintArea resolves an allowed-area label with case-blind FirstOrDefault, the ambiguity paintZone refuses (MAP_ZONES_DUPLICATE_LABEL_PICKS_ONE_1); non-destructive, so polish."
+  },
+  {
+   "name": "substructure-markdirty-note-unconditional",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "338,357"
+   },
+   "why": "MarkDirty is wrapped in a bare catch, yet the reply always says 'substructureGrid.MarkDirty() called', also when it threw or the grid was null."
+  },
+  {
+   "name": "temp-terrain-counted-without-readback",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "444-445"
+   },
+   "why": "layer=temp counts changed++ without the read-back diff that under and color use (Finding #25 fixed only under).",
+   "needed_measurement": "Read TerrainGrid.SetTempTerrain in 1.6 for cells where it no-ops or logs instead of writing."
+  },
+  {
+   "name": "get-terrain-layers-swallow-reads-as-null",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "210-214"
+   },
+   "why": "Each layer read is in a bare catch, so a read that threw is reported as null, the same value as 'no such layer', and onlyFoundation drops the cell."
+  },
+  {
+   "name": "drawn-positions-sets-autosettle-before-validation",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchShotSettleTools.cs",
+    "lines": "189-193"
+   },
+   "why": "autoSettle on/off is applied before the lastDrawFrame lookup that can Fail, so a failed call still changes the global settle switch."
+  },
+  {
+   "name": "vef-verified-flag-on-null-reads",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPipeTools.cs",
+    "lines": "75-90"
+   },
+   "why": "ReadVefPipeNet stamps verified:true even when a renamed VEF member reads back null, so a shape change is reported as a verified null."
+  },
+  {
+   "name": "vef-manager-last-match-wins",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPipeTools.cs",
+    "lines": "160"
+   },
+   "why": "vefManager takes the last match, the other two frameworks the first."
+  },
+  {
+   "name": "set-fog-two-full-map-censuses",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs",
+    "lines": "557-591"
+   },
+   "why": "Two full-map fog scans per call; milliseconds on a manual tool."
+  },
+  {
+   "name": "shadow-direction-read-twice",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchShadeGridTools.cs",
+    "lines": "154-155"
+   },
+   "why": "SunShadowDirection is read by reflection twice for x and y."
+  }
+ ]
+}

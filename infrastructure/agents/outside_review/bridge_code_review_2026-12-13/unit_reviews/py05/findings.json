@@ -1,0 +1,278 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "RimMandrake Bridge unit py05: 24 Python files (Utils/preflight_bridge.py, bridgetools/tap_certificate.py, 15 prove_/shoot_/time_/census scripts, 7 selftests), listed in /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/py05.txt",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 (bridge-scan unit agent py05)",
+  "date": "2026-12-12",
+  "waiters": [
+   "preflight_bridge.py: an agent before a cold load (offline, seconds; O13 about 60 s, O14 up to 25 min with --deep) and in the first live minutes; LAST_REPORT is read by experiment_manifest complete",
+   "tap_certificate.arm_check: a scene arm, reads only (jawa/running_mods, jawa/harmony_patches)",
+   "selftests: run_selftests.py, one 6000 s hang guard per test (run_selftests.py:83 on origin/main), skipped when unchanged",
+   "prove_*/shoot_*/time_formation/terrain_census: an agent driving one live game under its driver lock; bridge calls run on the game's main thread through the companion, minutes per run, occasional and manual"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a verdict, exit code or record that an agent or testq gate acts on and that comes out wrong in ordinary operation on the games in use now (ArchBig, Steve1, Steve2 on 1.7; ArchSmall on 1.6), or a proof that cannot run at all on them; a wrong row the overall verdict still catches, a crash on an input nothing produces, or a cost with no recurring caller is polish. A recorded run where the wrong reading was acted on moves polish up; a page line or test that pins the behaviour as deliberate moves a Problem down.",
+   "polish_pedantic": "Polish has a plausible effect on a later run, on a reader of a verdict, or on the next editor (a false docstring, a misleading row, a crash with a traceback instead of a verdict); a choice with no effect on any run or reader (a shared temp path, a sys.path insert per call, a fixed log name) is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 24 unit files whole, at the checkout's HEAD a61911e73b (2026-12-07)",
+    "origin/main 54c6dde062 (2026-12-12): 21 of the 24 files are byte-identical; the diffs of preflight_bridge.py, prove_gravship.py and selftest_tool_metadata.py were read, and every cited line was re-read with git show origin/main:<path>",
+    "promise sources: design/specs/2026-11-23-bridge-v2/boundary.md section TAP CERTIFICATE (origin/main lines 320-381) and the docstrings of each file; no boundary page names preflight_bridge.py, the fish, forge or contagion proofs (searched design/specs/*/boundary.md)",
+    "skill and docs relied on: skills/rimbridge-companion/SKILL.md:238-262 (section 5, the prove_ opening at the main menu); skills/rimbridge/references/traps/lifecycle.md:123-124 (start_debug_game_ready from a loaded game times out, then map_ready reads the old game); infrastructure/state/lessons/20261204T001155Z-BENCH-rimworld-1-7-exe-log-modsconfig.md (1.7 moves Player.log into Logs and removes the root one); design/specs/2026-12-03-rimworld-1-7-move/strategy.md:95-150",
+    "callees traced: game_paths.py (PLAYER_LOG, _log_folder), game_lock.py (query, mine), JawaBenchInit.cs:116, JawaBenchTpsSampler.cs:117-182, JawaBenchWorld.cs:80-100, JawaBenchGates.cs:58-70 and 156-178, JawaBenchTerrainTools.cs world_neighbors writer, rimbridge_client.py in-flight markers, run_selftests.py:76-88 and 143"
+   ],
+   "ran": [
+    "python3 src/RimMandrake/bridgetools/selftest_prove_fish_bestiary_shore.py from the agent scratch folder: RESULT PASS, exit 0",
+    "exit_code() and passed() extracted from origin/main prove_fish_bestiary_live.py, on three result shapes (shore verdict UNMEASURED, a void tile, a sea with no shore tile)",
+    "tap_certificate.arm_check on a fake read where QuestManager.Add carries only a jawabench.gates prefix: ARMED CERTIFIED"
+   ],
+   "could_not_look": [
+    "every live behaviour of the 15 live scripts; no game was started (done=report, read-only brief); needed: a run on a 1.7 game",
+    "the C# harness selftests (selftest_calm_profile, selftest_scene_force, selftest_draw_order) and their wall time; they need dotnet.exe through winbuild on Windows; needed: run_selftests.py --slowest on Archmagi",
+    "whether RimWorld 1.7 also logs the words 'Resetting mods config' on a version reset; no 1.7 Player.log in this checkout was read; needed: grep a 1.7 reset log",
+    "whether the companion's campaign policy refuses jawa/world_tile_set on a loaded save; JawaBenchCompanionSafety family lists not read; needed: read S.FamilyReasons"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "unmeasured-shore-reading-exits-as-fail",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "ran exit_code() and passed() taken from origin/main on {'Twilight': {'water': True, 'verdict': 'UNMEASURED', 'body': {'hasBody': False}}}: exit 1 and summary FAIL; the file is identical at HEAD and origin/main; selftest_prove_fish_bestiary_shore.py PASSes and its exit table (origin/main lines 64-68) has no such row",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_fish_bestiary_live.py",
+    "lines": "321-324, 358-362, 369-387",
+    "symbol": "try_shore, main, exit_code, passed"
+   },
+   "quote": "verdict = \"PASS\" if hit else (\"UNMEASURED\" if not body.get(\"hasBody\") or not body.get(\"hasFish\") else \"FAIL\")\n...\nreturn {\"tile\": tile, \"water\": True, \"verdict\": verdict, \"catches\": hit, \"body\": body}\n...\nif any(not passed(r) and not (r and \"unmeasured\" in r) for r in res.values()):\n    return 1\n...\nif \"verdict\" in r:\n    return r[\"verdict\"] == \"PASS\"",
+   "promise": "module docstring, lines 26-28: \"Exit 0 every label PASS, 1 a label measured FAIL, 2 a label could not be measured\"",
+   "concrete_case": "a shore row whose jawa/fishing read answers hasFish false (the game's fish-size roll; hasFish false bodies are recorded in design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_10 and visit_11 evidence) or hasBody false: try_shore prints 'VERDICT: UNMEASURED', returns water True, main stops trying further shore tiles, the summary prints FAIL and the script exits 1, which the docstring defines as a measured FAIL of the sea's catch",
+   "why": "A shore reading the proof itself calls UNMEASURED reaches the exit as a measured FAIL, so a testq ask or agent files a catch bug that was never measured.",
+   "smallest_fix": "in passed()/exit_code() treat r.get('verdict') == 'UNMEASURED' as a non-reading (or have try_shore return {'unmeasured': ...} for it, so main also tries the next tile); add the row ({'A': {'water': True, 'verdict': 'UNMEASURED'}}, 2) to selftest_prove_fish_bestiary_shore.py and see it red first",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "low: selftest_prove_fish_bestiary_shore.py holds the exit table and can fail; the new row is the red test",
+   "class_reason": "RimMandrake reason 1 (promise not kept in ordinary operation) and reason 2 (no exit row would go red); hasFish false is the world answering, not a failure; the void-tile None->1 mapping is pinned by the selftest and is not part of this finding"
+  },
+  {
+   "name": "proofs-read-the-retired-player-log",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read prove_forge_cycle_ticks.py lines 8, 23-30, 46, 64-72 and prove_contagion_burn.py lines 8, 17-24, 29, 61-69 on origin/main (identical to HEAD); game_paths.py:183-221 resolves the 1.7 Logs folder and the named game; the measured lesson 20261204T001155Z says 1.7 removes the root Player.log. Not run live.",
+   "action": "return",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_forge_cycle_ticks.py; src/RimMandrake/bridgetools/prove_contagion_burn.py",
+    "lines": "8",
+    "symbol": "LOG"
+   },
+   "quote": "LOG = os.path.expandvars(r\"%USERPROFILE%\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Player.log\")\n...\nsince = os.path.getsize(LOG)",
+   "promise": "prove_forge_cycle_ticks.py lines 1-2 and 24-25: \"sample ... Forge-related log lines\"; \"an empty forgeLog is only clean if the log could be seen\" (the same words in prove_contagion_burn.py lines 18-19, for \"new log errors\")",
+   "concrete_case": "python.exe prove_forge_cycle_ticks.py out.json on ArchBig (1.7.5028): os.path.getsize(LOG) at line 46 raises FileNotFoundError before any sample (prove_contagion_burn.py line 29, before the Burn starts); where a stale 1.6 root Player.log remains, since is its size, the final read finds nothing new, the shrink test passes and jawa/health reads the live log as emitting, so forgeLog and errors come out empty with logBlind None: a clean cycle that read no log. Under RM_GAME_INSTANCE=b both read game a's log.",
+   "why": "Both proofs hard-code the 1.6 root Player.log of game a, so on every game in use they either cannot start or would report a clean log they never read.",
+   "smallest_fix": "LOG = game_paths.PLAYER_LOG in both files (game_paths.py follows RM_GAME_INSTANCE and the 1.7 Logs folder; it sits in the src/RimMandrake/Utils folder these scripts already put on sys.path)",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "no offline test covers either script; the fix is a one-line import in each and would be checked by one live run",
+   "class_reason": "one cause at two sites, so return rather than fix; the strategy page's list of root-Player.log readers (strategy.md:136-142) does not name these two, so nothing tracks them"
+  },
+  {
+   "name": "live-reset-markers-miss-version-reset",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/preflight_bridge.py",
+    "lines": "75, 588-594",
+    "symbol": "c_live_reset"
+   },
+   "why": "risk: L02 looks only for 'Resetting mods config'; 1.7's version reset logs '... while we are running 1.7 ... Resetting.' (modset_builder.py:1683), so L02 may read PASS; L04 still fails the verdict.",
+   "class_reason": "the overall verdict stays NO-GO through L04, and whether 1.7 also logs the old words is unchecked"
+  },
+  {
+   "name": "dependency-fingerprint-names-the-1-6-managed-folder",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/preflight_bridge.py",
+    "lines": "435",
+    "symbol": "dependency_fingerprint"
+   },
+   "why": "O10 reads Assembly-CSharp.dll from RimWorldWin64_Data, absent on 1.7, so O10 reads UNMEASURED there; optional, honest, and already listed in strategy.md:128."
+  },
+  {
+   "name": "docstring-claims-one-declared-write",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/preflight_bridge.py",
+    "lines": "22-24",
+    "symbol": "module docstring"
+   },
+   "why": "The CONTRACT says ONE declared write, but every run writes LAST_REPORT (line 879), O14 makes a temp dir in SCRATCH, and --accept-deps writes the repo baseline (line 452)."
+  },
+  {
+   "name": "arm-check-counts-any-owner-of-ours-per-method",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/tap_certificate.py",
+    "lines": "249",
+    "symbol": "arm_check"
+   },
+   "why": "not handled: a jawabench.gates prefix on QuestManager.Add or TryStartMentalState counts as the world tap's hook, so quest.added arms CERTIFIED with jawabench.world off (ran it); the page's every-owner rule allows this.",
+   "class_reason": "the page (boundary.md every-owner-of-our-companion-is-ours) says any owner of ours counts at arm; the world-off, gates-on state needs a failed or unpatched world hook"
+  },
+  {
+   "name": "selftest-timeout-tags-below-the-default",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_calm_profile.py; src/RimMandrake/bridgetools/selftest_scene_force.py",
+    "lines": "2"
+   },
+   "why": "Tags 3600 and 1800 sit below run_selftests' 6000 s default, which a tag only raises, so neither has effect; the calm tag counts seventeen builds where the code runs 20 (1 clean + 19 plants)."
+  },
+  {
+   "name": "cache-audit-repaints-a-loaded-save",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_world_cache_audit.py",
+    "lines": "41-47, 101"
+   },
+   "why": "not handled: run with a save loaded, start_debug_game_ready times out (traps/lifecycle.md:123-124), map_ready reads the old game, and hilliness of tiles 100-104 is repainted on that save until reload.",
+   "class_reason": "closed item kept as a procedure, run rarely; whether the companion's campaign policy refuses world_tile_set is unchecked"
+  },
+  {
+   "name": "deepfire-missing-delta-crashes-the-report",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_deepfire_god_deltas.py",
+    "lines": "167-170",
+    "symbol": "expect_deltas"
+   },
+   "why": "not handled: a god row with no 'b' or 'd' raises TypeError in the arithmetic or the %+.2f format, so the run ends in a traceback instead of FAIL or UNMEASURED; the script is marked NOT YET RUN."
+  },
+  {
+   "name": "time-formation-exit-ignores-its-verify",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/time_formation.py",
+    "lines": "164-168, 250-288"
+   },
+   "why": "The verify and restore read-backs only print; the script exits 0 whatever they find, and has_batch_tool reads a failed list_tools as 'NOT registered'. A manual timing tool, no gate reads its exit."
+  },
+  {
+   "name": "gravship-calm-failure-reads-as-fail",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_gravship.py",
+    "lines": "91-96 (origin/main)",
+    "symbol": "calm_site"
+   },
+   "why": "A quiet_site calm that fails is need(), exit 1 FAIL, while a harness that could not prepare the map elsewhere in this script exits 2 UNMEASURED; the site, not the gravship, failed. Origin/main only."
+  },
+  {
+   "name": "read-identity-inserts-sys-path-per-call",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/tap_certificate.py",
+    "lines": "197"
+   },
+   "why": "read_identity puts the rimflow folder on sys.path on every call."
+  },
+  {
+   "name": "nulltex-selftest-shares-tmp-output",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_nulltex_probe.py",
+    "lines": "11"
+   },
+   "why": "NULLTEX_OUT defaults to /tmp, a shared path, for the fake-bridge output file."
+  },
+  {
+   "name": "harness-logs-use-fixed-names",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_draw_order.py",
+    "lines": "85"
+   },
+   "why": "Each harness log has one fixed name under BUILD_ROOT, so two runs overwrite one log."
+  },
+  {
+   "name": "time-formation-computes-rects-twice",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/time_formation.py",
+    "lines": "189, 203"
+   },
+   "why": "to_rects(set(cells)) is computed twice over the same cells."
+  },
+  {
+   "name": "shoot-planet-window-count-default",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/shoot_planet.py",
+    "lines": "33"
+   },
+   "why": "windowCount defaults to 9 when absent, a magic number that reads as not clean."
+  },
+  {
+   "name": "order-pawn-wait-outlives-the-bridge-cap",
+   "class": "problem",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_gravship.py",
+    "lines": "286-293 (HEAD)"
+   },
+   "why": "At HEAD one 5000-tick order_pawn wait outlives the bridge's 60 s operation cap and reads 0 aboard.",
+   "rejection_reason": "holds only on the stale checkout: origin/main lines 298-318 order in 2000-tick steps with timeoutSeconds 55, three steps at most"
+  },
+  {
+   "name": "void-tile-exits-as-fail",
+   "class": "problem",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_fish_bestiary_live.py",
+    "lines": "369-375",
+    "symbol": "exit_code"
+   },
+   "why": "A label whose every tile was void (None) exits 1, not 2.",
+   "rejection_reason": "on record as deliberate: selftest_prove_fish_bestiary_shore.py pins ({'A': None}, 1) on origin/main line 66"
+  }
+ ]
+}

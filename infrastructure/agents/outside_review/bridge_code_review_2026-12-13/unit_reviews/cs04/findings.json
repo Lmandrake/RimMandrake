@@ -1,0 +1,347 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit cs04: 14 files of src/RimMandrake/bridgetools (JawaBench.BridgeTools pawn, TPS writer, force, world taps, cast core, debug-action menu, batch reads, tick timing, load-stall probe, inhabited, droidworks, draw order, set_forbidden; BridgeProbeSelfTest/Program.cs)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 subagent (bridge-scan cs04)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving a live game through a [Tool] call; every tool except jawa/load_stall_probe runs inside one main-thread hop, so the game's frame waits for the whole lambda",
+   "scene and validation scripts (Python) that read success, readBack and counts off the replies and act on them",
+   "the TPS writer thread and the game's quit path (shutdown drain 2 s, archive 3 s)",
+   "the selftest suite (run_selftests.py) and its nightly, which runs selftest_tool_metadata_stale.py"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong or silent state a caller in this repo acts on, a promise on a boundary page, skill page or tool Description broken for an input ordinary scene or test operation produces, a test the suite runs that is red for a reason outside the code it checks, or provably dead code; following RimMandrake's own rule, a rare failure or a concern with no recorded case (unknown SDK behaviour, no live run) is polish naming the missing evidence, and a cost needs a measured per-call or per-tick size.",
+   "polish_pedantic": "Polish has a plausible effect on how a caller reads a reply, on a later scene run on the same save, or on how the next editor reads a stated rule; indentation, a needless async/Task.FromResult, or a cast style with no effect on any reply or reader is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs (all 2128 lines)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsWriter.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchForce.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorld.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCastCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugActionMenuTool.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchBatchReadTools.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchThingTickTiming.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchInhabitedTools.cs",
+    "src/RimMandrake/bridgetools/BridgeProbeSelfTest/Program.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDroidworksTools.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDrawOrderCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSetForbiddenTool.cs",
+    "promise sources: skills/rimbridge-companion/SKILL.md and references/traps.md, history.md; design/specs/2026-11-23-bridge-v2/boundary.md (STAGE READ-BACK, COLONY STATION HOLDS)",
+    "callees and callers traced outside the unit (excerpts): JawaBenchTpsMath.PlanRetention, JawaBenchTpsSampler install/OnQuit, JawaBenchForceCore.Order/SetMotive, JawaBenchStageReadBack, JawaBenchSafetyCore families, JawaBenchSceneTickCore ISceneCast, Utils/colony_holds.py, Utils/tps_record.py plan_retention, selftest_tool_metadata.py, selftest_tool_metadata_stale.py, callers of pawn_mental/pawn_traits/pawn_gear/pawn_get"
+   ],
+   "ran": [
+    "python3 src/RimMandrake/bridgetools/selftest_review_tools.py -> rc 0, 8 tests OK",
+    "python3 src/RimMandrake/bridgetools/selftest_prove_load_stall_probe.py -> rc 0, ALL PASS",
+    "python3 src/RimMandrake/bridgetools/selftest_tool_metadata_stale.py -> rc 1, FAIL unexpected preprocessor symbol in JawaBenchInit.cs",
+    "selftest_tool_metadata.gm_gated_names_from_source over a scratch folder holding only a copy of JawaBenchLoadStallProbe.cs -> rc 1, FAIL unexpected preprocessor symbol #if JAWA_RW17",
+    "reference searches (grep) across the RimMandrake repo for Cast.Reconciled, InvokeAsync token use, readers of set_forbidden, pawn_mental start, pawn_get hediffs"
+   ],
+   "could_not_look": [
+    "what RimBridgeServer's MainThread.InvokeAsync does with a cancellation token while the work is queued; the SDK ships without source; needs a live call cancelled while the main thread is held, with and without the token",
+    "every claim about live game behaviour (engine methods' silent refusals, Hediff count of real pawns, StartJob's use of the thinkTree argument); no game was driven, by the brief; needs a live run or a RimSage read",
+    "the offline C# selftest harnesses (CastTracksSelfTest, WorldTapsSelfTest, StageOpsSelfTest, TpsMathSelfTest, BridgeProbeSelfTest); they need a dotnet build, which the brief forbids; needs their runs on Archmagi",
+    "whether orphan .archiving_*.tmp files exist in the TPS log archive on the Windows boxes; the record dirs are on Archmagi and SteveDesktop; needs a directory listing there"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "set-forbidden-release-allows-what-was-forbidden",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchSetForbiddenTool.cs lines 38-54 (sets every forbiddable thing in the rect, reply carries counts only, no ids or prior state) and Utils/colony_holds.py take() and release() (release calls set_forbidden forbidden=False on the whole rect); not run live",
+   "action": "return",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSetForbiddenTool.cs",
+    "lines": "46-54",
+    "symbol": "SetForbidden"
+   },
+   "promise": "boundary.md, THE COLONY STATION HOLDS: \"`s.close` gives each pawn its own area and the things their own state back.\" (colony_holds.release docstring: \"the station's things back their own state\")",
+   "quote": "foreach (var t in things.ToList())\n{\n    var comp = (t as ThingWithComps)?.GetComp<CompForbiddable>();\n    if (comp == null) { skipped++; continue; }\n    comp.Forbidden = forbidden;\n    if (comp.Forbidden == forbidden) changed++; else failed++;\n}\nreturn new { success = true, changed, failedVerify = failed, skipped, rect };\n...\nf = call(FORBID, rect=\"%d,%d,%d,%d\" % tuple(rect), forbidden=False)",
+   "concrete_case": "a colony stage whose station rect holds a stack the colony already had forbidden (raid loot is forbidden on drop): take() forbids it again (counted in `changed`), release() sets forbidden=False on the whole rect, so after s.close the stack is allowed and the colony's haulers take it; the tool's reply names no thing and no prior state, so the caller cannot restore only what it changed",
+   "why": "set_forbidden returns no record of which things it changed, so the colony-hold close un-forbids everything in the station, including things that were forbidden before the scene, against the page's promise to give the things their own state back.",
+   "smallest_fix": "have set_forbidden return the thing ids whose value it actually flipped (was != wanted), and have colony_holds.release pass those ids (a new optional ids parameter) instead of the whole rect",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_stage_colony_holds.py fakes set_forbidden as a per-rect flag (scene_fake.py returns changed:1), so it cannot see this; a fake that keeps per-thing state and a pre-forbidden thing must be added first and seen red",
+   "class_reason": "classed Problem, not rare: auto-forbidden items on a real colony map are ordinary, and the harm is silent drift of a save that later scenes reuse"
+  },
+  {
+   "name": "gm-gate-scanner-red-on-rw17-blocks",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "ran selftest_tool_metadata_stale.py: rc 1, 'FAIL - unexpected preprocessor symbol in JawaBenchInit.cs'; ran gm_gated_names_from_source on a folder holding only a copy of JawaBenchLoadStallProbe.cs: rc 1, 'unexpected preprocessor symbol ... #if JAWA_RW17'",
+   "action": "return",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs",
+    "lines": "164-172",
+    "symbol": "LoadStallProbe"
+   },
+   "promise": "skills/rimbridge-companion/SKILL.md §3: \"A companion C# file may not use #else or #elif: selftest_tool_metadata.py models only '#if JAWA_GM_TOOLS ... #endif' and fails the file.\"",
+   "quote": "#if JAWA_RW17\n                    // .NET 10 has no StackTrace(Thread, bool): another thread's stack cannot be read\n                    stackErr = \"UNMEASURED: .NET 10 cannot read another thread's stack\";\n#else\n...\n            if s.startswith(\"#if\"):\n                depth += 1\n                if \"JAWA_GM_TOOLS\" not in s:\n                    print(\"FAIL - unexpected preprocessor symbol in %s: %s\\n\"",
+   "concrete_case": "since the 1.7 cutover (commit 5212e572cc, 2026-12-04) this file carries `#if JAWA_RW17 ... #else`; gm_gated_names_from_source exits 1 on it (and on JawaBenchInit.cs and three more files with JAWA_RW17), so selftest_tool_metadata_stale.py dies at import with rc 1 and the DLL-surface-equals-source check of selftest_tool_metadata.py cannot run at all",
+   "why": "The 1.7 build symbol JAWA_RW17 (with #else) in this file and four others makes the GM-gate scanner exit FAIL, so the tool-surface selftests are red for a reason unrelated to the tool surface, and the skill page rule forbidding #else is now broken by necessity.",
+   "smallest_fix": "teach gm_gated_names_from_source to keep a stack of #if symbols and count only regions whose symbol is JAWA_GM_TOOLS (treating #else of a JAWA_RW17 block as ungated), and update the skill page rule to name JAWA_RW17 as modelled",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_tool_metadata_stale.py is the test of the scanner; add a fixture file with a JAWA_RW17 #if/#else around a GM-gated tool and see it red before the change",
+   "class_reason": "the fix lives in selftest_tool_metadata.py and the skill page, outside this unit, so return; the in-unit file is one measured trigger"
+  },
+  {
+   "name": "cast-reconciled-property-has-no-reader",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep -rIn 'Reconciled' over the whole RimMandrake checkout (cs, py, md, csproj) and grep over ~/dev *.cs: the only code hit is the declaration; ISceneCast (JawaBenchSceneTickCore.cs 36-42) does not declare it; no reflection over Cast found; _reconciled itself stays read by Summary()",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCastCore.cs",
+    "lines": "173",
+    "symbol": "Cast.Reconciled"
+   },
+   "quote": "public IList<object> Reconciled { get { return _reconciled; } }",
+   "concrete_case": "complete reference search: 0 readers of Cast.Reconciled in the repo's code, tests, harness csproj sources and docs; the four selftest projects that compile JawaBenchCastCore.cs do not reference it",
+   "why": "The public Reconciled property of the cast tracks has no reader anywhere; Summary() already carries the same list into the close record.",
+   "smallest_fix": "delete the one-line property",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "compile of JawaBench.BridgeTools and the four selftest projects that include JawaBenchCastCore.cs shows nothing reads it",
+   "class_reason": "provably dead code is a Problem by the owner's 2026-12-12 ruling; ranked last because its harm is one line of reading"
+  },
+  {
+   "name": "invoke-async-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs"
+   },
+   "why": "24 hops omit cancellationToken against traps.md §3 'always pass cancellationToken': all 18 in PawnTools, DebugActionMenu, Inhabited, Droidworks, 3 in ThingTickTiming; BridgeProbeSelfTest's fake InvokeAsync has no token slot.",
+   "needed_measurement": "a live call cancelled while the main thread is held, with and without the token, to see whether the queued write still runs after the caller gave up",
+   "class_reason": "the rule is stated, the harm depends on SDK behaviour no one has measured; RimMandrake returns an unproved concern as polish"
+  },
+  {
+   "name": "tick-timing-cleanup-through-main-thread",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchThingTickTiming.cs 163-214",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchThingTickTiming.cs",
+    "lines": "163-213",
+    "symbol": "ThingTickTiming"
+   },
+   "why": "not handled: after a wait that ended by timeout in a frozen game, the report hop and the finally's UnpatchAll hop queue on the stalled main thread (the traps.md §3 pattern), so the call never returns and Busy stays 1 until restart."
+  },
+  {
+   "name": "pawn-snapshot-hediffs-capped-unflagged",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read PawnSnapshot line 153 and callers GimmeSomeSlack/validation_aerial.py 1941, Utils/scenes/scenarios.py 111/183",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs",
+    "lines": "153",
+    "symbol": "PawnSnapshot"
+   },
+   "why": "pawn_get and get_pawns_batch cut hediffs at 40 with no count or truncated flag (the fix Finding #20 made for the pawn listing), and callers treat the list as whole; no recorded pawn over 40 shown yet."
+  },
+  {
+   "name": "pawn-gear-unknown-stuff-becomes-default",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 801-804 and 871; callers pass Cloth, WoodLog or empty",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs",
+    "lines": "801-804",
+    "symbol": "PawnGear"
+   },
+   "why": "A named stuff that is no ThingDef becomes the default stuff (equip) or the generator's pick (wear) with success true, though the 2026-09-09 comment says a named stuff is honoured; no caller passes a bad name."
+  },
+  {
+   "name": "pawn-mental-success-true-when-not-started",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read PawnMental 1997-2032; Pyrelands/validation.py 4080 and modcheck/live_queue/map_awareness_proof.py 501 test only success",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs",
+    "lines": "1997-2028",
+    "symbol": "PawnMental"
+   },
+   "why": "A refused start returns success true with started false; two callers read success as 'started', which the Description's 'instead of reporting success regardless' invites; no recorded refusal on those paths."
+  },
+  {
+   "name": "force-giver-job-started-with-main-tree",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchForce.cs",
+    "lines": "329-330",
+    "symbol": "ForceHost.StartGiven"
+   },
+   "why": "A JobGiver found in the constant or duty tree starts with p.thinker.MainThinkTree, while the header says it starts as DetermineNextJob does (which passes the tree that gave the job); the effect of the wrong tree is unread."
+  },
+  {
+   "name": "force-start-unguarded-giver-exception",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read StartGiven 302-333 and JawaBenchForceCore.Order 184-191: opt.action() and StartJob sit in no try, so a throw skips Write",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchForce.cs",
+    "lines": "317-330",
+    "symbol": "ForceHost.StartGiven"
+   },
+   "why": "A mod's job code that throws inside the float-menu action or StartJob escapes the hop, so the order writes no force record, though the Description says every order writes one; no recorded throw."
+  },
+  {
+   "name": "tps-writer-shrink-notice-erased",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read Reconcile 384-385 and WriteBatch 323 and 351",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsWriter.cs",
+    "lines": "384-385",
+    "symbol": "Reconcile"
+   },
+   "why": "The 'segment shrank under the writer' LastError set in Reconcile is cleared by the same WriteBatch's success (LastError = null), so a replaced or deleted live segment never reaches tps_report."
+  },
+  {
+   "name": "tps-writer-header-overstates-retention-pin",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read header line 16, Prune pinned rule 499 and PlanRetention's third loop in JawaBenchTpsMath.cs",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsWriter.cs",
+    "lines": "15-16"
+   },
+   "why": "The header says 'A current-session file is never deleted', but this process's own closed segments are unpinned and go under cap pressure, as PlanRetention's doc states correctly."
+  },
+  {
+   "name": "archive-tmp-orphan-never-pruned",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsWriter.cs",
+    "lines": "557",
+    "symbol": "ArchiveLogNow"
+   },
+   "why": "not handled: a game killed during a Player.log copy leaves a .archiving_*.tmp of the log's size, and Prune matches only *.log, so each such kill leaks one copy for good.",
+   "needed_measurement": "list LogDir on Archmagi and SteveDesktop for .archiving_*.tmp files and their sizes"
+  },
+  {
+   "name": "list-things-batch-typo-def-reads-zero",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read ListThingsBatch 83-93 and 128; list_things (JawaBenchTerrainTools.cs 5728-5731) does the same",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchBatchReadTools.cs",
+    "lines": "83-93",
+    "symbol": "ListThingsBatch"
+   },
+   "why": "A defName filter that names no ThingDef is not checked, so a typo reads as countMatched 0, which the header says never happens to a target; the single-call twin has the same gap."
+  },
+  {
+   "name": "droid-format-tier-set-unchecked",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read DroidFormatTierTool 83-112",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDroidworksTools.cs",
+    "lines": "95-106",
+    "symbol": "DroidFormatTierTool"
+   },
+   "why": "action=set returns success true without comparing TierOf after SetTier with the tier asked, so a SetTier that does not take reads as success to a caller that checks only success."
+  },
+  {
+   "name": "find-pawn-ambiguous-name-first-wins",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read FindPawn 54-69; FlowWorks/northstar/wall_art_scene.py 108 passes a colonist name",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs",
+    "lines": "65-68",
+    "symbol": "FindPawn"
+   },
+   "why": "A name shared by two pawns (two colonists with one nickname, unnamed animals of one kind) resolves to the first in list order with no ambiguity refusal, and every pawn tool writes to that pawn."
+  },
+  {
+   "name": "needless-async-task-fromresult",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs",
+    "lines": "197"
+   },
+   "why": "await Task.FromResult in an otherwise synchronous method."
+  },
+  {
+   "name": "set-motive-first-line-unindented",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchForce.cs",
+    "lines": "363"
+   },
+   "why": "The first line of SetMotive is not indented."
+  },
+  {
+   "name": "mixed-object-cast-style",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs"
+   },
+   "why": "Replies mix (object)new {...} and InvokeAsync<object> for the same purpose."
+  },
+  {
+   "name": "debug-action-menu-not-compile-gated",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "rejected",
+   "action": "none",
+   "source": "self",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugActionMenuTool.cs",
+    "lines": "118-130"
+   },
+   "why": "The Description says 'GM-gated' and the file has no #if JAWA_GM_TOOLS.",
+   "rejection_reason": "the gate on record is the runtime profile law: JawaBenchSafetyCore.cs lines 114 and 150 put jawa/debug_action_menu in the debug-invoke family that campaign denies, the same as its sibling jawa/debug_actions, which is not compile-gated either"
+  }
+ ]
+}

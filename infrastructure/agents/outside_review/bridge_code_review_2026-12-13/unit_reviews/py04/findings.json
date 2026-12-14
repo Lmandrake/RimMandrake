@@ -1,0 +1,327 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "unit py04 of the RimMandrake Bridge scan: 25 Python files (load_session.py, bridge_concurrency_guard.py, calm_profile.py, bridge_latency_bench.py, nine prove_* live proofs, fourteen selftests)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 subagent (bridge-scan unit py04)",
+  "date": "2026-12-12",
+  "waiters": [
+   "load_session.py: the owner or an agent at a live session, after a 23-30 min cold load; the ledger is the session's deliverable",
+   "bridge_concurrency_guard.refuse_if_foreign_activity: live_site.py, northstar_site.py and GimmeSomeSlack validation, once before each go_to_main_menu; seconds",
+   "prove_*.py: one agent driving one live game, minutes per run, by hand",
+   "selftests: agents running run_selftests.py or one test by hand; minutes"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong or lost verdict, or a write to live state, that an agent or the owner acts on during the documented workflow (a live session, a selftest run from a shell the skills prescribe), shown on a named input, or provably dead code; a rare failure, or a case whose producer is unshown, is polish here, by RimMandrake's own rule; a measured producer would move it up.",
+   "polish_pedantic": "Polish could plausibly mislead a later reader or a run, or cost a live session minutes; pedantic changes nothing any reader, run or verdict would notice."
+  },
+  "coverage": {
+   "read": [
+    "all 25 files of /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/py04.txt, whole",
+    "callees read by section to trace claims: Utils/rimbridge_client.py (evidence rows 1575-1595, _pid_alive, _proc_start, call/_call_one), Utils/rimdrive/session.py call, Utils/scene.py raw, Utils/scene_world.py call, rimflow/driver_lock.py (lock_path, owner_pid, process_alive), rimflow/model.py (bridge_gate, append, shard_dir), rimflow/cli.py _bind_paths, Utils/game_instance.py env, bridgetools/launch_ready.py RealEnv.launch, Utils/colony_holds.py hold",
+    "promise sources: skills/rimbridge/SKILL.md (grep), CLAUDE.md line 530, design/specs/2026-11-23-bridge-v2/review_2026-12-01_python_dispositions.md finding 25, infrastructure/agents/outside_review/bridge_review/polish.md"
+   ],
+   "ran": [
+    "offline selftests, from the repo root, output kept in /Users/mandrake/ClaudeWork/scratch/bridge-scan-py04/: selftest_tap_certificate (13/13, plants all red, rc 0), selftest_rand_trace (18/18, rc 0), selftest_bridge_utilization (9/9, rc 0), selftest_social_marry (rc 0), selftest_bridge_deadlines (69 checks, 0 failed, rc 0), selftest_launch_ready (32/32, rc 0), selftest_flight_scene_window (OK, rc 0), selftest_prove_stall_dump_site (rc 0), selftest_bridge_concurrency_guard (1 FAIL on this Mac, rc 1), selftest_bridge_gate (5 FAIL on this Mac, rc 1), selftest_bridge_caller_args (5 MISMATCH, rc 1), selftest_clear_ui_hud (UNMEASURED: no game DLL on this Mac, rc 1)",
+    "probe_items.py: load_session item functions on a FakeSession whose tools reply success:false 'Timed out waiting for main-thread work after 5000ms'",
+    "probe_ledger.py: load_session.ledger() twice on one date in a temp root",
+    "probe_art.py: i_art_rows with a failing execute_debug_action reply",
+    "probe_census.py and probe_census2.py: the caller-args census on a planted file, and a count of calls with the tool literal in the second argument",
+    "selftest_bridge_gate.py with RIMFLOW_DRIVER_LOCK pointing at a stand-in path in scratch"
+   ],
+   "could_not_look": [
+    "every prove_* script's live behaviour; no game on this Mac and the brief is read-only; a run of each on ArchSmall",
+    "load_session.py --selftest; it writes observed/0000-00-00_load_session.md into the checkout, which the read-only brief forbids; ledger() was run against a temp root instead",
+    "selftest_bridge_instance_key.py and selftest_bridge_take_pipe_hold.py; not run (they start rimflow CLIs and lock machinery); a run in a disposable clone",
+    "on WSL, which pid a lock leaked by selftest_bridge_gate records; driver_lock.owner_pid walks /proc to a claude ancestor and this Mac has no /proc; one run on Archmagi with RIMFLOW_DRIVER_LOCK set to a stand-in",
+    "the longest bridge call duration; no bridge_calls.jsonl exists on this Mac; the max start-to-end span in Archmagi's scratch/bridge_calls.jsonl",
+    "what rimworld/execute_debug_action replies for a Wear apparel path whose def is not loaded; one live call"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "ledger-overwritten-by-second-run",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "probe_ledger.py ran ledger() twice with date 2026-12-12 in a temp root: one path; the second file lacks the first run's shot (p5.png) and litter (pawn 123), and reads 'Nothing. Every mutation was reverted in-run.'",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/load_session.py",
+    "lines": "890-891, 924-925",
+    "symbol": "ledger"
+   },
+   "quote": "    day = cfg.date or datetime.datetime.now().strftime(\"%Y-%m-%d\")\n    path = os.path.join(_ROOT, \"observed\", \"%s_load_session.md\" % day)\n...\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        f.write(\"\\n\".join(lines))",
+   "promise": "\"Everything lands in `observed/<date>_load_session.md`: one row per item, its verdict, its evidence, and its screenshot path\" and \"the ledger prints it at the end, whether the run passed or not. The release message is written FROM that list, not from memory.\" (module docstring, THE LEDGER IS THE DELIVERABLE and LITTER)",
+   "concrete_case": "The docstring's own order, `--phase any` then `--phase fresh` on the same day, writes one path twice. The fresh run's ledger replaces the any run's: its NEEDS EYES rows and screenshot paths, and its 'Left on the map' list (spawned wearers, drafted pawns), are gone, and the file then says nothing was left on the map. The release message written from that list misses the first run's litter.",
+   "why": "A second run on the same day truncates the first run's ledger, which is the session's deliverable and the source of the release message.",
+   "smallest_fix": "Open the ledger with mode \"a\" and begin each run's block with a header naming the start time and phase, so the day's runs stack in the one file the docs name.",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest() checks ledger strings only; add a two-run check (both runs' litter present) and see it red first",
+   "class_reason": "the second run is the documented workflow, not a rare event"
+  },
+  {
+   "name": "failed-call-scored-as-verdict",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "probe_items.py: with each tool answering success:false 'Timed out waiting for main-thread work after 5000ms', A2 read FAIL '0 of 0 colonists reach None', A4 read SKIP 'no standing player pawn', A5-Desert and A5-ExtremeDesert read FAIL 'the companion predates the BiomeDef branch... check the deploy'; rimbridge_client returns a success:false reply rather than raising (raise only on ' failed: ' protocol errors, line 1375)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/load_session.py",
+    "lines": "320-328, 381-384, 413-419, 504-509",
+    "symbol": "i_pilot_console, i_world_stats, i_dune_seas, i_order_pawn_walk"
+   },
+   "quote": "    r = s.call(\"jawa/order_pawn\", pawnId=\"colonists\", targetId=cid,\n               waitTicks=0, unpause=False)\n    rows = (r or {}).get(\"pawns\") or []\n    reach = [p for p in rows if p.get(\"canReach\")]\n    record(\"A2\", \"NoPathToPilotConsole\", PASS if reach else FAIL,\n...\n        r = s.call(\"jawa/get_def\", defName=biome, defType=\"BiomeDef\")\n        extra = (r or {}).get(\"extra\") or {}\n        pms = extra.get(\"terrainPatchMakers\")\n        if pms is None:\n            record(\"A5-%s\" % biome, \"dune seas %s\" % biome, FAIL,\n                   \"get_def returned no terrainPatchMakers -- the companion \"\n                   \"predates the BiomeDef branch. Census said 21; check the deploy.\")\n...\n    lp = s.call(\"jawa/list_pawns\", faction=\"player\")\n    cands = [p for p in ((lp or {}).get(\"pawns\") or [])\n             if not p.get(\"dead\") and not p.get(\"downed\") and p.get(\"id\")]\n    if not cands:\n        return record(\"A4\", \"order_pawn moves a pawn\", SKIP,\n                      \"no standing player pawn\")",
+   "promise": "ok(): \"Every jawa tool sets `success = true` explicitly, so anything else is a NO-ANSWER, not a no.\" and line 77: \"An unreadable result must never look like a failed one.\"",
+   "concrete_case": "A main-thread timeout, measured live on 2026-08-14 (playable() docstring), on jawa/order_pawn scores the launch gate NoPathToPilotConsole FAIL ('0 of 0 colonists reach'); on jawa/get_def it scores both dune-sea rows FAIL and tells the reader to check the deploy, a shutdown-window fix; on jawa/list_pawns it scores A4 SKIP 'no standing player pawn'. A7 (world_stats) also records a no-answer as FAIL. Every one should read ERROR, the verdict A1 and A6 already give.",
+   "why": "Four items score a tool call that did not answer as a measured FAIL or SKIP, and one names a stale deploy as the cause.",
+   "smallest_fix": "After each of those four calls add `if not ok(r): record(<id>, <title>, ERROR, \"<tool> could not be read: %s\" % msg); return`, as i_factions already does.",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "_item_selftests runs i_pilot_console, playable and i_factions only; add the four timed-out cases to it, red first"
+  },
+  {
+   "name": "selftest-takes-inherited-driver-lock",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "ran selftest_bridge_gate.py with RIMFLOW_DRIVER_LOCK set to a stand-in path under scratch: the test wrote that file (seat FOUNDRY, purpose swap, clone /Users/mandrake/dev/RimMandrake) and left it there; driver_lock.lock_path() returns RIMFLOW_DRIVER_LOCK before it checks RIMFLOW_LEDGER (lines 53-57)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/rimflow/selftest_bridge_gate.py",
+    "lines": "28-30, 47",
+    "symbol": "main"
+   },
+   "quote": "        base = {k: v for k, v in os.environ.items() if k not in (\"RIMFLOW_SEAT\", \"AGENT_SEAT\", \"CLAUDE_SESSION_ID\")}\n        base.update(RIMFLOW_LEDGER=os.path.join(tmp, \"events.jsonl\"), RIMFLOW_ITEMS=os.path.join(tmp, \"items\"),\n                    RIMFLOW_PROBE=\"no-reading\")\n...\n        rf(\"FOUNDRY\", \"bridge\", \"take\", \"--for\", \"swap\")",
+   "promise": "module docstring: \"Runs on a throwaway ledger and lock; touches nothing real.\"",
+   "concrete_case": "A shell aimed at ArchSmall the way CLAUDE.md line 530 and skills/rimbridge/SKILL.md line 73 prescribe (`eval \"$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)\"`) exports RIMFLOW_DRIVER_LOCK to ArchSmall's real lock (game_instance.env, line 410). This test copies that variable into its children, and its first `bridge take` (line 47) writes ArchSmall's real driver lock as FOUNDRY. The test never releases that take, so the real lock is left held for 'swap'. The sibling selftest_bridge_instance_key.py strips the same variables (lines 35-36); this one does not.",
+   "why": "The gate selftest inherits RIMFLOW_DRIVER_LOCK and takes the real game's driver lock with its first take, then leaves it held.",
+   "smallest_fix": "Add RIMFLOW_DRIVER_LOCK, RM_GAME_INSTANCE, RM_INSTANCES_ROOT, GABP_SERVER_PORT and GABP_TOKEN to the excluded keys on line 28, as selftest_bridge_instance_key.py does.",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "a check that runs the test with RIMFLOW_DRIVER_LOCK set to a stand-in and asserts the stand-in was never written goes red today",
+   "class_reason": "the write is reproduced; the inheriting shell is the prescribed way to drive ArchSmall, so the input is ordinary; whether the leaked lock then blocks a live driver depends on owner_pid on WSL, which is COULD NOT LOOK here"
+  },
+  {
+   "name": "census-misses-tool-in-second-argument",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "probe_census.py: on a planted file, `raw(s, \"jawa/spawn_pawn\", kind=...)` was neither checked nor counted, while `B.call(\"jawa/spawn_pawn\", kind=...)` was reported; probe_census2.py counted 628 calls in 38 files with the tool literal in the second argument, 66 of their keywords undeclared, 61 of them in UtilityCreatures/validation.py (`_call(bridge, \"jawa/spawn_pawn\", kind=...)`, `jawa/clear_area minX`, `jawa/set_terrain_batch cells`)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/selftest_bridge_caller_args.py",
+    "lines": "109-113",
+    "symbol": "calls_in"
+   },
+   "quote": "        a0 = n.args[0]\n        if not (isinstance(a0, ast.Constant) and isinstance(a0.value, str) and re.fullmatch(r\"(?:%s)/[a-z0-9_]+\" % PREFIXES, a0.value)):\n            continue",
+   "promise": "\"Blind spots, by construction: tool names or keys built at run time (f-strings, **kwargs from a variable) are not checked; the count of such calls is printed, never folded into \\\"clean\\\".\"",
+   "concrete_case": "UtilityCreatures/validation.py line 205 `_call(bridge, \"jawa/spawn_pawn\", kind=\"RM_UtilityDigger\", ...)` sends `kind`, which JawaBenchArgGuard now refuses (the tool declares kindDef). The census skips it and does not count it, so once the 5 aerial mismatches are fixed the census prints '0 mismatch(es)' and exits 0 over 61 calls the companion refuses. In this unit, prove_stage_map.py's 19 `raw(s, \"jawa/...\")` calls are unseen the same way.",
+   "why": "The census sees a tool name only in the first argument, so every wrapper that takes the session first goes unchecked and uncounted, and a red census can read clean.",
+   "smallest_fix": "In calls_in, also take a literal jawa/ string at args[1] when args[0] is not a string, with the keywords the local wrapper does not consume as the keys; failing that, count those calls in the 'not checked' figure.",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "the census has no selftest of its own; a planted second-argument call with an undeclared key is the red-first test"
+  },
+  {
+   "name": "unregistered-items-are-dead",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "grep -rIl of both names over the whole RimMandrake checkout (code, docs, skills, configs) finds them only in load_session.py; ITEMS (lines 690-719) is the only dispatch, with no flag, getattr or globals() lookup",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/load_session.py",
+    "lines": "433-469, 472-495, 694-703",
+    "symbol": "i_row5_xenotype, i_salt_crust"
+   },
+   "quote": "def i_row5_xenotype(s, cfg):\n...\ndef i_salt_crust(s, cfg):\n...\n    # measured live from Player.log. `i_row5_xenotype` stays in this file\n    # because the read is now free and would turn \"measured from the log\" into\n    # \"measured from the pawn\", but it does NOT run by default: a closed row\n    # must not spend live time.",
+   "concrete_case": "Neither function is in ITEMS and nothing else names them; the comment says i_row5_xenotype 'does NOT run by default', but no non-default route exists. Both record under id A3, and both carry live-tool shapes (salt-crust paint, xenotype read) a later editor must keep correct for code nothing runs.",
+   "why": "Two item functions are registered nowhere and cannot run, and the comment implies an opt-in route that does not exist.",
+   "smallest_fix": "Delete both functions and the comment's 'stays in this file' sentence; git keeps them.",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "no test calls either function"
+  },
+  {
+   "name": "apparel-wear-result-unread",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/load_session.py",
+    "lines": "623-630",
+    "symbol": "i_art_rows"
+   },
+   "why": "The wear debug action's reply is never read, so a failed wear is shot and labelled 'WORN' (probe_art.py); missing evidence: what execute_debug_action replies for a def not loaded."
+  },
+  {
+   "name": "selftest-writes-into-checkout",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/load_session.py",
+    "lines": "1020-1024",
+    "symbol": "selftest"
+   },
+   "why": "--selftest writes observed/0000-00-00_load_session.md into the checkout (not gitignored); same cause as the output-path line already filed in bridge_review/polish.md."
+  },
+  {
+   "name": "aborted-run-writes-no-ledger",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/load_session.py",
+    "lines": "1070-1074",
+    "symbol": "main"
+   },
+   "why": "A census or readiness abort returns before ledger(), so the A0 FAIL row exists only on the terminal, not in the deliverable."
+  },
+  {
+   "name": "proc-reading-selftests-red-on-macos",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/selftest_bridge_concurrency_guard.py",
+    "lines": "44"
+   },
+   "why": "This test (1 FAIL) and selftest_bridge_gate.py (5 FAIL) go red on the Mac because the code under them reads /proc; the games run on WSL and Windows."
+  },
+  {
+   "name": "guard-age-cutoff-overrides-live-writer",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/bridge_concurrency_guard.py",
+    "lines": "29, 146"
+   },
+   "why": "UNENDED_S=900 drops an unended call even when writer_alive says its writer lives, so a >15 min call goes unguarded.",
+   "needed_measurement": "the longest start-to-end span in Archmagi's scratch/bridge_calls.jsonl"
+  },
+  {
+   "name": "guard-skips-rows-without-pid",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/bridge_concurrency_guard.py",
+    "lines": "135"
+   },
+   "why": "A start row with no pid is skipped as the caller's own, while the docstring says such a writer stays presumed alive; rimbridge_client always writes a pid."
+  },
+  {
+   "name": "guard-pid-compare-ignores-os",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/bridge_concurrency_guard.py",
+    "lines": "135"
+   },
+   "why": "not handled: a Windows row whose pid equals this WSL process's pid is skipped as own; the row's os field is not compared."
+  },
+  {
+   "name": "stage-map-unrun-row-printed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_stage_map.py",
+    "lines": "194-232"
+   },
+   "why": "With --rows R2 the R1 row is still printed, judged on the settlement stage alone, though --help says a row not run is not printed."
+  },
+  {
+   "name": "colony-holds-h3-cannot-fail",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_colony_holds.py",
+    "lines": "55-56"
+   },
+   "why": "H3 passes when paint_area answers; it never reads whether the station cell was in the area (selftest_stage_colony_holds covers the arithmetic offline)."
+  },
+  {
+   "name": "prove-crash-exits-as-row-failed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_colony_holds.py",
+    "lines": "38-39"
+   },
+   "why": "An uncaught KeyError on a failed map_info exits 1, the code these scripts give 'a row failed', not 2 'no verdict'; no consumer branching on it was found."
+  },
+  {
+   "name": "overlay-left-tuned-on-error",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_overlay_settings.py",
+    "lines": "96-101"
+   },
+   "why": "not handled: a CouldNotLook between the set and the revert leaves fallDamageMultiplier=2 live; the next run refuses with a named baseline message."
+  },
+  {
+   "name": "seabed-record-written-in-place",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_seabed_descent.py",
+    "lines": "69-71"
+   },
+   "why": "not handled: record() rewrites descent_proof.json with open('w'), so a --read during the write fails on partial JSON."
+  },
+  {
+   "name": "scene-mark-last-poll-reads-fail",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/prove_scene_mark.py",
+    "lines": "80-85"
+   },
+   "why": "`waited < 19` reads FAIL when the dead driver's lock frees on the twentieth poll."
+  },
+  {
+   "name": "hardcoded-check-denominator",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/northstar_driver/selftest_bridge_utilization.py",
+    "lines": "66"
+   },
+   "why": "The total 9 is typed by hand."
+  },
+  {
+   "name": "module-patch-not-restored",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/Utils/selftest_bridge_deadlines.py",
+    "lines": "114-116"
+   },
+   "why": "rb.uuid and rb.load_policy are replaced for the whole process and never put back."
+  }
+ ]
+}

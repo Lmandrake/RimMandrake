@@ -1,0 +1,321 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit py01: 21 Python files (bridge_bundle_proof.py, bridgetools prove_*/selftest_*/tool_metadata/regen/repair, Utils selftest_bridge_relay and selftest_rimbridge_client_logs_folder)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 subagent (bridge scan unit py01)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent or the live test lane running one proof clause on a live game: minutes per clause, hours for TPSC3; it branches on the exit code (0/1/2)",
+   "the ledger verify that records a proof's PASS: acts on the printed verdict",
+   "run_selftests.py worker: 6000 s default deadline per selftest",
+   "the game's main thread during each bridge call (paused by the proofs; TPSC3 and HOOKS hold or run it on purpose)"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a proof that prints PASS (and so lets a ledger verify stand) on a half of its stated promise it cannot see or a broken implementation it would pass, or a documented exit code that comes out wrong on the very input the docstring names; a crash, leak or misleading message on input that no call site or lane produces, or that the lane already reads correctly, is polish. Evidence of a recorded run where the rare input happened would move a polish line up.",
+   "polish_pedantic": "Polish has a plausible effect on a later run, a lane reading or the next editor (a stale docstring line, a no-op limit tag, a crash on a rare reply); pedantic changes no run and misleads no reader (import placement, one-line semicolon style, sys.path idioms)."
+  },
+  "coverage": {
+   "read": [
+    "all 21 files of /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/py01.txt, each whole, bridge_bundle_proof.py lines 1-2091 included",
+    "callees read in part to trace claims: Utils/rimbridge_client.py (resolve_endpoint, connect, call, _call_one, _evidence, _inflight_write/_inflight_clear, looks_read_only, READ_ONLY_TOOLS, log defaults), JawaBenchCompanionSafety.cs Effective() profile cache, rimflow/proof_lint.py could_not_ask and EXIT1_HARNESS, prove_scene_tick_wiring.connect/call, prove_run_until.closing/start_map, selftest_bridge_bundle_proof.py, selftest_biome_twins_retired.py TOOLS, winbuild.run_interop_captured, run_selftests.py timeout tag",
+    "promise sources: skills/rimbridge/SKILL.md and skills/rimbridge-companion/SKILL.md (envelope, payload success, prove-it opening), live_proofs files of the probes, rimflow/roles/code_review.md"
+   ],
+   "ran": [
+    "offline selftests, each rc 0: selftest_tilemap_faction_parent, selftest_log_autoopen_startup, selftest_review_companion (8 tests), selftest_hover_probe_stage_spot, selftest_rimbridge_client_logs_folder, selftest_destroy_pawns (19 checks), selftest_prove_noncolonist_ability, selftest_cond_probes, selftest_bridge_relay (9/9), selftest_bridge_bundle_proof; prove_act_batch.py --selfcheck (11/11); prove_thing_tick_timing.py --selftest",
+    "prove_true_tool_outcomes, prove_thing_tick_timing, prove_terrain_overlays_cleared, prove_act_batch against a closed port (GABP_SERVER_PORT=59999, stale GABP_TOKEN, evidence and session logs disabled): each rc 1 with a RimBridgeError traceback",
+    "bridge_bundle_proof.verdict() on constructed inputs: PROFILE with flipS 0.0 and 0.6; EVIDENCE with a <cid>.json marker after the pid filter; EVIDENCE with start rows for one of three calls"
+   ],
+   "could_not_look": [
+    "live behaviour of every proof clause; no game on this Mac and the brief is read-only; a recorded live run per clause would settle it",
+    "selftest_run_life_cycle.py and selftest_cast_tracks.py; they build C# harnesses through winbuild and dotnet.exe (Windows only); a run on the Windows host would settle it",
+    "how often PROFILE's first poll after the restore reads test (flipS 0.0); no recorded PROFILE log with flipS values was found in the ledger grep; the bundle logs on the Windows data root would settle it",
+    "prove_deepfire_firstcoat.py behaviour on a closed port; its sys.path insert is a Windows-relative path, so it cannot import rimbridge_client on this Mac; traced from source only"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "evidence-marker-filter-never-matches",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the marker writer (rimbridge_client.py 393-401: file name is '<cid>.json') beside the gatherer's filter (bridge_bundle_proof.py 711-712: keeps names holding the decimal pid); ran verdict('EVIDENCE') on a marker list built by that filter from a real-shaped name: rc 0 'no in-flight marker'",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py",
+    "lines": "711-712",
+    "symbol": "g_EVIDENCE"
+   },
+   "quote": "    idir = RC._inflight_dir()\n    inflight = [n for n in (os.listdir(idir) if os.path.isdir(idir) else []) if str(os.getpid()) in n]\n...\n    p = os.path.join(_inflight_dir(), \"%s.json\" % rec[\"cid\"])",
+   "promise": "EVIDENCE ... A1: every call of this python.exe session writes a start row and an end row to the bridge call evidence log, and no in-flight marker of this process is left",
+   "concrete_case": "the clause's jawa/tps_report call is mutating by the client's heuristic, so it writes bridge_inflight/<cid>.json (e.g. 3f2a9c01d4e5b6a7.json); if the clear fails, that file holds no pid digits, the filter drops it, and v_EVIDENCE prints PASS 'no in-flight marker' (reproduced on the verdict); the selftest plants 'a.1.json' straight into the verdict and never runs the filter",
+   "why": "The marker half of A1 is never measured: the filter keys on the pid, which marker file names do not carry, so the two CONDUCTOR verify PASS events of BRIDGE_CALL_EVIDENCE_WIRE_LOST_REPLY_UNKNOWN (sha 04ff1e5aac14, 87d8821c20c3) stand on a check that cannot go red.",
+   "smallest_fix": "keep a marker when its name is one of this run's cids: [n for n in listdir(idir) if n.endswith('.json') and n[:-5] in cids], and add a gatherer test with a fake inflight dir",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_bridge_bundle_proof.py covers v_EVIDENCE only; the gatherer has no test, so the fix needs one written first (fake evidence log and inflight dir, a planted <cid>.json must read FAIL)",
+   "class_reason": "RimMandrake mapping: reason promise-not-kept with the A1 live-proof line quoted; the recorded verify PASS is the consumer"
+  },
+  {
+   "name": "evidence-checks-only-calls-it-found",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read g_EVIDENCE line 709 (the cids come only from start rows of this pid) and rimbridge_client _call_one (_evidence(start, required=mutating) swallows a failed start-row write for read-only calls); ran verdict('EVIDENCE') with start rows for one of the three calls: rc 0",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py",
+    "lines": "697-709",
+    "symbol": "g_EVIDENCE"
+   },
+   "quote": "    for t in (\"jawa/map_info\", \"jawa/companion_handshake\", \"jawa/tps_report\"):\n        L.call(t) if t != \"jawa/tps_report\" else L.call(t, last=1)\n...\n    cids = sorted({r.get(\"cid\") for r in rows if r.get(\"ev\") == \"start\" and r.get(\"pid\") == os.getpid()})",
+   "promise": "every call of this python.exe session writes a start row and an end row to the bridge call evidence log",
+   "concrete_case": "a client that writes start rows only for mutating calls (map_info and companion_handshake are READ_ONLY_TOOLS) yields cids = [the tps_report cid] and the verdict prints PASS '1 calls, each with start and end rows' for a three-call run (reproduced on the verdict)",
+   "why": "A call with no start row is invisible to the check, so a client that drops start rows for some calls passes A1; the gatherer knows it made three calls but never compares.",
+   "smallest_fix": "return the number of calls made and have v_EVIDENCE FAIL when fewer cids than calls were found ('N of 3 calls wrote a start row')",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "add one verdict case to selftest_bridge_bundle_proof.py (3 calls, 1 cid -> 1) and see it red before the fix"
+  },
+  {
+   "name": "no-bridge-exits-one-not-two",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "ran four proofs against a closed port (GABP_SERVER_PORT=59999): each exit 1 with a RimBridgeError traceback; prove_deepfire_firstcoat traced from source (module-level connect, no handler); prove_act_batch's no-token path raises SystemExit with a string, which exits 1 (checked)",
+   "action": "return",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/prove_true_tool_outcomes.py",
+    "lines": "39-44",
+    "symbol": "main"
+   },
+   "quote": "    S = rb.RimBridge(host=host, port=port, token=token, timeout=120.0)\n    S.connect()\n...\n    S = rb.RimBridge(host=host, port=port, token=token, timeout=CALL_TIMEOUT_S)\n    S.connect()\n...\n    c = rb.RimBridge(host=h, port=p, token=t, timeout=120)\n    c.connect()\n...\n    W.connect()\n...\nS = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)\nS.connect()",
+   "promise": "prove_true_tool_outcomes: \"Exit 0 = every row PASS, 1 = a FAIL, 2 = UNMEASURED (no bridge, no map, or a row that could not look)\"; prove_thing_tick_timing: \"2 = UNMEASURED (no bridge or no map)\"; prove_terrain_overlays_cleared: \"2 no verdict (no map, a call failed)\"; prove_act_batch: \"2 = UNMEASURED\"; prove_deepfire_firstcoat: \"2 = could not run\"",
+   "concrete_case": "with no game on the endpoint (closed port) each proof exits 1, the code its docstring reserves for a FAIL of the product: prove_true_tool_outcomes, prove_thing_tick_timing, prove_terrain_overlays_cleared and prove_act_batch measured rc 1; prove_deepfire_firstcoat lines 61-63 connect at import with no handler",
+   "why": "Five proofs promise exit 2 when there is no bridge, but RimBridge.connect raises outside any handler, so an agent branching on the documented codes reads 'no game' as the product failing.",
+   "smallest_fix": "in each proof, catch (OSError, rimbridge_client.RimBridgeError) around resolve_endpoint/connect, print 'UNMEASURED: <why>' and exit 2 (prove_act_batch: in prove_scene_tick_wiring.connect's caller)",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "no test covers the connect path; selftest_prove_terrain_overlays_nomap.py shows the fake-bridge pattern for a refusal test per proof",
+   "class_reason": "the live lane is protected: rimflow/proof_lint.py EXIT1_HARNESS matches 'ConnectionRefusedError' in the traceback and books a harness fault, not a FAIL; the harm is to direct callers (agents and people) who read the docstring's codes, so it stays a Problem by the ruling that a docstring promise names its own reader"
+  },
+  {
+   "name": "profile-instant-flip-reads-fail",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "unverified",
+   "evidence_kind": "runtime-measurement",
+   "open_check": "reachability",
+   "verified_how": "reproduced on the verdict: v_PROFILE with flipS 0.0 returns 1 'test file back reads test after 0.0 s, want test within 2 s'; flipS 0.6 returns 0. _wait_profile (1011-1021) takes ts before the call, so a first poll that reads test gives round(ts - t0, 2) = 0.0",
+   "action": "measure",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py",
+    "lines": "160",
+    "symbol": "v_PROFILE"
+   },
+   "quote": "    if d.get(\"backProfile\") != \"test\" or (d.get(\"flipS\") or 99) > 2.0:",
+   "promise": "PROFILE ... the test file back -> test within 2 s",
+   "concrete_case": "the companion re-reads the profile file only when 2 s have passed since its last read (JawaBenchCompanionSafety.cs 119); when that window has closed by the first poll after the restore, the poll reads test at once, flipS is 0.0, `0.0 or 99` is 99, and the clause prints FAIL for the best outcome",
+   "why": "The fastest possible flip (0.0 s) is turned into 99 s by `or 99`, so the clause FAILs a companion that kept the promise best; how often the first poll lands in that window is not yet measured.",
+   "needed_measurement": "read flipS from the recorded b_PROFILE.log bundle runs on the Windows data root (WB-pipeline-bridge-20261125-192133), or run the PROFILE clause 20 times on a test game and count first-poll flips",
+   "class_reason": "inside RimMandrake an unproved concern returns as polish (project appendix); kept here as an unverified Problem because the case is reproduced and only its reachability is open. Smallest fix once proved: `d.get(\"flipS\") is None or d[\"flipS\"] > 2.0`, one line"
+  },
+  {
+   "name": "evidence-rotation-reads-as-no-calls",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read _evidence's rotation (rimbridge_client 345-347) and g_EVIDENCE's seek to size0",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py",
+    "lines": "696-703",
+    "symbol": "g_EVIDENCE"
+   },
+   "why": "not handled: when the clause's first write rotates the 20 MB evidence log, seek(size0) on the new file reads nothing and the UNMEASURED line says 'no calls were made: None', which misnames the cause."
+  },
+  {
+   "name": "harness-timeout-escapes-selftest",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read units() in both files: run_interop_captured(timeout=180) and subprocess.run(timeout=600/1500) raise TimeoutExpired, which neither the except (OSError, SystemExit) nor main's except Unmeasured catches",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/selftest_run_life_cycle.py",
+    "lines": "72-75",
+    "symbol": "units"
+   },
+   "why": "not handled: a planted core that hangs (the comment's own 'may never end') raises TimeoutExpired out of units(), so the run crashes instead of counting the plant red; selftest_cast_tracks.py units() lines 69 and 148 are the same."
+  },
+  {
+   "name": "cast-tracks-timeout-tag-is-noop",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read run_selftests.py 83-87 (PER_TEST_TIMEOUT_S 6000; a tag at or below it has no effect) and counted builds in selftest_cast_tracks (1 clean + 6 plants)",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/selftest_cast_tracks.py",
+    "lines": "2"
+   },
+   "why": "`# selftest-timeout: 1800` sits below the runner's 6000 s default so it changes nothing, and its comment counts three harness builds where the run makes seven."
+  },
+  {
+   "name": "deepfire-missing-report-crashes",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read run() (returns None with no tag line) and steps 4-7, which index the result",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/prove_deepfire_firstcoat.py",
+    "lines": "171-192"
+   },
+   "why": "not handled: when a dev action prints no [DeepfireFirstCoat] line, r0[\"beauty\"] and r1[\"coats\"] raise TypeError, so the proof crashes mid-run instead of writing FAIL rows and the step-8 log check."
+  },
+  {
+   "name": "terrain-restore-can-be-skipped-silently",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read live(): the paint-back runs only when `before` is truthy and only if no call raised",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/prove_terrain_overlays_cleared.py",
+    "lines": "50-59",
+    "symbol": "live"
+   },
+   "why": "not handled: a failed get_terrain_batch read (before=None) or a transport error mid-run leaves the three cells as Soil with no line saying the promised paint-back did not happen."
+  },
+  {
+   "name": "bundle-docstring-profile-order-stale",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the docstring's last line beside g_PROFILE lines 831-835",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py",
+    "lines": "69"
+   },
+   "why": "The docstring says PROFILE needs a loaded save and must run after EPOCH, but g_PROFILE now saves and loads the bundle save itself; a reader orders clauses by a rule that no longer applies."
+  },
+  {
+   "name": "envelope-unwrap-copies-have-no-live-input",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/regen_current_map.py",
+    "lines": "8-13",
+    "symbol": "call"
+   },
+   "why": "The content[0].text unwrap is copied into regen_current_map, prove_deepfire_firstcoat, repair_lost_biomes and prove_true_tool_outcomes while sibling proofs that never unwrap have recorded PASS runs; search owed for any wrapped live reply."
+  },
+  {
+   "name": "regen-waits-five-minutes-on-a-failed-action",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the script: the execute_debug_action reply is not read, then 100 polls 3 s apart",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/regen_current_map.py",
+    "lines": "19-27"
+   },
+   "why": "not handled: a refused Regenerate Current Map (a wrong debug path) is not read, so the caller waits about 5 minutes of polls before exit 1 with 'regenerated: mapId X -> X'."
+  },
+  {
+   "name": "logs-folder-selftest-leaks-temp-dir",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read main(): tempfile.mkdtemp with no removal",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/selftest_rimbridge_client_logs_folder.py",
+    "lines": "29",
+    "symbol": "main"
+   },
+   "why": "Each run leaves an rbc_logs_* folder with two Player.log files in the temp dir."
+  },
+  {
+   "name": "import-placement-style",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/modcheck/live_queue/bridge_bundle_proof.py"
+   },
+   "why": "Imports inside functions throughout the gatherers."
+  },
+  {
+   "name": "semicolon-one-liners",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/regen_current_map.py"
+   },
+   "why": "Several statements per line joined by semicolons (also in repair_lost_biomes_2026-10-18.py)."
+  },
+  {
+   "name": "relative-windows-sys-path",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/prove_deepfire_firstcoat.py",
+    "lines": "47"
+   },
+   "why": "sys.path takes a cwd-relative Windows path; the docstring already says to run it from the repo root under python.exe."
+  },
+  {
+   "name": "repair-lost-biomes-is-dead",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/repair_lost_biomes_2026-10-18.py"
+   },
+   "rejection_reason": "Its targets RUT_Abyss and RUT_Cauldron no longer exist as BiomeDefs, but the decision record keeps it: selftest_biome_twins_retired.py TOOLS lists it as 'dated one-off on the 10-18 saves' (BIOME_TWINS_RETIRE_TWENTY_FIVE_FROZEN, ee7c219b70).",
+   "why": "Claimed: a one-off whose target biomes are gone is dead code."
+  },
+  {
+   "name": "source-shape-selftests-pass-broken-behaviour",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/selftest_review_companion.py"
+   },
+   "rejection_reason": "Deliberate and stated: these selftests (also tilemap_faction_parent, log_autoopen_startup, destroy_pawns A1) say they pin the C# source shape offline because the behaviour needs a game, and each has a live half; tilemap's mutation probes show its checks can fail.",
+   "why": "Claimed: source-regex selftests pass a companion whose behaviour is broken."
+  },
+  {
+   "name": "hover-empty-rows-read-not-drawn",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/prove_hover_tooltip.py",
+    "lines": "225-234",
+    "symbol": "verdict"
+   },
+   "rejection_reason": "verdict([]) would return False (NOT_DRAWN), but every clause either returns at least one row or raises NoVerdict first (clause_gizmo 168-170, clause_bill 207-209, clause_mapthing always two rows).",
+   "why": "Claimed: an empty row list reads as NOT_DRAWN instead of no verdict."
+  }
+ ]
+}

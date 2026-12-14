@@ -1,0 +1,361 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit cs14: 16 files under /Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/ (JawaBench.BridgeTools Render, Artboard, Gravship, Calm, Ideo, Vehicle, GatesCore, TypeVisibility, WorldArgsCore, CompTimingCore; selftest units AwarenessSelfTest/UnitsVitals, TpsMathSelfTest/UnitsWriter and UnitsHeartbeat, StaticCallArgsSelfTest/Program, LiveToolsSelfTest/UnitsCanonicalGuard, CondSelfTest/Program)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 subagent (bridge-scan unit cs14)",
+  "date": "2026-12-12",
+  "waiters": [
+   "a game-driving agent on each [Tool] call over GABP; every InvokeAsync lambda runs on RimWorld's main thread, so its whole run is a game stall",
+   "jawa/artboard_capture's caller waits off-thread up to timeoutMs (clamped 1000..120000 ms) for the render coroutine",
+   "the Python selftest drivers (selftest_static_call_args_core.py, selftest_conds_vectors.py and the TpsMath/Awareness/LiveTools harnesses) on each run, through dotnet"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong result, false report or false Description sentence that a game-driving agent receives on an input the game or a repo call produces, or a main-thread stall a waiter notices, traced in the cited lines; a failure the promise does not name (a throw mid-call, a mod update renaming a member) is polish by RimMandrake's rare-failure rule, and a cost with no measured size is polish.",
+   "polish_pedantic": "Polish has a plausible effect on a later call, on a reader of the payload or on the next editor of the tool; a name, an indent or an equivalent construct with no effect on any call or reader is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "JawaBench.BridgeTools/JawaBenchRenderTools.cs (1229 lines, whole)",
+    "JawaBench.BridgeTools/JawaBenchArtboardTools.cs (757, whole)",
+    "JawaBench.BridgeTools/JawaBenchGravshipTools.cs (540, whole)",
+    "JawaBench.BridgeTools/JawaBenchCalm.cs (478, whole)",
+    "AwarenessSelfTest/UnitsVitals.cs (295, whole)",
+    "JawaBench.BridgeTools/JawaBenchIdeoTools.cs (376, whole)",
+    "JawaBench.BridgeTools/JawaBenchVehicleTools.cs (373, whole)",
+    "JawaBench.BridgeTools/JawaBenchGatesCore.cs (296, whole)",
+    "JawaBench.BridgeTools/JawaBenchTypeVisibilityTools.cs (269, whole)",
+    "JawaBench.BridgeTools/JawaBenchWorldArgsCore.cs (247, whole)",
+    "TpsMathSelfTest/UnitsWriter.cs (191, whole)",
+    "StaticCallArgsSelfTest/Program.cs (167, whole)",
+    "JawaBench.BridgeTools/JawaBenchCompTimingCore.cs (152, whole)",
+    "LiveToolsSelfTest/UnitsCanonicalGuard.cs (73, whole)",
+    "TpsMathSelfTest/UnitsHeartbeat.cs (42, whole)",
+    "CondSelfTest/Program.cs (24, whole)",
+    "promise sources: skills/rimbridge-companion/SKILL.md (whole), its references/traps.md, skills/rimbridge/SKILL.md (by grep), src/RimMandrake/rimflow/roles/code_review.md lines 55-115",
+    "callers and helpers traced outside the unit: Utils/artboard/live.py 140-180, bridgetools/prove_gravship.py 280-320, JawaBenchTerrainTools.cs Fail and DefSuggestions, JawaBenchMapTools.cs TryRot, JawaBenchWorldEdit2.cs 336-348, JawaBenchExportTools.cs 60-80, JawaBenchTpsWatchdog.cs FrameEnded/NoteTicks/heartbeat fields, JawaBenchGameCompTiming.cs Tick(), Utils/selftest_static_call_args_core.py"
+   ],
+   "ran": [
+    "grep counts of MainThread.InvokeAsync sites and of sites passing a token in the five tool files (22 sites, 1 with a token)",
+    "repo-wide reference searches for callers of jawa/thing_screen_rects, jawa/anomaly_containment, jawa/vehicle_components, jawa/artboard_stage, jawa/gravship_land, jawa/type_visibility and for doNegativeOutcome",
+    "which dotnet dotnet.exe: neither is on this Mac, so no C# harness in the unit could be run"
+   ],
+   "could_not_look": [
+    "pass/fail of the six selftest harnesses in the unit; dotnet is absent on this Mac and the brief bars builds; run each Python selftest driver on Archmagi",
+    "the RimWorld 1.6 order of CellRect enumeration and GenAdj.OccupiedRect's offset for odd sizes; no decompiled source on this Mac; read both in RimSage (needed by thing-screen-rects-drops-multicell-things)",
+    "whether RimBridgeServer.Sdk cancels a tool's CancellationToken when the client times out or disconnects; SDK source not on this Mac; read the SDK's dispatcher or log a token state in a stalled call",
+    "main-thread time of jawa/artboard_capture's ReadPixels and EncodeToPNG at the 8192 px cap; needs a live game; time one 8192x8192 capture with the TPS watchdog running"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "type-visibility-not-found-hides-load-failure",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "traced TypeVisibility lines 115-165 and 203-206: loader messages are collected per assembly but kept only when FindType hits; a type that itself failed to load is null in ReflectionTypeLoadException.Types (documented .NET behaviour, the same null the file's own line 18 quotes vanilla filtering), so no assembly hits and the NOT FOUND verdict prints with getTypesThrew false and no loader exceptions",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTypeVisibilityTools.cs",
+    "lines": "151-152, 204-206",
+    "symbol": "TypeVisibility"
+   },
+   "quote": "                    var hit = types == null ? null : FindType(types, wanted);\n                    if (hit == null) continue;\n...\n                verdict = \"NOT FOUND anywhere - the type is in no running mod's loaded assembly. \" +\n                          \"Check the name, and check the assembly actually deployed.\";",
+   "concrete_case": "typeName names a class whose base class or field type lives in a DLL absent from the mod list: its assembly's GetTypes() throws, Types[i] is null for that class, the walk skips the assembly and discards its loader messages, and the reply is success:true, assemblyFound:false, getTypesThrew:false, loaderExceptions:[], verdict 'NOT FOUND anywhere ... Check the name' - while the class is in a loaded assembly and the loader exceptions name the missing DLL",
+   "promise": "Description: 'Names the assembly, says whether its GetTypes() throws and what the loader exceptions are'; ResultDescription: 'verdict - a plain sentence naming which of the known mechanisms the readings are consistent with, or inconclusive'",
+   "why": "For a type that fails to load itself, the diagnostic reports a wrong name and throws away the loader exceptions that would name the missing reference, sending the debugger to check spelling.",
+   "smallest_fix": "keep the first assembly whose GetTypes threw (name, mod, loader messages) even with no hit, and when target is null but some assembly threw, report those and a verdict that the type may be one that failed to load instead of NOT FOUND",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "no test covers this tool; a live probe on a type with a missing dependency is the only check",
+   "class_reason": "a diagnostic with occasional manual use, but a wrong answer on the input class it exists for (a mod type broken by a missing reference) poisons the decision it serves; classed by harm, not by call rate"
+  },
+  {
+   "name": "gravship-launch-negative-outcome-description-false",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the quality parameter description at line 293 against line 329, which replaces engine.launchInfo with doNegativeOutcome=false on every real launch; GravshipLand line 476 reads that flag; repo search found doNegativeOutcome set only to false (here and ArmorerProbe.cs:377)",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs",
+    "lines": "290-293, 329",
+    "symbol": "GravshipLaunch"
+   },
+   "quote": "                \"outcome only ever happens if it was already set on the engine's launchInfo before this call.\")] float quality = 1f,\n...\n                engine.launchInfo = new LaunchInfo { quality = Mathf.Clamp01(quality), doNegativeOutcome = false };",
+   "concrete_case": "a caller sets engine.launchInfo.doNegativeOutcome=true (jawa/comp_set or static_call) to test a bad landing, then calls jawa/gravship_launch dryRun=false as the description invites: line 329 overwrites launchInfo, jawa/gravship_land then applies no LandingOutcomeDef, and negativeOutcome comes back null with no word that the flag was discarded",
+   "promise": "quality parameter: 'a real negative outcome only ever happens if it was already set on the engine's launchInfo before this call.'",
+   "why": "The tool's own parameter description says a pre-set negative outcome survives the launch; the launch unconditionally overwrites it, so that outcome can never happen through this tool.",
+   "smallest_fix": "change the sentence to say the launch always sets doNegativeOutcome=false (a negative outcome needs a vanilla ritual launch); or keep an existing launchInfo.doNegativeOutcome when one is set",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "a Description-only edit changes no behaviour; build.py's tool-metadata census reads names, not descriptions",
+   "class_reason": "RimMandrake reason 3 (the page itself is wrong): companion design rule 3 makes the Description the place callers read a tool's traps; no current caller acts on it, which is why it ranks below the false report"
+  },
+  {
+   "name": "thing-screen-rects-drops-multicell-things",
+   "class": "problem",
+   "reason": "wrong-result",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "case",
+   "action": "measure",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs",
+    "lines": "733-738",
+    "symbol": "ThingScreenRects"
+   },
+   "quote": "                        if (!seen.Add(t.thingIDNumber) || t.Position != c) continue;",
+   "concrete_case": "a spawned 3x3 building whose Position (its centre cell) lies inside the rect: the thingGrid lists it at all nine cells (JawaBenchWorldEdit2.cs:342 records this engine fact), the first of them visited is its corner, seen.Add marks it there and the Position test skips it, and at the centre cell seen.Add is already false, so the building gets no row while count and truncated:false read as complete",
+   "promise": "Description: 'List the spawned things whose cell lies in the rect x,z,w,h ... Capped at limit rows and says when it truncated.'",
+   "why": "The dedup is marked before the Position filter, so any multi-cell thing first met at a cell other than its Position is dropped from the list without a word.",
+   "needed_measurement": "read CellRect's enumerator and GenAdj.OccupiedRect in RimSage for 1.6 (Position as centre of odd footprints), or call jawa/thing_screen_rects on a rect holding one spawned 3x3 building and compare with jawa/list_things; the smallest fix is to test Position before seen.Add",
+   "class_reason": "unverified because the footprint-centre convention was not read here; no repo caller calls the tool (design/RimMandrake/rich_screenshot_art_prereview.md lists it as optional); under RimMandrake's six-field mapping this unproved Problem returns as polish"
+  },
+  {
+   "name": "invokeasync-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs"
+   },
+   "why": "not handled: 21 of 22 InvokeAsync calls in this unit pass no token (traps.md says always pass it), so a write queued while frames are stopped may run after its caller gave up.",
+   "needed_measurement": "read RimBridgeServer.Sdk's dispatcher to learn whether the token is cancelled on client timeout, then retry a stalled jawa/map_drop and count maps dropped",
+   "class_reason": "the tools in RenderTools do check the captured token at lambda start; the harm needs a stalled main thread and a retry, a rare failure"
+  },
+  {
+   "name": "artboard-stage-mutates-before-refusal",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 158-233",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs",
+    "lines": "158-233",
+    "symbol": "ArtboardStage"
+   },
+   "why": "killHostiles runs before the ground-def and player-pawn checks, and phase=all clears the ground before ops are parsed or counted, so a refused call has already changed the map.",
+   "class_reason": "the refusing inputs (a typo'd ground def, phase=all with no ops, over 4096 ops) come from no repo caller; a player pawn in clearRect is plausible but only hostiles the caller asked to kill are lost"
+  },
+  {
+   "name": "artboard-stage-all-success-ignores-ground",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 211-213 and 268-271",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs",
+    "lines": "211-213, 268-271",
+    "symbol": "ArtboardStage"
+   },
+   "why": "With phase=all, success counts only op refusals and ignores ground.refusedCells (cells left excavated); documented as 'every op ok', but no repo caller uses phase=all to show it is read right."
+  },
+  {
+   "name": "anomaly-containment-mutates-before-refusal",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 494-519",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs",
+    "lines": "494-519",
+    "symbol": "AnomalyContainment"
+   },
+   "why": "containmentMode and studyEnabled are written before the studiable and studier checks, so a forceStudy call refused for a missing studier has already changed the entity; no repo caller calls the tool."
+  },
+  {
+   "name": "gravship-land-pause-claim-not-enforced",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep for paus/TimeSpeed in the file: only the Description line 364 matches",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs",
+    "lines": "364",
+    "symbol": "GravshipLand"
+   },
+   "why": "The Description says the game 'is left PAUSED', but nothing in the tool pauses; it leaves the speed as it was, which is paused only because prove_gravship.py steps ticks while paused.",
+   "class_reason": "true for every repo caller today; false only for a caller that unpaused to wait out the travel leg"
+  },
+  {
+   "name": "gravship-land-marker-destroyed-before-placement",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 445-460",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs",
+    "lines": "449-460",
+    "symbol": "GravshipLand"
+   },
+   "why": "not handled: the marker is destroyed and landingMarker cleared before PlaceGravshipInMap, which is unguarded; a throw there leaves no marker to land from and the ship only in controller fields."
+  },
+  {
+   "name": "gravship-launch-fuel-burned-before-takeoff",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 329-338",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs",
+    "lines": "329-338",
+    "symbol": "GravshipLaunch"
+   },
+   "why": "not handled: launchInfo, tree clearing and ConsumeFuel run before an unguarded InitiateTakeoff; a throw there burns the fuel and reports only the exception, with no read-back of what changed."
+  },
+  {
+   "name": "vehicle-property-miss-reads-undamaged",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read ReadComponents lines 293-313 and RowFloat lines 328-333",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVehicleTools.cs",
+    "lines": "307-313, 328-333",
+    "symbol": "ReadComponents"
+   },
+   "why": "not handled: a missing HealthPercent property (a Vehicle Framework rename) gives rows of nulls with damagedCount 0 and worstHealthPercent 1.0, which read as undamaged, against the header's 'a miss REFUSES'."
+  },
+  {
+   "name": "pawn-portrait-stale-file-passes-read-back",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 925-930 against ArtifactTransfer's write-time check at 716-809",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs",
+    "lines": "925-930",
+    "symbol": "PawnPortrait"
+   },
+   "why": "A PNG already at 'path' passes the File.Exists read-back even if this write failed (the write-time stamp ArtifactTransfer got under c05.F16 is not applied here), and a size read error reports 0 bytes with success."
+  },
+  {
+   "name": "pawn-portrait-forcedirty-swallowed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read line 915",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs",
+    "lines": "915",
+    "symbol": "PawnPortrait"
+   },
+   "why": "not handled: forceDirty's SetDirty sits in catch {}, so the promised 'guarantee a fresh render' can silently fall back to a cached frame with no field saying so."
+  },
+  {
+   "name": "frame-finish-listing-error-swallowed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 221-236",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs",
+    "lines": "221-236",
+    "symbol": "FrameFinish"
+   },
+   "why": "not handled: catch {} around the result-cell listing returns success with an empty resultThings, which reads as 'nothing was built' (companion design rule 1: never catch {})."
+  },
+  {
+   "name": "artifact-ideo-id-and-name-matched-together",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read lines 740-745",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs",
+    "lines": "740-745",
+    "symbol": "ArtifactTransfer"
+   },
+   "why": "Ideo id and name substring are matched in one FirstOrDefault pass, so ideo='12' saves the first ideo whose name contains '12' when it is listed before ideo id 12."
+  },
+  {
+   "name": "artboard-capture-cap-stall-unmeasured",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs",
+    "lines": "628-670",
+    "symbol": "ArtboardRenderNow"
+   },
+   "why": "COULD NOT LOOK: main-thread time of ReadPixels plus EncodeToPNG at the 8192x8192 cap; nothing bounds the stall below the cap and the Description does not name it.",
+   "needed_measurement": "time one 8192x8192 capture on a live game with the TPS watchdog running"
+  },
+  {
+   "name": "return-placed-snake-case",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs",
+    "symbol": "return_placed"
+   },
+   "why": "A snake_case helper name in C#."
+  },
+  {
+   "name": "launch-return-indent",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs",
+    "lines": "345"
+   },
+   "why": "One line of the launch reply is over-indented."
+  },
+  {
+   "name": "contained-list-not-cleared",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs",
+    "symbol": "FindThingIncludingContainers"
+   },
+   "why": "The contained list is reused across maps without an explicit Clear; the search result is the same either way."
+  },
+  {
+   "name": "await-completed-task",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTypeVisibilityTools.cs",
+    "symbol": "TypeVisibility"
+   },
+   "why": "await Task.CompletedTask only silences the async warning."
+  },
+  {
+   "name": "calm-apply-restore-drops-lease",
+   "class": "problem",
+   "reason": "wrong-result",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalm.cs",
+    "lines": "321-333",
+    "symbol": "Apply"
+   },
+   "why": "A fresh Apply calls Restore, which releases the lease, so the calm might arm with no lease.",
+   "rejection_reason": "on a fresh Apply renewal is minutes ?? _calmMinutes, never null, so line 333 re-blocks the lease after Restore; the Wild block is re-taken in the C.Wild step the same way"
+  }
+ ]
+}

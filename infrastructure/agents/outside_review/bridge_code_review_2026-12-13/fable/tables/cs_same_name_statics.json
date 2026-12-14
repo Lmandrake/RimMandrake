@@ -1,0 +1,293 @@
+{
+"Calibrate": [
+"JawaBenchAllocCore.cs",
+"JawaBenchAllocProbe.cs",
+"JawaBenchTpsProfiler.cs"
+],
+"Row": [
+"JawaBenchAllocCore.cs",
+"JawaBenchExportTools.cs",
+"JawaBenchFirstException.cs"
+],
+"Classify": [
+"JawaBenchAllocCore.cs",
+"JawaBenchAwarenessCore.cs",
+"JawaBenchWreckReadsCore.cs"
+],
+"F": [
+"JawaBenchAllocCore.cs",
+"JawaBenchHealthCore.cs",
+"JawaBenchTerrainTools.cs",
+"JawaBenchTpsMath.cs",
+"JawaBenchVitalsCore.cs",
+"JawaBenchWorldTools.cs"
+],
+"Start": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchHealthProfiler.cs",
+"JawaBenchProofHookTools.cs",
+"JawaBenchTpsWatchdog.cs",
+"JawaBenchTpsWriter.cs"
+],
+"Pre": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchHealthProfiler.cs",
+"JawaBenchJobTrace.cs",
+"JawaBenchMapCompTiming.cs",
+"JawaBenchThingTickTiming.cs"
+],
+"Fin": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchHealthProfiler.cs",
+"JawaBenchMapCompTiming.cs",
+"JawaBenchThingTickTiming.cs"
+],
+"TickPre": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchTpsProfiler.cs",
+"JawaBenchVitals.cs"
+],
+"TickFin": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchTpsProfiler.cs",
+"JawaBenchVitals.cs"
+],
+"Fault": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchMapCompTiming.cs",
+"JawaBenchThingTickTiming.cs",
+"JawaBenchVitals.cs"
+],
+"Report": [
+"JawaBenchAllocProbe.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchHealthProfiler.cs",
+"JawaBenchTpsSampler.cs"
+],
+"Install": [
+"JawaBenchArgGuard.cs",
+"JawaBenchArtboardTools.cs",
+"JawaBenchAwareness.cs",
+"JawaBenchCompanionSafety.cs",
+"JawaBenchFirstException.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchHudLease.cs",
+"JawaBenchLogAutoOpenSuppress.cs",
+"JawaBenchNullTextureProbe.cs",
+"JawaBenchRandTrace.cs",
+"JawaBenchRenderGuard.cs",
+"JawaBenchReviewLabels.cs",
+"JawaBenchShotSettleTools.cs",
+"JawaBenchSituationalTools.cs",
+"JawaBenchStallProbe.cs",
+"JawaBenchTpsProfiler.cs",
+"JawaBenchTpsSampler.cs"
+],
+"Prefix": [
+"JawaBenchArgGuard.cs",
+"JawaBenchLogAutoOpenSuppress.cs",
+"JawaBenchNullTextureProbe.cs"
+],
+"Snapshot": [
+"JawaBenchArgGuard.cs",
+"JawaBenchFireJournal.cs",
+"JawaBenchGssPlaytest.cs",
+"JawaBenchJobTrace.cs",
+"JawaBenchNullTextureProbe.cs"
+],
+"Clear": [
+"JawaBenchArgGuard.cs",
+"JawaBenchFireJournal.cs",
+"JawaBenchJobTrace.cs"
+],
+"Tick": [
+"JawaBenchAwareness.cs",
+"JawaBenchCalm.cs",
+"JawaBenchCalmProfile.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchGates.cs",
+"JawaBenchSituationalTools.cs",
+"JawaBenchStallDump.cs"
+],
+"EnsureInstalled": [
+"JawaBenchAwareness.cs",
+"JawaBenchFireJournal.cs",
+"JawaBenchJobTrace.cs"
+],
+"LoadSwitches": [
+"JawaBenchAwareness.cs",
+"JawaBenchHealth.cs",
+"JawaBenchVitals.cs"
+],
+"Clip": [
+"JawaBenchAwarenessCore.cs",
+"JawaBenchDrawCensusTools.cs",
+"JawaBenchFirstExceptionCore.cs",
+"JawaBenchSceneRunnerCore.cs"
+],
+"Parse": [
+"JawaBenchAwarenessCore.cs",
+"JawaBenchCalmProfileCore.cs",
+"JawaBenchHealthCore.cs",
+"JawaBenchPathCore.cs",
+"JawaBenchSafetyCore.cs"
+],
+"J": [
+"JawaBenchAwarenessCore.cs",
+"JawaBenchHealthCore.cs",
+"JawaBenchVitalsCore.cs"
+],
+"EnsurePatched": [
+"JawaBenchCalm.cs",
+"JawaBenchCast.cs",
+"JawaBenchGates.cs",
+"JawaBenchWorld.cs"
+],
+"Mine": [
+"JawaBenchCalm.cs",
+"JawaBenchCast.cs",
+"JawaBenchGates.cs",
+"JawaBenchWorld.cs"
+],
+"Apply": [
+"JawaBenchCalm.cs",
+"JawaBenchCalmProfile.cs",
+"JawaBenchTpsSettings.cs"
+],
+"Off": [
+"JawaBenchCalm.cs",
+"JawaBenchPatchSwitch.cs",
+"JawaBenchRandTrace.cs"
+],
+"Take": [
+"JawaBenchCalmCore.cs",
+"JawaBenchHudLease.cs",
+"JawaBenchSceneTick.cs"
+],
+"B": [
+"JawaBenchCalmProfile.cs",
+"JawaBenchCast.cs",
+"JawaBenchTpsSettings.cs",
+"JawaBenchTpsTier.cs",
+"JawaBenchVitalsCore.cs",
+"JawaBenchWorldCore.cs"
+],
+"Arm": [
+"JawaBenchCalmProfile.cs",
+"JawaBenchGates.cs",
+"JawaBenchPatchSwitch.cs",
+"JawaBenchRandTrace.cs",
+"JawaBenchTpsTier.cs",
+"JawaBenchVitals.cs"
+],
+"Frame": [
+"JawaBenchCalmProfile.cs",
+"JawaBenchHands.cs",
+"JawaBenchSceneTick.cs",
+"JawaBenchTpsTier.cs",
+"JawaBenchVitals.cs"
+],
+"Reply": [
+"JawaBenchCalmProfile.cs",
+"JawaBenchForceCore.cs",
+"JawaBenchStageReadBack.cs"
+],
+"Ok": [
+"JawaBenchCalmProfileCore.cs",
+"JawaBenchCondProbes.cs",
+"JawaBenchHealthCore.cs",
+"JawaBenchPathCore.cs"
+],
+"Fail": [
+"JawaBenchCalmProfileCore.cs",
+"JawaBenchTerrainTools.cs",
+"JawaBenchTpsProfiler.cs",
+"JawaBenchTpsSampler.cs"
+],
+"OnMain": [
+"JawaBenchCast.cs",
+"JawaBenchGameCompTiming.cs",
+"JawaBenchGates.cs",
+"JawaBenchHealth.cs",
+"JawaBenchSituationalTools.cs",
+"JawaBenchTpsProfiler.cs",
+"JawaBenchTpsSampler.cs",
+"JawaBenchWorld.cs"
+],
+"S": [
+"JawaBenchCastCore.cs",
+"JawaBenchGatesCore.cs",
+"JawaBenchHandsCore.cs",
+"JawaBenchSceneTickCore.cs",
+"JawaBenchWorldCore.cs"
+],
+"R": [
+"JawaBenchCastCore.cs",
+"JawaBenchDrawCensusTools.cs",
+"JawaBenchSceneRunnerCore.cs",
+"JawaBenchWorldCore.cs"
+],
+"Refusal": [
+"JawaBenchCompanionSafety.cs",
+"JawaBenchCondCore.cs",
+"JawaBenchForceCore.cs",
+"JawaBenchHandsCore.cs",
+"JawaBenchRenderCore.cs"
+],
+"Refuse": [
+"JawaBenchCondCore.cs",
+"JawaBenchRunLockCore.cs",
+"JawaBenchSceneTick.cs"
+],
+"No": [
+"JawaBenchForce.cs",
+"JawaBenchModHooksCore.cs",
+"JawaBenchPathCore.cs"
+],
+"Disarm": [
+"JawaBenchHealth.cs",
+"JawaBenchTpsTier.cs",
+"JawaBenchVitals.cs"
+],
+"InstallHooks": [
+"JawaBenchHealth.cs",
+"JawaBenchTpsTier.cs",
+"JawaBenchVitals.cs"
+],
+"Enter": [
+"JawaBenchHealthCore.cs",
+"JawaBenchRandTrace.cs",
+"JawaBenchStallProbe.cs",
+"JawaBenchTpsTier.cs",
+"JawaBenchTpsWatchdog.cs"
+],
+"Exit": [
+"JawaBenchHealthCore.cs",
+"JawaBenchRandTrace.cs",
+"JawaBenchTpsWatchdog.cs"
+],
+"Read": [
+"JawaBenchModHooksCore.cs",
+"JawaBenchPathCore.cs",
+"JawaBenchRandTrace.cs",
+"JawaBenchStallProbe.cs"
+],
+"Describe": [
+"JawaBenchNullTextureProbe.cs",
+"JawaBenchStartFlowCore.cs",
+"JawaBenchTerrainTools.cs"
+],
+"Fields": [
+"JawaBenchPathCore.cs",
+"JawaBenchRenderCore.cs",
+"JawaBenchSessionHealth.cs"
+],
+"Json": [
+"JawaBenchTpsMath.cs",
+"JawaBenchTpsWriter.cs",
+"JawaBenchVitalsTools.cs"
+]
+}

@@ -1,0 +1,568 @@
+# Bridge contract diff
+
+Trees: local = `/Users/mandrake/dev/RimMandrake/src/RimMandrake`; origin_main = `/Users/mandrake/ClaudeWork/scratch/bridge-scan/origin_main_tree/src/RimMandrake`
+
+| check | local | origin_main |
+|---|---|---|
+| undefined_tool | HITS 18 | HITS 18 |
+| never_called | HITS 143 | HITS 140 |
+| unknown_arg | HITS 92 | HITS 24 |
+| field_not_returned | HITS 48 | HITS 40 |
+| field_not_described | HITS 34 | HITS 30 |
+| described_not_returned | HITS 9 | HITS 9 |
+| description_param | HITS 25 | HITS 26 |
+| invoke_without_token | HITS 371 | HITS 374 |
+| inputs: tools / opaque / call sites / field reads / py parse failures | 469 / 87 / 9296 / 7168 / 0 | 473 / 87 / 10257 / 7683 / 0 |
+| unknown_arg unchecked (dynamic name / **kw / non-literal params / wrapper w/o **kw) | 486 / 113 / 26 / 367 | 545 / 129 / 26 / 393 |
+| description_param with a near parameter (likely real) | 5 | 5 |
+| hits in selftest/test files (undefined_tool / unknown_arg) | 12 / 22 | 12 / 22 |
+| InvokeAsync omit / sites (all C#) | 371 / 499 | 374 / 505 |
+
+## Known cases
+
+- weather_set description says lock=true, parameter is lockWeather: local: bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:230, bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:320, bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs:230; origin_main: bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:230, bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:320, bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs:230
+- flowworks_pit_report ResultDescription claims fillRaw, body returns waterDl: local: bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs:435 suggest ; origin_main: bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs:435 suggest 
+- Python reads fillRaw from flowworks_pit_report: local: FlowWorks/northstar/pit_exposure_live.py:468, FlowWorks/northstar/validation_v2.py:2391; origin_main: FlowWorks/northstar/pit_exposure_live.py:468, FlowWorks/northstar/validation_v2.py:2401
+- cs06 unit files: InvokeAsync omitting the token (unit review: 24 of 29): local: 24 of 29; origin_main: 24 of 29
+- companion-wide InvokeAsync passing the token (unit reviews: about 112 of 555): local: 127 of 497; origin_main: 129 of 501
+
+## What each check cannot see
+
+- **undefined_tool**: Sees only literal tool names at positional arg 0..2 of a call. Cannot see names built at run time (string concatenation, %-format, variables, getattr, tables of names), or C# tools registered other than by a [Tool("..")] attribute. A tool under an #if guard counts as defined (its guard is in the JSON).
+- **never_called**: Counts only literal Python call sites in this tree; a tool called from another repo, from a skill page, through a dynamic name, or only by C# is reported never-called.
+- **unknown_arg**: Checks keyword args and literal-key dicts at literal-name calls. Not checked (counted in `unchecked`): **kwargs of a non-literal dict, a non-literal params dict, a non-literal tool name. Keywords that are a known wrapper's own parameters (by def name, same file first, then repo-wide) and transport keywords (check, any _underscore name) are dropped, which can hide a real tool argument of the same name.
+- **field_not_returned**: A field read on a reply, followed only through simple local data flow, judged by line order (an if/else that rebinds the variable can mislead). Returned fields are the UNION of every anonymous-object member and literal dict key in the method and its helpers (nested objects included), so a read of a nested name at top level is missed (lenient). Tools with an unresolved return path are listed under unverifiable_opaque, not as hits. Guard/refusal envelopes from the guard files count as returned for every tool. MCP envelope keys (content, isError, structuredContent) and _underscore keys are client-side and skipped (counted in skipped_client_keys). Helpers are matched by bare method name, so an overloaded or common helper name widens the field set (misses, never false hits).
+- **field_not_described**: Like field_not_returned, and the name also appears nowhere in the tool's Description, ResultDescription or parameter descriptions (a bag-of-words test).
+- **described_not_returned**: Only ResultDescription segments that are a single identifier (optionally with {..}/[..]) in a sentence whose first segment is a lower-case identifier are taken as field claims; prose is not read. Skipped for opaque tools.
+- **description_param**: Only `name=value` tokens (not after `|`, an ops grammar) (name lower-case-first, 2+ chars) in a tool's own description strings, or after a `jawa/<tool>` mention in any companion string literal. Prose such as 'pass the lock flag' is not seen. A name that is a returned or described result field of the tool is taken as a result claim (`success=true means ...`) and skipped. Hand check 2026-12-12: hits without a near parameter (near_param false) were mostly prose about a def field, another tool's parameter or the game API; treat only near_param hits as likely real.
+- **invoke_without_token**: Counts every code `InvokeAsync(` in C# (comments and strings excluded) and calls a site 'pass' when it has 2+ top-level arguments; CancellationToken.None is a pass, listed in detail.explicit_none. Does not judge whether omitting the token matters (SDK behaviour is not visible here).
+
+## Hits: local
+
+### undefined_tool (18)
+- `FlowWorks/northstar/selftest_player_missions.py:57` jawa/teleport_pawn 
+- `FlowWorks/northstar/selftest_player_missions.py:58` jawa/totally_new 
+- `LeaningScrub/validation.py:2239` jawa/get_game_info 
+- `Utils/northstar_driver/selftest.py:165` jawa/spawn_thing 
+- `Utils/selftest_bridge_reconcile_read.py:181` jawa/step_game_ticks 
+- `Utils/selftest_bridge_stall_client.py:87` jawa/get_map_info 
+- `Utils/selftest_bridge_stall_client.py:90` jawa/get_map_info 
+- `Utils/selftest_bridge_stall_client.py:94` jawa/get_map_info 
+- `Utils/selftest_proof_preconditions.py:199` jawa/read_value 
+- `Utils/selftest_proof_preconditions.py:203` jawa/read_value 
+- `Utils/selftest_scene_library.py:701` jawa/map_inf 
+- `Utils/selftest_validation_core_site.py:378` jawa/x 
+- `Utils/selftest_validation_core_site.py:381` jawa/x 
+- `bridgetools/scene_smoke_run.py:43` jawa/no_such_tool 
+- `rimflow/acceptance/guard_empty_game_accept.py:62` jawa/anything 
+- `rimflow/acceptance/guard_empty_game_accept.py:70` jawa/read 
+- `rimflow/acceptance/guard_empty_game_accept.py:74` jawa/read 
+- `rimflow/acceptance/guard_empty_game_suite_accept.py:44` jawa/read 
+
+### unknown_arg (92)
+- `CreatureBehaviors/live_direct_sun_scenes.py:1262` jawa/destroy_batch defName
+- `CreatureBehaviors/live_direct_sun_scenes.py:1262` jawa/destroy_batch rect -> rects
+- `GimmeSomeSlack/validation_aerial.py:2520` jawa/spawn_pawn kind -> kindDef
+- `GimmeSomeSlack/validation_aerial.py:2532` jawa/spawn_pawn kind -> kindDef
+- `GimmeSomeSlack/validation_aerial.py:2571` jawa/spawn_pawn kind -> kindDef
+- `GimmeSomeSlack/validation_aerial.py:2577` jawa/spawn_pawn kind -> kindDef
+- `GimmeSomeSlack/validation_aerial.py:2583` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:161` jawa/get_defs defNames
+- `UtilityCreatures/validation.py:161` jawa/get_defs defType
+- `UtilityCreatures/validation.py:170` jawa/clear_area maxX
+- `UtilityCreatures/validation.py:170` jawa/clear_area maxZ
+- `UtilityCreatures/validation.py:170` jawa/clear_area minX
+- `UtilityCreatures/validation.py:170` jawa/clear_area minZ
+- `UtilityCreatures/validation.py:172` jawa/set_terrain_batch cells
+- `UtilityCreatures/validation.py:176` jawa/set_terrain_batch cells
+- `UtilityCreatures/validation.py:179` jawa/paint_area cells
+- `UtilityCreatures/validation.py:189` jawa/spawn_batch things
+- `UtilityCreatures/validation.py:190` jawa/build_batch buildings
+- `UtilityCreatures/validation.py:202` jawa/build_batch buildings
+- `UtilityCreatures/validation.py:205` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:206` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:207` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:208` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:209` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:210` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:214` jawa/designate_batch cells
+- `UtilityCreatures/validation.py:223` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:224` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:225` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:226` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:227` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:271` jawa/mod_settings_field type -> typeName
+- `UtilityCreatures/validation.py:274` jawa/mod_settings_field type -> typeName
+- `UtilityCreatures/validation.py:285` jawa/mod_settings_field type -> typeName
+- `UtilityCreatures/validation.py:288` jawa/spawn_batch things
+- `UtilityCreatures/validation.py:311` jawa/pawn_need pawnId -> pawn
+- `UtilityCreatures/validation.py:319` jawa/pawn_need pawnId -> pawn
+- `UtilityCreatures/validation.py:323` jawa/mod_settings_field type -> typeName
+- `UtilityCreatures/validation.py:358` jawa/clear_area maxX
+- `UtilityCreatures/validation.py:358` jawa/clear_area maxZ
+- `UtilityCreatures/validation.py:358` jawa/clear_area minX
+- `UtilityCreatures/validation.py:358` jawa/clear_area minZ
+- `UtilityCreatures/validation.py:360` jawa/set_terrain_batch cells
+- `UtilityCreatures/validation.py:363` jawa/paint_area cells
+- `UtilityCreatures/validation.py:366` jawa/spawn_batch things
+- `UtilityCreatures/validation.py:384` jawa/spawn_batch things
+- `UtilityCreatures/validation.py:385` jawa/set_terrain_batch cells
+- `UtilityCreatures/validation.py:396` jawa/build_batch buildings
+- `UtilityCreatures/validation.py:406` jawa/build_batch buildings
+- `UtilityCreatures/validation.py:407` jawa/build_batch buildings
+- `UtilityCreatures/validation.py:408` jawa/set_terrain_batch cells
+- `UtilityCreatures/validation.py:412` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:413` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:414` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:415` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:481` jawa/clear_area maxX
+- `UtilityCreatures/validation.py:481` jawa/clear_area maxZ
+- `UtilityCreatures/validation.py:481` jawa/clear_area minX
+- `UtilityCreatures/validation.py:481` jawa/clear_area minZ
+- `UtilityCreatures/validation.py:482` jawa/set_terrain_batch cells
+- `UtilityCreatures/validation.py:489` jawa/spawn_batch things
+- `UtilityCreatures/validation.py:491` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:492` jawa/spawn_pawn kind -> kindDef
+- `UtilityCreatures/validation.py:496` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:497` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:498` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:499` jawa/animal_train pawnId -> pawn
+- `UtilityCreatures/validation.py:50` jawa/static_call arg -> args
+- `Utils/modcheck/selftest.py:896` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:115` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:147` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:161` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:190` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:202` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:211` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:214` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:229` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:72` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:80` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_reconcile_auto.py:117` jawa/safe_advance pid_start
+- `Utils/selftest_bridge_reconcile_auto.py:133` jawa/spawn_pawn t -> x,z
+- `Utils/selftest_rimbridge_client_rough_edges.py:255` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:290` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:298` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:338` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:64` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:73` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_deadline_clamp.py:50` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_deadline_clamp.py:87` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_scene_library.py:707` jawa/static_call kind
+- `bridgetools/prove_act_batch.py:147` jawa/map_info nonsense
+- `bridgetools/prove_companion_safety_fixes.py:63` jawa/set_fog dry_run
+
+### field_not_returned (48)
+- `AtmosphericBase/proof_atmosphere.py:1508` jawa/running_mods result -> reset,resume
+- `AtmosphericBase/proof_atmosphere.py:1545` jawa/time_clock result -> reset,resume
+- `BlueDesert/validation.py:158` jawa/get_roof_batch roofedCells
+- `Cauldron/validation.py:230` jawa/get_roof_batch roofedCells
+- `EnvironmentalHazards/prove_arrival_letter.py:143` jawa/get_terrain_batch terrains -> distinctTerrains
+- `ExplosiveGrowth/validation.py:1258` jawa/pawn_get pawn -> PAWN,pawns,pawnId
+- `ExplosiveGrowth/validation.py:359` jawa/time_clock hour -> door,hook
+- `FlowWorks/northstar/big_pit_scene.py:201` jawa/get_defs results
+- `FlowWorks/northstar/depth_rebuild_proofs.py:367` jawa/flowworks_pit_report depth -> depthRaw,dest
+- `FlowWorks/northstar/flow_bignet_live.py:118` jawa/flowworks_pulse operation
+- `FlowWorks/northstar/live_deck_art_picks.py:213` jawa/pawn_gear gear -> CLEAR,beard,head
+- `FlowWorks/northstar/live_session.py:1907` jawa/flowworks_excavation_rect result -> reset,resume
+- `FlowWorks/northstar/pawn_in_liquid_matrix.py:332` jawa/pawn_get drawPos -> draws
+- `FlowWorks/northstar/pit_exposure_live.py:468` jawa/flowworks_pit_report fillRaw
+- `FlowWorks/northstar/pit_water_fixes_live.py:463` jawa/get_defs results
+- `FlowWorks/northstar/sitting_gaps_proof.py:724` jawa/world_commit riverCount -> count
+- `FlowWorks/northstar/sunk_body_pit_walls_live.py:94` jawa/spawn_pawn ids -> tapIds,id,D
+- `FlowWorks/northstar/sunk_body_pit_walls_live.py:94` jawa/spawn_pawn pawnIds -> pawnId,PAWN,pawn
+- `FlowWorks/northstar/thirst_live.py:1783` jawa/set_weather_buildup depths
+- `FlowWorks/northstar/thirst_live.py:1783` jawa/set_weather_buildup sample
+- `FlowWorks/northstar/validation_v2.py:2391` jawa/flowworks_pit_report fillRaw
+- `LeaningScrub/northstar/venomvine_islands_live.py:149` jawa/static_call operation -> ratio
+- `LeaningScrub/validation.py:199` jawa/get_roof_batch roofedCells
+- `Pyrelands/human_review.py:1346` jawa/cell_temperature tempC
+- `Pyrelands/validation.py:2835` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:5864` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:5871` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:6174` jawa/incident_queue_peek incidents
+- `Pyrelands/validation.py:6174` jawa/incident_queue_peek queued -> queue
+- `Pyrelands/validation.py:7219` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:7264` jawa/build_batch built -> build,belt
+- `UtilityCreatures/validation.py:111` jawa/drain_log entries
+- `UtilityCreatures/validation.py:111` jawa/drain_log errors -> error,recordErrors
+- `Utils/ikee_swap.py:131` jawa/pawn_get result -> reset,resume
+- `Utils/modcheck/alpha_biomes_retired_live.py:153` jawa/get_defs results
+- `Utils/modcheck/alpha_biomes_retired_live.py:287` jawa/get_defs results
+- `Utils/modcheck/bland_world.py:119` jawa/incident_queue_peek entries
+- `Utils/modcheck/bland_world.py:119` jawa/incident_queue_peek incidents
+- `Utils/modcheck/live_queue/bridge_bundle_proof.py:760` jawa/incident_queue_peek entries
+- `Utils/modcheck/live_queue/bridge_bundle_proof.py:760` jawa/incident_queue_peek incidents
+- `Wastes/validation.py:1281` jawa/animal_resource_force gatheredThing -> gathered
+- `WreckedMachines/validation.py:1935` jawa/time_clock hour -> door,hook
+- `WreckedMachines/validation.py:1990` jawa/power_net powerOn -> powerOnAfter,powerOnBefore
+- `WreckedMachines/validation.py:2508` jawa/running_mods running -> RUN,notRunning
+- `WreckedMachines/validation.py:624` jawa/pawn_get curJob
+- `WreckedMachines/validation.py:624` jawa/pawn_get job -> B,b,box
+- `bridgetools/load_session.py:483` jawa/set_terrain changed -> cellsChanged,channelD
+- `bridgetools/prove_gravship.py:107` jawa/get_terrain_batch terrains -> distinctTerrains
+
+### described_not_returned (9)
+- `bridgetools/JawaBench.BridgeTools/JawaBenchAwarenessTools.cs:49` jawa/awareness counts -> count
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs:435` jawa/flowworks_pit_report fillRaw
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs:520` jawa/hot_reload_defs threw -> thread
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs:6373` jawa/inspect_string position
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs:1732` jawa/prefab_place placed -> placedAt,planned
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:243` jawa/raid_preview strategies -> allStrategies,usableStrategies
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:1274` jawa/social_gathering_start started -> state
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVitalsTools.cs:34` jawa/vitals counters -> count
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCacheTools.cs:119` jawa/world_cache_audit staleCount -> stale,count,stackCount
+
+### description_param (25)
+- `bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs:100` jawa/artboard_stage key
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs:393` jawa/calm_profile clear
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:230` jawa/weather_set lock -> lockWeather,unlock
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:320` jawa/weather_set lock -> lockWeather,unlock
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs:159` jawa/playtest_collect completed
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs:195` jawa/flowworks_pulse isSource
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs:179` jawa/flowworks_spawn_flood ticksPerTile
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs:155` jawa/gss_stage key
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIdeoTools.cs:64` jawa/faction_ideo_set fixedIdeo
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIdeoTools.cs:65` jawa/faction_ideo_set fixedIdeo
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs:268` jawa/storyteller_swap isCustom
+- `bridgetools/JawaBench.BridgeTools/JawaBenchJobTrace.cs:117` jawa/job_trace curToilIndex
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLordTools2.cs:130` jawa/lord_destroy action
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs:370` jawa/set_terrain_layer temporary
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs:865` jawa/split_stack mode
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSeedFoilTools.cs:89` jawa/map_seed_foil group -> builtGroup
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs:230` jawa/weather_set lock -> lockWeather,unlock
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs:831` jawa/instant_recruit recruit -> recruiter
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs:982` jawa/caravan_form_exit sendMessage
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStartFlowTools.cs:85` jawa/scenario_select showInUI
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs:2050` jawa/refresh_rect refresh
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTpsTierTools.cs:22` jawa/telemetry_tier dump
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTpsTierTools.cs:46` jawa/telemetry_mark mark
+- `bridgetools/JawaBench.BridgeTools/JawaBenchUIRootTools.cs:173` jawa/screenshot_mode drawInScreenshotMode
+- `bridgetools/JawaBench.BridgeTools/JawaBenchZoneTools.cs:429` jawa/prioritized_work requestQueueing
+
+### invoke_without_token per file (omit/sites, files with any omission)
+- `bridgetools/JawaBench.BridgeTools/JawaBenchWorldTools.cs` 28/34
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs` 18/18
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs` 16/16
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs` 13/13
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs` 13/13
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGroupTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchResearchTimeTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSystemTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs` 10/10
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs` 10/10
+- `bridgetools/JawaBench.BridgeTools/JawaBenchNeedsTools.cs` 9/9
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs` 8/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs` 8/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStorytellerTools2.cs` 8/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs` 7/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGameCompTiming.cs` 6/6
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSituationalTools.cs` 6/6
+- `bridgetools/JawaBench.BridgeTools/JawaBenchWorldEdit2.cs` 6/6
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCompanionProbeTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchNorthstarTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStoryTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchZoneTools.cs` 5/7
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDiagnosticTools.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGenTools2.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLordTools2.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVitalsTools.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchBillTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchExportTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFactionTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksNorthstarTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIdeoTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchKcsgTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLiquidLookTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapCompTiming.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchOracleTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSceneRunnerTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStartFlowTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStatTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs` 3/35
+- `bridgetools/JawaBench.BridgeTools/JawaBenchThingTickTiming.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs` 2/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchColonyVisibilityTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLoreStageTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapInfoTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMiscTools2.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPenTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchProofHookTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchScenarioTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchShotSettleTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSwcpCharacterTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTapFixtureTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTargetFuelTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchUIRootTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVehicleAerialTools.cs` 2/2
+- `bridgetools/BridgeProbeSelfTest/Program.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchAbilityTools.cs` 1/13
+- `bridgetools/JawaBench.BridgeTools/JawaBenchAnimalStatsTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchBedTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCacheTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCathedralAttitudeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCondProbes.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDebugActionMenuTool.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDefDumpTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDroidworksTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFactionTerritoryTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFishingTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksJobProbeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchInhabitedTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLogAutoOpenSuppress.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLordJobTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapModeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldsBatchTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPaintTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPatchSwitch.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPipeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchRandTrace.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSeedFoilTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchShadeGridTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchShadeProbeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStorytellerCompsTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTextureMemoryTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTpsSampler.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTradeExecuteTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTradeProbeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTransporterLaunchTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTypeInspect.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVehicleTools.cs` 1/1
+
+## Hits: origin_main
+
+### undefined_tool (18)
+- `FlowWorks/northstar/selftest_player_missions.py:57` jawa/teleport_pawn 
+- `FlowWorks/northstar/selftest_player_missions.py:58` jawa/totally_new 
+- `LeaningScrub/validation.py:2302` jawa/get_game_info 
+- `Utils/northstar_driver/selftest.py:165` jawa/spawn_thing 
+- `Utils/selftest_bridge_reconcile_read.py:181` jawa/step_game_ticks 
+- `Utils/selftest_bridge_stall_client.py:87` jawa/get_map_info 
+- `Utils/selftest_bridge_stall_client.py:90` jawa/get_map_info 
+- `Utils/selftest_bridge_stall_client.py:94` jawa/get_map_info 
+- `Utils/selftest_proof_preconditions.py:199` jawa/read_value 
+- `Utils/selftest_proof_preconditions.py:203` jawa/read_value 
+- `Utils/selftest_scene_library.py:706` jawa/map_inf 
+- `Utils/selftest_validation_core_site.py:378` jawa/x 
+- `Utils/selftest_validation_core_site.py:381` jawa/x 
+- `bridgetools/scene_smoke_run.py:43` jawa/no_such_tool 
+- `rimflow/acceptance/guard_empty_game_accept.py:62` jawa/anything 
+- `rimflow/acceptance/guard_empty_game_accept.py:70` jawa/read 
+- `rimflow/acceptance/guard_empty_game_accept.py:74` jawa/read 
+- `rimflow/acceptance/guard_empty_game_suite_accept.py:44` jawa/read 
+
+### unknown_arg (24)
+- `Utils/modcheck/selftest.py:866` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:115` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:147` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:161` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:190` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:202` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:211` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:214` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:229` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:72` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_evidence.py:80` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_bridge_reconcile_auto.py:117` jawa/safe_advance pid_start
+- `Utils/selftest_bridge_reconcile_auto.py:133` jawa/spawn_pawn t -> x,z
+- `Utils/selftest_rimbridge_client_rough_edges.py:255` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:290` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:298` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:338` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:64` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_client_rough_edges.py:73` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_deadline_clamp.py:50` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_rimbridge_deadline_clamp.py:87` jawa/spawn_pawn kind -> kindDef
+- `Utils/selftest_scene_library.py:712` jawa/static_call kind
+- `bridgetools/prove_act_batch.py:147` jawa/map_info nonsense
+- `bridgetools/prove_companion_safety_fixes.py:63` jawa/set_fog dry_run
+
+### field_not_returned (40)
+- `AtmosphericBase/proof_atmosphere.py:1508` jawa/running_mods result -> reset,rest,resume
+- `AtmosphericBase/proof_atmosphere.py:1545` jawa/time_clock result -> reset,resume
+- `BiomesShell/prove_world_decals_live.py:401` jawa/world_tile_set unconfirmed
+- `BlueDesert/validation.py:158` jawa/get_roof_batch roofedCells -> roof
+- `Cauldron/validation.py:230` jawa/get_roof_batch roofedCells -> roof
+- `EnvironmentalHazards/prove_arrival_letter.py:143` jawa/get_terrain_batch terrains -> distinctTerrains
+- `ExplosiveGrowth/validation.py:359` jawa/time_clock hour -> door,home,hook
+- `FlowWorks/northstar/big_pit_scene.py:201` jawa/get_defs results
+- `FlowWorks/northstar/flow_bignet_live.py:128` jawa/flowworks_pulse operation -> duration,generation
+- `FlowWorks/northstar/live_session.py:1907` jawa/flowworks_excavation_rect result -> reset,rest,resume
+- `FlowWorks/northstar/pawn_in_liquid_matrix.py:332` jawa/pawn_get drawPos -> draws
+- `FlowWorks/northstar/pit_exposure_live.py:468` jawa/flowworks_pit_report fillRaw
+- `FlowWorks/northstar/pit_water_fixes_live.py:473` jawa/get_defs results
+- `FlowWorks/northstar/sitting_gaps_proof.py:750` jawa/world_commit riverCount -> count
+- `FlowWorks/northstar/sunk_body_pit_walls_live.py:94` jawa/spawn_pawn ids -> mapIds,tapIds,id
+- `FlowWorks/northstar/sunk_body_pit_walls_live.py:94` jawa/spawn_pawn pawnIds -> pawnId,PAWN,pawn
+- `FlowWorks/northstar/thirst_live.py:1783` jawa/set_weather_buildup depths -> depth
+- `FlowWorks/northstar/thirst_live.py:1783` jawa/set_weather_buildup sample
+- `FlowWorks/northstar/validation_v2.py:2401` jawa/flowworks_pit_report fillRaw
+- `LeaningScrub/northstar/venomvine_islands_live.py:149` jawa/static_call operation -> ratio,duration,generation
+- `LeaningScrub/validation.py:215` jawa/get_roof_batch roofedCells -> roof
+- `Pyrelands/human_review.py:1346` jawa/cell_temperature tempC
+- `Pyrelands/validation.py:3038` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:6152` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:6159` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:6606` jawa/incident_queue_peek incidents
+- `Pyrelands/validation.py:7877` jawa/cell_temperature temp -> temperature,exp,step
+- `Pyrelands/validation.py:7922` jawa/build_batch built -> build,belt
+- `Utils/modcheck/alpha_biomes_retired_live.py:153` jawa/get_defs results
+- `Utils/modcheck/alpha_biomes_retired_live.py:287` jawa/get_defs results
+- `Utils/modcheck/bland_world.py:119` jawa/incident_queue_peek entries
+- `Utils/modcheck/bland_world.py:119` jawa/incident_queue_peek incidents
+- `Utils/modcheck/live_queue/bridge_bundle_proof.py:760` jawa/incident_queue_peek entries
+- `Utils/modcheck/live_queue/bridge_bundle_proof.py:760` jawa/incident_queue_peek incidents
+- `Utils/range_live.py:532` jawa/weather_get currentWeather -> current,weather
+- `Wastes/validation.py:1281` jawa/animal_resource_force gatheredThing -> gathered
+- `WreckedMachines/validation.py:2864` jawa/running_mods running -> RUN,notRunning
+- `WreckedMachines/validation.py:747` jawa/pawn_get curJob -> job
+- `bridgetools/load_session.py:483` jawa/set_terrain changed -> cellsChanged,channelD
+- `bridgetools/prove_gravship.py:117` jawa/get_terrain_batch terrains -> distinctTerrains
+
+### described_not_returned (9)
+- `bridgetools/JawaBench.BridgeTools/JawaBenchAwarenessTools.cs:49` jawa/awareness counts -> count
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs:435` jawa/flowworks_pit_report fillRaw
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs:520` jawa/hot_reload_defs threw -> thread
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs:6373` jawa/inspect_string position
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs:1737` jawa/prefab_place placed -> placedAt,planned
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:243` jawa/raid_preview strategies -> allStrategies,usableStrategies
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:1274` jawa/social_gathering_start started -> start,state
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVitalsTools.cs:34` jawa/vitals counters -> count
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCacheTools.cs:119` jawa/world_cache_audit staleCount -> stale,count,stackCount
+
+### description_param (26)
+- `bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs:100` jawa/artboard_stage key
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs:441` jawa/calm_profile clear
+- `bridgetools/JawaBench.BridgeTools/JawaBenchColonistRosterTools.cs:24` jawa/colonists_every_map currentMapOnly
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:230` jawa/weather_set lock -> lockWeather,unlock
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs:320` jawa/weather_set lock -> lockWeather,unlock
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs:159` jawa/playtest_collect completed
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs:195` jawa/flowworks_pulse isSource
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs:179` jawa/flowworks_spawn_flood ticksPerTile
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs:155` jawa/gss_stage key
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIdeoTools.cs:64` jawa/faction_ideo_set fixedIdeo
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIdeoTools.cs:65` jawa/faction_ideo_set fixedIdeo
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs:268` jawa/storyteller_swap isCustom
+- `bridgetools/JawaBench.BridgeTools/JawaBenchJobTrace.cs:117` jawa/job_trace curToilIndex
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLordTools2.cs:130` jawa/lord_destroy action
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs:370` jawa/set_terrain_layer temporary
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs:865` jawa/split_stack mode
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSeedFoilTools.cs:89` jawa/map_seed_foil group -> builtGroup
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs:230` jawa/weather_set lock -> lockWeather,unlock
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs:831` jawa/instant_recruit recruit -> recruiter
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs:1034` jawa/caravan_form_exit sendMessage
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStartFlowTools.cs:85` jawa/scenario_select showInUI
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs:2050` jawa/refresh_rect refresh
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTpsTierTools.cs:22` jawa/telemetry_tier dump
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTpsTierTools.cs:46` jawa/telemetry_mark mark
+- `bridgetools/JawaBench.BridgeTools/JawaBenchUIRootTools.cs:173` jawa/screenshot_mode drawInScreenshotMode
+- `bridgetools/JawaBench.BridgeTools/JawaBenchZoneTools.cs:429` jawa/prioritized_work requestQueueing
+
+### invoke_without_token per file (omit/sites, files with any omission)
+- `bridgetools/JawaBench.BridgeTools/JawaBenchWorldTools.cs` 28/34
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPawnTools.cs` 18/18
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs` 16/16
+- `bridgetools/JawaBench.BridgeTools/JawaBenchEventTools.cs` 13/13
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs` 13/13
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGroupTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchRenderTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchResearchTimeTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSystemTools.cs` 11/11
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs` 10/10
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs` 10/10
+- `bridgetools/JawaBench.BridgeTools/JawaBenchNeedsTools.cs` 9/9
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs` 8/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs` 8/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStorytellerTools2.cs` 8/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs` 7/8
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGameCompTiming.cs` 6/6
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSituationalTools.cs` 6/6
+- `bridgetools/JawaBench.BridgeTools/JawaBenchWorldEdit2.cs` 6/6
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCompanionProbeTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchNorthstarTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStoryTools.cs` 5/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchZoneTools.cs` 5/7
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDiagnosticTools.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGenTools2.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGravshipTools.cs` 4/5
+- `bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLordTools2.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVitalsTools.cs` 4/4
+- `bridgetools/JawaBench.BridgeTools/JawaBenchBillTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchExportTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFactionTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksNorthstarTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPulseTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchIdeoTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchKcsgTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLiquidLookTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapCompTiming.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchOracleTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSceneRunnerTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStartFlowTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStatTools.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs` 3/35
+- `bridgetools/JawaBench.BridgeTools/JawaBenchThingTickTiming.cs` 3/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchArtboardTools.cs` 2/3
+- `bridgetools/JawaBench.BridgeTools/JawaBenchColonyVisibilityTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLoreStageTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapInfoTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMiscTools2.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPenTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchProofHookTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchScenarioTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchShotSettleTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSwcpCharacterTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTapFixtureTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTargetFuelTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchUIRootTools.cs` 2/2
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVehicleAerialTools.cs` 2/2
+- `bridgetools/BridgeProbeSelfTest/Program.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchAbilityTools.cs` 1/13
+- `bridgetools/JawaBench.BridgeTools/JawaBenchAnimalStatsTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchBedTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCacheTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCathedralAttitudeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchCondProbes.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDebugActionMenuTool.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDefDumpTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchDroidworksTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFactionTerritoryTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFishingTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksJobProbeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchInhabitedTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLogAutoOpenSuppress.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchLordJobTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchMapModeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldsBatchTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPaintTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPatchSwitch.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchPipeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchRandTrace.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchRenderGuard.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchSeedFoilTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchShadeGridTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchShadeProbeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchStorytellerCompsTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTextureMemoryTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTpsSampler.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTradeExecuteTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTradeProbeTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTransporterLaunchTools.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchTypeInspect.cs` 1/1
+- `bridgetools/JawaBench.BridgeTools/JawaBenchVehicleTools.cs` 1/1
+- `bridgetools/RenderGuardSelfTest/Program.cs` 1/1

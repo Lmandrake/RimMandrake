@@ -1,0 +1,123 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit cs09: 15 files under /Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/ (13 JawaBench.BridgeTools companion files, TpsMathSelfTest/UnitsStallLoop.cs, ForceSelfTest/WorkOrderFixture.cs)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 subagent (bridge-scan unit cs09)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving a live RimWorld over GABP: each [Tool] body runs on the game's main thread, so its cost is a frame hitch for the whole game; the agent waits seconds per call",
+   "Python scene and verdict code (playtest_runner.py, FlowWorks/northstar/*.py, WreckedMachines/validation.py) that acts on the replies and exits 0/1 on them",
+   "the offline selftests (selftest_tps_record.py, the TpsMathSelfTest and ForceSelfTest console builds), run by hand or by a test lane"
+  ],
+  "model_calls": "present",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a reply or verdict that a caller in the repo acts on and that is wrong in ordinary bridge use (a scene green on a named broken build, a field whose words its reader trusts and that reads false), or provably dead code; a cost is a Problem only on a recurring main-thread path with a measured size, so costs on test-only or manual tools without a timing, and harm only on inputs no call site produces, are polish.",
+   "polish_pedantic": "Polish has a plausible effect on a caller's reading, a scene's failure message, a frame hitch someone could notice, or the next editor of the tool; a wording, message shape or code shape with no effect on any reply or reader is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 15 unit files, whole: JawaBenchFlowWorksPlaytestScenes.cs (1215 lines), JawaBenchWreckTools.cs, JawaBenchTpsMath.cs, JawaBenchFlowWorksNorthstarTools.cs, JawaBenchVitalsTools.cs, JawaBenchTradeExecuteTools.cs, JawaBenchRandTrace.cs, JawaBenchMapCompTiming.cs, JawaBenchFishingTools.cs, JawaBenchTradeProbeTools.cs, JawaBenchDefExtensionTools.cs, JawaBenchOracleTools.cs, JawaBenchCalmCore.cs, TpsMathSelfTest/UnitsStallLoop.cs, ForceSelfTest/WorkOrderFixture.cs",
+    "promise sources: skills/rimbridge-companion/SKILL.md and references/traps.md; tool Description/ResultDescription strings",
+    "callees and callers read to trace claims: JawaBenchFlowWorksPlaytest.cs 236-252 and 390-392, JawaBenchWreckReadsCore.cs refusals, JawaBenchSafetyCore.cs 100-170, JawaBenchSceneTick.cs 97-126, JawaBenchVitalsCore.cs AdvanceRefusal, FlowWorks/Source RimMandrakeFlowWorksMod.cs 36-60 and 558, RM_EngineSwitch.cs, RM_MapComponent_Excavation.cs 2890-2915, FlowWorks/northstar/playtest_runner.py verdict/mark/main, extensions.py 799-830, pond_pump.py 110-116 and 190-325, WreckedMachines/validation.py processor_fill calls, ledger events and closed item FLOWWORKS_SLUICE_TWO_DOORS_1"
+   ],
+   "ran": [
+    "nothing of the code under review: no game, no build, no selftest (done=report, read only); only grep/sed reads and review_findings.py lint"
+   ],
+   "could_not_look": [
+    "main-thread wall time of jawa/thing_set_sample at runs=2000, jawa/flowworks_set_active_fluid's per-cell scan and the river scene's whole-map scan; no live game in this review; a timed call on ArchSmall",
+    "whether RimBridgeServer.Sdk drops a queued InvokeAsync body when the client's call is cancelled or times out; SDK source not read; read the SDK's MainThread dispatcher",
+    "vanilla 1.6 TradeDeal/TradeUtility source behind the trade_execute affordability pre-check; no decompiled source on this machine; read it through RimSage"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "sluice-scene-still-expected-fail",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read ScnSluice 676-691, PlaytestVerdict in JawaBenchFlowWorksPlaytest.cs 247-250, playtest_runner.py verdict()/mark() and its exit at line 320; the ledger shows FLOWWORKS_SLUICE_TWO_DOORS_1 implemented at f056d3012216 and verified 2026-10-07, the item is in items/closed/, and its own follow-up note says to remove the expectedFailUntil",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytestScenes.cs",
+    "lines": "688-691",
+    "symbol": "ScnSluice"
+   },
+   "promise": "owner ruling 2026-10-06, quoted in the scene's own evidence (line 614): \"sealed sluice gate holds liquid when shut, passes when open; grate gate always passes\"",
+   "quote": "QSetExpectedFail(c, \"FLOWWORKS_SLUICE_TWO_DOORS_1\");\nif (unexpected.Count > 0) { c.expectedFailUntil = null; c.Defect(...); }\nelse if (sealedFailed) c.Defect(\"shut sealed sluice passed liquid (ruled: holds) - expected until FLOWWORKS_SLUICE_TWO_DOORS_1 is built\");\n...\nbool expected(string l) => !l.Contains(\"\\\"expectedFailUntil\\\":null\");\nif (scen.Any(l => St(l, \"FAIL\") && !expected(l))) return \"FAIL\";\n...\nif (scen.Any(l => St(l, \"FAIL\"))) return \"XFAIL\";\n...\nreturn 0 if final in (\"PASS\", \"XFAIL\") else 1",
+   "concrete_case": "Revert the sealing (RM_FlowDoorRules.SealsLiquid always false, the pre-2026-10-07 code the closed item describes): sluice_shut passes liquid, sealedFailed=true, unexpected stays empty, the scenario is FAIL with expectedFailUntil set, PlaytestVerdict and playtest_runner both return XFAIL, and the runner exits 0. The one live check of a built, closed promise is green on the build that breaks it.",
+   "why": "The sluice scene still marks its sealed-gate failure as expected for an item closed since 2026-10-07, so a regression of the sealed sluice reads XFAIL and the runner exits 0.",
+   "smallest_fix": "delete the QSetExpectedFail call at line 688 and the else-if message's 'expected until ... is built' clause, so a shut sluice that passes liquid is a plain FAIL; QSetExpectedFail at line 129 then has no caller and goes too",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "no offline test covers ScnSluice; red first = a playtest run of the sluice scene against a FlowWorks build with SealsLiquid stubbed false must print FAIL (exit 1), not XFAIL",
+   "class_reason": "a stale expected-fail marker is the decider of the scene's verdict, so it is a test that cannot fail, not a wording slip"
+  },
+  {
+   "name": "engine-state-reports-setting-not-engine",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read FlowWorksEngineState 190-251, RimMandrakeFlowWorksMod.cs 42-49 (the setting applies on next load since b5d4d7cad3, 2026-10-22), RM_EngineSwitch.Resolve, the pulse gate at RM_MapComponent_Excavation.cs 2899 (reads DepthEngineActive), and the consumers extensions.py 824-826 and prove_flowworks_pulse.py 160-168 (toggles the setting mid-game without depthEngineLiveForTests)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksNorthstarTools.cs",
+    "lines": "195-197, 219, 238",
+    "symbol": "FlowWorksEngineState"
+   },
+   "promise": "\"depthEngineEnabled (when false no pulse ever fires and nextPulseTick is frozen)\"",
+   "quote": "\"depthEngineEnabled (when false no pulse ever fires \" +\n\"and nextPulseTick is frozen), ...\"\n...\nobject enabled = settings.GetField(\"depthEngineEnabled\", FwStatic)?.GetValue(null);\n...\ndepthEngineEnabled = (bool)enabled,",
+   "concrete_case": "Game loaded with the engine on; an agent sets depthEngineEnabled=False through jawa/mod_settings_field (as prove_flowworks_pulse.py P4 does) with depthEngineLiveForTests off. The engine still runs on its load-time snapshot (DepthEngineActive=true) and pulses, but engine_state reports depthEngineEnabled=false; extensions.py then marks a window in which pulses ran UNMEASURED 'depth engine OFF ... nothing could pour'. The reverse (loaded off, setting switched on) reads true while no pulse fires.",
+   "why": "jawa/flowworks_engine_state returns the saved setting field, which since 2026-10-22 applies only on the next load, under a description that says it decides whether a pulse fires.",
+   "smallest_fix": "also read the static property DepthEngineActive and return it as depthEngineActive, and reword the description: depthEngineEnabled is the saved setting (next load), depthEngineActive is what the running engine obeys",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "additive reply field; the offline fakes (water_scenes_mock.py, selftest_batch_reads.py) do not read it; moving extensions.py onto the new field is a separate change outside this unit",
+   "class_reason": "the wrong reading is acted on by in-repo verdict code (wrong UNMEASURED cause), not only shown to a person; it never turns a FAIL into a PASS, which is why it ranks under the sluice finding"
+  },
+  {
+   "name": "safe-advance-unreachable-null-return",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read SafeAdvance 189-292: timeoutMs < 0 is refused at line 216 before any work, waited is a copy of timeoutMs, and no code between writes either; the search scope is the one function, since waited is a local",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVitalsTools.cs",
+    "lines": "271, 276",
+    "symbol": "SafeAdvance"
+   },
+   "quote": "if (timeoutMs < 0) return Fail(\"timeoutMs must be >= 0 (0 = start and return at once; poll action=status)\");\n...\nint waited = timeoutMs;     // captured on purpose (see above)\n...\nif (waited < 0) return null;",
+   "concrete_case": "Complete search within SafeAdvance: the only assignment of waited is line 271 from timeoutMs, which line 216 has already proved >= 0, so the branch that would return a null reply (a success-less, field-less answer) can never run; a reader must still reason about a null reply from a stepper that moves the clock.",
+   "why": "The final reply of jawa/safe_advance carries a branch that returns null when waited < 0, which line 216 makes impossible.",
+   "smallest_fix": "delete line 276; keep the capture of timeoutMs only if the closure-scan comment needs a captured local, else delete line 271 as well",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "behaviour-preserving; build.py's closure_scan must still pass, since the comment says the capture keeps the lambda out of the shared <>c class",
+   "class_reason": "owner ruling 2026-12-12 makes provably dead code a Problem; it ranks last because it misleads a reader and changes no reply"
+  },
+  {"name": "processor-dryrun-still-adds", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWreckTools.cs", "lines": "355-365", "symbol": "ProcessorFill"}, "why": "dryRun=true with add=true still calls ProcessStack.AddProcess, though dryRun promises 'Read only'; no call site combines them (validation.py 1420, 1502, 1564)."},
+  {"name": "invokeasync-without-token", "class": "polish", "evidence_status": "could_not_look", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTradeExecuteTools.cs", "symbol": "TradeExecute (and 16 more calls in 7 files)"}, "why": "17 InvokeAsync calls in 8 unit files pass no cancellationToken, against the companion skill's rule; harm (a timed-out trade_execute still runs) needs the SDK to honour the token.", "needed_measurement": "read the RimBridgeServer.Sdk MainThread dispatcher: does a cancelled token drop a queued body?"},
+  {"name": "mapcomp-cleanup-via-main-thread", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapCompTiming.cs", "lines": "163, 238"}, "why": "not handled: if frames stop for good, the report and unpatch awaits hang (the traps.md pattern) and Busy is never reset, so later calls are refused until restart."},
+  {"name": "northstar-reflection-unnamed-throw", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksNorthstarTools.cs", "lines": "97-106, 156, 242-246"}, "why": "Member reads outside FwField throw a bare NullReferenceException on a FlowWorks rename instead of the header's promised loud Fail naming the missing member."},
+  {"name": "ambig-seconds-next-window", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsMath.cs", "lines": "323", "symbol": "FrameAccumulator.Post"}, "why": "When Pre closed a window this frame, a post-tick multiplier change adds the closed window's last run interval to the new window's AmbigS; bounded by one frame (the Python port does the same)."},
+  {"name": "active-fluid-whole-map-scan", "class": "polish", "evidence_status": "could_not_look", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksNorthstarTools.cs", "lines": "309"}, "why": "One reflective WaterDlAt invoke per map cell (62,500 on 250x250) in one main-thread call; rare, before first classification; unmeasured.", "needed_measurement": "time one call on a 250x250 map"},
+  {"name": "river-scene-whole-map-scan", "class": "polish", "evidence_status": "could_not_look", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytestScenes.cs", "lines": "505", "symbol": "ScnRiver"}, "why": "Usable() makes several reflection calls on every map cell in one frame before the river scene starts; test-only, no timing.", "needed_measurement": "frame time of the river scene's setup frame"},
+  {"name": "rand-trace-stack-per-draw", "class": "polish", "evidence_status": "could_not_look", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRandTrace.cs", "lines": "211, 221", "symbol": "DrawPost"}, "why": "A StackTrace is built for every Rand draw for up to 600 traced ticks, slowing the game while tracing; test-only and bounded; unmeasured.", "needed_measurement": "ms per traced tick against an untraced tick"},
+  {"name": "pump-scene-legacy-units-fallback", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytestScenes.cs", "lines": "399", "symbol": "ScnPump"}, "why": "If RM_Volume.UnitsPerLevel is not found the scene quietly expects the legacy 5 units, so its failure names a wrong expectation instead of the missing constant."},
+  {"name": "trader-stock-pawn-destroy", "class": "polish", "evidence_status": "could_not_look", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWreckTools.cs", "lines": "139-141", "symbol": "ThingSetSample"}, "why": "Trader stock can hold generated pawns; whether Destroy on an unspawned generated pawn leaves world-pawn records across up to 2000 runs was not checked.", "needed_measurement": "world pawn count before and after kind=trader runs=200 on a slaver trader"},
+  {"name": "oracle-header-says-ungated", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchOracleTools.cs", "lines": "15-17"}, "why": "The header calls jawa/oracle_selftest ungated, but JawaBenchSafetyCore.cs 119 lists it test-only, refused under CAMPAIGN."},
+  {"name": "caravan-form-false-no-reason", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWreckTools.cs", "lines": "543", "symbol": "CaravanFormLoad"}, "why": "success=false when no LordJob_FormAndSendCaravan results carries no error text naming why, so a caller cannot tell a refused start from a lord of the wrong kind."},
+  {"name": "pit-scene-pawns-left-unspawned", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytestScenes.cs", "lines": "838, 1086"}, "why": "not handled: when the pit site cannot be built, the two generated pawns were never spawned and QVanish skips them, so they stay in the world."},
+  {"name": "watchdog-unit-wall-clock", "class": "polish", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsStallLoop.cs", "lines": "55-61"}, "why": "The wiring unit rests on real sleeps (2.5 s quiet, a 6 s wait for the dump), so a loaded test box can turn it red by timing alone."},
+  {"name": "trade-probe-maxrows-silent-default", "class": "pedantic", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTradeProbeTools.cs", "lines": "96"}, "why": "maxRows <= 0 becomes 40 without a word."},
+  {"name": "droid-chassis-comment-wording", "class": "pedantic", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTradeProbeTools.cs", "lines": "227"}, "why": "The catch comment says 'reported as null' while an earlier extension's value may stand."},
+  {"name": "rand-trace-reply-shape", "class": "pedantic", "evidence_status": "verified", "action": "batch", "location": {"file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRandTrace.cs", "lines": "286-296"}, "why": "Refusals use message codes instead of the shared Fail helper."}
+ ]
+}

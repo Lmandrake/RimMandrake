@@ -1,0 +1,369 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "unit cs13: bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs, JawaBenchCondProbes.cs, JawaBenchSafetyCore.cs, JawaBenchSwcpCharacterTools.cs, JawaBenchArgGuard.cs, JawaBenchTransporterLaunchTools.cs, JawaBenchHostileTools.cs, JawaBenchStageReadBack.cs, JawaBenchReceiptCore.cs; RunUntilSelfTest/Program.cs; TpsMathSelfTest/UnitsTier.cs, UnitsStallDump.cs; AwarenessSelfTest/UnitsSafety.cs, Program.cs; TestHooksSelfTest/Fixtures/Fixtures.cs (RimMandrake)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 (bridge-scan subagent)",
+  "date": "2026-12-12",
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a stated promise broken in ordinary operation with a named caller that acts on it (an agent driving the bridge, playtest_runner.py, the CAMPAIGN gate that guards canonical saves), a stated promise that a named broken implementation would get past every test, or code proved dead by a complete repo search; following RimMandrake's appendix, a rare failure or an unproved case is polish naming its missing evidence, and a main-thread cost stays polish until a recurring caller and a measured size exist. A finding moves up when a call site, a recorded run or a measured frame stall shows the input or the cost.",
+   "polish_pedantic": "Polish plausibly changes what a caller reads from a tool reply, the game state a tool leaves behind, or what the next editor believes about the code; a choice with no effect on any reply, game state or reader (a helper's name, an awkward await, a silent odd-arity guard on a private builder every call site uses evenly) is pedantic."
+  },
+  "waiters": [
+   "agents driving a live RimWorld through rimbridge_client: every tool body here except jawa/bridge_arg_report runs inside ctx.MainThread.InvokeAsync, so the game frame waits for it",
+   "the FlowWorks playtest driver: PlaytestFrame runs inside Unity Update, up to frameBudgetMs (5-500 ms) of ticking per frame, plus whatever untimed scenario setup runs between yields",
+   "FlowWorks/northstar/playtest_runner.py: polls jawa/playtest_status, then re-derives the verdict from the journal and prints a disagreement with jawa/playtest_collect",
+   "the CAMPAIGN profile gate (JawaBenchCompanionSafety.Check, a Harmony prefix on every jawa tool): calls JawaBenchSafetyCore.Allowed on every tool call",
+   "the RimBridgeServer argument binder: JawaBenchArgGuard.Prefix runs on every tool call on the bridge, from every provider"
+  ],
+  "coverage": {
+   "read": [
+    "all 15 files of the unit, whole (5,385 lines)",
+    "callers and callees traced outside the unit: JawaBenchCompanionSafety.cs (Check, CheckReserved, Effective, install), JawaBenchTpsSampler.cs (JawaBenchTpsTools constructor), JawaBenchInit.cs (guard install), JawaBenchCacheTools.cs (tile cache fields), JawaBenchCondCore.cs (FValues, path refusal), JawaBenchPathCore.cs header, FlowWorks/northstar/playtest_runner.py (verdict, run_once), Utils/load_policy.json, bridgetools/selftest_review_tools.py, bridgetools/selftest_cond_probes.py",
+    "promise sources: skills/rimbridge-companion/SKILL.md, skills/rimbridge-companion/references/traps.md, design/RimMandrake/bridge_conditions_2026-11-06/build_spec.md (thing.field rows), design/specs/2026-11-23-canonical-save-guard/boundary.md (grep), src/RimMandrake/rimflow/roles/code_review.md (Problem reasons, rare-failure rule)",
+    "reference searches: git grep over the whole RimMandrake checkout (C#, Python, Markdown, JSON) for ExpiresUtc, GameEpochs.Last, colonistsSeenWithJob, QuietBlock.On/UntilS, StageReadBack.Count, HasSettingsType, PWait.satisfied, SafetyCore.Allowed callers and per-operation gate tests"
+   ],
+   "ran": [
+    "python3 src/RimMandrake/bridgetools/selftest_cond_probes.py: exit 0, 'cond probes selftest: all checks passed'",
+    "cd src/RimMandrake/bridgetools && python3 -m unittest selftest_review_tools: exit 0, 'Ran 8 tests ... OK'"
+   ],
+   "could_not_look": [
+    "the C# self-test harnesses of this unit (AwarenessSelfTest, RunUntilSelfTest, TpsMathSelfTest, TestHooksSelfTest); dotnet is not installed on this Mac; a run on Archmagi with dotnet would settle pass or fail. Nothing here claims any of them passes",
+    "RimBridgeServer.AnnotatedExtensionCapabilityProvider.BindArguments and NormalizeInvocationArguments: the third-party DLL and a decompile of it are not in reach of this machine; a decompile would settle the binder's key comparer",
+    "RimWorld 1.6 source for CompLaunchable.CanLaunch on an ungrouped pod and GenSpawn WipeMode.Vanish for a building over items: the decompiled tree lives on Archmagi only (research/RimMandrake/reference/rimworld_decompiled_source.md); RimSage or that tree would settle it",
+    "any live-game measurement (frame time of the playtest fixture search, memory held by FwCache, full-recipe run wall time): read-only review on a Mac with no game; a live run on ArchSmall would settle each"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "campaign-per-operation-gate-untested",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read Allowed (SafetyCore 154-168) and every check in AwarenessSelfTest/UnitsSafety.cs 83-97; searched the repo for any other caller of SafetyCore.Allowed (only JawaBenchCompanionSafety.Check and UnitsSafety) and for any test naming job_trace arm, alloc_probe calibrate, log_autoopen_suppress testerror or mod_settings_fields set under CAMPAIGN (none); selftest_review_tools.py 23-29 pins only the rand_trace case line",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSafetyCore.cs",
+    "lines": "159-166",
+    "symbol": "JawaBenchSafetyCore.Allowed"
+   },
+   "promise": "SafetyCore header, THE PROFILE LAW: 'CAMPAIGN ... switches OFF arbitrary invocation / debug actions, test-only tools ... The unit test fails when a must-stay-available authoring tool is denied or a must-be-off tool is allowed.' CampaignDenied files jawa/job_trace, jawa/alloc_probe, jawa/log_autoopen_suppress and jawa/mod_settings_fields as FTestOnly, and Allowed lets each through in CAMPAIGN except one operation.",
+   "quote": "case \"jawa/rand_trace\": return operation == \"\" || operation == \"read\" || operation == \"off\";\ncase \"jawa/job_trace\": return operation != \"arm\";\ncase \"jawa/mod_settings_fields\": return operation == \"read\";\ncase \"jawa/alloc_probe\": return operation != \"calibrate\";\ncase \"jawa/log_autoopen_suppress\": return operation != \"testerror\";\n...\nvar on = S.MustBeOffInCampaign.Where(t => S.Allowed(t, S.Campaign)).ToList();\ncheck(on.Count == 0, \"debug_test_tools_refused_in_campaign\", string.Join(\",\", on));",
+   "concrete_case": "Broken implementation that passes every test: change 'case \"jawa/job_trace\": return operation != \"arm\";' to 'return true;' (or the alloc_probe, log_autoopen_suppress or mod_settings_fields line likewise). UnitsSafety calls Allowed only with no action and only for the MustBeOff and MustStay lists, none of which names these four tools; campaign_denies_a_small_set counts the same with or without the change, because an empty operation is already allowed; selftest_review_tools pins only the rand_trace line. CAMPAIGN then arms job_trace, runs alloc_probe calibrate, raises log_autoopen_suppress testerror's real red error, or writes a mod setting through mod_settings_fields on a canonical save, and no test goes red.",
+   "why": "Four per-operation CAMPAIGN refusals that guard the canonical save have no test that fails when one of them is removed.",
+   "smallest_fix": "Add one check per case to SafetyUnits.Run in UnitsSafety.cs: Allowed(tool, Campaign, deniedOp) is false and Allowed(tool, Campaign, allowedOp) is true for rand_trace (arm vs read), job_trace (arm vs read), mod_settings_fields (set vs read), alloc_probe (calibrate vs read), log_autoopen_suppress (testerror vs get); see each go red on the 'return true' mutant, then green on the real code.",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "Test-only change in the safety core's own test file; it compiles against the production SafetyCore already staged into AwarenessSelfTest.",
+   "class_reason": "RimMandrake reason 2 (a promise could be broken and no test would go red), with the broken component named; the test file is the safety core's own test file, so the fix stays in one file."
+  },
+  {
+   "name": "safety-core-dead-members",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "git grep -n -w ExpiresUtc over the whole RimMandrake checkout: two hits, the declaration (189) and the assignment (211); ProfileFile instances live only in the local `f` of JawaBenchCompanionSafety.Effective (line 126) and are never stored or serialized. git grep for '.Last' that is not a call (C#, Python) and for 'Epochs.Last': no reader of GameEpochs.Last anywhere; the one GameEpochs instance (CompanionSafety 64) is read only through For(). Neither is a [Tool], a Harmony target or a config-loaded name.",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSafetyCore.cs",
+    "lines": "189-212, 309",
+    "symbol": "ProfileFile.ExpiresUtc, GameEpochs.Last"
+   },
+   "quote": "internal DateTime? ExpiresUtc;\n...\nif (p.Value is string s && DateTime.TryParse(s, CultureInfo.InvariantCulture,\n        DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var t)) f.ExpiresUtc = t;\n...\ninternal int Last { get { lock (_gate) return _epoch; } }",
+   "concrete_case": "Complete reference search of the checkout: ExpiresUtc is written once and read nowhere (the header itself says '\"expiresUtc\" ends nothing'); GameEpochs.Last has no reader in code, tests or Python. A reader of Effective sees a parsed expiry and looks for where it is honoured; there is no such place.",
+   "why": "A parsed profile expiry that nothing reads and an epoch getter that nothing calls sit in the file that decides the CAMPAIGN profile.",
+   "smallest_fix": "Delete the ExpiresUtc field and the assignment, keeping the TryParse as a validity check (an unparseable expiresUtc still reads CAMPAIGN, as UnitsSafety expects nothing either way); delete GameEpochs.Last.",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "UnitsSafety uses neither member; the AwarenessSelfTest and LiveToolsSelfTest builds that compile this file would show any missed reader as a compile error."
+  },
+  {
+   "name": "jobwatch-dead-counter",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "git grep -n colonistsSeenWithJob over the whole checkout: two hits, both in this file (declaration 959, increment 969); JobWatch.ToDict (973) does not emit it and PJson serializes only dictionaries, so no journal line carries it. Look() returns right after the increment and returns early once taker is set, so the counter can only ever be 0 or 1.",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "959-973",
+    "symbol": "JobWatch.colonistsSeenWithJob"
+   },
+   "quote": "public string taker; public int tick = -1; public bool playerForced; public bool drafted; public int colonistsSeenWithJob;\n...\ncolonistsSeenWithJob++;\nreturn;\n...\npublic Dictionary<string, object> ToDict() => PD(\"taker\", taker, \"tickTaken\", tick, \"playerForced\", playerForced, \"takerDrafted\", drafted);",
+   "concrete_case": "Complete reference search: the field is incremented and never read or written to the journal; by construction it never exceeds 1, so its name (a count of colonists seen with the job) also misstates what it could hold.",
+   "why": "A counter that names a multi-colonist count, can only reach 1, and reaches no record.",
+   "smallest_fix": "Delete the field and its increment.",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "No test reads JobWatch; the companion build shows any missed reader as a compile error."
+  },
+  {
+   "name": "invoke-async-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "93-134"
+   },
+   "why": "playtest_start/status/collect, cond_eval, swcp_character_roster/spawn and transporter_launch call MainThread.InvokeAsync without cancellationToken, against traps.md section 3 'always pass cancellationToken to InvokeAsync'."
+  },
+  {
+   "name": "playtest-verdict-twin-diverges",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "236-252",
+    "symbol": "PlaytestVerdict"
+   },
+   "why": "The docstring says playtest_runner.py's verdict() is the same rule, but only the Python twin checks scenariosPlanned against the scenario count; no ordinary run differs (Finish runs after every scene) and the runner prints any disagreement.",
+   "class_reason": "duplicate decider with no reachable differing input found"
+  },
+  {
+   "name": "playtest-wall-limit-names-no-danger",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "436, 499",
+    "symbol": "PlayRun.MaxRunWallSec"
+   },
+   "why": "The 1200 s in-game abort names no danger, restates a number outside load_policy.json (whose note says never to), and differs from the GSS runner's 1500 s; whether a full recipe fits is unmeasured.",
+   "needed_measurement": "wall time of one recipe=full batch-mode run on ArchSmall, from its run_end timing.wallSec"
+  },
+  {
+   "name": "playtest-run-id-second-collision",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "442-445",
+    "symbol": "PlayRun..ctor"
+   },
+   "why": "not handled: two playtest_start calls in one UTC second with one seed get one run id and one journal, so the second run appends after the first run's run_end and pRuns loses the first run."
+  },
+  {
+   "name": "playtest-fixture-search-outside-frame-budget",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "738-762, 395-400",
+    "symbol": "PFindRect, PCtx.Call"
+   },
+   "why": "PFindRect sorts every map origin and checks each rect cell with a reflective GetMethod+Invoke per cell, all between two yields, so one frame can run far past frameBudgetMs; the frame time is unmeasured.",
+   "needed_measurement": "longest frame during scene setup of a pit run on a crowded map, from the TPS sampler's worst frame gap"
+  },
+  {
+   "name": "cond-fwcache-holds-unloaded-game",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondProbes.cs",
+    "lines": "265-291",
+    "symbol": "VerseProbeSource.FwCache"
+   },
+   "why": "The static FwCache keeps each map's excavation MapComponent (and through it the Map and the old Game) after a load or a return to the menu, until the same uniqueID is read again; the memory held is unmeasured.",
+   "needed_measurement": "managed heap after fw.* cond_eval on one save then a load of another, with and without clearing FwCache (GC.GetTotalMemory after a forced collect)"
+  },
+  {
+   "name": "thing-field-and-value-probe-disagree-on-getters",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondProbes.cs",
+    "lines": "489-529",
+    "symbol": "CompilePath"
+   },
+   "why": "thing.field calls any property getter on its path, while the value probe (JawaBenchPathCore) refuses an unreviewed getter as PATH_CALLS_METHOD; no getter with a side effect is named on a path a caller uses.",
+   "class_reason": "two deciders of 'may this path be read', no harmful input shown"
+  },
+  {
+   "name": "lenient-survives-into-campaign",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArgGuard.cs",
+    "lines": "337-341",
+    "symbol": "BridgeArgReport"
+   },
+   "why": "not handled: 'lenient' set under TEST leaves OwnStrict false after a load into CAMPAIGN, although the refusal says lenient 'is off under the CAMPAIGN profile'; no caller in the repo sends lenient."
+  },
+  {
+   "name": "arg-guard-key-case-may-hide-a-drop",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArgGuard.cs",
+    "lines": "202-207",
+    "symbol": "JawaBenchArgGuard.Prefix"
+   },
+   "why": "The guard treats a key as declared under OrdinalIgnoreCase; if the binder's TryGetValue is case-sensitive, a wrong-case key (DryRun for dryRun) passes the guard and is still dropped, so a dry run would mutate.",
+   "needed_measurement": "the comparer of the arguments dictionary in a decompile of RimBridgeServer (BindArguments and NormalizeInvocationArguments), or one live call of a jawa tool with a wrong-case key read back"
+  },
+  {
+   "name": "arg-guard-first-call-caveat-stale",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArgGuard.cs",
+    "lines": "52-55, 387-388"
+   },
+   "why": "firstCallCaveat and header item 2 say the first call is bound before the patch, but the JawaBenchTpsTools constructor installs the guard at bridge registration (Player.log shows it before the profile gate line); no code reads the caveat."
+  },
+  {
+   "name": "arg-guard-warning-says-dropped-when-refused",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArgGuard.cs",
+    "lines": "234-237"
+   },
+   "why": "For this companion's own tools under OwnStrict the log line says the bridge 'DROPPED them silently' just before the same call is refused, so a log reader sees a drop that did not run."
+  },
+  {
+   "name": "arg-report-unknown-action-omits-own",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArgGuard.cs",
+    "lines": "358-359"
+   },
+   "why": "The unknown-action refusal lists report, clear, strict and lenient but not 'own', the only action that restores the default."
+  },
+  {
+   "name": "swcp-private-field-rename-reads-never-drawn",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSwcpCharacterTools.cs",
+    "lines": "144-148, 349-359"
+   },
+   "why": "not handled: if SWCP renames the private `characters` field, the roster reports tracked=false for every character with trackerAvailable=true, and spawn reports wasNewlyGenerated=true for a reused pawn."
+  },
+  {
+   "name": "transporter-dry-run-skips-gates-on-spawn-path",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTransporterLaunchTools.cs",
+    "lines": "63-65, 140-158"
+   },
+   "why": "The Description says the default dry run 'reports every gate without launching', but the default spawn path returns only the cell verdict with no canLaunch, distance or range; no repo caller relies on it."
+  },
+  {
+   "name": "transporter-refusal-leaves-loading-group",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTransporterLaunchTools.cs",
+    "lines": "179-213"
+   },
+   "why": "On an existing ungrouped pod with dryRun=false, InitiateLoading forms a group before the roof and CanLaunch refusals, and the refusal neither undoes nor reports that group."
+  },
+  {
+   "name": "transporter-dry-run-ungrouped-canlaunch-unknown",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTransporterLaunchTools.cs",
+    "lines": "188, 229-252"
+   },
+   "why": "A dry run on an existing ungrouped pod reads CanLaunch with no group, which the real call would form first, so its canLaunch may predict a refusal (or throw) that the real launch would not meet.",
+   "needed_measurement": "CompLaunchable.CanLaunch in RimWorld 1.6 source (RimSage) for TransportersInGroup == null"
+  },
+  {
+   "name": "kill-hostiles-destructive-default",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHostileTools.cs",
+    "lines": "40"
+   },
+   "why": "jawa/kill_hostiles defaults dryRun=false against companion design rule 4 (destructive defaults to off); scripts call it with no arguments to sweep, so changing the default would break them.",
+   "class_reason": "a design rule, not a tool promise; callers depend on the default"
+  },
+  {
+   "name": "tile-cache-verify-skips-one-field",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHostileTools.cs",
+    "lines": "157-158",
+    "symbol": "WorldTileCacheReset"
+   },
+   "why": "verifiedNull reads back four of the five nulled fields (not tmpSecondaryBiome) while the ResultDescription says every targeted cache reads null."
+  },
+  {
+   "name": "handshake-schema-comment-stale",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSafetyCore.cs",
+    "lines": "383",
+    "symbol": "HandshakeSchema"
+   },
+   "why": "The comment 'not yet deployed anywhere: still /1' is false (Transient handshake captures from 2026-10-10 carry companion_handshake/1), and it is the reason given for not bumping the schema."
+  },
+  {
+   "name": "accesstools2-name",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "280-284"
+   },
+   "why": "A one-method helper named AccessTools2 beside HarmonyLib's AccessTools."
+  },
+  {
+   "name": "await-task-fromresult",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchArgGuard.cs",
+    "lines": "320-389"
+   },
+   "why": "return await Task.FromResult<object>(...).ConfigureAwait(false) where a plain return would do."
+  },
+  {
+   "name": "pd-odd-arity-silent",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytest.cs",
+    "lines": "1134-1139",
+    "symbol": "PD"
+   },
+   "why": "PD drops a trailing unpaired key silently; every call site pairs its arguments."
+  }
+ ]
+}

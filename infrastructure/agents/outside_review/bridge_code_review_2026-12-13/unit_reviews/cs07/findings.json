@@ -1,0 +1,462 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "RimMandrake Bridge unit cs07 (16 files: JawaBenchSocietyTools, StatTools, CalmProfile, CalmProfileCore, NullTextureProbe, PenTools, FlowWorksPlaytestHose, TypeInspect, MiscTools2, ProjectileTools, StaticCallArgsCore, TextureExportTools; WorldTapsSelfTest, WorldArgsSelfTest, TpsMathSelfTest/UnitsSettings.cs, TestHooksSelfTest FakeCompanion)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 (subagent, bridge-scan unit cs07)",
+  "date": "2026-12-12",
+  "model_calls": "none",
+  "done": "report",
+  "waiters": [
+   "an agent driving the live game over GABP: every [Tool] body runs inside ctx.MainThread.InvokeAsync, so the game's frame waits for it and the agent's client waits 30-600 s (rimbridge_client timeouts)",
+   "the game itself every frame: JawaBenchCalmProfile.Frame (FramePre on Root_Play.Update) and the null-texture Harmony prefix on every GUI.DrawTexture call",
+   "the game on every pawn spawn on the calm profile's map (JawaBenchCalmProfile.Spawned walks a StackTrace)",
+   "Python drivers of the C# selftests (selftest_world_args_core.py, the TpsMathSelfTest and WorldTaps drivers), run by hand or by run_selftests"
+  ],
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong, false or refused answer to an ordinary documented request that an agent driving the live game acts on or cannot get around, a read the client refuses in ordinary operation, a main-thread stall a waiter can notice, or provably dead code; a rare failure (a throwing engine call, a second failure) is polish by RimMandrake's own method, and a cost needs a recurring caller and a size; a recorded case of the input occurring, or a caller in the repo, would move a polish line up.",
+   "polish_pedantic": "Polish is anything a later caller or editor could plausibly be misled by or a run plausibly harmed by (an unreported partial write, an unenforced project rule, a field that reads as more than it is); pedantic is a naming or shape choice whose meaning is plain where it is used."
+  },
+  "coverage": {
+   "read": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs (1456 lines, whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStatTools.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfileCore.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNullTextureProbe.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPenTools.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytestHose.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTypeInspect.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMiscTools2.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchProjectileTools.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStaticCallArgsCore.cs (whole)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTextureExportTools.cs (whole)",
+    "src/RimMandrake/bridgetools/WorldTapsSelfTest/Program.cs (whole)",
+    "src/RimMandrake/bridgetools/WorldArgsSelfTest/Program.cs (whole)",
+    "src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsSettings.cs (whole)",
+    "src/RimMandrake/bridgetools/TestHooksSelfTest/Fixtures/FakeCompanion/FakeCompanion.cs (whole)",
+    "callers and callees traced outside the unit: JawaBenchMapTools.RunMapFinalizeSteps, JawaBenchGates.cs (Arm, HoldQueue, GiveBackQueue), JawaBenchGatesCore.cs (Gate, QueueHold), JawaBenchSafetyCore.cs (CampaignDenied, QuietBlock), JawaBenchAwareness.WildHolds, JawaBenchTapFixtureTools (jawa/scene_gate), Utils/rimbridge_client.py (READ_ONLY_TOOLS, looks_read_only, call), Utils/scene.py _read_only, Utils/selftest_world_args_core.py, design/specs/2026-11-23-bridge-v2/boundary.md CALM PROFILE and polish.md, skills/rimbridge-companion/SKILL.md and references/traps.md, rimflow/roles/code_review.md, the closed item TILEGEN_SILENT_REUSE_1"
+   ],
+   "ran": [
+    "python3: rimbridge_client.RimBridge.looks_read_only on 8 tool names (read-only, no connection): pawn_stats, thing_stats, room_get, projectile_damage, startup_types, nulltex_probe, calm_profile -> False; pawn_get -> True",
+    "python3: parsed the recorded observed/2026-08-21/B54_faction_faiths/ideo_of_world1.json: 45 ideos, 4 carry both Funeral and AM_FuneralNoCorpse",
+    "grep reference searches across the whole RimMandrake repo (.cs, .py, .md, .json) for the dead members named below"
+   ],
+   "could_not_look": [
+    "the C# selftests (WorldTapsSelfTest, WorldArgsSelfTest, TpsMathSelfTest, CalmProfileSelfTest); no dotnet on this Mac and the drivers need dotnet.exe on Archmagi; run their Python drivers on Archmagi",
+    "what RimBridgeServer.Sdk's MainThread.InvokeAsync does when no CancellationToken is passed and frames stop, and whether the bridge cancels the token on a client timeout; closed SDK not read here; a live call with frames stopped, or the SDK decompile",
+    "every RimWorld 1.6 engine claim in the code comments (AddObligation no-op shapes, AdjustSeverity, SetIcon, GetOrGenerateMap); no 1.6 source or decompile on this machine; rimsage on the machine that has it",
+    "main-thread cost of jawa/thing_stats (thing= indexes every thing on every map) and jawa/pawn_stats (ShouldShowFor twice per StatDef); no live game; time one call on a full-list game"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "read-tools-refused-as-mutations",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "ran rimbridge_client.RimBridge.looks_read_only: False for jawa/startup_types, pawn_stats, thing_stats, room_get, projectile_damage; read Utils/scene.py:1157-1161, which calls a tool read-only when its C# Description begins READ ONLY (startup_types and texture_export do); traced RimBridge.call lines 1532-1580: a call judged mutating is refused on a driver crossing, an earlier INDETERMINATE marker, or a short deadline",
+   "action": "return",
+   "location": {
+    "file": "src/RimMandrake/Utils/rimbridge_client.py",
+    "lines": "839-856",
+    "symbol": "READ_ONLY_TOOLS"
+   },
+   "quote": "READ_ONLY_PREFIXES = (\"list_\", \"get_\", \"search_\", \"find_\", \"compile_\", \"ping\")\n...\nREAD_ONLY_TOOLS = (\"jawa/companion_handshake\", \"jawa/running_mods\", \"jawa/map_info\", \"jawa/thing_graphic\",\n                   \"jawa/thing_explain\", \"jawa/texture_memory\", \"jawa/pawn_get\", \"jawa/flowworks_excavation_report\",\n                   \"jawa/flowworks_excavation_rect\")\n...\n\"jawa/startup_types\",\n            Description =\n                \"READ ONLY. Lists every type carrying [StaticConstructorOnStartup] ...",
+   "concrete_case": "jawa/startup_types: scene.py's decider says read-only (its Description starts 'READ ONLY.'), the client says mutating (measured False). jawa/pawn_stats, thing_stats and room_get are pure reads with live callers (Stillsand/validation.py:1714 and 2518, Warcasket/validation.py:129 and 311, HugeThings/validation.py:579, Graffiti/validation.py:1252) and the client judges every one of them a mutation, so after any earlier call ends with an UNKNOWN outcome (the recorded testq case in the comment above READ_ONLY_TOOLS) or while another driver holds the bridge, the read is refused and the row reads UNMEASURED; `rimbridge_client.py --call jawa/pawn_stats` refuses with exit 3 without --yes-i-know-this-is-live",
+   "why": "Two deciders of 'is this tool read-only' disagree, and the client's list misses five reads in this unit, so ordinary validation reads are refused as mutations; skills/rimbridge-companion/references/traps.md names exactly this trap.",
+   "smallest_fix": "add jawa/pawn_stats, jawa/thing_stats, jawa/room_get, jawa/projectile_damage and jawa/startup_types to READ_ONLY_TOOLS (texture_export writes a file: the owner decides); better, have looks_read_only read the live descriptor's READ ONLY declaration as scene.py does, so one decider remains",
+   "blast_radius": "shared-interface",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_bridge_evidence.py checks looks_read_only on named reads and mutations; it can fail, and would need the new names",
+   "class_reason": "the fix lives outside the unit, in the client every live caller shares, so the action is return, not fix"
+  },
+  {
+   "name": "exact-ritual-name-refused-as-ambiguous",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the match at JawaBenchSocietyTools.cs:375-385 (and the same shape at 297-307); parsed the recorded ideo_of_world1.json: Prime Legion, Bloody Way, the Contract and Outlaw University each carry rituals Funeral (label 'funeral') and AM_FuneralNoCorpse (label 'funeral (no corpse)')",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "375-385",
+    "symbol": "IdeoRitualObligation"
+   },
+   "promise": "ToolParameter 'ritual': \"PreceptDef defName or label substring matching a Precept_Ritual already on this ideo.\" and the Description: \"make the colony owe a named ritual on a named ideo\"",
+   "quote": "var matches = (target.PreceptsListForReading ?? new List<Precept>()).OfType<Precept_Ritual>().Where(r => r != null && (\n    string.Equals(r.def != null ? r.def.defName : null, wanted, StringComparison.OrdinalIgnoreCase)\n    || (r.def != null && r.def.defName != null && r.def.defName.IndexOf(wanted, StringComparison.OrdinalIgnoreCase) >= 0)\n    || (r.Label ?? \"\").IndexOf(wanted, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();\n...\nif (matches.Count > 1)\n    return Fail(\"'\" + wanted + \"' matches \" + matches.Count + \" ritual precepts ambiguously.\",\n...\nvar matches = (target.PreceptsListForReading ?? new List<Precept>()).Where(p => p != null && (\n    string.Equals(p.def != null ? p.def.defName : null, wanted, StringComparison.OrdinalIgnoreCase)\n    || (p.def != null && p.def.defName != null && p.def.defName.IndexOf(wanted, StringComparison.OrdinalIgnoreCase) >= 0)",
+   "concrete_case": "jawa/ideo_ritual_obligation ideo='Prime Legion' ritual='Funeral': the exact defName Funeral matches, AM_FuneralNoCorpse matches as a substring and its label 'funeral (no corpse)' matches too, so the tool refuses 'matches 2 ritual precepts ambiguously'. No spelling reaches Funeral alone (the label 'funeral' is also a substring of the other label), so on 4 of the 45 recorded ideos the vanilla funeral can never be obligated, and jawa/ideo_precept_edit action=remove precept=Funeral refuses the same way",
+   "why": "An exact defName match is merged with substring matches, so an exactly named ritual is refused whenever another precept's name or label contains it.",
+   "smallest_fix": "in both matchers, return the single exact defName match when one exists, and fall back to the substring set only when none does",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "no test covers these matchers; a test first: a fake ideo with Funeral and AM_FuneralNoCorpse, ritual='Funeral' must resolve to Funeral",
+   "class_reason": "the refusal is loud, but the input is inside ACCEPTS (a defName), occurs in a recorded world, and has no workaround, so it is a kept-promise failure, not a rare input"
+  },
+  {
+   "name": "calm-breaches-dead-members",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep over the whole RimMandrake repo (.cs, .py, .md, .json; obj and bin excluded) for OfKind(, B.Clear(, .Reach, SinkFaults and their quoted names: no reader of Breaches.OfKind, Breaches.Clear or ControlDef.Reach anywhere, including CalmProfileSelfTest/Program.cs and selftest_calm_profile.py; SinkFaults is written at line 233 and read nowhere (Reply does not include it)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfileCore.cs",
+    "lines": "30-33, 215, 233, 237, 241",
+    "symbol": "ControlDef.Reach, Breaches.OfKind, Breaches.Clear, Breaches.SinkFaults"
+   },
+   "quote": "internal string Name, Class, Counts, CertLine, Reach;\n...\n{ Name = name; Class = cls; Counts = counts; CertLine = certLine; Destructive = destructive; Reach = reach; }\n...\ninternal long OfKind(string kind) { lock (_gate) { long n; _byKind.TryGetValue(kind, out n); return n; } }\n...\ninternal void Clear() { lock (_gate) { _rows.Clear(); _byClass.Clear(); _byKind.Clear(); _dropped = 0; } }\n...\ncatch { SinkFaults++; }",
+   "concrete_case": "complete reference search, scope the whole RimMandrake checkout: OfKind has 1 hit (its definition), Breaches.Clear has 0 callers (the only Breaches.Clear() in the tree is JawaBenchCalm.cs:325 on the other C.BreachLog type), ControlDef.Reach is assigned once (ClearSite's 'save') and read nowhere; Entry.Reach, the field Reply reports, is a different field filled literally at JawaBenchCalmProfile.cs:262. SinkFaults is counted and never surfaced, so a breach row that failed to reach the run trace leaves no reading anywhere",
+   "why": "Three members of the calm profile core are never read, and a fourth (SinkFaults) is counted and dropped; ControlDef.Reach also restates the reach that ClearSite writes again by hand.",
+   "smallest_fix": "delete OfKind, Clear and ControlDef.Reach (and the constructor argument); either delete SinkFaults or add it, with a count of EmitTap returning -1, to Reply's breaches block",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "CalmProfileSelfTest compiles this file and would fail to build if anything still named a deleted member; it can fail"
+  },
+  {
+   "name": "pen-stash-tick-never-read",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep releasedTick over the whole RimMandrake checkout: the hits outside this file are Ignition's own unrelated field; in JawaBenchPenTools.cs it is declared at 37 and written at 174, never read; no Python reader of a releasedTick reply field (it is not in any reply)",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPenTools.cs",
+    "lines": "37, 174",
+    "symbol": "PenStash.releasedTick"
+   },
+   "quote": "private sealed class PenStash { public IntVec3 cell; public Rot4 rot; public int releasedTick; public int mapId; }\n...\nPenStashes.Add(p, new PenStash { cell = cell, rot = rot, releasedTick = TicksGameSafe(), mapId = map.uniqueID });",
+   "concrete_case": "complete reference search, scope the whole checkout: one declaration and one write, no read, and the stash is never serialised or returned",
+   "why": "PenStash.releasedTick is written on every release and read nowhere.",
+   "smallest_fix": "delete the field and its initialiser",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "the live bridge_bundle_proof pen rows exercise release and pin; nothing reads the field, so they cannot tell"
+  },
+  {
+   "name": "invoke-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "symbol": "18 of 21 MainThread.InvokeAsync calls in the unit"
+   },
+   "why": "18 InvokeAsync calls (Society 10, Stat 3, Pen 2, Misc2 2, TypeInspect 1) omit cancellationToken, against the skill's 'Always pass cancellationToken'; the harm when frames stop is unmeasured.",
+   "needed_measurement": "a live call with frames stopped (or the SDK decompile) showing whether an untokened InvokeAsync task hangs and blocks later calls",
+   "class_reason": "a project rule with its harm unmeasured: RimMandrake returns an unproved concern as polish"
+  },
+  {
+   "name": "map-generate-success-ignores-failed-finalize",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "807-812",
+    "symbol": "WorldTileMapGenerate"
+   },
+   "why": "not handled: success stays true when a finalize step failed; Utils/stage_map.py:221 (must()) and WreckedMachines/validation.py:907 read only success, not mapFinalize.failedSteps.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 807-812 and the two callers; Wastes and DivingInteraction do check failedSteps",
+   "class_reason": "needs an engine finalize step to throw: rare by RimMandrake's method"
+  },
+  {
+   "name": "map-generate-partial-write-unreported",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "745-772",
+    "symbol": "WorldTileMapGenerate"
+   },
+   "why": "not handled: the biome write (745) and a created parent Settlement (751-767) stay in the world when GetOrGenerateMap then throws or returns null, and the refusal does not say so.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "tilegen-diagnostic-logs-every-call",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "746-776",
+    "symbol": "WorldTileMapGenerate"
+   },
+   "why": "The TILEGEN_SILENT_REUSE_1 diagnostic still writes two Log.Message lines per call though its item is closed and the map.Tile guard stands; remove when the file next changes.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 746-776 and infrastructure/state/items/closed/TILEGEN_SILENT_REUSE_1.md"
+  },
+  {
+   "name": "gene-set-apply-not-read-back",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "1298-1313",
+    "symbol": "GeneRandomSet"
+   },
+   "why": "success=true after applying the gene set with no comparison of xenogeneCountAfter to geneCount; the design rule is to read back.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "reimplant-success-true-if-already-same",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "1211",
+    "symbol": "GeneReimplant"
+   },
+   "why": "not handled: a recipient that already carried the caster's xenotype reads copied=true whether or not ReimplantXenogerm did anything.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "severity-state-check-claim-overstated",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "1347-1349, 1406-1421",
+    "symbol": "PawnSeverityAdjust"
+   },
+   "why": "The Description says CheckForStateChange runs 'every time', but the removed-hediff branch returns without calling it.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "settlement-remove-swallows-gameover-check",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "908",
+    "symbol": "SettlementRemove"
+   },
+   "why": "try { Find.GameEnder.CheckOrUpdateGameOver(); } catch { } drops a throw in silence after a forced abandon.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "room-get-zero-rooms-inference-wrong-with-errors",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStatTools.cs",
+    "lines": "229-234, 303-313",
+    "symbol": "RoomGet"
+   },
+   "why": "not handled: the Description's 'roomsFound 0 with outdoorsSkipped 0 means every cell was impassable' is false when outdoorsCheckErrors > 0; the Description does not name that count.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "stats-tools-cost-unmeasured",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStatTools.cs",
+    "lines": "112-186, 484-495",
+    "symbol": "PawnStats, ThingStats"
+   },
+   "why": "pawn_stats calls ShouldShowFor twice per StatDef and thing_stats indexes every thing on every map per call, on the main thread; no timing exists and callers are occasional validations.",
+   "needed_measurement": "time one call of each on the full-list game"
+  },
+  {
+   "name": "projectile-limit-drops-names-silently",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchProjectileTools.cs",
+    "lines": "77",
+    "symbol": "ProjectileDamage"
+   },
+   "why": "Take(limit) drops every name past 500 (and all names at limit<=0) with success true: they are in neither rows nor notFound; no caller in the repo passes that many.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "texture-export-overwrites-any-path",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTextureExportTools.cs",
+    "lines": "48-71",
+    "symbol": "TextureExport"
+   },
+   "why": "A tool declared READ ONLY overwrites any existing file at the absolute path it is given and never checks the .png extension; Utils/scene.py treats it as read-only on that word.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "calm-letters-putback-reads-wrong-after-clear",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs",
+    "lines": "205-217, 258-260",
+    "symbol": "Letters, ClearSite"
+   },
+   "why": "not handled: with clear=true, a thing carrying CompProximityLetter that ClearSite vanished cannot be put back, so its letters entry is named NOT put back though nothing was lost; which things carry the comp is unchecked.",
+   "needed_measurement": "list the ThingDefs on the full list that carry CompProximityLetter and are hostile or threat structures"
+  },
+  {
+   "name": "calm-breach-trace-drop-uncounted",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfileCore.cs",
+    "lines": "228-233",
+    "symbol": "Breaches.Add"
+   },
+   "why": "EmitTap's -1 (the writer dropped the row) is ignored, so a breach missing from the run trace is counted nowhere; no Python reader of trace breach rows exists today.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 228-233; JawaBenchGatesCore.cs:165 keeps the seq for its own gate rows; grep found no trace reader of rec 'breach'"
+  },
+  {
+   "name": "nulltex-install-patches-off-main-thread",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNullTextureProbe.cs",
+    "lines": "86-118, 373-385",
+    "symbol": "Install, NullTexProbe"
+   },
+   "why": "Install (Harmony.Patch on GUI.DrawTexture) can run on the bridge's worker thread while the main thread draws; no crash is recorded, and the traps file names JIT-during-patching crashes.",
+   "needed_measurement": "which thread JawaBenchInit's first-contact Install runs on, and a crash log search for HarmonyLib in Player.log around first contact"
+  },
+  {
+   "name": "static-call-coerce-accepts-nan",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStaticCallArgsCore.cs",
+    "lines": "55-56",
+    "symbol": "Coerce"
+   },
+   "why": "float and double accept NaN and Infinity, so jawa/comp_set can write a non-finite value into a comp field; JawaBenchWorldArgsCore refuses non-finite numbers, this core does not; no caller sends one.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "hose-bend-pass-on-few-lays",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksPlaytestHose.cs",
+    "lines": "109-125",
+    "symbol": "GScnHoseBend"
+   },
+   "why": "Lays refused for any reason drop out of 'laid', so PASS 'all N lays hold' can rest on 1 of 12 targets; only lead-out refusals are counted separately.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "world-args-harness-exit-always-zero",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/WorldArgsSelfTest/Program.cs",
+    "lines": "513-514",
+    "symbol": "Main"
+   },
+   "why": "Main returns 0 even when a unit prints FAIL; only selftest_world_args_core.py's line parse turns it red (WorldTaps returns _bad==0?0:1).",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "world-args-wall-clock-assert",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/WorldArgsSelfTest/Program.cs",
+    "lines": "395-398",
+    "symbol": "range.intmax_terminates_and_clips"
+   },
+   "why": "The unit asserts < 2000 ms of wall time, so a loaded machine can read FAIL on correct code.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the cited lines"
+  },
+  {
+   "name": "tps-settings-unit-leaks-temp-dirs",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsSettings.cs",
+    "lines": "527-532",
+    "symbol": "LoadText"
+   },
+   "why": "Each LoadText makes a new tpsunit_* folder under the system temp path (Units.TempDir) and nothing deletes it: 8 folders per run from this file.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read LoadText and Units.cs:29-34 TempDir"
+  },
+  {
+   "name": "room-isoutdoors-duplicates-field",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStatTools.cs"
+   },
+   "why": "isOutdoors repeats psychologicallyOutdoors under a second name."
+  },
+  {
+   "name": "dirty-regions-rebuilt-name",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMiscTools2.cs"
+   },
+   "why": "dirtyRegionsRebuilt holds 'had work before the call'; the ResultDescription says so."
+  },
+  {
+   "name": "caravan-negative-tile-treated-as-omitted",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs"
+   },
+   "why": "directionTile/destTile below -1 read as 'not given' rather than refused."
+  },
+  {
+   "name": "settlement-remove-map-surface-only",
+   "class": "next_version",
+   "evidence_status": "unverified",
+   "action": "defer",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs",
+    "lines": "925-931",
+    "symbol": "SettlementRemove"
+   },
+   "why": "mode='map' reads the tile on the Surface layer only, so a seabed map made by world_tile_map_generate layer= cannot be dropped."
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "RimMandrake Bridge unit cs16: 14 JawaBench.BridgeTools files (Ability, Sim, Needs, SceneRunner, ModSettingsField, Export, Bed, LiquidLook, TapFixture, DefDump, Deviations, Architect, ModHooks, TpsInstall) and LiveToolsSelfTest/Program.cs",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 subagent (bridge-scan unit cs16)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving a live RimWorld through the GABP bridge; each tool call holds the game's main thread for one closure, which is milliseconds for most tools here",
+   "jawa/pawn_use_ability and jawa/pawn_use_verb hold the agent off-thread for up to timeoutSeconds (default 30, cap 300)",
+   "jawa/run_scenes holds the agent for up to timeoutMs (default 600000) and the main thread for 40 ms slices, one per frame",
+   "jawa/rimdefdump_run holds the main thread, so the whole game, for the whole dump"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem here is a false success, a wrong reading, lost game state or a stalled main thread that a caller in this repo acts on in ordinary play, with the caller and the input cited; an engine behaviour I could not read (there is no RimWorld source on this Mac) stays polish under RimMandrake's rule. A RimSage read or a live run that confirms the input would move such a finding up.",
+   "polish_pedantic": "Polish could mislead an agent that reads a result field or a Description, or could waste a live game's time; pedantic is wording or layout in a place no caller reads. A caller found reading the field would move a pedantic line up to polish."
+  },
+  "coverage": {
+   "read": [
+    "all 15 unit files, whole (5,539 lines)",
+    "callees used to trace claims: JawaBenchWait.cs, JawaBenchRunLockCore.cs, JawaBenchSafetyCore.cs (FTestOnly rows), JawaBenchSceneTick.cs RefuseStep, JawaBenchModHooksCore.cs Discover, JawaBenchDeviationCore.cs Receipt, FindPawn, FindBodyPart, MapOrNull, Fail, JawaBenchCast EnsurePatched, the TpsInstall callers (Vitals, Health, Awareness, TpsTier, TpsProfiler)",
+    "Python callers: Utils/live_tools_units.py and its four page selftests (plant coverage), scenes/scenelib.py, ExplosiveGrowth northstar_site.py and validation.py, Warcasket validation.py, Pyrelands preflight_pyrelands.py, modcheck helpers.py and saved_base.py, prove_tap_certificate.py, tap_certificate.py, the select_things callers",
+    "skill pages: code-review-standard (SKILL plus significance, output-formats, done-modes, tests-by-kind, failure-behaviour, project-appendices), rimbridge-companion SKILL.md and references/traps.md, rimflow/roles/code_review.md, design/specs/2026-11-23-bridge-v2-mod-hooks/boundary.md"
+   ],
+   "ran": [
+    "a read-only python3 scan counting ctx.MainThread.InvokeAsync calls in the unit and which pass a token (51 calls, 37 pass none)",
+    "greps for callers, Harmony ids, run-lock entries and planted faults; no build, no selftest run, no game"
+   ],
+   "could_not_look": [
+    "RimWorld 1.6 engine behaviour (Selector.Select across maps, GenTemperature.TryGetTemperatureForCell's fallback value, Mod.GetSettings<T> on a mismatched handle, ThingOwner.TryAdd partial merge, TryResurrect's false paths); RimSage is Windows Desktop only and no decompiled source is on this Mac; a RimSage read of each named method",
+    "the RimBridge SDK's MainThread dispatcher (whether an awaited InvokeAsync without a token can be abandoned, and whether the queue pumps when no frame draws); the SDK source is not vendored; the SDK source, or a live stall test",
+    "the wall time of jawa/rimdefdump_run mode=all on the main thread; no live game in a read-only review; one timed live call",
+    "whether LiveToolsSelfTest and its plants pass today; building it needs Windows dotnet through winbuild, which this review may not run; python3 Utils/selftest_calm_core.py and siblings on Archmagi"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "cell-temperature-fallback-reads-as-a-number",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchSimTools.cs 129-145 and the callers northstar_site.py 105-108, Warcasket validation.py 397, scenelib.py 273; Pyrelands preflight 710 records ok=false on a rock cell, measured 2026-10-13",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs",
+    "lines": "129-145",
+    "symbol": "CellTemperature"
+   },
+   "why": "risk: when ok=false the tool still returns success:true and a number in temperature (its own note says the 21C default); northstar_site.py and Warcasket read temperature without ok, so a rock cell passes an 8-38C site check.",
+   "class_reason": "the fallback is visible to the caller through ok and note, so the harm sits in the callers outside this unit; returning temperature=null when !ok would remove it here"
+  },
+  {
+   "name": "invoke-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "python3 scan of every InvokeAsync call in the unit: 37 of 51 pass no token (all of SimTools, NeedsTools, LiquidLook, Export, Bed, TapFixture, DefDump, ModSettingsField, select_things)",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs",
+    "symbol": "all tools in the unit"
+   },
+   "why": "37 of 51 InvokeAsync calls break the companion rule 'always pass cancellationToken'; a closure queued during a stall can still run a write after the caller gave up. No case measured; the SDK's cancel behaviour could not be read.",
+   "class_reason": "a rule-break with no measured hang or late write is polish; a live stall test that shows a late container_fill or kill would make it a Problem"
+  },
+  {
+   "name": "select-things-success-not-read-back",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAbilityTools.cs",
+    "lines": "389-396",
+    "symbol": "SelectThings"
+   },
+   "why": "ResultDescription promises success 'READ BACK from Selector.SelectedObjects', but success is refused.Count==0; a two-map call where a map switch drops the first pick is the suspected case (unread engine).",
+   "class_reason": "the wording mismatch is verified; no input where the two answers differ is proved, and RimMandrake returns an unproved concern as polish"
+  },
+  {
+   "name": "engine-noop-reported-as-success",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchNeedsTools.cs 206-216, 305-316, 565-574",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNeedsTools.cs",
+    "lines": "305-316",
+    "symbol": "PawnResurrect, PawnForceIncapacitate, PawnForceMentalBreak"
+   },
+   "why": "pawn_resurrect, pawn_force_incapacitate and pawn_force_mental_break answer success:true when resurrected/changed/started is false; pawn_resurrect's Description says it surfaces the bool 'instead of reporting success regardless'.",
+   "class_reason": "each result carries the real bool beside success; the callers found (helpers.py 599, saved_base.py 125) read neither field, so success changes no decision today"
+  },
+  {
+   "name": "scene-slice-wait-is-the-run-budget",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneRunnerTools.cs",
+    "lines": "283-322",
+    "symbol": "RunOneScene"
+   },
+   "why": "each tick slice waits msLeft() (up to timeoutMs, 600 s by default) for the main thread; the 15 s no-frame check runs only after a slice answers, so a game whose queue stops pumping may hold the agent for minutes, not 15 s.",
+   "class_reason": "whether the queue stops pumping when no frame draws is the SDK's behaviour, which could not be read; bounding each slice dispatch by SceneFrameStallMs would settle it"
+  },
+  {
+   "name": "scene-cleanup-awaits-without-deadline",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchSceneRunnerTools.cs 175-210 and the comment at 177-178",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneRunnerTools.cs",
+    "lines": "179-208",
+    "symbol": "RunScenes"
+   },
+   "why": "not handled: the finally awaits the suite cleanup on the main thread with no deadline unless the caller cancels (deliberate, commented), so a game that never draws again holds jawa/run_scenes open.",
+   "class_reason": "the choice is on record in the comment and is safe for the clock; only the never-draws-again case is left, a rare failure"
+  },
+  {
+   "name": "tap-fixture-refuses-most-of-our-owners",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep of every Harmony id in JawaBench.BridgeTools: 3 start 'jawabench.', 27 start 'mandrake.jawabench.'; tap_certificate.py 43 says both forms are ours; the only caller passes jawabench.cast",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTapFixtureTools.cs",
+    "lines": "107-109",
+    "symbol": "TapFixture"
+   },
+   "why": "unpatch refuses every mandrake.jawabench.* owner (27 of the companion's 30 Harmony ids), although the header says it refuses only owners 'that is not ours'; the one caller uses jawabench.cast."
+  },
+  {
+   "name": "container-fill-success-after-every-entry-failed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchExportTools.cs 330-435",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchExportTools.cs",
+    "lines": "330-435",
+    "symbol": "ContainerFill"
+   },
+   "why": "with clear=true the contents are destroyed before items parse, and success stays true when every entry failed; addedCount is the intended count, not what TryAdd absorbed (a partial merge is unverified).",
+   "class_reason": "failed[] and contentsAfter show both effects to a caller that reads them; no caller of container_fill was found"
+  },
+  {
+   "name": "effect-mode-false-still-runs-the-wait",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchAbilityTools.cs 701-705, 738, 767-824",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAbilityTools.cs",
+    "lines": "701-705",
+    "symbol": "PawnUseAbility"
+   },
+   "why": "mode='effect' with Activate false sets no refusedBy, so the call unpauses, plays waitTicks (default 300) at Normal and only then returns success:false."
+  },
+  {
+   "name": "use-verb-cross-map-target-unchecked",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "compared JawaBenchAbilityTools.cs 623-625 with 934-939 and 960",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAbilityTools.cs",
+    "lines": "934-939",
+    "symbol": "PawnUseVerb"
+   },
+   "why": "pawn_use_verb lacks pawn_use_ability's different-map refusal, so force=true sends a cross-map target to TryStartCastOn; for an unspawned caster a cell target fails with 'No current map', naming the wrong cause."
+  },
+  {
+   "name": "settings-list-may-log-getsettings-errors",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchModSettingsFieldTools.cs",
+    "lines": "276-278",
+    "symbol": "ModSettingsField"
+   },
+   "why": "action=list calls GetSettings<T> even for a static-only type; in a 5-Mod assembly (Stillsand) a handle that cached another type logs an error, per this file's header. No such list caller found.",
+   "class_reason": "the Log.Error rests on the header's claim about Mod.GetSettings, which could not be read; the two list callers found (TheForge, DebugSettings) do not produce the input"
+  },
+  {
+   "name": "mod-hooks-prepatcher-twin-takes-plain-name",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchModHooks.cs",
+    "lines": "17",
+    "symbol": "JawaBenchModHooks.Registry"
+   },
+   "why": "not handled: the registry reads AppDomain.GetAssemblies(), so under Prepatcher the dead pre-patch copy comes first, takes the plain name and receives reset by name; the proof then reads unproven.",
+   "class_reason": "the twin is listed as a named problem and the digest proof cannot read verified on the dead copy, so the failure is loud; sourcing assemblies from RunningMods as ResolveLiveType does would remove it"
+  },
+  {
+   "name": "defdump-holds-main-thread-unmeasured",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDefDumpTools.cs",
+    "lines": "85-141",
+    "symbol": "RimDefDumpRun"
+   },
+   "why": "mode=all runs the whole def dump and its file writes inside one main-thread closure, so the game is frozen for its length; that length is unmeasured, and the only caller (RimDefDump validation.py 160) uses mode=animals.",
+   "needed_measurement": "one timed live call of jawa/rimdefdump_run mode=all on the minimal and the full mod list"
+  },
+  {
+   "name": "incident-schedule-readback-matches-older-entry",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchSimTools.cs 451-467",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs",
+    "lines": "451-467",
+    "symbol": "IncidentSchedule"
+   },
+   "why": "the read-back matches a queued entry by (def, fireTick), so an earlier identical entry reads as this call's own; queueCountAfter is the only sign that this call added one."
+  },
+  {
+   "name": "threat-points-failure-reads-as-minus-one",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchSimTools.cs 192-193 and 209; grep found no caller of currentThreatPoints",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs",
+    "lines": "192-193",
+    "symbol": "IncidentParmsPreview"
+   },
+   "why": "a throw from DefaultThreatPointsNow is swallowed by a bare catch and reported as currentThreatPoints=-1, a number, not could-not-look; no caller reads the field."
+  },
+  {
+   "name": "cell-temperature-pawn-on-another-map",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchSimTools.cs 110-127; grep found no caller passing pawn=",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSimTools.cs",
+    "lines": "110-119",
+    "symbol": "CellTemperature"
+   },
+   "why": "with pawn= the tool reads the CURRENT map at the pawn's coordinates even when the pawn stands on another map; no caller passes pawn=."
+  },
+  {
+   "name": "mod-settings-field-read-refused-during-run",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchRunLockCore.cs 39-53 and 78-86: ReadActions names jawa/mod_settings_fields (the batch tool) only, and the singular tool's Description does not begin READ ONLY",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRunLockCore.cs",
+    "lines": "39-53",
+    "symbol": "ReadActions"
+   },
+   "why": "while a run is live, jawa/mod_settings_field list and get are refused RUN_ACTIVE as changes: the run lock reviews only the plural batch tool as a read. The refusal is loud; the file is outside this unit."
+  },
+  {
+   "name": "bed-read-mode-not-in-result-description",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchBedTools.cs",
+    "lines": "272"
+   },
+   "why": "mode 'read' is returned but ResultDescription names only set and census."
+  },
+  {
+   "name": "judge-minimum-second-comment",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneRunnerTools.cs",
+    "lines": "366"
+   },
+   "why": "the comment says the judge gets at least a second, but the callback's halt() check returns 'not judged' once the deadline has passed."
+  },
+  {
+   "name": "liquid-tune-head-parse",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchLiquidLookTools.cs",
+    "lines": "176-186"
+   },
+   "why": "Tune's reply is parsed by splitting on '|' and ' ', which a complaint text containing '|' would cut short."
+  }
+ ]
+}
