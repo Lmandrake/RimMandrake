@@ -337,6 +337,10 @@ def t_the_unit_reaches_windows():
     check("the-unit-reaches-windows: the unit gets a working interop socket and the Windows dirs on its PATH",
           rc == 0 and "WSL_INTEROP=/run/WSL/9_interop" in argv
           and "PATH=/usr/bin:/mnt/c/Users/x/AppData/Local/Microsoft/WindowsApps" in argv, argv)
+
+
+def t_the_unit_carries_the_machine_settings():
+    import control as C
     fake = Launched()
     with patch.object(C, "launch_unit", fake), patch.dict(os.environ, {
             "RM_BIG_ROOT": "/home/mandrake/rmbig", "RM_BIG_KINDS": "scratch,helper,mod",
@@ -536,7 +540,8 @@ def t_the_pipeline_staging_keeps_the_guard():
 def main():
     tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_open_lines_refuse_nothing,
              t_no_walk_config_starts_its_build, t_the_tick_stages_and_looks_on_a_free_game, t_no_free_game_is_a_wait,
-             t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows, t_a_walk_look_takes_a_freed_game_first,
+             t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows,
+             t_the_unit_carries_the_machine_settings, t_a_walk_look_takes_a_freed_game_first,
              t_a_not_ready_look_sends_its_faults_to_the_builder, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_the_pipeline_staging_keeps_the_guard)
