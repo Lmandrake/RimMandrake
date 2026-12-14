@@ -376,6 +376,12 @@ class RotationPlan(unittest.TestCase):
                     return {'success':True}
             with patch.object(R,'require_review_mods',side_effect=lambda r:r):
                 b=Fake();R.verify_resume(b,out,rec,sha,out/'saves',config)
+                from repair_r9_scene import post_load_record
+                post = post_load_record(rec)
+                R.verify_resume(Fake(tick=43),out,post,sha,out/'saves',config)
+                for wrong in (42, 44):
+                    with self.assertRaisesRegex(RuntimeError, 'tick'):
+                        R.verify_resume(Fake(tick=wrong),out,post,sha,out/'saves',config)
                 self.assertFalse(any(t in b.calls for t in ('jawa/build_batch','jawa/rimdefdump_run','rimworld/load_game')))
                 with self.assertRaisesRegex(RuntimeError, 'resume is on another map'):
                     R.verify_resume(Fake(map_id=1), out, rec, sha, out/'saves', config)

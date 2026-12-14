@@ -24,6 +24,17 @@ def relocated_grid(old, rect):
     return new
 
 
+def post_load_record(record):
+    # Verse.Game.LoadGame, 1.7.5028 Game.cs:637-644, executes one tick before PauseOnLoad.
+    # This is a new explicit post-load scene baseline, never a tolerance on the old held scene.
+    post = copy.deepcopy(record)
+    tick = post.get('runtime_graphics_all_lines', {}).get('ticksGame')
+    if type(tick) is not int:
+        raise RuntimeError('saved scene tick is unreadable')
+    post['runtime_graphics_all_lines']['ticksGame'] = tick + 1
+    return post
+
+
 def require_clear(things, pawns, categories=None):
     categories = categories or {}
     if (things.get('success') is not True or not isinstance(things.get('things'), list)
@@ -45,8 +56,13 @@ def main():
     out = old_out.parent / '20261213_R9_scene_repair'
     out.mkdir(exist_ok=False)
     b = AuditBridge(reviewmap.LiveBridge())
+    post = post_load_record(record)
     receipt = {'original_keeper_sha256': OLD_SHA, 'kind': 'static art comparison; scene obstruction repair',
-               'before': verify_resume(b, old_out, record, OLD_SHA, reviewmap.SAVES, game_paths.MODS_CONFIG)}
+               'load_transition': {'saved_tick': record['runtime_graphics_all_lines']['ticksGame'],
+                   'post_load_tick': post['runtime_graphics_all_lines']['ticksGame'],
+                   'reason': 'Verse.Game.LoadGame 1.7.5028 Game.cs:637-644: PauseOnLoad executes DoSingleTick then Paused',
+                   'original_record_sha256': hashlib.sha256((old_out / 'rotation_walk.json').read_bytes()).hexdigest()},
+               'before': verify_resume(b, old_out, post, OLD_SHA, reviewmap.SAVES, game_paths.MODS_CONFIG)}
     old = next(g for g in record['grids'] if g['key'] == 'R9')
     human = next(r for r in record['reads'] if r['line'] == old['line'])['human']['pawns'][0]
     before_signs = b.call('jawa/review_sign', action='list')
@@ -85,6 +101,16 @@ def main():
         break
     if new is None:
         raise RuntimeError('no inspected empty spare grid; nothing changed')
+    # Re-read every original station and rotation-grid machine after the engine load tick.
+    all_ids = ','.join(t['id'] for t in record['runtime_graphics_all_lines']['things'])
+    baseline_graphics = b.call('jawa/thing_graphic', thing=all_ids, mapId=0, limit=2000)
+    got = {t['id']: t for t in resolved_graphics(baseline_graphics, all_ids.split(','))}
+    compare = ('defName', 'cell', 'graphicClass', 'graphicPath', 'resolvedPath', 'materialName', 'textureName', 'textureSize', 'shader', 'printOverridden')
+    for prior in record['runtime_graphics_all_lines']['things']:
+        if any(got[prior['id']].get(k) != prior.get(k) for k in compare):
+            raise RuntimeError('post-load machine art/location changed: ' + prior['id'])
+    receipt['baseline_graphics'] = baseline_graphics
+    receipt['post_load_checkpoint'] = keeper(b, 'WRECKEDMACHINES_REDRAW_20261213_POSTLOAD_14002', out, reviewmap)
     receipt['inspected_sites'] = inspected
     receipt['complete'] = False
     receipt['calls'] = list(b.calls)

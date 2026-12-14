@@ -27,8 +27,19 @@ class RepairGuards(unittest.TestCase):
         with self.assertRaises(RuntimeError): require_clear({'success':True,'things':[]}, {'success':True,'pawns':[{'id':'Human1'}]})
         require_clear({'success':True,'things':[]}, {'success':True,'pawns':[]})
 
+    def test_post_load_identity_advances_only_the_copied_tick_record(self):
+        old = {'runtime_graphics_all_lines': {'ticksGame': 14001}, 'grids': [{'key': 'R9'}]}
+        frozen = copy.deepcopy(old)
+        post = repair_r9_scene.post_load_record(old)
+        self.assertEqual(old, frozen)
+        self.assertEqual(post['runtime_graphics_all_lines']['ticksGame'], 14002)
+        self.assertEqual(post['grids'], old['grids'])
+        with self.assertRaises(RuntimeError):
+            repair_r9_scene.post_load_record({'runtime_graphics_all_lines': {'ticksGame': None}})
+
     def test_old_site_rejects_partial_census_before_map_mutation(self):
         record = {
+            'runtime_graphics_all_lines': {'ticksGame': 14001},
             'grids': [{'key': 'R9', 'line': 'machine', 'rect': [84, 44, 32, 32],
                        'cells': [{'thingId': 'owned'}]}],
             'reads': [{'line': 'machine', 'human': {'pawns': [{'id': 'Human1'}]}}],

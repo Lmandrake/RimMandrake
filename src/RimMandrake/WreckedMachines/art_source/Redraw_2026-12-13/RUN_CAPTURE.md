@@ -97,3 +97,10 @@ A3 explicitly loads that exact saved keeper with the existing `live_site.py --sa
 The lane can correctly restart for a deploy-plan change such as About.xml drift. With this file’s deploy clauses,
 an absent explicit site leaves the game at the menu; it cannot restore the saved review scene. Loading the keeper restores the scene without restaging or re-exporting it. A changed,
 missing or incorrect keeper/map/tick/list/machine identity remains a refusal in the focused helper.
+
+RimWorld 1.7.5028 `Verse.Game.LoadGame` (Game.cs:637–644) executes `DoSingleTick` before pausing on load.
+The original keeper/tick14001 stays immutable. A3 verifies an explicit post-load tick14002 record copy against
+the original keeper hash, every grid/single machine identity and the ordered list; then re-reads all387 machines’
+art bindings/locations and saves a new `POSTLOAD_14002` checkpoint before moving R9. It accepts no tick range.
+The final review combines379 unaffected historical frames at14001 with17 repaired R9 frames at14002 and the
+new final keeper. The checkpoint is an intermediate recovery artifact, not another owner-facing option.
