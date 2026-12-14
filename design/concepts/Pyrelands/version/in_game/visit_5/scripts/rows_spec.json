@@ -34,5 +34,19 @@
    }
   ],
   "file": "pv1_swc_v5.json"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_v5r2",
+  "site": "registered",
+  "identity": "identity_pyrelands_r2.json",
+  "note": "visit 5 second run on Steve2, tier pyrelands (20 mods, all five DLC), deployed at 4e3ebdd8bd by maturation.py game-repair, runner tag pass_v5b: run again because Ignition's Breathing.cs changed after the first run (751f6e2753, the fix of RIMMANDRAKE_SHIELD_IGNITION_EYES_UNDER_SEALED_HELMET, filed by this visit); site reloaded and gate B CLEAN after it (evidence/gateB_v030_r2.json); sky clause: fresh blind GPT judge read CHOKING SMOKE, high confidence; masked M now carries no RM_EyeSting (manifest D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261214_063059\\manifest.json)",
+  "judges": [
+   {
+    "file": "judges/swc_v5r2_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ]
  }
 ]

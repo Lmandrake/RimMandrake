@@ -2,3 +2,6 @@ START pass_v5a 2026-12-14 05:37:01
 DONE mapgen_log@mapgen_v5 reload_rc=0 rc=1 38s 05:37:39
 DONE smoke_weather_chokes@swc_v5 reload_rc=0 rc=1 272s 05:42:11
 END pass_v5a 2026-12-14 05:42:11
+START pass_v5b 2026-12-14 06:30:25
+DONE smoke_weather_chokes@swc_v5r2 reload_rc=0 rc=1 277s 06:35:02
+END pass_v5b 2026-12-14 06:35:02
