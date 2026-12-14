@@ -13909,3 +13909,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md` whole beside `walk_look.py`, `walk_stage.py`, and `selftest_walk_look.py`. Verified `boundary_check.py` (22 of 22 promises covered), `code_review_status.py check src/RimMandrake/rimflow/walk_look.py` (CLEAN, 22 of 22), `style_door.py` (GREEN), and `boundary_pages.d`/`pipeline_tests.d` registration. Ran `selftest_walk_look.py` under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (`PASS (0 fail)`). Confirmed `the-brief-names-the-base-games-no-power-bolt` and all other promises match `walk_look.BRIEF` and the code. Found no false claim, broken promise, test gap, form fault, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec 14 03:56:38 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC c1a82b103`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2691 matched`: `design/specs/2026-12-06-pipeline-integration/boundary.md`, `design/specs/2026-12-06-pipeline-integration/bundle-refusals/boundary.md`, `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`, `src/RimMandrake/rimflow/handoff_routes.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
