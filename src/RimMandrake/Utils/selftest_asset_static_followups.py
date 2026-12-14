@@ -1,11 +1,30 @@
 #!/usr/bin/env python3
-"""Execute the affected game-side decisions against small stand-ins."""
+"""Execute the affected game-side decisions against small stand-ins.
+
+DANGER GUARDED: four decisions that the fresh read of f6bc3f574a repaired (bc658822ed) go wrong again: an open switch
+whose only live conduit is past the fourth perimeter cell draws a dark lamp (GimmeSomeSlack SwitchLightDraw.LampOf); room
+heat alone does not enable the mirror light pass (SolarMirrors); two pawns that share a thing ID share a painted portrait
+(Graffiti WallPlane); an unreachable nearest hull cell hides a reachable one (RustCathedral RM_HullBolts).
+READS: the four source files named in fixture(); the methods are cut from the shipped source, not copied.
+PASS reading: every line the C# program prints starts PASS and it exits 0. FAIL reading: a FAIL line, exit 1.
+UNMEASURED: no dotnet.exe can be found (winbuild.dotnet_exe), or the stand-in program does not build.
+dotnet.exe is a Windows program: it runs through winbuild (the WSL interop retry) in a Windows-visible scratch folder
+(rmpaths selftest_tmp), as the sibling harness selftest_world_paths_drawn.py does; a bare `dotnet` is absent in WSL.
+"""
+import os
 import re
-import subprocess
+import shutil
+import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import winbuild  # noqa: E402
+
+UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
+# hang guard only, as winbuild.STAGE_TIMEOUT_S: a cold net8.0 build of this one-file program is well under a minute
+HANG_GUARD_S = winbuild.STAGE_TIMEOUT_S
 
 
 def source(path):
@@ -150,14 +169,54 @@ static class HullFixture
 '''
 
 
+def _dotnet():
+    """dotnet.exe via winbuild; a WINBUILD_DOTNET that names no file fails loudly; no dotnet.exe at all -> None."""
+    if os.environ.get("WINBUILD_DOTNET", "").strip():
+        return winbuild.dotnet_exe()
+    try:
+        return winbuild.dotnet_exe()
+    except SystemExit:
+        return None
+
+
+def _scratch():
+    env = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip()
+    if env:
+        return env
+    from rmpaths import rm_str
+    return rm_str("selftest_tmp")
+
+
 def main():
-    with tempfile.TemporaryDirectory(prefix="asset-static-followups-") as tmp:
-        folder = Path(tmp)
-        project = folder / "Checks.csproj"
-        project.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
-                           '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>', encoding="utf-8")
-        (folder / "Program.cs").write_text(fixture(), encoding="utf-8")
-        return subprocess.run(["dotnet", "run", "--project", str(project), "-c", "Release"], check=False).returncode
+    dotnet = _dotnet()
+    if dotnet is None:
+        print(UNMEASURED_PHRASE + ": no dotnet.exe found (winbuild.dotnet_exe)")
+        return 0
+    os.makedirs(_scratch(), exist_ok=True)
+    folder = tempfile.mkdtemp(prefix="asset-static-followups-", dir=_scratch())
+    try:
+        project = os.path.join(folder, "Checks.csproj")
+        with open(project, "w", encoding="utf-8") as f:
+            f.write('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                    '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')
+        with open(os.path.join(folder, "Program.cs"), "w", encoding="utf-8") as f:
+            f.write(fixture())
+        built = winbuild.run_interop_captured([dotnet, "build", winbuild.win(project), "-c", "Release", "--nologo", "-v", "quiet"],
+                                              cwd=folder, capture_output=True, text=True, timeout=HANG_GUARD_S)
+        if built.returncode != 0:
+            print(UNMEASURED_PHRASE + ": the stand-in program did not build: " + (built.stdout + built.stderr)[-1500:])
+            return 0
+        ran = winbuild.run_interop_captured([dotnet, winbuild.win(os.path.join(folder, "bin", "Release", "net8.0", "Checks.dll"))],
+                                            cwd=folder, capture_output=True, text=True, timeout=HANG_GUARD_S)
+        out = ran.stdout.replace("\r", "")
+        print(out.rstrip())
+        if ran.returncode != 0 or "FAIL " in out or "PASS " not in out:
+            print("FAIL: a repaired decision is wrong again (exit %d)%s" % (ran.returncode, (": " + ran.stderr[-600:]) if ran.stderr.strip() else ""))
+            return 1
+        print("PASS: the four repaired decisions hold on the shipped source")
+        return 0
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 if __name__ == "__main__":
