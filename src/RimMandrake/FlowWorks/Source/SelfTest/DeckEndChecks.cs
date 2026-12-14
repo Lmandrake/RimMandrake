@@ -36,9 +36,11 @@ namespace RimMandrake.FlowWorks.SelfTest
         private static List<double> HangerTs(int n, double pitch, double inset)
         {
             var ts = new List<double>();
-            if (pitch <= 0) return ts;
-            int m = (int)(n / pitch + 1e-6);
-            for (int k = 1; k <= m; k++) ts.Add(Math.Min(0.97, Math.Max(0.03, (k * pitch + inset) / (n + 2 * inset))));
+            if (pitch <= 0 || n <= 0) return ts;
+            int count = (int)Math.Floor(n / pitch + 0.5) - 1;
+            if (count < 1) count = 1;
+            double step = (double)n / (count + 1);
+            for (int k = 1; k <= count; k++) ts.Add(Math.Min(0.97, Math.Max(0.03, (k * step + inset) / (n + 2 * inset))));
             return ts;
         }
 

@@ -50,8 +50,9 @@ namespace RimMandrake.FlowWorks.Pits
 	/// </summary>
 	public static class RM_DeckEndMath
 	{
-		/// <summary>Where a cable lands on the deck (cells above it), and a hanger's foot.</summary>
-		public const double LandH = 0.02, HangerFootH = 0.06;
+		/// <summary>Where a cable lands on the deck (cells above it), and a hanger's foot (0.0: directly on the deck edge so
+		/// hangers never float above unrailed bridge curbs).</summary>
+		public const double LandH = 0.02, HangerFootH = 0.0;
 
 		/// <summary>Main-cable pieces per side, foot to foot.</summary>
 		public const int MainPieces = 24;

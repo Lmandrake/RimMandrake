@@ -1,7 +1,7 @@
 {
   "mod": "FlowWorks",
   "why": "Written 2026-12-11 for FlowWorks 0.2.0 at stage pre_human. The map is the 250 x 250 walk map of src/RimMandrake/FlowWorks/northstar/walk_map.py (97 stations, each with its own sign book; station numbers here are the map's). This file lists the stations that show a bar new in 0.2.0 (the older stations he passed in 0.1.0 and that no 0.2.0 bar touches are on the map and not listed). Rebuild: stage_walk_save.py copies the calm test site, runs the map builder under save_guard and saves FLOWWORKS_0.2.0_WALK_STAGED; the load step then reads it back. Station rects are the plan's (selftest_walk_map.py checks this file against it). Bars the map cannot show by a look are listed in walk_principles.NOT_ON_THE_WALK.",
-  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214",
+  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R2",
   "rebuild": {
     "steps": [
       {
@@ -62,7 +62,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "A dry 0.5 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "look": "A dry 0.5 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
@@ -82,7 +82,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "A dry 1 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "look": "A dry 1 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
@@ -102,7 +102,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "A dry 1.5 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "look": "A dry 1.5 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
@@ -122,7 +122,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "A dry 2 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "look": "A dry 2 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
@@ -142,7 +142,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "A dry 4 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "look": "A dry 4 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
@@ -162,7 +162,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "A dry 8 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "look": "A dry 8 m hole, a colonist standing in it. Compare its wall and how low the colonist stands with the other holes.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
@@ -178,7 +178,7 @@
         "inv_dig_depth",
         "dig_fill_repair_in_one_place"
       ],
-      "look": "A colonist on bare soil, with three squares of soil east of her to dig. Open Architect > Orders, select the Dig / Fill button (it always reads Dig / Fill), pick Dig and Dig +0.5 m in the panel above the bar, mark the three squares east of her, and unpause.",
+      "look": "A colonist on bare soil, with three squares of soil east of the colonist to dig. Open Architect > Orders, select the Dig / Fill button (it always reads Dig / Fill), pick Dig and Dig +0.5 m in the panel above the bar, mark the three squares east of the colonist, and unpause.",
       "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it."
     },
     {

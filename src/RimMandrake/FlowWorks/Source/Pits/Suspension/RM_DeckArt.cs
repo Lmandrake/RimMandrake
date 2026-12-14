@@ -94,18 +94,23 @@ namespace RimMandrake.FlowWorks.Pits
 		}
 
 		/// <summary>Where the hangers hang, as t along the foot-to-foot span (n deck squares, posts inset by <paramref
-		/// name="inset"/> into each anchor).</summary>
+		/// name="inset"/> into each anchor): symmetric strictly interior stations so no extra hanger lands on the far rim.</summary>
 		public static List<double> HangerTs(int n, double pitch, double inset)
 		{
 			var ts = new List<double>();
-			if (pitch <= 0)
+			if (pitch <= 0 || n <= 0)
 			{
 				return ts;
 			}
-			int m = (int)(n / pitch + 1e-6);
-			for (int k = 1; k <= m; k++)
+			int count = (int)System.Math.Floor(n / pitch + 0.5) - 1;
+			if (count < 1)
 			{
-				double t = (k * pitch + inset) / (n + 2 * inset);
+				count = 1;
+			}
+			double step = (double)n / (count + 1);
+			for (int k = 1; k <= count; k++)
+			{
+				double t = (k * step + inset) / (n + 2 * inset);
 				ts.Add(System.Math.Min(0.97, System.Math.Max(0.03, t)));
 			}
 			return ts;
@@ -585,15 +590,14 @@ namespace RimMandrake.FlowWorks.Pits
 			return true;
 		}
 
-		/// <summary>The altitude a rope, hanger, backstay or rail prints at: over pawns (PawnUnused, directly above Pawn), or
-		/// behind them (PawnRope, vanilla's rope layer under Pawn) when RM_SuspensionMath.RopeOverPawns puts it north of an
-		/// east-west deck. The altitude of each vertex is what decides: the section sub-mesh is drawn as one draw before the
-		/// pawn (its bounds sit at y 0, MapDrawLayer.RefreshSubMeshBounds), and a pawn's node is hidden only where a nearer
-		/// vertex wrote the depth (measured on SteveDesktop 2026-11-27 with jawa/material_queue). So a far rope needs no material
-		/// or section layer of its own.</summary>
+		/// <summary>The altitude a rope, hanger, backstay or rail prints at: over pawns (Pawn + NearOverPawnOffset, matching
+		/// the near railing so near cables clear crossing pawns' heads and hair), or behind them (PawnRope, vanilla's rope
+		/// layer under Pawn) when RM_SuspensionMath.RopeOverPawns puts it north of an east-west deck.</summary>
 		private static float RopeY(bool over)
 		{
-			return (over ? AltitudeLayer.PawnUnused : AltitudeLayer.PawnRope).AltitudeFor();
+			return over
+				? AltitudeLayer.Pawn.AltitudeFor() + RM_RailingLayerMath.NearOverPawnOffset
+				: AltitudeLayer.PawnRope.AltitudeFor();
 		}
 
 		/// <summary>The post sprite's drawn width: its own aspect at the drawn height, held between 1.1 and 1.9 post widths.</summary>

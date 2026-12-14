@@ -20,6 +20,10 @@ namespace RimMandrake.FlowWorks
 		/// <summary>Installed still-sign texture (owner pick A, short rounded; verified in Textures/).</summary>
 		public const string StillSignTexPath = "RimMandrake/FlowWorks/UnderLiquid/RM_HiddenBodySign";
 
+		/// <summary>Living-pawn under-opaque-liquid sign textures (froth ring + rising bubbles, distinct from StillBody).</summary>
+		public const string LivingFrothTexPath = "Things/Mote/RM_VentFroth";
+		public const string LivingBubbleTexPath = "Things/Mote/RM_VentBubble";
+
 		/// <summary>Choose which under-liquid sign to show:
 		/// - Clear liquid (clarity > 0) or not hidden -> None.
 		/// - Hidden under opaque liquid (clarity <= 0): Corpse (human or animal) -> StillBody; Living pawn -> LivingBubbles.</summary>

@@ -644,6 +644,10 @@ namespace RimMandrake.FlowWorks
 				{
 					DrawHiddenBodySign(corpse);
 				}
+				else if (corpse == null && RM_UnderLiquidSignMath.Choose(true, false, humanlike, clarity) == UnderLiquidSignKind.LivingBubbles)
+				{
+					DrawLivingUnderLiquidSign(pawn);
+				}
 				cut = new PawnCutState { on = true, mode = mode };
 				return;
 			}
@@ -1250,6 +1254,8 @@ namespace RimMandrake.FlowWorks
 		}
 
 		private static Material stillBodySignMat;
+		private static Material livingFrothSignMat;
+		private static Material livingBubbleSignMat;
 
 		/// <summary>hidden_body_shows_still_sign (0.2.0): draw the installed still sign over a human or animal corpse hidden
 		/// under tar or another opaque liquid.</summary>
@@ -1264,6 +1270,41 @@ namespace RimMandrake.FlowWorks
 			pos.y = AltitudeLayer.MoteLow.AltitudeFor();
 			Matrix4x4 mtx = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(scale, 1f, scale));
 			Graphics.DrawMesh(MeshPool.plane10, mtx, stillBodySignMat, 0);
+		}
+
+		/// <summary>hidden_body_shows_still_sign (0.2.0): draw a distinct froth-ring and bubble cluster over a living pawn
+		/// hidden under tar or another opaque liquid, visible even while paused.</summary>
+		internal static void DrawLivingUnderLiquidSign(Pawn pawn)
+		{
+			if (pawn == null || !pawn.Spawned || pawn.Dead) return;
+			if (livingFrothSignMat == null)
+				livingFrothSignMat = MaterialPool.MatFrom(RM_UnderLiquidSignMath.LivingFrothTexPath, ShaderDatabase.Transparent, new Color(0.86f, 0.88f, 0.90f, 0.72f));
+			if (livingBubbleSignMat == null)
+				livingBubbleSignMat = MaterialPool.MatFrom(RM_UnderLiquidSignMath.LivingBubbleTexPath, ShaderDatabase.Transparent, new Color(0.92f, 0.95f, 0.98f, 0.92f));
+			float baseScale = RM_UnderLiquidSignMath.StillSignScale(pawn.BodySize);
+			Vector3 pos = pawn.DrawPos;
+			float y = AltitudeLayer.MoteLow.AltitudeFor();
+			float phase = (Find.TickManager != null ? Find.TickManager.TicksGame : 0) * 0.08f + (pawn.thingIDNumber & 15) * 0.7f;
+			if (livingFrothSignMat != null)
+			{
+				float frothScale = baseScale * (0.78f + 0.06f * Mathf.Sin(phase));
+				Vector3 fp = new Vector3(pos.x, y, pos.z);
+				Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fp, Quaternion.identity, new Vector3(frothScale, 1f, frothScale)), livingFrothSignMat, 0);
+			}
+			if (livingBubbleSignMat != null)
+			{
+				// Three crisp surface bubbles arranged around the ring so the living sign reads unmistakably apart from StillBody
+				float[] ox = { -0.18f, 0.16f, 0.02f };
+				float[] oz = { 0.10f, -0.08f, 0.20f };
+				float[] bs = { 0.22f, 0.17f, 0.14f };
+				for (int i = 0; i < 3; i++)
+				{
+					float bob = 0.03f * Mathf.Sin(phase + i * 2.1f);
+					float sc = bs[i] * baseScale;
+					Vector3 bp = new Vector3(pos.x + ox[i] * baseScale, y + Altitudes.AltInc * (0.1f + 0.05f * i), pos.z + oz[i] * baseScale + bob);
+					Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(bp, Quaternion.identity, new Vector3(sc, 1f, sc)), livingBubbleSignMat, 0);
+				}
+			}
 		}
 
 		/// <summary>hidden_body_shows_still_sign (0.2.0): classify all corpses and pawns on the current map for live scenes.</summary>
@@ -1316,6 +1357,10 @@ namespace RimMandrake.FlowWorks
 				if (t is Corpse corpse && RM_UnderLiquidSignMath.Choose(true, true, corpse.InnerPawn?.RaceProps?.Humanlike ?? false, clarity) == UnderLiquidSignKind.StillBody)
 				{
 					DrawHiddenBodySign(corpse);
+				}
+				if (t is Pawn livingPawn && !livingPawn.Dead && RM_UnderLiquidSignMath.Choose(true, false, livingPawn.RaceProps?.Humanlike ?? false, clarity) == UnderLiquidSignKind.LivingBubbles)
+				{
+					DrawLivingUnderLiquidSign(livingPawn);
 				}
 				if (t is Pawn hidden)
 				{

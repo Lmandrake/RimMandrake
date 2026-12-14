@@ -93,9 +93,9 @@ namespace RimMandrake.FlowWorks.Machinery
 			TankGaugeKind kind = KindForLook(look);
 			float fill = FillFraction(storedUnits, capacity);
 			FillShown(ref r, ref g, ref b, a);
-			float fw = kind == TankGaugeKind.InsetWindow ? 0.40f : 0.13f;
+			float fw = kind == TankGaugeKind.InsetWindow ? 0.40f : 0.12f;
 			float fh = kind == TankGaugeKind.InsetWindow ? 0.46f : 0.50f;
-			float ox = kind == TankGaugeKind.InsetWindow ? 0.0f : 0.34f;
+			float ox = kind == TankGaugeKind.InsetWindow ? 0.0f : 0.59f;
 			float oz = kind == TankGaugeKind.InsetWindow ? 0.04f : 0.06f;
 			return new GaugeQuad
 			{

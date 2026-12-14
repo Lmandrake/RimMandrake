@@ -242,7 +242,7 @@ T_JOINT = [("1 m in 1 m hole", "how_full", "A 1 m hole full of water: no wall sh
            ("swims in 2 m", "pawn_in_water", "A colonist swimming in 2 m of water in a 4 m hole.",
             "Look at her swimming; mouse over her.")]
 T_DRY = [("dry %s m hole" % m, "depth_reads", "A dry %s m hole, a colonist standing in it." % m,
-          "Compare its wall and how low she stands with the other holes.") for m in ("0.5", "1", "1.5", "2", "4", "8")]
+          "Compare its wall and how low the colonist stands with the other holes.") for m in ("0.5", "1", "1.5", "2", "4", "8")]
 T_TRENCH = [("%s in a trench" % w, "trench_cover", "A colonist %s in a trench against its east wall; a shooter 8 squares east." % w,
              "Draft the shooter and aim at her: the hit chance shows the trench's cover.") for w in ("waist-deep", "chest-deep")]
 T_KINDS = [("steel grated bridge", "bridge_kinds", "A steel bridge with a grated deck, over a 4 m pit.", "Look at the deck and its anchors."),
@@ -504,9 +504,9 @@ def row_bigpit(s, o):
 def row_dig(s, o):
     ox, oz = o
     s.pawn((ox, oz + 1), "ready to dig")
-    s.station("dig", (ox, oz, 5, 3), "A colonist on bare soil, with three squares of soil east of her to dig.",
+    s.station("dig", (ox, oz, 5, 3), "A colonist on bare soil, with three squares of soil east of the colonist to dig.",
               short="dig a hole yourself", shows="dig_yourself",
-              do="Open Architect > Orders, select Dig / Fill (Dig +0.5 m), mark the three squares east of her, and unpause.")
+              do="Open Architect > Orders, select Dig / Fill (Dig +0.5 m), mark the three squares east of the colonist, and unpause.")
 
 
 def row_fill(s, o):
@@ -797,12 +797,15 @@ def row_pipe_pit(s, o):
     s.say("ROW pipe in a pit: a surface pipe over a pit, a buried pipe past a deeper cut")
     runs = []
     for key, z, buried in (("A", oz + 4, ()), ("B", oz + 12, (ox + 8, ox + 9, ox + 10))):
-        # Battery at z+1 (1x2 rot=0 occupies z+1..z+2) stays clear of the 3x3 pool (z-3..z-1) while powering the pump
-        runs.append(dict(key=key, z=z, battery=(ox + 1, z + 1), pump=(ox + 2, z), tank1=(ox + 3, z), tank2=(ox + 14, z),
-                         pool=(ox + 1, z - 3), pipes=[(ox + 5 + i, z) for i in range(9)], buried=set((x, z) for x in buried)))
+        # Battery at z+1 (1x2 rot=0 occupies z+1..z+2) stays clear of the 3x3 pool (z-3..z-1) while powering the pump;
+        # straight pipe at ox+3 separates pump (ox+2) from tank1 (ox+4..ox+5) so the pump joins cleanly at its east flange.
+        runs.append(dict(key=key, z=z, battery=(ox + 1, z + 1), pump=(ox + 2, z), tank1=(ox + 4, z), tank2=(ox + 14, z),
+                         pool=(ox + 1, z - 3), pipes=[(ox + 3, z)] + [(ox + 6 + i, z) for i in range(8)],
+                         buried=set((x, z) for x in buried)))
     for R_ in runs:
         s.pit(R_["pool"], 3, 4)
         s.fill_m(R_["pool"], 2.0)
+        relevel_later(s, R_["pool"], 2.0)
     ops = []
     for R_ in runs:
         ops += ["%s:%d,%d" % ("RM_BuriedPipe" if c in R_["buried"] else "RM_UniversalPipe", c[0], c[1]) for c in R_["pipes"]]
@@ -839,25 +842,27 @@ def row_fountains(s, o):
     s.basin(ox + 4, bz + 2, 10, 1, 2)                       # the ditch
     s.fill_m((ox + 4, bz + 2), 0.75)
     relevel_later(s, (ox + 4, bz + 2), 0.75)
-    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "RM_LiquidTank:%d,%d" % (ox + 1, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
+    # Tank at ox (2x1: ox..ox+1) leaves ox+2 as a clean straight pipe between tank and pump at ox+3 (no pipe under tank).
+    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "RM_LiquidTank:%d,%d" % (ox, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
              "RM_PoolIntake:%d,%d" % (ox + 4, bz + 2), "RM_Fountain_TieredBowl:%d,%d" % (ox + 6, bz + 3),
              "RM_Fountain_SpoutPillar:%d,%d" % (ox + 9, bz + 3), "RM_Fountain_CairnSpring:%d,%d" % (ox + 12, bz + 3)] +
             ["RM_UniversalPipe:%d,%d" % (x, bz + 3) for x in range(ox + 2, ox + 13)], "three fountains on one pumped tank")
     s.build(["RM_LiquidPump:%d,%d" % (ox + 4, bz + 3)], "the second pump")
     s.charge((ox + 3, bz + 5))
-    s.tank((ox + 1, bz + 3), FRESH, 60000)
+    s.tank((ox, bz + 3), FRESH, 60000)
     s.station("fountains", (ox, oz, 16, 9), "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch "
               "beside them with an intake and a second pump that return the fall to the tank.", short="three fountains",
               shows="fountains", do="Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head.")
     lz = oz + 12
     for k, (name, liquid) in enumerate(FOUNTAIN_LIQUIDS):
-        # k=0,1 (water, chemfuel) in the north row (lz+6), k=2,3 (green slime, tar) in the south row (lz+0): NW to SE
+        # k=0,1 (water, chemfuel) in the north row (lz+6), k=2,3 (green slime, tar) in the south row (lz+0): NW to SE;
+        # Tank at rx (2x1: rx..rx+1) leaves rx+2 as a clean pipe to pump at rx+3; horizontal battery (rot=1) at rz+2 stays clear of pump.
         rx, rz = ox + (k % 2) * 10, lz + (1 - k // 2) * 6
-        s.build(["Battery:%d,%d,0" % (rx + 3, rz + 1), "RM_LiquidTank:%d,%d" % (rx + 1, rz), "RM_LiquidPump:%d,%d" % (rx + 3, rz),
+        s.build(["Battery:%d,%d,1" % (rx + 3, rz + 2), "RM_LiquidTank:%d,%d" % (rx, rz), "RM_LiquidPump:%d,%d" % (rx + 3, rz),
                  "RM_Fountain_TieredBowl:%d,%d" % (rx + 6, rz)] + ["RM_UniversalPipe:%d,%d" % (x, rz) for x in range(rx + 2, rx + 6)],
                 "the %s fountain" % name)
-        s.charge((rx + 3, rz + 1))
-        s.tank((rx + 1, rz), liquid, 60000)
+        s.charge((rx + 3, rz + 2))
+        s.tank((rx, rz), liquid, 60000)
         # the player picks each fountain's liquid: "a fountain is never fed a fuel that the player did not choose", so an
         # unset fountain on a chemfuel or tar tank stays dry (live look 2026-12-11: those two drew no jet)
         s.proof(FNT, "ProofFountainLiquids", "%d,%d;choose=%s" % (rx + 6, rz, liquid))

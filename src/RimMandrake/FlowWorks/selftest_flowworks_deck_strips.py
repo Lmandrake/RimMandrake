@@ -97,10 +97,11 @@ def cable_height(t, head, low):
 
 
 def hanger_ts(n, pitch, inset):
-    if pitch <= 0:
+    if pitch <= 0 or n <= 0:
         return []
-    m = int(n / pitch + 1e-6)
-    return [min(0.97, max(0.03, (k * pitch + inset) / (n + 2 * inset))) for k in range(1, m + 1)]
+    count = max(1, int(math.floor(n / pitch + 0.5)) - 1)
+    step = float(n) / (count + 1)
+    return [min(0.97, max(0.03, (k * step + inset) / (n + 2 * inset))) for k in range(1, count + 1)]
 
 
 def jetty_targets(n, fan):
@@ -203,7 +204,7 @@ def check(*, plant=None):
         cs = open(CS, encoding="utf-8").read()
         need = [r"return k <= 0 \? Root : k >= n - 1 \? Tip : Mid;", r"if \(n <= 1\)\s*\{\s*return Solo;",
                 r"return \(\(dir \+ 3\) % 4\) \* 90f;", r"return head - \(head - low\) \* 4 \* t \* \(1 - t\);",
-                r"double t = \(k \* pitch \+ inset\) / \(n \+ 2 \* inset\);", r"Math\.Min\(0\.97, System\.Math\.Max\(0\.03, t\)\)",
+                r"double t = \(k \* step \+ inset\) / \(n \+ 2 \* inset\);", r"Math\.Min\(0\.97, System\.Math\.Max\(0\.03, t\)\)",
                 r"return new List<double> \{ n \* 0\.5, n - 0\.1 \};", r"if \(fan <= 1 \|\| n <= 1\)"]
         for pat in need:
             if not re.search(pat, cs):

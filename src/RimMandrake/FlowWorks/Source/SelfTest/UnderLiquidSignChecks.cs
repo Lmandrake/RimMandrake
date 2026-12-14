@@ -79,7 +79,10 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string sub = Src("Superdeep", "RM_SubmergeDraw.cs");
                 Need(sub.Contains("RM_UnderLiquidSignMath.Choose"), "RM_SubmergeDraw does not call RM_UnderLiquidSignMath.Choose");
                 Need(sub.Contains("RM_UnderLiquidSignMath.StillSignTexPath"), "RM_SubmergeDraw does not load StillSignTexPath");
+                Need(sub.Contains("RM_UnderLiquidSignMath.LivingFrothTexPath") && sub.Contains("RM_UnderLiquidSignMath.LivingBubbleTexPath"),
+                    "RM_SubmergeDraw does not load LivingFrothTexPath / LivingBubbleTexPath");
                 Need(sub.Contains("DrawHiddenBodySign"), "RM_SubmergeDraw missing DrawHiddenBodySign for corpse path");
+                Need(sub.Contains("DrawLivingUnderLiquidSign"), "RM_SubmergeDraw missing DrawLivingUnderLiquidSign for living pawn path");
                 Need(sub.Contains("ProofHiddenBodySigns"), "RM_SubmergeDraw missing ProofHiddenBodySigns");
 
                 string csproj = Src("RimMandrake_FlowWorks.csproj");

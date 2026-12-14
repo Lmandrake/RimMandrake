@@ -248,6 +248,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
         private static Material gaugeFrameMat;
         private static Material bezelShadowMat;
         private static Material glassSheenMat;
+        private static Material tubeEdgeShadeMat;
 
         /// <summary>tank_side_shows_fill_and_liquid (FlowWorks 0.2.0): sight glass (Scrapper/Industrial) or inset window
         /// (Modern/Futuristic) showing fill fraction and stored liquid colour.</summary>
@@ -263,7 +264,8 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             gaugeFrameMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(Machinery.RM_TankGaugeMath.GlassR,
                 Machinery.RM_TankGaugeMath.GlassG, Machinery.RM_TankGaugeMath.GlassB, Machinery.RM_TankGaugeMath.GlassA));
             bezelShadowMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.07f, 0.06f, 0.72f));
-            glassSheenMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.98f, 1.00f, 0.22f));
+            glassSheenMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.98f, 1.00f, 0.24f));
+            tubeEdgeShadeMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.04f, 0.04f, 0.05f, 0.34f));
             float y = drawLoc.y + Altitudes.AltInc * 1.5f;
             Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
             // dark recessed seat behind the metal bezel, plus top/bottom mounting caps so the gauge reads as fitted into the shell
@@ -287,10 +289,20 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.002f, topZ - 0.014f), Quaternion.identity,
                     new Vector3(q.FrameWidth * 0.76f, 1f, 0.028f)), SolidColorMaterials.SimpleSolidColorMaterial(lit), 0);
             }
-            // subtle glass highlight along the west edge and dark metal end caps top and bottom
-            float sheenW = Mathf.Max(0.022f, q.FrameWidth * 0.18f);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.28f, y + 0.0025f, framePos.z), Quaternion.identity,
-                new Vector3(sheenW, 1f, q.FrameHeight * 0.92f)), glassSheenMat, 0);
+            // cylindrical glass shading: dark inner-edge bands along west/east/top/bottom walls + specular highlight strip
+            float edgeW = Mathf.Max(0.014f, q.FrameWidth * 0.14f);
+            float edgeH = Mathf.Max(0.022f, q.FrameHeight * 0.08f);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.5f + edgeW * 0.5f, y + 0.0023f, framePos.z), Quaternion.identity,
+                new Vector3(edgeW, 1f, q.FrameHeight)), tubeEdgeShadeMat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x + q.FrameWidth * 0.5f - edgeW * 0.5f, y + 0.0023f, framePos.z), Quaternion.identity,
+                new Vector3(edgeW, 1f, q.FrameHeight)), tubeEdgeShadeMat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0024f, framePos.z + q.FrameHeight * 0.5f - edgeH * 0.5f), Quaternion.identity,
+                new Vector3(q.FrameWidth, 1f, edgeH)), tubeEdgeShadeMat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0024f, framePos.z - q.FrameHeight * 0.5f + edgeH * 0.5f), Quaternion.identity,
+                new Vector3(q.FrameWidth, 1f, edgeH)), tubeEdgeShadeMat, 0);
+            float sheenW = Mathf.Max(0.020f, q.FrameWidth * 0.18f);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.24f, y + 0.0025f, framePos.z), Quaternion.identity,
+                new Vector3(sheenW, 1f, q.FrameHeight * 0.88f)), glassSheenMat, 0);
             float capH = 0.035f;
             float capW = q.FrameWidth + 0.06f;
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0028f, framePos.z + q.FrameHeight * 0.5f + capH * 0.35f), Quaternion.identity,
