@@ -618,6 +618,14 @@ try:
         _o.write(FF.render_report(_t))
     check(FF.no_outcome(_j3, _d) == {"J_2AC601", "J_2AC601@IT_B", "J_2AC601@IT_C"},
           "U3 no_outcome keys the shared name the fold's way: all three are open (got %s)" % FF.no_outcome(_j3, _d))
+    _retyped = _j3 + [dict(_j3[1], type="TRACKED", seat="BENCH", ts=ts(29, 1))]
+    _f, _sp, _st = _rl(_retyped)
+    _t = FF.fold(_f, _sp, _st, [], [], RULES, ts(29, 20))
+    with open(os.path.join(_d, FF.REPORT), "w", encoding="utf-8") as _o:
+        _o.write(FF.render_report(_t))
+    _open = FF.no_outcome(_retyped, _d)
+    check(_open == {"J_2AC601", "J_2AC601@IT_C"},
+          "U4 retyping the second item's finding closes only that finding (open: %s)" % sorted(_open))
 except FF.Unmeasured as e:
     check(False, "U3 no_outcome keys the shared name the fold's way (UNMEASURED: %s)" % e)
 finally:

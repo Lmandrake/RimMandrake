@@ -237,8 +237,10 @@ def read_ledger(rules):
         if e.get("event") != "finding":
             continue
         if e.get("type") not in rules["finding_types"]:
-            if e.get("name") in finds:                  # a retype: an outcome recorded on the ledger
-                retyped[e["name"]] = e
+            if isinstance(e.get("name"), str) and e["name"] in first and isinstance(e.get("id"), str):
+                key = finding_key(e, first)
+                if key in finds and finds[key]["id"] == e["id"]:
+                    retyped[key] = e                    # a retype is an outcome for this item's finding
             continue
         if not all(isinstance(e.get(k), str) and e.get(k) for k in ("name", "id", "why")) \
                 or not ISO_RE.match(str(e.get("ts"))):
