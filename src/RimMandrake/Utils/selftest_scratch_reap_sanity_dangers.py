@@ -84,7 +84,7 @@ def pool_belongs_to_pool_breach():
                            ("over the pool cap", {"pool_clones": 17}),
                            ("with no pool reading", {"pool_clones": None, "pool_clones_cap": None, "pool_gb": None,
                                                      "pool_floor_margin_gb": None})):
-            got = [p for p in SR.judge_sanity(phase, dict(m, **over)) if p.startswith("pool_")]
+            got = SR.judge_sanity(phase, dict(m, **over))
             check(got == [], "%s: the pool %s is ops_watch disk.pool_breach's to decide, not a cleaner line: %s"
                   % (phase, case, got))
 
