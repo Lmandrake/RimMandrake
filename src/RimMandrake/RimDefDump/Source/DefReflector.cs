@@ -363,6 +363,16 @@ namespace RimMandrake.RimDefDump
                 return;
             }
 
+            // A live game object (a thing, a window, a map) hangs off some defs once a game is loaded; it is game
+            // state, never anything a def's author wrote. Written as a short reference, never expanded: expanded,
+            // MainButtonDef Inspect's tabWindowInt -> lastSelectedThing -> holdingOwner wrote 358 MB of
+            // "<maxdepth:Plant>", and one capture was 5-12 GB (StatDef.json 5.6 GB; Archmagi 2026-12-13,
+            // RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY).
+            var asThing = v as Thing;
+            if (asThing != null) { w.Str("<live:" + t.Name + " " + SafeString(asThing.ThingID) + ">"); return; }
+            if (v is Window || v is Map || v is ThingOwner || v is RimWorld.Planet.WorldObject || v is Game)
+            { w.Str("<live:" + t.Name + ">"); return; }
+
             if (depth >= maxDepth) { w.Str("<maxdepth:" + t.Name + ">"); return; }
 
             // Dictionaries enumerate as KeyValuePair, whose Key/Value are
