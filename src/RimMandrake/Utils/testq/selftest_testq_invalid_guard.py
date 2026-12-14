@@ -259,6 +259,26 @@ MUTANTS = {
 }
 
 
+def mutant_runner_checks():
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from unittest.mock import patch
+
+    for child_stdout, expected in (
+        ("", 1),
+        ("FAIL  a guard check\n", 1),
+        ("0 failed\n", 1),
+        ("FAIL  a guard check\n1 failed\n", 0),
+    ):
+        # An exception can exit 1 before the summary, even after a failed check.
+        child = subprocess.CompletedProcess([], 1, child_stdout, "")
+        with patch.object(sys, "argv", [__file__, "--mutants"]), \
+                patch.object(subprocess, "run", return_value=child), redirect_stdout(StringIO()):
+            result = main()
+        check(result == expected, "mutant exit 1 with stdout %r returns %d (expected %d)" %
+              (child_stdout, result, expected))
+
+
 def main():
     if "--mutants" in sys.argv:
         bad = []
@@ -266,15 +286,17 @@ def main():
             r = subprocess.run([sys.executable, os.path.abspath(__file__), "--mutant", m], capture_output=True,
                                text=True, timeout=300)
             n = r.stdout.count("\nFAIL") + r.stdout.startswith("FAIL")
-            print("%s  mutant %s: exit %d, %d check(s) failed" % ("ok  " if r.returncode == 1 else "FAIL", m,
+            caught = r.returncode == 1 and n > 0 and r.stdout.endswith("\n%d failed\n" % n)
+            print("%s  mutant %s: exit %d, %d check(s) failed" % ("ok  " if caught else "FAIL", m,
                                                                    r.returncode, n))
-            if r.returncode != 1:
+            if not caught:
                 bad.append(m)
         print("%d of %d mutants caught" % (len(MUTANTS) - len(bad), len(MUTANTS)))
         return 1 if bad else 0
     if "--mutant" in sys.argv:
         MUTANTS[sys.argv[sys.argv.index("--mutant") + 1]]()
-    for f in (classify_checks, cause_checks, ingest_checks, hold_checks, testq_checks, ops_checks):
+    for f in (classify_checks, cause_checks, ingest_checks, hold_checks, testq_checks, ops_checks,
+              mutant_runner_checks):
         f()
     print("%d failed" % len(FAILS))
     return 1 if FAILS else 0
