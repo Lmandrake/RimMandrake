@@ -41,9 +41,10 @@ from settings_source import settings_path  # noqa: E402  a live settings file is
 
 WORD = re.compile(r"relentless", re.I)
 ITEM_ID = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,}\b")      # RIMMANDRAKE_..._RELENTLESS_..., RELENTLESS_X_Y
-# HISTORY: dated records, ledger, items, handoffs, transcripts, work-bundle records, skill references (era_text marks them).
+# HISTORY: dated records, ledger, items, handoffs, transcripts, work-bundle records, outside reviews (each folder is
+# one dated review of the code as it stood), skill references (era_text marks them).
 HISTORY = ("design/", "infrastructure/state/", "conversations/", "Transient/", "infrastructure/bundles/", "tickets/",
-           "skills/*/references/*")
+           "infrastructure/agents/outside_review/", "skills/*/references/*")
 # Recorded data and mod content: read by nothing that names a live thing.
 RECORDED = ("*.jsonl", "*.log", "*.pre-store", "*_corpus.json", "*/testdata/*", "*/modledger_readings/*", "*/art_source/*",
             "*/northstar/proof_*.json", "*/Defs/*", "*/Languages/*", "*/About/*", "*/fixtures/live_mods_replay.json")

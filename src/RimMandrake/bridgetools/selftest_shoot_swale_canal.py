@@ -23,7 +23,7 @@ TARGET = os.path.join(HERE, "shoot_swale_canal.py")
 
 
 class FakeBridge:
-    def __init__(self, *, regen_delay_polls=0, regen_biome=None, fail_drive=False):
+    def __init__(self, *, regen_delay_polls=0, regen_biome=None, fail_drive=False, fail_clear=False):
         self.tile = 77
         self.map_id = 10
         self.biome = "TemperateForest"
@@ -32,6 +32,8 @@ class FakeBridge:
         self.regen_delay_polls = regen_delay_polls
         self.regen_biome = regen_biome
         self.fail_drive = fail_drive
+        self.fail_clear = fail_clear
+        self.clears = []
         self.depth = {}     # (x, z) -> int notches
         self.water_m = {}   # (x, z) -> float metres
         self.shots = {}     # fileName -> params
@@ -91,7 +93,12 @@ class FakeBridge:
         if tool == "rimbridge/get_bridge_status":
             return {"state": {"automationReady": True, "longEventPending": False}}
         if tool == "jawa/clear_area":
-            return {"success": True}
+            self.clears.append(p)
+            if self.fail_clear:
+                return {"success": False, "error": "planted failure"}
+            if p.get("dryRun", True) is not False:   # the companion's clear_area is a dry run unless dryRun=False
+                return {"success": True, "dryRun": True, "wouldDestroy": 12}
+            return {"success": True, "dryRun": False, "destroyedCount": 12}
         if tool == "jawa/flowworks_excavation_drive":
             if self.fail_drive:
                 return {"success": False, "error": "planted failure"}
@@ -191,6 +198,16 @@ def main():
     b_fail = FakeBridge(fail_drive=True)
     rc_f, out_f = run_script(b_fail)
     check("excavation drive failure exits 1", rc_f == 1, "rc=%s out=%r" % (rc_f, out_f[-200:]))
+
+    # 4. The site is cleared for real: clear_area is a dry run unless dryRun=False (bridge review 2026-12-13,
+    #    swale-clear-area-is-dry-run), so the happy path must have passed dryRun=False.
+    check("clear_area destroys (dryRun=False)", [c.get("dryRun") for c in b.clears] == [False], b.clears)
+
+    # 5. A clear that fails leaves an uncleared site: UNMEASURED (exit 2), no screenshot.
+    b_clear = FakeBridge(fail_clear=True)
+    rc_c, out_c = run_script(b_clear)
+    check("clear_area failure exits 2 (UNMEASURED)", rc_c == 2 and not b_clear.shots and "UNMEASURED" in out_c,
+          "rc=%s shots=%s out=%r" % (rc_c, list(b_clear.shots), out_c[-200:]))
 
     print("%d failure(s)" % len(fails))
     return 1 if fails else 0

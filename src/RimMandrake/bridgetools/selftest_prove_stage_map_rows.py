@@ -50,7 +50,15 @@ def t_r4_reads_the_journal_row_as_replied():
     assert "could not" in P.r4_verdict([dict(row, returned="unknown")], 5)
 
 
-CHECKS = (t_r4_reads_the_journal_row_as_replied, t_a_list_pawns_row_at_the_edge_is_at_the_edge, t_assault_is_the_assault_duty_not_a_staging_raid, t_r4_holds_when_the_journal_agrees_with_the_stage)
+def t_a_row_not_asked_for_is_not_printed():
+    """--rows R2 ran the shared R1/R2 block and printed R1, judged on the settlement stage alone (bridge review
+    2026-12-13, stage-map-unrun-row-printed)."""
+    r1, r2 = ("R1 the stage holds zero pawns", None, ""), ("R2 the green room is fed", None, "")
+    assert P.wanted([r1, r2], {"R2"}) == [r2], P.wanted([r1, r2], {"R2"})
+    assert P.wanted([r1, r2], {"R1", "R2"}) == [r1, r2]
+
+
+CHECKS = (t_a_row_not_asked_for_is_not_printed, t_r4_reads_the_journal_row_as_replied, t_a_list_pawns_row_at_the_edge_is_at_the_edge, t_assault_is_the_assault_duty_not_a_staging_raid, t_r4_holds_when_the_journal_agrees_with_the_stage)
 
 
 def main():

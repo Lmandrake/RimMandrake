@@ -3,8 +3,9 @@ r"""Live bridge utilization: active driving time over time the bridge was held.
 
     python3 src/RimMandrake/Utils/northstar_driver/bridge_utilization.py [--day 2026-10-01] [--gap-min 5]
 
-HELD   = intervals from the ledger's `bridge` events (state taken -> released, per holder; a take
-         while held closes the previous hold).
+HELD   = intervals from the ledger's `bridge` events (state taken -> released), one timeline per game (`host`; none =
+         the default game); a take while that game is held closes its previous hold. HELD sums the games' holds, and
+         ACTIVE is not per game, so an active run inside two games' holds counts in both.
 ACTIVE = union of driver run intervals:
          - modcheck live-queue rows (`Transient/modcheck/*.jsonl`, `started`/`finished`; these are
            naive Windows-local stamps written by python.exe, read as --local-tz)
@@ -62,23 +63,27 @@ def read_events(ledger_dir):
 
 
 def held_intervals(evs, now):
-    """[(start, end, holder, purpose)] from bridge taken/released events."""
-    out, cur = [], None
+    """[(start, end, holder, purpose)] from bridge taken/released events, one hold timeline per game: an event's `host`
+    names its game (none = the default game), and a take or release of one game never closes another game's hold. The
+    holder of a named game reads `<seat>@<host>`."""
+    out, cur = [], {}
     for e in evs:
         if e["event"] != "bridge":
             continue
         t = _utc(e["ts"])
         st = e.get("state")
+        host = e.get("host") or ""
         if st == "taken":
-            if cur:
-                out.append((cur[0], t, cur[1], cur[2]))
+            if host in cur:
+                c = cur[host]
+                out.append((c[0], t, c[1], c[2]))
             holder = e.get("for") or e.get("holder") or e.get("seat")
-            cur = (t, holder, e.get("purpose", ""))
-        elif st == "released" and cur:
-            out.append((cur[0], t, cur[1], cur[2]))
-            cur = None
-    if cur:
-        out.append((cur[0], now, cur[1], cur[2] + " (still held)"))
+            cur[host] = (t, "%s@%s" % (holder, host) if host else holder, e.get("purpose", ""))
+        elif st == "released" and host in cur:
+            c = cur.pop(host)
+            out.append((c[0], t, c[1], c[2]))
+    for c in cur.values():
+        out.append((c[0], now, c[1], c[2] + " (still held)"))
     return out
 
 

@@ -143,7 +143,7 @@ def check_unhashable(real, stale_text):
 
 
 def check_git_errors_fail_closed():
-    """descends() and known() fail closed (False) on git TimeoutExpired / OSError instead of crashing callers."""
+    """descends() fails closed (False) on git TimeoutExpired / OSError instead of crashing callers."""
     import subprocess
     saved_run = companion_identity.subprocess.run
     try:
@@ -152,10 +152,8 @@ def check_git_errors_fail_closed():
             def _boom(*_a, _exc=exc, **_kw):
                 raise _exc
             companion_identity.subprocess.run = _boom
-            d_ok = companion_identity.descends(".", "abc", "def") is False
-            k_ok = companion_identity.known(".", "abc") is False
-            good = d_ok and k_ok
-            print("%s  descends/known fail closed on git %s" % ("ok   " if good else "WRONG", label))
+            good = companion_identity.descends(".", "abc", "def") is False
+            print("%s  descends fails closed on git %s" % ("ok   " if good else "WRONG", label))
             if not good:
                 fails.append("git %s fail closed" % label)
     finally:

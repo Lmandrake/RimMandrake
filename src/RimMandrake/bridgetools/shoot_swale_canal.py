@@ -50,7 +50,12 @@ if after_biome != "RM_FloodedCanyon":
     sys.exit(2)
 
 X0, Z0 = 110, 120
-call("jawa/clear_area", rect="%d,%d,%d,%d" % (X0 - 3, Z0 - 6, 36, 14))
+# dryRun=False: the companion's clear_area only reports what it would destroy unless told otherwise. The map is a
+# scratch map regenerated above, so destroying what stands on the site loses nothing.
+cl = call("jawa/clear_area", rect="%d,%d,%d,%d" % (X0 - 3, Z0 - 6, 36, 14), dryRun=False)
+if cl.get("success") is not True or cl.get("dryRun") is not False:
+    print("UNMEASURED: the site was not cleared, so the shots would show what stands on it: %s" % (str(cl)[:200],))
+    sys.exit(2)
 # Three 9x3 segments along a gentle S-curve, separated by 1-cell undug berms at i=9 and i=19 so
 # per-body TrySetBodyWaterM (and flow ticks) keep dry (0.0m), half (0.5m), and full (1.0m) isolated.
 SEGMENTS = (

@@ -4,8 +4,8 @@
 RIMMANDRAKE_CLOSE_CAMPAIGN_GATE_BYPASSES: the companion's argument guard (JawaBenchArgGuard.cs) REFUSES an
 undeclared key on our own tools, where it used to record it and let the call run on its defaults (a typo'd
 `dryRun` for `dry_run` mutated). This census is the offline half: it parses each `[Tool("jawa/...")]` method's
-parameters and every Python call whose first argument is a literal "jawa/..." string, and reports a key the
-tool would now refuse. Matching is case-insensitive, as the guard's is; the reserved expect* keys pass.
+parameters and every Python call whose first argument is a literal "jawa/..." string (or whose second is, after a
+non-literal first: a wrapper that takes its client first), and reports a key the tool would now refuse. Matching is case-insensitive, as the guard's is; the reserved expect* keys pass.
 
 Exit 0 = no mismatch, 1 = mismatches (one line each), 2 = the instrument could not see (no tools parsed).
 A call line marked `# argcheck-ok` sends an undeclared key on purpose (a refusal probe) and is skipped.
@@ -92,7 +92,8 @@ def _keys_of(node):
 
 
 def calls_in(path):
-    """[(line, tool, [keys], dynamic)] for each Call whose first positional arg is a literal jawa/ string."""
+    """[(line, tool, [keys], dynamic)] for each Call whose first positional arg (or second, after a non-literal first)
+    is a literal jawa/ string."""
     src = open(path, encoding="utf-8", errors="replace").read()
     if "jawa/" not in src and "deepfire/" not in src:
         return []
@@ -108,15 +109,19 @@ def calls_in(path):
     for n in ast.walk(tree):
         if not isinstance(n, ast.Call) or not n.args:
             continue
-        a0 = n.args[0]
-        if not (isinstance(a0, ast.Constant) and isinstance(a0.value, str) and re.fullmatch(r"(?:%s)/[a-z0-9_]+" % PREFIXES, a0.value)):
+        def is_tool(a):
+            return isinstance(a, ast.Constant) and isinstance(a.value, str) and re.fullmatch(r"(?:%s)/[a-z0-9_]+" % PREFIXES, a.value)
+        at = 0 if is_tool(n.args[0]) else 1 if (len(n.args) > 1 and not isinstance(n.args[0], ast.Constant)
+                                                 and is_tool(n.args[1])) else None
+        if at is None:
             continue
+        a0 = n.args[at]     # `call(S, "jawa/x", k=v)`: a wrapper that takes its client first names the tool second
         callee = n.func.id if isinstance(n.func, ast.Name) else n.func.attr if isinstance(n.func, ast.Attribute) else ""
         consumed = TRANSPORT_KW | wrapper_kw.get(callee, set()) | CROSS_MODULE_KW.get(callee, set())
         keys, dyn = [], False
-        dict_args = len(n.args) > 1
+        dict_args = len(n.args) > at + 1
         if dict_args:
-            k, d = _keys_of(n.args[1])
+            k, d = _keys_of(n.args[at + 1])
             keys += k
             dyn |= d
         for kw in n.keywords:

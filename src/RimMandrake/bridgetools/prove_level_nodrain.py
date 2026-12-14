@@ -58,7 +58,7 @@ def gate(text):
 def judge(perf_text, map_size, before, during, after):
     """(ProofLevelPerf("20") text, (x, z), the three ProofDrainGate texts) -> (exit code, verdict line). Pure."""
     if map_size is None or tuple(map_size) != (MAP_SIDE, MAP_SIDE):
-        return 2, f"SITE: current map is {map_size}, need {MAP_SIDE}x{MAP_SIDE} (load BENCH_r17_midrain, map1)"
+        return 2, f"SITE: current map is {map_size}, need {MAP_SIDE}x{MAP_SIDE} (stage the fresh scene: src/RimMandrake/FlowWorks/stage_proof_site.py)"
     g0, g1, g2 = gate(before), gate(during), gate(after)
     if g0 is None or g1 is None or g2 is None:
         return 2, f"INSTRUMENT ERROR: no DRAINGATE line (old FlowWorks deploy?): {before!r:.120} | {during!r:.120} | {after!r:.120}"

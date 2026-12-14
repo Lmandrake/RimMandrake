@@ -101,6 +101,11 @@ def _tri(v):
     return {"true": True, "false": False}.get(str(v).lower())
 
 
+def wanted(rows, want):
+    """The rows of a shared block that were asked for (--rows): a row that is not run is not printed."""
+    return [r for r in rows if r[0].split()[0] in want]
+
+
 def r4_verdict(rows, hostiles):
     """None when the incident journal's outcome of the raid call agrees with the raiders on the stage, else why not.
     Fired = the outer body ran, returned true, threw nothing, and spawned a pawn during the call."""
@@ -229,8 +234,8 @@ def main(argv):
             elif starving or dead or any(f is None or float(f) <= 0.0 for _i, f in food):
                 r2 = "after %d ticks: dead %s, malnourished %s, food %s" % (passed, dead, starving, food)
             r2_detail = "%d ticks passed; %d colonist(s) on green room map %s, food %s, none malnourished" % (passed, len(col), green_id, food)
-        rows.append(("R1 the stage holds zero pawns after make, and an idle day", bad, "; ".join(r1_detail)))
-        rows.append(("R2 the green room's colonists are alive and fed after 60,000 ticks", r2, r2_detail))
+        rows += wanted([("R1 the stage holds zero pawns after make, and an idle day", bad, "; ".join(r1_detail)),
+                        ("R2 the green room's colonists are alive and fed after 60,000 ticks", r2, r2_detail)], want)
 
     if "R6" in want:
         # R6: a wild animal on the stage is a breach, on the receipt of s.stage and of the close

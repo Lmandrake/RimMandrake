@@ -476,11 +476,13 @@ def t_uninstalled():
 def t_reviewed_preflight_lease():
     from unittest.mock import patch
     common = {"game": "a", "state": "HELD", "seat": "BENCH", "alive": True, "line": "held by BENCH"}
-    for extra in (dict(code=75, mine=False), dict(code=3, mine=True, pipe_hold="owner"), dict(code=2, mine=True)):
+    # each case's exact verdict: a crash read as UNMEASURED, or a blind lock read as FAIL, is a wrong verdict too
+    for extra, want in ((dict(code=75, mine=False), "FAIL"), (dict(code=3, mine=True, pipe_hold="owner"), "FAIL"),
+                        (dict(code=2, mine=True), "UNMEASURED")):
         with patch.object(pf.game_lock, "query", return_value=dict(common, **extra)), \
              patch.object(pf.game_lock, "mine", return_value=(1, "foreign")):
-            check("lease requires the actual driver and a readable open switch",
-                  pf.c_bridge_lease({"seat": "BENCH", "live": False}).status != "PASS")
+            got = pf.c_bridge_lease({"seat": "BENCH", "live": False}).status
+            check("lease code %d reads %s" % (extra["code"], want), got == want, got)
 
 
 def main():

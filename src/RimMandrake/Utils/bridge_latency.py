@@ -18,7 +18,8 @@ WHAT IT MEASURES
 Three classes, because they hit different amounts of game code:
 
   read       rimbridge/ping, rimworld/get_game_info, rimworld/get_cell_info
-             - pure query. Isolates transport + main-thread handoff.
+             - pure query: transport + main-thread handoff, plus this client's own work per call (two
+             evidence-log rows and the call guards of rimbridge_client), which the samples include.
   mutpath    apply_architect_designator with dryRun:true
              - runs placement validation (the expensive part of a real build)
              but commits nothing. Safe on a real colony.
@@ -126,7 +127,7 @@ def find_designator(rb, category_def_name, id_suffix):
 
 
 def timed(rb, tool, params):
-    """One call, wall-clock around the round trip. Returns (ms, result)."""
+    """One call, wall-clock around RimBridge.call (the client's evidence rows and guards included). Returns (ms, result)."""
     t0 = time.perf_counter()
     out = rb.call(tool, params)
     return (time.perf_counter() - t0) * 1000.0, _reply_dict(out)[0]

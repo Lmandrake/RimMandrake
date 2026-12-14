@@ -19,8 +19,11 @@ CONTRACT
     SKIPPED and count as UNMEASURED.
   * Exit code: 0 GREEN, 1 any FAIL, 2 no FAIL but a REQUIRED check is UNMEASURED/SKIPPED (not GREEN), 3 usage.
   * GREEN only when no FAIL and no required check is UNMEASURED.
-  * Read-only, with ONE declared write: the current Player.log is copied into the archive (--no-archive to skip),
-    because the next launch truncates it and it is the only record of the previous run.
+  * Read-only as to the game. Its writes: the current Player.log is copied into the archive (--no-archive to skip),
+    because the next launch truncates it and it is the only record of the previous run; the report goes to
+    last_preflight.json in the scratch folder (not on an --only run) and to --json when given; O14 (and the deploy-tree
+    check) work in a temporary folder under the scratch folder that is removed after; --accept-deps writes the
+    repo's dependency baseline (infrastructure/state/preflight/dependency_baseline.json).
   * Never takes the bridge, never launches/kills the game, never writes ModsConfig.xml.
 
 INTENDED LIST, first that exists: `--modset <modset_builder tier>`; modmanifest's

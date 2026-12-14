@@ -11,7 +11,7 @@ campaign save; never a flyer). Every row is a refusal the new companion must giv
   terrain_batch_unknown_map_refused      set_terrain_batch mapId=999999 refuses "No loaded map"
   excavation_levels_capped               flowworks_excavation_drive deepenLevels=1000 refuses 0..64
   cache_range_capped                     world_cache_audit range 0-2147483647 lists a refusal, finishes
-  framehist_json_parses                  health's frameHist parses as JSON
+  framehist_json_parses                  health's frameHist histogram text (merged, session) parses as JSON
   profile_reads_save                     companion_handshake names the profile and why (informational)
 Exit 0 = every row PASS, 1 = a FAIL, 2 = UNMEASURED (no bridge or no map).
 """
@@ -28,6 +28,25 @@ rows = []
 def row(name, verdict, detail):
     rows.append((name, verdict))
     print("%-38s %-10s %s" % (name, verdict, str(detail)[:220]))
+
+
+def framehist_verdict(r):
+    """(verdict, detail) of health's frameHist. The dict carries its histogram as JSON TEXT in `merged` (and `session`),
+    so the row parses that text: a dict alone proves nothing (bridge review 2026-12-13, framehist-row-cannot-fail)."""
+    w = r.get("window") if isinstance(r.get("window"), dict) else {}
+    fh = r.get("frameHist", w.get("frameHist"))
+    if isinstance(fh, str):
+        texts = {"frameHist": fh}
+    elif isinstance(fh, dict) and isinstance(fh.get("merged"), str):
+        texts = {k: fh[k] for k in ("merged", "session") if isinstance(fh.get(k), str)}
+    else:
+        return "UNMEASURED", "no frameHist JSON text in the reply: %s" % json.dumps(r)[:200]
+    for k, text in texts.items():
+        try:
+            json.loads(text)
+        except ValueError as e:
+            return "FAIL", "frameHist %s does not parse (%s): %s" % (k, e, text[:160])
+    return "PASS", "parsed: %s" % ", ".join(sorted(texts))
 
 
 def main():
@@ -85,19 +104,7 @@ def main():
     row("cache_range_capped", "PASS" if "more than 100000" in json.dumps(r) else "FAIL", {k: r.get(k) for k in ("success", "refused")})
 
     r = call("jawa/health")
-    blob = json.dumps(r)
-    ok = None
-    for v in (r.get("frameHist"), (r.get("window") or {}).get("frameHist") if isinstance(r.get("window"), dict) else None):
-        if isinstance(v, (dict, list)):
-            ok = True
-        elif isinstance(v, str):
-            try:
-                json.loads(v)
-                ok = True
-            except ValueError:
-                ok = False
-    row("framehist_json_parses", "PASS" if ok else ("UNMEASURED" if ok is None else "FAIL"),
-        "frameHist found" if ok is not None else blob[:200])
+    row("framehist_json_parses", *framehist_verdict(r))
 
     fails = [n for n, v in rows if v == "FAIL"]
     print("companion safety fixes: %d row(s), %d FAIL" % (len(rows), len(fails)))

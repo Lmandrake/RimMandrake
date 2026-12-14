@@ -253,9 +253,7 @@ def build_staged(clean, gm):
     extra = ["--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop(),
              "-p:JawaRimWorld=%s" % TARGET]
     extra_dirs, late = [], []
-    dn = dotnet_for(TARGET)
-    if dn:
-        os.environ["WINBUILD_DOTNET"] = dn      # winbuild.dotnet_exe() takes it
+    os.environ["WINBUILD_DOTNET"] = dotnet_for(TARGET)      # winbuild.dotnet_exe() takes it; dotnet_for returns or exits
     # SteveDesktop's install is not the csproj's default (C:\Program Files (x86)\Steam): testcentre_env.sh sets RM_STEAMAPPS.
     sa = os.environ.get("RM_STEAMAPPS")
     # every game compiles against its own install, the game it deploys to (game a's is Steam's, RM_STEAMAPPS's on

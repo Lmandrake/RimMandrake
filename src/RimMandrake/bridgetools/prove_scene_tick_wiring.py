@@ -160,12 +160,29 @@ def selfcheck():
         ("alloc good", judge_alloc(made(), "gcTotalMemory")[0], True),
         ("alloc some", judge_alloc(made(bytes=24), "gcTotalMemory")[0], False),
         ("alloc no counter", judge_alloc(made(), None)[0], None),
+        ("a refusal is a reading", call_on(RuntimeError("refused: no such pawn")), "reading"),
+        ("a timeout stops the run", call_on(RuntimeError("timed out after 600.0s waiting for the bridge")), 2),
     ]
     bad = [n for n, got, want in cases if got is not want]
     for n, got, want in cases:
         print("%s %s -> %s" % ("ok  " if got is want else "FAIL", n, got))
     print("prove_scene_tick_wiring judges: %d of %d" % (len(cases) - len(bad), len(cases)))
     return 1 if bad else 0
+
+
+def call_on(err):
+    """What call() does when the bridge raises `err`: 'reading' when it returns the error as a reading, else the exit code."""
+    class Raising:
+        def call(self, *a, **k):
+            raise err
+    held, S[0] = S[0], Raising()
+    try:
+        r = call("jawa/map_info")
+        return "reading" if r.get("success") is False else r
+    except SystemExit as e:
+        return e.code
+    finally:
+        S[0] = held
 
 
 # ------------------------------------------------------------------------------------------------- the game
@@ -178,6 +195,10 @@ def call(tool, **p):
     try:
         r = S[0].call(tool, p, check=False) or {}
     except Exception as e:  # noqa: BLE001 - a refusal may arrive as a transport error; it is the reading
+        if "timed out" in str(e).lower():
+            # A wedged bridge: every later call would wait its 600 s again and hold the game lane for the wedge's length.
+            import proof_exit
+            proof_exit.could_not_look("%s timed out (%s); the run stops rather than wait on a wedged bridge" % (tool, e))
         return {"success": False, "_error": "%s: %s" % (type(e).__name__, e)}
     if isinstance(r, dict) and r.get("content"):
         try:

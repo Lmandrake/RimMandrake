@@ -14,6 +14,8 @@ reading and cannot answer what the game finally has. The live bridge can.
 
 A biome reported missing here is real: world/ASHKARR_WORLDMAP_tiles.csv names it on
 N tiles and the stamp would have nothing to put there.
+
+Exit 0 = every biome resolves, 1 = a biome is MISSING, 2 = get_defs could not be read (UNMEASURED).
 """
 _RM_ROOT = __import__("pathlib").Path(__file__).resolve().parents[3]  # repo root, derived (not hardcoded)
 import csv, collections, io, json, os, sys
@@ -65,10 +67,11 @@ res = call("jawa/get_defs",
            defs=";".join("BiomeDef/%s" % b for b in sorted(counts)),
            fields="label", limit=200)
 if not res.get("success", True) and not res.get("defs"):
-    sys.exit("REFUSED: %s" % res.get("message"))
+    print("UNMEASURED: get_defs refused: %s" % res.get("message"))
+    sys.exit(2)
 
 found = {r.get("defName") for r in (res.get("defs") or res.get("rows") or [])
-         if isinstance(r, dict) and r.get("found", True)}
+         if isinstance(r, dict) and r.get("found") is True}   # get_defs marks every row; an unmarked one is unproven
 notfound = set(res.get("notFound") or [])
 missing = [(b, n) for b, n in counts.most_common()
            if b not in found or ("BiomeDef/%s" % b) in notfound or b in notfound]
@@ -82,3 +85,4 @@ if missing:
           "not have.\n   Do NOT stamp the planet until this is resolved." % (lost, 100.0 * lost / total))
 else:
     print("\n\u2705 every biome the map names exists in the running game.")
+sys.exit(1 if missing else 0)

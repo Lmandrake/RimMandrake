@@ -3,9 +3,9 @@ Forge-related log lines until a full grand cycle (~6 days) has elapsed. Windows 
 usage: python.exe src/RimMandrake/bridgetools/prove_biome_timelapse.py OUT.json BIOME maxSeconds maxTicks"""
 import sys, json, time, collections, os, re
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, r"src\RimMandrake\Utils")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
 import rimbridge_client as rb
-LOG = os.path.expandvars(r"%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Player.log")
+from game_paths import PLAYER_LOG as LOG  # this game's own log, 1.7 Logs\ folder included
 h, p, t = rb.resolve_endpoint(); S = rb.RimBridge(host=h, port=p, token=t, timeout=300.0); S.connect()
 def call(n, **a):
     r = S.call(n, a) or {}

@@ -63,5 +63,18 @@ with tempfile.TemporaryDirectory() as d:
     r2 = U.report(held, act, [], U.dt.date(2026, 10, 2), 5)
     check("other day is empty", r2["held_min"] == 0 and r2["utilization"] is None, str(r2))
 
-print("%d/%d" % (9 - len(fails), 9))
+# Each game has its own hold timeline (bridge review 2026-12-13, bridge-utilization-one-timeline-for-all-games): a take
+# or release on SteveDesktop's game neither closes nor opens a hold of the default game.
+two = [
+    {"seat": "FOUNDRY", "event": "bridge", "state": "taken", "purpose": "a", "ts": "2026-10-01T10:00:00Z"},
+    {"seat": "BENCH", "event": "bridge", "state": "taken", "purpose": "b", "host": "stevedesktop", "ts": "2026-10-01T10:10:00Z"},
+    {"seat": "BENCH", "event": "bridge", "state": "released", "host": "stevedesktop", "ts": "2026-10-01T10:20:00Z"},
+    {"seat": "FOUNDRY", "event": "bridge", "state": "released", "ts": "2026-10-01T11:00:00Z"},
+]
+h2 = sorted((a.isoformat(), b.isoformat(), who) for a, b, who, _ in U.held_intervals(two, U._utc("2026-10-02T00:00:00Z")))
+check("one hold timeline per game", h2 == [("2026-10-01T10:00:00+00:00", "2026-10-01T11:00:00+00:00", "FOUNDRY"),
+                                           ("2026-10-01T10:10:00+00:00", "2026-10-01T10:20:00+00:00", "BENCH@stevedesktop")],
+      str(h2))
+
+print("%d/%d" % (10 - len(fails), 10))
 sys.exit(1 if fails else 0)

@@ -27,6 +27,8 @@ write([st("a", 111, 20), en("a")]); check("foreign call just ended refuses", G.f
 write([st("a", 111, 20), {"ev": "end", "cid": "a", "t": iso(now - 20)}]); check("foreign call ended 20s ago proceeds (own sequel)", G.foreign_activity(p, now, 222, alive=LIVE) is None)
 write([st("a", 111, 20)]); check("unended foreign start refuses", G.foreign_activity(p, now, 222, alive=LIVE) is not None)
 write([st("a", 111, 20)]); check("own pid proceeds", G.foreign_activity(p, now, 111, alive=LIVE) is None)
+# a start row with no pid cannot be the caller's own: its writer is presumed alive (bridge review 2026-12-13, guard-skips-rows-without-pid)
+write([{k: v for k, v in st("a", 111, 20).items() if k != "pid"}]); check("unended start with no pid refuses", G.foreign_activity(p, now, 222, alive=LIVE) is not None)
 write([st("a", 111, 300), {"ev": "end", "cid": "a", "t": iso(now - 290)}]); check("old ended foreign proceeds", G.foreign_activity(p, now, 222, alive=LIVE) is None)
 write([st("a", 111, 5000)]); check("ancient unended (dead client) proceeds", G.foreign_activity(p, now, 222, alive=LIVE) is None)
 write([st("a", 111, 300)]); check("120s+ unended long call refuses", G.foreign_activity(p, now, 222, alive=LIVE) is not None)
