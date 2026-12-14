@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1024-bfdd6412",
+ "record_path": "conversations/2026-11-06-1024-bfdd6412.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:58:14-0800",
+   "seconds": 58.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f8008aca453ec9bb392766304e2daef7fa3ca4ec5208e76a4a52f3a35f30fb8e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **What happened:** SteveDesktop's last five test jobs (09:37–09:46Z) all came back INVALID, so none of them tested anything.\", \"line\": 69},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop INVALID test job streak\",\n  \"Missing PerpetualAuroraExtension on Steve\",\n  \"Stale Weather Suite deployment\",\n  \"RimFlow Conductor incident acknowledgment\",\n  \"Out-of-date bridge companion\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793960644]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found it: four INVALIDs are Pyrelands guard jobs on SteveDesktop refused by the launch gate over a missing WeatherSuite type. Checking whether that tier loads UtinniPatches but not WeatherSuite.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Another session (10:15Z) already diagnosed the same cause and filed `STEVE_DEPLOY_FIX_AURORA_TYPE_MISSING`. Checking that item's state, then I'll ack.\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I acked the Steve incident (`steve-20261106095145`) and wrote your line for it. The cause is found but not fixed yet. The redeploy is waiting for the pipeline, because this run isn't allowed to deploy. Published `42a580c016`.\",\n   \"line\": 67\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is operating under a RED throttle band with an active distressed incident on SteveDesktop after five consecutive INVALID test jobs caused by a stale Weather Suite deployment and out-of-date bridge companion, with the redeploy fix queued for the pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d2c4146a07c36da14edca90054e2b0028b65281f60705fabdae278ac040974a0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What happened:** SteveDesktop's last five test jobs (09:37–09:46Z) all came back INVALID, so none of them tested anything.",
+    "line": 69
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop INVALID test job streak",
+   "Missing PerpetualAuroraExtension on Steve",
+   "Stale Weather Suite deployment",
+   "RimFlow Conductor incident acknowledgment",
+   "Out-of-date bridge companion"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793960644]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: four INVALIDs are Pyrelands guard jobs on SteveDesktop refused by the launch gate over a missing WeatherSuite type. Checking whether that tier loads UtinniPatches but not WeatherSuite.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "Another session (10:15Z) already diagnosed the same cause and filed `STEVE_DEPLOY_FIX_AURORA_TYPE_MISSING`. Checking that item's state, then I'll ack.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "I acked the Steve incident (`steve-20261106095145`) and wrote your line for it. The cause is found but not fixed yet. The redeploy is waiting for the pipeline, because this run isn't allowed to deploy. Published `42a580c016`.",
+    "line": 67
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating under a RED throttle band with an active distressed incident on SteveDesktop after five consecutive INVALID test jobs caused by a stale Weather Suite deployment and out-of-date bridge companion, with the redeploy fix queued for the pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:58:14-0800",
+ "seconds": 58.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-0830-cbfca83e",
+ "record_path": "conversations/2026-11-06-0830-cbfca83e.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:51:47-0800",
+   "seconds": 43.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6a4b3d9251b2f242840400a75b665a421dac2736922c61313db3ff283ac27e29",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Incidents:** Operations owns several, all due for a re-read at 12:00Z. The real stall is a chain of three blocked items: the error-budget repair, then the ops jam detector, then the git/GitHub access adapters. The churn incident shows 2 of its 3 measures recovered.\",\n      \"line\": 46\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 90,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor wake and handoff\",\n    \"Scheduled pipeline redesign\",\n    \"Overnight operations and blocked incidents\",\n    \"Owner decisions queue\",\n    \"Leftover-files alarm check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I'm the new Conductor (seat BENCH, ready). The old window closed at 00:30 PST, right after it said good night, so nothing was lost between its reply and this one.\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Incidents:** Operations owns several, all due for a re-read at 12:00Z. The real stall is a chain of three blocked items: the error-budget repair, then the ops jam detector, then the git/GitHub access adapters. The churn incident shows 2 of its 3 measures recovered.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Last quick check:** the leftover-files alarm (incident `wrapup-20261105161822`) rang again at 08:29Z. I checked and there are no leftover files now, so I acked it and logged it. Nothing else is new. I'm waiting for you.\",\n      \"line\": 55\n    }\n  ],\n  \"project_state\": \"Content work is paused overnight while agents focus on pipeline tasks ahead of a scheduled 03:00 PST pipeline redesign, with a three-item blocked incident chain stalled in operations, the live game bridge up, and several decisions queued for Lukas when he wakes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "368682f9ffb285031532e219f0b65ed7ff21d45e68675d384eb337735d27c6f1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Incidents:** Operations owns several, all due for a re-read at 12:00Z. The real stall is a chain of three blocked items: the error-budget repair, then the ops jam detector, then the git/GitHub access adapters. The churn incident shows 2 of its 3 measures recovered.",
+    "line": 46
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 90,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Conductor wake and handoff",
+   "Scheduled pipeline redesign",
+   "Overnight operations and blocked incidents",
+   "Owner decisions queue",
+   "Leftover-files alarm check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I'm the new Conductor (seat BENCH, ready). The old window closed at 00:30 PST, right after it said good night, so nothing was lost between its reply and this one.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "- **Incidents:** Operations owns several, all due for a re-read at 12:00Z. The real stall is a chain of three blocked items: the error-budget repair, then the ops jam detector, then the git/GitHub access adapters. The churn incident shows 2 of its 3 measures recovered.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "**Last quick check:** the leftover-files alarm (incident `wrapup-20261105161822`) rang again at 08:29Z. I checked and there are no leftover files now, so I acked it and logged it. Nothing else is new. I'm waiting for you.",
+    "line": 55
+   }
+  ],
+  "project_state": "Content work is paused overnight while agents focus on pipeline tasks ahead of a scheduled 03:00 PST pipeline redesign, with a three-item blocked incident chain stalled in operations, the live game bridge up, and several decisions queued for Lukas when he wakes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:51:47-0800",
+ "seconds": 43.3,
+ "state": "good"
+}

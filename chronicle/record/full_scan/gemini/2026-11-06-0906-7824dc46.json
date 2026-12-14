@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-0906-7824dc46",
+ "record_path": "conversations/2026-11-06-0906-7824dc46.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:54:26-0800",
+   "seconds": 39.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "548ee2fd5779a217a0b156601c371c2c9ec32494e2f9092ec83f84ef6496ce85",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 50,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"GimmeSomeSlack concept coverage review\",\n    \"proof-scene contract compliance check\",\n    \"design artifact and inventory audit\",\n    \"automated rimflow coverage judge verdict\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/GimmeSomeSlack. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/GimmeSomeSlack. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm the coverage judge; I've read the contract, tree, scenes and floor, and I'm now reading record.json's inventory and decisions.\",\n      \"line\": 24\n    }\n  ],\n  \"project_state\": \"The RimMandrake concept GimmeSomeSlack is undergoing an automated rimflow coverage-judge review of its design artifacts and proof-scene test coverage prior to locking.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "904bc03b68373ea39bc268d97da262ee1864c8408fb2ad4f774e5b706def11e3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack concept coverage review",
+   "proof-scene contract compliance check",
+   "design artifact and inventory audit",
+   "automated rimflow coverage judge verdict"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/GimmeSomeSlack. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/GimmeSomeSlack. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm the coverage judge; I've read the contract, tree, scenes and floor, and I'm now reading record.json's inventory and decisions.",
+    "line": 24
+   }
+  ],
+  "project_state": "The RimMandrake concept GimmeSomeSlack is undergoing an automated rimflow coverage-judge review of its design artifacts and proof-scene test coverage prior to locking."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:54:26-0800",
+ "seconds": 39.6,
+ "state": "good"
+}

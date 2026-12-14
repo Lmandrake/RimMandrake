@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-0401-32fa8617",
+ "record_path": "conversations/2026-11-06-0401-32fa8617.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:40:56-0800",
+   "seconds": 40.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7719c8350ac7428a9e1087bf9d003ad63b2dd9434ef40b765c89efa8f5a72a38",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Relentless is stalled.** All 16 clones in the pool are in use, 383 items are ready, and only 6 of its 8 workers are running. That's the first thing to raise when you're next in the window.\",\n      \"line\": 31\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor scheduled quick check\",\n    \"Relentless stall and pool exhaustion\",\n    \"RED throttle band and budget\",\n    \"Expensive held queue items\",\n    \"Open incidents past recovery deadlines\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793937712]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the 20:00 quick check is done. I filed nothing and nothing needs you. I wrote the report to `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Relentless is stalled.** All 16 clones in the pool are in use, 383 items are ready, and only 6 of its 8 workers are running. That's the first thing to raise when you're next in the window.\",\n      \"line\": 31\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Incidents:** all 6 open ones have a recovery plan from Operations. The pool alarm and the unit-timer alarm both passed their recover-by times, at 03:44Z and 04:24Z.\",\n      \"line\": 35\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is in a RED throttle band over its daily token cap, with Relentless stalled across 16 exhausted clones, 383 ready items, 15 held items including two high-spend failures, and 6 open incidents with two overdue alarms.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "520c60fafc005826529dce66a9626d9e8e66976c64eb4c8871d57693afa95f44",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Relentless is stalled.** All 16 clones in the pool are in use, 383 items are ready, and only 6 of its 8 workers are running. That's the first thing to raise when you're next in the window.",
+    "line": 31
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor scheduled quick check",
+   "Relentless stall and pool exhaustion",
+   "RED throttle band and budget",
+   "Expensive held queue items",
+   "Open incidents past recovery deadlines"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793937712]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the 20:00 quick check is done. I filed nothing and nothing needs you. I wrote the report to `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "- **Relentless is stalled.** All 16 clones in the pool are in use, 383 items are ready, and only 6 of its 8 workers are running. That's the first thing to raise when you're next in the window.",
+    "line": 31
+   },
+   {
+    "who": "agent",
+    "text": "- **Incidents:** all 6 open ones have a recovery plan from Operations. The pool alarm and the unit-timer alarm both passed their recover-by times, at 03:44Z and 04:24Z.",
+    "line": 35
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in a RED throttle band over its daily token cap, with Relentless stalled across 16 exhausted clones, 383 ready items, 15 held items including two high-spend failures, and 6 open incidents with two overdue alarms."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:40:56-0800",
+ "seconds": 40.4,
+ "state": "good"
+}

@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-0228-b36b44e2",
+ "record_path": "conversations/2026-11-06-0228-b36b44e2.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:39:30-0800",
+   "seconds": 37.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "86ced86decf0fff8437b53d20be3e00b80a6d4a3e1e60773b6a509bf4433a961",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 50,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands concept coverage judgment\",\n    \"RimMandrake proof-scene contract check\",\n    \"acceptance scene gap audit\",\n    \"designer lock readiness review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a programmatic launch brief referring to Lukas in the third person ('in his words', 'needs his answer') and instructing the agent to return a verdict for a program to sign.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Judging Pyrelands coverage: contract, tree, scenes read; now reading record.json's inventory.\",\n      \"line\": 24\n    }\n  ],\n  \"project_state\": \"The RimMandrake project had an automated rimflow design pipeline running a read-only coverage judge over the Pyrelands concept's sheet, capability tree, proof scenes, and decision records to check readiness for a designer lock.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8467b502d5c9a721b8c1334f5bfd7273c73f697a1f8702a42c4e7db213c8d61d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands concept coverage judgment",
+   "RimMandrake proof-scene contract check",
+   "acceptance scene gap audit",
+   "designer lock readiness review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a programmatic launch brief referring to Lukas in the third person ('in his words', 'needs his answer') and instructing the agent to return a verdict for a program to sign.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Judging Pyrelands coverage: contract, tree, scenes read; now reading record.json's inventory.",
+    "line": 24
+   }
+  ],
+  "project_state": "The RimMandrake project had an automated rimflow design pipeline running a read-only coverage judge over the Pyrelands concept's sheet, capability tree, proof scenes, and decision records to check readiness for a designer lock."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:39:30-0800",
+ "seconds": 37.4,
+ "state": "good"
+}

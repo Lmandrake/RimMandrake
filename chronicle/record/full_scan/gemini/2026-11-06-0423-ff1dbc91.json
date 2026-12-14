@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-0423-ff1dbc91",
+ "record_path": "conversations/2026-11-06-0423-ff1dbc91.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:42:34-0800",
+   "seconds": 95.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bf24d5e20a118c302a4d405353d1d89accdd3ee786e6abe2276a87730c8410bb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Attack the polling problem directly and aggressively with many potential options to use like lego building blocks to assemble the tests and conditions we need. \\\"Wait until there's water in this cell.\\\" \\\"Report when this cell turns dry.\\\" \\\"Alert when light(dark) reaches this location.\\\"\",\n   \"line\": 444\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **What I changed:** checks may now start up to 16 per tick (was 5) and builders up to 8 (was 4), which is effectively no limit. Relentless's two selftests pass, and it's pushed.\",\n   \"line\": 868\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"3) I had no idea we had arbitrary pacing... of course we should drop all this pacing control crap... the LLM's pace things slowly all by themselves, we don't need to add to that.\",\n   \"line\": 280\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Counting the earlier census too, about 96% of Northstar's 5,225 tests can run with no LLM once these land. The rest are the 215 looks and the 3 flyer flight checks.\",\n   \"line\": 1017\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Lightspeed no-LLM testing lane\",\n  \"Bridge in-game condition and watcher tools\",\n  \"Relentless pipeline bugs and launch limits\",\n  \"Upgrading agent testing skills and policies\",\n  \"Royal Rind coat steam immunity ruling\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"The unused tool that reloads mod defs ingame crashed when we used it on a large mod list. It is unproven.\",\n  \"line\": 118\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"For the One test lane with no LLM in it, that's awesome! We should call this Lightspeed. I wonder how much we could write up to be tested this way? How much of Northstar could be wired with no LLM in the mix?\",\n   \"line\": 280\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Please pull any queue items from the pipeline that we KNOW can't yet pass because their fixes aren't in place yet... please don't waste tokens on that. Just make them blocked on the items they need, ok?\",\n   \"line\": 892\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Counting the earlier census too, about 96% of Northstar's 5,225 tests can run with no LLM once these land. The rest are the 215 looks and the 3 flyer flight checks.\",\n   \"line\": 1017\n  }\n ],\n \"project_state\": \"The autonomous Relentless pipeline was jammed with 383 queued items, high unmeasured test rates, and rebase-hash stalls, so the session pivoted the testing infrastructure toward an LLM-free lane (Lightspeed covering about 96% of Northstar), scripted game staging, in-game Bridge condition tools, and updated agent testing skills.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "835d744acd44ca65e6a4aaafad6aae75cd3c2e0f6a9beaa8e63f287202ca513f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Attack the polling problem directly and aggressively with many potential options to use like lego building blocks to assemble the tests and conditions we need. \"Wait until there's water in this cell.\" \"Report when this cell turns dry.\" \"Alert when light(dark) reaches this location.\"",
+    "line": 444
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I changed:** checks may now start up to 16 per tick (was 5) and builders up to 8 (was 4), which is effectively no limit. Relentless's two selftests pass, and it's pushed.",
+    "line": 868
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "3) I had no idea we had arbitrary pacing... of course we should drop all this pacing control crap... the LLM's pace things slowly all by themselves, we don't need to add to that.",
+    "line": 280
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Counting the earlier census too, about 96% of Northstar's 5,225 tests can run with no LLM once these land. The rest are the 215 looks and the 3 flyer flight checks.",
+    "line": 1017
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Lightspeed no-LLM testing lane",
+   "Bridge in-game condition and watcher tools",
+   "Relentless pipeline bugs and launch limits",
+   "Upgrading agent testing skills and policies",
+   "Royal Rind coat steam immunity ruling"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "The unused tool that reloads mod defs ingame crashed when we used it on a large mod list. It is unproven.",
+   "line": 118
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For the One test lane with no LLM in it, that's awesome! We should call this Lightspeed. I wonder how much we could write up to be tested this way? How much of Northstar could be wired with no LLM in the mix?",
+    "line": 280
+   },
+   {
+    "who": "user",
+    "text": "Please pull any queue items from the pipeline that we KNOW can't yet pass because their fixes aren't in place yet... please don't waste tokens on that. Just make them blocked on the items they need, ok?",
+    "line": 892
+   },
+   {
+    "who": "agent",
+    "text": "Counting the earlier census too, about 96% of Northstar's 5,225 tests can run with no LLM once these land. The rest are the 215 looks and the 3 flyer flight checks.",
+    "line": 1017
+   }
+  ],
+  "project_state": "The autonomous Relentless pipeline was jammed with 383 queued items, high unmeasured test rates, and rebase-hash stalls, so the session pivoted the testing infrastructure toward an LLM-free lane (Lightspeed covering about 96% of Northstar), scripted game staging, in-game Bridge condition tools, and updated agent testing skills."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:42:34-0800",
+ "seconds": 95.9,
+ "state": "good"
+}

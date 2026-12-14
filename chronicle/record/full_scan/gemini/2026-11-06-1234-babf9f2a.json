@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1234-babf9f2a",
+ "record_path": "conversations/2026-11-06-1234-babf9f2a.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T23:01:24-0800",
+   "seconds": 79.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c64df3fab07f1b237900ebba785b17ffd13837a61ee15c26fc03911fd8134f95",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"4. **One evidence record per item replaces the stacked close checks.** When the builder disputes a test, it is settled in the same run: one challenge, one reply, then a third agent decides. No tickets.\",\n   \"line\": 120\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Mandrake, stage 4 of the redesign is built. All four waves have landed on main: 16 packages, plus the arbiter fix and the fixes from the first review. The last package, waking on state changes, is live (`0cb114132456`).\",\n   \"line\": 1016\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Mandrake, the GPT review of today's new code is done. Every new file it read had at least one real defect, so none of them gets marked clean yet.\",\n   \"line\": 973\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the redesign you ordered last night is built. Every package is on main and running.\",\n   \"line\": 1129\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight pipeline redesign build\",\n  \"Acceptance exams and live disputes\",\n  \"Evidence receipts and shadow gate\",\n  \"Fast wake and game broker\",\n  \"Independent GPT code reviews\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Seat-restart prompt states \\\"nobody typed this\\\", and all 20 subsequent Lukas turns are automated subagent task notifications.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**One thing I did on your authority.** The helper limit for this window is two helpers while you're not typing. I raised it to five, using your words from last night: *\\\"using as many subagents as can work together productively.\\\"*\",\n   \"line\": 202\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the package that answers your central question has landed (`d05b6069efcb`, plus `834a6b9` in MandrakeWorkflows). A separate agent, the Setter, now writes the acceptance test before the builder starts. The builder can see that test but can't edit it.\",\n   \"line\": 497\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The second GPT review is done, and it caught a serious one. The game broker's fallback path launched a live round without checking the bridge, so it **could have run over your hold on the game**. Fixed in `712438bf834f`, with three other confirmed defects:\",\n   \"line\": 1075\n  }\n ],\n \"project_state\": \"Game content work is paused while the Conductor autonomously designed, built, and GPT-reviewed a 16-package RimFlow pipeline redesign on main, leaving its new grading and close checks in shadow mode with 22 follow-up items filed and five owner decisions waiting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "97337e251c243ee050d47ea9aff57a4527ffd45ee5ceea314971486c31da4a06",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "4. **One evidence record per item replaces the stacked close checks.** When the builder disputes a test, it is settled in the same run: one challenge, one reply, then a third agent decides. No tickets.",
+    "line": 120
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, stage 4 of the redesign is built. All four waves have landed on main: 16 packages, plus the arbiter fix and the fixes from the first review. The last package, waking on state changes, is live (`0cb114132456`).",
+    "line": 1016
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the GPT review of today's new code is done. Every new file it read had at least one real defect, so none of them gets marked clean yet.",
+    "line": 973
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the redesign you ordered last night is built. Every package is on main and running.",
+    "line": 1129
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight pipeline redesign build",
+   "Acceptance exams and live disputes",
+   "Evidence receipts and shadow gate",
+   "Fast wake and game broker",
+   "Independent GPT code reviews"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Seat-restart prompt states \"nobody typed this\", and all 20 subsequent Lukas turns are automated subagent task notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**One thing I did on your authority.** The helper limit for this window is two helpers while you're not typing. I raised it to five, using your words from last night: *\"using as many subagents as can work together productively.\"*",
+    "line": 202
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the package that answers your central question has landed (`d05b6069efcb`, plus `834a6b9` in MandrakeWorkflows). A separate agent, the Setter, now writes the acceptance test before the builder starts. The builder can see that test but can't edit it.",
+    "line": 497
+   },
+   {
+    "who": "agent",
+    "text": "The second GPT review is done, and it caught a serious one. The game broker's fallback path launched a live round without checking the bridge, so it **could have run over your hold on the game**. Fixed in `712438bf834f`, with three other confirmed defects:",
+    "line": 1075
+   }
+  ],
+  "project_state": "Game content work is paused while the Conductor autonomously designed, built, and GPT-reviewed a 16-package RimFlow pipeline redesign on main, leaving its new grading and close checks in shadow mode with 22 follow-up items filed and five owner decisions waiting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T23:01:24-0800",
+ "seconds": 79.6,
+ "state": "good"
+}

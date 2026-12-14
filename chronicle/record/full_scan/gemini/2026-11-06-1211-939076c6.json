@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1211-939076c6",
+ "record_path": "conversations/2026-11-06-1211-939076c6.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T23:00:04-0800",
+   "seconds": 47.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0088a89d36dd9cddbb5632fc92a48fc4ac41207b5988c3d6deb52904c755eb40",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"At 11:15Z the SteveDesktop test lane paused itself. Its runner clone had a local edit to `infrastructure/state/modcheck_status.json`, so the update pull refused. This is the 7th time this lane has stopped on a refused sync.\",\n      \"line\": 44\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"untriaged findings alarm\",\n    \"SteveDesktop test lane sync refusal\",\n    \"tracked modcheck_status file conflict\",\n    \"RED throttle band token cap\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793967084]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I've acked incident `flow-20261106112701` and written your line. Nothing for you to do.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"At 11:15Z the SteveDesktop test lane paused itself. Its runner clone had a local edit to `infrastructure/state/modcheck_status.json`, so the update pull refused. This is the 7th time this lane has stopped on a refused sync.\",\n      \"line\": 44\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I didn't repair it myself: that needs a session on SteveDesktop, and today's token use is already past the daily cap.\",\n      \"line\": 45\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is in RED throttle band past its daily token cap while the SteveDesktop test lane is paused for the seventh time by a refused sync over a locally edited tracked file, with the incident acknowledged and queued for diagnosis.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "825df226bdada85881c711ff9fe612b3d54073d631ecfbeec7a406bfd39a44d7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "At 11:15Z the SteveDesktop test lane paused itself. Its runner clone had a local edit to `infrastructure/state/modcheck_status.json`, so the update pull refused. This is the 7th time this lane has stopped on a refused sync.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "untriaged findings alarm",
+   "SteveDesktop test lane sync refusal",
+   "tracked modcheck_status file conflict",
+   "RED throttle band token cap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793967084]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I've acked incident `flow-20261106112701` and written your line. Nothing for you to do.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "At 11:15Z the SteveDesktop test lane paused itself. Its runner clone had a local edit to `infrastructure/state/modcheck_status.json`, so the update pull refused. This is the 7th time this lane has stopped on a refused sync.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "I didn't repair it myself: that needs a session on SteveDesktop, and today's token use is already past the daily cap.",
+    "line": 45
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in RED throttle band past its daily token cap while the SteveDesktop test lane is paused for the seventh time by a refused sync over a locally edited tracked file, with the incident acknowledged and queued for diagnosis."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T23:00:04-0800",
+ "seconds": 47.2,
+ "state": "good"
+}

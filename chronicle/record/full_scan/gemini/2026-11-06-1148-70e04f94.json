@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1148-70e04f94",
+ "record_path": "conversations/2026-11-06-1148-70e04f94.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T23:00:03-0800",
+   "seconds": 62.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e70d370655372808716ec95af6cec8d7d37151b3bb84a01ecc46e2d5a5019e52",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Testing (`testing-20261101162433`): got worse tonight.** The 11-05 night had 19 reds out of 1264 (FAIL 17, CRASH 2), down from 30 the night before. Tonight's sweep is at 1413 of 1416 and shows 40 FAIL or CRASH.\", \"line\": 75},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow operations incident revisits\",\n  \"Account switching and drawdown plan\",\n  \"Nightly selftest sweep regressions\",\n  \"Error budget and blocked chain\",\n  \"Work belt churn and jams\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793965683]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've taken the four revisits. None is fixed yet, but none needs you: each is acked with a fresh plan, its line for you is rewritten, and all four are due for another look by 2026-11-06 23:50Z.\",\n   \"line\": 72\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Tonight's sweep is nearly done and shows 40 reds (last night 19); the cop files per-red items after it ends. Now unrouted and work_belt: error budget and the blocked chain.\",\n   \"line\": 57\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Work belt (`work_belt-20261101160557`): moving and calmer.** Churning items fell from 12 to 1 (`LONGSHADE_STAMPEDE_LIVECHECK_1`), and progress is fresh at about 1 minute. Still open: two jams with no named class (the first is \\\"check_backlog\\\"), and only 55% of live proofs measured.\",\n   \"line\": 77\n  }\n ],\n \"project_state\": \"Content work is paused because four measures remain over their error budget, nightly self-tests have regressed to 40 failures or crashes, account drawdown is running to plan, and the previously stalled work belt and ops chain are moving again.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b34eaec40f9c072d617063ec4578a97500bcc8f8dc51be263a91ebee0523500f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Testing (`testing-20261101162433`): got worse tonight.** The 11-05 night had 19 reds out of 1264 (FAIL 17, CRASH 2), down from 30 the night before. Tonight's sweep is at 1413 of 1416 and shows 40 FAIL or CRASH.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations incident revisits",
+   "Account switching and drawdown plan",
+   "Nightly selftest sweep regressions",
+   "Error budget and blocked chain",
+   "Work belt churn and jams"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793965683]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've taken the four revisits. None is fixed yet, but none needs you: each is acked with a fresh plan, its line for you is rewritten, and all four are due for another look by 2026-11-06 23:50Z.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "Tonight's sweep is nearly done and shows 40 reds (last night 19); the cop files per-red items after it ends. Now unrouted and work_belt: error budget and the blocked chain.",
+    "line": 57
+   },
+   {
+    "who": "agent",
+    "text": "- **Work belt (`work_belt-20261101160557`): moving and calmer.** Churning items fell from 12 to 1 (`LONGSHADE_STAMPEDE_LIVECHECK_1`), and progress is fresh at about 1 minute. Still open: two jams with no named class (the first is \"check_backlog\"), and only 55% of live proofs measured.",
+    "line": 77
+   }
+  ],
+  "project_state": "Content work is paused because four measures remain over their error budget, nightly self-tests have regressed to 40 failures or crashes, account drawdown is running to plan, and the previously stalled work belt and ops chain are moving again."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T23:00:03-0800",
+ "seconds": 62.6,
+ "state": "good"
+}
