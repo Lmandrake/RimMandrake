@@ -58,7 +58,8 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/rimflow/selftest
         "src/RimMandrake/Utils/boundary_pages.d/2026-12-11-tests-earn-their-place.boundary.md.json",
         "src/RimMandrake/rimflow/bare_cuts_lint.py", "src/RimMandrake/Utils/selftest_call_deadline_lint.py",
         "src/RimMandrake/Utils/selftest_time_budget_lint.py", "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
-        "src/RimMandrake/Utils/selftest_boundary_check.py", "src/RimMandrake/Utils/publish_tree_checks.json"]
+        "src/RimMandrake/Utils/selftest_boundary_check.py", "src/RimMandrake/Utils/publish_tree_checks.json",
+        "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/lint_def_existence.baseline.json"]
 # each lint: its fixture selftest and its whole-tree run (the lint's own row)
 ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
            ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
@@ -182,6 +183,29 @@ def t_style_lints_judge_the_changes_own_files():
               "style-lints-judge-the-changes-own-files: a call the change bounds leaves allowlist slack: refused", (err, out))
 
 
+def t_a_census_lint_judges_the_changed_files():
+    """style-lints-judge-the-changes-own-files, the def dump lint (lint_def_existence.py; its row reads src/*.py, so a
+    whole-tree run was one more check for the budget to defer): the door of 86338f6e63 deferred that row with 57 others,
+    and its WreckedMachines art script that read the def dump went red on main. The style door reads the changed .py
+    files with the lint's own rules, before every other check and with no deadline."""
+    script = "src/RimMandrake/WreckedMachines/art_source/Redraw_x/stage_probe.py"
+    with fixture() as fx:
+        rev = commit(fx, {script: 'import os\nDUMP = os.path.join("D:/RimTest", "DefDump", "ThingDef.xml")\n'})
+        got, err, out = gate(fx, rev, [script])
+        check(err is not None and "REPAIR: def dump: %s" % script in str(err),
+              "a changed file outside the lint tree that reads the def dump is a REPAIR line naming it", (err, out))
+        rev2 = commit(fx, {script: "import game_defs\nprint(game_defs.in_game('ThingDef', 'Steel'))\n"})
+        got, err, out = gate(fx, rev2, [script])
+        check(err is None and got and "src/RimMandrake/Utils/lint_def_existence.py" in got["judged"],
+              "a changed file that asks game_defs is green, and the whole-tree row is judged on the change",
+              (err, got, out))
+        rev3 = commit(fx, {"src/RimMandrake/Utils/lint_def_existence.baseline.json":
+                           open(os.path.join(fx, "src/RimMandrake/Utils/lint_def_existence.baseline.json")).read() + "\n"})
+        got, err, out = gate(fx, rev3, ["src/RimMandrake/Utils/lint_def_existence.baseline.json"])
+        check(err is None and got and "src/RimMandrake/Utils/lint_def_existence.py" in got["whole"],
+              "a change to the lint's own list owes its whole-tree row", (err, got, out))
+
+
 def t_a_style_red_touches_no_mod_stage():
     with fixture() as fx:
         rev = commit(fx, {PLANT: open(os.path.join(fx, PLANT), encoding="utf-8").read() + PLANTED})
@@ -275,7 +299,7 @@ def t_style_lints_are_never_deferred():
         def typical_s(self):
             return 9999.0
 
-    def fit(rest, rec, left_s, first=(), workers=1, by=None):
+    def fit(rest, rec, left_s, first=(), workers=1, by=None, near=()):
         return [], list(rest)       # nothing fits the budget
     TB = P._test_budget()
     with patch.dict(P._STYLE, judged=frozenset(), whole=frozenset([row])), \
@@ -474,7 +498,7 @@ def t_the_door_runs_the_same_rule():
     ran, fitted, notes = {}, {}, {}
     budget = {"deadline": __import__("time").monotonic() + 1000, "rec": rec, "red": set()}
 
-    def fit(tests, rec, left_s, first=(), workers=1, by=None):
+    def fit(tests, rec, left_s, first=(), workers=1, by=None, near=()):
         fitted["tests"] = list(tests)
         return list(tests), []
     with patch.object(P, "_committed", return_value={"checks": []}), \
@@ -799,7 +823,7 @@ def t_the_selftest_preserves_the_inherited_rm_root():
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,

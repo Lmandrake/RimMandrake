@@ -122,30 +122,45 @@ def _inspect(source):
     return True, _asks_accessor_nodes(nodes)
 
 
-def readers(root):
-    """-> sorted repo-relative paths of the .py files under SCAN that read the dump, each with whether it asks game_defs."""
-    out = []
+def scanned(rel):
+    """-> True when the whole-tree run reads repo-relative `rel`: a .py file under SCAN, in no SKIP_DIRS folder."""
+    parts = rel.split("/")
+    return rel.endswith(".py") and parts[0] in SCAN and not any(d in SKIP_DIRS for d in parts[:-1])
+
+
+def _files(root, only):
+    if only is not None:
+        for rel in sorted(set(only)):
+            if scanned(rel) and os.path.isfile(os.path.join(root, rel)):
+                yield os.path.join(root, rel)
+        return
     for top in SCAN:
         for dp, dn, fn in os.walk(os.path.join(root, top)):
             dn[:] = sorted(d for d in dn if d not in SKIP_DIRS)
             for f in sorted(fn):
-                if not f.endswith(".py"):
-                    continue
-                p = os.path.join(dp, f)
-                with open(p, encoding="utf-8", errors="replace") as fh:     # unreadable: OSError, main() exit 2
-                    text = fh.read()
-                if READS.search(text):
-                    reads, asks = _inspect(text)
-                    if reads:
-                        out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks))
+                if f.endswith(".py"):
+                    yield os.path.join(dp, f)
+
+
+def readers(root, only=None):
+    """-> sorted repo-relative paths of the .py files under SCAN that read the dump, each with whether it asks game_defs.
+    only: repo-relative paths to read instead of the whole tree (the style door's changed files)."""
+    out = []
+    for p in _files(root, only):
+        with open(p, encoding="utf-8", errors="replace") as fh:     # unreadable: OSError, main() exit 2
+            text = fh.read()
+        if READS.search(text):
+            reads, asks = _inspect(text)
+            if reads:
+                out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks))
     return out
 
 
-def lint(root=REPO, baseline=BASELINE):
-    """-> [(path, why and repair)] of each refused file."""
+def lint(root=REPO, baseline=BASELINE, only=None):
+    """-> [(path, why and repair)] of each refused file (of `only` when given, else of the whole tree)."""
     base = load_baseline(baseline)
     bad = []
-    for rel, asks in readers(root):
+    for rel, asks in readers(root, only):
         if rel in base or rel in OWN or asks:
             continue
         if asks is None:

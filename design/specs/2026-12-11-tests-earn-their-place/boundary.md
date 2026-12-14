@@ -48,9 +48,12 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
 - **style-lints-first-at-the-door.** `door_checks` runs `style_gate` on the change's paths (the ledger left out) before
   its selection, any slot or tree wait, the budget and every other check. A fault refuses the publish there, and no
   other check runs.
-- **style-lints-judge-the-change's-own-files.** The style door reads, for each of its five lints (bare cuts, time
-  budget, call deadline, failure counter, boundary check), only the changed files in the lint's scope, with the lint's
-  own rules and list as the candidate holds them. Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
+- **style-lints-judge-the-change's-own-files.** The style door reads, for each of its six lints (bare cuts, time
+  budget, call deadline, failure counter, def dump, boundary check), only the changed files in the lint's scope, with
+  the lint's own rules and list as the candidate holds them. The def dump lint (`lint_def_existence.py`, scope: the `.py`
+  files under `src` and `skills`) is a census of every file, so its whole-tree row was one more check for the door's
+  budget to defer: the door of 86338f6e63 deferred it with 57 others, and the change's own file went red on main
+  (`t_a_census_lint_judges_the_changed_files`). Each fault is one line `REPAIR: <lint>: <file>:<line>: <what>. Fix:
   <fix>`. A fault in a file that the change does not edit is not this change's and is not read. A page is read when the
   change edits it, or edits the tests file that the page's row names.
 - **style-lints-are-never-deferred.** The style door runs with no deadline (only `progress_guard`'s silence guard). A
@@ -87,7 +90,8 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
 The rule (`test_budget.landing_selection`, `test_budget.earns_a_place`, `CHEAP_S` = 5 s): of today's selection (the
 read rule stays on top: the rule only filters it), a test runs at a landing when it has a recorded red, or its median is
 5 s or less (or it has no record), or the change edits the test file or its own row in `pipeline_tests.d/tests`, or its
-row carries `door_first`. Every other test runs in the nightly. The rule follows the one setting
+row carries `door_first`, or (at the door alone) it is near the change (`test_budget.near_the_change`, the test-time-budgets
+page's door_runs_the_checks_near_the_change_first). Every other test runs in the nightly. The rule follows the one setting
 (`test_budget.py off` gives back today's selection at both places).
 
 The replay of the week (`replay.py` beside this page, `replay.md`: 706 landings of the tip check's record, 2026-12-04
@@ -111,7 +115,7 @@ record and runs at every landing that selects it.
   `rc` is red (or a `new_reds` entry), a red check of a REFUSED publish in the door's record, a nightly FAIL. A red in a
   publish that landed, and a green run, are not reds.
 - **a-landing-runs-the-tests-that-earn-their-place.** `landing_selection(rows, rec, changed, keep)` keeps, in today's
-  order, a test that `keep` names or that `earns_a_place` (edited, door_first, red before, cheap, no record), and leaves
+  order, a test that `keep` names or that `earns_a_place` (edited, door_first, near the change, red before, cheap, no record), and leaves
   the rest; with the changed paths unknown it keeps every test. It never adds a test.
 - **the-tip-check-leaves-the-rest-to-the-nightly.** `tip_check._pass` applies the rule after today's selection and the
   alarmed and ejected checks, before the carry of green checks. It keeps, whatever the rule says, an alarmed or ejected

@@ -257,6 +257,73 @@ def t_door_fits_the_shortest_first():
     ok(asked and all(b == TB.SCORE for b in asked), "the tip check keeps the score order: %s" % asked)
 
 
+def t_door_runs_the_checks_near_the_change_first():
+    """door_runs_the_checks_near_the_change_first: a selected check whose row names a changed file literally, or whose
+    own file imports a changed module (one step), earns its place at the landing and goes before the shortest-first
+    rest. Instances (RIMMANDRAKE_FIX_PUBLISH_DOOR_LETS_BREAKS_LAND_POINTER_STALLS_AN_HOUR): the door of 74df0a76d2
+    selected 405 checks and ran 41, the shortest; it deferred selftest_any_provider_launch_kinds.py (its row names
+    maturation_dispatch.py, 0.5 s) and selftest_one_live_run_per_mod.py (imports maturation_dispatch, 2.0 s), and both
+    went red on main. The door of c7e479e279 sent selftest_range_maps.py (its row names scene_range.py, 8.6 s, never red)
+    to the nightly; it went red on main."""
+    tree = os.path.join(TMP, "near")
+    shutil.rmtree(tree, ignore_errors=True)
+    write(os.path.join(tree, "hub.py"), "X = 1\n")
+    write(os.path.join(tree, "mid.py"), "import hub\n")
+    write(os.path.join(tree, "t_direct.py"), "import os\nimport hub\n")
+    write(os.path.join(tree, "t_late.py"), "def f():\n    import hub as H\n    return H\n")   # imported inside a function
+    write(os.path.join(tree, "t_row.py"), "print('reads hub.py as data')\n")
+    write(os.path.join(tree, "t_glob.py"), "print('census')\n")
+    write(os.path.join(tree, "t_transitive.py"), "import mid\n")
+    far = ["t_far_%02d.py" % i for i in range(12)]
+    for t in far:
+        write(os.path.join(tree, t), "import mid\n")
+    rows = {"t_direct.py": ("pipeline check", {"test": "t_direct.py"}),
+            "t_late.py": ("pipeline check", {"test": "t_late.py"}),
+            "t_row.py": ("pipeline check", {"test": "t_row.py", "inputs": ["hub.py", "other.py"]}),
+            "t_glob.py": ("tree check", {"test": "t_glob.py", "inputs": ["*.py"]}),
+            "t_transitive.py": ("pipeline check", {"test": "t_transitive.py"})}
+    near = TB.near_the_change(tree, rows, ["hub.py"])
+    ok(set(near) == {"t_direct.py", "t_late.py", "t_row.py"}, "near: a literal row input and a one-step import, never a "
+       "glob or a two-step import: %s" % near)
+    ok(TB.near_the_change(tree, rows, ["t_direct.py"]) == {}, "a test the change edits is not near (it is edited)")
+    ok(TB.near_the_change(tree, rows, []) == {}, "no change, nothing near")
+    # the door: twelve far checks of 0.5 s (each red before) fill the budget shortest first; the near checks are not
+    # red before and not cheap, so before this rule t_row went to the nightly and t_direct was deferred
+    rec = rec_of(dict({t: (10, 0, 0.5) for t in far}, **{"t_direct.py": (10, 0, 2.0), "t_row.py": (10, 0, 8.6),
+                                                         "t_transitive.py": (10, 0, 6.0)}))
+    rec.reds |= set(far)
+    tree_rows = []
+    pipe_rows = ([{"test": t} for t in far] + [{"test": "t_transitive.py"}, {"test": "t_direct.py"},
+                                               {"test": "t_row.py", "inputs": ["hub.py"]}])
+    ran = {}
+    budget = {"deadline": time.monotonic() + 11, "rec": rec, "red": set()}
+    import door_timing as DT
+    drec = DT.begin(TMP)
+    try:
+        with mock.patch.object(P, "_committed", return_value={"checks": tree_rows}), \
+                mock.patch.object(P, "_tree_selected", return_value=tree_rows), \
+                mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: None), \
+                mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+                mock.patch.object(TB, "fit", side_effect=_fit1):
+            _, out = quiet(P._budgeted_checks, tree, ["hub.py"], (None, None), pipe_rows, {}, budget, committed=True)
+    finally:
+        DT._STACK.remove(drec)
+    names = [c["test"] for c in ran.get("pipe", [])]
+    ok("t_direct.py" in names and "t_row.py" in names, "the checks near the change run at the door: %s" % names)
+    ok("t_row.py" not in (drec.get("to_nightly") or []), "a near check is not left to the nightly: %s"
+       % drec.get("to_nightly"))
+    ok("t_transitive.py" not in names, "a check two imports away keeps today's place: %s" % names)
+    ok(any(t in (drec.get("deferred") or []) for t in far), "far checks that no longer fit are deferred: %s"
+       % drec.get("deferred"))
+    ok(sorted(drec.get("near") or []) == ["t_direct.py", "t_row.py"] and "near the change go first" in out,
+       "the door prints and records the near checks: %s / %r" % (drec.get("near"), out[:200]))
+    # the order: edited and guards first, then near, then the rest; the tip check passes no near and keeps its order
+    o = TB.order(["t_far_00.py", "t_direct.py", "e.py"], rec, first=["e.py"], by=TB.SHORTEST, near=["t_direct.py"])
+    ok(o == ["e.py", "t_direct.py", "t_far_00.py"], "edited, then near, then shortest: %s" % o)
+    ok(TB.order(["t_far_00.py", "t_direct.py"], rec, by=TB.SHORTEST) == ["t_far_00.py", "t_direct.py"],
+       "with no near the shortest-first order is today's")
+
+
 def t_door_skips_red_on_main():
     ran = {}
     rec = rec_of({"red.py": (5, 5, 1.0), "green.py": (5, 0, 1.0)})
@@ -3627,7 +3694,7 @@ def t_maturation_page_shows_door_time():
 
 
 def main():
-    tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
+    tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_runs_the_checks_near_the_change_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,

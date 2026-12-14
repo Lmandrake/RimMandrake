@@ -11,6 +11,7 @@ A check holds a place inside a budget by its record: real catches per second of 
 import argparse
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -363,25 +364,26 @@ SCORE = "score"            # the tip check's and the nightly's order: catches pe
 SHORTEST = "shortest"      # the door's order (door_fits_the_shortest_first): shortest median first
 
 
-def order(tests, rec, first=(), by=SCORE):
-    """-> `tests` in record order: the ones in `first` (the change edits them, or a door_first guard) first, then by
-    score, highest first (SCORE), or by median seconds, shortest first (SHORTEST); ties by name, so the order is the
-    same on every run."""
+def order(tests, rec, first=(), by=SCORE, near=()):
+    """-> `tests` in record order: the ones in `first` (the change edits them, or a door_first guard) first, then the
+    ones in `near` (door_runs_the_checks_near_the_change_first; only the door passes it), then the rest by score,
+    highest first (SCORE), or by median seconds, shortest first (SHORTEST); ties by name, so the order is the same on
+    every run."""
     typical = rec.typical_s()
-    first = set(first)
+    first, near = set(first), set(near)
     if by == SHORTEST:
-        return sorted(tests, key=lambda t: (t not in first, rec.median_s(t, typical), t))
-    return sorted(tests, key=lambda t: (t not in first, -rec.score(t, typical), t))
+        return sorted(tests, key=lambda t: (t not in first, t not in near, rec.median_s(t, typical), t))
+    return sorted(tests, key=lambda t: (t not in first, t not in near, -rec.score(t, typical), t))
 
 
-def fit(tests, rec, budget_s, first=(), workers=WORKERS, by=SCORE):
+def fit(tests, rec, budget_s, first=(), workers=WORKERS, by=SCORE, near=()):
     """-> (kept, left_out): `tests` (names) in record order, kept while the estimated wall time of the kept set fits
     `budget_s` on `workers` workers (each check on the least-loaded worker, by its median seconds). A check that does not
     fit is left out and the fit goes on with the next."""
     typical = rec.typical_s()
     load = [0.0] * max(1, workers)
     kept, left = [], []
-    for t in order(tests, rec, first, by=by):
+    for t in order(tests, rec, first, by=by, near=near):
         s = rec.median_s(t, typical)
         i = min(range(len(load)), key=load.__getitem__)
         if load[i] + s <= budget_s:
@@ -419,13 +421,15 @@ def row_file(test, kind):
     return "%s/tests/%s" % (shared_lists.PIPELINE_DIR, shared_lists.row_name(test))
 
 
-def earns_a_place(test, rec, changed, row=None, kind="pipeline check"):
-    """-> why `test` runs at this landing (edited, door_first, red before, cheap, no record), or None: the nightly runs
-    it. `changed` is the landing's changed paths (a set)."""
+def earns_a_place(test, rec, changed, row=None, kind="pipeline check", near=False):
+    """-> why `test` runs at this landing (edited, door_first, near the change, red before, cheap, no record), or None:
+    the nightly runs it. `changed` is the landing's changed paths (a set); `near`: near_the_change names the test."""
     if test in changed or (row_file(test, kind) or "\0") in changed:
         return "edited"
     if str((row or {}).get("door_first") or "").strip():
         return "door_first"
+    if near:
+        return "near the change"
     if test in rec.reds:
         return "red before"
     m = rec.median_s(test)
@@ -434,20 +438,88 @@ def earns_a_place(test, rec, changed, row=None, kind="pipeline check"):
     return "cheap" if m <= CHEAP_S else None
 
 
-def landing_selection(rows, rec, changed, keep=()):
+def landing_selection(rows, rec, changed, keep=(), near=()):
     """EVER RED OR CHEAP on a landing's selection (a filter of today's read rule, never a widening). rows: {test: (kind,
-    row)}; keep: tests that run whatever the rule says (an alarmed check, a held red, a deadline-cut check). With the
-    changed paths unknown (None) every test runs. -> (kept tests in order, {test: why} kept, [tests left to the nightly])."""
+    row)}; keep: tests that run whatever the rule says (an alarmed check, a held red, a deadline-cut check); near: the
+    tests near_the_change names (the door's alone). With the changed paths unknown (None) every test runs. -> (kept
+    tests in order, {test: why} kept, [tests left to the nightly])."""
     if changed is None:
         return list(rows), {t: "the change is unknown" for t in rows}, []
-    ch, why, left = set(changed), {}, []
+    ch, why, left, near = set(changed), {}, [], set(near)
     for t, (kind, row) in rows.items():
-        w = "kept" if t in keep else earns_a_place(t, rec, ch, row, kind)
+        w = "kept" if t in keep else earns_a_place(t, rec, ch, row, kind, near=t in near)
         if w:
             why[t] = w
         else:
             left.append(t)
     return [t for t in rows if t in why], why, left
+
+
+# an import line: `import a.b as c, d` or `from a.b import (c, d as e)` (near_the_change reads these, never the AST)
+_IMPORT_LINE = re.compile(r"^[ \t]*(?:import[ \t]+([^\n#;]+)|from[ \t]+([\w.]+)[ \t]+import[ \t]+(\([^)]*\)|[^\n#;]+))",
+                          re.M)
+
+
+def _imported_names(text):
+    """-> the last dotted part of each module an import line of `text` names, and each name a `from` line imports."""
+    names = set()
+    for m in _IMPORT_LINE.finditer(text):
+        if m.group(1):
+            names |= {x.split()[0].split(".")[-1] for x in m.group(1).split(",") if x.split()}
+        else:
+            names.add(m.group(2).split(".")[-1])
+            names |= {x.split()[0] for x in m.group(3).strip("() \t\n").replace("\n", " ").split(",") if x.split()}
+    return names
+
+
+def near_the_change(tree, rows, changed):
+    """door_runs_the_checks_near_the_change_first: -> {test: why} for each selected check that the change touches at
+    first hand: its row's `inputs` names a changed path literally (no glob), or its own file imports a changed .py
+    module one step away (an import line naming the module, where the module sits in the test's folder, its parent or
+    run_selftests._IMPORT_DIRS, the folders the import graph resolves), or names the changed path as a string. Never the
+    import graph's longer paths, a recorded read or a glob. rows: {test: (kind, row)}. A test the change edits is not
+    listed here (it is `edited`). Instances: the door of 74df0a76d2 (405 selected) deferred
+    selftest_any_provider_launch_kinds.py, whose row names maturation_dispatch.py, and selftest_one_live_run_per_mod.py,
+    which imports it; both went red on main. A file that cannot be read makes no check near (the import graph's
+    selection stands). Import lines are read as text: the parse of every selected test (run_selftests._direct_deps)
+    took 7 to 11 s of the door's 120 s on 585 rows, these lines 0.3 s (2026-12-13)."""
+    import run_selftests as RS
+    ch = set(changed or ())
+    if not ch:
+        return {}
+    by_stem = {}
+    for p in ch:
+        if p.endswith(".py"):
+            by_stem.setdefault(os.path.basename(p)[:-3], []).append(p)
+    out = {}
+    for t, (_kind, row) in rows.items():
+        if t in ch:
+            continue
+        named = sorted(g for g in ((row or {}).get("inputs") or ()) if isinstance(g, str) and g in ch and g != t
+                       and not any(c in g for c in "*?["))
+        if named:
+            out[t] = "its row names %s" % named[0]
+            continue
+        if not by_stem or not t.endswith(".py"):
+            continue
+        # a file can import a changed module only where the module's stem is in its text: the rest are not read further
+        stems = [s for s in by_stem]
+        try:
+            with open(os.path.join(tree, t), encoding="utf-8", errors="replace") as f:
+                text = f.read()
+        except OSError:
+            continue
+        stems = [s for s in stems if s in text]
+        if not stems:
+            continue
+        here = os.path.dirname(t)
+        dirs = {here, os.path.dirname(here)} | set(RS._IMPORT_DIRS)
+        imported = _imported_names(text)
+        hit = sorted(p for s in stems for p in by_stem[s] if p != t
+                     and ((s in imported and os.path.dirname(p) in dirs) or p in text))
+        if hit:
+            out[t] = "it imports %s" % hit[0]
+    return out
 
 
 def note_landing_left(tests, base, tip, root=None):

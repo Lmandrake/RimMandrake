@@ -62,6 +62,24 @@ A check holds a place inside a budget by its record: real catches per second of 
   keep the score order (`test_budget.SCORE`). Evidence: 48% of the check-runs that the door selected were deferred
   (26,164 of 54,363, 72 hours to 2026-12-09); a simulation over 544 publishes with deferrals ran 26% of the deferred
   check-runs in the same check-seconds with this order.
+- **door_runs_the_checks_near_the_change_first.** While the budget is on, a selected check is NEAR the change when its
+  row's `inputs` names a changed path literally (no glob), or its own file imports or names a changed `.py` file one
+  step away (`run_selftests._direct_deps`; never the import graph's longer paths, a recorded read or a glob)
+  (`test_budget.near_the_change`). A near check earns its place at the landing (`earns_a_place`: "near the change") and
+  the door's fit takes it after the edited checks and the guards and before the shortest-first rest. The budget is
+  unchanged: the rule adds no time to the door, it changes which selected checks fill it. The door prints the near
+  checks and notes them `near` in its timing record. The tip check and the nightly pass no near set. Evidence
+  (RIMMANDRAKE_FIX_PUBLISH_DOOR_LETS_BREAKS_LAND_POINTER_STALLS_AN_HOUR, 2026-12-13): the doors of 74df0a76d2 (405
+  selected, 41 ran) and c7e479e279 deferred or left to the nightly `selftest_any_provider_launch_kinds.py`,
+  `selftest_one_live_run_per_mod.py` and `selftest_range_maps.py`, each near its change, and each went red on main and
+  held the verified pointer. A replay of those doors with this rule (their recorded changed paths, selection and check
+  time, the record of 2026-12-13) runs `selftest_any_provider_launch_kinds.py` and `selftest_range_maps.py`. A near
+  check that does not fit the time left is still deferred: `selftest_one_live_run_per_mod.py` (2 s; the door of
+  74df0a76d2 had 19 s on six workers, and its 8 edited checks took 86 s of that first), `selftest_tick_names.py` (20 s)
+  and `selftest_work_bundle.py` (16 s; 7 s of check time). Running every near check past the budget, as an edited check
+  runs, would have caught all five; over 1,620 budgeted publishes of 2026-12-12 and 2026-12-13 it adds no time to 71%,
+  and 19 s on average, 62 s at the 90th percentile and 359 s at most (wall on six workers), past the 120 s door limit.
+  The rule's own reading of the near set takes 0.3 s for 585 rows.
 - **door_counts_from_the_publish_start.** The door's deadline is the publish's start (the door's timing record, `_t0`)
   plus `DOOR_BUDGET_S`, less the landing's reserve: the 90th percentile (nearest rank) of the landing tail of the last
   `TAIL_SAMPLE` landed publishes (`total_s - checks_end_s`; the publish writes `checks_end_s` when its door checks end),

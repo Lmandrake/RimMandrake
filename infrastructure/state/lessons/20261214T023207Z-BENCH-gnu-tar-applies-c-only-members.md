@@ -1,0 +1,1 @@
+GNU tar applies -C only to the members named after it: 'git archive <sha> src | tar -x --wildcards "*.py" -C <dir>' extracts into the CURRENT directory and overwrites a clone's working tree with the old commit's files (seen 2026-12-13: 97 tracked files reverted in a helper clone). Put -C <dir> before any member pattern, and run such an extraction from outside the repo.

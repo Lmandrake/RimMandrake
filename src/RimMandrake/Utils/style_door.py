@@ -13,6 +13,7 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   call deadline     call_deadline_lint.calls_in + check_deadlines, scan_robocopy
   failure counter   failure_counter_lint.check(only=...)      (and a stale list entry of a changed file)
   boundary check    boundary_check.check on each changed page, and each page whose tests file the change edits
+  def dump          lint_def_existence.lint(only=...)          (src and skills .py files)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -158,6 +159,12 @@ def boundary(repo, changed):
     return out
 
 
+def def_dump(repo, changed):
+    L = _imp("lint_def_existence")
+    baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
+    return ["%s: %s" % (rel, why) for rel, why in L.lint(repo, baseline, only=changed)]
+
+
 LINTS = (
     Lint("bare cuts", [R + "bare_cuts_lint.py"], [R + "bare_cuts_lint.py"], bare_cuts,
          "declare a display cut (`# cut-ok: <why>`) or store the text whole with fulltext.fit"),
@@ -172,6 +179,11 @@ LINTS = (
          [U + "failure_counter_lint.py", U + "failure_counter_list.json", U + "pipeline_tests.d/pipeline_files/"],
          failure_counter, "ask failure_class (src/RimMandrake/rimflow/failure_class.py) which outcomes count, or list the "
                           "counter with its reason in src/RimMandrake/Utils/failure_counter_list.json"),
+    # a census lint (its row reads src/*.py): judged on the changed files here, it is never deferred by the door's budget
+    # (the door of 86338f6e63 deferred its whole-tree row with 57 others; it went red on main)
+    Lint("def dump", [U + "lint_def_existence.py"], [U + "lint_def_existence.py", U + "lint_def_existence.baseline.json"],
+         def_dump, "ask 'is this def in the game' through game_defs.in_game(<Type>, <defName>) (import game_defs); a file "
+                   "that reads only the dump's fields goes in src/RimMandrake/Utils/lint_def_existence.baseline.json"),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

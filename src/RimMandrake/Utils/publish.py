@@ -2012,9 +2012,10 @@ def lane_deadline(budget, selected, changed):
 
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
     """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first, door_never_defers_an_edited_check,
-    door_never_defers_a_cheap_class_guard, door_fits_the_shortest_first:
-    the selected tree checks and pipeline tests, less the checks red on main, in record order, kept while they fit the
-    rest of the budget; the others are deferred to the tip check. A check whose own file the change edits, and a
+    door_never_defers_a_cheap_class_guard, door_fits_the_shortest_first, door_runs_the_checks_near_the_change_first:
+    the selected tree checks and pipeline tests, less the checks red on main, in record order (the checks near the
+    change after the edited checks and the guards), kept while they fit the rest of the budget; the others are deferred
+    to the tip check. A check whose own file the change edits, and a
     door_first guard of CHEAP_S or less, run with no deadline, in the fit or beside it (a check-slot wait or its estimate
     at run time would defer it too)."""
     TB = _test_budget()
@@ -2029,7 +2030,19 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
         rows.setdefault(c["test"], ("tree check", c))
     for c in selected:
         rows.setdefault(c["test"], ("pipeline check", c))
-    earned, _why, to_nightly = TB.landing_selection(rows, budget["rec"], changed, keep=_STYLE["whole"])
+    # door_runs_the_checks_near_the_change_first: a check whose row names a changed file, or whose own file imports one,
+    # earns its place and goes before the shortest-first rest (the door of 74df0a76d2 deferred two such checks among
+    # 405 selected; both went red on main and held the verified pointer)
+    try:
+        near = TB.near_the_change(tree, rows, changed)
+    except (ImportError, OSError, SyntaxError, ValueError) as e:
+        near = {}
+        print("door budget: which checks are near the change could not be read (%s): the fit order stays" % e)
+    if near:
+        print("door budget: %d selected check(s) near the change go first: %s"
+              % (len(near), ", ".join("%s (%s)" % (t, w) for t, w in sorted(near.items()))))
+        _door_timing().note(near=sorted(near))
+    earned, _why, to_nightly = TB.landing_selection(rows, budget["rec"], changed, keep=_STYLE["whole"], near=near)
     if to_nightly:
         print("door budget: %d of %d selected check(s) earn a place at a landing (ever red or cheap); %d go to the "
               "nightly: %s" % (len(earned), len(names), len(to_nightly), ", ".join(to_nightly)))
@@ -2047,7 +2060,7 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     # door_fits_the_shortest_first: after the edited checks and the guards, the shortest median first, so the door
     # runs the most selected checks inside its time (the score order stays for the tip check and the nightly)
     kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(edited) or t in guards],
-                        workers=workers, by=TB.SHORTEST)
+                        workers=workers, by=TB.SHORTEST, near=near)
     over = [t for t in left if t in set(edited)]
     if over:
         print("door budget: %d check(s) that the change edits do not fit and run anyway, with no deadline (never "
