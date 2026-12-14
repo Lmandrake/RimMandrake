@@ -99,9 +99,14 @@ def t_killed_run_restores_the_tree():
                 child.wait(timeout=60)   # a hang guard: the restore is one git apply -R (well under a second)
             except subprocess.TimeoutExpired:
                 child.kill()
-            ok(planted and open(kpath, "rb").read() == before and "T_SLOW" not in red_record(root),
-               "a red-seen killed by %s mid-run reverses its planted fault and records nothing (planted %s, restored %s)"
-               % (signal.Signals(sig).name, planted, open(kpath, "rb").read() == before))
+                child.wait()
+                exited = False
+            else:
+                exited = True
+            restored = open(kpath, "rb").read() == before
+            ok(planted and exited and restored and "T_SLOW" not in red_record(root),
+               "red-seen exits after %s, reverses its fault and records nothing (planted %s, exited %s, restored %s)"
+               % (signal.Signals(sig).name, planted, exited, restored))
             with open(kpath, "wb") as f:
                 f.write(before)
     finally:
