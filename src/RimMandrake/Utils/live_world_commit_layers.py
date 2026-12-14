@@ -23,8 +23,10 @@ Exit 0: PASS, no planet or global layer error. 1: FAIL, with the count and the l
 that already plays is one: its world may have been drawn).
 
     python3 src/RimMandrake/Utils/live_world_commit_layers.py --selftest
-Offline: the error reader counts the log's own lines of 2026-12-13 by layer, and counts no other error. Exit 0 or 1.
+Offline: the error reader counts the log's own lines of 2026-12-13 by layer and ignores other errors.
+Invalid viewing durations are refused before bridge setup. Exit 0 or 1.
 """
+import math
 import os
 import re
 import sys
@@ -62,7 +64,21 @@ def selftest():
     print(("PASS" if got == want else "FAIL") + " the reader counts the draw errors by layer and no other error: %s" % got)
     none = layer_errors(SEEN[3:])
     print(("PASS" if none == {} else "FAIL") + " a log with no draw error reads empty: %s" % none)
-    return 0 if got == want and none == {} else 1
+    from unittest.mock import patch
+
+    durations_ok = True
+    for seconds in ("0", "-1", "nan", "inf"):
+        # Invalid durations must be refused before even importing the bridge helpers.
+        with patch.dict(sys.modules, {"live_direct_sun_angle": None}):
+            try:
+                refused = main([seconds]) == 2
+            except ModuleNotFoundError as exc:
+                if exc.name != "live_direct_sun_angle":
+                    raise
+                refused = False
+        print(("PASS" if refused else "FAIL") + " refuses duration %s before bridge setup" % seconds)
+        durations_ok &= refused
+    return 0 if got == want and none == {} and durations_ok else 1
 
 
 def main(argv):
@@ -71,6 +87,9 @@ def main(argv):
     commit = "--no-commit" not in argv
     nums = [a for a in argv if not a.startswith("--")]
     seconds = float(nums[0]) if nums else 4.0
+    if not math.isfinite(seconds) or seconds <= 0:
+        print("COULD NOT LOOK: viewing duration must be finite and positive")
+        return 2
     import live_direct_sun_angle as A
     from northstar_driver.session import FastSession
     try:

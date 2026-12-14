@@ -812,14 +812,25 @@ namespace JawaBench.BridgeTools
                     {
                         // A dry run parses every present cell too, so it predicts the real run's
                         // badCells instead of promising a clean write (re-review R3).
-                        float dv; Hilliness dh;
+                        bool wouldWrite = bd != null;
                         foreach (var kvc in new[] { Tuple.Create("elev_m", elevS), Tuple.Create("temp_c", tempS), Tuple.Create("rain_mm", rainS),
                                                     Tuple.Create("swampiness", swS), Tuple.Create("pollution", poS) })
-                            if (kvc.Item2 != null && !F(kvc.Item2, out dv))
+                        {
+                            if (kvc.Item2 == null) continue;
+                            if (F(kvc.Item2, out _)) wouldWrite = true;
+                            else
                             { badCells++; if (errors.Count < 20) errors.Add("Row " + rows + ": unparseable " + kvc.Item1 + " '" + kvc.Item2 + "', would not be written"); }
-                        if (hiS != null && !TryHilliness(hiS, out dh))
-                        { badCells++; if (errors.Count < 20) errors.Add("Row " + rows + ": unparseable hilliness '" + hiS + "', would not be written"); }
-                        wouldApply++; continue;
+                        }
+                        if (hiS != null)
+                        {
+                            if (TryHilliness(hiS, out _)) wouldWrite = true;
+                            else
+                            { badCells++; if (errors.Count < 20) errors.Add("Row " + rows + ": unparseable hilliness '" + hiS + "', would not be written"); }
+                        }
+                        if (wouldWrite) wouldApply++;
+                        else
+                        { nothingWritten++; if (errors.Count < 20) errors.Add("Row " + rows + ": no field would be written"); }
+                        continue;
                     }
 
                     int fieldsWritten = 0;
