@@ -364,10 +364,12 @@ class RotationPlan(unittest.TestCase):
             dump=out/'DefDump/captures/new';(dump/'defs').mkdir(parents=True)
             (dump/'manifest.json').write_text('{}');(dump/'defs/ThingDef.json').write_text('{}')
             class Fake:
-                def __init__(self,tick=42,rot=1): self.tick,self.rot=tick,rot; self.calls=[]
+                def __init__(self, tick=42, rot=1, map_id=0):
+                    self.tick, self.rot, self.map_id = tick, rot, map_id
+                    self.calls = []
                 def call(self,tool,**kw):
                     self.calls.append(tool)
-                    if tool=='jawa/map_info':return {'mapId':0}
+                    if tool=='jawa/map_info':return {'mapId': self.map_id}
                     if tool=='rimworld/get_game_info':return {'ticksGame':self.tick}
                     if tool=='jawa/running_mods':return {'packageIds':['mod.a']}
                     if tool=='jawa/list_things':return {'things':[{'def':'M','id':'M1','x':2,'z':3,'rot':self.rot}]}
@@ -375,6 +377,8 @@ class RotationPlan(unittest.TestCase):
             with patch.object(R,'require_review_mods',side_effect=lambda r:r):
                 b=Fake();R.verify_resume(b,out,rec,sha,out/'saves',config)
                 self.assertFalse(any(t in b.calls for t in ('jawa/build_batch','jawa/rimdefdump_run','rimworld/load_game')))
+                with self.assertRaisesRegex(RuntimeError, 'resume is on another map'):
+                    R.verify_resume(Fake(map_id=1), out, rec, sha, out/'saves', config)
                 with self.assertRaisesRegex(RuntimeError,'tick'):R.verify_resume(Fake(tick=43),out,rec,sha,out/'saves',config)
                 with self.assertRaisesRegex(RuntimeError,'facing'):R.verify_resume(Fake(rot=2),out,rec,sha,out/'saves',config)
                 config.write_text('<ModsConfigData><activeMods><li>mod.b</li></activeMods></ModsConfigData>')
