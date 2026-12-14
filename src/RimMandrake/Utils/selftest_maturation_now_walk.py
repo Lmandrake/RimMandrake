@@ -101,10 +101,11 @@ def t_not_ready_is_not_his(M):
         m = sample(M, walk)
         for form, text in forms(M, m).items():
             check("2 %s: the %s form does not say the walk is his" % (label, form), not HIS.search(text),
-                  repr(HIS.search(text).group(0) if HIS.search(text) else "") + " in " + repr(text[:300]))
-        for form in ("where", "aria", "summary", "md", "phone", "card"):
-            check("2 %s: the %s form says not yet for you" % (label, form), bool(NOT_YET.search(forms(M, m)[form])),
-                  repr(forms(M, m)[form][:300]))
+                  repr(text[:300]))
+            check("2 %s: the %s form says the pipeline checks the walk first and it is not yet for you"
+                  % (label, form),
+                  bool(NOT_YET.search(text) and re.search(r"(?i)walk check|checks the walk first", text)),
+                  repr(text[:300]))
         check("2 %s: the Needs you cell says the pipeline checks the walk first" % label,
               "checks the walk first" in M.summary_rows({"mods": [m]})[0][5], repr(M.summary_rows({"mods": [m]})[0][5]))
 

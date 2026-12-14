@@ -2189,6 +2189,8 @@ def mod_row(m, y, row_h):
             for word, col in notes:
                 p.append(t_(tx, y + 44, word, 10, col, 700))
                 tx += len(word) * 6 + 6
+    if m["column"] == "8" and not walk_ready(m):
+        p.append(t_(COL_X0 + 6, y + (35 if short else 56), WALK_CHECK_WORDS, 10.5, DIM))
     if short:
         return "".join(p)
     line = "waits on: " + waits_text(m)
