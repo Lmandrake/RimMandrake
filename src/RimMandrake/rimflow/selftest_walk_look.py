@@ -1387,6 +1387,19 @@ def t_the_brief_names_run_four_base_game_looks():
           "brief must keep a mod's overlay that ends in a straight edge, and a misspelt caption, a fault")
 
 
+def t_the_brief_names_base_game_roofed_room_darkness():
+    """The judge's brief names base-game unlit roofed-room indoor darkness (uniformly darkened interior ending along
+    the walls) as ordinary RimWorld lighting, never a fault, while keeping hard-edged overlays over open ground a fault
+    (Pyrelands walk look arrival 4, stations 4 and 5)."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_base_game_roofed_room_darkness",
+          "walled, roofed room" in brief and "unlit interior" in brief and "ordinary rimworld indoor lighting" in brief,
+          "brief missing base-game walled roofed room indoor lighting line")
+    check("the_brief_still_faults_hard_edged_overlays_outside_walls",
+          "a line with a hard edge or a colour of its own is a thing, and judged as one" in brief,
+          "brief lost hard-edged overlay rule")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1402,7 +1415,8 @@ def main():
              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale,
              t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire,
              t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun,
-             t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks)
+             t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks,
+             t_the_brief_names_base_game_roofed_room_darkness)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:

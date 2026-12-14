@@ -64,33 +64,33 @@ namespace RimMandrake.Ignition
             u1 = (c1 / TileCells) - tile;
         }
 
-        /// <summary>The cover texture, RGBA bytes row by row, tileable: wind-drifted ash grey with multi-octave powdery
-        /// relief, soft dark cinders and pale flecks (smoothly blended, no hard 1-pixel noise); alpha 0.76 .. 1.0 so
-        /// even full cover lets subtle ground texture break up flat surfaces.</summary>
+        /// <summary>The cover texture, RGBA bytes row by row, tileable: wind-drifted granular ash powder with crisp
+        /// fine mineral grit, wind-scoured micro-ripples, dark cinders and pale ash flecks; alpha 0.90 .. 1.0 so
+        /// deep ash reads as solid fallen powder on the ground rather than translucent hazy fog.</summary>
         public static byte[] Pixels(int seed = 7)
         {
             int n = TexSize;
             var px = new byte[n * n * 4];
             var rnd = new Random(seed);
-            double[] oDrift = Lattice(rnd, 4), oLump1 = Lattice(rnd, 8), oLump2 = Lattice(rnd, 20);
-            double[] oFine = Lattice(rnd, 48), oGrit = Lattice(rnd, 96), oa = Lattice(rnd, 16);
+            double[] oDrift = Lattice(rnd, 6), oLump1 = Lattice(rnd, 14), oLump2 = Lattice(rnd, 32);
+            double[] oFine = Lattice(rnd, 64), oGrit = Lattice(rnd, 128), oa = Lattice(rnd, 32);
             for (int y = 0; y < n; y++)
                 for (int x = 0; x < n; x++)
                 {
                     double u = x / (double)n, v = y / (double)n;
                     double uvDiag = u + v;
                     if (uvDiag >= 1.0) uvDiag -= 1.0;
-                    double drift = Noise(oDrift, 4, u, uvDiag) - 0.5;
-                    double lump1 = Noise(oLump1, 8, u, v) - 0.5;
-                    double lump2 = Noise(oLump2, 20, u, v) - 0.5;
-                    double fine = Noise(oFine, 48, u, v);
-                    double grit = Noise(oGrit, 96, u, v);
-                    double relief = 0.30 * drift + 0.34 * lump1 + 0.20 * lump2 + 0.11 * (fine - 0.5) + 0.05 * (grit - 0.5);
-                    double g = Grey + 0.52 * relief;
-                    double cinder = SmoothStep(0.24, 0.0, fine) * SmoothStep(0.42, 0.0, grit);
-                    double fleck = SmoothStep(0.76, 1.0, fine) * SmoothStep(0.62, 1.0, grit);
-                    g += 0.14 * fleck - 0.20 * cinder;
-                    double a = 0.76 + 0.24 * Noise(oa, 16, u, v);
+                    double drift = Noise(oDrift, 6, u, uvDiag) - 0.5;
+                    double lump1 = Noise(oLump1, 14, u, v) - 0.5;
+                    double lump2 = Noise(oLump2, 32, u, v) - 0.5;
+                    double fine = Noise(oFine, 64, u, v);
+                    double grit = Noise(oGrit, 128, u, v);
+                    double relief = 0.16 * drift + 0.18 * lump1 + 0.22 * lump2 + 0.24 * (fine - 0.5) + 0.20 * (grit - 0.5);
+                    double g = Grey + 0.68 * relief;
+                    double cinder = SmoothStep(0.32, 0.0, fine) * SmoothStep(0.48, 0.0, grit);
+                    double fleck = SmoothStep(0.68, 1.0, fine) * SmoothStep(0.56, 1.0, grit);
+                    g += 0.22 * fleck - 0.28 * cinder;
+                    double a = 0.90 + 0.10 * Noise(oa, 32, u, v);
                     int k = (y * n + x) * 4;
                     px[k] = Byte(g + Warm);
                     px[k + 1] = Byte(g);

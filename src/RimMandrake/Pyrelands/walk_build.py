@@ -39,30 +39,27 @@ SAVE = "PYRELANDS_0.3.0_WALK"
 BIOME = "RM_Pyrelands"
 DEEP_ASH = "RM_FE_Ash_Deep"
 CHARRED_COLOR = "RM_FE_Charred"
-FRONT_WARM_TICKS = 570       # warms Station 1's fire front before Station 6's spark is lit
-SPARK_WARM_TICKS = 30        # Station 6's single spark renders cleanly (< 60-tick ember interval, 1 cell < 6-cell mark)
-ADVANCE_TICKS = FRONT_WARM_TICKS + SPARK_WARM_TICKS
+ASH_FLUSH_TICKS = 60         # 1 air step before fire starts so Ignition flushes SectionLayer_RMAshCover meshes
+FIRE_WARM_TICKS = 30         # both fire stations render cleanly (< 60-tick ember interval, no 8-col grid or smoke wall)
+ADVANCE_TICKS = ASH_FLUSH_TICKS + FIRE_WARM_TICKS
 LIGHT_ASH_DEPTH = 0.05       # CoverOpacity(0.05) ~= 0.38 (~34% tint) vs 0.75 deep ash (~90% tint)
 MIN_NATURAL_CHARRED_WALLS = 4
 
-# Organic staggered west-edge ignition cells for Station 1 (01_burn_front): avoids a uniform 2x16 stamped grid.
+# Organic gapped west-edge ignition line for Station 1 (01_burn_front): 12 varied fires along x=20..21 with natural
+# 1-cell gaps so the 30-tick warm-up shows a real west-edge fire line rather than a rigid checkerboard or wide block.
 BURN_FRONT_IGNITIONS = (
     (20, 20, 0.55),
     (21, 21, 0.90),
-    (20, 22, 1.15), (22, 22, 0.45),
-    (21, 23, 0.80),
-    (20, 24, 0.60),
-    (21, 25, 1.25), (22, 25, 0.50),
-    (20, 26, 0.95),
-    (21, 27, 0.70), (22, 27, 0.40),
-    (20, 28, 1.10),
-    (21, 29, 0.50),
-    (20, 30, 0.85), (22, 30, 0.55),
-    (21, 31, 1.20),
-    (20, 32, 0.65),
-    (21, 33, 0.95), (22, 33, 0.45),
-    (20, 34, 0.75),
-    (21, 35, 0.50),
+    (20, 22, 1.10),
+    (21, 24, 0.70),
+    (20, 25, 1.00),
+    (20, 26, 0.45),
+    (21, 28, 0.85),
+    (20, 29, 0.60),
+    (21, 30, 1.15),
+    (20, 32, 0.75),
+    (21, 33, 0.50),
+    (20, 35, 0.65),
 )
 
 PY = "src/RimMandrake/Pyrelands/"
@@ -110,9 +107,9 @@ STATIONS = [
         "key": "4",
         "name": "04_roofed_grass_START",
         "title": "roofed grass START",
-        "rect": [132, 23, 13, 9],
+        "rect": [129, 23, 16, 9],
         "sign_at": [135, 33],
-        "look": "fresh ember grass under a roof built just now (left); an open patch (right)",
+        "look": "fresh ember grass inside a roofed granite shelter built just now (left); an open patch (right)",
         "do": "run one day: the roofed patch wilts, then dies plant by plant",
         "decide": "does it read as grass wilting, then dead grass?",
         "inputs": [PY + "Source/Kernel/RM_RoofWitherKernel.cs", PY + "Defs/ThingDefs_Plants/DeadGrass.xml"],
@@ -122,9 +119,9 @@ STATIONS = [
         "sign_key": "4",
         "name": "04a_roofed_grass_AFTER",
         "title": "roofed grass AFTER",
-        "rect": [145, 23, 8, 9],
-        "sign_at": [149, 21],
-        "look": "the same roofed patch as a roof leaves it a day later: dead grass, which colonists can cut and which crumbles in about two days",
+        "rect": [146, 23, 9, 9],
+        "sign_at": [150, 21],
+        "look": "the same roofed granite shelter a day later: dead grass, which colonists can cut and which crumbles in about two days",
         "do": "",
         "decide": "does dead grass read as dead grass, not bare ground?",
         "inputs": [PY + "Source/Kernel/RM_RoofWitherKernel.cs", PY + "Defs/ThingDefs_Plants/DeadGrass.xml"],
@@ -171,7 +168,7 @@ CLEAR_RECTS = (
     (16, 16, 28, 24),   # 01_burn_front
     (56, 16, 28, 24),   # 02_creatures
     (96, 18, 20, 20),   # 03_scorch_fruit
-    (128, 18, 29, 18),  # 04_roofed_grass_START + 04a_roofed_grass_AFTER
+    (125, 19, 34, 17),  # 04_roofed_grass_START + 04a_roofed_grass_AFTER
     (16, 54, 24, 20),   # 05_charred_ruin
     (56, 52, 28, 24),   # 06_one_spark
     (96, 55, 29, 17),   # 07_grass_under_ash
@@ -181,9 +178,9 @@ CLEAR_RECTS = (
 PLANTED_RECTS = (
     (20, 20, 20, 16),   # 01_burn_front ember grass
     (104, 26, 4, 4),    # 03_scorch_fruit pods
-    (133, 25, 5, 5),    # 04_roofed_grass_START roofed patch
-    (140, 25, 5, 5),    # 04_roofed_grass_START open patch
-    (147, 25, 5, 5),    # 04a_roofed_grass_AFTER dead grass
+    (131, 25, 5, 5),    # 04_roofed_grass_START roofed patch (inside 7x7 shelter 130,24,7,7)
+    (139, 25, 5, 5),    # 04_roofed_grass_START open patch
+    (148, 25, 5, 5),    # 04a_roofed_grass_AFTER dead grass (inside 7x7 shelter 147,24,7,7)
     (60, 56, 20, 16),   # 06_one_spark ember grass
     (101, 61, 4, 6),    # 07_grass_under_ash no-ash grass
     (106, 61, 4, 6),    # 07_grass_under_ash light-ash grass
@@ -222,6 +219,20 @@ class Refused(Exception):
 
 def _rect_str(r):
     return "%d,%d,%d,%d" % (r[0], r[1], r[2], r[3])
+
+
+def _shelter_ops(x0, z0, w=7, h=7):
+    """Granite wall perimeter with south-centre Door enclosing a (w-2)x(h-2) roofed grass patch."""
+    door_x = x0 + w // 2
+    ops = []
+    for dx in range(w):
+        cx = x0 + dx
+        ops.append(("Door" if cx == door_x else "Wall") + ":%d,%d" % (cx, z0))
+        ops.append("Wall:%d,%d" % (cx, z0 + h - 1))
+    for dz in range(1, h - 1):
+        ops.append("Wall:%d,%d" % (x0, z0 + dz))
+        ops.append("Wall:%d,%d" % (x0 + w - 1, z0 + dz))
+    return ";".join(ops)
 
 
 def _ruin_wall_cells(rect):
@@ -335,20 +346,21 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
     def plants(ops):
         _call(session, "jawa/set_plants", ops=ops, growth=1.0)
 
-    # Station 1: burn front (20, 20, 20, 16) -> organic staggered west-edge fire line
+    # Station 1: standing grass field (20, 20, 20, 16); its organic west-edge fire line is lit AFTER ASH_FLUSH_TICKS
+    # alongside Station 6's single spark so the 30-tick warm-up stays a clean west-edge line (no 8-col grid or smoke wall).
     plants("RM_FE_Plant_EmberGrass:20,20,20,16")
-    front_started = 0
-    for fx, fz, fsize in BURN_FRONT_IGNITIONS:
-        front_started += int(_call(session, "jawa/map_fire", action="start",
-                                   rect="%d,%d,1,1" % (fx, fz), fireSize=fsize).get("firesStarted") or 0)
-    rec["front"] = front_started
 
     # Station 3: scorch-fruit (100, 22, 12, 12) -> 4x4 pods centred at (104, 26)
     plants("RM_FE_Plant_ScorchFruit:104,26,4,4")
 
-    # Station 4 & 4a: roofed grass START (132, 23, 13, 9) and AFTER (145, 23, 8, 9)
-    plants("RM_FE_Plant_EmberGrass:133,25,5,5;RM_FE_Plant_EmberGrass:140,25,5,5;RM_FE_DeadGrass:147,25,5,5")
-    _call(session, "jawa/set_roof_batch", ops="RoofConstructed:133,25,5,5;RoofConstructed:147,25,5,5")
+    # Station 4 & 4a: roofed grass START (129, 23, 16, 9) and AFTER (146, 23, 9, 9).
+    # Each 5x5 roofed grass patch sits inside a real 7x7 granite shelter (with south Door and 7x7 RoofConstructed)
+    # so the roof cannot collapse on unpause, roof darkening stops cleanly at the walls instead of floating over bare
+    # ground, and zero overhanging grass blades stick out past the roof edge.
+    _call(session, "jawa/spawn_batch", ops=_shelter_ops(130, 24, 7, 7) + ";" + _shelter_ops(147, 24, 7, 7),
+          stuff="BlocksGranite")
+    plants("RM_FE_Plant_EmberGrass:131,25,5,5;RM_FE_Plant_EmberGrass:139,25,5,5;RM_FE_DeadGrass:148,25,5,5")
+    _call(session, "jawa/set_roof_batch", ops="RoofConstructed:130,24,7,7;RoofConstructed:147,24,7,7")
 
     # Station 5: charred ruin (20, 58, 16, 12) -> broken granite ruin walls painted RM_FE_Charred + feathered Ignition ash drifts
     ruin_cells = _ruin_wall_cells([20, 58, 16, 12])
@@ -373,21 +385,33 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
     # Station 6: standing grass field (60, 56, 20, 16); the single spark is lit AFTER Station 1's warm-up below.
     plants("RM_FE_Plant_EmberGrass:60,56,20,16")
 
-    # Station 7: grass under ash (100, 59, 21, 9) -> four 4x6 patches (0, 0.05, 0.75 with grass; 0.75 bare)
+    # Station 7: grass under ash (100, 59, 21, 9) -> four 4x6 patches (0, 0.05, 0.75 with grass; 0.75 bare).
+    # Bare deep-ash patch uses feathered multi-tier drifts on its open east/north/south edges (never entering the 1-cell
+    # bare gap x=115) so it reads as fallen ash drifted on the ground rather than a flat straight-edged box.
     plants("RM_FE_Plant_EmberGrass:101,61,4,6;RM_FE_Plant_EmberGrass:106,61,4,6;RM_FE_Plant_EmberGrass:111,61,4,6")
     plants("CLEAR:116,61,4,6")
     rec["ash"] = [
         _lay_ash(session, "106,61,4,6", LIGHT_ASH_DEPTH),
         _lay_ash(session, "111,61,4,6", 0.75),
-        _lay_ash(session, "116,61,4,6", 0.75),
+        _lay_ash(session, "117,60,3,8", 0.14),
+        _lay_ash(session, "116,61,5,6", 0.14),
+        _lay_ash(session, "116,61,4,6", 0.35),
+        _lay_ash(session, "117,61,3,5", 0.75),
+        _lay_ash(session, "116,62,4,4", 0.75),
     ]
 
-    # Split warm-up: warm Station 1's front for 570 ticks, then light Station 6's single spark and run 30 ticks so
-    # Station 1 reaches 600 ticks while Station 6 stays one small spark (no 12-cell grid, no airborne ember, no mark).
-    rec["advance_front"] = (_call(session, "jawa/safe_advance", ticks=FRONT_WARM_TICKS) or {}).get("message")
+    # Split warm-up: first run ASH_FLUSH_TICKS (1 air step) so Ignition flushes SectionLayer_RMAshCover meshes, then
+    # light BOTH Station 1's organic west-edge fire line AND Station 6's single spark and warm for FIRE_WARM_TICKS (30)
+    # so both render cleanly with no 8-column stamped grid, no airborne ember spam, and no north-south smoke wall.
+    rec["advance_ash"] = (_call(session, "jawa/safe_advance", ticks=ASH_FLUSH_TICKS) or {}).get("message")
     _call(session, "rimworld/set_time_speed", speed=0)
+    front_started = 0
+    for fx, fz, fsize in BURN_FRONT_IGNITIONS:
+        front_started += int(_call(session, "jawa/map_fire", action="start",
+                                   rect="%d,%d,1,1" % (fx, fz), fireSize=fsize).get("firesStarted") or 0)
+    rec["front"] = front_started
     rec["spark"] = _call(session, "jawa/map_fire", action="start", rect="61,64,1,1", fireSize=0.25).get("firesStarted")
-    rec["advance"] = (_call(session, "jawa/safe_advance", ticks=SPARK_WARM_TICKS) or {}).get("message")
+    rec["advance"] = (_call(session, "jawa/safe_advance", ticks=FIRE_WARM_TICKS) or {}).get("message")
     _call(session, "rimworld/set_time_speed", speed=0)
     _call(session, "rimworld/pause_game", pause=True)
 

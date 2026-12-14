@@ -1,0 +1,47 @@
+{
+  "judge_model": "subagent:603a52a7-475f-4bd6-bc35-c866e65a0f4d",
+  "brief": "design/RimMandrake/art_judge_brief.md@c60f20e38e",
+  "subject": "RM_Ashwallow",
+  "verdicts": [
+    {
+      "picture": "5cb8008412a1",
+      "target": "Ashwallow_south.png",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/C1/C2/D2/D3/D4/E4 pass: preserves live ash-grey cracked carapace, spade snout, eyes, teeth, and no-outline painterly style while completing the flat-cropped bottom edge into a rounded lower jaw (y=190) and two grounded 4-toed digging forefeet (y=192..193) with arched clearance (max flat run 4px vs 44px), 0 bright edge halo pixels on dark ash."
+    },
+    {
+      "picture": "b27dec59f154",
+      "target": "Ashwallow_east.png",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/C1/C2/D2/D3/D4/E4 pass: preserves live side profile, cracked plates, snout, teeth, and no-outline painterly style while replacing the straight horizontal belly/foot cut with grounded hind and fore digging paws (y=192..193), arched underbelly (y=182), and curved throat to snout (max flat run 6px vs 46px), 0 bright edge halo pixels on dark ash."
+    },
+    {
+      "picture": "08b3213c3811",
+      "target": "Ashwallow_north.png",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/C1/C2/D2/D3/D4/E4 pass: closed rear view matching south/east palette and plate brushwork, replacing the flattened bottom with two grounded rounded hind feet (y=192..193) and an 11px central arch (y=182), identical 116px height and y=193 groundline to south, 0 bright edge halo pixels on dark ash."
+    }
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_FOUR",
+    "family": "art_judge_brief",
+    "sha": "5cb8008412a1,b27dec59f154,08b3213c3811",
+    "passed": [
+      {"clause": "B1", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "B1a", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "B2", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "B3", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "C1", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "C2", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "D2", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "D3", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "D4", "evidence": ["Ashwallow_south.png", "Ashwallow_east.png", "Ashwallow_north.png"]},
+      {"clause": "E4", "evidence": ["src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_Ashwallow.xml"]}
+    ],
+    "refusals": []
+  },
+  "proposals": []
+}

@@ -63,7 +63,7 @@
     "RM_FurnaceBeast",
     "RM_Ashwallow"
    ],
-   "look": "Six wild ullai (pale cream bodies with contrasting black lower legs), one furnace-beast, and two ashwallows standing on open deep ash. By the owner's pick of 2026-11-23, only the ullai carry a medium black outline; the furnace-beast and the ashwallows have no outline (the house style).",
+   "look": "Six wild ullai (slender long-necked grazers with ash-grey/soot-cream bodies warmed to sandy tan by Pyrelands' amber sky and contrasting black lower legs), one furnace-beast (large stone-plated quadruped with glowing ember seams), and two ashwallows (low-slung scaly burrowers) standing on open deep ash. By the owner's pick of 2026-11-23, only the ullai carry a medium black outline; the furnace-beast and the ashwallows have no outline (the house style).",
    "test_now": "Look while paused (once unpaused they wander): confirm all three Pyrelands creature kinds read cleanly on deep ash."
   },
   {
@@ -88,9 +88,9 @@
    "number": 4,
    "name": "04_roofed_grass_START",
    "rect": [
-    132,
+    129,
     23,
-    13,
+    16,
     9
    ],
    "label_at": [
@@ -103,16 +103,16 @@
    "holds": [
     "RM_FE_Plant_EmberGrass"
    ],
-   "look": "A 5x5 patch of fresh ember grass under a constructed roof (left) beside an unroofed 5x5 control patch (right) on deep ash.",
+   "look": "A 5x5 patch of fresh ember grass inside a roofed granite shelter (left) beside an unroofed 5x5 control patch (right) on deep ash.",
    "test_now": "Run one in-game day: the roofed patch wilts and dies plant by plant into dead grass while the open patch stays healthy."
   },
   {
    "number": 5,
    "name": "04a_roofed_grass_AFTER",
    "rect": [
-    145,
+    146,
     23,
-    8,
+    9,
     9
    ],
    "label_at": [
@@ -125,7 +125,7 @@
    "holds": [
     "RM_FE_DeadGrass"
    ],
-   "look": "A 5x5 patch of dead grass under a constructed roof, showing how the roofed patch of station 4 looks a day later.",
+   "look": "A 5x5 patch of dead grass inside a roofed granite shelter, showing how the roofed patch of station 4 looks a day later.",
    "test_now": "Compare with station 4 START: confirm dead grass reads clearly as dead grass under the roof rather than bare ash."
   },
   {

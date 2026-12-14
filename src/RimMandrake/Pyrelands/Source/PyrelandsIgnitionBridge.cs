@@ -218,6 +218,16 @@ namespace RimMandrake.Pyrelands
             {
                 kernel.RebuildCells(ign.ashDepth);
             }
+            if (n > 0 && m.mapDrawer != null)
+            {
+                foreach (IntVec3 c in m.AllCells)
+                {
+                    if (c.GetPlant(m) != null)
+                    {
+                        m.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
+                    }
+                }
+            }
             return n;
         }
 
@@ -239,6 +249,10 @@ namespace RimMandrake.Pyrelands
                 {
                     ign.ashDepth[idx] = depth;
                     changed = true;
+                    if (m.mapDrawer != null && c.GetPlant(m) != null)
+                    {
+                        m.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
+                    }
                 }
                 if (ign.ashDepth[idx] >= depth - RM_FireEcoKernel.AshDepthEpsilon) n++;
             }

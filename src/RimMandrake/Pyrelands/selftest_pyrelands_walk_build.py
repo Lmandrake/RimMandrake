@@ -58,6 +58,8 @@ class FakeBridge:
         self.ethereal_destroys = []
         self.pawns_spawned_at = []
         self.pawn_rotations = []
+        self.spawn_batches = []
+        self.roof_batches = []
         self.saved = []
 
     def call(self, tool, **kw):
@@ -99,6 +101,12 @@ class FakeBridge:
         if tool == "jawa/set_pawn_rotation":
             self.pawn_rotations.append(dict(kw))
             return {"success": True, "applied": 1}
+        if tool == "jawa/set_roof_batch":
+            self.roof_batches.append((idx, str(kw.get("ops") or "")))
+            return {"success": True}
+        if tool == "jawa/spawn_batch":
+            self.spawn_batches.append((idx, str(kw.get("ops") or ""), str(kw.get("stuff") or "")))
+            return {"success": True}
         if tool == "jawa/paint_building":
             cells = [c for c in str(kw.get("cells") or "").split(";") if c]
             if not self.paint_ok:
@@ -203,26 +211,32 @@ def t_walk_build_stages_all_stations_untuned_on_fake_bridge():
         check("walk_build_json_written_in_out", os.path.isfile(os.path.join(d, "walk_build.json")), d)
         check("no_hardcoded_claudework_path", "ClaudeWork" not in json.dumps(rec), str(rec)[:200])
 
-        # Walk-look fixes (RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_TWO):
-        # 1. Station 1 burn front is staggered/ragged, not a uniform 2x16 stamped grid.
+        # Walk-look fixes (RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_TWO & RUN_FOUR):
+        # 1. Station 1 burn front is an organic, gapped west-edge line (x in 20..21, <= 14 ignitions, not a wide block
+        #    or uniform checkerboard) lit AFTER the 60-tick ash flush and warmed <= 45 ticks (same 30-tick tail as
+        #    Station 6's spark, so it never spreads into an 8-column stamped grid or a flat north-south smoke wall).
         front_starts = [(i, tuple(int(v) for v in r.split(",")), sz)
                         for i, r, sz in fb.fire_starts if r.startswith(("20,", "21,", "22,", "23,"))]
         front_xs = {r[0] for _, r, _ in front_starts}
+        front_zs = {r[1] for _, r, _ in front_starts}
         front_sizes = {round(sz, 2) for _, _, sz in front_starts}
-        check("burn_front_is_ragged_not_uniform_grid",
-              len(front_starts) >= 10 and not any(r[2] > 1 or r[3] > 1 for _, r, _ in front_starts)
-              and len(front_xs) >= 3 and len(front_sizes) >= 3,
-              "n=%d xs=%s sizes=%s" % (len(front_starts), sorted(front_xs), sorted(front_sizes)))
+        check("burn_front_is_organic_west_edge_line_with_gaps",
+              10 <= len(front_starts) <= 14
+              and not any(r[2] > 1 or r[3] > 1 for _, r, _ in front_starts)
+              and front_xs <= {20, 21} and len(front_xs) == 2
+              and len(front_zs) < 16 and len(front_sizes) >= 4,
+              "n=%d xs=%s zs=%d sizes=%s" % (len(front_starts), sorted(front_xs), len(front_zs), sorted(front_sizes)))
 
-        # 2. Station 6 single spark is lit AFTER Station 1's long warm-up and warmed <= 45 ticks
-        #    (< EmissionIntervalTicks=60 so no airborne ember, 1 cell < LargeFireCells=6 so no FireStartMark).
+        # 2. Both Station 1's west-edge line and Station 6's single spark are lit AFTER the >= 60-tick ash flush
+        #    and warmed <= 45 ticks (< EmissionIntervalTicks=60 so no airborne ember, no 8-column grid, no smoke wall).
         spark_starts = [(i, r, sz) for i, r, sz in fb.fire_starts if r == "61,64,1,1"]
-        check("one_spark_lit_after_front_warmup_with_short_tail",
+        check("both_fire_stations_warmed_briefly_after_ash_flush",
               len(spark_starts) == 1 and len(fb.advances) == 2
-              and fb.advances[0][1] >= 500
+              and fb.advances[0][1] >= 60
+              and all(fb.advances[0][0] < fi < fb.advances[1][0] for fi, _, _ in front_starts)
               and fb.advances[0][0] < spark_starts[0][0] < fb.advances[1][0]
               and 15 <= fb.advances[1][1] <= 45,
-              "advances=%s spark=%s" % (fb.advances, spark_starts))
+              "advances=%s front_idx=%s spark=%s" % (fb.advances, [fi for fi, _, _ in front_starts[:2]], spark_starts))
 
         # 3. Any RM_FireStartMark (Ethereal) in fire stations is cleared after warm-up.
         last_adv = fb.advances[-1][0] if fb.advances else -1
@@ -230,32 +244,69 @@ def t_walk_build_stages_all_stations_untuned_on_fake_bridge():
               any(i > last_adv and "16,16,28,24" in r and "56,52,28,24" in r for i, r in fb.ethereal_destroys),
               "last_adv=%s destroys=%s" % (last_adv, fb.ethereal_destroys))
 
-        # 4. Station 7 light ash (106,61,4,6) is visibly lighter than deep ash (depth <= 0.08 vs 0.75).
+        # 4. Station 7 light ash (106,61,4,6) is visibly lighter than deep ash (depth <= 0.08 vs 0.75), and the bare
+        #    deep-ash patch uses feathered multi-tier drifts rather than one flat stamped 116,61,4,6|0.75 fog box,
+        #    while keeping the 1-cell bare gap x=115 completely clear of ash.
         light_ash = [float(a.split("|")[1]) for _, a in fb.laid_ash if a.startswith("106,61,4,6|")]
         deep_ash = [float(a.split("|")[1]) for _, a in fb.laid_ash if a.startswith("111,61,4,6|")]
+        bare_ash_calls = [a for _, a in fb.laid_ash if a.startswith(("116,", "117,", "118,", "119,", "120,"))]
+        bare_depths = {round(float(a.split("|")[1]), 2) for a in bare_ash_calls}
+        bare_hits_gap = any(
+            int(a.split("|")[0].split(",")[0]) <= 115
+            < int(a.split("|")[0].split(",")[0]) + int(a.split("|")[0].split(",")[2])
+            for a in bare_ash_calls
+        )
         check("station7_light_ash_distinct_from_deep_ash",
               len(light_ash) == 1 and len(deep_ash) == 1 and 0.03 <= light_ash[0] <= 0.08 and deep_ash[0] >= 0.70,
               "light=%s deep=%s" % (light_ash, deep_ash))
+        check("station7_bare_deep_ash_is_feathered_not_flat_box",
+              len(bare_ash_calls) >= 3 and len(bare_depths) >= 2 and "116,61,4,6|0.75" not in bare_ash_calls
+              and not bare_hits_gap,
+              "bare_ash=%s" % bare_ash_calls)
 
         # 5. Post-advance bare-margin & gap plant sweep clears wild sprouts without touching planted patches.
         post_clears = [r for i, r in fb.plant_clears if i > last_adv]
         def _covered(x, z):
             return any(rx <= x < rx + rw and rz <= z < rz + rh for rx, rz, rw, rh in post_clears)
         check("post_advance_clears_bare_gaps_and_margins",
-              _covered(108, 59) and _covered(117, 63) and _covered(105, 63) and _covered(65, 25) and _covered(139, 27),
+              _covered(108, 59) and _covered(117, 63) and _covered(105, 63) and _covered(65, 25) and _covered(138, 27),
               "post_clears=%d" % len(post_clears))
         check("post_advance_preserves_planted_patches",
-              not _covered(25, 25) and not _covered(105, 27) and not _covered(135, 27)
-              and not _covered(142, 27) and not _covered(149, 27) and not _covered(70, 64)
+              not _covered(25, 25) and not _covered(105, 27) and not _covered(133, 27)
+              and not _covered(141, 27) and not _covered(150, 27) and not _covered(70, 64)
               and not _covered(102, 63) and not _covered(107, 63) and not _covered(112, 63),
               "planted cell was cleared by post_clears")
 
-        # 6. Station 6 & 7 LOOK descriptions match actual staging parameters.
+        # 6. Station 4 & 4a roofed patches sit inside walled 7x7 granite shelters (with Door + 7x7 RoofConstructed
+        #    covering the walls so zero overhanging grass blades stick out of roof shading), and Station 4's open
+        #    grass sits >= 2 cells clear of Station 4a's rect so no orange grass bleeds into 4a's padded shot.
+        roof_ops = ";".join(op for _, op in fb.roof_batches)
+        spawn_ops = ";".join(op for _, op, _ in fb.spawn_batches)
+        check("station4_and_4a_roofed_patches_sit_inside_walled_7x7_shelters",
+              "RoofConstructed:130,24,7,7" in roof_ops and "RoofConstructed:147,24,7,7" in roof_ops
+              and "Wall:130,24" in spawn_ops and "Door:133,24" in spawn_ops
+              and "Wall:147,24" in spawn_ops and "Door:150,24" in spawn_ops,
+              "roof=%r" % roof_ops)
+
+        # 7. Station 2, 4, 4a, 6, 7 LOOK descriptions match actual staging parameters & owner-kept art under amber sky.
         cfg = WS.load_config("Pyrelands", root=REPO)
+        st2_cfg = next(s for s in cfg["stations"] if s["name"] == "02_creatures")
+        st4_cfg = next(s for s in cfg["stations"] if s["name"] == "04_roofed_grass_START")
+        st4a_cfg = next(s for s in cfg["stations"] if s["name"] == "04a_roofed_grass_AFTER")
         st6_cfg = next(s for s in cfg["stations"] if s["name"] == "06_one_spark")
         st7_cfg = next(s for s in cfg["stations"] if s["name"] == "07_grass_under_ash")
         st6_wb = next(s for s in WB.STATIONS if s["name"] == "06_one_spark")
         st7_wb = next(s for s in WB.STATIONS if s["name"] == "07_grass_under_ash")
+        check("station2_look_matches_ullai_under_amber_sky",
+              "pale cream" not in st2_cfg["look"].lower() and "amber" in st2_cfg["look"].lower()
+              and "tan" in st2_cfg["look"].lower(),
+              "look=%r" % st2_cfg["look"])
+        check("station4_and_4a_look_name_roofed_shelter",
+              "shelter" in st4_cfg["look"].lower() and "shelter" in st4a_cfg["look"].lower(),
+              "st4=%r st4a=%r" % (st4_cfg["look"], st4a_cfg["look"]))
+        check("station4a_rect_keeps_two_bare_cells_from_station4_open_grass",
+              st4a_cfg["rect"][0] >= 146,
+              "st4a_rect=%r" % (st4a_cfg["rect"],))
         check("station6_look_reflects_short_spark_warmup",
               "600 ticks" not in st6_cfg["look"] and "600 ticks" not in st6_wb["look"],
               "cfg=%r wb=%r" % (st6_cfg["look"], st6_wb["look"]))

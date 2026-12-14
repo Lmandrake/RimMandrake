@@ -53,6 +53,14 @@ def t_ashwallow_bottom_contour():
             frac <= 0.30,
             f"max_flat_run={best}/{len(ys)} ({frac:.3f}) > 0.30 at ymax={ymax}",
         )
+        # Pyrelands walk_look arrival 4, station 2: a 1-2px alpha trim still reads as a straight horizontal crop
+        # when >= 70% of the creature's width sits within 4px of ymax; feet/chin must form a real organic contour.
+        flat_band = float(np.mean(ys >= ymax - 4))
+        check(
+            f"ashwallow_{facing}_organic_bottom_relief",
+            flat_band <= 0.60,
+            f"within_4px_of_ymax={flat_band:.3f} (want <= 0.60) at ymax={ymax}",
+        )
     truth = fsl.truth(files, "elevation", "quadruped")
     check("ashwallow_facing_scale_lint_ok", truth.get("verdict") == "ok", str(truth))
 
@@ -162,8 +170,65 @@ def t_scorch_fruit_clean_pods_no_mound():
     )
 
 
+def t_deep_ash_dusted_grass_look():
+    """Pyrelands walk_look arrival 4, station 8: grass under deep fallen ash (>= 0.35) renders its baked _AshDusted look
+    (lower base submerged in ash, upper blades dusted grey with warm ember tips still readable), reading Ignition's single store."""
+    r = subprocess.run(
+        [sys.executable, os.path.join(HERE, "ash_dusted_look_gen.py"), "--check"],
+        capture_output=True, text=True, cwd=REPO,
+    )
+    check("ember_grass_ash_dusted_gen_up_to_date", r.returncode == 0, (r.stdout + r.stderr).strip())
+
+    clean_dir = os.path.join(TEX, "Things", "Plant", "RM_FE_EmberGrass")
+    dust_dir = os.path.join(TEX, "Things", "Plant", "RM_FE_EmberGrass_AshDusted")
+    for suffix in ("A", "B", "C"):
+        c_path = os.path.join(clean_dir, f"RM_FE_EmberGrass{suffix}.png")
+        d_path = os.path.join(dust_dir, f"RM_FE_EmberGrass{suffix}_AshDusted.png")
+        check(f"ember_grass_{suffix}_ash_dusted_exists", os.path.isfile(d_path), d_path)
+        if not (os.path.isfile(c_path) and os.path.isfile(d_path)):
+            continue
+        c_arr = np.array(Image.open(c_path).convert("RGBA"), dtype=np.float32)
+        d_arr = np.array(Image.open(d_path).convert("RGBA"), dtype=np.float32)
+        c_fg = c_arr[..., 3] > 128
+        d_fg = d_arr[..., 3] > 128
+        c_ybot = int(np.where(c_fg.any(axis=1))[0][-1])
+        d_ybot = int(np.where(d_fg.any(axis=1))[0][-1])
+        # Lower clump buried under deep ash so the ash blanket shows generously around emerging stems.
+        check(
+            f"ember_grass_{suffix}_ash_dusted_base_submerged",
+            d_ybot <= c_ybot - 45,
+            f"dusted ybot={d_ybot} vs clean ybot={c_ybot}",
+        )
+        # Visibly less orange saturation / more ash-grey than fresh clean grass, while retaining warm tips.
+        c_warm = float(np.mean(c_arr[c_fg, 0] - c_arr[c_fg, 2]))
+        d_warm = float(np.mean(d_arr[d_fg, 0] - d_arr[d_fg, 2]))
+        check(
+            f"ember_grass_{suffix}_ash_dusted_visibly_frosted_yet_legible",
+            10.0 <= d_warm <= c_warm * 0.65,
+            f"dusted warmth={d_warm:.1f} vs clean={c_warm:.1f}",
+        )
+
+    comp_cs = open(os.path.join(HERE, "Source", "CompWithersUnderRoof.cs"), encoding="utf-8").read()
+    staged_cs = open(os.path.join(HERE, "Source", "PlantGrowthStages.cs"), encoding="utf-8").read()
+    bridge_cs = open(os.path.join(HERE, "Source", "PyrelandsIgnitionBridge.cs"), encoding="utf-8").read()
+    check(
+        "deep_ash_plant_look_wired_via_ignition_single_store",
+        "class RM_DeepAshPlantLook" in comp_cs
+        and "PyrelandsIgnitionBridge.AshDepthAt" in comp_cs
+        and "RM_DeepAshPlantLook.Apply" in comp_cs
+        and "RM_DeepAshPlantLook.Apply" in staged_cs
+        and "MapMeshFlagDefOf.Things" in bridge_cs,
+        "RM_DeepAshPlantLook not wired across CompWithersUnderRoof.cs, PlantGrowthStages.cs, and PyrelandsIgnitionBridge.cs",
+    )
+
+
 def main():
-    for fn in (t_ashwallow_bottom_contour, t_ember_grass_cohesion_and_wither, t_scorch_fruit_clean_pods_no_mound):
+    for fn in (
+        t_ashwallow_bottom_contour,
+        t_ember_grass_cohesion_and_wither,
+        t_scorch_fruit_clean_pods_no_mound,
+        t_deep_ash_dusted_grass_look,
+    ):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

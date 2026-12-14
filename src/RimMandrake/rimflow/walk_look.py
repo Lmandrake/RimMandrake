@@ -257,7 +257,8 @@ a soft orange glow, the same on every burning cell, and a larger fire as a talle
 that is ordinary RimWorld art and never a fault; how many fires burn and where is judged by the LOOK line, and a ring,
 caption or mark drawn on a fire is a thing, judged as one. A soft darker band on the ground under an overhead wire, span or
 roof, along its line, that the ground texture shows through, is that thing's shadow; a line with a hard edge or a
-colour of its own is a thing, and judged as one. Under a low sun a building's shadow reaches far, so its edge can cross
+colour of its own is a thing, and judged as one. Inside a walled, roofed room, the base game darkens the unlit interior
+uniformly to the walls with a straight edge along the walls: that is ordinary RimWorld indoor lighting, never a fault. Under a low sun a building's shadow reaches far, so its edge can cross
 a picture whose building is out of the picture: a straight upright or slanting step where the ground turns darker or
 lighter, with the ground's grain and specks running on unchanged across it, is that shadow and never a fault. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same

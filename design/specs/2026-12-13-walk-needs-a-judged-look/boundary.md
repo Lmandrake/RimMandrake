@@ -155,6 +155,10 @@ and the READY decision with a fake judge process and real small capture pictures
   translucent sun shadows (with stepped corners where walls meet or break) as ordinary RimWorld rendering, never a
   fault. Evidence: Pyrelands look arrival 3 (2026-12-14, station 5, tile `t05_x24_z61.png`) flagged unmodified vanilla
   granite Wall sun shadows as "hard-edged grey boxes on the ash" (`RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_THREE`).
+- **the-brief-names-base-game-roofed-room-darkness.** The judge's brief names base-game unlit roofed-room indoor
+  darkness (an unlit interior darkened uniformly to the walls with a straight edge along the walls) as ordinary RimWorld
+  indoor lighting, never a fault, while keeping hard-edged overlays over open ground a fault. Evidence: Pyrelands look
+  arrival 4 (2026-12-14, stations 4 and 5) faulted vanilla `RoofConstructed` lighting edges (`RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_FOUR`).
 - **the-brief-names-base-game-upright-draws-and-low-sun.** The judge's brief names five base-game draws as never a
   fault: a pawn's long slanting shadow under a low sun; a colonist drawn with no legs, so a railing across the bottom of
   the body covers the legs; height drawn toward the top of the picture, so an upright post, tower, frame or lifted gate

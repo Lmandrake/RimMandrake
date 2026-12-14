@@ -164,6 +164,29 @@ namespace RimMandrake.Ignition
             if (ashHidesPlant[grass])
                 throw new Exception("Grass must show again when the ash falls under its show-through depth.");
 
+            // Tall grass (hideAtSnowOrSandDepth 0.80, like Pyrelands EmberGrass) stays visible at BuryDepth (0.35..0.75),
+            // and crossing BuryDepth must mark Things dirty once so ash-dusted plant graphics update during live ash falls.
+            int tallGrass = Idx(4, 2);
+            map.Plants[(4, 2)] = new Plant { Growth = 1f };
+            map.Plants[(4, 2)].def.hideAtSnowOrSandDepth = 0.8f;
+            ashDepth[tallGrass] = 0.05f;
+            ShowAirStep(10);
+            FlushAshCover();
+            map.mapDrawer.Dirty.Clear();
+            ashDepth[tallGrass] = 0.75f;
+            ShowAirStep(11);
+            FlushAshCover();
+            if (ashHidesPlant[tallGrass] || !map.mapDrawer.Dirty.Contains((4, 2)))
+                throw new Exception("Tall grass crossing BuryDepth (0.75 < 0.80 hide) must stay unhidden and mark Things dirty for its ash-dusted look.");
+            map.mapDrawer.Dirty.Clear();
+            ashDepth[tallGrass] = 0f;
+            ShowAirStep(12);
+            FlushAshCover();
+            if (!map.mapDrawer.Dirty.Contains((4, 2)))
+                throw new Exception("Tall grass dropping back below BuryDepth must mark Things dirty so its clean look returns.");
+            map.mapDrawer.Dirty.Clear();
+            map.mapDrawer.CoverDirty.Clear();
+
             // ash that goes takes its filth, unless soot shows there
             ashDepth[sooted] = 0.2f;
             ShowAirStep(4);

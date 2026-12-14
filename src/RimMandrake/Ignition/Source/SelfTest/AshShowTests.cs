@@ -130,7 +130,22 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 double std = Math.Sqrt(sq / (n * n));
                 TestRunner.AssertTrue(std >= 0.04, $"the cover texture carries visible powdery relief (std {std:F3}, want >= 0.04)");
-                TestRunner.AssertTrue(minA >= 0.75, $"the cover texture is cover everywhere (least alpha {minA:F2})");
+                // Granular ash vs hazy fog (Pyrelands walk_look arrival 4, station 8): local high-frequency grit detail
+                // (pixel contrast against its 4-pixel-away neighbours) must be crisp, and base alpha solid enough not to
+                // look like translucent cloud/fog over bare dark soil.
+                double hfSum = 0;
+                for (int y = 0; y < n; y++)
+                    for (int x = 0; x < n; x++)
+                    {
+                        double g0 = px[(y * n + x) * 4 + 1] / 255.0;
+                        double gx = px[(y * n + ((x + 3) % n)) * 4 + 1] / 255.0;
+                        double gy = px[(((y + 3) % n) * n + x) * 4 + 1] / 255.0;
+                        hfSum += 0.5 * (Math.Abs(g0 - gx) + Math.Abs(g0 - gy));
+                    }
+                double hfContrast = hfSum / (n * n);
+                TestRunner.AssertTrue(hfContrast >= 0.032,
+                    $"the cover texture carries crisp granular powder grit, not cloudy fog (3px local contrast {hfContrast:F4}, want >= 0.032)");
+                TestRunner.AssertTrue(minA >= 0.86, $"the cover texture is solid fallen ash, not translucent fog (least alpha {minA:F2}, want >= 0.86)");
                 RM_AshCoverLook.SubQuadUV(116.0, 116.5, out double u0, out double u1);
                 TestRunner.AssertTrue(u0 >= 0.0 && u0 < u1 && u1 <= 1.0,
                     $"SubQuadUV stays inside [0, 1] at far world coords (1.7 Map/Transparent clamps UVs past 1): [{u0:F4}, {u1:F4}]");
