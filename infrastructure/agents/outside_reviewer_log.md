@@ -14173,3 +14173,12 @@ Outcome: CLEAN
 - what: Read `selftest_run_alive.py` whole beside `design/specs/2026-11-23-run-alive/boundary.md` and `run_alive.py`. Verified `boundary_check.py` (24 of 24), `code_review_status.py check run_alive.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_run_alive.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS 152/152). Confirmed `NEVER_RAN_AGE_S` early-end checks match `run_alive.py:771` and write nothing outside `TMP`. Noted the stale `On NO SIGN OF WORK` wording on `polish.md`. Marked clean (`RESULT: 0 left of 2692 matched`).
 - landed: main (1 polish line, 1 clean record, and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec 14 07:43:31 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED f049cf889 -> b136b672b`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2692 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
