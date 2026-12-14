@@ -1,0 +1,1 @@
+On Archmagi, journalctl --user with a time window and a grep did not return in 120 s (twice on 2026-12-13, from the Conductor window). Read a unit's state with systemctl --user status <unit> or the run's own log file instead; never a journal scan in a foreground call.
