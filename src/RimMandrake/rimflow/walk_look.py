@@ -852,18 +852,19 @@ def _reader(launch, model, effort, limit, rooms):
     return read
 
 
-# How long a look whose captures are on disk waits for a judge route that the router withholds for a cause that ends by
-# itself (judge_beside.RouteWait: a machine at its load line, no free slot), and how often it asks again. The danger the
-# limit guards: the look's unit holds a game while it waits, and a RouteWait can also be a hold or a ./pipe stop, which
-# no wait ends. Evidence that the wait is worth a game's time: FlowWorks, 2026-12-14 5:26 AM PST, waited 52 min for a
-# game, staged and captured 15 min on ArchSmall, then read COULD NOT LOOK at once because Archmagi stood 0.15 over its
-# line of 17.5 and SteveDesktop had no free slot; the captures were thrown away and the mod queued for a game again.
-ROUTE_WAIT_S = 1800
+# How long a look whose captures are on disk waits for a judge route that the router withholds for ROOM (a machine at
+# its load line, no free slot), and how often it asks again. A RouteWait for another cause (the user's hold, a ./pipe
+# stop) is not waited for: no wait ends it. FlowWorks, 2026-12-14 5:26 AM PST, waited 52 min for a game, staged and
+# captured 15 min on ArchSmall, then read COULD NOT LOOK at once because Archmagi stood 0.15 over its line of 17.5 and
+# SteveDesktop had no free slot; the captures were left unjudged and the mod queued for a game again.
+# budget: danger=the look's unit holds a game while it waits for room that never comes; evidence=none of a wait that never ended, the cost is a held game (all five games were held with two mods waiting, 2026-12-14); longest=4189s (the longest unbroken spell of room refusals in the maturation ticks.jsonl on Archmagi, 16 spells from 2026-12-06 to 2026-12-14, begun 2026-12-13 6:12 PM PST)
+ROUTE_WAIT_S = 41890
 ROUTE_ASK_S = 60
+ROOM_CAUSE = re.compile(r"at or over the machine's line|no free \S+ slots?|no room")
 
 
 def _route_with_room(route, mod, model, route_wait=None):
-    """-> (the route, seconds waited). Asks `route` again while it raises judge_beside.RouteWait, up to ROUTE_WAIT_S
+    """-> (the route, seconds waited). Asks `route` again while it raises judge_beside.RouteWait for room (ROOM_CAUSE), up to ROUTE_WAIT_S
     (`route_wait`: {"limit_s", "step_s", "sleep", "clock"} for a test); then the last RouteWait goes up, with the time
     waited in its text. Any other refusal goes up at once: it never ends by itself."""
     import judge_beside as JB
@@ -875,6 +876,8 @@ def _route_with_room(route, mod, model, route_wait=None):
         try:
             return route(mod, model=model), int(clock() - t0)
         except JB.RouteWait as e:
+            if not ROOM_CAUSE.search(str(e)):
+                raise
             waited = clock() - t0
             if waited + step > limit:
                 raise JB.RouteWait("%s (asked again for %d s, the limit ROUTE_WAIT_S is %d s)" % (e, waited, limit))

@@ -307,7 +307,7 @@ def t_a_route_withheld_for_room_is_asked_again():
     def judge(spec, text, resume=None):
         return {"returncode": 0, "text": "", "session": "s"}
 
-    def fake_wait(limit=1800):
+    def fake_wait(limit=41890):
         now, slept = [0.0], []
 
         def sleep(s):
@@ -352,6 +352,18 @@ def t_a_route_withheld_for_room_is_asked_again():
         rec = WL.judge(d, mod="M", launch=judge, route=fault, workers=1, passes=1, last=None, route_wait=w)
         check("a refusal that never ends by itself is not waited for",
               rec["state"] == WL.COULD_NOT_LOOK and len(asked) == 1 and slept == [], str((rec["state"], asked, slept)))
+    with tempfile.TemporaryDirectory() as d:
+        _folder(d)
+        asked = []
+
+        def held(*_a, **_kw):
+            asked.append(1)
+            raise JB.RouteWait("HELD BY OWNER (mod:M): his hold")
+        w, slept = fake_wait()
+        rec = WL.judge(d, mod="M", launch=judge, route=held, workers=1, passes=1, last=None, route_wait=w)
+        check("a hold or a stop, which no wait ends, is not waited for",
+              rec["state"] == WL.COULD_NOT_LOOK and len(asked) == 1 and slept == [] and "HELD BY OWNER" in rec["why"],
+              str((rec["state"], asked, slept)))
 
 
 def t_an_absent_capture_is_a_staging_fault():
