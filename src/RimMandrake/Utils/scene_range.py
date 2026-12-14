@@ -177,21 +177,89 @@ def null_run(driver, ticks):
     return reading
 
 
+def standing(previous):
+    """A previous record whose save was confirmed: its save stands (design/specs/2026-12-10-quiet-range/boundary.md,
+    Standing saves). A change of fingerprint never takes it away; the caller passes no previous record when a reason of
+    the closed list (range_saves.REASONS) takes it."""
+    return bool(previous and previous.get('saved', {}).get('confirmed') and isinstance(previous.get('staged'), dict))
+
+
+def _padded(bay):
+    """-> the bay's rect grown by the room it keeps from its neighbours (layout's padding)."""
+    x, z, w, h = bay['rect']
+    pad = bay['firebreak'] * 2 if bay['firebreak'] == FIREBREAK else bay['firebreak']
+    return (x - pad, z - pad, w + 2 * pad, h + 2 * pad)
+
+
+def stable_layout(spec, saved=None, sizes=None):
+    """-> (bays, placement). Each bay the save holds keeps its saved rect; a new bay is put in the first free room beside
+    them (its firebreak kept) on its map. placement lists the reasons of the closed list it meets: a saved bay whose size,
+    map or firebreak changed, or a new bay with no room on the saved map. sizes: {map name or None: (width, height)};
+    without a size a new bay is placed but its room is not checked against the map's edge."""
+    packed = M.layout(spec)
+    if not saved:
+        return packed, []
+    held = {b['name']: b for b in saved}
+    out, why = [], []
+    for bay in packed:
+        old = held.get(bay['name'])
+        if old is None:
+            continue
+        if (list(old['rect'][2:]) != list(bay['rect'][2:]) or old.get('map') != bay.get('map')
+                or old.get('firebreak') != bay['firebreak']):
+            why.append('placement: bay %s changed size, map or firebreak (saved %s, now %s)'
+                       % (bay['name'], old['rect'], bay['rect']))
+        out.append(dict(bay, rect=list(old['rect'])))
+    for bay in packed:
+        if bay['name'] in held:
+            continue
+        others = [_padded(b) for b in list(out) + [b for b in saved if b['name'] not in {o['name'] for o in out}]
+                  if b.get('map') == bay.get('map')]
+        x, z, w, h = bay['rect']
+        pad = _padded(bay)
+        pw, ph = pad[2], pad[3]
+        size = (sizes or {}).get(bay.get('map'))
+        xs = sorted({FIREBREAK} | {o[0] + o[2] for o in others})
+        zs = sorted({FIREBREAK} | {o[1] + o[3] for o in others})
+        spot = None
+        for cz in zs:
+            for cx in xs:
+                if size and (cx + pw > size[0] - FIREBREAK or cz + ph > size[1] - FIREBREAK):
+                    continue
+                if all(cx + pw <= ox or ox + ow <= cx or cz + ph <= oz or oz + oh <= cz for ox, oz, ow, oh in others):
+                    spot = (cx, cz)
+                    break
+            if spot:
+                break
+        if spot is None:
+            why.append('placement: new bay %s has no room on the saved map' % bay['name'])
+            continue
+        off = (x - pad[0], z - pad[1])
+        out.append(dict(bay, rect=[spot[0] + off[0], spot[1] + off[1], w, h]))
+    order = {b['name']: i for i, b in enumerate(packed)}
+    return sorted(out, key=lambda b: order[b['name']]), why
+
+
 def prepare(driver, spec, previous, current):
     validate(spec)
-    if not previous or previous.get('fingerprint') != current or not previous.get('saved', {}).get('confirmed'):
+    if not standing(previous):
         driver.build(M.layout(spec))
     else:
         if hasattr(driver, 'loaded_defs'):
             driver.loaded_defs = previous['saved'].get('defs')
         if spec.get('maps'):driver.restore_maps(previous['saved'].get('maps'),previous.get('staged'))
-        driver.load(previous['save'])
+        try:
+            driver.load(previous['save'])
+        except Exception as exc:
+            # a reason of the closed list: the run's record names it, and the next run rebuilds (range_saves)
+            raise Poisoned('SITE: load_failed: the standing save %s did not load: %s: %s'
+                           % (previous['save'], type(exc).__name__, exc)) from exc
     # No clear=true after a load: a reload-triggered front must remain visible to the null run.
     driver.quiet()
     hold(driver, spec)
     reading = null_run(driver, spec['null_ticks'])
     if reading['state'] != 'PASS':
-        raise RangeFault('SITE: ' + '; '.join(reading['interferers']))
+        raise RangeFault('SITE: %s' % ('interferer: ' if standing(previous) else '') + '; '.join(reading['interferers']))
     return reading
 
 
@@ -255,13 +323,33 @@ def _restore(driver, save, ticks, spec):
         raise Poisoned('SITE: original range restore failed: ' + type(exc).__name__ + ': ' + str(exc)) from exc
 
 
-def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None):
+def restaged_bays(spec, current, previous, bay_fingerprints=None):
+    """-> the names of the scenes whose bays a run stages into the standing save: a scene the save does not hold, and a
+    scene whose own inputs (its bay fingerprint) changed. With no bay fingerprints on either side, a changed range
+    fingerprint restages every bay in place, and an equal one restages none: the map itself is never rebuilt for it."""
+    names = [row['name'] for row in spec['scenes']]
+    if not standing(previous):
+        return set(names)
+    held = set(previous['staged'])
+    old = previous.get('bay_fingerprints')
+    if bay_fingerprints is not None and isinstance(old, dict):
+        return {n for n in names if n not in held or old.get(n) != bay_fingerprints.get(n)}
+    if previous.get('fingerprint') == current:
+        return {n for n in names if n not in held}
+    return set(names)
+
+
+def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None, bay_fingerprints=None, sizes=None):
     """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here.
 
     One pass finds every fault (design/specs/2026-12-10-quiet-range/boundary.md, One pass): a scene whose staging, clear
     census, read or restore fails is recorded in fault_list with its class and the rehearsal goes on to the next scene.
     Only a Poisoned fault (the game or a map is gone, the save cannot be made or loaded) and a range that is not quiet
-    before any staging end it; `stopped` then names the cause."""
+    before any staging end it; `stopped` then names the cause.
+
+    A standing save (a previous record with a confirmed save) is loaded, never rebuilt: only the bays of new or changed
+    scenes are staged into it (Standing saves on the page). The caller passes no previous record when a reason of the
+    closed list takes the save."""
     validate(spec)
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={}, faults=[],
                   fault_list=[], stopped=None, save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time(),
@@ -278,11 +366,33 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
     phase = 'prepare'
     try:
         # A range that is not quiet before any staging stops here: each bay staged on it would stand in the interferer.
+        held = standing(previous)
+        if held:
+            # placement is decided before the load: a save that cannot hold the bays is never loaded to stage over it
+            stable_layout(spec, previous.get('bays') or [b for b in M.layout(spec) if b['name'] in previous['staged']], sizes)
         record['null'] = prepare(driver, spec, previous, current)
-        bays = {b['name']: b for b in M.layout(spec)}
+        saved_bays = None
+        if held:
+            saved_bays = previous.get('bays') or [b for b in M.layout(spec) if b['name'] in previous['staged']]
+        laid, placement = stable_layout(spec, saved_bays, sizes)
+        if placement:
+            # the caller decides a rebuild before the session opens; a placement met here is never staged over
+            raise RangeFault('SITE: ' + '; '.join(placement))
+        bays = {b['name']: b for b in laid}
+        record['bays'] = laid
+        if hasattr(driver, 'bays'):
+            driver.bays = dict(bays)     # a bay added beside the saved ones stands where stable_layout put it
+        restage = restaged_bays(spec, current, previous, bay_fingerprints) if held else {s['name'] for s in spec['scenes']}
+        revision = int((previous or {}).get('revision') or (1 if held else 0)) + (1 if restage else 0)
+        record['revision'] = revision
+        old_revs = (previous or {}).get('bay_revisions') or {}
+        record['bay_revisions'] = {}
+        record['bay_changes'] = dict(kept=[], restaged=[], added=[])
+        if bay_fingerprints is not None:
+            record['bay_fingerprints'] = dict(bay_fingerprints)
         staged, stage_times = {}, {}
-        reusable = previous and previous.get('fingerprint') == current and previous.get('staged') and previous.get('saved', {}).get('confirmed')
-        record['cast_fixture']['generated'] = not bool(reusable)
+        reusable = held and not restage
+        record['cast_fixture']['generated'] = bool(restage)
         for scene in spec['scenes']:
             name = scene['name']
             phase = 'stage'
@@ -294,7 +404,24 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             if found:
                 _record_fault(record, 'clear', name, 'SITE: ' + '; '.join(found), 'SITE', 'named', after)
             try:
-                staged[name] = previous['staged'][name] if reusable else driver.stage(scene, bays[name])
+                if held and name in previous['staged'] and name not in restage:
+                    staged[name] = previous['staged'][name]
+                    record['bay_revisions'][name] = int(old_revs.get(name) or 1)
+                    record['bay_changes']['kept'].append(name)
+                else:
+                    if held and name in previous['staged']:
+                        if (previous['staged'][name].get('data') or {}).get('range_maps'):
+                            staged[name] = previous['staged'][name]
+                            record['bay_revisions'][name] = int(old_revs.get(name) or 1)
+                            raise RangeFault('HARNESS: bay %s owns auxiliary maps, and restaging such a bay in place is '
+                                             'not built; its saved cast is kept' % name)
+                        driver.clear_bay(scene, bays[name])
+                        record['bay_changes']['restaged'].append(name)
+                    elif held:
+                        driver.add_bay(scene, bays[name])
+                        record['bay_changes']['added'].append(name)
+                    staged[name] = driver.stage(scene, bays[name])
+                    record['bay_revisions'][name] = revision
             except RangeFault as exc:
                 if isinstance(exc, Poisoned):raise
                 _record_fault(record, 'stage', name, str(exc), *fault_class(exc), after)
@@ -313,7 +440,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             cast = driver.settle_cast(staged)
         else:
             cast = (previous or {}).get('cast_fixture', {}).get('settled')
-        record['cast_fixture'] = dict(generated=not bool(reusable), settled=cast)
+        record['cast_fixture'] = dict(generated=bool(restage), settled=cast)
         phase = 'save'
         driver.quiet()
         prior = [row['id'] for row in record['fault_list']]
@@ -506,9 +633,9 @@ def record_reading(record, spec, current, *, selection=None, purpose='acceptance
     if scoped and scene_fingerprints is not None:
         for name in selected:
             if record.get('scene_fingerprints', {}).get(name) != scene_fingerprints.get(name):
-                why.append(name + ': scene fingerprint is stale; rebuild and rehearse')
+                why.append(name + ': scene fingerprint is stale; rehearse again (the standing save is loaded and its changed bays staged)')
     elif record.get('fingerprint') != current:
-        why.append('range fingerprint is stale; rebuild and rehearse')
+        why.append('range fingerprint is stale; rehearse again (the standing save is loaded and its changed bays staged)')
     if record.get('saved', {}).get('confirmed') is not True:
         why.append('no confirmed range save')
     if spec.get('maps'):
@@ -584,6 +711,8 @@ def visit(driver, spec, current, record, scene_name=None, *, scene_fingerprints=
     if scene_name and scene_name not in {s['name'] for s in spec['scenes']}:
         raise RangeFault('unknown range scene: ' + scene_name)
     out = dict(state='COMPLETE', fingerprint=current, scenes={})
+    if record.get('bays') and hasattr(driver, 'bays'):
+        driver.bays = {b['name']: b for b in record['bays']}
     if spec.get('maps'):out['time_scope']='global'
     if spec.get('maps'):driver.restore_maps(record['saved']['maps'],record.get('staged'))
     null = restore_range(driver, record['save'], spec['null_ticks'], spec=spec, scene_name=scene_name, saved=record['saved'])

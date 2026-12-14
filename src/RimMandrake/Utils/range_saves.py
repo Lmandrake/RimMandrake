@@ -1,0 +1,501 @@
+#!/usr/bin/env python3
+"""A mod's saved test maps stand until a reason of a closed list changes them.
+
+  range_saves.py saves                          each mod under development: its standing saves, or NONE and the REPAIR
+  range_saves.py show <Mod>                     the manifest (design/concepts/<Mod>/version/range_saves.json)
+  range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W] [--durable]
+  range_saves.py copy <Mod> [--to ArchBig]      put a copy of each standing save in that game's saves folder
+  range_saves.py scan <Mod> [--save NAME] [--record] | scan --file <rws>   the quiet scan (save_scan.py)
+  range_saves.py reason <Mod> --save NAME --reason <load_failed|interferer|placement|mod_list> --evidence "<seen>"
+
+The user's order of 2026-12-14 (3:25 PM PST): "Maps should ONLY be modified after creation when there's a reason to do
+so". Page: design/specs/2026-12-10-quiet-range/boundary.md, Standing saves. The manifest is the one record of which save
+stands for a mod; a rehearsal record (range_live.py) is the record of one run.
+"""
+import argparse
+import datetime
+import gzip
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent / 'rimflow'))
+
+SCHEMA = 1
+# The closed list: a standing save is rebuilt or changed for one of these and for nothing else.
+REASONS = {
+    'load_failed': 'the save fails to load or logs a load error',
+    'interferer': 'its null run or quiet scan names an interferer',
+    'placement': 'a change moves the placement of a bay that exists (the bay is named), or a new bay has no room on the '
+                 'saved map',
+    'mod_list': 'the mod list of the range changed so that the save cannot load (a mod the save records is not loaded)',
+}
+# The changes that are no rebuild: the save is made, adopted, or a bay is staged into it.
+CHANGES = {'first_make', 'adopted', 'bay_added', 'bay_restaged'}
+COMMIT_LIMIT = 50 * 1000 * 1000     # danger: GitHub warns at 50 MB and refuses at 100 MB; a blob stays in every clone
+STAGES_DONE = ('passed',)
+
+
+class SaveFault(ValueError):
+    pass
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).astimezone().isoformat(timespec='seconds')
+
+
+def manifest_path(root, mod):
+    return Path(root) / 'design' / 'concepts' / mod / 'version' / 'range_saves.json'
+
+
+def durable_dir(root, mod):
+    return Path(root) / 'design' / 'concepts' / mod / 'version' / 'range_saves'
+
+
+def read(root, mod):
+    """-> the manifest; an empty one when the mod has none. A malformed manifest raises SaveFault (never NONE)."""
+    path = manifest_path(root, mod)
+    if not path.exists():
+        return dict(schema=SCHEMA, mod=mod, saves=[])
+    try:
+        doc = json.loads(path.read_text(encoding='utf-8'))
+    except ValueError as exc:
+        raise SaveFault('%s unreadable: %s' % (path, exc)) from exc
+    if not isinstance(doc, dict) or doc.get('schema') != SCHEMA or not isinstance(doc.get('saves'), list):
+        raise SaveFault('%s is not a schema %d manifest' % (path, SCHEMA))
+    return doc
+
+
+def write(root, mod, doc):
+    path = manifest_path(root, mod)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix('.tmp.%d' % os.getpid())
+    tmp.write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8')
+    os.replace(tmp, path)
+
+
+def entry(doc, save):
+    return next((row for row in doc['saves'] if row.get('save') == save), None)
+
+
+def standing(root, mod):
+    """-> the entries that stand: every entry with no pending reason of the closed list."""
+    return [row for row in read(root, mod)['saves'] if not row.get('pending')]
+
+
+def rebuild_reason(facts):
+    """-> (reason, evidence) of the closed list, or None. facts may carry: load_error (text), interferers (list),
+    placement (list), missing_mods (list). Every other fact (a fingerprint, a def census, a plan, an offline stage check
+    fault, a scene code change) is no reason and is ignored."""
+    if facts.get('load_error'):
+        return 'load_failed', str(facts['load_error'])
+    if facts.get('interferers'):
+        return 'interferer', '; '.join(map(str, facts['interferers']))
+    if facts.get('placement'):
+        return 'placement', '; '.join(map(str, facts['placement']))
+    if facts.get('missing_mods'):
+        return 'mod_list', 'loaded list lacks what the save records: ' + ', '.join(sorted(facts['missing_mods']))
+    return None
+
+
+def reason_of_stop(why):
+    """-> the closed-list reason that a run's stop names (scene_range.prepare's 'SITE: load_failed:' and 'SITE:
+    interferer:'), or None."""
+    text = str(why or '')
+    for reason in ('load_failed', 'interferer', 'placement'):
+        if text.startswith('SITE: %s:' % reason):
+            return reason
+    return None
+
+
+def change(row, reason, evidence, what, who, revision=None):
+    if reason not in REASONS and reason not in CHANGES:
+        raise SaveFault('a change names a reason of the closed list or a change of %s, not %r' % (sorted(CHANGES), reason))
+    if not str(evidence or '').strip() or not str(what or '').strip() or not str(who or '').strip():
+        raise SaveFault('a change records its evidence, what changed and who')
+    row.setdefault('changes', []).append(dict(revision=revision if revision is not None else row.get('revision'),
+                                              reason=reason, evidence=str(evidence), what=str(what), who=str(who), at=now()))
+
+
+def note_reason(root, mod, save, reason, evidence, who):
+    """Record a reason of the closed list against a standing save: the next run rebuilds it, and the gate names it."""
+    if reason not in REASONS:
+        raise SaveFault('not a reason of the closed list: %r (the list: %s)' % (reason, ', '.join(sorted(REASONS))))
+    doc = read(root, mod)
+    row = entry(doc, save)
+    if row is None:
+        raise SaveFault('%s has no save %s in its manifest' % (mod, save))
+    row['pending'] = dict(reason=reason, evidence=str(evidence), who=str(who), at=now())
+    write(root, mod, doc)
+    return row
+
+
+def compass(cx, cz, size):
+    if not size:
+        return 'map size unread'
+    ns = 'north' if cz > size[1] * 2 / 3 else 'south' if cz < size[1] / 3 else ''
+    ew = 'east' if cx > size[0] * 2 / 3 else 'west' if cx < size[0] / 3 else ''
+    return (ns + ('-' if ns and ew else '') + ew) or 'centre'
+
+
+def bay_place(bay, size=None):
+    """-> (place name, landmark) of a range bay: where a person finds it on the saved map."""
+    x, z, w, h = bay['rect']
+    where = bay.get('map') or 'the range map'
+    place = 'bay %s: %s, cells x %d-%d, z %d-%d' % (bay['name'], where, x, x + w - 1, z, z + h - 1)
+    landmark = 'a granite-block wall ring %dx%d in the %s part of the map%s' % (
+        w, h, compass(x + w / 2, z + h / 2, size),
+        ', with a %d-cell bare-stone firebreak' % bay['firebreak'] if bay.get('firebreak') else '')
+    return place, landmark
+
+
+def file_sha(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def build_id(root):
+    try:
+        return subprocess.run(['git', '-C', str(root), 'rev-parse', '--short=12', 'HEAD'], capture_output=True,
+                              text=True, timeout=60).stdout.strip() or 'UNMEASURED'
+    except (OSError, subprocess.SubprocessError):
+        return 'UNMEASURED'
+
+
+def keep_durable(root, mod, save, native):
+    """Commit-ready copy of the save: <version>/range_saves/<save>.rws.gz when the gzip is under COMMIT_LIMIT. -> the
+    repo path, or a line that says why none was kept."""
+    out = durable_dir(root, mod) / (save + '.rws.gz')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix('.part')
+    with open(native, 'rb') as src, gzip.open(tmp, 'wb', compresslevel=6) as dst:
+        shutil.copyfileobj(src, dst, 1 << 20)
+    size = tmp.stat().st_size
+    if size >= COMMIT_LIMIT:
+        tmp.unlink()
+        return None, 'not committed: the gzip is %.1f MB, over the %d MB limit' % (size / 1e6, COMMIT_LIMIT // 1000000)
+    os.replace(tmp, out)
+    return str(out.relative_to(root)), 'committed gzip, %.1f MB' % (size / 1e6)
+
+
+def game_row(game):
+    """-> (name, bridge key, machine, letter) of a game typed by its name."""
+    import game_names
+    key = game_names.key(game)
+    return next(row for row in game_names.GAMES if row[1] == key)
+
+
+def game_saves_dir(game):
+    """-> the native folder of a game's saves on this machine (None for a game of the other machine)."""
+    import game_instance
+    import game_paths
+    name, _key, mach, letter = game_row(game)
+    if mach != machine_of_here():
+        return None
+    if letter == 'a':
+        return Path(game_instance.a_saves_dir())
+    cfg = game_instance.mods_config(name)
+    native = cfg if os.name == 'nt' or cfg.startswith('/') else game_paths.win_to_wsl(cfg)
+    return Path(native).parent.parent / 'Saves'
+
+
+def machine_of(game):
+    return game_row(game)[2]
+
+
+def record_rehearsal(root, mod, out, *, who, rebuild=None, sizes=None):
+    """After a rehearsal: a confirmed save whose null before the save read PASS stands; its entry gets the save's
+    identity, bays with place and landmark, the save revision that last staged each bay, the last null and one change
+    per kind of change. A run stopped by a reason of the closed list notes that reason. -> the entry, or None."""
+    save = out.get('save')
+    reason = reason_of_stop((out.get('stopped') or {}).get('why'))
+    doc = read(root, mod)
+    row = entry(doc, save) if save else None
+    if reason and row is not None:
+        row['pending'] = dict(reason=reason, evidence=str(out['stopped']['why'])[:2000], who=who, at=now())  # cut-ok: a record that a person reads; the run record keeps the whole text
+        write(root, mod, doc)
+        return row
+    saved = out.get('saved') or {}
+    if not (saved.get('confirmed') is True and (out.get('null_before_save') or {}).get('state') == 'PASS'):
+        return None
+    first = row is None
+    if first:
+        row = dict(save=save)
+        doc['saves'].append(row)
+    size = (sizes or {}).get(None)
+    bays = []
+    for bay in out.get('bays') or []:
+        place, landmark = bay_place(bay, (sizes or {}).get(bay.get('map')) or size)
+        bays.append(dict(name=bay['name'], place=place, landmark=landmark, rect=bay['rect'], map=bay.get('map'),
+                         revision=(out.get('bay_revisions') or {}).get(bay['name'])))
+    row.update(path=saved.get('path'), sha256=saved.get('sha256'), game=out.get('game'),
+               machine=machine_of(out['game']) if out.get('game') else None, build=build_id(root),
+               revision=out.get('revision'), bays=bays, made=row.get('made') or now(), updated=now(),
+               last_null=dict(state=(out.get('null_after_final_load') or {}).get('state') or 'UNREAD',
+                              interferers=(out.get('null_after_final_load') or {}).get('interferers') or [],
+                              at=now()),
+               kind='range')
+    row.pop('pending', None)
+    changes = out.get('bay_changes') or {}
+    if rebuild:
+        change(row, rebuild[0], rebuild[1], 'the map was built again and every bay staged', who, out.get('revision'))
+    elif first:
+        change(row, 'first_make', 'no standing save of this mod', 'the map was built and every bay staged', who,
+               out.get('revision'))
+    else:
+        for kind, label in (('restaged', 'bay_restaged'), ('added', 'bay_added')):
+            if changes.get(kind):
+                change(row, label, 'the bay fingerprint of %s changed or the save lacked it' % ', '.join(changes[kind]),
+                       '%s staged into the loaded save' % ', '.join(changes[kind]), who, out.get('revision'))
+    write(root, mod, doc)
+    return row
+
+
+def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None):
+    """Adopt a save made outside the range (a sitting's keeper save) as a standing save of the mod."""
+    native = Path(file)
+    if not native.is_file():
+        raise SaveFault('no save file at %s' % native)
+    save = native.stem
+    doc = read(root, mod)
+    row = entry(doc, save)
+    first = row is None
+    if first:
+        row = dict(save=save)
+        doc['saves'].append(row)
+    digest = file_sha(native)
+    if not first and row.get('sha256') == digest:
+        return row
+    import game_paths
+    row.update(path=game_paths.wsl_to_win(str(native)),
+               sha256=digest, bytes=native.stat().st_size, game=game, machine=machine_of(game), build=build_id(root),
+               revision=int(row.get('revision') or 0) + 1, made=row.get('made') or now(), updated=now(), kind='sitting',
+               last_null=row.get('last_null') or dict(state='UNRUN', interferers=[], at=None,
+                                                    command='python3 src/RimMandrake/Utils/range_saves.py scan %s --save '
+                                                            '%s --record' % (mod, save)),
+               bays=[dict(name=b, place='the scene %s, staged on this save\'s map' % b,
+                          landmark=camera or 'the camera position the save keeps', revision=int(row.get('revision') or 0) + 1)
+                     for b in (bays or [save])])
+    if durable:
+        row['durable'], row['durable_note'] = keep_durable(root, mod, save, native)
+    change(row, 'adopted', why, 'the save %s (%d bytes) is adopted as standing' % (save, row['bytes']), who,
+           row['revision'])
+    write(root, mod, doc)
+    return row
+
+
+def under_development(root):
+    """-> the mods under development: a live plan, and a stage record whose stage is not passed (nightly_scope's reading
+    of a passed version)."""
+    out = []
+    for vdir in sorted(Path(root).glob('design/concepts/*/version')):
+        try:
+            stage = json.loads((vdir / 'stage_record.json').read_text(encoding='utf-8')).get('stage')
+        except (OSError, ValueError):
+            continue
+        if (vdir / 'live_plan.md').is_file() and stage not in STAGES_DONE:
+            out.append(vdir.parent.name)
+    return out
+
+
+def repair(root, mod):
+    """-> the command that makes the mod's first standing save."""
+    if (Path(root) / 'design' / 'concepts' / mod / 'version' / 'range.json').is_file():
+        return 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
+    return ('stage each live scene of %s on a free game and save it, then python3 src/RimMandrake/Utils/range_saves.py '
+            'adopt %s --file <the .rws> --game <Game> --why "<what staged it>" --bay <scene>' % (mod, mod))
+
+
+def gate(root, mod):
+    """-> None when the mod may read a live scene (not under development, or a save stands), else (why, REPAIR)."""
+    if mod not in under_development(root):
+        return None
+    try:
+        doc = read(root, mod)
+    except SaveFault as exc:
+        return 'its standing-save manifest could not be read: %s' % exc, 'repair %s' % manifest_path(root, mod)
+    rows = doc['saves']
+    if not rows:
+        return ('%s is under development and has no standing save: a live scene read would build a fresh map'
+                % mod, repair(root, mod))
+    if all(row.get('pending') for row in rows):
+        p = rows[0]['pending']
+        return ('every standing save of %s has a reason of the closed list against it: %s (%s)'
+                % (mod, p.get('reason'), str(p.get('evidence'))[:300]),  # cut-ok: a line that a person reads
+                'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod)
+    return None
+
+
+def saves_lines(root):
+    lines = []
+    for mod in under_development(root):
+        try:
+            rows = read(root, mod)['saves']
+        except SaveFault as exc:
+            lines.append('%-20s COULD NOT LOOK: %s' % (mod, exc))
+            continue
+        if not rows:
+            lines.append('%-20s NONE   REPAIR: %s' % (mod, repair(root, mod)))
+            continue
+        for row in rows:
+            scan = row.get('last_scan') or {}
+            lines.append('%-20s %s  (%s, %s, rev %s, %s bay(s), null %s, scan %s%s)' % (
+                mod, row['save'], row.get('game'), row.get('kind'), row.get('revision'), len(row.get('bays') or []),
+                (row.get('last_null') or {}).get('state'), scan.get('total', 'UNRUN'),
+                '; PENDING %s' % row['pending']['reason'] if row.get('pending') else ''))
+    return lines
+
+
+def native_of(row):
+    import game_paths
+    path = row.get('path') or ''
+    return Path(path if os.name == 'nt' or path.startswith('/') else game_paths.win_to_wsl(path))
+
+
+def copy_to(root, mod, game, who):
+    """Copy each standing save of the mod into the saves folder of `game` (on this machine, or over ssh to Archmagi)."""
+    doc = read(root, mod)
+    done = []
+    for row in doc['saves']:
+        if row.get('pending') or machine_of(row['game']) != machine_of_here():
+            continue
+        src = native_of(row)
+        if not src.is_file() or file_sha(src) != row.get('sha256'):
+            done.append('%s: SKIPPED, the file at %s does not match its manifest hash' % (row['save'], src))
+            continue
+        target = game_saves_dir(game)
+        if target is not None:
+            dst = target / src.name
+            shutil.copyfile(src, str(dst) + '.part')
+            os.replace(str(dst) + '.part', dst)
+            where = str(dst)
+        else:
+            where = remote_copy(src, game)
+        row.setdefault('copies', [])
+        row['copies'] = [c for c in row['copies'] if c.get('game') != game] + [
+            dict(game=game, path=where, sha256=row['sha256'], at=now(), who=who)]
+        done.append('%s -> %s: %s' % (row['save'], game, where))
+    write(root, mod, doc)
+    return done
+
+
+def machine_of_here():
+    import game_names
+    return game_names.machine()
+
+
+def remote_copy(src, game):
+    """scp a save to ArchBig's saves folder on Archmagi; the folder is read there by game_instance.a_saves_dir."""
+    if game_row(game)[3] != 'a' or game_row(game)[2] != 'archmagi':
+        raise SaveFault('a copy over the network goes to ArchBig only (asked: %s)' % game)
+    folder = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'cd ~/rm/bench && python3 -c "import sys; '
+                             'sys.path.insert(0, \'src/RimMandrake/Utils\'); import game_instance; '
+                             'print(game_instance.a_saves_dir())"'], capture_output=True, text=True, timeout=600)
+    path = folder.stdout.strip().splitlines()[-1] if folder.returncode == 0 and folder.stdout.strip() else ''
+    if not path.startswith('/'):
+        raise SaveFault('ArchBig\'s saves folder could not be read on Archmagi: %s' % (folder.stderr or folder.stdout)[-300:])  # cut-ok: error text
+    dst = path.rstrip('/') + '/' + src.name
+    cp = subprocess.run(['scp', '-q', str(src), 'mandrake@archmagi-wsl:%s.part' % dst.replace(' ', '\\ ')],
+                        capture_output=True, text=True, timeout=3600)
+    if cp.returncode != 0:
+        raise SaveFault('scp to Archmagi failed: %s' % cp.stderr[-300:])  # cut-ok: error text
+    mv = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'mv "%s.part" "%s" && sha256sum "%s"' % (dst, dst, dst)],
+                        capture_output=True, text=True, timeout=600)
+    if mv.returncode != 0 or file_sha(src) not in mv.stdout:
+        raise SaveFault('the copy on Archmagi does not read back its hash: %s' % (mv.stderr or mv.stdout)[-300:])  # cut-ok: error text
+    return 'archmagi:' + dst
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    sub.add_parser('saves')
+    sh = sub.add_parser('show')
+    sh.add_argument('mod')
+    ad = sub.add_parser('adopt')
+    ad.add_argument('mod')
+    ad.add_argument('--file', required=True)
+    ad.add_argument('--game', required=True)
+    ad.add_argument('--why', required=True)
+    ad.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
+    ad.add_argument('--bay', action='append', default=[])
+    ad.add_argument('--camera')
+    ad.add_argument('--durable', action='store_true', help='also keep a gzip copy in the repo (under 50 MB)')
+    cp = sub.add_parser('copy')
+    cp.add_argument('mod')
+    cp.add_argument('--to', default='ArchBig')
+    cp.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
+    sc = sub.add_parser('scan')
+    sc.add_argument('mod', nargs='?')
+    sc.add_argument('--save')
+    sc.add_argument('--file')
+    sc.add_argument('--record', action='store_true')
+    sc.add_argument('--json', action='store_true')
+    rs = sub.add_parser('reason')
+    rs.add_argument('mod')
+    rs.add_argument('--save', required=True)
+    rs.add_argument('--reason', required=True, choices=sorted(REASONS))
+    rs.add_argument('--evidence', required=True)
+    rs.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == 'saves':
+            print('\n'.join(saves_lines(ROOT)))
+            return 0
+        if a.cmd == 'show':
+            print(json.dumps(read(ROOT, a.mod), indent=2))
+            return 0
+        if a.cmd == 'adopt':
+            row = adopt(ROOT, a.mod, a.file, a.game, a.why, a.who, a.bay, a.durable, a.camera)
+            print('ADOPTED %s for %s, rev %s, %s' % (row['save'], a.mod, row['revision'], row.get('durable_note', '')))
+            return 0
+        if a.cmd == 'copy':
+            print('\n'.join(copy_to(ROOT, a.mod, a.to, a.who)) or 'nothing to copy')
+            return 0
+        if a.cmd == 'reason':
+            note_reason(ROOT, a.mod, a.save, a.reason, a.evidence, a.who)
+            print('PENDING %s on %s: the next rehearsal rebuilds it' % (a.reason, a.save))
+            return 0
+        if a.cmd == 'scan':
+            import save_scan
+            if a.file:
+                files = [(None, Path(a.file))]
+            else:
+                if not a.mod:
+                    ap.error('scan names a mod or --file')
+                rows = [r for r in read(ROOT, a.mod)['saves'] if not a.save or r['save'] == a.save]
+                if not rows:
+                    print('NONE: %s has no standing save%s' % (a.mod, ' named ' + a.save if a.save else ''))
+                    return 1
+                files = [(r, native_of(r)) for r in rows]
+            code = 0
+            for row, path in files:
+                bays = (row or {}).get('bays') or []
+                rep = save_scan.scan(path, bays=bays)
+                print(json.dumps(rep, indent=2) if a.json else save_scan.lines(rep))
+                if rep['state'] != 'READ':
+                    code = 2
+                if a.record and row is not None:
+                    doc = read(ROOT, a.mod)
+                    target = entry(doc, row['save'])
+                    target['last_scan'] = dict(state=rep['state'], total=rep.get('total'), interferers=rep.get('interferers'),
+                                               counts=rep.get('counts'), at=now(), sha256=rep.get('sha256'))
+                    write(ROOT, a.mod, doc)
+            return code
+    except SaveFault as exc:
+        print('REFUSED: %s' % exc)
+        return 1
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

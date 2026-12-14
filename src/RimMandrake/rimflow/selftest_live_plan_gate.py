@@ -241,16 +241,22 @@ def t_a_fast_add_row_waits_only_for_the_plan():
         card_reads.append(mod)
         return open_states
 
+    # a mod under development with no standing save refuses even a fast add's scene (Standing saves, quiet-range page)
+    nosave = RC.live_gate(r.root, MOD, check="sc_fast", fx_states=read_fast_cards)
+    man = os.path.join(r.root, "design", "concepts", MOD, "version", "range_saves.json")
+    with open(man, "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "mod": MOD, "saves": [{"save": "RM_Range_" + MOD}]}, f)
     fast = RC.live_gate(r.root, MOD, check="sc_fast", fx_states=read_fast_cards)
     plain = RC.live_gate(r.root, MOD, check="sc_front", fx_states=lambda m: open_states)
     noplan = RC.live_gate(Repo(None).root, MOD, check="sc_fast", fx_states=read_fast_cards)
     room_without_fast = ("room", "sc_room", *GOOD_SCEN[1][2:])
     without_fast = Repo(page([GOOD_SCEN[0], room_without_fast], GOOD_MATRIX))
     unplanned = RC.live_gate(without_fast.root, MOD, check="sc_fast", fx_states=read_fast_cards)
-    return (fast["state"] == RC.GATE_OPEN and plain["state"] == RC.GATE_REFUSED
+    return (nosave["state"] == RC.GATE_REFUSED and any("no standing save" in w for w in nosave["why"])
+            and fast["state"] == RC.GATE_OPEN and plain["state"] == RC.GATE_REFUSED
             and noplan["state"] == RC.GATE_REFUSED and unplanned["state"] == RC.GATE_REFUSED
             and any("sc_fast is in no scenario" in w for w in unplanned["why"])
-            and not card_reads), {"fast": fast, "plain": plain, "noplan": noplan, "unplanned": unplanned,
+            and not card_reads), {"nosave": nosave, "fast": fast, "plain": plain, "noplan": noplan, "unplanned": unplanned,
                                   "card_reads": card_reads}
 
 

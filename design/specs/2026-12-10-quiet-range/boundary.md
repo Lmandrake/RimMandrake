@@ -37,8 +37,9 @@ protocol, never an observation of RimWorld.
   session on each map switch, so the driver writes the hold again just before each null's ticks.
 - **test_fire_bays_are_separated**: bays have a stone wall and nonflammable floor;
   fire, smoke and explosion bays stand apart with a firebreak. Quiet bays cluster.
-- **test_fingerprint_changes**: mod-list, def, scene code, plan or layout changes
-  invalidate the range. The rebuild happens before loading the old save.
+- **test_the_save_stands_through_code_def_and_plan_changes**: a mod-list, def, scene code, plan or layout change moves
+  the fingerprint, so the readings are taken again; a standing save is loaded, never rebuilt, for it (Standing saves,
+  below). Only a range with no standing save builds a map.
 One pass finds every fault (the Conductor's order of 2026-12-13: test everything, then repair them all at once):
 - **test_one_rehearsal_records_every_staging_fault_and_goes_on**: a scene whose staging, clear census, read or
   restore fails is recorded in `fault_list` (id, phase, scene, class, class basis, independent, after) and the
@@ -246,9 +247,9 @@ a generation that never returns. The SDK mechanism is defined in
 [RimBridgeServer's annotated tool provider](https://github.com/pardeike/RimBridgeServer/blob/main/Source/AnnotatedExtensionCapabilityProvider.cs).
 
 **test_loaded_mod_list_is_measured_and_invalidates_reuse** checks the actual loaded
-package order before range reuse. An extra loaded mod rebuilds the range before
-loading the previous save. An unread list or a pending restart refuses; the gate
-requires the measured list in the record. The declared small list remains a source
+package order before range reuse. For a visit or a diagnostic, an extra loaded mod makes the saved record stale; the
+standing save itself is rebuilt for the list only when a mod the save records is not loaded (reason `mod_list`, Standing
+saves). An unread list or a pending restart refuses; the gate requires the measured list in the record. The declared small list remains a source
 input, and a joint rehearsal records the dependency-complete list it actually used.
 
 **test_empty_fixture_reuse_requires_a_real_save_and_room** checks reuse of a
@@ -480,3 +481,87 @@ Evidence against: eight of 66 roots crossed scenes; a passing scene gate does no
 Life cycles: build and stage once, settle the cast, save, load and read; a later current rehearsal loads the saved
 cast. A selected visit checks every recorded null for effects on its scenes before acting and after each reload.
 Does not survive: lost maps, unavailable save bytes on the game host, or an unread census; those refuse.
+
+## Standing saves (2026-12-14)
+
+The user's order of 2026-12-14, 3:25 PM PST, in part: "Maps should ONLY be modified after creation when there's a
+reason to do so: a detected failure requires regeneration, new content has been added that would affect placement,
+etc. Adding new stations doesn't replace a savegame, it adds the new content to the existing save."
+
+Code: `src/RimMandrake/Utils/range_saves.py` (the closed list, the manifest, `saves`, `adopt`, `copy`, `scan`, `reason`),
+`src/RimMandrake/Utils/save_scan.py` (the quiet scan), `scene_range.py` (`standing`, `stable_layout`,
+`restaged_bays`, `prepare`, `rehearse`), `range_live.py` (`bay_fingerprints`, `standing_reason`, `main`, the driver's
+`clear_bay` and `add_bay`), `src/RimMandrake/rimflow/report_cards.py` (`live_gate`).
+Tests: `src/RimMandrake/Utils/selftest_range_saves.py`; `selftest_scene_range.py`
+(test_the_save_stands_through_code_def_and_plan_changes); `src/RimMandrake/rimflow/selftest_live_plan_gate.py`
+(t_a_fast_add_row_waits_only_for_the_plan).
+Offline simulation: yes for the closed list, the stable layout, the bay restage order, the manifest, the gate and the
+scan of a save file (the scan reads the saved bytes, with no game); no for a load, a null run, a bay clear or a stage,
+which the fake driver only orders.
+
+The manifest `design/concepts/<Mod>/version/range_saves.json` is the one record of which saves stand for a mod: save
+name, path, game and machine that made it, build (the clone's commit), bays (name, place name, landmark, rect, the save
+revision that last staged it), made, last null, last scan, copies, and one change per change (revision, reason,
+evidence, what, who, at). A rehearsal record is the record of one run: an UNRUN or broken run never takes the save. The
+full record of the run that made the standing save is kept beside the run records (`scratch/scene_ranges/<Mod>/
+standing.json` on the game's machine), and the next rehearsal starts from it.
+
+The closed list (`range_saves.REASONS`): `load_failed` (the save fails to load or logs a load error), `interferer` (its
+null run or quiet scan names an interferer), `placement` (a change moves the place of a bay that exists, named, or a new
+bay has no room on the saved map), `mod_list` (a mod the save records is not loaded). Nothing else rebuilds a standing
+save: not a fingerprint, a def census, the plan, a scene's code, the shared harness or an offline stage check fault.
+
+- **test_rebuild_only_for_a_reason_of_the_closed_list**: `rebuild_reason` returns a reason of the list or None, and every
+  other fact is None; a change record names a reason of the list or a change (`first_make`, `adopted`, `bay_added`,
+  `bay_restaged`) and nothing else.
+- **test_a_standing_save_that_fails_to_load_or_reads_dirty_names_its_reason**: a load that raises stops the run with
+  `SITE: load_failed:`, a dirty null on the loaded save with `SITE: interferer:`; `record_rehearsal` writes that reason
+  as `pending` on the save, and the next rehearsal rebuilds and records the reason.
+- **test_a_changed_scene_restages_only_its_own_bay**: a scene whose bay fingerprint changed (its range.json row, module,
+  scene inputs and their imports outside `Utils` and `bridgetools`) has its bay emptied inside the wall and staged again
+  into the loaded save; every other bay keeps its saved cast and revision. A change of the shared harness stages no bay.
+  A bay that owns auxiliary maps is not restaged in place (not built): its saved cast is kept and the run records a
+  HARNESS fault.
+- **test_a_new_scene_is_placed_beside_the_saved_bays**: a new scene's bay is put in free room beside the saved bays,
+  firebreaks kept, and its wall built into the loaded save; no saved bay moves. A saved bay whose size, map or firebreak
+  changed, or a new bay with no room, is `placement`, naming the bay. A legacy record without bay rects takes today's
+  packing of its staged scenes as their places.
+- **test_each_change_writes_a_record**: first make, restage, added bay and rebuild each append a change with evidence,
+  what, who and time; a dirty null before the save makes no standing save.
+- **test_manifest_lists_bays_with_place_and_landmark** and **test_adopt_records_a_sitting_save_and_keeps_it_for_people**:
+  a save made outside the range (a sitting's keeper save) is adopted with its hash, game, bays and change; `--durable`
+  keeps a gzip in `<version>/range_saves/` when it is under 50 MB (danger: GitHub refuses large blobs, and each stays in
+  every clone). `copy <Mod> --to ArchBig` puts each standing save in ArchBig's saves folder on Archmagi and records it.
+- **test_saves_lists_every_mod_under_development**: `python3 src/RimMandrake/Utils/range_saves.py saves` prints each mod
+  under development (a live plan and a stage record that does not read passed) with its saves, or NONE and the REPAIR
+  that makes one.
+- **test_gate_refuses_a_mod_under_development_with_no_standing_save**: `report_cards.live_gate` (and
+  `report_cards.py live-gate`) refuses a live scene read of such a mod with that REPAIR. `range_live.py rehearse` (it
+  makes the save) and `plant-fire` (it probes the range) pass `makes_save`. A mod whose every save has a pending reason
+  is refused with the rehearse that rebuilds it.
+- **test_main_keeps_the_standing_save**: `range_live.py rehearse` loads the standing save after a fingerprint, def and
+  list change; copies it to another game of the same machine; refuses bytes that differ from the record (a change with
+  no record) before opening the game, with `--rebuild <reason> --evidence "<seen>"` as the REPAIR; rebuilds for
+  `mod_list`, for a reason a person gives, and for a pending reason.
+- **test_quiet_scan_counts_each_class_with_a_place** and **test_a_save_that_cannot_be_read_could_not_look**: the scan
+  counts hostile, raid (a hostile lord), manhunter, predator, wild animal, fire, downed, needs (food under the hungry
+  line, rest under the tired line or recreation at zero within the horizon, one game day by default), mood (under the
+  minor break line), weather, game condition, pending incident and storyteller, each finding with its place (the bay, or
+  the map cell and the nearest bay) and the mitigation our skills name. Needs, mood, weather, the incident queue and the
+  storyteller are counted as held: the quiet profile the range arms on every load holds them, so they are no
+  interferer for a range; a sitting that runs the clock with no quiet profile meets them. An unreadable file is COULD
+  NOT LOOK, never zero. The rates are RimWorld 1.7's (`Need_Food.BaseFoodFallPerTick`, `Need_Rest.BaseRestFallPerTick`,
+  `JoyTunings.BaseFallPerInterval`); predators come from the def XML of the game and its mods, inheritance resolved.
+
+The nine faults that refused the UtilityCreatures control run on 2026-12-14 (`control_rerun_utilitycreatures_2026-12-14.md`,
+the offline stage check of `UtilityCreatures/validation.py`): none is a reason of the closed list. `cast_random`
+(validation.py:151, a pawn spawned by kind with no fixed cast, so its backstory, traits and age are drawn at random) is a reason to keep a save, not to make one again: a standing save fixes the
+draw. `tool_arg_unknown` (:486, `rimworld/screenshot_cell_rect` given `outputDirectory`, which it does not take) is a real
+fault of the capture code: it costs a picture, and it does not touch a save that stands. The seven `def_cut_literal` faults (birch, poplar and pine, cut by the ship Cherry Picker list) are a real
+fault of the scene's test list; a save that holds those trees and loads with no error stands. So the offline stage check
+holds staging, and none of the nine refuses a standing save.
+
+Life cycle: the first rehearsal builds and saves; each later rehearsal loads the standing save, stages only new and
+changed bays, saves again and bumps the revision; a reason of the closed list (seen by a run, a scan or a person) makes
+the next rehearsal rebuild. Does not survive: a save whose bytes differ from its record (refused until a person names a
+reason or puts it back), and a save on the other machine (rehearse there).

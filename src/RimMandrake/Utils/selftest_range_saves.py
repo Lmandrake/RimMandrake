@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Standing saves: a saved test map stands until a reason of a closed list changes it. Offline, against a fake game and
+planted files; no game, no live save. Page: design/specs/2026-12-10-quiet-range/boundary.md, Standing saves."""
+import copy
+import gzip
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / 'rimflow'))
+import scene_range as R            # noqa: E402
+import range_saves as S            # noqa: E402
+import save_scan                   # noqa: E402
+from selftest_scene_range import Game, spec   # noqa: E402
+
+
+class BayGame(Game):
+    def clear_bay(self, scene, bay): self.calls.append(('clear_bay', scene['name']))
+    def add_bay(self, scene, bay): self.calls.append(('add_bay', scene['name'], list(bay['rect'])))
+
+
+def three():
+    s = spec()
+    s['scenes'].append(dict(name='later', bars=['d'], disturbs=['none'], size=[10, 10], interferers=['fire']))
+    return s
+
+
+def staged_calls(game):
+    return [c[1] for c in game.calls if c[0] == 'stage']
+
+
+class StandingTests(unittest.TestCase):
+    def test_rebuild_only_for_a_reason_of_the_closed_list(self):
+        self.assertIsNone(S.rebuild_reason(dict(fingerprint='moved', defs='other', stage_check='RED 9 faults',
+                                                scene_code='edited', plan='edited')))
+        self.assertEqual(S.rebuild_reason(dict(load_error='Could not load reference'))[0], 'load_failed')
+        self.assertEqual(S.rebuild_reason(dict(interferers=['fire: x']))[0], 'interferer')
+        self.assertEqual(S.rebuild_reason(dict(placement=['placement: bay quiet changed size']))[0], 'placement')
+        self.assertEqual(S.rebuild_reason(dict(missing_mods=['a.b']))[0], 'mod_list')
+        self.assertEqual(set(S.REASONS), {'load_failed', 'interferer', 'placement', 'mod_list'})
+        self.assertEqual(S.reason_of_stop('SITE: load_failed: the standing save did not load'), 'load_failed')
+        self.assertEqual(S.reason_of_stop('SITE: interferer: before fire: [1]'), 'interferer')
+        self.assertIsNone(S.reason_of_stop('SITE: before fire: [1]'))
+        with self.assertRaises(S.SaveFault):
+            S.change({}, 'fingerprint_moved', 'x', 'y', 'z')
+
+    def test_a_standing_save_that_fails_to_load_or_reads_dirty_names_its_reason(self):
+        held = R.rehearse(Game(), spec(), 'old')
+
+        class NoLoad(Game):
+            def load(self, save): raise RuntimeError('Could not load reference to Thing_X')
+        out = R.rehearse(NoLoad(), spec(), 'new', held)
+        self.assertEqual(S.reason_of_stop(out['stopped']['why']), 'load_failed')
+
+        class Dirty(Game):
+            def advance(self, ticks):
+                super().advance(ticks)
+                self.state['fires'] = ['Fire1']
+        out = R.rehearse(Dirty(), spec(), 'new', held)
+        self.assertEqual(S.reason_of_stop(out['stopped']['why']), 'interferer')
+
+    def test_a_changed_scene_restages_only_its_own_bay(self):
+        fps = dict(quiet='q1', burn='b1')
+        held = R.rehearse(BayGame(), spec(), 'old', bay_fingerprints=fps)
+        self.assertEqual(held['bay_revisions'], dict(quiet=1, burn=1))
+        game = BayGame()
+        out = R.rehearse(game, spec(), 'new', held, bay_fingerprints=dict(quiet='q1', burn='b2'))
+        self.assertNotIn('build', [c[0] for c in game.calls])
+        self.assertEqual(staged_calls(game), ['burn'])
+        self.assertIn(('clear_bay', 'burn'), game.calls)
+        self.assertEqual(out['bay_revisions'], dict(quiet=1, burn=2))
+        self.assertEqual(out['bay_changes'], dict(kept=['quiet'], restaged=['burn'], added=[]))
+        self.assertEqual(out['state'], 'COMPLETE')
+        game = BayGame()       # a shared-harness change moves the range fingerprint and no bay fingerprint
+        again = R.rehearse(game, spec(), 'newer', out, bay_fingerprints=dict(quiet='q1', burn='b2'))
+        self.assertEqual(staged_calls(game), [])
+        self.assertEqual(again['revision'], out['revision'])
+
+    def test_a_new_scene_is_placed_beside_the_saved_bays(self):
+        held = R.rehearse(BayGame(), spec(), 'old', bay_fingerprints=dict(quiet='q', burn='b'))
+        game = BayGame()
+        out = R.rehearse(game, three(), 'new', held, bay_fingerprints=dict(quiet='q', burn='b', later='l'))
+        self.assertEqual(staged_calls(game), ['later'])
+        saved = {b['name']: b['rect'] for b in held['bays']}
+        now = {b['name']: b['rect'] for b in out['bays']}
+        self.assertEqual({k: now[k] for k in saved}, saved)
+        added = [c for c in game.calls if c[0] == 'add_bay']
+        self.assertEqual([c[1] for c in added], ['later'])
+        pads = [R._padded(b) for b in out['bays']]
+        for i, a in enumerate(pads):
+            for b in pads[i + 1:]:
+                self.assertTrue(a[0] + a[2] <= b[0] or b[0] + b[2] <= a[0] or a[1] + a[3] <= b[1] or b[1] + b[3] <= a[1])
+        # a saved bay whose size changed, or a new bay with no room, is the reason placement
+        grown = spec()
+        grown['scenes'][0]['size'] = [24, 20]
+        self.assertTrue(any('quiet' in w for w in R.stable_layout(grown, held['bays'])[1]))
+        big = three()
+        big['scenes'][2]['size'] = [200, 200]
+        why = R.stable_layout(big, held['bays'], {None: (120, 120)})[1]
+        self.assertTrue(any('later' in w and 'no room' in w for w in why))
+
+    def test_each_change_writes_a_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = dict(R.rehearse(BayGame(), spec(), 'old', bay_fingerprints=dict(quiet='q', burn='b')), game='Steve1')
+            row = S.record_rehearsal(root, 'Example', first, who='BENCH', sizes={None: (120, 120)})
+            self.assertEqual([c['reason'] for c in row['changes']], ['first_make'])
+            later = dict(R.rehearse(BayGame(), three(), 'new', first, bay_fingerprints=dict(quiet='q', burn='b2', later='l')),
+                         game='Steve1')
+            row = S.record_rehearsal(root, 'Example', later, who='BENCH')
+            self.assertEqual([c['reason'] for c in row['changes']], ['first_make', 'bay_restaged', 'bay_added'])
+            self.assertTrue(all(c['evidence'] and c['what'] and c['who'] and c['at'] for c in row['changes']))
+            self.assertEqual({b['name']: b['revision'] for b in row['bays']}, dict(quiet=1, burn=2, later=2))
+            stopped = dict(later, stopped=dict(why='SITE: interferer: before fire: [1]'))
+            S.record_rehearsal(root, 'Example', stopped, who='BENCH')
+            self.assertEqual(S.read(root, 'Example')['saves'][0]['pending']['reason'], 'interferer')
+            rebuilt = dict(R.rehearse(BayGame(), spec(), 'new'), game='Steve1')
+            row = S.record_rehearsal(root, 'Example', rebuilt, who='BENCH', rebuild=('interferer', 'fire in bay burn'))
+            self.assertNotIn('pending', row)
+            self.assertEqual(row['changes'][-1]['reason'], 'interferer')
+            dirty = dict(rebuilt, null_before_save=dict(state='SITE'), save='RM_Range_Other')
+            self.assertIsNone(S.record_rehearsal(root, 'Example', dirty, who='BENCH'))
+
+    def test_manifest_lists_bays_with_place_and_landmark(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = dict(R.rehearse(BayGame(), spec(), 'old'), game='Steve2')
+            row = S.record_rehearsal(Path(tmp), 'Example', out, who='BENCH', sizes={None: (120, 120)})
+            for key in ('save', 'path', 'game', 'machine', 'build', 'bays', 'made', 'last_null', 'revision'):
+                self.assertIn(key, row)
+            self.assertEqual(row['machine'], 'stevedesktop')
+            for bay in row['bays']:
+                self.assertIn('bay %s' % bay['name'], bay['place'])
+                self.assertIn('granite-block wall', bay['landmark'])
+            doc = json.loads((Path(tmp) / 'design/concepts/Example/version/range_saves.json').read_text())
+            self.assertEqual(doc['saves'][0]['save'], out['save'])
+
+    def test_adopt_records_a_sitting_save_and_keeps_it_for_people(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f = root / 'SITTING_Example_1_scene.rws'
+            f.write_bytes(b'<savegame><game/></savegame>' * 50)
+            row = S.adopt(root, 'Example', f, 'Steve2', 'staged by the sitting run', 'BENCH', bays=['scene'], durable=True)
+            self.assertEqual(row['changes'][0]['reason'], 'adopted')
+            self.assertEqual(row['sha256'], hashlib.sha256(f.read_bytes()).hexdigest())
+            self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), f.read_bytes())
+            self.assertEqual(S.adopt(root, 'Example', f, 'Steve2', 'again', 'BENCH')['revision'], 1)
+
+    def test_saves_lists_every_mod_under_development(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for mod, stage in (('Alpha', 'in_game'), ('Beta', 'his_walk'), ('Done', 'passed'), ('Idea', 'designer')):
+                v = root / 'design/concepts' / mod / 'version'
+                v.mkdir(parents=True)
+                (v / 'stage_record.json').write_text(json.dumps(dict(stage=stage)))
+                if mod != 'Idea':
+                    (v / 'live_plan.md').write_text('# plan')
+            (root / 'design/concepts/Alpha/version/range.json').write_text('{}')
+            self.assertEqual(S.under_development(root), ['Alpha', 'Beta'])
+            S.record_rehearsal(root, 'Alpha', dict(R.rehearse(Game(), spec(), 'x'), game='Steve1'), who='BENCH')
+            lines = S.saves_lines(root)
+            self.assertTrue(lines[0].startswith('Alpha') and 'RM_Range_Example' in lines[0])
+            self.assertIn('NONE', lines[1])
+            self.assertIn('range_saves.py adopt Beta', lines[1])
+            self.assertIsNone(S.gate(root, 'Alpha'))
+            self.assertIsNone(S.gate(root, 'Done'))
+            why, fix = S.gate(root, 'Beta')
+            self.assertIn('no standing save', why)
+            self.assertIn('adopt Beta', fix)
+
+    def test_gate_refuses_a_mod_under_development_with_no_standing_save(self):
+        import report_cards as RC
+        open_gate = dict(states={c: (RC.COMPLETE, 'done') for c in RC.CARDS},
+                         plan={'state': 'OK', 'runs': {}}, built={'state': 'BUILT'})
+        kw = dict(fast_add=False, fx_states=lambda m: dict(open_gate['states'], _met={}),
+                  fx_plan=lambda m: open_gate['plan'], fx_built=lambda m: open_gate['built'])
+        with patch.object(S, 'gate', return_value=('X is under development and has no standing save', 'REPAIR-CMD')):
+            g = RC.live_gate('/nowhere', 'X', **kw)
+            self.assertEqual(g['state'], RC.GATE_REFUSED)
+            self.assertIn('no standing save', ' '.join(g['why']))
+            self.assertIn('REPAIR-CMD', g['path'])
+            self.assertEqual(RC.live_gate('/nowhere', 'X', makes_save=True, **kw)['state'], RC.GATE_OPEN)
+        with patch.object(S, 'gate', return_value=None):
+            self.assertEqual(RC.live_gate('/nowhere', 'X', **kw)['state'], RC.GATE_OPEN)
+
+    def test_main_keeps_the_standing_save(self):
+        import range_live
+        import report_cards
+        import scene
+        import stage_map
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saves = {g: root / g for g in ('Steve1', 'Steve2')}
+            for d in saves.values():
+                d.mkdir()
+            record = root / 'rec' / 'rehearsal.json'
+            content = b'<savegame><meta><modIds><li>a.b</li></modIds></meta></savegame>'
+            held = R.rehearse(Game(), spec(), 'old', bay_fingerprints=range_live.bay_fingerprints(root, 'Example', spec()))
+            held.update(game='Steve1', loaded_mods={'hash': 'list'})
+            held['saved'].update(sha256=hashlib.sha256(content).hexdigest(), path=str(saves['Steve1'] / 'x.rws'))
+
+            def run(argv, *, game_file=content, packages=('a.b',), pending=None):
+                (saves['Steve1'] / (held['save'] + '.rws')).write_bytes(game_file)
+                for f in saves['Steve2'].glob('*'):
+                    f.unlink()
+                R.atomic_record(record.with_name('standing.json'), held)
+                man = root / 'design/concepts/Example/version/range_saves.json'
+                if man.exists():
+                    man.unlink()
+                if pending:
+                    S.record_rehearsal(root, 'Example', dict(held), who='T')
+                    S.note_reason(root, 'Example', held['save'], pending, 'seen', 'T')
+                result = dict(R.rehearse(Game(), spec(), 'new'), game='Steve1')
+                with patch.object(range_live, 'ROOT', root), \
+                     patch.object(range_live, 'config', return_value=spec()), \
+                     patch.object(range_live, 'input_hash', return_value='new'), \
+                     patch.object(range_live, 'range_mods', return_value=['Example']), \
+                     patch.object(range_live, 'record_path', return_value=record), \
+                     patch.object(range_live, 'summary_path', return_value=record.with_name('summary.json')), \
+                     patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'other', 'packages': list(packages)}), \
+                     patch.object(report_cards, 'live_gate', return_value={'state': report_cards.GATE_OPEN}), \
+                     patch.object(S, 'game_saves_dir', side_effect=lambda g: saves[g]), \
+                     patch.object(stage_map, 'outer', return_value=0), \
+                     patch.object(range_live, 'empty_stage_reusable', return_value=True), \
+                     patch.object(range_live, 'put_back_standalone_settings'), \
+                     patch.object(scene, 'open') as opened, \
+                     patch.object(range_live, 'LibraryDriver'), \
+                     patch.object(R, 'rehearse', return_value=result) as rehearse, \
+                     redirect_stdout(StringIO()):
+                    code = range_live.main(argv)
+                return code, opened, rehearse, (S.read(root, 'Example')['saves'] or [{}])[0]
+
+            # a fingerprint, def and list change (an extra mod) loads the standing save
+            code, opened, rehearse, row = run(['rehearse', 'Example', '--game', 'Steve1'], packages=('a.b', 'extra'))
+            self.assertEqual(code, 0)
+            self.assertEqual(opened.call_args.kwargs['needs']['map'], held['save'])
+            self.assertEqual(rehearse.call_args.args[3]['save'], held['save'])
+            # another game of this machine gets a copy of the save and loads it
+            code, opened, rehearse, row = run(['rehearse', 'Example', '--game', 'Steve2'])
+            self.assertEqual(opened.call_args.kwargs['needs']['map'], held['save'])
+            self.assertTrue((saves['Steve2'] / (held['save'] + '.rws')).is_file())
+            # bytes that differ from the record are a change with no record: refused, the game is never opened
+            code, opened, rehearse, row = run(['rehearse', 'Example', '--game', 'Steve1'], game_file=b'other bytes')
+            self.assertEqual(code, 2)
+            opened.assert_not_called()
+            # a mod the save records is not loaded: mod_list rebuilds, and the change names it
+            code, opened, rehearse, row = run(['rehearse', 'Example', '--game', 'Steve1'], packages=('c.d',))
+            self.assertEqual(opened.call_args.kwargs['needs']['map'], 'RM_Range_Example_EMPTY')
+            self.assertIsNone(rehearse.call_args.args[3])
+            self.assertEqual(row['changes'][-1]['reason'], 'mod_list')
+            # a reason a person saw, and a pending reason a run recorded
+            code, opened, rehearse, row = run(['rehearse', 'Example', '--game', 'Steve1', '--rebuild', 'interferer',
+                                               '--evidence', 'a manhunter boar in bay quiet'])
+            self.assertIsNone(rehearse.call_args.args[3])
+            self.assertEqual(row['changes'][-1]['evidence'], 'a manhunter boar in bay quiet')
+            code, opened, rehearse, row = run(['rehearse', 'Example', '--game', 'Steve1'], pending='load_failed')
+            self.assertIsNone(rehearse.call_args.args[3])
+            self.assertEqual(row['changes'][-1]['reason'], 'load_failed')
+
+
+SAVE = '''<?xml version="1.0" encoding="utf-8"?>
+<savegame><meta><modIds><li>ludeon.rimworld</li></modIds></meta><game>
+<storyteller><def>Cassandra</def><difficulty>Rough</difficulty><incidentQueue><queuedIncidents>
+<li><firingInc><def>RaidEnemy</def></firingInc><fireTick>900</fireTick></li></queuedIncidents></incidentQueue></storyteller>
+<world><factionManager><allFactions>
+<li><def>Pirate</def><relations><li><other>Faction_1</other><kind>Hostile</kind></li></relations></li>
+<li><loadID>1</loadID><def>PlayerColony</def><relations><li><other>Faction_0</other><kind>Hostile</kind></li></relations></li>
+</allFactions></factionManager><gameConditionManager><conditions/></gameConditionManager></world>
+<maps><li><mapInfo><size>(100, 1, 100)</size><parent>WorldObject_1</parent></mapInfo>
+<weatherManager><curWeather>Rain</curWeather></weatherManager>
+<gameConditionManager><conditions><li Class="GameCondition_Flashstorm"><def>Flashstorm</def></li></conditions></gameConditionManager>
+<lordManager><lords><li><faction>Faction_0</faction><lordJob Class="LordJob_AssaultColony"/></li></lords></lordManager>
+<things>
+<thing Class="Pawn"><def>Human</def><id>Human1</id><pos>(10, 0, 10)</pos><faction>Faction_1</faction>
+<needs><needs><li Class="Need_Food"><curLevel>0.5</curLevel></li><li Class="Need_Rest"><curLevel>0.99</curLevel></li>
+<li Class="Need_Mood"><curLevel>0.2</curLevel></li></needs></needs><healthTracker><healthState>Down</healthState></healthTracker></thing>
+<thing Class="Pawn"><def>Human</def><id>Human2</id><pos>(50, 0, 50)</pos><faction>Faction_0</faction></thing>
+<thing Class="Pawn"><def>Boar</def><id>Boar3</id><pos>(60, 0, 60)</pos><faction>null</faction>
+<mindState><mentalStateHandler><curState Class="MentalState_Manhunter"/></mentalStateHandler></mindState></thing>
+<thing Class="Pawn"><def>Cougar</def><id>Cougar4</id><pos>(70, 0, 70)</pos><faction>null</faction></thing>
+<thing Class="Pawn"><def>Hare</def><id>Hare5</id><pos>(12, 0, 12)</pos></thing>
+<thing Class="Fire"><def>Fire</def><id>Fire6</id><pos>(11, 0, 11)</pos></thing>
+<thing Class="Plant"><def>Plant_Grass</def><id>Plant7</id><pos>(1, 0, 1)</pos></thing>
+</things></li></maps></game></savegame>'''
+RACES = {'Human': dict(predator=False, intelligence='Humanlike', flesh='Normal'),
+         'Boar': dict(predator=False, intelligence='Animal', flesh='Normal'),
+         'Cougar': dict(predator=True, intelligence='Animal', flesh='Normal'),
+         'Hare': dict(predator=False, intelligence='Animal', flesh='Normal')}
+
+
+class ScanTests(unittest.TestCase):
+    def test_quiet_scan_counts_each_class_with_a_place(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'a.rws'
+            f.write_text(SAVE)
+            bay = [dict(name='quiet', rect=[5, 5, 20, 20])]
+            rep = save_scan.scan(f, bays=bay, races=RACES)
+            self.assertEqual(rep['state'], 'READ')
+            want = dict(hostile=1, raid=1, manhunter=1, predator=1, wild_animal=1, fire=1, downed=1, needs=2, mood=1,
+                        weather=1, condition=1, incident_pending=1, storyteller=1)
+            self.assertEqual(rep['counts'], want)
+            self.assertEqual(rep['total'], 14)   # rest at 0.99 crosses the tired line in 44,842 ticks, inside one day
+            self.assertEqual(rep['interferers'], 8)   # needs, mood, weather, the queue and the storyteller are held
+            places = {x['klass']: x['place'] for x in rep['findings']}
+            self.assertTrue(places['fire'].startswith('in bay quiet'))
+            self.assertIn('cells from bay quiet', places['predator'])
+            self.assertTrue(all(x['mitigation'] for x in rep['findings']))
+            self.assertIn('(outside the walled bays)', [x for x in rep['findings'] if x['klass'] == 'predator'][0]['what'])
+
+    def test_a_save_that_cannot_be_read_could_not_look(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'broken.rws'
+            f.write_text('<savegame><game>')
+            rep = save_scan.scan(f, races=RACES)
+            self.assertEqual(rep['state'], 'COULD NOT LOOK')
+            self.assertNotIn('total', rep)
+            self.assertEqual(save_scan.scan(Path(tmp) / 'absent.rws', races=RACES)['state'], 'COULD NOT LOOK')
+
+
+if __name__ == '__main__':
+    suite = unittest.TestSuite()
+    for case in (StandingTests, ScanTests):
+        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(case))
+    sys.exit(0 if unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful() else 1)

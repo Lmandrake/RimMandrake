@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""The quiet scan of a saved test map: what in the save can act on a test that loads it.
+
+  save_scan.py <file.rws> [--horizon TICKS] [--json]
+
+It reads the saved bytes, with no game: the classes of the null census (fire, hostile, downed) and what can come after a
+load (raids, pending incidents, predators, manhunters, wild animals, decaying needs, weather, game conditions, the
+storyteller). Each finding names its place and the mitigation our skills name; nothing is applied to the save
+(range_saves.REASONS decides a change). Page: design/specs/2026-12-10-quiet-range/boundary.md, Standing saves.
+
+A class marked `held` is one that the quiet profile the range arms on every load holds off (jawa/calm_profile: the
+storyteller switch, the incident queue held aside, a forced Clear weather, the needs hold): it is counted, and it is no
+interferer. Every other finding is an interferer (range_saves reason `interferer`).
+"""
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+
+# RimWorld 1.7 source (Need_Food.BaseFoodFallPerTick, Need_Rest.BaseRestFallPerTick and ThreshTired,
+# JoyTunings.BaseFallPerInterval per 150 ticks); read through rimsage 2026-12-14.
+FOOD_FALL, REST_FALL, JOY_FALL = 2.6666667e-05, 1.5833333e-05, 0.0015 / 150
+HUNGRY, TIRED = 0.3 * 0.8, 0.28      # FoodLevelPercentageWantEat (0.3 for an omnivore human) * 0.8; Need_Rest.ThreshTired
+MOOD_BREAK = 0.35                     # the default minor break threshold
+# Danger guarded by the horizon: a need that crosses its line during the test's clock advance sends the cast to eat or
+# sleep in the middle of a reading. One game day is the reading window; the caller names a longer one for a longer test.
+HORIZON = 60000
+
+MITIGATION = {
+    'hostile': 'kill hostiles (skills/rimworld-live-review §1: jawa/damage Bomb on each hostile id, swept to 0)',
+    'raid': 'kill hostiles (skills/rimworld-live-review §1); the raid lord leaves with its pawns',
+    'manhunter': 'jawa/destroy_bulk filter=nonColonists (skills/live-debugging-proof-harness, sites-and-timing)',
+    'predator': 'jawa/destroy_bulk filter=factionlessAnimals (skills/rimworld-live-review traps §1; no death, no fire)',
+    'wild_animal': 'jawa/destroy_bulk filter=factionlessAnimals (skills/rimworld-live-review traps §1)',
+    'fire': 'jawa/map_fire or the bay clear (stage_map._clear_band) before the save',
+    'downed': 'jawa/pawn_health action=healAll (the range heals a new cast)',
+    'needs': 'the quiet profile\'s needs hold (jawa/calm_profile holdNeeds), armed on every load',
+    'mood': 'the quiet profile\'s random mental state switch and mental gate (jawa/calm_profile)',
+    'weather': 'the quiet profile\'s forced Clear weather (jawa/calm_profile weather=Clear)',
+    'condition': 'end the condition before the save (a standing lightning storm drops the tile: stage_map)',
+    'incident_pending': 'the quiet profile holds the incident queue aside (jawa/calm_profile)',
+    'storyteller': 'the quiet profile\'s storyteller switch (jawa/calm_profile)',
+}
+HELD = {'needs', 'mood', 'weather', 'incident_pending', 'storyteller'}
+CLASSES = ['hostile', 'raid', 'manhunter', 'predator', 'wild_animal', 'fire', 'downed', 'needs', 'mood', 'weather',
+           'condition', 'incident_pending', 'storyteller']
+
+
+def _def_roots():
+    roots = []
+    try:
+        sys.path.insert(0, str(HERE))
+        import game_instance
+        for name in ('Steve2', 'Steve3', 'ArchSmall'):
+            try:
+                game = game_instance.game_dir(name)
+            except Exception:       # noqa: BLE001  a game of the other machine
+                continue
+            native = game if os.name == 'nt' or str(game).startswith('/') else __import__('game_paths').win_to_wsl(game)
+            if os.path.isdir(os.path.join(native, 'Data')):
+                roots += [os.path.join(native, 'Data'), os.path.join(native, 'Mods')]
+                break
+    except Exception:       # noqa: BLE001
+        pass
+    return roots + [str(ROOT / 'src')]
+
+
+def race_index(roots=None):
+    """-> {defName: {'predator': bool, 'intelligence': str, 'flesh': str}} for every ThingDef with a race, inheritance
+    resolved. Cached under the agent storage root, keyed by the files' names, sizes and times."""
+    roots = roots or _def_roots()
+    files = sorted(p for r in roots for p in glob.glob(os.path.join(r, '**', '*.xml'), recursive=True)
+                   if os.sep + 'Defs' + os.sep in p or '/Defs/' in p)
+    key = hashlib.sha256(json.dumps([(f, os.path.getsize(f), int(os.path.getmtime(f))) for f in files]).encode()).hexdigest()
+    try:
+        import rmpaths
+        cache = Path(rmpaths.rm_str('scratch', 'save_scan', 'race_index.json'))
+        doc = json.loads(cache.read_text())
+        if doc.get('key') == key:
+            return doc['races']
+    except (OSError, ValueError, ImportError):
+        cache = None
+    nodes, named = [], {}
+    for f in files:
+        try:
+            with open(f, 'rb') as fh:
+                if b'ThingDef' not in fh.read():
+                    continue
+            tree = ET.parse(f)
+        except (ET.ParseError, OSError):
+            continue
+        for node in tree.getroot().iter('ThingDef'):
+            row = dict(defName=node.findtext('defName'), name=node.get('Name'), parent=node.get('ParentName'),
+                       predator=node.findtext('race/predator'), intelligence=node.findtext('race/intelligence'),
+                       flesh=node.findtext('race/fleshType'), race=node.find('race') is not None)
+            nodes.append(row)
+            if row['name']:
+                named[row['name']] = row
+
+    def get(row, field, seen=()):
+        if row.get(field) not in (None, False) and (field != 'race' or row[field]):
+            return row[field]
+        parent = named.get(row.get('parent'))
+        if parent is None or row.get('parent') in seen:
+            return None
+        return get(parent, field, seen + (row.get('parent'),))
+    races = {}
+    for row in nodes:
+        if row['defName'] and get(row, 'race'):
+            races[row['defName']] = dict(predator=str(get(row, 'predator')).lower() == 'true',
+                                         intelligence=get(row, 'intelligence') or 'Animal', flesh=get(row, 'flesh') or 'Normal')
+    if cache is not None:
+        try:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(json.dumps(dict(key=key, races=races)))
+        except OSError:
+            pass
+    return races
+
+
+def _pos(text):
+    nums = re.findall(r'-?\d+', text or '')
+    return (int(nums[0]), int(nums[2])) if len(nums) >= 3 else None
+
+
+def place(map_i, map_name, pos, bays, size):
+    if pos is None:
+        return 'map %d (%s), cell unread' % (map_i, map_name)
+    x, z = pos
+    for bay in bays or []:
+        r = bay.get('rect')
+        if r and r[0] <= x < r[0] + r[2] and r[1] <= z < r[1] + r[3]:
+            return 'in bay %s (map %d, cell %d,%d)' % (bay['name'], map_i, x, z)
+    near = ''
+    if bays and any(b.get('rect') for b in bays):
+        d, name = min((max(abs(x - (b['rect'][0] + b['rect'][2] / 2)) - b['rect'][2] / 2,
+                           abs(z - (b['rect'][1] + b['rect'][3] / 2)) - b['rect'][3] / 2), b['name'])
+                      for b in bays if b.get('rect'))
+        near = ', %d cells from bay %s' % (max(d, 0), name)
+    import range_saves
+    return 'map %d (%s), cell %d,%d, %s part%s' % (map_i, map_name, x, z, range_saves.compass(x, z, size), near)
+
+
+def scan(path, bays=None, horizon=HORIZON, races=None):
+    """-> {state: READ | COULD NOT LOOK, counts, findings, interferers, total, ...}. A file that cannot be read is
+    COULD NOT LOOK, never a count of zero."""
+    out = dict(file=str(path), horizon=horizon, counts={c: 0 for c in CLASSES}, findings=[], state='COULD NOT LOOK')
+    try:
+        h = hashlib.sha256()
+        with open(path, 'rb') as f:
+            for block in iter(lambda: f.read(1 << 20), b''):
+                h.update(block)
+        out['sha256'] = h.hexdigest()
+        game = ET.parse(path).getroot().find('game')
+        if game is None:
+            raise ValueError('no <game> element')
+    except (OSError, ET.ParseError, ValueError) as exc:
+        out['why'] = '%s: %s' % (type(exc).__name__, exc)
+        return out
+    races = races if races is not None else race_index()
+    out['races_known'] = len(races)
+    walled = bool(bays and any(b.get('rect') for b in bays))
+
+    def add(klass, what, where):
+        out['counts'][klass] += 1
+        out['findings'].append(dict(klass=klass, what=what, place=where, held=klass in HELD, mitigation=MITIGATION[klass]))
+
+    factions = {}
+    for fac in game.findall('world/factionManager/allFactions/li'):
+        fid = 'Faction_' + (fac.findtext('loadID') or '0')
+        factions[fid] = dict(def_=fac.findtext('def'), rel={r.findtext('other'): r.findtext('kind') or 'Neutral'
+                                                            for r in fac.findall('relations/li')})
+    player = next((fid for fid, f in factions.items() if (f['def_'] or '').startswith('PlayerColony')
+                   or (f['def_'] or '').startswith('PlayerTribe')), None)
+    hostile = {fid for fid, f in factions.items() if player and f['rel'].get(player) == 'Hostile'}
+    st = game.find('storyteller')
+    if st is not None:
+        story, diff = st.findtext('def'), st.findtext('difficulty')
+        if story and diff != 'Peaceful':
+            add('storyteller', 'storyteller %s on %s can fire threats and events' % (story, diff), 'the whole game')
+        for inc in st.findall('incidentQueue/queuedIncidents/li'):
+            add('incident_pending', 'queued incident %s at tick %s' % (inc.findtext('firingInc/def') or inc.findtext('def'),
+                                                                       inc.findtext('fireTick')), 'the whole game')
+    for cond in game.findall('world/gameConditionManager/conditions/li'):
+        add('condition', 'world condition %s' % (cond.findtext('def') or cond.get('Class')), 'every map')
+    for i, m in enumerate(game.findall('maps/li')):
+        name = m.findtext('mapInfo/parent') or 'map'
+        size = _pos(m.findtext('mapInfo/size'))
+        weather = m.findtext('weatherManager/curWeather')
+        if weather and weather != 'Clear':
+            add('weather', 'weather %s' % weather, 'map %d (%s)' % (i, name))
+        for cond in m.findall('gameConditionManager/conditions/li'):
+            add('condition', 'map condition %s' % (cond.findtext('def') or cond.get('Class')), 'map %d (%s)' % (i, name))
+        for lord in m.findall('lordManager/lords/li'):
+            if lord.findtext('faction') in hostile:
+                add('raid', 'a lord of hostile %s (%s)' % (factions[lord.findtext('faction')]['def_'],
+                                                         lord.find('lordJob').get('Class') if lord.find('lordJob') is not None else '?'),
+                    'map %d (%s)' % (i, name))
+        for th in m.findall('things/thing'):
+            d = th.findtext('def')
+            where = lambda: place(i, name, _pos(th.findtext('pos')), bays, size)
+            if d == 'Fire':
+                add('fire', 'a fire', where())
+                continue
+            if th.get('Class') != 'Pawn' and th.find('healthTracker') is None:
+                continue
+            ident = '%s %s' % (d, th.findtext('id'))
+            fac = th.findtext('faction')
+            fac = None if fac in (None, 'null', '') else fac
+            race = races.get(d) or {}
+            prisoner = th.findtext('guest/guestStatus') == 'Prisoner'
+            state = th.find('mindState/mentalStateHandler/curState')
+            mental = state.get('Class') if state is not None else None
+            if th.findtext('healthTracker/healthState') == 'Down':
+                add('downed', '%s is downed' % ident, where())
+            if mental and 'Manhunter' in mental:
+                add('manhunter', '%s is manhunter' % ident, where())
+            elif fac in hostile and not prisoner:
+                add('hostile', '%s of hostile %s' % (ident, factions[fac]['def_']), where())
+            elif fac is None and race.get('intelligence', 'Animal') == 'Animal' and race.get('flesh') != 'Mechanoid':
+                spot = where()
+                reach = '' if not walled or spot.startswith('in bay') else ' (outside the walled bays)'
+                if race.get('predator'):
+                    add('predator', '%s is a wild predator%s' % (ident, reach), spot)
+                else:
+                    add('wild_animal', '%s is wild%s%s' % (ident, reach, '' if race else ' (race not in the def index)'), spot)
+            if fac == player:
+                for need in th.findall('needs/needs/li'):
+                    cls, lvl = need.get('Class') or '', need.findtext('curLevel')
+                    try:
+                        lvl = float(lvl)
+                    except (TypeError, ValueError):
+                        continue
+                    for tag, line, fall in (('Need_Food', HUNGRY, FOOD_FALL), ('Need_Rest', TIRED, REST_FALL),
+                                            ('Need_Joy', 0.0, JOY_FALL)):
+                        if cls == tag and (lvl - line) / fall <= horizon:
+                            add('needs', '%s %s at %.2f crosses %.2f in %d ticks' % (ident, tag[5:], lvl, line,
+                                                                                    max(0, (lvl - line) / fall)), where())
+                    if cls == 'Need_Mood' and lvl < MOOD_BREAK:
+                        add('mood', '%s mood %.2f is under the break line %.2f' % (ident, lvl, MOOD_BREAK), where())
+    out['state'] = 'READ'
+    out['total'] = len(out['findings'])
+    out['interferers'] = sum(1 for f in out['findings'] if not f['held'])
+    return out
+
+
+def lines(rep):
+    if rep['state'] != 'READ':
+        return 'COULD NOT LOOK %s: %s' % (rep['file'], rep.get('why'))
+    head = ['%s: %d finding(s), %d interferer(s), horizon %d ticks, %d races known' % (
+        Path(rep['file']).name, rep['total'], rep['interferers'], rep['horizon'], rep.get('races_known', 0))]
+    head.append('  counts: ' + ', '.join('%s %d%s' % (k, v, ' (held)' if k in HELD else '') for k, v in rep['counts'].items()))
+    for f in rep['findings']:
+        head.append('  %-16s %s | %s | %s' % (f['klass'] + (' (held)' if f['held'] else ''), f['what'], f['place'],
+                                              f['mitigation']))
+    return '\n'.join(head)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('file')
+    ap.add_argument('--horizon', type=int, default=HORIZON)
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args(argv)
+    rep = scan(a.file, horizon=a.horizon)
+    print(json.dumps(rep, indent=2) if a.json else lines(rep))
+    return 0 if rep['state'] == 'READ' else 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

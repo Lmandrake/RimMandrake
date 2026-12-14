@@ -226,6 +226,88 @@ def runtime_defs(game, spec):
         client.close()
 
 
+def bay_fingerprints(root, mod, spec):
+    """-> {scene: hash of the scene's own inputs}: its range.json row, its module and scene_inputs, and their repository
+    imports that lie outside the shared harness (Utils, bridgetools). A change here restages that bay into the standing
+    save; a change of the shared harness, a def or the plan restages none (Standing saves on the page)."""
+    import hashlib
+    import scene
+    root = Path(root)
+    shared = (root / 'src/RimMandrake/Utils', root / 'src/RimMandrake/bridgetools')
+    out = {}
+    for row in spec['scenes']:
+        h = hashlib.sha256(json.dumps(row, sort_keys=True, separators=(',', ':')).encode())
+        paths = set()
+        for relative in [x for x in [row.get('module'), *row.get('scene_inputs', [])] if x]:
+            module = root / relative
+            paths.add(module)
+            imports = scene.scene_imports(str(module), str(root))
+            if imports[2]:
+                raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
+            paths.update(Path(p) for p in imports[0])
+        for path in sorted(paths):
+            if any(str(path).startswith(str(s) + os.sep) for s in shared):
+                continue
+            h.update(path.relative_to(root).as_posix().encode())
+            h.update(path.read_bytes())
+        out[row['name']] = h.hexdigest()
+    return out
+
+
+def map_sizes(spec, save):
+    """-> {map slot name or None: (width, height)} of the saved range: the slots' declared sizes, or the size its save's
+    stage record names (scene_stations, written at each range save). An unread size is left out."""
+    if spec.get('maps'):
+        return {slot['name']: tuple(slot['size']) for slot in spec['maps']}
+    try:
+        import rmpaths
+        meta = json.loads(Path((rmpaths.rm_win if os.name == 'nt' else rmpaths.rm_str)(
+            'scratch', 'scene_stages', 'made', str(save) + '.json')).read_text())
+        return {None: tuple(meta['size'])}
+    except (OSError, ValueError, KeyError, TypeError, ImportError):
+        return {}
+
+
+def standing_reason(root, mod, spec, previous, game, loaded, sizes, asked=None):
+    """-> (reason, evidence) of the closed list that takes the standing save, or None: the save stands. Puts the save
+    in `game`'s saves folder when it stands in another game of this machine. Refuses (RangeFault) a save whose bytes
+    differ from its record or that is gone: a change with no record, which a person names with --rebuild."""
+    import range_saves
+    import shutil
+    if asked:
+        return asked
+    doc = range_saves.read(root, mod)
+    row = range_saves.entry(doc, previous['save'])
+    if row and row.get('pending'):
+        return row['pending']['reason'], row['pending'].get('evidence') or ''
+    saved = previous['saved']
+    here = range_saves.game_saves_dir(game)
+    if here is None:
+        raise R.RangeFault('%s is a game of the other machine; rehearse there' % game)
+    local = here / (previous['save'] + '.rws')
+    if previous.get('game') != game and not local.is_file():
+        source = range_saves.game_saves_dir(previous['game']) if previous.get('game') else None
+        if source is None or not (source / local.name).is_file():
+            raise R.RangeFault('the standing save %s stands in %s, which this machine cannot reach; rehearse on %s, or '
+                               'rehearse here with --rebuild <reason> --evidence "<seen>"' % (local.name, previous.get('game'),
+                                                                                             previous.get('game')))
+        shutil.copyfile(source / local.name, str(local) + '.part')
+        os.replace(str(local) + '.part', local)
+    if not local.is_file():
+        raise R.RangeFault('the standing save %s is gone from %s\'s saves: a change with no record. REPAIR: put it back '
+                           '(range_saves.py show %s names its copies), or rehearse with --rebuild <reason> --evidence '
+                           '"<seen>"' % (local.name, game, mod))
+    if range_saves.file_sha(local) != saved.get('sha256'):
+        raise R.RangeFault('the standing save %s differs from its record: a change with no record. REPAIR: rehearse with '
+                           '--rebuild <reason of the closed list> --evidence "<seen>", or put the recorded save back'
+                           % local)
+    recorded = save_mod_ids(local)
+    missing = sorted(set(recorded or []) - {str(x).lower() for x in loaded.get('packages') or []})
+    placement = R.stable_layout(spec, previous.get('bays') or [b for b in M.layout(spec) if b['name'] in previous['staged']],
+                                sizes)[1]
+    return range_saves.rebuild_reason(dict(missing_mods=missing, placement=placement))
+
+
 def needs_rebuild(previous, current, loaded):
     return (not previous or previous.get('fingerprint') != current
             or not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded)
@@ -583,26 +665,61 @@ class _SingleMapDriver:
                           (x, z, min(100, width-x), min(100, height-z)))
         self.daylight()
         for bay in bays:
-            cells = R.wall_cells(bay)
-            # The staging read-back lists at most 50 rows. Every perimeter cell is verified.
-            for offset in range(0, len(cells), 50):
-                part = cells[offset:offset+50]
-                out = self.call('jawa/build_batch', ops=';'.join('Wall:%d,%d' % cell for cell in part),
-                                stuff=bay['wall'], faction='none', wipeExisting=False)
-                back = out.get('readBack', {})
-                made = {(row.get('x'), row.get('z')) for row in back.get('made', [])}
-                if back.get('ok') is not True or back.get('rows') != len(part) or made != set(part):
-                    raise R.RangeFault('bay wall did not read back closed: ' + bay['name'])
+            self._walls(bay)
         self.call('jawa/map_commit')
         self.loaded_defs = self.defs()
+
+    def _walls(self, bay):
+        cells = R.wall_cells(bay)
+        # The staging read-back lists at most 50 rows. Every perimeter cell is verified.
+        for offset in range(0, len(cells), 50):
+            part = cells[offset:offset+50]
+            out = self.call('jawa/build_batch', ops=';'.join('Wall:%d,%d' % cell for cell in part),
+                            stuff=bay['wall'], faction='none', wipeExisting=False)
+            back = out.get('readBack', {})
+            made = {(row.get('x'), row.get('z')) for row in back.get('made', [])}
+            if back.get('ok') is not True or back.get('rows') != len(part) or made != set(part):
+                raise R.RangeFault('bay wall did not read back closed: ' + bay['name'])
+
+    def _clear_rect(self, x, z, w, h):
+        """Vanish the pawns and clear the things of a rect of the loaded save, then lay bare stone and lift its roof."""
+        import stage_map
+
+        class Client:
+            def call(_self, tool, args, check=False): return self.call(tool, **args)
+        rect = '%d,%d,%d,%d' % (x, z, w, h)
+        pawns = self.call('jawa/list_pawns', rect=rect, limit=100000).get('pawns')
+        if not isinstance(pawns, list):
+            raise R.RangeFault('the pawns of the bay could not be read: ' + rect)
+        for pawn in pawns:
+            self.call('jawa/pawn_force_incapacitate', pawn=pawn['id'], action='vanish')
+        stage_map._clear_band(Client(), x, z, w, h)
+        for cz in range(z, z + h, 100):
+            for cx in range(x, x + w, 100):
+                self.call('jawa/set_roof_batch', ops='none:%d,%d,%d,%d' % (cx, cz, min(100, x + w - cx), min(100, z + h - cz)))
+
+    def clear_bay(self, scene, bay):
+        """A changed scene's bay in the standing save: its inside is emptied, its wall stands, and the scene stages again."""
+        self.select_scene(scene) if hasattr(self, 'select_scene') else None
+        x, z, w, h = bay['rect']
+        self._clear_rect(x + 1, z + 1, w - 2, h - 2)
+        self.call('jawa/map_commit')
+
+    def add_bay(self, scene, bay):
+        """A new scene's bay in the standing save: its room and firebreak are cleared to bare stone and its wall built;
+        no saved bay is touched (scene_range.stable_layout keeps their rooms apart)."""
+        self.select_scene(scene) if hasattr(self, 'select_scene') else None
+        x, z, w, h = bay['rect']
+        ring = bay['firebreak']
+        self._clear_rect(x - ring, z - ring, w + 2 * ring, h + 2 * ring)
+        self._walls(bay)
+        self.call('jawa/map_commit')
 
     def defs(self):
         return def_census(self.call, self.spec)
 
     def load(self, save):
-        expected = self.loaded_defs
-        if expected and self.defs() != expected:
-            raise R.RangeFault('range loaded def fingerprint is stale; rebuild the range')
+        # A def change is no reason to rebuild a standing save (range_saves.REASONS): the census is recorded, never compared.
         self._baseline_errors()
         if self.s._insession:
             self.s._end_hand('close', self.s.id)
@@ -610,10 +727,7 @@ class _SingleMapDriver:
         self.s._load({'did': []}, save, self.s._receipt('range.load'))
         self.s._settle({'did': []}, save)
         self.s._arm({'did': []}, self.s.contract, self.s._receipt('range.rearm'))
-        actual = self.defs()
-        if expected and actual != expected:
-            raise R.RangeFault('range loaded def fingerprint is stale; rebuild the range')
-        self.loaded_defs = actual
+        self.loaded_defs = self.defs()
 
     def quiet(self, scene=None):
         self.active_scene = scene
@@ -1058,9 +1172,15 @@ def main(argv=None):
     ap.add_argument('--game')
     ap.add_argument('--why')
     ap.add_argument('--scene', help='visit this scenario, or rehearse it in a separate diagnostic save')
+    ap.add_argument('--rebuild', choices=['load_failed', 'interferer', 'placement', 'mod_list'],
+                    help='rebuild the standing save for this reason of the closed list (with --evidence)')
+    ap.add_argument('--evidence', help='what was seen that is the --rebuild reason')
+    ap.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH', help='who rehearses, for the save\'s change record')
     ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default='Normal',
                     help='rehearsal clock only; alternate speeds measure readability and never a mod acceptance verdict')
     args = ap.parse_args(argv)
+    if args.rebuild and not (args.evidence or '').strip():
+        ap.error('--rebuild names its --evidence')
     verb = args.verb if args.verb in ('rehearse', 'visit', 'plant-fire') else 'rehearse'
     command = 'python3 src/RimMandrake/Utils/range_live.py %s %s --game %s' % (verb, args.mod, args.game or '<free-game>')
     if args.speed != 'Normal':
@@ -1069,6 +1189,7 @@ def main(argv=None):
     if args.verb in ('visit', 'rehearse') and args.scene is not None:
         command += ' --scene ' + args.scene
     path = record_path(args.mod)
+    standing_path = path.with_name('standing.json')
     read_path = path.with_name('diagnostic.json') if selected is not None else path
     write_path = path.with_name('visit.json') if args.verb == 'visit' else read_path
 
@@ -1100,7 +1221,8 @@ def main(argv=None):
             ap.error('alternate --speed is for rehearsal only')
         if args.verb in ('rehearse', 'visit', 'plant-fire'):
             import report_cards
-            gate = report_cards.live_gate(str(ROOT), args.mod)
+            # rehearse makes the standing save, and plant-fire probes the range itself: neither is refused for its absence
+            gate = report_cards.live_gate(str(ROOT), args.mod, makes_save=args.verb in ('rehearse', 'plant-fire'))
             if gate['state'] != report_cards.GATE_OPEN:
                 raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
             if args.verb == 'visit':
@@ -1116,20 +1238,31 @@ def main(argv=None):
         loaded = runtime_mod_list(args.game)
         if args.verb in ('rehearse', 'visit', 'plant-fire'):
             put_back_standalone_settings(args.game)
-        fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
-        if (args.verb == 'visit' and args.scene and previous and previous.get('scene_fingerprints')
-                and previous.get('scene_fingerprints', {}).get(args.scene) == fingerprints.get(args.scene)):
-            fresh = not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded or previous.get('game') != args.game
-        if selected is not None and previous and previous.get('selected_scene') != selected:
-            fresh = True
-        empty_save = 'RM_Range_' + args.mod + '_EMPTY'
-        if not fresh:
-            try:
-                saved = previous['saved']
-                fresh = (not saved_file_matches(saved) or not saved.get('defs')
-                         or runtime_defs(args.game, spec) != saved['defs'])
-            except FileNotFoundError:
+        rebuild, sizes, bay_fps = None, None, bay_fingerprints(ROOT, args.mod, spec)
+        production = args.verb == 'rehearse' and selected is None
+        if production:
+            # The standing save (Standing saves on the page): it is loaded whatever changed, unless a reason of the
+            # closed list takes it. An UNRUN or broken run record never takes it.
+            held = json.loads(standing_path.read_text()) if standing_path.exists() else None
+            previous = held if R.standing(held) else previous if R.standing(previous) else None
+            if previous is not None:
+                sizes = map_sizes(spec, previous['save'])
+                rebuild = standing_reason(ROOT, args.mod, spec, previous, args.game, loaded, sizes,
+                                          (args.rebuild, args.evidence) if args.rebuild else None)
+            fresh = previous is None or rebuild is not None
+        else:
+            fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
+            if (args.verb == 'visit' and args.scene and previous and previous.get('scene_fingerprints')
+                    and previous.get('scene_fingerprints', {}).get(args.scene) == fingerprints.get(args.scene)):
+                fresh = not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded or previous.get('game') != args.game
+            if selected is not None and previous and previous.get('selected_scene') != selected:
                 fresh = True
+            if not fresh:
+                try:
+                    fresh = not saved_file_matches(previous['saved'])
+                except FileNotFoundError:
+                    fresh = True
+        empty_save = 'RM_Range_' + args.mod + '_EMPTY'
         if fresh:
             previous = None
         if fresh and args.verb == 'visit':
@@ -1165,8 +1298,16 @@ def main(argv=None):
                 elif selected is not None:
                     out = R.rehearse(driver, spec, current, previous, scene_name=selected)
                 else:
-                    out = R.rehearse(driver, spec, current, previous)
+                    out = R.rehearse(driver, spec, current, previous, bay_fingerprints=bay_fps, sizes=sizes)
                 out.update(game=args.game, command=command, loaded_mods=loaded, scene_fingerprints=fingerprints)
+                if production:
+                    import range_saves
+                    row = range_saves.record_rehearsal(ROOT, args.mod, out, who=args.who, rebuild=rebuild,
+                                                       sizes=sizes or map_sizes(spec, out.get('save')))
+                    if row is not None and not row.get('pending'):
+                        R.atomic_record(standing_path, dict(out, written=time.time()))
+                    out['standing'] = dict(save=out.get('save'), manifest=str(range_saves.manifest_path(ROOT, args.mod)),
+                                           pending=(row or {}).get('pending'), rebuild=rebuild)
                 if args.verb == 'rehearse':
                     out['rehearsal_speed'] = args.speed
                     if isinstance(driver.control_renewals, int):
