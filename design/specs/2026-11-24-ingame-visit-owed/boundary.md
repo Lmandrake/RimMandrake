@@ -95,7 +95,7 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
 - **alarm-crosses-and-reopens.** Over 30 minutes raises one fixed alarm. A repeat reopens that item and writes a line
   in the Conductor log, as on the first crossing.
 
-## A visit that makes no progress (`ingame_visit_stuck`, key `maturation.ingame_visit_stuck_h`)
+### A visit that makes no progress (`ingame_visit_stuck`, key `maturation.ingame_visit_stuck_h`)
 
 Why: FlowWorks in-game visit 14 opened 4:48 PM PST 2026-11-27 and owed 6 to 8 bridge checks until the evening of
 2026-11-28. The no-driver clock above read `busy` every hour or so (a certificate rerun, a fixer run, a lock that

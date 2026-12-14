@@ -13777,3 +13777,19 @@ Outcome: CLEAN
 - what: Read both selftests whole beside their boundary pages and code. Verified `boundary_check.py` (35/35 and 26/26), `code_review_status.py check control_settings.py` (CLEAN across 14 pages), and `style_door.py` (GREEN). Ran `selftest_control_settings.py` (45 passed) and `selftest_launch_wait_and_deploy.py` (0 failed) under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Noted unremoved `mkdtemp` in `t_a_card_advance_blind_on_enomem_is_a_wait()` on `2026-11-20-launch-refusal-wait-and-deploy/polish.md`. Found no broken promise, test gap, wrong test line, or waste. Marked both clean (`RESULT: 7 left of 2691 matched`).
 - landed: main (2 clean records, polish line, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE launch-wait-and-deploy-boundary (1 file)   Mon Dec 14 01:20:28 PST 2026
+- files: design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md
+- result: PROBLEM
+- what: Read `boundary.md` whole beside `maturation.py` and `selftest_launch_wait_and_deploy.py`. Found two Reason 3 false page claims. First, `a-take-between-stop-and-deploy` claimed `deploy_repair` does not take the game lock between stop and deploy. Actually `maturation.py:3778` holds `_repair_lock` across stop, rebuild, deploy, and start. Only the post-release gap before the launched driver claims it stays open. Second, LIMITS claimed a 1800 s deploy and rebuild timeout. Actually `maturation.py:3654` and `3832` use `timeout=10800` (`time_budget.DEPLOY_S`). Repaired both claims and flagged `boundary.md`. Verified `boundary_check.py` (26/26) and `style_door.py` (GREEN).
+- landed: main (boundary fix, flag, and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE settings-boundaries-and-json (6 files)   Mon Dec 14 01:20:28 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py, design/specs/2026-11-22-game-names/boundary.md, design/specs/2026-12-01-fresh-read-beside-run/boundary.md, design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md, src/RimMandrake/Utils/failure_counter_list.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/steering_numbers.seed.json
+- result: CLEAN
+- what: Read all six files whole beside their modules and selftests. Verified `boundary_check.py` (35/35, 4/4, 28/28, 19/19) and `style_door.py` (GREEN). Ran `selftest_control_settings.py` (45 passed), `selftest_game_names.py` (PASS), `selftest_fresh_read_beside.py` (60 ok), `selftest_fresh_reader_claude_route.py` (30 ok), `selftest_fresh_reader_gemini_route.py` (44 ok), `selftest_walk_look_gate.py` (PASS), `selftest_failure_counter_lint.py` (OK), and `selftest_steering_numbers.py` (55 ok) under both seats. Verified `failure_counter_lint.py` (92 counters, OK) and all 50 `steering_numbers.seed.json` values against `control_settings.DECLARATIONS`. Noted `game_names.py:110` omitting `Steve3` in error text on `2026-11-22-game-names/polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all six clean (`RESULT: 2 left of 2691 matched`).
+- landed: main (6 clean records, polish line, and this log entry)
+- machine: nothing

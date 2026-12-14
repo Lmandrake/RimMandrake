@@ -47,9 +47,9 @@ because the composed Baroque Biomes copy differed from the repo, by one dev scri
 
 ## DOES NOT SURVIVE (not promised)
 
-- **a-take-between-stop-and-deploy.** The repair does not take the bridge: it reads it takeable, stops the game
-  (`game_instance.stop`, which reads the bridge again), deploys and starts the game, and the launched driver then takes
-  it. A seat that takes the bridge inside those minutes is not seen.
+- **a-take-between-repair-and-launch.** The repair holds the game's driver lock from before it stops the game until the
+  game is up again (`a-repair-holds-the-game-for-its-whole-window`), then releases the lock before the launched driver
+  takes it. A seat that takes the bridge in that gap after the repair finishes is not prevented by the repair.
 - **a-texture-named-by-a-computed-path.** A texture whose path the C# builds at run time from parts is not found by
   the name search, so a game-only copy of it reads as not drift.
 - **a-plan-format-change.** A plan whose drift lines change shape is read as could-not-look only when it prints
@@ -150,8 +150,9 @@ because the composed Baroque Biomes copy differed from the repo, by one dev scri
   measured for RimWorld's close time on this machine; the limit only bounds the wait, and the `/F` stop it falls back
   to is the one `game_instance.stop --force` already offers.
 
-- The deploy and the companion rebuild each run for up to 1800 s. Danger: a hung `deploy_custom_mods.py` or
-  `build.py` (a stuck Windows build server) would hold its run and the game's lock for ever. Evidence: none measured for a hang; the
-  limit is far above a normal run (a companion build is minutes), so it bounds a hang only.
+- The deploy and the companion rebuild each run for up to 10800 s (`time_budget.DEPLOY_S`, `# budget: class=deploy` in
+  `maturation.py`). Danger: a hung `deploy_custom_mods.py` or `build.py` (a stuck Windows build server) would hold its
+  run and the game's lock for ever. Evidence: a hung robocopy held a seat 4 h (2026-11-02); the limit is far above a
+  normal run (longest measured biomes deploy tick 998 s), so it bounds a hang only.
 
 Later lists beside this page: `polish.md`. Which mods the plan reads (every repo mod of the mod's small list, since 2026-11-29): `design/specs/2026-11-29-deploy-small-list-mods/boundary.md`.
