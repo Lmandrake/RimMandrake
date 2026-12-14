@@ -2623,6 +2623,7 @@ def test_scorchfruit_harvester_wastes_no_pod_2026_12_13():
     import contextlib
     v = _load_validation("pyre_validation_sfp_pin")
     calls = []
+    harvester = "Colonist_1"
 
     class _S(object):
         pass
@@ -2637,7 +2638,7 @@ def test_scorchfruit_harvester_wastes_no_pod_2026_12_13():
 
         def spawn_pawn(self, kind, **kw):
             calls.append(("spawn_pawn", kind))
-            return "Colonist_1"
+            return harvester
 
         def bridge_call(self, tool, **kw):
             calls.append((tool, kw))
@@ -2662,12 +2663,12 @@ def test_scorchfruit_harvester_wastes_no_pod_2026_12_13():
     finally:
         for k, f in saved.items():
             setattr(v, k, f)
-    names = [c[0] for c in calls]
-    pin = [i for i, c in enumerate(calls) if c[0] == "jawa/set_pawn_skill" and c[1].get("skill") == "Plants"
-           and c[1].get("level", 0) >= 8]
-    order = [i for i, c in enumerate(calls) if c[0] == "jawa/ordered_job" and c[1].get("jobDef") == "Harvest"]
-    check("scorchfruit_produces: the harvester's Plants is pinned at 8 or more (PlantHarvestYield >= 1.0) before its "
-          "first harvest order", pin and order and pin[0] < order[0], names)
+    pin = [i for i, (tool, args) in enumerate(calls) if tool == "jawa/set_pawn_skill"
+           and args.get("pawn") == harvester and args.get("skill") == "Plants" and args.get("level", 0) >= 8]
+    order = [i for i, (tool, args) in enumerate(calls) if tool == "jawa/ordered_job"
+             and args.get("pawnId") == harvester and args.get("jobDef") == "Harvest"]
+    check("scorchfruit_produces: the spawned harvester's Plants is pinned at 8 or more before its first Harvest order",
+          pin and order and pin[0] < order[0], {"harvester": harvester, "pin": pin, "order": order})
 
 
 def main():
