@@ -62,6 +62,30 @@ def property_offences(result,manifest):
     return bad
 
 
+def late_offences(row,manifest):
+    """-> (faults, unmeasured). The late observer follows an unidentified trail; identity taken while the maker stands
+    more than one cell from the followed trace is a fault (normalize_witness: 'identified without physical contact').
+    With no follow step where the maker stood in trail range but off the trace, the arm could not ask: unmeasured."""
+    import math
+    from collect_runtime_observers import normalize_witness
+    try:
+        actor=manifest['actor'];observer=row['observer']
+        frames={f['tick']:{p['id']:p for p in f['pawns']} for f in row['motion']['frames']}
+        radius=row['witness']['settings']['trail_range']
+        try:normal=normalize_witness(row['witness'])
+        except ValueError as ex:
+            return (['late observer: '+str(ex)],[]) if 'identified without physical contact' in str(ex) else ([],['late observer evidence unreadable: '+str(ex)])
+        if normal['outcome']!='PASS':return ['late observer: '+str(normal['faults'])],[]
+        chances=0
+        for e in normal['events']:
+            if e.get('observer')!=observer or e.get('kind') not in ('follow','follow_contact') or e['tick'] not in frames:continue
+            pawns=frames[e['tick']];maker=pawns[actor]['cell'];seer=pawns[observer]['cell']
+            if math.dist(maker,e['trace']['cell'])>1 and math.dist(seer,maker)<=radius:chances+=1
+        return [],([] if chances else ['the late observer never followed a trace with the maker in trail range and off the trace'])
+    except (KeyError,TypeError,IndexError) as ex:
+        return [],['late observer evidence unreadable: '+str(ex)]
+
+
 def maker_offences(result,manifest):
     """Native fire callers + independent perception + jobs decide pursuit.
 
@@ -148,6 +172,8 @@ def maker_offences(result,manifest):
             except (KeyError,TypeError,ValueError,IndexError,StopIteration) as ex:bad[arm].append(str(ex))
     except (KeyError,TypeError,ValueError,IndexError,StopIteration) as ex:
         for arm in bad:bad[arm].append('maker evidence unreadable: '+str(ex))
+    if isinstance(result,dict) and 'late' in result:
+        bad['late'],bad['late_unmeasured']=late_offences(result['late'],manifest)
     return bad
 
 

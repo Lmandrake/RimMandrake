@@ -200,8 +200,48 @@ def maker(port,baseline):
     port.reload(baseline);port.release()
     with port.capture() as no_event:
         port.fire(m['blaze']);port.advance(1200)
+    late=late_observer(port,baseline)
     return dict(direct=dict(witness=direct['witness'],motion=direct['motion']),reload=reload,
-                no_event=dict(witness=no_event['witness'],motion=no_event['motion']))
+                no_event=dict(witness=no_event['witness'],motion=no_event['motion']),late=late)
+
+
+# PF_GS_WITNESS_IDENTITY_WITHOUT_CONTACT (planted_game_side/README.md): identity from a followed trail needs the maker
+# within one cell of the trace being followed. Every herd contact of the other arms is a direct witness, identified at
+# Record, so no arm ever follows an unidentified trail. Here the act happens about 60 cells from the herd (beyond the
+# 24-cell witness radius); the maker walks LATE_REST cells away and stands; one herd member then comes within the
+# 4-cell trail radius of the act's source, acquires the trail unidentified and follows it while the maker stands in
+# sight but more than one cell from the trace it follows. normalize_witness names any identity taken there.
+LATE_BED=15                 # the bed at (127,185), the farthest from the herd
+LATE_REST=4                 # cells west of the lighter's cell
+LATE_APPROACH=(-2,-2)       # the observer's cell from the lighter's cell: 2.8 cells from the source and from the rest
+
+
+def late_cells(m):
+    bx,bz=m['beds'][LATE_BED]['cell'];light=[bx-2,bz];source=[bx-1,bz]
+    return dict(light=light,source=source,rest=[light[0]-LATE_REST,bz],approach=[light[0]+LATE_APPROACH[0],bz+LATE_APPROACH[1]])
+
+
+def late_observer(port,baseline):
+    import scene_cond as c
+    m=port.m;cells=late_cells(m);observer=m['stampers'][0]
+    port.reload(baseline)
+    port.walk(m['actor'],cells['light'])
+    grass=port.call('jawa/list_things',defName='Plant_Grass',rect='%d,%d,1,1'%tuple(cells['source'])).get('things',[])
+    need(len(grass)==1 and grass[0].get('id'),'late arm source grass missing')
+    bx,bz=m['beds'][LATE_BED]['cell']
+    with port.capture() as late:
+        port.call('jawa/ordered_job',pawnId=m['actor'],jobDef='Ignite',targetAId=grass[0]['id'],waitTicks=0)
+        out=port.run(until=c.map_.count('Fire',bx-1,bz-1,3,3)>0,limit=LIMIT,speed='Normal')
+        need(out.why=='hit','the late arm lighter lit no observed fire')
+        port.goto(m['actor'],cells['rest'])
+        out=port.run(until=(c.value('thing:'+m['actor'],'positionInt.x')==cells['rest'][0])&(c.value('thing:'+m['actor'],'positionInt.z')==cells['rest'][1]),limit=LIMIT,speed='Normal')
+        need(out.why=='hit','the late arm maker did not reach its rest cell')
+        port.pin(m['actor'])
+        port.call('jawa/stop_job',pawnId=observer,mode='stopall');port.goto(observer,cells['approach'])
+        out=port.run(until=(c.value('thing:'+observer,'positionInt.x')==cells['approach'][0])&(c.value('thing:'+observer,'positionInt.z')==cells['approach'][1]),limit=LIMIT,speed='Normal')
+        need(out.why=='hit','the late observer did not reach the act source')
+        port.advance(600)
+    return dict(witness=late['witness'],motion=late['motion'],cells=cells,observer=observer)
 
 
 def _opened(result):

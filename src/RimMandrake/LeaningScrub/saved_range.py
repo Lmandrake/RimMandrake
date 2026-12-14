@@ -14,6 +14,7 @@ import fire_family_protocol as F_PROTOCOL
 import fire_family_range as FIRE
 import loaded_payload_range as PAYLOAD
 import colony_walk_range as COLONY
+import cane_heat_range as HEAT
 import loaded_map_flights as FLIGHTS
 
 COMMAND='python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene '
@@ -86,10 +87,12 @@ def fire_readings(raw):
     parts=dict(bias=('downwind_fire','fire_bias'),stamping=('fire_stamping','stamping'),maker=('fire_maker_witness_trail','maker'))
     out={}
     for family,bars in parts.items():
-        keys=('staged','direct','reload','no_event','property') if family=='maker' else (family,)
+        keys=('staged','direct','reload','no_event','property')+(('late',) if 'late' in faults else ()) if family=='maker' else (family,)
         need(all(k in faults and isinstance(faults[k],list) for k in keys),'native fire protocol omitted a required decision')
         bad=[f for k in keys for f in faults[k]]
-        row=dict(value='FAIL' if bad else 'PASS',evidence=dict(family=family,faults=bad,raw=e,worst=len(bad),limit=0,cases=len(keys)))
+        # The late observer arm that could not ask (no follow step off the trace) is unmeasured, never a pass.
+        unread=faults.get('late_unmeasured',[]) if family=='maker' else []
+        row=dict(value='FAIL' if bad else 'UNMEASURED' if unread else 'PASS',evidence=dict(family=family,faults=bad,unmeasured=unread,raw=e,worst=len(bad),limit=0,cases=len(keys)))
         out.update({bar:row for bar in bars})
     return out
 
@@ -196,7 +199,10 @@ def _stage(session,bay):
         payload=PAYLOAD.stage(session,dict(bay,name=name+'.payload',rect=[x,z,112,112]))
         colony=COLONY.stage(session,dict(bay,name=name+'.colony',rect=[x+120,z,96,96]))
         extension=persistence_cycles.stage_extension(session,colony['manifest'])
-        result=dict(name=name,rect=list(bay['rect']),parts=dict(payload=payload,colony=colony,persistence=extension),prior_addition=proof,bay_pawns=payload['bay_pawns']+colony['bay_pawns'],range_maps=payload.get('range_maps',[]))
+        # The cane heat rooms stand in the colony's south-east corner (colony x 64..95, z 3..15): east of the walk's lane
+        # walls and expedition stacks (x <= 63), south of the production extension (z >= 26).
+        heat=HEAT.stage(session,COLONY.Port(session,[x+120,z,96,96]),(x+120+64,z+2),'ls_heat_'+str(x)+'_'+str(z)+'_')
+        result=dict(name=name,rect=list(bay['rect']),parts=dict(payload=payload,colony=colony,persistence=extension,heat=heat),prior_addition=proof,bay_pawns=payload['bay_pawns']+colony['bay_pawns']+list(heat['haulers'].values()),range_maps=payload.get('range_maps',[]))
     else:
         result=module.stage(session,bay)
         if name=='runway_ecology':
@@ -251,13 +257,14 @@ def _loaded(session,staged):
         if port.timing is not None:inputs.update(busy_timing=port.timing,busy_work=port.work)
         inputs['production_cycles']=persistence_cycles.run(session,parts['colony']['manifest'],parts['persistence'])
         payload=PAYLOAD.read(session,parts['payload'])['loaded_payload']
-        return loaded_readings(payload,walk)
+        heat=HEAT.read(COLONY.Port(session,parts['colony']['manifest']['rect']),parts['heat']) if 'heat' in parts else None
+        return loaded_readings(payload,walk,heat)
     finally:
         if old is None:del session.loaded_payload_inputs
         else:session.loaded_payload_inputs=old
 
 
-def loaded_readings(payload,walk):
+def loaded_readings(payload,walk,heat=None):
     rows=payload['evidence']['observations'];out={}
     bindings=dict(native_cast=('biome_cast','native_cast'),cuts=('bark_wardens_removed','farmer_camps_removed','cuts'),settings=('settings',),hatch=('proximity_hatch',),acoustic=('acoustic_payload',),persistence=('save_aliases',))
     for part,bars in bindings.items():
@@ -277,6 +284,9 @@ def loaded_readings(payload,walk):
     # clauses. An unread or failed arm stays unread/failed for every clause.
     for bar in ('colony_walk','gale_turbines','smother_craft','smother_claim','sweetline_felt_bank','dependable_home_routes','ordered_crossing_policy','premium_dead_cane','dead_cane_fuel','cane_fuel'):
         out[bar]=walk
+    # The walk reads fuel credit and burn but no heat: the cane heat rooms decide the heat clause of both cane bars.
+    if heat is not None:
+        for bar in ('cane_fuel','premium_dead_cane'):out[bar]=merge({bar:walk},{bar:heat})[bar]
     walk_value=walk['value']
     if 'floor_runtime' in floors:
         walk_value=max((walk_value,floors['floor_runtime']['value']),key=VALUES.index)

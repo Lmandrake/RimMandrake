@@ -423,9 +423,69 @@ def t_stamping_herd_is_cast_wild():
     assert found,'fire_herd cast not found'
 
 
+class LateObserver(unittest.TestCase):
+    """PF_GS_WITNESS_IDENTITY_WITHOUT_CONTACT: the late observer arm. normalize_witness is replaced by a recording of its
+    two answers (it raises on an identity taken off the trace); the arm's own geometry and verdict are what is tested."""
+    def row(self,events):
+        frames=[dict(tick=t,pawns=[dict(id='9',cell=[100,185]),dict(id='2',cell=[123,183])]) for t in (10,11,12)]
+        return dict(observer='2',motion=dict(frames=frames),witness=dict(settings=dict(trail_range=4.)),events=events)
+    def offences(self,row,answer):
+        import collect_runtime_observers as C
+        from fire_family_protocol import late_offences
+        old=C.normalize_witness
+        def fake(packet):
+            if isinstance(answer,Exception):raise answer
+            return answer
+        C.normalize_witness=fake
+        try:return late_offences(row,dict(actor='9'))
+        finally:C.normalize_witness=old
+    def test_late_identity_off_the_trace_fails(self):
+        bad,unread=self.offences(self.row([]),ValueError('identified without physical contact'))
+        self.assertTrue(bad);self.assertEqual(unread,[])
+    def test_late_follow_off_the_trace_without_identity_passes(self):
+        follow=dict(observer='2',kind='follow',tick=11,trace=dict(cell=[104,185]))   # maker 4 cells from the trace, 3.6 from the observer? no: see row
+        row=self.row([follow]);row['motion']['frames'][1]['pawns'][0]['cell']=[121,185]
+        bad,unread=self.offences(row,dict(outcome='PASS',events=[follow],faults=[]))
+        self.assertEqual((bad,unread),([],[]))
+    def test_late_arm_without_an_off_trace_follow_is_unmeasured(self):
+        on_trace=dict(observer='2',kind='follow',tick=11,trace=dict(cell=[121,184]))
+        row=self.row([on_trace]);row['motion']['frames'][1]['pawns'][0]['cell']=[121,185]
+        for events in ([],[on_trace]):
+            bad,unread=self.offences(row,dict(outcome='PASS',events=events,faults=[]))
+            self.assertEqual(bad,[]);self.assertTrue(unread)
+        bad,unread=self.offences(row,ValueError('witness capture incomplete'))
+        self.assertEqual(bad,[]);self.assertTrue(unread)
+    def test_late_cells_stand_beyond_the_herd_witness_radius(self):
+        import math,fire_family_range as F
+        beds=[dict(cell=[106+7*(i%4),164+7*(i//4)]) for i in range(16)]
+        cells=F.late_cells(dict(beds=beds))
+        self.assertEqual(cells['source'],[126,185]);self.assertLessEqual(math.dist(cells['light'],cells['source']),1)
+        self.assertLessEqual(math.dist(cells['approach'],cells['source']),4);self.assertLessEqual(math.dist(cells['approach'],cells['rest']),4)
+        self.assertGreater(math.dist(cells['rest'],cells['source']),1)
+        for i in range(3):self.assertGreater(math.dist((115,117+4*i),cells['source']),24)
+    def test_readings_put_the_late_arm_on_the_maker_bars_only(self):
+        import saved_range as S,fire_family_protocol as FP
+        old=(FP.maker_offences,FP.property_offences,FP.bias_offences,FP.stamping_offences)
+        e=dict(manifest=dict(maker={},property={}),maker=dict(no_event={}),property={},bias={},stamping={})
+        try:
+            FP.property_offences=FP.bias_offences=FP.stamping_offences=lambda *a:[]
+            for late,unread,want in ((['identity off the trace'],[],'FAIL'),([],['no chance'],'UNMEASURED'),([],[],'PASS')):
+                FP.maker_offences=lambda *a,late=late,unread=unread:dict(staged=[],direct=[],reload=[],no_event=[],late=late,late_unmeasured=unread)
+                out=S.fire_readings(dict(evidence=e))
+                self.assertEqual(out['maker']['value'],want);self.assertEqual(out['fire_bias']['value'],'PASS')
+        finally:FP.maker_offences,FP.property_offences,FP.bias_offences,FP.stamping_offences=old
+
+
+def t_late_observer_arm():
+    for name in ('test_late_identity_off_the_trace_fails','test_late_follow_off_the_trace_without_identity_passes',
+                 'test_late_arm_without_an_off_trace_follow_is_unmeasured','test_late_cells_stand_beyond_the_herd_witness_radius',
+                 'test_readings_put_the_late_arm_on_the_maker_bars_only'):
+        getattr(LateObserver(name),name)()
+
+
 def main():
     try:
-        for test in (t_saved_native_maker_context,t_shared_property_consumer,t_native_bias_and_stamping,t_stage_once_restore_exactly,t_stamping_herd_is_cast_wild):test()
+        for test in (t_saved_native_maker_context,t_shared_property_consumer,t_native_bias_and_stamping,t_stage_once_restore_exactly,t_stamping_herd_is_cast_wild,t_late_observer_arm):test()
     except Exception:
         import traceback
         traceback.print_exc()
