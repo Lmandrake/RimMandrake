@@ -10,8 +10,9 @@ guards of `PICK_A_READER.md` stay: a script checks every quote, and a second rea
 
 Fable 5.2 read `D:\Luke\dev\RimMandrake\chronicle\record\FORM.md` and each of the ten records of
 `D:\Luke\dev\RimMandrake\chronicle\record\calibration\owner\pick.json` whole, and rated every field of the form.
-Fable's ten ratings were committed (`b1b7f25b35`, 5:09 PM PST) before Fable opened any reader's rating, the
-agreement numbers or `PICK_A_READER.md`. The commit time shows when the ratings existed; that Fable had opened
+Fable's ten ratings were committed at 5:09 PM PST, before Fable opened any reader's rating, the agreement
+numbers or `PICK_A_READER.md`. On origin/main that commit is `6e075a7df2`: the landing replayed it, so its
+author time reads 5:09 PM and its commit time 5:14 PM. The author time shows when the ratings existed; that Fable had opened
 no reader's file before it rests on the run's own transcript, not on git. Fable's ratings are in
 `D:\Luke\dev\RimMandrake\chronicle\record\calibration\fable\`. The distances below come from
 `chronicle/tools/agreement.py --cal chronicle/record/calibration --readers sonnet gpt gemini --truth fable`.
