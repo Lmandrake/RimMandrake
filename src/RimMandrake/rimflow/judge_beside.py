@@ -5237,8 +5237,9 @@ class LiveEvidence:
         import game_paths as GP
         import loaded_build as LB
 
-        mods = os.path.join(GI.game_dir(self.game), "Mods")
-        config = GP.MODS_CONFIG if self.game == GI.DEFAULT else os.path.join(GI.data_dir(self.game), "Config", "ModsConfig.xml")
+        letter = GI.check_name(self.game)     # a NAME ('Steve1') of the default game is still the default game
+        mods = os.path.join(GI.game_dir(letter), "Mods")
+        config = GP.MODS_CONFIG if letter == GI.DEFAULT else os.path.join(GI.data_dir(letter), "Config", "ModsConfig.xml")
         homes = BM.home_folders(self.root, self.mod, mods)       # a mod built inside other mods' folders
         folder = homes if homes is not None else BM._mod_folder(self.root, self.mod, mods)[1]
         receipt = self.call("jawa/running_mods", **LB.CALL)

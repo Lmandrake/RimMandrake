@@ -128,3 +128,77 @@ All six rehearsal-49 fault classes fixed locally, each test first: wildlife clea
 ## Progress 20:24
 
 Batch e951752d0c deployed to Steve1 (gen 3549). A fresh build_state read found that the hoard fix reset save-compressible clocks at every save; fixed in 583bdde630 (clocks saved by def and cell, restored at the first sweep after a load; red-then-green kernel test). Fresh reads of 2e379520bf (done), e951752d0c and 583bdde630 running; build_state re-read running. Then redeploy and rehearsal 50.
+
+## Progress 21:34
+
+Rehearsal 50 running on Steve1 (gen 3552, build 491abb4859).
+
+## Progress 21:41
+
+Rehearsal 50 still staging on Steve1.
+
+## Progress 21:50
+
+Rehearsal 50 running (about 25 min in).
+
+## Progress 21:58
+
+Rehearsal 50 running (about 33 min in).
+
+## Progress 22:08
+
+Rehearsal 50 running (about 42 min in); bridge take renewed.
+
+## Progress 22:16
+
+Rehearsal 50 running (about 50 min in).
+
+## Progress 22:20
+
+Rehearsal 50 in its reads; every sweetline_economy family read UNMEASURED (reason in the record at the end). Waiting for the run to finish.
+
+## Progress 22:28
+
+Rehearsal 50 reads continue.
+
+## Progress 22:36
+
+Rehearsal 50 reads continue.
+
+## Progress 22:47
+
+Rehearsal 50 reads continue; bridge take renewed.
+
+## Progress 22:56
+
+Rehearsal 50 at 93 min: no record line for 24 min, the bridge script waits on one call while Steve1 RimWorld works (CPU rising, responding). Waiting.
+
+## Progress 23:04
+
+Rehearsal 50 at 103 min: Steve1 is loading a scene save (Player.log active); no new record line yet.
+
+## Progress 23:12
+
+Rehearsal 50 at 111 min: reads moving again (production persistence worst=1; ecology shokka UNMEASURED).
+
+## Progress 23:21
+
+Rehearsal 50 reads continue; bridge take renewed.
+
+## Progress 23:29
+
+Rehearsal 50 reads continue: every ecology family so far UNMEASURED, like the sweetline families; reasons come with the record.
+
+## Progress 23:37
+
+Rehearsal 50 still running (about 2 h 10 min).
+
+## Progress 23:59
+
+Rehearsal 50 ended INCOMPLETE with seven faults, all classed HARNESS or SITE (none MOD):
+- weather_plain, fire_accountability, loaded_colony, runway_ecology: "the deployed payload has a different file list from <HEAD>". This run's own ledger publishes synced the clone past the deployed carrier during the rehearsal. Rehearsal 51 makes no clone-syncing write while it runs.
+- sweetline_economy (14 readings): judge_beside.LiveEvidence.identity compared the game NAME "Steve1" with the letter "a" and asked for an instance folder that Steam's install lacks. Fixed: the name is resolved to its letter.
+- home_routes_expedition: jawa/read_paths sends numbers as doubles, so StartRoute got "N.0,6096". Fixed: Journey.number gives the integer.
+- vine_rooms: the idle check before Begin also demanded completeness, so a Failure that an earlier capture left on the map refused it. Fixed, and the refusal now names failure and errors.
+- null_before_save "new thing: 2:RUT_WickingWrap191199": the staged growth worker Human191198 took off its wrap. Fixed: the worker's apparel is locked at staging.
+Each fix was red on HEAD before it went green. Next: publish, redeploy, rehearsal 51.

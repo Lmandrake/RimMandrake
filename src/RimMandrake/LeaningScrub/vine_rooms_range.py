@@ -614,13 +614,16 @@ def crown_ground_faults(row):
     return bad
 
 
-def observation(port,method='Snapshot',argument=''):
+def observation(port,method='Snapshot',argument='',complete=True):
     reply=port.call('jawa/static_call',type=EDGE,method=method,args=argument)
     try:frame=json.loads(reply['result'])
     except (ValueError,TypeError,KeyError) as error:raise Unmeasured('native vine snapshot unread') from error
     need(isinstance(frame,dict),'native vine result is not an observation object')
     if method!='Snapshot':
-        need(frame.get('schema')==1 and frame.get('source')=='native_vine_events' and frame.get('complete') is True,'native vine event stream incomplete')
+        need(frame.get('schema')==1 and frame.get('source')=='native_vine_events','native vine event stream unread')
+        # complete=False only for the idle check: a finished capture's Failure stays on the map (and in its save) until
+        # the next Begin clears it, and says nothing about the capture about to start.
+        need(not complete or frame.get('complete') is True,'native vine event stream incomplete: failure='+str(frame.get('failure'))+'; errors='+str(frame.get('errors')))
         return frame
     need(frame.get('schema')==1 and frame.get('source')=='native_vine_rooms' and frame.get('errors')==[],
          'native vine observer missing or incomplete')
@@ -645,7 +648,7 @@ def native(port):return observation(port)
 def capture(port,label,identities):
     # Begin may install a recorder and then discover a missing original. Only
     # our own attempted capture is closed on that refusal.
-    need(observation(port,'Events').get('active') is False,'another native observation is already active')
+    need(observation(port,'Events',complete=False).get('active') is False,'another native observation is already active')
     try:
         packet=observation(port,'Begin',label+',100000,100000;'+','.join(identities))
         need(packet.get('active') is True and packet.get('capture')==label,'native vine capture identity differs')

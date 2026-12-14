@@ -96,6 +96,8 @@ class Growth(unittest.TestCase):
                         elif tool=='jawa/static_call' and kw['method']=='Cells':
                             cells=[list(map(int,c.split(','))) for c in kw['args'].split(';')]
                             return dict(success=True,result=__import__('json').dumps([dict(at=c,sown=True) for c in cells]))
+                        elif tool=='jawa/lock_apparel':
+                            return dict(success=True,pawn=kw['pawn'],all=True,locked=True,items=[dict(id='Apparel_'+kw['pawn'],isLockedNow=True)])
                         return dict(success=True,accepted=True)
                 with patch.object(M,'Port',FakePort):
                     staged=M.stage(Session(),dict(name='growth',rect=[10,10,96,96],allow_map_edge=True))
@@ -113,6 +115,24 @@ class Growth(unittest.TestCase):
                 for r in arm['regions']:
                     self.assertTrue(10<=r[0] and r[0]+r[2]<=106 and 10<=r[1] and r[1]+r[3]<=106)
 
+    def test_worker_keeps_its_apparel_through_the_quiet_range(self):
+        """Steve1 rehearsal 50 (2026-12-13): the staged worker Human191198 took off its RUT_WickingWrap191199 inside
+        the null interval before the range save ('new thing: 2:RUT_WickingWrap191199'), the same RemoveApparel that
+        displaced the first Sow order. The worker's worn apparel is locked when it is staged, and a lock that does not
+        read back refuses the stage."""
+        M=self.M;calls=[]
+        class Port:
+            def __init__(self,lock):self.lock=lock
+            def call(self,tool,**kw):
+                calls.append((tool,kw))
+                if tool=='jawa/lock_apparel':return self.lock
+                return dict(success=True)
+        M._hold_worker(Port(dict(success=True,locked=True,all=True,items=[dict(id='RUT_WickingWrap191199',isLockedNow=True)])),'w1')
+        locks=[kw for tool,kw in calls if tool=='jawa/lock_apparel']
+        self.assertEqual(locks,[dict(pawn='w1',all=True,locked=True)])
+        self.assertTrue(any(tool=='jawa/pen_pin' for tool,kw in calls))
+        for bad in (dict(success=False),dict(success=True,locked=True,all=True,items=[dict(id='x',isLockedNow=False)]),dict(success=True,locked=True,all=True)):
+            with self.assertRaises(M.G.Unmeasured):M._hold_worker(Port(bad),'w1')
     def test_sown_neighbor_survives_a_displaced_first_order(self):
         """Steve1, 2026-12-13: ordered_job Sow answered success:false, accepted:true, curJob RemoveApparel. The order
         is the order's own answer; the sown cell is the reading. A strict port must not turn that into UNRUN."""

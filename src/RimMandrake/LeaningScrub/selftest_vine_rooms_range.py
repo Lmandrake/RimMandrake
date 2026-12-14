@@ -674,6 +674,25 @@ class NativeContact(unittest.TestCase):
             excluded['again']['plants'][0]['state']['strangler']['wrap']=.1;self.assertTrue(V.strangler_faults(excluded))
         print('native Strangler instrument worst=0 wrong decisions; limit=0; cases=12')
 
+    def test_capture_starts_past_a_finished_capture_failure_and_names_any_refusal(self):
+        # Steve1 rehearsal 50 (2026-12-13): the idle check before Begin read 'Events' through the completeness gate, so a
+        # Failure that an earlier capture left on the map component (saved with the map) refused every later capture
+        # as "native vine event stream incomplete", and the refusal dropped the failure text.
+        def events(active,complete,failure=None,capture=None):
+            return dict(result=json.dumps(dict(schema=1,source='native_vine_events',capture=capture,active=active,complete=complete,failure=failure,errors=[],tick=1,map=1,events=[])))
+        calls=[]
+        class Port:
+            def __init__(self,stop):self.stop=stop
+            def call(self,tool,**kw):
+                calls.append(kw['method'])
+                if kw['method']=='Events':return events(False,False,'original contact identity absent: old')
+                if kw['method']=='Begin':return events(True,True,capture='lbl')
+                return self.stop
+        with V.capture(Port(events(False,True,capture='lbl')),'lbl',['a']):pass
+        self.assertEqual(calls,['Events','Begin','Stop'])
+        with self.assertRaises(V.Unmeasured) as raised:V.observation(Port(None),'Events')
+        self.assertIn('original contact identity absent: old',str(raised.exception))
+
     def test_stage_adult_aging_accepts_forward_only_and_refuses_other_errors(self):
         def run_with_age_reply(age_reply):
             session=StageProtocol();base_look=session._look

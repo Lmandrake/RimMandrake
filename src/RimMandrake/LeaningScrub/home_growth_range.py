@@ -60,6 +60,19 @@ def _plant(p,kind,at,growth=1):
     return _thing(p,kind,at)['id']
 
 
+def _hold_worker(p,worker):
+    """Fed, rested, skilled, pinned, and dressed as staged. The worker's worn apparel is locked: on Steve1 (rehearsal 50,
+    2026-12-13) the worker took off its RUT_WickingWrap inside the null interval before the range save, which the
+    quiet-range census reads as a new thing."""
+    for need in ('Food','Rest'):p.call('jawa/pawn_need',pawn=worker,action='need',need=need,level=1.)
+    p.call('jawa/set_pawn_skill',pawn=worker,skill='Plants',level=20)
+    p.call('jawa/pen_pin',pawns=worker,includeHumanlike=True,restore=False,ticks=600000)
+    lock=p.call('jawa/lock_apparel',pawn=worker,all=True,locked=True)
+    items=lock.get('items') if isinstance(lock,dict) else None
+    G.need(isinstance(lock,dict) and lock.get('success') is True and isinstance(items,list) and all(i.get('isLockedNow') is True for i in items),
+           'staged worker apparel lock did not read back: '+str(lock)[:300])
+
+
 def _sow_neighbor(p,worker,c):
     # ordered_job answers success:false when the pawn's job at tick 0 is not yet Sow (an apparel change ran first on
     # Steve1, 2026-12-13). The order's own answer is accepted; the sown cell is the reading. Re-order each round
@@ -89,9 +102,7 @@ def stage(session,bay):
     session.stage(terrain=dict(soil=dict(terrain='Soil',rect=(x+1,z+1,w-2,h-2))))
     prefix=f'ls_home_growth_{x}_{z}_';made=session.stage(cast={prefix+'worker':dict(kind='Colonist',faction='player',at=(x+5,z+5))},things={prefix+'blanket':dict(thing='RM_SmotherBlanket',at=(x+6,z+5))})
     worker=_ids(made[prefix+'worker'])[0];blanket=_ids(made[prefix+'blanket'])[0]
-    for need in ('Food','Rest'):p.call('jawa/pawn_need',pawn=worker,action='need',need=need,level=1.)
-    p.call('jawa/set_pawn_skill',pawn=worker,skill='Plants',level=20)
-    p.call('jawa/pen_pin',pawns=worker,includeHumanlike=True,restore=False,ticks=600000)
+    _hold_worker(p,worker)
     arms={};allids=[]
     for i,name in enumerate(WALK_REGIMES):
         center=[x+12+(i%4)*21,z+12+(i//4)*21]

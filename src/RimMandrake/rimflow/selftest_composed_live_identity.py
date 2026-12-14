@@ -55,7 +55,7 @@ class Fixture:
             dll='Shell.dll' if name=='FixtureShell' else name+'.dll'
             path=next(self.folder.rglob(dll))
             assemblies.append({'name':dll[:-4],'location':str(path),'mvid':str(ident),'fileHoldsLoadedCode':True})
-        self.receipt={'success':True,'packageIds':self.ids,'ticksGame':123,'loaded':{'pid':12345,'gameKey':GN.key(GN.show('ArchSmall')),'listFingerprint':L.fingerprint(self.ids),'mods':[{'packageId':self.pid,'state':'LOADED','folder':str(self.folder),'assemblies':assemblies}]}}
+        self.receipt={'success':True,'packageIds':self.ids,'ticksGame':123,'loaded':{'pid':12345,'gameKey':GN.key(GN.show('b')),'listFingerprint':L.fingerprint(self.ids),'mods':[{'packageId':self.pid,'state':'LOADED','folder':str(self.folder),'assemblies':assemblies}]}}
         self.started=time.time()+600
     def put(self,rel,data):
         p=self.root/rel;p.parent.mkdir(parents=True,exist_ok=True)
@@ -63,20 +63,30 @@ class Fixture:
         else:p.write_text(data)
         return p
     def git(self,*args):return subprocess.run(['git','-C',str(self.root),'-c','user.name=fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false',*args],capture_output=True,text=True,check=True).stdout
-    def identity(self,receipt=None,holds=None,mod='FixtureMember'):
+    def identity(self,receipt=None,holds=None,mod='FixtureMember',game=None,default_game=False):
         outer=self
         class Bridge:
             def call(self,tool,args):
                 if tool!='jawa/running_mods':raise AssertionError('no live tool allowed: '+tool)
                 return copy.deepcopy(receipt or outer.receipt)
-        evidence=J.LiveEvidence(str(self.root),mod,'ArchSmall',{},str(self.home),Bridge(),self.commit)
-        with patch.object(GI,'game_dir',return_value=str(self.game)),patch.object(GI,'data_dir',return_value=str(self.data)),patch.object(GI,'procs',return_value=[{'pid':12345,'start':self.started}]),patch.object(D,'load_holds',return_value=copy.deepcopy(holds or [])),patch.object(C,'scratch_dir',return_value=str(self.home/'compose')),patch.object(M,'DATA',str(self.home/'empty-data')),patch.object(M,'WORKSHOP',str(self.home/'empty-workshop')):
+        evidence=J.LiveEvidence(str(self.root),mod,game or GN.show('b'),{},str(self.home),Bridge(),self.commit)
+        # The default game (Steam's install) has no instance folder: data_dir refuses it, as the real one does.
+        data=dict(side_effect=GI.InstanceError('default game has no instance folder')) if default_game else dict(return_value=str(self.data))
+        import game_paths as GP
+        with patch.object(GI,'game_dir',return_value=str(self.game)),patch.object(GI,'data_dir',**data),patch.object(GP,'MODS_CONFIG',str(self.data/'Config/ModsConfig.xml')),patch.object(GI,'procs',return_value=[{'pid':12345,'start':self.started}]),patch.object(D,'load_holds',return_value=copy.deepcopy(holds or [])),patch.object(C,'scratch_dir',return_value=str(self.home/'compose')),patch.object(M,'DATA',str(self.home/'empty-data')),patch.object(M,'WORKSHOP',str(self.home/'empty-workshop')):
             return evidence.identity()
 
 
 class Cases(unittest.TestCase):
     def test_matching_complete_host_is_identified(self):
         f=Fixture(self);build,fingerprint=f.identity()
+        self.assertTrue(build.startswith('sha256:'));self.assertEqual(fingerprint,L.fingerprint(f.ids))
+    def test_default_game_named_by_its_name_reads_steams_config(self):
+        # Steve1 rehearsal 50 (2026-12-13): LiveEvidence got the NAME of the default game ('Steve1'), compared it with
+        # the letter GI.DEFAULT, and asked data_dir for a folder the default game lacks: every Sweetline reading UNMEASURED.
+        f=Fixture(self);name=GI._n(GI.DEFAULT)
+        f.receipt['loaded']['gameKey']=GN.key(name)
+        build,fingerprint=f.identity(game=name,default_game=True)
         self.assertTrue(build.startswith('sha256:'));self.assertEqual(fingerprint,L.fingerprint(f.ids))
     def test_checkout_and_wave_drift_do_not_replace_the_commit(self):
         f=Fixture(self);expected=f.identity()
@@ -230,7 +240,7 @@ class Cases(unittest.TestCase):
         self.assertTrue(f.identity(receipt,mod='FixtureStandalone')[0].startswith('sha256:'))
 
 
-def t_committed_complete_host():return unittest.TestSuite([Cases('test_matching_complete_host_is_identified'),Cases('test_checkout_and_wave_drift_do_not_replace_the_commit'),Cases('test_source_holds_translate_and_unheld_files_stay_required'),Cases('test_unreadable_and_missing_committed_inputs_fail_closed'),Cases('test_materialized_bytes_must_match_the_committed_blob'),Cases('test_temporary_commit_and_compose_inputs_are_removed'),Cases('test_payload_does_not_swallow_caller_exceptions')])
+def t_committed_complete_host():return unittest.TestSuite([Cases('test_matching_complete_host_is_identified'),Cases('test_default_game_named_by_its_name_reads_steams_config'),Cases('test_checkout_and_wave_drift_do_not_replace_the_commit'),Cases('test_source_holds_translate_and_unheld_files_stay_required'),Cases('test_unreadable_and_missing_committed_inputs_fail_closed'),Cases('test_materialized_bytes_must_match_the_committed_blob'),Cases('test_temporary_commit_and_compose_inputs_are_removed'),Cases('test_payload_does_not_swallow_caller_exceptions')])
 def t_all_loaded_host_assemblies():return unittest.TestSuite([Cases('test_all_host_loaded_mvids_are_required'),Cases('test_game_list_process_and_foreign_guards_remain')])
 def t_deploy_freshness_stays_required():return unittest.TestSuite([Cases('test_complete_host_payload_negatives'),Cases('test_poststart_file_and_directory_writes_still_refuse'),Cases('test_standalone_and_code_home_comparisons_keep_existing_checks')])
 def main():

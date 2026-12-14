@@ -156,6 +156,28 @@ class Protocol(unittest.TestCase):
         self.assertEqual(port.play_ticks,[4,4,2,4])
         self.assertEqual(row['elapsed'],14)
 
+    def test_capture_and_scope_name_the_pawn_by_an_integer_the_export_parses(self):
+        # Steve1 rehearsal 50 (2026-12-13): jawa/read_paths sends every number as a double (JawaBenchPathCore Leaf), so
+        # str() gave StartRoute '100.0,6096' and int.TryParse refused it: "FAIL use pawnThingId,positiveDeclaredFrameCount".
+        from unittest.mock import patch
+        P=self.P
+        manifest=dict(actors={'worker':'Colonist100'},alias={'worker':'w'},hazards=[],rect=[0,0,64,56],source='Steel1',
+            home=[8,14],gate=[28,40],threshold=1.5)
+        class Port:
+            def call(self,tool,**kw):
+                if tool=='jawa/read_paths':
+                    reads=json.loads(kw['reads'])
+                    vals={'thingIDNumber':100.0,'Position.x':8.0,'Position.z':14.0}
+                    return dict(success=True,tick=1,paused=True,values=[dict(of=r['of'],path=r['path'],state='ok',v=vals.get(r['path'],0.0)) for r in reads])
+                if tool=='jawa/thing_read':return dict(success=True,truncated=False,rows=[dict(id='Colonist100',values=dict(CurJob='Wait (Job_0)'))])
+                raise AssertionError(tool)
+        journey=P.Journey(Port(),manifest);seen=[]
+        with patch.object(P,'capture_start',side_effect=lambda call,kind,subjects,frames:seen.append(subjects) or 'cap'):journey.capture('worker')
+        with patch.object(P,'static',side_effect=lambda call,method,arg:seen.append(arg) or {}):journey.scope('worker')
+        self.assertEqual(seen,['100','100'])
+        bad=P.Journey(Port(),manifest)
+        with patch.object(bad,'field',return_value=100.5),self.assertRaises(P.Unmeasured):bad.capture('worker')
+
     def test_reload_rebinds_original_cast_aliases(self):
         import home_routes_range as R
         from types import SimpleNamespace

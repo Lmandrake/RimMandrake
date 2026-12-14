@@ -153,7 +153,12 @@ class Journey:
     def cell(self,frame,actor):return [int(self.field(frame,actor,'Position.x')),int(self.field(frame,actor,'Position.z'))]
     def job(self,frame,actor):
         return frame['values'][self.m['alias'][actor]+'.job']
-    def scope(self,actor):return static(self.p.call,'ReadRouteState',str(self.field(self.native(),actor,'thingIDNumber')))
+    def number(self,frame,actor):
+        # jawa/read_paths sends every number as a double; the route export and the job records want the integer.
+        value=self.field(frame,actor,'thingIDNumber')
+        require(type(value) in (int,float) and not isinstance(value,bool) and value==int(value) and value>0,'native pawn thing number unread: '+repr(value))
+        return int(value)
+    def scope(self,actor):return static(self.p.call,'ReadRouteState',str(self.number(self.native(),actor)))
     def items(self):
         r=checked(self.p,'jawa/list_things',rect=','.join(map(str,self.m['rect'])),limit=10000)
         require(r.get('isCompleteList') is True,'physical resource census truncated')
@@ -198,12 +203,12 @@ class Journey:
             values=stamp.get('values',[])
             require(len(values)==1 and values[0].get('state')=='ok','native job startTick missing')
             events=[dict(rec='job_start',tick=int(values[0]['v']),
-                thing=int(self.field(after,actor,'thingIDNumber')),alias=self.m['alias'][actor],job=self.job(after,actor),current=True)]
+                thing=self.number(after,actor),alias=self.m['alias'][actor],job=self.job(after,actor),current=True)]
         return events
 
     def capture(self,actor):
         require(self.active is None,'previous route capture still active')
-        self.active=capture_start(self.p.call,'route',str(self.field(self.native(),actor,'thingIDNumber')),LIMIT+POLL)
+        self.active=capture_start(self.p.call,'route',str(self.number(self.native(),actor)),LIMIT+POLL)
     def stop(self):
         require(self.active is not None,'route capture absent')
         r=capture_stop(self.p.call,self.active)['raw'];self.active=None;return r
@@ -221,7 +226,7 @@ class Journey:
             events.extend(self.order(actor,job,**args))
         else:
             checked(self.p,'jawa/pen_release',pawns=self.m['actors'][actor],includeHumanlike=True)
-        raw_actor=str(self.field(initial,actor,'thingIDNumber'));alias=self.m['alias'][actor]
+        raw_actor=str(self.number(initial,actor));alias=self.m['alias'][actor]
         while elapsed<LIMIT:
             frames,taps=self.play(actor,min(POLL,LIMIT-elapsed));elapsed+=len(frames);native.extend(frames)
             events.extend(r for r in taps if r.get('rec') in ('job_start','job_end') and r.get('alias')==alias)
@@ -254,7 +259,7 @@ class Journey:
             if cancel and loaded is not None and active==job:
                 before=self.native();reply=checked(self.p,'jawa/stop_job',pawnId=self.m['actors'][actor],mode='endcurrent',jobCondition='InterruptForced')
                 after=self.native();require(reply.get('beforeJob')==job and self.job(before,actor)!=self.job(after,actor),'cancellation not independently observed')
-                events.append(dict(rec='job_end',tick=before['tick'],thing=int(self.field(before,actor,'thingIDNumber')),alias=alias,job=self.job(before,actor),cond='InterruptForced'))
+                events.append(dict(rec='job_end',tick=before['tick'],thing=self.number(before,actor),alias=alias,job=self.job(before,actor),cond='InterruptForced'))
                 row['cancel']=dict(before=before,after=after,reply=reply);cancel=False
             ended=job is not None and visited and active!=job
             if blocked and elapsed>=POLL*2:break
@@ -294,7 +299,7 @@ class Journey:
             frames=[f for s in row['raw'] for f in s['frames']],events=[e for s in row['raw'] for e in s['events']])
         native_by_tick={f['tick']:f for f in row['frames']}
         require(len(native_by_tick)==len(row['frames']) and [f['tick'] for f in raw['frames']]==list(native_by_tick),'native/production tick stream differs')
-        actor_number=str(self.field(row['initial'],actor,'thingIDNumber'))
+        actor_number=str(self.number(row['initial'],actor))
         for f in raw['frames']:
             n=native_by_tick[f['tick']];key=self.job(n,actor)
             require(f.get('pawn')==actor_number and f.get('cell')==self.cell(n,actor),'production pawn/cell differs from native stream')
@@ -325,7 +330,7 @@ class Journey:
         native.sort(key=lambda r:(r['tick'],0 if r['rec']=='job_start' else 1 if r['rec']=='track' else 2))
         native.append(dict(rec='close',dropped=0,drained=True,rows=len(native)))
         saved=row['saved'];require(saved is not None and row.get('reload_equal') is True,'ordered route needs its actual active-chain save/reload')
-        meta=dict(pawn=str(self.field(row['initial'],actor,'thingIDNumber')),job=key,alias=alias,origin='ordered',cells=facts,
+        meta=dict(pawn=str(self.number(row['initial'],actor)),job=key,alias=alias,origin='ordered',cells=facts,
                   recalculations=copy.deepcopy(row['controls']),growth=[dict(tick=f['tick'],stands=[dict(id=h['id'],growth=f['values'][h['alias']+'.Growth']) for h in self.m['hazards']]) for f in row['frames']],damage=[dict(before=row['health_before'],after=row['health_after'])])
         boundary=None
         if 'cancel' in row:
