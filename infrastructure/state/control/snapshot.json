@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797275602.987631,
+ "last_act_at": 1797277869.1650176,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -146,10 +146,10 @@
    "store": true
   }
  },
- "rev": 1033,
+ "rev": 1046,
  "schema": 1,
- "sent_at": 1797276343.6670625,
- "sent_at_utc": "2026-12-14T19:25:43Z",
+ "sent_at": 1797278143.889103,
+ "sent_at_utc": "2026-12-14T19:55:43Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -892,6 +892,96 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001040",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:card_look",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001038",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:cert_rerun",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001044",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:designer_cleanse",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001046",
+   "at_pacific": "2026-12-14 11:51:09 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:detached",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001045",
+   "at_pacific": "2026-12-14 11:51:09 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:left_open_continue",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001043",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:list_dispatch",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001041",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:look_cal",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001042",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:quiet_scan",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001039",
+   "at_pacific": "2026-12-14 11:51:08 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
+   "scope": "family:walk_look",
+   "until": null,
+   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
   {
    "act": "ct_001008",
    "at_pacific": "2026-12-13 04:30:26 PM PST",
