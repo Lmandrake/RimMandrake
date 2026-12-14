@@ -1192,18 +1192,34 @@ def t_a_pass_that_could_not_look_is_never_clean():
               str(rec.get("could_not_look")))
 
 
+
+def t_the_brief_names_the_base_games_no_power_bolt():
+    """The judge's brief names the base game's pulsing yellow lightning bolt over an unpowered building as ordinary art
+    (GimmeSomeSlack walk look arrival 2, station 1: the bolt over an unpowered lamp and heater was named a "yellow glow
+    column": RIMMANDRAKE_FIX_WALK_LOOK_ARRIVAL_TWO_JUDGE_MISREADS), while keeping the fault rules."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_the_base_games_no_power_bolt",
+          "lightning bolt" in brief and "no power" in brief and "faint" in brief,
+          "brief missing the base game's no-power lightning bolt line")
+    check("the_brief_still_names_art_unlike_its_neighbours",
+          "art that does not match its neighbours" in brief and "the owner decides what was intended" in brief,
+          "brief lost a fault rule")
 def main():
-    for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
-              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
-              t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
-              t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
-              t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
-              t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws,
-              t_a_look_is_three_passes_and_records_the_union, t_the_record_lists_defects_with_named_by,
-              t_ready_needs_every_pass_clean_at_every_station, t_the_fix_list_is_the_whole_union_three_pass_defects_first,
-              t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean,
-              t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
-              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale):
+    cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
+             t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
+             t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
+             t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
+             t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
+             t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws,
+             t_a_look_is_three_passes_and_records_the_union, t_the_record_lists_defects_with_named_by,
+             t_ready_needs_every_pass_clean_at_every_station, t_the_fix_list_is_the_whole_union_three_pass_defects_first,
+             t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean,
+             t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
+             t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale,
+             t_the_brief_names_the_base_games_no_power_bolt)
+    for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
+        check(name, False, "no such case in selftest_walk_look")
+    for t in cases:
         if sys.argv[1:] and t.__name__ not in sys.argv[1:]:     # `selftest_walk_look.py t_<case> ...` runs those cases
             continue
         try:

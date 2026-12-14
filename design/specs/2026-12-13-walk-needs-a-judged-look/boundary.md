@@ -121,6 +121,15 @@ and the READY decision with a fake judge process and real small capture pictures
   that the mod's steward called misreads (a battery cord that thins, the Modern lamp art, the pump's corner joins, the
   floor feed, a battery cord with no plug, dead tips with no spark) are faults by this brief: each says how the mod's
   own draw looks or joins, and the owner decides intent, not the judge.
+- **the-brief-names-the-base-games-no-power-bolt.** The judge's brief names the base game's pulsing yellow lightning
+  bolt over a building that has no power as ordinary art, often faint (a pale yellow streak or column over the
+  building); whether a building should have power is judged by the LOOK line. Evidence: GimmeSomeSlack look arrival 2
+  run 3 (2026-12-14, station 1, tile `t01_x28_z30.png`) named the half-pulsed bolt over the deliberately unpowered lamp
+  and heater "a yellow glow column", a difference between two lamps of one kind
+  (`RIMMANDRAKE_FIX_WALK_LOOK_ARRIVAL_TWO_JUDGE_MISREADS`). The six other misreads that the mod's steward claimed in
+  that run (mismatched Scrapper insulators, taped-cable bands, the Modern north wall lamp, the bare cord ends at the
+  pump corners, the unsparking dead half, a straight cord read as thinner: 3 to 4 px against 4 px at 1:1) are calls of
+  intent or of what the owner sees, and stay the owner's at the walk.
 
 ### One look is three judging passes, read as one list of defects
 
