@@ -70,6 +70,20 @@ selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission
   no seasons (tile 14437: 8.8 C in all four quarters). A third of the mid-sun tiles with 8 C or more are hot for a
   herd, and which tile a camp took followed the clock: a hot camp takes its band's hottest tile
   (a_hot_camp_takes_the_bands_hottest_tile).
+- RULED OUT (2026-12-13): 'SITE: quiet profile expired during the scene' in the camp is not a lost driver, a companion
+  change, nor a re-arm that was dropped or refused: the range driver's 300 s renewal fell due between the camp's own
+  save and the end of its reload, where the adapter holds the profile down (Player.log: fourth save 10:37:47, the fault
+  4 s later). The adapter marks that stretch and the driver renews after it
+  (selftest_scene_range.py test_a_scenes_own_save_and_reload_is_not_an_expired_quiet_profile).
+- RULED OUT (2026-12-13): sc_sand_glare's 'desert: (38, 42) is not in a wall's full lee' in a planted visit is not the
+  mod losing a wall's lee after sunShieldEnabled or sunPathingEnabled goes off and on: three direct runs (no toggle, each
+  row toggled alone) read 4 of 4. Seen in 2 of 2 visits that planted other runs before the glare run, in 0 of 5 without.
+  Not explained (untested: the tile the glare run meets after earlier runs ended early). Plant the glare run in a visit of
+  its own.
+- SUSPECTED, NOT REPAIRED (2026-12-13): sc_readouts_name_cause "readout mismatches: moving->''" once on the real build (a
+  rehearsal; the visit after it read 3 of 3). The mod refreshes moving shade when TicksGame % 60 == 30, and the scene
+  reads the wandering harrok's cell at any tick of that period: when it stepped since the last refresh, the lee lies by
+  its old cell. To do: read the cell right after a refresh.
 - SEEN ONCE, NOT EXPLAINED (2026-12-13; no hunt is open): 'cold: shade cover failed (open 31.5 band 0.0 tent 31.5)', once in seven runs of
   the camp (a full rehearsal; six direct runs PASS, one of them forced onto tile 101479, the band's middle tile).
   Ruled out by the code: a tent site off the arena's soil (camp_shade_sites keeps it on the arena). Untested: the tent
