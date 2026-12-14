@@ -127,6 +127,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "follow_through": "follow_through.py tick (rm-follow-through): files and launches the week's fresh follow-through audit reader",
     "game_watch": "game_watch_tick.py tick (rm-game-watch): stops a local game whose broken episode is old enough; launches nothing",
     "art_judge": "art_eval/auto_judge.py run (rm-arteval-autojudge): judges finished art-eval renders",
+    "chronicle_scan": "chronicle/tools/full_scan.py run (rm-chronicle-scan): the chronicle's full scan, Gemini and GPT readers",
 }
 STAGES = ("intake", "designer", "preflight", "offline_build", "blind_challenge", "in_game", "pre_human", "his_walk",
           "passed")

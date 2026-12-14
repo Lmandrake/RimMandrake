@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-08-1348-bac7589f",
+ "record_path": "conversations/2026-10-08-1348-bac7589f.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:08:28-0800",
+   "seconds": 30.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "0dcb2ef9a09b25d44e7316f629f14fee9e039df8c3e525e892ec96442fc387f4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"**New tests start only when they fit:** the decision uses the pen's live memory plus each test's recorded peak, with no lock file or counter.\",\n      \"line\": 501\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Today's memory work is done and pushed. The test pen was the last piece (`139775499`).\",\n      \"line\": 533\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"That makes me very nervous that we're doing \\\"original\\\" solutions for something as banal as this.\",\n      \"line\": 448\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Full selftest suite:** 338 of 338 pass in about 5 minutes, with no out-of-memory kills. This morning's run was 329 of 336 with 4 kills. All 7 tests that failed this morning now pass.\",\n      \"line\": 536\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 3,\n    \"coding_and_implementation\": 12,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 75,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Agent memory crash prevention\",\n    \"Selftest memory isolation\",\n    \"Disk cleanup and quarantine\",\n    \"Biome art review\",\n    \"Launcher restart handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Did you totally finish that graphic work you had begun? We don't want to leave lingering work\",\n    \"line\": 190\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Did you totally finish that graphic work you had begun? We don't want to leave lingering work\",\n      \"line\": 190\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"That makes me very nervous that we're doing \\\"original\\\" solutions for something as banal as this.\",\n      \"line\": 448\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The launcher has landed (`8807aaa41`). All four deliberate-break tests failed on the old launcher and pass on the new one.\",\n      \"line\": 433\n    }\n  ],\n  \"project_state\": \"Memory safeguards were pushed and passed isolated tests, with a live BENCH restart still needed; biome art generation, review and several infrastructure follow-ups remained open.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "84d95e15a369b67b776aa827f0e5ffc26c94ccb3aa0f1e87bee7846e1ead4040",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "**New tests start only when they fit:** the decision uses the pen's live memory plus each test's recorded peak, with no lock file or counter.",
+    "line": 501
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Today's memory work is done and pushed. The test pen was the last piece (`139775499`).",
+    "line": 533
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "That makes me very nervous that we're doing \"original\" solutions for something as banal as this.",
+    "line": 448
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Full selftest suite:** 338 of 338 pass in about 5 minutes, with no out-of-memory kills. This morning's run was 329 of 336 with 4 kills. All 7 tests that failed this morning now pass.",
+    "line": 536
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 3,
+   "coding_and_implementation": 12,
+   "testing_and_debugging": 0,
+   "pipeline": 75,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Agent memory crash prevention",
+   "Selftest memory isolation",
+   "Disk cleanup and quarantine",
+   "Biome art review",
+   "Launcher restart handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Did you totally finish that graphic work you had begun? We don't want to leave lingering work",
+   "line": 190
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Did you totally finish that graphic work you had begun? We don't want to leave lingering work",
+    "line": 190
+   },
+   {
+    "who": "user",
+    "text": "That makes me very nervous that we're doing \"original\" solutions for something as banal as this.",
+    "line": 448
+   },
+   {
+    "who": "agent",
+    "text": "The launcher has landed (`8807aaa41`). All four deliberate-break tests failed on the old launcher and pass on the new one.",
+    "line": 433
+   }
+  ],
+  "project_state": "Memory safeguards were pushed and passed isolated tests, with a live BENCH restart still needed; biome art generation, review and several infrastructure follow-ups remained open."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:08:28-0800",
+ "seconds": 30.5,
+ "state": "good"
+}

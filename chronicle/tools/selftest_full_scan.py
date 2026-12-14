@@ -1,0 +1,157 @@
+"""Offline tests of the chronicle's full scan (full_scan.py): the fixed-seed tenth, the resumable rating of one
+record with the quote check and the re-ask, the account gate as a wait, and the one-line progress.
+
+    cd chronicle/tools && python3 selftest_full_scan.py
+"""
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import full_scan as FS
+
+RECORD = "## Lukas\nPlease fix the sand lion.\n## Claude\nI fixed the Sand lion and the test passes.\n"
+
+
+def answer(quote="I fixed the Sand lion and the test passes.", line=4):
+    return json.dumps({
+        "form_version": 1,
+        "moods": {"innovation_and_dreaming": {"level": 0, "quote": "", "line": 0},
+                  "repair_and_implementation": {"level": 1, "quote": quote, "line": line},
+                  "despair_and_frustration": {"level": 0, "quote": "", "line": 0},
+                  "triumph_and_overcoming": {"level": 1, "quote": "the test passes", "line": 4}},
+        "work_kind": {"design_and_inspiration": 0, "coding_and_implementation": 100, "testing_and_debugging": 0,
+                      "pipeline": 0, "hardware": 0, "other": 0},
+        "topics": ["sand lion"],
+        "presence": {"value": "user_at_keyboard", "evidence": "Please fix", "line": 2},
+        "quotes": [{"who": "user", "text": "Please fix the sand lion.", "line": 2}],
+        "project_state": "A fix landed."})
+
+
+class Door:
+    """a stub reader door: returns the queued answers in order and keeps every prompt it was sent."""
+
+    def __init__(self, *answers):
+        self.answers = list(answers)
+        self.prompts = []
+
+    def __call__(self, prompt, rid, attempt, tmpdir):
+        self.prompts.append((prompt, attempt))
+        a = self.answers.pop(0)
+        return (a if isinstance(a, tuple) else (0, a, "stub-model", ""))
+
+
+class Repo:
+    def __init__(self, d):
+        self.root = Path(d)
+        (self.root / "conversations").mkdir()
+        (self.root / "conversations" / "r1.md").write_text(RECORD, encoding="utf-8")
+        self.rec = {"id": "r1", "path": "conversations/r1.md", "span": 9}
+        self.out = self.root / "out"
+        self.tmp = self.root / "tmp"
+        self.tmp.mkdir()
+
+    def rate(self, reader, door):
+        return FS.rate_record(reader, self.rec, str(self.root), str(self.out), str(self.tmp), door)
+
+    def saved(self, reader="gemini"):
+        return json.loads((self.out / reader / "r1.json").read_text(encoding="utf-8"))
+
+
+class TenthTest(unittest.TestCase):
+    def test_tenth_is_fixed_by_its_seed_and_spread_over_every_span(self):
+        pool = [{"id": "s%d-%03d" % (s, i), "path": "x", "span": s} for s, n in ((5, 47), (6, 111), (9, 1457))
+                for i in range(n)]
+        a, b = FS.draw_tenth(pool, 20261213), FS.draw_tenth(pool, 20261213)
+        self.assertEqual(a, b)
+        by = {}
+        for rid in a:
+            by.setdefault(int(rid[1:rid.index("-")]), []).append(rid)
+        self.assertEqual({s: len(v) for s, v in by.items()}, {5: 5, 6: 11, 9: 146})
+        self.assertNotEqual(a, FS.draw_tenth(pool, 1))
+
+
+class RateTest(unittest.TestCase):
+    def test_exact_quotes_store_a_good_rating_that_is_never_asked_again(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            door = Door(answer())
+            self.assertEqual(r.rate("gemini", door), "good")
+            doc = r.saved()
+            self.assertEqual(doc["state"], "good")
+            self.assertEqual(doc["quote_check"]["not_found"], 0)
+            self.assertEqual(len(doc["attempts"]), 1)
+            self.assertEqual(r.rate("gemini", Door()), "kept")     # an empty door: any call would raise
+
+    def test_a_quote_not_in_the_record_is_asked_again_with_the_quote_named(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            door = Door(answer(quote="I fixed the Sandlion."), answer())
+            self.assertEqual(r.rate("gemini", door), "good")
+            self.assertEqual(len(door.prompts), 2)
+            second, attempt = door.prompts[1]
+            self.assertIn("I fixed the Sandlion.", second)
+            self.assertNotIn("I fixed the Sandlion.", door.prompts[0][0])
+            self.assertEqual([p[1] for p in door.prompts], [1, 2])
+            doc = r.saved()
+            self.assertEqual(doc["state"], "good")
+            self.assertEqual(doc["attempts"][0]["not_found"][0]["text"], "I fixed the Sandlion.")
+
+    def test_a_reader_that_keeps_misquoting_ends_as_quote_fault_and_is_not_asked_again(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            bad = answer(quote="never said")
+            door = Door(*[bad] * (1 + FS.MAX_REASKS))
+            self.assertEqual(r.rate("gemini", door), "quote_fault")
+            self.assertEqual(len(door.prompts), 1 + FS.MAX_REASKS)
+            self.assertEqual(r.saved()["state"], "quote_fault")
+            self.assertEqual(r.rate("gemini", Door()), "kept")
+
+    def test_a_door_error_spends_no_try_and_an_unreadable_answer_does(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            self.assertEqual(r.rate("gpt", Door((21, "", None, "usage limit"))), "door_error")
+            self.assertEqual(r.saved("gpt")["state"], "door_error")
+            self.assertEqual(r.saved("gpt")["answer_tries"], 0)
+            for _ in range(FS.MAX_ANSWER_TRIES - 1):
+                self.assertEqual(r.rate("gpt", Door("no json here")), "unreadable")
+            self.assertEqual(r.rate("gpt", Door("still no json")), "failed")
+            self.assertEqual(r.saved("gpt")["answer_tries"], FS.MAX_ANSWER_TRIES)
+            self.assertEqual(r.rate("gpt", Door()), "kept")
+            # every attempt number is new, so a door that refuses an identical payload never sees one
+            self.assertEqual([a["attempt"] for a in r.saved("gpt")["attempts"]], list(range(1, FS.MAX_ANSWER_TRIES + 2)))
+
+    def test_no_partial_file_is_left_beside_the_ratings(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            r.rate("gemini", Door(answer()))
+            self.assertEqual(sorted(os.listdir(r.out / "gemini")), ["r1.json"])
+
+
+class GateTest(unittest.TestCase):
+    def test_a_refusal_is_a_wait_and_an_off_switch_ends_the_loop(self):
+        slept, said = [], iter([(False, "agy under its line"), (False, "agy under its line"), (True, "yes")])
+        self.assertTrue(FS.wait_for_room("gemini", lambda r: next(said), lambda: None, slept.append, lambda *a: None))
+        self.assertEqual(slept, [FS.GATE_POLL_S, FS.GATE_POLL_S])
+        self.assertFalse(FS.wait_for_room("gemini", lambda r: (False, "x"), lambda: "pipe off family:chronicle_scan",
+                                          slept.append, lambda *a: None))
+
+
+class StatusTest(unittest.TestCase):
+    def test_progress_is_one_line_per_reader_with_done_failed_left_and_rate(self):
+        with TemporaryDirectory() as d:
+            r = Repo(d)
+            r.rate("gemini", Door(answer()))
+            line = FS.status_line("gemini", [r.rec, {"id": "r2", "path": "conversations/r2.md", "span": 9}],
+                                  str(r.out), now=FS.time.time())
+            self.assertIn("gemini:", line)
+            self.assertIn("done 1", line)
+            self.assertIn("failed 0", line)
+            self.assertIn("left 1", line)
+            self.assertIn("/h", line)
+            self.assertNotIn("\n", line)
+
+
+if __name__ == "__main__":
+    unittest.main()
