@@ -46,6 +46,24 @@ def hediff(defname, part=None, severity=1.0):
             "partLabel": part}
 
 
+
+def _lineage_fate(own):
+    """The rule of JawaBenchLineageFateCore.Fate: a whole consumption links to the destroy in either order."""
+    if not own:
+        return "UNRECORDED"
+    last = {e["kind"]: e for e in own}
+    absorb, ingest, destroy = last.get("absorb"), last.get("ingest"), last.get("destroy")
+
+    def linked(e):
+        return e is not None and (e.get("whole") or destroy is not None and destroy["seq"] > e["seq"])
+    if linked(absorb):
+        return "absorbedInto:" + absorb["otherId"]
+    if linked(ingest):
+        return "eatenBy:" + ingest["otherId"]
+    if destroy is not None:
+        return "destroyed:" + destroy["destroyMode"]
+    return "gone-after:" + own[-1]["kind"]
+
 class FakeWorld(object):
     """The world model plus the tool surface. One instance == one connected session."""
 
@@ -115,25 +133,30 @@ class FakeWorld(object):
             "hitPart": None, "culpritHediff": None, "hediffsAdded": [], "mapUniqueId": 0,
             "x": p.get("x", -1), "z": p.get("z", -1)})
 
-    def record_lineage(self, kind, thing_id, other_id=None, count=1, stack_after=0, destroy_mode=None):
+    def record_lineage(self, kind, thing_id, other_id=None, count=1, stack_after=0, destroy_mode=None, whole=False):
         t = self.things.get(thing_id, {})
         self._lseq += 1
         self.lineage.append({"seq": self._lseq - 1, "tick": self.ticks, "kind": kind, "thingId": thing_id,
                              "def": t.get("def"), "otherId": other_id, "otherDef": None, "count": count,
                              "stackAfter": stack_after, "holder": None, "destroyMode": destroy_mode,
-                             "mapUniqueId": 0, "x": t.get("x", -1), "z": t.get("z", -1)})
+                             "mapUniqueId": 0, "x": t.get("x", -1), "z": t.get("z", -1), "whole": whole})
 
+    # The engine destroys a thing consumed whole INSIDE Thing.Ingested / Thing.TryAbsorbStack, so the companion's
+    # destroy postfix journals before the ingest or absorb postfix, which marks the event whole
+    # (bridge review 2026-12-13, lineage-fate-misreads-nested-destroy).
     def eat(self, thing_id, pawn_id):
-        """A pawn eats a whole tracked item: the journal shows ingest then destroy (as in game)."""
-        t = self.things.pop(thing_id)
-        self.record_lineage("ingest", thing_id, pawn_id, count=t["stackCount"], stack_after=0)
-        self.record_lineage("destroy", thing_id, None, count=0, destroy_mode="Vanish")
+        """A pawn eats a whole tracked item: the journal shows destroy, then ingest marked whole (as in game)."""
+        t = self.things[thing_id]
+        self.record_lineage("destroy", thing_id, None, count=t["stackCount"], stack_after=t["stackCount"], destroy_mode="Vanish")
+        self.things.pop(thing_id)
+        self.record_lineage("ingest", thing_id, pawn_id, count=t["stackCount"], stack_after=t["stackCount"], whole=True)
 
     def merge(self, thing_id, into_id):
-        t = self.things.pop(thing_id)
+        t = self.things[thing_id]
         self.things[into_id]["stackCount"] += t["stackCount"]
-        self.record_lineage("absorb", thing_id, into_id, count=t["stackCount"], stack_after=0)
-        self.record_lineage("destroy", thing_id, None, count=0, destroy_mode="Vanish")
+        self.record_lineage("destroy", thing_id, None, count=0, stack_after=0, destroy_mode="Vanish")
+        self.things.pop(thing_id)
+        self.record_lineage("absorb", thing_id, into_id, count=t["stackCount"], stack_after=0, whole=True)
 
     # ----------------------------------------------------------- tool surface
     def call(self, tool, **p):
@@ -569,17 +592,7 @@ class FakeWorld(object):
             t = self.things.get(tid)
             if t is None:
                 own = [e for e in evs if e["thingId"] == tid]
-                kinds = [e["kind"] for e in own]
-                if not own:
-                    fate = "UNRECORDED"
-                elif "absorb" in kinds:
-                    fate = "absorbedInto:" + [e for e in own if e["kind"] == "absorb"][-1]["otherId"]
-                elif "ingest" in kinds:
-                    fate = "eatenBy:" + [e for e in own if e["kind"] == "ingest"][-1]["otherId"]
-                elif "destroy" in kinds:
-                    fate = "destroyed:" + [e for e in own if e["kind"] == "destroy"][-1]["destroyMode"]
-                else:
-                    fate = "gone-after:" + kinds[-1]
+                fate = _lineage_fate(own)
                 out.append({"id": tid, "found": False, "fate": fate, "events": evs if includeEvents else None})
                 continue
             out.append({"id": tid, "found": True, "def": t["def"], "label": t["def"], "stackCount": t["stackCount"],

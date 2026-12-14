@@ -121,14 +121,6 @@ namespace JawaBench.BridgeTools
         public int mapUniqueId = -1; public int x = -1; public int z = -1;
     }
 
-    internal sealed class JawaLineageEvent
-    {
-        public long seq; public int tick; public string kind;   // absorb | split | detach | ingest | destroy
-        public string thingId; public string def; public string otherId; public string otherDef;
-        public int count; public int stackAfter; public string holder; public string destroyMode;
-        public int mapUniqueId = -1; public int x = -1; public int z = -1;
-    }
-
     /// <summary>
     /// Harmony contact point (same discipline as JawaBenchArgGuard / LogAutoOpenSuppress): no
     /// Harmony type outside Install(); every patch body is try/catch so a recorder can never break
@@ -451,9 +443,10 @@ namespace JawaBench.BridgeTools
 
         // ---------------------------------------------------------------- lineage
 
-        private static void AddLineage(string kind, Thing t, Thing other, int count, string destroyMode)
+        private static void AddLineage(string kind, Thing t, Thing other, int count, string destroyMode, bool whole = false)
         {
             var e = BuildLineage(kind, t, other, count, destroyMode);
+            e.whole = whole;
             e.seq = Lineage.Add(e);
         }
 
@@ -480,7 +473,7 @@ namespace JawaBench.BridgeTools
         }
 
         // Recorded from the ABSORBED thing's point of view: thingId = the stack that lost count,
-        // otherId = the stack that took it. A full absorb is followed by a destroy event.
+        // otherId = the stack that took it. A full absorb destroys the absorbed stack inside the call: its destroy event comes first.
         private static void AbsorbPostfix(Thing __instance, Thing other, JawaBenchHookGuard.Scope __state, bool __runOriginal)
         {
             if (!GAbsorb.Commit(__state, __runOriginal)) return;
@@ -489,7 +482,7 @@ namespace JawaBench.BridgeTools
                 if (other == null || __instance == null || __state.I0 < 0 || !IsItem(other)) return;
                 int taken = __state.I0 - other.stackCount;
                 if (taken <= 0) return;
-                AddLineage("absorb", other, __instance, taken, null);
+                AddLineage("absorb", other, __instance, taken, null, whole: other.Destroyed);
             }
             catch (Exception ex) { NoteError(GAbsorb, "absorb", ex); }
         }
@@ -532,8 +525,9 @@ namespace JawaBench.BridgeTools
             try
             {
                 if (__instance == null || !IsItem(__instance)) return;
-                int eaten = __state.I0 >= 0 ? __state.I0 - __instance.stackCount : 0;
-                AddLineage("ingest", __instance, ingester, eaten, null);
+                // A meal eaten whole is not split: its stackCount is unchanged and the engine destroyed it inside Ingested.
+                int eaten = __state.I0 < 0 ? 0 : __instance.Destroyed ? __state.I0 : __state.I0 - __instance.stackCount;
+                AddLineage("ingest", __instance, ingester, eaten, null, whole: __instance.Destroyed);
             }
             catch (Exception ex) { NoteError(GIngest, "ingest", ex); }
         }
@@ -621,7 +615,7 @@ namespace JawaBench.BridgeTools
         private static object LineageRow(JawaLineageEvent e) => new
         {
             e.seq, e.tick, e.kind, e.thingId, e.def, e.otherId, e.otherDef, e.count, e.stackAfter, e.holder,
-            e.destroyMode, e.mapUniqueId, e.x, e.z
+            e.destroyMode, e.mapUniqueId, e.x, e.z, e.whole
         };
 
         private static object DutyRow(Pawn p)
@@ -1230,7 +1224,8 @@ namespace JawaBench.BridgeTools
                 "success, gameEpoch, lineageInstalled, installErrors[], recorderInstalledUtc, journalTotal, journalOverwritten, recordErrors, lastRecordError, coverage, hookCoverage[], " +
                 "results[] (id, found, def, label, stackCount, spawned, destroyed, mapUniqueId, x, z, holderChain[], " +
                 "carriedBy, forbidden, rotStage, rotProgress, fate, events[] (seq, tick, kind, thingId, def, otherId, " +
-                "otherDef, count, stackAfter, holder, destroyMode, mapUniqueId, x, z)), ticksGame.")]
+                "otherDef, count, stackAfter, holder, destroyMode, mapUniqueId, x, z, whole: an ingest or absorb that destroyed the thing, " +
+                "journalled after its destroy)), ticksGame.")]
         public static async Task<object> ThingLineage(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -1261,18 +1256,7 @@ namespace JawaBench.BridgeTools
                     string fate = null;
                     if (t == null)
                     {
-                        var own = evs.Where(e => string.Equals(e.thingId, id, StringComparison.OrdinalIgnoreCase)).ToList();
-                        if (own.Count == 0) fate = "UNRECORDED";
-                        else
-                        {
-                            var absorb = own.LastOrDefault(e => e.kind == "absorb");
-                            var ingest = own.LastOrDefault(e => e.kind == "ingest");
-                            var destroy = own.LastOrDefault(e => e.kind == "destroy");
-                            fate = absorb != null && destroy != null && destroy.seq > absorb.seq ? "absorbedInto:" + absorb.otherId
-                                 : ingest != null && destroy != null && destroy.seq > ingest.seq ? "eatenBy:" + ingest.otherId
-                                 : destroy != null ? "destroyed:" + destroy.destroyMode
-                                 : "gone-after:" + own[own.Count - 1].kind;
-                        }
+                        fate = JawaBenchLineageFateCore.Fate(evs.Where(e => string.Equals(e.thingId, id, StringComparison.OrdinalIgnoreCase)).ToList());
                         results.Add(new { id, found = false, fate, events = includeEvents ? evs.Select(LineageRow).ToList() : null });
                         continue;
                     }
