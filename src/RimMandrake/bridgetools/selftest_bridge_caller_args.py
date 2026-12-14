@@ -102,8 +102,10 @@ def calls_in(path):
     wrapper_kw = {}
     for f in ast.walk(tree):
         if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) and f.args.kwarg is not None:
-            named = [a.arg for a in f.args.args + f.args.kwonlyargs if a.arg != "self"][1:]
-            wrapper_kw.setdefault(f.name, set()).update(named)
+            positional = [a.arg for a in f.args.posonlyargs + f.args.args if a.arg != "self"]
+            keyword = {a.arg for a in f.args.args + f.args.kwonlyargs}
+            for at in range(2):
+                wrapper_kw.setdefault((f.name, at), set()).update(keyword.difference(positional[:at + 1]))
     lines = src.splitlines()
     out = []
     for n in ast.walk(tree):
@@ -117,7 +119,7 @@ def calls_in(path):
             continue
         a0 = n.args[at]     # `call(S, "jawa/x", k=v)`: a wrapper that takes its client first names the tool second
         callee = n.func.id if isinstance(n.func, ast.Name) else n.func.attr if isinstance(n.func, ast.Attribute) else ""
-        consumed = TRANSPORT_KW | wrapper_kw.get(callee, set()) | CROSS_MODULE_KW.get(callee, set())
+        consumed = TRANSPORT_KW | wrapper_kw.get((callee, at), set()) | CROSS_MODULE_KW.get(callee, set())
         keys, dyn = [], False
         dict_args = len(n.args) > at + 1
         if dict_args:

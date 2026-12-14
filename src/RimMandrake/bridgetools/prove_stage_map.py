@@ -101,11 +101,6 @@ def _tri(v):
     return {"true": True, "false": False}.get(str(v).lower())
 
 
-def wanted(rows, want):
-    """The rows of a shared block that were asked for (--rows): a row that is not run is not printed."""
-    return [r for r in rows if r[0].split()[0] in want]
-
-
 def r4_verdict(rows, hostiles):
     """None when the incident journal's outcome of the raid call agrees with the raiders on the stage, else why not.
     Fired = the outer body ran, returned true, threw nothing, and spawned a pawn during the call."""
@@ -196,46 +191,62 @@ def main(argv):
             say("NO VERDICT: the %s stage was not made" % kind)
             return 2
 
-    if want & {"R1", "R2"}:
-        # R1 + R5 (make side)
-        bad = None
+    if "R1" in want:
+        r1_detail, failures = [], []
         for kind, (_rc, _m, left) in made.items():
             if not left or left.group(1) != "0":
-                bad = "%s: the make did not read zero pawns after the empty" % kind
-        r1_detail = []
+                failures.append("%s: the make did not read zero pawns after the empty" % kind)
 
-        # R2: an idle day on the settlement stage; the green room keeps its colony; the stage stays empty
-        r2 = None
-        with open_session(a.game, saves["settlement"], calm="standard") as s:
-            ms = maps(s)
-            stage_id = next((m["mapId"] for m in ms if raw(s, "jawa/map_info").get("mapId") == m["mapId"]), None)
-            green_id = next((m["mapId"] for m in ms if m["mapId"] != stage_id), None)
-            r1_detail.append("after load: stage map %s holds %d pawn(s)" % (stage_id, len(raw(s, "jawa/list_pawns").get("pawns") or [])))
-            if raw(s, "jawa/list_pawns").get("pawns"):
-                bad = bad or "the loaded stage holds pawns: %s" % raw(s, "jawa/list_pawns").get("pawns")[:3]
-            passed, step = idle(s, a.idle_ticks)
-            after = raw(s, "jawa/list_pawns").get("pawns") or []
-            r1_detail.append("after %d idle ticks: %d pawn(s) on the stage%s" % (passed, len(after), (": %s" % [p.get("kind") for p in after[:5]]) if after else ""))
-            if after:
-                bad = bad or "the idle stage gained %d pawn(s): %s" % (len(after), [(p.get("id"), p.get("kind")) for p in after[:5]])
-            switch(s, green_id)
-            col = [p for p in colonists(s) if p.get("isColonist")]
-            hl = [p for p in raw(s, "jawa/list_pawns", faction="player", includeHealth=True).get("pawns") or [] if p.get("intelligence") == "Humanlike"]
-            starving = [p.get("id") for p in hl if '"Malnutrition"' in json.dumps(p) or "'Malnutrition'" in str(p)]
-            dead = [p.get("id") for p in hl if p.get("dead") is True]
-            food = [(p.get("id"), (p.get("needs") or {}).get("food")) for p in col]
-            switch(s, stage_id)
-            if a.idle_ticks < IDLE_TICKS:
-                r2 = "NOT DECIDED: a debugging run idled %d ticks, not %d" % (passed, IDLE_TICKS)
-            elif passed < IDLE_TICKS:
-                r2 = "only %d of %d ticks passed: %s" % (passed, IDLE_TICKS, str(step)[:200])
-            elif not col or len(hl) < len(col):
-                r2 = "the green room's colonists could not be read: census %d, list %d" % (len(col), len(hl))
-            elif starving or dead or any(f is None or float(f) <= 0.0 for _i, f in food):
-                r2 = "after %d ticks: dead %s, malnourished %s, food %s" % (passed, dead, starving, food)
-            r2_detail = "%d ticks passed; %d colonist(s) on green room map %s, food %s, none malnourished" % (passed, len(col), green_id, food)
-        rows += wanted([("R1 the stage holds zero pawns after make, and an idle day", bad, "; ".join(r1_detail)),
-                        ("R2 the green room's colonists are alive and fed after 60,000 ticks", r2, r2_detail)], want)
+    if want & {"R1", "R2"}:
+        kinds = ("pocket", "settlement") if "R1" in want else ("settlement",)
+        for kind in kinds:
+            with open_session(a.game, saves[kind], calm="standard") as s:
+                stage_id = raw(s, "jawa/map_info").get("mapId")
+                if "R1" in want:
+                    before = raw(s, "jawa/list_pawns")
+                passed, step = idle(s, a.idle_ticks)
+                if "R1" in want:
+                    after = raw(s, "jawa/list_pawns")
+                    current = raw(s, "jawa/map_info").get("mapId")
+                    if stage_id is None or current != stage_id:
+                        failures.append("%s: the same stage was not current before and after the idle" % kind)
+                    elif passed < IDLE_TICKS:
+                        failures.append("%s: only %d of %d idle ticks passed" % (kind, passed, IDLE_TICKS))
+                    elif any(r.get("success") is False or not isinstance(r.get("pawns"), list) for r in (before, after)):
+                        failures.append("%s: the pawn census could not be read" % kind)
+                    elif before["pawns"] or after["pawns"]:
+                        failures.append("%s: stage held %d pawn(s) before and %d after the idle" %
+                                        (kind, len(before["pawns"]), len(after["pawns"])))
+                    else:
+                        r1_detail.append("%s stage %s held zero pawns before and after %d idle ticks" % (kind, stage_id, passed))
+
+                if kind != "settlement" or "R2" not in want:
+                    continue
+                green_id = next((m["mapId"] for m in maps(s) if m["mapId"] != stage_id), None)
+                switch(s, green_id)
+                col = [p for p in colonists(s) if p.get("isColonist")]
+                hl = [p for p in raw(s, "jawa/list_pawns", faction="player", includeHealth=True).get("pawns") or []
+                      if p.get("intelligence") == "Humanlike"]
+                starving = [p.get("id") for p in hl if '"Malnutrition"' in json.dumps(p) or "'Malnutrition'" in str(p)]
+                dead = [p.get("id") for p in hl if p.get("dead") is True]
+                food = [(p.get("id"), (p.get("needs") or {}).get("food")) for p in col]
+                switch(s, stage_id)
+                r2 = None
+                if a.idle_ticks < IDLE_TICKS:
+                    r2 = "NOT DECIDED: a debugging run idled %d ticks, not %d" % (passed, IDLE_TICKS)
+                elif passed < IDLE_TICKS:
+                    r2 = "only %d of %d ticks passed: %s" % (passed, IDLE_TICKS, str(step)[:200])
+                elif not col or len(hl) < len(col):
+                    r2 = "the green room's colonists could not be read: census %d, list %d" % (len(col), len(hl))
+                elif starving or dead or any(f is None or float(f) <= 0.0 for _i, f in food):
+                    r2 = "after %d ticks: dead %s, malnourished %s, food %s" % (passed, dead, starving, food)
+                r2_detail = "%d ticks passed; %d colonist(s) on green room map %s, food %s, none malnourished" % (
+                    passed, len(col), green_id, food)
+        if "R1" in want:
+            rows.append(("R1 the stage holds zero pawns after make, and an idle day",
+                         "; ".join(failures) or None, "; ".join(r1_detail)))
+        if "R2" in want:
+            rows.append(("R2 the green room's colonists are alive and fed after 60,000 ticks", r2, r2_detail))
 
     if "R6" in want:
         # R6: a wild animal on the stage is a breach, on the receipt of s.stage and of the close

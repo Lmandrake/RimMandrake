@@ -2,8 +2,11 @@
 """Offline checks of the row logic of prove_stage_map.py R3 and R4 (RIMMANDRAKE_BUILD_STAGE_MAP_CAST_ONLY_NO_BYSTANDERS),
 fed the shapes that ArchBig replied on 2026-11-24 (list_pawns gives x and z; a lord is {lordJob, toil}; pawn_census gives
 the duty as {def}). Red first: the R3 run of 2026-11-24 read 0 of 6 raiders at an edge because it read `position`."""
+import contextlib
+import io
 import os
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -50,15 +53,44 @@ def t_r4_reads_the_journal_row_as_replied():
     assert "could not" in P.r4_verdict([dict(row, returned="unknown")], 5)
 
 
-def t_a_row_not_asked_for_is_not_printed():
-    """--rows R2 ran the shared R1/R2 block and printed R1, judged on the settlement stage alone (bridge review
-    2026-12-13, stage-map-unrun-row-printed)."""
-    r1, r2 = ("R1 the stage holds zero pawns", None, ""), ("R2 the green room is fed", None, "")
-    assert P.wanted([r1, r2], {"R2"}) == [r2], P.wanted([r1, r2], {"R2"})
-    assert P.wanted([r1, r2], {"R1", "R2"}) == [r1, r2]
+def t_r1_requires_an_idle_day_on_both_stages_and_r2_prints_alone():
+    opened = []
+
+    @contextlib.contextmanager
+    def open_test_stage(game, save, calm=None):
+        opened.append(save.rsplit("_", 1)[-1])
+        yield object()
+
+    def make(game, verb, *args):
+        kind = args[1]
+        return 0, "MADE %s stage test make 1 s, total 2 s\nemptied: test 0 pawn(s) left" % kind, 2.0
+
+    def raw(session, tool, **args):
+        if tool == "jawa/map_info":
+            return {"mapId": 1}
+        if tool == "jawa/list_pawns":
+            return {"pawns": [{"id": "colonist", "intelligence": "Humanlike"}] if args else []}
+        raise AssertionError(tool)
+
+    def run(rows, ticks):
+        opened.clear()
+        output = io.StringIO()
+        with patch.multiple(P, wsl_make=make, open_session=open_test_stage, raw=raw,
+                            maps=lambda s: [{"mapId": 1}, {"mapId": 2}], switch=lambda s, mid: None,
+                            colonists=lambda s: [{"id": "colonist", "isColonist": True, "needs": {"food": 1}}],
+                            idle=lambda s, requested: (requested, {"success": True})), contextlib.redirect_stdout(output):
+            rc = P.main(["--rows", rows, "--idle-ticks", str(ticks)])
+        return rc, output.getvalue()
+
+    rc, output = run("R1", 1)
+    assert rc != 0 and "PASS R1" not in output, output
+    rc, output = run("R1", 60000)
+    assert rc == 0 and "PASS R1" in output and set(opened) == {"pocket", "settlement"}, (opened, output)
+    rc, output = run("R2", 60000)
+    assert rc == 0 and "PASS R2" in output and "R1 " not in output, output
 
 
-CHECKS = (t_a_row_not_asked_for_is_not_printed, t_r4_reads_the_journal_row_as_replied, t_a_list_pawns_row_at_the_edge_is_at_the_edge, t_assault_is_the_assault_duty_not_a_staging_raid, t_r4_holds_when_the_journal_agrees_with_the_stage)
+CHECKS = (t_r1_requires_an_idle_day_on_both_stages_and_r2_prints_alone, t_r4_reads_the_journal_row_as_replied, t_a_list_pawns_row_at_the_edge_is_at_the_edge, t_assault_is_the_assault_duty_not_a_staging_raid, t_r4_holds_when_the_journal_agrees_with_the_stage)
 
 
 def main():

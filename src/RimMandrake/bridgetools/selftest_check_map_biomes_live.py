@@ -16,10 +16,11 @@ from unittest.mock import patch
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_map_biomes_live.py")
 
 
-def run(rows_for):
+def run(rows_for, *, refuse_connect=False):
     class Bridge:
         def connect(self):
-            pass
+            if refuse_connect:
+                raise ConnectionRefusedError("game is down")
 
         def call(self, tool, p):
             names = [d.split("/", 1)[1] for d in p["defs"].split(";")]
@@ -53,5 +54,12 @@ for name, rows, want in (("every biome resolves", every, 0), ("a row with no fou
     print("%s %s -> exit %r" % ("ok  " if code == want else "FAIL", name, code))
     if code != want:
         bad.append(name)
+try:
+    code, _ = run(every, refuse_connect=True)
+except ConnectionRefusedError:
+    code = 1
+print("%s connection refused -> exit %r" % ("ok  " if code == 2 else "FAIL", code))
+if code != 2:
+    bad.append("connection refused")
 print("selftest_check_map_biomes_live: %s" % ("PASS" if not bad else "FAIL"))
 sys.exit(1 if bad else 0)

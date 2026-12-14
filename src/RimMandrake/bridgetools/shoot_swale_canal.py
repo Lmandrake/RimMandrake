@@ -84,6 +84,9 @@ call("rimworld/step_game_ticks", ticks=60, timeoutMs=60000)
 shots = []
 for name, (x, w) in {"swale_all": (X0 - 2, 34), "swale_dry": (X0, 10), "swale_half": (X0 + 10, 10), "swale_full": (X0 + 20, 10)}.items():
     s = call("rimworld/screenshot_cell_rect", x=x, z=Z0 - 3, width=w, height=8, paddingCells=2, fileName=name)
-    shots.append((name, s.get("path") or s.get("filePath") or s.get("savedPath") or str(s)[:200]))
+    path = s.get("path") or s.get("filePath") or s.get("savedPath")
+    if s.get("success") is False or s.get("isError") is True or not path:
+        sys.exit("FAIL: %s screenshot was not saved: %s" % (name, str(s)[:200]))
+    shots.append((name, path))
 for s in shots:
     print(s)

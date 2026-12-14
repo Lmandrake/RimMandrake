@@ -42,7 +42,7 @@ def terrain():
     if sum(c.values()) != SX * SZ:
         raise SystemExit("terrain census read %d of %d cells (%s) - instrument blind, refusing to report deltas"
                          % (sum(c.values()), SX * SZ, str(g)[:200]))
-    return dict(c.most_common(30)), g.get("ticksGame")
+    return dict(c.most_common()), g.get("ticksGame")
 since = os.path.getsize(LOG)
 out = {"samples": []}
 t0c, _ = terrain(); out["terrain0"] = t0c
@@ -57,7 +57,8 @@ try:
         w = call("jawa/weather_get"); tc, tk = terrain()
         cond = [(c.get("def"), c.get("label")) for c in w.get("conditions", [])]
         s = {"t": int(time.time() - t0), "ticks": tk, "weather": (w.get("weather") or {}).get("current"), "conditions": cond,
-             "terrainDelta": {k: v - t0c.get(k, 0) for k, v in tc.items() if v != t0c.get(k, 0)}}
+             "terrainDelta": {k: tc.get(k, 0) - t0c.get(k, 0) for k in sorted(tc.keys() | t0c.keys())
+                              if tc.get(k, 0) != t0c.get(k, 0)}}
         out["samples"].append(s); print(s["t"], s["ticks"], s["weather"], cond, list(s["terrainDelta"].items())[:5], flush=True)
         json.dump(out, open(sys.argv[1], "w"), indent=1)
         if tk and start_ticks and tk - start_ticks > 400000: out["cycleComplete"] = True; break

@@ -134,11 +134,13 @@ def run(s):
             perf = static("ProofLevelPerf", str(CALLS))
             after = static("ProofDrainGate")
         finally:
-            back = field("set", str(v0)).get("success") is not False
+            back = field("set", str(v0)).get("success") is True
     finally:
         put_back_length(s)
+    if not back:
+        return 2, "INSTRUMENT ERROR: edgeSinksEnabled could not be restored to " + str(v0)
     rc, line = judge(perf, size, before, during, after)
-    return rc, line + " | warm-up: " + warm.strip()[:160] + (" | setting put back to " if back else " | SETTING NOT PUT BACK, it was ") + str(v0)
+    return rc, line + " | warm-up: " + warm.strip()[:160] + " | setting put back to " + str(v0)
 
 
 def main() -> int:

@@ -62,10 +62,10 @@ def read_events(ledger_dir):
     return evs
 
 
-def held_intervals(evs, now):
+def held_intervals(evs, now, *, include_host=False):
     """[(start, end, holder, purpose)] from bridge taken/released events, one hold timeline per game: an event's `host`
     names its game (none = the default game), and a take or release of one game never closes another game's hold. The
-    holder of a named game reads `<seat>@<host>`."""
+    holder of a named game reads `<seat>@<host>`. include_host appends the raw host for gap attribution."""
     out, cur = [], {}
     for e in evs:
         if e["event"] != "bridge":
@@ -76,15 +76,15 @@ def held_intervals(evs, now):
         if st == "taken":
             if host in cur:
                 c = cur[host]
-                out.append((c[0], t, c[1], c[2]))
+                out.append((c[0], t, c[1], c[2], host))
             holder = e.get("for") or e.get("holder") or e.get("seat")
             cur[host] = (t, "%s@%s" % (holder, host) if host else holder, e.get("purpose", ""))
         elif st == "released" and host in cur:
             c = cur.pop(host)
-            out.append((c[0], t, c[1], c[2]))
-    for c in cur.values():
-        out.append((c[0], now, c[1], c[2] + " (still held)"))
-    return out
+            out.append((c[0], t, c[1], c[2], host))
+    for host, c in cur.items():
+        out.append((c[0], now, c[1], c[2] + " (still held)", host))
+    return out if include_host else [hold[:4] for hold in out]
 
 
 def active_intervals(modcheck_globs, northstar_glob, tz, session_log=None):
@@ -151,7 +151,8 @@ def report(held, active, game_evs, day=None, gap_min=5.0):
     act = clip(union(active), lo, hi)
     held_min = act_min = 0.0
     gaps = []
-    for a0, b0, who, why in held:
+    for a0, b0, who, why, *hosts in held:
+        host = hosts[0] if hosts else ""
         a, b = max(a0, lo), min(b0, hi)
         if b <= a:
             continue
@@ -161,7 +162,7 @@ def report(held, active, game_evs, day=None, gap_min=5.0):
         cursor = a
         for x, y in inside + [(b, b)]:
             if (x - cursor).total_seconds() / 60 > gap_min:
-                cause = [e["state"] for e in game_evs if cursor <= _utc(e["ts"]) <= x]
+                cause = [e["state"] for e in game_evs if (e.get("host") or "") == host and cursor <= _utc(e["ts"]) <= x]
                 gaps.append({"start": cursor.isoformat(), "end": x.isoformat(),
                              "minutes": round((x - cursor).total_seconds() / 60, 1),
                              "holder": who, "purpose": why,
@@ -192,7 +193,7 @@ def main(argv=None):
     mc = a.modcheck or [os.path.join(REPO, "Transient", "modcheck", "*.jsonl")]
     evs = read_events(a.ledger)
     now = dt.datetime.now(UTC)
-    held = held_intervals(evs, now)
+    held = held_intervals(evs, now, include_host=True)
     active = active_intervals(mc, a.northstar, tz, a.sessions)
     day = dt.date.fromisoformat(a.day) if a.day else None
     r = report(held, active, [e for e in evs if e["event"] == "game"], day, a.gap_min)

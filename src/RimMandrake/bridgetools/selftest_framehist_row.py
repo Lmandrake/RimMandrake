@@ -5,6 +5,11 @@ Bridge code review 2026-12-13, framehist-row-cannot-fail: jawa/health's frameHis
 left its slow array open (the bug bc6032c051 fixed) still read PASS. The row must parse the text members. Offline.
 """
 import ast
+import contextlib
+import io
+import runpy
+import types
+from unittest.mock import patch
 import os
 import sys
 
@@ -35,5 +40,35 @@ for name, reply, want in cases:
     print("%s %s -> %s" % ("ok  " if got == want else "FAIL", name, got))
     if got != want:
         bad.append(name)
+def call(tool, params, check=True):
+    if tool == "jawa/mod_settings_field":
+        action = params["action"]
+        return {"get": {"value": False}, "set": {"success": False, "message": "does not derive"},
+                "list": {"success": True, "count": 1}}[action]
+    return {
+        "jawa/map_info": {"success": True},
+        "jawa/bridge_arg_report": {"ownStrict": True, "installed": True},
+        "jawa/set_fog": {"success": False, "message": "does not declare"},
+        "jawa/set_terrain_batch": {"success": False, "message": "No loaded map"},
+        "jawa/flowworks_excavation_drive": {"success": False, "message": "0..64"},
+        "jawa/world_cache_audit": {"refused": "more than 100000"},
+        "jawa/health": {"success": True},
+    }.get(tool, {})
+
+
+bridge = types.SimpleNamespace(connect=lambda: None, call=call)
+rb = types.SimpleNamespace(resolve_endpoint=lambda: ("fake", 1, "token"), RimBridge=lambda **kw: bridge)
+out = io.StringIO()
+with patch.dict(sys.modules, {"rimbridge_client": rb}), contextlib.redirect_stdout(out):
+    try:
+        runpy.run_path(PATH, run_name="__main__")
+    except SystemExit as exc:
+        rc = exc.code
+    else:
+        rc = 0
+if rc != 2:
+    print("FAIL missing histogram proof exit", rc, out.getvalue())
+    bad.append("missing histogram proof exit")
+
 print("selftest_framehist_row: %s" % ("PASS" if not bad else "FAIL"))
 sys.exit(1 if bad else 0)

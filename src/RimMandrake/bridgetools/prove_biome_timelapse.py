@@ -32,7 +32,7 @@ def terrain():
     if sum(c.values()) != sx * sz:   # a band with SOME ops can still miss cells (null terrain, short rows)
         raise SystemExit("terrain census read %d of %d cells (%s) - instrument blind, refusing to report deltas"
                          % (sum(c.values()), sx * sz, str(g)[:200]))
-    return dict(c.most_common(30)), g.get("ticksGame")
+    return dict(c.most_common()), g.get("ticksGame")
 def log_blind(since):
     # an empty log read is only clean if the log could be seen: a Player.log that shrank (the game restarted)
     # or a silenced Verse.Log (cap reached, logger off) writes nothing (BRIDGE_PROOFS_W50_BLIND_LOG_AND_WRONG_MAP)
@@ -79,7 +79,8 @@ try:
         hd = collections.Counter(h.get("def") for x in pw for h in (((x.get("health") or {}).get("hediffs")) or []) if isinstance(h, dict))
         s0 = {"hediffs": {k: v for k, v in hd.items() if k and k.startswith("RM_")}, "pawns": len(pw), "pawnsTruncated": pr.get("truncated")}
         s = {"t": int(time.time() - t0), "ticks": tk, "weather": (w.get("weather") or {}).get("current"), "conditions": cond,
-             "extra": s0, "terrainDelta": {k: v - t0c.get(k, 0) for k, v in tc.items() if v != t0c.get(k, 0)}}
+             "extra": s0, "terrainDelta": {k: tc.get(k, 0) - t0c.get(k, 0) for k in sorted(tc.keys() | t0c.keys())
+                              if tc.get(k, 0) != t0c.get(k, 0)}}
         out["samples"].append(s); print(s["t"], s["ticks"], s["weather"], cond, list(s["terrainDelta"].items())[:5], flush=True)
         json.dump(out, open(sys.argv[1], "w"), indent=1)
         if tk and start_ticks and tk - start_ticks > maxticks: out["reachedMaxTicks"] = True; break

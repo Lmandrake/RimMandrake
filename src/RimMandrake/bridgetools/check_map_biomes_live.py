@@ -53,9 +53,6 @@ with io.open(TILES_CSV, encoding="utf-8", newline="") as fh:
 total = sum(counts.values())
 print("map: %d tiles over %d distinct biomes  (%s)" % (total, len(counts), TILES_CSV))
 
-host, port, token = rb.resolve_endpoint()
-S = rb.RimBridge(host=host, port=port, token=token, timeout=120.0); S.connect()
-
 def call(t, **p):
     r = S.call(t, p) or {}
     if isinstance(r, dict) and r.get("content"):
@@ -63,9 +60,15 @@ def call(t, **p):
         except Exception: pass
     return r
 
-res = call("jawa/get_defs",
-           defs=";".join("BiomeDef/%s" % b for b in sorted(counts)),
-           fields="label", limit=200)
+try:
+    host, port, token = rb.resolve_endpoint()
+    S = rb.RimBridge(host=host, port=port, token=token, timeout=120.0)
+    S.connect()
+    res = call("jawa/get_defs", defs=";".join("BiomeDef/%s" % b for b in sorted(counts)),
+               fields="label", limit=200)
+except Exception as e:  # noqa: BLE001 -- a failed instrument cannot distinguish missing defs
+    print("UNMEASURED: get_defs could not be read: %s" % e)
+    sys.exit(2)
 if not res.get("success", True) and not res.get("defs"):
     print("UNMEASURED: get_defs refused: %s" % res.get("message"))
     sys.exit(2)

@@ -244,11 +244,16 @@ def run(rb, n, do_real, verbose):
     for label, tool, params in reads:
         samples = []
         for _ in range(n):
-            ms, _out = timed(rb, tool, params)
+            ms, reply = timed(rb, tool, params)
+            if isinstance(reply, dict) and (reply.get("success") is False or reply.get("isError") is True):
+                results["classes"].append({"name": label, "failure": "instrument call did not succeed", "reply": reply})
+                break
             samples.append(ms)
-        results["classes"].append(summarise(label, samples))
-        if verbose:
-            print("  %-28s median %.3f ms" % (label, results["classes"][-1]["median_ms"]))
+        else:
+            row = summarise(label, samples)
+            results["classes"].append(row)
+            if verbose:
+                print("  %-28s median %.3f ms" % (label, row["median_ms"]))
 
     # -- mutation-path (dryRun) -------------------------------------------
     # dryRun runs the full placement validation - footprint, clearance,

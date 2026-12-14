@@ -133,7 +133,8 @@ def foreign_activity(log=None, now=None, own_pid=None, window_s=WINDOW_S, alive=
                 ended[r.get("cid")] = now
     for cid, r in starts.items():
         # a row with no pid is not provably the caller's own: it stays foreign and presumed alive (docstring)
-        if (r.get("pid") is not None and r.get("pid") == own_pid) or (lineage and r.get("lineage") == lineage):
+        same_pid = r.get("pid") is not None and r.get("pid") == own_pid and r.get("os", os.name) == os.name
+        if same_pid or (lineage and r.get("lineage") == lineage):
             continue
         if _other_game(r.get("endpoint"), endpoint):
             continue

@@ -33,6 +33,9 @@ for _ in range(3):
     call("rimworld/close_window", windowType="Dialog_NamePlayerFactionAndSettlement")
     if not call("rimworld/get_ui_state").get("windowsForcePause"): break
 out["forcePause"] = call("rimworld/get_ui_state").get("windowsForcePause")
+if out["forcePause"]:
+    sys.exit("UNMEASURED: a window still force-pauses the game")
+start_ticks = call("jawa/weather_get").get("ticksGame")
 st = call("jawa/game_condition", action="start", condition="RM_ContagionBurnCondition", durationTicks=20000)
 out["start"] = str(st)[:300]
 if not (isinstance(st, dict) and st.get("success")):   # 7 minutes of samples without the Burn would read as "nothing happened"
@@ -67,3 +70,5 @@ finally:
     json.dump(out, open(sys.argv[1], "w"), indent=1)
 if out["logBlind"]:
     sys.exit(out["logBlind"] + " - an empty log/errors list would read as a clean Burn")
+if start_ticks is None or not any(s["ticks"] is not None and s["ticks"] > start_ticks for s in out["samples"]):
+    sys.exit("UNMEASURED: no game ticks advanced during the Burn")

@@ -485,6 +485,11 @@ def t_reviewed_preflight_lease():
             check("lease code %d reads %s" % (extra["code"], want), got == want, got)
 
 
+    with patch.object(pf.game_lock, "query", return_value=dict(common, code=pf.game_lock.EX_HELD, mine=True)):
+        got = pf.c_bridge_lease({"seat": "BENCH", "live": False}).status
+        check("healthy owned lease reads PASS", got == "PASS", got)
+
+
 def main():
     import io
     import contextlib

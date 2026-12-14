@@ -45,6 +45,10 @@ check("writer_alive: live pid is True", G.writer_alive(me) is True)
 write([me]); check("real live foreign pid refuses", G.foreign_activity(p, now, -1) is not None)
 check("writer_alive: reused pid (pid_start differs) is False", G.writer_alive(dict(me, pid_start=-12345)) is False)
 check("writer_alive: other OS pid is presumed alive", G.writer_alive(dict(row, os="nt" if os.name != "nt" else "posix")) is True)
+foreign_os = "nt" if os.name != "nt" else "posix"
+write([dict(st("cross-os", 222, 1), os=foreign_os, endpoint="127.0.0.1:5174")])
+check("same numeric pid on another OS still refuses",
+      G.foreign_activity(p, now, 222, endpoint="127.0.0.1:5174") is not None)
 check("writer_alive: no pid is presumed alive", G.writer_alive({"ev": "start"}) is True)
 check("missing log allows", G.foreign_activity(os.path.join(d, "nope"), now, 222) is None)
 check("empty log path allows", G.foreign_activity("", now, 222) is None)

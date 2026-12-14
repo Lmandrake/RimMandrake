@@ -59,7 +59,11 @@ for b in biomes:
     r = {"biome": b}; since = log_size()
     kw = {"temperature": float(temp)} if temp else {}
     w = call("jawa/world_tile_set", tiles=str(tile), biome=b, **kw); r["tile_set"] = w.get("success"), (w.get("message") or "")[:200]
-    call("jawa/world_commit")
+    if w.get("success") is not True:
+        sys.exit("%s: world_tile_set failed: %s" % (b, r["tile_set"]))
+    commit = call("jawa/world_commit")
+    if commit.get("success") is not True:
+        sys.exit("%s: world_commit failed: %s" % (b, str(commit)[:200]))
     g = call("rimworld/execute_debug_action", path=r"Actions\Regenerate Current Map"); r["regen"] = g.get("success"), (g.get("message") or "")[:200]
     mi = wait_new_map(map_id); r["regenerated"] = mi is not None
     if mi is None:

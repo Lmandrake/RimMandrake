@@ -76,5 +76,13 @@ check("one hold timeline per game", h2 == [("2026-10-01T10:00:00+00:00", "2026-1
                                            ("2026-10-01T10:10:00+00:00", "2026-10-01T10:20:00+00:00", "BENCH@stevedesktop")],
       str(h2))
 
-print("%d/%d" % (10 - len(fails), 10))
+overlap = [(U._utc("2026-10-01T10:12:00Z"), U._utc("2026-10-01T10:15:00Z"))]
+down = {"event": "game", "state": "DOWN", "host": "stevedesktop", "ts": "2026-10-01T10:11:00Z"}
+r = U.report(U.held_intervals(two, U._utc("2026-10-02T00:00:00Z"), include_host=True), overlap, [down], gap_min=0)
+check("overlapping holds count per game", (r["held_min"], r["active_min"]) == (70.0, 6.0), str(r))
+check("game down only explains gaps on that game",
+      [(g["holder"], g["game_events"]) for g in r["gaps"] if g["game_events"]] == [("BENCH@stevedesktop", ["DOWN"])],
+      str(r["gaps"]))
+
+print("%d/%d" % (12 - len(fails), 12))
 sys.exit(1 if fails else 0)

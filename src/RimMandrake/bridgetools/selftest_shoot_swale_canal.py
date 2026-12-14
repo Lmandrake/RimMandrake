@@ -23,7 +23,7 @@ TARGET = os.path.join(HERE, "shoot_swale_canal.py")
 
 
 class FakeBridge:
-    def __init__(self, *, regen_delay_polls=0, regen_biome=None, fail_drive=False, fail_clear=False):
+    def __init__(self, *, regen_delay_polls=0, regen_biome=None, fail_drive=False, fail_clear=False, fail_shot=None):
         self.tile = 77
         self.map_id = 10
         self.biome = "TemperateForest"
@@ -33,6 +33,7 @@ class FakeBridge:
         self.regen_biome = regen_biome
         self.fail_drive = fail_drive
         self.fail_clear = fail_clear
+        self.fail_shot = fail_shot
         self.clears = []
         self.depth = {}     # (x, z) -> int notches
         self.water_m = {}   # (x, z) -> float metres
@@ -115,6 +116,8 @@ class FakeBridge:
         if tool == "rimworld/step_game_ticks":
             return {"success": True}
         if tool == "rimworld/screenshot_cell_rect":
+            if p["fileName"] == self.fail_shot:
+                return {"success": False, "message": "capture refused"}
             self.shots[p["fileName"]] = p
             return {"success": True, "path": "/fake/%s.png" % p["fileName"]}
         raise AssertionError("unexpected bridge tool: %s %r" % (tool, p))
@@ -208,6 +211,10 @@ def main():
     rc_c, out_c = run_script(b_clear)
     check("clear_area failure exits 2 (UNMEASURED)", rc_c == 2 and not b_clear.shots and "UNMEASURED" in out_c,
           "rc=%s shots=%s out=%r" % (rc_c, list(b_clear.shots), out_c[-200:]))
+
+    b_shot = FakeBridge(fail_shot="swale_full")
+    rc_s, out_s = run_script(b_shot)
+    check("a refused screenshot exits nonzero", rc_s != 0, out_s[-200:])
 
     print("%d failure(s)" % len(fails))
     return 1 if fails else 0

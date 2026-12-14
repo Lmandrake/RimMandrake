@@ -30,6 +30,24 @@ try:
 finally:
     os.remove(path)
 want = {(3, "jawa/spawn_pawn"): ["kind", "x"], (4, "jawa/map_info"): ["mapId"]}
+with tempfile.TemporaryDirectory() as tmp:
+    cs = os.path.join(tmp, "cs")
+    os.mkdir(cs)
+    with open(os.path.join(cs, "Tools.cs"), "w") as f:
+        f.write('[Tool("jawa/spawn_pawn")] public static object Spawn(int x) => null;\n')
+    with open(os.path.join(tmp, "caller.py"), "w") as f:
+        f.write(src)
+    _, mismatches, *_ = mod.census([tmp], cs)
+    if len(mismatches) != 1 or "jawa/spawn_pawn kind" not in mismatches[0]:
+        sys.exit("FAIL: expected the census to reject kind, got %r" % mismatches)
+    with open(os.path.join(tmp, "caller.py"), "w") as f:
+        f.write('def invoke(client, tool, /, trace=False, **kw):\n'
+                '    return client.call(tool, kw)\n'
+                'invoke(S, "jawa/spawn_pawn", trace=True, x=1)\n')
+    _, mismatches, *_ = mod.census([tmp], cs)
+    if mismatches:
+        sys.exit("FAIL: wrapper-only trace argument entered the tool census: %r" % mismatches)
+
 bad = [] if found == want else ["calls_in read %s, want %s" % (found, want)]
 for b in bad:
     print("FAIL:", b)

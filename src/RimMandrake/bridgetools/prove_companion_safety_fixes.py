@@ -108,7 +108,7 @@ def main():
 
     fails = [n for n, v in rows if v == "FAIL"]
     print("companion safety fixes: %d row(s), %d FAIL" % (len(rows), len(fails)))
-    return 1 if fails else 0
+    return 1 if fails else (2 if any(v == "UNMEASURED" for _, v in rows) else 0)
 
 
 if __name__ == "__main__":
