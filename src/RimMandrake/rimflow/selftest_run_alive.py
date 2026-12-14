@@ -759,6 +759,13 @@ def t_the_tick_line_shows_the_lane_reading():
     said = RA.with_lane_notes(text, now=HAND_FIND, root=root)
     check("the tick's waiting line carries NO SIGN OF WORK and its evidence", said.startswith(text) and
           "[NO SIGN OF WORK:" in said and "Windows pid 8064" in said, said)
+    wroot, wlane = lane_root("tick_works"), Lane()
+    RA.lane_beat(now=CHILD_AT + 125, root=wroot, fx=wlane.fx(os.path.join(wroot, "c.md")))
+    ws = RA.with_lane_notes(text, now=CHILD_AT + 185, root=wroot)
+    check("a fresh WORKS look carries [works: ...]", ws.startswith(text + " [works:"), ws)
+    RA.lane_beat(now=CHILD_AT + 7000, root=wroot, fx=wlane.fx(os.path.join(wroot, "c.md")))
+    us = RA.with_lane_notes(text, now=CHILD_AT + 7060, root=wroot)
+    check("a fresh UNDECIDED look carries [UNDECIDED: ...]", us.startswith(text + " [UNDECIDED:"), us)
     old = RA.with_lane_notes(text, now=HAND_FIND + 7200, root=root)
     check("a look older than an hour says it could not look, never nothing (a missing note reads as a healthy job)",
           old.startswith(text + " [could not look:") and "no lane look" in old, old)
@@ -767,6 +774,12 @@ def t_the_tick_line_shows_the_lane_reading():
     bad = RA.with_lane_notes(text, now=HAND_FIND, root=root)
     check("an unreadable look file says it could not look and raises nothing",
           bad.startswith(text + " [could not look:") and "not json" not in bad.split("[", 1)[0], bad)
+    eroot = lane_root("tick_host_ok")
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND, root=eroot, log=os.path.join(eroot, "c.md"),
+                        runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "{}\n", ""))
+    enote = RA.with_lane_notes(text, now=HAND_FIND, root=eroot)
+    check("a missing job with a healthy host relay names that host",
+          enote.startswith(text + " [could not look:") and "SteveDesktop: none among its relayed jobs" in enote, enote)
     check("a line with no lane unit is unchanged", RA.with_lane_notes("waiting on rm-detached-x", now=HAND_FIND, root=root)
           == "waiting on rm-detached-x")
     import maturation_autonomy as MA
@@ -836,8 +849,9 @@ def t_a_lane_hang_on_another_host_is_relayed_once():
     told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
     check("later beats write no second line for the same job", len(told) == 1, lane_lines(log))
     note = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND + 600, root=here)
-    check("the tick here carries the relayed reading, with its host", "[on SteveDesktop" in note and
-          "NO SIGN OF WORK" in note and "Windows pid 8064" in note, note)
+    check("the tick here carries the relayed reading, with its host and relay age",
+          "[on SteveDesktop, relayed " in note and " ago: " in note and "NO SIGN OF WORK" in note
+          and "Windows pid 8064" in note, note)
     keep = RA.read_lane(LANE, host)
     RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 900, runner=Ssh(host, HAND_FIND + 900), log=log, root=here)
     check("the relay changes nothing on the host", RA.read_lane(LANE, host) == keep)
@@ -852,6 +866,12 @@ def t_a_lane_hang_on_another_host_is_relayed_once():
                         log=log, root=here)
     check("a relayed file of a job the host no longer reports goes after a day",
           not os.path.exists(RA.relayed_path(LANE, here)) and os.path.exists(RA.relayed_path("host.SteveDesktop", here)))
+    fresh = lane_root("relay_empty_fresh")
+    etext = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, log=os.path.join(fresh, "c.md"), root=fresh,
+                                runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "{}\n", ""))
+    hrec = RA.read_relayed("host.SteveDesktop", fresh)
+    check("an empty host reading on a fresh state folder writes the host record without failing",
+          "0 lane job(s)" in etext and hrec and hrec.get("ok") is True and hrec.get("units") == [], (etext, hrec))
 
 
 def t_a_relay_failure_reads_could_not_relay():
