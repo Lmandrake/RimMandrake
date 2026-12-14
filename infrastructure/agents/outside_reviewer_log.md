@@ -14080,3 +14080,12 @@ Outcome: CLEAN
 - what: Read `failure_counter_list.json` whole beside `job_result.py::_fetch` and `failure_counter_lint.py`. Confirmed both new `job_result.py::_fetch` retry entries match lines 996 and 1001 and charge no work trial. Verified `failure_counter_lint.py` (94 listed counters, OK) and `selftest_failure_counter_lint.py` (OK). Read `rimflow.selftest_accept_records_stand_alone.py.json` whole beside `selftest_accept_records_stand_alone.py`. Ran `selftest_accept_records_stand_alone.py` under both seats (ALL PASS, 0 failures), `selftest_publish_delta.py` (PASS), and `style_door.py` (GREEN). Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec 14 05:58:13 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED aac335958 -> 5e52ce006`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2691 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
