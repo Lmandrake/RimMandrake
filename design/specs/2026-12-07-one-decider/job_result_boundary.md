@@ -10,7 +10,10 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises), `src/Ri
 ## Accepts
 
 - `python3 src/RimMandrake/rimflow/job_result.py check <file>`: reads a result file against `result_template.md`, prints
-  every missing or malformed line with its repair, and exits 1; exits 0 when the file is complete and valid.
+  every missing or malformed line with its repair, and exits 1; exits 0 when the file is complete and valid. The check
+  also fetches origin and reads each sha of a `LANDED` line against origin/main (`--repo <clone>` names the clone;
+  the default is the clone that holds `job_result.py`). When the only fault is a reading that could not be taken
+  (a failed fetch), the check prints `NOT READ LANDED ...` and exits 3, never 0.
 - `python3 src/RimMandrake/rimflow/job_result.py read <file>`: prints the 17 template fields as one JSON object on stdout
   and exits 0. Missing fields have the value `COULD NOT LOOK`. Repeated keys have a JSON array of strings. Never fails
   on malformed, empty, binary or missing input.
@@ -22,12 +25,14 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises), `src/Ri
 
 ## Switch
 
-None. `check` is run by the writer before the job ends and stops nothing; the readers (`read`, `record_end`,
+None. `check` is run by the job that writes the result, before the job ends and stops nothing; the readers (`read`, `record_end`,
 `write_end_record`) never refuse.
 
 ## LIMITS
 
-None. No wall-time cap, spend limit or size limit is added here.
+The git calls of the `LANDED` reading (fetch, rev-parse, merge-base, log) each stop after 300 seconds. Danger
+guarded: a hung fetch holds a run's end forever. A stopped call reads `NOT READ`, never pass. No other wall-time cap,
+spend limit or size limit is added here.
 
 ## PROMISES
 
@@ -60,3 +65,17 @@ None. No wall-time cap, spend limit or size limit is added here.
 - **quoted_could_not_look_in_free_text_is_not_a_failed_reading.** `check` refuses the old words `COULD NOT LOOK` only
   when a field value starts with them. A tool output, a test name or a field name that contains the words inside a
   sentence is no failed reading and stays green. (Real records: jobs `7c57c9dc`, `1928df96` and `f72e86c7`.)
+- **landed_sha_absent_from_origin_main_fails.** A `LANDED` sha that is not an ancestor of origin/main after a fetch
+  (a commit that never landed, or no such commit in the clone) fails `check` with one line that names the sha and the
+  repair: land the change with `./publish` and write the sha that `./publish` printed, or write `LANDED: none`.
+- **landed_sha_ejected_on_origin_main_fails.** A later commit on origin/main can take a `LANDED` sha back. Such a
+  commit is a tip-check eject with the trailer `Tip-check-ejects: <sha>`, or a `git revert` with `This reverts commit
+  <sha>`. When no later commit takes that revert back again, `check` fails with one line that names the sha, the
+  revert and the way back (`./publish --restore-ejected <revert sha>` for a tip-check eject; revert the revert,
+  repair, publish). (Real record: worker rm-detached-bench-rimmandrake-the-nightly-selftest-sweep-n-1797247713 wrote
+  `LANDED: 741694b0c1` after revert 902ff36df3 ejected it, 2026-12-14.)
+- **restored_eject_reads_landed.** A revert that a later commit on origin/main reverts again (`This reverts commit
+  <revert sha>`) or restores (`Publish-restores-ejection: <revert sha>`) no longer takes the sha back; the `LANDED`
+  sha stays green. A chain of reverts is read to its end.
+- **failed_fetch_reads_could_not_look.** When the fetch of origin fails, or git cannot read the clone, `check` prints
+  `NOT READ LANDED <sha>: <plain cause>` and never `OK`; with no other fault the exit code is 3.

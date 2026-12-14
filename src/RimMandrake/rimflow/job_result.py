@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """job_result.py - check a job's result or component record against fixed lists and binding language; read without ever refusing.
 
-    python3 src/RimMandrake/rimflow/job_result.py check <file>
+    python3 src/RimMandrake/rimflow/job_result.py check <file> [--repo <clone>]
     python3 src/RimMandrake/rimflow/job_result.py read <file> [--classify]
     python3 src/RimMandrake/rimflow/job_result.py check-record --kind <handoff|end|status_line|wait_reason> --json <obj>
 
@@ -14,7 +14,9 @@ design/specs/2026-12-07-one-decider/records_stand_alone_boundary.md.
 
 - `check <file>` is strict for the writer: it checks every template key, fixed-list value, `NOT READ: <plain cause>`
   reading, and free text via `src/RimMandrake/Utils/guiding_prose.py`; prints every fault with its repair and exits 1;
-  a complete, valid file exits 0.
+  a complete, valid file exits 0. It also fetches origin and reads each `LANDED` sha against origin/main: a sha not on
+  origin/main, or taken back by a later revert (a tip-check eject) that no later commit takes back, fails; a failed
+  fetch prints `NOT READ LANDED` and exits 3, never 0.
 - `check-record` applies the same fixed-list, `NOT READ: <plain cause>`, and binding-language checks to a hand-off
   record, end record, lane status line, or wait reason.
 - `read <file>` never refuses and never raises: it prints all 17 template keys as JSON on stdout and exits 0.
@@ -951,10 +953,149 @@ def check_record(kind, rec, table=None):
     return check_enum("kind", kind, RECORD_KINDS)
 
 
+# ---- LANDED against origin/main (landed_sha_* promises of job_result_boundary.md) -----------------------------------
+
+# budget: danger=a hung fetch or git read holds a run's end forever; ends: the one git call, which then reads NOT READ,
+# never pass (a fetch of origin here takes seconds; 300 s is far above any measured fetch)
+GIT_TIMEOUT_S = 300
+EJECT_TRAILER = "Tip-check-ejects"              # src/RimMandrake/Utils/tip_eject.py TRAILER
+RESTORE_MARKER = "Publish-restores-ejection"    # src/RimMandrake/Utils/publish_ejected_repair.py MARKER
+ORIGIN_MAIN = "refs/remotes/origin/main"
+
+
+class _NotRead(Exception):
+    pass
+
+
+def _git(repo, *args):
+    """-> CompletedProcess; raises _NotRead when git cannot run or stops at GIT_TIMEOUT_S."""
+    import subprocess
+    try:
+        return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                              timeout=GIT_TIMEOUT_S)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise _NotRead(f"git {args[0]} could not run: {exc}") from exc
+
+
+def _git_cause(r):
+    return plain_cause(((r.stderr or "") + (r.stdout or "")).strip() or f"git exited {r.returncode}")
+
+
+def _fetch(repo):
+    """Fetch origin under the per-clone lock that publish.py `_fetch` takes (a fetch beside a landing in the same clone
+    loses the ref lock), retrying a lost ref lock twice. Raises _NotRead when the fetch fails."""
+    import fcntl
+    import time
+    r = _git(repo, "rev-parse", "--absolute-git-dir")
+    if r.returncode:
+        raise _NotRead(f"{repo} is no git clone: {_git_cause(r)}")
+    fd = os.open(os.path.join(r.stdout.strip(), "publish-fetch.lock"), os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        for attempt in range(3):
+            f = _git(repo, "fetch", "-q", "origin")
+            if f.returncode == 0:
+                return
+            err = ((f.stderr or "") + (f.stdout or "")).lower()
+            if attempt < 2 and ("cannot lock ref" in err or "incorrect old value" in err or ".lock" in err):
+                time.sleep(0.05 * (attempt + 1))
+                continue
+            raise _NotRead(f"the fetch of origin failed: {_git_cause(f)}")
+    finally:
+        os.close(fd)
+
+
+def _takers_back(repo, sha):
+    """-> [(commit, subject, is_tip_check_eject)] of the commits on origin/main after `sha` whose message takes `sha`
+    back: `This reverts commit <sha>`, `Tip-check-ejects: <sha>` or `Publish-restores-ejection: <sha>`."""
+    r = _git(repo, "log", "--format=%H%x1f%s%x1f%B%x1e", "-F", f"--grep={sha}", f"{sha}..{ORIGIN_MAIN}")
+    if r.returncode:
+        raise _NotRead(f"the commits after {sha[:12]} could not be read: {_git_cause(r)}")
+    found = []
+    for rec in r.stdout.split("\x1e"):
+        parts = rec.strip("\n").split("\x1f")
+        if len(parts) != 3:
+            continue
+        commit, subject, body = parts
+        lines = [ln.strip() for ln in body.splitlines()]
+        eject = f"{EJECT_TRAILER}: {sha}" in lines
+        if eject or f"{RESTORE_MARKER}: {sha}" in lines or any(
+                ln.startswith(f"This reverts commit {sha}") for ln in lines):
+            found.append((commit, subject, eject))
+    return found
+
+
+def _live_taker_back(repo, sha, seen=None):
+    """-> the first (commit, subject, is_eject) that takes `sha` back and that no later commit takes back in turn, or
+    None. A chain of reverts is read to its end."""
+    seen = set() if seen is None else seen
+    if sha in seen:                 # a commit cannot revert a later commit; a loop is a malformed history
+        return None
+    seen.add(sha)
+    for taker in _takers_back(repo, sha):
+        if _live_taker_back(repo, taker[0], seen) is None:
+            return taker
+    return None
+
+
+def _landed_reading(repo, val):
+    """-> (fault line or None) for one LANDED value; raises _NotRead."""
+    want = val.split()[0]
+    r = _git(repo, "rev-parse", "--verify", "--quiet", want + "^{commit}")
+    if r.returncode:
+        return (f"NOT LANDED {want}: no commit {want} is in {repo} after a fetch of origin; repair: land the change with "
+                "`./publish` and write the sha that `./publish` printed, or write `LANDED: none`")
+    full = r.stdout.strip()
+    r = _git(repo, "merge-base", "--is-ancestor", full, ORIGIN_MAIN)
+    if r.returncode == 1:
+        return (f"NOT LANDED {want}: commit {full[:12]} is not on origin/main; repair: land the change with `./publish` "
+                "and write the sha that `./publish` printed, or write `LANDED: none`")
+    if r.returncode:
+        raise _NotRead(f"origin/main could not be read: {_git_cause(r)}")
+    taker = _live_taker_back(repo, full)
+    if taker is None:
+        return None
+    commit, subject, eject = taker
+    back = (f"`./publish --restore-ejected {commit}` with the repair, or revert the revert, repair, publish" if eject
+            else "revert the revert, repair, publish")
+    return (f"NOT LANDED {want}: commit {full[:12]} is on origin/main, but revert {commit[:12]} (\"{subject}\") takes "
+            f"it back; the way back: {back}; or write the sha of the commit that landed the change again")
+
+
+def check_landed(text, repo=None):
+    """Read each sha of the LANDED lines of `text` against origin/main of `repo`, after one fetch.
+    -> (faults, not_read): fault lines with their repair, and `NOT READ LANDED` lines (could not look)."""
+    repo = repo or REPO
+    shas = []
+    for line_no, val in _extract_raw(text).get("LANDED", ()):
+        if val and SHA_RX.match(val) and val.lower() != "none":
+            shas.append((line_no, val))
+    if not shas:
+        return [], []
+    try:
+        _fetch(repo)
+    except _NotRead as exc:
+        return [], [f"NOT READ LANDED {v.split()[0]} (line {n}): {exc}; the check did not pass; repair: run the check "
+                    "again when origin can be fetched" for n, v in shas]
+    faults, not_read = [], []
+    for line_no, val in shas:
+        try:
+            fault = _landed_reading(repo, val)
+        except _NotRead as exc:
+            not_read.append(f"NOT READ LANDED {val.split()[0]} (line {line_no}): {exc}; the check did not pass")
+            continue
+        if fault:
+            faults.append(fault.replace(":", f" (line {line_no}):", 1))
+    return faults, not_read
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("check", help="check a result or DONE.md file against result_template.md and guiding_prose.py").add_argument("file")
+    ck = sub.add_parser("check", help="check a result or DONE.md file against result_template.md and guiding_prose.py, "
+                                      "and each LANDED sha against origin/main")
+    ck.add_argument("file")
+    ck.add_argument("--repo", default=REPO, help="the clone whose origin/main decides LANDED (default: this clone)")
     rd = sub.add_parser("read", help="read a result file's fields as JSON without ever refusing")
     rd.add_argument("file")
     rd.add_argument("--classify", action="store_true", help="return reading class (not-read / value) and cause per field")
@@ -987,10 +1128,17 @@ def main(argv=None):
         return 0
 
     errors = check_file(args.file)
-    if errors:
-        for err in errors:
-            print(err)
+    try:
+        with open(args.file, "r", encoding="utf-8", errors="replace") as fh:
+            faults, not_read = check_landed(fh.read(), args.repo)
+    except OSError:
+        faults, not_read = [], []           # check_file already names the unreadable file
+    for line in errors + faults + not_read:
+        print(line)
+    if errors or faults:
         return 1
+    if not_read:
+        return 3
     print(f"OK: {args.file}")
     return 0
 

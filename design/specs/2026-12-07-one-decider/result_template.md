@@ -70,6 +70,9 @@ writes stands alone): a result stands alone, for another program and for a perso
 - `STATUS` has three values and no others. `DONE`: the acceptance command is green on origin/main. `LEFT OPEN`:
   the job set the work down; `NEXT` names the next step. `BLOCKED`: something outside the job stops the work;
   `NEXT` names what and who.
+- `LANDED` names a sha that stands on origin/main. `job_result.py check` fetches origin and fails a sha that is not
+  on origin/main, or that a later revert takes back (a tip-check eject) when no later commit takes that revert back.
+  After an eject, write the sha of the commit that landed the change again, or `LANDED: none` with `STATUS: LEFT OPEN`.
 - `ACCEPTANCE` carries both readings, red and green. One green reading alone shows nothing about the change.
 - `UNIT` has one line for each promise. The test has the same name as the promise on the boundary page.
 - `STAYS GREEN` names at least one correct case that the new check must leave alone. A check that only goes red
@@ -79,6 +82,9 @@ writes stands alone): a result stands alone, for another program and for a perso
 - `LIVE` and `NOT SEEN LIVE` keep "tested" apart from "seen in real use". A job never writes `LIVE` for a test run.
 - `DIFFERENT FROM THE TICKET` is the line that finds a wrong ticket. A ticket is written from a reading that can
   be old. The job follows the code and says so here.
+- `FRESH READ` records the one read of the changed files by a run that did not make the change
+  (`python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`). `SEALED <path or sha>` names the
+  sealed record of that read. `NOT RUN: <why>` says why no read ran, for example a change of text only.
 - `IF IT BREAKS` is written for the person who debugs the change with no context. Give at least two lines: the
   most likely wrong result, and the most costly one.
 - `NEXT` has one act for one owner. Several acts are several `NEXT` lines.

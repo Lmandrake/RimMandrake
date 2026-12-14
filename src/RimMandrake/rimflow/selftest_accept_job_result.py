@@ -53,7 +53,37 @@ def check(cond, msg):
         print("FAIL:", msg)
 
 
+_ORIGIN = {}
+
+
+def _origin_fixture():
+    """-> (clone, sha): a clone whose origin (a local bare repo) holds one commit, so a LANDED sha reads landed."""
+    if not _ORIGIN:
+        import atexit
+        import shutil
+        tmp = tempfile.mkdtemp(prefix="accept_job_result_origin_")
+        atexit.register(shutil.rmtree, tmp, True)
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@t", GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        origin, clone = os.path.join(tmp, "origin.git"), os.path.join(tmp, "clone")
+        for cwd, args in ((tmp, ["init", "-q", "--bare", "-b", "main", origin]), (tmp, ["clone", "-q", origin, clone]),
+                          (clone, ["checkout", "-q", "-B", "main"]),
+                          (clone, ["commit", "-q", "--allow-empty", "-m", "landed"]),
+                          (clone, ["push", "-q", "origin", "main"])):
+            subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True)
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=clone, capture_output=True, text=True,
+                             check=True).stdout.strip()
+        _ORIGIN.update(clone=clone, sha=sha)
+    return _ORIGIN["clone"], _ORIGIN["sha"]
+
+
 def run_cli(*args):
+    if args and args[0] == "check":         # a check reads LANDED against the fixture's origin/main
+        clone, sha = _origin_fixture()
+        path = Path(args[1])
+        path.write_text(path.read_text(encoding="utf-8").replace("LANDED: 1234567abcdef", f"LANDED: {sha}"),
+                        encoding="utf-8")
+        args = (*args, "--repo", clone)
     return subprocess.run(
         [sys.executable, TOOL, *args],
         capture_output=True,

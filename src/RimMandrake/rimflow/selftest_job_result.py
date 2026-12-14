@@ -80,8 +80,9 @@ def t_check_names_every_missing_key():
                   f"CLI check(missing) omitted key {key!r} or repair: {res.stdout!r}")
 
         complete_path = root / "complete.md"
-        complete_path.write_text(complete_text, encoding="utf-8")
-        ok_res = subprocess.run([sys.executable, TOOL, "check", str(complete_path)],
+        clone, landed = _landed_fixture(str(root))      # the LANDED sha must be on a real origin/main
+        complete_path.write_text(complete_text.replace("LANDED: 1234567abcdef", f"LANDED: {landed}"), encoding="utf-8")
+        ok_res = subprocess.run([sys.executable, TOOL, "check", str(complete_path), "--repo", clone],
                                 capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=30)
         check(ok_res.returncode == 0,
               f"CLI check(complete) expected exit 0, got {ok_res.returncode}: {ok_res.stdout}{ok_res.stderr}")
@@ -395,6 +396,129 @@ def t_quoted_could_not_look_in_free_text_is_not_a_failed_reading():
               f"a field value that starts with COULD NOT LOOK must stay refused: {lead!r} gave {errors!r}")
 
 
+# ---- LANDED against origin/main (landed_sha_* promises) -------------------------------------------------------------
+
+def _git(cwd, *args, msg_env=None):
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@t", GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    r = subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def _commit(clone, name, text, message):
+    Path(clone, name).write_text(text, encoding="utf-8")
+    _git(clone, "add", name)
+    _git(clone, "commit", "-q", "-m", message)
+    return _git(clone, "rev-parse", "HEAD")
+
+
+def _landed_fixture(tmp):
+    """-> clone with origin (a local bare repo) holding base and change S; S's sha."""
+    origin, clone = os.path.join(tmp, "origin.git"), os.path.join(tmp, "clone")
+    _git(tmp, "init", "-q", "--bare", "-b", "main", origin)
+    _git(tmp, "clone", "-q", origin, clone)
+    _git(clone, "checkout", "-q", "-B", "main")
+    _commit(clone, "a.txt", "base\n", "base")
+    sha = _commit(clone, "b.txt", "change\n", "the change")
+    _git(clone, "push", "-q", "origin", "main")
+    return clone, sha
+
+
+def _eject(clone, sha):
+    """A tip-check eject of `sha` as tip_eject.message writes it, pushed to origin."""
+    _git(clone, "revert", "--no-edit", "--no-commit", sha)
+    _git(clone, "commit", "-q", "-m", f"Tip check ejects {sha[:12]}: selftest_x.py red: FAIL\n\n"
+         f"This reverts commit {sha} (the change).\n\nTip-check-ejects: {sha}\n")
+    rev = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "push", "-q", "origin", "main")
+    return rev
+
+
+def _check_landed_cli(clone, sha):
+    with tempfile.TemporaryDirectory(prefix="jr_landed_res_") as tmp:
+        path = Path(tmp) / "RESULT.md"
+        path.write_text("\n".join(f"LANDED: {sha}" if ln.startswith("LANDED:") else ln for ln in BASE_LINES) + "\n",
+                        encoding="utf-8")
+        r = subprocess.run([sys.executable, TOOL, "check", str(path), "--repo", clone], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=120)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def t_landed_sha_absent_from_origin_main_fails():
+    with tempfile.TemporaryDirectory(prefix="jr_landed_absent_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 0 and "OK" in out, f"a sha on origin/main must pass: rc={rc} {out!r}")
+        local = _commit(clone, "c.txt", "unpublished\n", "never pushed")
+        rc, out = _check_landed_cli(clone, local)
+        check(rc == 1 and "NOT LANDED" in out and local[:10] in out and "./publish" in out,
+              f"a sha that origin/main lacks must fail naming the sha and ./publish: rc={rc} {out!r}")
+        rc, out = _check_landed_cli(clone, "deadbeefdeadbeef")
+        check(rc == 1 and "NOT LANDED" in out and "deadbeefdeadbeef" in out,
+              f"a sha that no commit has must fail: rc={rc} {out!r}")
+
+
+def t_landed_sha_ejected_on_origin_main_fails():
+    with tempfile.TemporaryDirectory(prefix="jr_landed_eject_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        rev = _eject(clone, sha)
+        rc, out = _check_landed_cli(clone, sha[:10])
+        check(rc == 1 and "NOT LANDED" in out and sha[:10] in out and rev[:10] in out
+              and f"./publish --restore-ejected {rev}" in out,
+              f"an ejected sha must fail naming the sha, the revert and --restore-ejected: rc={rc} {out!r}")
+        _git(clone, "commit", "-q", "--allow-empty", "-m", "a later unrelated commit")
+        _git(clone, "push", "-q", "origin", "main")
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 1 and rev[:10] in out, f"an unrelated later commit must not restore an eject: rc={rc} {out!r}")
+    with tempfile.TemporaryDirectory(prefix="jr_landed_revert_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        _git(clone, "revert", "--no-edit", sha)
+        _git(clone, "push", "-q", "origin", "main")
+        rev = _git(clone, "rev-parse", "HEAD")
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 1 and rev[:10] in out and "revert the revert" in out,
+              f"a plain git revert must fail naming the revert: rc={rc} {out!r}")
+
+
+def t_restored_eject_reads_landed():
+    with tempfile.TemporaryDirectory(prefix="jr_landed_restore_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        rev = _eject(clone, sha)
+        _git(clone, "revert", "--no-edit", rev)
+        _git(clone, "push", "-q", "origin", "main")
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 0, f"a reverted eject must read landed: rc={rc} {out!r}")
+        rev2 = _git(clone, "rev-parse", "HEAD")
+        _git(clone, "revert", "--no-edit", rev2)            # the change is taken back a second time
+        _git(clone, "push", "-q", "origin", "main")
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 1 and "NOT LANDED" in out, f"a revert of the restore must fail again (chain read to its end): rc={rc} {out!r}")
+    with tempfile.TemporaryDirectory(prefix="jr_landed_marker_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        rev = _eject(clone, sha)
+        _commit(clone, "b.txt", "change, repaired\n",
+                f"Restore owned automatic ejection for repair\n\nPublish-restores-ejection: {rev}\n")
+        _git(clone, "push", "-q", "origin", "main")
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 0, f"a --restore-ejected marker must read landed: rc={rc} {out!r}")
+
+
+def t_failed_fetch_reads_could_not_look():
+    with tempfile.TemporaryDirectory(prefix="jr_landed_fetch_") as tmp:
+        clone, sha = _landed_fixture(tmp)
+        _git(clone, "remote", "set-url", "origin", os.path.join(tmp, "no-such-origin.git"))
+        rc, out = _check_landed_cli(clone, sha)
+        check(rc == 3 and "NOT READ LANDED" in out and "OK" not in out,
+              f"a failed fetch must read NOT READ (exit 3), never OK: rc={rc} {out!r}")
+        rc, out = _check_landed_cli(tmp, sha)                # not a git clone at all
+        check(rc == 3 and "NOT READ LANDED" in out, f"a folder that is no clone must read NOT READ: rc={rc} {out!r}")
+    with tempfile.TemporaryDirectory(prefix="jr_landed_none_") as tmp:
+        rc, out = _check_landed_cli(tmp, "none")
+        check(rc == 0, f"`LANDED: none` reads no origin and stays green: rc={rc} {out!r}")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -410,6 +534,10 @@ def main():
         t_missing_or_empty_repair_omits_none_when_forbidden,
         t_green_reading_may_carry_a_parenthetical_note,
         t_quoted_could_not_look_in_free_text_is_not_a_failed_reading,
+        t_landed_sha_absent_from_origin_main_fails,
+        t_landed_sha_ejected_on_origin_main_fails,
+        t_restored_eject_reads_landed,
+        t_failed_fetch_reads_could_not_look,
     ):
         try:
             fn()
