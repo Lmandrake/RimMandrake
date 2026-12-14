@@ -34,11 +34,11 @@
       "bars": [
         "whole_fire"
       ],
-      "look": "A young green grass bank (x 117..131) lit at (121, 12) burns east toward a gravel break (x 132..133); the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: near granite door on its west wall; B: solid west wall, door on its far east wall), and watch the point ash fall at (148, 15) drift east (dusting the soil east of it) then turn north to bury the loose steel stack at (148, 18) for you to sweep after the fall ends.",
+      "look": "A young green grass bank (x 117..131) lit at (121, 12) burns east toward a full-length granite flagstone firebreak (x 132..133), with a control far grass strip beyond the break (x 134..136) that stays unlit to prove the break holds; the origin cell carries a fire-start mark ('Lit by order (...)'), glowing embers with smoke streamers rise from the burning grass, and the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: near granite door on its west wall; B: solid west wall, door on its far east wall), and watch the point ash fall at (148, 15) drift east (dusting the soil east of it) then turn north to bury the loose steel stack at (148, 18) for you to sweep after the fall ends.",
       "holds": [
         "Door"
       ],
-      "test_now": "Press play at speed 1. The grass bank burns east toward the gravel break; about 15 seconds in the wind turns north and the front turns with it. Draft the two colonists waiting north of the bank and move one into each refuge (A has its door on the near west side, B has a solid west wall and its door on the far east side); in clean air their smoke stage falls. Run on at speed 3 for about a minute until the ash stops falling, then right-click the ash mound over the steel stack at (148, 18): Sweep the ash here. The steel comes back whole."
+      "test_now": "Press play at speed 1. The grass bank burns east toward the granite flagstone firebreak (the far grass strip beyond the break stays unlit); about 15 seconds in the wind turns north and the front turns with it. Draft the two colonists waiting north of the bank and move one into each refuge (A has its door on the near west side, B has a solid west wall and its door on the far east side); in clean air their smoke stage falls. Run on at speed 3 for about a minute until the ash stops falling, then right-click the ash mound over the steel stack at (148, 18): Sweep the ash here. The steel comes back whole."
     },
     {
       "name": "Plumes",
@@ -52,7 +52,7 @@
         "plumes",
         "shelter"
       ],
-      "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns.",
+      "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) (carrying its fire-start mark 'Lit by order (...)' once it spreads) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns.",
       "holds": [
         "RM_IgnitionFixture_TarSmoke"
       ],
@@ -122,8 +122,8 @@
         "blast_show_soot_on_things",
         "blast_show_soot_on_pawns"
       ],
-      "look": "A hot blast went off 30 ticks before the save beside a granite shed (shut door, an inner wall behind it), a granite room with an open doorway, a concrete floor patch north-east of the shed's north-east corner (charred under the blast soot), exposed hay (lit by the hot blast) and a granite-block stack. A colonist and a muffalo were held beside the blast; a second colonist stands far to the east. Smoke particles are not kept in a save, so the blast's own smoke is gone when the save loads: you set off a second blast to watch the smoke.",
-      "test_now": "Look first, paused: the shed wall and shut door facing the blast and the concrete floor north-east of the shed are charred dark cell by cell with vanilla building paint, strongest near the blast, with a lighter smudge further out; the shed's inner wall is clean. The colonist and the muffalo beside the blast face you, smudged with dark grey soot (a dusting with darker streaks, the colonist's face showing); select them: Health tab: soot, no harm; the far colonist is clean. Then watch a blast from its first frame: Dev mode, General, Explosion..., Bomb, small radius, click open ground east of the shed away from the colonists, and press play at speed 1 for about 10 seconds. The smoke is dark at the root, rolls upward, thins to grey and leans downwind (east); it does not spin and does not hide the pawns.",
+      "look": "A hot blast went off 30 ticks before the save beside a granite shed (shut door, an inner wall behind it), a granite room with an open doorway, a 4 x 3 paved concrete tile floor patch north-east of the shed's north-east corner (charred dark near the blast and smudged further out), exposed hay (lit by the hot blast) and a granite-block stack. A colonist and a muffalo were held beside the blast; a second colonist stands far to the east. A faint patch of lingering blast smoke hangs east of the shed on load; the rising blast-smoke fleck column is not kept in a save, so you set off a second blast to watch the rising column.",
+      "test_now": "Look first, paused: the shed wall and shut door facing the blast and the 4 x 3 paved concrete tile floor patch north-east of the shed are charred dark cell by cell with vanilla building paint, strongest near the blast, with a lighter smudge further out; the shed's inner wall is clean. The colonist and the muffalo beside the blast face you, smudged with dark grey soot (a dusting with darker streaks, the colonist's face showing); select them: Health tab: soot, no harm; the far colonist is clean. Then watch a blast from its first frame: Dev mode, General, Explosion..., Bomb, small radius, click open ground east of the shed away from the colonists, and press play at speed 1 for about 10 seconds. The smoke is dark at the root, rolls upward, thins to grey and leans downwind (east); it does not spin and does not hide the pawns.",
       "holds": [
         "Door"
       ]
@@ -173,8 +173,8 @@
       "bars": [
         "fire_start_mark"
       ],
-      "look": "Three grass patches set burning before the save by three different causes: lightning (left), a hot blast (middle) and a declared device (right). The lightning and hot-blast patches already carry their fire-start marks (a small orange ring with a flame and its cause words; standing grass draws over ground marks until it burns away); the slower device patch on the right gets its mark shortly after you press play.",
-      "test_now": "Press play at speed 3 for about 30 seconds, until the three fires burn out. Zoom in on each burned patch: at the west end of it (its left edge, middle row) sits a small orange ring with a flame, and the words beside it name the cause: \"Lit by lightning\", \"Lit by a hot blast\", \"Lit by device: …\". Click the ring to read the full account (how many cells it spread across). The device patch gets its ring a little later than the other two.",
+      "look": "Three grass patches set burning before the save by three different causes: lightning (left), a hot blast (middle) and a declared device (right). The lightning and hot-blast patches already carry their fire-start marks (a scorched ember ring on the ground with its cause words; standing grass draws over ground marks until it burns away); the hot-blast mark sits at the blast centre with radial blast scorch/ash spreading west onto bare soil and burning grass spreading east, and the slower device patch on the right gets its mark shortly after you press play.",
+      "test_now": "Press play at speed 3 for about 30 seconds, until the three fires burn out. Zoom in on each burned patch: at the west edge of the lightning and device grass burns (and at the blast centre of the middle patch, where radial blast scorch also extends west onto bare soil) sits a scorched ember ring, and the words beside it name the cause: \"Lit by lightning\", \"Lit by a hot blast\", \"Lit by device: …\". Click the ring to read the full account (how many cells it spread across). The device patch gets its ring a little later than the other two.",
       "holds": [
         "RM_FireStartMark"
       ]

@@ -18,6 +18,10 @@ import walk_v020 as V  # noqa: E402
 BAR, SCENE, FEATURE = "blast_show_soot_on_things", "wk_blast", None
 STATION = SRC.STATION
 BLAST_AT = 570
+# 4 x 3 PavedTile (concrete tiles, renderPrecedence 230 with crisp tile seams) north-east of the shed's NE corner:
+# sc_blast's 2 x 2 smooth Concrete (renderPrecedence 70) was buried by surrounding Soil FadeRough bleed (prec 340)
+# and dark charred paint + Filth_Ash, leaving no visible floor patch in walk_look_arrival_1.json (2026-12-14).
+FLOOR_RECT = (10, 15, 4, 3)
 
 
 def contract():
@@ -35,7 +39,7 @@ def collect(s, rd):
         "room": dict(thing="Wall", stuff="BlocksGranite", at=SRC.ROOM),
     }, cast={"sooted": dict(kind="Colonist", at=SRC.SOOTED), "far": dict(kind="Colonist", at=SRC.FAR),
              "animal": dict(kind="Muffalo", at=SRC.ANIMAL)},
-       terrain={"floor": dict(rect=SRC.FLOOR_RECT, terrain="Concrete")})
+       terrain={"floor": dict(rect=FLOOR_RECT, terrain="PavedTile")})
     rd.put("station.origin", K.ok(list(rd.origin)))
     # each is held facing south, the camera: a Wait turns its pawn to its target cell and keeps it where it stands (the
     # walk of 2026-12-11 saved Grief and the muffalo facing north, the default, and he saw no face; selftest_walk_v020.py)

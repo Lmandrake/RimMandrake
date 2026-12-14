@@ -186,11 +186,11 @@ namespace RimMandrake.Ignition
                                 double a1 = bufA1[b], a2 = bufA2[b], op = a1 + a2;
                                 if (!(op > 0)) continue;
                                 sa += RM_SmokePaint.FlowSheetAlpha(op);
-                                RM_SmokePaint.ColorOf(bufM1[b], out double r1, out double g1, out double b1);
+                                RM_SmokePaint.FlowSheetColor(bufM1[b], layer, out double r1, out double g1, out double b1);
                                 r += a1 * r1; g += a1 * g1; bl += a1 * b1; wsum += a1;
                                 if (a2 > 0)
                                 {
-                                    RM_SmokePaint.ColorOf(bufM2[b], out double r2, out double g2, out double b2);
+                                    RM_SmokePaint.FlowSheetColor(bufM2[b], layer, out double r2, out double g2, out double b2);
                                     r += a2 * r2; g += a2 * g2; bl += a2 * b2; wsum += a2;
                                 }
                             }

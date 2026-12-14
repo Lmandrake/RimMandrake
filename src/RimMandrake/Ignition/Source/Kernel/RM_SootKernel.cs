@@ -259,10 +259,19 @@ namespace RimMandrake.Ignition
         // northstar/live_pawn_soot_darkening.py). So the overlay is laid near-opaque: the outline drawn by the body texture
         // and the lighter dusting between the streaks keep the pawn's shape.
 
-        /// <summary>The soot's colour: a neutral near-black (luminance 0.04), never warm.</summary>
-        public static readonly double[] Tint = { 0.04, 0.04, 0.04 };
-        /// <summary>The overlay's opacity at a texel of alpha 1 (the game shows about two thirds of it: see above).</summary>
+        /// <summary>The soot's colour on a humanlike body: dark charcoal grey (luminance 0.11), never warm and never a
+        /// pitch-black silhouette.</summary>
+        public static readonly double[] Tint = { 0.11, 0.11, 0.11 };
+        /// <summary>The overlay's opacity at a texel of alpha 1 on a humanlike body (the game shows about two thirds of it).</summary>
         public const double TintAlpha = 1.0;
+        /// <summary>Gentler soot over a colonist's head so eyes and facial features remain readable beneath dusty soot
+        /// instead of reading as a dark mask bar (walk_look_arrival_1, Station 6 Blast).</summary>
+        public static readonly double[] HeadTint = { 0.14, 0.14, 0.14 };
+        public const double HeadTintAlpha = 0.52;
+        /// <summary>Charcoal-grey soot dusting on animals (e.g. muffalo) so wool and eyes read beneath grey soot and
+        /// darker streaks rather than turning into a solid black silhouette (walk_look_arrival_1, Station 6 Blast).</summary>
+        public static readonly double[] AnimalTint = { 0.16, 0.16, 0.16 };
+        public const double AnimalTintAlpha = 0.68;
         /// <summary>The smudge texture's side in texels (it tiles 1.4 times across a body, as vanilla's firefoam does).</summary>
         public const int SmudgeTexSize = 128;
         /// <summary>The dusting every texel keeps, and the share the fine grain takes off it. A 0.18 dusting read as faint at
@@ -271,8 +280,9 @@ namespace RimMandrake.Ignition
         private static double[] smudge;
 
         /// <summary>The smudge texture: SmudgeTexSize^2 alphas (index v * size + u) that wrap both ways. Two octaves of value
-        /// noise on a lattice four times longer along u than along v (2 x 6 cells, then 4 x 12), sheared one tile over its
-        /// height so the streaks lean; thresholded softly into darker streaks over the dusting, then a fine grain (16 x 16).</summary>
+        /// noise on a lattice elongated vertically and sheared diagonally (6 x 2 cells, then 12 x 4) so soot streaks slant
+        /// down the body instead of cutting a horizontal mask bar across faces; thresholded softly over the dusting, then a
+        /// fine grain (16 x 16).</summary>
         public static double[] SmudgeAlpha()
         {
             if (smudge != null) return smudge;
@@ -281,8 +291,8 @@ namespace RimMandrake.Ignition
             for (int v = 0; v < n; v++)
                 for (int u = 0; u < n; u++)
                 {
-                    double streak = (Lattice(u + v, v, 2, 6, 91) + 0.5 * Lattice(u + v, v, 4, 12, 92)) / 1.5;
-                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.22) / 0.5));
+                    double streak = (Lattice(u, v + u, 6, 2, 91) + 0.5 * Lattice(u, v + u, 12, 4, 92)) / 1.5;
+                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.34) / 0.44));
                     double dark = SmudgeDust + (1.0 - SmudgeDust) * Smooth(t);
                     a[v * n + u] = Math.Max(0.0, Math.Min(1.0, dark * (1.0 - SmudgeGrain + SmudgeGrain * Lattice(u, v, 16, 16, 77))));
                 }
@@ -291,11 +301,12 @@ namespace RimMandrake.Ignition
 
         private static double Smooth(double t) => t * t * (3 - 2 * t);
 
-        /// <summary>Value noise at texel (u, v) (u wraps at SmudgeTexSize) on a cu x cv lattice that wraps with the tile.</summary>
+        /// <summary>Value noise at texel (u, v) (both axes wrap at SmudgeTexSize) on a cu x cv lattice that wraps with the tile.</summary>
         private static double Lattice(int u, int v, int cu, int cv, int seed)
         {
             int n = SmudgeTexSize;
             u = ((u % n) + n) % n;
+            v = ((v % n) + n) % n;
             double fu = (double)u * cu / n, fv = (double)v * cv / n;
             int iu = (int)Math.Floor(fu), iv = (int)Math.Floor(fv);
             double tu = Smooth(fu - iu), tv = Smooth(fv - iv);

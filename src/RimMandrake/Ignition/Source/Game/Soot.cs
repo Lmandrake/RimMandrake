@@ -246,6 +246,10 @@ namespace RimMandrake.Ignition
         private const float TextureTiles = 1.4f;
         private static readonly Color SootTint = new Color((float)RM_PawnSootKernel.Tint[0], (float)RM_PawnSootKernel.Tint[1],
                                                            (float)RM_PawnSootKernel.Tint[2], (float)RM_PawnSootKernel.TintAlpha);
+        private static readonly Color HeadTint = new Color((float)RM_PawnSootKernel.HeadTint[0], (float)RM_PawnSootKernel.HeadTint[1],
+                                                           (float)RM_PawnSootKernel.HeadTint[2], (float)RM_PawnSootKernel.HeadTintAlpha);
+        private static readonly Color AnimalTint = new Color((float)RM_PawnSootKernel.AnimalTint[0], (float)RM_PawnSootKernel.AnimalTint[1],
+                                                             (float)RM_PawnSootKernel.AnimalTint[2], (float)RM_PawnSootKernel.AnimalTintAlpha);
         private static Texture2D smudgeTex;
 
         /// <summary>The smudge texture, made once from RM_PawnSootKernel.SmudgeAlpha: white, its alpha the smudge (the tint
@@ -282,11 +286,14 @@ namespace RimMandrake.Ignition
                 Mesh mesh = flip ? MeshPool.GridPlaneFlip(Vector2.one * 0.25f) : MeshPool.GridPlane(Vector2.one * 0.25f);
                 Vector3 size = key.bodyMesh.bounds.size;
                 float scale = size.magnitude * TextureScaleFactor;
+                bool isHead = key.layer != OverlayLayer.Body;
+                bool isAnimal = pawn.Drawer.renderer.HeadGraphic == null;
+                Color tint = isHead ? HeadTint : isAnimal ? AnimalTint : SootTint;
                 Material mat = MaterialPool.MatFrom(new MaterialRequest
                 {
                     maskTex = (Texture2D)graphic.MatAt(rot).mainTexture,
                     mainTex = SmudgeTex,
-                    color = SootTint,
+                    color = tint,
                     shader = ShaderDatabase.FirefoamOverlay,
                 });
                 Vector3 offset = Rand.InsideUnitCircleVec3 * 2f;

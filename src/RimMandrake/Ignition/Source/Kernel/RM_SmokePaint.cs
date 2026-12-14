@@ -136,6 +136,20 @@ namespace RimMandrake.Ignition
             r = 0.47; g = 0.47; b = 0.47;                                                                                          // ordinary fire smoke: column C's grey
         }
 
+        /// <summary>The colour of one flow sheet over a material: layer 0 (smaller billow puffs) lifts toward a lighter
+        /// neutral grey crest and layer 1 (broader drift layer) drops toward a deeper charcoal underside, so thick tar
+        /// and smoke banks show visible billowing puffs and crevices instead of a flat dark stain.</summary>
+        public static void FlowSheetColor(int material, int layer, out double r, out double g, out double b)
+        {
+            ColorOf(material, out r, out g, out b);
+            bool tar = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
+            bool weather = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather);
+            double shift = layer <= 0 ? (tar ? 0.18 : weather ? 0.05 : 0.09) : -(tar ? 0.08 : weather ? 0.05 : 0.08);
+            r = Math.Max(0.0, Math.Min(1.0, r + shift));
+            g = Math.Max(0.0, Math.Min(1.0, g + shift));
+            b = Math.Max(0.0, Math.Min(1.0, b + shift));
+        }
+
         /// <summary>How bright the smoke paints under the sky's glow (0 night .. 1 noon): drawn after the light, the smoke
         /// takes the day's brightness here and never its hue.</summary>
         public static double Brightness(double skyGlow) =>
@@ -338,7 +352,9 @@ namespace RimMandrake.Ignition
             return (t[v0 * n + u0] * (1 - tu) + t[v0 * n + u1] * tu) * (1 - tv) + (t[v1 * n + u0] * (1 - tu) + t[v1 * n + u1] * tu) * tv;
         }
 
-        /// <summary>The vertex opacity of one flow sheet over a cell of opacity a: half of it each (the texel multiplies it).</summary>
+        /// <summary>The vertex opacity of one flow sheet over a cell of opacity a: half the cell's opacity, so two sheets
+        /// swing the smoke noticeably while keeping one-tick pan steps under half a paint level (BlobAlphaUnderFlow
+        /// preserves the cell's mean opacity).</summary>
         public static double FlowSheetAlpha(double a) => 0.5 * Math.Max(0.0, Math.Min(1.0, a));
 
         /// <summary>The cloud quad's opacity under the two sheets, so the three together keep the cell's opacity a on

@@ -180,6 +180,50 @@ def blast_cases():
             if t < V.SAVE_AT and verb == "job" and len(a) > 1 and str(a[0]).startswith(tag)}
     want = {n: ("Wait", (o[0] + c[0], o[1] + c[1] - 1)) for n, c in cells.items()}
     case("wk_blast leaves each pawn waiting and facing south before the save", jobs == want, (jobs, want))
+    floor = fs.specs.get("wk_blast_floor")
+    case("wk_blast stages a 4x3 PavedTile floor patch covering SRC.FLOOR",
+         floor is not None and floor[0] == "terrain"
+         and floor[1].get("terrain") == "PavedTile"
+         and floor[1].get("rect") == (10, 15, 4, 3),
+         floor)
+
+
+def whole_fire_and_red_sun_cases():
+    """Walk look arrival 1 run 2 (2026-12-14): sc_whole_fire left two lone corner anchor walls and a gravel break
+    that stopped 5 cells short of BANK's north end; sc_red_sun left a lone 1x1 granite stub wall in open ground."""
+    case("walk_turn_north replaces sc_whole_fire and sc_red_sun with wk_whole_fire and wk_red_sun",
+         "wk_whole_fire" in W.MEMBERS and "sc_whole_fire" not in W.MEMBERS
+         and "wk_red_sun" in W.MEMBERS and "sc_red_sun" not in W.MEMBERS,
+         W.MEMBERS)
+    if "wk_whole_fire" in W.MEMBERS:
+        import wk_whole_fire as WF
+        import sc_whole_fire as SW
+        fs = TimedSession()
+        got, _ = dense.collect_all(fs, [WF], real_run=fs.play, margin=W.MARGIN)
+        case("wk_whole_fire runs with no error", not got[WF.SCENE][2], got[WF.SCENE][2])
+        case("wk_whole_fire keeps sc_whole_fire STATION size", WF.STATION == SW.STATION, (WF.STATION, SW.STATION))
+        walls = [spec["at"] for grp, spec in fs.specs.values()
+                 if grp == "things" and spec.get("thing") == "Wall"]
+        wall_cells = {c for at in walls for c in ([at] if isinstance(at, tuple) else at)}
+        o = fs.rect[:2]
+        stray = [c for c in ((0, 29), (39, 29)) if (o[0] + c[0], o[1] + c[1]) in wall_cells]
+        case("wk_whole_fire omits stray north-corner anchor walls", not stray, stray)
+        brk = fs.specs.get("wk_whole_fire_break")
+        case("wk_whole_fire stages full-length FlagstoneGranite break (z 4..23)",
+             brk is not None and brk[0] == "terrain"
+             and brk[1].get("terrain") == "FlagstoneGranite"
+             and brk[1].get("rect") == (19, 4, 2, 20),
+             brk)
+    if "wk_red_sun" in W.MEMBERS:
+        import wk_red_sun as WR
+        import sc_red_sun as SR
+        fs = TimedSession()
+        got, _ = dense.collect_all(fs, [WR], real_run=fs.play, margin=W.MARGIN)
+        case("wk_red_sun runs with no error", not got[WR.SCENE][2], got[WR.SCENE][2])
+        case("wk_red_sun keeps sc_red_sun STATION size", WR.STATION == SR.STATION, (WR.STATION, SR.STATION))
+        walls = [spec for grp, spec in fs.specs.values()
+                 if grp == "things" and spec.get("thing") == "Wall"]
+        case("wk_red_sun omits stray 1x1 granite stub wall", not walls, walls)
 
 
 def ash_storm_and_incoming_cases():
@@ -247,9 +291,11 @@ def main():
     import dn_turn_north as D
     i_old, i_new = D.MEMBERS.index("sc_incoming_fire_upwind"), W.MEMBERS.index("wk_incoming_fire")
     import wk_incoming_fire as WI
+    old_sizes = [importlib.import_module(n).STATION for n in D.MEMBERS[:i_old]]
+    new_sizes = [importlib.import_module(n).STATION for n in W.MEMBERS[:i_new]]
     case("wk_incoming_fire keeps sc_incoming_fire_upwind's size and place in the order",
-         WI.STATION == SI.STATION and i_old == i_new and W.MEMBERS[:i_new] == D.MEMBERS[:i_old],
-         (WI.STATION, SI.STATION, i_old, i_new))
+         WI.STATION == SI.STATION and i_old == i_new and new_sizes == old_sizes,
+         (WI.STATION, SI.STATION, i_old, i_new, new_sizes, old_sizes))
 
     import make_fixture_defs as F
     unknown = sorted({w for m in wk for _t, v, w in wk_acts(run([m])[0])
@@ -270,6 +316,7 @@ def main():
 
     fire_sense_cases()
     blast_cases()
+    whole_fire_and_red_sun_cases()
     ash_storm_and_incoming_cases()
 
     bad = [n for n, ok in RESULTS if not ok]

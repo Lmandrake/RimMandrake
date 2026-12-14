@@ -254,13 +254,22 @@ namespace RimMandrake.Ignition
         private static readonly float HeadAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.02f;
         private static readonly List<Matrix4x4>[] glowMatrices = { new List<Matrix4x4>(), new List<Matrix4x4>(), new List<Matrix4x4>() };
         /// <summary>The three pictures of an ember (Textures/Things/Mote/, make_ember_textures.py): smoke on the alpha shader,
-        /// tail and head on the glow shader. The colour is white, so the pictures' own orange, yellow and grey show.</summary>
+        /// tail and head on the glow shader. The colour is white, so the pictures' own orange, yellow and grey show.
+        /// Clamped so bilinear filtering at u=0 never wraps bright head pixels onto the trailing edge.</summary>
         private static readonly Material[] EmberMat =
         {
             MaterialPool.MatFrom("Things/Mote/RM_EmberSmoke", ShaderDatabase.Transparent, Color.white),
             MaterialPool.MatFrom("Things/Mote/RM_EmberStreak", ShaderDatabase.MoteGlow, Color.white),
             MaterialPool.MatFrom("Things/Mote/RM_EmberHead", ShaderDatabase.MoteGlow, Color.white),
         };
+
+        static RM_IgnitionDraw()
+        {
+            for (int k = 0; k < EmberMat.Length; k++)
+            {
+                if (EmberMat[k]?.mainTexture != null) EmberMat[k].mainTexture.wrapMode = TextureWrapMode.Clamp;
+            }
+        }
 
         /// <summary>A fire-weather column (placeholder art: rising dark smoke over the centre, sized by strength).</summary>
         public static void Column(Map map, double x, double z, double strength)

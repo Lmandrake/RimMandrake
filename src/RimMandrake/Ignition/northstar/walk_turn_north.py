@@ -23,8 +23,9 @@ SCENARIO = "walk_turn_north"
 # Ignition 0.2.0 (2026-12-11): wk_incoming_fire takes sc_incoming_fire_upwind's place (same size and order, so the
 # allocator keeps every 0.1.0 station where it was), and five walk members stage the other new bars after them
 # (walk_v020.py: their triggers act before the +600 save; none places a wind of its own)
-MEMBERS = tuple("wk_incoming_fire" if m == "sc_incoming_fire_upwind" else m for m in D.MEMBERS) + (
-    "sc_red_sun", "wk_blast", "wk_fire_sense", "wk_foam_path", "wk_fire_start_mark", "wk_ash_storm")
+_WALK_SWAP = {"sc_whole_fire": "wk_whole_fire", "sc_incoming_fire_upwind": "wk_incoming_fire"}
+MEMBERS = tuple(_WALK_SWAP.get(m, m) for m in D.MEMBERS) + (
+    "wk_red_sun", "wk_blast", "wk_fire_sense", "wk_foam_path", "wk_fire_start_mark", "wk_ash_storm")
 BIG_MAP = True
 MARGIN = D.MARGIN
 EARLY_LOOK = {"tick": 600, "save": "IGNITION_0.1.0_WALK"}

@@ -14,16 +14,25 @@ Guards four regressions seen by the fresh walk-look judge on build a3c125742b9f:
      Station 9's delayed device mark).
 Exit 0 all PASS, 1 any FAIL.
 """
+import colorsys
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FIXTURES_XML = os.path.join(HERE, "Defs", "Fixtures", "RM_IgnitionFixtures.xml")
 SMOKE_PAINT_CS = os.path.join(HERE, "Source", "Kernel", "RM_SmokePaint.cs")
+SMOKE_PAINT_GAME_CS = os.path.join(HERE, "Source", "Game", "SmokePaint.cs")
+SOOT_KERNEL_CS = os.path.join(HERE, "Source", "Kernel", "RM_SootKernel.cs")
+SOOT_GAME_CS = os.path.join(HERE, "Source", "Game", "Soot.cs")
+COMPS_GAME_CS = os.path.join(HERE, "Source", "Game", "Comps.cs")
+MAKE_EMBER_PY = os.path.join(HERE, "make_ember_textures.py")
+MAKE_MARK_PY = os.path.join(HERE, "make_fire_start_mark_texture.py")
 WALK_STAGE_JSON = os.path.join(REPO, "design", "concepts", "Ignition", "version", "walk_stage.json")
 
 USER_SPAWNED_VISIBLE = frozenset({
@@ -146,6 +155,17 @@ def check_walk_stage_prose():
     check("station1_whole_fire_names_ash_fall_and_no_marked_stack",
           "marked steel stack" not in s1_low and "ash fall at (148, 15) drift east" in s1_low,
           s1["look"])
+    check("station1_whole_fire_names_flagstone_break_far_grass_mark_and_embers",
+          ("flagstone" in s1_low or "stone firebreak" in s1_low)
+          and "134..136" in s1_low
+          and "fire-start mark" in s1_low
+          and "ember" in s1_low,
+          s1["look"])
+
+    s2 = by_name["Plumes"]["look"].lower()
+    check("station2_plumes_names_lit_grass_fire_start_mark",
+          "fire-start mark" in s2,
+          s2)
 
     s3 = by_name["Ash"]["look"].lower()
     check("station3_ash_names_bush_and_no_marked_stacks",
@@ -161,16 +181,127 @@ def check_walk_stage_prose():
     check("station6_blast_mentions_lit_hay",
           "hay" in s6 and ("lit" in s6 or "burning" in s6),
           s6)
+    check("station6_blast_names_paved_tile_and_lingering_smoke",
+          "paved" in s6 and "gone when the save loads" not in s6 and "lingering" in s6,
+          s6)
 
     s9 = by_name["Fire-start marks"]["look"].lower()
+    s9_test = by_name["Fire-start marks"]["test_now"].lower()
     check("station9_fire_start_marks_notes_delayed_device_mark",
           "device" in s9 and ("later" in s9 or "press play" in s9 or "shortly after" in s9),
           s9)
+    check("station9_fire_start_marks_notes_radial_blast_scorch",
+          ("radial" in s9 or "blast center" in s9 or "blast centre" in s9)
+          and ("radial" in s9_test or "scorch" in s9_test or "blast center" in s9_test or "blast centre" in s9_test),
+          (s9, s9_test))
+
+
+def check_tar_billow_contrast():
+    ktxt = open(SMOKE_PAINT_CS, encoding="utf-8").read()
+    gtxt = open(SMOKE_PAINT_GAME_CS, encoding="utf-8").read()
+    check("smoke_paint_kernel_defines_flow_sheet_color",
+          "void FlowSheetColor(" in ktxt,
+          "RM_SmokePaint.FlowSheetColor missing")
+    m_shift = re.search(r"tar\s*\?\s*([0-9.]+)\s*:.*-\(tar\s*\?\s*([0-9.]+)", ktxt)
+    crest = float(m_shift.group(1)) if m_shift else 0.0
+    crevice = float(m_shift.group(2)) if m_shift else 0.0
+    check("tar_flow_sheet_color_lifts_grey_billow_crests",
+          crest >= 0.14 and crevice >= 0.05,
+          "tar FlowSheetColor crest=+%.3f crevice=-%.3f, expected crest>=0.14 crevice>=0.05" % (crest, crevice))
+    check("smoke_paint_game_uses_flow_sheet_color",
+          "RM_SmokePaint.FlowSheetColor(" in gtxt,
+          "SmokePaint.cs AddSheet does not call RM_SmokePaint.FlowSheetColor")
+
+
+def check_pawn_soot_head_and_animal():
+    ktxt = open(SOOT_KERNEL_CS, encoding="utf-8").read()
+    gtxt = open(SOOT_GAME_CS, encoding="utf-8").read()
+    mt = re.search(r"Tint\s*=\s*\{\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\}", ktxt)
+    tint = tuple(float(mt.group(i)) for i in (1, 2, 3)) if mt else (0.0, 0.0, 0.0)
+    check("pawn_soot_tint_is_charcoal_not_pitch_black",
+          tint[0] == tint[1] == tint[2] and 0.09 <= tint[0] <= 0.15,
+          "Tint=%r, expected neutral charcoal in [0.09, 0.15]" % (tint,))
+    mh = re.search(r"HeadTintAlpha\s*=\s*([0-9.]+)", ktxt)
+    ma = re.search(r"AnimalTintAlpha\s*=\s*([0-9.]+)", ktxt)
+    check("pawn_soot_defines_gentler_head_and_animal_tint",
+          mh is not None and float(mh.group(1)) <= 0.60
+          and ma is not None and float(ma.group(1)) <= 0.75
+          and "HeadTint" in ktxt and "AnimalTint" in ktxt,
+          "HeadTintAlpha=%s AnimalTintAlpha=%s" % (mh and mh.group(1), ma and ma.group(1)))
+    check("pawn_soot_drawer_applies_head_and_animal_tints",
+          "HeadTint" in gtxt and "AnimalTint" in gtxt and "HeadGraphic == null" in gtxt,
+          "RM_PawnSootDrawer.WriteCache must distinguish head and animal overlays")
+    check("pawn_soot_smudge_uses_diagonal_not_flat_horizontal_bars",
+          "Lattice(u, v + u, 6, 2," in ktxt or "Lattice(u + 2 * v" in ktxt,
+          "SmudgeAlpha still uses horizontal Lattice(u + v, v, 2, 6, ...)")
+
+
+def check_ember_textures_no_border_wrap():
+    from PIL import Image
+    with tempfile.TemporaryDirectory(prefix="ign_ember_check_") as td:
+        rc = subprocess.call([sys.executable, MAKE_EMBER_PY, td])
+        check("ember_texture_generator_runs", rc == 0, "rc=%d" % rc)
+        bad = []
+        for fn in ("RM_EmberHead.png", "RM_EmberStreak.png", "RM_EmberSmoke.png"):
+            im = Image.open(os.path.join(td, fn)).convert("RGBA")
+            w, h = im.size
+            px = im.load()
+            max_border_a = 0
+            for x in range(w):
+                for y in (0, 1, h - 2, h - 1):
+                    max_border_a = max(max_border_a, px[x, y][3])
+            for y in range(h):
+                for x in (0, 1, w - 2, w - 1):
+                    max_border_a = max(max_border_a, px[x, y][3])
+            if max_border_a > 0:
+                bad.append("%s:border_alpha=%d" % (fn, max_border_a))
+        check("ember_textures_have_2px_transparent_border", not bad, bad)
+    ctxt = open(COMPS_GAME_CS, encoding="utf-8").read()
+    check("ember_draw_sets_texture_wrap_clamp",
+          "TextureWrapMode.Clamp" in ctxt,
+          "Comps.cs RM_IgnitionDraw does not clamp ember texture wrapMode")
+
+
+def check_fire_start_mark_organic():
+    from PIL import Image
+    mtxt = open(MAKE_MARK_PY, encoding="utf-8").read()
+    check("fire_start_mark_not_hard_vector_ui_rings",
+          "d.ellipse(" not in mtxt and "d.polygon(" not in mtxt,
+          "make_fire_start_mark_texture.py still draws hard vector ellipse/polygon badge")
+    with tempfile.TemporaryDirectory(prefix="ign_mark_check_") as td:
+        out = os.path.join(td, "RM_FireStartMark.png")
+        rc = subprocess.call([sys.executable, MAKE_MARK_PY, out])
+        check("fire_start_mark_generator_runs", rc == 0 and os.path.isfile(out), "rc=%d" % rc)
+        if os.path.isfile(out):
+            im = Image.open(out).convert("RGBA")
+            w, h = im.size
+            px = im.load()
+            border_a = max(
+                [px[x, y][3] for x in range(w) for y in (0, 1, h - 2, h - 1)]
+                + [px[x, y][3] for y in range(h) for x in (0, 1, w - 2, w - 1)]
+            )
+            ember = 0
+            for y in range(h):
+                for x in range(w):
+                    r, g, b, a = px[x, y]
+                    if a / 255.0 < 0.5:
+                        continue
+                    _, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+                    if s >= 0.5 and v >= 0.6:
+                        ember += 1
+            share = ember / float(w * h)
+            check("fire_start_mark_has_clean_border_and_ember_share",
+                  border_a == 0 and share >= 0.16,
+                  "border_alpha=%d ember_share=%.3f" % (border_a, share))
 
 
 def main():
     check_fixtures()
     check_tar_smoke_colour()
+    check_tar_billow_contrast()
+    check_pawn_soot_head_and_animal()
+    check_ember_textures_no_border_wrap()
+    check_fire_start_mark_organic()
     check_walk_stage_prose()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_look_fixes: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))
