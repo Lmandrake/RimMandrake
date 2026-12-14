@@ -1,0 +1,14 @@
+{
+ "mod": "Pyrelands",
+ "arrival": 2,
+ "state": "COULD NOT LOOK",
+ "lines": [],
+ "why": "walk_stage.py exit 1: <li Class=\"RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn\" /> (tick 677500)",
+ "build": "cad545051221421e3ec663d12b8d1786b3275ebb",
+ "sha": "6b8293ecabba434459a38f8738cb490514f83b23",
+ "game": "ArchBig",
+ "captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_Pyrelands_20261213_211953_rm_walk_look_pyrelands_1797225559",
+ "model": null,
+ "unit": "rm-walk-look-pyrelands-1797225559",
+ "at": "2026-12-13T21:27:29-08:00"
+}
