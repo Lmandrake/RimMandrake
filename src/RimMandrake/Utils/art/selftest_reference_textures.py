@@ -11,10 +11,12 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import art_sheet as A  # noqa: E402
 import artledger as L  # noqa: E402
+import sheet_freshness as FR  # noqa: E402
 
 FAILS = []
 STALE = []
@@ -91,6 +93,52 @@ def synthetic():
               "an explicit assembly caption survives as read-only metadata, never a selectable set")
 
 
+def generated_sheet():
+    import scale_panel
+    from PIL import Image
+
+    with tempfile.TemporaryDirectory(dir=L.REPO_ROOT / "Transient") as td:
+        directory = Path(td)
+        png = directory / "reference.png"
+        Image.new("RGBA", (64, 64), (30, 200, 30, 255)).save(png)
+        ref = png.relative_to(L.REPO_ROOT).as_posix()
+        biome = "SUBJECTS_reference_fixture"
+        key = "ReferenceFixture"
+        row = {
+            "key": key, "kind": "building", "label": "Reference fixture",
+            "defNames": [], "art": {"resources": []}, "canon": {"entry": None},
+            "runtimeSize": {"drawSize": [2, 1], "footprint": [2, 1], "source": "selftest"},
+            "runtimeDesc": {"label": "Reference fixture", "description": "Reference only", "source": "selftest"},
+            "reference_textures": [{"path": ref, "label": "Resting assembly"}],
+        }
+        census = directory / "census.json"
+        census.write_text(json.dumps({"biomes": {biome: {"subjects": True, "rows": [row]}}}))
+        resolver = scale_panel.Resolver.__new__(scale_panel.Resolver)
+        # The supplied runtime metadata can be resolved without a live def dump.
+        # Inspect fresh HTML at the gate before publication. The fixture has no installed candidates.
+        with (
+            patch.object(L, "ledger_dir", return_value=directory),
+            patch.object(L, "Index", return_value=L.Index(events=[])),
+            patch.object(L, "scan_def_slots", return_value={}),
+            patch.object(A, "canon_base", return_value=({}, "")),
+            patch.object(A, "_def_slots", return_value=[]),
+            patch.object(A, "game_extra_texpaths", return_value={}),
+            patch.object(A, "measure_ground", return_value=(None, "selftest")),
+            patch.object(A, "job_targets", return_value={}),
+            patch.dict("os.environ", {"ARTPIPE_STATE_DIR": str(directory)}),
+            patch.object(scale_panel, "Resolver", return_value=resolver),
+            patch.object(A.SG, "enforce", return_value=[]) as gate,
+            patch.object(A.SG, "commit"),
+        ):
+            A.generate_biome(biome, census, directory / "reference_fixture.html", sheet_only=True)
+        item = next(item for item in FR.read_items(gate.call_args.args[0]) if item["id"] == key)
+        refs = item["scale"].get("refs") or []
+        check(len(refs) == 1 and refs[0].get("path") == ref and refs[0].get("label") == "Resting assembly"
+              and refs[0].get("img") and (directory / refs[0]["img"]).is_file(),
+              "fresh measured-size sheet emits the captioned reference panel")
+
+
+
 def built_sheets():
     n = 0
     for cj in sorted(A.BIOME_OUT.glob("*.subjects.json")):
@@ -138,6 +186,7 @@ def built_sheets():
 def main():
     synthetic()
     role_cases()
+    generated_sheet()
     built_sheets()
     print(f"{len(FAILS)} failed" if FAILS else "all passed")
     return 1 if FAILS else 0
