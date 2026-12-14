@@ -13355,3 +13355,12 @@ Outcome: CLEAN
 - what: Read all three boundary pages whole beside their code and tests. Verified boundary_check.py on consumable-readers (10/10), void-counters (19/19), and quiet-range (14/14). Ran selftest_pipeline_control.py (0 fail), selftest_void_counters.py (102/102), selftest_stage_map_terrain.py (13/13), selftest_scene_range.py (67/67), selftest_scene_modcheck.py (17/17), and selftest_live_range_order.py (8/8). Also ran selftest_utilitycreatures_range.py (8/8), selftest_ignition_range.py (26/26), selftest_wm_range.py (16/16), and selftest_direct_sun_range.py (7/7). Checked walk_look._malformed_limit, role_launch.judge_wait, role_launch.stage5_judge, coverage_judge.plan, stage_map.py, range_live.py, scene_range.py, and scene_modcheck.py against all promises. Found no broken promise, test gap, wrong page claim, or waste. Marked all three boundary pages clean (RESULT: 4 left of 2682 matched after upstream moved).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-brief-card-needs-the-look (4 files)   Sun Dec 13 16:49:26 PST 2026
+- files: design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md, design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-13-walk-brief-card-needs-the-look.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_walk_look_gate.py.json
+- result: CLEAN
+- what: Read all four walk-look gate files whole beside maturation.py, maturation_autonomy.py, maturation_dispatch.py, walk_stage.py, land.sh, and selftest_walk_look_gate.py. Verified boundary_check.py on walk-brief-card-needs-the-look (10/10) and walk-needs-a-judged-look (9/9). Ran selftest_walk_look_gate.py (0 fail under OUTSIDE_REVIEWER and FOREIGN_SEAT), selftest_walk_look.py (0 fail), and selftest_walk_stage.py (0 fail). Also ran selftest_shared_lists.py (ALL PASS), selftest_tests_name_their_part.py (0 fail), and style_door.py (GREEN). Verified walk_look_build, walk_look_read, walk_look_route, walk_look_launch, walk_look_unit, walk_look_worker, walk-look-unit CLI, and --keep-guard against all promises. Found no broken promise, test gap, wrong page claim, or waste. Marked all four files clean (RESULT: 0 left of 2682 matched).
+- landed: main (4 clean records and this log entry)
+- machine: nothing
