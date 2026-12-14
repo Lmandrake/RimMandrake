@@ -1,0 +1,1 @@
+RimMandrake is a PUBLIC repo. Chronicle source copies that hold budgets, spend figures, other projects' material or infrastructure detail go to jpl-private projects/RimMandrake/chronicle/<machine>/, never this repo; a work-laptop scan once pushed such ledgers to public main (f076bd1747 moved them; history keeps them).

@@ -1,0 +1,1 @@
+./publish on the Work Laptop stops with 'control.db does not exist (create it with pipe init --import)': the control store lives only on the seats. On the Laptop, land chronicle/doc changes with plain git commit -- <paths> and push, and say so in the commit.
