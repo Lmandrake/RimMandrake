@@ -14044,3 +14044,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 48cfbdd88 -> 75386cc47`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2691 matched`: `src/RimMandrake/rimflow/selftest_run_alive.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE run-alive-selftest (1 file)   Mon Dec 14 05:38:01 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_alive.py, src/RimMandrake/rimflow/run_alive.py
+- result: PROBLEM
+- what: Read `selftest_run_alive.py` whole beside `boundary.md` and `run_alive.py`. Found a Reason 1 Problem in `run_alive.py:1164` (`a-lane-hang-on-another-host-is-relayed-once`). Under `rm-run-alive.service` (`run_alive.py beat`, no seat), `relay_host_lanes` writes `host.SteveDesktop.json` without creating `run_alive/relayed_lanes/` first. When SteveDesktop returns `{}` on a fresh state folder (true on Archmagi), `_write` raises `FileNotFoundError` and writes no host record. Also closed Reason 2 test gaps in `with_lane_notes` (`[works: ...]`, `[UNDECIDED: ...]`, `relayed <age> ago`, and healthy empty host relay). Confirmed FAIL before the fix (2 errors) and on all 4 planted faults (1 fail each). Confirmed PASS (147/147) under both seats, `boundary_check.py` (24 of 24), and `style_door.py` (GREEN). Published `run_alive.py` and `selftest_run_alive.py` as `a709bb7b3763`, flagged `run_alive.py`, and marked `selftest_run_alive.py` clean (`RESULT: 1 left of 2691 matched`).
+- landed: main a709bb7b3763 (code fix and test update); main (1 flag, 1 clean record, and this log entry)
+- machine: nothing
