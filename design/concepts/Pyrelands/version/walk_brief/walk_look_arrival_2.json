@@ -1,14 +1,16 @@
 {
  "mod": "Pyrelands",
  "arrival": 2,
- "state": "COULD NOT LOOK",
- "lines": [],
- "why": "walk_stage.py exit 1: <li Class=\"RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn\" /> (tick 677500)",
- "build": "cad545051221421e3ec663d12b8d1786b3275ebb",
- "sha": "6b8293ecabba434459a38f8738cb490514f83b23",
- "game": "ArchBig",
- "captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_Pyrelands_20261213_211953_rm_walk_look_pyrelands_1797225559",
+ "state": "NOT READY",
+ "lines": [
+  "NOT READY Pyrelands on Steve3: rebuild: load_game_ready NS_Pyrelands_site_1_417df172fdb5_v030walk refused: Save 'NS_Pyrelands_site_1_417df172fdb5_v030walk' does not exist."
+ ],
+ "why": "a staging step failed before the look",
+ "build": "bce7491e4323ebbd10b56a9c4dcaf8de3f1872f7",
+ "sha": "f31a7fb7a3ca234ea6c984cdd11c9039c476a522",
+ "game": "Steve3",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_Pyrelands_20261213_221800_rm_walk_look_pyrelands_1797229043",
  "model": null,
- "unit": "rm-walk-look-pyrelands-1797225559",
- "at": "2026-12-13T21:27:29-08:00"
+ "unit": "rm-walk-look-pyrelands-1797229043",
+ "at": "2026-12-13T22:24:42-08:00"
 }
