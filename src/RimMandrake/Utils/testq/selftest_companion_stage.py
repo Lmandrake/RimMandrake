@@ -278,6 +278,16 @@ def t_the_stage_builds_against_a_game_of_the_companions_version(e):
         _version(e.a_version, NEW)
 
 
+def t_a_failed_builds_output_outlives_the_next_build(failed_rec):
+    """Called after a later build succeeded. STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_DBKZZP: the steward's alarm cited
+    companion_stage.log, which the next build (15 min later, a success) overwrote, so the failure's cause could not be
+    read. The path that the failed record names keeps the failed build's output."""
+    named = failed_rec.get("log") or ""
+    kept = open(named).read() if os.path.isfile(named) else ""
+    check("CS0103" in kept and named in failed_rec["reason"],
+          "a failed build's output outlives the next build, at the path its reason names: %s %r" % (named, kept[-80:]))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_cstage_")
     repo, art, steve, qh = (os.path.join(tmp, d) for d in ("repo", "art", "steve", "q"))
@@ -484,13 +494,7 @@ def main():
     os.remove(flags["wrong"])
     rec = C.run_pass(time.time() + 3 * C.RETRY_S + 3)
     check(rec["state"] == "staged" and T.companion_hold() is None, "the fix clears the hold")
-    # STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_DBKZZP: the steward's alarm cited companion_stage.log, which the next
-    # build (15 min later, a success) overwrote, so the failure's cause could not be read. The path that the failed
-    # record names keeps the failed build's output after later builds.
-    named = failed_rec.get("log") or ""
-    kept = open(named).read() if os.path.isfile(named) else ""
-    check("CS0103" in kept and named in failed_rec["reason"],
-          "a failed build's output outlives the next build, at the path its reason names: %s %r" % (named, kept[-80:]))
+    t_a_failed_builds_output_outlives_the_next_build(failed_rec)
 
     commit(tool, "class E {}\n")
     open(flags["down"], "w").close()
