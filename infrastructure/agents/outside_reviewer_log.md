@@ -13769,3 +13769,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 6ee46e92c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 9 left of 2691 matched`: 2 `.py`, 5 `.md`, 2 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan (code first, then boundary pages, then JSON).
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE control-settings-and-launch-wait-tests (2 files)   Mon Dec 14 01:06:39 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py
+- result: CLEAN
+- what: Read both selftests whole beside their boundary pages and code. Verified `boundary_check.py` (35/35 and 26/26), `code_review_status.py check control_settings.py` (CLEAN across 14 pages), and `style_door.py` (GREEN). Ran `selftest_control_settings.py` (45 passed) and `selftest_launch_wait_and_deploy.py` (0 failed) under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Noted unremoved `mkdtemp` in `t_a_card_advance_blind_on_enomem_is_a_wait()` on `2026-11-20-launch-refusal-wait-and-deploy/polish.md`. Found no broken promise, test gap, wrong test line, or waste. Marked both clean (`RESULT: 7 left of 2691 matched`).
+- landed: main (2 clean records, polish line, and this log entry)
+- machine: nothing
