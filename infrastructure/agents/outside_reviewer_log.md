@@ -13828,3 +13828,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 454768627 -> 1be6094ac`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2691 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking `origin/main` after landing PREFLIGHT.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE walk-brief-card-needs-the-look-boundary (1 file)   Mon Dec 14 01:45:55 PST 2026
+- files: design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md` whole beside `maturation.py`, `maturation_autonomy.py`, `maturation_dispatch.py`, `walk_stage.py`, and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (20 of 20 promises covered), `style_door.py` (GREEN), and `boundary_pages.d`/`pipeline_tests.d` registration. Ran `selftest_walk_look_gate.py` under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (`PASS (0 fail)`). Verified every promise and ACCEPTS/DOES NOT SURVIVE claim against the code, including `walk-look-clone-cleans-its-side-effects` (`walk_look_side_effect`, `stranded_walk_look_dirty`, `clean_walk_look_side_effects`, `walk_look_worker`). Found no false claim, broken promise, test gap, form fault, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
