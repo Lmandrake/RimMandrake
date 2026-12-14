@@ -305,15 +305,15 @@ def t_test_step_log_has_one_line_per_step(w):
     check("last result: 20" in w.text(), "list shows the last logged result")
 
 
-TESTS = [t_test_list_names_save_place_bars_and_last_result, t_test_scene_part_picks_its_checks,
-         t_test_load_ends_paused_on_the_place_and_prints_the_claims, t_test_load_refuses_a_missing_mod_before_any_load,
-         t_test_every_time_act_is_named_with_tick_and_clock, t_test_run_prints_each_step_before_and_after,
-         t_test_step_mode_stops_after_each_step_and_next_goes_on, t_test_every_end_is_paused_with_no_reload,
-         t_test_scene_not_loaded_cannot_look, t_test_command_verdict_reads_rows_then_exit_code,
-         t_test_step_log_has_one_line_per_step]
 
 
 def main():
+    TESTS = [t_test_list_names_save_place_bars_and_last_result, t_test_scene_part_picks_its_checks,
+             t_test_load_ends_paused_on_the_place_and_prints_the_claims, t_test_load_refuses_a_missing_mod_before_any_load,
+             t_test_every_time_act_is_named_with_tick_and_clock, t_test_run_prints_each_step_before_and_after,
+             t_test_step_mode_stops_after_each_step_and_next_goes_on, t_test_every_end_is_paused_with_no_reload,
+             t_test_scene_not_loaded_cannot_look, t_test_command_verdict_reads_rows_then_exit_code,
+             t_test_step_log_has_one_line_per_step]
     bad = 0
     for t in TESTS:
         w = World()
