@@ -13702,3 +13702,11 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md` whole beside `walk_look.py`, `walk_stage.py`, and `selftest_walk_look.py`. Verified `boundary_check.py` (11 of 11), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail in both). Confirmed `the-brief-exempts-base-game-pawn-draws` matches `walk_look.BRIEF` and its test. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec 13 23:42:39 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 62c59970e -> 63c0bb5d7`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2691 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
