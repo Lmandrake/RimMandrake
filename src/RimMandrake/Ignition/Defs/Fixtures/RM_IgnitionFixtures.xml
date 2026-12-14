@@ -5,11 +5,7 @@
   <ThingDef Name="RM_IgnitionFixtureBase" Abstract="True">
     <thingClass>Building</thingClass>
     <category>Building</category>
-    <graphicData>
-      <texPath>Things/Building/Misc/PartySpot</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <color>(0.55, 0.85, 1.0)</color>
-    </graphicData>
+    <drawerType>None</drawerType>
     <altitudeLayer>FloorEmplacement</altitudeLayer>
     <passability>Standable</passability>
     <useHitPoints>false</useHitPoints>
@@ -30,6 +26,12 @@
     <defName>RM_IgnitionFixture_AshFall</defName>
     <label>Ignition fixture: AshFall</label>
     <description>Dev-only test fixture. registers a declared ash storm (AshAndBurn) over the map from placement</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.55, 0.85, 1.0)</color>
+    </graphicData>
     <comps>
       <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
         <kind>AshFall</kind>
@@ -927,6 +929,12 @@
     <defName>RM_IgnitionFixture_WindScript_Gale</defName>
     <label>Ignition fixture: WindScript Gale</label>
     <description>Dev-only test fixture. a steady hard dry wind at bearing 0 from placement</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.55, 0.85, 1.0)</color>
+    </graphicData>
     <comps>
       <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
         <kind>WindForcing</kind>

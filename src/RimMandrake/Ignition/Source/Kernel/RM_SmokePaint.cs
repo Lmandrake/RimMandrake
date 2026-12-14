@@ -130,7 +130,7 @@ namespace RimMandrake.Ignition
             // his pick at the second look, 2026-12-05 ("I preferred column C"): grass and ordinary fire smoke paint in
             // the darker grey of blast smoke (column C of IGNITION_0.1.0_SECOND_LOOK)
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.47; g = 0.47; b = 0.47; return; }   // grass smoke: thin (Thickness), column C's grey
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.10; g = 0.10; b = 0.10; return; }     // a dark tar bank, lighter than black (the 0.2.0 walk, 2026-12-11: "Way too black"): its billows show
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.20; g = 0.20; b = 0.20; return; }     // dark charcoal grey tar bank (walk_look_arrival_1: 0.10 read as a near-black stain over dark soil; 0.20 keeps a grey tone while staying >0.20 darker than grass 0.47)
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank
             r = 0.47; g = 0.47; b = 0.47;                                                                                          // ordinary fire smoke: column C's grey

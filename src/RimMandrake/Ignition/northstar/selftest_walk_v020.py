@@ -182,6 +182,33 @@ def blast_cases():
     case("wk_blast leaves each pawn waiting and facing south before the save", jobs == want, (jobs, want))
 
 
+def ash_storm_and_incoming_cases():
+    """Walk look arrival 1 (2026-12-13): wk_ash_storm's unheld sweeper wandered into Station 6 Blast (leaving Station 10
+    with no colonist and Blast with an extra colonist), and wk_incoming_fire's young Plant_Grass was barely visible at
+    station scale."""
+    import wk_ash_storm as WA
+    fs = TimedSession()
+    got, _clock = dense.collect_all(fs, [WA], real_run=fs.play, margin=W.MARGIN)
+    case("wk_ash_storm runs with no error", not got[WA.SCENE][2], got[WA.SCENE][2])
+    o = fs.rect[:2]
+    tag = WA.SCENE + "_"
+    jobs = [(t, a[0][len(tag):], a[1], k.get("cell")) for t, verb, a, k in fs.timed
+            if t < V.SAVE_AT and verb == "job" and len(a) > 1 and str(a[0]).startswith(tag)]
+    want_cell = (o[0] + WA.SRC.SWEEPER[0], o[1] + WA.SRC.SWEEPER[1] - 1)
+    case("wk_ash_storm holds its sweeper waiting and facing south before the save",
+         any(who == "sweeper" and job == "Wait" and cell == want_cell for _t, who, job, cell in jobs),
+         (jobs, want_cell))
+
+    import wk_incoming_fire as WI
+    fs_in = TimedSession()
+    got_in, _clock = dense.collect_all(fs_in, [WI], real_run=fs_in.play, margin=W.MARGIN)
+    case("wk_incoming_fire runs with no error", not got_in[WI.SCENE][2], got_in[WI.SCENE][2])
+    grass_defs = sorted({spec.get("thing") for _a, (grp, spec) in fs_in.specs.items()
+                         if grp == "things" and str(spec.get("thing", "")).startswith("Plant_")})
+    case("wk_incoming_fire stages tall grass so all three patches read clearly at station scale",
+         grass_defs == ["Plant_TallGrass"], grass_defs)
+
+
 def main():
     members = [importlib.import_module(n) for n in W.MEMBERS]
     fs, got = run(members)
@@ -235,6 +262,7 @@ def main():
 
     fire_sense_cases()
     blast_cases()
+    ash_storm_and_incoming_cases()
 
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_v020: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

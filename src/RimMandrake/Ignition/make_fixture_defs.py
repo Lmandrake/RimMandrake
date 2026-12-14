@@ -130,6 +130,13 @@ COMPS_EXTRA = {
                                       '        <tailColor>(0.55, 0.75, 0.95)</tailColor>\n      </li>\n',
     "RM_IgnitionFixture_PushConsumer": '      <li Class="RimMandrake.Ignition.CompProperties_PushConsumer" />\n',
 }
+# Dev-only fixtures are invisible on the map by default (drawerType None, no graphicData), so pre-staged walk fixtures
+# never draw placeholder squares across the walk stations (walk_look_arrival_1.json). Only the two fixtures that Station
+# 10's TEST NOW instructs the owner to spawn in Dev mode and later destroy keep the pale blue PartySpot marker.
+VISIBLE_FIXTURES = frozenset({
+    "RM_IgnitionFixture_AshFall",
+    "RM_IgnitionFixture_WindScript_Gale",
+})
 KNOWN = {"kind", "segments", "bearing", "material", "layer", "amount", "heat", "schedule", "dx", "dz", "w", "h", "centred",
          "shiftAt", "shiftCells", "gas", "releaseTicks", "deck", "delay", "period", "wet", "submerged", "floating", "inert",
          "radius", "surface", "undeclared"}
@@ -156,11 +163,7 @@ def render():
            '  <ThingDef Name="RM_IgnitionFixtureBase" Abstract="True">',
            "    <thingClass>Building</thingClass>",
            "    <category>Building</category>",
-           "    <graphicData>",
-           "      <texPath>Things/Building/Misc/PartySpot</texPath>",
-           "      <graphicClass>Graphic_Single</graphicClass>",
-           "      <color>(0.55, 0.85, 1.0)</color>",
-           "    </graphicData>",
+           "    <drawerType>None</drawerType>",
            "    <altitudeLayer>FloorEmplacement</altitudeLayer>",
            "    <passability>Standable</passability>",
            "    <useHitPoints>false</useHitPoints>",
@@ -187,8 +190,15 @@ def render():
         out += ['  <ThingDef ParentName="RM_IgnitionFixtureBase">',
                 "    <defName>%s</defName>" % name,
                 "    <label>%s</label>" % escape(name.replace("RM_IgnitionFixture_", "Ignition fixture: ").replace("_", " ")),
-                "    <description>Dev-only test fixture. %s</description>" % escape(text),
-                "    <comps>",
+                "    <description>Dev-only test fixture. %s</description>" % escape(text)]
+        if name in VISIBLE_FIXTURES:
+            out += ["    <drawerType>MapMeshAndRealTime</drawerType>",
+                    "    <graphicData>",
+                    "      <texPath>Things/Building/Misc/PartySpot</texPath>",
+                    "      <graphicClass>Graphic_Single</graphicClass>",
+                    "      <color>(0.55, 0.85, 1.0)</color>",
+                    "    </graphicData>"]
+        out += ["    <comps>",
                 '      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">']
         out.append("".join(field(k, v) for k, v in spec.items()).rstrip("\n"))
         out.append("      </li>")

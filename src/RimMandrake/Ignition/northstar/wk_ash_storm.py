@@ -34,6 +34,9 @@ def collect(s, rd):
     K.stage(s, rd, station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SRC.SWEEPER)},
             terrain={"soil": dict(rect=(0, 0, 26, 22), terrain="Soil")})
     rd.put("station.origin", K.ok(list(rd.origin)))
+    # hold the sweeper waiting and facing south before the +600 save: unheld, vanilla BuildRoof/GotoWander pulled the
+    # colonist out of Ash storm into Station 6 Blast (walk_look_arrival_1.json, 2026-12-13)
+    s.act.job("sweeper", "Wait", cell=rd.at((SRC.SWEEPER[0], SRC.SWEEPER[1] - 1)))
     c = V.Clock(K, s)
     c.to(V.SAVE_AT)
     rd.map_field("diag.save.storm", "ashStormNow")

@@ -24,7 +24,18 @@ def contract():
 
 
 def collect(s, rd):
-    SRC.stage_trial(s, rd)
+    # Stage Plant_TallGrass (same Flammability 1.3 and FuelKind.Dry as Plant_Grass, nearly twice the visual size at
+    # spawn growth 0.15) so all three grass patches read clearly at station scale (walk_look_arrival_1.json, 2026-12-13).
+    grass_a = [(x, z) for x in range(6, 15) for z in range(6, 15)]
+    grass_c = [(x, z) for x in range(6, 15) for z in range(20, 29)]
+    things = {
+        "wind": dict(thing="RM_IgnitionFixture_WindScript_TurnNorth", at=(1, 1)),
+        "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=(16, 16)),
+        "grass": dict(thing="Plant_TallGrass", at=grass_a + SRC.B_EAST + grass_c),
+    }
+    K.stage(s, rd, station=STATION, things=things,
+            terrain={"soil": dict(rect=(0, 0, 32, 32), terrain="Soil"),
+                     "bare_b": dict(rect=(20, 6, 5, 9), terrain="Gravel")})
     rd.put("station.origin", K.ok(list(rd.origin)))
     c = V.Clock(K, s)
     c.to(QUERY_AT)
