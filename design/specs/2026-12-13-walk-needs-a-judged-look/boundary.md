@@ -22,7 +22,7 @@ The station captures of `walk_stage.py` were one picture per station, the whole 
 57 tiles for the nine stations, `D:\ClaudeWork\rimmandrake\showings\gss_walk_conductor_look_20261213`) show each of the
 four faults that the user saw.
 
-The design: the bridge phase captures each station as tiles of 12 by 9 cells at 96 pixels a cell (play_zoom), beside
+The design: the bridge phase captures each station as tiles of at most 12 by 9 cells at 96 pixels a cell, each one shot (play_zoom), beside
 its whole-station picture. The look cuts each tile into crops of 4 by 3 cells and shows each crop at 192 pixels a cell.
 One cold judge reads each part of at most 40 crops plus the whole-station picture. Its answer lists every part it
 checked, with a word on each, then its verdict and faults. The size of the crop decides what the judge sees (measured
@@ -57,6 +57,14 @@ and the READY decision with a fake judge process and real small capture pictures
 
 - **a-station-is-cut-into-close-tiles.** Each station rect is cut into tiles of at most 12 by 9 cells, row by row from
   its south-west corner, that cover every cell of the rect exactly once; a rect smaller than one tile is one tile.
+- **a-tile-is-one-shot.** Each tile, with its padding, is one screen shot at the capture zoom, never a picture stitched
+  from shots taken apart: the bridge phase learns the zoom and the screen first (`play_zoom.calibrate`, `play_zoom.fit`)
+  and plans tiles that one shot holds (`walk_look.tile_size`: at most 12 by 9 cells, a whole number of crops where one
+  crop fits); a tile that one shot cannot hold is refused (`one_shot`) and stays absent, a staging fault. Evidence:
+  GimmeSomeSlack look arrival 2 on Steve2 (1280 by 720 px, 2026-12-13), where 14 by 11-cell padded tiles were stitched
+  from shots of 7 by 4 cells and the judge named the seams at 672 px (a brightness step down a pond, a live wire
+  caught at two moments) as faults (`RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS`). That window gives tiles of
+  8 by 3 cells: about the same number of shots as the stitched tiles took.
 - **a-capture-is-cut-into-crops-shown-close.** Each tile picture is cut into crops of at most 4 by 3 cells that cover its
   cells, each shown at 192 pixels a cell; a fault names its crop, and the record names the tile file and the cells.
 - **a-cut-that-runs-out-of-memory-is-cut-again.** A capture whose cut fails for want of memory (OSError ENOMEM or
@@ -72,6 +80,11 @@ and the READY decision with a fake judge process and real small capture pictures
   session) in a room outside the repo that holds only its part's crops and the station's whole picture; its prompt holds
   the station's name, LOOK and TEST NOW lines and picture names, and no OPEN line, test row, bar text or builder note.
   Its tools are Read only. A read outside the room, or a crop it never opened, is not a look.
+- **a-crop-the-judge-skipped-is-asked-for-again.** A judge that answers before it opened every crop of its part is asked
+  again in its session to read the crops it missed, named by path, and to answer again, inside the same
+  `judge.malformed_limit` of asks; a crop still unopened after the last ask leaves the station NOT READY, and a later
+  answer that cannot be read keeps the last readable answer's faults. Evidence: GimmeSomeSlack look arrival 2, station 8,
+  ten crops never opened and never asked for (`RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS`).
 - **ready-only-with-every-verdict-and-no-fault.** The look reads READY only when every station has a verdict and no
   verdict names a fault. A station with no verdict, an empty `checked` list, a fault with no tile, or a fault whose tile
   is not one of that part's pictures is not READY (a malformed answer is asked again up to `judge.malformed_limit` of the control store,
@@ -97,7 +110,19 @@ and the READY decision with a fake judge process and real small capture pictures
   (2026-12-13) faulted all three on stations 5, 6 and 7, where a freshly spawned colonist with no mod activity cast
   the same shadow (`RIMMANDRAKE_RECORD_KNOCKBACK_WALK_LOOK_JUDGE_ERRORS_ARRIVAL_TWO`).
 
-### One look is three judging passes, read as one list of defects
+#- **the-brief-names-base-game-walls-shadows-and-the-whole-pictures-scale.** The judge's brief names a base-game wall (a
+  plain bevelled block in its material's colour, with a black outline) as ordinary RimWorld art; a soft darker band
+  under an overhead wire, span or roof, that the ground shows through, as a shadow, while a line with a hard edge or a
+  colour of its own stays a thing; and whole.png as too small to count, size or judge small parts by, so a fault names
+  whole.png only for what no close tile shows. Evidence: GimmeSomeSlack look arrival 2 named a steel wall a placeholder
+  (station 6), a span's shadow a stray ground wire (station 5) and a lamp matrix "one row of four" from whole.png
+  (station 3). A re-judge of those tiles with this brief (one pass, 377,658 weighted tokens, 2026-12-14,
+  `D:\ClaudeWork\scratch\wl_rejudge.log`) named none of the three and still named 9 defects there. Six other faults
+  that the mod's steward called misreads (a battery cord that thins, the Modern lamp art, the pump's corner joins, the
+  floor feed, a battery cord with no plug, dead tips with no spark) are faults by this brief: each says how the mod's
+  own draw looks or joins, and the owner decides intent, not the judge.
+
+## One look is three judging passes, read as one list of defects
 
 Why (the Conductor's decision of 2026-12-14, from the measurement of 2026-12-13,
 `design/RimMandrake/walk_look_judge_repeat_2026-12-13.md`): three passes on the same pictures of FlowWorks named 142
@@ -184,7 +209,8 @@ and a brief that has the judge describe each part physically and then report wha
 explain. In the last repair, the judge's own checked line had already said "the cord from the wall goes straight into
 its left side, one cord goes into a grey fitting on top ... -> ok"; the brief now makes a difference that the judge's
 words name a fault. Cost of a Gimme Some Slack look (nine stations, 681 crops): about 3.4 million weighted tokens and 12
-minutes. A capture at 12 by 9 cells, as `walk_stage.py` now takes, gives the same crops with less overlap.
+minutes. A capture at 12 by 9 cells, as `walk_stage.py` takes on a window that holds one in one shot, gives the same
+crops with less overlap.
 
 ## What let Gimme Some Slack stand at his_walk (promise 3 of the brief, read 2026-12-13)
 

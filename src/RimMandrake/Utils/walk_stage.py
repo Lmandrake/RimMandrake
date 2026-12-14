@@ -36,7 +36,8 @@ The steps, each timed and printed as one `step` line:
             them in its sign sidecar. A station with no test_now is a `note:` line, never NOT READY; a stale test_now
             (the mod's source changed after the commit that wrote it) is named on the READY line.
   capture   one picture per station of walk_stage.json, into the capture folder, and close tiles of each station
-            (walk_look.plan: 12 x 9 cells at 96 px a cell, under look/); the count printed is the count of files on disk.
+            (walk_look.plan: at most 12 x 9 cells at 96 px a cell, each one shot, under look/); the count printed is
+            the count of files on disk.
   exception the first exception of the session (jawa/first_exception, armed before the load of the kept save; a rebuild
             re-arms it at its own load step) and of Player.log after a
             launch. One exception is not READY.
@@ -1385,14 +1386,24 @@ def _stage(job, call, res, step):
             import play_zoom
             entries = [dict(e, overview=os.path.relpath(shots[e["key"]], job["out"]).replace("\\", "/"))
                        if e.get("key") in shots else e for e in job.get("look") or []]
-            doc = WL.plan(entries, sx, sz)
             cal, session = play_zoom.Calibration(), _Session(call)
+            # each tile is one shot: the zoom and the screen are learned first, and the tiles shrink to what one shot
+            # holds (a stitched tile has seams that the judge reads as faults: Steve2, GimmeSomeSlack look arrival 2)
+            size, probe = None, next((c for c in (clamp_rect(e["rect"], sx, sz) for e in entries) if c), None)
+            if probe:
+                try:
+                    play_zoom.calibrate(session, cal, (probe[0], probe[1], min(probe[2], WL.CAPTURE_W),
+                                                       min(probe[3], WL.CAPTURE_H)), "walklook_zoom", _TileFail)
+                    size = WL.tile_size(*play_zoom.fit(cal, WL.CAPTURE_PPC))
+                except _TileFail as e:      # each tile's own shot probes again and names its failure
+                    res["zoom"] = str(e)
+            doc = WL.plan(entries, sx, sz, size)
             for st in doc["stations"]:
                 for t in st["tiles"]:
                     fname = "walklook_%s_%s_%d" % (re.sub(r"\W+", "_", st["key"]), t["name"], time.time_ns() // 1000000)
                     try:
                         src = play_zoom.local_path(play_zoom.shoot(session, cal, t["rect"], WL.PADDING, WL.CAPTURE_PPC, fname,
-                                                                   _TileFail))
+                                                                   _TileFail, one_shot=True))
                     except _TileFail as e:
                         t["error"] = str(e)
                         continue

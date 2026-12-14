@@ -500,6 +500,132 @@ def t_ready_only_with_every_verdict_and_no_fault():
               rec["state"] != WL.READY and any("never opened" in x for x in rec["lines"]), str(rec.get("lines")))
 
 
+def _first_crop(doc, key):
+    t = [s for s in doc["stations"] if s["key"] == key][0]["tiles"][0]
+    c = WL.tiles(t["rect"], WL.CROP_W, WL.CROP_H)[0]
+    return "%s_c00_x%d_z%d.png" % (t["name"], c[0], c[1])
+
+
+def t_a_crop_the_judge_skipped_is_asked_for_again():
+    """A judge that answered without opening some of its crops is asked, in the same session, to open the named crops
+    and answer again; the look is READY when it then opened them all (GimmeSomeSlack walk look arrival 2, station 8: ten
+    crops never opened and no second ask: RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS)."""
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+
+        class Skips(FakeJudge):
+            def __call__(self, spec, prompt, resume=None):
+                self.read_all = resume is not None      # the first ask skips crops; the resumed ask opens them
+                return FakeJudge.__call__(self, spec, prompt, resume)
+        fj = Skips(lambda n: _clean(doc))
+        rec, _ = _judge(d, fj)
+        again = [c for c in fj.calls if c["resume"]]
+        check("a_crop_the_judge_skipped_is_asked_for_again",
+              rec["state"] == WL.READY and len(again) == len(doc["stations"])
+              and all(c["resume"].startswith("sess-") for c in again)
+              and all("_c01_" in c["prompt"] and "Read" in c["prompt"] for c in again),
+              "%s %s" % (rec.get("lines"), [(c["resume"], c["prompt"][:160]) for c in again]))
+
+        def fault_then_unreadable(n):
+            if n % 2:
+                a = _clean(doc)
+                for x in a["stations"]:
+                    x.update(verdict="FAULT", checked=["the cut end: wrong"],
+                             faults=[{"tile": _first_crop(doc, x["station"]), "what": "a stub"}])
+                return a
+            return "not json"
+        fj = FakeJudge(fault_then_unreadable, read_all=False)
+        with patch.object(WL, "_malformed_limit", return_value=1):
+            rec, _ = _judge(d, fj)
+        check("a_skipped_crop_ask_that_comes_back_unreadable_keeps_the_faults",
+              rec["state"] == WL.NOT_READY and len(rec["faults"]) == len(doc["stations"])
+              and any("never opened" in x for x in rec["lines"]), str(rec.get("lines"))[:400])
+
+
+def _screen_call(asked, shots, wide=13.33, tall=7.5):
+    """A fake bridge whose game window shows `wide` x `tall` cells at CAPTURE_PPC (Steve2: 1280 x 720 px at 96)."""
+    def call(tool, **kw):
+        if tool == "rimworld/screenshot_cell_rect":
+            root = float(kw.get("rootSize") or 24)
+            ppc = WL.CAPTURE_PPC * 0.5 * 24 / root
+            k = WL.CAPTURE_PPC * 0.5 * 24 / WL.CAPTURE_PPC        # the rootSize that gives CAPTURE_PPC
+            asked.append((kw["fileName"], kw["x"], kw["z"], kw["width"], kw["height"], ppc))
+            p = os.path.join(shots, kw["fileName"] + ".png")
+            with open(p, "wb") as f:
+                f.write(b"png")
+            return {"success": True, "appliedRootSize": root, "path": p,
+                    "paddedRect": {"width": kw["width"], "height": kw["height"]},
+                    "clipRect": {"width": kw["width"] * ppc, "height": kw["height"] * ppc},
+                    "cameraDuringCapture": {"rootSize": root, "viewRect": {"width": wide * root / k,
+                                                                           "height": tall * root / k}}}
+        return {"success": True}
+    return call
+
+
+def t_a_tile_is_one_shot():
+    """Each close tile, with its padding, is shot in one screen shot at CAPTURE_PPC: on a game window too small for a
+    12 x 9 tile the tiles shrink to fit (whole crops where a crop fits), so no tile is stitched from shots taken apart
+    (Steve2, 1280 x 720: GimmeSomeSlack walk look arrival 2, stations 6 and 8, read stitch seams as faults)."""
+    import walk_stage as WS
+    if os.path.join(UTILS, "modcheck") not in sys.path:
+        sys.path.insert(0, os.path.join(UTILS, "modcheck"))
+    import play_zoom as PZ
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_shot_") as d:
+        shots = os.path.join(d, "game_shots")
+        os.makedirs(shots)
+        asked = []
+        base = _screen_call(asked, shots)
+
+        def call(tool, **kw):
+            if tool == "jawa/first_exception":
+                return {"state": "NONE_SEEN"}
+            if tool == "rimworld/get_game_info":
+                return {"ticksGame": 100}
+            if tool == "jawa/companion_handshake":
+                return {"game": {"programState": "Playing", "save": "S"}}
+            if tool == "jawa/list_things":
+                return {"success": True, "countMatched": 3}
+            if tool == "jawa/list_pawns":
+                return {"pawns": []}
+            if tool == "jawa/window_list_close":
+                return {"success": True, "windows": []}
+            if tool == "jawa/map_info":
+                return {"sizeX": 250, "sizeZ": 250}
+            return base(tool, **kw)
+        stations = [{"name": s["name"], "rect": s["rect"]} for s in STATIONS]
+        look = WS.look_entries({"stations": stations}, [dict(s, mod="M") for s in STATIONS])
+        job = {"do": "stage", "action": "load", "save": "S", "stations": stations, "mod": "M", "labels": [],
+               "look": look, "out": d}
+        res, steps = {"steps": []}, []
+        WS._stage(job, call, res, lambda name, what: steps.append((name, what)))
+        doc = json.load(open(os.path.join(d, WL.STATIONS_FILE), encoding="utf-8"))
+        tile_shots = [a for a in asked if a[0].startswith("walklook") and "_probe" not in a[0]]
+        rects = [t["rect"] for s in doc["stations"] for t in s["tiles"]]
+        cover = all(sorted((i, j) for t in s["tiles"] for i in range(t["rect"][0], t["rect"][0] + t["rect"][2])
+                           for j in range(t["rect"][1], t["rect"][1] + t["rect"][3]))
+                    == sorted((i, j) for i in range(s["rect"][0], s["rect"][0] + s["rect"][2])
+                              for j in range(s["rect"][1], s["rect"][1] + s["rect"][3])) for s in doc["stations"])
+        check("a_tile_is_one_shot",
+              res.get("ok") is True and doc["capture"] == [8, 3] and cover
+              and len(tile_shots) == len(rects) and not any("_b0" in a[0] or "_b1" in a[0] for a in tile_shots)
+              and all(a[3] <= 11 and a[4] <= 5 for a in tile_shots),
+              "res=%s capture=%s shots=%s" % ({k: res.get(k) for k in ("ok", "step", "why")}, doc.get("capture"),
+                                              tile_shots[:4]))
+
+        class Fail(Exception):
+            pass
+        cal, asked2 = PZ.Calibration(), []
+        sess = WS._Session(_screen_call(asked2, shots))
+        try:
+            PZ.shoot(sess, cal, (0, 0, 12, 9), 1, WL.CAPTURE_PPC, "big", Fail, one_shot=True)
+            refused = None
+        except Fail as e:
+            refused = str(e)
+        check("a_tile_that_would_need_two_shots_is_refused_not_stitched",
+              refused is not None and "one shot" in refused and not any("_b" in a[0] for a in asked2),
+              "refused=%r asked=%s" % (refused, asked2))
+
+
 def t_the_verdicts_are_written_beside_the_captures():
     with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
         doc = _folder(d)
@@ -702,6 +828,20 @@ def t_the_brief_exempts_base_game_pawn_draws():
     check("the_brief_still_faults_the_mods_own_draws",
           "placeholder or missing texture" in brief and "clipping into walls" in brief,
           "brief lost the fault rules that a mod's own draws answer to")
+
+
+def t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale():
+    """The judge's brief names a base-game wall's plain bevelled block as ordinary art, a soft see-through shadow of an
+    overhead wire as a shadow (a hard-edged line stays a thing), and the whole picture as too small to count or judge
+    small parts by (GimmeSomeSlack walk look arrival 2, stations 3, 5 and 6:
+    RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS), while keeping the fault rules."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale",
+          "bevelled block" in brief and "overhead wire" in brief and "ground texture shows through" in brief
+          and "hard edge" in brief and "close tiles" in brief and "whole.png is small" in brief,
+          "brief missing the base-game wall / overhead shadow / whole picture scale lines")
+    check("the_brief_still_names_stray_lines",
+          "a stray painted line or blob" in brief and "report what you notice" in brief, "brief lost a fault rule")
 
 
 # ------------------------------------------------------------------ one look is three passes, read as defects
@@ -1023,7 +1163,11 @@ def main():
               t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws,
               t_a_look_is_three_passes_and_records_the_union, t_the_record_lists_defects_with_named_by,
               t_ready_needs_every_pass_clean_at_every_station, t_the_fix_list_is_the_whole_union_three_pass_defects_first,
-              t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean):
+              t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean,
+              t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
+              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale):
+        if sys.argv[1:] and t.__name__ not in sys.argv[1:]:     # `selftest_walk_look.py t_<case> ...` runs those cases
+            continue
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

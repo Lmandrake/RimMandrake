@@ -15,6 +15,10 @@ measured on the PNG (Graffiti_trial_plan.md 3.9), so the zoom here is MEASURED, 
     into ONE image, so a component keeps its single judged shot (judge_cli judges a component's LAST shot).
   * A rect wider than one screen is shot in columns too and stitched side by side (Pyrelands visit 9, 2026-11-24: the game
     window had been resized to 1458 px, and a 23-cell front crop lost the whole watched day as UNMEASURED).
+  * A caller that must not get a stitched picture passes `one_shot=True` and sizes its rects by `fit()`: shots taken
+    apart meet at a seam that a judge reads as a fault (a brightness step, a live wire caught at two moments; Steve2,
+    1280 x 720 px, GimmeSomeSlack walk look arrival 2, 2026-12-13). `calibrate()` learns the zoom before any rect is
+    planned.
 
 `shoot()` raises `fail("UNMEASURED: ...")`: the caller passes its ExpectationFailed (no circular import).
 """
@@ -125,22 +129,38 @@ def stitch(rows, out_path):
     return out_path
 
 
-def shoot(session, cal, rect, padding, ppc, fname, fail):
-    """-> path of ONE image of `rect` (+padding cells) at `ppc` px per cell, or raises fail('UNMEASURED: ...')."""
-    session.call("jawa/clear_ui")
-    p = int(padding or 0)
-    x, z, w, h = rect[0] - p, rect[1] - p, rect[2] + 2 * p, rect[3] + 2 * p
+def calibrate(session, cal, rect, fname, fail):
+    """Learn the zoom (cal.k) and the screen's size from one probe shot of `rect` at the current zoom, once."""
     if cal.k is None:
-        probe = _call(session, (x, z, w, h), None, fname + "_probe")
+        probe = _call(session, rect, None, fname + "_probe")
         if not cal.learn(probe):
             raise fail("UNMEASURED: play-zoom calibration: the probe reply carries no clipRect/rootSize: %r"
                        % (dict(probe or {}),))
+    return cal
+
+
+def fit(cal, ppc):
+    """-> (w, h): the cells one shot at `ppc` holds inside its MARGIN_CELLS, each None when the calibration did not learn
+    that side of the screen."""
     root = cal.k / ppc
-    max_h = max(1, int(math.floor(cal.tall * root)) - 2 * MARGIN_CELLS) if cal.tall else h
-    max_w = max(1, int(math.floor(cal.wide * root)) - 2 * MARGIN_CELLS) if cal.wide else w
-    parts, cols = bands(z, h, max_h), bands(x, w, max_w)
+    return (max(1, int(math.floor(cal.wide * root)) - 2 * MARGIN_CELLS) if cal.wide else None,
+            max(1, int(math.floor(cal.tall * root)) - 2 * MARGIN_CELLS) if cal.tall else None)
+
+
+def shoot(session, cal, rect, padding, ppc, fname, fail, one_shot=False):
+    """-> path of ONE image of `rect` (+padding cells) at `ppc` px per cell, or raises fail('UNMEASURED: ...'). With
+    `one_shot`, a rect that one screen cannot hold is refused, never stitched."""
+    session.call("jawa/clear_ui")
+    p = int(padding or 0)
+    x, z, w, h = rect[0] - p, rect[1] - p, rect[2] + 2 * p, rect[3] + 2 * p
+    calibrate(session, cal, (x, z, w, h), fname, fail)
+    max_w, max_h = fit(cal, ppc)
+    parts, cols = bands(z, h, max_h or h), bands(x, w, max_w or w)
     if len(parts) == 1 and len(cols) == 1:
         return _one(session, cal, (x, z, w, h), ppc, fname, fail)["path"]
+    if one_shot:
+        raise fail("UNMEASURED: play-zoom shot %s: %d x %d cells do not fit one shot of %s x %s cells at %d px a cell "
+                   "(a stitched picture has seams)" % (fname, w, h, max_w, max_h, ppc))
     rows = []
     for i, (bz, bh) in enumerate(parts):
         rows.append([_one(session, cal, (bx, bz, bw, bh), ppc, "%s_b%d%s" % (fname, i, "c%d" % j if len(cols) > 1 else ""),

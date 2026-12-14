@@ -100,23 +100,35 @@ def _safe(s):
     return re.sub(r"[^\w.-]+", "_", str(s))
 
 
-def plan(stations, sx, sz):
+def tile_size(fit_w=None, fit_h=None):
+    """(the cells one screen shot holds, padding included; None: no bound) -> (w, h) of a tile that one shot holds with
+    its PADDING: at most CAPTURE_W x CAPTURE_H, a whole number of crops where one crop fits, so no tile is stitched
+    from shots taken apart (Steve2's 1280 x 720 window at 96 px a cell holds 11 x 5 cells: tiles of 8 x 3)."""
+    def side(most, fit, crop):
+        room = most if fit is None else min(most, int(fit) - 2 * PADDING)
+        return max(1, room - room % crop if room >= crop else room)
+    return side(CAPTURE_W, fit_w, CROP_W), side(CAPTURE_H, fit_h, CROP_H)
+
+
+def plan(stations, sx, sz, size=None):
     """stations: [{key, mod, n, name, rect, look, test_now, overview?}] -> the look_stations document: each station with
-    its captures (`tiles`: {name, rect, file (relative to the capture folder)}), its rect cut to the sx x sz map first,
-    and its whole-station picture (`overview`, relative to the capture folder) when it has one."""
+    its captures (`tiles` of `size` (w, h) cells, default CAPTURE_W x CAPTURE_H: {name, rect, file (relative to the
+    capture folder)}), its rect cut to the sx x sz map first, and its whole-station picture (`overview`, relative to the
+    capture folder) when it has one."""
+    tw, th = size or (CAPTURE_W, CAPTURE_H)
     out = []
     for i, s in enumerate(stations, 1):
         n = s.get("n") or i
         folder = "/".join([TILE_DIR] + ([_safe(s["mod"])] if s.get("joint") else []) + ["%02d_%s" % (int(n), _safe(s["name"]))])
         rc = _clamp(s["rect"], sx, sz)
         ts = []
-        for t in tiles(rc) if rc else []:
+        for t in tiles(rc, tw, th) if rc else []:
             name = "t%02d_x%d_z%d" % (len(ts), t[0], t[1])
             ts.append({"name": name, "rect": list(t), "file": folder + "/" + name + ".png"})     # "/": python.exe writes it
         out.append({"key": s.get("key") or s["name"], "mod": s.get("mod"), "n": n, "name": s["name"],
                     "rect": list(s["rect"]), "look": s.get("look") or "", "test_now": s.get("test_now") or "",
                     "overview": s.get("overview"), "tiles": ts, "off_map": rc is None})
-    return {"capture": [CAPTURE_W, CAPTURE_H], "padding": PADDING, "ppc": CAPTURE_PPC, "stations": out}
+    return {"capture": [tw, th], "padding": PADDING, "ppc": CAPTURE_PPC, "stations": out}
 
 
 def write_stations(folder, doc):
@@ -193,8 +205,11 @@ sees it, you look at pictures of one station and find what the owner would see i
 
 Your working folder holds only pictures of this station: `whole.png` (the whole station, for where things are and how
 they connect, when there is one) and close tiles of it (each 4 by 3 map cells with up to one cell of border, shown at
-about 192 pixels a cell). A large station is judged in parts: judge what your pictures show. The game is paused. Read
-every picture with the Read tool, then answer. Use no other tool and read nothing outside this folder.
+about 192 pixels a cell). whole.png is small: count, size and judge small parts (a lamp, a plug, a cord end, an
+insulator, a wall behind a device) only on the close tiles, and name a fault on whole.png only for what no close tile
+can show, such as the route of a long cord across the station. A large station is judged in parts: judge what your
+pictures show. The game is paused. Read every picture with the Read tool, then answer. Use no other tool and read
+nothing outside this folder.
 
 The LOOK and TEST NOW lines say what the station is for; they are not the only thing to check. Go over every small
 part in the close tiles one at a time: each end of each cord, wire and pipe; each place where one meets a building, a
@@ -224,7 +239,10 @@ signboard markers on the ground (each carrying RimWorld's red forbidden X and a 
 walk's in-save signs) are the walk's own signs and are never a fault. The base game's own pawn draws are never a fault:
 the soft dark shadow under a standing pawn, a pawn's name label under its feet, the labels of pawns that share a cell
 or stand side by side touching or running together, and no name label on a pawn in the air (the base game draws none
-while a pawn flies). Dirt, rubble, plants and terrain are not faults
+while a pawn flies). A base-game wall is a plain bevelled block in the colour of its material (dark grey for steel)
+with a black outline: that is ordinary RimWorld art. A soft darker band on the ground under an overhead wire, span or
+roof, along its line, that the ground texture shows through, is that thing's shadow; a line with a hard edge or a
+colour of its own is a thing, and judged as one. Dirt, rubble, plants and terrain are not faults
 unless they hide the station's subject. A wish for a nicer colour or a better layout
 is not a fault: name only what looks wrong.
 
@@ -391,11 +409,15 @@ def _tokens(result, model):
 
 def _judge_part(part, room, spec, launch, model, limit):
     """One cold judge of one part of a station in its own room -> {verdict (or None), bad, session, tokens, asks, why,
-    unopened}."""
+    unopened}. An answer that cannot be read, or that comes before the judge opened every crop, is asked again in the
+    same session (a provider with no resume gets the whole prompt again), up to `limit` more asks."""
+    import judge_beside as JB
     text, resume = prompt(part, room), None
     out = {"verdict": None, "bad": ["not asked"], "session": None, "tokens": None, "asks": 0, "why": None, "unopened": []}
-    result = None
-    while out["bad"] and out["asks"] <= limit:
+    can_resume = spec["argv"][:1] not in (["codex"], ["gemini"])
+    paths = {c["room"]: os.path.realpath(os.path.join(room, c["room"])) for c in part["crops"]}
+    opened, missed, good = set(), [], None
+    while out["asks"] <= limit:
         out["asks"] += 1
         try:
             result = launch(spec, text, resume=resume)
@@ -405,29 +427,40 @@ def _judge_part(part, room, spec, launch, model, limit):
         out["session"] = result.get("session_id")
         toks = _tokens(result, model)
         out["tokens"] = (out["tokens"] or 0) + toks if toks is not None else out["tokens"]
+        resume = out["session"] if can_resume else None
+        if resume is None:
+            opened = set()                  # a new process saw none of the earlier reads
+        tr = result.get("transcript")
+        if tr and os.path.isfile(tr):
+            outside = JB.check_look_transcript_in_room(tr, room)
+            if outside:
+                out["why"] = "the judge read outside its room: %s" % ", ".join(outside[:5])
+                return out
+            opened |= _opened(tr, room) or set()
         out["verdict"], out["bad"] = read_answer(_json_answer(result), part)
         if out["bad"]:
-            resume = out["session"] if spec["argv"][:1] not in (["codex"], ["gemini"]) else None
             text = ("Your answer could not be read: %s. Answer again with only the JSON object, this station once, each "
                     "fault naming one of its own pictures, and `checked` listing the parts you checked.\n"
                     % "; ".join(out["bad"][:6]))
-            if resume is None:
-                text = prompt(part, room) + "\n" + text
+        else:
+            if not tr or not os.path.isfile(tr):
+                out["why"] = "the judge gave no transcript: its reads cannot be checked"
+                return out
+            missed = [c for c in part["crops"] if paths[c["room"]] not in opened]
+            good = (out["verdict"], missed)     # a later answer that cannot be read keeps this one's faults
+            if not missed:
+                break
+            text = ("You answered before you opened %d of this station's pictures. Read each of them now with the Read "
+                    "tool:\n%s\nThen answer again with the whole JSON object for this station, judging every picture.\n"
+                    % (len(missed), "\n".join("  " + paths[c["room"]] for c in missed)))
+        if resume is None:
+            text = prompt(part, room) + "\n" + text
+    if out["bad"] and good:
+        (out["verdict"], missed), out["bad"] = good, []
     if out["bad"]:
         out["why"] = "the answer could not be read after %d ask(s): %s" % (out["asks"], "; ".join(out["bad"][:6]))
         return out
-    import judge_beside as JB
-    tr = result.get("transcript")
-    if not tr or not os.path.isfile(tr):
-        out["why"] = "the judge gave no transcript: its reads cannot be checked"
-        return out
-    outside = JB.check_look_transcript_in_room(tr, room)
-    if outside:
-        out["why"] = "the judge read outside its room: %s" % ", ".join(outside[:5])
-        return out
-    opened = _opened(tr, room) or set()
-    out["unopened"] = [(part["key"], "%s (%s)" % (c["name"], part["files"][c["room"]])) for c in part["crops"]
-                       if os.path.realpath(os.path.join(room, c["room"])) not in opened]
+    out["unopened"] = [(part["key"], "%s (%s)" % (c["name"], part["files"][c["room"]])) for c in missed]
     return out
 
 
