@@ -14248,3 +14248,13 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `game_instance.py`, `rw_game.sh`, `selftest_desktop_session_launch_guard.py`, and `selftest_game_instance_other_closing.py`. Verified `boundary_check.py` (6 of 6), `code_review_status.py check game_instance.py` (CLEAN), and `style_door.py` (GREEN). Found a Reason 2 test gap in `another-instances-closing-game-keeps-its-owner`: no test checked `_SEEN` eviction when a process leaves the list. Added that check to `selftest_game_instance_other_closing.py`. Verified FAIL on the planted eviction fault and PASS under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Published the test update as `420f0327fafd` and marked both files clean (`RESULT: 4 left of 2697 matched`).
 - landed: main 420f0327fafd (test update); main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE game-kept-for-its-run (5 files)   Mon Dec 14 09:36:30 PST 2026
+- files: design/specs/2026-12-14-game-kept-for-its-run/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-game-kept-for-its-run.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_game_kept_for_its_run.py.json, src/RimMandrake/rimflow/maturation.py, src/RimMandrake/rimflow/selftest_game_kept_for_its_run.py
+- result: PROBLEM
+- what: Read all three unread files whole beside `driver_lock.py`, `game_lock.py`, `detached_helper.py`, `maturation_dispatch.py`, `maturation.py`, `maturation_autonomy.py`, `cli.py`, and `selftest_game_kept_for_its_run.py`. Found a Reason 1 broken promise (`every-reading-agrees-with-the-take`, `the-dispatch-step-keeps-before-it-files`) in `maturation.py`. Under `rm-maturation-dispatch.service` (`maturation_dispatch.py tick`, no seat), `execute` keeps `row['game']` and passes `env={'RM_ATTEMPT_ID': attempt}` to `launch_mod`. `launch_mod` called `bridge_idle` without `attempt`, and `remote_idle` never checked `kept_for.attempt`. Every local and remote Claude in-game launch self-refused with `WAIT_MARK`, unkept the game, and looped in `launch_wait`. Added failing tests in `selftest_game_kept_for_its_run.py` first, plus a `refusal` gap check and temp-dir cleanup. Fixed `launch_mod`, `bridge_idle`, and `remote_idle` in `maturation.py`. Verified `selftest_game_kept_for_its_run.py` (both seats and `PLANT=no_keep`), `selftest_maturation.py --ingame`, `selftest_launch_wait_and_deploy.py`, `boundary_check.py` (8 of 8), `tests_name_their_part.py` (0 refused), and `style_door.py` (GREEN). Published the fix as `b3b573134ad0`, flagged `maturation.py`, and marked the four other files clean (`RESULT: 2 left of 2697 matched`).
+- landed: main b3b573134ad0 (code fix and test update); main (1 flag, 4 clean records, and this log entry)
+- machine: nothing
