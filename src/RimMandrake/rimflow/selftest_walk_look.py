@@ -395,14 +395,35 @@ def t_ready_only_with_every_verdict_and_no_fault():
         with tempfile.TemporaryDirectory(prefix="st_walk_look_parts_") as split:
             split_doc = _folder(split, stations=STATIONS[:1])
 
+            station = split_doc["stations"][0]
+            station["overview"] = "station.png"
+            _capture(os.path.join(split, station["overview"]), station["rect"], 0)
+            WL.write_stations(split, split_doc)
+            crop_names = [
+                "%s_c%02d_x%d_z%d.png" % (tile["name"], k, x, z)
+                for tile in station["tiles"]
+                for k, (x, z, _, _) in enumerate(WL.tiles(tile["rect"], WL.CROP_W, WL.CROP_H))
+            ]
+            part_size = len(crop_names) - 1
+            rooms = []
+
             def fault_then_unreadable(n):
                 return one_fault(n) if n == 1 else "not json"
 
             fj = FakeJudge(fault_then_unreadable)
-            count = sum(len(WL.tiles(t["rect"], WL.CROP_W, WL.CROP_H))
-                        for t in split_doc["stations"][0]["tiles"])
-            with patch.object(WL, "PART_CROPS", count - 1):
-                rec, _ = _judge(split, fj)
+
+            def inspect_room(spec, prompt, resume=None):
+                if resume is None:
+                    rooms.append(sorted(os.path.relpath(os.path.join(root, f), spec["cwd"])
+                                        for root, _, files in os.walk(spec["cwd"]) for f in files))
+                return fj(spec, prompt, resume)
+
+            with patch.object(WL, "PART_CROPS", part_size):
+                rec, _ = _judge(split, inspect_room)
+            want = [sorted(crop_names[:part_size] + ["whole.png"]),
+                    sorted(crop_names[part_size:] + ["whole.png"])]
+            check("each_part_room_has_only_its_crops_and_the_station_overview",
+                  rooms == want, "rooms=%s want=%s" % (rooms, want))
             check("a_fault_survives_an_unreadable_part_of_the_same_station",
                   rec["state"] == WL.NOT_READY and len(rec["faults"]) == 1
                   and rec["faults"][0]["station"] == "ground_cords_modern"
@@ -410,10 +431,7 @@ def t_ready_only_with_every_verdict_and_no_fault():
                   and any("COULD NOT LOOK at ground_cords_modern (part 2 of 2)" in x for x in rec["lines"]),
                   str(rec["lines"]))
 
-            last_tile = split_doc["stations"][0]["tiles"][-1]
-            last_crops = WL.tiles(last_tile["rect"], WL.CROP_W, WL.CROP_H)
-            x, z, _, _ = last_crops[-1]
-            other_part_crop = "%s_c%02d_x%d_z%d.png" % (last_tile["name"], len(last_crops) - 1, x, z)
+            other_part_crop = crop_names[-1]
 
             def fault_on_other_part(n):
                 if n > 3:
@@ -423,7 +441,7 @@ def t_ready_only_with_every_verdict_and_no_fault():
                 return answer
 
             fj = FakeJudge(fault_on_other_part)
-            with patch.object(WL, "PART_CROPS", count - 1), patch.object(WL, "_malformed_limit", return_value=2):
+            with patch.object(WL, "PART_CROPS", part_size), patch.object(WL, "_malformed_limit", return_value=2):
                 rec, _ = _judge(split, fj)
             check("a_fault_on_another_parts_crop_is_retried_then_could_not_look",
                   rec["state"] == WL.COULD_NOT_LOOK and not rec["faults"]
