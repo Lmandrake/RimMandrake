@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1605-5882b3cc",
+ "record_path": "conversations/2026-10-24-1605-5882b3cc.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:33:11-0800",
+   "seconds": 51.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9274c0145e498bfbd1d09a5b85097e6fca9aa8cecac7d0ca7be4a97a2bb6efd1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks spike trap code review\",\n  \"Per-stake mesh and water fade\",\n  \"Excavation walls layer review\",\n  \"Offline spike draw self-tests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single turn is an automated independent code-reviewer brief requesting JSON-only output.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm reviewing the spike draw code and the wall layer it reads from; the review is done, and here is the result:\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Opaque liquids (tar, oil, blood: seeThrough 0, which the wall layer treats as hiding everything below) still show the stakes at 0.25 alpha at 0.5 m, because SubmergedAlpha ignores the liquid's look. A design call, not a crash.\",\n   \"line\": 47\n  }\n ],\n \"project_state\": \"The FlowWorks mod's new per-stake, water-fading spike trap renderer, excavation-wall integration, ThingDefs, and offline self-tests were complete and passed an automated full-file code review with zero significant findings and only minor notes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8ddaa606a495349ab21f3c307215a691f538cc8fd56780cfee3fba018fb174e3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks spike trap code review",
+   "Per-stake mesh and water fade",
+   "Excavation walls layer review",
+   "Offline spike draw self-tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single turn is an automated independent code-reviewer brief requesting JSON-only output.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm reviewing the spike draw code and the wall layer it reads from; the review is done, and here is the result:",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "Opaque liquids (tar, oil, blood: seeThrough 0, which the wall layer treats as hiding everything below) still show the stakes at 0.25 alpha at 0.5 m, because SubmergedAlpha ignores the liquid's look. A design call, not a crash.",
+    "line": 47
+   }
+  ],
+  "project_state": "The FlowWorks mod's new per-stake, water-fading spike trap renderer, excavation-wall integration, ThingDefs, and offline self-tests were complete and passed an automated full-file code review with zero significant findings and only minor notes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:33:11-0800",
+ "seconds": 51.1,
+ "state": "good"
+}

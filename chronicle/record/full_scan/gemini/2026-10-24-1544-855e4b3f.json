@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1544-855e4b3f",
+ "record_path": "conversations/2026-10-24-1544-855e4b3f.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:32:19-0800",
+   "seconds": 51.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "046ad075b0d3635e9d0c9359a37f4cb538da9c48c66c44bc1812a30917b21646",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Independent code review\",\n  \"FlowWorks offline art checks\",\n  \"Offline compositor and selftest\",\n  \"Pipe, sprinkler, and ladder checks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single programmatic code-reviewer brief instructing the agent to reply with ONLY JSON matching a fixed schema.\",\n  \"line\": 26\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Reply with ONLY JSON: {\\\"files\\\": {\\\"<path>\\\": {\\\"significant\\\": [{\\\"line\\\": N, \\\"what\\\": \\\"...\\\", \\\"fix\\\": \\\"...\\\"}], \\\"minor\\\": [\\\"...\\\"]}}}\",\n   \"line\": 26\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/Tools/fw_compositor.py\\\": {\\\"significant\\\": [], \\\"minor\\\": [\\\"The module docstring (line 20) lists only fw_scenes_pipejoins.py as a scene source. fw_scenes_sprinkler.py also builds Scenes that fw_offline_checks reads.\\\"\",\n   \"line\": 38\n  }\n ],\n \"project_state\": \"The FlowWorks mod's offline art verification scripts (pipe join, sprinkler, and portable ladder pixel checks, selftests, and offline compositor) had been implemented and passed an automated full-file code review with no significant issues found, only minor edge-case and documentation notes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3a144074f64e8202d0af624126a997707ce99b9180f8b6b4d97833a294272d03",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Independent code review",
+   "FlowWorks offline art checks",
+   "Offline compositor and selftest",
+   "Pipe, sprinkler, and ladder checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single programmatic code-reviewer brief instructing the agent to reply with ONLY JSON matching a fixed schema.",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Reply with ONLY JSON: {\"files\": {\"<path>\": {\"significant\": [{\"line\": N, \"what\": \"...\", \"fix\": \"...\"}], \"minor\": [\"...\"]}}}",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "\"/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/Tools/fw_compositor.py\": {\"significant\": [], \"minor\": [\"The module docstring (line 20) lists only fw_scenes_pipejoins.py as a scene source. fw_scenes_sprinkler.py also builds Scenes that fw_offline_checks reads.\"",
+    "line": 38
+   }
+  ],
+  "project_state": "The FlowWorks mod's offline art verification scripts (pipe join, sprinkler, and portable ladder pixel checks, selftests, and offline compositor) had been implemented and passed an automated full-file code review with no significant issues found, only minor edge-case and documentation notes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:32:19-0800",
+ "seconds": 51.4,
+ "state": "good"
+}

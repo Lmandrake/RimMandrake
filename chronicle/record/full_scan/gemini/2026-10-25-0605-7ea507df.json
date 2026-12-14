@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-25-0605-7ea507df",
+ "record_path": "conversations/2026-10-25-0605-7ea507df.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:39:25-0800",
+   "seconds": 76.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "04ef55773e0f6f4911c06c8c02b80f34e4cf26154c1f01f2923c448bbd58fcfc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"So let’s make shovels and shovel creatures. Kinda begs a new mod doesn’t it? Utility creatures. Creatures with commands like “dig this pit” or “cut that tree.” File that idea for v2 for now. It’s a good one.\", \"line\": 949},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Morning. Overnight, three of your design rulings became working features in the game, and the test noise dropped sharply. One helper is still running.\", \"line\": 859},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Are there any actual functionality pieces of FlowWorks to advance instead of just repair tests?\", \"line\": 322},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The live run is done (run results committed and pushed, `0863d732db27`). The drawbridge and the suspension islands work in the game, and the test pawns no longer get crushed.\", \"line\": 575}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight FlowWorks feature builds\",\n  \"Drawbridge, suspension bridges, and spikes\",\n  \"Gravel, crushed ice, and shovels design\",\n  \"Modcheck harness and roof-collapse fixes\",\n  \"Targeted and tiered testing pipeline\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I looked at your current live game. I took a screenshot. All those brown block are collapsed mountain overhead. That's because you carved out a mountain to clear out space for the tests, and the collapse likely crushed those people you are wondering about.\",\n  \"line\": 313\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Are there any actual functionality pieces of FlowWorks to advance instead of just repair tests?\", \"line\": 322},\n  {\"who\": \"agent\", \"text\": \"Morning. Overnight, three of your design rulings became working features in the game, and the test noise dropped sharply. One helper is still running.\", \"line\": 859},\n  {\"who\": \"user\", \"text\": \"So let’s make shovels and shovel creatures. Kinda begs a new mod doesn’t it? Utility creatures. Creatures with commands like “dig this pit” or “cut that tree.” File that idea for v2 for now. It’s a good one.\", \"line\": 949}\n ],\n \"project_state\": \"FlowWorks is in active feature expansion and live-testing stabilization—with one-drag drawbridges, suspension islands, gravel, and roof-safe test plots proven in-game and underwater building, crushed ice, armour-piercing spikes, and Stage A targeted testing newly built offline—while handing off for a BIOS reboot ahead of targeted live runs, shovels, and RIM-1/RIM-2 tracker cleanup.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f310f7ac84a2dca5391a7eb6b5bd892fde9d9659c53d0497019f7e30e743b3cd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "So let’s make shovels and shovel creatures. Kinda begs a new mod doesn’t it? Utility creatures. Creatures with commands like “dig this pit” or “cut that tree.” File that idea for v2 for now. It’s a good one.",
+    "line": 949
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Morning. Overnight, three of your design rulings became working features in the game, and the test noise dropped sharply. One helper is still running.",
+    "line": 859
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Are there any actual functionality pieces of FlowWorks to advance instead of just repair tests?",
+    "line": 322
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The live run is done (run results committed and pushed, `0863d732db27`). The drawbridge and the suspension islands work in the game, and the test pawns no longer get crushed.",
+    "line": 575
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 25,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight FlowWorks feature builds",
+   "Drawbridge, suspension bridges, and spikes",
+   "Gravel, crushed ice, and shovels design",
+   "Modcheck harness and roof-collapse fixes",
+   "Targeted and tiered testing pipeline"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I looked at your current live game. I took a screenshot. All those brown block are collapsed mountain overhead. That's because you carved out a mountain to clear out space for the tests, and the collapse likely crushed those people you are wondering about.",
+   "line": 313
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Are there any actual functionality pieces of FlowWorks to advance instead of just repair tests?",
+    "line": 322
+   },
+   {
+    "who": "agent",
+    "text": "Morning. Overnight, three of your design rulings became working features in the game, and the test noise dropped sharply. One helper is still running.",
+    "line": 859
+   },
+   {
+    "who": "user",
+    "text": "So let’s make shovels and shovel creatures. Kinda begs a new mod doesn’t it? Utility creatures. Creatures with commands like “dig this pit” or “cut that tree.” File that idea for v2 for now. It’s a good one.",
+    "line": 949
+   }
+  ],
+  "project_state": "FlowWorks is in active feature expansion and live-testing stabilization—with one-drag drawbridges, suspension islands, gravel, and roof-safe test plots proven in-game and underwater building, crushed ice, armour-piercing spikes, and Stage A targeted testing newly built offline—while handing off for a BIOS reboot ahead of targeted live runs, shovels, and RIM-1/RIM-2 tracker cleanup."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:39:25-0800",
+ "seconds": 76.5,
+ "state": "good"
+}

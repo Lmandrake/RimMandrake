@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1436-00a85f65",
+ "record_path": "conversations/2026-10-24-1436-00a85f65.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:26:37-0800",
+   "seconds": 53.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "816e166e60ad7d2d9e2cf74d87080a4def1ecca4e8153c1200c9fc9a0b7caabe",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks sprinkler art code review\",\n    \"offline art checks and selftests\",\n    \"sprinkler head drawOffset C# parity\",\n    \"squat_heads PNG verification\",\n    \"XML drawOffset parsing bug\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Single automated code-review prompt starting 'You are an independent code reviewer.' and requiring JSON-only output.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these four Python files and report\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading done; now running the selftest and checking whether the installed PNGs actually match `squat_heads.py` output.\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"HEAD_TOL = 0.12 barely separates good art from bad. On the installed squat heads Industrial and Modern pass at 0.111 and Futuristic at 0.095. The tall Scrapper head, which the owner rejected, fails at only 0.146.\",\n      \"line\": 48\n    }\n  ],\n  \"project_state\": \"FlowWorks had installed squat sprinkler head textures matching squat_heads.py byte for byte alongside offline art-check and selftest scripts, and an automated code review uncovered five significant defects in how those checks parse XML drawOffsets and verify head alignment.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1e007d3c7060bad5dadbbf26db21f3d680a34a41d4ff481fb650e5b31e783b48",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks sprinkler art code review",
+   "offline art checks and selftests",
+   "sprinkler head drawOffset C# parity",
+   "squat_heads PNG verification",
+   "XML drawOffset parsing bug"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single automated code-review prompt starting 'You are an independent code reviewer.' and requiring JSON-only output.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these four Python files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading done; now running the selftest and checking whether the installed PNGs actually match `squat_heads.py` output.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "HEAD_TOL = 0.12 barely separates good art from bad. On the installed squat heads Industrial and Modern pass at 0.111 and Futuristic at 0.095. The tall Scrapper head, which the owner rejected, fails at only 0.146.",
+    "line": 48
+   }
+  ],
+  "project_state": "FlowWorks had installed squat sprinkler head textures matching squat_heads.py byte for byte alongside offline art-check and selftest scripts, and an automated code review uncovered five significant defects in how those checks parse XML drawOffsets and verify head alignment."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:26:37-0800",
+ "seconds": 53.2,
+ "state": "good"
+}

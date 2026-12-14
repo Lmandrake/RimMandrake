@@ -1,0 +1,88 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-29-0252-63fe030b",
+ "record_path": "conversations/2026-10-29-0252-63fe030b.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:05:03-0800",
+   "seconds": 15.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4c8f0ce1bc8248855ae537d41f81cad8a130d2f65798b7a7440a88593776fc74",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 100\n  },\n  \"topics\": [\"cleared empty session\"],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"_(ran /clear)_\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"_(ran /clear)_\", \"line\": 12}\n  ],\n  \"project_state\": \"The repository was on the main branch, and no project work took place because the session contains only a single /clear command with no agent replies or actions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 1,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1b4e0e346910fa444b94a2f94de22dc6ad471815560076d001fc0ccfc9e361bc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 100
+  },
+  "topics": [
+   "cleared empty session"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "_(ran /clear)_",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "_(ran /clear)_",
+    "line": 12
+   }
+  ],
+  "project_state": "The repository was on the main branch, and no project work took place because the session contains only a single /clear command with no agent replies or actions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 1,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:05:03-0800",
+ "seconds": 15.8,
+ "state": "good"
+}

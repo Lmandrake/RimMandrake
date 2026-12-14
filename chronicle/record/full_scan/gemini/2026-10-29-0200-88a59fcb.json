@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-29-0200-88a59fcb",
+ "record_path": "conversations/2026-10-29-0200-88a59fcb.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:04:48-0800",
+   "seconds": 85.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f45181be79d98642eb90cf856245614cb518287738896c0a1404339b4fa388e8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The Placard hook is fixed, FOUNDRY is back up on bash, and I closed six leftover tabs. The restart item is now closed (`d10802f8c6`).\", \"line\": 148},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Ok, so this mineral sheet reveals something terrible. Do you really think you have that many Baroque Biomes? I see RM_TheScald, RM_SeabedFloor_TheScald. I see RUT_Desert (labeled Jawa Desert).\", \"line\": 240},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The idle check couldn't find `powershell.exe` when running as a background service, so it never counted you as away. Now it finds it, and if the top item needs the game while you're present, FOUNDRY gets the next offline item instead. Tests pass, including a new one for this.\", \"line\": 340}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"v3 Conductor wake and restart cleanup\",\n  \"Placard hooks and Lodestar settings sync\",\n  \"Mineral sheet biome-name provenance audit\",\n  \"Dispatcher idle-probe bug fix\",\n  \"Hook removal and seat relaunch\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I an remote on a browser and cannot remove things, you should clean up spare items.\",\n  \"line\": 132\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Ok, so this mineral sheet reveals something terrible. Do you really think you have that many Baroque Biomes? I see RM_TheScald, RM_SeabedFloor_TheScald. I see RUT_Desert (labeled Jawa Desert).\", \"line\": 240},\n  {\"who\": \"user\", \"text\": \"Please don't start more work. Instead finish yours\", \"line\": 306},\n  {\"who\": \"agent\", \"text\": \"The Placard hook is fixed, FOUNDRY is back up on bash, and I closed six leftover tabs. The restart item is now closed (`d10802f8c6`).\", \"line\": 148}\n ],\n \"project_state\": \"The RimFlow v3 multi-agent pipeline was paused mid-trial for a public push after fixing shell, Placard-hook, messaging-hook, and Dispatcher idle-probe issues, while a biome-name provenance audit uncovered 11 erroneous columns in the mineral tuning sheet needing owner triage and nine repair tickets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1b1c03b86f938c7ab0294b8006494619aba3b1f8933369b560c404d5d688e823",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The Placard hook is fixed, FOUNDRY is back up on bash, and I closed six leftover tabs. The restart item is now closed (`d10802f8c6`).",
+    "line": 148
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Ok, so this mineral sheet reveals something terrible. Do you really think you have that many Baroque Biomes? I see RM_TheScald, RM_SeabedFloor_TheScald. I see RUT_Desert (labeled Jawa Desert).",
+    "line": 240
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The idle check couldn't find `powershell.exe` when running as a background service, so it never counted you as away. Now it finds it, and if the top item needs the game while you're present, FOUNDRY gets the next offline item instead. Tests pass, including a new one for this.",
+    "line": 340
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "v3 Conductor wake and restart cleanup",
+   "Placard hooks and Lodestar settings sync",
+   "Mineral sheet biome-name provenance audit",
+   "Dispatcher idle-probe bug fix",
+   "Hook removal and seat relaunch"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I an remote on a browser and cannot remove things, you should clean up spare items.",
+   "line": 132
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Ok, so this mineral sheet reveals something terrible. Do you really think you have that many Baroque Biomes? I see RM_TheScald, RM_SeabedFloor_TheScald. I see RUT_Desert (labeled Jawa Desert).",
+    "line": 240
+   },
+   {
+    "who": "user",
+    "text": "Please don't start more work. Instead finish yours",
+    "line": 306
+   },
+   {
+    "who": "agent",
+    "text": "The Placard hook is fixed, FOUNDRY is back up on bash, and I closed six leftover tabs. The restart item is now closed (`d10802f8c6`).",
+    "line": 148
+   }
+  ],
+  "project_state": "The RimFlow v3 multi-agent pipeline was paused mid-trial for a public push after fixing shell, Placard-hook, messaging-hook, and Dispatcher idle-probe issues, while a biome-name provenance audit uncovered 11 erroneous columns in the mineral tuning sheet needing owner triage and nine repair tickets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:04:48-0800",
+ "seconds": 85.1,
+ "state": "good"
+}

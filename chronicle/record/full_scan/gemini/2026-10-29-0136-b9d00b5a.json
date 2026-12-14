@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-29-0136-b9d00b5a",
+ "record_path": "conversations/2026-10-29-0136-b9d00b5a.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:03:22-0800",
+   "seconds": 64.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "006d375b1716f888d8afdb997b99bf2cb1a3b292fac1c47012cd7bf54ec11861",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"**Spec, not built:** `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\RimStarWars\\\\species_signature_mechanics_spec.md` covers Bothan fur, Kel Dor harm when unmasked, and Defel true invisibility, glare and loss with age. Each has a Mod Settings toggle.\",\n   \"line\": 153\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.\",\n   \"line\": 166\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **State to check:** The `block` command printed `block BIOME_LANDMARK_REFINEMENT_1 -> ready`, so the item may still show as ready. I did not re-check its state.\",\n   \"line\": 116\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Tests:** The two new selftests and three existing ones passed 5/5. Nothing was deployed or tried in game. Results are in `D:\\\\ClaudeWork\\\\rimmandrake\\\\foundry\\\\XCC1_selftests.txt`.\",\n   \"line\": 172\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"rimflow queue triage and reconciliation\",\n  \"artpipe foreign copy audit closure\",\n  \"Star Wars xenotype XML gene mechanics\",\n  \"species signature mechanics C# spec\",\n  \"offline xenotype selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Line 12 is an automated wake prompt stating 'nobody typed this', and all five remaining Lukas turns are automated <task-notification> messages.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"`ARTPIPE_FOREIGN_COPY_AUDIT_111_DONE_JOBS` is closed at `8cea1c2d5f`, the commit that added the guard. The close and the item's move to `items/closed/` are published as `e0ec2e6051ee`.\",\n   \"line\": 64\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I reconciled `FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET` as complete and released its lease. I didn't build anything or enable anything.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.\",\n   \"line\": 166\n  }\n ],\n \"project_state\": \"The project was running an automated multi-agent RimFlow queue on main where FOUNDRY closed the artpipe foreign-copy audit, triaged owner-gated pipeline and biome tickets, and pushed three of four Star Wars xenotype XML gene mechanics with passing offline selftests while leaving Bothan C# mechanics and several owner decisions pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1cb36859feab1bcd789277670eb5d1a53ff86e3bbf771f94c59dec0cc4871cc0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "**Spec, not built:** `D:\\Luke\\dev\\RimMandrake\\design\\RimStarWars\\species_signature_mechanics_spec.md` covers Bothan fur, Kel Dor harm when unmasked, and Defel true invisibility, glare and loss with age. Each has a Mod Settings toggle.",
+    "line": 153
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.",
+    "line": 166
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **State to check:** The `block` command printed `block BIOME_LANDMARK_REFINEMENT_1 -> ready`, so the item may still show as ready. I did not re-check its state.",
+    "line": 116
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Tests:** The two new selftests and three existing ones passed 5/5. Nothing was deployed or tried in game. Results are in `D:\\ClaudeWork\\rimmandrake\\foundry\\XCC1_selftests.txt`.",
+    "line": 172
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 10,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "rimflow queue triage and reconciliation",
+   "artpipe foreign copy audit closure",
+   "Star Wars xenotype XML gene mechanics",
+   "species signature mechanics C# spec",
+   "offline xenotype selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Line 12 is an automated wake prompt stating 'nobody typed this', and all five remaining Lukas turns are automated <task-notification> messages.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`ARTPIPE_FOREIGN_COPY_AUDIT_111_DONE_JOBS` is closed at `8cea1c2d5f`, the commit that added the guard. The close and the item's move to `items/closed/` are published as `e0ec2e6051ee`.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "I reconciled `FOUNDRY_CONTEXT_BUILD_FRESH_PER_TICKET` as complete and released its lease. I didn't build anything or enable anything.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "Three of the four mechanics on `XENOTYPE_CANON_CORRECTION_1` are built and pushed in `9172fc72ae`. Bothan mood fur is only a spec. The item is not marked implemented. I released its lease and published the ledger shard as `26393dbeb57c`.",
+    "line": 166
+   }
+  ],
+  "project_state": "The project was running an automated multi-agent RimFlow queue on main where FOUNDRY closed the artpipe foreign-copy audit, triaged owner-gated pipeline and biome tickets, and pushed three of four Star Wars xenotype XML gene mechanics with passing offline selftests while leaving Bothan C# mechanics and several owner decisions pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:03:22-0800",
+ "seconds": 64.8,
+ "state": "good"
+}

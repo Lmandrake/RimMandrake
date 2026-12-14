@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-24-1747-e01cadf1",
+ "record_path": "conversations/2026-10-24-1747-e01cadf1.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:04:55-0800",
+   "seconds": 899.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "b7dee4c7fc786a48ed0737b856ff8945e689dbee16e3329f57726ae30741e34a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"If the reference image (flat) has no wood or is blank, f is None and f[1]/f[3] raise TypeError instead of returning (False, detail).\",\n      \"line\": 47\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.\",\n      \"line\": 52\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ladder artwork code review\",\n    \"Pale wood retexturing\",\n    \"Offline pixel checks\",\n    \"Art regression selftests\",\n    \"Before and after composites\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole incoming turn is a structured reviewer launch brief with file paths, context, and a required JSON response.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Owner ruling: the rail ladder keeps its approved v5 perspectives/geometry and only takes the ground ladder's pale wood colour.\",\n      \"line\": 26\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.\",\n      \"line\": 52\n    }\n  ],\n  \"project_state\": \"Ladder artwork updates and their offline checks were undergoing review, with passing selftests, no findings classified as significant, and several minor robustness and documentation issues reported.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5b65e1b04f85fc18c07337edb7bfa4c8c2aee3a14c721e2c9eb3ec9963083f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "If the reference image (flat) has no wood or is blank, f is None and f[1]/f[3] raise TypeError instead of returning (False, detail).",
+    "line": 47
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.",
+    "line": 52
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ladder artwork code review",
+   "Pale wood retexturing",
+   "Offline pixel checks",
+   "Art regression selftests",
+   "Before and after composites"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole incoming turn is a structured reviewer launch brief with file paths, context, and a required JSON response.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Owner ruling: the rail ladder keeps its approved v5 perspectives/geometry and only takes the ground ladder's pale wood colour.",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.",
+    "line": 52
+   }
+  ],
+  "project_state": "Ladder artwork updates and their offline checks were undergoing review, with passing selftests, no findings classified as significant, and several minor robustness and documentation issues reported."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:04:55-0800",
+ "seconds": 899.9,
+ "state": "good"
+}

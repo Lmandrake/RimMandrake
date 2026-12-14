@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1725-2b6db0d0",
+ "record_path": "conversations/2026-10-24-1725-2b6db0d0.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:35:48-0800",
+   "seconds": 108.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "84509bd36e3420b22b081c86ced19fd1d88f9a88c88156594791368e9b23f09e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"It seems like when players dig, they should produce soil or gravel objects (depending on the ground they're removing). And then these can be used to \\\"put back\\\" what is desired. Digging through rock should be much harder than soil, and also be much safer to \\\"put back.\\\"\",\n   \"line\": 1327\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"All six FlowWorks modcheck checks that failed every run are now fixed offline and committed (`cfa085dba6`). The 7 affected selftests pass. The helper also confirmed that three of the new test probes really fail when the code is broken.\",\n   \"line\": 1814\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Stay a light orchestrator. What's up with the >1hour geometry python? How does that end?\",\n   \"line\": 398\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"A full deploy plan now takes **117.5 s, down from 250.0 s** (MEASURED, one dry run each on this machine), and its output is byte-for-byte identical.\",\n   \"line\": 1022\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 25,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks hose and liquid fixes\",\n  \"Art redraws and bridge design\",\n  \"Deploy speed audit and live modcheck\",\n  \"RimFlow standalone documentation\",\n  \"Token limits and SteveDesktop planning\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"wake bench and fully commit and push your clone, check the disk, then continue with up to three sub agents.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I note a nearly 3 hour agent messing with the hose math. Are we good there? Did I cause this by saying use Python to do geometric bugfinding for hose pathing or anything?\",\n   \"line\": 728\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"We're good, in that it's doing real work, and partly yes. Your rule to solve geometry offline in Python and sweep the whole space before touching C# set the method. The extra time went into proving the search had found every answer, and that's where it tipped into over-rigor.\",\n   \"line\": 736\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"At this time, please start using CODEX consultations more aggressively on heavy items that will burn lots of tokens, if possible. Keep track of these attempts to see if it's actually helping. this is a new mode we're defining: low token availability mode, or ALMOST_OUT mode.\",\n   \"line\": 1866\n  }\n ],\n \"project_state\": \"FlowWorks and the surrounding mod suite are in heavy active polish with major hose, liquid-core, gate, ladder, art, and deploy-speed wins landed, while live modcheck stability remains red and severe token depletion has pushed the project into single-helper ALMOST_OUT mode alongside planning a second test machine.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "48ac7b04094f002172ba4b7003fb8fb8634659ff377868db795548d97ebfc3f1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "It seems like when players dig, they should produce soil or gravel objects (depending on the ground they're removing). And then these can be used to \"put back\" what is desired. Digging through rock should be much harder than soil, and also be much safer to \"put back.\"",
+    "line": 1327
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All six FlowWorks modcheck checks that failed every run are now fixed offline and committed (`cfa085dba6`). The 7 affected selftests pass. The helper also confirmed that three of the new test probes really fail when the code is broken.",
+    "line": 1814
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Stay a light orchestrator. What's up with the >1hour geometry python? How does that end?",
+    "line": 398
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "A full deploy plan now takes **117.5 s, down from 250.0 s** (MEASURED, one dry run each on this machine), and its output is byte-for-byte identical.",
+    "line": 1022
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 25,
+   "pipeline": 25,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks hose and liquid fixes",
+   "Art redraws and bridge design",
+   "Deploy speed audit and live modcheck",
+   "RimFlow standalone documentation",
+   "Token limits and SteveDesktop planning"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "wake bench and fully commit and push your clone, check the disk, then continue with up to three sub agents.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I note a nearly 3 hour agent messing with the hose math. Are we good there? Did I cause this by saying use Python to do geometric bugfinding for hose pathing or anything?",
+    "line": 728
+   },
+   {
+    "who": "agent",
+    "text": "We're good, in that it's doing real work, and partly yes. Your rule to solve geometry offline in Python and sweep the whole space before touching C# set the method. The extra time went into proving the search had found every answer, and that's where it tipped into over-rigor.",
+    "line": 736
+   },
+   {
+    "who": "user",
+    "text": "At this time, please start using CODEX consultations more aggressively on heavy items that will burn lots of tokens, if possible. Keep track of these attempts to see if it's actually helping. this is a new mode we're defining: low token availability mode, or ALMOST_OUT mode.",
+    "line": 1866
+   }
+  ],
+  "project_state": "FlowWorks and the surrounding mod suite are in heavy active polish with major hose, liquid-core, gate, ladder, art, and deploy-speed wins landed, while live modcheck stability remains red and severe token depletion has pushed the project into single-helper ALMOST_OUT mode alongside planning a second test machine."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:35:48-0800",
+ "seconds": 108.3,
+ "state": "good"
+}

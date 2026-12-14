@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1813-0d418876",
+ "record_path": "conversations/2026-10-24-1813-0d418876.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:38:00-0800",
+   "seconds": 37.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "095796c99176c697e35e6cdf3d434df0d2600a55ed7f05ac8c7b4b8a63d16827",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I ran spikes() and it produced 0 FAIL; every can-fail fires.\", \"line\": 48}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"independent code review round s5\",\n  \"FlowWorks spike stakes atlas generation\",\n  \"offline pit spike render verification\",\n  \"sliver mask and approval checks\",\n  \"C# and Python parity selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"This is round s5. Round s4 found: the 4 px sliver mask hid real stake pixels; approved UV/window zip order unchecked; check_pit does not draw every stake; sprite pixels not pinned; atlas doc claimed no dark fringe; dirty_boxes doc said 'stake' for component; selftest self-referential.\",\n   \"line\": 21\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I checked the s4 fixes and they hold. Each box takes its sprite window unchanged except that the foreign pixels' alpha is cleared.\",\n   \"line\": 48\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I ran spikes() and it produced 0 FAIL; every can-fail fires.\",\n   \"line\": 48\n  }\n ],\n \"project_state\": \"The FlowWorks mod's pit-spike atlas generator, offline render checks, and C# parity tests passed independent code review round s5 with zero significant findings and all selftests and can-fails passing against the owner-approved commit 4f12810a3e render.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "745c17851f81eedd5ddf3b520dba1318edd7b431168eeb3358b6aaf29b472dc8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I ran spikes() and it produced 0 FAIL; every can-fail fires.",
+    "line": 48
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "independent code review round s5",
+   "FlowWorks spike stakes atlas generation",
+   "offline pit spike render verification",
+   "sliver mask and approval checks",
+   "C# and Python parity selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is round s5. Round s4 found: the 4 px sliver mask hid real stake pixels; approved UV/window zip order unchecked; check_pit does not draw every stake; sprite pixels not pinned; atlas doc claimed no dark fringe; dirty_boxes doc said 'stake' for component; selftest self-referential.",
+    "line": 21
+   },
+   {
+    "who": "agent",
+    "text": "I checked the s4 fixes and they hold. Each box takes its sprite window unchanged except that the foreign pixels' alpha is cleared.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "I ran spikes() and it produced 0 FAIL; every can-fail fires.",
+    "line": 48
+   }
+  ],
+  "project_state": "The FlowWorks mod's pit-spike atlas generator, offline render checks, and C# parity tests passed independent code review round s5 with zero significant findings and all selftests and can-fails passing against the owner-approved commit 4f12810a3e render."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:38:00-0800",
+ "seconds": 37.0,
+ "state": "good"
+}

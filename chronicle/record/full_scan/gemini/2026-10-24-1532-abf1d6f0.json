@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1532-abf1d6f0",
+ "record_path": "conversations/2026-10-24-1532-abf1d6f0.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:30:48-0800",
+   "seconds": 51.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f59c5a0e3e629c7a305585170bd4430f97d72ccc541a25feb0ca50ba08b22e92",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks offline art checks review\",\n  \"Offline compositor and selftest audit\",\n  \"Portable ladder foot check mismatch\",\n  \"Pipe join and sprinkler pixel checks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated code-review launch brief: \\\"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Selftest passes (`ALL OK`); I traced the checks against the scene builders. Here is the JSON.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ladder_north_not_compressed docstring calls foot rows 240..330 'the face; a full face's foot is row 256', and the module doc (line 29) says 'foot on the face'. But the installed north's foot measures row 306, 50 px below the face foot and out on the pit floor.\",\n   \"line\": 46\n  }\n ],\n \"project_state\": \"FlowWorks has an offline art compositor, pixel-check suite (covering pipe joins, sprinklers, and portable ladders), and a passing selftest undergoing an automated full-file code review, which flagged one significant docstring-versus-measurement mismatch on the north ladder check along with several minor issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5a5790a7b6550896f83d52c6a1b4758ff40542392e6773d8ec144911f5cf0524",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks offline art checks review",
+   "Offline compositor and selftest audit",
+   "Portable ladder foot check mismatch",
+   "Pipe join and sprinkler pixel checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated code-review launch brief: \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Selftest passes (`ALL OK`); I traced the checks against the scene builders. Here is the JSON.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "The ladder_north_not_compressed docstring calls foot rows 240..330 'the face; a full face's foot is row 256', and the module doc (line 29) says 'foot on the face'. But the installed north's foot measures row 306, 50 px below the face foot and out on the pit floor.",
+    "line": 46
+   }
+  ],
+  "project_state": "FlowWorks has an offline art compositor, pixel-check suite (covering pipe joins, sprinklers, and portable ladders), and a passing selftest undergoing an automated full-file code review, which flagged one significant docstring-versus-measurement mismatch on the north ladder check along with several minor issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:30:48-0800",
+ "seconds": 51.3,
+ "state": "good"
+}

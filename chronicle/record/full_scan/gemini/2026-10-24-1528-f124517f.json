@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1528-f124517f",
+ "record_path": "conversations/2026-10-24-1528-f124517f.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:30:04-0800",
+   "seconds": 48.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "869bd6cb4bf58cbe4bd94d211e446c50dcab28d5ce0628e7f1323649b0bb5dad",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks offline art check review\",\n    \"vacuous riser rim check bug\",\n    \"Python emulation versus C# parity\",\n    \"compositor docstring sign inversion\",\n    \"portable ladder and sprinkler checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Single-turn programmatic review brief starting 'You are an independent code reviewer. Do a FULL-FILE review' and requiring JSON-only output.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Reply with ONLY JSON: {\\\"files\\\": {\\\"<path>\\\": {\\\"significant\\\": [{\\\"line\\\": N, \\\"what\\\": \\\"...\\\", \\\"fix\\\": \\\"...\\\"}], \\\"minor\\\": [\\\"...\\\"]}}}\",\n      \"line\": 26\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Nothing reads LiquidJoinRule.TravelsWest or its call site in the C# StripQuads/RiserBend, and the review's rim flip was a C# bug. If the C# stops calling TravelsWest, or inverts it, this check and its selftest still pass.\",\n      \"line\": 39\n    }\n  ],\n  \"project_state\": \"FlowWorks has an offline Python art-checking and compositing suite for pipe joins, sprinklers, and portable ladders undergoing automated code review, which uncovered vacuous checks decoupled from the shipped C# code and an inverted rim-mapping docstring.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b299cc30bd02748f668736515e419cfe04effd030fd96d866c0ae53e8d6e8348",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks offline art check review",
+   "vacuous riser rim check bug",
+   "Python emulation versus C# parity",
+   "compositor docstring sign inversion",
+   "portable ladder and sprinkler checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single-turn programmatic review brief starting 'You are an independent code reviewer. Do a FULL-FILE review' and requiring JSON-only output.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Reply with ONLY JSON: {\"files\": {\"<path>\": {\"significant\": [{\"line\": N, \"what\": \"...\", \"fix\": \"...\"}], \"minor\": [\"...\"]}}}",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "Nothing reads LiquidJoinRule.TravelsWest or its call site in the C# StripQuads/RiserBend, and the review's rim flip was a C# bug. If the C# stops calling TravelsWest, or inverts it, this check and its selftest still pass.",
+    "line": 39
+   }
+  ],
+  "project_state": "FlowWorks has an offline Python art-checking and compositing suite for pipe joins, sprinklers, and portable ladders undergoing automated code review, which uncovered vacuous checks decoupled from the shipped C# code and an inverted rim-mapping docstring."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:30:04-0800",
+ "seconds": 48.6,
+ "state": "good"
+}

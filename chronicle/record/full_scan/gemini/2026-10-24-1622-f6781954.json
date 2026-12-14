@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1622-f6781954",
+ "record_path": "conversations/2026-10-24-1622-f6781954.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:34:00-0800",
+   "seconds": 48.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2f68e095543f4c97f0154eb041657efb57e7bc1bc64844ea4162250eccf27a42",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks spike art code review\",\n  \"stake bounding box foreign pixels\",\n  \"offline art selftest checks\",\n  \"RM_SpikeDrawMath Python mirror parity\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated code-reviewer launch prompt requesting ONLY JSON output, with no human-typed turns.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking whether the cut stake boxes take in fragments of neighbouring stakes, then I'll write up the review.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The box is not limited to the stake's own component, so opaque pixels from neighbouring stakes inside the rectangle get drawn too. I measured this on the shipped PNGs: 13 of the 48 library stakes have foreign opaque pixels in their box (a: 2, b: 8, c: 3).\",\n   \"line\": 47\n  }\n ],\n \"project_state\": \"The FlowWorks mod's spike art-cutting scripts, offline scene mirror, and art selftests are implemented on main and undergoing automated code review, which found foreign neighbouring-stake pixels inside 13 of 48 shipped stake bounding boxes in stakes.py alongside minor parity and test-coverage gaps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b8883158c85f4591e9095b0cf49cac93323f5af5369a7a856f894bc61acf65c5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks spike art code review",
+   "stake bounding box foreign pixels",
+   "offline art selftest checks",
+   "RM_SpikeDrawMath Python mirror parity"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated code-reviewer launch prompt requesting ONLY JSON output, with no human-typed turns.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking whether the cut stake boxes take in fragments of neighbouring stakes, then I'll write up the review.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "The box is not limited to the stake's own component, so opaque pixels from neighbouring stakes inside the rectangle get drawn too. I measured this on the shipped PNGs: 13 of the 48 library stakes have foreign opaque pixels in their box (a: 2, b: 8, c: 3).",
+    "line": 47
+   }
+  ],
+  "project_state": "The FlowWorks mod's spike art-cutting scripts, offline scene mirror, and art selftests are implemented on main and undergoing automated code review, which found foreign neighbouring-stake pixels inside 13 of 48 shipped stake bounding boxes in stakes.py alongside minor parity and test-coverage gaps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:34:00-0800",
+ "seconds": 48.1,
+ "state": "good"
+}

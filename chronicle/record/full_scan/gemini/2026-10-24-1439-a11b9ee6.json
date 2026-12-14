@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1439-a11b9ee6",
+ "record_path": "conversations/2026-10-24-1439-a11b9ee6.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:27:25-0800",
+   "seconds": 51.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2bb5c1c1b03c8bfb09819ab85f42f85ad927f1275cebc622c838b6377e70f386",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks sprinkler art code review\",\n  \"offline pixel check bugs\",\n  \"sprinkler head centroid check flaws\",\n  \"selftest missing failure cases\",\n  \"C# pipe seat math parity\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Programmatic single-turn reviewer prompt requiring strict JSON output: 'Reply with ONLY JSON: {\\\"files\\\": ...}'\",\n  \"line\": 26\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these four Python files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"head_centroid_on_axis passes when there is nothing to check. If no head is drawn, or the head texture is fully transparent, w.sum() is 0, so cx and cz become NaN.\",\n   \"line\": 45\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"In C# (Building_RM_SprinklerHead.cs:40) Seat() takes the PIPE's look, while the head's art and style come from its own style, so a Scrapper head on an Industrial elbow is a real in-game case (elbow seat 0.276, not 0.207).\",\n   \"line\": 55\n  }\n ],\n \"project_state\": \"FlowWorks has squat sprinkler head art and an offline Python scene/pixel-check selftest suite mirroring C# pipe-seat math, which an automated full-file code review found to have significant flaws including vacuous passes, lopsided centroid tolerances, and untested mixed pipe/head look pairs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3610ce8a487c2ad53014c5fe4cec61d92c41b20a5bf4cbd94eea086da62cbfee",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks sprinkler art code review",
+   "offline pixel check bugs",
+   "sprinkler head centroid check flaws",
+   "selftest missing failure cases",
+   "C# pipe seat math parity"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Programmatic single-turn reviewer prompt requiring strict JSON output: 'Reply with ONLY JSON: {\"files\": ...}'",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these four Python files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "head_centroid_on_axis passes when there is nothing to check. If no head is drawn, or the head texture is fully transparent, w.sum() is 0, so cx and cz become NaN.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "In C# (Building_RM_SprinklerHead.cs:40) Seat() takes the PIPE's look, while the head's art and style come from its own style, so a Scrapper head on an Industrial elbow is a real in-game case (elbow seat 0.276, not 0.207).",
+    "line": 55
+   }
+  ],
+  "project_state": "FlowWorks has squat sprinkler head art and an offline Python scene/pixel-check selftest suite mirroring C# pipe-seat math, which an automated full-file code review found to have significant flaws including vacuous passes, lopsided centroid tolerances, and untested mixed pipe/head look pairs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:27:25-0800",
+ "seconds": 51.6,
+ "state": "good"
+}

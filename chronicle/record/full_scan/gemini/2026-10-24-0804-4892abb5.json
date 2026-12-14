@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-0804-4892abb5",
+ "record_path": "conversations/2026-10-24-0804-4892abb5.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:24:48-0800",
+   "seconds": 66.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a6b5a4465032021a89a617e6ca89bf8a28a99ff8a4f771ee922eaa73ad73aee2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"You can explore these geometric requirements without the game being up. Write python to explore these arrantements rather than slowly waste time during the game, solve the problem completely, then implement, ok?\",\n   \"line\": 211\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"All seven pit and water defects from your review are fixed in code and pushed. None has been seen in the game yet, so I've started a live helper to deploy them and check each one.\",\n   \"line\": 743\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Scan RimPulse. It seems like it might have outdated information again even after a Refresh button push. Frustrating!\",\n   \"line\": 1242\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Your \\\"shorten the lead-out\\\" rule for short hoses is in: the hose-curve check went from 39 to 47 of 59 test layouts passing (measured), and all 942 FlowWorks self-tests pass.\",\n   \"line\": 845\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 20,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks hose curve geometry and sweeps\",\n  \"In-game review and pit water fixes\",\n  \"FlowWorks pipe, ladder, and spike art\",\n  \"RimPulse stale-row audit and fixes\",\n  \"Git health, disk cleanup, and handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at keyboard and available for any review\",\n  \"line\": 393\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"wake bench. You have bridge. Advance flowworks at any cost. Up to three subagents available. Ensure git is healthy and disk is cleaned.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"From now on, every defect you find gets a permanent test that fails on the old behaviour and passes on the fix. I've written that into the debug process (`D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\RimMandrake\\\\debug_process.md`) with your words. Your review record from today is the first worked set.\",\n   \"line\": 777\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Sheet Ladder portable. I really like what this sheet did. Do this. Not the yellower wood option. That's depricated. The paler ladder is much better and is thick enough.\",\n   \"line\": 1554\n  }\n ],\n \"project_state\": \"FlowWorks is in active pre-play polishing and testing—with hose curves at 47/59, six of seven pit/water fixes verified live, major pipe, ladder, and spike art updates landed, RimPulse fixed, and git healthy—while full modcheck still stalls at tick 1, hose collision/coupling gaps remain, and an art, gate, bridge, and GPT-review backlog is queued for the next session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ce105bdcd9c6f102ea10d9a5e3900cbfcd8f591e0306679916a441c9c40c637c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "You can explore these geometric requirements without the game being up. Write python to explore these arrantements rather than slowly waste time during the game, solve the problem completely, then implement, ok?",
+    "line": 211
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All seven pit and water defects from your review are fixed in code and pushed. None has been seen in the game yet, so I've started a live helper to deploy them and check each one.",
+    "line": 743
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Scan RimPulse. It seems like it might have outdated information again even after a Refresh button push. Frustrating!",
+    "line": 1242
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Your \"shorten the lead-out\" rule for short hoses is in: the hose-curve check went from 39 to 47 of 59 test layouts passing (measured), and all 942 FlowWorks self-tests pass.",
+    "line": 845
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 30,
+   "pipeline": 20,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks hose curve geometry and sweeps",
+   "In-game review and pit water fixes",
+   "FlowWorks pipe, ladder, and spike art",
+   "RimPulse stale-row audit and fixes",
+   "Git health, disk cleanup, and handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at keyboard and available for any review",
+   "line": 393
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "wake bench. You have bridge. Advance flowworks at any cost. Up to three subagents available. Ensure git is healthy and disk is cleaned.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "From now on, every defect you find gets a permanent test that fails on the old behaviour and passes on the fix. I've written that into the debug process (`D:\\Luke\\dev\\RimMandrake\\design\\RimMandrake\\debug_process.md`) with your words. Your review record from today is the first worked set.",
+    "line": 777
+   },
+   {
+    "who": "user",
+    "text": "Sheet Ladder portable. I really like what this sheet did. Do this. Not the yellower wood option. That's depricated. The paler ladder is much better and is thick enough.",
+    "line": 1554
+   }
+  ],
+  "project_state": "FlowWorks is in active pre-play polishing and testing—with hose curves at 47/59, six of seven pit/water fixes verified live, major pipe, ladder, and spike art updates landed, RimPulse fixed, and git healthy—while full modcheck still stalls at tick 1, hose collision/coupling gaps remain, and an art, gate, bridge, and GPT-review backlog is queued for the next session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:24:48-0800",
+ "seconds": 66.1,
+ "state": "good"
+}

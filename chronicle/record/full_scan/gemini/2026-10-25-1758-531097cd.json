@@ -1,0 +1,92 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-25-1758-531097cd",
+ "record_path": "conversations/2026-10-25-1758-531097cd.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:40:11-0800",
+   "seconds": 52.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3f965d033a84072de7782ee2047a0247426ae6c10bb610481f6432bd3d807263",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- `Agent — Fix enact partial-plan conflict`\", \"line\": 21},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Foundry wake and subagent authorization\",\n  \"Rimflow queue check and release\",\n  \"Enact partial-plan conflict fix\",\n  \"Modcheck raids-kill-run site fix\",\n  \"Re-judging foreign-copy audit renders\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Wake foundry. You now have authorization for up to four subagents. Full belt mode.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Wake foundry. You now have authorization for up to four subagents. Full belt mode.\",\n   \"line\": 12\n  }\n ],\n \"project_state\": \"On branch main, the foundry pipeline seat was woken in full-belt mode with authorization for up to four subagents, releasing a standing code-review loop item from the rimflow queue and dispatching parallel agents to fix enact and modcheck issues and re-judge foreign-copy audit renders.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b7436ae49cf17a9a0df4aff85e3c733198ed528dfee3ee34fad8428e99070728",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- `Agent — Fix enact partial-plan conflict`",
+    "line": 21
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Foundry wake and subagent authorization",
+   "Rimflow queue check and release",
+   "Enact partial-plan conflict fix",
+   "Modcheck raids-kill-run site fix",
+   "Re-judging foreign-copy audit renders"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake foundry. You now have authorization for up to four subagents. Full belt mode.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wake foundry. You now have authorization for up to four subagents. Full belt mode.",
+    "line": 12
+   }
+  ],
+  "project_state": "On branch main, the foundry pipeline seat was woken in full-belt mode with authorization for up to four subagents, releasing a standing code-review loop item from the rimflow queue and dispatching parallel agents to fix enact and modcheck issues and re-judge foreign-copy audit renders."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:40:11-0800",
+ "seconds": 52.6,
+ "state": "good"
+}

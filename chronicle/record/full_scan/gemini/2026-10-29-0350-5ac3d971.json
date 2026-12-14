@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-29-0350-5ac3d971",
+ "record_path": "conversations/2026-10-29-0350-5ac3d971.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:09:19-0800",
+   "seconds": 203.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "52e3e1aedb1def2a34a71e642ce9ff0d5afa8fc9706401edf641be704f31bdc1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"I taught it instead as \\\"well practice\\\": living on light that is lent for a week. The sheet asks him whether that replacement is right.\", \"line\": 1979},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Every ARENA item the harness spec lists has now had at least one fix round, an independent test round and a blind GPT round. All code is DIRTY awaiting code review.\", \"line\": 5737},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"The droid dig rerun for `DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL` came back INVALID CANARY a third time. Resuming the lane did not fix it, and the cause is still unknown.\", \"line\": 2952},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Chain of fixes:** it took a pawn-vanishing driver bug, a stale companion DLL and a too-short driver wait to get a clean measurement. All three are fixed and published.\", \"line\": 3544}\n },\n \"work_kind\": {\"design_and_inspiration\": 2, \"coding_and_implementation\": 9, \"testing_and_debugging\": 30, \"pipeline\": 59, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Autonomous FOUNDRY queue execution\",\n  \"Arena architecture-trial harness build\",\n  \"FlowWorks and GSS live proofs\",\n  \"Gimme Some Slack C# fixes\",\n  \"Rimflow, testq, and SteveDesktop fixes\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"you may use up to four subagents to accelerate\", \"line\": 3829},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"you may use up to four subagents to accelerate\", \"line\": 3829},\n  {\"who\": \"agent\", \"text\": \"I closed the owner's game after they had come back to the machine. The idle check I told the agent to run said NOT TAKEABLE, but the agent chained it with `| head -1 &&` and the pipe's exit code let the close go ahead anyway.\", \"line\": 1738},\n  {\"who\": \"agent\", \"text\": \"Every ARENA item the harness spec lists has now had at least one fix round, an independent test round and a blind GPT round. All code is DIRTY awaiting code review.\", \"line\": 5737}\n ],\n \"project_state\": \"The RimMandrake mod suite and its automated rimflow/testq pipeline were actively clearing FlowWorks, Gimme Some Slack, Contagion, and Deep Dig fixes and live proofs while building and hardening steps 1 to 8 of 16 of the new Arena architecture-trial harness, with most new code still awaiting code review and several design and art items awaiting owner decisions at handoff.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4da1b75f1507d62275f5c6269038cffc9d4696bd8291bb54d53fd801956f076e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I taught it instead as \"well practice\": living on light that is lent for a week. The sheet asks him whether that replacement is right.",
+    "line": 1979
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Every ARENA item the harness spec lists has now had at least one fix round, an independent test round and a blind GPT round. All code is DIRTY awaiting code review.",
+    "line": 5737
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The droid dig rerun for `DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL` came back INVALID CANARY a third time. Resuming the lane did not fix it, and the cause is still unknown.",
+    "line": 2952
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Chain of fixes:** it took a pawn-vanishing driver bug, a stale companion DLL and a too-short driver wait to get a clean measurement. All three are fixed and published.",
+    "line": 3544
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 9,
+   "testing_and_debugging": 30,
+   "pipeline": 59,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Autonomous FOUNDRY queue execution",
+   "Arena architecture-trial harness build",
+   "FlowWorks and GSS live proofs",
+   "Gimme Some Slack C# fixes",
+   "Rimflow, testq, and SteveDesktop fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "you may use up to four subagents to accelerate",
+   "line": 3829
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "you may use up to four subagents to accelerate",
+    "line": 3829
+   },
+   {
+    "who": "agent",
+    "text": "I closed the owner's game after they had come back to the machine. The idle check I told the agent to run said NOT TAKEABLE, but the agent chained it with `| head -1 &&` and the pipe's exit code let the close go ahead anyway.",
+    "line": 1738
+   },
+   {
+    "who": "agent",
+    "text": "Every ARENA item the harness spec lists has now had at least one fix round, an independent test round and a blind GPT round. All code is DIRTY awaiting code review.",
+    "line": 5737
+   }
+  ],
+  "project_state": "The RimMandrake mod suite and its automated rimflow/testq pipeline were actively clearing FlowWorks, Gimme Some Slack, Contagion, and Deep Dig fixes and live proofs while building and hardening steps 1 to 8 of 16 of the new Arena architecture-trial harness, with most new code still awaiting code review and several design and art items awaiting owner decisions at handoff."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:09:19-0800",
+ "seconds": 203.5,
+ "state": "good"
+}

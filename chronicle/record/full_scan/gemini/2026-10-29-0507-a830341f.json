@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-29-0507-a830341f",
+ "record_path": "conversations/2026-10-29-0507-a830341f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:10:52-0800",
+   "seconds": 47.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e5c08c9292c853345d5a184057e4b5edc139f7e01f29b97baccefc8d14cfd0fc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Writing the acceptance targets (`## verify`) for the eight goal tickets that lack one.\",\n      \"line\": 71\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**Why FOUNDRY was on September tickets.** At 01:31Z the cutover moved every BENCH item to FOUNDRY, including all of last run's goal 1–3 tickets. None of them has a campaign row, so `next` fell back to oldest-first and offered September work.\",\n      \"line\": 118\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I've ranked the cutover backlog against this week's goals: the 17 goal tickets now sit at the top of FOUNDRY's queue, ahead of the 691 items the cutover moved over. Commit `32623bf558`, published `c0f6b82496`.\",\n      \"line\": 116\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Weekly Producer backlog re-planning\",\n    \"BENCH to FOUNDRY queue cutover\",\n    \"Raising goal tickets on FOUNDRY\",\n    \"Writing ticket acceptance targets\",\n    \"Filing raised-item ordering bug\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-producer-1793250418]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found the cutover: the owner moved all 691 BENCH items to FOUNDRY at 01:31Z. Now checking which FlowWorks/GSS parts are still broken, then I'll put the FOUNDRY queue in goal order.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've ranked the cutover backlog against this week's goals: the 17 goal tickets now sit at the top of FOUNDRY's queue, ahead of the 691 items the cutover moved over. Commit `32623bf558`, published `c0f6b82496`.\",\n      \"line\": 116\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Filed `RAISE_ORDER_FIX_FILING_DATE_OUTRANKS_PLAN` without raising it:** raised items come up in the order they were filed, not my plan order. So the Gimme Some Slack tickets from 10-23 will come up before the v3 tickets, but all 17 still come before the backlog.\",\n      \"line\": 128\n    }\n  ],\n  \"project_state\": \"Right after a cutover moved 691 BENCH items to FOUNDRY, the RimFlow v3 pipeline is being reprioritized with 17 goal tickets (covering RimFlow v3, 14 broken FlowWorks parts, Gimme Some Slack at 24 of 31, and SteveDesktop) raised ahead of the backlog, while no Arbiter verdicts exist yet and one v3 critical-path item remains on BENCH.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91ecb862def6b5202f15c288f6839bce3c77edb29f7fc53e60267bb186bb62ad",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the acceptance targets (`## verify`) for the eight goal tickets that lack one.",
+    "line": 71
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Why FOUNDRY was on September tickets.** At 01:31Z the cutover moved every BENCH item to FOUNDRY, including all of last run's goal 1–3 tickets. None of them has a campaign row, so `next` fell back to oldest-first and offered September work.",
+    "line": 118
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've ranked the cutover backlog against this week's goals: the 17 goal tickets now sit at the top of FOUNDRY's queue, ahead of the 691 items the cutover moved over. Commit `32623bf558`, published `c0f6b82496`.",
+    "line": 116
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Weekly Producer backlog re-planning",
+   "BENCH to FOUNDRY queue cutover",
+   "Raising goal tickets on FOUNDRY",
+   "Writing ticket acceptance targets",
+   "Filing raised-item ordering bug"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-producer-1793250418]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the cutover: the owner moved all 691 BENCH items to FOUNDRY at 01:31Z. Now checking which FlowWorks/GSS parts are still broken, then I'll put the FOUNDRY queue in goal order.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "I've ranked the cutover backlog against this week's goals: the 17 goal tickets now sit at the top of FOUNDRY's queue, ahead of the 691 items the cutover moved over. Commit `32623bf558`, published `c0f6b82496`.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "- **Filed `RAISE_ORDER_FIX_FILING_DATE_OUTRANKS_PLAN` without raising it:** raised items come up in the order they were filed, not my plan order. So the Gimme Some Slack tickets from 10-23 will come up before the v3 tickets, but all 17 still come before the backlog.",
+    "line": 128
+   }
+  ],
+  "project_state": "Right after a cutover moved 691 BENCH items to FOUNDRY, the RimFlow v3 pipeline is being reprioritized with 17 goal tickets (covering RimFlow v3, 14 broken FlowWorks parts, Gimme Some Slack at 24 of 31, and SteveDesktop) raised ahead of the backlog, while no Arbiter verdicts exist yet and one v3 critical-path item remains on BENCH."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:10:52-0800",
+ "seconds": 47.9,
+ "state": "good"
+}

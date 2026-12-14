@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1747-e01cadf1",
+ "record_path": "conversations/2026-10-24-1747-e01cadf1.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:36:30-0800",
+   "seconds": 41.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b7dee4c7fc786a48ed0737b856ff8945e689dbee16e3329f57726ae30741e34a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.\",\n      \"line\": 52\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks ladder art code review\",\n    \"Offline art checks and selftests\",\n    \"Pale wood rail ladder retexturing\",\n    \"Portable ladder sprite generation\",\n    \"Before/after pit comparison sheet\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Automated code-review prompt opening with 'You are an independent code reviewer.' and referring to the user in the third person as 'the owner'.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ladder_wood_matches_ground: the deprecated yellow v5 wood passes on luma (95 vs 93) and hue (0.080 vs 0.075), measured. Only saturation rejects it, so the can-fail rests on that one term. Note this in the docstring so nobody loosens sat_tol without seeing that.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.\",\n      \"line\": 52\n    }\n  ],\n  \"project_state\": \"The FlowWorks mod's v6/v7 ladder art scripts and offline art checks passed selftests and an independent full-file code review with zero significant findings and only minor edge-case, layout, and docstring issues remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5b65e1b04f85fc18c07337edb7bfa4c8c2aee3a14c721e2c9eb3ec9963083f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.",
+    "line": 52
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks ladder art code review",
+   "Offline art checks and selftests",
+   "Pale wood rail ladder retexturing",
+   "Portable ladder sprite generation",
+   "Before/after pit comparison sheet"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated code-review prompt opening with 'You are an independent code reviewer.' and referring to the user in the third person as 'the owner'.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "ladder_wood_matches_ground: the deprecated yellow v5 wood passes on luma (95 vs 93) and hue (0.080 vs 0.075), measured. Only saturation rejects it, so the can-fail rests on that one term. Note this in the docstring so nobody loosens sat_tol without seeing that.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "ladder() and rail_ladder() run clean here (0 FAIL), and v7/before/ matches HEAD's installed RM_Ladder* byte for byte.",
+    "line": 52
+   }
+  ],
+  "project_state": "The FlowWorks mod's v6/v7 ladder art scripts and offline art checks passed selftests and an independent full-file code review with zero significant findings and only minor edge-case, layout, and docstring issues remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:36:30-0800",
+ "seconds": 41.8,
+ "state": "good"
+}

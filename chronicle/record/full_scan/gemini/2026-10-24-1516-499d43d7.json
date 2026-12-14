@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1516-499d43d7",
+ "record_path": "conversations/2026-10-24-1516-499d43d7.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:28:17-0800",
+   "seconds": 47.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f5cdb7f400739f58f3d521972a4e785bfcd3f9419e7263758175dc781716d6d5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 90,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"independent code review\",\n  \"FlowWorks portable ladder art\",\n  \"offline art checks and selftest\",\n  \"portable ladder review sheet\",\n  \"FlowWorks PitAccess XML comments\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still reviewing — checking whether the selftest's input files are tracked in git.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ladder_north_not_compressed never looks at position: I shifted the installed north 250 px down and it still scored aspect and pitch 2.98/0.47; any upright ladder placed anywhere fully on the canvas passes.\",\n   \"line\": 54\n  }\n ],\n \"project_state\": \"FlowWorks' v6 portable-ladder art generator, review sheet, XML definitions, and offline art checks are built and undergoing automated code review before commit, with several significant bugs, vacuous tests, stale comments, and untracked v6 files still to fix.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c0db6541c8d8f050189a839a7320d16a1ba1f0995a8b3c16f81373036ade8751",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "independent code review",
+   "FlowWorks portable ladder art",
+   "offline art checks and selftest",
+   "portable ladder review sheet",
+   "FlowWorks PitAccess XML comments"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Still reviewing — checking whether the selftest's input files are tracked in git.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "ladder_north_not_compressed never looks at position: I shifted the installed north 250 px down and it still scored aspect and pitch 2.98/0.47; any upright ladder placed anywhere fully on the canvas passes.",
+    "line": 54
+   }
+  ],
+  "project_state": "FlowWorks' v6 portable-ladder art generator, review sheet, XML definitions, and offline art checks are built and undergoing automated code review before commit, with several significant bugs, vacuous tests, stale comments, and untracked v6 files still to fix."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:28:17-0800",
+ "seconds": 47.6,
+ "state": "good"
+}

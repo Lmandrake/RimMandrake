@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1540-42f3d7d9",
+ "record_path": "conversations/2026-10-24-1540-42f3d7d9.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:31:28-0800",
+   "seconds": 39.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3a6bdf08ca451a78989bd7b169e06155b6abdcd58f80b80c9fc03524cd404c3c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks offline art code review\",\n  \"offline pixel checks audit\",\n  \"offline art selftest coverage\",\n  \"FlowWorks offline compositor\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The docstring says riser_gaps 'PASS both', but pipe_joins() (lines 84-85) only runs riser_gaps on the AFTER scene. Nothing runs it on BEFORE, so a maintainer would think BEFORE coverage of the stub path is proven when it is never measured.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"riser_gaps line 96: sample points off the canvas are clamped to the border pixel, not counted as misses. A riser path running off the board could score a hit from an unrelated edge pixel.\",\n   \"line\": 55\n  }\n ],\n \"project_state\": \"The FlowWorks mod's offline art verification tools (pixel checks for pipe joins, sprinklers, and portable ladders, their selftest, and the offline compositor) were in place and undergoing an automated independent code review, which found one significant docstring-coverage mismatch and several minor edge-case issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8899183f997e7adf6a28f8810814ee3657d645a5942684fd30642868b476db46",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks offline art code review",
+   "offline pixel checks audit",
+   "offline art selftest coverage",
+   "FlowWorks offline compositor"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The docstring says riser_gaps 'PASS both', but pipe_joins() (lines 84-85) only runs riser_gaps on the AFTER scene. Nothing runs it on BEFORE, so a maintainer would think BEFORE coverage of the stub path is proven when it is never measured.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "riser_gaps line 96: sample points off the canvas are clamped to the border pixel, not counted as misses. A riser path running off the board could score a hit from an unrelated edge pixel.",
+    "line": 55
+   }
+  ],
+  "project_state": "The FlowWorks mod's offline art verification tools (pixel checks for pipe joins, sprinklers, and portable ladders, their selftest, and the offline compositor) were in place and undergoing an automated independent code review, which found one significant docstring-coverage mismatch and several minor edge-case issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:31:28-0800",
+ "seconds": 39.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1542-34a8c548",
+ "record_path": "conversations/2026-10-24-1542-34a8c548.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:32:00-0800",
+   "seconds": 32.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a75b2b52569f977a95e7cf301c4456aaf4cec197d92897a6cb290bff04b8d423",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Selftest passes (258 ok, rc 0). Writing up the findings now.\", \"line\": 40}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks offline art checks review\",\n  \"vacuous pass in head_seat_on_pipe\",\n  \"unmeasured tile-printed pipe risers\",\n  \"selftest coverage gaps\",\n  \"offline compositor alpha blending\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Selftest passes (258 ok, rc 0). Writing up the findings now.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A board that lost its heads (a meta kind renamed, a draw filtered out) would pass green.\",\n   \"line\": 42\n  }\n ],\n \"project_state\": \"FlowWorks has an offline art compositor, pixel checks for pipe joins, sprinklers, and portable ladders, and a passing 258-check selftest undergoing independent code review that uncovered vacuous-pass and coverage gaps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "86cbae4391d03251c967fa8e7678fdb58e9db8bf6325d444ae0ab88037e4319c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Selftest passes (258 ok, rc 0). Writing up the findings now.",
+    "line": 40
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks offline art checks review",
+   "vacuous pass in head_seat_on_pipe",
+   "unmeasured tile-printed pipe risers",
+   "selftest coverage gaps",
+   "offline compositor alpha blending"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Selftest passes (258 ok, rc 0). Writing up the findings now.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "A board that lost its heads (a meta kind renamed, a draw filtered out) would pass green.",
+    "line": 42
+   }
+  ],
+  "project_state": "FlowWorks has an offline art compositor, pixel checks for pipe joins, sprinklers, and portable ladders, and a passing 258-check selftest undergoing independent code review that uncovered vacuous-pass and coverage gaps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:32:00-0800",
+ "seconds": 32.4,
+ "state": "good"
+}

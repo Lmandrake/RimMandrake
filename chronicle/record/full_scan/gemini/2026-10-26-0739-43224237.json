@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-26-0739-43224237",
+ "record_path": "conversations/2026-10-26-0739-43224237.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:48:14-0800",
+   "seconds": 158.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6707728cd4c1ed4f35fa38f53a7a352f831eb4f87f7a91ff2abefab4898427bd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Let's make them in a few sizes and tech levels. Rakatan would be full Stasis Chambers (what you unlock through the ship or loot from their ancient tech dungeons/experiences) and the local Star Wars one would be cruder devices that work based on cold temperature as expected (fridge-like)\",\n   \"line\": 4245\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Order (owner, Mon Oct 26 7:15 AM PDT): FlowWorks live blitz, plus review debt with many reviewers, plus an art audit across all creatures, plus a redraw of all 7 whole sets, at 6 helpers. This ends when you change it.\",\n   \"line\": 4371\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"The graphics you are showing me are too blurry to make out even when I zoom in. Needs more resolution.\",\n   \"line\": 6059\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"3. **Timed phase, PASS** (noted on PIPE_LEVELLING_BUILD_WATER_FINDS_ITS_LEVEL): 100 of 100 rigs linked (round 4 had 2), 6.9 ms average and 10.7 ms max per cycle, 428 KB allocated per cycle, no garbage collections. maxLength is back to 40.\",\n   \"line\": 6484\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Hose freeze and memory debugging\",\n  \"Star Wars cold storage mod\",\n  \"Mod code reviews and bug fixes\",\n  \"Creature art audit and redraws\",\n  \"Test queue and pipeline hardening\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I am on my phone. Anything I can help with?\",\n  \"line\": 6041\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"yes, and I think we need a plan to do a LOT more burn before wednesday productively. What would you recommend we use it on?\",\n   \"line\": 4285\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Order (owner, Mon Oct 26 7:15 AM PDT): FlowWorks live blitz, plus review debt with many reviewers, plus an art audit across all creatures, plus a redraw of all 7 whole sets, at 6 helpers. This ends when you change it.\",\n   \"line\": 4371\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Fix the caps. New art looks good.\",\n   \"line\": 6087\n  }\n ],\n \"project_state\": \"The project is in heavy parallel stabilization and expansion with up to six concurrent subagents clearing code-review debt, auditing and redrawing creature art, hardening the test-queue and art pipelines, and building a new Star Wars cold-storage mod to replace RimFridge, while FlowWorks's live hose-relay freeze remains unresolved after five in-game test rounds.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d3a19b82242ff744a9f9a414cb6366c9a8f3ff985da58e33577dc103ee5909c5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Let's make them in a few sizes and tech levels. Rakatan would be full Stasis Chambers (what you unlock through the ship or loot from their ancient tech dungeons/experiences) and the local Star Wars one would be cruder devices that work based on cold temperature as expected (fridge-like)",
+    "line": 4245
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Order (owner, Mon Oct 26 7:15 AM PDT): FlowWorks live blitz, plus review debt with many reviewers, plus an art audit across all creatures, plus a redraw of all 7 whole sets, at 6 helpers. This ends when you change it.",
+    "line": 4371
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The graphics you are showing me are too blurry to make out even when I zoom in. Needs more resolution.",
+    "line": 6059
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3. **Timed phase, PASS** (noted on PIPE_LEVELLING_BUILD_WATER_FINDS_ITS_LEVEL): 100 of 100 rigs linked (round 4 had 2), 6.9 ms average and 10.7 ms max per cycle, 428 KB allocated per cycle, no garbage collections. maxLength is back to 40.",
+    "line": 6484
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 35,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Hose freeze and memory debugging",
+   "Star Wars cold storage mod",
+   "Mod code reviews and bug fixes",
+   "Creature art audit and redraws",
+   "Test queue and pipeline hardening"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I am on my phone. Anything I can help with?",
+   "line": 6041
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "yes, and I think we need a plan to do a LOT more burn before wednesday productively. What would you recommend we use it on?",
+    "line": 4285
+   },
+   {
+    "who": "agent",
+    "text": "Order (owner, Mon Oct 26 7:15 AM PDT): FlowWorks live blitz, plus review debt with many reviewers, plus an art audit across all creatures, plus a redraw of all 7 whole sets, at 6 helpers. This ends when you change it.",
+    "line": 4371
+   },
+   {
+    "who": "user",
+    "text": "Fix the caps. New art looks good.",
+    "line": 6087
+   }
+  ],
+  "project_state": "The project is in heavy parallel stabilization and expansion with up to six concurrent subagents clearing code-review debt, auditing and redrawing creature art, hardening the test-queue and art pipelines, and building a new Star Wars cold-storage mod to replace RimFridge, while FlowWorks's live hose-relay freeze remains unresolved after five in-game test rounds."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:48:14-0800",
+ "seconds": 158.3,
+ "state": "good"
+}

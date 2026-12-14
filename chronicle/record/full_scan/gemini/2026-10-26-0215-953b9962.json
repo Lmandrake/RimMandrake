@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-26-0215-953b9962",
+ "record_path": "conversations/2026-10-26-0215-953b9962.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:45:36-0800",
+   "seconds": 135.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "65a831f79242efd663ae44c1160bd7e483cccc4eb286668eed2d52b6e113c60b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"That's recorded too: agents write the plan before a trip, and you can change it whenever you look. If you don't, they follow it and the paper reports how it's going. It's filed as its own RimPulse item.\",\n      \"line\": 937\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"**The filler is fixed properly:** the daily limit is now 20 hours of machine time instead of a fixed job count. Test groups whose last two runs measured nothing are skipped, then retried after 3 days. I removed my temporary 150-job setting, and SteveDesktop is already running the new code.\",\n      \"line\": 1435\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I want to pick my own Chrompe Remote Desktop pin please. Please ensure that the SteveDesktop helper does not blow my context by continuously running overnight and just filling up endlessly.\",\n      \"line\": 835\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Admin SSH is installed and working. From WSL, I can now sign in to Windows over SSH and get full admin rights with no prompt; I checked that the session runs at the highest privilege level Windows grants.\",\n      \"line\": 771\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 35,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Archmagi wired network and admin control\",\n    \"RimPulse phone brief and usage tracking\",\n    \"SteveDesktop test queue and FlowWorks sweeps\",\n    \"FlowWorks bug fixes and live tests\",\n    \"Hose frame-time slowdown investigation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"User writes \\\"I am away. Can you use machinist to click the button yourself?\\\" while away from the keyboard (Claude notes he is on his phone), before returning to the PC at line 466.\",\n    \"line\": 337\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"continue your proper work then. Get SteveDesktop fully functional and engaged in productive work, fully test out and deploy flowworks, and get us back on the road to game construction and stable dev machines!\",\n      \"line\": 522\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The wired network didn't fail on its own: two virtual network adapters on this PC are fighting over the Ethernet port's hardware address. There's a Windows admin prompt (UAC) waiting on your screen now. Click **Yes** and it removes the extra adapter.\",\n      \"line\": 202\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"find out if gimme some slack also has the same problemmatic delay with large numbers of wires and connectors. If not it's a source of wisdom. If so it needs the same help.\",\n      \"line\": 1596\n    }\n  ],\n  \"project_state\": \"Both dev machines (Archmagi and SteveDesktop) are stable with remote admin access and an automated overnight test queue running 187 newly wired FlowWorks checks, RimPulse's phone brief, efficiency panel, and usage monitor are live, and FlowWorks is deployed and passing most live checks with a newly discovered hose frame-time slowdown queued for the next session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d73fb97ee73b04d49c32711cd23a4c9805e63562c61d8352f7fd801020cc73ff",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "That's recorded too: agents write the plan before a trip, and you can change it whenever you look. If you don't, they follow it and the paper reports how it's going. It's filed as its own RimPulse item.",
+    "line": 937
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**The filler is fixed properly:** the daily limit is now 20 hours of machine time instead of a fixed job count. Test groups whose last two runs measured nothing are skipped, then retried after 3 days. I removed my temporary 150-job setting, and SteveDesktop is already running the new code.",
+    "line": 1435
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I want to pick my own Chrompe Remote Desktop pin please. Please ensure that the SteveDesktop helper does not blow my context by continuously running overnight and just filling up endlessly.",
+    "line": 835
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Admin SSH is installed and working. From WSL, I can now sign in to Windows over SSH and get full admin rights with no prompt; I checked that the session runs at the highest privilege level Windows grants.",
+    "line": 771
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 35,
+   "pipeline": 35,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "Archmagi wired network and admin control",
+   "RimPulse phone brief and usage tracking",
+   "SteveDesktop test queue and FlowWorks sweeps",
+   "FlowWorks bug fixes and live tests",
+   "Hose frame-time slowdown investigation"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "User writes \"I am away. Can you use machinist to click the button yourself?\" while away from the keyboard (Claude notes he is on his phone), before returning to the PC at line 466.",
+   "line": 337
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "continue your proper work then. Get SteveDesktop fully functional and engaged in productive work, fully test out and deploy flowworks, and get us back on the road to game construction and stable dev machines!",
+    "line": 522
+   },
+   {
+    "who": "agent",
+    "text": "The wired network didn't fail on its own: two virtual network adapters on this PC are fighting over the Ethernet port's hardware address. There's a Windows admin prompt (UAC) waiting on your screen now. Click **Yes** and it removes the extra adapter.",
+    "line": 202
+   },
+   {
+    "who": "user",
+    "text": "find out if gimme some slack also has the same problemmatic delay with large numbers of wires and connectors. If not it's a source of wisdom. If so it needs the same help.",
+    "line": 1596
+   }
+  ],
+  "project_state": "Both dev machines (Archmagi and SteveDesktop) are stable with remote admin access and an automated overnight test queue running 187 newly wired FlowWorks checks, RimPulse's phone brief, efficiency panel, and usage monitor are live, and FlowWorks is deployed and passing most live checks with a newly discovered hose frame-time slowdown queued for the next session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:45:36-0800",
+ "seconds": 135.5,
+ "state": "good"
+}

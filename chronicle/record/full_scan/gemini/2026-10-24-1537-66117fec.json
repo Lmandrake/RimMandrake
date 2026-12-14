@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1537-66117fec",
+ "record_path": "conversations/2026-10-24-1537-66117fec.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:31:28-0800",
+   "seconds": 42.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a131930313bf8ad8705bc7ee3137462fb1e952e365528cbfd75e9957ca53c996",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks offline art check review\",\n  \"Pipe join collar check bug\",\n  \"Offline art selftest coverage\",\n  \"Offline compositor alpha blending review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Reply with ONLY JSON: {\\\"files\\\": {\\\"<path>\\\": {\\\"significant\\\": [{\\\"line\\\": N, \\\"what\\\": \\\"...\\\", \\\"fix\\\": \\\"...\\\"}], \\\"minor\\\": [\\\"...\\\"]}}}\",\n  \"line\": 26\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Selftest runs clean (254 ok, ALL OK). Now checking a few specific suspicions: whether riser_gaps really passes on BEFORE, and why the squeeze can-fail fails.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"collar_on_riser checks a tag, not pixels on a riser. It renders only draws whose meta says kind=='flange' and riser==True.\",\n   \"line\": 50\n  }\n ],\n \"project_state\": \"FlowWorks has a passing offline art-verification selftest (254 checks OK) covering pipe joins, sprinklers, and portable ladders, while an automated code review has just surfaced one vacuous check (collar_on_riser) and several minor issues in the checks, selftest, and compositor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "05f93dd991cdcfbf0afd7d9865b87c21efb425d4156b3349399bef77699f7ae0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks offline art check review",
+   "Pipe join collar check bug",
+   "Offline art selftest coverage",
+   "Offline compositor alpha blending review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Reply with ONLY JSON: {\"files\": {\"<path>\": {\"significant\": [{\"line\": N, \"what\": \"...\", \"fix\": \"...\"}], \"minor\": [\"...\"]}}}",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Selftest runs clean (254 ok, ALL OK). Now checking a few specific suspicions: whether riser_gaps really passes on BEFORE, and why the squeeze can-fail fails.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "collar_on_riser checks a tag, not pixels on a riser. It renders only draws whose meta says kind=='flange' and riser==True.",
+    "line": 50
+   }
+  ],
+  "project_state": "FlowWorks has a passing offline art-verification selftest (254 checks OK) covering pipe joins, sprinklers, and portable ladders, while an automated code review has just surfaced one vacuous check (collar_on_riser) and several minor issues in the checks, selftest, and compositor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:31:28-0800",
+ "seconds": 42.7,
+ "state": "good"
+}

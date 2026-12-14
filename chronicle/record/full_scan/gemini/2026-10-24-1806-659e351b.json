@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-24-1806-659e351b",
+ "record_path": "conversations/2026-10-24-1806-659e351b.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:37:23-0800",
+   "seconds": 52.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6ba04b451c5b5c7567138ac6eeb15f0761d709469faaf0fff51db0b06aec9ec3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Spike atlas code review\",\n  \"Offline pit spike render checks\",\n  \"Sliver mask over-dilation bug\",\n  \"Approved UV and sprite pinning\",\n  \"C# and Python parity verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated launch prompt: 'You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report'\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the C# parity fixture against the Python one, then I'll write up the findings.\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The sliver mask is too generous. Each sliver is resized with BOX to the scene size and then dilated by SLIVER_REACH=4 scene px, which makes a 9x9 halo. In check_pit at P=160 it covers 23950 px, including 9990 of the 57101 drawn stake px (17%). Only 4030 px inside it actually differ.\",\n   \"line\": 53\n  }\n ],\n \"project_state\": \"FlowWorks had an owner-approved pit-spike render (commit 4f12810a3e) being refactored into per-variant stake atlases with matching C#/Python parity fixtures, and an automated code review caught eight significant gaps in the offline verification and atlas-slicing scripts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2595a1311cf43d3bf0eb62d07eb3783ce606cafe0c877602ffad4a456e0b9f7f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Spike atlas code review",
+   "Offline pit spike render checks",
+   "Sliver mask over-dilation bug",
+   "Approved UV and sprite pinning",
+   "C# and Python parity verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated launch prompt: 'You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent code reviewer. Do a FULL-FILE review (not a diff review) of these files and report",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking the C# parity fixture against the Python one, then I'll write up the findings.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "The sliver mask is too generous. Each sliver is resized with BOX to the scene size and then dilated by SLIVER_REACH=4 scene px, which makes a 9x9 halo. In check_pit at P=160 it covers 23950 px, including 9990 of the 57101 drawn stake px (17%). Only 4030 px inside it actually differ.",
+    "line": 53
+   }
+  ],
+  "project_state": "FlowWorks had an owner-approved pit-spike render (commit 4f12810a3e) being refactored into per-variant stake atlases with matching C#/Python parity fixtures, and an automated code review caught eight significant gaps in the offline verification and atlas-slicing scripts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:37:23-0800",
+ "seconds": 52.6,
+ "state": "good"
+}

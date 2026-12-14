@@ -1,0 +1,82 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-25-1852-8f096b19",
+ "record_path": "conversations/2026-10-25-1852-8f096b19.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:41:05-0800",
+   "seconds": 16.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b33790231ddc53e91c287f81cee4cc6be8a57b110ebfb7f130d56f0ce1c2c71b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 100\n },\n \"topics\": [\"empty session transcript\"],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"- 0 turn(s) from Lukas, 0 reply block(s), 0 action(s)\",\n  \"line\": 6\n },\n \"quotes\": [],\n \"project_state\": \"The session was opened on branch main with zero user turns, agent replies, or actions recorded, showing no project activity.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 0,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91d7ed6b3bcf6b139661e14f862ba7af34961251c50ee795ccccd916d0d517d9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 100
+  },
+  "topics": [
+   "empty session transcript"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "- 0 turn(s) from Lukas, 0 reply block(s), 0 action(s)",
+   "line": 6
+  },
+  "quotes": [],
+  "project_state": "The session was opened on branch main with zero user turns, agent replies, or actions recorded, showing no project activity."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 0,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:41:05-0800",
+ "seconds": 16.2,
+ "state": "good"
+}
