@@ -428,8 +428,9 @@ def _loop_values(fn, consts):
         elif isinstance(it, ast.Call) and _func_name(it) == 'range':
             args = [consts.value(a) for a in it.args]
             if all(ok for ok, _ in args) and all(isinstance(x, int) for _, x in args) and args:
-                # cut-ok: a range of more than 10000 values is not an alias offset; danger: expanding it holds the check
-                vals = list(range(*[x for _, x in args]))[:10000]
+                # A range of more than 10000 values is not an alias offset; danger: expanding it whole holds the check.
+                import itertools
+                vals = list(itertools.islice(range(*[x for _, x in args]), 10000))
         if vals is None:
             return
         if isinstance(target, ast.Name):

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:39:19Z",
+ "at": "2026-12-14T01:40:12Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run Pyrelands --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,11 +8,11 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "8c1705937086bcef2c35c922637a8b4afe1f0e4fd1fbff57dac36ad6104cd2a7",
+ "fingerprint": "b418767dc981adbce7ddd416eea33c2d73c5b6f99d3966ded4548e69846c3e11",
  "mod": "Pyrelands",
  "notes": [],
  "schema": 1,
- "seconds": 1.87,
+ "seconds": 2.11,
  "sources": [
   "src/RimMandrake/Pyrelands/northstar_plan.py",
   "src/RimMandrake/Pyrelands/preflight_pyrelands.py"
