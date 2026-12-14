@@ -120,6 +120,13 @@ is named at the end of this section.
   so the record lands `NOT READY` with the full fault line for the builder instead of `COULD NOT LOOK` with only the
   last trace line; an exit 1 crash with no `NOT READY ` line and an exit 2 multi-line `NOT READY` still land
   `COULD NOT LOOK`.
+- **walk-look-clone-cleans-its-side-effects.** `walk_look_worker` cleans `walk_stage.py` rebuild side effects
+  (`design/concepts/<Mod>/version/scene_runs.jsonl` and `design/concepts/<Mod>/look_cells/*`) before `land.sh` and on
+  exit (plus any unlanded `version/walk_brief/walk_look_arrival_<N>.json` when landing fails), and when `take_clone`
+  fails `./sync` on dirty or untracked files overlapping upstream, heals the clone and retries once only if there are no
+  unlanded local commits and every dirty or untracked file is one of that mod's walk-look side effects; unrelated dirty
+  files, another mod's files, and unlanded local commits are kept and the refusal stands (Ignition, 2026-12-14,
+  `RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_THIRTEEN`).
 - **the-pipeline-staging-keeps-the-guard.** `walk_stage.py --keep-guard` prints READY with `guard kept on` and leaves
   the launch guard on: the walk is not offered to him yet.
 

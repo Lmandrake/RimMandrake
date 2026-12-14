@@ -838,6 +838,158 @@ def t_a_multiline_staging_fault_still_lands_not_ready():
           direct)
 
 
+def t_walk_look_clone_cleans_its_side_effects():
+    """RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_THIRTEEN (2026-12-14): walk_stage.py rebuilds write
+    design/concepts/<Mod>/version/scene_runs.jsonl (Ignition's scene.py accept) and design/concepts/<Mod>/look_cells/*
+    (FlowWorks, ExplosiveKnockback, etc.) inside the reused RIMMANDRAKE_LOOK_AT_WALK_OF_<MOD>.det clone. Leaving them
+    dirty wedged ./sync on the next walk look once upstream touched the same file. walk_look_worker cleans its rebuild
+    side effects before land.sh and on exit, and heals a clone already stranded by dirty/untracked side effects while
+    refusing to drop unrelated dirty files or unlanded local commits."""
+    d = tempfile.mkdtemp(prefix="walk_look_side_effects_", dir=TMP)
+    origin = os.path.join(d, "origin.git")
+    repo = os.path.join(d, "RIMMANDRAKE_LOOK_AT_WALK_OF_%s.det" % MOD.upper())
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True, timeout=120)
+    subprocess.run(["git", "clone", "-q", origin, repo], check=True, capture_output=True, timeout=120)
+    git(repo, "config", "user.email", "selftest@example.invalid")
+    git(repo, "config", "user.name", "selftest")
+    src = "src/RimMandrake/%s/" % MOD
+    put(repo, src + "About/About.xml", "<ModMetaData><name>WalkGate</name></ModMetaData>")
+    put(repo, src + "Assemblies/WalkGate.dll", "dll 1")
+    put(repo, src + "other.txt", "base\n")
+    v = "design/concepts/%s/version/" % MOD
+    put(repo, v + "walk_stage.json", CONFIG)
+    put(repo, v + "small_list.json", {"tier": "small"})
+    put(repo, v + "VERSION.json", {"version": VER})
+    put(repo, v + "stage_record.json", {"mod": MOD, "version": VER, "stage": "his_walk", "pre_human_arrivals": 1,
+                                        "moves": [], "cycles": {"visit": 0, "total": 0}})
+    scene_rel = v + "scene_runs.jsonl"
+    cells_rel = "design/concepts/%s/look_cells/WALK_STAGED.json" % MOD
+    new_cells_rel = "design/concepts/%s/look_cells/WALK_NEW.json" % MOD
+    other_mod_rel = "design/concepts/OtherMod/version/scene_runs.jsonl"
+    rec_rel = "design/concepts/%s/%s" % (MOD, M.WALK_LOOK % 1)
+    put(repo, scene_rel, '{"row": 1}\n')
+    put(repo, cells_rel, '{"cells": 1}\n')
+    put(repo, other_mod_rel, '{"other": 1}\n')
+    base = commit(repo, "base")
+    git(repo, "push", "-q", "origin", "HEAD:main")
+    git(repo, "fetch", "-q", "origin", "main")
+
+    def real_git_runner(land_rc=0, dirty_during_stage=False):
+        seen_dirty_at_land = []
+
+        def runner(argv, cwd=None, **kw):
+            if argv[:1] == ["git"]:
+                return subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=120)
+            if any(str(a).endswith("walk_stage.py") for a in argv):
+                out = argv[argv.index("--out") + 1]
+                put(out, "walk_look.json", {"state": "READY", "lines": []})
+                if dirty_during_stage:
+                    put(repo, scene_rel, '{"row": 1}\n{"row": 2}\n')
+                    put(repo, cells_rel, '{"cells": 2}\n')
+                    put(repo, new_cells_rel, '{"cells": 3}\n')
+                return subprocess.CompletedProcess(argv, 0, "READY %s on ArchSmall\n" % MOD, "")
+            # land.sh stand-in: record whether rebuild side effects were already cleaned before land.sh
+            st_before = git(repo, "status", "--porcelain", "-uall", "--", scene_rel,
+                            "design/concepts/%s/look_cells" % MOD)
+            seen_dirty_at_land.append(st_before)
+            if land_rc == 0:
+                return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+            return subprocess.CompletedProcess(argv, land_rc, "", "REFUSED: push failed\n")
+        return runner, seen_dirty_at_land
+
+    # (a) Stranded dirty scene_runs.jsonl overlapping upstream: healed and taken again, succeeds
+    put(repo, scene_rel, '{"row": 1}\n{"row": 99}\n')
+    takes = []
+
+    def take_overlap(item):
+        takes.append(item)
+        st_raw = subprocess.run(["git", "-C", repo, "status", "--porcelain", "-uall"], capture_output=True, text=True,
+                                check=True, timeout=120).stdout
+        st_lines = [ln.rstrip("\r\n") for ln in st_raw.splitlines() if ln.strip()]
+        if st_lines:
+            dirty_p = [ln[3:] for ln in st_lines if len(ln) > 3]
+            if any(ln.startswith("?? ") for ln in st_lines):
+                raise RuntimeError(
+                    "reused %s but its ./sync failed (exit 1): REFUSED: %d untracked file(s) sit where upstream "
+                    "adds a DIFFERENT file: %s. Move them aside yourself, then sync" % (
+                        repo, len(dirty_p), ", ".join(dirty_p)))
+            raise RuntimeError(
+                "reused %s but its ./sync failed (exit 1): REFUSED: %d dirty file(s) really overlap upstream's "
+                "change: %s. Publish or move aside YOUR edit to those paths, then sync" % (
+                    repo, len(dirty_p), ", ".join(dirty_p)))
+        return repo, "reused"
+
+    runner_a, _ = real_git_runner()
+    res_a = MD.walk_look_worker(MOD, "b", "u-heal-dirty", take=take_overlap, runner=runner_a,
+                                showings=os.path.join(TMP, "showings"))
+    check("walk-look-clone-cleans-its-side-effects: stranded dirty scene_runs.jsonl is restored and take_clone retries",
+          len(takes) == 2 and res_a.get("state") == "ok" and res_a.get("healed")
+          and open(os.path.join(repo, scene_rel)).read() == '{"row": 1}\n', (takes, res_a))
+
+    # (b) Stranded untracked unlanded look record: removed and take_clone retries
+    takes.clear()
+    put(repo, rec_rel, '{"state": "OLD"}\n')
+    res_b = MD.walk_look_worker(MOD, "b", "u-heal-untracked", take=take_overlap, runner=runner_a,
+                                showings=os.path.join(TMP, "showings"))
+    check("walk-look-clone-cleans-its-side-effects: stranded untracked walk_look_arrival record is removed and retries",
+          len(takes) == 2 and res_b.get("state") == "ok" and res_b.get("healed"), (takes, res_b))
+    if os.path.exists(os.path.join(repo, rec_rel)):
+        os.remove(os.path.join(repo, rec_rel))
+
+    # (c) Dirty non-side-effect file (or another mod's scene_runs.jsonl) is NEVER dropped: refusal stands
+    for label, dirty_rel in (("mod source file", src + "other.txt"), ("another mod's scene_runs.jsonl", other_mod_rel)):
+        git(repo, "reset", "-q", "--hard", base)
+        put(repo, scene_rel, '{"row": 1}\n{"row": 99}\n')
+        put(repo, dirty_rel, "keep-me\n")
+        takes.clear()
+        res_keep = MD.walk_look_worker(MOD, "b", "u-keep", take=take_overlap, runner=runner_a,
+                                       showings=os.path.join(TMP, "showings"))
+        check("walk-look-clone-cleans-its-side-effects: %s is kept and refusal stands" % label,
+              len(takes) == 1 and res_keep.get("state") == "fail" and not res_keep.get("healed")
+              and "really overlap upstream's change" in str(res_keep.get("text"))
+              and open(os.path.join(repo, dirty_rel)).read() == "keep-me\n", (takes, res_keep))
+
+    # (d) Unlanded local commit ahead of origin/main is NEVER dropped even if only touching scene_runs.jsonl
+    git(repo, "reset", "-q", "--hard", base)
+    put(repo, scene_rel, '{"row": 1}\n{"row": 2}\n')
+    local_sha = commit(repo, "unlanded local commit")
+    put(repo, scene_rel, '{"row": 1}\n{"row": 2}\n{"row": 3}\n')
+    takes.clear()
+    res_ahead = MD.walk_look_worker(MOD, "b", "u-ahead", take=take_overlap, runner=runner_a,
+                                    showings=os.path.join(TMP, "showings"))
+    check("walk-look-clone-cleans-its-side-effects: unlanded local commit is kept and refusal stands",
+          len(takes) == 1 and res_ahead.get("state") == "fail" and not res_ahead.get("healed")
+          and git(repo, "rev-parse", "HEAD") == local_sha, (takes, res_ahead))
+
+    # (e) Prevention: rebuild side effects written during walk_stage.py are cleaned before land.sh and on exit
+    git(repo, "reset", "-q", "--hard", base)
+    runner_e, dirty_at_land = real_git_runner(land_rc=0, dirty_during_stage=True)
+    res_e = MD.walk_look_worker(MOD, "b", "u-clean-ok", take=lambda item: (repo, "reused"), runner=runner_e,
+                                showings=os.path.join(TMP, "showings"))
+    check("walk-look-clone-cleans-its-side-effects: rebuild side effects are cleaned before land.sh and stay clean",
+          res_e.get("state") == "ok" and dirty_at_land == [""]
+          and open(os.path.join(repo, scene_rel)).read() == '{"row": 1}\n'
+          and open(os.path.join(repo, cells_rel)).read() == '{"cells": 1}\n'
+          and not os.path.exists(os.path.join(repo, new_cells_rel))
+          and os.path.exists(os.path.join(repo, rec_rel)), (res_e, dirty_at_land))
+
+    # (f) Failed landing also cleans the unlanded look record while leaving unrelated edits untouched
+    git(repo, "reset", "-q", "--hard", base)
+    if os.path.exists(os.path.join(repo, rec_rel)):
+        os.remove(os.path.join(repo, rec_rel))
+    put(repo, src + "other.txt", "unrelated\n")
+    runner_f, _ = real_git_runner(land_rc=2, dirty_during_stage=True)
+    res_f = MD.walk_look_worker(MOD, "b", "u-clean-fail", take=lambda item: (repo, "reused"), runner=runner_f,
+                                showings=os.path.join(TMP, "showings"))
+    check("walk-look-clone-cleans-its-side-effects: failed landing cleans side effects and unlanded look record, "
+          "leaving unrelated edits intact",
+          res_f.get("state") == "fail"
+          and open(os.path.join(repo, scene_rel)).read() == '{"row": 1}\n'
+          and not os.path.exists(os.path.join(repo, new_cells_rel))
+          and not os.path.exists(os.path.join(repo, rec_rel))
+          and open(os.path.join(repo, src + "other.txt")).read() == "unrelated\n", res_f)
+
+
 def t_the_pipeline_staging_keeps_the_guard():
     import game_lock
     import walk_stage as WS
@@ -885,6 +1037,7 @@ def main():
              t_a_push_race_refusal_on_the_walk_look_retries, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_a_multiline_staging_fault_still_lands_not_ready,
+             t_walk_look_clone_cleans_its_side_effects,
              t_the_pipeline_staging_keeps_the_guard)
     try:
         for t in tests:

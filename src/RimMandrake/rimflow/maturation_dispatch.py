@@ -4957,14 +4957,140 @@ def walk_look_subject(mod, rec, game):
     return "maturation: %s's walk look reads %s on %s: %s" % (mod, rec["state"], _GN.show(game), WL.look_summary(rec))
 
 
+_WALK_LOOK_REC_TAIL = re.compile(r"^version/walk_brief/walk_look_arrival_\d+\.json$")
+_WALK_LOOK_DIRTY = re.compile(
+    r"reused (\S+) but its \./sync failed \(exit \d+\): (?:sync: )?REFUSED: \d+ "
+    r"(?:dirty file\(s\) really overlap upstream's change|untracked file\(s\) sit where upstream adds a DIFFERENT file):"
+)
+
+
+def walk_look_side_effect(path, mod, include_record=True):
+    """-> True when `path` is a walk_stage.py or walk_look_worker side effect for `mod`: version/scene_runs.jsonl
+    (scene.py accept during walk rebuild), look_cells/* (look_changed_labels.record during walk rebuild), or (when
+    include_record) version/walk_brief/walk_look_arrival_<N>.json (an unlanded look record)."""
+    p = str(path or "").replace("\\", "/")
+    while p.startswith("./"):
+        p = p[2:]
+    if ".." in p.split("/"):
+        return False
+    prefix = "design/concepts/%s/" % mod
+    if not p.startswith(prefix):
+        return False
+    tail = p[len(prefix):]
+    if tail == "version/scene_runs.jsonl":
+        return True
+    if tail.startswith("look_cells/") and len(tail) > len("look_cells/"):
+        return True
+    return bool(include_record and _WALK_LOOK_REC_TAIL.match(tail))
+
+
+def stranded_walk_look_dirty(error):
+    """-> the pool clone path refused by ./sync for dirty or untracked files overlapping upstream, or None
+    (RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_THIRTEEN: Ignition's walk_stage.py rebuild ran scene.py accept
+    and left design/concepts/Ignition/version/scene_runs.jsonl dirty in its reused pool clone)."""
+    m = _WALK_LOOK_DIRTY.search(str(error or ""))
+    return m.group(1) if m else None
+
+
+def _parse_porcelain(stdout):
+    """-> [(xy, path)] from `git -c core.quotePath=false status --porcelain -uall`, or None on malformed/rename lines."""
+    rows = []
+    for raw in (stdout or "").splitlines():
+        ln = raw.rstrip("\r\n")
+        if not ln:
+            continue
+        if len(ln) <= 3 or ln[2] != " " or ln[0] not in " MADRCU?!" or ln[1] not in " MADRCU?!":
+            return None
+        xy, path = ln[:2], ln[3:]
+        if "R" in xy or "C" in xy:
+            return None
+        rows.append((xy, path))
+    return rows
+
+
+def clean_walk_look_side_effects(clone, mod, runner, kw, strict_all=True, include_record=True):
+    """Restore/remove walk-look side effects in `clone` for `mod`.
+    When strict_all is True (healing a clone refused by ./sync): requires zero unlanded local commits ahead of
+    origin/main and requires every dirty or untracked file in `clone` to satisfy walk_look_side_effect(path, mod),
+    leaving anything else untouched (returns None).
+    When strict_all is False (cleanup after walk_stage.py or on exit): scopes git status to `mod`'s side-effect paths
+    and restores/removes only matching paths, never touching unrelated edits.
+    -> a summary line naming cleaned paths, or None when nothing was cleaned or a safety check refused."""
+    if not (clone and os.path.isdir(os.path.join(clone, ".git"))):
+        return None
+    if strict_all:
+        ahead = runner(["git", "rev-list", "--count", "refs/remotes/origin/main..HEAD"], cwd=clone, timeout=120, **kw)  # budget: class=call
+        if ahead.returncode or (ahead.stdout or "").strip() != "0":
+            return None
+        st_argv = ["git", "-c", "core.quotePath=false", "status", "--porcelain", "-uall"]
+    else:
+        pathspecs = ["design/concepts/%s/version/scene_runs.jsonl" % mod, "design/concepts/%s/look_cells" % mod]
+        if include_record:
+            pathspecs.append("design/concepts/%s/version/walk_brief" % mod)
+        st_argv = ["git", "-c", "core.quotePath=false", "status", "--porcelain", "-uall", "--", *pathspecs]
+    st = runner(st_argv, cwd=clone, timeout=120, **kw)  # budget: class=call
+    if st.returncode:
+        return None
+    rows = _parse_porcelain(st.stdout)
+    if not rows:
+        return None
+    if strict_all:
+        if any(not walk_look_side_effect(p, mod, include_record=include_record) for _xy, p in rows):
+            return None
+        chosen = rows
+    else:
+        chosen = [(xy, p) for xy, p in rows if walk_look_side_effect(p, mod, include_record=include_record)]
+        if not chosen:
+            return None
+    base_dir = os.path.abspath(clone)
+    remove_files = []
+    for xy, p in chosen:
+        if xy == "??" or xy[0] == "A":
+            full = os.path.abspath(os.path.join(base_dir, p))
+            if not full.startswith(base_dir + os.sep) or os.path.isdir(full):
+                if strict_all:
+                    return None
+                continue
+            remove_files.append(full)
+    staged = [p for xy, p in chosen if xy[0] not in (" ", "?")]
+    if staged:
+        r = runner(["git", "reset", "-q", "HEAD", "--", *staged], cwd=clone, timeout=120, **kw)  # budget: class=call
+        if r.returncode:
+            return None
+    in_head = [p for xy, p in chosen if xy != "??" and xy[0] != "A"]
+    if in_head:
+        r = runner(["git", "checkout", "HEAD", "--", *in_head], cwd=clone, timeout=120, **kw)  # budget: class=call
+        if r.returncode:
+            return None
+    for full in remove_files:
+        if os.path.lexists(full):
+            os.unlink(full)
+    return "cleaned walk-look side effect(s) (%s) in %s" % (", ".join(sorted({p for _xy, p in chosen})), clone)
+
+
 def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=None, now=time.time, showings=None):
     """The unit's body: in a pool clone synced to origin/main, `walk_stage.py MOD --game G --keep-guard --out DIR`, then
     the walk look record (walk_look_record) written and landed. Exit 75 (the game was taken before the lock) lands
     nothing: the result reads `wait`. The result is written for the tick (walk_look_result). -> the result."""
     import designer_stage as DS
     res = {"mod": mod, "unit": unit, "game": game, "at": now(), "state": "fail", "text": UNM, "sha": None, "look": None}
+    kw = {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
+    clone = None
+    item_name = "RIMMANDRAKE_LOOK_AT_WALK_OF_%s" % re.sub(r"[^A-Z0-9]+", "_", mod.upper())
+    take_fn = take or DH.take_clone
     try:
-        clone, _ = (take or DH.take_clone)("RIMMANDRAKE_LOOK_AT_WALK_OF_%s" % re.sub(r"[^A-Z0-9]+", "_", mod.upper()))
+        try:
+            clone, _ = take_fn(item_name)
+        except RuntimeError as e:
+            # RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_THIRTEEN: a walk-stage rebuild or failed landing
+            # left mod side effects dirty in this unit's own pool clone; clean them when nothing else is dirty and
+            # retry take_clone (repair and continue).
+            stuck = stranded_walk_look_dirty(str(e))
+            healed = stuck and clean_walk_look_side_effects(stuck, mod, runner, kw, strict_all=True, include_record=True)
+            if not healed:
+                raise
+            res["healed"] = healed
+            clone, _ = take_fn(item_name)
         res["clone"] = clone
         rec = M.load(clone, mod) or {}
         p = M.walk_look_rel(rec)
@@ -4980,6 +5106,9 @@ def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=
         r = runner([sys.executable, os.path.join("src", "RimMandrake", "Utils", "walk_stage.py"), mod, "--game",
                     _GN.show(game), "--keep-guard", "--out", out], cwd=clone, capture_output=True, text=True,
                    stdin=subprocess.DEVNULL)    # bounded by the unit's RuntimeMaxSec
+        # restore walk_stage.py rebuild side effects (scene_runs.jsonl, look_cells/*) before land.sh so its post-push
+        # seat_sync sees a clean clone and the pool clone never stays dirty for the next run
+        clean_walk_look_side_effects(clone, mod, runner, kw, strict_all=False, include_record=False)
         last = _walk_stage_verdict_line(r.stdout, r.stderr)
         if r.returncode == 75:
             res.update(state="wait", text="the game was taken before the walk stager's lock: %s" % last)
@@ -5001,6 +5130,13 @@ def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=
         res["text"] = "%s: %s" % (type(e).__name__, e)
         if AUT.wait_refusal(res["text"]):
             res["state"] = "wait"
+    finally:
+        if clone:
+            try:
+                clean_walk_look_side_effects(clone, mod, runner, kw, strict_all=False,
+                                             include_record=(res.get("state") != "ok"))
+            except (OSError, subprocess.SubprocessError):
+                pass
     res["end"] = now()
     _write(os.path.join(walk_look_dir(), "%s.json" % mod), res)
     return res
