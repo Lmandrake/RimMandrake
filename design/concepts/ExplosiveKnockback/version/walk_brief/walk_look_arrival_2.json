@@ -1,0 +1,28 @@
+{
+ "mod": "ExplosiveKnockback",
+ "arrival": 2,
+ "state": "NOT READY",
+ "lines": [
+  "FAULT station 1 Small and big blast, live: The LOOK line promises a countdown on each explosive, but the high-explosive shell at the lower right shows only the base-game forbidden X and a '1', with no timer, bar or fuse marker anywhere near it. (tile look/01_Small_and_big_blast_live/t04_x14_z97.png, cells 18,100,4,3)",
+  "FAULT station 1 Small and big blast, live: The antigrain warhead in the lower middle likewise has no visible countdown, only the forbidden X and a '1', so the owner cannot see that a timer is set before pressing play. (tile look/01_Small_and_big_blast_live/t06_x38_z97.png, cells 46,100,4,3)",
+  "FAULT station 2 Small and big blast AFTER: Dark grey round blotches are scattered over the plain soil left of and below the small crater (centre and right of the picture), well beyond the crater's own dust spray. They look like a second soot layer over Ignition's crater, which TEST NOW says must not be there. (tile look/02_Small_and_big_blast_AFTER/t04_x14_z21.png, cells 18,21,4,3)",
+  "FAULT station 2 Small and big blast AFTER: Below the small crater (bottom left of the picture) lies a wooden sign item with a red forbidden X and a 'norm' label. It is a stray object that is not part of either blast and not one of the walk's floating signs. (tile look/02_Small_and_big_blast_AFTER/t04_x14_z21.png, cells 22,21,4,3)",
+  "FAULT station 2 Small and big blast AFTER: The warhead's big crater is the same art stretched up: up close it is blurry, with blocky stair-step edges on the grey rim and the white flecks, while the sand beside it and the small crater in t04 c05 are sharp. (tile look/02_Small_and_big_blast_AFTER/t06_x38_z21.png, cells 46,21,4,3)",
+  "FAULT station 2 Small and big blast AFTER: Dark round smudges are scattered across the plain sand around the small crater (middle and upper right of the picture, also lower left of t04 c08); the big crater has none, so they look like an extra soot layer on top of the shell's blast mark. (tile look/02_Small_and_big_blast_AFTER/t04_x14_z21.png, cells 18,24,4,3)",
+  "FAULT station 3 Small and big blast START: The warhead in the middle of the picture is the small shell's cartridge outline, at the same size and angle, recoloured flat grey with no detail. It reads as a placeholder recolour, not a warhead of its own, and it looks no bigger than the small shell it is meant to outdo. (tile look/03_Small_and_big_blast_START/t06_x38_z59.png, cells 46,62,4,3)",
+  "FAULT station 4 Blast show switches: The station's only wooden sign (left-centre of the picture) has a red forbidden X and a 'norm' quality label under it, so it looks like a forbidden item dropped on the ground instead of a placed sign. (tile look/04_Blast_show_switches/t00_x14_z114.png, cells 18,114,4,3)",
+  "FAULT station 5 Thrown onto a colonist, in the air at the save: The thrown colonist (teal body, dark helmet, centre-right) sits at ground level, pressed flat against Lang's left side with no shadow and no lift, so it does not look like it is in the air as the LOOK line says. (tile look/05_Thrown_onto_a_colonist_in_the_air_at_the_save/t00_x80_z95.png, cells 84,98,4,3)",
+  "FAULT station 5 Thrown onto a colonist, in the air at the save: The thrown colonist has no name label, while Lang right beside it shows the label 'Lang'. (tile look/05_Thrown_onto_a_colonist_in_the_air_at_the_save/t00_x80_z95.png, cells 84,98,4,3)",
+  "FAULT station 6 Thrown onto a colonist AFTER: Below the two stacked colonists on the right, a dark, straight-edged rectangular shadow runs about a cell down from their name labels across the soil. It looks like a leftover or misplaced shadow, not a normal foot shadow. (tile look/06_Thrown_onto_a_colonist_AFTER/t00_x80_z19.png, cells 84,22,4,3)",
+  "FAULT station 6 Thrown onto a colonist AFTER: The two colonists' names are drawn touching under them with one shared underline, so they read as the single word 'RemoirLamp'. At a glance you can't tell there are two separate colonists on that cell to select. (tile look/06_Thrown_onto_a_colonist_AFTER/t00_x80_z19.png, cells 88,22,4,3)",
+  "FAULT station 7 Thrown onto a colonist START: A dark vertical smear like a shadow starts at the colonist's feet, shows from under the 'Payton' label and runs about half a cell south onto the soil, although the colonist is standing on the ground and nothing else on the map casts a shadow like it. (tile look/07_Thrown_onto_a_colonist_START/t00_x80_z57.png, cells 84,60,4,3)"
+ ],
+ "why": "NOT READY ExplosiveKnockback on Steve3: look: 13 fault(s) a fresh judge saw, 13 line(s) in all (above; D:\\RimTest\\data\\showings\\walk_look_ExplosiveKnockback_20261213_222639_rm_walk_look_explosiveknockback_1797229554\\walk_look.md)",
+ "build": "2ab7a05934c48e49964b3664726cc95a2a4c9ad5",
+ "sha": "e0d07324a290925ca716fcbaa3be0f40cce7f5e0",
+ "game": "Steve3",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_ExplosiveKnockback_20261213_222639_rm_walk_look_explosiveknockback_1797229554",
+ "model": "opus",
+ "unit": "rm-walk-look-explosiveknockback-1797229554",
+ "at": "2026-12-13T22:38:13-08:00"
+}
