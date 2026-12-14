@@ -1,0 +1,78 @@
+{
+  "Wrecked": {
+    "srcPx": [
+      256,
+      256
+    ],
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
+    "zoomCropped": false,
+    "zoomFullPpc": 128,
+    "compactPx": [
+      522,
+      417
+    ],
+    "fullPx": [
+      1358,
+      420
+    ]
+  },
+  "Refurbished": {
+    "srcPx": [
+      256,
+      256
+    ],
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
+    "zoomCropped": false,
+    "zoomFullPpc": 128,
+    "compactPx": [
+      522,
+      417
+    ],
+    "fullPx": [
+      1358,
+      420
+    ]
+  },
+  "Pristine": {
+    "srcPx": [
+      256,
+      256
+    ],
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
+    "zoomCropped": false,
+    "zoomFullPpc": 128,
+    "compactPx": [
+      522,
+      417
+    ],
+    "fullPx": [
+      1358,
+      420
+    ]
+  },
+  "Kludged": {
+    "srcPx": [
+      256,
+      256
+    ],
+    "pxPerCell": 128,
+    "zoomPpc": 128,
+    "zoomFitted": false,
+    "zoomCropped": false,
+    "zoomFullPpc": 128,
+    "compactPx": [
+      522,
+      417
+    ],
+    "fullPx": [
+      1358,
+      420
+    ]
+  }
+}

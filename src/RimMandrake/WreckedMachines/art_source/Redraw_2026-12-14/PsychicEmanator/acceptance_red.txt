@@ -1,0 +1,17 @@
+contained in rm-harness.slice (max 24G), 6 workers
+[1/1] FAIL          4.0s  src/RimMandrake/WreckedMachines/selftest_wm_levels_at_glance.py
+evidence: 0 eligible, 0 SKIPPED as unchanged, 0 PASS recorded, 0 PASS not recordable — runner bff0f731a1a22882
+cache: 0 CACHED PASS, 0 declared test(s) ran
+known results: 0/1 answered from the ledger (selftests.cache_hit_share 0.000), 0s not spent; 1 ran, 0 recorded, 0 checked against a stored PASS, 0 known red
+  ran (1): no record
+  not recordable (1): machine state: src/RimMandrake/WreckedMachines/selftest_wm_levels_at_glance.py
+FAIL          4.0s  src/RimMandrake/WreckedMachines/selftest_wm_levels_at_glance.py
+             rc 1
+             FAIL emanator: the area that reads apart (cells) 0.000 stands 100% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it fails
+             planted same: every line FAILS
+             planted lighter: every line FAILS
+             T_LEVELS_AT_GLANCE: FAIL (20 lines, 1 FAIL, 0 UNDECIDED)
+
+PASS 0/1  FAIL 1/1  UNMEASURED 0/1  CRASH 0/1  SKIPPED 0/1  (wall 4.0s) — contained in rm-harness.slice (max 24G), 6 workers
+FAIL (1/1): src/RimMandrake/WreckedMachines/selftest_wm_levels_at_glance.py
+RESULT: RED (green = FAIL 0 and CRASH 0)

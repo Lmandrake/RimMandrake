@@ -1,0 +1,2 @@
+would put src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png -> 00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e
+REFUSED: a --why alone passes the push guard only as 'delegated: art <verdict file>' (the committed verdict file's repo path as the first word, then your words; the file must exist in this clone: write it first), got 'delegated: art redraw of a picture that fails a locked bar'. A mechanical copy takes --reason script:<repo path of the writer> beside the --why

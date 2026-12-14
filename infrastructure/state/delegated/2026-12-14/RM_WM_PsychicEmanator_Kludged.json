@@ -1,0 +1,237 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "subject": "RM_WM_PsychicEmanator_Kludged",
+  "repair_check_of": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/judge.json",
+  "candidate_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+  "candidate_sha256": "00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e",
+  "candidate_master_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+  "candidate_master_sha256": "3170c2317bb845af708c372d21763009468484e4757a1d68cf2b625badf5c04f",
+  "verdicts": [
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+      "picture_sha256": "00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e",
+      "master": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+      "master_sha256": "3170c2317bb845af708c372d21763009468484e4757a1d68cf2b625badf5c04f",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "All three prior refusal clauses (B3, B4, E4) in judge.json are resolved cleanly with no regressions on earlier passed constraints. (1) B3 fixed: the candidate preserves the dark weathered charcoal-iron structural skeleton of the PsychicEmanator across both feet, dish outer rims, central hinge, exposed right-dish internal ribs, and horizontal bar ends, matching the gritty shadowed industrial painterly construction and material vocabulary of Smelter_Kludged_south_cold.png, Autofarmer_south.png, Wrecked/PsychicEmanator.png, and Refurbished/PsychicEmanator.png while staying in the small 1x1 mobile emanator scale class. The previous uniform pastel mint-plaster conversion and symmetrical white mummy-bandaging are gone. (2) B4 fixed: every component reads as its own physical material rather than a uniform coat of paint—dark pitted iron chassis/feet, corrugated oxidized/weathered sea-green salvage sheet metal on the left dish, scuffed dented yellow-and-black hazard steel plus a riveted olive-verdigris corner plate on the right dish, battered mustard-yellow metal junction box with rusty iron strapping, weathered beige salvaged neck and lower housings, oxidized scrap plates on the arms and left leg, splintered wooden plank splint bound with hemp rope and buckled brown leather belts on the right leg, and thick orange rubber bypass cabling with frayed bare copper wire ends. (3) E4 fixed: rough, handmade, asymmetric, mismatched salvage repairs cover most of the body (left dish, right dish, neck, torso, both arms, both legs, lower plate) with strapped parts and exposed wiring, keeping the permanent sprite cold and unlit and separating unmistakably from dark monochrome Wrecked (and from neat Refurbished/Pristine) at 32 px/cell and 18 px/cell. (4) Earlier passes re-verified on the new drawing: painterly shading (B1), no heavy black keyline (B1a), strong play-zoom legibility with no grey mud (B2), orthographic single fixed facing (C3), true scale and 256x256 canvas (D1, D2), footprint fit inside the 1x1 occupied box matching Wrecked (90x143 at (82,41), centroid (127,110) vs Wrecked 90x145 at (82,36), centroid (127,103); D3), and clean alpha (D4: validator faint-alpha warning inspected visually on white and tan ground and checked spatially—321/348 faint pixels sit 1 px from solid, 25 sit 2 px, matching Wrecked's 1-2 px edge antialiasing, plus two invisible alpha=1 pixels; no halo, backdrop, ground shadow, or scenery). Note on input path: Smelter_Kludged_broad_salvage_scale_full.png named in the request does not exist on disk (apparent filename substitution for Smelter_Kludged_scale_full.png); Smelter_Kludged_scale_full.png in the same folder was opened alongside Smelter_Kludged_south_cold.png, so every required sibling-keep and brief input was inspected. Note also that validation_broad_salvage.txt reports sha256 fd27854c5937f9d4 (likely raw pixel buffer hash) while the PNG file sha256 of Kludged_broad_salvage.png is 00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e."
+    }
+  ],
+  "images_inspected": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Refurbished_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Pristine_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Smelter_Kludged_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_south.png"
+  ],
+  "passed_constraints": [
+    {
+      "clause": "B1",
+      "detail": "Painterly shaded rendering with metal wear, rust, dents, wood grain, rivets, leather straps, and cabling (not flat cel)."
+    },
+    {
+      "clause": "B1a",
+      "detail": "No heavy drawn black outline or keyline; outer silhouette uses dark weathered iron edges and value/colour contrast against the ground matching Wrecked and Refurbished."
+    },
+    {
+      "clause": "B2",
+      "detail": "High legibility at 32 px/cell and 18 px/cell against tan ground with bold distinct salvage colour blocks, no grey mud, and immediate play-zoom separation from dark monochrome Wrecked."
+    },
+    {
+      "clause": "B3",
+      "detail": "Repaired: retains the dark weathered charcoal-iron PsychicEmanator frame (feet, dish outer rims, central pivot, exposed right-dish ribs, arm ends) and matches the gritty shadowed painterly craft and salvage language of Smelter_Kludged_south_cold.png, Autofarmer_south.png, and the unchanged PsychicEmanator grades within the small mobile-machine scale class."
+    },
+    {
+      "clause": "B4",
+      "detail": "Repaired: each part reads as its own physical material—pitted dark iron, corrugated oxidized/weathered tin, scratched yellow-black hazard steel, olive-verdigris steel patch, battered yellow metal junction box, rusty iron clamp straps, weathered beige casing, splintered wood plank, hemp rope, buckled leather straps, orange rubber cable, and bare copper wire."
+    },
+    {
+      "clause": "B5",
+      "detail": "Respected: varied salvage material colours are judged as tangible materials without banning any hue."
+    },
+    {
+      "clause": "C3",
+      "detail": "Single fixed facing (Graphic_Single, rotatable false) matches the frontal-elevated orthographic angle of unchanged Wrecked, Refurbished, and Pristine; no other facings are owed."
+    },
+    {
+      "clause": "D1",
+      "detail": "Inspected at true scale beside vanilla human at 128 px/cell, 32 px/cell play zoom, and 18 px/cell in Kludged_broad_salvage_scale_full.png; matches the small mobile emanator scale class (not drawn as a factory)."
+    },
+    {
+      "clause": "D2",
+      "detail": "Canvas is 256x256 for drawSize (2,2) at 128 px/cell (1024x1024 master); not down-resolved."
+    },
+    {
+      "clause": "D3",
+      "detail": "Silhouette (90x143 at (82,41), centroid (127,110)) aligns with Wrecked (90x145 at (82,36), centroid (127,103)) and sits cleanly inside the 1x1 occupied footprint box."
+    },
+    {
+      "clause": "D4",
+      "detail": "Real alpha with clear corners [0,0,0,0]; validator faint-alpha warning visually and spatially verified as normal 1-2 px edge antialiasing matching Wrecked (plus two invisible alpha=1 pixels), with no halo, backdrop, ground shadow, or scenery."
+    },
+    {
+      "clause": "E1",
+      "detail": "Original art, not a copied donor stand-in."
+    },
+    {
+      "clause": "E2",
+      "detail": "Not a script-drawn placeholder or borrowed vanilla texture."
+    },
+    {
+      "clause": "E3",
+      "detail": "Subject is not owner-kept."
+    },
+    {
+      "clause": "E4",
+      "detail": "Repaired: fulfills the ticket direction verbatim—rough, handmade, asymmetric, mismatched salvage panels, patch plates, strapped parts, and exposed wiring in their own materials and colours cover most of the body, permanent sprite is cold and unlit, Wrecked and Refurbished stay unchanged, and Kludged reads clearly apart from Wrecked at 32 px/cell play zoom."
+    },
+    {
+      "clause": "A1-A5",
+      "detail": "N/A: vanilla-derived WreckedMachines subject with no Star Wars canon entry."
+    },
+    {
+      "clause": "B6,C1,C2,C3a,C4,C5,C5a,C6,F1",
+      "detail": "N/A: non-Modern-tier, non-rotatable single-facing mobile building, not a creature, flyer, pipe-reel, or pawn face."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RM_WM_PsychicEmanator_Kludged",
+    "family": "art_judge_brief",
+    "sha": "00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Refurbished_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Pristine_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Smelter_Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_south.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png"
+        ]
+      },
+      {
+        "clause": "B5",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Smelter_Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/scale_facts_broad_salvage.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/scale_facts_broad_salvage.json",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/validation_broad_salvage.txt"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/validation_broad_salvage.txt",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/validation_broad_salvage.txt"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png"
+        ]
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

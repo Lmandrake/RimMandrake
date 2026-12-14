@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.prompt.txt",
+  "generated_files": [
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-989fe5b1-da18-4642-8f46-fd56716960ca.png",
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-e88ddc77-b7b5-4b46-b3bd-05ca6ba4695b.png",
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-f511e14a-a0c7-4992-aaaa-445df9fd7e7d.png",
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-ad6fe2d1-8769-4226-83cd-6cdfa011b2a3.png",
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-17f365d5-3e34-4d25-82fa-72ea272ccb92.png",
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-b78bee90-10a2-45a9-9cf1-edadd38e95c7.png",
+    "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-916ec0a2-803f-4b2c-a342-a197f8ddf91c.png"
+  ],
+  "selected": "/home/mandrake/.codex/generated_images/01a27506-a8b4-7e32-9b02-872069aada37/exec-916ec0a2-803f-4b2c-a342-a197f8ddf91c.png",
+  "final_prompt": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_broad_salvage.prompt.txt",
+  "final_asset": "Kludged_broad_salvage.png"
+}

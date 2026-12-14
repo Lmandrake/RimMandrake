@@ -1,0 +1,4 @@
+
+== WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator   slots: RM_WM_PsychicEmanator_Kludged/body
+   LIVE WreckedMachines          PsychicEmanator.png          ca0d98d0b269
+   variants: 3 distinct pictures (git 1, install 3); purged 0

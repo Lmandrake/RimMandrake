@@ -1,0 +1,260 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "subject": "RM_WM_PsychicEmanator_Kludged",
+  "candidate_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+  "candidate_sha256": "86d0aa11330221c222a8cd981b288c045f13956b24c8d779b8f4dbe230643f9c",
+  "candidate_master_path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+  "candidate_master_sha256": "e9749942c45041447216347b28db792e2076958494aa67893dfb804fb2c3b4ca",
+  "verdicts": [
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+      "picture_sha256": "86d0aa11330221c222a8cd981b288c045f13956b24c8d779b8f4dbe230643f9c",
+      "master": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+      "master_sha256": "e9749942c45041447216347b28db792e2076958494aa67893dfb804fb2c3b4ca",
+      "facing": "single",
+      "verdict": "REDO",
+      "violated": "B3",
+      "violated_clauses": [
+        "B3",
+        "B4",
+        "E4"
+      ],
+      "quote": "Matches its sibling keeps: the other sex, lifestages and variants that the user already approved set the style, palette and scale. A candidate that reads as a different artist or size class is REDO. (B3) | A built thing's colour reads as its material, not a coat of paint. (B4) | The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. (E4 \u2014 ticket direction: 'Repairs cover most of the body in their own materials and colours: patch plates, mismatched salvage panels, strapped parts and exposed wiring, rough and handmade, never neat.')",
+      "seen": "Compared against unchanged PsychicEmanator grades (Wrecked, Refurbished, Pristine) and approved Kludged sibling keeps (Smelter_Kludged_south_cold.png, Autofarmer_south.png), the candidate converts the entire emanator\u2014including unpatched structural parts like both bottom feet, the lower central housing block, both arms, both legs, and both upper dish shells themselves\u2014into a single uniform, high-key pastel mint-turquoise painted/cracked-plaster look (with white chalky chips under craquelure cracks at the dish tips), and swaddles all four limbs plus the neck in bright clean cream bandages. This loses the concave metallic emitter-dish geometry and dark weathered chassis identity of the Psychic Emanator, shifts into a bright stylized mummy-wrapped doll/figurine register that reads as a different artist from the gritty shadowed industrial sibling keeps, and substitutes one uniform turquoise finish plus symmetrical white bandages for genuinely mismatched salvage panels over the wrecked dark-metal machine.",
+      "redo_brief": "Redraw Kludged on the same dark weathered charcoal-iron PsychicEmanator chassis/feet/concave-dish frame as Wrecked and Refurbished, matching the gritty shadowed metallic painterly register of Smelter_Kludged and Autofarmer_Kludged; cover most of the body with large, bold, genuinely mismatched industrial salvage panels (e.g., pale corrugated galvanized steel, warm rust-oxide or yellow-black hazard sheet, oxidized copper/verdigris or olive scrap metal\u2014each panel its own distinct bare/weathered metal rather than uniform mint paint), exposed orange/copper wiring, a bolted salvage junction box, and localized grimy cloth/strap lashings (not clean white mummy-bandaging on all four limbs) so it remains unmistakably the PsychicEmanator while separating clearly from Wrecked at 32 px/cell.",
+      "notes": "Passing checks verified visually: (1) Real physical repairs are present (not a bare recolour), and the sprite is cold and unlit. (2) Play-zoom separation at 32 px/cell and 18 px/cell from Wrecked is strong, and there is no grey mud (B2). (3) No heavy black outline/keyline (B1a). (4) Silhouette and footprint match Wrecked/Refurbished/Pristine cleanly on the 256x256 canvas (90x140 at (82,39), centroid (127,106) vs Wrecked 90x145 at (82,36), centroid (127,103)), staying inside the 1x1 yellow occupied footprint box with matching small-machine scale class (D1-D3). (5) Faint-alpha warning in validation.txt checked visually and by edge distribution: it is clean 1-2px edge antialiasing matching Wrecked (no halo, no backdrop, no ground shadow, no scenery; D4 passes). Note: validation.txt reports sha256 e624c066935585c9 whereas Kludged.png file sha256 is 86d0aa11330221c222a8cd981b288c045f13956b24c8d779b8f4dbe230643f9c, and reports solid 0.00% on both Wrecked and Kludged because max alpha is 253 rather than 255. Per B5, turquoise/verdigris itself is NOT banned; a single oxidized copper/verdigris salvage panel among mismatched bare/weathered metals would be acceptable."
+    }
+  ],
+  "images_inspected": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Refurbished_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Pristine_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Smelter_Kludged_scale_full.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_south.png"
+  ],
+  "passed_constraints": [
+    {
+      "clause": "B1",
+      "detail": "Painterly shaded rendering with surface wear, rivets, cables and folds (not flat cel), though style register and material reading fail B3/B4."
+    },
+    {
+      "clause": "B1a",
+      "detail": "No drawn black outline or heavy keyline; silhouette is carried cleanly by value and colour contrast against the ground."
+    },
+    {
+      "clause": "B2",
+      "detail": "High legibility at 32 px/cell and 18 px/cell against tan ground; no grey mud and clearly distinguishable from Wrecked at play zoom."
+    },
+    {
+      "clause": "B5",
+      "detail": "Respected: verdict does not ban turquoise or any specific hue; refusal is on uniform painted-plaster conversion of the whole chassis and loss of sibling material/identity match."
+    },
+    {
+      "clause": "C3",
+      "detail": "Single fixed facing (Graphic_Single, rotatable false) matches the frontal-elevated orthographic angle of the unchanged PsychicEmanator grades; no other facings are owed."
+    },
+    {
+      "clause": "D1",
+      "detail": "Inspected at true scale beside vanilla human at 128 px/cell, 32 px/cell play zoom, and 18 px/cell in Kludged_scale_full.png; matches the small mobile emanator scale class (not drawn as a factory)."
+    },
+    {
+      "clause": "D2",
+      "detail": "Canvas is 256x256 for drawSize (2,2) at 128 px/cell (1024x1024 master); not down-resolved."
+    },
+    {
+      "clause": "D3",
+      "detail": "Silhouette (90x140 at (82,39), centroid (127,106)) aligns with Wrecked (90x145 at (82,36), centroid (127,103)) and sits cleanly inside the 1x1 occupied footprint box."
+    },
+    {
+      "clause": "D4",
+      "detail": "Real alpha with clear corners [0,0,0,0]; validator faint-alpha warning visually and spatially verified as normal 1-2px edge antialiasing matching Wrecked, with no halo, backdrop, ground shadow, or scenery."
+    },
+    {
+      "clause": "E1",
+      "detail": "Original art, not a copied donor stand-in."
+    },
+    {
+      "clause": "E2",
+      "detail": "Not a script-drawn placeholder or borrowed vanilla texture."
+    },
+    {
+      "clause": "E3",
+      "detail": "Subject is not owner-kept, so REDO is permitted."
+    },
+    {
+      "clause": "A1-A5",
+      "detail": "N/A: vanilla-derived WreckedMachines subject with no Star Wars canon entry."
+    },
+    {
+      "clause": "B6,C1,C2,C3a,C4,C5,C5a,C6,F1",
+      "detail": "N/A: non-Modern-tier, non-rotatable single-facing mobile building, not a creature, flyer, pipe-reel, or pawn face."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RM_WM_PsychicEmanator_Kludged",
+    "family": "art_judge_brief",
+    "sha": "86d0aa11330221c222a8cd981b288c045f13956b24c8d779b8f4dbe230643f9c",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Smelter_Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/scale_facts.json",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/validation.txt"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/validation.txt",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/validation.txt"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png"
+        ]
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "B3",
+        "criterion_hash": "c97593ceb005b24c",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Wrecked_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Refurbished_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Pristine_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Pristine/PsychicEmanator.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Smelter_Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autofarmer/Kludged/Autofarmer_south.png"
+        ],
+        "observed": "In Kludged_master.png, Kludged.png, and Kludged_scale_full.png, the entire PsychicEmanator is rendered in a high-key pastel mint-turquoise and clean bright-cream palette (far brighter than Wrecked, Refurbished, Pristine, Smelter_Kludged_south_cold.png, and Autofarmer_south.png), with flat cracked butterfly-wing-like upper slabs replacing the concave metallic emitter dishes and symmetrical puffy white mummy-bandages swaddling both horizontal arms, both splayed legs, and the neck. Even the unpatched bottom feet and lower central chassis block turned bright mint-turquoise instead of remaining the dark weathered iron frame shared by Wrecked, Refurbished, and Pristine. At 128 px/cell and 32 px/cell in Kludged_scale_full.png, the sprite reads as a different artist's bright bandaged toy/figurine rather than the same industrial psychic emanator in the Wrecked -> Kludged -> Refurbished progression.",
+        "would_pass": "The candidate retains the dark weathered charcoal-iron structural skeleton of the PsychicEmanator (visible at the feet, inner chassis joints, and concave dish rims) and matches the gritty, shadowed, dusty-industrial painterly lighting and material rendering of Smelter_Kludged_south_cold.png, Autofarmer_south.png, and Refurbished/PsychicEmanator.png, while covering most of the body with rough, asymmetric, mismatched industrial salvage repairs (clearly reading as the same mechanical emitter machine and separating cleanly from dark Wrecked at 32 px/cell).",
+        "smallest_fix": {
+          "what": "Regenerate Kludged_master.png and downsample to Kludged.png anchored directly on Wrecked/PsychicEmanator.png's dark iron chassis, feet, horizontal mounting bars, and concave dish structure, using the gritty shadowed industrial painterly style of Smelter_Kludged_south_cold.png and Autofarmer_south.png: keep the underlying machine metal dark charcoal-iron where exposed, preserve concave dish depth/rims beneath rough salvage patches, and replace the symmetrical white limb bandages with localized grimy cloth/strap lashings and bolted metal splints.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Matching sibling keeps and same-line grades in style, painterly lighting register, and machine identity is essential so the Wrecked -> Kludged -> Refurbished upgrade sequence reads as repairs to the same in-world object rather than swapping in a sprite from a different art style; Refurbished/PsychicEmanator.png and Smelter_Kludged_south_cold.png demonstrate this is directly achievable.",
+        "new_since": "first"
+      },
+      {
+        "clause": "B4",
+        "criterion_hash": "5f8f64fc903e90a7",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png"
+        ],
+        "observed": "Paired with the B3 sibling-register violation, Kludged_master.png and Kludged.png render the upper dishes, central control box, chassis, leg plates, and untouched bottom feet in the exact same bright pastel mint-turquoise colour, with fine craquelure paint cracks on the upper dishes flaking away to bright white chalk/plaster underneath\u2014reading as mint-painted plaster or enamelled ceramic rather than raw salvaged metals.",
+        "would_pass": "Every salvage repair panel and strap reads unmistakably as its own physical material (e.g., bare brushed/corrugated galvanized steel, oxidized rust-red iron, weathered brass/copper, worn olive or hazard-striped industrial sheet metal, canvas/cloth straps, rubber/copper wiring) with believable metallic shading and grime, while unpatched parts of the original machine remain dark weathered iron.",
+        "smallest_fix": {
+          "what": "In the Kludged_master.png redraw, render each repair piece in a distinct bare or weathered industrial metal/material texture matching Smelter_Kludged_south_cold.png and Autofarmer_south.png, removing the uniform mint-turquoise coat across the original chassis/feet and removing the cracked white-plaster dish flaking.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Requiring built objects to read as tangible materials rather than a uniform coat of paint directly supports B3 and the WreckedMachines scavenger aesthetic without banning any colour palette (B5); distinct salvage metals like galvanized steel, copper, brass, rust-oxide, olive plate, or one verdigris-copper patch easily satisfy it.",
+        "new_since": "first"
+      },
+      {
+        "clause": "E4",
+        "criterion_hash": "649436772debc5e3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_master.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-14/PsychicEmanator/Kludged_scale_full.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png"
+        ],
+        "observed": "The ticket direction states: 'Repairs cover most of the body in their own materials and colours: patch plates, mismatched salvage panels, strapped parts and exposed wiring, rough and handmade, never neat.' While the candidate does add real physical straps, wire stitches, cloth wraps, hoses, and a bolted box (and separates clearly from Wrecked at 32 px/cell), virtually every metal surface\u2014left dish, right dish, central box, leg plates, arms, chassis, and bottom feet\u2014shares one uniform mint-turquoise colour instead of mismatched salvage panels in varied materials bolted onto the dark wrecked emanator.",
+        "would_pass": "Large, rough, asymmetric salvage repairs in clearly mismatched materials and distinct colours (for example: corrugated pale galvanized steel bolted across one broken dish, warm rust-oxide or hazard-striped or oxidized-copper plate riveted across the other dish, a salvaged beige/grey/olive junction box strapped to the core with exposed thick orange/copper bypass cables, and mismatched metal/wood splints lashed to a leg and arm) cover most of the dark-iron wrecked emanator so it separates unmistakably from Wrecked at 32 px/cell while remaining clearly a patched version of Wrecked.",
+        "smallest_fix": {
+          "what": "Redraw Kludged_master.png and Kludged.png keeping Wrecked's dark-iron chassis visible at joints/feet/rims while covering 60-75% of the silhouette area with 3-4 genuinely distinct, mismatched salvage materials (e.g., bright weathered corrugated steel, warm rust/copper/hazard-yellow plate, salvaged grey/beige housing, exposed orange/copper cabling, and asymmetric grimy straps) so play-zoom contrast against dark Wrecked comes from varied physical salvage panels rather than a uniform mint recolour + full-limb white bandaging.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Requiring rough, handmade, mismatched salvage panels in their own materials and colours across most of the body is concrete, directly inspectable at both full resolution and 32 px/cell, and aligns with both the Kludged sibling keeps (Smelter_Kludged, Autofarmer_Kludged) and play-zoom distinction from Wrecked.",
+        "new_since": "first"
+      }
+    ]
+  }
+}

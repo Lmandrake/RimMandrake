@@ -1,0 +1,27 @@
+{
+  "baseline_sha": "3516b7421b025d7504a0cf02a9057879c4777b62",
+  "candidate_sha256": "00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e",
+  "unchanged_test_sha256": "f0b7706737fb50f7dcf9081479d5a31b6ed37bd91500c75918159d3f1ee12c21",
+  "before_cells": 0.0,
+  "candidate_cells": 0.296875,
+  "discarded_candidates": {
+    "r1": "height and aspect validation rejected",
+    "r2": "overcorrected tall proportions; not installed",
+    "r3": "valid footprint; play-zoom distinction only 0.203125 cells",
+    "Kludged_repair.png": "industrial construction restored; numeric separation 0.125 cells, not installed",
+    "Kludged_salvage.png": "varied metal salvage and bleached timber; numeric separation 0.15625 cells, not installed"
+  },
+  "packaging": "conform_sprite.py uniform scaling and registration only; no procedural painting",
+  "live_presence": "not measured by this texture-only offline ticket",
+  "rejected_judge_candidate": {
+    "path": "Kludged.png",
+    "cells": 0.40625,
+    "judge": "judge.json",
+    "reason": "uniform mint finish and clean wrapping lost the industrial sibling register"
+  },
+  "candidate_path": "Kludged_broad_salvage.png",
+  "installed_sha256": "00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e",
+  "independent_art_review": "judge_repair.json",
+  "unchanged_grades_verified": true,
+  "unchanged_acceptance_test_verified": true
+}

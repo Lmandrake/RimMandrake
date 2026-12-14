@@ -1,0 +1,43 @@
+  alloyforge      drawSize (6.0, 6.0) footprint 24.453  reading 2.094  works 0.391  fails 0.000  PASS
+  ammopress       drawSize (4.0, 5.0) footprint 11.750  reading 1.953  works 0.391  fails 0.000  PASS
+  assembler       drawSize (6.0, 6.0) footprint 24.234  reading 3.766  works 0.391  fails 0.000  PASS
+  autofarmer      drawSize (7.0, 3.0) footprint 20.484  reading 4.000  works 0.391  fails 0.000  PASS
+  autoloom        drawSize (4.0, 6.0) footprint 14.844  reading 3.031  works 0.391  fails 0.000  PASS
+  biofuelrefinery drawSize (4.0, 5.0) footprint 12.328  reading 1.141  works 0.391  fails 0.000  PASS
+  cannery         drawSize (4.0, 6.0) footprint 13.844  reading 3.188  works 0.391  fails 0.000  PASS
+  conveyoroven    drawSize (4.0, 6.0) footprint 14.875  reading 2.547  works 0.391  fails 0.000  PASS
+  crematorium     drawSize (4.0, 4.0) footprint  8.719  reading 0.391  works 0.516  fails 0.000  PASS
+  distillery      drawSize (4.0, 4.0) footprint  8.750  reading 1.625  works 0.391  fails 0.000  PASS
+  drill           drawSize (4.0, 4.0) footprint  9.766  reading 1.094  works 0.391  fails 0.000  PASS
+  emanator        drawSize (2.0, 2.0) footprint  0.406  reading 0.297  works 0.391  fails 0.000  PASS
+  fishfarm        drawSize (4.0, 4.0) footprint  5.188  reading 1.281  works 0.391  fails 0.000  PASS
+  granulator      drawSize (6.0, 4.0) footprint 14.734  reading 1.156  works 0.391  fails 0.000  PASS
+  machiningbay    drawSize (6.0, 6.0) footprint 23.422  reading 4.656  works 0.391  fails 0.000  PASS
+  masonrysaw      drawSize (4.0, 4.0) footprint  8.969  reading 1.312  works 0.391  fails 0.000  PASS
+  mincer          drawSize (4.0, 4.0) footprint  8.750  reading 0.719  works 0.391  fails 0.000  PASS
+  neutroamine     drawSize (6.0, 4.0) footprint 14.484  reading 4.688  works 0.391  fails 0.000  PASS
+  powercell       drawSize (2.0, 3.0) footprint  2.312  reading 0.516  works 0.391  fails 0.000  PASS
+  smelter         drawSize (4.0, 5.0) footprint 12.109  reading 1.734  works 0.391  fails 0.000  PASS
+PASS alloyforge: the area that reads apart (cells) 2.094 stands -436% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS ammopress: the area that reads apart (cells) 1.953 stands -400% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS assembler: the area that reads apart (cells) 3.766 stands -864% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS autofarmer: the area that reads apart (cells) 4.000 stands -924% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS autoloom: the area that reads apart (cells) 3.031 stands -676% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS biofuelrefinery: the area that reads apart (cells) 1.141 stands -192% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS cannery: the area that reads apart (cells) 3.188 stands -716% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS conveyoroven: the area that reads apart (cells) 2.547 stands -552% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS crematorium: the area that reads apart (cells) 0.391 stands 24% of the way from the reading when it works (0.516) to the reading when it fails (0.000): clearly on the side where it works
+PASS distillery: the area that reads apart (cells) 1.625 stands -316% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS drill: the area that reads apart (cells) 1.094 stands -180% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS emanator: the area that reads apart (cells) 0.297 stands 24% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS fishfarm: the area that reads apart (cells) 1.281 stands -228% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS granulator: the area that reads apart (cells) 1.156 stands -196% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS machiningbay: the area that reads apart (cells) 4.656 stands -1092% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS masonrysaw: the area that reads apart (cells) 1.312 stands -236% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS mincer: the area that reads apart (cells) 0.719 stands -84% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS neutroamine: the area that reads apart (cells) 4.688 stands -1100% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS powercell: the area that reads apart (cells) 0.516 stands -32% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+PASS smelter: the area that reads apart (cells) 1.734 stands -344% of the way from the reading when it works (0.391) to the reading when it fails (0.000): clearly on the side where it works
+planted same: every line FAILS
+planted lighter: every line FAILS
+T_LEVELS_AT_GLANCE: PASS (20 lines, 0 FAIL, 0 UNDECIDED)

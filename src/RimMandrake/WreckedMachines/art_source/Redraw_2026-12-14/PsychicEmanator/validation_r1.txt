@@ -1,0 +1,20 @@
+PsychicEmanator.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  13.2%   solid px 8,638
+  subject   90x145 at (82,36)  aspect 0.621
+  centroid  (127,103)
+  alpha mix clear 86.49% | fringe 0.33% | mid 0.92% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    c5fd87526ded7ab3
+
+Kludged.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  11.7%   solid px 7,697
+  subject   90x133 at (82,43)  aspect 0.677
+  centroid  (127,106)
+  alpha mix clear 87.85% | fringe 0.40% | mid 0.84% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e3a21d0c7d1571ca
+
