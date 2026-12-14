@@ -2189,11 +2189,12 @@ def mod_row(m, y, row_h):
             for word, col in notes:
                 p.append(t_(tx, y + 44, word, 10, col, 700))
                 tx += len(word) * 6 + 6
-    if m["column"] == "8" and not walk_ready(m):
-        p.append(t_(COL_X0 + 6, y + (35 if short else 56), WALK_CHECK_WORDS, 10.5, DIM))
+    pending = m["column"] == "8" and not walk_ready(m)      # the row's own words: no new line under the chips
     if short:
+        if pending:
+            p.append(t_(COL_X0 + 6, y + 35, WALK_CHECK_WORDS, 10.5, DIM))
         return "".join(p)
-    line = "waits on: " + waits_text(m)
+    line = (WALK_CHECK_WORDS + " · " if pending else "") + "waits on: " + waits_text(m)
     p.append(t_(COL_X0 + 6, y + 64, clip(line, 128), 10.5, ALERT if str(m["waits_on"]).startswith(UNM) else DIM))
     return "".join(p)
 
