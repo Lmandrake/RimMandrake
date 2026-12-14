@@ -86,5 +86,7 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
   the objects of another run's clone (`RIMMANDRAKE_BRIDGE_REVIEW_COMPANION_PART_FIX_FALSE_SUCCESS_IN.det`); that clone
   was removed four minutes after the launch, and every git command in the run read "bad object HEAD". The writer of that
   alternates line is not known.
+- **pool-reuse-records-the-clone-it-renamed.** A reuse writes the old path of the clone it renamed (`reused_from`) and that
+  clone's alternates lines (`reused_alternates`) on its `uses.jsonl` record, so a reused clone can be traced to its source.
 
 Later lists beside this page: `polish.md`.

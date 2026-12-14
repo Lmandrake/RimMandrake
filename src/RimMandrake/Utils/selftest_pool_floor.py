@@ -380,8 +380,11 @@ def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
             if dest.exists() and not borrower.exists():
                 dest.rename(borrower)
             alternates.write_text(store_line)
-            reused = sc.pool_reuse(dest)
+            rec: dict = {}
+            reused = sc.pool_reuse(dest, rec=rec)
             check(reused == dest, f"pool-reuse-skips-a-clone-that-borrows-another-clone: one that borrows the store is: {reused}")
+            check(rec.get("reused_from") == str(borrower) and rec.get("reused_alternates") == [str(store / "objects")],
+                  f"pool-reuse-records-the-clone-it-renamed: the use record names the source and its alternates: {rec}")
 
 
 def main() -> int:

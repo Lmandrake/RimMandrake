@@ -408,7 +408,7 @@ def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fet
             raise RuntimeError(f"{dest} already exists")
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.parent in pool_roots():
-            reused = pool_reuse(dest, fetch=fetch)
+            reused = pool_reuse(dest, fetch=fetch, rec=rec)
             if reused:
                 if mode in ("slim", "checkout"):    # the last run's shape is not this one's
                     rec["shape"] = shape(dest, mode == "slim")
@@ -1513,11 +1513,12 @@ def borrows_only_store(c: Path) -> bool:
     return all(os.path.realpath(ln) == st for ln in lines if ln and not ln.startswith("#"))
 
 
-def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
+def pool_reuse(dest: Path, fetch: bool = False, rec: dict | None = None) -> Path | None:
     """Reuse before create: an idle, fully pushed, unowned pool clone is renamed to dest and brought level with origin.
     `fetch` asks origin itself, as `clone --fetch` does: the store is seeded from the mirror, which lags origin, and a
     reuse that skipped it left a just-published sha absent ("unable to read tree"), opened the belt's breaker and held
-    it under target (OPS_RELENTLESS_UNSTICK_XARX, 2026-11-02)."""
+    it under target (OPS_RELENTLESS_UNSTICK_XARX, 2026-11-02). `rec`, when given, gets the renamed clone's old path
+    (`reused_from`) and its alternates lines (`reused_alternates`), for the uses.jsonl record."""
     root = dest.parent
     if root not in pool_roots():      # a clone is reused only within its own disk: a rename across disks is a copy
         return None
@@ -1543,6 +1544,8 @@ def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
         if not borrows_only_store(c):   # its objects live in a clone that is removed when its run returns
             continue
         try:
+            alt = c / ".git" / "objects" / "info" / "alternates"
+            lines = [ln.strip() for ln in alt.read_text().splitlines() if ln.strip()] if alt.is_file() else []
             os.rename(c, dest)
             # a help-* consult clone was gagged (pushurl=read-only-consult); a worker must push
             # to origin, or its ./publish dies "read-only-consult does not appear to be a git repository"
@@ -1559,6 +1562,8 @@ def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
             # every reuse: reused clones measured 11-16 GB against 4.5 GB fresh (2026-11-22)
             shed(dest)
             set_identity(dest)      # a clone made before the identity rule commits as the noreply one from now on
+            if rec is not None:
+                rec.update({"reused_from": str(c), "reused_alternates": lines})
             return dest
         except Exception:
             if dest.exists() and not c.exists():
