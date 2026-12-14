@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Texture-only routes. Factory is a hard dependency; both target defs always exist. -->
+<!-- Texture-only routes. The whole Cannery line exists only with Vanilla Cooking Expanded. -->
 <Patch>
-  <Operation Class="PatchOperationSequence">
-    <operations>
-      <li Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="VFEFactory_AutomatedCannery"]/graphicData/texPath</xpath>
-        <value>
-          <texPath>WreckedMachines/Factories/AutomatedCannery/Pristine/AutomatedCannery</texPath>
-        </value>
-      </li>
-      <li Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="RM_WM_AutomatedCannery_Refurbished"]/graphicData/texPath</xpath>
-        <value>
-          <texPath>WreckedMachines/Factories/AutomatedCannery/Refurbished/AutomatedCannery</texPath>
-        </value>
-      </li>
-    </operations>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="VFEFactory_AutomatedCannery"]/graphicData/texPath</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="VFEFactory_AutomatedCannery"]/graphicData/texPath</xpath>
+      <value>
+        <texPath>WreckedMachines/Factories/AutomatedCannery/Pristine/AutomatedCannery</texPath>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RM_WM_AutomatedCannery_Refurbished"]/graphicData/texPath</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RM_WM_AutomatedCannery_Refurbished"]/graphicData/texPath</xpath>
+      <value>
+        <texPath>WreckedMachines/Factories/AutomatedCannery/Refurbished/AutomatedCannery</texPath>
+      </value>
+    </match>
   </Operation>
 </Patch>

@@ -1,0 +1,33 @@
+{
+  "danger": "Vanilla Cooking Expanded is optional. Cannery donor and allthreegrade defs disappear when it is absent. Unguarded texture routes generated rederrors on loads without it.",
+  "before": "optional_dependency_red.txt: exit1, twozero-targeterrors",
+  "after": [
+    {
+      "argv": [
+        "python3",
+        "skills/rimworld-modding/scripts/validate_patch.py",
+        "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedCanneryRedraw.xml",
+        "--defs",
+        "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/cannery_optional_absent/NoCooking",
+        "--all-versions"
+      ],
+      "exit": 0,
+      "output": "optional_dependency_absent_green.txt"
+    },
+    {
+      "argv": [
+        "python3",
+        "skills/rimworld-modding/scripts/validate_patch.py",
+        "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedCanneryRedraw.xml",
+        "--defs",
+        "src/RimMandrake/WreckedMachines",
+        "--defs",
+        "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415/1.7",
+        "--all-versions"
+      ],
+      "exit": 0,
+      "output": "optional_dependency_present_green.txt"
+    }
+  ],
+  "change": "Each replacement is guarded by its identical texPath xpath. Present targets bothmatchonce; absenttargets are successful noops. Art bytes and gameplaychecksunchanged."
+}

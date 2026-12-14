@@ -8,16 +8,17 @@
   </supportedVersions>
   <description>Ancient wreckage.
 
-Ancient machines do not fail politely. They are found where they died — split open, scavenged, corroded, half-buried in their own slag — and some of them are still, faintly, working. Ancient technology is robust: it does not stop, it sags. Bring one home, study it, and build it back up one grade at a time.
+Ancient machines do not fail politely. Wrecks lie where ancient machines died — split open, scavenged, corroded, half-buried in slag — and some machines are still, faintly, working. Ancient technology is robust: it does not stop, it sags. Bring one home, study it, and build it back up one grade at a time.
 
 Every treated machine sits on one ladder of grades:
 
   WRECKED      Dead. Inert: it does no work and gives no power.
   KLUDGED      Works, badly, visibly bodged. About a fifth of the original.
   REFURBISHED  The ceiling you normally reach: three-quarters of the original,
-               and still visibly a kludge. Needs scarce ancient components.
-  ORIGINAL     The machine as it was built. Off by default — a Mod Setting
-               allows full restoration.
+               with a competent repair made using the wrong technology.
+               Needs scarce ancient components.
+  ORIGINAL     The improved picture of the machine as it was built. Shown
+               for comparison; restoration stops at Refurbished.
 
 Each grade is built over the one below it. Studying the wreck itself is how you
 learn to restore it (with Research Reinvented, the wreck is the research
@@ -27,9 +28,10 @@ psychic emanators can be carried off and installed wherever they are needed.
 Advancing a grade costs materials, tools and earned knowledge, never a research
 grind alone. Every ratio is tunable in Mod Settings.
 
-This mod ships its own art for all three states and does not replace or alter
-any other mod's buildings. The donor mod's original Automated Smelter ThingDef
-keeps its stats and comps, and our smelter grades still run its own processes,
+This mod ships new art for Wrecked, Kludged, Refurbished and Original. Original
+and Refurbished have distinct pictures; the new Original pictures replace the
+comparison machines' old textures. The donor mod's original Automated Smelter
+ThingDef keeps its stats and comps, and our smelter grades still run its processes,
 but it no longer appears in the Architect build menu, so a player cannot build
 a fresh one alongside our grades. Vanilla's own hand-run electric smelter is
 untouched.

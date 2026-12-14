@@ -1,0 +1,19 @@
+
+validate_patch.py - 1 XML file(s): 1 <Patch>, 0 <Defs>
+  SCANNED     Patches/: operation shape, guards, value shape, live xpath hit counts
+              Defs/:    XML parse, comment bodies, missing/duplicate defName, ParentName
+                        resolution, Class attributes, texPath existence and case
+  NOT SCANNED field names, field types, value ranges, C# class members, and any node
+              a PatchOperation creates at load time. This is not a def linter.
+
+  info    xpath engine: lxml 6.0.2.0 - full XPath 1.0, the same class of engine RimWorld itself uses, so text(), contains(), starts-with(), not() and boolean predicates are CHECKED.
+  info    --all-versions: UNSCOPED scan of 1 installed mod(s), every version folder. Match counts do not describe the running game.
+  info    load set: 1 def files
+
+=== src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedCanneryRedraw.xml ===
+  info    Operation[1] (PatchOperationConditional): test xpath matches 0 nodes - the guard will be a no-op with these mods active. Expected if the target mod is not installed.
+  info    Operation[1] > match (PatchOperationReplace): 0 nodes on disk, but this operation is in the <match> branch of a conditional testing the SAME xpath, so it cannot silently no-op - with 0 matches the branch never runs at all and <nomatch> fires instead. Check the <nomatch> branch is right.
+  info    Operation[2] (PatchOperationConditional): test xpath matches 0 nodes - the guard will be a no-op with these mods active. Expected if the target mod is not installed.
+  info    Operation[2] > match (PatchOperationReplace): 0 nodes on disk, but this operation is in the <match> branch of a conditional testing the SAME xpath, so it cannot silently no-op - with 0 matches the branch never runs at all and <nomatch> fires instead. Check the <nomatch> branch is right.
+
+OK - 0 errors, 0 warning(s)

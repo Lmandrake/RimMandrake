@@ -1,0 +1,21 @@
+
+validate_patch.py - 1 XML file(s): 1 <Patch>, 0 <Defs>
+  SCANNED     Patches/: operation shape, guards, value shape, live xpath hit counts
+              Defs/:    XML parse, comment bodies, missing/duplicate defName, ParentName
+                        resolution, Class attributes, texPath existence and case
+  NOT SCANNED field names, field types, value ranges, C# class members, and any node
+              a PatchOperation creates at load time. This is not a def linter.
+
+  info    xpath engine: lxml 6.0.2.0 - full XPath 1.0, the same class of engine RimWorld itself uses, so text(), contains(), starts-with(), not() and boolean predicates are CHECKED.
+  info    --all-versions: UNSCOPED scan of 1 installed mod(s), every version folder. Match counts do not describe the running game.
+  info    load set: 1 def files
+
+=== src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedCanneryRedraw.xml ===
+  ERROR   Operation[1] > operations/li[1] (PatchOperationReplace): xpath matches 0 nodes in the loaded Defs. This operation would silently do nothing.
+              Defs/ThingDef[defName="VFEFactory_AutomatedCannery"]/graphicData/texPath
+  ERROR   Operation[1] > operations/li[2] (PatchOperationReplace): xpath matches 0 nodes in the loaded Defs. This operation would silently do nothing.
+              Defs/ThingDef[defName="RM_WM_AutomatedCannery_Refurbished"]/graphicData/texPath
+  WARN    Operation[1] > operations/li[1] (PatchOperationReplace): not wrapped in PatchOperationConditional or PatchOperationFindMod. If the target mod is absent or fixes its def upstream, this logs a red error on every launch.
+  WARN    Operation[1] > operations/li[2] (PatchOperationReplace): not wrapped in PatchOperationConditional or PatchOperationFindMod. If the target mod is absent or fixes its def upstream, this logs a red error on every launch.
+
+FAIL - 2 error(s), 2 warning(s)
