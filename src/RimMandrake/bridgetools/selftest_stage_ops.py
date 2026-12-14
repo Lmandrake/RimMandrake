@@ -102,7 +102,7 @@ def hop(body):
 WIRING = [
     ("jawa/set_terrain_batch", TT, [r'StageReadBack\.Open\("jawa/set_terrain_batch", UnityEngine\.Time\.frameCount\)',
                                     r'var after = ReadLayer\(grid, cell, layer\);\s*rb\.Made\("terrain", null, cx, cz\)\.Want\("terrain", def\.defName\)\.Got\("terrain", after\?\.defName\);',
-                                    r'StageReadBack\.Reply\(rb, UnityEngine\.Time\.frameCount\)', r'success = [^;]*\(bool\)readBack\["ok"\];', r'\breadBack,']),
+                                    r'StageReadBack\.Reply\(rb, UnityEngine\.Time\.frameCount\)', r'success = (?:[^;|]+ && )?\(bool\)readBack\["ok"\];', r'\breadBack,']),
     ("jawa/destroy_batch", TT, [r'StageReadBack\.Open\("jawa/destroy_batch", UnityEngine\.Time\.frameCount\)',
                                 r'thing\.Destroy\(DestroyMode\.Vanish\);\s*rb\.Made\("gone", thing\.ThingID, cx, cz\)\.Want\("destroyed", "True"\)\.Got\("destroyed", thing\.Destroyed \? "True" : "False"\)',
                                 r'foreach \(var cell in seen\)\s*foreach \(var thing in map\.thingGrid\.ThingsListAtFast\(cell\)\).*"still standing after the clean", true\);',
@@ -267,6 +267,9 @@ CORE_PLANTS = [
 
 # call-site plants: each turns the wiring red, so every check that reads the wiring goes red
 SITE_PLANTS = [
+    ("terrain success bypasses the read-back", "set_terrain_batch", TT,
+     'var success = verifyFailed == 0 && errors.Count == 0 && inBounds > 0 && (bool)readBack["ok"];',
+     'var success = verifyFailed == 0 && errors.Count == 0 && inBounds > 0 && (bool)readBack["ok"] || true;'),
     ("terrain echoes the request", "set_terrain_batch", TT, 'Got("terrain", after?.defName)', 'Got("terrain", def.defName)'),
     ("spawn_pawn echoes the kind asked", "spawn_pawn", TT, 'Got("kind", kindNow)', 'Got("kind", kind.defName)'),
     ("build_batch echoes the def asked", "build_batch", MT, 'Got("def", spawned.def.defName)', 'Got("def", td.defName)'),

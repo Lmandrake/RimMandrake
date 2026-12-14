@@ -349,6 +349,7 @@ namespace JawaBench.BridgeTools
             var rowsBefore = new List<object>();
             var actionRows = new List<object>();
             var startTicks = -1;
+            TickManager speedManager = null;
             TimeSpeed speedBefore = TimeSpeed.Paused;
             var speedChanged = false;
             var speedRestored = false;
@@ -463,7 +464,8 @@ namespace JawaBench.BridgeTools
                         if (unpause && tm.CurTimeSpeed == TimeSpeed.Paused)
                         {
                             tm.CurTimeSpeed = TimeSpeed.Normal;
-                            speedChanged = true;
+                            speedChanged = tm.CurTimeSpeed == TimeSpeed.Normal;
+                            if (speedChanged) speedManager = tm;
                         }
                     }
                 }
@@ -537,8 +539,11 @@ namespace JawaBench.BridgeTools
                     {
                         await ctx.OnMainEvenIfCancelled(() =>
                         {
-                            var tm = Find.TickManager;
-                            if (tm != null) { tm.CurTimeSpeed = speedBefore; speedRestored = true; }
+                            if (Current.Game != null && ReferenceEquals(Find.TickManager, speedManager))
+                            {
+                                speedManager.CurTimeSpeed = speedBefore;
+                                speedRestored = speedManager.CurTimeSpeed == speedBefore;
+                            }
                             return 0;
                         }).ConfigureAwait(false);
                     }

@@ -94,9 +94,10 @@ def main():
             '</PropertyGroup></Project>', encoding="utf-8")
         (root / "Program.cs").write_text(STUBS + parser + csv + importer + "}", encoding="utf-8")
         shutil.copyfile(BRIDGE / "JawaBenchWorldArgsCore.cs", root / "JawaBenchWorldArgsCore.cs")
+        # A Linux SDK without libicu needs invariant globalization.
         return subprocess.run([dotnet, "run", "--project", str(root), "--", str(root / "tiles.csv")],
                               cwd=root, env={**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
-                                                   "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"})   # a Linux SDK with no libicu dies before the build (SteveDesktop, 2026-12-13).returncode
+                                                   "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"}).returncode
 
 
 if __name__ == "__main__":

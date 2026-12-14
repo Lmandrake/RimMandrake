@@ -327,6 +327,10 @@ namespace JawaBench.BridgeTools
 
             int token = 0;
             bool keep = false;
+            bool reportTimedOut = false;
+            Stopwatch sw = null;
+            int budgetMs = maxSeconds * 1000;
+            int LeftMs() => sw == null ? budgetMs : (int)Math.Max(0, budgetMs - sw.ElapsedMilliseconds);
             try
             {
                 string err = null;
@@ -341,21 +345,32 @@ namespace JawaBench.BridgeTools
                     return armed;
                 }
                 if (ticks < 1) ticks = 1;
-                var sw = Stopwatch.StartNew();
+                sw = Stopwatch.StartNew();
                 var core = JawaBenchGameCompTimer.Core;
                 // Read off the main thread on purpose: a load in progress must not block the wait, and an int read is
                 // atomic. A newer arm (another session) ends this wait at once.
-                while (Volatile.Read(ref core.TicksObserved) < ticks && sw.Elapsed.TotalSeconds < maxSeconds
+                while (Volatile.Read(ref core.TicksObserved) < ticks && LeftMs() > 0
                        && Volatile.Read(ref JawaBenchGameCompTimer.Session) == token)
-                    await Task.Delay(250, cancellationToken).ConfigureAwait(false);
-                return await ctx.OnMain(() =>
+                    await Task.Delay(Math.Min(250, LeftMs()), cancellationToken).ConfigureAwait(false);
+
+                using (var reportCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
                 {
-                    if (JawaBenchGameCompTimer.Session != token)
-                        return Fail("superseded: another arm started session " + JawaBenchGameCompTimer.Session + " while this run waited; its timers are left to it.");
-                    // Remove first, so a failed UnpatchAll is the reply rather than a success that hides it.
-                    string uerr = JawaBenchGameCompTimer.Uninstall();
-                    return uerr != null ? Fail(uerr) : JawaBenchGameCompTimer.Report(top, mode);
-                }, cancellationToken);
+                    var report = ctx.OnMain(() =>
+                    {
+                        if (JawaBenchGameCompTimer.Session != token)
+                            return Fail("superseded: another arm started session " + JawaBenchGameCompTimer.Session + " while this run waited; its timers are left to it.");
+                        // Remove first, so a failed UnpatchAll is the reply rather than a success that hides it.
+                        string uerr = JawaBenchGameCompTimer.Uninstall();
+                        return uerr != null ? Fail(uerr) : JawaBenchGameCompTimer.Report(top, mode);
+                    }, reportCancellation.Token);
+                    try { return await report.WaitAsync(TimeSpan.FromMilliseconds(LeftMs()), cancellationToken); }
+                    catch (TimeoutException) when (!report.IsFaulted)
+                    {
+                        reportTimedOut = true;
+                        reportCancellation.Cancel();
+                        return Fail("maxSeconds elapsed before the game thread reported the timing run.");
+                    }
+                }
             }
             finally
             {
@@ -363,11 +378,13 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
-                        await ctx.OnMainEvenIfCancelled(() =>
+                        var cleanup = ctx.OnMainEvenIfCancelled(() =>
                         {
                             if (JawaBenchGameCompTimer.Session == token) JawaBenchGameCompTimer.Uninstall();
                             return 0;
                         });
+                        if (!reportTimedOut && !cancellationToken.IsCancellationRequested)
+                            await cleanup.WaitAsync(TimeSpan.FromMilliseconds(LeftMs()), cancellationToken);
                     }
                     catch { }
                 }

@@ -59,6 +59,23 @@ class TryRectClip(unittest.TestCase):
                     missing.append(name)
         self.assertEqual(missing, [], 'rect tools whose reply hides the clipped cells')
 
+    def test_rect_off_map_counts_the_clipped_strip(self):
+        from selftest_review_companion import run_csharp
+
+        helpers = source('MapTools').split('private static long InMapArea(', 1)[1].split(
+            '// ================================================================', 1)[0]
+        run_csharp("""
+using System;
+class Map { public (int x, int z) Size = (10, 10); }
+class Program {
+    private static long InMapArea(""" + helpers + """
+    static void Main() {
+        if (RectOffMap("8,4,3,2", new Map()) != 2)
+            throw new Exception("two cells of the requested rectangle lie outside the map");
+    }
+}
+""")
+
     def test_clear_area_dry_run_and_write_report_clipping(self):
         body = tool('jawa/clear_area', 'DebugGems1')
         replies = re.findall(r'return new\s*\{\s*success\s*=\s*[^,]+,\s*(cellsOffMap\s*=\s*(?:RectOffMap\(rect, map\)|\d+))', body)

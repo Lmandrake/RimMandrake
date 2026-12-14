@@ -201,12 +201,21 @@ namespace JawaBench.BridgeTools
                 });
                 using (var cancelWait = CancellationTokenSource.CreateLinkedTokenSource(ct))
                 {
-                    Task completed = await Task.WhenAny(cleanup, Task.Delay(Timeout.Infinite, cancelWait.Token));
+                    int left = (int)Math.Max(0, timeoutMs - wall.ElapsedMilliseconds);
+                    Task completed = await Task.WhenAny(cleanup, Task.Delay(left, cancelWait.Token));
                     cancelWait.Cancel();
-                    if (completed != cleanup) ct.ThrowIfCancellationRequested();
+                    if (completed != cleanup)
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        rows.Add(SR.Unmeasured_("(suite)", "SUITE_END", "timeoutMs elapsed while suite cleanup was pending"));
+                    }
+                    else
+                    {
+                        string endError = await cleanup as string;
+                        if (endError != null)
+                            rows.Add(SR.Unmeasured_("(suite)", "SUITE_END", endError + ": the suite's own state (settings, journal) may not be put back"));
+                    }
                 }
-                string endError = await cleanup as string;
-                if (endError != null) rows.Add(SR.Unmeasured_("(suite)", "SUITE_END", endError + ": the suite's own state (settings, journal) may not be put back"));
             }
             return SceneResult(true, rows, sceneInfo, run.beginText, problems, wall, ticksGame);
         }

@@ -63,6 +63,11 @@ switch (args[0])
         await JawaBenchTerrainTools.TestWait("ticks", 3, 60, true, false,
             (100, true, 1), (100, true, 1), (100, false, 1), (160, false, 1));
         break;
+    case "deadline":
+        await JawaBenchTerrainTools.TestDeadline("timeout", 100, 60, 100);
+        await JawaBenchTerrainTools.TestDeadline("ticks", 160, 60, 160);
+        await JawaBenchTerrainTools.TestDeadline("ticks", 160, 0, 100);
+        break;
     case "arrival":
         Check("already there", "arrived", End(0, 300, false, false, true, false, 0));
         Check("one still en route", null, End(20, 300, false, false, false, false, 1));
@@ -96,6 +101,7 @@ switch (args[0])
 """
 STUBS = """
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using RimBridgeServer.Sdk;
@@ -132,6 +138,15 @@ namespace JawaBench.BridgeTools
 {
     public sealed partial class JawaBenchTerrainTools
     {
+        internal static async Task TestDeadline(string end, int sampleTick, int budgetTicks, int replyTick)
+        {
+            var main = new FakeMainThread { Samples = new[] { (sampleTick, false, 1) } };
+            var result = await WaitForGameTicks(main, CancellationToken.None, 100, budgetTicks, 0,
+                pollMs: 0, clock: new Stopwatch());
+            if (result.waitEnded != end || result.ticks != replyTick || result.polls != 0 || main.Reads != 1)
+                throw new Exception($"expected {end} at {replyTick} on the first sample, got {result}");
+        }
+
         internal static async Task TestWait(string end, int polls, int ticks, bool speedChanged,
             bool stopOnArrival, params (int ticks, bool paused, int pending)[] samples)
         {
@@ -189,7 +204,7 @@ def t_paused_wait_stops():
             body = tool(filename, name)
             if "WaitForGameTicks(" not in body or "waitEnded" not in body:
                 return f"{name} has no pause-aware tick wait and waitEnded reply"
-    return core_case("pause")
+    return core_case("pause") or core_case("deadline")
 
 
 def t_arrival_requires_opt_in():

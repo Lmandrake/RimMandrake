@@ -127,11 +127,11 @@ def tool_body(text, tool):
     return s[i:j if j > i else len(s)] if i >= 0 else ""
 
 
-def wiring():
+def wiring(read_source=read):
     bad = []
     for tool, fname, pats in WIRING:
         try:
-            body = tool_body(read(os.path.join(CS, fname)), tool)
+            body = tool_body(read_source(os.path.join(CS, fname)), tool)
         except OSError as e:
             bad.append("could not read %s: %s" % (fname, e))
             continue
@@ -141,11 +141,30 @@ def wiring():
         if body.count("ctx.OnMain") != 1:
             bad.append("%s must have exactly one main-thread hop" % tool)
             continue
-        hop = body[body.index("ctx.OnMain"):]
+        dispatch = re.search(r"ctx\.OnMain(?:<[^>]+>)?\(\(\) =>\s*\{(.*?)^            \}, cancellationToken\)", body, re.S | re.M)
+        if not dispatch:
+            bad.append("%s has no main-thread lambda" % tool)
+            continue
+        hop = dispatch[1]
         for p in pats:
             if not re.search(p, hop):
                 bad.append("%s lacks /%s/ in its main-thread hop" % (tool, p))
     return bad
+
+
+def material_queue_plant():
+    path = os.path.join(CS, "JawaBenchPawnRenderTools.cs")
+    text = read(path)
+    start = text.index('"jawa/material_queue"')
+    end = text.index("}, cancellationToken);", start) + len("}, cancellationToken);")
+    line = "if (setQueue != JawaBenchDrawOrderCore.ReadOnly) m.renderQueue = setQueue;"
+    if text[start:end].count(line) != 1:
+        return "material_queue plant no longer matches the main-thread write"
+    planted = text[:start] + text[start:end].replace(line, "") + "\n" + line + text[end:]
+    bad = wiring(lambda source: planted if source == path else read(source))
+    if not any("jawa/material_queue lacks" in failure and "renderQueue" in failure for failure in bad):
+        return "material_queue write outside its main-thread hop stayed green"
+
 
 
 def main(argv):
@@ -161,6 +180,9 @@ def main(argv):
             fails.append("unit %s on the production core: %s" % (name, res))
     fails += wiring()
     if plants:
+        problem = material_queue_plant()
+        if problem:
+            fails.append(problem)
         for old, new, unit in PLANTS:
             if old not in core:
                 fails.append("plant for %s no longer matches the core (%r)" % (unit, old[:40]))
@@ -175,7 +197,7 @@ def main(argv):
     for f in fails:
         print("  FAIL " + f)
     print("selftest_draw_order: %s (%d units, %d plants, %d tool wirings)" % (
-        "FAIL" if fails else "PASS", len(clean), len(PLANTS) if plants else 0, len(WIRING)))
+        "FAIL" if fails else "PASS", len(clean), len(PLANTS) + 1 if plants else 0, len(WIRING)))
     return 1 if fails else 0
 
 

@@ -21,7 +21,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORES = ["JawaBenchCondCore.cs", "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs"]
 HANDS = os.path.join(CS, "JawaBenchHands.cs")
 PROJ = os.path.join(HERE, "RunUntilSelfTest", "RunUntilSelfTest.csproj")
-N_UNITS = 29                    # fewer printed = the harness did not run whole
+N_UNITS = 30                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -42,6 +42,9 @@ def host_wiring(hands):
     reader = re.search(r"public bool Reader\(object owner,.*?\n            }", hands, re.S)
     binder = re.search(r"HandsIdIndex<Thing> _index;.*?\n            public void Unbind\(string alias\)[^\n]*",
                        hands, re.S)
+    cancel = re.search(r'public static Dictionary<string, object> RunUntil\(.*?\n        \{(.*?)\n            if \(a != "start"\)', hands, re.S)
+    if not cancel:
+        raise Unmeasured("could not extract the production run_until dispatch before start")
     if not alias or not reader or not binder:
         raise Unmeasured("could not extract the production alias branch, reader and bind methods")
     return """
@@ -121,6 +124,14 @@ namespace JawaBench.BridgeTools
             public static object Of(Thing t, out string why) { why = null; return new RoomSnap(); }
         }
 
+        internal static Dictionary<string, object> CancelRun(World world, string action, string driver, string request)
+        {
+            var Core = world.Hands;
+            Dictionary<string, object> More(Dictionary<string, object> response) => response;
+""" + cancel[1] + """
+            throw new Exception("the cancel request fell through the dispatcher");
+        }
+
         private readonly World world = new World();
         private JawaBenchHandsCore.Hands Core => world.Hands;
         private readonly Dictionary<string, Thing[]> _bound =
@@ -155,6 +166,17 @@ namespace JawaBench.BridgeTools
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void CheckHost()
         {
+            Program.Check("the_production_cancel_ends_the_drivers_run", () =>
+            {
+                var h = new HostWiring();
+                var w = h.world;
+                w.Hands.Open("drv", 600);
+                var reply = w.Run("drv", "a", "{\"cmp\":[{\"p\":\"game.tick\"},\">=\",1010]}");
+                if (!Equals(reply["success"], true)) throw new Exception("run did not start");
+                var cancelled = CancelRun(w, "cancel", "drv", "a");
+                if (!cancelled.TryGetValue("why", out var why) || !Equals(why, "cancelled"))
+                    throw new Exception("production cancel did not cancel the driver's run");
+            });
             Program.Check("the_production_bind_walks_maps_once", () =>
             {
                 var h = new HostWiring();
@@ -359,7 +381,19 @@ def slice_status_is_available(s):
     ) is not None
 
 
+def wired_cancel(hands):
+    _, _, body = hands.partition("public static async Task<object> HandsRunUntil(")
+    return re.search(
+        r"return await ctx\.OnMain<object>\(\(\) =>\s*\{\s*"
+        r"cancellationToken\.ThrowIfCancellationRequested\(\);\s*"
+        r"return JawaBenchHands\.RunUntil\(action, driver, request, until, limit, speed, record, acts, tickBudgetMs, randState\);",
+        body.split("[Tool(", 1)[0],
+    ) is not None
+
+
 def t_only_the_driver_drives_an_open_session():
+    if not wired_cancel(read(HANDS)):
+        return "FAIL jawa/run_until must send the caller's cancel request to the hands"
     s = code(os.path.join(CS, "JawaBenchSceneTick.cs"), keep_strings=('"status"',))
     if not slice_status_is_available(s):
         return "FAIL jawa/scene_slice status must return before the session guards"
@@ -368,7 +402,8 @@ def t_only_the_driver_drives_an_open_session():
         return "FAIL jawa/scene_slice can reach Force while a session is open"
     if not re.search(r'if \(a != ""\) return Fail\([^;]*\);\s*if \(JawaBenchHands\.Busy\) return Fail\(""\);', s):
         return "FAIL jawa/scene_slice can start a run while a session is open"
-    return unit("only_the_driver_drives_an_open_session")
+    result = unit("only_the_driver_drives_an_open_session")
+    return result if result != "ok" else unit("the_production_cancel_ends_the_drivers_run")
 
 
 def t_a_taken_session_is_read_and_ended_never_played():
@@ -434,6 +469,9 @@ def t_an_act_on_a_tick_is_any_tool_call():
 
 SC, PC, HC, CC = "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs", "JawaBenchCondCore.cs"
 PLANTS = [
+    ("the production dispatcher refuses the driver's cancel", "the_production_cancel_ends_the_drivers_run", "JawaBenchHands.cs",
+     [('if (a == "cancel") return More(Core.Cancel(driver, request));',
+       'if (a == "cancel") return new Dictionary<string, object> { { "refused", "NOT_THE_DRIVER" } };')]),
     ("the production bind bypasses its index", "the_production_bind_walks_maps_once", "JawaBenchHands.cs",
      [("var t = _index.Find(id);", "var t = id == null ? _index.Find(id) : JawaBenchTerrainTools.HandsFindThing(id);")]),
     ("every IList can be read", "an_unreviewed_list_is_never_read", PC,

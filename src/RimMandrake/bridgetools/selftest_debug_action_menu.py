@@ -59,6 +59,9 @@ def main():
     check(bool(body), "tool_method_found")
     n_hops = body.count("ctx.OnMain")
     check(n_hops == 1, "exactly_one_main_thread_slice", n_hops)
+    check("DebugActionType.Action" in body and "GetParameters().Length != 0" in body, "map_click_tools_refused_by_name")
+    dispatch = re.search(r"ctx\.OnMain(?:<[^>]+>)?\(\(\) =>\s*\{(.*?)^            \}, cancellationToken\)", body, re.S | re.M)
+    body = dispatch[0] if dispatch else ""
     hop = body.find("ctx.OnMain")
     inv = body.find("method.Invoke(null, null)")
     read_menu = body.find("OfType<FloatMenu>()", inv if inv >= 0 else 0)
@@ -68,7 +71,6 @@ def main():
     check(pick > read_menu > 0, "pick_runs_in_same_slice", (read_menu, pick))
     check("TryRemove(target, false)" in body and body.find("TryRemove(target, false)") < pick, "menu_closed_before_option_runs")
     check('GetField("vanishIfMouseDistant"' in tool_src and "DamVanishField.SetValue(fm, false)" in body, "leftover_menu_pinned")
-    check("DebugActionType.Action" in body and "GetParameters().Length != 0" in body, "map_click_tools_refused_by_name")
 
     # Semantics, not just presence (blind check at 52203cfa: an inverted filter and a guarded pick both stayed green).
     # (a) 'lists the liquids': the menus read are exactly the ones the action ADDED - a snapshot taken before the

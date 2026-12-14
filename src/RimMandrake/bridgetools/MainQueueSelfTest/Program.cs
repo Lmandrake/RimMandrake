@@ -172,6 +172,13 @@ namespace MainQueueSelfTest
                 Task t = c.OnMain(() => { runs++; }, cts.Token);
                 cts.Cancel(); c.Q.Pump();
                 Need(runs == 0 && Outcome(t) == "cancelled", "runs " + runs + ", " + Outcome(t));
+                var honouring = new Ctx(true);
+                using var pending = new CancellationTokenSource();
+                Task queued = honouring.OnMain(() => { runs++; }, pending.Token);
+                pending.Cancel();
+                Need(Outcome(queued) == "cancelled", "the queued action did not cancel before the next frame");
+                honouring.Q.Pump();
+                Need(runs == 0, "the cancelled action ran when frames resumed");
                 var live = c.OnMain(() => { runs++; }, CancellationToken.None);
                 c.Q.Pump();
                 Need(runs == 1 && Outcome(live) == "ran", "a live action body: runs " + runs + ", " + Outcome(live));

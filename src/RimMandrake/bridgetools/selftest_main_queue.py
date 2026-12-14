@@ -97,9 +97,9 @@ def source_findings(bridge):
         if path.name == WRAPPER:
             continue
         code = code_only(path.read_text(encoding="utf-8-sig"))
-        for m in re.finditer(r"\bMainThread\s*\.\s*InvokeAsync\b", code):
+        for m in re.finditer(r"\.\s*MainThread\b(?!\s*\.\s*IsMainThread\b)", code):
             if path.name not in LEFT:
-                bad.append(f"{path.name}:{code.count(chr(10), 0, m.start()) + 1} calls MainThread.InvokeAsync, not ctx.OnMain")
+                bad.append(f"{path.name}:{code.count(chr(10), 0, m.start()) + 1} accesses the main-thread queue outside ctx.OnMain")
         for m in re.finditer(r"\bOnMainEvenIfCancelled\b", code):
             if not in_finally(code, m.start()):
                 bad.append(f"{path.name}:{code.count(chr(10), 0, m.start()) + 1} uses OnMainEvenIfCancelled outside a finally")
@@ -149,6 +149,13 @@ def main():
     failed += bool(bad)
     if not bad:
         print(f"PASS source: every main-thread body goes through {WRAPPER} (left: {', '.join(LEFT) or 'none'})")
+    with tempfile.TemporaryDirectory(prefix="mainqueue-alias-") as tmp:
+        planted = Path(tmp)
+        (planted / "Alias.cs").write_text(
+            "var queue = ctx.MainThread; queue.InvokeAsync(() => Mutate());", encoding="utf-8")
+        if not source_findings(planted):
+            print("FAIL source: the aliased queue call plant passed")
+            return 1
     try:
         got = units(BRIDGE)
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
