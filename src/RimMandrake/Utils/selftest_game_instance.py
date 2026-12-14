@@ -459,6 +459,11 @@ def free(w):
     first game whose bridge `rimflow bridge idle` calls takeable (free, ours or stale), up or down; --busy names games a
     live run already drives. An idle leftover (a game up with nobody holding it) is listed, and may be stopped."""
     a, b = w.start_a(), w.start_b()
+    # The fake world leaves RM_GAME_INSTANCES unset, as in a detached shell.
+    w.bridge((OTHER, 120, "stevedesktop"), (OTHER, 120, "stevedesktop.b"), machine="stevedesktop")
+    r = w.gi("free", RM_HOST="stevedesktop", timeout=120)
+    check(r.returncode == 0 and stdout(r) == "Steve3",
+          "Steve1 and Steve2 held: Steve3 is free by default: %r %s" % (stdout(r), r.stderr[-200:]))
     w.bridge((OTHER, 120))
     r = w.gi("free", RM_HOST="archmagi", timeout=120)
     check(r.returncode == 0 and stdout(r) == "ArchSmall", "a held by another seat: b is the free game: %r %s" % (stdout(r), r.stderr[-200:]))
