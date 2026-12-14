@@ -614,6 +614,46 @@ def t_a_visit_never_takes_the_game_of_a_starting_walk_look():
           (drivers, games_of))
 
 
+    import control as C
+    import selftest_maturation as SM
+    import selftest_maturation_dispatch as SD
+
+    root = fixture("tick_starting_look", stage="in_game")
+    state_dir = os.path.join(root, "dispatch")
+    env = {"RM_MATURATION_DISPATCH_DIR": state_dir, "RM_CONTROL_DB": os.path.join(root, "control.db")}
+    os.makedirs(state_dir)
+    MD._write(os.path.join(state_dir, "state.json"), {
+        "mods": {"Ignition": {"walk_look_unit": {"unit": look, "game": "b", "key": "k"}}}})
+    facts = {MOD: {"mod": MOD, "stage": "in_game", "version": VER, "owed": "run", "visit": 1,
+                   "live_units": [], "ingame_live": [], "ingame_runs": [], "run_tokens": {},
+                   "certificate": {"ok": True, "rows": [], "to": "in_game"}}}
+    started = []
+
+    def deploy(mod, game, kind, purpose, seat):
+        started.append((mod, game, kind))
+        return 0, "STARTED rm-game-deploy-test", "rm-game-deploy-test"
+
+    fx = {"autonomy": False, "facts": lambda: facts, "unit_active": lambda u: u == look,
+          "locks": lambda g: {"state": "FREE"}, "bridge": SD.FREE_BRIDGE,
+          "account": lambda: (True, "KEEP"), "record": lambda u: None, "releases": lambda: ([], 0),
+          "reservations": lambda games: {}, "game_locks": list, "clone": lambda: (0, 0),
+          "known": set, "convergence": SD.no_convergence, "game_deploy": deploy}
+    was = SM.isolate(root)
+    try:
+        with (patch.dict(os.environ, env), patch.object(MD, "game_hold", return_value=None),
+              patch.object(MD, "lock_says", return_value=""),
+              patch.object(MD, "host_switch_refusal", return_value=None)):
+            C.init(env["RM_CONTROL_DB"], seed_settings=True)
+            cfg = dict(SD.load_cfg(), advancing=[MOD], game_instances=["b", "a"], host_games=[],
+                       enabled=True, ingame_enabled=True, max_live=4)
+            MD.tick(root, cfg, True, fx=fx, now=100)
+    finally:
+        SM.restore(was)
+    check("a-visit-never-takes-the-game-of-a-starting-walk-look: the tick starts the visit deploy on a with both "
+          "locks free and the starting look booked on b",
+          started == [(MOD, "a", "visit")], started)
+
+
 def t_no_second_look_while_the_fix_run_of_the_look_is_live():
     root = fixture("fix_live", stage="his_walk")
     lines = ["station 1: tile s01_t00: a cut cord end beside the lamp"]
