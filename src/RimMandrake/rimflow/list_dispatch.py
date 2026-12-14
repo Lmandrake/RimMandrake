@@ -1985,6 +1985,61 @@ def safe_bundle_inbox(now):
         return {}
 
 
+def router_alarms(now):
+    """-> the work router's unsettled records that no lane step takes: each one that bundle_inbox leaves (route
+    `elsewhere`: a launch-failed or no-tool alarm of a writer other than a bundle's refusal)."""
+    import handoff_record as HR
+    import work_bundle as WB
+    from test_process import under_test
+
+    if under_test() and not os.environ.get(HR.ENV_JOURNAL):
+        return []
+    at = HR.dt.datetime.fromtimestamp(now, HR.dt.timezone.utc)
+    return [r for r in HR.inbox("work_router", now=at)
+            if not (r["writer"] == "work_bundle" and r["kind"] == WB.BUNDLE_REFUSAL_KIND)]
+
+
+def router_alarm_answers(records, state_of, park_of, attempts):
+    """-> {key: (receiver, act)}: each work router record about a ticket that the ticket's own state answers: the
+    ticket is closed, it is parked (a wait or block, not a provider order), or a run started on it after the record.
+    A record with no ticket, or whose ticket is open, unparked and not run since, stays: past its inbox limit the
+    Conductor reads it as a late receiver. state_of(iid) -> the ledger state or None; park_of(iid) -> a start_check
+    Park or None; attempts: {iid: the lane's attempts}. Pure."""
+    import handoff_record as HR
+
+    out = {}
+    for r in records:
+        iid = r.get("ticket")
+        state = state_of(iid) if iid not in (None, "", "none") else None
+        if state is None:
+            continue
+        if state in CLOSED:
+            out[r["key"]] = (r["to"], "ticket is %s" % state)
+            continue
+        pk = park_of(iid)
+        if pk is not None and pk.kind != "ordered":
+            out[r["key"]] = (r["to"], "already parked (%s): %s" % (pk.kind, _one(pk.why, 300)))
+            continue
+        since = HR.parse_iso(r.get("at"))
+        ran = [a for a in attempts.get(iid) or () if a.get("unit") and not a.get("failed")
+               and since is not None and (a.get("at") or 0) > since.timestamp()]
+        if ran:
+            out[r["key"]] = (r["to"], "work started as %s" % ran[-1]["unit"])
+    return out
+
+
+def safe_router_answers(now, items, st):
+    """router_alarm_answers on the live inbox and the ledger's items; a journal that cannot be read answers none."""
+    try:
+        return router_alarm_answers(
+            router_alarms(now), lambda i: getattr(items.get(i), "state", None),
+            lambda i: SC.check_facts(SC.facts(items, items[i], now), now),
+            {i: s.get("attempts") or [] for i, s in ((st or {}).get("items") or {}).items()})
+    except (OSError, ValueError, RuntimeError) as err:
+        print("list_dispatch: could not read the work router's records: %s" % err, file=sys.stderr)
+        return {}
+
+
 def bundle_recovery(pending, attempts, run, ticket):
     """Choose the routed action. A red, completed solo step advances an existing fix-unknown episode."""
     if pending:
@@ -4561,6 +4616,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
     close_handoffs, close_handoffs_all = safe_close_inbox(now)
     closed_handoffs = {r["key"]: (r["to"], "ticket is " + w.items[i].state) for i, r in handoffs.items()
                        if i in w.items and w.items[i].state in CLOSED}
+    closed_handoffs.update(safe_router_answers(now, w.items, st))
     for i, recs in list(close_handoffs_all.items()):
         if i in w.items and w.items[i].state in CLOSED:
             for r in recs:

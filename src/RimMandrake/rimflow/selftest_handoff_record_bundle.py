@@ -184,12 +184,49 @@ def t_a_remote_bundle_delivers_once(root):
             assert len(HR.read_events()) == 2, "repeat delivery must retain the settled record"
 
 
+def t_a_router_alarm_about_a_closed_parked_or_started_ticket_is_settled(root):
+    """The work router's records that no lane step takes (launch-failed, no-tool: route `elsewhere`) are answered by
+    their ticket's own state. 2026-12-14: 12 such records from five writers sat past the inbox limit with no reader."""
+    table = copy.deepcopy(HR.load_routes())
+    for w in ("list_dispatch", "whole_jobs"):
+        table["writers"][w] = "live"
+    at = HR.dt.datetime.fromtimestamp(NOW, HR.dt.timezone.utc)
+    tickets = {"T_DONE": "done", "T_PARKED": "proposed", "T_RAN": "proposed", "T_STUCK": "proposed"}
+    with patch.dict(os.environ, {HR.ENV_JOURNAL: str(root / "handoffs.jsonl"), "RM_UNDER_SELFTEST": "1",
+                                 "RM_CONDUCTOR_LOG": str(root / "conductor.log")}), \
+            patch.object(HR, "load_routes", return_value=table):
+        keys = {}
+        for t in tickets:
+            rec, _ = HR.write({"writer": "list_dispatch", "ticket": t, "kind": "launches in a row never started",
+                               "outcome": "failed", "reason": "launch-failed", "evidence": "list_dispatch",
+                               "ticket_state": "open"}, now=at, table=table)
+            keys[t] = rec["key"]
+        none, _ = HR.write({"writer": "whole_jobs", "ticket": "none", "about": "mod:FlowWorks",
+                            "kind": "provider job failed, no fallback", "outcome": "failed", "reason": "no-tool",
+                            "evidence": "mod:FlowWorks"}, now=at, table=table)
+        assert none["to"] == "Conductor", none        # row elsewhere-no-ticket: no ticket to give another machine
+        records = LD.router_alarms(NOW + 60)
+        assert {r["key"] for r in records} == set(keys.values()), records
+        records.append(dict(none, to="work_router"))   # one routed before that row still has no ticket to answer it
+        parks = {"T_PARKED": SimpleNamespace(kind="blocked", why="it is blocked: waits on a child")}
+        attempts = {"T_RAN": [{"at": NOW - 600, "unit": "rm-before", "failed": None},
+                              {"at": NOW + 30, "unit": "rm-after", "failed": None}],
+                    "T_STUCK": [{"at": NOW + 30, "unit": None, "failed": "never started"}]}
+        got = LD.router_alarm_answers(records, tickets.get, parks.get, attempts)
+        assert got[keys["T_DONE"]] == ("work_router", "ticket is done"), got
+        assert got[keys["T_PARKED"]][1].startswith("already parked (blocked)"), got
+        assert got[keys["T_RAN"]] == ("work_router", "work started as rm-after"), got
+        assert keys["T_STUCK"] not in got and none["key"] not in got, got
+        assert not any(a.startswith("refused:") for _, a in got.values()), got
+
+
 def main():
     for check in (t_fix_unknown_gets_one_work_run_then_one_consult, t_owner_act_gets_a_dated_wait,
                   t_next_version_gets_a_block_and_no_run, t_a_shadow_refusal_stays_with_the_old_reader,
                   t_no_tool_uses_an_alternate_host, t_a_remote_bundle_delivers_once,
                   t_owner_act_on_a_ticket_the_bundle_already_waited_is_settled, t_held_on_a_blocked_ticket_is_settled,
-                  t_other_mod_naming_no_mod_on_a_blocked_ticket_is_settled):
+                  t_other_mod_naming_no_mod_on_a_blocked_ticket_is_settled,
+                  t_a_router_alarm_about_a_closed_parked_or_started_ticket_is_settled):
         with tempfile.TemporaryDirectory() as td:
             check(Path(td))
         print("PASS", check.__name__)

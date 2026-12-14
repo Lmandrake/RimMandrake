@@ -95,7 +95,9 @@ def t_codex_placement_takes_the_machine_with_more_room():
                         "SteveDesktop": {"live": 0, "pool_more": 10, "load": 3.0, "cores": 18, "gate": True}}), \
                     patch.object(LD, "_shipped", lambda: gcfg), \
                     patch.object(LD, "load_now", return_value=PR.value(2.0)), \
+                    patch.object(LD.os, "cpu_count", return_value=14), \
                     patch.object(CH, "room", fake_room):
+                # Archmagi's 14 cores, pinned: on SteveDesktop's 18 the local room (20.5) beat SteveDesktop's (19.5)
                 facts = LD.gather({}, 1795800000.0)
             assert seen_room == [("SteveDesktop", 10, 3.0, 18)], seen_room
             assert CH.place(gcfg, facts["hosts"], {"needs": "offline"},

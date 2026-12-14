@@ -116,6 +116,9 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-switch-is-data-and-delivers-only-what-it-wrote-live.** `live()` and `old_line_owed()` read the writer state file;
   a live writer's old line is owed only for a record to the Conductor or the user, or one that was not written; `inbox`
   delivers only records written after the writer switched to live.
+- **a-machine-failure-with-no-ticket-goes-to-the-conductor.** A no-tool or launch-failed record with no ticket (row
+  `elsewhere-no-ticket`) routes to the Conductor: the work router's act moves a ticket, and has none to move. The same
+  record with a ticket still routes `elsewhere`, to the work router.
 - **the-replay-checks-hold.** `handoff_record.py replay --check` exits 0 only when the replay checks of `design.md` §5
   hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
 - **shadow-write-records-or-skips-safely.** `shadow_write` normalises epoch/ISO times, falls back to `about` when a

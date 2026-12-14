@@ -764,6 +764,17 @@ def t_a_switch_is_data_and_delivers_only_what_it_wrote_live():
     assert not H.live(TABLE, "list_dispatch", journal=p), "a torn state file must leave the table's start state"
 
 
+def t_a_machine_failure_with_no_ticket_goes_to_the_conductor():
+    # 2026-12-14: 4 ticket-less no-tool and launch-failed records sat a week in the work router's inbox, where "give the
+    # ticket another machine" has no ticket to move and no program reads them
+    for reason, kind, writer in (("no-tool", "provider job failed, no fallback", "whole_jobs"),
+                                 ("launch-failed", "seat has no window", "dispatcher")):
+        to, _act, row = H.route(dict(writer=writer, kind=kind, outcome="failed", reason=reason, ticket="none"), TABLE)
+        assert (to, row) == ("Conductor", "elsewhere-no-ticket"), (reason, to, row)
+        to, _act, row = H.route(dict(writer=writer, kind=kind, outcome="failed", reason=reason,
+                                     ticket="RIMMANDRAKE_X_Y_Z", ticket_state="open"), TABLE)
+        assert (to, row) == ("work_router", "elsewhere"), (reason, to, row)
+
 def main():
     for fn in (
             t_a_missing_field_is_repaired_or_refused_by_name,
@@ -779,6 +790,7 @@ def main():
             t_a_key_is_unique_and_settle_takes_only_a_key,
             t_only_the_receiver_or_the_conductor_settles,
             t_a_narrow_row_comes_before_its_general_row,
+            t_a_machine_failure_with_no_ticket_goes_to_the_conductor,
             t_every_reason_in_the_list_has_a_row,
             t_the_table_is_whole,
             t_each_example_of_section_3_routes_as_written,

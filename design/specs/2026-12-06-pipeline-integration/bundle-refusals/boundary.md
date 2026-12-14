@@ -42,3 +42,10 @@ pass its inbox limit and read to the Conductor as a late receiver. Three cases:
 - **held-on-a-blocked-ticket-is-settled.** The ticket is blocked already.
 - **other-mod-naming-no-mod-on-a-blocked-ticket-is-settled.** The refusal names
   no `mod:<name>`, and the ticket is blocked already.
+- **a-router-alarm-about-a-closed-parked-or-started-ticket-is-settled.** The
+  work router's records that no lane step takes (route `elsewhere`: a
+  launch-failed or no-tool alarm) are answered by their ticket: closed (`ticket
+  is <state>`), parked (`already parked (<kind>)`), or run since the record
+  (`work started as <unit>`). A record with no ticket, or whose ticket is open,
+  unparked and not run since, stays, and past its inbox limit the Conductor
+  reads it as a late receiver.

@@ -393,6 +393,18 @@
    "act": "one work run of its own on Opus; its brief holds the earlier run's notes"
   },
   {
+   "id": "elsewhere-no-ticket",
+   "match": {
+    "reason": [
+     "no-tool",
+     "launch-failed"
+    ],
+    "ticket": "none"
+   },
+   "to": "Conductor",
+   "act": "a machine, provider or launch failed and no ticket can move to another: repair what the record's about names (2026-12-14: 4 such records sat a week in the work router's inbox, which no program reads for them)"
+  },
+  {
    "id": "elsewhere",
    "match": {
     "reason": [
