@@ -83,6 +83,10 @@ The fifteen consumables: six before this item (`granted_look`, `coverage_runs`, 
 - **every-limit-read-goes-through-the-store.** Every function in `rimflow/` and `Utils/` that reads one of the
   consumables' limit names (a constant, a settings key) calls `PC.used` or `PC.limit` for that consumable; every reader
   `RESOURCES` lists calls `PC.used`. The census counts what it saw, so a scan that saw nothing is not a pass.
+  The one exception is a function that shares a consumable's setting but spends nothing of the consumable, so a store
+  grant must not reach it. The census names each such function by file, function and setting (`SHARED_SETTING`), and
+  the function must read the setting itself (`CS.setting`). There are two: `refusal_contract.submit` and
+  `walk_look._malformed_limit` (the re-ask bound of one walk-look judge part).
 - **one-line-each-with-its-undo.** For each of the nine accounts, `pipe set`, `add`, `reset` and `limit` are one line
   that prints at most 3 lines with its undo, and `pipe undo` takes the act back.
 

@@ -267,6 +267,14 @@ LIMIT_TOKENS = {
     "spend_blind_challenge": [],    # one setting, three per-stage accounts: maturation_dispatch.stage_spend reads all
     "spend_in_game": [],
 }
+# Readers that share a consumable's setting but spend nothing of the consumable: a store grant of the consumable
+# must not reach them, so each reads the setting itself. Keyed on (file, function, setting), never on the setting alone.
+SHARED_SETTING = {
+    # the generic refusal alarm: counts refusals of any family, not coverage verdicts
+    ("refusal_contract.py", "submit", "judge.malformed_limit"),
+    # the walk look's re-ask bound for one judge part (asks <= limit), not a count of malformed coverage verdicts
+    ("walk_look.py", "_malformed_limit", "judge.malformed_limit"),
+}
 # how a reader names the consumable in its PC.used/PC.limit call (default: the name as a string literal)
 READ_RX = {r: r"PC\.SPEND_RES\[" for r in ("spend_offline_build", "spend_blind_challenge", "spend_in_game")}
 
@@ -323,9 +331,8 @@ def test_reader_census():
                     with open(path, encoding="utf-8") as fh:
                         body = fh.read()
                 ok = re.search(r"PC\.(used|limit)\([^)]*%s" % read_rx(res), body) is not None
-                # The generic refusal alarm shares the setting, but does not spend the coverage consumable.
-                if (name, fn, tok) == ("refusal_contract.py", "submit", "judge.malformed_limit"):
-                    ok = 'CS.setting("judge.malformed_limit")' in body
+                if (name, fn, tok) in SHARED_SETTING:
+                    ok = 'CS.setting("%s")' % tok in body
                 seen += 1
                 check(ok, "%s:%d %s uses %s (%s) %s" % (name, line, fn, tok, res, "through the store" if ok else
                                                          "WITHOUT the store: a bypass"))
