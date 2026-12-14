@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797230887.172008,
+ "last_act_at": 1797238315.8800004,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 1015,
+ "rev": 1016,
  "schema": 1,
- "sent_at": 1797231334.9091113,
- "sent_at_utc": "2026-12-14T06:55:34Z",
+ "sent_at": 1797238537.0171182,
+ "sent_at_utc": "2026-12-14T08:55:37Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -831,7 +831,8 @@
   },
   "ticket_lane.opus_cap_usd": 120.0,
   "ticket_lane.sonnet_cap_usd": 50.0,
-  "ticket_lane.steve_slots": 6
+  "ticket_lane.steve_slots": 6,
+  "walk_look.passes": 3
  },
  "source_host": "Archmagi",
  "switches": [
