@@ -313,12 +313,27 @@ stub_py = work / "python3"
 stub_py.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\" > runner_args\necho 'RESULT: RED'\nexit 1\n",
                    encoding="utf-8")
 stub_py.chmod(0o755)
-res = subprocess.run(command, cwd=str(work), env=dict(os.environ, PATH=str(work) + os.pathsep + os.environ["PATH"]),
-                     capture_output=True, text=True)
+# The unit refreshes the nightly clone ($RM_NIGHTLY_CLONE) and runs that clone's nightly_scope.py. A stub git stands
+# in, so this test never fetches into or checks out the real nightly clone (the danger: the first form of the unit
+# named /home/mandrake/rm/nightly outright, and this test ran `git checkout -f -B main` on the real clone).
+stub_git = work / "git"
+stub_git.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" >> git_args\nexit ${STUB_GIT_RC:-0}\n", encoding="utf-8")
+stub_git.chmod(0o755)
+fake_clone = TMP / "unit_nightly_clone"
+unit_env = dict(os.environ, PATH=str(work) + os.pathsep + os.environ["PATH"], RM_NIGHTLY_CLONE=str(fake_clone))
+res = subprocess.run(command, cwd=str(work), env=unit_env, capture_output=True, text=True)
 runner_args_path = work / "runner_args"
 runner_args = runner_args_path.read_text(encoding="utf-8").splitlines() if runner_args_path.exists() else []
-check("2a: rm-selftests-weekly.service invokes nightly_scope.py run --remainder",
-      runner_args[-3:] == ["src/RimMandrake/Utils/nightly_scope.py", "run", "--remainder"], runner_args)
+git_args = (work / "git_args").read_text(encoding="utf-8") if (work / "git_args").exists() else ""
+check("2a: rm-selftests-weekly.service refreshes the nightly clone and invokes its nightly_scope.py run --remainder",
+      runner_args[-3:] == [str(fake_clone / "src/RimMandrake/Utils/nightly_scope.py"), "run", "--remainder"]
+      and git_args.count(str(fake_clone)) == 2 and "/home/mandrake/rm/nightly" not in git_args, (runner_args, git_args))
+res2 = subprocess.run(command, cwd=str(work), env=dict(unit_env, STUB_GIT_RC="1"), capture_output=True, text=True)
+runner_args2 = runner_args_path.read_text(encoding="utf-8").splitlines()
+check("2c: a nightly clone that cannot be refreshed is said in the log, and the seat clone's nightly_scope.py runs",
+      runner_args2[-3:] == ["src/RimMandrake/Utils/nightly_scope.py", "run", "--remainder"]
+      and "could not be refreshed" in (work / "Transient" / "selftests_weekly.log").read_text(encoding="utf-8"),
+      runner_args2)
 wlog = (work / "Transient" / "selftests_weekly.log").read_text(encoding="utf-8")
 check("3: rm-selftests-weekly.service logs the runner's exit 1 and exits 0 like the nightly",
       "exit 1" in wlog and res.returncode == 0, (res.returncode, wlog))
