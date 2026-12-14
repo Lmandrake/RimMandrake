@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":49276,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"HOLDER.run-1797239269":1678,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=d03acf3571909370e4ab139905b13c8b18dc42b5725e2410ae1cbac279de8bd5 -->
-# GimmeSomeSlack — mod ledger history (877 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":49933,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"HOLDER.run-1797239269":1678,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=a61e8d77e196aff744520aaf6ac3a883ba1babcca8a1245bd4368d68dc599107 -->
+# GimmeSomeSlack — mod ledger history (879 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -878,3 +878,5 @@
 - 2026-12-14T11:04:42Z DISPATCH#139 lease.grant lease v0.4.0: 
 - 2026-12-14T11:05:01Z DISPATCH#140 run.start run v0.4.0: 
 - 2026-12-14T16:50:27Z DISPATCH#141 run.end run v0.4.0: 
+- 2026-12-14T17:12:24Z DISPATCH#142 lease.grant lease v0.4.0: 
+- 2026-12-14T17:12:38Z DISPATCH#143 run.start run v0.4.0: 
