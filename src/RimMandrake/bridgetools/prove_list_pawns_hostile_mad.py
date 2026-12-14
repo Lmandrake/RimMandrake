@@ -15,11 +15,10 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
 import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 KIND = "Muffalo"
-h, p, t = rb.resolve_endpoint()
-S = rb.RimBridge(host=h, port=p, token=t, timeout=120.0)
-S.connect()
+S = proof_exit.connect(timeout=120.0)
 
 
 def call(tool, **kw):

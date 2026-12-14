@@ -308,7 +308,7 @@ def main() -> int:
     a = ap.parse_args()
     try:
         return offline() if a.offline else live(a.live)
-    except (FileNotFoundError, RuntimeError, subprocess.SubprocessError, OSError) as e:
+    except (FileNotFoundError, RuntimeError, subprocess.SubprocessError, OSError, ValueError) as e:   # ValueError: a reply that is not JSON
         print(f"INSTRUMENT ERROR: {type(e).__name__}: {e}")
         return 2
 

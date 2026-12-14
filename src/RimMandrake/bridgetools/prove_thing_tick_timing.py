@@ -17,7 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
-import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 rows = []
 SPEEDS = {"Paused": 0, "Normal": 1, "Fast": 2, "Superfast": 3, "Ultrafast": 4}
@@ -83,12 +83,7 @@ def selftest():
 
 
 def main():
-    host, port, token = rb.resolve_endpoint()
-    if not token:
-        print("UNMEASURED: no bridge token in Player.log")
-        return 2
-    S = rb.RimBridge(host=host, port=port, token=token, timeout=CALL_TIMEOUT_S)
-    S.connect()
+    S = proof_exit.connect(timeout=CALL_TIMEOUT_S)
 
     def call(tool, **p):
         try:
@@ -123,4 +118,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(selftest() if "--selftest" in sys.argv[1:] else main())
+    proof_exit.run(selftest if "--selftest" in sys.argv[1:] else main)

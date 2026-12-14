@@ -24,11 +24,10 @@ import time
 
 sys.path.insert(0, str(_RM_ROOT / "src" / "RimMandrake" / "Utils"))
 import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 SETTINGS = "RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings"
-host, port, token = rb.resolve_endpoint()
-S = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
-S.connect()
+S = proof_exit.connect(timeout=600.0)
 FAILS = []
 
 
@@ -58,7 +57,7 @@ if not _lc.ok:
 
 eng = call("jawa/flowworks_engine_state")
 if not eng.get("success"):
-    sys.exit("FlowWorks engine not reachable: %r" % eng)
+    proof_exit.could_not_look("FlowWorks engine not reachable: %r" % eng)
 
 # Find a dry, undug 1x5 strip (4 channel cells + a D=4 cell) near the map centre.
 info = call("jawa/map_info")
@@ -82,7 +81,7 @@ for z in range(cz - 14, cz + 14):
     if strip:
         break
 if not strip:
-    sys.exit("no undug dry 1x7 strip near the centre - use a fresh map")
+    proof_exit.could_not_look("no undug dry 1x7 strip near the centre - use a fresh map")
 
 # validation_v2's PulseOracle (the exact-level engine) and its pond rule, for P2's expectations
 import importlib.util  # noqa: E402

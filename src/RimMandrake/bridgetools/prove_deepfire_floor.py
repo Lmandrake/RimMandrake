@@ -34,8 +34,10 @@ import json
 import sys
 import time
 
-sys.path.insert(0, r"src\RimMandrake\Utils")
-import rimbridge_client as rb
+import os  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 import deepfire_log_check
 
 TAG = "[DeepfireFloor] "
@@ -50,9 +52,7 @@ X, Z = args.x, args.z
 if X % 3 or Z % 3:
     print("WARNING: (%d,%d) is not on the 3x3 cluster grid; the 4-proxy assertion will fail." % (X, Z))
 
-host, port, token = rb.resolve_endpoint()
-S = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
-S.connect()
+S = proof_exit.connect(timeout=600.0)
 
 
 def call(t, **p):
@@ -88,7 +88,7 @@ def curve(n):
 def find_actions():
     r = call("rimworld/list_debug_action_children", path="Actions")
     if not r.get("success", True) and not r.get("children"):
-        raise SystemExit("debug tree will not enumerate: %s" % json.dumps(r)[:300])
+        proof_exit.could_not_look("debug tree will not enumerate: %s" % json.dumps(r)[:300])
     for c in r.get("children") or []:
         label = c.get("label") or ""
         if label == CATEGORY or (c.get("path") or "").endswith("\\" + CATEGORY):
@@ -102,7 +102,7 @@ def find_actions():
 def run(actions, label_part):
     path = next((p for l, p in actions.items() if label_part.lower() in l.lower()), None)
     if not path:
-        raise SystemExit("no Deepfire debug action matching %r (have: %s)" % (label_part, list(actions)))
+        proof_exit.could_not_look("no Deepfire debug action matching %r (have: %s)" % (label_part, list(actions)))
     r = call("rimworld/execute_debug_action", path=path, x=X, z=Z)
     logs = [str(x.get("message") if isinstance(x, dict) else x)
             for x in ((r.get("effects") or {}).get("logs") or [])]
@@ -121,7 +121,7 @@ def report(actions, label):
     rep = run(actions, "report 6x6")
     print("  [%s] %s" % (label, json.dumps(rep)[:900]))
     if rep is None:
-        raise SystemExit("report action returned nothing parseable")
+        proof_exit.could_not_look("report action returned nothing parseable")
     return rep
 
 

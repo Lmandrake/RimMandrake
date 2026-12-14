@@ -24,7 +24,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
-import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 KIND = "Muffalo"
 SIDE = 20
@@ -102,9 +102,7 @@ def main(argv):
         print(s, flush=True)
         out.append(s)
 
-    h, p, tok = rb.resolve_endpoint()
-    c = rb.RimBridge(host=h, port=p, token=tok, timeout=180)
-    c.connect()
+    c = proof_exit.connect(timeout=180)
     rm = call(c, "jawa/running_mods", {"loadedOf": "ours"})
     comp = ((rm.get("loaded") or {}).get("companion") or {}) if isinstance(rm.get("loaded"), dict) else {}
     say("companion: srcHash=%s mvid=%s" % (comp.get("srcHash"), comp.get("mvid")))
@@ -209,4 +207,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    proof_exit.run(lambda: main(sys.argv[1:]))

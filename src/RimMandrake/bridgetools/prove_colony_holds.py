@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
 sys.path.insert(0, UTILS)
 import colony_holds as C  # noqa: E402
-import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 rows = []
 
@@ -24,9 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--save", default="BLAND_NORTHSTAR_BASE")
     a = ap.parse_args()
-    h, p, tok = rb.resolve_endpoint()
-    c = rb.RimBridge(host=h, port=p, token=tok, timeout=600)
-    c.connect()
+    c = proof_exit.connect(timeout=600)
 
     def call(tool, **kw):
         r = c.call(tool, kw, check=False)
@@ -36,7 +34,10 @@ def main():
         print("NO VERDICT: load failed: %s" % str(r)[:300])
         return 2
     mi = call("jawa/map_info")
-    size = (int(mi["sizeX"]), int(mi["sizeZ"]))
+    if not isinstance(mi.get("sizeX"), int) or not isinstance(mi.get("sizeZ"), int):
+        print("NO VERDICT: map_info gave no map size: %s" % str(mi)[:300])
+        return 2
+    size = (mi["sizeX"], mi["sizeZ"])
     pawns = call("jawa/list_pawns").get("pawns") or []
     print("map %s, %d pawn(s)" % (size, len(pawns)))
     if not pawns:
@@ -61,4 +62,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    proof_exit.run(main)

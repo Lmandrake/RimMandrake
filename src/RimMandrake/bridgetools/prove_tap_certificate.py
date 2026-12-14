@@ -328,6 +328,7 @@ def dry():
 def connect(game):
     """The bridge of the named game (as scene_world.RealBridge), or the default endpoint when none is named."""
     import prove_scene_tick_wiring as W
+    import proof_exit
     import rimbridge_client as rb
     if not game:
         W.connect()
@@ -337,7 +338,7 @@ def connect(game):
     k = game_names.name_key(game) or game_names.key(game)
     letter = game_names.letter(k) if k else None
     if not letter:
-        raise SystemExit("UNMEASURED: no game named %r" % game)
+        proof_exit.could_not_look("no game named %r" % game)
     os.environ.update(gi.env(letter))
     if letter == gi.DEFAULT:
         for v in ("RM_GAME_INSTANCE", "RIMFLOW_DRIVER_LOCK", "GABP_SERVER_PORT", "GABP_TOKEN", "RM_GAME_USERDATA", "RM_GAME_LOGDIR"):
@@ -346,9 +347,8 @@ def connect(game):
     else:
         host, port, token = "127.0.0.1", gi.port(letter), gi.read_token(letter)
     if not token:
-        raise SystemExit("UNMEASURED: no bridge token for %s: it is not up" % game)
-    W.S[0] = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
-    W.S[0].connect()
+        proof_exit.could_not_look("no bridge token for %s: it is not up" % game)
+    W.S[0] = proof_exit.connect(timeout=600.0, host=host, port=port, token=token)
     return W
 
 

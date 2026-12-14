@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
-import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 
 def judge(reply, control=None):
@@ -61,9 +61,7 @@ def judge(reply, control=None):
 
 
 def main():
-    h, p, t = rb.resolve_endpoint()
-    c = rb.RimBridge(host=h, port=p, token=t, timeout=120)
-    c.connect()
+    c = proof_exit.connect(timeout=120)
     mi = c.call("jawa/map_info", {}, check=False) or {}
     sx, sz = mi.get("sizeX"), mi.get("sizeZ")
     if not sx or not sz:
@@ -79,4 +77,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    proof_exit.run(main)

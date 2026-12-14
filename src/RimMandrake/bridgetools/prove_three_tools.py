@@ -35,11 +35,8 @@ def row(name, ok, detail):
 
 
 def connect():
-    host, port, token = rb.resolve_endpoint()
-    if not token:
-        raise SystemExit("UNMEASURED: no bridge token")
-    S[0] = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
-    S[0].connect()
+    import proof_exit
+    S[0] = proof_exit.connect(timeout=600.0)
 
 
 def call(tool, **p):

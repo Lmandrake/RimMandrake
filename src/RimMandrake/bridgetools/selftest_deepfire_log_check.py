@@ -62,8 +62,8 @@ def case(name, setup, during, expect):
         got = set(dlc.new_mod_errors(g, base))
         verdict = got
     except SystemExit as e:
-        verdict = "blind"
-        got = str(e)[:140]
+        verdict = "blind" if e.code == 2 else "blind with exit %r, not 2 (UNMEASURED)" % (e.code,)
+        got = str(e.code)[:140]
     ok = verdict == expect
     print("%s  %-44s -> %s" % ("ok  " if ok else "FAIL", name, got if verdict != "blind" else "blind: " + got))
     if not ok:

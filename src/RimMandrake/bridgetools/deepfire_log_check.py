@@ -34,7 +34,9 @@ LIMIT = 100000       # larger than any buffer: the read must be the whole buffer
 
 
 def _blind(why):
-    raise SystemExit("deepfire_log_check is blind, so 'no new errors' would mean nothing: " + why)
+    """Could not look: exit 2 (UNMEASURED), never 1, which the proofs' contract reads as a failed assertion."""
+    import proof_exit
+    proof_exit.could_not_look("deepfire_log_check is blind, so 'no new errors' would mean nothing: " + why)
 
 
 def _health(call):

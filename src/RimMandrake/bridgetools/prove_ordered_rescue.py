@@ -344,4 +344,5 @@ def run(W, R, canonical_saves):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import proof_exit
+    proof_exit.run(main)

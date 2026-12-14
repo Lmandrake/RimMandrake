@@ -36,10 +36,8 @@ def judge_pair(control, fixed, readback):
 
 
 def live():
-    import rimbridge_client as rb
-    h, p, t = rb.resolve_endpoint()
-    c = rb.RimBridge(host=h, port=p, token=t, timeout=120)
-    c.connect()
+    import proof_exit
+    c = proof_exit.connect(timeout=120)
     mi = c.call("jawa/map_info", {}, check=False) or {}
     sx, sz = mi.get("sizeX"), mi.get("sizeZ")
     if not sx or not sz:
@@ -95,4 +93,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    import proof_exit
+    proof_exit.run(lambda: main(sys.argv[1:]))

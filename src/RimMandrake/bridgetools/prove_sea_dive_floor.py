@@ -17,8 +17,10 @@ GetOtherMap -> GeneratePocketMap). Per sea:
 Settings are restored at the end. Nothing here is a success claim until it prints PASS.
 """
 import sys, json, time, collections
-sys.path.insert(0, r"src\RimMandrake\Utils")
-import rimbridge_client as rb
+import os  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+import rimbridge_client as rb  # noqa: E402
+import proof_exit  # noqa: E402
 
 SEAS = {
     # biome: (expected band terrains, tag-gated plants that should appear on them)
@@ -31,7 +33,7 @@ SEAS = {
 }
 SETTINGS = "RimMandrake.DivingInteraction.RM_DivingSettings"
 
-h, p, t = rb.resolve_endpoint(); S = rb.RimBridge(host=h, port=p, token=t, timeout=300.0); S.connect()
+S = proof_exit.connect(timeout=300.0)
 def call(n, **a):
     r = S.call(n, a) or {}
     if isinstance(r, dict) and r.get("content"):
@@ -84,7 +86,7 @@ if old_bands is None:
 for _f, _v in (("requireGravEngine", "false"), ("seaFloorBandsEnabled", "true")):
     _r = call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=_f, value=_v)
     if not _r.get("success"):
-        sys.exit("UNMEASURED: could not set %s=%s: %s" % (_f, _v, json.dumps(_r)[:300]))
+        proof_exit.could_not_look("could not set %s=%s: %s" % (_f, _v, json.dumps(_r)[:300]))
 
 colonists = [p for p in ((lambda r: r.get("pawns") or r.get("results") or [])(call("jawa/list_pawns", faction="player"))) if not p.get("dead") and not p.get("downed")
              and p.get("intelligence") == "Humanlike"]   # a player-faction pet cannot take EnterPortal
