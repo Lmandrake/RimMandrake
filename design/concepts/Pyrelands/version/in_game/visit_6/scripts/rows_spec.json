@@ -1,0 +1,108 @@
+[
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site"
+ },
+ {
+  "test": "sc_ruins",
+  "label": "ruins_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site"
+ },
+ {
+  "test": "sc_no_rain",
+  "label": "nor_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site"
+ },
+ {
+  "test": "sc_firehawk_amid_blaze",
+  "label": "blaze_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site"
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "upwind_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site; sky clause: fresh blind GPT judge (scripts/judge_blind.py; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) read CHOKING SMOKE, high confidence; Ignition changed after this run, see swc_v6r2",
+  "judges": [
+   {
+    "file": "judges/swc_v6_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ]
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_v6r2",
+  "identity": "identity_pyrelands_r2.json",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 10:50 PST (identity evidence/identity_pyrelands_r2.json, mod_sha 6492c5b96b), runner tag pass_v6c: run again because Ignition's Air.cs changed after pass_v6a (rerun_relation --old 486c3d0feb names only this check); site reloaded, gate B CLEAN after it (evidence/gateB_v030.json); sky clause: fresh blind GPT judge (scripts/judge_blind.py; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) read CHOKING SMOKE, high confidence",
+  "judges": [
+   {
+    "file": "judges/swc_v6r2_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ]
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site; fresh blind GPT judge (scripts/judge_blind.py; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent), not told which frame is which: light pair GRASS: B and deep pair GRASS: B, high confidence; key B = frame G in both (judges/gsua_v6_*.key.json)",
+  "judges": [
+   {
+    "file": "judges/gsua_v6_light.txt",
+    "want": "GRASS:\\s*B"
+   },
+   {
+    "file": "judges/gsua_v6_deep.txt",
+    "want": "GRASS:\\s*B"
+   }
+  ]
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site; fresh blind GPT judge (scripts/judge_blind.py; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) ordered the three shuffled captures FRESH A / WILTING B / DEAD C, the key's own order",
+  "judges": [
+   {
+    "file": "judges/rgd_v6.txt",
+    "want": "FRESH:\\s*A\\s*/\\s*WILTING:\\s*B\\s*/\\s*DEAD:\\s*C"
+   }
+  ]
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site; kind B, 2 of 3 needed: run 1 of this build; fresh blind GPT judge (scripts/judge_blind.py; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) on the six hourly captures: VERDICT YES, took hold, runs one way, burned trail, high confidence",
+  "judges": [
+   {
+    "file": "judges/fcr_v6.txt",
+    "want": "VERDICT:\\s*YES"
+   }
+  ]
+ },
+ {
+  "test": "sc_grass_regreens",
+  "label": "regrow_v6",
+  "note": "visit 6 on Steve3 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed by maturation.py game-repair at 09:20 PST (identity mod_sha 486c3d0feb), runner tag pass_v6a, each scene on a fresh reload of the registered site; every program component PASS (day 3 share 0.473, day 7 share 0.781 of the burned patch, day-3 two-readings verdict on the working side), but the fresh blind GPT judge (scripts/judge_blind.py; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) on the day-7 capture read VERDICT: NO, high confidence: 'Most of the patch remains grey and bare, especially across the broad center' (visit 2 judge read YES on the same scene). Cause: the walk-look fix 42e58bda32 (2026-12-14 07:58) draws fresh grass on Ignition ash >= 0.35 deep with its ash-dusted textures (RM_DeepAshPlantLook); a broad grass burn leaves burial-depth ash on the scar, so the regrowth the census counts (0.781) is drawn ash-grey: the bar's forbidden 'grey ash over grass the census counts unseen'",
+  "file": "pv1_regrow_v6.json",
+  "judges": [
+   {
+    "file": "judges/regrow_v6.txt",
+    "want": "VERDICT:\\s*YES"
+   }
+  ],
+  "outcome": "MOD FAILURE",
+  "class": "MOD"
+ }
+]

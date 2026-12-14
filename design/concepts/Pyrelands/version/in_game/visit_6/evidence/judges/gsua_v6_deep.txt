@@ -1,0 +1,2 @@
+GRASS: B / CONFIDENCE: high
+WHY: Image B shows many standing tan grass blades across the ash-covered ground. Image A is mostly bare ash.

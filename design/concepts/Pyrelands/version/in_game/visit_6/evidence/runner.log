@@ -1,0 +1,21 @@
+START pass_v6a 2026-12-14 09:21:31
+DONE mapgen_log@mapgen_v6 reload_rc=0 rc=1 43s 09:22:14
+DONE ruins@ruins_v6 reload_rc=0 rc=1 33s 09:22:47
+DONE no_ordinary_rain@nor_v6 reload_rc=0 rc=1 49s 09:23:36
+DONE firehawk_amid_blaze@blaze_v6 reload_rc=0 rc=1 39s 09:24:15
+DONE burn_comes_from_upwind@upwind_v6 reload_rc=0 rc=1 64s 09:25:19
+DONE one_ash_one_smoke_harm@oneash_v6 reload_rc=0 rc=1 175s 09:28:14
+DONE smoke_weather_chokes@swc_v6 reload_rc=0 rc=1 259s 09:32:33
+DONE grass_seen_under_ash@gsua_v6 reload_rc=0 rc=1 366s 09:38:39
+DONE roofed_grass_declines@rgd_v6 reload_rc=0 rc=1 607s 09:48:46
+DONE fire_catches_and_runs@fcr_v6 reload_rc=0 rc=1 748s 10:01:14
+DONE grass_cover,embergrass_regrow@regrow_v6 reload_rc=0 rc=1 811s 10:14:45
+END pass_v6a 2026-12-14 10:14:45
+START pass_v6b 2026-12-14 10:14:51
+START pass_v6c 2026-12-14 10:53:10
+STOPPED at smoke_weather_chokes@swc_v6r2: reload_rc=1 10:53:11
+START pass_v6c 2026-12-14 10:54:09
+STOPPED at smoke_weather_chokes@swc_v6r2: reload_rc=1 11:01:12
+START pass_v6c 2026-12-14 11:01:37
+DONE smoke_weather_chokes@swc_v6r2 reload_rc=0 rc=1 263s 11:06:00
+END pass_v6c 2026-12-14 11:06:00

@@ -1,0 +1,2 @@
+FRESH: A / WILTING: B / DEAD: C / CONFIDENCE: high
+WHY: A looks tallest and fullest, B retains height but has mixed orange-brown and gray foliage, and C looks uniformly gray-brown, sparse, and flattened.
