@@ -1,0 +1,101 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-14-2338-010a7c24",
+ "record_path": "conversations/2026-11-14-2338-010a7c24.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T12:34:52-0800",
+   "seconds": 895.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "03d734a1c6ef414982c92189747d13314025c9e1a080ff5cb43e81851d3d009f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"In the northstar selftest I dropped the `KNOWN_UNREAD` entry and set the toggle count to 255. I added no save migration.\", \"line\": 75},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Running the C# SelfTest; its build failed with one error, so I'm reading it.\", \"line\": 47},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`pondHeadRuleEnabled` is removed and the item is closed at `5671ade04029`. This is NOT deployed.\", \"line\": 73}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 50,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Dead FlowWorks setting removal\",\n    \"Northstar validation updates\",\n    \"C# SelfTest baseline comparison\",\n    \"Build and ledger closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 18\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The same 18 fail on the baseline, so the SelfTest result is no worse than before. I'll commit and land.\", \"line\": 65},\n    {\"who\": \"agent\", \"text\": \"`pondHeadRuleEnabled` is removed and the item is closed at `5671ade04029`. This is NOT deployed.\", \"line\": 73},\n    {\"who\": \"agent\", \"text\": \"That is more than the one failure you named. I suspect the staged build is missing files; I haven't checked.\", \"line\": 78}\n  ],\n  \"project_state\": \"The obsolete setting removal was landed and closed without deployment; the build and northstar checks passed, while 18 baseline C# test failures and a stale coverage listing remained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "02a0dbe96cfc7b378dffe7ca2920db56ee08da3e686a665a4e3d17b4c15a7edd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "In the northstar selftest I dropped the `KNOWN_UNREAD` entry and set the toggle count to 255. I added no save migration.",
+    "line": 75
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Running the C# SelfTest; its build failed with one error, so I'm reading it.",
+    "line": 47
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`pondHeadRuleEnabled` is removed and the item is closed at `5671ade04029`. This is NOT deployed.",
+    "line": 73
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 45,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dead FlowWorks setting removal",
+   "Northstar validation updates",
+   "C# SelfTest baseline comparison",
+   "Build and ledger closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 18
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The same 18 fail on the baseline, so the SelfTest result is no worse than before. I'll commit and land.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "`pondHeadRuleEnabled` is removed and the item is closed at `5671ade04029`. This is NOT deployed.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "That is more than the one failure you named. I suspect the staged build is missing files; I haven't checked.",
+    "line": 78
+   }
+  ],
+  "project_state": "The obsolete setting removal was landed and closed without deployment; the build and northstar checks passed, while 18 baseline C# test failures and a stale coverage listing remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T12:34:52-0800",
+ "seconds": 895.0,
+ "state": "good"
+}

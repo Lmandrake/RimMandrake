@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-14-2351-d0702a4f",
+ "record_path": "conversations/2026-11-14-2351-d0702a4f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T13:05:00-0800",
+   "seconds": 905.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5ab00d071cabec46d271c1ed2180066d090d8a92e0a7fc8700ef5f74decb81c6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Found a real semantic gap: Gimme Some Slack's table counts his Stage 8 look as an unrunnable check. Making that a named hand step rather than a refusal or a guess.\",\n      \"line\": 85\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Publish lint wants timeouts on every subprocess call; adding them to the selftest too, then republishing.\",\n      \"line\": 96\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**Not fixed:** Gimme Some Slack's and Pyrelands' version files undercount their bars, so the status-page selftest fails one check.\",\n      \"line\": 118\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the plan and slice 1 are built, tested and pushed (`ae7d2a2d54`, `4596983162`, ledger note `fed4e583ea`). Offline only; nothing is launched.\",\n      \"line\": 106\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Maturation pipeline spine\",\n    \"Mod version stage records\",\n    \"Advance refusals and manual steps\",\n    \"Offline selftests\",\n    \"Hand-run state migration\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is a detached-helper launch brief; it states that nobody reads stdout until the helper ends.\",\n    \"line\": 29\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I suspect it would be wise to start a builder on the maturation pipeline even as we develop its components together now. Just so it's ready faster.\",\n      \"line\": 13\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found a real semantic gap: Gimme Some Slack's table counts his Stage 8 look as an unrunnable check. Making that a named hand step rather than a refusal or a guess.\",\n      \"line\": 85\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The selftest failed before the code existed and passes now [measured].\",\n      \"line\": 111\n    }\n  ],\n  \"project_state\": \"The maturation pipeline's first offline implementation was tested and published with existing mod states imported, while automated launches remained planned, design questions remained open, and one status-page selftest still failed.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c197e01de0eaed85a3a9f12fb61244f4ceb54b5b2631a5be0f7d6c82c440493e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Found a real semantic gap: Gimme Some Slack's table counts his Stage 8 look as an unrunnable check. Making that a named hand step rather than a refusal or a guess.",
+    "line": 85
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Publish lint wants timeouts on every subprocess call; adding them to the selftest too, then republishing.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Not fixed:** Gimme Some Slack's and Pyrelands' version files undercount their bars, so the status-page selftest fails one check.",
+    "line": 118
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the plan and slice 1 are built, tested and pushed (`ae7d2a2d54`, `4596983162`, ledger note `fed4e583ea`). Offline only; nothing is launched.",
+    "line": 106
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation pipeline spine",
+   "Mod version stage records",
+   "Advance refusals and manual steps",
+   "Offline selftests",
+   "Hand-run state migration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is a detached-helper launch brief; it states that nobody reads stdout until the helper ends.",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I suspect it would be wise to start a builder on the maturation pipeline even as we develop its components together now. Just so it's ready faster.",
+    "line": 13
+   },
+   {
+    "who": "agent",
+    "text": "Found a real semantic gap: Gimme Some Slack's table counts his Stage 8 look as an unrunnable check. Making that a named hand step rather than a refusal or a guess.",
+    "line": 85
+   },
+   {
+    "who": "agent",
+    "text": "The selftest failed before the code existed and passes now [measured].",
+    "line": 111
+   }
+  ],
+  "project_state": "The maturation pipeline's first offline implementation was tested and published with existing mod states imported, while automated launches remained planned, design questions remained open, and one status-page selftest still failed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T13:05:00-0800",
+ "seconds": 905.8,
+ "state": "good"
+}
