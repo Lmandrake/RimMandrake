@@ -177,6 +177,16 @@ def t_the_return_of_an_account_kill_starts_its_carry_on(unit):
     check("the-return-of-an-account-kill-starts-its-carry-on: the bundle note says stop_resume names the bundle",
           any(unit in n and bundle in n and "stop_resume.py carries it on" in n
               and "its brief names this bundle" in n and "NEXT: restore it" not in n for n in notes), notes)
+    kept_unit = record("acctkillkept", "ITEM_ACCOUNT_KILL_KEPT")
+    finish(kept_unit, [])
+    kept_kicked = []
+    rc_kept, text_kept = DH.return_clone(
+        kept_unit, now=T_SWITCH + 110, runner=lambda argv, **kw: R(0, ""),
+        evictor=lambda i, c, b: (None, "eviction refused"), busy=lambda c: False,
+        publish_ledger=False, root=STATE, kicker=lambda u, root=None: kept_kicked.append(u) or "kicked",
+        scan=lambda *a, **k: [])
+    check("the-return-of-an-account-kill-starts-its-carry-on: a kept clone kicks nothing",
+          rc_kept == 1 and kept_kicked == [], (rc_kept, kept_kicked, text_kept))
 
 
 def t_no_return_kick_for_a_pipe_stop_kill_or_a_success(pipe_unit, ok_unit):
@@ -310,6 +320,23 @@ def t_an_account_end_kill_is_its_own_stop():
                     runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400, only=unit)
     check("an-account-end-kill-is-its-own-stop: a run the account end's stop killed 33 min before the switch is "
           "resumed (red: the scan owes it nothing)", [x.get("act") for x in found] == ["resume"], found)
+    # No logged switch at all (e.g., SteveDesktop with only notice.json and no recent switch in acct_log):
+    # own_stop must still carry the run (resume with headroom, park without headroom).
+    no_switch_plan = os.path.join(TMP, "plan_no_switch")
+    empty_acct_log = os.path.join(TMP, "empty_acct_log.jsonl")
+    write(empty_acct_log, "")
+    write(os.path.join(no_switch_plan, "notice.json"), json.dumps({"state": "none", "at": DH.iso(T_SWITCH + 150)}))
+    found_none = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=no_switch_plan, acct_log=empty_acct_log, repo=REPO,
+                         projects=PROJECTS, runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400,
+                         only=unit)
+    check("an-account-end-kill-is-its-own-stop: with no logged switch and fresh notice none, scan still resumes it",
+          [x.get("act") for x in found_none] == ["resume"], found_none)
+    write(os.path.join(no_switch_plan, "notice.json"), json.dumps({"state": "soft", "at": DH.iso(T_SWITCH + 150)}))
+    found_park = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=no_switch_plan, acct_log=empty_acct_log, repo=REPO,
+                         projects=PROJECTS, runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400,
+                         only=unit)
+    check("an-account-end-kill-is-its-own-stop: with no logged switch and notice soft, scan parks it (no empty scan)",
+          [x.get("act") for x in found_park] == ["park"], found_park)
     pipe = record("pipe2", "ITEM_PIPE_KILL_TWO", status="finished", ended=T_SWITCH - 1980, returned=T_SWITCH - 1900,
                   result="killed by pipe stop --kill (ct_000091): his stop")
     found = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO, projects=PROJECTS,

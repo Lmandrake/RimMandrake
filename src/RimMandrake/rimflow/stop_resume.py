@@ -395,9 +395,9 @@ def scan(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects=
     """-> [{unit, item, act, why, ...}] for every recent run a stop killed (or the one named `only`). Reads only."""
     now = now or time.time()
     stops = stop_events(plan_dir, acct_log, now, cutoff)
-    if not stops:
-        return []
     recs = recent_records(root, now)
+    if not stops and not any(own_stop(r) for r in recs):
+        return []
     by_item = {}
     for r in recs:
         by_item.setdefault(r["item"], []).append(r)
