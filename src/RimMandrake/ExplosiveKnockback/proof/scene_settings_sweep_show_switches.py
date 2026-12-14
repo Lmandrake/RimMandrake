@@ -44,7 +44,12 @@ Rows (each prints PASS or FAIL with what it read, the count of cases and the lim
   T_SAME_THROW    launch offset (to - from), cells travelled and landing offset (land at - from) equal, show on and off
   SHOTS           <pad>_blast right after each blast, <pad>_settled after 300 ticks: fire, flash and ripple are flecks,
                   which no reader reaches; the art judge (design/RimMandrake/art_judge_brief.md) reads in each picture
-                  the part that must be absent and the ones that must be present (the JUDGE line lists them)
+                  the part that must be absent and the ones that must be present (the JUDGE line lists them);
+                  and ON SCREEN (cut from the game's own frame) 1, 4 and 8 ticks after each blast: <pad>_flash1_screen (our
+                  flash, or vanilla's own when fire and flash is off), <pad>_ripple4_screen and <pad>_ripple8_screen (the
+                  ripple ring lives about 12 ticks for this shell, so the 300-tick shot never held it, and the off-screen
+                  capture draws the ripple's distortion as a disc of another part of the map: in-game visit 6 of 0.3.0, its
+                  art judge could see the ripple neither on nor off)
 
 UNRUN until Stage 6: written 2026-11-24 by RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_SIX_BARS_LEFT and never run live.
 Open points for the first run: jawa/mod_settings_field set is a changing raw call, so the run is stamped EXPLORED and
@@ -82,6 +87,7 @@ STATION = (10, 20, 90, 40)
 HALF = 4                 # a pad is its centre +-4 cells: the 2.9-cell blast and our widest HE scar (7 cells) fit inside
 SETTLE = 300             # ticks after each show blast: every fleck of the show is gone in under 2 s (120 ticks)
 THROW_SETTLE = 600       # ticks after each throw: flight and landing, plus the 120-tick recovery window
+SCREEN_SHOTS = ((1, "flash1"), (4, "ripple4"), (8, "ripple8"))     # on screen only, ticks after the blast, in order
                          # (RimMandrakeExplosiveKnockbackSettings.recoveryWindowTicks = 120) with room to spare
 GAP = 2                  # the colonist stands 2 cells east of its shell: inside the 2.9-cell radius
 # pad -> (centre relative to the station's corner, the switches turned off for its blast)
@@ -248,7 +254,16 @@ def sweep(s, rows, throws, before):
             blast_tick = hp.tick
             s.act.damage(pad + "_x", (hp.v if hp.state == "ok" else 100) + 60, kind="Crush", name=pad)
             s.shot(rect(centre), name=pad + "_blast")
-            s.run(until=SETTLE, limit=SETTLE + 120)
+            played = 0
+            for at, shot_name in SCREEN_SHOTS:
+                s.run(until=at - played, limit=at - played + 60)
+                try:
+                    got = s.shot(rect(centre), name=pad + "_" + shot_name + "_screen", screen=True).path
+                except scene.Fault as e:
+                    got = "could not look: %s" % e
+                print("INFO screen %s_%s: %s" % (pad, shot_name, got))
+                played = at
+            s.run(until=SETTLE - played, limit=SETTLE - played + 120)
             s.shot(rect(centre), name=pad + "_settled")
             t1 = shake_tick(s)
             ours, vanilla = scars_on(s, centre)
