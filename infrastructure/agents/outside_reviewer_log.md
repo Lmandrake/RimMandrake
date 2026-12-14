@@ -13662,3 +13662,11 @@ Outcome: CLEAN
 - what: Read all six files whole beside `rerun_relation.py`, `model.py`, `walk_stage.py`, `maturation_autonomy.py`, and their selftests. Verified `boundary_check.py` (61/61, 26/26, 30/30, 18/18) and `style_door.py` (GREEN). Ran `selftest_rerun_relation.py` (0/264 fail), `selftest_game_lock.py` (0 fail), `selftest_walk_stage.py` (0 fail), `selftest_walk_look_gate.py` (0 fail), `selftest_maturation_now_walk.py` (ALL PASS), and `selftest_shared_lists.py` (ALL PASS) under both seats. Verified `publish.selected_pipeline` selects `selftest_maturation_now_walk.py` for `maturation_now.py` and `maturation.py`. Found no broken promise, test gap, wrong claim, or waste. Marked all six files clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (6 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE game-gate-and-stamp-boundaries (4 files)   Sun Dec 13 22:58:35 PST 2026
+- files: design/specs/2026-11-19-run-end-continue/boundary.md, design/specs/2026-11-21-one-game-lock/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md
+- result: CLEAN
+- what: Read all four boundary pages whole beside `left_open_continue.py`, `driver_lock.py`, `walk_stage.py`, and their selftests. Verified `boundary_check.py` (33/33, 27/27, 31/31, 8/8) and `style_door.py` (GREEN). Ran `selftest_carry_stopped_visit.py`, `selftest_driver_lock.py`, `selftest_left_open_continue.py`, `selftest_walk_stage.py`, and `selftest_game_lock.py` under both seats (all 10 runs passed). Confirmed `no_game`, `free_games`, `driver_lock.holds`, `replan`, and `{stamp}` substitution match their pages. Noted an unremoved `mkdtemp()` in `selftest_game_lock.py` on `2026-11-21-one-game-lock/polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all four clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (4 clean records, polish line, and this log entry)
+- machine: nothing
