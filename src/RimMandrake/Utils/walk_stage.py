@@ -53,6 +53,7 @@ Selftest: selftest_walk_stage.py.
 """
 import argparse
 import datetime
+import glob
 import json
 import os
 import re
@@ -85,6 +86,75 @@ PHASE_S = 3600 + REBUILD_S
 # budget: danger=a judge look that never returns holds the game's lock for ever; each ask has its own time_budget.JUDGE_S
 # budget: hang guard, and up to 1 + judge.malformed_limit (2) asks run: four of them bound the whole
 LOOK_S = 4 * time_budget.JUDGE_S
+
+WSL_FLAG = "/proc/sys/fs/binfmt_misc/WSLInterop"
+WSL_SOCKET = "/run/WSL/1_interop"
+WIN_PROBE = "/mnt/c/Windows/System32/cmd.exe"
+WIN_PYTHON_GLOBS = (
+    "/mnt/c/Users/*/AppData/Local/Microsoft/WindowsApps",
+    "/mnt/c/Users/*/AppData/Local/Programs/Python/Python*",
+    "/mnt/c/Program Files/Python*",
+    "/mnt/c/Python*",
+)
+
+
+def _interop_works(sock, timeout=5):  # budget: danger=a dead interop socket holds the launch 37 s before it fails; evidence=SteveDesktop 2026-12-13, /run/WSL/1_interop failed cmd.exe after 37.1 s, live sockets ran it in 0.05-0.06 s; longest=0.06s (one measured run)
+    """True when a Windows exe runs through this interop socket."""
+    try:
+        r = subprocess.run([WIN_PROBE, "/c", "exit 0"], env=dict(os.environ, WSL_INTEROP=sock), cwd="/",
+                           stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def windows_python(path=None, wsl=None, isdir=os.path.isdir, globber=None, which=None):
+    """-> (python.exe path or None, repaired: bool). Searches PATH first; on WSL with a bare PATH (systemd unit,
+    bare shell), searches Windows Python install dirs so a missing PATH entry is repaired in place."""
+    find = which or shutil.which
+    base = os.environ.get("PATH", "") if path is None else path
+    exe = find("python.exe", path=base)
+    if exe:
+        return exe, False
+    on_wsl = os.path.exists(WSL_FLAG) if wsl is None else wsl
+    if not on_wsl:
+        return None, False
+    gl = globber or glob.glob
+    extra = []
+    for pat in WIN_PYTHON_GLOBS:
+        for d in sorted(gl(pat)):
+            if isdir(d) and d not in extra:
+                extra.append(d)
+    if not extra:
+        return None, False
+    exe = find("python.exe", path=":".join(extra))
+    return (exe, True) if exe else (None, False)
+
+
+def windows_interop(environ=None, wsl=None, exists=os.path.exists, works=None, globber=None):
+    """-> (working WSL_INTEROP socket or None, repaired: bool). Keeps a live WSL_INTEROP untouched; repairs an unset
+    or dead socket on WSL by picking the first working /run/WSL/*_interop socket (oldest first)."""
+    on_wsl = os.path.exists(WSL_FLAG) if wsl is None else wsl
+    if not on_wsl:
+        return None, False
+    env = os.environ if environ is None else environ
+    probe = works or _interop_works
+    cur = env.get("WSL_INTEROP")
+    if cur and exists(cur) and probe(cur):
+        return cur, False
+    cands, seen = [WSL_SOCKET], {cur} if cur else set()
+    others = [p for p in (globber or glob.glob)("/run/WSL/*_interop") if p not in cands and p not in seen]
+    try:
+        others.sort(key=os.path.getmtime)
+    except OSError:
+        others.sort()
+    for v in cands + others:
+        if not v or v in seen:
+            continue
+        seen.add(v)
+        if exists(v) and probe(v):
+            return v, True
+    return None, False
 
 
 def deploy_args(mods, folded=None, root=REPO):
@@ -801,12 +871,23 @@ class Run:
             json.dump(job, f, indent=1)
         if os.path.exists(rf):
             os.remove(rf)
-        exe = shutil.which("python.exe")
+        exe, repaired_path = windows_python()
         if not exe:
-            raise Stop(job["do"], "no python.exe on PATH: the bridge is reachable only from Windows Python", EX_BLIND)
+            raise Stop(job["do"], "no python.exe on PATH or in Windows Python install dirs: the bridge is reachable only from Windows Python", EX_BLIND)
+        env = dict(os.environ)
+        if repaired_path:
+            import form_fault as FF
+            exe_dir = os.path.dirname(exe)
+            env["PATH"] = "%s:%s" % (env["PATH"], exe_dir) if env.get("PATH") else exe_dir
+            FF.repaired("python.exe absent from PATH", "found %s in Windows install dirs and added %s to PATH" % (exe, exe_dir))
+        soc, repaired_soc = windows_interop(env)
+        if soc and repaired_soc:
+            import form_fault as FF
+            env["WSL_INTEROP"] = soc
+            FF.repaired("WSL_INTEROP unset or dead", "using live socket %s" % soc)
         try:
             p = subprocess.run([exe, _win(os.path.abspath(__file__)), "--bridge-phase", _win(jf)], cwd=REPO,
-                               capture_output=True, text=True, timeout=PHASE_S)
+                               env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=PHASE_S)
         except subprocess.TimeoutExpired:
             raise Stop(job["do"], "the bridge phase did not end in %d s (the hang guard)" % PHASE_S, EX_BLIND)
         with open(os.path.join(self.out, "phase_%s.log" % job["do"]), "w", encoding="utf-8") as f:
@@ -933,6 +1014,17 @@ def stage_main(a):
     game = game_names.show(letter)
     if os.environ.get(AIMED_ENV) != letter:
         env = game_lock.aim_env(letter, dict(os.environ))
+        exe, repaired_path = windows_python(env.get("PATH", ""))
+        if exe and repaired_path:
+            import form_fault as FF
+            exe_dir = os.path.dirname(exe)
+            env["PATH"] = "%s:%s" % (env["PATH"], exe_dir) if env.get("PATH") else exe_dir
+            FF.repaired("python.exe absent from PATH", "found %s in Windows install dirs and added %s to PATH" % (exe, exe_dir))
+        soc, repaired_soc = windows_interop(env)
+        if soc and repaired_soc:
+            import form_fault as FF
+            env["WSL_INTEROP"] = soc
+            FF.repaired("WSL_INTEROP unset or dead", "using live socket %s" % soc)
         env[AIMED_ENV] = letter
         env.pop(LIST_ENV, None)
         env.pop(HELD_ENV, None)
@@ -1490,7 +1582,10 @@ def game_lock_run_read(R):
     json.dump({"do": "read", "result": _win(rf)}, open(job, "w"))
     if os.path.exists(rf):
         os.remove(rf)
-    rc = game_lock.run(R.letter, "walk_stage accept: a fresh read", [shutil.which("python.exe"), _win(os.path.abspath(__file__)),
+    exe, _ = windows_python()
+    if not exe:
+        raise Stop("read", "no python.exe on PATH or in Windows Python install dirs: the bridge is reachable only from Windows Python", EX_BLIND)
+    rc = game_lock.run(R.letter, "walk_stage accept: a fresh read", [exe, _win(os.path.abspath(__file__)),
                                                                      "--bridge-phase", _win(job)])
     try:
         return dict(json.load(open(rf, encoding="utf-8")), exit=rc)

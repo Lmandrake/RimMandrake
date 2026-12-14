@@ -1011,13 +1011,96 @@ def t_a_rebuild_arms_the_exception_tap_at_its_load():
           and not any(c[0] == "FAIL" for c in calls), str(calls))
 
 
+def t_a_bare_wsl_path_still_finds_windows_python():
+    # RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_ELEVEN (2026-12-13): the walk-look unit ran with a bare PATH
+    # and no WSL_INTEROP; walk_stage.py stopped at probe with "no python.exe on PATH" although WindowsApps held python.exe.
+    import io
+    with tempfile.TemporaryDirectory() as d:
+        win_apps = os.path.join(d, "WindowsApps")
+        os.makedirs(win_apps)
+        fake_py = os.path.join(win_apps, "python.exe")
+        with open(fake_py, "w", encoding="utf-8") as f:
+            f.write("#!/bin/sh\n")
+        os.chmod(fake_py, 0o755)
+
+        wp = getattr(W, "windows_python", None)
+        wi = getattr(W, "windows_interop", None)
+        check("windows_python_helper_exists", callable(wp) and callable(wi), "missing windows_python/windows_interop")
+        if not (callable(wp) and callable(wi)):
+            return
+
+        # Bare PATH on WSL finds python.exe in the Windows install dirs and marks it repaired.
+        exe, repaired = wp(path="/usr/bin:/bin", wsl=True, globber=lambda pat: [win_apps] if "WindowsApps" in pat else [])
+        check("bare_wsl_path_finds_python_exe_as_repair", exe == fake_py and repaired is True, (exe, repaired))
+
+        # Already on PATH: returns it with repaired=False (correct case stays quiet).
+        exe2, repaired2 = wp(path=win_apps + ":/usr/bin", wsl=True, globber=lambda pat: [])
+        check("python_exe_on_path_not_marked_repaired", exe2 == fake_py and repaired2 is False, (exe2, repaired2))
+
+        # Off WSL with bare PATH: returns (None, False) rather than inventing a Windows path.
+        exe3, repaired3 = wp(path="/usr/bin:/bin", wsl=False, globber=lambda pat: [win_apps])
+        check("off_wsl_bare_path_returns_none", exe3 is None and repaired3 is False, (exe3, repaired3))
+
+        # WSL_INTEROP unset or dead: picks a live socket and marks it repaired; live socket stays untouched.
+        soc, srep = wi(environ={}, wsl=True, exists=lambda p: p in ("/run/WSL/1_interop", "/run/WSL/9_interop"),
+                       works=lambda p: p == "/run/WSL/9_interop",
+                       globber=lambda pat: ["/run/WSL/1_interop", "/run/WSL/9_interop"])
+        check("unset_interop_repairs_to_live_socket", soc == "/run/WSL/9_interop" and srep is True, (soc, srep))
+        soc2, srep2 = wi(environ={"WSL_INTEROP": "/run/WSL/1_interop"}, wsl=True,
+                         exists=lambda p: p in ("/run/WSL/1_interop", "/run/WSL/9_interop"),
+                         works=lambda p: p == "/run/WSL/9_interop",
+                         globber=lambda pat: ["/run/WSL/1_interop", "/run/WSL/9_interop"])
+        check("dead_interop_repairs_to_live_socket", soc2 == "/run/WSL/9_interop" and srep2 is True, (soc2, srep2))
+        soc3, srep3 = wi(environ={"WSL_INTEROP": "/run/WSL/9_interop"}, wsl=True,
+                         exists=lambda p: p == "/run/WSL/9_interop", works=lambda p: True, globber=lambda pat: [])
+        check("live_interop_stays_untouched", soc3 == "/run/WSL/9_interop" and srep3 is False, (soc3, srep3))
+
+        # End-to-end Run.phase: bare PATH + unset WSL_INTEROP repairs both, notes the repair, and passes repaired env.
+        seen = {}
+        out_dir = os.path.join(d, "out")
+        R = W.Run("FlowWorks", "ArchBig", out_dir)
+
+        def fake_run(argv, **kw):
+            seen["argv"] = argv
+            seen["env"] = kw.get("env") or {}
+            seen["stdin"] = kw.get("stdin")
+            with open(os.path.join(out_dir, "result_probe.json"), "w", encoding="utf-8") as f:
+                json.dump({"ok": True, "running": ["ludeon.rimworld"]}, f)
+            return subprocess.CompletedProcess(argv, 0, "", "")
+
+        buf = io.StringIO()
+        with patch.dict(os.environ, {"PATH": "/usr/bin:/bin"}, clear=False), \
+                patch.object(W, "windows_python", lambda *a, **k: (fake_py, True)), \
+                patch.object(W, "windows_interop", lambda *a, **k: ("/run/WSL/9_interop", True)), \
+                patch.object(W, "_win", lambda p: p), \
+                patch.object(W.subprocess, "run", side_effect=fake_run), \
+                patch.object(sys, "stdout", buf):
+            os.environ.pop("WSL_INTEROP", None)
+            got = R.phase({"do": "probe"})
+        check("phase_repairs_bare_wsl_path_and_interop",
+              got.get("ok") is True and seen.get("argv", [None])[0] == fake_py
+              and win_apps in str(seen.get("env", {}).get("PATH", "")).split(":")
+              and seen.get("env", {}).get("WSL_INTEROP") == "/run/WSL/9_interop"
+              and seen.get("stdin") == subprocess.DEVNULL
+              and "NOTE (form, repaired):" in buf.getvalue(),
+              (got, seen, buf.getvalue()))
+
+        # When no python.exe exists anywhere, Run.phase still stops with EX_BLIND (exit 2).
+        with patch.object(W, "windows_python", lambda *a, **k: (None, False)), \
+                patch.object(W, "_win", lambda p: p):
+            err = raises_stop(R.phase, {"do": "probe"})
+        check("phase_still_stops_ex_blind_when_no_python_exe_anywhere",
+              err is not None and err.code == W.EX_BLIND and "python.exe" in err.why, str(err))
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
               t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
               t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
-              t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
+              t_an_unknown_game_is_refused_by_name, t_a_bare_wsl_path_still_finds_windows_python,
+              t_a_station_past_the_map_edge_is_clamped,
               t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
               t_an_empty_stage_is_not_ready, t_a_station_holds_what_its_scene_staged,
               t_a_rebuild_keeps_the_save_its_scene_wrote,

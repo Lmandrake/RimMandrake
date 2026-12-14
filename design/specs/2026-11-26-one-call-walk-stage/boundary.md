@@ -104,6 +104,10 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **a-composed-mod-deploys-through-its-compose.** A mod folded into the composed Biomes mod (Biomes.compose.json)
   is deployed with `--compose biomes`, and the other mods of a joint walk ride `--with`; a standalone mod uses `--mod`.
 - **an-unknown-game-is-refused-by-name.** `--game` with a name that is no game: exit 1, the name in the line.
+- **a-bare-wsl-path-still-finds-windows-python.** On WSL with a bare `PATH` (no Windows dirs, as a systemd unit or bare
+  shell gets) or an unset or dead `WSL_INTEROP`, `walk_stage.py` repairs the environment in place by finding `python.exe`
+  in the Windows Python install dirs and picking a live `/run/WSL/*_interop` socket, printing a `NOTE (form, repaired):`
+  line and continuing; only when no `python.exe` exists on `PATH` or in those dirs does it stop with exit 2.
 - **despite-hold-stages-under-a-pipe-hold.** With `pipe off game:<g>` set (as `conductor_cards/walk.md` orders before
   staging a walk), `walk_stage.py` (and `walk_stage.py joint`) with `--despite-hold "<why>"` passes the pipe hold at
   `game_lock.run`, `deploy_custom_mods.py --apply`, `game_instance.py stop` and `game_instance.py launch`, leaves the
