@@ -1,0 +1,344 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit cs08: 15 files from /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/cs08.txt (JawaBench companion tools: GSS playtest runner, research/time, VF aerial, factions, scene tick, map info, world core, scenario parts, heap census, mod settings batch, hook-guard units, job trace, stall probe, storyteller comps, tick wait)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 (bridge-scan unit cs08)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving a live RimWorld over GABP: every [Tool] lambda runs inside one main-thread frame, so its run time is a frame the whole game waits on",
+   "gss_playtest_runner.py: polls jawa/gss_playtest_status every 2 s against a 1500 s run budget, then reads the verdict from the journal",
+   "src/RimMandrake/Utils/artboard/live.py: one jawa/gss_stage call per look board, 600 s socket timeout",
+   "src/RimMandrake/Utils/heap_bisect.py: one jawa/heap_census action=census per reload, a measuring session nobody plays",
+   "callers of WaitForGameTicks (order/ability/flight/zone/job tools): a tool call that waits up to its own timeoutSeconds off the main thread"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong or false result that a caller (an agent, the Python playtest verdict, the world pipeline) acts on in ordinary operation, traced in the cited source or seen in a recorded journal, or provably dead code; a main-thread or memory cost becomes a Problem only with a measured size, and a rare abort or stall path is polish (RimMandrake classes every rare failure as polish). A recorded run that hits a polish path would promote it.",
+   "polish_pedantic": "Polish has a plausible effect on a live game, a playtest verdict, or the next agent editing these tools (a missing restore, stale Description text, a retained game object); a naming or layout choice with no effect on any call, verdict or reader is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 15 unit files, whole: JawaBenchGssPlaytest.cs (1293 lines), JawaBenchResearchTimeTools.cs, JawaBenchVehicleAerialTools.cs, JawaBenchFactionTools.cs, JawaBenchSceneTick.cs, JawaBenchMapInfoTools.cs, JawaBenchWorldCore.cs, JawaBenchScenarioTools.cs, JawaBenchHeapCensus.cs, JawaBenchModSettingsFieldsBatchTools.cs, TpsMathSelfTest/UnitsHookGuard.cs, JawaBenchJobTrace.cs, JawaBenchStallProbe.cs, JawaBenchStorytellerCompsTools.cs, JawaBenchWait.cs",
+    "promise sources: skills/rimbridge-companion/SKILL.md, skills/rimbridge-companion/references/traps.md, skills/rimbridge/SKILL.md sections 1-2",
+    "callers and callees read to trace claims: GimmeSomeSlack/northstar/gss_playtest_runner.py, FlowWorks/northstar/playtest_runner.py (verdict, combine), JawaBenchFlowWorksPlaytest.cs (PWait, PlaytestVerdict, pRuns), JawaBenchWaitCore.End, GimmeSomeSlackMod.cs / AerialSettings.cs / RM_HoseSettings.cs (settings fields and Apply), CordBuilder.cs worker, Utils/artboard/live.py, Utils/heap_bisect.py, infrastructure/state/facts/heap_reload_ratchet_2026-11-06.md, bridgetools/HOOKS.md row for JobTrace, closed item VEHICLE_FRAMEWORK_AERIAL_DEBUG_1.md, ledger events on FACTION_NAMES_ARE_GENERATED_1"
+   ],
+   "ran": [
+    "python3 -I read-only parses of the 24 committed GSS playtest journals under design/concepts/GimmeSomeSlack/version/previous/0.1.0/in_game/ (run_start settings, ui checks, scene statuses, skipped lists)",
+    "git log / git grep over the RimMandrake checkout (read only); grep counts of InvokeAsync sites with and without cancellationToken in the unit",
+    "no build, no selftest, no game (done = report, read only)"
+   ],
+   "could_not_look": [
+    "whether the RimBridgeServer SDK cancels a queued ctx.MainThread.InvokeAsync when the caller's call is cancelled; the SDK source is not in the repo or ~/checkout; needed: read the SDK's MainThread dispatcher or time a cancelled call live",
+    "main-thread time of jawa/gss_stage kind=gss_ticks (up to 2000 DoSingleTick in one call) and of the GSS site search (GFindRectOn / GPrepareSiteOn) on a large map; no game may run in this review; needed: TPS-record frame time around one call on the full list",
+    "MB kept alive by a Map held in gRuns or JawaBenchSceneTick.RunMap after a load; needed: jawa/heap_census action=floor oldMapsAlive and usedMB after a GSS full walk with its save_reload_b resume"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "faction-rename-drops-unmatched-defname",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read FactionNameSet lines 240-254 (the only-filter skips with continue and writes no row) and 283-347 (rows and counts come only from factions that matched); no other code adds a row for a requested defName",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFactionTools.cs",
+    "lines": "240-254",
+    "symbol": "FactionNameSet"
+   },
+   "promise": "ResultDescription of jawa/faction_name_set: \"Per op: defName, before, after, changed, and refused with a reason when skipped. Plus changedCount and refusedCount. A refusal is always reported, never swallowed.\"",
+   "quote": "if (!clearing)\n    foreach (var k in wanted.Keys) only.Add(k);\n...\nforeach (var f in fm.AllFactionsListForReading)\n{\n    cancellationToken.ThrowIfCancellationRequested();\n    if (f?.def == null) continue;\n    if (only.Count > 0 && !only.Contains(f.def.defName)) continue;",
+   "concrete_case": "action=set names=\"Pirate=Blackstar Company\" dryRun=false on a Biotech world, where PirateWaster replaces Pirate so no Pirate faction was generated (the case faction_create's own Description names): results [], changedCount 0, refusedCount 0, success true, message \"0 faction(s) renamed, 0 refused.\" A defName typo in defNames gives the same clean-looking reply. The world-remake plan names this tool for its rename step (design/RimMandrake/world_remake_2026-10-19/15_conductor_plan.md S8b/c); how that step reads the reply was not checked.",
+   "why": "A defName the caller named that matches no faction in this world is silently dropped, so the reply reports zero refusals instead of refusing it.",
+   "smallest_fix": "track which entries of `only` matched a faction; after the loop add a refused row (\"no faction of this def in this world\") and refusedCount++ for each unmatched one",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "no selftest or prove script exercises jawa/faction_name_set (git grep found none); the fix needs its own red-first test, live or against a stub FactionManager",
+   "class_reason": "RimMandrake maps this onto promise-not-kept with the ResultDescription as the page entry; the input is ordinary because callers type defNames and factions go missing by replacesFaction"
+  },
+  {
+   "name": "settings-flip-check-cannot-fail-for-unchanged-fields",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GScnUi lines 1040-1064: ints become Math.Max(1, was/2), so a field at 1 stays 1; strings and lists fall to `else continue` unrecorded; the check never compares now with was. Read the committed journals: every recorded run_start (10 runs) holds GimmeSomeSlackSettings.cordsPerConnection = 1, and RM_HoseSettings.maxLengthDefaults = 1; GimmeSomeSlackMod.cs:255 makes cordsPerConnection a player slider 1-3",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "1046-1064",
+    "symbol": "GScnUi"
+   },
+   "promise": "jawa/gss_playtest_start Description and file header: the ui scene covers \"every settings toggle\"; the check is named \"every settings field flipped and restored without a red error\"",
+   "quote": "object was = f.GetValue(null), now;\nif (f.FieldType == typeof(bool)) now = !(bool)was;\nelse if (f.FieldType == typeof(float)) now = (float)was * 0.5f + 0.25f;\nelse if (f.FieldType == typeof(int)) now = Math.Max(1, (int)was / 2);\nelse if (f.FieldType.IsEnum) { ... }\nelse continue;\n...\nCheck(\"every settings field flipped and restored without a red error\", flips.Count == 0, flips);",
+   "concrete_case": "With the shipped default cordsPerConnection = 1 (recorded in all 10 journals), the loop sets 1 -> 1, so a build whose cord layer throws whenever CordsMax is 2 or 3 still passes the check and the ui scene reads PASS. RM_HoseSettings.defaultLook (string) and GimmeSomeSlackSettings.excludedConduits (List<string>) are skipped with no record while the check still says every field.",
+   "why": "The settings check reports every field flipped but never confirms a field changed, so a field that the formula leaves equal or a type it skips is never exercised.",
+   "smallest_fix": "when now equals was pick another legal value (int: was + 1; float: was + 0.25), and add every skipped or unchanged field to a list that fails the check or is printed as NOT READ beside it",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "covered only by a live GSS walk; a red-first case is a run on a map with cordsPerConnection = 1 and a planted throw at CordsMax 2"
+  },
+  {
+   "name": "flowworks-run-guard-checked-twice",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GssPlaytestStart lines 94-101: the same condition returns at line 94-95; between it and line 101 only gRun.Abort runs, whose body (GssCleanup, WriteEnd, Write) never writes pRun; pRun is written only by the FlowWorks playtest tools (JawaBenchFlowWorksPlaytest.cs:121 and its start path), which nothing here calls",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "101",
+    "symbol": "GssPlaytestStart"
+   },
+   "quote": "if (pRun != null && pRun.state == \"running\")\n    return Fail(\"A FlowWorks playtest run is active: \" + pRun.id + \". Collect or abort it before starting a GSS playtest.\");\n...\nif (pRun != null && pRun.state == \"running\") return Fail(\"A FlowWorks playtest run is active: \" + pRun.id + \"; one runner at a time.\");",
+   "concrete_case": "Search scope: the whole method (lines 86-115) and every writer of pRun in bridgetools/JawaBench.BridgeTools/*.cs (git grep pRun). Line 101 cannot be reached with its condition true, so its second refusal message never prints.",
+   "why": "The second FlowWorks-run refusal repeats a check that already returned seven lines earlier, so it can never fire.",
+   "smallest_fix": "delete line 101",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "none: the earlier guard keeps the behaviour"
+  },
+  {
+   "name": "aborted-scene-iterator-never-disposed",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GRun.Abort/EndScenario (no Dispose of `it`), GScnSoak's try/finally around yields, GScnUi's settings and tab loops with no try",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "441-447",
+    "symbol": "GRun.Abort"
+   },
+   "why": "not handled: an abort mid-scene (map change, force restart, 1500 s) drops the iterator undisposed, so soak's weather restore never runs and a ui settings or tab field stays flipped in the live game."
+  },
+  {
+   "name": "ui-scene-passes-with-skipped-checks",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GScnUi lines 984 and 1089-1093; P.verdict reads only status; 0 of 11 recorded ui scenes had a skip",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "1089-1093",
+    "symbol": "GScnUi"
+   },
+   "why": "When no colonist reaches the reel, two float-menu checks are skipped yet the scene status is PASS, so the run verdict reads PASS with only the reason text saying NOT READ (never hit in 11 recorded ui scenes)."
+  },
+  {
+   "name": "hose-settings-flipped-with-no-apply",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "RM_HoseSettings.cs has ApplyThickness but no static Apply; GetMethod(\"Apply\") returns null there",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "1045",
+    "symbol": "GScnUi"
+   },
+   "why": "RM_HoseSettings has no static Apply, so its flipped fields are never applied; the check exercises hose settings only through whatever reads them in the next two frames."
+  },
+  {
+   "name": "gss-runs-keep-old-maps-alive",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "source-trace",
+   "verified_how": "gRuns is a static Dictionary filled at line 112 and never pruned; GRun.map is a readonly Map; visit 3 journals show 6 GSS runs in one game process across save loads",
+   "needed_measurement": "jawa/heap_census action=floor oldMapsAlive and usedMB after a GSS full walk and its save_reload_b resume",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "246, 321",
+    "symbol": "gRuns / GRun.map"
+   },
+   "why": "Every GSS run stays in the static gRuns with its Map, so each run whose game was later unloaded keeps that old Map alive for the process; MB not measured. FlowWorks' pRuns has the same shape."
+  },
+  {
+   "name": "scene-run-holds-last-game",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "source-trace",
+   "verified_how": "RunGame and RunMap are set in Take (lines 152-153) and never cleared when a run closes",
+   "needed_measurement": "jawa/heap_census action=census after a load that follows a scene run: does staleHolders name JawaBenchSceneTick.RunGame, and what does oldGamesAlive read",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneTick.cs",
+    "lines": "31-32, 150-157",
+    "symbol": "JawaBenchSceneTick.Take"
+   },
+   "why": "JawaBenchSceneTick.RunGame and RunMap keep the last run's Game and Map strongly referenced after it closes, so one old game survives each load until the next run; bounded at one, size not measured."
+  },
+  {
+   "name": "invokeasync-without-cancellation-token",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "source-count",
+   "verified_how": "grep: 26 of 31 code InvokeAsync sites in this unit omit the token (all but SceneTick, HeapCensus, JobTrace and the two in Wait)",
+   "needed_measurement": "read the RimBridgeServer SDK MainThread dispatcher, or time out a queued mutating call live and see whether it still runs",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchResearchTimeTools.cs"
+   },
+   "why": "traps.md section 3 says always pass cancellationToken to InvokeAsync; 26 of 31 sites in this unit do not, so a call the caller already timed out may still mutate the game later. SDK behaviour unseen."
+  },
+  {
+   "name": "tick-wait-timeout-blind-during-stall",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "source-trace",
+   "verified_how": "read WaitForGameTicks: the deadline is checked only after each main-thread InvokeAsync returns",
+   "needed_measurement": "whether the bridge cancels the token on its own call timeout (same SDK read as above)",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWait.cs",
+    "lines": "37-50",
+    "symbol": "WaitForGameTicks"
+   },
+   "why": "not handled: while the main thread is stalled each poll's InvokeAsync does not return, so timeoutSeconds is not enforced; the wait ends only when frames resume or the bridge cancels the token."
+  },
+  {
+   "name": "gss-ticks-op-stalls-one-frame",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "source-count",
+   "verified_how": "GssStageOp runs up to 2000 DoSingleTick inside one InvokeAsync lambda; recipes ask 30 and 120",
+   "needed_measurement": "frame time around one jawa/gss_stage call with gss_ticks n=120 on the full mod list",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "192-197",
+    "symbol": "GssStageOp"
+   },
+   "why": "kind=gss_ticks runs up to 2000 ticks inside one main-thread call, freezing the game for that whole span; recipes ask 30 and 120 and no time was measured."
+  },
+  {
+   "name": "gss-stage-end-typo-becomes-open",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read line 220",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "220",
+    "symbol": "GssStageOp"
+   },
+   "why": "A gss_hose op with an unknown end= value is laid as Open and reported ok instead of refused (design rule 1); recipes.py generates the values, so no caller is known to send a bad one."
+  },
+  {
+   "name": "gss-run-id-collides-within-a-second",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GRun constructor line 338 and Write (AppendAllText)",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs",
+    "lines": "338-341",
+    "symbol": "GRun"
+   },
+   "why": "not handled: two starts with one seed in the same UTC second (a force restart) share a run id, so the second appends to the first's journal and replaces its gRuns entry."
+  },
+  {
+   "name": "only-generated-description-says-label",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "compared the onlyGenerated parameter text and the refusal at line 269 with isGenerated at 260-261",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFactionTools.cs",
+    "lines": "192-195, 268-269",
+    "symbol": "FactionNameSet"
+   },
+   "why": "onlyGenerated's Description and refusal text say \"already wearing its def label\", but since 2026-08-21 the test compares against the authored name (fixedName first), so the text misleads a caller about why a faction was refused."
+  },
+  {
+   "name": "null-name-fixedname-faction-reads-not-generated",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read isGenerated (stored != null && ...) at lines 112-113 and 260-261",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFactionTools.cs",
+    "lines": "112-113",
+    "symbol": "FactionNameGet"
+   },
+   "why": "not handled: a fixedName faction whose stored name is null (left by the pre-2026-09-03 clear) wears its label, yet reads isGenerated false and clear refuses to repair it."
+  },
+  {
+   "name": "ground-aerial-never-run-live",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "infrastructure/state/items/closed/VEHICLE_FRAMEWORK_AERIAL_DEBUG_1.md lines 72-77 record it untested; git grep finds no caller",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVehicleAerialTools.cs",
+    "symbol": "VehicleGroundAerial"
+   },
+   "why": "jawa/vehicle_ground_aerial has never run against a real aerial vehicle (its closed item says so) and nothing calls it, so its orphan checks are read from source only."
+  },
+  {
+   "name": "guard-unit-asserts-language-semantics",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read T_RecorderGameExceptionCountedNotSwallowed; the void-finalizer rule is held by selftest_bridge_hooks.py line 255 instead",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsHookGuard.cs",
+    "lines": "135-150",
+    "symbol": "T_RecorderGameExceptionCountedNotSwallowed"
+   },
+   "why": "Its first assert (the exception reaches the caller) tests C# try/finally, not the recorder, so no broken guard can fail it; only the NoteThrew count is a real check."
+  },
+  {
+   "name": "local-function-and-wrapper-names",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGssPlaytest.cs"
+   },
+   "why": "One-letter local function I in GssStageOp; GFresh and GSnapshot are one-line wrappers over GssLambdaHome."
+  },
+  {
+   "name": "research-reapply-called-twice-is-waste",
+   "class": "problem",
+   "evidence_status": "rejected",
+   "evidence_kind": "source-trace",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchResearchTimeTools.cs",
+    "lines": "17-24, 142-145"
+   },
+   "why": "Self-raised candidate: FinishProject already calls ReapplyAllMods, and the tool calls it again.",
+   "rejection_reason": "deliberate and on record: the file header states the belt-and-suspenders choice, the results carry reapplyUnlocksCalled, and the call is a manual test-setup tool with no recurring caller"
+  },
+  {
+   "name": "heap-census-freezes-main-thread",
+   "class": "problem",
+   "evidence_status": "rejected",
+   "evidence_kind": "source-trace",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHeapCensus.cs",
+    "lines": "264-272"
+   },
+   "why": "Self-raised candidate: census runs two forced full collections and walks every static field on the main thread.",
+   "rejection_reason": "the Description states it (\"Freezes the main thread for the collection, seconds on a large list; a measuring tool, never for play\") and its one caller, heap_bisect.py, is a measuring session"
+  }
+ ]
+}

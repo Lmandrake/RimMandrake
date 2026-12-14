@@ -1,0 +1,474 @@
+tool,tier,approx_lines,recorded_calls_74min,static_mentions,calling_files,def_file,mod_specific
+jawa/get_roof_batch,1 called in the recorded 74 min,566,588,45,20,JawaBenchTerrainTools.cs,0
+jawa/spawn_pawn,1 called in the recorded 74 min,440,50,339,162,JawaBenchTerrainTools.cs,0
+jawa/order_pawn,1 called in the recorded 74 min,424,20,131,41,JawaBenchTerrainTools.cs,0
+jawa/build_batch,1 called in the recorded 74 min,384,25,455,106,JawaBenchMapTools.cs,0
+jawa/spawn_batch,1 called in the recorded 74 min,362,14,296,93,JawaBenchTerrainTools.cs,0
+jawa/world_tile_map_generate,1 called in the recorded 74 min,295,15,48,29,JawaBenchSocietyTools.cs,0
+jawa/world_tile_export,1 called in the recorded 74 min,289,14,35,18,JawaBenchTerrainTools.cs,0
+jawa/ordered_job,1 called in the recorded 74 min,276,11,223,73,JawaBenchJobTools.cs,0
+jawa/biome_probe,1 called in the recorded 74 min,273,1,38,18,JawaBenchTerrainTools.cs,0
+jawa/damage,1 called in the recorded 74 min,240,10,110,45,JawaBenchTerrainTools.cs,0
+jawa/list_pawns,1 called in the recorded 74 min,239,2300,431,166,JawaBenchTerrainTools.cs,0
+jawa/set_plants,1 called in the recorded 74 min,235,88,170,54,JawaBenchTerrainTools.cs,0
+jawa/pawn_gear,1 called in the recorded 74 min,228,43,91,36,JawaBenchPawnTools.cs,0
+jawa/set_terrain_batch,1 called in the recorded 74 min,224,43,334,153,JawaBenchTerrainTools.cs,0
+jawa/world_objects_remove,1 called in the recorded 74 min,219,1,6,4,JawaBenchWorldTools.cs,0
+jawa/export_things,1 called in the recorded 74 min,203,9,4,2,JawaBenchExportTools.cs,0
+jawa/designate_batch,1 called in the recorded 74 min,196,5,51,26,JawaBenchMapTools.cs,0
+jawa/get_defs,1 called in the recorded 74 min,195,25,302,105,JawaBenchTerrainTools.cs,0
+jawa/mod_settings_field,1 called in the recorded 74 min,181,853,618,198,JawaBenchModSettingsFieldTools.cs,0
+jawa/pawn_health,1 called in the recorded 74 min,178,61,71,38,JawaBenchPawnTools.cs,0
+jawa/map_seed_foil,1 called in the recorded 74 min,177,1,3,1,JawaBenchSeedFoilTools.cs,0
+jawa/site_state,1 called in the recorded 74 min,177,4,48,20,JawaBenchNorthstarTools.cs,0
+jawa/quiet_site,1 called in the recorded 74 min,176,33,28,11,JawaBenchQuietSiteTools.cs,0
+jawa/map_info,1 called in the recorded 74 min,175,2767,449,169,JawaBenchMapInfoTools.cs,0
+jawa/paint_area,1 called in the recorded 74 min,171,2,46,26,JawaBenchJobTools.cs,0
+jawa/room_get,1 called in the recorded 74 min,171,4,10,3,JawaBenchStatTools.cs,0
+jawa/list_things,1 called in the recorded 74 min,170,949,569,202,JawaBenchTerrainTools.cs,0
+jawa/destroy_batch,1 called in the recorded 74 min,168,115,442,146,JawaBenchTerrainTools.cs,0
+jawa/clear_ui,1 called in the recorded 74 min,162,65,102,68,JawaBenchTerrainTools.cs,0
+jawa/inspect_string,1 called in the recorded 74 min,159,148,90,42,JawaBenchTerrainTools.cs,0
+jawa/set_roof_batch,1 called in the recorded 74 min,155,64,203,88,JawaBenchTerrainTools.cs,0
+jawa/set_terrain,1 called in the recorded 74 min,154,32,55,15,JawaBenchTerrainTools.cs,0
+jawa/pawn_stats,1 called in the recorded 74 min,153,3,18,10,JawaBenchStatTools.cs,0
+jawa/set_gas,1 called in the recorded 74 min,144,32,3,2,JawaBenchMapTools.cs,0
+jawa/pawn_census,1 called in the recorded 74 min,140,754,39,20,JawaBenchSituationalTools.cs,0
+jawa/world_tile_set,1 called in the recorded 74 min,140,14,56,25,JawaBenchWorldTools.cs,0
+jawa/mod_settings_fields,1 called in the recorded 74 min,135,1,27,16,JawaBenchModSettingsFieldsBatchTools.cs,0
+jawa/settlement_remove,1 called in the recorded 74 min,135,63,11,5,JawaBenchSocietyTools.cs,0
+jawa/shadegrid_read,1 called in the recorded 74 min,128,95,12,6,JawaBenchShadeGridTools.cs,1
+jawa/window_list_close,1 called in the recorded 74 min,128,175,68,36,JawaBenchUIRootTools.cs,0
+jawa/get_terrain_batch,1 called in the recorded 74 min,125,111,103,49,JawaBenchTerrainTools.cs,0
+jawa/static_call,1 called in the recorded 74 min,125,1701,787,241,JawaBenchCompanionProbeTools.cs,0
+jawa/safe_advance,1 called in the recorded 74 min,123,1625,104,43,JawaBenchVitalsTools.cs,0
+jawa/storyteller_swap,1 called in the recorded 74 min,123,1,11,8,JawaBenchIncidentTools.cs,0
+jawa/map_comp_set,1 called in the recorded 74 min,115,4,1,1,JawaBenchProofHookTools.cs,0
+jawa/weather_get,1 called in the recorded 74 min,115,144,77,39,JawaBenchEventTools.cs,0
+jawa/map_fire,1 called in the recorded 74 min,114,116,81,29,JawaBenchEventTools.cs,0
+jawa/set_draft,1 called in the recorded 74 min,113,183,195,81,JawaBenchJobTools.cs,0
+jawa/world_objects_set,1 called in the recorded 74 min,112,1,3,3,JawaBenchWorldTools.cs,0
+jawa/fire_incident,1 called in the recorded 74 min,103,14,60,17,JawaBenchTerrainTools.cs,0
+jawa/pawn_traits,1 called in the recorded 74 min,102,198,12,3,JawaBenchPawnTools.cs,0
+jawa/world_commit,1 called in the recorded 74 min,102,14,55,29,JawaBenchWorldTools.cs,0
+jawa/running_mods,1 called in the recorded 74 min,101,10,160,72,JawaBenchNorthstarTools.cs,0
+jawa/thing_graphic,1 called in the recorded 74 min,99,7,33,13,JawaBenchNorthstarTools.cs,0
+jawa/architect_designator_visible,1 called in the recorded 74 min,97,2,7,3,JawaBenchArchitectTools.cs,0
+jawa/map_drop,1 called in the recorded 74 min,95,1,22,13,JawaBenchRenderTools.cs,0
+jawa/game_condition,1 called in the recorded 74 min,90,5,47,20,JawaBenchEventTools.cs,0
+jawa/pawn_need,1 called in the recorded 74 min,90,5304,170,71,JawaBenchPawnTools.cs,0
+jawa/thing_read,1 called in the recorded 74 min,90,18,25,12,JawaBenchCompanionProbeTools.cs,0
+jawa/glow_at,1 called in the recorded 74 min,89,72,26,10,JawaBenchNorthstarTools.cs,0
+jawa/set_fog,1 called in the recorded 74 min,88,5,110,72,JawaBenchMapTools.cs,0
+jawa/make_empty_room,1 called in the recorded 74 min,87,3,39,19,JawaBenchDebugGems1.cs,0
+jawa/prefs,1 called in the recorded 74 min,85,26,8,4,JawaBenchSystemTools.cs,0
+jawa/comp_read,1 called in the recorded 74 min,84,19,40,24,JawaBenchCompanionProbeTools.cs,0
+jawa/range_environment,1 called in the recorded 74 min,83,40,17,5,JawaBenchRangeTools.cs,0
+jawa/calm_profile,1 called in the recorded 74 min,80,34,24,10,JawaBenchCalmProfile.cs,0
+jawa/weather_set,1 called in the recorded 74 min,80,95,263,103,JawaBenchEventTools.cs,0
+jawa/map_comp_read,1 called in the recorded 74 min,78,3,30,15,JawaBenchProofHookTools.cs,0
+jawa/world_objects_get,1 called in the recorded 74 min,75,96,19,7,JawaBenchWorldTools.cs,0
+jawa/set_pawn_skill,1 called in the recorded 74 min,74,1,38,30,JawaBenchPawnTools.cs,0
+jawa/pawn_genes,1 called in the recorded 74 min,72,3,3,3,JawaBenchPawnTools.cs,0
+jawa/colonists_every_map,1 called in the recorded 74 min,70,137,14,3,JawaBenchColonistRosterTools.cs,0
+jawa/set_current_map,1 called in the recorded 74 min,67,106,142,40,JawaBenchMapInfoTools.cs,0
+jawa/kill_hostiles,1 called in the recorded 74 min,63,2,107,60,JawaBenchHostileTools.cs,0
+jawa/debug_settings,1 called in the recorded 74 min,62,330,57,19,JawaBenchDebugGems1.cs,0
+jawa/pawn_force_incapacitate,1 called in the recorded 74 min,62,86,183,84,JawaBenchNeedsTools.cs,0
+jawa/cell_temperature,1 called in the recorded 74 min,59,547,36,20,JawaBenchSimTools.cs,0
+jawa/difficulty_tune,1 called in the recorded 74 min,58,99,21,6,JawaBenchSimTools.cs,0
+jawa/world_tile_get,1 called in the recorded 74 min,58,27,32,18,JawaBenchWorldTools.cs,0
+jawa/thing_refuel,1 called in the recorded 74 min,57,32,24,14,JawaBenchTargetFuelTools.cs,0
+jawa/pawn_get,1 called in the recorded 74 min,55,38,143,54,JawaBenchPawnTools.cs,0
+jawa/time_set_ticks,1 called in the recorded 74 min,55,13,72,41,JawaBenchResearchTimeTools.cs,0
+jawa/drain_log,1 called in the recorded 74 min,51,46,107,42,JawaBenchTerrainTools.cs,0
+jawa/fire_journal,1 called in the recorded 74 min,48,8,6,1,JawaBenchFireJournal.cs,0
+jawa/incident_queue_clear,1 called in the recorded 74 min,48,123,49,37,JawaBenchStorytellerTools2.cs,0
+jawa/world_mutators_get,1 called in the recorded 74 min,48,26,23,11,JawaBenchWorldTools.cs,0
+jawa/weather_roll_next,1 called in the recorded 74 min,40,1,5,1,JawaBenchSimTools.cs,0
+jawa/letter_list,1 called in the recorded 74 min,39,5,34,16,JawaBenchStorytellerTools2.cs,0
+jawa/wild_spawner_block,1 called in the recorded 74 min,36,66,24,7,JawaBenchAwarenessTools.cs,0
+jawa/run_until,1 called in the recorded 74 min,35,11934,31,6,JawaBenchHands.cs,0
+jawa/time_clock,1 called in the recorded 74 min,33,137,93,53,JawaBenchResearchTimeTools.cs,0
+jawa/name_colony,1 called in the recorded 74 min,31,73,17,9,JawaBenchColonyNameTool.cs,0
+jawa/session,1 called in the recorded 74 min,30,1666,43,8,JawaBenchHands.cs,0
+jawa/health_profile,1 called in the recorded 74 min,28,24,38,5,JawaBenchHealthTools.cs,0
+jawa/incident_queue_peek,1 called in the recorded 74 min,28,105,12,11,JawaBenchSituationalTools.cs,0
+jawa/read_paths,1 called in the recorded 74 min,24,92,37,12,JawaBenchHands.cs,0
+jawa/telemetry_mark,1 called in the recorded 74 min,24,8,4,3,JawaBenchTpsTierTools.cs,0
+jawa/gss_stage,2 callers in 3+ files,1142,0,8,7,JawaBenchGssPlaytest.cs,1
+jawa/artboard_stage,2 callers in 3+ files,395,0,21,12,JawaBenchArtboardTools.cs,0
+jawa/map_zones,2 callers in 3+ files,370,0,27,13,JawaBenchMapTools.cs,0
+jawa/pawn_flight,2 callers in 3+ files,336,0,38,15,JawaBenchFlightTools.cs,0
+jawa/thing_stats,2 callers in 3+ files,301,0,14,8,JawaBenchStatTools.cs,0
+jawa/world_stats,2 callers in 3+ files,279,0,7,5,JawaBenchTerrainTools.cs,0
+jawa/cell_draw_census,2 callers in 3+ files,251,0,9,5,JawaBenchDrawCensusTools.cs,0
+jawa/do_bill_now,2 callers in 3+ files,245,0,11,9,JawaBenchJobTools.cs,0
+jawa/world_cache_audit,2 callers in 3+ files,244,0,16,3,JawaBenchCacheTools.cs,0
+jawa/world_lint,2 callers in 3+ files,238,0,3,3,JawaBenchWorldTools.cs,0
+jawa/fire_raid,2 callers in 3+ files,237,0,8,4,JawaBenchEventTools.cs,0
+jawa/world_links_import,2 callers in 3+ files,230,0,9,7,JawaBenchWorldTools.cs,0
+jawa/artboard_capture,2 callers in 3+ files,215,0,19,11,JawaBenchArtboardTools.cs,0
+jawa/inventory_transfer,2 callers in 3+ files,211,0,4,4,JawaBenchPawnKitTools.cs,0
+jawa/world_landmarks_set,2 callers in 3+ files,206,0,6,5,JawaBenchWorldTools.cs,0
+jawa/world_view,2 callers in 3+ files,202,0,7,3,JawaBenchWorldTools.cs,0
+jawa/thing_explain,2 callers in 3+ files,200,0,12,5,JawaBenchAwarenessTools.cs,0
+jawa/world_tile_import,2 callers in 3+ files,197,0,12,4,JawaBenchWorldTools.cs,0
+jawa/get_def,2 callers in 3+ files,195,0,55,16,JawaBenchTerrainTools.cs,0
+jawa/world_tile_validate,2 callers in 3+ files,194,0,7,4,JawaBenchWorldTools.cs,0
+jawa/fishing,2 callers in 3+ files,187,0,24,4,JawaBenchFishingTools.cs,1
+jawa/bill_add,2 callers in 3+ files,176,0,14,11,JawaBenchZoneTools.cs,0
+jawa/set_bed_owner_type,2 callers in 3+ files,174,0,11,6,JawaBenchBedTools.cs,0
+jawa/select_things,2 callers in 3+ files,173,0,16,11,JawaBenchAbilityTools.cs,0
+jawa/prioritized_work,2 callers in 3+ files,172,0,3,3,JawaBenchZoneTools.cs,0
+jawa/set_player_settings,2 callers in 3+ files,168,0,12,8,JawaBenchJobTools.cs,0
+jawa/set_weather_buildup,2 callers in 3+ files,166,0,10,3,JawaBenchMapTools.cs,0
+jawa/flowworks_pit_report,2 callers in 3+ files,163,0,33,9,JawaBenchFlowWorksPulseTools.cs,1
+jawa/map_comp_timing,2 callers in 3+ files,157,0,13,8,JawaBenchMapCompTiming.cs,0
+jawa/type_probe,2 callers in 3+ files,157,0,23,13,JawaBenchFlowWorksTools.cs,0
+jawa/pawn_roles,2 callers in 3+ files,155,0,4,4,JawaBenchSituationalTools.cs,0
+jawa/flowworks_job_probe,2 callers in 3+ files,154,0,28,9,JawaBenchFlowWorksJobProbeTools.cs,1
+jawa/world_mutators_set,2 callers in 3+ files,154,0,10,7,JawaBenchWorldTools.cs,0
+jawa/list_factions,2 callers in 3+ files,153,0,28,11,JawaBenchTerrainTools.cs,0
+jawa/set_terrain_layer,2 callers in 3+ files,152,0,6,3,JawaBenchMapTools.cs,0
+jawa/vitals,2 callers in 3+ files,151,0,33,7,JawaBenchVitalsTools.cs,0
+jawa/world_neighbors,2 callers in 3+ files,151,0,12,5,JawaBenchTerrainTools.cs,0
+jawa/faction_create,2 callers in 3+ files,149,0,8,3,JawaBenchFactionTools.cs,0
+jawa/fire_quest,2 callers in 3+ files,149,0,15,4,JawaBenchTerrainTools.cs,0
+jawa/texture_memory,2 callers in 3+ files,145,0,10,4,JawaBenchTextureMemoryTools.cs,0
+jawa/storage_settings,2 callers in 3+ files,143,0,8,6,JawaBenchZoneTools.cs,0
+jawa/quest_lifecycle,2 callers in 3+ files,142,0,18,3,JawaBenchIncidentTools.cs,0
+jawa/flowworks_pulse,2 callers in 3+ files,141,0,22,9,JawaBenchFlowWorksPulseTools.cs,1
+jawa/set_pawn_age,2 callers in 3+ files,141,0,11,8,JawaBenchPawnTools.cs,0
+jawa/paint_building,2 callers in 3+ files,130,0,8,4,JawaBenchPaintTools.cs,0
+jawa/damage_log,2 callers in 3+ files,127,0,17,9,JawaBenchSituationalTools.cs,0
+jawa/companion_handshake,2 callers in 3+ files,126,0,34,10,JawaBenchCompanionSafety.cs,0
+jawa/scene_slice,2 callers in 3+ files,125,0,11,3,JawaBenchSceneTick.cs,0
+jawa/set_pawn_rotation,2 callers in 3+ files,124,0,22,10,JawaBenchTerrainTools.cs,0
+jawa/storyteller_fire,2 callers in 3+ files,124,0,23,8,JawaBenchIncidentTools.cs,0
+jawa/blueprint_place,2 callers in 3+ files,121,0,7,4,JawaBenchRenderTools.cs,0
+jawa/thing_lineage,2 callers in 3+ files,121,0,3,3,JawaBenchSituationalTools.cs,0
+jawa/set_thing_props,2 callers in 3+ files,120,0,31,20,JawaBenchStorytellerTools2.cs,0
+jawa/harmony_patches,2 callers in 3+ files,118,0,58,23,JawaBenchHarmonyInspect.cs,0
+jawa/lord_assault_spawn,2 callers in 3+ files,117,0,17,9,JawaBenchIncidentTools.cs,0
+jawa/set_substructure_batch,2 callers in 3+ files,112,0,11,4,JawaBenchMapTools.cs,0
+jawa/review_label,2 callers in 3+ files,105,0,77,25,JawaBenchReviewLabels.cs,0
+jawa/log_autoopen_suppress,2 callers in 3+ files,104,0,11,10,JawaBenchLogAutoOpenSuppress.cs,0
+jawa/pawn_resurrect,2 callers in 3+ files,104,0,3,3,JawaBenchNeedsTools.cs,0
+jawa/flowworks_excavation_rect,2 callers in 3+ files,103,0,46,24,JawaBenchFlowWorksPulseTools.cs,1
+jawa/incident_schedule,2 callers in 3+ files,102,0,6,4,JawaBenchSimTools.cs,0
+jawa/set_work_priority,2 callers in 3+ files,101,0,61,35,JawaBenchJobTools.cs,0
+jawa/review_sign,2 callers in 3+ files,99,0,24,14,JawaBenchReviewLabels.cs,0
+jawa/research_progress,2 callers in 3+ files,96,0,6,3,JawaBenchResearchTimeTools.cs,0
+jawa/pawn_mental,2 callers in 3+ files,90,0,35,14,JawaBenchPawnTools.cs,0
+jawa/room_heat,2 callers in 3+ files,90,0,13,6,JawaBenchRenderTools.cs,0
+jawa/pawn_set_guest_status,2 callers in 3+ files,88,0,14,9,JawaBenchStorytellerTools2.cs,0
+jawa/take_screenshot,2 callers in 3+ files,87,0,46,31,JawaBenchMiscTools2.cs,0
+jawa/world_tile_cache_reset,2 callers in 3+ files,87,0,5,3,JawaBenchHostileTools.cs,0
+jawa/flowworks_excavation_drive,2 callers in 3+ files,86,0,183,94,JawaBenchFlowWorksTools.cs,1
+jawa/stat_cache_bust,2 callers in 3+ files,86,0,4,3,JawaBenchSystemTools.cs,0
+jawa/tile_settleable,2 callers in 3+ files,84,0,6,4,JawaBenchDiagnosticTools.cs,0
+jawa/get_power_nets_batch,2 callers in 3+ files,83,0,7,3,JawaBenchBatchReadTools.cs,0
+jawa/stop_job,2 callers in 3+ files,83,0,33,19,JawaBenchJobTools.cs,0
+jawa/new_allowed_area,2 callers in 3+ files,82,0,9,7,JawaBenchJobTools.cs,0
+jawa/battery_set,2 callers in 3+ files,81,0,82,36,JawaBenchWorldEdit2.cs,0
+jawa/canal_cell_report,2 callers in 3+ files,81,0,4,3,JawaBenchFlowWorksTools.cs,1
+jawa/colony_found,2 callers in 3+ files,81,0,11,10,JawaBenchGroupTools.cs,0
+jawa/explosion_at,2 callers in 3+ files,81,0,21,11,JawaBenchDebugGems1.cs,0
+jawa/get_terrain_layers,2 callers in 3+ files,81,0,13,8,JawaBenchMapTools.cs,0
+jawa/flowworks_body_report,2 callers in 3+ files,80,0,45,20,JawaBenchFlowWorksNorthstarTools.cs,1
+jawa/pen_pin,2 callers in 3+ files,79,0,33,17,JawaBenchPenTools.cs,0
+jawa/pen_release,2 callers in 3+ files,77,0,11,8,JawaBenchPenTools.cs,0
+jawa/power_net,2 callers in 3+ files,76,0,42,16,JawaBenchRenderTools.cs,0
+jawa/incident_queue_remove,2 callers in 3+ files,75,0,5,3,JawaBenchSituationalTools.cs,0
+jawa/playtest_start,2 callers in 3+ files,75,0,6,3,JawaBenchFlowWorksPlaytest.cs,1
+jawa/research_bulk,2 callers in 3+ files,73,0,21,11,JawaBenchResearchTimeTools.cs,0
+jawa/gravship_status,2 callers in 3+ files,71,0,15,3,JawaBenchGravshipTools.cs,0
+jawa/time_date_at,2 callers in 3+ files,71,0,5,5,JawaBenchResearchTimeTools.cs,0
+jawa/research_availability,2 callers in 3+ files,69,0,8,5,JawaBenchResearchTimeTools.cs,0
+jawa/research_finish_project,2 callers in 3+ files,69,0,7,4,JawaBenchResearchTimeTools.cs,0
+jawa/pawn_force_mental_break,2 callers in 3+ files,68,0,14,8,JawaBenchNeedsTools.cs,0
+jawa/pawn_origin,2 callers in 3+ files,68,0,3,3,JawaBenchAwarenessTools.cs,0
+jawa/set_pawn_identity,2 callers in 3+ files,67,0,4,4,JawaBenchPawnTools.cs,0
+jawa/mod_inventory,2 callers in 3+ files,65,0,11,7,JawaBenchSystemTools.cs,0
+jawa/set_pollution,2 callers in 3+ files,64,0,10,6,JawaBenchWorldEdit2.cs,0
+jawa/flowworks_engine_state,2 callers in 3+ files,63,0,28,13,JawaBenchFlowWorksNorthstarTools.cs,1
+jawa/set_pawn_faction,2 callers in 3+ files,63,0,15,10,JawaBenchPawnTools.cs,0
+jawa/flowworks_excavation_report,2 callers in 3+ files,62,0,23,16,JawaBenchFlowWorksTools.cs,1
+jawa/pawn_thoughts,2 callers in 3+ files,62,0,13,6,JawaBenchNeedsTools.cs,0
+jawa/clear_area,2 callers in 3+ files,59,0,35,22,JawaBenchDebugGems1.cs,0
+jawa/destroy_bulk,2 callers in 3+ files,57,0,45,24,JawaBenchDebugGems1.cs,0
+jawa/send_letter,2 callers in 3+ files,56,0,17,4,JawaBenchTerrainTools.cs,0
+jawa/refresh_rect,2 callers in 3+ files,55,0,11,4,JawaBenchTerrainTools.cs,0
+jawa/set_game_speed,2 callers in 3+ files,55,0,41,13,JawaBenchStorytellerTools2.cs,0
+jawa/get_pawns_batch,2 callers in 3+ files,51,0,9,7,JawaBenchBatchReadTools.cs,0
+jawa/attack_target_probe,2 callers in 3+ files,50,0,19,10,JawaBenchTargetFuelTools.cs,0
+jawa/alerts_list,2 callers in 3+ files,48,0,7,4,JawaBenchStoryTools.cs,0
+jawa/world_landmarks_get,2 callers in 3+ files,48,0,5,4,JawaBenchWorldTools.cs,0
+jawa/map_commit,2 callers in 3+ files,46,0,143,69,JawaBenchMapTools.cs,0
+jawa/incident_journal,2 callers in 3+ files,44,0,9,3,JawaBenchAwarenessTools.cs,0
+jawa/cond_eval,2 callers in 3+ files,43,0,13,6,JawaBenchCondProbes.cs,0
+jawa/world_info_get,2 callers in 3+ files,43,0,9,9,JawaBenchWorldTools.cs,0
+jawa/set_forbidden,2 callers in 3+ files,41,0,16,10,JawaBenchSetForbiddenTool.cs,0
+jawa/comp_set,2 callers in 3+ files,38,0,12,10,JawaBenchCompanionProbeTools.cs,0
+jawa/pawn_refresh_needs,2 callers in 3+ files,37,0,3,3,JawaBenchNeedsTools.cs,0
+jawa/screenshot_mode,2 callers in 3+ files,36,0,16,7,JawaBenchUIRootTools.cs,0
+deepfire/glow_at,2 callers in 3+ files,34,0,6,3,JawaBenchDeepfireTools.cs,1
+jawa/time_perf,2 callers in 3+ files,31,0,24,12,JawaBenchResearchTimeTools.cs,0
+jawa/tps_report,2 callers in 3+ files,22,0,10,3,JawaBenchTpsSampler.cs,0
+jawa/playtest_collect,3 callers in 1-2 files,1034,0,4,2,JawaBenchFlowWorksPlaytest.cs,1
+jawa/set_faction_relation,3 callers in 1-2 files,564,0,1,1,JawaBenchTerrainTools.cs,0
+jawa/pawn_use_ability,3 callers in 1-2 files,431,0,12,2,JawaBenchAbilityTools.cs,0
+jawa/run_scenes,3 callers in 1-2 files,399,0,8,2,JawaBenchSceneRunnerTools.cs,0
+jawa/animal_stats,3 callers in 1-2 files,377,0,2,2,JawaBenchAnimalStatsTools.cs,0
+jawa/world_features_import,3 callers in 1-2 files,356,0,1,1,JawaBenchWorldTools.cs,0
+jawa/world_settlements_import,3 callers in 1-2 files,305,0,2,2,JawaBenchWorldTools.cs,0
+jawa/lord_set_job,3 callers in 1-2 files,302,0,3,2,JawaBenchLordJobTools.cs,0
+jawa/set_pawn_style,3 callers in 1-2 files,296,0,9,1,JawaBenchTerrainTools.cs,0
+jawa/pawn_use_verb,3 callers in 1-2 files,271,0,3,2,JawaBenchAbilityTools.cs,0
+jawa/ideo_of,3 callers in 1-2 files,244,0,2,1,JawaBenchTerrainTools.cs,0
+jawa/pawnkind_audit,3 callers in 1-2 files,235,0,4,2,JawaBenchWorldTools.cs,0
+jawa/texture_audit,3 callers in 1-2 files,224,0,3,2,JawaBenchWorldTools.cs,0
+jawa/animal_resource_force,3 callers in 1-2 files,223,0,1,1,JawaBenchIncidentTools.cs,0
+jawa/configure_bill,3 callers in 1-2 files,223,0,3,1,JawaBenchJobTools.cs,0
+jawa/debug_actions,3 callers in 1-2 files,221,0,1,1,JawaBenchDebugActionTools.cs,0
+jawa/flowworks_set_active_fluid,3 callers in 1-2 files,218,0,3,2,JawaBenchFlowWorksNorthstarTools.cs,1
+jawa/map_explosion,3 callers in 1-2 files,212,0,2,1,JawaBenchEventTools.cs,0
+jawa/faction_relations_get,3 callers in 1-2 files,196,0,3,1,JawaBenchWorldTools.cs,0
+jawa/shade_probe,3 callers in 1-2 files,195,0,5,1,JawaBenchShadeProbeTools.cs,1
+jawa/trade_price_probe,3 callers in 1-2 files,195,0,6,1,JawaBenchTradeProbeTools.cs,0
+jawa/workgiver_probe,3 callers in 1-2 files,193,0,6,1,JawaBenchWorkGiverProbeTools.cs,0
+jawa/set_pawn_xenotype,3 callers in 1-2 files,186,0,10,1,JawaBenchTerrainTools.cs,0
+jawa/gravship_land,3 callers in 1-2 files,185,0,5,1,JawaBenchGravshipTools.cs,0
+jawa/build_check,3 callers in 1-2 files,170,0,4,2,JawaBenchMapTools.cs,0
+jawa/load_stall_probe,3 callers in 1-2 files,163,0,3,1,JawaBenchLoadStallProbe.cs,0
+jawa/processor_fill,3 callers in 1-2 files,158,0,11,2,JawaBenchWreckTools.cs,1
+jawa/debug_action_menu,3 callers in 1-2 files,155,0,7,1,JawaBenchDebugActionMenuTool.cs,0
+jawa/raid_shape_fire,3 callers in 1-2 files,144,0,2,1,JawaBenchGroupTools.cs,0
+jawa/ritual_start,3 callers in 1-2 files,131,0,1,1,JawaBenchEventTools.cs,0
+jawa/caravan_create,3 callers in 1-2 files,128,0,1,1,JawaBenchGroupTools.cs,0
+jawa/rimdefdump_run,3 callers in 1-2 files,125,0,10,1,JawaBenchDefDumpTools.cs,1
+jawa/split_stack,3 callers in 1-2 files,122,0,1,1,JawaBenchPawnKitTools.cs,0
+jawa/tap_fixture,3 callers in 1-2 files,120,0,8,1,JawaBenchTapFixtureTools.cs,0
+jawa/ideo_precept_edit,3 callers in 1-2 files,118,0,1,1,JawaBenchSocietyTools.cs,0
+jawa/pawn_severity_adjust,3 callers in 1-2 files,118,0,3,2,JawaBenchSocietyTools.cs,0
+jawa/world_info_set,3 callers in 1-2 files,116,0,1,1,JawaBenchWorldTools.cs,0
+jawa/lord_defend_spawn,3 callers in 1-2 files,115,0,1,1,JawaBenchIncidentTools.cs,0
+jawa/tile_cache_audit,3 callers in 1-2 files,115,0,1,1,JawaBenchDiagnosticTools.cs,0
+jawa/study_record,3 callers in 1-2 files,113,0,8,1,JawaBenchWreckTools.cs,1
+jawa/pawn_render_nodes,3 callers in 1-2 files,112,0,4,1,JawaBenchPawnRenderTools.cs,0
+jawa/spawn_variant,3 callers in 1-2 files,109,0,1,1,JawaBenchNorthstarTools.cs,0
+jawa/act_batch,3 callers in 1-2 files,108,0,8,2,JawaBenchHands.cs,0
+jawa/lord_pawn_move,3 callers in 1-2 files,105,0,3,2,JawaBenchGroupTools.cs,0
+jawa/def_mod_extension,3 callers in 1-2 files,103,0,2,2,JawaBenchDefExtensionTools.cs,0
+jawa/thing_set_sample,3 callers in 1-2 files,103,0,9,1,JawaBenchWreckTools.cs,0
+jawa/faction_leader_get,3 callers in 1-2 files,102,0,1,1,JawaBenchDiagnosticTools.cs,0
+jawa/set_pawn_ideo,3 callers in 1-2 files,99,0,1,1,JawaBenchPawnTools.cs,0
+jawa/game_comp_timing,3 callers in 1-2 files,96,0,7,1,JawaBenchGameCompTiming.cs,0
+jawa/pawn_relations,3 callers in 1-2 files,94,0,2,1,JawaBenchPawnTools.cs,0
+jawa/set_pawn_backstory,3 callers in 1-2 files,91,0,3,2,JawaBenchPawnTools.cs,0
+jawa/stat_explain,3 callers in 1-2 files,91,0,4,2,JawaBenchRenderTools.cs,0
+jawa/biome_art_audit,3 callers in 1-2 files,89,0,1,1,JawaBenchDiagnosticTools.cs,0
+jawa/gene_resource_poke,3 callers in 1-2 files,86,0,1,1,JawaBenchPawnKitTools.cs,0
+jawa/thing_minify,3 callers in 1-2 files,86,0,3,2,JawaBenchSystemTools.cs,0
+deepfire/debug_workgiver,3 callers in 1-2 files,85,0,3,2,JawaBenchDeepfireTools.cs,1
+jawa/world_objects_add,3 callers in 1-2 files,85,0,2,2,JawaBenchWorldTools.cs,0
+jawa/flowworks_spawn_flood,3 callers in 1-2 files,82,0,3,1,JawaBenchFlowWorksTools.cs,1
+jawa/material_queue,3 callers in 1-2 files,82,0,2,1,JawaBenchPawnRenderTools.cs,0
+jawa/timetable,3 callers in 1-2 files,81,0,1,1,JawaBenchJobTools.cs,0
+jawa/health,3 callers in 1-2 files,80,0,12,2,JawaBenchHealthTools.cs,0
+jawa/animal_train_wanted,3 callers in 1-2 files,78,0,2,1,JawaBenchSimTools.cs,0
+jawa/settle_tweens,3 callers in 1-2 files,74,0,5,1,JawaBenchShotSettleTools.cs,0
+jawa/sky_glow_set,3 callers in 1-2 files,74,0,1,1,JawaBenchSimTools.cs,0
+jawa/world_features_get,3 callers in 1-2 files,74,0,4,2,JawaBenchWorldTools.cs,0
+jawa/install_blueprint,3 callers in 1-2 files,72,0,12,2,JawaBenchWreckTools.cs,0
+jawa/first_exception,3 callers in 1-2 files,71,0,12,2,JawaBenchFirstException.cs,0
+jawa/seabed_layer_probe,3 callers in 1-2 files,71,0,1,1,JawaBenchWorldTools.cs,1
+jawa/world_mutators_audit,3 callers in 1-2 files,71,0,6,2,JawaBenchWorldTools.cs,0
+jawa/animal_trainable_visibility,3 callers in 1-2 files,70,0,1,1,JawaBenchSimTools.cs,0
+jawa/awareness,3 callers in 1-2 files,69,0,11,2,JawaBenchAwarenessTools.cs,0
+jawa/render_state,3 callers in 1-2 files,68,0,21,1,JawaBenchRenderGuard.cs,0
+jawa/set_pawn_gender,3 callers in 1-2 files,66,0,3,2,JawaBenchWorldEdit2.cs,0
+jawa/targeter_pick,3 callers in 1-2 files,66,0,3,2,JawaBenchTargeterTools.cs,0
+jawa/bill_list,3 callers in 1-2 files,65,0,4,2,JawaBenchBillTools.cs,0
+jawa/animal_train,3 callers in 1-2 files,64,0,6,1,JawaBenchSimTools.cs,0
+jawa/spawn_mech_cluster,3 callers in 1-2 files,64,0,1,1,JawaBenchStorytellerTools2.cs,0
+jawa/caravan_form_load,3 callers in 1-2 files,63,0,3,1,JawaBenchWreckTools.cs,0
+jawa/animal_bond,3 callers in 1-2 files,61,0,1,1,JawaBenchSimTools.cs,0
+jawa/gss_playtest_start,3 callers in 1-2 files,58,0,5,2,JawaBenchGssPlaytest.cs,1
+jawa/read_opinion,3 callers in 1-2 files,57,0,1,1,JawaBenchPawnKitTools.cs,0
+jawa/spawn_fill_area,3 callers in 1-2 files,57,0,2,2,JawaBenchDebugGems1.cs,0
+jawa/letter_send_delayed,3 callers in 1-2 files,55,0,2,1,JawaBenchStorytellerTools2.cs,0
+jawa/reach_edge,3 callers in 1-2 files,55,0,7,1,JawaBenchWreckTools.cs,0
+jawa/instant_recruit,3 callers in 1-2 files,54,0,5,2,JawaBenchSimTools.cs,0
+jawa/world_links_get,3 callers in 1-2 files,54,0,2,1,JawaBenchWorldTools.cs,0
+jawa/scatter_at,3 callers in 1-2 files,51,0,1,1,JawaBenchGenTools2.cs,0
+deepfire/force_apply_job,3 callers in 1-2 files,50,0,3,2,JawaBenchDeepfireTools.cs,1
+jawa/bill_remove,3 callers in 1-2 files,50,0,1,1,JawaBenchBillTools.cs,0
+jawa/thing_ambient_temp,3 callers in 1-2 files,48,0,3,2,JawaBenchCompanionProbeTools.cs,0
+jawa/hot_reload_defs,3 callers in 1-2 files,46,0,3,2,JawaBenchDebugGems1.cs,0
+jawa/pawn_break_thresholds,3 callers in 1-2 files,46,0,3,1,JawaBenchNeedsTools.cs,0
+jawa/oracle_configure,3 callers in 1-2 files,45,0,3,1,JawaBenchOracleTools.cs,1
+jawa/oracle_selftest,3 callers in 1-2 files,44,0,7,1,JawaBenchOracleTools.cs,1
+jawa/run_genstep,3 callers in 1-2 files,44,0,8,2,JawaBenchGenTools2.cs,0
+jawa/rand_trace,3 callers in 1-2 files,43,0,5,2,JawaBenchRandTrace.cs,0
+jawa/nulltex_probe,3 callers in 1-2 files,42,0,5,1,JawaBenchNullTextureProbe.cs,0
+jawa/oracle_test_ohm_letter,3 callers in 1-2 files,40,0,6,1,JawaBenchOracleTools.cs,1
+jawa/order,3 callers in 1-2 files,40,0,12,1,JawaBenchForce.cs,0
+jawa/savegame_mod_match,3 callers in 1-2 files,38,0,1,1,JawaBenchSystemTools.cs,0
+jawa/scene_gate,3 callers in 1-2 files,37,0,11,1,JawaBenchTapFixtureTools.cs,0
+jawa/world_landmark_rename,3 callers in 1-2 files,36,0,1,1,JawaBenchLandmarkNameTool.cs,0
+jawa/caravan_mass,3 callers in 1-2 files,35,0,4,1,JawaBenchWreckTools.cs,0
+deepfire/add_coat,3 callers in 1-2 files,33,0,4,2,JawaBenchDeepfireTools.cs,1
+deepfire/designate,3 callers in 1-2 files,33,0,9,2,JawaBenchDeepfireTools.cs,1
+jawa/dlc_status,3 callers in 1-2 files,32,0,3,2,JawaBenchSystemTools.cs,0
+deepfire/paint_building,3 callers in 1-2 files,30,0,2,1,JawaBenchDeepfireTools.cs,1
+jawa/mod_hooks,3 callers in 1-2 files,30,0,17,1,JawaBenchModHooks.cs,1
+deepfire/remove_coats,3 callers in 1-2 files,29,0,3,2,JawaBenchDeepfireTools.cs,1
+deepfire/comp_coats,3 callers in 1-2 files,28,0,9,2,JawaBenchDeepfireTools.cs,1
+jawa/canal_dig,3 callers in 1-2 files,28,0,1,1,JawaBenchFlowWorksTools.cs,1
+jawa/tps_test_block,3 callers in 1-2 files,28,0,9,1,JawaBenchTpsSampler.cs,0
+jawa/telemetry_tier,3 callers in 1-2 files,27,0,1,1,JawaBenchTpsTierTools.cs,0
+jawa/heap_census,3 callers in 1-2 files,24,0,4,1,JawaBenchHeapCensus.cs,0
+jawa/gss_playtest_collect,3 callers in 1-2 files,20,0,3,2,JawaBenchGssPlaytest.cs,1
+jawa/playtest_status,3 callers in 1-2 files,19,0,5,2,JawaBenchFlowWorksPlaytest.cs,1
+jawa/gss_playtest_status,3 callers in 1-2 files,13,0,3,2,JawaBenchGssPlaytest.cs,1
+jawa/motive,4 proof or selftest only,300,0,4,0,JawaBenchForce.cs,0
+jawa/debug_action_yielders,4 proof or selftest only,188,0,1,0,JawaBenchDebugActionTools.cs,0
+jawa/startup_types,4 proof or selftest only,186,0,3,0,JawaBenchTypeInspect.cs,0
+jawa/thing_tick_timing,4 proof or selftest only,125,0,4,0,JawaBenchThingTickTiming.cs,0
+jawa/list_things_batch,4 proof or selftest only,118,0,2,0,JawaBenchBatchReadTools.cs,0
+jawa/bridge_arg_report,4 proof or selftest only,109,0,1,0,JawaBenchArgGuard.cs,0
+jawa/patch_switch,4 proof or selftest only,98,0,4,0,JawaBenchPatchSwitch.cs,0
+jawa/gravship_launch,4 proof or selftest only,84,0,5,0,JawaBenchGravshipTools.cs,0
+jawa/grant_ability,4 proof or selftest only,76,0,4,0,JawaBenchPawnKitTools.cs,0
+jawa/drawn_positions,4 proof or selftest only,61,0,4,0,JawaBenchShotSettleTools.cs,0
+jawa/gravship_launch_check,4 proof or selftest only,50,0,8,0,JawaBenchGravshipTools.cs,0
+jawa/job_trace,4 proof or selftest only,41,0,0,0,JawaBenchJobTrace.cs,0
+jawa/alloc_probe,4 proof or selftest only,36,0,11,0,JawaBenchAllocProbe.cs,0
+jawa/connect_cells,5 no Python caller (catalogue and docs only),376,0,0,0,JawaBenchMapTools.cs,0
+jawa/trade_execute,5 no Python caller (catalogue and docs only),297,0,0,0,JawaBenchTradeExecuteTools.cs,0
+jawa/faction_territory_settings,5 no Python caller (catalogue and docs only),285,0,0,0,JawaBenchFactionTerritoryTools.cs,1
+jawa/transporter_launch,5 no Python caller (catalogue and docs only),255,0,0,0,JawaBenchTransporterLaunchTools.cs,0
+jawa/vehicle_components,5 no Python caller (catalogue and docs only),236,0,0,0,JawaBenchVehicleTools.cs,1
+jawa/wealth_recount,5 no Python caller (catalogue and docs only),236,0,0,0,JawaBenchIncidentTools.cs,0
+jawa/world_map_mode,5 no Python caller (catalogue and docs only),232,0,0,0,JawaBenchMapModeTools.cs,0
+jawa/faction_relations_set,5 no Python caller (catalogue and docs only),223,0,0,0,JawaBenchWorldTools.cs,0
+jawa/artifact_transfer,5 no Python caller (catalogue and docs only),222,0,0,0,JawaBenchRenderTools.cs,0
+jawa/world_links_validate,5 no Python caller (catalogue and docs only),220,0,0,0,JawaBenchWorldTools.cs,0
+jawa/type_visibility,5 no Python caller (catalogue and docs only),210,0,0,0,JawaBenchTypeVisibilityTools.cs,0
+jawa/vehicle_ground_aerial,5 no Python caller (catalogue and docs only),207,0,0,0,JawaBenchVehicleAerialTools.cs,1
+jawa/kcsg_place,5 no Python caller (catalogue and docs only),203,0,0,0,JawaBenchKcsgTools.cs,1
+jawa/faction_name_set,5 no Python caller (catalogue and docs only),197,0,0,0,JawaBenchFactionTools.cs,0
+jawa/scenario_part_add,5 no Python caller (catalogue and docs only),182,0,0,0,JawaBenchScenarioTools.cs,0
+jawa/vehicle_spawn_airdrop,5 no Python caller (catalogue and docs only),181,0,0,0,JawaBenchVehicleAerialTools.cs,1
+jawa/ideo_style,5 no Python caller (catalogue and docs only),162,0,0,0,JawaBenchSocietyTools.cs,0
+jawa/caravan_form_exit,5 no Python caller (catalogue and docs only),158,0,0,0,JawaBenchSocietyTools.cs,0
+jawa/swcp_character_spawn,5 no Python caller (catalogue and docs only),154,0,0,0,JawaBenchSwcpCharacterTools.cs,1
+jawa/container_fill,5 no Python caller (catalogue and docs only),153,0,0,0,JawaBenchExportTools.cs,0
+jawa/set_pawn_appearance,5 no Python caller (catalogue and docs only),147,0,0,0,JawaBenchPawnTools.cs,0
+jawa/world_features_set,5 no Python caller (catalogue and docs only),147,0,0,0,JawaBenchWorldTools.cs,0
+jawa/world_layers,5 no Python caller (catalogue and docs only),144,0,0,0,JawaBenchWorldTools.cs,0
+jawa/pawn_psychic,5 no Python caller (catalogue and docs only),142,0,0,0,JawaBenchPawnTools.cs,0
+jawa/royal_title,5 no Python caller (catalogue and docs only),140,0,0,0,JawaBenchZoneTools.cs,0
+jawa/thing_screen_rects,5 no Python caller (catalogue and docs only),140,0,0,0,JawaBenchArtboardTools.cs,0
+jawa/wipe_cell,5 no Python caller (catalogue and docs only),139,0,0,0,JawaBenchWorldEdit2.cs,0
+jawa/map_skyfaller,5 no Python caller (catalogue and docs only),134,0,0,0,JawaBenchEventTools.cs,0
+jawa/world_links_clear,5 no Python caller (catalogue and docs only),134,0,0,0,JawaBenchWorldTools.cs,0
+jawa/ideo_create,5 no Python caller (catalogue and docs only),130,0,0,0,JawaBenchSocietyTools.cs,0
+jawa/forecast_incidents,5 no Python caller (catalogue and docs only),128,0,0,0,JawaBenchWorldEdit2.cs,0
+jawa/pawn_ideo_reassign,5 no Python caller (catalogue and docs only),127,0,0,0,JawaBenchIdeoTools.cs,0
+jawa/settlement_attack,5 no Python caller (catalogue and docs only),124,0,0,0,JawaBenchGroupTools.cs,0
+jawa/projectile_damage,5 no Python caller (catalogue and docs only),121,0,0,0,JawaBenchProjectileTools.cs,0
+jawa/inhabited_settlement_create,5 no Python caller (catalogue and docs only),119,0,0,0,JawaBenchInhabitedTools.cs,1
+jawa/set_deep_resource,5 no Python caller (catalogue and docs only),119,0,0,0,JawaBenchMapTools.cs,0
+jawa/bill_add_legacy,5 no Python caller (catalogue and docs only),117,0,0,0,JawaBenchBillTools.cs,0
+jawa/pawn_pregnancy,5 no Python caller (catalogue and docs only),116,0,0,0,JawaBenchPawnTools.cs,0
+jawa/anomaly_containment,5 no Python caller (catalogue and docs only),115,0,0,0,JawaBenchRenderTools.cs,0
+jawa/world_links_set,5 no Python caller (catalogue and docs only),115,0,0,0,JawaBenchWorldTools.cs,0
+jawa/faction_ideo_set,5 no Python caller (catalogue and docs only),113,0,0,0,JawaBenchIdeoTools.cs,0
+jawa/ideo_load_rid,5 no Python caller (catalogue and docs only),111,0,0,0,JawaBenchStartFlowTools.cs,0
+jawa/swcp_character_roster,5 no Python caller (catalogue and docs only),111,0,0,0,JawaBenchSwcpCharacterTools.cs,1
+jawa/set_stuff,5 no Python caller (catalogue and docs only),108,0,0,0,JawaBenchZoneTools.cs,0
+jawa/start_site_select,5 no Python caller (catalogue and docs only),108,0,0,0,JawaBenchStartFlowTools.cs,0
+jawa/get_gravship_substructure,5 no Python caller (catalogue and docs only),107,0,0,0,JawaBenchWorldEdit2.cs,0
+jawa/prefab_place,5 no Python caller (catalogue and docs only),106,0,0,0,JawaBenchMapTools.cs,0
+jawa/gene_reimplant,5 no Python caller (catalogue and docs only),105,0,0,0,JawaBenchSocietyTools.cs,0
+jawa/gene_random_set,5 no Python caller (catalogue and docs only),104,0,0,0,JawaBenchSocietyTools.cs,0
+jawa/lock_apparel,5 no Python caller (catalogue and docs only),101,0,0,0,JawaBenchPawnKitTools.cs,0
+jawa/world_objects_validate,5 no Python caller (catalogue and docs only),101,0,0,0,JawaBenchWorldTools.cs,0
+jawa/frame_finish,5 no Python caller (catalogue and docs only),100,0,0,0,JawaBenchRenderTools.cs,0
+jawa/pawn_atlas,5 no Python caller (catalogue and docs only),98,0,0,0,JawaBenchRenderTools.cs,0
+jawa/social_cancel,5 no Python caller (catalogue and docs only),98,0,0,0,JawaBenchEventTools.cs,0
+jawa/ideo_ritual_obligation,5 no Python caller (catalogue and docs only),96,0,0,0,JawaBenchSocietyTools.cs,0
+jawa/anomaly_knowledge,5 no Python caller (catalogue and docs only),95,0,0,0,JawaBenchZoneTools.cs,0
+jawa/set_crop,5 no Python caller (catalogue and docs only),94,0,0,0,JawaBenchJobTools.cs,0
+jawa/anomaly_monolith_set,5 no Python caller (catalogue and docs only),93,0,0,0,JawaBenchRenderTools.cs,0
+jawa/faction_name_get,5 no Python caller (catalogue and docs only),92,0,0,0,JawaBenchFactionTools.cs,0
+jawa/scenario_select,5 no Python caller (catalogue and docs only),92,0,0,0,JawaBenchStartFlowTools.cs,0
+jawa/pawn_romance,5 no Python caller (catalogue and docs only),91,0,0,0,JawaBenchPawnTools.cs,0
+jawa/prefab_capture,5 no Python caller (catalogue and docs only),90,0,0,0,JawaBenchMapTools.cs,0
+jawa/ideo_ritual_obligation_remove,5 no Python caller (catalogue and docs only),87,0,0,0,JawaBenchDebugGems1.cs,0
+jawa/lord_poke,5 no Python caller (catalogue and docs only),87,0,0,0,JawaBenchGroupTools.cs,0
+jawa/social_marry,5 no Python caller (catalogue and docs only),87,0,0,0,JawaBenchEventTools.cs,0
+jawa/pawn_memory,5 no Python caller (catalogue and docs only),86,0,0,0,JawaBenchNeedsTools.cs,0
+jawa/pawns_patrol_route,5 no Python caller (catalogue and docs only),86,0,0,0,JawaBenchLordTools2.cs,0
+jawa/depth_grid_set,5 no Python caller (catalogue and docs only),83,0,0,0,JawaBenchSystemTools.cs,0
+jawa/liquid_look_set,5 no Python caller (catalogue and docs only),83,0,0,0,JawaBenchLiquidLookTools.cs,1
+jawa/gravship_relocate_same_map,5 no Python caller (catalogue and docs only),82,0,0,0,JawaBenchGravshipTools.cs,0
+jawa/ideo_role_assign,5 no Python caller (catalogue and docs only),82,0,0,0,JawaBenchGroupTools.cs,0
+jawa/pawn_restore_part,5 no Python caller (catalogue and docs only),81,0,0,0,JawaBenchNeedsTools.cs,0
+jawa/grant_xp,5 no Python caller (catalogue and docs only),80,0,0,0,JawaBenchPawnKitTools.cs,0
+jawa/start_inspiration,5 no Python caller (catalogue and docs only),80,0,0,0,JawaBenchPawnKitTools.cs,0
+jawa/faction_ideo_get,5 no Python caller (catalogue and docs only),79,0,0,0,JawaBenchIdeoTools.cs,0
+jawa/pawn_portrait,5 no Python caller (catalogue and docs only),79,0,0,0,JawaBenchRenderTools.cs,0
+jawa/raid_preview,5 no Python caller (catalogue and docs only),79,0,0,0,JawaBenchEventTools.cs,0
+jawa/social_gathering_start,5 no Python caller (catalogue and docs only),79,0,0,0,JawaBenchEventTools.cs,0
+jawa/tale_record,5 no Python caller (catalogue and docs only),79,0,0,0,JawaBenchStoryTools.cs,0
+jawa/social_list,5 no Python caller (catalogue and docs only),78,0,0,0,JawaBenchEventTools.cs,0
+jawa/av_effect,5 no Python caller (catalogue and docs only),76,0,0,0,JawaBenchStorytellerTools2.cs,0
+jawa/pipe_net_info,5 no Python caller (catalogue and docs only),76,0,0,0,JawaBenchPipeTools.cs,1
+jawa/anomaly_codex_discover,5 no Python caller (catalogue and docs only),74,0,0,0,JawaBenchSystemTools.cs,0
+jawa/faction_goodwill_check,5 no Python caller (catalogue and docs only),74,0,0,0,JawaBenchGroupTools.cs,0
+jawa/ideo_development,5 no Python caller (catalogue and docs only),74,0,0,0,JawaBenchGroupTools.cs,0
+jawa/incident_parms_preview,5 no Python caller (catalogue and docs only),74,0,0,0,JawaBenchSimTools.cs,0
+jawa/faction_goodwill_situations,5 no Python caller (catalogue and docs only),73,0,0,0,JawaBenchStoryTools.cs,0
+jawa/texture_export,5 no Python caller (catalogue and docs only),73,0,0,0,JawaBenchTextureExportTools.cs,0
+jawa/cathedral_attitude_set_stage,5 no Python caller (catalogue and docs only),71,0,0,0,JawaBenchCathedralAttitudeTools.cs,1
+jawa/signal_send,5 no Python caller (catalogue and docs only),68,0,0,0,JawaBenchSimTools.cs,0
+jawa/visibility_report,5 no Python caller (catalogue and docs only),68,0,0,0,JawaBenchColonyVisibilityTools.cs,1
+jawa/research_grant_techprints,5 no Python caller (catalogue and docs only),66,0,0,0,JawaBenchResearchTimeTools.cs,0
+jawa/droid_format_tier,5 no Python caller (catalogue and docs only),65,0,0,0,JawaBenchDroidworksTools.cs,1
+jawa/storyteller_comps,5 no Python caller (catalogue and docs only),64,0,0,0,JawaBenchStorytellerCompsTools.cs,0
+jawa/ideo_set_primary,5 no Python caller (catalogue and docs only),63,0,0,0,JawaBenchGroupTools.cs,0
+jawa/manhunter_preview,5 no Python caller (catalogue and docs only),62,0,0,0,JawaBenchIncidentTools.cs,0
+jawa/roof_collapse,5 no Python caller (catalogue and docs only),62,0,0,0,JawaBenchSystemTools.cs,0
+jawa/lord_set_point,5 no Python caller (catalogue and docs only),59,0,0,0,JawaBenchLordTools2.cs,0
+jawa/lord_travel_to,5 no Python caller (catalogue and docs only),59,0,0,0,JawaBenchLordTools2.cs,0
+jawa/rebuild_dirty_regions,5 no Python caller (catalogue and docs only),57,0,0,0,JawaBenchMiscTools2.cs,0
+jawa/run_basegen_symbol,5 no Python caller (catalogue and docs only),56,0,0,0,JawaBenchGenTools2.cs,0
+jawa/vge_spawn_structure_skyfaller,5 no Python caller (catalogue and docs only),56,0,0,0,JawaBenchKcsgTools.cs,1
+jawa/lord_destroy,5 no Python caller (catalogue and docs only),55,0,0,0,JawaBenchLordTools2.cs,0
+jawa/visibility_seed_tile_memory,5 no Python caller (catalogue and docs only),53,0,0,0,JawaBenchColonyVisibilityTools.cs,1
+jawa/faction_flags_set,5 no Python caller (catalogue and docs only),52,0,0,0,JawaBenchGroupTools.cs,0
+jawa/set_quality,5 no Python caller (catalogue and docs only),51,0,0,0,JawaBenchExportTools.cs,0
+jawa/clear_xenogenes,5 no Python caller (catalogue and docs only),49,0,0,0,JawaBenchPawnKitTools.cs,0
+jawa/tale_list,5 no Python caller (catalogue and docs only),48,0,0,0,JawaBenchStoryTools.cs,0
+jawa/anomaly_monolith_get,5 no Python caller (catalogue and docs only),47,0,0,0,JawaBenchSystemTools.cs,0
+jawa/rain_suppress,5 no Python caller (catalogue and docs only),46,0,0,0,JawaBenchSimTools.cs,0
+jawa/story_stats,5 no Python caller (catalogue and docs only),46,0,0,0,JawaBenchStoryTools.cs,0
+jawa/read_psychic_sensitivity,5 no Python caller (catalogue and docs only),45,0,0,0,JawaBenchPawnKitTools.cs,0
+jawa/prefab_list,5 no Python caller (catalogue and docs only),43,0,0,0,JawaBenchMapTools.cs,0
+jawa/lore_stage_set,5 no Python caller (catalogue and docs only),42,0,0,0,JawaBenchLoreStageTools.cs,1
+jawa/time_pin_normal_speed,5 no Python caller (catalogue and docs only),42,0,0,0,JawaBenchResearchTimeTools.cs,0
+jawa/autosave_now,5 no Python caller (catalogue and docs only),38,0,0,0,JawaBenchSystemTools.cs,0
+jawa/liquid_look_get,5 no Python caller (catalogue and docs only),38,0,0,0,JawaBenchLiquidLookTools.cs,1
+jawa/lore_stage_get,5 no Python caller (catalogue and docs only),37,0,0,0,JawaBenchLoreStageTools.cs,1
+jawa/pawn_dirty_situational,5 no Python caller (catalogue and docs only),36,0,0,0,JawaBenchNeedsTools.cs,0
+jawa/scenario_parts_get,5 no Python caller (catalogue and docs only),35,0,0,0,JawaBenchScenarioTools.cs,0
+jawa/fix_floating_roofs,5 no Python caller (catalogue and docs only),34,0,0,0,JawaBenchGenTools2.cs,0
+jawa/research_reapply_unlocks,5 no Python caller (catalogue and docs only),31,0,0,0,JawaBenchResearchTimeTools.cs,0
+jawa/liquid_look_dump,5 no Python caller (catalogue and docs only),28,0,0,0,JawaBenchLiquidLookTools.cs,1
+jawa/research_reinvented_reset,5 no Python caller (catalogue and docs only),27,0,0,0,JawaBenchKcsgTools.cs,1
+jawa/heat_events,5 no Python caller (catalogue and docs only),22,0,0,0,JawaBenchHeatEventTools.cs,1
+jawa/tps_test_attribution,5 no Python caller (catalogue and docs only),16,0,0,0,JawaBenchTpsSampler.cs,0

@@ -1,0 +1,300 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "RimMandrake Bridge unit cs15: 15 files under /Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools (JawaBenchGroupTools, Vitals, DebugGems1, ReviewLabels, TpsTier, StoryTools, TpsWatchdog, TestHooksSelfTest, HealthSelfTest, WreckReadsCore, StartFlowCore, HarmonyInspect, TargetFuelTools, HudLease, ColonyNameTool)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 subagent (bridge-scan cs15)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent calling a jawa/ tool over GABP: every tool body runs on the game's main thread inside ctx.MainThread.InvokeAsync, so the whole game waits for the body",
+   "the game itself, every tick: the vitals DoSingleTick prefix/postfix and the TPS tier's Verse.Log prefixes run on the per-tick path while armed",
+   "belt_watchdog and game_watcher (external): read hb_<session>.json, rewritten every 5 s by the watchdog thread",
+   "the owner at a review map: sees the review labels and signs a save carries"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong answer, a false report or misleading tool text that an agent driving the live game acts on, shown by a recorded run, item or transcript, or provably dead code; a loud refusal, a cost with no measurement, or a case nobody was shown to produce is polish, and by the RimMandrake rule an unproved concern is polish naming its missing evidence. A recorded run of the failure would move a polish line up.",
+   "polish_pedantic": "Polish has a plausible effect on how a caller reads a tool result, on what the owner sees, or on the next editor of the file; a wording, dead branch or result-shape choice with no effect on any call result or reader is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 15 files of units/cs15.txt, whole (5,444 lines)",
+    "skills/rimbridge-companion/SKILL.md section 3 (the eleven design rules)",
+    "src/RimMandrake/Utils/rimbridge_client.py lines 880-935 (RETIRED_TOOLS)",
+    "design/RimMandrake/bridge_system.md rows S14 and P37",
+    "JawaBenchSafetyCore.cs CampaignDenied table, JawaBenchVitalsTools.cs safe_advance description and AdvanceJson, JawaBenchRandTrace.cs Enter/Exit, src/RimMandrake/Utils/modcheck/reviewmap.py save_keeper/write_signs",
+    "conversations/2026-11-06-0423-ff1dbc91.md line 80 and design/RimMandrake/fast_testing_2026-11-05/scored_judge2.md line 42"
+   ],
+   "ran": [
+    "git grep reference searches over the tracked RimMandrake checkout: hot_reload_defs, prevspeed (case-insensitive), make_empty_room, tale_record, ideo_role_assign, lord_pawn_move, name_colony, explosion_at damAmount, review_label save_sidecar/clear, vitals_settings, hb_ readers",
+    "python3 scripts/review_findings.py lint on this document"
+   ],
+   "could_not_look": [
+    "per-tick and per-second cost of the vitals Census/ThreatPass and the TPS tier log prefixes on a populated colony; read-only brief, no live game; needed: jawa/vitals channel meters or src/RimMandrake/Utils/perf/vitals_overhead.py on a populated save",
+    "engine behaviour the code relies on (GenExplosion.DoExplosion with damAmount 0, GenDebug.ClearArea internals, which ritual PreceptDefs share a defName prefix); no decompiled 1.6 source on this machine and rimsage not consulted; needed: a rimsage read of those methods and defs",
+    "whether File.Replace fails on Windows while game_watcher holds hb_<session>.json open; this Mac has no Windows game; needed: a loop of reads beside the watchdog on the game host"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "hot-reload-description-sells-retired-tool",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the Description at JawaBenchDebugGems1.cs 499-520 and the header line 47; read the retirement in rimbridge_client.py 888-902 and bridge_system.md S14; read the PASS record in infrastructure/state/items/closed/BRIDGE_DEBUGACTION_SWEEP_GEMS_1.md:135; read the 2026-11-06 recommendation in conversations/2026-11-06-0423-ff1dbc91.md:80 and its correction in scored_judge2.md:42",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs",
+    "lines": "47, 499-539",
+    "symbol": "HotReloadDefs"
+   },
+   "quote": "//            jawa/hot_reload_defs (a maintenance/dev operation, not an incident -\n...\n\"⭐ PlayDataLoader.HotReloadDefs() - the engine's OWN mechanism for reloading \" +\n\"every active mod's Defs from XML on a LIVE running game, no restart. Read in \" +\n...\n\"NEVER OBSERVED RUNNING through this bridge - the single highest-value thing \" +\n\"to prove on the next live pass.\",\nResultDescription = \"success, threw (if HotReloadDefs itself threw synchronously), ticksGame.\")]",
+   "promise": "skills/rimbridge-companion/SKILL.md rule 3: \"Put the trap in the Description. The tool description is where a future caller actually looks.\"",
+   "concrete_case": "The owner retired the tool on 2026-09-03 after it hung a 589-mod game for 5 minutes and broke all pawn generation (rimbridge_client.py RETIRED_TOOLS, bridge_system.md S14), and the tool was observed running live (BRIDGE_DEBUGACTION_SWEEP_GEMS_1.md:135, then HOT_RELOAD_DEFS_BREAKS_PAWNGEN_1). The Description a caller reads still stars the tool, calls it never observed and asks the next live pass to prove it. On 2026-11-06 a fresh agent ranked 'Use the existing, unused jawa/hot_reload_defs for XML-only changes' 7th of its top 8 speed-ups (conversations/2026-11-06-0423-ff1dbc91.md:80), and a later judge had to correct it (scored_judge2.md:42). The ResultDescription also names a `threw` field that the code never returns: a throw comes back through Fail.",
+   "why": "The tool's own Description recommends a retired tool, says it has never run, and promises a field it never returns, and an agent acted on that text.",
+   "smallest_fix": "Rewrite the Description to start 'RETIRED by the owner 2026-09-03 (hung a 589-mod game, broke pawn generation; evidence HOT_RELOAD_DEFS_BREAKS_PAWNGEN_1; the client refuses it unless RIMBRIDGE_ALLOW_RETIRED names it, minimal list only)', drop the star and the 'never observed' sentence, correct the ResultDescription to 'success, note, ticksGame', and mark the header line 47 retired. Name only exact jawa/ tool names, because build.py scans the assembly for them.",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "No test reads this Description. build.py's scan of jawa/ literals is the one check that sees the change: write no partial jawa/ name. This fix does not remove reachability through Lua or ctx.Tools, which is already recorded as bridge_system.md P37 (delete the tool or #if it out).",
+   "class_reason": "Described as page-or-test-wrong, not stale-requirement: the owner chose to keep the tool built for a sanctioned re-test on the minimal list (RIMBRIDGE_ALLOW_RETIRED), so deleting the tool is P37's decision, and this finding fixes only the text."
+  },
+  {
+   "name": "safe-advance-prevspeed-never-read",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "case-insensitive git grep for prevspeed over every tracked file of the RimMandrake checkout (cs, py, md, json): two hits for Run.PrevSpeed, one declaration and one write; the other hits are separate private fields in JawaBenchFlowWorksPlaytest.cs and JawaBenchGssPlaytest.cs. AdvanceJson (JawaBenchVitalsTools.cs 142-148) names its fields explicitly and does not reflect over Run",
+   "action": "return",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVitals.cs",
+    "lines": "773",
+    "symbol": "JawaBenchSafeAdvance.Run.PrevSpeed"
+   },
+   "quote": "internal TimeSpeed PrevSpeed;\n...\nTimeException = exc, PrevSpeed = tm.CurTimeSpeed,",
+   "concrete_case": "Reference search, scope the whole tracked checkout including docs and the Python driver: Run.PrevSpeed is written once at JawaBenchVitalsTools.cs:256 and never read. Finish (JawaBenchVitals.cs 873-875) leaves the game Paused, so a reader who sees the field expects a speed restore that never happens.",
+   "why": "A field that saves the time speed before an advance is written and never read, so it suggests a restore the code does not do.",
+   "smallest_fix": "Delete the field at JawaBenchVitals.cs:773 and the initializer at JawaBenchVitalsTools.cs:256.",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "None functional: nothing reads it. The companion build is the only check.",
+   "class_reason": "Returned, not fixed in place, only because the two lines sit in two files; the change is two deletions in one assembly."
+  },
+  {
+   "name": "clear-area-live-result-is-the-prediction",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read DebugGems1.cs 100-125",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs",
+    "lines": "114-125",
+    "symbol": "ClearArea"
+   },
+   "why": "clear_area with dryRun=false reports the pre-call list as destroyed[] and destroyedCount, with no read-back of which things are actually gone (companion rule 2, read back)."
+  },
+  {
+   "name": "make-empty-room-floors-the-edge",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read DebugGems1.cs 192-194 and 248-254",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs",
+    "lines": "248-254",
+    "symbol": "MakeEmptyRoom"
+   },
+   "why": "The Description says roof and floor every interior cell, but the loop covers the whole rect, walls included, so cellsFloored is the rect area (12 for a 4x3 room whose interior is 2)."
+  },
+  {
+   "name": "make-empty-room-success-ignores-unplaced-walls",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read DebugGems1.cs 240-266",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs",
+    "lines": "240-258",
+    "symbol": "MakeEmptyRoom"
+   },
+   "why": "success is true even when TryPlaceThing failed on some edge cells; only a smaller cellsWalled shows it, with no refused[] list (companion rule 1). No run was seen where a wall failed."
+  },
+  {
+   "name": "explosion-zero-damage-reported-as-default",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "prediction",
+   "needed_measurement": "a rimsage read of Explosion.StartExplosion's damAmount<0 default, or a live explosion_at with damAmount=0 on a dummy pawn",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDebugGems1.cs",
+    "lines": "347-348, 386-398",
+    "symbol": "ExplosionAt"
+   },
+   "why": "damAmount=0 goes to DoExplosion unchanged, but the result reports damType.defaultDamage; if the engine defaults only negatives, the blast does 0 damage while the result says otherwise. Every caller found passes 1."
+  },
+  {
+   "name": "exact-defname-not-preferred-in-role-and-ritual-match",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GroupTools.cs 961-971 and DebugGems1.cs 447-452",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGroupTools.cs",
+    "lines": "961-971",
+    "symbol": "IdeoRoleAssign (and DebugGems1.cs IdeoRitualObligationRemove 447-452)"
+   },
+   "why": "Exact defName, defName substring and label substring form one OR, so an exact defName that is a prefix of another (Funeral vs FuneralNoCorpse, defNames unverified) is refused as ambiguous, with no way to pick it; the refusal is loud."
+  },
+  {
+   "name": "faction-by-def-takes-the-first",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read every FirstFactionOfDef call in GroupTools.cs (304, 435, 440, 506, 572, 659, 889) and StoryTools.cs 318",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGroupTools.cs",
+    "symbol": "FirstFactionOfDef callers"
+   },
+   "why": "not handled: a world with two factions of one FactionDef; every faction tool silently acts on the first one, and a caller cannot name the second (companion rule 8, assert identity)."
+  },
+  {
+   "name": "review-label-stale-sidecar-on-empty-resave",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read ReviewLabels.cs 117-128 and 155-160",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs",
+    "lines": "119-121",
+    "symbol": "WriteSidecar"
+   },
+   "why": "not handled: saving a name whose labels were cleared, or while another map is current, writes nothing and leaves the old sidecar, so the next load brings back labels the save no longer had."
+  },
+  {
+   "name": "heartbeat-copy-fallback-not-atomic",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "prediction",
+   "needed_measurement": "on the Windows game host, read hb_<session>.json in a tight loop beside the watchdog and count parse failures and fallback writes",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsWatchdog.cs",
+    "lines": "330-334",
+    "symbol": "WriteHeartbeat"
+   },
+   "why": "not handled: when File.Replace throws, the fallback File.Copy overwrites the live file in place, which breaks the summary's promise that a reader never sees a half-written heartbeat; the next write 5 s later repairs it."
+  },
+  {
+   "name": "vitals-switch-file-removal-keeps-channels-off",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read Vitals.cs 174-184",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVitals.cs",
+    "lines": "179",
+    "symbol": "LoadSwitches"
+   },
+   "why": "Deleting vitals_settings.json does not restore the default all-on: LoadSwitches returns early, so a channel switched off at an earlier arm stays off until restart (the status still says off, not 0)."
+  },
+  {
+   "name": "paused-samples-run-threat-pass-every-second",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "prediction",
+   "needed_measurement": "the threats channel meter (calls, meanUs) on a paused, armed, building-heavy map",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVitals.cs",
+    "lines": "389, 596-597",
+    "symbol": "Sample"
+   },
+   "why": "Every non-t60 sample runs ThreatPass, and a paused armed game takes one such sample every wall second, so the building scan runs about once a second while nothing changes; its cost has not been measured."
+  },
+  {
+   "name": "harmony-patches-note-merges-unresolved-type",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read HarmonyInspect.cs 103-161",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHarmonyInspect.cs",
+    "lines": "158-161",
+    "symbol": "HarmonyPatches"
+   },
+   "why": "A misspelled type and an unpatched type give the same success answer with methodCount 0; the note names both causes but does not resolve the type (AccessTools.TypeByName) to say which one it was."
+  },
+  {
+   "name": "colony-found-no-tile-check",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GroupTools.cs 549-590",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGroupTools.cs",
+    "lines": "577-590",
+    "symbol": "ColonyFound"
+   },
+   "why": "not handled: AddNewHome is called on any in-range tile, water or impassable included, with no check before the call (companion rule 7); no caller was seen to pass such a tile."
+  },
+  {
+   "name": "threat-detail-dead-ternary",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchVitals.cs",
+    "lines": "653"
+   },
+   "why": "The 'present at arm: ' branch cannot run: the line before already handled ThreatTotal < 0 with continue."
+  },
+  {
+   "name": "raid-shape-description-field-count",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGroupTools.cs",
+    "lines": "262-265"
+   },
+   "why": "Says 'the four IncidentParms fields' and then lists three, with biocode in brackets."
+  },
+  {
+   "name": "name-colony-result-shape",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchColonyNameTool.cs",
+    "lines": "34-35"
+   },
+   "why": "Builds its own {success,message} refusal instead of the shared Fail helper; the shape is the same apart from details."
+  },
+  {
+   "name": "harmony-inspect-off-main-thread",
+   "class": "problem",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHarmonyInspect.cs",
+    "lines": "88-95"
+   },
+   "why": "Candidate: jawa/harmony_patches reads the Harmony registry off the main thread.",
+   "rejection_reason": "A deliberate choice recorded at lines 88-91: the call reads only Harmony's static patch registry over MethodBase objects and touches no Map, Pawn or Unity object, so it skips the main-thread hop and cannot stall the game. Whether that registry read is thread-safe was not checked here."
+  }
+ ]
+}

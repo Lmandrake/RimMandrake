@@ -1,0 +1,315 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "Bridge unit cs12: 16 files under /Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools (JawaBenchCondCore, SystemTools, FlowWorksTools, CompanionSafety, FactionTerritoryTools, StallDump, TpsProfiler, LogAutoOpenSuppress, TpsStages, TpsLifecycle, HeatEventTools, and the selftests UnitsCalmLifecycle, SceneTickSelfTest/Program, ForceSelfTest/Program, UnitsQuietPhase, UnitsInstall)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude opus 5.5 (bridge-scan unit agent)",
+  "date": "2026-12-12",
+  "waiters": [
+   "the game's main thread: every [Tool] body inside ctx.MainThread.InvokeAsync, the TPS stage hooks (10 per tick) and a stepped cond run (once per tick); budget build_spec 1.6: 0.2 ms per tick for evaluation",
+   "an agent or harness blocked on a bridge call: seconds; the stall watchdog dumps after 60 s",
+   "the profile gate prefix on every jawa tool call: well under a millisecond (cached profile, file re-read every 2 s)"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong or false answer an agent or harness acts on in ordinary bridge use, a stated promise whose test passes a named broken implementation, provably dead code, or a main-thread cost on a per-tick or per-call path with a counted or measured size; following RimMandrake's appendix, a rare failure and an unproved concern are polish, and a measured per-tick cost or a real caller of the input would move one across.",
+   "polish_pedantic": "Polish has a plausible effect on a later run, an agent reading a result, or the next editor (a constant twin that can drift, an unmeasured per-tick allocation, a self-label the gate does not honour); a wording or exit-code choice whose only reader already handles it is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 16 unit files, whole (5,992 lines)",
+    "callers and callees to trace claims: JawaBenchSceneTickCore.cs 170-260, JawaBenchCondProbes.cs (binding, Box cache, cond_eval), JawaBenchSafetyCore.cs 95-170 and 233-286, JawaBenchTpsSampler.cs 440-470 and 600-627, JawaBenchForce.cs 290-300, JawaBenchHands.cs 645-660, selftest_scene_force.py, RM_MapComponent_Excavation.cs public signatures, RM_Volume.cs and RM_LevelSolve.cs unit constants, BeskarArmorer State.cs, design/specs/2026-11-23-bridge-v2/boundary.md (DOES NOT SURVIVE, giver-order promises), design/specs/2026-11-23-canonical-save-guard/boundary.md, build_spec.md 1.5-1.6, skills/rimbridge-companion/SKILL.md (grep for promises)"
+   ],
+   "ran": [
+    "python3 -I src/RimMandrake/Utils/northstar_driver/lint_calls.py src/RimMandrake/GimmeSomeSlack/northstar/scene_rows.py (read-only lint): rc 1, MISSING_REQUIRED deepenLevels at lines 707 and 708",
+    "python3 -I json.loads on a spaced \\u escape: the Python twin refuses it",
+    "reference searches (grep) over the whole RimMandrake checkout for LockRefusals, JawaBenchTpsProfiler.MainThreadId, JawaBenchTpsStages.Count, JawaBenchStallDump.Write(double,int)"
+   ],
+   "could_not_look": [
+    "every C# selftest result (CondSelfTest, SceneTickSelfTest, ForceSelfTest, TpsMathSelfTest, LiveToolsSelfTest); done=report forbids builds and they need the Windows dotnet stage; run each harness's python runner",
+    "RimBridgeServer's own argument binder for a missing parameter with no default; its source is not vendored (bridge_system.md P42); a live call of jawa/flowworks_excavation_drive without deepenLevels",
+    "FactionTerritories settings clamp and rounding; vendor/mod_sources holds only SOURCES.md, the decompiled source the file cites is absent; read the mod's ExposeData",
+    "per-tick cost of a rect probe in a stepped run; no live run; AllocProbe or evalMsMax on a run with a 32x32 rect"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "target-comparison-test-cannot-fail",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read ForceSelfTest/Program.cs 120-126, its runner selftest_scene_force.py 47-60 and 148-149 (compiles JawaBenchForceCore.cs plus only StartGiven of JawaBenchForce.cs; check 5 has no wired() call and no plant), and JawaBenchForce.cs 298-299 where the comparison text is built",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/ForceSelfTest/Program.cs",
+    "lines": "120-126",
+    "symbol": "ASuccessfulThinkOrderReportsTheTargetComparison"
+   },
+   "promise": "selftest_scene_force.py docstring check 5: \"a successful think-tree order reports the giver's target comparison\"",
+   "quote": "var h = new FakeHost { GivenReason = \"RM_RaiderFetchFallen#41; on other, not the asked fallen\" };\nvar r = K.Order(Rescue(\"giver\"), h, new K.ForceLog(), \"s1\");\n...\nNeed((G(r, \"reason\") as string) == h.GivenReason, \"missing comparison with the requested target\"));\n...\ndef t_a_successful_think_order_reports_the_target_comparison():\n    return unit(\"a_successful_think_order_reports_the_target_comparison\")\n...\nstring onTarget = t.IsValid ? (res.Job.targetA == t ? \"; on the asked target\" : \"; on \" + res.Job.targetA + \", not the asked \" + t) : \"\";\nreturn new GiverAnswer { Given = true, Via = ty.Name, Node = where, Job = res, Reason = JobText(res.Job) + onTarget };",
+   "concrete_case": "Change JawaBenchForce.cs:299 to `Reason = JobText(res.Job)` (drop `+ onTarget`): the fake host still hands the core a reason containing the comparison, the core passes it through, and check 5 stays ok; jawa/ordered_job then reports a JobGiver job on another target with no 'not the asked' text, and an agent reads the order as aimed where it asked.",
+   "why": "The only test of the target comparison checks that the core copies a string the fake host invented; the code that writes the comparison is never compiled or grepped by it.",
+   "smallest_fix": "add to t_a_successful_think_order_reports_the_target_comparison a wired(\"JawaBenchForce.cs\", \"res.Job.targetA == t\", \"JobText(res.Job) + onTarget\") call, combined with both(), as checks 1-4 do",
+   "blast_radius": "file",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_scene_force.py only; wired() blanks string literals, so the needles must be code, as given; see it red by deleting `+ onTarget` in a copy",
+   "class_reason": "The promise's reader (an agent calling jawa/ordered_job) is outside the unit, so this is promise-untested under the ruling on out-of-scope readers; the fix lands in the harness runner, the test's own file pair."
+  },
+  {
+   "name": "lock-refusals-counter-never-read",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep -rn LockRefusals over the whole RimMandrake checkout, every file type: 2 hits, both in JawaBenchCompanionSafety.cs (declaration, increment); no reflection-by-name read; the handshake gate block (lines 420-427) reports refusals and gateErrors but not this",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCompanionSafety.cs",
+    "lines": "54, 254",
+    "symbol": "JawaBenchCompanionSafety.LockRefusals"
+   },
+   "quote": "internal static long LockRefusals;\n...\nif (no != null) Interlocked.Increment(ref LockRefusals);",
+   "concrete_case": "Search scope: all files in /Users/mandrake/dev/RimMandrake (C#, Python, design, skills, JSON). Run-lock refusals are counted and no handshake, tool or log ever shows the count, so a reader believes lock refusals are reported somewhere.",
+   "why": "A counter is incremented on every run-lock refusal and read by nothing.",
+   "smallest_fix": "either delete the field and the increment, or report it as gate.lockRefusals in the handshake gate block beside refusals (one line); the owner picks which",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "no test reads it; adding it to the handshake is additive to companion_handshake/1"
+  },
+  {
+   "name": "stall-dump-write-overload-uncalled",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep over src/ (.cs, .py) for JawaBenchStallDump.Write, SD.Write and bare Write( in the StallDump selftests and the watchdog: 0 callers of the two-argument overload; Tick and Warm call the four-argument form",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStallDump.cs",
+    "lines": "113",
+    "symbol": "JawaBenchStallDump.Write(double, int)"
+   },
+   "quote": "internal static string Write(double quiet, int episodeDump) => Write(quiet, episodeDump, Dir(), false);",
+   "concrete_case": "Search scope: /Users/mandrake/dev/RimMandrake/src, C# and Python; the class is internal and no InternalsVisibleTo names another assembly for JawaBench.BridgeTools. Zero callers.",
+   "why": "A convenience overload that nothing calls.",
+   "smallest_fix": "delete line 113",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "compile-only; TpsMathSelfTest and LiveToolsSelfTest compile this file and call neither overload by two arguments"
+  },
+  {
+   "name": "tps-stages-count-uncalled",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep over src/ .cs for .Count(S.C..., Stages.Count(, st.Count( and similar: no caller; Total(int), its sibling, is used by UnitsLifecycle.cs and UnitsStages.cs",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsStages.cs",
+    "lines": "40",
+    "symbol": "JawaBenchTpsStages.Count(int)"
+   },
+   "quote": "internal long Count(int c) => _count[c];",
+   "concrete_case": "Search scope: /Users/mandrake/dev/RimMandrake/src, C#. Zero callers in the companion or any harness.",
+   "why": "An accessor that nothing calls.",
+   "smallest_fix": "delete line 40",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "compile-only"
+  },
+  {
+   "name": "profiler-main-thread-id-write-only",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep for MainThreadId over the checkout: JawaBenchTpsProfiler.MainThreadId is declared (profiler 136) and assigned once (TpsSampler.cs:447) and never read; the profiler's hooks decide the thread with OnMain() (UnityData.IsInMainThread)",
+   "action": "return",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsProfiler.cs",
+    "lines": "136",
+    "symbol": "JawaBenchTpsProfiler.MainThreadId"
+   },
+   "quote": "internal static int MainThreadId = -1;\n...\nif (JawaBenchTpsProfiler.MainThreadId < 0) JawaBenchTpsProfiler.MainThreadId = Thread.CurrentThread.ManagedThreadId;",
+   "concrete_case": "Search scope: whole RimMandrake checkout. A reader of the profiler sees a captured main thread id and assumes the hooks compare against it; they do not.",
+   "why": "A field written once and read by nothing; the profiler's thread check is OnMain().",
+   "smallest_fix": "delete the field and the assignment at JawaBenchTpsSampler.cs:447",
+   "blast_radius": "several-files",
+   "reversibility": "revert-commit",
+   "regression_risk": "selftest_bridge_hooks.py's THREAD regex counts the token MainThreadId as a thread check; confirm the sampler hook at line 447 still matches through OnMain() before deleting",
+   "class_reason": "Two files, so the fix is a return to the owner rather than a one-file fix; kept a Problem by the dead-code ruling."
+  },
+  {
+   "name": "rect-probe-builds-unused-cell-keys",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondCore.cs",
+    "lines": "408-415, 983-995",
+    "symbol": "Evaluator.ReadProbe"
+   },
+   "why": "A rect read builds a List and one CellKey string per cell per tick (up to 1,024) that the live source ignores; cost unmeasured and no live caller uses a rect.",
+   "needed_measurement": "evalMsMax and AllocProbe on a stepped run with a 32x32 rect probe, against the 0.2 ms per tick budget",
+   "class_reason": "boundary.md DOES NOT SURVIVE covers 'a condition over a rectangle allocates its cells'; the unused key string is the part not covered."
+  },
+  {
+   "name": "unicode-escape-accepts-spaces",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondCore.cs",
+    "lines": "236-240",
+    "symbol": "PString"
+   },
+   "why": "NumberStyles.HexNumber allows leading and trailing white space, so C# reads \"\\u 041\" as A where the Python twin refuses it (ran): the byte-identical twins diverge on input nothing sends."
+  },
+  {
+   "name": "deep-json-nesting-overflows-stack",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondCore.cs",
+    "lines": "138-178",
+    "symbol": "PValue"
+   },
+   "why": "not handled: the recursive parser has no depth cap before MaxNodes is checked, so a tree string nested tens of thousands deep would overflow the main thread's stack and end the game process; no caller sends one."
+  },
+  {
+   "name": "watch-event-built-past-cap",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read EvalWatch 1316-1330",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondCore.cs",
+    "lines": "1316-1330",
+    "symbol": "CondRun.EvalWatch"
+   },
+   "why": "Each watcher hit builds its event and Records() before the MaxEvents check, so past the cap every hit still allocates on the main thread and is thrown away; no caller measured near the cap."
+  },
+  {
+   "name": "drive-deepen-levels-has-no-default",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs",
+    "lines": "486-487",
+    "symbol": "FlowWorksExcavationDrive"
+   },
+   "why": "deepenLevels is required though 0 means 'leave depth alone', and under_liquid_pit (scene_rows.py:707-708) omits it (lint MISSING_REQUIRED, ran); what RimBridgeServer's binder does then is unknown.",
+   "needed_measurement": "one live call of jawa/flowworks_excavation_drive with x, z, setBodyWaterM only, reading success",
+   "class_reason": "The concrete harm depends on an out-of-scope binder; RimMandrake returns an unproved concern as polish."
+  },
+  {
+   "name": "water-metre-factor-hard-coded",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "0.5 / 10000 equals RM_LevelSolve.MetresPerUnit today (U = RM_Volume.UnitsPerLevel = 10000)",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs",
+    "lines": "451, 540"
+   },
+   "why": "waterM is computed as waterDl * 0.5 / 10000 in two tools (and in JawaBenchCondProbes), a twin of FlowWorks' MetresPerUnit that would go silently wrong if the unit changes; reading the constant by reflection would track it."
+  },
+  {
+   "name": "spawn-flood-test-only-not-gated",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "jawa/flowworks_spawn_flood is absent from CampaignDenied and the must-be-off list in JawaBenchSafetyCore.cs",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs",
+    "lines": "162-183",
+    "symbol": "FlowWorksSpawnFlood"
+   },
+   "why": "The tool calls itself TEST-ONLY but is not in the gate's test-only family, so it runs on a canonical campaign save; either the family or the label is wrong."
+  },
+  {
+   "name": "territory-road-rounding-not-refused",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFactionTerritoryTools.cs",
+    "lines": "142, 225-246"
+   },
+   "why": "The parameter says roadMovementDifficultyPercent is rounded to a multiple of 5 by the mod's clamp, but only the range is refused, so if that rounding runs on load a value of 123 reads back as 123 and the game keeps 125.",
+   "needed_measurement": "read FactionTerritoriesSettings.ExposeData (decompiled source not vendored) for where the rounding runs"
+  },
+  {
+   "name": "tiny-autosave-interval-not-refused",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSystemTools.cs",
+    "lines": "769-773",
+    "symbol": "PrefsTool"
+   },
+   "why": "not handled: the refusal stops 0 and below, but a positive interval under half a tick also rounds AutosaveIntervalTicks to 0 (the danger the tool names); callers pass 14.0."
+  },
+  {
+   "name": "hard-max-ticks-twin-constant",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "JawaBenchVitalsCore.HardAdvanceCap = 1200000, equal today",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCondCore.cs",
+    "lines": "54"
+   },
+   "why": "HardMaxTicks repeats JawaBenchVitalsCore.HardAdvanceCap by comment only; no test pins them equal, so a change to one leaves the cond compiler accepting a limit vitals refuses."
+  },
+  {
+   "name": "log-suppress-param-omits-testerror",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchLogAutoOpenSuppress.cs",
+    "lines": "144"
+   },
+   "why": "The action parameter lists get, suppress, restore; the tool description already names testerror."
+  },
+  {
+   "name": "force-harness-exits-zero-on-fail",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/ForceSelfTest/Program.cs",
+    "lines": "146"
+   },
+   "why": "Main returns 0 whatever the units print; its only reader, selftest_scene_force.py, judges the U lines."
+  },
+  {
+   "name": "canal-dig-stub-is-dead",
+   "class": "problem",
+   "reason": "dead",
+   "evidence_status": "rejected",
+   "action": "none",
+   "source": "self",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlowWorksTools.cs",
+    "lines": "53-79",
+    "symbol": "CanalDig"
+   },
+   "why": "jawa/canal_dig does nothing and always fails.",
+   "rejection_reason": "Deliberate loud stub on record (owner ruling 24, 2026-09-16, stated in the file header and the tool description): kept so a caller gets the reason instead of 'no such tool'."
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude opus 5.5 (bridge-scan unit cs01)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving a live RimWorld over GABP waits synchronously on every call (the client example uses a 600 s timeout)",
+   "the game's main thread is held for the whole body of every InvokeAsync, stalling simulation and render",
+   "jawa/order_pawn holds its caller up to timeoutSeconds (max 300 s) wall clock while game ticks run"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a reply an agent acts on that is wrong in ordinary play (a field reported absent that exists, success for a turn that is not on screen, a clean reply over a red log line a log budget counts) or a measured main-thread stall a live game feels; a rare failure that is noticed and cheap to redo, or a cost with no measured stall, is polish, and a recorded live run of the failure would promote it.",
+   "polish_pedantic": "Polish could mislead the next agent reading a reply, a Description or a comment, or leaves a rare failure unhandled; a stale count, an unused local or a parser style with no effect on any reply is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs lines 1-7237, whole",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWait.cs and JawaBenchWaitCore.cs (order_pawn's wait)",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStageReadBack.cs (the read-back three tools here reply from)",
+    "skills/rimbridge-companion/SKILL.md whole; skills/rimbridge-companion/references/traps.md section 3; skills/rimbridge/references/traps/companion.md lines 20-40",
+    "design/specs/2026-11-23-bridge-v2/polish.md (to avoid repeating its spawn_pawn line) and boundary.md lines 530-560",
+    "callers traced by grep across src/ and design/: get_terrain_batch, get_defs, set_pawn_rotation, set_pawn_xenotype, destroy_batch, set_roof_batch, spawn_batch, biome_probe, ideo_of"
+   ],
+   "ran": [
+    "grep and read-only python3 counts over the RimMandrake checkout (no build, no game, no selftest of this unit, which has no offline harness)",
+    "python3 scripts/review_findings.py lint and render on this document"
+   ],
+   "could_not_look": [
+    "RimWorld 1.6 engine source (SetTerrain routing of temporary and foundation defs, casket Destroy, CurvePoint fields, Biotech natural endogenes); no decompiled assembly on this Mac; read it via RimSage on Archmagi",
+    "any live reply of the four Problems; game not launched by the brief; one quicktest call each settles them",
+    "main-thread time of set_terrain_batch read-back and set_roof_batch refresh at full-map size; no profiler run; measure with jawa tick/frame timing on a 250x250 map",
+    "RimBridge SDK behaviour when a tool task never completes (order_pawn finally); SDK source not in the checkout",
+    "skills/rimbridge/SKILL.md read only by grep for this unit's tool names, not whole"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "get-defs-names-existing-object-field-as-absent",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "traced Scalars for a NAMED public field holding a non-enumerable object with deep=false: the public loop writes nothing (5245-5250), the non-public walk uses NonPublic|DeclaredOnly so it cannot find a public field (5266-5275), and the final loop writes '(no such field)' (5296-5298). Recorded consequence: src/RimStarWars/Armoury/validation.py:371-373 ('Load 13: the old read of genStep ... gave (no such field) and FAILED a def that was wired and loaded'). Live caller today: src/RimMandrake/Utils/scenes/scenarios.py:136 asks fields=stuffProps with deep left false.",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5245-5250, 5264-5298",
+    "symbol": "Scalars (jawa/get_defs)"
+   },
+   "promise": "jawa/get_defs ResultDescription: \"A field you ASKED FOR that does not exist on that type comes back as '(no such field)', never as null -- a typo must not be indistinguishable from a genuinely null value.\"",
+   "quote": "                if (deep) outp[f.Name] = DeepSerializeValue(v, 3);\n...\n                            | System.Reflection.BindingFlags.DeclaredOnly;\n...\n            if (want != null)\n                foreach (var w in want)\n                    if (!outp.ContainsKey(w)) outp[w] = \"(no such field)\";",
+   "concrete_case": "jawa/get_defs defs='ThingDef/Steel' fields='stuffProps' (deep omitted, as scenarios.py:136 calls it) returns fields.stuffProps = '(no such field)' although ThingDef.stuffProps is a public field and Steel's is non-null. The same reply comes for any named public object or struct field (genStep, race, plant, graphicData, size), so a caller reads 'this def has no such field'.",
+   "why": "A named public field whose value is an object comes back as '(no such field)', the marker the tool promises means the field does not exist.",
+   "smallest_fix": "In Scalars, when deep is false and the caller NAMED the field (want contains f.Name), write a labelled placeholder such as \"(object <TypeName>; pass deep=true)\" instead of leaving the key unwritten; an unfiltered dump keeps its old shape.",
+   "blast_radius": "function",
+   "reversibility": "revert-commit",
+   "regression_risk": "No selftest harness covers Scalars (no *SelfTest project references it), so a red test needs a small harness or a live prove row first; readers that branch on the '(no such field)' text (TrophyCraft, SleepingIce) test Type-valued fields, which line 5217 already renders, so they are not affected.",
+   "class_reason": "The reply text changes only for named object fields, where today's text is false; under RimMandrake's own method the finding maps to reason promise-not-kept with this page entry quoted."
+  },
+  {
+   "name": "set-pawn-rotation-laying-pawn-reports-turned",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the ResultDescription (2851-2852) against the code: for a laying or downed pawn the code's own comment (2897-2902) says 'the field takes the value and the screen never changes', set_Rotation guards only debugRotLocked (2906-2909, cleared at 2910), so after == want, ok is true (2918) and success is true (2943). visible:false and a message warning are reported, but success is not false. Engine behaviour taken from the file's comments, not from the assembly.",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "2851-2852, 2903-2918, 2943",
+    "symbol": "SetPawnRotation (jawa/set_pawn_rotation)"
+   },
+   "promise": "jawa/set_pawn_rotation ResultDescription: \"success is false unless every pawn actually reads back the rotation asked for, so a locked or laying pawn cannot report a turn that did not happen.\"",
+   "quote": "                    var visible = posture == PawnPosture.Standing || pawn.Crawling;\n...\n                        pawn.Rotation = want;\n...\n                    var ok = unlock || after.AsInt == want.AsInt;\n...\n                    success = rows.Count > 0 && applied == rows.Count,",
+   "concrete_case": "set_pawn_rotation pawnId=<a colonist asleep in bed or downed> dir=east returns success:true, turned:1, with visible:false on the row; the screen keeps the LayingFacing() view. Callers that act on success alone and then photograph: walk_station1_fix.py (Pyrelands visit 4), face_east in walk_new_stations.py, stage_xenotype_grid.py:371.",
+   "why": "A laying or downed pawn reads back the requested rotation, so the tool reports success for a turn the description says such a pawn cannot report.",
+   "smallest_fix": "Make the per-pawn ok require visible when not unlocking (ok = unlock || (after.AsInt == want.AsInt && visible)); or, if a turned-but-hidden pawn should pass, correct the ResultDescription sentence to say laying pawns read back the turn and report visible:false.",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "No offline test covers this tool; the fix needs a live prove row with one sleeping pawn first. A caller that turns sleeping pawns on purpose would start to see success:false, which is the promised reply.",
+   "class_reason": "The promise is in the tool's outward ResultDescription, whose readers are the agents calling it, so it counts though no reader is in this unit."
+  },
+  {
+   "name": "spawn-batch-stuffless-op-logs-red-error",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "case",
+   "action": "measure",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "648-650, 789",
+    "symbol": "SpawnBatch (jawa/spawn_batch)"
+   },
+   "quote": "                ThingDef stuffDef = string.IsNullOrWhiteSpace(stuff)\n                    ? null\n...\n                            var thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuffDef : null);",
+   "concrete_case": "spawn_batch ops='Wall:10,20' with stuff omitted (src/RimMandrake/Traces/validation.py:44 and FlowWorks/northstar/stepped_pit_light_stage.py:60 call it so) reaches MakeThing(Wall, null); per this file's own engine note (653-656, Verse/ThingMaker.cs:8-31) the game then logs a red 'MakeThing error: Wall is madeFromStuff but stuff=null. Assigning default.' and substitutes the default material, while the reply reads success:true with no error row. The project's lesson infrastructure/state/lessons/20261113T062745Z-BENCH-rimworld-spawn-thing-takes-only-defname.md records the same red line from rimworld/spawn_thing and says a log-budget row counts it.",
+   "why": "An op for a stuffed def with no stuff writes a red error into the game log and places a substituted material while the reply reads clean.",
+   "needed_measurement": "On a quicktest map run jawa/spawn_batch ops='Wall:10,20', then jawa/drain_log errorsOnly=true contains='MakeThing'; and check whether the Traces run's log budget counted that line.",
+   "class_reason": "Not yet run live; under RimMandrake's method an unproved concern is returned as polish naming this measurement. The smallest fix once proved: pass GenStuff.DefaultStuffFor(def) when stuff is omitted and the def is MadeFromStuff, and report the stuff used per def."
+  },
+  {
+   "name": "get-defs-list-cap-cuts-silently",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "case",
+   "action": "measure",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5167, 5240",
+    "symbol": "Scalars / DeepSerializeValue (jawa/get_defs)"
+   },
+   "promise": "jawa/get_defs ResultDescription: \"Scalars, strings, enums, Defs (rendered as defName) and lists of those are returned; anything else is skipped rather than half-serialised.\"",
+   "quote": "                        if (items.Count >= 64) break;\n...\n                    if (items.Count >= 64) break;",
+   "concrete_case": "A list field longer than 64 entries comes back as its first 64 with no marker. A PatchOperationAdd appends to the END of a list, so the patched rows are the ones cut: src/RimStarWars/Bacta/validation.py:380-388 reads ThingDef/Human fields=recipes and FAILs 'the recipe patch matched nothing' when RSW_AdministerBactaPatch is absent from the returned list.",
+   "why": "A list field is cut at 64 items with nothing in the reply saying so, which is a half-serialised value read as whole.",
+   "needed_measurement": "Count ThingDef Human's recipes on the owner's full mod list (jawa/get_defs ThingDef/Human fields=recipes against the def dump, or a live count via jawa/static_call) and see whether it exceeds 64.",
+   "class_reason": "The 64 cap itself is deliberate (comment at 5137); the finding is the missing truncation marker. Under RimMandrake's method this returns as polish naming the count still owed."
+  },
+  {
+   "name": "destroy-batch-pawn-guard-covers-spawned-pawns-only",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "1021-1034",
+    "symbol": "DestroyBatch"
+   },
+   "why": "'PAWNS ARE NEVER DESTROYED ... whatever the filter says' guards only spawned Pawn things in the cell list: a corpse (category Item) and a building holding a pawn (casket, vat, pod) are destroyed with what they hold.",
+   "needed_measurement": "no caller is shown clearing a corpse or an occupied casket; the engine's handling of a casket's contents on DestroyMode.Vanish was not read"
+  },
+  {
+   "name": "terrain-capture-top-reads-overlay",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "518, 1120-1123",
+    "symbol": "GetTerrainBatch / ReadLayer"
+   },
+   "why": "A top-layer capture reads TerrainAt, which returns the temp or foundation overlay (comment 340-344), so replaying it paints floodwater or Substructure into the top grid: 'restore it exactly' fails on flooded or substructured cells.",
+   "needed_measurement": "how 1.6 SetTerrain stores a temporary or isFoundation def was not read; no recorded restore of a flooded cell"
+  },
+  {
+   "name": "terrain-capture-skips-null-cells",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "519-523",
+    "symbol": "GetTerrainBatch"
+   },
+   "why": "An under or foundation capture omits cells with no terrain in that grid, so replaying it cannot remove what a later paint added there; no caller captures those layers.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 519-523 and searched src for get_terrain_batch with layer under or foundation: none"
+  },
+  {
+   "name": "order-pawn-restore-hangs-when-frames-stop",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "3525-3534",
+    "symbol": "OrderPawn finally"
+   },
+   "why": "not handled: the speed restore in the finally calls InvokeAsync with no token, which never completes while frames are stopped, against the traps.md section 3 rule; the comment records the choice as deliberate.",
+   "needed_measurement": "whether the RimBridge SDK holds later calls behind a tool task that never finishes was not read"
+  },
+  {
+   "name": "invoke-async-without-token",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5387-5490, 7214-7215",
+    "symbol": "ListFactions, WorldNeighbors"
+   },
+   "why": "jawa/list_factions and jawa/world_neighbors' ticksGame read call InvokeAsync without the cancellationToken that companion SKILL section 2 requires on every call; both bodies are cheap reads.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read both call sites; every other InvokeAsync in the file but the deliberate order_pawn restore passes the token"
+  },
+  {
+   "name": "tile-dumps-overwrite-in-place",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "4078-4087, 7181-7202",
+    "symbol": "WorldTileExport, WorldNeighbors"
+   },
+   "why": "not handled: a cancelled or failed write leaves a truncated CSV in place of the previous export at the default path readers use; write to a temp file and rename. A rerun regenerates it.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read both writers: StreamWriter(outPath, false, ...) and a catch that returns Fail with the partial file left"
+  },
+  {
+   "name": "world-neighbors-self-check-assumes-full-planet",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "3095-3097",
+    "symbol": "WorldNeighbors description"
+   },
+   "why": "'exactly 12 tiles with 5 neighbours and the rest with 6' holds for a whole sphere; at partial planetCoverage edge tiles may have fewer, so the self-check would read as a broken dump.",
+   "needed_measurement": "degree histogram of a dump from a partial-coverage world"
+  },
+  {
+   "name": "ideo-world-pawns-counted-as-npc",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5945-5953, 6034-6036",
+    "symbol": "IdeoOf"
+   },
+   "why": "worldPawns counts dead and player-faction world pawns (caravan members live in WorldPawns), yet nonPlayerBelieversTotal adds them as non-player believers; otherOnMap, the deciding number, is unaffected.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the believer loop: the world-pawn branch has no faction or alive test"
+  },
+  {
+   "name": "set-plants-success-comment-contradicts-code",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "1536-1538",
+    "symbol": "SetPlants"
+   },
+   "why": "The comment says a call that planted nothing is not a success, but success is true when only clearing happened (density skipped every cell); the next editor is misled.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 1536-1538 against 1478-1487"
+  },
+  {
+   "name": "set-roof-batch-refresh-rebuilds-terrain",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "4767-4771, 5076-5092",
+    "symbol": "SetRoofBatch / RefreshRect"
+   },
+   "why": "refresh dirties the TERRAIN mesh over every op rect though SetRoof self-dirties roofs (5063-5075): refresh=true rebuilds terrain for nothing, refresh=false stops no redraw. Frame cost not measured.",
+   "needed_measurement": "frame time of a full-map set_roof_batch with refresh true against false"
+  },
+  {
+   "name": "set-roof-batch-unnamed-op-removes-roof",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "4676",
+    "symbol": "SetRoofBatch"
+   },
+   "why": "An op with no roof name and no roofDef REMOVES the roof (default 'None'), which neither parameter says; companion design rule 4 asks destructive defaults to be off. Every current caller names a roof.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 4676 and the roofDef parameter text; searched src callers"
+  },
+  {
+   "name": "get-defs-limit-drops-pairs-silently",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "4202, 4300",
+    "symbol": "GetDefs"
+   },
+   "why": "Pairs past `limit` (default 200) are dropped with no count, and `requested` reports the truncated number; most callers chunk below it.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read .Take(limit) at 4202 and requested = rows.Count at 4300"
+  },
+  {
+   "name": "deep-serialize-property-structs-read-empty",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5174-5182",
+    "symbol": "DeepSerializeValue"
+   },
+   "why": "deep=true renders a value whose data lives in properties (a Dictionary's KeyValuePair; CurvePoint, if its fields are private) as {}, the 'real, present, empty' shape lines 5145-5153 call a defect; no caller asks for one.",
+   "needed_measurement": "CurvePoint's field layout in 1.6, and a live get_defs of a curve field with deep=true"
+  },
+  {
+   "name": "comp-scalars-swallows-throw-and-null",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5306-5310",
+    "symbol": "CompScalars (jawa/get_def)"
+   },
+   "why": "CompScalars still uses catch{continue} and drops nulls, so a comp field that threw and a null field both vanish; finding #31 fixed this only in Scalars.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read CompScalars against Scalars 5208-5213"
+  },
+  {
+   "name": "get-def-duplicate-stat-throws",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "1847-1849",
+    "symbol": "GetDef"
+   },
+   "why": "not handled: statBases.ToDictionary throws on a def that lists one stat twice (a config error modded lists produce), and the whole call fails with a bare exception.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 1847-1849: ToDictionary with no duplicate handling"
+  },
+  {
+   "name": "xenotype-stale-flag-may-fire-on-natural-genes",
+   "class": "polish",
+   "evidence_status": "unverified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "3075, 3096-3099",
+    "symbol": "SetPawnXenotype"
+   },
+   "why": "staleEndogenes is endogenes>0 after converting to a non-inheritable xenotype; natural skin and hair endogenes would set it and the note blames an earlier xenotype. No reader uses the flag.",
+   "needed_measurement": "endogene count of a freshly generated Biotech baseliner"
+  },
+  {
+   "name": "set-pawn-style-haircolor-always-ok",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "2551-2554, 2735",
+    "symbol": "SetPawnStyle"
+   },
+   "why": "The ResultDescription promises every requested field reads back, but hairColor always reports ok:true by design (2725-2728); say so in the ResultDescription.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read 2551-2554 against 2729-2738"
+  },
+  {
+   "name": "clear-ui-all-description-omits-world-loss",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5545-5550",
+    "symbol": "ClearUi"
+   },
+   "why": "The `all` description names dismissed dialogs but not the recorded loss of a painted world at the landing page (rimworld-world-editing SKILL.md:247); companion design rule 3 puts the trap in the Description.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the parameter text and skills/rimworld-world-editing/SKILL.md:247"
+  },
+  {
+   "name": "stage-read-back-allocates-per-cell",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "286, 358, 399",
+    "symbol": "SetTerrainBatch"
+   },
+   "why": "The read-back keeps one Row (a List and a SortedDictionary) per in-bounds cell and sorts every line for its digest inside the main-thread hop, up to 70,000 rows. COULD NOT LOOK: hop time at 62,500 cells.",
+   "needed_measurement": "main-thread time of a 250x250 set_terrain_batch with and without the read-back"
+  },
+  {
+   "name": "refresh-rect-comment-says-border",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "5082-5092",
+    "symbol": "RefreshRect"
+   },
+   "why": "The comment says the loop walks the border cells; it walks every cell of the rect.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the loop"
+  },
+  {
+   "name": "biome-probe-commonality-ignores-coastal-and-pollution",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "6191-6195, 6694-6710",
+    "symbol": "BiomeProbe / DeclaredBiomeEntries"
+   },
+   "why": "commonality is CommonalityOfAnimal only, so an animal declared only in the coastal or pollution list reads spawning at commonality 0, and an animal in two lists keeps the last list's declared weight.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the index build and the declared-entry loop"
+  },
+  {
+   "name": "send-letter-no-read-back",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "4617-4634",
+    "symbol": "SendLetter"
+   },
+   "why": "success is true without reading the letter stack back, so a letter a patch suppressed reads as sent (GM build only).",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the tool body"
+  },
+  {
+   "name": "hostile-key-means-two-things",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "2338, 1184-1188",
+    "symbol": "SpawnPawn / ListPawns"
+   },
+   "why": "spawn_pawn's row `hostile` is faction-only while list_pawns' `hostile` is now pawn.HostileTo(player), so one key means two things across the pair.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read both rows"
+  },
+  {
+   "name": "damage-skips-all-player-faction",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "1715-1719, 1769",
+    "symbol": "Damage"
+   },
+   "why": "allowColonists=false skips every player-faction pawn (animals, mechs) while the parameter and message say colonists.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the skip test and the message"
+  },
+  {
+   "name": "spawn-batch-per-def-top-12",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "908-909",
+    "symbol": "SpawnBatch"
+   },
+   "why": "perDef keeps the 12 largest defs with no marker, so a 13th def reads as absent in a reply described as per-def totals.",
+   "evidence_kind": "source-trace",
+   "verified_how": "read the Take(12)"
+  },
+  {
+   "name": "wantunder-unused-local",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "256",
+    "symbol": "SetTerrainBatch"
+   },
+   "why": "`wantUnder` is assigned and never read in set_terrain_batch."
+  },
+  {
+   "name": "stale-column-and-line-counts",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "3829, 3887, 4005",
+    "symbol": "world_tile_export"
+   },
+   "why": "Comments and text say nine columns (there are ten) and a 6,000-line file (7,237)."
+  },
+  {
+   "name": "roof-null-token-undocumented",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "4895-4898",
+    "symbol": "IsClearRoofToken"
+   },
+   "why": "'null' is accepted as a clear token beside the documented None and Clear."
+  },
+  {
+   "name": "inspect-string-own-rect-grammar",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "6408-6417",
+    "symbol": "InspectString"
+   },
+   "why": "inspect_string parses its rect by hand instead of TryParseOps; a bad rect is refused loudly either way."
+  },
+  {
+   "name": "spawn-pawn-fails-mid-batch",
+   "class": "problem",
+   "reason": "data-loss",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs",
+    "lines": "2216-2221",
+    "symbol": "SpawnPawn"
+   },
+   "why": "Candidate: an off-map cell returns Fail after some pawns spawned, dropping their rows.",
+   "rejection_reason": "Only iteration 0 can be off-map: later cells come from TryFindRandomCellNear on the map, or fall back to the root cell already checked at i=0, so nothing has spawned when the Fail returns."
+  }
+ ]
+}

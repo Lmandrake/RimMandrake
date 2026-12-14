@@ -1,0 +1,260 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "RimMandrake Bridge unit cs18: 16 files of src/RimMandrake/bridgetools (JawaBench.BridgeTools: PawnKitTools, Hands, VitalsCore, AllocProbe, AwarenessCore, PathCore, PatchSwitch, SeedFoilTools, DeviationCore, GenTools2, SessionHealth, PaintTools, CathedralAttitudeTools, CanonicalSaves; TpsMathSelfTest: UnitsCompTiming, UnitsStages)",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "Claude Opus 5.5 (bridge-scan unit agent)",
+  "date": "2026-12-12",
+  "waiters": [
+   "every jawa/ tool body: RimWorld's main thread for the length of the hop (the whole game stalls), and the calling agent waits on the bridge reply",
+   "jawa/run_until status and jawa/session state: polled by a driving agent, each poll one main-thread hop",
+   "jawa/read_paths and jawa/act_batch: one hop per call; read_paths also feeds run_until's per-tick tracks through JawaBenchPathCore.Read",
+   "JawaBenchSessionHealth.Fields: once a minute on the main thread, from the TPS sampler's context row",
+   "JawaBenchAllocProbe hooks: every metered component tick, every DoSingleTick and every frame during a window of up to 60 min; inert afterwards",
+   "JawaBenchVitalsCore and JawaBenchAwarenessCore: pure rules called from per-tick, per-sample (60 ticks) and per-wall-pass (250 ms) hooks",
+   "jawa/map_seed_foil: one manual call that blocks the main thread for a whole map generation (its Description says so)"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a reply an agent driving the live game would act on wrongly in ordinary play (a broken Description promise, a false success, a false 'clean' or 'NONE'), lost state that nothing regenerates, or a main-thread cost on a recurring path (per tick, per frame, a polled status) at a size the frame budget notices; a manual one-off cost, a loud refusal, or a failure the reply itself names is polish. A finding moves up when a caller is shown acting on the wrong field, and down when the reply already carries the fact the caller needs.",
+   "polish_pedantic": "Polish has a plausible effect on a caller's next decision, on a scene's game state, or on the next editor of the file (an input dropped without a refusal, a mutation left behind by a refusal, a cache with no bound); a choice with no effect on any reply, game state or reader is pedantic."
+  },
+  "coverage": {
+   "read": [
+    "all 16 files of /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/cs18.txt, whole (5,522 lines)",
+    "skills/rimbridge-companion/SKILL.md and references/traps.md section 3 (promises and traps)",
+    "callers and callees traced for claims: JawaBenchHandsCore.cs (Open, Finish, StartRun), JawaBenchDeviations.cs (ApplyPlan, ApplySettings), JawaBenchPatchSwitchCore.cs (Counters, CountRefusal), JawaBenchAllocCore.cs (Landing, Trigger), RustCathedral/Source/Hum/RM_MapComponent_BiomeAttitude.cs (GetStage, SetStage, Notify_StageChanged, GetBand, header), Pyrelands/validation.py (map_seed_foil and split_stack callers), Contagion/validation.py (inventory_transfer caller), bridgetools/prove_alloc_probe.py, Utils/game_health_check.py and game_health_thresholds.json (logErr reader), Utils/selftest_tps_record.py (stages-* assertions), DeviationSelfTest/Program.cs (journal unit), design/RimMandrake/companion_handshake.md (priorJournal promise), design/specs/2026-11-23-bridge-v2/boundary.md (patch_switch page)"
+   ],
+   "ran": [
+    "grep reference searches across src/RimMandrake for callers of the reviewed tools and members",
+    "python3 scripts/review_findings.py lint and render on this document",
+    "no RimMandrake code was run: done=report, read only, no build and no game"
+   ],
+   "could_not_look": [
+    "GC landings per alloc_probe window of 10-60 min; no live game run (read-only review); count `landings` in a 60-min jawa/alloc_probe read at speed 3 on the full list",
+    "engine behaviour quoted from memory or from mod comments, not opened in decompiled 1.6 here: Map.FillComponents instantiating every MapComponent subclass (taken from the RM_MapComponent_BiomeAttitude header comment), CompForbiddable.PostSplitOff copying the flag, ThingOwner.GetCountCanAccept on a pawn inventory; read each in RimSage before acting on the findings that cite them",
+    "whether any preflight program reads the deviation receipt's priorJournal; only design/RimMandrake/companion_handshake.md names it and no Python reader was found in src; search the bridge client and test-queue worker by name",
+    "main-thread time of a jawa/read_paths rect read over a whole map with [cell]; no game; time one 250x250 read"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "cathedral-stage-present-on-every-map",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read JawaBenchCathedralAttitudeTools.cs 78-101 and RM_MapComponent_BiomeAttitude.cs: the header (lines 16-21) says FillComponents puts the component on every map; GetStage (292-296) returns -1 when GetDef() is null; SetStage/Notify_StageChanged (299-307) writes `stage = newStage` before its def check",
+   "action": "fix",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCathedralAttitudeTools.cs",
+    "lines": "78-101",
+    "symbol": "CathedralAttitudeSetStage"
+   },
+   "promise": "\"present=false (not an error) when the mod is not loaded, no current map exists, or the map's biome has no matching RM_BiomeAttitudeDef (every biome but the Cathedral today).\"",
+   "quote": "object componentObj = map.GetComponent(compType);\nif (componentObj == null)\n{\n    // FillComponents instantiates every MapComponent subclass on every\n    // map (see that class's own header comment), so a null here means\n    // the map genuinely has no attitude def match\n...\nsetStageMethod.Invoke(null, new object[] { map, stage });\nint readBackStage = (int)getStageMethod.Invoke(null, new object[] { map });\n...\nreturn (object)new\n{\n    success = true,\n    present = true,",
+   "concrete_case": "With mandrake.utinni.rustcathedralhum loaded and the current map on any non-Cathedral biome (a temperate forest), jawa/cathedral_attitude_set_stage stage=2 returns success=true, present=true, stage=-1, displayBand=-1, and writes comp.stage=2 into that map's saved component (Scribe_Values 'stage'). The promise says present=false for exactly this map. The component is never null when the mod is loaded, so the null branch the comment relies on never runs.",
+   "why": "The tool decides 'no def on this biome' from a null component that never happens, so a non-Cathedral map reads present=true and gets a saved stage write.",
+   "smallest_fix": "Before SetStage, call GetStage(map); when it returns -1, return the existing present=false reply ('no RM_BiomeAttitudeDef targets this map's biome') and do not call SetStage; correct the comment.",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "no test covers this tool (no Python caller found; only Utils/northstar_driver/tool_schemas.json lists it); a live check on a non-Cathedral map is the red test, and an offline one is not possible for a reflection-only Verse tool",
+   "class_reason": "The reader of the Description is an outside caller (the GM blackboard and agents; tool_schemas.json lists the tool), so the promise counts with no Python caller in scope (ruling: a promise whose reader is outside the reviewed code). Inside RimMandrake this maps to reason promise-not-kept with the Description as page entry."
+  },
+  {
+   "name": "alloc-landings-cap-reads-none",
+   "class": "problem",
+   "reason": "false-report",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "case",
+   "action": "measure",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAllocProbe.cs",
+    "lines": "370-381",
+    "symbol": "FrameFinBody"
+   },
+   "quote": "if (g != _lastGc && Landings.Count < MaxLandings)\n{\n    Landings.Add(new A.Landing\n...\n}\nif (g != _lastGc) { _hostKey = null; _hostMs = 0; ...",
+   "concrete_case": "A window with more than MaxLandings=400 GC landings whose slow (>=100 ms) landing comes after the 400th: the landing is dropped with no counter, A.Trigger returns 'NONE: no landing >= 100 ms in the window (400 landings)', and prove_alloc_probe.py clause A3 exits 1 ('the clause does not hold') instead of 2 (could not measure). Whether a 10-60 min window reaches 400 landings is not known; FlowWorks.md records 27 GCs in one c4 window of unstated length.",
+   "why": "Landings past the 400 cap are dropped silently, so the trigger line can read NONE for a window whose slow GC was never kept.",
+   "needed_measurement": "read `landings` count from a 60-min jawa/alloc_probe window at speed 3 on the full mod list; if it can pass 400, count dropped landings and make Trigger say UNKNOWN when any were dropped",
+   "class_reason": "The case is stated and only its reachability is open, so this skill keeps it an unverified Problem; RimMandrake's own method returns an unproved concern as polish naming the missing count."
+  },
+  {
+   "name": "deviation-undo-deletes-prior-journal",
+   "class": "problem",
+   "reason": "data-loss",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "case",
+   "action": "measure",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeviationCore.cs",
+    "lines": "216-220",
+    "symbol": "Record.Undo"
+   },
+   "quote": "if (journaled && errors.Count == 0 && !_live.Any(e => e.Settings != null))\n{\n    try { File.Delete(_path()); }\n...\nusing (var stream = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.Read))",
+   "concrete_case": "Process A sets a mod setting standalone (journaled, holder null, so the mod may write it to disk) and is killed (game_instance.py stop --force) before reverting: its line stays in deviation-journal.jsonl. Process B reads it as priorJournal, appends its own journaled setting to the SAME file, then reverts it: Undo deletes the whole file, A's line with it. Process C then reports priorJournal null, so the only record of A's settings debt is gone with nothing repaid. The path is traced in source; no consumer of priorJournal was found in src, so the harm to a use case is not shown.",
+   "why": "Undo deletes the shared journal file once this process's own settings are repaid, taking a previous process's unrepaid lines with it.",
+   "needed_measurement": "find the reader of game.deviation.priorJournal that companion_handshake.md describes; if one exists, run the A-killed, B-set-and-revert, C-read sequence on a test box and read C's priorJournal",
+   "class_reason": "A rare failure that destroys the only copy of a record is classed by impact in this skill; with no reader found the impact is unproven, hence unverified. RimMandrake classes rare failures as polish."
+  },
+  {
+   "name": "invoke-async-without-cancellation",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-count",
+   "verified_how": "grep: 0 of the InvokeAsync calls in PawnKitTools, GenTools2, SeedFoilTools, PatchSwitch, PaintTools and CathedralAttitudeTools pass cancellationToken; PaintTools and CathedralAttitudeTools also lack ThrowIfCancellationRequested",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPaintTools.cs",
+    "lines": "61"
+   },
+   "why": "Six files never pass cancellationToken to InvokeAsync (traps.md 3: always pass it); paint_building and cathedral_attitude_set_stage still mutate after a cancel once the queue drains."
+  },
+  {
+   "name": "inventory-unforbid-before-refusal",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read PawnKitTools.cs 713-738: unforbid runs on `found` before GetCountCanAccept and before SplitOff",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs",
+    "lines": "713-717"
+   },
+   "why": "inventory_transfer add clears the forbidden flag of the whole source stack before any check, so a partial move leaves the map remainder unforbidden and a refusal is not 'nothing changed'."
+  },
+  {
+   "name": "grant-ability-tracker-before-def-check",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read PawnKitTools.cs 255-263",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs",
+    "lines": "255-263"
+   },
+   "why": "grant_ability creates a Pawn_AbilityTracker on an animal before it checks the AbilityDef name, so a misspelt ability fails after changing the pawn."
+  },
+  {
+   "name": "paint-cells-off-map-dropped",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read PaintTools.cs 76-85",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPaintTools.cs",
+    "lines": "84"
+   },
+   "why": "paint_building drops off-map cells of `cells` without a refusal or a count of them; only cellsInScope hints at it (companion design rule 1)."
+  },
+  {
+   "name": "basegen-unknown-symbol-succeeds",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read GenTools2.cs 175-200; no RuleDef lookup before Push",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGenTools2.cs",
+    "lines": "180-199",
+    "symbol": "RunBaseGenSymbol"
+   },
+   "why": "run_basegen_symbol returns success for a symbol no RuleDef resolves (the Description admits it); a RuleDef.symbol check before Push would refuse it (design rule 7)."
+  },
+  {
+   "name": "deviation-clean-ignores-journal",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read DeviationCore.cs 300-307 and Deviations.cs ApplyPlan 85-86",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeviationCore.cs",
+    "lines": "303"
+   },
+   "why": "Receipt's `clean` ignores priorJournal and journalCouldNotLook, so session open overlay=none admits a game with outstanding or unreadable settings debt (not handled: an unreadable journal)."
+  },
+  {
+   "name": "foil-duplicate-override-restore-order",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read SeedFoilTools.cs 163 and 201-202, 220",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSeedFoilTools.cs",
+    "lines": "201-202"
+   },
+   "why": "not handled: two overrides of one field restore in forward order and leave the first override's value; the reply does say 'an override was NOT restored'."
+  },
+  {
+   "name": "read-paths-rect-unbounded",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "evidence_kind": "source-trace",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHands.cs",
+    "lines": "213-224",
+    "symbol": "RectReads"
+   },
+   "needed_measurement": "time one 250x250 [cell] read and count JawaBenchPathCore.Parsed entries after it",
+   "why": "A [cell] rect read has no size bound in one main-thread hop, and every distinct cell path stays in JawaBenchPathCore.Parsed for the process; no caller uses rect today."
+  },
+  {
+   "name": "arm-count-patches-under-any-profile",
+   "class": "polish",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read PatchSwitch.cs 171-186 and 294-299; CountRefusal checks kind and owner only",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPatchSwitch.cs",
+    "lines": "294-299"
+   },
+   "why": "patch_switch arm_count adds Harmony prefixes under the CAMPAIGN profile, where alloc_probe refuses runtime patching outside TEST; the page names no profile for arm_count."
+  },
+  {
+   "name": "paint-dedup-comment-hedge",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPaintTools.cs",
+    "lines": "98"
+   },
+   "why": "The dedup comment hedges ('but be safe') where the code is plainly right."
+  },
+  {
+   "name": "lock-apparel-trim-repeated",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPawnKitTools.cs",
+    "lines": "611-612"
+   },
+   "why": "apparel.Trim() is called four times where one local would do."
+  },
+  {
+   "name": "stages-units-assert-nothing",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "rejected",
+   "action": "none",
+   "location": {
+    "file": "src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsStages.cs",
+    "lines": "28-48"
+   },
+   "rejection_reason": "T_StagesWorstTick and T_StagesInvalidNesting only Emit, but Utils/selftest_tps_record.py lines 867-868 assert the emitted 'stages-worst' and 'stages-invalid' lines ('assertions on production-composed lines'), so the units can fail.",
+   "why": "Two stage units contain no Check call."
+  }
+ ]
+}

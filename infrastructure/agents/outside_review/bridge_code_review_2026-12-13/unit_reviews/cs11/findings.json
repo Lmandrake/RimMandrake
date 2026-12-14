@@ -1,0 +1,290 @@
+{
+ "schema": "code-review-findings/1",
+ "review": {
+  "target": "unit cs11 of the RimMandrake Bridge: 16 files listed in /Users/mandrake/ClaudeWork/scratch/bridge-scan/units/cs11.txt",
+  "level": "standard",
+  "mode": "repo",
+  "reviewer": "claude-opus-5.5 (cs11 subagent)",
+  "date": "2026-12-12",
+  "waiters": [
+   "an agent driving a live RimWorld over GABP, awaiting each [Tool] call; every InvokeAsync body runs inside one game frame, so its cost is a frame stall for the whole game",
+   "jawa/pawn_flight holds its caller up to timeoutSeconds (max 300 s) while polling the main thread every 50 ms",
+   "the scene tick core (SceneRun.OnTickEnd) runs at the end of every game tick of a scene run, on the main thread",
+   "the TPS sampler calls TpsExplained.Take once per frame from the TickManagerUpdate prefix",
+   "the offline self-tests (selftest_alloc_probe.py, selftest_patch_switch.py, the TpsMath harness) gate changes to the pure cores"
+  ],
+  "model_calls": "none",
+  "done": "report",
+  "thresholds": {
+   "problem_polish": "A Problem is a wrong answer, a false PASS or a refusal that a named caller (a validation script, a CLI agent, a scene run, a self-test gate) acts on in ordinary operation on the mod lists this project runs, or a test that passes a named broken implementation of a stated promise; a shape no caller produces, a rare failure that is noticed and cheap to redo, or a cost no waiter can notice is polish, and a recorded run that hits it moves it across.",
+   "polish_pedantic": "Polish has a plausible effect on a later caller of the tool or the next editor of the file (a stale constraint in a header, success:true with no read-back, a duplicated parser, a status that lags); pedantic has none at all (a stale count in a comment, two main-thread hops where one would do)."
+  },
+  "coverage": {
+   "read": [
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNorthstarTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlightTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCompanionProbeTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneTickCore.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapModeTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchQuietSiteTools.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGates.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchForceCore.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHealthProfiler.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsExplained.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWaitCore.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/PatchSwitchSelfTest/Program.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/AllocProbeSelfTest/Program.cs",
+    "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsExplained.cs",
+    "traced outside the unit: JawaBenchWait.cs (whole), JawaBenchAllocCore.cs lines 1-80, JawaBenchForce.cs lines 300-375, JawaBenchTpsSampler.cs hook sites 140-152 and 540-650, JawaBenchModSettingsFieldTools.cs ResolveLiveType, JawaBenchGatesCore.cs GiveBack, JawaBenchSceneTick.cs TickEnd, JawaBenchHealthCore.cs Meter, Utils/rimbridge_client.py READ_ONLY_TOOLS and looks_read_only and the CLI guard, Utils/selftest_alloc_probe.py, bridgetools/selftest_patch_switch.py, TpsMathSelfTest/Units.cs Run, LuminousPigment WorkGiver_ApplyDeepfire.cs and validation.py consumers, Pyrelands/validation.py profiler consumers, design/specs/2026-11-23-bridge-v2/boundary.md (SCENE GATES, the force record, the trace LIMITS), skills/rimbridge-companion SKILL.md and references/traps.md"
+   ],
+   "ran": [
+    "python3 -I port of JawaBenchTpsExplained (Add, BeginScope, EndScope, RootPre, RootPost, Take), line for line: /Users/mandrake/ClaudeWork/scratch/bridge-scan/out/cs11/explained_port.py",
+    "RimBridge.looks_read_only over the unit's read tools, by importing Utils/rimbridge_client.py with no connection (read-only)",
+    "reference searches (grep) for every public member and tool name the findings rest on, across src/, skills/, design/ and infrastructure/state/ledger"
+   ],
+   "could_not_look": [
+    "the RimBridge SDK's InvokeAsync and server cancellation semantics; no SDK source or decompile in this tree; read the SDK's MainThread dispatcher to see whether an unpassed token lets a queued body run after the client gave up",
+    "decompiled RimWorld 1.6 (the rimsage MCP tools are not in this session): whether AggressiveAnimalIncidentUtility.GetAnimalsCount draws Rand, the type of WealthWatcher.totalHealth, and whether MentalStateHandler.TryStartMentalState has overloads; read each with rimsage read_csharp_symbol",
+    "no dotnet on this Mac, so no C# self-test was built or run; the alloc and patch-switch harnesses run on Archmagi through winbuild",
+    "whether Prepatcher reloads the LuminousPigment assembly on the FULL and SHIP lists; jawa/running_mods assembly=RimMandrakeLuminousPigment on a FULL-list game gives matchCount",
+    "whether any production frame calls TpsExplained.Take while a scope is open that already holds stored frame intervals; a Player.log or sampler trace of a load with an async long event"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "name": "alloc-tolerance-unit-misses-low-side",
+   "class": "problem",
+   "reason": "promise-untested",
+   "evidence_status": "verified",
+   "evidence_kind": "source-trace",
+   "verified_how": "read Calibration.Verdict (JawaBenchAllocCore.cs line 72), every unit in AllocProbeSelfTest/Program.cs and the MUTANTS list of Utils/selftest_alloc_probe.py; evaluated each unit by hand against the mutant; not run (no dotnet here)",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/AllocProbeSelfTest/Program.cs",
+    "lines": "45-51",
+    "symbol": "CalJustOutsideTolerance"
+   },
+   "promise": "JawaBenchAllocCore.cs header: \"PASS  |median(net) / expected - 1| <= Tolerance (10 %, the item's bar)\"; the unit's own comment: \"the bar is 10 %, both sides\"",
+   "quote": "// a counter reading 12 % high is OFF, 8 % high is PASS: the bar is 10 %, both sides\nvar hi = Cal(() => (long)(1.12 * GC.GetAllocatedBytesForCurrentThread()), A.LargePayload, A.LargeCount);\nvar ok = Cal(() => (long)(0.92 * GC.GetAllocatedBytesForCurrentThread()), A.LargePayload, A.LargeCount);\nreturn hi.Verdict == A.Off && ok.Verdict == A.Pass ? null : hi.Render() + \" | \" + ok.Render();\n...\nreturn Math.Abs(Ratio - 1.0) <= Tolerance ? Pass : Off;",
+   "concrete_case": "The broken Verdict `return Ratio - 1.0 <= Tolerance ? Pass : Off;` (Math.Abs dropped) reads a counter that sees half the bytes (ratio 0.5) as PASS. All 14 units stay green: the only off-ratio units are 2.0 and 1.12 (both high, still OFF) and 0.92 (low, still PASS); no unit reads a low ratio outside the bar, and no MUTANTS entry removes the Abs. A Mono counter that under-reads is then marked trusted by Trusted() and its bytes-per-tick rows are low by that factor.",
+   "why": "No unit checks that a counter reading low by more than 10 % is OFF, so a one-sided tolerance passes every unit and every mutant run; the comment says 8 % high where the code tests 8 % low.",
+   "smallest_fix": "in CalJustOutsideTolerance add a third counter at 0.88 x exact that must read OFF, and correct the comment to 'high and low'; optionally add a no_abs mutant to selftest_alloc_probe.py",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "test-only change; selftest_alloc_probe.py runs the units and the mutants, so the new clause can be seen red by dropping Math.Abs in a scratch copy",
+   "class_reason": "the calibration verdict is read by the alloc probe's Trusted() and the live A1 judge, so the promise has a named reader"
+  },
+  {
+   "name": "unit-read-tools-classed-mutating",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "evidence_status": "verified",
+   "evidence_kind": "runtime-measurement",
+   "verified_how": "imported Utils/rimbridge_client.py and called RimBridge.looks_read_only on each tool with {} params: jawa/glow_at, jawa/manhunter_preview, jawa/thing_ambient_temp, deepfire/glow_at and deepfire/comp_coats all return False (MUTATING); read the CLI guard at rimbridge_client.py lines 1897-1901 and the mutating branch at 1532-1640",
+   "action": "fix",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/rimbridge_client.py",
+    "lines": "854-856",
+    "symbol": "READ_ONLY_TOOLS"
+   },
+   "promise": "skills/rimbridge-companion/references/traps.md: \"A read-only tool whose name lacks a list_/get_ prefix must be added to READ_ONLY_TOOLS in src/RimMandrake/Utils/rimbridge_client.py, or the client refuses it as 'not read-only' (exit 3) and every caller reads UNMEASURED instead of FAIL\"; the tools' own descriptions say \"Read-only.\" / \"READ-ONLY\"",
+   "quote": "READ_ONLY_TOOLS = (\"jawa/companion_handshake\", \"jawa/running_mods\", \"jawa/map_info\", \"jawa/thing_graphic\",\n                   \"jawa/thing_explain\", \"jawa/texture_memory\", \"jawa/pawn_get\", \"jawa/flowworks_excavation_report\",\n                   \"jawa/flowworks_excavation_rect\")\n...\nif not probe.looks_read_only(args.call, params) and not args.yes_i_know_this_is_live:\n    print(\"REFUSING '%s': it does not look read-only. This drives a LIVE game.\\n\"",
+   "concrete_case": "`rimbridge_client.py --call jawa/manhunter_preview` (or jawa/glow_at, jawa/thing_ambient_temp, deepfire/glow_at, deepfire/comp_coats) exits 3 with REFUSING ... does not look read-only. Through the library the same reads take the mutating path: refused while another process holds the driver lock, refused when RIMBRIDGE_CALL_DEADLINE leaves under the minimum call room, refused after any earlier INDETERMINATE call, and a timed-out read is itself recorded INDETERMINATE, which then refuses every later mutation until reconciled.",
+   "why": "Five pure reads declared in this unit are missing from the client's read-only list, so the client treats each as a live mutation, the trap traps.md names.",
+   "smallest_fix": "add jawa/glow_at, jawa/manhunter_preview, jawa/thing_ambient_temp, deepfire/glow_at and deepfire/comp_coats to READ_ONLY_TOOLS",
+   "blast_radius": "lines",
+   "reversibility": "revert-commit",
+   "regression_risk": "Utils/selftest_bridge_evidence.py already asserts reads and mutations through looks_read_only; add the five names to its read list",
+   "class_reason": "the fix is one line in a file outside the unit; jawa/thing_read and jawa/comp_read are left out on purpose because they run caller-chosen getters, the same reasoning READ_ONLY_STATIC_CALLS applies to static_call, so their class is the owner's call"
+  },
+  {
+   "name": "tps-explained-open-scope-double-counts",
+   "class": "problem",
+   "reason": "wrong-result",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "reachability",
+   "verified_how": "reproduced on a line-for-line Python port of JawaBenchTpsExplained (explained_port.py): scope opened at 0.5, waiting frames 0.0-2.0 and 2.5-2.8 stored, Take(2.9) returned 4.7 s for a 2.9 s interval; a second case, Take(3.0) returned 2.7 s where the union is 2.2 s",
+   "action": "measure",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsExplained.cs",
+    "lines": "74-92",
+    "symbol": "Take"
+   },
+   "promise": "class summary: \"Identified work is measured as INTERVALS and their UNION is taken against each observation interval (MUST 15) ... an open scope is split at the observation, never credited twice\"",
+   "quote": "for (int i = 0; i < _n; i++)\n{\n    double s = Math.Max(_s[i], from), e = Math.Min(_e[i], now);\n    if (e > s) sum += e - s;\n...\nif (_depth > 0)\n{\n    double s = Math.Max(_openStart, from);\n    if (now > s) sum += now - s;\n}",
+   "concrete_case": "Take(0); a scope opens at 0.8; a waiting frame 1.0-1.5 is stored while it is open; Take(3.0) returns 2.7 s (the stored 0.5 s plus the open 2.2 s), where the union is 2.2 s. JawaBenchTpsMath clamps explained to dt and calls a gap a long event when explained >= 0.8 x seconds, so 2.2/3.0 (73 %, a stall) is reported as 2.7/3.0 (90 %, a long event): a stall is hidden.",
+   "why": "Take adds the open scope's span on top of stored intervals that lie inside that same open scope, so the 'union' counts their overlap twice; no unit tests an open scope that already contains stored frames.",
+   "needed_measurement": "find whether any production frame reaches TickManagerUpdate's prefix while a long-event or save scope is open and a waiting frame was stored after the scope began (a sampler trace of a load with an async long event, or a hook-order read of Root.Update in 1.6); if it does, a unit with that order goes red first",
+   "class_reason": "the scope-spans-frames order is one the unit file itself models (T_ExplainedScopeSpansFrames), but Take with the scope still open was not shown to happen in a frame; inside RimMandrake an unproved concern returns as polish (project-appendices.md)"
+  },
+  {
+   "name": "deepfire-binds-first-type-copy",
+   "class": "problem",
+   "reason": "wrong-result",
+   "evidence_status": "unverified",
+   "evidence_kind": "source-trace",
+   "open_check": "case",
+   "verified_how": "read HarmonyLibTypeByName (first AppDomain match) and its four callers; read the RHOSSAK A3 lesson in ResolveLiveType's comment (JawaBenchModSettingsFieldTools.cs 48-58); counted ModsConfig.FULL.LATEST.xml and ModsConfig.SHIP.RULED_2026-10-20.xml: each lists zetrith.prepatcher and mandrake.rm.luminouspigment",
+   "action": "measure",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs",
+    "lines": "364-372",
+    "symbol": "HarmonyLibTypeByName"
+   },
+   "quote": "foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())\n{\n    var t = asm.GetType(fullName, false);\n    if (t != null) return t;\n}",
+   "concrete_case": "On a list with Prepatcher, the lesson records that pre-patch originals stay earlier in GetAssemblies() order. If RimMandrakeLuminousPigment is twinned, deepfire/debug_workgiver instantiates the dead WorkGiver: its LuminousPigmentSettings and DeepfireDefOf statics are the dead copy's, TryGetComp<CompDeepfire> of the dead type finds no comp on a live thing, so hasJobConstruction reads false for every colonist and LuminousPigment/validation.py _paintable_ab records UNMEASURED; deepfire/force_apply_job builds a job from a null DefOf.",
+   "why": "The four work-giver lookups take the first AppDomain copy of a LuminousPigment type, the exact bind the project's own ResolveLiveType was written to stop.",
+   "needed_measurement": "on a FULL-list game, jawa/running_mods assembly=RimMandrakeLuminousPigment: matchCount above 1 makes the case; then call deepfire/debug_workgiver on a designated wall with a free colonist",
+   "class_reason": "the LuminousPigment north-star tier (luminouspigment_ns) carries no Prepatcher, so ordinary runs of its own script do not reach this; the FULL and SHIP lists do. Smallest fix if proved: call ResolveLiveType in HarmonyLibTypeByName (one function, and the misleading name can go with it); inside RimMandrake an unproved concern returns as polish"
+  },
+  {
+   "name": "invokeasync-without-token",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs"
+   },
+   "why": "26 of the unit's 32 InvokeAsync calls pass no cancellationToken (traps.md: always pass it); 13 of them (8 deepfire, comp_read/comp_set/thing_ambient_temp/static_call, world_map_mode) have no in-body check either.",
+   "needed_measurement": "read the SDK MainThread dispatcher: does a cancelled caller's queued body still run later on the main thread?",
+   "class_reason": "no case: whether an untokened call outlives its caller depends on SDK code not in this tree"
+  },
+  {
+   "name": "profiler-status-lags-expiry",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHealthProfiler.cs",
+    "lines": "122,170",
+    "symbol": "Report"
+   },
+   "why": "Report() prints Status 'running' after expiry until a hooked method is next called; the counts stay true (any call flips it to expired), but the word misleads a reader."
+  },
+  {
+   "name": "gate-hooks-fail-open-uncounted",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchGates.cs",
+    "lines": "213,225,242"
+   },
+   "why": "not handled: a throw inside a gate's Decide returns true from the catch, so the attempt runs uncounted, against the page's 'every attempt that reaches the gate is counted'."
+  },
+  {
+   "name": "deepfire-success-without-readback",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs",
+    "lines": "124-286"
+   },
+   "why": "add_coat/remove_coats report success:true with coatsBefore==coatsAfter on a refusal, and force_apply_job/designate/paint_building never read the effect back (design rule 2; the callers check it themselves)."
+  },
+  {
+   "name": "deepfire-tools-duplicate-generic",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchDeepfireTools.cs",
+    "symbol": "DeepfireGlowAt, DeepfireDebugWorkGiver"
+   },
+   "why": "deepfire/glow_at duplicates jawa/glow_at (plus VisualGlowAt) and deepfire/debug_workgiver duplicates the generic work-giver probe; both have live callers, so none is dead."
+  },
+  {
+   "name": "mapmode-stale-prefix-warning",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapModeTools.cs",
+    "lines": "60-62"
+   },
+   "why": "The header says build.py scans for jawa/ literals and a partial mention refuses a deploy; SKILL rule 9 records build.py reads only real [Tool] names since 2026-09-06."
+  },
+  {
+   "name": "trycelllocal-duplicates-trycell",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs",
+    "lines": "970-979"
+   },
+   "why": "TryParseCellLocal is a copy of JawaBenchSimTools.TryParseCell with a different error text; the next fix to one will miss the other."
+  },
+  {
+   "name": "pawn-flight-timeout-below-maintain",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlightTools.cs",
+    "lines": "335-338"
+   },
+   "why": "maintainTicks allows 60000 but timeoutSeconds caps at 300 and the window runs at Normal speed (~60 tps), so any maintainTicks above ~18000 always ends 'timeout'; callers use 200."
+  },
+  {
+   "name": "manhunter-preview-count-outside-push",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs",
+    "lines": "1018-1028"
+   },
+   "why": "GetAnimalsCount runs after Rand.PopState while the note says the preview did not perturb the RNG; whether it draws Rand was not read.",
+   "needed_measurement": "rimsage read_csharp_symbol AggressiveAnimalIncidentUtility.GetAnimalsCount"
+  },
+  {
+   "name": "wealth-recount-health-type-unread",
+   "class": "polish",
+   "evidence_status": "could_not_look",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs",
+    "lines": "576-577"
+   },
+   "why": "preStateRead needs totalHealth to be int; if 1.6 declares it float, 'before' is null on every call; the type was not read.",
+   "needed_measurement": "rimsage read_csharp_symbol WealthWatcher.totalHealth"
+  },
+  {
+   "name": "scene-run-empties-compiled-sample",
+   "class": "polish",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneTickCore.cs",
+    "lines": "186-187"
+   },
+   "why": "not handled: the SceneRun constructor sets c.Sample = null, so a Compiled reused for a second run has no tracks; JawaBenchHands compiles fresh, the two JawaBenchSceneTick call sites were not traced."
+  },
+  {
+   "name": "stale-tool-count-in-header",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchIncidentTools.cs"
+   },
+   "why": "JawaBenchIncidentTools.cs header: '198 tools already shipped' is a dated count."
+  },
+  {
+   "name": "flight-two-hops-for-end-rows",
+   "class": "pedantic",
+   "evidence_status": "verified",
+   "action": "batch",
+   "location": {
+    "file": "/Users/mandrake/dev/RimMandrake/src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlightTools.cs"
+   },
+   "why": "pawn_flight reads rowsAfter and flyingAtEnd in two main-thread hops where one would do."
+  }
+ ]
+}
