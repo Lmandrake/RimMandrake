@@ -18,12 +18,15 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   outside_no_build_edge  no cell within 10 of the map's edge is asked (RimWorld builds nothing there)
   beyond_edge_and_bays  a crew home at (5, 205) beside the walled bays finds a cell out on the open ground: the strip
                     between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)
+  caravan_installs_on_open_ground  the arriving caravan orders installation at the reachable grid cell
   nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_home_cell.py
 """
 import os
 import sys
 import tempfile
+from contextlib import contextmanager
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -55,6 +58,59 @@ class Fake(object):
                 rows.append({"x": x, "z": z, "from": frm, "canReachEdge": (x, z) in self.reach})
             return {"success": True, "cells": rows}
         raise AssertionError("an unexpected bridge call: " + tool)
+
+
+class CaravanArrival(Fake):
+    session = object()
+    anchor = (200, 200)
+
+    def __init__(self):
+        super().__init__(size=(492, 492), reach={(4, 205), (9, 209), (16, 298)})
+        self.tile = 1
+
+    @contextmanager
+    def component(self, name):
+        yield
+
+    def _guard(self):
+        return True
+
+    def bridge_call(self, tool, **args):
+        if tool == "jawa/map_info":
+            return dict(super().bridge_call(tool, **args), tile=self.tile)
+        if tool == "jawa/reach_edge":
+            return super().bridge_call(tool, **args)
+        self.calls.append((tool, args))
+        if tool == "jawa/list_things":
+            return {"things": [{"id": "CarriedLoom" if self.tile == 2 else "InstalledLoom"}]}
+        if tool == "jawa/list_pawns":
+            return {"pawns": [{"id": "Pawn249", "x": 5, "z": 205}]}
+        if tool == "jawa/set_current_map":
+            return {"loadedMaps": [{"tile": 1, "mapId": 1}]}
+        if tool == "jawa/spawn_pawn":
+            return {"pawns": [{"id": "Muffalo"}]}
+        if tool == "jawa/caravan_mass":
+            return {"over": True}
+        if tool == "jawa/wild_spawner_block":
+            return {"blocked": True}
+        if tool in ("jawa/destroy_bulk", "jawa/caravan_form_load", "jawa/safe_advance", "jawa/install_blueprint"):
+            return {"success": True}
+        raise AssertionError("an unexpected caravan call: " + tool)
+
+    def wait_ticks(self, ticks):
+        pass
+
+
+def caravan_install_cell(mod):
+    game = CaravanArrival()
+    machines = {"autoloom": {"wrecked": "RM_WM_Autoloom_Wrecked"}}
+    with patch.multiple(mod, _start=lambda *a: machines, _floor=lambda *a: None,
+                        _gen_map=lambda t, **kw: setattr(t, "tile", 2),
+                        _go_to_tile=lambda t, tile: setattr(t, "tile", tile),
+                        _build=lambda *a, **kw: "Loom", _colonist=lambda t, x, z, **kw: "Pawn%d" % x,
+                        _level=lambda *a: "Wrecked", _designate=lambda *a: None, _job=lambda *a: ""):
+        mod.scene_caravan_wreck_home(game)
+    return [(a["x"], a["z"]) for tool, a in game.calls if tool == "jawa/install_blueprint"]
 
 
 def checks(mod):
@@ -108,6 +164,9 @@ def checks(mod):
     got = near(t, (5, 205))
     out.append(("beyond_edge_and_bays", got == [(16, 298)], "got %s" % got[:3]))
 
+    placed = caravan_install_cell(mod)
+    out.append(("caravan_installs_on_open_ground", placed == [(16, 298)], "ordered %s" % placed))
+
     try:
         ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
         a = near(ti, (100, 100))
@@ -133,6 +192,9 @@ PLANTS = [
     ("the no-build edge is asked", " if lo_x <= x < hi_x and lo_z <= z < hi_z)", ")"),
     ("no grid beyond the ring", "    grid = {(x, z) for x in range(lo_x, hi_x, HOME_GRID_STEP)", "    grid = set() and {(x, z) for x in range(lo_x, hi_x, HOME_GRID_STEP)"),
     ("only the diagonal is asked", "for z in range(at[1] - reach, at[1] + reach + 1)\n", "for z in [at[1] + x - at[0]]\n"),
+    ("the caravan installs in its fixed bay",
+     "                for home_cell in _home_cells_near(t, at):",
+     "                for home_cell in ((x + 12, z),):"),
     ("an unanswered map_info still queries reach_edge",
      '    if not info.get("sizeX") or not info.get("sizeZ"):\n        return []\n', ''),
 ]
@@ -157,6 +219,8 @@ def main():
                 red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
+        if label == "the caravan installs in its fixed bay" and red != ["caravan_installs_on_open_ground"]:
+            red = []
         print("%s  plant %-40s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1
     print("selftest_wm_home_cell: %s" % ("FAIL" if bad else "PASS"))

@@ -14,6 +14,7 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   carried_own_site     _carried_forms asks list_things for MinifiedThing in the run's _site rect
   no_map_wide_carried  the chains of the scene that uninstall list no carried form map-wide
   installs_own_wreck   the ground-repair chain orders the install of its own carried wreck on a shared map
+  reinstalls_own_cell  the uninstall-during-repair chain orders its own carried power cell on a shared map
   race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
   both_at_stage        each repair is cancelled once, at its own stage, in the order the stages came
   scene_cancels_both   the repair scene itself sends the cancel orders at those stages
@@ -107,6 +108,34 @@ def ground_repair_install(mod):
     return [args['thing'] for tool, args in game.calls if tool == 'jawa/install_blueprint']
 
 
+class UninstallMap(SharedMap):
+    def _guard(self):
+        return self.component_name in ("start_uninstall_during_repair", "uninstall_cancels_and_gives_back")
+
+    def bridge_call(self, tool, **args):
+        if tool == "jawa/list_things" and args.get("defName") == "MinifiedThing":
+            self.calls.append((tool, args))
+            own = {"id": "OwnCell", "label": "Wrecked power cell"}
+            foreign = {"id": "OtherBayWreck", "label": "Wrecked smelter"}
+            return {"things": [own] if args.get("rect") == "170,70,60,60" else [foreign, own]}
+        if tool == "jawa/list_things" and args.get("defName") in ("Steel", "ComponentIndustrial"):
+            return {"things": [{"id": "ReturnedSteel", "stackCount": 30}] if args["defName"] == "Steel" else []}
+        return super().bridge_call(tool, **args)
+
+
+def uninstall_repair_install(mod):
+    game = UninstallMap()
+    machines = {"powercell": {"wrecked": "RM_WM_PowerCell_Wrecked"}}
+    with patch.multiple(mod, _start=lambda *a: machines, _finish_first=lambda *a: None,
+                        _build=lambda t, d, x, z: "Cell%d" % x, _items=lambda *a: None,
+                        _colonist=lambda *a: "Pawn", _give_repair=lambda *a: None,
+                        _designate=lambda *a: None, _level=lambda *a: "Wrecked",
+                        _proof=lambda *a: [{"delivered": "Steel:30"}],
+                        _repair_order=lambda *a: (True, True, "", None)):
+        mod.scene_uninstall_during_repair(game)
+    return [args["thing"] for tool, args in game.calls if tool == "jawa/install_blueprint"]
+
+
 class CancellationScene(Fake):
     session = object()
 
@@ -173,6 +202,9 @@ def checks(mod):
 
     installed = ground_repair_install(mod)
     out.append(("installs_own_wreck", installed == ['OwnWreck'], "ordered %s" % installed))
+
+    reinstalled = uninstall_repair_install(mod)
+    out.append(("reinstalls_own_cell", reinstalled == ["OwnCell"], "ordered %s" % reinstalled))
 
     # w1 gets its first steel at tick 3000; w2 works 500..900 and is done (Kludged, phase none) at 1000
     timeline = {"w1": [(3000, "delivering", "Steel:30", "Wrecked")],
@@ -248,6 +280,9 @@ PLANTS = [
     ("repair_needs_ground delegates to a map-wide lookup",
      '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
      '                mini = next((r_.get("id") for r_ in _counted_forms(t) if "Wrecked" in str(r_)), None)'),
+    ("uninstall_during_repair delegates to a map-wide lookup",
+     '                mini = (_carried_forms(t) or [{}])[0].get("id")',
+     '                mini = (_counted_forms(t) or [{}])[0].get("id")'),
     ("the scene watches its repairs sequentially",
      '            _cancel_at_stages(t, (("delivered", st["w"][1]), ("working", st["w"][2])), cancel)',
      '            _cancel_at_stages(t, (("delivered", st["w"][1]),), cancel)\n'
@@ -277,7 +312,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "validation_planted.py")
             planted = src.replace(old, new)
-            if label == "repair_needs_ground delegates to a map-wide lookup":
+            if label.endswith("delegates to a map-wide lookup"):
                 planted += ('\ndef _counted_forms(t):\n'
                             '    return t.bridge_call("jawa/list_things", defName="MinifiedThing")["things"]\n')
             open(p, "w", encoding="utf-8").write(planted)
@@ -286,6 +321,8 @@ def main():
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
         if label == "repair_needs_ground delegates to a map-wide lookup" and red != ["installs_own_wreck"]:
+            red = []
+        if label == "uninstall_during_repair delegates to a map-wide lookup" and red != ["reinstalls_own_cell"]:
             red = []
         if label == "the scene watches its repairs sequentially" and "scene_cancels_both" not in red:
             red = []
