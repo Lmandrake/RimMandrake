@@ -33,6 +33,7 @@ class Native:
         if tool=='rimworld/pause_game':self.paused=args['pause'];return dict(success=True)
         if tool=='rimbridge/get_bridge_status':return dict(success=True,state=dict(paused=self.paused))
         if tool=='rimworld/get_game_info':return dict(success=True,ticksGame=self.tick)
+        if tool=='jawa/running_mods':return dict(success=True,loaded=dict(pid=self.process['pid']),fixtureBuild=list(self.build),operation={'duration':self.counter})
         if tool=='rimworld/get_camera_state':return dict(success=True,fixtureCamera='raw-native-camera-reply')
         if tool=='jawa/set_current_map':
             assert args['mapId'] in (1,2);self.current=args['mapId'];return dict(success=True)
@@ -63,7 +64,7 @@ def harness(frame=None,gate='OPEN'):
         def look(repo,mod,kind,commit,model,runner,**kw):
             native.judges+=1;options=kw['look_options'];live=options['bridge']
             assert kw['provider'] in ('codex','gemini') and kind=='live_game' and live.bridge.session is session
-            evidence=F.J.gather_live_evidence(options['scene_contract'],live,native.build[0])
+            evidence=F.J.gather_live_evidence(options['scene_contract'],live,native.build[0]);native.looked=dict(evidence=evidence,options=options)
             # A synthetic REFUSE in a temporary fixture ledger tests transport
             # and official ledger linkage. It never claims a mod has passed.
             row=dict(look_id='OFFLINE-TRANSPORT-FIXTURE',kind='live_game',mod=mod,commit=commit,game=kw['game'],scene=kw['scene'],loaded_build=native.build[0],mod_list_hash=native.build[1],tick_start=evidence['tick_start'],tick_end=live.read_tick(),scope=['fixture_bar'],verdict='REFUSE',void=False)
@@ -309,10 +310,61 @@ def t_moved_capture_names_its_part():
     assert F.moved_parts(None,a)=='parts unread',F.moved_parts(None,a)
 
 
+def t_big_station_census_goes_to_a_file():
+    """Rehearsal 54 (Steve1, 2026-12-14): weather_plain's whole-bay station held 780 things (707 walls), and its look
+    packet inlined that census twice (before and now): 280,573 characters against the 120,000 size guard, so the look
+    could not be taken. home_routes_expedition's station held 2,220 things (407,834 characters in one read). The judge
+    now gets a bounded summary of each station and the full census as an evidence file named by its sha256."""
+    with harness() as h:
+        walls=[dict(id='Wall%d'%i,x=12+i%10,z=14+(i//10)%10,stackCount=1,hitPoints=300,spawned=True,rot=0,stuff='Steel',faction='PlayerColony') for i in range(2220)]
+        for w in walls:w['def']='Wall'
+        h.native.rows[1]=h.native.rows[1]+walls
+        guard=h.make();guard.capture('before',{'native':{'source':'fixture'}});guard.seal()
+        evidence=h.native.looked['evidence'];given={Path(f).name for f in h.native.looked['options']['evidence_files']}
+        F.J.bound_packet(dict(evidence=evidence),mod=MOD)   # raises CouldNotLook over the guard
+        size=len(json.dumps(evidence));assert size<20000,size
+        recorded=[r for r in guard.live.states['before']['state_reads'] if r['name']=='original_a']
+        stations=[r for r in evidence['state_reads'] if r['name'].split('.')[-1]=='original_a']+recorded;assert len(stations)==2,[r['name'] for r in evidence['state_reads']]
+        assert any(f['sha256']==recorded[0]['data']['things_sha256'] for f in guard.live.states['before']['census']),guard.live.states['before']['census']
+        for read in stations:
+            data=read['data'];assert data['thing_count']==2221 and data['def_counts']=={'FixtureA':1,'Wall':2220},data
+            assert data['subjects']=={'actor':'OriginalA1'} and data['missing']==[] and data['rect']==[12,14,10,10],data
+            name=data['things_file'];assert name.startswith('evidence/') and Path(name).name in given,(name,sorted(given))
+            path=next(Path(f) for f in h.native.looked['options']['evidence_files'] if Path(f).name==Path(name).name)
+            assert F.J.sha256_file(str(path))==data['things_sha256']
+            full=json.loads(path.read_text());assert len(full['things'])==2221 and full['subjects']==data['subjects'],len(full['things'])
+        assert 'things' not in stations[0]['data']
+    with harness() as h:
+        guard=h.make();guard.capture('before',{'native':{'source':'fixture'}})
+        Path(guard.live.states['before']['census'][0]['path']).write_text('{"things": []}\n')
+        try:guard.seal()
+        except F.LookFault as refusal:assert 'census' in str(refusal),refusal
+        else:raise AssertionError('a changed station census file was given to the judge')
+
+
+def t_identity_is_read_once_per_game_process():
+    """Rehearsal 54 (Steve1, 2026-12-14): weather_plain's read took 4,303 s, 82% of the run outside bridge calls.
+    LiveEvidence.identity() rebuilds the committed carrier and compares it with the deployed folder (about 3 minutes),
+    and every fingerprint and epoch asked it again. The loaded build cannot change inside one game process, so the
+    family live reads it once per process and reads it again when the process changes."""
+    with harness() as h:
+        asked=[]
+        def identity():asked.append(1);return h.native.build
+        with patch.object(F.J.LiveEvidence,'identity',side_effect=identity):
+            guard=h.make();guard.capture('before',{'native':{'source':'fixture'}});guard.seal()
+            assert len(asked)==1,len(asked)
+            h.native.process=dict(pid=124,start='offline-fixture-restarted')
+            try:guard.epoch()
+            except F.LookFault:pass
+            else:raise AssertionError('a restarted game kept the old epoch')
+            guard.live.identity();assert len(asked)==2,len(asked)
+            h.native.build=('reloaded-build','native-mod-list');guard.live.identity();assert len(asked)==3,len(asked)
+
+
 def main():
     try:
-        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part):test()
+        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=17');return 1
-    print('saved family look worst=0 transport faults limit=0 cases=17');return 0
+        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=19');return 1
+    print('saved family look worst=0 transport faults limit=0 cases=19');return 0
 if __name__=='__main__':raise SystemExit(main())

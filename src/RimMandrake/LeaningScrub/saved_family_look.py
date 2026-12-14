@@ -112,6 +112,7 @@ class SessionBridge:
 class FamilyLive(J.LiveEvidence):
     def __init__(self,*args,binding,**kwargs):
         super().__init__(*args,**kwargs);self.binding=binding;self.states={};self.state_files={};self.state=None;self.observations={};self.commands=[]
+        self.census_dir=None;self.census_files={}   # path -> sha256 of each full station census given to the judge as a file
     def call(self,tool,**args):
         answer=super().call(tool,**args)
         record=dict(tool=tool,args=copy.deepcopy(args),success=answer.get('success'))
@@ -162,8 +163,34 @@ class FamilyLive(J.LiveEvidence):
         if name=='map':return {n:self.census(n)['map'] for n in self.binding['states'][self.state]['stations']}
         if name=='observations':return copy.deepcopy(self.observations)
         if name=='settings':return self.settings()
-        if name in self.binding['stations']:return self.census(name)
+        if name in self.binding['stations']:return self.census_summary(name)
         raise LookFault('undeclared native state read: '+str(name))
+    def identity(self):
+        """The loaded published identity, read once per game process (pid and start). The full read rebuilds the committed
+        carrier and compares it with the deployed folder (about 3 minutes on Steve1), and one capture and seal asked it 11
+        times: weather_plain's read took 4,303 s in rehearsal 54 (2026-12-14). What a process loaded cannot change while
+        it runs, so a new process, a changed running-mods receipt (a live reload), or a process that changed during the
+        read, reads it again."""
+        import loaded_build as LB
+        def key():
+            receipt={k:v for k,v in self.call('jawa/running_mods',**LB.CALL).items() if k!='operation'}
+            return digest(dict(process=self.process(),receipt=receipt))
+        now=key();cached=getattr(self,'_identity_of',None)
+        if cached is not None and cached[0]==now:return copy.deepcopy(cached[1])
+        value=super().identity();need(key()==now,'game process or loaded mods changed while its identity was read')
+        self._identity_of=(now,copy.deepcopy(value));return value
+    def census_summary(self,name):
+        """The judge's read of one station: a bounded summary, and the full census as an evidence file named by its sha256.
+        A whole-bay station inlined twice (before and now) made a 280,573-character look packet against the 120,000 size
+        guard (weather_plain, 780 things; rehearsal 54, Steve1, 2026-12-14); one home_routes read alone was 407,834."""
+        full=self.census(name);need(self.census_dir,'station census folder unset')
+        data=(json.dumps(full,sort_keys=True,allow_nan=False)+'\n').encode('utf-8');sha=hashlib.sha256(data).hexdigest()
+        folder=Path(self.census_dir);folder.mkdir(parents=True,exist_ok=True);path=folder/('census_%s_%s.json'%(re.sub(r'[^A-Za-z0-9_-]','_',name),sha[:16]))
+        if not path.exists():path.write_bytes(data)
+        need(J.sha256_file(str(path))==sha,'station census file changed: '+str(path));self.census_files[str(path)]=sha
+        counts={}
+        for row in full['things']:counts[row['def']]=counts.get(row['def'],0)+1
+        return dict(map=full['map'],rect=full['rect'],subjects=full['subjects'],missing=full['missing'],thing_count=len(full['things']),def_counts=dict(sorted(counts.items())),things_file='evidence/'+path.name,things_sha256=sha)
     def scene_fingerprint(self):
         parts=dict(tick=self.read_tick(),process=self.process(),build=self.identity(),settings=self.settings(),stations={n:self.census(n) for n in self.binding['states'][self.state]['stations']})
         value=digest(parts);seen=getattr(self,'fingerprint_parts',{});seen[value]=parts
@@ -192,6 +219,7 @@ class FamilyLive(J.LiveEvidence):
         artifact=self.state_files[state];need(Path(artifact['path']).is_file() and J.sha256_file(artifact['path'])==artifact['sha256'],'earlier native state artifact changed/missing')
         need(digest(json.loads(Path(artifact['path']).read_text()))==digest(record),'retained native state changed in memory after capture')
         for file in record['files']:need(Path(file['path']).is_file() and J.sha256_file(file['path'])==file['sha256'],'earlier native trace/audio/raw file changed/missing')
+        for file in record.get('census',()):need(Path(file['path']).is_file() and J.sha256_file(file['path'])==file['sha256'],'earlier station census file changed/missing')
         for cap in record['captures']:need(Path(cap['path']).is_file() and J.sha256_file(cap['path'])==cap['sha256'],'earlier native capture changed/missing')
         return copy.deepcopy(record)
 
@@ -220,6 +248,7 @@ class FamilyLook:
         need(self.hand is not None and getattr(session,'_insession',False) is True,'original native Scene hand is not armed')
         g,_=J._held_game(game)
         self.live=FamilyLive(self.root,mod,g,self.binding['contract'],str(self.folder),SessionBridge(session),self.commit,scene=scene,binding=self.binding)
+        self.live.census_dir=str(self.folder/'census')
         self.live.generation=self.live.holder(g);self.process=self.live.process();self.identity=self.live.identity()
         self.current=None;self.sealed=None;self.closed=False
     def epoch(self):
@@ -245,13 +274,14 @@ class FamilyLook:
             parts=getattr(self.live,'fingerprint_parts',{})
             need(end_tick==tick and end==evidence['scene_fp_start'],'original scene moved during capture: tick %s->%s; moved: %s'%(tick,end_tick,moved_parts(parts.get(evidence['scene_fp_start']),parts.get(end))))
             caps=[dict(c,sha256=J.sha256_file(c['path'])) for c in evidence['captures']]
+            census=[dict(path=p,sha256=h) for p,h in self.live.census_files.items() if any(isinstance(r.get('data'),dict) and r['data'].get('things_sha256')==h for r in evidence['state_reads'])]
             copied=[]
             for index,file in enumerate(files):
                 source=Path(file).absolute()
                 rel,=J.copy_evidence_no_links([str(source)],[str(source.parent)],str(folder),subdir='native_files/'+str(index))
                 made=folder/rel;sha=J.sha256_file(str(made));name=state+'_'+str(index)+'_'+sha+'_'+re.sub(r'[^A-Za-z0-9._-]','_',source.name)
                 kept=folder/'native_files'/name;made.rename(kept);copied.append(str(kept.relative_to(folder)))
-            record=dict(build=self.identity[0],process=self.process,tick=tick,contract=contract,captures=caps,state_reads=evidence['state_reads'],files=[dict(path=str(folder/p),sha256=J.sha256_file(str(folder/p))) for p in copied],observations=copy.deepcopy(observations),settings=self.live.settings(),camera=self.live.call('rimworld/get_camera_state'),origin=self.origin,session=self.session_id,scene_fp=evidence['scene_fp_start'],commands=copy.deepcopy(self.live.commands))
+            record=dict(build=self.identity[0],process=self.process,tick=tick,contract=contract,captures=caps,state_reads=evidence['state_reads'],files=[dict(path=str(folder/p),sha256=J.sha256_file(str(folder/p))) for p in copied],census=census,observations=copy.deepcopy(observations),settings=self.live.settings(),camera=self.live.call('rimworld/get_camera_state'),origin=self.origin,session=self.session_id,scene_fp=evidence['scene_fp_start'],commands=copy.deepcopy(self.live.commands))
             self.epoch();(folder/'state.json').write_text(json.dumps(record,sort_keys=True,allow_nan=False)+'\n')
             self.live.state_files[state]=dict(path=str(folder/'state.json'),sha256=J.sha256_file(str(folder/'state.json')))
             self.live.states[state]=record;self.current=state;self.sealed=None
@@ -272,7 +302,7 @@ class FamilyLook:
             for artifact in record['captures']+record['files']:artifact['path']='evidence/'+Path(artifact['path']).name
         payload.write_text(json.dumps(dict(origin=self.origin,checks=self.binding['checks'],range_scene=self.binding['range_scene'],states=portable),sort_keys=True,allow_nan=False)+'\n')
         bounded=J.card_launch_runner(self.mod,'live_game',model,None,runner,game=self.live.game)
-        result=J.look(self.root,self.mod,'live_game',self.commit,model,bounded,game=self.live.game,scene=self.scene,provider=provider,look_options=dict(bridge=self.live,game_lock=self.live,scene_contract=contract,deployed_build=self.identity[0],mod_list_hash=self.identity[1],applicable=self.binding['contract']['bars'],evidence_files=[str(payload)]+[f['path'] for r in self.live.states.values() for f in r['files']],evidence_roots=[str(self.folder)]))
+        result=J.look(self.root,self.mod,'live_game',self.commit,model,bounded,game=self.live.game,scene=self.scene,provider=provider,look_options=dict(bridge=self.live,game_lock=self.live,scene_contract=contract,deployed_build=self.identity[0],mod_list_hash=self.identity[1],applicable=self.binding['contract']['bars'],evidence_files=list(dict.fromkeys([str(payload)]+[f['path'] for r in self.live.states.values() for f in r['files']]+list(self.live.census_files))),evidence_roots=[str(self.folder)]))
         self.epoch();need(self.live.scene_fingerprint()==current['scene_fp'],'original scene moved while the fresh judge decided')
         expected_kind='phase_observation' if self.phase_group is not None else 'live_game'
         need(J.valid_seal(result) and result.get('writer')=='JUDGE.'+str(result.get('look_id')) and result.get('kind')==expected_kind and result.get('commit')==self.commit and result.get('game')==self.live.game and result.get('scene')==self.scene and result.get('loaded_build')==self.identity[0] and result.get('mod_list_hash')==self.identity[1] and result.get('tick_start')==current['tick']==result.get('tick_end') and set(result.get('scope',[]))==set(self.binding['contract']['bars']) and not result.get('void'),'fresh original look has no matching official sealed verdict')

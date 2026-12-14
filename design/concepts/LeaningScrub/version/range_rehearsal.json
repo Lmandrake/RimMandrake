@@ -1,8 +1,8 @@
 {
   "state": "UNRUN",
-  "written": 1797257505.2158344,
+  "written": 1797264942.1566508,
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1",
-  "why": "HookBlocked: unsealed original remains blocked: SITE: range environment pins expired during the scene",
+  "why": "HookBlocked: unsealed original remains blocked: look packet is 280573 characters, over the size guard of 120000 (largest field: evidence)",
   "scenes": {
     "weather_plain": {
       "state": "UNRUN",

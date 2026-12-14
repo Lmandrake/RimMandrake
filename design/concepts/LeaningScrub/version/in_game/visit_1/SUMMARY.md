@@ -265,3 +265,14 @@ Rehearsal 51b still reading.
 - 05:56 r53 staging, alive.
 - 06:05 r53 staging, alive.
 - 06:22 r53 SITE: a healed twitcher armed resident downed at the first load; weather_plain read 43 min then 'pins expired during the scene'. Cause of the first [measured]: Game.cs runs DoSingleTick() after every load when PauseOnLoad is on, under shipped settings (the session hold is gone at load). Fix: range_live.guard_load_tick writes the range hold standalone before a load, reverts it after the settle. Live probe on Steve1 (r53 save): unguarded load scratched 30/48 vine residents, guarded load 0/48, none downed. Pin expiry now names the call gap and renewal age. Ended dead r53 session scn_23ba3b1cd713.
+- 06:35 Redeployed cd12be5026 (deployed paths identical at HEAD 3b724297ce), gen 3562; rehearsal 54 started.
+- 06:45 r54 staging (silent until scenes print, ~60 min).
+- 06:58 r54 still staging; fresh read of cd12be5026 closed (one test gap, repaired by the reader in 3b724297ce); lessons 74d43cfd36.
+- 07:08 r54 staging.
+- 07:18 r54 staging.
+- 07:29 r54 staging.
+- 07:39 r54 staging.
+- 07:49 r54 running.
+- 07:59 r54 staging (84 min).
+- 08:09 r54 reading scenes (range saved 07:00).
+- 08:25 r54 SITE (poisoned) in weather_plain: the look packet was 280,573 chars against the 120,000 guard (whole-bay station census 780 things inlined twice); read took 4,303 s because LiveEvidence.identity() (≈3 min payload compose) was asked 11 times per capture+seal. Fixes test-first: station census goes to an evidence file with a bounded summary; identity read once per (process, running-mods receipt). Vine load-tick guard not reached.
