@@ -1,0 +1,379 @@
+{
+  "subject": "VFEFactory_AutomatedMachiningBay",
+  "judge_model": "Gemini 4 Neon (High)",
+  "verdict": "KEEP",
+  "composition": "Mechanical join of thirteen immutable initial KEEPs and three focused-repair KEEPs. Every current source byte-matches its reviewed full packet image. No maker taste verdict supplied.",
+  "source_set_sha256": "a60bb89d7a066ee0abc048f09fe29c8cf442f494660ad0a66886cd5cd5a10c9a",
+  "initial_review": "judge.json",
+  "repair_review": "judge_repair.json",
+  "verdicts": [
+    {
+      "id": "P01",
+      "picture": "judge_packet/full/P01.png",
+      "facing": "south",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Corroded rusted steel deck and blue-teal industrial servo casings shattered into dead wreckage",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead. Vertical arms with left arm buckled/collapsed inward and cracked wedge head hanging at top-left, right arm ripped open exposing gears with snapped twin shafts and missing head at top-right, vented drive bases at bottom. Top output has green rails and upward green arrow; bottom/left/right inputs have rusted amber rails and inward amber arrows; central belt shredded and crossheads cracked. Clean alpha through all perimeter and port holes, no outline, matches Smelter Wrecked craftsmanship and 5x5 footprint scale.",
+      "source": "Wrecked_south.png",
+      "source_sha256": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P02",
+      "picture": "judge_packet/full/P02.png",
+      "facing": "north",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent permanent lower-technology repair clearly distinct from Pristine. Vertical arms with wedge heads bottom, steel piston rods in fitted clevises, heavy brass rams in bolted cast-iron frames, rear vented valve blocks top with ~35deg elliptical analogue gauges, and short copper pressure lines cleanly joining each valve block to its same-arm cylinder inlet. Bottom metal-roller output has green rails/downward green arrow; top/left/right inputs use stitched tan canvas belts with inward amber arrows. Mesh-guarded crossheads and clear dark central rail. Independently drawn (not rotated from south), clean alpha, no outline.",
+      "source": "Refurbished_north.png",
+      "source_sha256": "a508f90a6af24e25469194f524edd14d165db77421c6ddc8b646de3890bf5dbf",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P03",
+      "picture": "judge_packet/full/P03.png",
+      "facing": "east",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent permanent lower-technology repair matching P02/P08/P09. Horizontal top/bottom arms with wedge heads left, steel piston rods and fitted clevises, heavy brass rams in cast-iron frames, rear valve blocks right with ~35deg elliptical gauges, and short copper pipes cleanly joining each rear valve block to its same-arm cylinder inlet. Left green metal-roller output (arrow left); top/bottom/right stitched canvas inputs (inward amber arrows). Mesh-guarded crossheads and clear central rail. Independently drawn with consistent top-left lighting and downward bevels, clean alpha, no outline.",
+      "source": "Refurbished_east.png",
+      "source_sha256": "bbe3cad9fedcb0083f96d3d4ae1f0cb35a74327fe3a48450a8c52832123e664d",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P04",
+      "picture": "judge_packet/full/P04.png",
+      "facing": "north",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine style. Vertical arms with wedge heads bottom on twin steel shafts with bronze collars, enclosed blue-teal servo bodies, rear vented drive bases top with brushed-steel elliptical round caps. Bottom green metal-roller output (arrow down); top/left/right amber metal-roller inputs (inward arrows). Independently drawn (not rotated from P14), cold/unlit, clean alpha, no outline, crisp separation at 32 px/cell.",
+      "source": "Pristine_north.png",
+      "source_sha256": "8e24f5beb55dcbbc6706bed877d9ccc1b08de0cfd3aa49ea9f1b3351dd9c83fe",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P05",
+      "picture": "judge_packet/full/P05.png",
+      "facing": "east",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine and P04/P11/P14. Horizontal arms with wedge heads left on twin steel shafts with bronze collars, enclosed blue-teal servo housings, rear vented drive bases right with brushed-steel elliptical round caps. Left green metal-roller output (arrow left); top/bottom/right amber metal-roller inputs (inward arrows). Independently drawn with consistent top lighting and ~35deg camera perspective, cold/unlit, clean alpha, no outline.",
+      "source": "Pristine_east.png",
+      "source_sha256": "630ef1a2f506ca45e6ee8dd8beab82c59e3bbbfb20c78d2c4616fce8ba40c6ce",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P06",
+      "picture": "judge_packet/full/P06.png",
+      "facing": "south",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Obviously wrong, barely working temporary salvage matching Smelter Kludged. Left arm rebuilt with open grey salvage channel beams, rope lashings, yellow pneumatic cylinder fed by curved hose from bottom-left motor/valve block, driving shaft/clevis into top-left wedge head. Right arm retains battered blue-teal housing patched with bolted olive scrap plates, wire mesh, iron strap and rope, twin shafts with crude bolted replacement wedge head at top-right. Top green metal-roller output; bottom/left/right patched canvas inputs with inward amber arrows on their lips; cross-laced dark central belt usable. Clean alpha, no outline, cold/unlit.",
+      "source": "Kludged_south.png",
+      "source_sha256": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919",
+      "grade": "Kludged",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P07",
+      "picture": "repair_packet/full/P07.png",
+      "facing": "east",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "conditions_checked": {
+        "bottom_input_arrow_on_lip": {
+          "passed": true,
+          "observed": "One crisp upward-pointing bronze/amber triangular arrow plate sits directly on the bottom-centre input conveyor lip, immediately above the frayed stitched tan canvas mouth on the outer/bottom side of the frame, matching east arrow placement on P05/P03 and Kludged port placement on P15/P06."
+        },
+        "stray_inner_arrow_and_vented_hood_removed": {
+          "passed": true,
+          "observed": "The misplaced upward amber arrow plate and extra cracked vented shroud on the upper/inner side of the bottom yellow-cylinder salvage arm are completely removed, leaving clean rusted steel floor deck and the unbroken upper perforated grey salvage channel beam."
+        },
+        "two_real_central_crossheads_preserved": {
+          "passed": true,
+          "observed": "Both cracked vented central crossheads bridging the left and right ends of the central transfer track remain intact and properly positioned."
+        },
+        "bottom_yellow_cylinder_salvage_and_hose_preserved": {
+          "passed": true,
+          "observed": "Bottom salvage arm retains the open grey steel salvage channel beams, rope lashings, two rusted iron straps, yellow pneumatic cylinder, steel piston rod with bolted clevis connected to the left wedge tool head, and curved dark pressure hose cleanly connecting the rear right valve/motor block to the cylinder inlet."
+        },
+        "top_olive_patch_arm_and_central_belt_preserved": {
+          "passed": true,
+          "observed": "Top arm retains the battered blue-teal housing patched with bolted olive scrap plates, diamond wire mesh, iron strap, rope lashings, twin shafts with bronze collars and crude bolted replacement wedge head at left, and vented drive base with round cap at right; the dark X-laced central transfer belt and bolted timber rails are continuous and unobstructed."
+        }
+      },
+      "regressions_from_repair": [],
+      "notes": "Original C2 refusal is cleanly resolved with no edit regressions. Left-centre green metal-roller output and all three amber/canvas inward inputs (top, right, bottom) now agree in placement and palette with sealed Kludged siblings (P06, P12, P15) and east references (P03, P05). Fits 5x5 footprint inside 6x6 drawSize (768x768) with clean alpha, no outline, cold/unlit finish, and clear play-zoom readability at 32 px/cell.",
+      "source": "Kludged_east.png",
+      "source_sha256": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c",
+      "grade": "Kludged",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P08",
+      "picture": "judge_packet/full/P08.png",
+      "facing": "south",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent beautiful permanent lower-technology repair distinct from Pristine. Vertical arms with wedge heads top, steel shafts in fitted clevises, heavy brass pneumatic cylinders in cast-iron frames, rear vented valve blocks bottom with ~35deg elliptical brass-bezel analogue gauges, and short copper pressure lines cleanly connecting each valve block to its same-arm cylinder inlet. Top green metal-roller output (arrow up); bottom/left/right stitched canvas inputs (inward amber arrows). Mesh-guarded crossheads and clear dark central rail. Clean alpha, no outline, cold/unlit.",
+      "source": "Refurbished_south.png",
+      "source_sha256": "049676a4ed9eefe8c7a9f0fd2bf40d5cc366e886ea817da21c380f7f69bd44ef",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P09",
+      "picture": "judge_packet/full/P09.png",
+      "facing": "west",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent permanent lower-technology repair matching P02/P03/P08. Horizontal arms with wedge heads right, steel shafts in fitted clevises, heavy brass cylinders in cast-iron frames, rear valve blocks left with ~35deg elliptical gauges, and short copper pipes cleanly joining each rear valve block to its same-arm cylinder inlet. Right green metal-roller output (arrow right); top/bottom/left stitched canvas inputs (inward amber arrows). Independently drawn (gauge needles, shadows, and surface weathering are not mirrored from P03), clean alpha, no outline, cold/unlit.",
+      "source": "Refurbished_west.png",
+      "source_sha256": "58414c8a6c54c4670ccdd40fffbe02a6d949142d7f9a70d414f94e022f395fee",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P10",
+      "picture": "repair_packet/full/P10.png",
+      "facing": "east",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "conditions_checked": {
+        "top_input_rails_corroded_bronze_amber": {
+          "passed": true,
+          "observed": "Both vertical side rails of the top-centre input conveyor port are now corroded bronze/amber/tan metal matching the bottom-centre and right-centre input ports as well as sealed Wrecked siblings P01/P13; zero green paint remains on either top input rail."
+        },
+        "amber_down_arrow_and_broken_rollers_retained": {
+          "passed": true,
+          "observed": "The downward-pointing amber triangular arrow on the top-centre input lip and the shattered, bent metal rollers inside the top input port are fully retained."
+        },
+        "only_left_output_green": {
+          "passed": true,
+          "observed": "Only the left-centre output port retains weathered green side rails and the leftward green triangular arrow; top, right, and bottom inputs read unambiguously as corroded bronze/amber at both 128 px/cell and 32 px/cell."
+        },
+        "no_physical_wreck_repair": {
+          "passed": true,
+          "observed": "All wreckage is faithfully preserved: top arm ripped open with twin jagged snapped shafts and missing tool head at left, bottom arm buckled/collapsed with crooked cracked wedge head at bottom-left, shattered drive-base caps at right, shredded central belt, cracked crossheads, and rusted/holed perimeter deck."
+        }
+      },
+      "regressions_from_repair": [],
+      "notes": "Original C2 refusal is cleanly resolved with no edit regressions or unintended physical repairs. At 32 px/cell (repair_packet/scale/P10.png and overview32.png), the false second green cue is gone and only the left-centre output reads green, matching P01/P13 Wrecked craftsmanship, 5x5 footprint scale, clean alpha, no outline, and cold/unlit presentation.",
+      "source": "Wrecked_east.png",
+      "source_sha256": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841",
+      "grade": "Wrecked",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P11",
+      "picture": "judge_packet/full/P11.png",
+      "facing": "west",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine and P04/P05/P14. Horizontal arms with wedge heads right on twin steel shafts with bronze collars, blue-teal enclosed servo bodies, rear vented drive bases left with brushed-steel elliptical round caps. Right green metal-roller output (arrow right); top/bottom/left amber metal-roller inputs (inward arrows). Independently drawn (not rotated or mirrored from P05), cold/unlit, clean alpha, no outline.",
+      "source": "Pristine_west.png",
+      "source_sha256": "3cd500ecf13386cd54fb4da0dceb7d91dad70339d65ee025ef4a5e258784f4d0",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P12",
+      "picture": "judge_packet/full/P12.png",
+      "facing": "north",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Obviously wrong, barely working temporary salvage coherently turned 180deg from P06. Left arm keeps battered blue-teal housing patched with olive scrap plates, wire mesh, iron strap and rope, twin shafts with crude bolted wedge head at bottom-left. Right arm uses open grey salvage steel channel beams, rope lashings, yellow pneumatic cylinder fed by curved hose from top-right motor/valve block, driving shaft/clevis into bottom-right wedge head. Bottom green metal-roller output; top/left/right patched canvas inputs with inward amber arrows on their lips; stitched dark central belt usable. Independently drawn, clean alpha, no outline, cold/unlit.",
+      "source": "Kludged_north.png",
+      "source_sha256": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad",
+      "grade": "Kludged",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P13",
+      "picture": "judge_packet/full/P13.png",
+      "facing": "north",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Corroded rusted steel deck and blue-teal industrial servo casings shattered into dead wreckage",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead, coherently turned 180deg from P01. Left arm ripped open with twin jagged snapped shafts and missing head at bottom-left; right arm buckled/collapsed inward with cracked wedge head hanging crookedly at bottom-right; vented drive bases with shattered caps at top. Bottom output has green rails and downward green arrow; top/left/right inputs have rusted bronze/amber rails and inward amber arrows; shredded central belt and broken crossheads. Independently drawn, clean alpha, no outline, cold/unlit.",
+      "source": "Wrecked_north.png",
+      "source_sha256": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P14",
+      "picture": "judge_packet/full/P14.png",
+      "facing": "south",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine. Vertical arms with wedge heads top on twin steel shafts with bronze collars, enclosed blue-teal servo housings, rear vented drive bases bottom with brushed-steel elliptical round caps. Top green metal-roller output (arrow up); bottom/left/right amber metal-roller inputs (inward arrows). Clear dark central belt, cold/unlit, clean alpha, no outline, crisp at 32 px/cell.",
+      "source": "Pristine_south.png",
+      "source_sha256": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P15",
+      "picture": "judge_packet/full/P15.png",
+      "facing": "west",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Obviously wrong, barely working temporary salvage coherently turned 90deg clockwise from P06. Top arm rebuilt with grey salvage channel beams, rope lashings, yellow pneumatic cylinder fed cleanly by curved hose from top-left motor/valve block, driving shaft/clevis into top-right wedge head. Bottom arm retains blue-teal housing patched with olive scrap plates, wire mesh, iron strap and rope, twin shafts with crude bolted wedge head at bottom-right. Right green metal-roller output; top/bottom/left patched canvas inputs with all inward amber arrows properly seated on their conveyor lips; cross-laced central belt usable. Independently drawn, clean alpha, no outline, cold/unlit.",
+      "source": "Kludged_west.png",
+      "source_sha256": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6",
+      "grade": "Kludged",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P16",
+      "picture": "repair_packet/full/P16.png",
+      "facing": "west",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "conditions_checked": {
+        "top_input_rails_corroded_bronze_amber": {
+          "passed": true,
+          "observed": "Both vertical side rails of the top-centre input conveyor port are now corroded bronze/amber/tan metal matching the bottom-centre and left-centre input ports and sealed Wrecked siblings P01/P13; zero green paint remains on either top input rail."
+        },
+        "only_right_output_green": {
+          "passed": true,
+          "observed": "Only the right-centre output port retains weathered green side rails and the rightward green triangular arrow; top, left, and bottom inputs read cleanly as corroded bronze/amber at both 128 px/cell and 32 px/cell."
+        },
+        "damaged_rollers_and_wreckage_preserved": {
+          "passed": true,
+          "observed": "Top-centre downward amber arrow and jagged broken rollers are completely intact, along with all wreckage: top collapsed arm with hanging cracked wedge head at top-right, bottom ripped arm with twin jagged snapped shafts and missing head at bottom-right, shattered drive-base caps at left, shredded central belt, cracked crossheads, and rusted/holed deck."
+        }
+      },
+      "regressions_from_repair": [],
+      "notes": "Original C2 refusal is cleanly resolved with no edit regressions or physical repairs. At 32 px/cell (repair_packet/scale/P16.png and overview32.png), only the right-centre output reads green, restoring full four-facing coherence with sealed P01/P13 and repaired P10 while preserving clean alpha, 5x5 footprint scale, no outline, and cold/unlit Wrecked craftsmanship.",
+      "source": "Wrecked_west.png",
+      "source_sha256": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f",
+      "grade": "Wrecked",
+      "review_record": "judge_repair.json"
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "members": [
+        "P01",
+        "P10",
+        "P13",
+        "P16"
+      ],
+      "facings": {
+        "south": "P01",
+        "east": "P10",
+        "north": "P13",
+        "west": "P16"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Combined repaired P10 (east) and P16 (west) with sealed initial KEEPs P01 (south) and P13 (north); all four facings now agree on single green output vs three corroded bronze/amber inputs and arm damage layout."
+    },
+    "Kludged": {
+      "members": [
+        "P06",
+        "P07",
+        "P12",
+        "P15"
+      ],
+      "facings": {
+        "south": "P06",
+        "east": "P07",
+        "north": "P12",
+        "west": "P15"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Combined repaired P07 (east) with sealed initial KEEPs P06 (south), P12 (north), and P15 (west); all four facings now agree on port arrow placement, salvage arm-side assignment, and Kludged construction."
+    },
+    "Refurbished": {
+      "members": [
+        "P08",
+        "P03",
+        "P02",
+        "P09"
+      ],
+      "facings": {
+        "south": "P08",
+        "east": "P03",
+        "north": "P02",
+        "west": "P09"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Preserved from initial independent inspection without reinspection (all four sealed KEEPs unchanged)."
+    },
+    "Pristine": {
+      "members": [
+        "P14",
+        "P05",
+        "P04",
+        "P11"
+      ],
+      "facings": {
+        "south": "P14",
+        "east": "P05",
+        "north": "P04",
+        "west": "P11"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Preserved from initial independent inspection without reinspection (all four sealed KEEPs unchanged)."
+    }
+  },
+  "counts": {
+    "KEEP": 16,
+    "REDO": 0,
+    "UNSURE": 0
+  },
+  "final_overview": "repair_packet/overview32.png"
+}

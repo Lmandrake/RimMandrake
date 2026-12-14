@@ -1,0 +1,20 @@
+{
+  "P07": {
+    "grade": "Kludged",
+    "facing": "east",
+    "source": "Kludged_east.png",
+    "sha256": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c"
+  },
+  "P10": {
+    "grade": "Wrecked",
+    "facing": "east",
+    "source": "Wrecked_east.png",
+    "sha256": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841"
+  },
+  "P16": {
+    "grade": "Wrecked",
+    "facing": "west",
+    "source": "Wrecked_west.png",
+    "sha256": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f"
+  }
+}

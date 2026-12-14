@@ -1,0 +1,664 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "VFEFactory_AutomatedMachiningBay",
+  "images_actually_read": [
+    "judge_packet/overview32.png",
+    "judge_packet/full/P01.png",
+    "judge_packet/scale/P01.png",
+    "judge_packet/full/P02.png",
+    "judge_packet/scale/P02.png",
+    "judge_packet/full/P03.png",
+    "judge_packet/scale/P03.png",
+    "judge_packet/full/P04.png",
+    "judge_packet/scale/P04.png",
+    "judge_packet/full/P05.png",
+    "judge_packet/scale/P05.png",
+    "judge_packet/full/P06.png",
+    "judge_packet/scale/P06.png",
+    "judge_packet/full/P07.png",
+    "judge_packet/scale/P07.png",
+    "judge_packet/full/P08.png",
+    "judge_packet/scale/P08.png",
+    "judge_packet/full/P09.png",
+    "judge_packet/scale/P09.png",
+    "judge_packet/full/P10.png",
+    "judge_packet/scale/P10.png",
+    "judge_packet/full/P11.png",
+    "judge_packet/scale/P11.png",
+    "judge_packet/full/P12.png",
+    "judge_packet/scale/P12.png",
+    "judge_packet/full/P13.png",
+    "judge_packet/scale/P13.png",
+    "judge_packet/full/P14.png",
+    "judge_packet/scale/P14.png",
+    "judge_packet/full/P15.png",
+    "judge_packet/scale/P15.png",
+    "judge_packet/full/P16.png",
+    "judge_packet/scale/P16.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/CONTACT_SHEET.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_south.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_north.png",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_west.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_south.png"
+  ],
+  "verdicts": [
+    {
+      "id": "P01",
+      "picture": "judge_packet/full/P01.png",
+      "facing": "south",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Corroded rusted steel deck and blue-teal industrial servo casings shattered into dead wreckage",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead. Vertical arms with left arm buckled/collapsed inward and cracked wedge head hanging at top-left, right arm ripped open exposing gears with snapped twin shafts and missing head at top-right, vented drive bases at bottom. Top output has green rails and upward green arrow; bottom/left/right inputs have rusted amber rails and inward amber arrows; central belt shredded and crossheads cracked. Clean alpha through all perimeter and port holes, no outline, matches Smelter Wrecked craftsmanship and 5x5 footprint scale."
+    },
+    {
+      "id": "P02",
+      "picture": "judge_packet/full/P02.png",
+      "facing": "north",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent permanent lower-technology repair clearly distinct from Pristine. Vertical arms with wedge heads bottom, steel piston rods in fitted clevises, heavy brass rams in bolted cast-iron frames, rear vented valve blocks top with ~35deg elliptical analogue gauges, and short copper pressure lines cleanly joining each valve block to its same-arm cylinder inlet. Bottom metal-roller output has green rails/downward green arrow; top/left/right inputs use stitched tan canvas belts with inward amber arrows. Mesh-guarded crossheads and clear dark central rail. Independently drawn (not rotated from south), clean alpha, no outline."
+    },
+    {
+      "id": "P03",
+      "picture": "judge_packet/full/P03.png",
+      "facing": "east",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent permanent lower-technology repair matching P02/P08/P09. Horizontal top/bottom arms with wedge heads left, steel piston rods and fitted clevises, heavy brass rams in cast-iron frames, rear valve blocks right with ~35deg elliptical gauges, and short copper pipes cleanly joining each rear valve block to its same-arm cylinder inlet. Left green metal-roller output (arrow left); top/bottom/right stitched canvas inputs (inward amber arrows). Mesh-guarded crossheads and clear central rail. Independently drawn with consistent top-left lighting and downward bevels, clean alpha, no outline."
+    },
+    {
+      "id": "P04",
+      "picture": "judge_packet/full/P04.png",
+      "facing": "north",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine style. Vertical arms with wedge heads bottom on twin steel shafts with bronze collars, enclosed blue-teal servo bodies, rear vented drive bases top with brushed-steel elliptical round caps. Bottom green metal-roller output (arrow down); top/left/right amber metal-roller inputs (inward arrows). Independently drawn (not rotated from P14), cold/unlit, clean alpha, no outline, crisp separation at 32 px/cell."
+    },
+    {
+      "id": "P05",
+      "picture": "judge_packet/full/P05.png",
+      "facing": "east",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine and P04/P11/P14. Horizontal arms with wedge heads left on twin steel shafts with bronze collars, enclosed blue-teal servo housings, rear vented drive bases right with brushed-steel elliptical round caps. Left green metal-roller output (arrow left); top/bottom/right amber metal-roller inputs (inward arrows). Independently drawn with consistent top lighting and ~35deg camera perspective, cold/unlit, clean alpha, no outline."
+    },
+    {
+      "id": "P06",
+      "picture": "judge_packet/full/P06.png",
+      "facing": "south",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Obviously wrong, barely working temporary salvage matching Smelter Kludged. Left arm rebuilt with open grey salvage channel beams, rope lashings, yellow pneumatic cylinder fed by curved hose from bottom-left motor/valve block, driving shaft/clevis into top-left wedge head. Right arm retains battered blue-teal housing patched with bolted olive scrap plates, wire mesh, iron strap and rope, twin shafts with crude bolted replacement wedge head at top-right. Top green metal-roller output; bottom/left/right patched canvas inputs with inward amber arrows on their lips; cross-laced dark central belt usable. Clean alpha, no outline, cold/unlit."
+    },
+    {
+      "id": "P07",
+      "picture": "judge_packet/full/P07.png",
+      "facing": "east",
+      "assigned_grade": "Kludged",
+      "verdict": "REDO",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette.",
+      "seen": "On P07 (east), the bottom-centre input conveyor lip has no directional arrow plate; instead, the upward-pointing amber input arrow is detached and misplaced on the far (upper/inner) side of the bottom yellow-cylinder salvage arm inside an extra cracked vented shroud perched between the salvage arm and the central transfer belt. All other Kludged facings (P06, P12, P15) and all other east facings (P03, P05, P10, donor east) place the bottom input arrow directly on the bottom conveyor port lip.",
+      "redo_brief": "Redraw P07 (east Kludged) so the bottom-centre input conveyor carries its upward-pointing amber arrow plate directly on the bottom conveyor lip (matching P15/P06/P12 and east donor layout), and remove the misplaced arrow plate and extra crosshead-like shroud sitting on the upper side of the bottom yellow-cylinder salvage arm; keep the rest of the arm-side assignment, salvage hose linkage, and Kludged style.",
+      "notes": "Arm-side turning correspondence is correct (top olive-patched arm, bottom yellow-cylinder salvage arm with connected hose/shaft) and style/alpha/scale are strong, but the bottom input conveyor arrow is detached from the bottom port and misplaced on the inner edge of the bottom arm inside a stray vented hood, breaking facing agreement and port layout."
+    },
+    {
+      "id": "P08",
+      "picture": "judge_packet/full/P08.png",
+      "facing": "south",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent beautiful permanent lower-technology repair distinct from Pristine. Vertical arms with wedge heads top, steel shafts in fitted clevises, heavy brass pneumatic cylinders in cast-iron frames, rear vented valve blocks bottom with ~35deg elliptical brass-bezel analogue gauges, and short copper pressure lines cleanly connecting each valve block to its same-arm cylinder inlet. Top green metal-roller output (arrow up); bottom/left/right stitched canvas inputs (inward amber arrows). Mesh-guarded crossheads and clear dark central rail. Clean alpha, no outline, cold/unlit."
+    },
+    {
+      "id": "P09",
+      "picture": "judge_packet/full/P09.png",
+      "facing": "west",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Weathered cast-iron/bronze frames, heavy brass pneumatic cylinders, copper pressure lines, brass-bezel analogue gauges, stitched canvas input belts",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent permanent lower-technology repair matching P02/P03/P08. Horizontal arms with wedge heads right, steel shafts in fitted clevises, heavy brass cylinders in cast-iron frames, rear valve blocks left with ~35deg elliptical gauges, and short copper pipes cleanly joining each rear valve block to its same-arm cylinder inlet. Right green metal-roller output (arrow right); top/bottom/left stitched canvas inputs (inward amber arrows). Independently drawn (gauge needles, shadows, and surface weathering are not mirrored from P03), clean alpha, no outline, cold/unlit."
+    },
+    {
+      "id": "P10",
+      "picture": "judge_packet/full/P10.png",
+      "facing": "east",
+      "assigned_grade": "Wrecked",
+      "verdict": "REDO",
+      "material_technology": "Corroded rusted steel deck and blue-teal industrial servo casings shattered into dead wreckage",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette.",
+      "seen": "On P10 (east), both side rails of the top-centre input conveyor port are painted bright moss-green identical to the left-centre green output port rails (despite the amber downward input arrow). At both full resolution and 32 px/cell play zoom, P10 visually reads as having two green output ports (left and top), contradicting the single-green-output / three-amber-input palette of P01 (south), P13 (north), donor east, and all repaired east facings.",
+      "redo_brief": "Repaint both side rails of the top-centre input conveyor port on P10 (east Wrecked) from green to corroded bronze/amber metal matching the bottom and right input ports, leaving only the left-centre output port with green rails; preserve the arm damage assignment (top missing head, bottom collapsed/hanging head) and independent east perspective.",
+      "notes": "Arm damage turning correspondence (top missing head, bottom collapsed with crooked head), wrecked craftsmanship, independent east perspective, and clean alpha are all strong, but green output-port paint leaked onto both rails of the top-centre input port, creating a false second green output cue even at 32 px/cell."
+    },
+    {
+      "id": "P11",
+      "picture": "judge_packet/full/P11.png",
+      "facing": "west",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine and P04/P05/P14. Horizontal arms with wedge heads right on twin steel shafts with bronze collars, blue-teal enclosed servo bodies, rear vented drive bases left with brushed-steel elliptical round caps. Right green metal-roller output (arrow right); top/bottom/left amber metal-roller inputs (inward arrows). Independently drawn (not rotated or mirrored from P05), cold/unlit, clean alpha, no outline."
+    },
+    {
+      "id": "P12",
+      "picture": "judge_packet/full/P12.png",
+      "facing": "north",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Obviously wrong, barely working temporary salvage coherently turned 180deg from P06. Left arm keeps battered blue-teal housing patched with olive scrap plates, wire mesh, iron strap and rope, twin shafts with crude bolted wedge head at bottom-left. Right arm uses open grey salvage steel channel beams, rope lashings, yellow pneumatic cylinder fed by curved hose from top-right motor/valve block, driving shaft/clevis into bottom-right wedge head. Bottom green metal-roller output; top/left/right patched canvas inputs with inward amber arrows on their lips; stitched dark central belt usable. Independently drawn, clean alpha, no outline, cold/unlit."
+    },
+    {
+      "id": "P13",
+      "picture": "judge_packet/full/P13.png",
+      "facing": "north",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Corroded rusted steel deck and blue-teal industrial servo casings shattered into dead wreckage",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead, coherently turned 180deg from P01. Left arm ripped open with twin jagged snapped shafts and missing head at bottom-left; right arm buckled/collapsed inward with cracked wedge head hanging crookedly at bottom-right; vented drive bases with shattered caps at top. Bottom output has green rails and downward green arrow; top/left/right inputs have rusted bronze/amber rails and inward amber arrows; shredded central belt and broken crossheads. Independently drawn, clean alpha, no outline, cold/unlit."
+    },
+    {
+      "id": "P14",
+      "picture": "judge_packet/full/P14.png",
+      "facing": "south",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel, blue-teal enclosed servo housings, bronze shaft collars, metal roller conveyors",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Completely new high-craft painterly redraw matching AutomatedSmelter Pristine. Vertical arms with wedge heads top on twin steel shafts with bronze collars, enclosed blue-teal servo housings, rear vented drive bases bottom with brushed-steel elliptical round caps. Top green metal-roller output (arrow up); bottom/left/right amber metal-roller inputs (inward arrows). Clear dark central belt, cold/unlit, clean alpha, no outline, crisp at 32 px/cell."
+    },
+    {
+      "id": "P15",
+      "picture": "judge_packet/full/P15.png",
+      "facing": "west",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted holed wreck patched with open grey salvage steel channel, mismatched yellow pneumatic cylinder, olive scrap plates, wire mesh, rope lashings, frayed stitched canvas",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Obviously wrong, barely working temporary salvage coherently turned 90deg clockwise from P06. Top arm rebuilt with grey salvage channel beams, rope lashings, yellow pneumatic cylinder fed cleanly by curved hose from top-left motor/valve block, driving shaft/clevis into top-right wedge head. Bottom arm retains blue-teal housing patched with olive scrap plates, wire mesh, iron strap and rope, twin shafts with crude bolted wedge head at bottom-right. Right green metal-roller output; top/bottom/left patched canvas inputs with all inward amber arrows properly seated on their conveyor lips; cross-laced central belt usable. Independently drawn, clean alpha, no outline, cold/unlit."
+    },
+    {
+      "id": "P16",
+      "picture": "judge_packet/full/P16.png",
+      "facing": "west",
+      "assigned_grade": "Wrecked",
+      "verdict": "REDO",
+      "material_technology": "Corroded rusted steel deck and blue-teal industrial servo casings shattered into dead wreckage",
+      "reads_at_32": true,
+      "cold": true,
+      "violated": "C2",
+      "quote": "Facings agree on size, proportions and palette.",
+      "seen": "On P16 (west), the top-centre input conveyor port carries bright moss-green paint down its entire right side rail and along the outer half of its left side rail (matching the green output rails on the right-centre output port), despite having an amber downward input arrow. At both full resolution and 32 px/cell, the green rails on the top input port visually suggest a second green output port, contradicting P01 (south), P13 (north), donor west, and all repaired west facings.",
+      "redo_brief": "Repaint both side rails of the top-centre input conveyor port on P16 (west Wrecked) from green to corroded bronze/amber metal matching the bottom and left input ports, leaving only the right-centre output port with green rails; preserve the arm damage assignment (top collapsed/hanging head, bottom missing head) and independent west perspective.",
+      "notes": "Arm damage turning correspondence (top collapsed with crooked head, bottom missing head), wrecked craftsmanship, independent west perspective, and clean alpha are all strong, but green output-port paint leaked onto the top-centre input port rails, breaking port color-coding across facings."
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "members": ["P01", "P10", "P13", "P16"],
+      "facings": {
+        "south": "P01",
+        "east": "P10",
+        "north": "P13",
+        "west": "P16"
+      },
+      "one_machine": true,
+      "turning_coherent": false,
+      "faults": [
+        "P10 (east): top-centre input conveyor rails are painted green like the left-centre output port, creating a false second green output cue.",
+        "P16 (west): top-centre input conveyor rails carry green output paint (full right rail, outer left rail), creating a false second green output cue alongside the right-centre output port."
+      ]
+    },
+    "Kludged": {
+      "members": ["P06", "P07", "P12", "P15"],
+      "facings": {
+        "south": "P06",
+        "east": "P07",
+        "north": "P12",
+        "west": "P15"
+      },
+      "one_machine": true,
+      "turning_coherent": false,
+      "faults": [
+        "P07 (east): bottom-centre input conveyor lip lacks its upward amber arrow plate; instead, the upward amber arrow is misplaced on the opposite (upper/inner) side of the bottom yellow-cylinder salvage arm inside an extra cracked vented shroud."
+      ]
+    },
+    "Refurbished": {
+      "members": ["P08", "P03", "P02", "P09"],
+      "facings": {
+        "south": "P08",
+        "east": "P03",
+        "north": "P02",
+        "west": "P09"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": []
+    },
+    "Pristine": {
+      "members": ["P14", "P05", "P04", "P11"],
+      "facings": {
+        "south": "P14",
+        "east": "P05",
+        "north": "P04",
+        "west": "P11"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": []
+    }
+  },
+  "proposals": [
+    "Nonblocking polish note: on P13 (north Wrecked), removing the tiny 3px greenish patina fleck on the very top edge of the top-centre input port's right bronze rail would make the top input port 100% pure amber/rust, though it already reads cleanly as bronze/amber at 32 px/cell."
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "judge_packet/overview32.png",
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B5",
+        "evidence": [
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "judge_packet/scale/P01.png",
+          "judge_packet/scale/P02.png",
+          "judge_packet/scale/P03.png",
+          "judge_packet/scale/P04.png",
+          "judge_packet/scale/P05.png",
+          "judge_packet/scale/P06.png",
+          "judge_packet/scale/P07.png",
+          "judge_packet/scale/P08.png",
+          "judge_packet/scale/P09.png",
+          "judge_packet/scale/P10.png",
+          "judge_packet/scale/P11.png",
+          "judge_packet/scale/P12.png",
+          "judge_packet/scale/P13.png",
+          "judge_packet/scale/P14.png",
+          "judge_packet/scale/P15.png",
+          "judge_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "judge_packet/full/P01.png",
+          "judge_packet/full/P02.png",
+          "judge_packet/full/P03.png",
+          "judge_packet/full/P04.png",
+          "judge_packet/full/P05.png",
+          "judge_packet/full/P06.png",
+          "judge_packet/full/P07.png",
+          "judge_packet/full/P08.png",
+          "judge_packet/full/P09.png",
+          "judge_packet/full/P10.png",
+          "judge_packet/full/P11.png",
+          "judge_packet/full/P12.png",
+          "judge_packet/full/P13.png",
+          "judge_packet/full/P14.png",
+          "judge_packet/full/P15.png",
+          "judge_packet/full/P16.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P07.png",
+          "judge_packet/scale/P07.png"
+        ],
+        "observed": "On P07 (east Kludged), the bottom-centre input conveyor lip has no amber directional arrow plate; instead, the upward-pointing amber arrow plate is misplaced on the opposite (upper/inner) side of the bottom yellow-cylinder salvage arm inside a stray cracked vented shroud perched below the central transfer belt.",
+        "would_pass": "The bottom-centre input conveyor lip directly carries the upward-pointing amber arrow plate (matching P15, P06, P12, P03, P05, and donor east), with no duplicate arrow plate or stray vented crosshead shroud on the upper side of the bottom salvage arm.",
+        "smallest_fix": {
+          "what": "Edit or regenerate P07 (east Kludged) to place the upward amber input arrow plate directly on the bottom-centre conveyor port lip and remove the misplaced arrow/shroud perched on top of the bottom yellow-cylinder salvage arm.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Facings of a multi-port factory machine must agree on port indicator placement and geometry so the building reads as one coherent machine when rotated; P15 (west Kludged) proves this exact Kludged design is cleanly drawable.",
+        "new_since": "changed:judge_packet/full/P07.png"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P10.png",
+          "judge_packet/scale/P10.png"
+        ],
+        "observed": "On P10 (east Wrecked), both vertical side rails of the top-centre input conveyor port are painted bright moss-green identical to the left-centre green output port rails, making the sprite read as having two green output ports at both full size and 32 px/cell.",
+        "would_pass": "Only the left-centre output port has green rails and a green arrow; the top-centre input port has corroded bronze/amber rails matching the bottom and right input ports and consistent with P01 (south) and P13 (north).",
+        "smallest_fix": {
+          "what": "Repaint both side rails of the top-centre input conveyor port on P10 (east Wrecked) from green to corroded bronze/amber metal matching the bottom and right input ports.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Port color-coding (one green output vs three amber/bronze inputs) is a core gameplay and cross-facing consistency cue, and P01/P13 demonstrate clean single-output coloring in the same Wrecked style.",
+        "new_since": "changed:judge_packet/full/P10.png"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "judge_packet/full/P16.png",
+          "judge_packet/scale/P16.png"
+        ],
+        "observed": "On P16 (west Wrecked), the top-centre input conveyor port carries bright moss-green paint along its full right rail and the outer half of its left rail (matching the right-centre green output port), making the sprite read as having two green-railed output ports at both full size and 32 px/cell.",
+        "would_pass": "Only the right-centre output port has green rails and a green arrow; the top-centre input port has corroded bronze/amber rails matching the bottom and left input ports and consistent with P01 (south) and P13 (north).",
+        "smallest_fix": {
+          "what": "Repaint both side rails of the top-centre input conveyor port on P16 (west Wrecked) from green to corroded bronze/amber metal matching the bottom and left input ports.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Port color-coding (one green output vs three amber/bronze inputs) must remain consistent across all four facings so players can read output orientation at play zoom, and P01/P13 show this is directly attainable.",
+        "new_since": "changed:judge_packet/full/P16.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "P01": {
+    "grade": "Wrecked",
+    "facing": "south",
+    "source": "Wrecked_south.png",
+    "sha256": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff"
+  },
+  "P02": {
+    "grade": "Refurbished",
+    "facing": "north",
+    "source": "Refurbished_north.png",
+    "sha256": "a508f90a6af24e25469194f524edd14d165db77421c6ddc8b646de3890bf5dbf"
+  },
+  "P03": {
+    "grade": "Refurbished",
+    "facing": "east",
+    "source": "Refurbished_east.png",
+    "sha256": "bbe3cad9fedcb0083f96d3d4ae1f0cb35a74327fe3a48450a8c52832123e664d"
+  },
+  "P04": {
+    "grade": "Pristine",
+    "facing": "north",
+    "source": "Pristine_north.png",
+    "sha256": "8e24f5beb55dcbbc6706bed877d9ccc1b08de0cfd3aa49ea9f1b3351dd9c83fe"
+  },
+  "P05": {
+    "grade": "Pristine",
+    "facing": "east",
+    "source": "Pristine_east.png",
+    "sha256": "630ef1a2f506ca45e6ee8dd8beab82c59e3bbbfb20c78d2c4616fce8ba40c6ce"
+  },
+  "P06": {
+    "grade": "Kludged",
+    "facing": "south",
+    "source": "Kludged_south.png",
+    "sha256": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919"
+  },
+  "P07": {
+    "grade": "Kludged",
+    "facing": "east",
+    "source": "Kludged_east.png",
+    "sha256": "ead16f4d66342bcdf83e14798b2bc2778a2535530a164c131b6a3ff724972c81"
+  },
+  "P08": {
+    "grade": "Refurbished",
+    "facing": "south",
+    "source": "Refurbished_south.png",
+    "sha256": "049676a4ed9eefe8c7a9f0fd2bf40d5cc366e886ea817da21c380f7f69bd44ef"
+  },
+  "P09": {
+    "grade": "Refurbished",
+    "facing": "west",
+    "source": "Refurbished_west.png",
+    "sha256": "58414c8a6c54c4670ccdd40fffbe02a6d949142d7f9a70d414f94e022f395fee"
+  },
+  "P10": {
+    "grade": "Wrecked",
+    "facing": "east",
+    "source": "Wrecked_east.png",
+    "sha256": "dadbcfbf8bf669a95a24793eac4e9efa98d874933d147fdbbcd227e9c4a17c6e"
+  },
+  "P11": {
+    "grade": "Pristine",
+    "facing": "west",
+    "source": "Pristine_west.png",
+    "sha256": "3cd500ecf13386cd54fb4da0dceb7d91dad70339d65ee025ef4a5e258784f4d0"
+  },
+  "P12": {
+    "grade": "Kludged",
+    "facing": "north",
+    "source": "Kludged_north.png",
+    "sha256": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad"
+  },
+  "P13": {
+    "grade": "Wrecked",
+    "facing": "north",
+    "source": "Wrecked_north.png",
+    "sha256": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372"
+  },
+  "P14": {
+    "grade": "Pristine",
+    "facing": "south",
+    "source": "Pristine_south.png",
+    "sha256": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e"
+  },
+  "P15": {
+    "grade": "Kludged",
+    "facing": "west",
+    "source": "Kludged_west.png",
+    "sha256": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6"
+  },
+  "P16": {
+    "grade": "Wrecked",
+    "facing": "west",
+    "source": "Wrecked_west.png",
+    "sha256": "fc45b07c0e42df3213fcc3a6c8afd6bc397c54c4b5d21754cb17ac4b043cc094"
+  }
+}

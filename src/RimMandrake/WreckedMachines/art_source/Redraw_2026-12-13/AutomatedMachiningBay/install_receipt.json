@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_final.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedMachiningBayRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_south.png",
+      "sha": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_east.png",
+      "sha": "630ef1a2f506ca45e6ee8dd8beab82c59e3bbbfb20c78d2c4616fce8ba40c6ce",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_north.png",
+      "sha": "8e24f5beb55dcbbc6706bed877d9ccc1b08de0cfd3aa49ea9f1b3351dd9c83fe",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_west.png",
+      "sha": "3cd500ecf13386cd54fb4da0dceb7d91dad70339d65ee025ef4a5e258784f4d0",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_south.png",
+      "sha": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_east.png",
+      "sha": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_north.png",
+      "sha": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_west.png",
+      "sha": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_south.png",
+      "sha": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_east.png",
+      "sha": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_north.png",
+      "sha": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_west.png",
+      "sha": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_south.png",
+      "sha": "049676a4ed9eefe8c7a9f0fd2bf40d5cc366e886ea817da21c380f7f69bd44ef",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_east.png",
+      "sha": "bbe3cad9fedcb0083f96d3d4ae1f0cb35a74327fe3a48450a8c52832123e664d",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_north.png",
+      "sha": "a508f90a6af24e25469194f524edd14d165db77421c6ddc8b646de3890bf5dbf",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_west.png",
+      "sha": "58414c8a6c54c4670ccdd40fffbe02a6d949142d7f9a70d414f94e022f395fee",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_west.png"
+    }
+  ]
+}

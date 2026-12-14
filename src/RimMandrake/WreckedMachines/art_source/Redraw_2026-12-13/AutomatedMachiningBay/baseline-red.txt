@@ -1,0 +1,4 @@
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_south.png
+ERROR no such candidate: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_south.png
+
+EXIT 2

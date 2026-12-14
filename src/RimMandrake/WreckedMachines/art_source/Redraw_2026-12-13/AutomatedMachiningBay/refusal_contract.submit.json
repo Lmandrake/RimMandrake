@@ -1,0 +1,35 @@
+{
+ "advisory": false,
+ "alarms": [
+  {
+   "detail": {
+    "clauses": {
+     "C2": 3,
+     "C3a": 1,
+     "E4": 1
+    },
+    "repair_due": [
+     "C2"
+    ]
+   },
+   "family": "art_judge_brief",
+   "first_at": "2026-12-14T00:44:04Z",
+   "id": "REFUSAL_NOTHING_COULD_EVER_PASS",
+   "last_at": "2026-12-14T00:44:04Z",
+   "open": true,
+   "subject": "item:RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+   "told_at": "2026-12-14T00:44:04Z",
+   "trips": 1,
+   "why": "4 refused verdicts (limit 4); clause C2 refused 3 times: criteria repair due"
+  }
+ ],
+ "cached": [],
+ "calibration": "CALIBRATED",
+ "counted": true,
+ "errors": [],
+ "may_judge": false,
+ "ok": true,
+ "repair_due": [
+  "C2"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "subject": "VFEFactory_AutomatedMachiningBay",
+  "sources": 16,
+  "canvas": [
+    768,
+    768
+  ],
+  "drawSize": [
+    6,
+    6
+  ],
+  "pixels_per_cell": 128,
+  "sprite_validator_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "judge_counts": {
+    "KEEP": 16,
+    "REDO": 0,
+    "UNSURE": 0
+  },
+  "all_groups_one_machine_and_turning_coherent": true,
+  "every_source_byte_matches_reviewed_packet": true,
+  "sealed_initial_keeps_unchanged": 13,
+  "repaired_keeps": 3,
+  "outside_output_count": 50,
+  "raw_output_count": 26,
+  "source_set_sha256": "a60bb89d7a066ee0abc048f09fe29c8cf442f494660ad0a66886cd5cd5a10c9a",
+  "blocking_art_defects": [],
+  "parent_owned_remaining": [
+    "art install",
+    "Def/patch wiring",
+    "publish",
+    "live rotation-grid evidence",
+    "previously reported whole-ticket aggregate C2 alarm inspection"
+  ]
+}

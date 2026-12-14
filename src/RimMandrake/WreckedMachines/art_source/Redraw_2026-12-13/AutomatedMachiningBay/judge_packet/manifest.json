@@ -1,0 +1,110 @@
+{
+  "subject": "VFEFactory_AutomatedMachiningBay",
+  "drawSize": [
+    6,
+    6
+  ],
+  "footprint": [
+    5,
+    5
+  ],
+  "canon": "No applicable Star Wars canon entry",
+  "pictures": [
+    {
+      "id": "P01",
+      "facing": "south",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P01.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P01.png"
+    },
+    {
+      "id": "P02",
+      "facing": "north",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P02.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P02.png"
+    },
+    {
+      "id": "P03",
+      "facing": "east",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P03.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P03.png"
+    },
+    {
+      "id": "P04",
+      "facing": "north",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P04.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P04.png"
+    },
+    {
+      "id": "P05",
+      "facing": "east",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P05.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P05.png"
+    },
+    {
+      "id": "P06",
+      "facing": "south",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P06.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P06.png"
+    },
+    {
+      "id": "P07",
+      "facing": "east",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P07.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P07.png"
+    },
+    {
+      "id": "P08",
+      "facing": "south",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P08.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P08.png"
+    },
+    {
+      "id": "P09",
+      "facing": "west",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P09.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P09.png"
+    },
+    {
+      "id": "P10",
+      "facing": "east",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P10.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P10.png"
+    },
+    {
+      "id": "P11",
+      "facing": "west",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P11.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P11.png"
+    },
+    {
+      "id": "P12",
+      "facing": "north",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P12.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P12.png"
+    },
+    {
+      "id": "P13",
+      "facing": "north",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P13.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P13.png"
+    },
+    {
+      "id": "P14",
+      "facing": "south",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P14.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P14.png"
+    },
+    {
+      "id": "P15",
+      "facing": "west",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P15.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P15.png"
+    },
+    {
+      "id": "P16",
+      "facing": "west",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P16.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/scale/P16.png"
+    }
+  ]
+}

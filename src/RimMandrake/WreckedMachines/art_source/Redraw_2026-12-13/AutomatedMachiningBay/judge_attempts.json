@@ -1,0 +1,12 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "transport": "direct PTY agy with continuous polling",
+      "report": "judge.json",
+      "transcript": "judge.transcript.txt"
+    }
+  ],
+  "status": "completed"
+}

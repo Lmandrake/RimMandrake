@@ -1,0 +1,5 @@
+Command: python3 src/RimMandrake/Utils/artpipe/artpipe_state.py find AutomatedMachiningBay
+searched 35349 entries under /mnt/d/ClaudeWork/rimmandrake/artpipe + legacy /mnt/d/Luke/dev/RimMandrake/infrastructure/artpipe
+AutomatedMachiningBay: resolves to AutomatedMachiningBay — 0 bound, 0 name-matched; canon none
+automatedmachiningbay: 0 raw text hits
+Checked before generation; parent also records remaining_regeneration_search.txt.

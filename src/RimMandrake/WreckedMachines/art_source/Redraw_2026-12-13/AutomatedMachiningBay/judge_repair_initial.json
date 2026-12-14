@@ -1,0 +1,318 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "VFEFactory_AutomatedMachiningBay",
+  "images_actually_read": [
+    "repair_packet/overview32.png",
+    "repair_packet/full/P07.png",
+    "repair_packet/scale/P07.png",
+    "repair_packet/full/P10.png",
+    "repair_packet/scale/P10.png",
+    "repair_packet/full/P16.png",
+    "repair_packet/scale/P16.png",
+    "judge_packet/full/P07.png",
+    "judge_packet/full/P10.png",
+    "judge_packet/full/P16.png",
+    "judge_packet/full/P01.png",
+    "judge_packet/full/P13.png",
+    "judge_packet/full/P06.png",
+    "judge_packet/full/P15.png",
+    "judge_packet/full/P05.png",
+    "judge_packet/full/P03.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_south.png"
+  ],
+  "verdicts": [
+    {
+      "id": "P07",
+      "picture": "repair_packet/full/P07.png",
+      "facing": "east",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "conditions_checked": {
+        "bottom_input_arrow_on_lip": {
+          "passed": true,
+          "observed": "One crisp upward-pointing bronze/amber triangular arrow plate sits directly on the bottom-centre input conveyor lip, immediately above the frayed stitched tan canvas mouth on the outer/bottom side of the frame, matching east arrow placement on P05/P03 and Kludged port placement on P15/P06."
+        },
+        "stray_inner_arrow_and_vented_hood_removed": {
+          "passed": true,
+          "observed": "The misplaced upward amber arrow plate and extra cracked vented shroud on the upper/inner side of the bottom yellow-cylinder salvage arm are completely removed, leaving clean rusted steel floor deck and the unbroken upper perforated grey salvage channel beam."
+        },
+        "two_real_central_crossheads_preserved": {
+          "passed": true,
+          "observed": "Both cracked vented central crossheads bridging the left and right ends of the central transfer track remain intact and properly positioned."
+        },
+        "bottom_yellow_cylinder_salvage_and_hose_preserved": {
+          "passed": true,
+          "observed": "Bottom salvage arm retains the open grey steel salvage channel beams, rope lashings, two rusted iron straps, yellow pneumatic cylinder, steel piston rod with bolted clevis connected to the left wedge tool head, and curved dark pressure hose cleanly connecting the rear right valve/motor block to the cylinder inlet."
+        },
+        "top_olive_patch_arm_and_central_belt_preserved": {
+          "passed": true,
+          "observed": "Top arm retains the battered blue-teal housing patched with bolted olive scrap plates, diamond wire mesh, iron strap, rope lashings, twin shafts with bronze collars and crude bolted replacement wedge head at left, and vented drive base with round cap at right; the dark X-laced central transfer belt and bolted timber rails are continuous and unobstructed."
+        }
+      },
+      "regressions_from_repair": [],
+      "notes": "Original C2 refusal is cleanly resolved with no edit regressions. Left-centre green metal-roller output and all three amber/canvas inward inputs (top, right, bottom) now agree in placement and palette with sealed Kludged siblings (P06, P12, P15) and east references (P03, P05). Fits 5x5 footprint inside 6x6 drawSize (768x768) with clean alpha, no outline, cold/unlit finish, and clear play-zoom readability at 32 px/cell."
+    },
+    {
+      "id": "P10",
+      "picture": "repair_packet/full/P10.png",
+      "facing": "east",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "conditions_checked": {
+        "top_input_rails_corroded_bronze_amber": {
+          "passed": true,
+          "observed": "Both vertical side rails of the top-centre input conveyor port are now corroded bronze/amber/tan metal matching the bottom-centre and right-centre input ports as well as sealed Wrecked siblings P01/P13; zero green paint remains on either top input rail."
+        },
+        "amber_down_arrow_and_broken_rollers_retained": {
+          "passed": true,
+          "observed": "The downward-pointing amber triangular arrow on the top-centre input lip and the shattered, bent metal rollers inside the top input port are fully retained."
+        },
+        "only_left_output_green": {
+          "passed": true,
+          "observed": "Only the left-centre output port retains weathered green side rails and the leftward green triangular arrow; top, right, and bottom inputs read unambiguously as corroded bronze/amber at both 128 px/cell and 32 px/cell."
+        },
+        "no_physical_wreck_repair": {
+          "passed": true,
+          "observed": "All wreckage is faithfully preserved: top arm ripped open with twin jagged snapped shafts and missing tool head at left, bottom arm buckled/collapsed with crooked cracked wedge head at bottom-left, shattered drive-base caps at right, shredded central belt, cracked crossheads, and rusted/holed perimeter deck."
+        }
+      },
+      "regressions_from_repair": [],
+      "notes": "Original C2 refusal is cleanly resolved with no edit regressions or unintended physical repairs. At 32 px/cell (repair_packet/scale/P10.png and overview32.png), the false second green cue is gone and only the left-centre output reads green, matching P01/P13 Wrecked craftsmanship, 5x5 footprint scale, clean alpha, no outline, and cold/unlit presentation."
+    },
+    {
+      "id": "P16",
+      "picture": "repair_packet/full/P16.png",
+      "facing": "west",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "conditions_checked": {
+        "top_input_rails_corroded_bronze_amber": {
+          "passed": true,
+          "observed": "Both vertical side rails of the top-centre input conveyor port are now corroded bronze/amber/tan metal matching the bottom-centre and left-centre input ports and sealed Wrecked siblings P01/P13; zero green paint remains on either top input rail."
+        },
+        "only_right_output_green": {
+          "passed": true,
+          "observed": "Only the right-centre output port retains weathered green side rails and the rightward green triangular arrow; top, left, and bottom inputs read cleanly as corroded bronze/amber at both 128 px/cell and 32 px/cell."
+        },
+        "damaged_rollers_and_wreckage_preserved": {
+          "passed": true,
+          "observed": "Top-centre downward amber arrow and jagged broken rollers are completely intact, along with all wreckage: top collapsed arm with hanging cracked wedge head at top-right, bottom ripped arm with twin jagged snapped shafts and missing head at bottom-right, shattered drive-base caps at left, shredded central belt, cracked crossheads, and rusted/holed deck."
+        }
+      },
+      "regressions_from_repair": [],
+      "notes": "Original C2 refusal is cleanly resolved with no edit regressions or physical repairs. At 32 px/cell (repair_packet/scale/P16.png and overview32.png), only the right-centre output reads green, restoring full four-facing coherence with sealed P01/P13 and repaired P10 while preserving clean alpha, 5x5 footprint scale, no outline, and cold/unlit Wrecked craftsmanship."
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "members": [
+        "P01",
+        "P10",
+        "P13",
+        "P16"
+      ],
+      "facings": {
+        "south": "P01",
+        "east": "P10",
+        "north": "P13",
+        "west": "P16"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Combined repaired P10 (east) and P16 (west) with sealed initial KEEPs P01 (south) and P13 (north); all four facings now agree on single green output vs three corroded bronze/amber inputs and arm damage layout."
+    },
+    "Kludged": {
+      "members": [
+        "P06",
+        "P07",
+        "P12",
+        "P15"
+      ],
+      "facings": {
+        "south": "P06",
+        "east": "P07",
+        "north": "P12",
+        "west": "P15"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Combined repaired P07 (east) with sealed initial KEEPs P06 (south), P12 (north), and P15 (west); all four facings now agree on port arrow placement, salvage arm-side assignment, and Kludged construction."
+    },
+    "Refurbished": {
+      "members": [
+        "P08",
+        "P03",
+        "P02",
+        "P09"
+      ],
+      "facings": {
+        "south": "P08",
+        "east": "P03",
+        "north": "P02",
+        "west": "P09"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Preserved from initial independent inspection without reinspection (all four sealed KEEPs unchanged)."
+    },
+    "Pristine": {
+      "members": [
+        "P14",
+        "P05",
+        "P04",
+        "P11"
+      ],
+      "facings": {
+        "south": "P14",
+        "east": "P05",
+        "north": "P04",
+        "west": "P11"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "faults": [],
+      "status": "Preserved from initial independent inspection without reinspection (all four sealed KEEPs unchanged)."
+    }
+  },
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "repair_packet/overview32.png",
+          "repair_packet/scale/P07.png",
+          "repair_packet/scale/P10.png",
+          "repair_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/scale/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/scale/P10.png",
+          "repair_packet/full/P16.png",
+          "repair_packet/scale/P16.png",
+          "repair_packet/overview32.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "repair_packet/scale/P07.png",
+          "repair_packet/scale/P10.png",
+          "repair_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "repair_packet/scale/P07.png",
+          "repair_packet/scale/P10.png",
+          "repair_packet/scale/P16.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "repair_packet/full/P07.png",
+          "repair_packet/full/P10.png",
+          "repair_packet/full/P16.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

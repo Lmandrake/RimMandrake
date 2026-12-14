@@ -1,0 +1,76 @@
+{
+  "subject": "VFEFactory_AutomatedMachiningBay",
+  "line": "machiningbay",
+  "drawSize": [
+    6,
+    6
+  ],
+  "footprint": [
+    5,
+    5
+  ],
+  "source_canvas": [
+    768,
+    768
+  ],
+  "canon": "No applicable Star Wars canon entry.",
+  "donor_manifest": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/MANIFEST.json",
+  "permanent_sprite": "Cold and unlit, no active glow, fire, smoke or scenery.",
+  "owner_instruction": "Refurbished is a competent beautiful permanent repair in wrong technology, distinct from newly improved Original art. Kludged is obviously wrong and barely working. Exact individual wound correspondence is dropped. All facing drawings must be independent, never bitmap rotations.",
+  "architecture": "Two parallel jointed machining/press arms flank a central dark material-transfer rail. Each arm has a broad middle housing, an exposed shaft ending in a wedge-shaped tool head toward the output end, and a vented drive base with a round top cap at the opposite end. Two hooded crossheads bridge the ends of the central rail. Four conveyor ports: one green metal-roller output and three inward-pointing inputs. No donor facing discrepancy observed.",
+  "intended_facing_layout": {
+    "south": {
+      "parallel_arms": "left/right, vertical",
+      "both_tool_heads": "top/up",
+      "both_drive_bases": "bottom",
+      "output": "top centre, green arrow up",
+      "inputs": [
+        "bottom centre",
+        "left centre",
+        "right centre"
+      ],
+      "collapsed_then_grey_salvage_arm": "left",
+      "missing_head_then_olive_patched_arm": "right"
+    },
+    "east": {
+      "parallel_arms": "top/bottom, horizontal",
+      "both_tool_heads": "left",
+      "both_drive_bases": "right",
+      "output": "left centre, green arrow left",
+      "inputs": [
+        "top centre",
+        "bottom centre",
+        "right centre"
+      ],
+      "collapsed_then_grey_salvage_arm": "bottom",
+      "missing_head_then_olive_patched_arm": "top"
+    },
+    "north": {
+      "parallel_arms": "left/right, vertical",
+      "both_tool_heads": "bottom/down",
+      "both_drive_bases": "top",
+      "output": "bottom centre, green arrow down",
+      "inputs": [
+        "top centre",
+        "left centre",
+        "right centre"
+      ],
+      "collapsed_then_grey_salvage_arm": "right",
+      "missing_head_then_olive_patched_arm": "left"
+    },
+    "west": {
+      "parallel_arms": "top/bottom, horizontal",
+      "both_tool_heads": "right",
+      "both_drive_bases": "left",
+      "output": "right centre, green arrow right",
+      "inputs": [
+        "top centre",
+        "bottom centre",
+        "left centre"
+      ],
+      "collapsed_then_grey_salvage_arm": "top",
+      "missing_head_then_olive_patched_arm": "bottom"
+    }
+  },
+  "intended_repairs": "Kludged preserves two visibly different arm rebuilds: grey open salvage channel and mismatched yellow pneumatic cylinder on the previously collapsed arm; olive scrap casing on the opposite arm and crude replacement wedge head. Refurbished replaces both enclosed servo bodies with sound matched cast-iron/brass pneumatic ram frames, fitted tool-head clevises, mesh-guarded transmission, and two inset brass-bezel analogue gauges. Pressure lines, when present, must join actual same-arm rear valve block and ram inlet; no line plugs into a conveyor. Three canvas input loops and one green metal output; central transfer rail clear."
+}

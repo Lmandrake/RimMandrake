@@ -1,0 +1,86 @@
+{
+  "slots": [
+    {
+      "file": "Wrecked_south.png",
+      "sha256": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Wrecked_east.png",
+      "sha256": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Wrecked_north.png",
+      "sha256": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Wrecked_west.png",
+      "sha256": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Kludged_south.png",
+      "sha256": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Kludged_east.png",
+      "sha256": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Kludged_north.png",
+      "sha256": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Kludged_west.png",
+      "sha256": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Refurbished_south.png",
+      "sha256": "049676a4ed9eefe8c7a9f0fd2bf40d5cc366e886ea817da21c380f7f69bd44ef",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Refurbished_east.png",
+      "sha256": "bbe3cad9fedcb0083f96d3d4ae1f0cb35a74327fe3a48450a8c52832123e664d",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Refurbished_north.png",
+      "sha256": "a508f90a6af24e25469194f524edd14d165db77421c6ddc8b646de3890bf5dbf",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Refurbished_west.png",
+      "sha256": "58414c8a6c54c4670ccdd40fffbe02a6d949142d7f9a70d414f94e022f395fee",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Pristine_south.png",
+      "sha256": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Pristine_east.png",
+      "sha256": "630ef1a2f506ca45e6ee8dd8beab82c59e3bbbfb20c78d2c4616fce8ba40c6ce",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Pristine_north.png",
+      "sha256": "8e24f5beb55dcbbc6706bed877d9ccc1b08de0cfd3aa49ea9f1b3351dd9c83fe",
+      "verdict": "KEEP"
+    },
+    {
+      "file": "Pristine_west.png",
+      "sha256": "3cd500ecf13386cd54fb4da0dceb7d91dad70339d65ee025ef4a5e258784f4d0",
+      "verdict": "KEEP"
+    }
+  ],
+  "source": "assets.json",
+  "judge": "judge_final.json"
+}

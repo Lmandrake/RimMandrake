@@ -1,0 +1,514 @@
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_south.png
+AutomatedMachiningBay_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,036
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,384)
+  alpha mix clear 30.31% | fringe 0.00% | mid 0.39% | solid 69.30%
+  corners   [0, 0, 0, 0]
+  sha256    d37b5e0484cd7a66
+
+Wrecked_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.3%   solid px 385,022
+  subject   665x658 at (52,55)  aspect 1.011
+  centroid  (382,383)
+  alpha mix clear 32.44% | fringe 2.28% | mid 0.73% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    ded16ae7ec20b5c9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   2.28% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_east.png
+AutomatedMachiningBay_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,671
+  subject   662x665 at (53,51)  aspect 0.995
+  centroid  (384,383)
+  alpha mix clear 30.71% | fringe 0.00% | mid 0.39% | solid 68.89%
+  corners   [0, 0, 0, 0]
+  sha256    b16cffaab0256558
+
+Wrecked_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  63.5%   solid px 374,437
+  subject   662x647 at (53,60)  aspect 1.023
+  centroid  (385,384)
+  alpha mix clear 35.15% | fringe 1.37% | mid 0.59% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    f5170cb28e6cee8c
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.37% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_north.png
+AutomatedMachiningBay_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,118
+  subject   665x666 at (52,51)  aspect 0.998
+  centroid  (384,384)
+  alpha mix clear 30.30% | fringe 0.00% | mid 0.39% | solid 69.31%
+  corners   [0, 0, 0, 0]
+  sha256    b48cb5bf3bbaf526
+
+Wrecked_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.5%   solid px 392,226
+  subject   665x657 at (52,55)  aspect 1.012
+  centroid  (384,385)
+  alpha mix clear 32.00% | fringe 1.50% | mid 0.54% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    81865a5e81a27705
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.50% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_west.png
+AutomatedMachiningBay_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,929
+  subject   664x665 at (53,51)  aspect 0.998
+  centroid  (384,383)
+  alpha mix clear 30.67% | fringe 0.00% | mid 0.42% | solid 68.91%
+  corners   [0, 0, 0, 0]
+  sha256    a6283ec1ac5c858a
+
+Wrecked_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.6%   solid px 387,060
+  subject   664x659 at (53,54)  aspect 1.008
+  centroid  (385,378)
+  alpha mix clear 32.47% | fringe 1.91% | mid 0.61% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    5fc347fa14a55f8f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.91% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_south.png
+AutomatedMachiningBay_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,036
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,384)
+  alpha mix clear 30.31% | fringe 0.00% | mid 0.39% | solid 69.30%
+  corners   [0, 0, 0, 0]
+  sha256    d37b5e0484cd7a66
+
+Kludged_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.9%   solid px 400,503
+  subject   665x661 at (52,53)  aspect 1.006
+  centroid  (385,383)
+  alpha mix clear 30.72% | fringe 1.38% | mid 0.56% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    2275347ac81a8b36
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.38% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_east.png
+AutomatedMachiningBay_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,671
+  subject   662x665 at (53,51)  aspect 0.995
+  centroid  (384,383)
+  alpha mix clear 30.71% | fringe 0.00% | mid 0.39% | solid 68.89%
+  corners   [0, 0, 0, 0]
+  sha256    b16cffaab0256558
+
+Kludged_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.8%   solid px 388,102
+  subject   662x653 at (53,57)  aspect 1.014
+  centroid  (383,384)
+  alpha mix clear 33.23% | fringe 0.97% | mid 0.52% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    1c20e61987d8070d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   0.97% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_north.png
+AutomatedMachiningBay_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,118
+  subject   665x666 at (52,51)  aspect 0.998
+  centroid  (384,384)
+  alpha mix clear 30.30% | fringe 0.00% | mid 0.39% | solid 69.31%
+  corners   [0, 0, 0, 0]
+  sha256    b48cb5bf3bbaf526
+
+Kludged_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.9%   solid px 394,567
+  subject   665x661 at (52,53)  aspect 1.006
+  centroid  (384,385)
+  alpha mix clear 31.93% | fringe 1.18% | mid 0.58% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    f6c07ff01ecb3253
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.18% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_west.png
+AutomatedMachiningBay_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,929
+  subject   664x665 at (53,51)  aspect 0.998
+  centroid  (384,383)
+  alpha mix clear 30.67% | fringe 0.00% | mid 0.42% | solid 68.91%
+  corners   [0, 0, 0, 0]
+  sha256    a6283ec1ac5c858a
+
+Kludged_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.1%   solid px 389,637
+  subject   664x654 at (53,56)  aspect 1.015
+  centroid  (385,381)
+  alpha mix clear 32.81% | fringe 1.13% | mid 0.62% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    f6081b0897a46a2e
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+
+WARN   1.13% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 26/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_south.png
+AutomatedMachiningBay_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,036
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,384)
+  alpha mix clear 30.31% | fringe 0.00% | mid 0.39% | solid 69.30%
+  corners   [0, 0, 0, 0]
+  sha256    d37b5e0484cd7a66
+
+Refurbished_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.7%   solid px 393,394
+  subject   665x651 at (52,58)  aspect 1.022
+  centroid  (384,384)
+  alpha mix clear 31.88% | fringe 1.42% | mid 0.42% | solid 0.02%
+  corners   [0, 0, 0, 0]
+  sha256    43a4d8df413b554c
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.42% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_east.png
+AutomatedMachiningBay_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,671
+  subject   662x665 at (53,51)  aspect 0.995
+  centroid  (384,383)
+  alpha mix clear 30.71% | fringe 0.00% | mid 0.39% | solid 68.89%
+  corners   [0, 0, 0, 0]
+  sha256    b16cffaab0256558
+
+Refurbished_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.6%   solid px 386,819
+  subject   662x649 at (53,59)  aspect 1.020
+  centroid  (384,384)
+  alpha mix clear 33.55% | fringe 0.87% | mid 0.55% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    c573c783a007fdbd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   0.87% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_north.png
+AutomatedMachiningBay_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,118
+  subject   665x666 at (52,51)  aspect 0.998
+  centroid  (384,384)
+  alpha mix clear 30.30% | fringe 0.00% | mid 0.39% | solid 69.31%
+  corners   [0, 0, 0, 0]
+  sha256    b48cb5bf3bbaf526
+
+Refurbished_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.8%   solid px 394,042
+  subject   665x661 at (52,53)  aspect 1.006
+  centroid  (384,383)
+  alpha mix clear 31.59% | fringe 1.61% | mid 0.45% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    b8944a58c2512909
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.61% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Refurbished_west.png
+AutomatedMachiningBay_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,929
+  subject   664x665 at (53,51)  aspect 0.998
+  centroid  (384,383)
+  alpha mix clear 30.67% | fringe 0.00% | mid 0.42% | solid 68.91%
+  corners   [0, 0, 0, 0]
+  sha256    a6283ec1ac5c858a
+
+Refurbished_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.2%   solid px 390,223
+  subject   664x657 at (53,55)  aspect 1.011
+  centroid  (385,379)
+  alpha mix clear 33.05% | fringe 0.79% | mid 0.54% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3a58e2840481def0
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+
+WARN   0.79% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 44/255 more B than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_south.png
+AutomatedMachiningBay_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,036
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,384)
+  alpha mix clear 30.31% | fringe 0.00% | mid 0.39% | solid 69.30%
+  corners   [0, 0, 0, 0]
+  sha256    d37b5e0484cd7a66
+
+Pristine_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.8%   solid px 405,926
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,383)
+  alpha mix clear 29.99% | fringe 1.19% | mid 0.48% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    f86d8502a9c05333
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.19% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_east.png
+AutomatedMachiningBay_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,671
+  subject   662x665 at (53,51)  aspect 0.995
+  centroid  (384,383)
+  alpha mix clear 30.71% | fringe 0.00% | mid 0.39% | solid 68.89%
+  corners   [0, 0, 0, 0]
+  sha256    b16cffaab0256558
+
+Pristine_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.1%   solid px 390,151
+  subject   662x654 at (53,56)  aspect 1.012
+  centroid  (384,382)
+  alpha mix clear 32.60% | fringe 1.25% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4dcbcc1aac618f1b
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   1.25% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_north.png
+AutomatedMachiningBay_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,118
+  subject   665x666 at (52,51)  aspect 0.998
+  centroid  (384,384)
+  alpha mix clear 30.30% | fringe 0.00% | mid 0.39% | solid 69.31%
+  corners   [0, 0, 0, 0]
+  sha256    b48cb5bf3bbaf526
+
+Pristine_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.7%   solid px 399,534
+  subject   665x663 at (52,52)  aspect 1.003
+  centroid  (384,382)
+  alpha mix clear 30.08% | fringe 2.18% | mid 0.44% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    2d7f3a4f0dd2fc7d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   2.18% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Pristine_west.png
+AutomatedMachiningBay_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,929
+  subject   664x665 at (53,51)  aspect 0.998
+  centroid  (384,383)
+  alpha mix clear 30.67% | fringe 0.00% | mid 0.42% | solid 68.91%
+  corners   [0, 0, 0, 0]
+  sha256    a6283ec1ac5c858a
+
+Pristine_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.7%   solid px 393,277
+  subject   664x661 at (53,53)  aspect 1.005
+  centroid  (385,378)
+  alpha mix clear 32.54% | fringe 0.79% | mid 0.46% | solid 0.07%
+  corners   [0, 0, 0, 0]
+  sha256    b7d09b1568e1f042
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   0.79% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+FOCUSED REPAIR REVALIDATION
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png --candidate /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_east.png
+AutomatedMachiningBay_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,671
+  subject   662x665 at (53,51)  aspect 0.995
+  centroid  (384,383)
+  alpha mix clear 30.71% | fringe 0.00% | mid 0.39% | solid 68.89%
+  corners   [0, 0, 0, 0]
+  sha256    b16cffaab0256558
+
+Wrecked_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  63.9%   solid px 376,753
+  subject   662x649 at (53,59)  aspect 1.020
+  centroid  (385,384)
+  alpha mix clear 35.16% | fringe 0.97% | mid 0.56% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    0bf2410c29aebfd2
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.97% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+FOCUSED REPAIR REVALIDATION
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_west.png --candidate /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_west.png
+AutomatedMachiningBay_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,929
+  subject   664x665 at (53,51)  aspect 0.998
+  centroid  (384,383)
+  alpha mix clear 30.67% | fringe 0.00% | mid 0.42% | solid 68.91%
+  corners   [0, 0, 0, 0]
+  sha256    a6283ec1ac5c858a
+
+Wrecked_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.9%   solid px 388,797
+  subject   664x660 at (53,53)  aspect 1.006
+  centroid  (384,377)
+  alpha mix clear 32.71% | fringe 1.37% | mid 0.61% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    a46c895fbb130d5d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.37% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
+
+FOCUSED REPAIR REVALIDATION
+python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png --candidate /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_east.png
+AutomatedMachiningBay_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.3%   solid px 408,671
+  subject   662x665 at (53,51)  aspect 0.995
+  centroid  (384,383)
+  alpha mix clear 30.71% | fringe 0.00% | mid 0.39% | solid 68.89%
+  corners   [0, 0, 0, 0]
+  sha256    b16cffaab0256558
+
+Kludged_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.9%   solid px 388,646
+  subject   662x654 at (53,56)  aspect 1.012
+  centroid  (384,384)
+  alpha mix clear 33.42% | fringe 0.68% | mid 0.44% | solid 0.06%
+  corners   [0, 0, 0, 0]
+  sha256    732b5d41d5130ad9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.68% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT 0
