@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0313-805f762c",
+ "record_path": "conversations/2026-11-05-0313-805f762c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:00:16-0800",
+   "seconds": 93.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7204f82f4b0c52e78b451481ecd88d6aad3fce2986037ca8617c8a69784883c0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Actually... I push back. The JUDGE is the one who can't measure something, so the JUDGE should fix it. His incentive is to be fair, so it's not reward hacking.\", \"line\": 274},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Mandrake, first a fix of my own: my wall change had broken one Relentless test (the one for what a Judge can reach) that I hadn't run. It still expected the old wall. I corrected it in `e7f40a92bd`, and all three wall and reach tests pass now.\", \"line\": 604},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"You served me a sheet that just says STALE dude... you're supposed to always look before you show something to the human. Conductor... this is your thing!\", \"line\": 1398},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the helper building the \\\"build it before you see it\\\" rule has finished its report. Relentless's tests pass (41 of 41), and so do the RUNNING NOW tests. It left four things owed, which I've filed as one item, `SHOWINGS_HARDEN_FLYERS_OUT_SUBJECTS_TIGHT`:\", \"line\": 1184}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 3,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 75,\n  \"hardware\": 7,\n  \"other\": 0\n },\n \"topics\": [\n  \"Relentless CHURN and blind judges\",\n  \"Narrowing overly restrictive judge walls\",\n  \"Stale drawbridge and Dragonsnake reviews\",\n  \"Queue sweep and GPT failure review\",\n  \"SteveDesktop hardware crash diagnosis\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"WHOA! Please tell me you're doing emergency treatment of those CHURN items! They're bad!\",\n  \"line\": 75\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Actually... I push back. The JUDGE is the one who can't measure something, so the JUDGE should fix it. His incentive is to be fair, so it's not reward hacking.\", \"line\": 274},\n  {\"who\": \"agent\", \"text\": \"The boxes are too restrictive, Mandrake. Each one is meant to hide a few things and ends up hiding most of the machine.\", \"line\": 424},\n  {\"who\": \"user\", \"text\": \"You served me a sheet that just says STALE dude... you're supposed to always look before you show something to the human. Conductor... this is your thing!\", \"line\": 1398}\n ],\n \"project_state\": \"The RimWorld mod project has over 470 completed items alongside active art and in-game reviews, but its autonomous Relentless pipeline is degraded by overly restrictive Judge sandboxes, phantom token charges, stale review items, and SteveDesktop hardware faults that are being actively fixed, swept, and re-architected.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d061752fe9797955418128ee64c9d54e715f35c0669d6ae8b759b0df7e4ea616",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Actually... I push back. The JUDGE is the one who can't measure something, so the JUDGE should fix it. His incentive is to be fair, so it's not reward hacking.",
+    "line": 274
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, first a fix of my own: my wall change had broken one Relentless test (the one for what a Judge can reach) that I hadn't run. It still expected the old wall. I corrected it in `e7f40a92bd`, and all three wall and reach tests pass now.",
+    "line": 604
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You served me a sheet that just says STALE dude... you're supposed to always look before you show something to the human. Conductor... this is your thing!",
+    "line": 1398
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the helper building the \"build it before you see it\" rule has finished its report. Relentless's tests pass (41 of 41), and so do the RUNNING NOW tests. It left four things owed, which I've filed as one item, `SHOWINGS_HARDEN_FLYERS_OUT_SUBJECTS_TIGHT`:",
+    "line": 1184
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 3,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 75,
+   "hardware": 7,
+   "other": 0
+  },
+  "topics": [
+   "Relentless CHURN and blind judges",
+   "Narrowing overly restrictive judge walls",
+   "Stale drawbridge and Dragonsnake reviews",
+   "Queue sweep and GPT failure review",
+   "SteveDesktop hardware crash diagnosis"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "WHOA! Please tell me you're doing emergency treatment of those CHURN items! They're bad!",
+   "line": 75
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Actually... I push back. The JUDGE is the one who can't measure something, so the JUDGE should fix it. His incentive is to be fair, so it's not reward hacking.",
+    "line": 274
+   },
+   {
+    "who": "agent",
+    "text": "The boxes are too restrictive, Mandrake. Each one is meant to hide a few things and ends up hiding most of the machine.",
+    "line": 424
+   },
+   {
+    "who": "user",
+    "text": "You served me a sheet that just says STALE dude... you're supposed to always look before you show something to the human. Conductor... this is your thing!",
+    "line": 1398
+   }
+  ],
+  "project_state": "The RimWorld mod project has over 470 completed items alongside active art and in-game reviews, but its autonomous Relentless pipeline is degraded by overly restrictive Judge sandboxes, phantom token charges, stale review items, and SteveDesktop hardware faults that are being actively fixed, swept, and re-architected."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:00:16-0800",
+ "seconds": 93.8,
+ "state": "good"
+}

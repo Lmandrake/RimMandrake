@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0713-9c6f3039",
+ "record_path": "conversations/2026-11-05-0713-9c6f3039.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:03:54-0800",
+   "seconds": 36.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "515cc0ecee17ba6caa6e423600d8820367263d14d2de4dcc19d9b92deb88e30a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Checking the two alarm keys: the stray Conductor processes are gone; now looking at why the Designer keeps being refused on FlowWorks.\", \"line\": 39},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, I acked incident `roles-20261103041057`. Both of its alarms have already cleared, and there's nothing for you to do.\", \"line\": 56}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"stray Conductor processes alarm\",\n    \"FlowWorks Designer stage refusal\",\n    \"headless Dispatcher alert acknowledgement\",\n    \"RED throttle band status\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793862763]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the two alarm keys: the stray Conductor processes are gone; now looking at why the Designer keeps being refused on FlowWorks.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both keys are spent. Acking and writing his line.\",\n      \"line\": 47\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I acked incident `roles-20261103041057`. Both of its alarms have already cleared, and there's nothing for you to do.\",\n      \"line\": 56\n    }\n  ],\n  \"project_state\": \"The RimFlow multi-agent pipeline is running headless under a RED throttle band with low account runway and an exceeded daily token cap, while the FlowWorks design concept has just completed stage 2 and is ready for stage 3 with uncommitted stage files remaining in the bench workspace.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5d1f29a489c67748b1ffb45d933e0009033e57edc2cadf51144fd4e825e95e24",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Checking the two alarm keys: the stray Conductor processes are gone; now looking at why the Designer keeps being refused on FlowWorks.",
+    "line": 39
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, I acked incident `roles-20261103041057`. Both of its alarms have already cleared, and there's nothing for you to do.",
+    "line": 56
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "stray Conductor processes alarm",
+   "FlowWorks Designer stage refusal",
+   "headless Dispatcher alert acknowledgement",
+   "RED throttle band status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793862763]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the two alarm keys: the stray Conductor processes are gone; now looking at why the Designer keeps being refused on FlowWorks.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "Both keys are spent. Acking and writing his line.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I acked incident `roles-20261103041057`. Both of its alarms have already cleared, and there's nothing for you to do.",
+    "line": 56
+   }
+  ],
+  "project_state": "The RimFlow multi-agent pipeline is running headless under a RED throttle band with low account runway and an exceeded daily token cap, while the FlowWorks design concept has just completed stage 2 and is ready for stage 3 with uncommitted stage files remaining in the bench workspace."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:03:54-0800",
+ "seconds": 36.6,
+ "state": "good"
+}

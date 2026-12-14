@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0807-f7eccfa4",
+ "record_path": "conversations/2026-11-05-0807-f7eccfa4.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:09:24-0800",
+   "seconds": 56.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b4df2e828ffa94502f1a71aede56aec73cf1a28071d8e4f01caca8b59ceb491b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Review passed with fixes applied; charging the review, writing result.json and checking it.\",\n      \"line\": 328\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"each design run has a 500,000-token cap, and a single stage-0 read uses it up. PyrelandsMechanics spent 495,103 and Pyrelands 629,199. This one now stands at 545,260. The over-budget warning doesn't stop anything, so the cap currently limits nothing.\",\n      \"line\": 361\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, stage 1 of the PyrelandsMechanics design is done and waiting on you. It's published as `6326199b91`.\",\n      \"line\": 347\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 65,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"PyrelandsMechanics stage-1 design turn\",\n    \"Deep Tribes fire harvester framing\",\n    \"Arson debt raid design tension\",\n    \"Fresh-agent review and wording fixes\",\n    \"Designer token budget cap fault\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793866044]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, stage 1 of the PyrelandsMechanics design is done and waiting on you. It's published as `6326199b91`.\",\n      \"line\": 347\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"the Deep Tribes are the Pyrelands' fire *harvesters*, not \\\"farmers\\\". The freeze ruling R14 struck that word, though the biome sheet's §8 still uses it. The mod is judged first on a rite party lighting the grass, picking scorch-fruit behind the fire and walking off with it.\",\n      \"line\": 351\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"each design run has a 500,000-token cap, and a single stage-0 read uses it up. PyrelandsMechanics spent 495,103 and Pyrelands 629,199. This one now stands at 545,260. The over-budget warning doesn't stop anything, so the cap currently limits nothing.\",\n      \"line\": 361\n    }\n  ],\n  \"project_state\": \"PyrelandsMechanics already has its core mechanics implemented without live end-to-end proof, its stage-1 root design question is now published and awaiting owner approval, and the RimFlow Designer pipeline has a newly filed token-cap fault because stage-0 reads exhaust the unenforced 500,000-token budget.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "db48c1cf3247b4d976c5a560145902bdd0dc725586797c5cf75d81fed810863c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Review passed with fixes applied; charging the review, writing result.json and checking it.",
+    "line": 328
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "each design run has a 500,000-token cap, and a single stage-0 read uses it up. PyrelandsMechanics spent 495,103 and Pyrelands 629,199. This one now stands at 545,260. The over-budget warning doesn't stop anything, so the cap currently limits nothing.",
+    "line": 361
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, stage 1 of the PyrelandsMechanics design is done and waiting on you. It's published as `6326199b91`.",
+    "line": 347
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 65,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "PyrelandsMechanics stage-1 design turn",
+   "Deep Tribes fire harvester framing",
+   "Arson debt raid design tension",
+   "Fresh-agent review and wording fixes",
+   "Designer token budget cap fault"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793866044]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, stage 1 of the PyrelandsMechanics design is done and waiting on you. It's published as `6326199b91`.",
+    "line": 347
+   },
+   {
+    "who": "agent",
+    "text": "the Deep Tribes are the Pyrelands' fire *harvesters*, not \"farmers\". The freeze ruling R14 struck that word, though the biome sheet's §8 still uses it. The mod is judged first on a rite party lighting the grass, picking scorch-fruit behind the fire and walking off with it.",
+    "line": 351
+   },
+   {
+    "who": "agent",
+    "text": "each design run has a 500,000-token cap, and a single stage-0 read uses it up. PyrelandsMechanics spent 495,103 and Pyrelands 629,199. This one now stands at 545,260. The over-budget warning doesn't stop anything, so the cap currently limits nothing.",
+    "line": 361
+   }
+  ],
+  "project_state": "PyrelandsMechanics already has its core mechanics implemented without live end-to-end proof, its stage-1 root design question is now published and awaiting owner approval, and the RimFlow Designer pipeline has a newly filed token-cap fault because stage-0 reads exhaust the unenforced 500,000-token budget."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:09:24-0800",
+ "seconds": 56.8,
+ "state": "good"
+}

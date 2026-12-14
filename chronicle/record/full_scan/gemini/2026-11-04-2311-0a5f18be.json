@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-04-2311-0a5f18be",
+ "record_path": "conversations/2026-11-04-2311-0a5f18be.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:56:34-0800",
+   "seconds": 85.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "919495a3d28762f1ac5f889a0553ce002f2c3ed967b519019b5e6381d2b8460c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the accounts incident (`accounts-20261101160557`) is acked and has a plan. Nothing is broken and you don't need to do anything.\",\n      \"line\": 61\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow accounts incident triage\",\n    \"system account burn rate check\",\n    \"weekly account reset and switching\",\n    \"incident acknowledgment and status update\",\n    \"Relentless builder worker refill spike\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793833878]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the system account's burn series to see whether the 0.59 runway is a real trend or a reset-day spike.\",\n      \"line\": 40\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the accounts incident (`accounts-20261101160557`) is acked and has a plan. Nothing is broken and you don't need to do anything.\",\n      \"line\": 61\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Why it isn't a problem:** the dispatcher stays on one account until less than 10% of its week is left, then switches. Lukas's account reset at 23:00Z and is at 100%, and Steven's is at 100% too. Together they cover the week even if spending stays this fast.\",\n      \"line\": 64\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is resuming full capacity as its Relentless builder refills all eight worker slots to clear an 88-item backlog, causing a temporary RED-band burn spike on the system account that is safely covered by two freshly reset accounts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cead32e65a6800b7b03e939fb3a5aad14cbb4d4e85db654804f71594a5988059",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the accounts incident (`accounts-20261101160557`) is acked and has a plan. Nothing is broken and you don't need to do anything.",
+    "line": 61
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow accounts incident triage",
+   "system account burn rate check",
+   "weekly account reset and switching",
+   "incident acknowledgment and status update",
+   "Relentless builder worker refill spike"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793833878]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the system account's burn series to see whether the 0.59 runway is a real trend or a reset-day spike.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the accounts incident (`accounts-20261101160557`) is acked and has a plan. Nothing is broken and you don't need to do anything.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "- **Why it isn't a problem:** the dispatcher stays on one account until less than 10% of its week is left, then switches. Lukas's account reset at 23:00Z and is at 100%, and Steven's is at 100% too. Together they cover the week even if spending stays this fast.",
+    "line": 64
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is resuming full capacity as its Relentless builder refills all eight worker slots to clear an 88-item backlog, causing a temporary RED-band burn spike on the system account that is safely covered by two freshly reset accounts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:56:34-0800",
+ "seconds": 85.5,
+ "state": "good"
+}

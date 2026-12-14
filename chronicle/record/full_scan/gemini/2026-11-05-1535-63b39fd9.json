@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-1535-63b39fd9",
+ "record_path": "conversations/2026-11-05-1535-63b39fd9.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:16:40-0800",
+   "seconds": 51.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2161c5e9f854a8336b840a8e27e8416957e3e8a8660a28afb4d340f4a9ff8931",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The main (system) account is low: runway 0.13 means it runs out well before its reset 149 h away. Codex is at 0.84 and Steven's loan at 1.57. The throttle is already RED, which is the right setting.\",\n      \"line\": 66\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 90,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations incident triage\",\n    \"pipeline churn and live-measured share\",\n    \"scratch cleaner and disk space\",\n    \"account runway and RED throttle\",\n    \"stranded BENCH login investigation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793892927]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"My `find /` was a mistake; stopping it.\",\n      \"line\": 25\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I acked all three incidents with a plan and wrote each one's line for the owner. None of them is fixed yet, none needs the owner, and each is re-read 2026-11-06 12:00Z.\",\n      \"line\": 58\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I also left two forecasts for grading at the re-read: churn below 11, and the cleaner ending with no leftover dirt. I didn't commit anything; the ledger events this run wrote are left for the belt to carry.\",\n      \"line\": 68\n    }\n  ],\n  \"project_state\": \"The RimFlow automation pipeline is operating under a RED throttle due to low main-account runway, with three open operational incidents—falling work churn, pending scratch-cleaner fixes, and account/login alarms—triaged and scheduled for re-evaluation without needing owner intervention.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4070b0806d591e5bad56a316d06b16d35f3b3a03cc9c056725cbe647b8eb500a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The main (system) account is low: runway 0.13 means it runs out well before its reset 149 h away. Codex is at 0.84 and Steven's loan at 1.57. The throttle is already RED, which is the right setting.",
+    "line": 66
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident triage",
+   "pipeline churn and live-measured share",
+   "scratch cleaner and disk space",
+   "account runway and RED throttle",
+   "stranded BENCH login investigation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793892927]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "My `find /` was a mistake; stopping it.",
+    "line": 25
+   },
+   {
+    "who": "agent",
+    "text": "I acked all three incidents with a plan and wrote each one's line for the owner. None of them is fixed yet, none needs the owner, and each is re-read 2026-11-06 12:00Z.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "I also left two forecasts for grading at the re-read: churn below 11, and the cleaner ending with no leftover dirt. I didn't commit anything; the ledger events this run wrote are left for the belt to carry.",
+    "line": 68
+   }
+  ],
+  "project_state": "The RimFlow automation pipeline is operating under a RED throttle due to low main-account runway, with three open operational incidents—falling work churn, pending scratch-cleaner fixes, and account/login alarms—triaged and scheduled for re-evaluation without needing owner intervention."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:16:40-0800",
+ "seconds": 51.5,
+ "state": "good"
+}

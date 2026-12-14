@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0818-f23e034f",
+ "record_path": "conversations/2026-11-05-0818-f23e034f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:09:45-0800",
+   "seconds": 60.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "71f68ce4ac1745d875a020e8ebaa300350d32b9cf5f88ca3e4df302cc3792e41",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, FlowWorks passed its Stage 4 exam, the test where fresh readers check that the design text can't be misread. That clears it for Stage 5 (Lock). The exam record is pushed as `e025b08`.\",\n      \"line\": 307\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 70,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks Stage 4 design exam\",\n    \"Cold reader scenario evaluation\",\n    \"Examiner and Challenger test scenarios\",\n    \"Control reader broken tree check\",\n    \"RimFlow Designer stage validation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793866712]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, FlowWorks passed its Stage 4 exam, the test where fresh readers check that the design text can't be misread. That clears it for Stage 5 (Lock). The exam record is pushed as `e025b08`.\",\n      \"line\": 307\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Control:** I removed one owed line (raiders fetch their fallen from a pit) and gave that broken copy to a third reader. It wrongly accepted exactly the two scenarios that line forbids and got the other 15 right. So the scenarios are sensitive enough to catch a missing line.\",\n      \"line\": 310\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Budget:** the five helpers cost 175,260 tokens. FlowWorks has now spent 3,098,996 against a cap of 500,000. You ruled concept budgets advisory, so this doesn't stop it, but it is about six times over.\",\n      \"line\": 312\n    }\n  ],\n  \"project_state\": \"The FlowWorks mod design has passed its automated Stage 4 Cold Reader exam with 17/17 blind reader agreement and a passing control test, clearing it to advance to Stage 5 (Lock) while cumulative concept spend stands around six times the advisory budget cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a7519b63eabbbc67620397a2e35a0c30527ad9c096871f88502668f09e42a4be",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, FlowWorks passed its Stage 4 exam, the test where fresh readers check that the design text can't be misread. That clears it for Stage 5 (Lock). The exam record is pushed as `e025b08`.",
+    "line": 307
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 4 design exam",
+   "Cold reader scenario evaluation",
+   "Examiner and Challenger test scenarios",
+   "Control reader broken tree check",
+   "RimFlow Designer stage validation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793866712]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks passed its Stage 4 exam, the test where fresh readers check that the design text can't be misread. That clears it for Stage 5 (Lock). The exam record is pushed as `e025b08`.",
+    "line": 307
+   },
+   {
+    "who": "agent",
+    "text": "- **Control:** I removed one owed line (raiders fetch their fallen from a pit) and gave that broken copy to a third reader. It wrongly accepted exactly the two scenarios that line forbids and got the other 15 right. So the scenarios are sensitive enough to catch a missing line.",
+    "line": 310
+   },
+   {
+    "who": "agent",
+    "text": "- **Budget:** the five helpers cost 175,260 tokens. FlowWorks has now spent 3,098,996 against a cap of 500,000. You ruled concept budgets advisory, so this doesn't stop it, but it is about six times over.",
+    "line": 312
+   }
+  ],
+  "project_state": "The FlowWorks mod design has passed its automated Stage 4 Cold Reader exam with 17/17 blind reader agreement and a passing control test, clearing it to advance to Stage 5 (Lock) while cumulative concept spend stands around six times the advisory budget cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:09:45-0800",
+ "seconds": 60.9,
+ "state": "good"
+}

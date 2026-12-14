@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0830-cc4d8a19",
+ "record_path": "conversations/2026-11-05-0830-cc4d8a19.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:10:35-0800",
+   "seconds": 50.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fce5f6df0425bc88090227d120ee6ea93358a731459c9e27daa992613547a239",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Mandrake, FlowWorks did not lock. It's blocked on one missing signature, and nothing in our system can currently produce that signature.\",\n   \"line\": 283\n  },\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks stage 5 lock check\",\n  \"missing Arbiter concept-signing route\",\n  \"filing pipeline blocker system item\",\n  \"RimFlow Designer headless run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793867400]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stage 5 for FlowWorks is blocked on the Arbiter coverage signature; checking whether a route or item for it exists before I file.\",\n   \"line\": 264\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, FlowWorks did not lock. It's blocked on one missing signature, and nothing in our system can currently produce that signature.\",\n   \"line\": 283\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"For tomorrow morning: until that item is built, FlowWorks stays stuck at stage 5. GSS and Pyrelands can still work through the earlier stages, but they'll hit the same wall when they reach the lock.\",\n   \"line\": 291\n  }\n ],\n \"project_state\": \"FlowWorks has passed its design exam and showcase checks, but stage 5 lock is blocked for FlowWorks—and will block GSS and Pyrelands too—because RimFlow has no route to launch an Arbiter run to sign concept coverage, which has now been filed as a blocking system item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "43422012251f892af83663475635a1feac5cc5579c62ad66e78cbe0213172b89",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, FlowWorks did not lock. It's blocked on one missing signature, and nothing in our system can currently produce that signature.",
+    "line": 283
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks stage 5 lock check",
+   "missing Arbiter concept-signing route",
+   "filing pipeline blocker system item",
+   "RimFlow Designer headless run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793867400]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Stage 5 for FlowWorks is blocked on the Arbiter coverage signature; checking whether a route or item for it exists before I file.",
+    "line": 264
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks did not lock. It's blocked on one missing signature, and nothing in our system can currently produce that signature.",
+    "line": 283
+   },
+   {
+    "who": "agent",
+    "text": "For tomorrow morning: until that item is built, FlowWorks stays stuck at stage 5. GSS and Pyrelands can still work through the earlier stages, but they'll hit the same wall when they reach the lock.",
+    "line": 291
+   }
+  ],
+  "project_state": "FlowWorks has passed its design exam and showcase checks, but stage 5 lock is blocked for FlowWorks—and will block GSS and Pyrelands too—because RimFlow has no route to launch an Arbiter run to sign concept coverage, which has now been filed as a blocking system item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:10:35-0800",
+ "seconds": 50.2,
+ "state": "good"
+}

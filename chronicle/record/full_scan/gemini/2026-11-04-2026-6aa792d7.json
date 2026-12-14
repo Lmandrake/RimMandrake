@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-04-2026-6aa792d7",
+ "record_path": "conversations/2026-11-04-2026-6aa792d7.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:53:09-0800",
+   "seconds": 48.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e996de5e53137dbf43b0cca7de88176516599a014daa261c3ebc3b0b1fbf8a50",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The alarm rose from 1 to 5 limits crossed. The cause is one full-list game session, e50b27df, which ran 2026-11-04 from 13:17Z to 20:13Z, about 7 hours:\",\n      \"line\": 38\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"game health alarm triage\",\n    \"managed heap memory growth\",\n    \"game log error burst\",\n    \"RimFlow Operations automated run\",\n    \"filing offline diagnosis item\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793823990]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I filed a diagnosis item for the alarm. I haven't found the cause yet.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Memory:** the managed heap peaked at 10.5 GB (limit 6 GB) and grew at 1159 MB/h (limit 1024). Private memory hit 26.1 GB (limit 24.5 GB).\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"That background search timed out and was stopped. It was only a grep for the session id across the ops directory, and I had already got what I needed from `history.jsonl`, so I'm not restarting it.\",\n      \"line\": 60\n    }\n  ],\n  \"project_state\": \"Automated RimFlow operations monitoring is active, and a recent 7-hour full-list game session at 150x speed breached five memory and log-error health limits, prompting an offline diagnosis item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d7ab55b2ec68758d53e9254e49c59b7e8bfe569cd042ed40a9b9f65f38f4316a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The alarm rose from 1 to 5 limits crossed. The cause is one full-list game session, e50b27df, which ran 2026-11-04 from 13:17Z to 20:13Z, about 7 hours:",
+    "line": 38
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game health alarm triage",
+   "managed heap memory growth",
+   "game log error burst",
+   "RimFlow Operations automated run",
+   "filing offline diagnosis item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793823990]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I filed a diagnosis item for the alarm. I haven't found the cause yet.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "- **Memory:** the managed heap peaked at 10.5 GB (limit 6 GB) and grew at 1159 MB/h (limit 1024). Private memory hit 26.1 GB (limit 24.5 GB).",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "That background search timed out and was stopped. It was only a grep for the session id across the ops directory, and I had already got what I needed from `history.jsonl`, so I'm not restarting it.",
+    "line": 60
+   }
+  ],
+  "project_state": "Automated RimFlow operations monitoring is active, and a recent 7-hour full-list game session at 150x speed breached five memory and log-error health limits, prompting an offline diagnosis item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:53:09-0800",
+ "seconds": 48.2,
+ "state": "good"
+}

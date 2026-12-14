@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0533-4ebbb24f",
+ "record_path": "conversations/2026-11-05-0533-4ebbb24f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:02:26-0800",
+   "seconds": 48.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "772ae1aefc59df7c3caffbbaf12dd3ea14ee51e95289e7932d04eaf27fd4bfe9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **`budget:failed`:** the helper budget failed to publish once, at 03:26Z, because memory ran out (\\\"Cannot allocate memory\\\"). It republished on schedule at 05:33Z, and the machine has 21 GB of RAM free now.\",\n   \"line\": 48\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I took incident `helpers-20261103191917`, wrote the owner's line for it, and published the ledger at `eba2b812cc`. Neither of its two alarms needs action:\",\n   \"line\": 46\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor incident triage\",\n  \"helper budget memory failure\",\n  \"lost Conductor window investigation\",\n  \"ledger acknowledgement and owner summary\",\n  \"RED throttle band status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793856818]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I took incident `helpers-20261103191917`, wrote the owner's line for it, and published the ledger at `eba2b812cc`. Neither of its two alarms needs action:\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **`budget:failed`:** the helper budget failed to publish once, at 03:26Z, because memory ran out (\\\"Cannot allocate memory\\\"). It republished on schedule at 05:33Z, and the machine has 21 GB of RAM free now.\",\n   \"line\": 48\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The line he'll see: \\\"Helper alarms are clear: one memory hiccup at 03:26Z (budget recomputed fine since), and the Conductor window closed on a planned restart with nothing lost. No action needed.\\\"\",\n   \"line\": 53\n  }\n ],\n \"project_state\": \"The automated RimFlow agent pipeline was running on a RED throttle band past its daily token cap while a headless Conductor session triaged a helper incident and confirmed both alarms (a transient out-of-memory budget failure and a planned Conductor restart) were clear with no action needed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e9a2daf1b6f7b986a0bbf36aac0b3393ff21008e40b0bc75092163d5bf48fbca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **`budget:failed`:** the helper budget failed to publish once, at 03:26Z, because memory ran out (\"Cannot allocate memory\"). It republished on schedule at 05:33Z, and the machine has 21 GB of RAM free now.",
+    "line": 48
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I took incident `helpers-20261103191917`, wrote the owner's line for it, and published the ledger at `eba2b812cc`. Neither of its two alarms needs action:",
+    "line": 46
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "helper budget memory failure",
+   "lost Conductor window investigation",
+   "ledger acknowledgement and owner summary",
+   "RED throttle band status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793856818]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I took incident `helpers-20261103191917`, wrote the owner's line for it, and published the ledger at `eba2b812cc`. Neither of its two alarms needs action:",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "- **`budget:failed`:** the helper budget failed to publish once, at 03:26Z, because memory ran out (\"Cannot allocate memory\"). It republished on schedule at 05:33Z, and the machine has 21 GB of RAM free now.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "The line he'll see: \"Helper alarms are clear: one memory hiccup at 03:26Z (budget recomputed fine since), and the Conductor window closed on a planned restart with nothing lost. No action needed.\"",
+    "line": 53
+   }
+  ],
+  "project_state": "The automated RimFlow agent pipeline was running on a RED throttle band past its daily token cap while a headless Conductor session triaged a helper incident and confirmed both alarms (a transient out-of-memory budget failure and a planned Conductor restart) were clear with no action needed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:02:26-0800",
+ "seconds": 48.1,
+ "state": "good"
+}

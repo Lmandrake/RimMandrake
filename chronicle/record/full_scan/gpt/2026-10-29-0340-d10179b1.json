@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-29-0340-d10179b1",
+ "record_path": "conversations/2026-10-29-0340-d10179b1.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:04:55-0800",
+   "seconds": 901.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "1f1d51aafc4c74fffbfbccd1614df1685b02692fe5fcd539674fbde1c6816893",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"`STEVE_RUNNER_CLONE_ENFORCE_NO_LLM_WRITES` is built and pushed (`971b0943901c`). The live check on SteveDesktop is still owed, and I didn't do the item's second half (routing unstick items to Operations).\", \"line\": 28},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I can't reach that clone from here.\", \"line\": 33},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Selftest:** `infrastructure/githooks/selftest_runner_guard.py` passes all 5 cases (AI refused via either env var, non-AI allowed, override allowed, a seat clone unaffected).\", \"line\": 32}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Runner clone AI commit guard\",\n    \"Bootstrap hook configuration\",\n    \"Guard selftests\",\n    \"Outstanding live validation\",\n    \"Operations routing left unfinished\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"wake. Fresh AGENT FOUNDRY window from a fleet launch, boot or account switch: nobody typed this.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"`STEVE_RUNNER_CLONE_ENFORCE_NO_LLM_WRITES` is built and pushed (`971b0943901c`). The live check on SteveDesktop is still owed, and I didn't do the item's second half (routing unstick items to Operations).\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm picking up none of them this turn: `next` gave me this item, and the pointers are separate items still in the queue.\",\n      \"line\": 36\n    }\n  ],\n  \"project_state\": \"The runner clone AI commit guard was pushed and passed five selftests, while live validation on SteveDesktop and Operations routing remained unfinished.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "65a340e379912ea23f6ff2ea6f117e7690e6fc021a3903fc04c3b90336be8be9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "`STEVE_RUNNER_CLONE_ENFORCE_NO_LLM_WRITES` is built and pushed (`971b0943901c`). The live check on SteveDesktop is still owed, and I didn't do the item's second half (routing unstick items to Operations).",
+    "line": 28
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I can't reach that clone from here.",
+    "line": 33
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Selftest:** `infrastructure/githooks/selftest_runner_guard.py` passes all 5 cases (AI refused via either env var, non-AI allowed, override allowed, a seat clone unaffected).",
+    "line": 32
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Runner clone AI commit guard",
+   "Bootstrap hook configuration",
+   "Guard selftests",
+   "Outstanding live validation",
+   "Operations routing left unfinished"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "wake. Fresh AGENT FOUNDRY window from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`STEVE_RUNNER_CLONE_ENFORCE_NO_LLM_WRITES` is built and pushed (`971b0943901c`). The live check on SteveDesktop is still owed, and I didn't do the item's second half (routing unstick items to Operations).",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "I'm picking up none of them this turn: `next` gave me this item, and the pointers are separate items still in the queue.",
+    "line": 36
+   }
+  ],
+  "project_state": "The runner clone AI commit guard was pushed and passed five selftests, while live validation on SteveDesktop and Operations routing remained unfinished."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:04:55-0800",
+ "seconds": 901.4,
+ "state": "good"
+}

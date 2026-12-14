@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-2133-63202d88",
+ "record_path": "conversations/2026-11-05-2133-63202d88.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:29:37-0800",
+   "seconds": 59.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d27462d774cba2338958a6c8e16be7b66c88be082007ff4ec2a7eac3b038b5bd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Tree updated with the rapid scorch-fruit wording; lint passes. Now binding showcase 1 and fixing the sheet and plan.\", \"line\": 425},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, stage 3 (Write) for the Pyrelands concept is done, and `designer_stage.py check` says the result will be accepted. It's published as `d531b91676`.\", \"line\": 439}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 75,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands biome concept stage 3\",\n  \"flagship showcase selection and binding\",\n  \"scorch-fruit rapid timing fix\",\n  \"RimFlow Designer concept validation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793914392]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Tree updated with the rapid scorch-fruit wording; lint passes. Now binding showcase 1 and fixing the sheet and plan.\",\n   \"line\": 425\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, stage 3 (Write) for the Pyrelands concept is done, and `designer_stage.py check` says the result will be accepted. It's published as `d531b91676`.\",\n   \"line\": 439\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I edited only the Pyrelands concept files under `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\Pyrelands\\\\` (`sheet.md` is the one you read). The launcher still has to validate the result when this run ends, and only that moves the concept on to stage 4, the exam.\",\n   \"line\": 445\n  }\n ],\n \"project_state\": \"The Pyrelands biome mod is largely implemented with stale proof, and its RimFlow Designer concept has just completed stage 3 (Write) with updated flagship showcase and rapid scorch-fruit specifications awaiting launcher validation to advance to stage 4 (Exam).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0cbceaba1b2b397b7cc2c732c11d425e1aeb1bf2a1439aa42df189a7cfb5298b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Tree updated with the rapid scorch-fruit wording; lint passes. Now binding showcase 1 and fixing the sheet and plan.",
+    "line": 425
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, stage 3 (Write) for the Pyrelands concept is done, and `designer_stage.py check` says the result will be accepted. It's published as `d531b91676`.",
+    "line": 439
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 75,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands biome concept stage 3",
+   "flagship showcase selection and binding",
+   "scorch-fruit rapid timing fix",
+   "RimFlow Designer concept validation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1793914392]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Tree updated with the rapid scorch-fruit wording; lint passes. Now binding showcase 1 and fixing the sheet and plan.",
+    "line": 425
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, stage 3 (Write) for the Pyrelands concept is done, and `designer_stage.py check` says the result will be accepted. It's published as `d531b91676`.",
+    "line": 439
+   },
+   {
+    "who": "agent",
+    "text": "I edited only the Pyrelands concept files under `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\Pyrelands\\` (`sheet.md` is the one you read). The launcher still has to validate the result when this run ends, and only that moves the concept on to stage 4, the exam.",
+    "line": 445
+   }
+  ],
+  "project_state": "The Pyrelands biome mod is largely implemented with stale proof, and its RimFlow Designer concept has just completed stage 3 (Write) with updated flagship showcase and rapid scorch-fruit specifications awaiting launcher validation to advance to stage 4 (Exam)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:29:37-0800",
+ "seconds": 59.8,
+ "state": "good"
+}

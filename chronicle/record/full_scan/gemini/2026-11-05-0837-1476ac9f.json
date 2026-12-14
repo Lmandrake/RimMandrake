@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0837-1476ac9f",
+ "record_path": "conversations/2026-11-05-0837-1476ac9f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:12:04-0800",
+   "seconds": 90.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a97c47e570959541afe1e728f792d98aa8c35e8aa495173aff123ecbce47749a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit). Actually just remove the count thing... that's a mechanic we don't even need.\",\n      \"line\": 272\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Done. Every Relentless builder now sees its item's cost so far, and above half the item's limit it gets a warning (`7fcc2b20ef`).\",\n      \"line\": 372\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"So why didn’t you just fix ART_OVERRIDE_FAMILY_SCRIPT_1 yourself? You can see what’s wrong. Or why didn’t the judge?\",\n      \"line\": 66\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The helper fixed the stuck game-test items. 24 of the 26 are released and back to running their game proofs. Nothing here needs you.\",\n      \"line\": 696\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 35,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Retiring legacy v3 Arbiter role\",\n    \"Exposing token cost to Relentless builders\",\n    \"Gimme Some Slack design refinements\",\n    \"Pyrelands and Deep Tribes design passes\",\n    \"Triaging stuck game-test environment holds\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"Please show the image as a phone needs. I am at work. If there are images to examine.\",\n    \"line\": 573\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Yes, I want to make sure that a fixer/builder DOES see that token cost. A high past token cost indicates that something is really wrong... either in the validation or the work itself.\",\n      \"line\": 356\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Please show the image as a phone needs. I am at work. If there are images to examine.\",\n      \"line\": 573\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"You're right, Mandrake. It was mine to fix and I only reported it. It's fixed now and the item is running again.\",\n      \"line\": 90\n    }\n  ],\n  \"project_state\": \"The multi-agent mod pipeline is running at high throughput (8 Relentless workers busy, growing from 509 to 630 completed items) while the legacy v3 Arbiter is retired, builder cost warnings are added, 24 of 26 stuck game-test holds are unblocked, and the Gimme Some Slack, Pyrelands, and Deep Tribes designs advance through staged reviews with Lukas answering from his phone.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "61ff723eb8ac64df932f6d5f3b1fef8670967989d56fa8ec78fe656427e2abec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you away (not a full blown raid, just defense of the fruit). Actually just remove the count thing... that's a mechanic we don't even need.",
+    "line": 272
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Done. Every Relentless builder now sees its item's cost so far, and above half the item's limit it gets a warning (`7fcc2b20ef`).",
+    "line": 372
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "So why didn’t you just fix ART_OVERRIDE_FAMILY_SCRIPT_1 yourself? You can see what’s wrong. Or why didn’t the judge?",
+    "line": 66
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The helper fixed the stuck game-test items. 24 of the 26 are released and back to running their game proofs. Nothing here needs you.",
+    "line": 696
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 35,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Retiring legacy v3 Arbiter role",
+   "Exposing token cost to Relentless builders",
+   "Gimme Some Slack design refinements",
+   "Pyrelands and Deep Tribes design passes",
+   "Triaging stuck game-test environment holds"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Please show the image as a phone needs. I am at work. If there are images to examine.",
+   "line": 573
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yes, I want to make sure that a fixer/builder DOES see that token cost. A high past token cost indicates that something is really wrong... either in the validation or the work itself.",
+    "line": 356
+   },
+   {
+    "who": "user",
+    "text": "Please show the image as a phone needs. I am at work. If there are images to examine.",
+    "line": 573
+   },
+   {
+    "who": "agent",
+    "text": "You're right, Mandrake. It was mine to fix and I only reported it. It's fixed now and the item is running again.",
+    "line": 90
+   }
+  ],
+  "project_state": "The multi-agent mod pipeline is running at high throughput (8 Relentless workers busy, growing from 509 to 630 completed items) while the legacy v3 Arbiter is retired, builder cost warnings are added, 24 of 26 stuck game-test holds are unblocked, and the Gimme Some Slack, Pyrelands, and Deep Tribes designs advance through staged reviews with Lukas answering from his phone."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:12:04-0800",
+ "seconds": 90.5,
+ "state": "good"
+}

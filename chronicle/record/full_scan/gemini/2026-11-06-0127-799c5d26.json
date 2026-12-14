@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-0127-799c5d26",
+ "record_path": "conversations/2026-11-06-0127-799c5d26.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:34:19-0800",
+   "seconds": 109.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e8589ccaacf4c672e52009347d5cfe53b4591790ce9aed65e217b8196bf3e3a6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I need some really innovative ideas on how to vastly expedite this. The BRIDGE, the game, and Python are blazingly fast, much much faster than how you use the game today. How could we test at THAT timescale instead?\",\n   \"line\": 642\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The GPT review of the trap fix found real problems: three serious ones and one smaller. An Opus helper is now fixing them.\",\n   \"line\": 811\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"In the meantime, we need to start making progress on the HELD items. This will not be \\\"you try something,\\\" I assume, because well... that's what's been happening.\",\n   \"line\": 430\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"OMG We've nearly depleted the queue! Is that really possible?!\",\n   \"line\": 282\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 65,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fast in-game testing brainstorm\",\n  \"Relentless pipeline traps and clone sync\",\n  \"Disk cleanup and Foundry retirement\",\n  \"Archmagi memory and CPU diagnostics\",\n  \"SteveDesktop testing and Gizka hold\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am here\",\n  \"line\": 112\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"OMG We've nearly depleted the queue! Is that really possible?!\",\n   \"line\": 282\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"At this rate, we will deplete all the code building effort and have thousands of hours of testing sitting in 1 and 2 session batches forever... We can't even seem to close out GSS! I need some really innovative ideas on how to vastly expedite this.\",\n   \"line\": 642\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **The live game sits idle about 90% of the time it's held.** The bridge was in use only 5–10% of its held time on Nov 3, 4 and 5. Each day had 51–59 gaps longer than 5 minutes, mostly 9–20 minute pauses while the LLM worker redeploys mods and restarts the game.\",\n   \"line\": 863\n  }\n ],\n \"project_state\": \"With 712 items completed and the builder queue nearly drained, the project's primary bottleneck has shifted to slow, brittle live in-game testing—with 51 items waiting on the game and 32 held—prompting a major pipeline cleanup, SteveDesktop reassignment, and a 120-idea design pass to speed up testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "785b84b96cff2c18f2fd692488f353531b0c9f97b714d7388069fe3e9b9eed2d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I need some really innovative ideas on how to vastly expedite this. The BRIDGE, the game, and Python are blazingly fast, much much faster than how you use the game today. How could we test at THAT timescale instead?",
+    "line": 642
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The GPT review of the trap fix found real problems: three serious ones and one smaller. An Opus helper is now fixing them.",
+    "line": 811
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "In the meantime, we need to start making progress on the HELD items. This will not be \"you try something,\" I assume, because well... that's what's been happening.",
+    "line": 430
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "OMG We've nearly depleted the queue! Is that really possible?!",
+    "line": 282
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 65,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "Fast in-game testing brainstorm",
+   "Relentless pipeline traps and clone sync",
+   "Disk cleanup and Foundry retirement",
+   "Archmagi memory and CPU diagnostics",
+   "SteveDesktop testing and Gizka hold"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am here",
+   "line": 112
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "OMG We've nearly depleted the queue! Is that really possible?!",
+    "line": 282
+   },
+   {
+    "who": "user",
+    "text": "At this rate, we will deplete all the code building effort and have thousands of hours of testing sitting in 1 and 2 session batches forever... We can't even seem to close out GSS! I need some really innovative ideas on how to vastly expedite this.",
+    "line": 642
+   },
+   {
+    "who": "agent",
+    "text": "1. **The live game sits idle about 90% of the time it's held.** The bridge was in use only 5–10% of its held time on Nov 3, 4 and 5. Each day had 51–59 gaps longer than 5 minutes, mostly 9–20 minute pauses while the LLM worker redeploys mods and restarts the game.",
+    "line": 863
+   }
+  ],
+  "project_state": "With 712 items completed and the builder queue nearly drained, the project's primary bottleneck has shifted to slow, brittle live in-game testing—with 51 items waiting on the game and 32 held—prompting a major pipeline cleanup, SteveDesktop reassignment, and a 120-idea design pass to speed up testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:34:19-0800",
+ "seconds": 109.8,
+ "state": "good"
+}

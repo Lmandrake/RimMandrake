@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-1835-40cb228c",
+ "record_path": "conversations/2026-11-05-1835-40cb228c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T22:26:01-0800",
+   "seconds": 44.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a8aa389f9658116a2e152bfc3b35701efa5158afa4c4a681e56bcef65934229b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Both alarms are handled. I made one change: an expedite on the pit item.\", \"line\": 42},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the live proof keeps being refused as `game_stale_build`. Every FlowWorks landing rebuilds the shared `RimMandrakeFlowWorks.dll`, so it changes after the item's built commit.\", \"line\": 45},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Nothing else is outstanding. The pit item `PIT_LIP_OCCLUDER_FIX_GHOSTED_HALVES` is expedited until 22:37Z, and I took no action on the seats incident because its reading is back to 0.\", \"line\": 75}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow operations alarm triage\",\n  \"stale build churn diagnosis\",\n  \"expediting queued pit item\",\n  \"seats idle incident check\",\n  \"headless dispatcher run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793903702]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both alarms are handled. I made one change: an expedite on the pit item.\",\n   \"line\": 42\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"if another FlowWorks landing happens first, the build goes stale again. I didn't change how the DLL is rebuilt, which would be a proposal for the Conductor.\",\n   \"line\": 47\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That notification is for my first exploratory command, which hit its background time limit and was stopped. I don't need to restart it. I had already re-run the parts I needed (`rimflow show` and the incident lookup) as separate calls, and both finished.\",\n   \"line\": 73\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline was running in the RED throttle band (0.09 account runway with 43% of the week left) while headless operations triaged a bouncing pit-occluder churn item repeatedly failing with stale FlowWorks DLL builds and confirmed a seats-idle incident had already recovered.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5d677e66ec82a3b06dc5ae75547c6ba70ee9468f343a829fe77a3e004171af06",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Both alarms are handled. I made one change: an expedite on the pit item.",
+    "line": 42
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the live proof keeps being refused as `game_stale_build`. Every FlowWorks landing rebuilds the shared `RimMandrakeFlowWorks.dll`, so it changes after the item's built commit.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Nothing else is outstanding. The pit item `PIT_LIP_OCCLUDER_FIX_GHOSTED_HALVES` is expedited until 22:37Z, and I took no action on the seats incident because its reading is back to 0.",
+    "line": 75
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations alarm triage",
+   "stale build churn diagnosis",
+   "expediting queued pit item",
+   "seats idle incident check",
+   "headless dispatcher run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793903702]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are handled. I made one change: an expedite on the pit item.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "if another FlowWorks landing happens first, the build goes stale again. I didn't change how the DLL is rebuilt, which would be a proposal for the Conductor.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "That notification is for my first exploratory command, which hit its background time limit and was stopped. I don't need to restart it. I had already re-run the parts I needed (`rimflow show` and the incident lookup) as separate calls, and both finished.",
+    "line": 73
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was running in the RED throttle band (0.09 account runway with 43% of the week left) while headless operations triaged a bouncing pit-occluder churn item repeatedly failing with stale FlowWorks DLL builds and confirmed a seats-idle incident had already recovered."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T22:26:01-0800",
+ "seconds": 44.7,
+ "state": "good"
+}

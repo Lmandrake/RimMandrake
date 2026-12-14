@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-05-0242-5102e2b4",
+ "record_path": "conversations/2026-11-05-0242-5102e2b4.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:58:42-0800",
+   "seconds": 48.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "83af0658425044d02dc72157a67c5f796668a2189467331950d2b3929ebb36b6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Freed 5.7 GB on `/tmp`: free space is now 11 GB, up from 5.1 GB. I'm filing a one-line lesson next, then I'm done.\",\n      \"line\": 33\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **What I left alone:** `/tmp/jpre`, `/tmp/stwbase` and `/tmp/mut` (about 2.2 GB each). All three were written to within the last hour, and `/tmp/mut` was being written to as I looked. Together they will fill `/tmp` again, so this alarm may come back.\",\n      \"line\": 42\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"`/tmp` was full because agent scratch clones were sitting in it. I deleted the biggest one and free space went from 5.1 GB to 11 GB, so the 4 GB alarm line is cleared with room to spare.\",\n      \"line\": 39\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 50,\n    \"hardware\": 50,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"tmp disk full alarm\",\n    \"deleting idle agent scratch clone\",\n    \"RimFlow Operations alarm run\",\n    \"filing an operational lesson\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793846527]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"`/tmp` was full because agent scratch clones were sitting in it. I deleted the biggest one and free space went from 5.1 GB to 11 GB, so the 4 GB alarm line is cleared with room to spare.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **What I left alone:** `/tmp/jpre`, `/tmp/stwbase` and `/tmp/mut` (about 2.2 GB each). All three were written to within the last hour, and `/tmp/mut` was being written to as I looked. Together they will fill `/tmp` again, so this alarm may come back.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Not done:** the lesson file `infrastructure/state/lessons/20261105T024235Z-CONDUCTOR-tmp-full-alarm-2026-11-05.md` is written but not committed. I didn't commit it because other agents have uncommitted changes in this clone, and I didn't want to commit around them.\",\n      \"line\": 43\n    }\n  ],\n  \"project_state\": \"The project is running multiple autonomous RimFlow agents under a RED throttle band near its daily token cap, with active agent scratch clones filling up /tmp and leaving uncommitted changes in the bench clone while a headless Operations run clears a disk-full alarm.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5a1ed34624216f7ad1af9cdf759dd6f7f6889ff57a2d3059ee43f2807eccc221",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Freed 5.7 GB on `/tmp`: free space is now 11 GB, up from 5.1 GB. I'm filing a one-line lesson next, then I'm done.",
+    "line": 33
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What I left alone:** `/tmp/jpre`, `/tmp/stwbase` and `/tmp/mut` (about 2.2 GB each). All three were written to within the last hour, and `/tmp/mut` was being written to as I looked. Together they will fill `/tmp` again, so this alarm may come back.",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`/tmp` was full because agent scratch clones were sitting in it. I deleted the biggest one and free space went from 5.1 GB to 11 GB, so the 4 GB alarm line is cleared with room to spare.",
+    "line": 39
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 50,
+   "hardware": 50,
+   "other": 0
+  },
+  "topics": [
+   "tmp disk full alarm",
+   "deleting idle agent scratch clone",
+   "RimFlow Operations alarm run",
+   "filing an operational lesson"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793846527]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`/tmp` was full because agent scratch clones were sitting in it. I deleted the biggest one and free space went from 5.1 GB to 11 GB, so the 4 GB alarm line is cleared with room to spare.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "- **What I left alone:** `/tmp/jpre`, `/tmp/stwbase` and `/tmp/mut` (about 2.2 GB each). All three were written to within the last hour, and `/tmp/mut` was being written to as I looked. Together they will fill `/tmp` again, so this alarm may come back.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "- **Not done:** the lesson file `infrastructure/state/lessons/20261105T024235Z-CONDUCTOR-tmp-full-alarm-2026-11-05.md` is written but not committed. I didn't commit it because other agents have uncommitted changes in this clone, and I didn't want to commit around them.",
+    "line": 43
+   }
+  ],
+  "project_state": "The project is running multiple autonomous RimFlow agents under a RED throttle band near its daily token cap, with active agent scratch clones filling up /tmp and leaving uncommitted changes in the bench clone while a headless Operations run clears a disk-full alarm."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:58:42-0800",
+ "seconds": 48.3,
+ "state": "good"
+}
