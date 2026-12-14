@@ -1,0 +1,97 @@
+{
+  "classifications": {
+    "A": "Refurbished",
+    "B": "Wrecked",
+    "C": "Kludged",
+    "D": "Original"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Competent, permanent wrong-technology Refurbished rebuild in hammered bronze/copper and riveted olive-green plating with brass vessel bezels and a geared mechanical screw-press fractionator; clearly distinct from Original. Left/right glazed vessels hold cross agitators and unlit pale-aqua liquid; bottom orange inputs (arrows up) and top green output (arrow up) are completely clear with horizontal belt slats; outer copper pipes flange cleanly into vessel ports, tee into the central gearbox bus, and seat into flanged bottom deck return ports; reagent racks intact; fixed overhead-front lighting, clean alpha against terrain, and Smelter-level painted craft."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored east Refurbished facing with fixed overhead-front lighting (not a rotation). Top/bottom brass-bezeled glazed vessels, horizontal mechanical gearbox/lead-screw fractionator, upper/lower right orange inputs (arrows left) and middle left green output (arrow left) all completely clear with vertical belt slats. Top and bottom copper-to-patina-aqua outer pipes flange cleanly from vessel rims to deck ports near the right reagent racks, and central copper manifolds connect both vessels to the gearbox and screw collar without floating ends; cold/unlit and clean alpha."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored north Refurbished facing with overhead-front lighting (upper rims lit, lower skirts shaded). Vessels sit in the lower half; top left/right orange inputs (arrows down) and bottom center green output (arrow down) are completely clear with horizontal belt slats; upper reagent racks intact. Outer patina-aqua pipes run from top flanged deck ports to the lower vessel rims alongside secondary copper vessel lines, while horizontal copper pipes link both vessels into the central brass gearbox and vertical screw assembly; cold/unlit and clean alpha."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored west Refurbished facing with consistent overhead-front lighting. Top/bottom brass-bezeled vessels, horizontal mechanical screw/gearbox fractionator, upper/lower left orange inputs (arrows right) and middle right green output (arrow right) all clear with vertical belt slats. Top and bottom copper pipes connect flanged vessel ports to flanged deck return ports beside the left reagent racks, and central copper pipes connect both vessels cleanly to the gearbox and left drive housing; cold/unlit and clean alpha."
+      }
+    },
+    "B": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Dead, heavily corroded Wrecked synthesizer at Smelter craft quality: shattered glazing on both left/right vessels (snapped/bent right agitator), blown-out central fractionator exposing dark rusted gears and tangled cables, broken horizontal slats on bottom orange inputs (arrows up) and top green output (arrow up), severed pipes, damaged reagent racks, and jagged missing hull corners with clean alpha revealing terrain; cold/unlit with no fire, smoke, or sparks."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored east Wrecked facing with overhead-front lighting: top/bottom shattered vessels with broken agitators, torn-open horizontal central fractionator showing rusted internal gears, broken vertical slats on right orange inputs (arrows left) and left green output (arrow left), snapped top/bottom pipes, damaged right reagent racks, and clean transparent alpha through missing top-right corner and bottom hull breaches; cold/unlit."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored north Wrecked facing with overhead-front lighting (not rotated from south): shattered lower vessels, gutted central fractionator revealing rusted gears/wiring, broken horizontal slats on top orange inputs (arrows down) and bottom green output (arrow down), damaged upper reagent racks, broken pipes, and clean alpha through jagged missing hull edges; cold/unlit."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored west Wrecked facing with overhead-front lighting (not mirrored from east): shattered top/bottom vessels with snapped agitator arms, breached horizontal central fractionator with exposed gears/cables, broken vertical slats on left orange inputs (arrows right) and right green output (arrow right), smashed left reagent bottles, broken pipes, and clean alpha through missing right corners; cold/unlit."
+      }
+    },
+    "C": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Obviously wrong, barely working Kludged repair on a still-damaged rusty hull: rope-and-rag-lashed vessel rims over cracked glass (with visibly crooked right agitator and unlit pale-aqua liquid), crooked corrugated scrap metal over the torn fractionator, rag-strapped yellow canister, and nailed wooden corner bracing. Both bottom orange inputs (arrows up) and top green output (arrow up) are completely clear with makeshift horizontal wooden belt slats. Orange bypass hoses connect cleanly between the left vessel/deck pipe, the yellow canister's side and top valve, and the right vessel-to-deck pipe without floating ends; cold/unlit and clean alpha through remaining hull holes."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored east Kludged facing with overhead-front lighting: rope-lashed top/bottom vessels (crooked lower agitator), corrugated scrap patch and rag-wrapped yellow canister on the horizontal fractionator, nailed wooden bottom-right corner bracing, and corroded top-right corner with clean alpha. Right upper/lower orange inputs (arrows left) and left middle green output (arrow left) are completely clear with vertical wooden belt slats. Top and bottom outer orange hoses seat cleanly into flanged vessel and deck ports, and upper/lower canister hoses connect solidly into the upper and lower vessel-fractionator ports; cold/unlit."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored north Kludged facing with overhead-front lighting: rope-lashed lower vessels (crooked right agitator), rag-strapped yellow canister beside a tilted corrugated patch on the fractionator, wooden corner bracing, and clean alpha through perimeter rust holes. Top left/right orange inputs (arrows down) and bottom center green output (arrow down) are completely clear with horizontal wooden belt slats. Orange hoses plug cleanly into both top-left and top-right deck ports, branch to the lower vessel ports, and route cleanly around the output housing to the bottom and top valve of the yellow canister; cold/unlit."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored west Kludged facing with overhead-front lighting: rope-lashed top/bottom vessels (crooked lower agitator), corrugated scrap patch and rag-wrapped yellow canister on the horizontal fractionator, nailed wooden bottom-right corner bracing, and clean alpha through hull damage. Left upper/lower orange inputs (arrows right) and right middle green output (arrow right) are completely clear with vertical wooden belt slats. Top orange hose runs cleanly from the top-left deck port around the upper vessel into the top valve of the seated yellow canister, bottom orange hose connects the bottom-left deck port to the lower vessel's lower-right flange, and both original central jump pipes remain intact and flanged; cold/unlit."
+      }
+    },
+    "D": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Factory-new Original redraw matching Smelter Pristine painted craft quality: crisp brushed steel chassis, cold/unlit pale-aqua liquid in left/right glazed mixing vessels with cross agitators, unlit pale-aqua fractionator channels with no glow or bloom, clear bottom orange inputs (arrows up) and top green output (arrow up) with horizontal dark ribbed slats, intact lower reagent racks, and outer aqua pipes cleanly flanged into vessel rims and bottom deck return ports; fixed overhead-front lighting, no black outline, clean alpha, and proper donor overhang."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored east Original facing with fixed overhead-front lighting: brushed steel housing, top/bottom glazed mixing vessels, horizontal central fractionator with unlit pale-aqua channels, clear upper/lower right orange inputs (arrows left) and middle left green output (arrow left) with vertical belt slats, right reagent racks, and flanged aqua outer and central jump pipes; cold/unlit and clean alpha."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored north Original facing with overhead-front lighting (not a rotation of south): lower left/right glazed vessels, raised central fractionator, clear top orange inputs (arrows down) and bottom center green output (arrow down) with horizontal belt slats, upper reagent racks, and outer aqua pipes cleanly flanged from top deck ports to lower vessel rims; cold/unlit and clean alpha."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Genuine authored west Original facing with consistent overhead-front lighting: top/bottom glazed mixing vessels, horizontal central fractionator with unlit pale-aqua accent bars, clear upper/lower left orange inputs (arrows right) and middle right green output (arrow right) with vertical belt slats, left reagent racks, and flanged aqua outer and central jump pipes; cold/unlit and clean alpha."
+      }
+    }
+  },
+  "one_machine": "Yes. Across all four grades (A/B/C/D) and all four facings (south/east/north/west), the machine reads unmistakably as one NeutroamineSynthesizer: identical two-vessel + central fractionator + reagent rack + peripheral pipe layout, exact matching 5x3 / 3x5 footprint with preserved slight input/output overhang, consistent scale beside the vanilla human, consistent matte orange/green flow indicators with perpendicular belt slats, and genuine authored views under fixed overhead-front lighting with no rotated or mirrored facing artifacts.",
+  "grade_distinction_at_32": "Strong and unmistakable across all four facings at 32px/cell. D (Original) reads as crisp bright brushed-steel grey with clean aqua circles; A (Refurbished) reads as warm bronze/copper/olive-green industrial metalwork with prominent brass vessel bezels; C (Kludged) reads clearly via pale rope rings around both vessels, bright yellow canister, vivid orange hoses, tan wooden belt slats, and ragged hull edges; B (Wrecked) reads as a dark corroded iron hulk with deep black shattered vessel voids, central breach, and chewed-out outer silhouette. All four separate cleanly from the brown terrain with bold readable shapes and no grey mud.",
+  "concerns": [
+    "Non-blocking observation on C (Kludged) west: unlike C south/north/east where hoses connect to both ends of the yellow canister, C west routes the top-left deck-return hose around the upper vessel into the canister's top valve while seating the canister base directly onto the fractionator housing (acting as a single-valve feed bottle alongside the two intact central jump pipes). All fittings still terminate cleanly into real ports/valves with no floating ends, so it satisfies the real-connections criterion."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/judge_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/judge_west.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png"
+  ]
+}

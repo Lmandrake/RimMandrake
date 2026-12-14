@@ -1,0 +1,104 @@
+{
+  "machine": "NeutroamineSynthesizer",
+  "line": "neutroamine",
+  "donor_def": "VFEFactory_NeutroamineSynthesizer",
+  "donor_mod": "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415",
+  "donor_texpath": "Things/Building/Factories/NeutroamineSynthesizer/NeutroamineSynthesizer",
+  "donor_def_file": "1.7/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+  "graphic_class": "Graphic_Multi",
+  "draw_size": [
+    6,
+    4
+  ],
+  "footprint": [
+    5,
+    3
+  ],
+  "draw_size_by_facing": {
+    "south": [
+      6,
+      4
+    ],
+    "east": [
+      4,
+      6
+    ],
+    "north": [
+      6,
+      4
+    ],
+    "west": [
+      4,
+      6
+    ]
+  },
+  "footprint_by_facing": {
+    "south": [
+      5,
+      3
+    ],
+    "east": [
+      3,
+      5
+    ],
+    "north": [
+      5,
+      3
+    ],
+    "west": [
+      3,
+      5
+    ]
+  },
+  "canvases": {
+    "south": [
+      768,
+      512
+    ],
+    "east": [
+      512,
+      768
+    ],
+    "north": [
+      768,
+      512
+    ],
+    "west": [
+      512,
+      768
+    ]
+  },
+  "facings": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "other_layers": [],
+  "donor_files": [
+    {
+      "facing": "south",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/restored/NeutroamineSynthesizer_south.png",
+      "sha256": "126da0f4f1448d8e5b9cd5e7dfe61a2568149ddf24cd4b80dbca5f40f2bb8658"
+    },
+    {
+      "facing": "east",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/restored/NeutroamineSynthesizer_east.png",
+      "sha256": "bb43f1bf829e9e43fe82f36e03162cc96a2bd66d5b220e7c449a4efb33d86ed7"
+    },
+    {
+      "facing": "north",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/restored/NeutroamineSynthesizer_north.png",
+      "sha256": "28f3b0cf7ccaefff9a76a3b11435af2b64994420878daddf4a428582292a845c"
+    },
+    {
+      "facing": "west",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/restored/NeutroamineSynthesizer_west.png",
+      "sha256": "2ab4486e37712b720916e3cb5cc1737f5ea71bfb582f06ff469e1fba0cc15df2"
+    }
+  ],
+  "generation_method": "Four independently drawn Pristine donor views first. Three chained south grades. Full-resolution per-facing grade edits for east/north/west preserve actual source geometry and use south grade only as treatment reference. No image rotations, mirrored facings or upscaled sheet cuts.",
+  "native_resolution_note": "Native landscape1536x1024 and portrait1024x1536 single-facing sources exceed final768x512/512x768 canvases. A1254x1254 four-facing sheet would give627px cuts and fail needed long-edge density, so no such sheet is used.",
+  "preflight_pipe_repair": "One builtin edit of Kludged south adds actual clamped T-branches connecting two visible deck return stubs into bypass before worn-facing draws. No other grade feature changed by that edit.",
+  "extraction_note": "grab_source_art.py extracted1.6 donor metadata. Current1.7 Factory def also read: matching texPath, Graphic_Multi, drawSize(6,4), size(5,3)."
+}

@@ -1,0 +1,95 @@
+Pristine south rc=0
+NeutroamineSynthesizer_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.7%   solid px 246,403
+  subject   635x409 at (66,51)  aspect 1.553
+  centroid  (383,256)
+  alpha mix clear 37.33% | fringe 0.00% | mid 0.39% | solid 62.27%
+  corners   [0, 0, 0, 0]
+  sha256    5d22af0f8128a845
+
+Pristine_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.1%   solid px 240,167
+  subject   635x405 at (66,53)  aspect 1.568
+  centroid  (383,260)
+  alpha mix clear 38.04% | fringe 0.89% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e1e8080487696e8d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.89% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine east rc=0
+NeutroamineSynthesizer_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.8%   solid px 247,007
+  subject   409x636 at (52,66)  aspect 0.643
+  centroid  (257,384)
+  alpha mix clear 37.18% | fringe 0.00% | mid 0.40% | solid 62.41%
+  corners   [0, 0, 0, 0]
+  sha256    799fbbdee200773f
+
+Pristine_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.7%   solid px 246,532
+  subject   404x636 at (54,66)  aspect 0.635
+  centroid  (257,383)
+  alpha mix clear 36.94% | fringe 0.36% | mid 0.46% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    45477c38f2a6d0a1
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.36% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine north rc=0
+NeutroamineSynthesizer_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.8%   solid px 247,042
+  subject   632x412 at (68,49)  aspect 1.534
+  centroid  (384,253)
+  alpha mix clear 37.17% | fringe 0.01% | mid 0.47% | solid 62.35%
+  corners   [0, 0, 0, 0]
+  sha256    4969afb3d5c19c13
+
+Pristine_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.5%   solid px 245,605
+  subject   632x407 at (68,49)  aspect 1.553
+  centroid  (383,253)
+  alpha mix clear 37.17% | fringe 0.37% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    52061fc0d3829a07
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.37% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine west rc=0
+NeutroamineSynthesizer_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.7%   solid px 246,642
+  subject   408x636 at (52,66)  aspect 0.642
+  centroid  (254,384)
+  alpha mix clear 37.28% | fringe 0.00% | mid 0.31% | solid 62.42%
+  corners   [0, 0, 0, 0]
+  sha256    b6b0563407df2c6e
+
+Pristine_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  59.8%   solid px 235,106
+  subject   408x615 at (55,81)  aspect 0.663
+  centroid  (255,389)
+  alpha mix clear 39.87% | fringe 0.34% | mid 0.46% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    6a2584e5ef359711
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.34% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

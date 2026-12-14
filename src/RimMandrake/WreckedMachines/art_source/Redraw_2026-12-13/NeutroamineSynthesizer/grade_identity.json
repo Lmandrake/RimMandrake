@@ -1,0 +1,49 @@
+{
+  "promise": "Every grade has a distinct complete RGBA picture per facing; independent blind reader decides visual grade meaning.",
+  "facings": [
+    {
+      "facing": "south",
+      "pixel_sha256": {
+        "Pristine": "e1e8080487696e8dc7d1b822339574ccb6e42d289932baa3983687779faa4c7a",
+        "Wrecked": "9c10ed9cd57639dd56d28cca41c681abb5845ee6b954c98a8310666b77bfe548",
+        "Kludged": "fcde78b2590521a4b7b675fda3af8905794d5939244331bfc9421df0c23154bb",
+        "Refurbished": "0c33636d2a1f6115f62ba5fc9bd2a2e7241c0106a0f7d6a57703e98cfdb1ae54"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    },
+    {
+      "facing": "east",
+      "pixel_sha256": {
+        "Pristine": "45477c38f2a6d0a1257f33918fb74768e29c5b915b66be4f3a5614e84edf8419",
+        "Wrecked": "f5d83b02d34e952309c22ffb2edaa7909e349d39252ad504480908ec1f684645",
+        "Kludged": "4ffc01cee9d691d6e3af5fb7fae0e0c4d5f6fba67354c088d67d7a7aabf54a63",
+        "Refurbished": "f851d743266b7760d9720b00c058db2be86285ca172bb1c4027ff9edc5796d5e"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    },
+    {
+      "facing": "north",
+      "pixel_sha256": {
+        "Pristine": "52061fc0d3829a079539295fdb659998d0b16d81a2d8c2acdf3d87630f29fe56",
+        "Wrecked": "27dec6077478568b1303c2656a660efcdf6532212c1c1f33765453323b213557",
+        "Kludged": "7212801dc1d17c05acff7a3d2f1fc4c43215ff0749fe60f5ba28432fc93cdc61",
+        "Refurbished": "faae79c4d1296ca16b0a63c1b63107caa27cb176b194e67729bece7aecee3575"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    },
+    {
+      "facing": "west",
+      "pixel_sha256": {
+        "Pristine": "6a2584e5ef359711fb662081a9cb86bc8f89332aa0b405b698ada07d93c4430c",
+        "Wrecked": "86bd09046fdde6598b890c2bf6d7e41586bbb3e8e0723ec7424d180dd531e929",
+        "Kludged": "9f26833d11833635fae8eeb18f95fe2cbdcb9065b98219e27f999d35779b0f28",
+        "Refurbished": "ff1d14a236fce6b865749d93236130c42c275acd256113071b30032d657e1277"
+      },
+      "four_distinct_pictures": true,
+      "refurbished_is_original_picture": false
+    }
+  ]
+}
