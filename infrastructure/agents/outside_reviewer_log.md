@@ -13400,3 +13400,12 @@ Outcome: CLEAN
 - what: Read all eight boundary pages whole and ran `boundary_check.py` on every page (9/9, 25/25, 7/7, 24/24, 20/20, 6/6, 20/20, 7/7). Ran all ten selftests: `selftest_tick_names.py` (0 failed), `selftest_game_lock.py` (0 failed), `selftest_steve_idle_takeable.py` (PASS), `selftest_steve_visit_feed.py` (PASS), `selftest_testq_steve2.py` (0 failed). Also ran `selftest_stage6_checks.py` (PASS), `selftest_check_rows_carry_time.py` (6/6), `selftest_batch_fix.py` (20/20), `selftest_mod_in_game_provider.py` (0 failures), and `selftest_any_provider_launch_kinds.py` (PASS, 27 launch kinds). Found no broken promise, test gap, wrong page claim, or waste. Marked all eight pages clean (`RESULT: 0 left of 2684 matched`).
 - landed: main (8 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec 13 18:13:48 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `11ccb2a59 -> 4f5541213`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2684 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No job remains across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
