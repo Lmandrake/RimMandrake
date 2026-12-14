@@ -1657,6 +1657,18 @@ def _utility_case(name):
     UtilityRangeTests(name).debug()
 
 
+def t_test_declared_churn_is_recorded_never_an_interferer():
+    RangeTests('test_declared_churn_is_recorded_never_an_interferer').test_declared_churn_is_recorded_never_an_interferer()
+
+
+def t_test_held_settings_are_on_through_every_null_and_off_for_every_read():
+    RangeTests('test_held_settings_are_on_through_every_null_and_off_for_every_read').test_held_settings_are_on_through_every_null_and_off_for_every_read()
+
+
+def t_test_driver_hold_reads_back_and_lift_gives_the_first_value_back():
+    RangeTests('test_driver_hold_reads_back_and_lift_gives_the_first_value_back').test_driver_hold_reads_back_and_lift_gives_the_first_value_back()
+
+
 def t_test_null_names_interferers():
     RangeTests('test_null_names_interferers').debug()
 
@@ -1724,6 +1736,9 @@ def t_test_rehearsal_stops_after_failed_restore():
 def main():
     # The boundary checker follows explicit named entries; discovery also runs every newer regression.
     t_test_null_names_interferers()
+    t_test_declared_churn_is_recorded_never_an_interferer()
+    t_test_held_settings_are_on_through_every_null_and_off_for_every_read()
+    t_test_driver_hold_reads_back_and_lift_gives_the_first_value_back()
     t_test_fire_bays_are_separated()
     t_test_fingerprint_changes()
     t_test_rehearsal_records_each_bar()
