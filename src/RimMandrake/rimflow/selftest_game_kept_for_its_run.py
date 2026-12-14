@@ -222,6 +222,34 @@ def t_the_run_waits_for_its_kept_game():
     check("the wait ends with the keep (no keep: no wait)", w3 is None, w3)
 
 
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    game = "stevedesktop.b"
+    args = SimpleNamespace(action="take", to=None, host=game, force=False, purpose="visit")
+    world = SimpleNamespace(bridge_holder=None, bridge_since=None, bridge_purpose=None)
+    polling = []
+    reading = held
+
+    def poll(seconds):
+        nonlocal reading
+        polling.append(seconds)
+        reading = dict(held, state="FREE", line="Steve2: FREE")
+
+    def take(args, seat, world, host):
+        return 0 if host == game and reading["state"] == "FREE" else cli.host_guard.EX_HELD
+
+    wait = cli.wait_for_kept_game
+    with Env(RM_ATTEMPT_ID="attemptK"), patch.multiple(
+        cli, load=lambda: ([], world), _refuse_pipe_hold=lambda *a: None,
+        lock_reading=lambda host: reading if host == game else None,
+        wait_for_kept_game=lambda host: wait(host, sleep=poll), _bridge_other_host=take,
+    ):
+        rc = cli.cmd_bridge(args, "BENCH")
+    check("bridge take polls its kept game before taking it after release",
+          rc == 0 and polling == [cli.KEEP_POLL_S], (rc, polling))
+
+
 def t_each_launch_that_names_a_game_keeps_it():
     import detached_helper as DH
     calls = []
