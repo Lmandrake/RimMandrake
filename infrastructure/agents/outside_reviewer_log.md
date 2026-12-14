@@ -14116,3 +14116,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md` whole beside `maturation_autonomy.py` (`walk_look_route`, `_faults_run_booked`) and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (23 of 23), `style_door.py` (GREEN), and `selftest_walk_look_gate.py` (PASS, 0 fail under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`); confirmed `an-unfixed-look-gets-its-fix-run-before-a-new-look` matches `_faults_run_booked` and `walk_look_route`. Read `src/RimMandrake/rimflow/roles/builder.md` whole beside `game_lock.py`, `driver_lock.py` (`RESERVE_S = 1800`), `maturation.py`, and `control_settings.py`; verified `style_door.py` (GREEN) and all 7 selftests referencing `roles/builder.md` PASS (`selftest_bar_holds_rule.py`, `selftest_fresh_judge_beside_game.py`, `selftest_offline_model_rule.py`, `selftest_testpilot_model.py`, `selftest_testpilot_reload.py`, `selftest_testpilot_route.py`, `selftest_continuation_progress.py`). Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2692 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE operations-alarm-stop-calibration (1 file)   Mon Dec 14 06:34:27 PST 2026
+- files: infrastructure/state/judge_calibration/operations_alarm_stop.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/operations_alarm_stop.json` whole beside `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, `refusal_contract.py`, and `stop_rule_calibration.py`. Verified `refusal_contract.status("operations_alarm_stop")` reads `CALIBRATED`, all 5 planted cases match (`2 bad -> refuse`, `3 good -> pass`, `exit: 0`, hash `d941d4b0b7112ee8`), `style_door.py` reads GREEN, and `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, `selftest_refusal_contract.py` (under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`), and `selftest_stop_rule_calibration.py` all PASS. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2692 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
