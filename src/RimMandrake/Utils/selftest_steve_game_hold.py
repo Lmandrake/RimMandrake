@@ -48,6 +48,9 @@ check("a 9 h hold of Steve1 reads 9 h, MEASURED, naming the game, seat and purpo
 r = OW.c_steve_holds(NOW, {A: held(10 / 60.0), B: held(0.5), C: FREE})[OW.STEVE_HOLD_KEY]
 check("short holds read the longest of them (0.5 h), under any line worth an alarm", r["m"] == "MEASURED"
       and abs(r["v"] - 0.5) < 0.01, r)
+r = OW.c_steve_holds(NOW, {A: FREE, B: FREE, C: held(9.0)})[OW.STEVE_HOLD_KEY]
+check("a 9 h hold of Steve3 reads 9 h when Steve1 and Steve2 are free",
+      r["m"] == "MEASURED" and abs(r["v"] - 9.0) < 0.01, r)
 r = OW.c_steve_holds(NOW, {A: FREE, B: FREE, C: FREE})[OW.STEVE_HOLD_KEY]
 check("both games free reads 0, MEASURED", r["m"] == "MEASURED" and r["v"] == 0, r)
 r = OW.c_steve_holds(NOW, {A: json.dumps({"state": "STALE", "seat": "X", "acquired": "2026-12-11T02:00:00Z"}), B: FREE, C: FREE})
