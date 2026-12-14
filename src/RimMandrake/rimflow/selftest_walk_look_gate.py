@@ -495,6 +495,10 @@ def t_no_second_look_while_the_fix_run_of_the_look_is_live():
             A._route(root, {}, s, f, row, VER, lambda m: None, lambda m: True, lambda *a, **k: [],
                      fx_walk_owed=lambda r, m: {"owed": {}, "why": []})
         return row
+    live_unit = at({"live_units": ["rm-gemini-job-1"]})
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: a fix run listed only in live_units holds the look",
+          live_unit.get("aut") is None and live_unit.get("decision") == "live"
+          and live_unit.get("waits_on") == "rm-gemini-job-1", live_unit)
     live = at({"live_units": [], "whole_live": [{"item": "FIX_ITEM", "unit": "rm-gemini-job-1"}]})
     check("no-second-look-while-the-fix-run-of-the-look-is-live: a build changed by another commit while the fix run "
           "of the NOT READY look runs starts no look; the row waits on the fix run",
