@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import stage_rotations as S
+import resume_captures as R
 
 
 class RotationPlan(unittest.TestCase):
@@ -371,15 +372,15 @@ class RotationPlan(unittest.TestCase):
                     if tool=='jawa/running_mods':return {'packageIds':['mod.a']}
                     if tool=='jawa/list_things':return {'things':[{'def':'M','id':'M1','x':2,'z':3,'rot':self.rot}]}
                     return {'success':True}
-            with patch.object(S,'require_review_mods',side_effect=lambda r:r):
-                b=Fake();S.verify_resume(b,out,rec,sha,out/'saves',config)
+            with patch.object(R,'require_review_mods',side_effect=lambda r:r):
+                b=Fake();R.verify_resume(b,out,rec,sha,out/'saves',config)
                 self.assertFalse(any(t in b.calls for t in ('jawa/build_batch','jawa/rimdefdump_run','rimworld/load_game')))
-                with self.assertRaisesRegex(RuntimeError,'tick'):S.verify_resume(Fake(tick=43),out,rec,sha,out/'saves',config)
-                with self.assertRaisesRegex(RuntimeError,'facing'):S.verify_resume(Fake(rot=2),out,rec,sha,out/'saves',config)
+                with self.assertRaisesRegex(RuntimeError,'tick'):R.verify_resume(Fake(tick=43),out,rec,sha,out/'saves',config)
+                with self.assertRaisesRegex(RuntimeError,'facing'):R.verify_resume(Fake(rot=2),out,rec,sha,out/'saves',config)
                 config.write_text('<ModsConfigData><activeMods><li>mod.b</li></activeMods></ModsConfigData>')
-                with self.assertRaisesRegex(RuntimeError,'config'):S.verify_resume(Fake(),out,rec,sha,out/'saves',config)
+                with self.assertRaisesRegex(RuntimeError,'config'):R.verify_resume(Fake(),out,rec,sha,out/'saves',config)
                 (out/'keepers/review.rws').write_bytes(b'wrong keeper')
-                with self.assertRaisesRegex(RuntimeError,'keeper'):S.verify_resume(Fake(),out,rec,sha,out/'saves',config)
+                with self.assertRaisesRegex(RuntimeError,'keeper'):R.verify_resume(Fake(),out,rec,sha,out/'saves',config)
 
 
 if __name__ == '__main__':
