@@ -104,3 +104,23 @@ the chain now applies the journey's hold (_hold_after_load). sc_repair_needs_gro
 theory, a random Construction skill under the factory floor's prerequisite (not read: the mod files could not be searched
 from this host); _colonist now sets Construction 10 (as JOURNEY_SKILLS) and the floor's fail names the skill.
 - Read after the landing (background grep of the factory mod's TerrainDefs): VFEF_FactoryFloor has constructionSkillPrerequisite 3, costList Steel 5, research VFE_BasicFactories. The theory of 44b31b1a51 holds: a colonist rolled under 3 Construction could not build the floor.
+
+## End of segment 1 (2026-12-14 ~10:00 PST): LEFT OPEN
+
+Scenes over the rehearsals of 12-14: ancient_factory_floor 12/12 (twice), switches_off 6/6 (three times), from_saves_of_play
+2/2 (twice), smelter_comes_home 12/12 once (00:53) and 9/12 and 3/12 later (chance and a site fault, each cause fixed but
+the floor's skill, read only after the landing), wrecks_in_the_world 4/6 (the caravan; fixed 615431b6de, 8c7793bbb3,
+0dc928329e, 44b31b1a51, none yet seen live together).
+The gate is shut by work outside this item: the art run f7c7caf378 (07:18) redrew the Kludged psychic emanator with no art
+judge's record, so T_ONBOARDING_COMPLETE (pictures_judged) reads red; filed
+RIMMANDRAKE_JUDGE_KLUDGED_EMANATOR_REDRAW_BEFORE_THE_RANGE_GATE (outcome check: that selftest).
+Next, once that selftest is green: restamp (python3 src/RimMandrake/Utils/scratch_clone.py shape . --full; python3
+src/RimMandrake/rimflow/maturation.py certificate WreckedMachines --run; ... red-seen WreckedMachines --replay), then
+bash /mnt/d/ClaudeWork/rimmandrake/scratch/wm_port3/take_first_free.sh (it restamps itself when the gate reads not OPEN,
+copies the two play saves to ArchSmall, and rehearses: python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines
+--game <free game> --speed Ultrafast). Read each scene; fix what reads FAIL or UNMEASURED. Rehearse on a quiet host: a
+DirectSun rehearsal on ArchBig beside it made ArchSmall's main thread go silent 64 s (GAME_BROKEN).
+Still owed by the spec: the count of scenes before and after in the port's record (3 scenarios in the live plan of
+2026-12-11, 5 range scenes now: smelter_comes_home, wrecks_in_the_world, ancient_factory_floor, switches_off,
+from_saves_of_play, covering the same 27 runs), and the polish lines 73/78/79/88 of
+design/concepts/WreckedMachines/version/polish.md (second planted faults on live looks: they need a game).
