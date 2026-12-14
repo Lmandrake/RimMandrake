@@ -64,7 +64,7 @@ def read_rows(src):
             p = subprocess.run(["ssh", "-o", "BatchMode=yes", host, "cat", path], capture_output=True, text=True,
                                timeout=600)   # a 4 MB log reads in seconds; the limit guards a hung ssh
             if p.returncode != 0:
-                return None, "ssh %s cat %s exited %d: %s" % (host, path, p.returncode, p.stderr.strip()[:200])
+                return None, "ssh %s cat %s exited %d: %s" % (host, path, p.returncode, p.stderr.strip()[:200])  # cut-ok: a one-line reason printed to a person
             text = p.stdout
         else:
             with open(src, encoding="utf-8", errors="replace") as fh:
