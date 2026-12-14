@@ -37,7 +37,7 @@ def t_launch_refuses_session_zero(w):
             copies = w.log_lines("robocopy")
             prepared = (game == "b" and os.path.exists(w.b_dir))
             check(r.returncode == G.EX_REFUSED and "session 0" in err.lower()
-                  and "stevedesktop-wsl" in err and "steam is not running" not in err.lower()
+                  and "ssh mandrake@stevedesktop-wsl" in err and "steam is not running" not in err.lower()
                   and "steam not running" not in err.lower()
                   and not starts and not copies and not prepared and w.gi("pid", game).stdout.strip() == "",
                   "launch-refuses-session-zero (%s, game %s): rc=%s starts=%d copies=%d prepared=%s err=%r"

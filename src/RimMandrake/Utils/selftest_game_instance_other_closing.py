@@ -30,9 +30,8 @@ class R:
     returncode, stderr = 0, ""
 
 
-def reads(answers):
-    """-> each answer of pids('a') over the fake lists in `answers`, read in order by one process: ('no', pids) or
-    ('blind', message)."""
+def reads(answers, read=lambda: G.pids("a")):
+    """Run one read per fake list and record its result or Blind diagnostic."""
     seen = getattr(G, "_SEEN", None)
     if seen is not None:
         seen.clear()
@@ -47,7 +46,7 @@ def reads(answers):
     try:
         for _ in answers:
             try:
-                out.append(("no", G.pids("a")))
+                out.append(("no", read()))
             except G.Blind as e:
                 out.append(("blind", str(e)))
     finally:
@@ -62,6 +61,10 @@ def main():
     got = reads(["43380|1796339000000|s1|%s\n" % C_CMD, "43380|1796339000000|s1|\n"])
     check(got == [("no", []), ("no", [])],
           "game c, read while it ran, keeps its owner while it closes: game a's list reads no game (got %s)" % got)
+    got = reads(["43380|1796339000000|s1|%s\n" % C_CMD, "43380|1796339000000|s1|\n"],
+                lambda: [(row["pid"], row["instance"]) for row in G.games()])
+    check(got[-1] == ("no", [(43380, "c")]),
+          "games still lists the closing pid with owner c (got %s)" % got)
     got = reads(["43380|1796339000000|s1|\n"])
     check(got[0][0] == "blind", "a game never read with its command line still blinds the list (got %s)" % got)
     got = reads(["43380|1796339000000|s1|%s\n" % C_CMD, "43380|1796339999000|s1|\n"])
