@@ -1,0 +1,52 @@
+{
+  "judge_model": "subagent:9c1a8b81-9653-4a3f-a799-19c130052404 + subagent:f84b5636-d3b6-465e-8643-19b80bb77e87",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e",
+  "subject": "RM_FE_Plant_ScorchFruit",
+  "verdicts": [
+    {
+      "picture": "d1b83f09558b",
+      "target": "RM_FE_ScorchFruitPodA.png",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly cracked woody seed-pod with glossy segmented fiery-orange pulp and woody basal roots, no drawn black outline, halo-free alpha on dark ash, matches siblings C and D in style/palette/scale, removes pale ash-mound mismatch."
+    },
+    {
+      "picture": "605dd3fdb04d",
+      "target": "RM_FE_ScorchFruitPodB.png",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly ovoid woody seed-pod with glowing orange-red seeded cleft and woody root base, no drawn black outline, halo-free alpha on dark ash, matches siblings C and D in style/palette/scale, removes pale ash-mound mismatch."
+    },
+    {
+      "picture": "09c25b21279d",
+      "target": "RM_FE_ScorchFruitPodC.png",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: artstore candidate arteval_RM_FE_Plant_ScorchFruit__RM_FE_ScorchFruitPodC_r1_f, painterly charred cracked woody seed-pod with glowing orange segments, halo-free alpha on dark ash, no baked pale ash mound."
+    },
+    {
+      "picture": "7104207f9ede",
+      "target": "RM_FE_ScorchFruitPodD.png",
+      "facing": "single",
+      "verdict": "KEEP",
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: artstore candidate arteval_RM_FE_Plant_ScorchFruit__RM_FE_ScorchFruitPodD_r1_f, painterly charred woody seed-pod with seeded orange-red cavity and woody root base, halo-free alpha on dark ash, no baked pale ash mound."
+    }
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_TWO",
+    "family": "art_judge_brief",
+    "sha": "d1b83f09558b,605dd3fdb04d,09c25b21279d,7104207f9ede",
+    "passed": [
+      {"clause": "B1", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "B1a", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "B2", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "B3", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "D2", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "D3", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "D4", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
+      {"clause": "E4", "evidence": ["src/RimMandrake/Pyrelands/Defs/ThingDefs_ScorchFruit/ScorchFruit.xml"]}
+    ],
+    "refusals": []
+  },
+  "proposals": []
+}

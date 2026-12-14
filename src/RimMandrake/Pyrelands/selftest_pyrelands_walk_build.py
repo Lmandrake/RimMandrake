@@ -51,7 +51,11 @@ class FakeBridge:
         self.placed_signs = []
         self.laid_ash = []
         self.cleared_ash_at = None
+        self.advances = []
         self.advanced_at = None
+        self.fire_starts = []
+        self.plant_clears = []
+        self.ethereal_destroys = []
         self.pawns_spawned_at = []
         self.saved = []
 
@@ -75,8 +79,18 @@ class FakeBridge:
                 return {"success": True, "result": "24"}
             return {"success": True, "result": "ok"}
         if tool == "jawa/safe_advance":
+            self.advances.append((idx, int(kw.get("ticks") or 0)))
             self.advanced_at = idx
             return {"success": True, "ticks": kw.get("ticks"), "message": None}
+        if tool == "jawa/set_plants":
+            for op in str(kw.get("ops") or "").split(";"):
+                if op.startswith("CLEAR:"):
+                    self.plant_clears.append((idx, tuple(int(v) for v in op[6:].split(","))))
+            return {"success": True}
+        if tool == "jawa/destroy_batch":
+            if "Ethereal" in str(kw.get("categories") or ""):
+                self.ethereal_destroys.append((idx, str(kw.get("rects") or "")))
+            return {"success": True}
         if tool == "jawa/spawn_pawn":
             self.pawns_spawned_at.append(idx)
             self.spawned_pawns.append(dict(kw))
@@ -88,7 +102,8 @@ class FakeBridge:
             return {"success": True, "painted": len(cells), "verified": len(cells)}
         if tool == "jawa/map_fire":
             if kw.get("action") == "start":
-                return {"success": True, "firesStarted": 16}
+                self.fire_starts.append((idx, str(kw.get("rect") or ""), float(kw.get("fireSize") or 0.0)))
+                return {"success": True, "firesStarted": 1}
             return {"success": True}
         if tool == "jawa/list_things":
             d = kw.get("defName")
@@ -182,6 +197,67 @@ def t_walk_build_stages_all_stations_untuned_on_fake_bridge():
         check("saved_under_requested_name", fb.saved == ["PYRELANDS_0.3.0_WALK"], str(fb.saved))
         check("walk_build_json_written_in_out", os.path.isfile(os.path.join(d, "walk_build.json")), d)
         check("no_hardcoded_claudework_path", "ClaudeWork" not in json.dumps(rec), str(rec)[:200])
+
+        # Walk-look fixes (RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_TWO):
+        # 1. Station 1 burn front is staggered/ragged, not a uniform 2x16 stamped grid.
+        front_starts = [(i, tuple(int(v) for v in r.split(",")), sz)
+                        for i, r, sz in fb.fire_starts if r.startswith(("20,", "21,", "22,", "23,"))]
+        front_xs = {r[0] for _, r, _ in front_starts}
+        front_sizes = {round(sz, 2) for _, _, sz in front_starts}
+        check("burn_front_is_ragged_not_uniform_grid",
+              len(front_starts) >= 10 and not any(r[2] > 1 or r[3] > 1 for _, r, _ in front_starts)
+              and len(front_xs) >= 3 and len(front_sizes) >= 3,
+              "n=%d xs=%s sizes=%s" % (len(front_starts), sorted(front_xs), sorted(front_sizes)))
+
+        # 2. Station 6 single spark is lit AFTER Station 1's long warm-up and warmed <= 45 ticks
+        #    (< EmissionIntervalTicks=60 so no airborne ember, 1 cell < LargeFireCells=6 so no FireStartMark).
+        spark_starts = [(i, r, sz) for i, r, sz in fb.fire_starts if r == "61,64,1,1"]
+        check("one_spark_lit_after_front_warmup_with_short_tail",
+              len(spark_starts) == 1 and len(fb.advances) == 2
+              and fb.advances[0][1] >= 500
+              and fb.advances[0][0] < spark_starts[0][0] < fb.advances[1][0]
+              and 15 <= fb.advances[1][1] <= 45,
+              "advances=%s spark=%s" % (fb.advances, spark_starts))
+
+        # 3. Any RM_FireStartMark (Ethereal) in fire stations is cleared after warm-up.
+        last_adv = fb.advances[-1][0] if fb.advances else -1
+        check("fire_start_marks_cleared_after_warmup",
+              any(i > last_adv and "16,16,28,24" in r and "56,52,28,24" in r for i, r in fb.ethereal_destroys),
+              "last_adv=%s destroys=%s" % (last_adv, fb.ethereal_destroys))
+
+        # 4. Station 7 light ash (106,61,4,6) is visibly lighter than deep ash (depth <= 0.08 vs 0.75).
+        light_ash = [float(a.split("|")[1]) for _, a in fb.laid_ash if a.startswith("106,61,4,6|")]
+        deep_ash = [float(a.split("|")[1]) for _, a in fb.laid_ash if a.startswith("111,61,4,6|")]
+        check("station7_light_ash_distinct_from_deep_ash",
+              len(light_ash) == 1 and len(deep_ash) == 1 and 0.03 <= light_ash[0] <= 0.08 and deep_ash[0] >= 0.70,
+              "light=%s deep=%s" % (light_ash, deep_ash))
+
+        # 5. Post-advance bare-margin & gap plant sweep clears wild sprouts without touching planted patches.
+        post_clears = [r for i, r in fb.plant_clears if i > last_adv]
+        def _covered(x, z):
+            return any(rx <= x < rx + rw and rz <= z < rz + rh for rx, rz, rw, rh in post_clears)
+        check("post_advance_clears_bare_gaps_and_margins",
+              _covered(108, 59) and _covered(117, 63) and _covered(105, 63) and _covered(65, 25) and _covered(139, 27),
+              "post_clears=%d" % len(post_clears))
+        check("post_advance_preserves_planted_patches",
+              not _covered(25, 25) and not _covered(105, 27) and not _covered(135, 27)
+              and not _covered(142, 27) and not _covered(149, 27) and not _covered(70, 64)
+              and not _covered(102, 63) and not _covered(107, 63) and not _covered(112, 63),
+              "planted cell was cleared by post_clears")
+
+        # 6. Station 6 & 7 LOOK descriptions match actual staging parameters.
+        cfg = WS.load_config("Pyrelands", root=REPO)
+        st6_cfg = next(s for s in cfg["stations"] if s["name"] == "06_one_spark")
+        st7_cfg = next(s for s in cfg["stations"] if s["name"] == "07_grass_under_ash")
+        st6_wb = next(s for s in WB.STATIONS if s["name"] == "06_one_spark")
+        st7_wb = next(s for s in WB.STATIONS if s["name"] == "07_grass_under_ash")
+        check("station6_look_reflects_short_spark_warmup",
+              "600 ticks" not in st6_cfg["look"] and "600 ticks" not in st6_wb["look"],
+              "cfg=%r wb=%r" % (st6_cfg["look"], st6_wb["look"]))
+        check("station7_look_reflects_light_ash_005",
+              "0.05" in st7_cfg["look"] and "0.05" in st7_wb["look"]
+              and "0.25" not in st7_cfg["look"] and "0.25" not in st7_wb["look"],
+              "cfg=%r wb=%r" % (st7_cfg["look"], st7_wb["look"]))
     finally:
         shutil.rmtree(d)
 

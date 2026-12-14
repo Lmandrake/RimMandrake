@@ -163,7 +163,7 @@
     "RM_FE_Plant_EmberGrass",
     "Fire"
    ],
-   "look": "One small fire (started at size 0.1, warmed 600 ticks) at the west edge of a 20x16 field of standing ember grass.",
+   "look": "One small fire (started at size 0.25, warmed 30 ticks) at the west edge of a 20x16 field of standing ember grass.",
    "test_now": "Unpause at speed 3 for a day: confirm the single spark catches and runs through the grass under Ignition's fire model as a front you must answer the same day."
   },
   {
@@ -182,7 +182,7 @@
    "holds": [
     "RM_FE_Plant_EmberGrass"
    ],
-   "look": "Four 4x6 patches left to right on deep ash: ember grass with no ash, grass under light ash (0.25), grass under deep ash (0.75), and bare ground under deep ash (0.75).",
+   "look": "Four 4x6 patches left to right on deep ash: ember grass with no ash, grass under light ash (0.05), grass under deep ash (0.75), and bare ground under deep ash (0.75).",
    "test_now": "In 0.3.0 ash lives in Ignition's single ash layer via PyrelandsIgnitionBridge.LayAsh: confirm the ember grass stays visible under deep ash and reads clearly distinct from the bare patch on the right."
   }
  ]

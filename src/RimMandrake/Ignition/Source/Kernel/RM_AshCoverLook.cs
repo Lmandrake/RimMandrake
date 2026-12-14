@@ -24,16 +24,19 @@ namespace RimMandrake.Ignition
         /// Steve2, 2026-12-12).</summary>
         public const int RenderQueue = 2460;
 
-        /// <summary>One corner's opacity from the cover of the four cells that meet there: halfway between their mean and
-        /// their most, so a lone deep cell still reads strong and its edge fades over half a cell into the bare ground.</summary>
-        public static double CornerOpacity(double a, double b, double c, double d)
-        {
-            double most = Math.Max(Math.Max(a, b), Math.Max(c, d));
-            return 0.5 * (most + 0.25 * (a + b + c + d));
-        }
+        /// <summary>One corner's opacity from the cover of the four cells that meet there: their plain mean, matching
+        /// <see cref="EdgeOpacity"/> along any straight patch edge so the cover fades cleanly across half a cell without
+        /// comb streaks, hard edge kinks, or per-cell X-blots across a one-cell bare gap.</summary>
+        public static double CornerOpacity(double a, double b, double c, double d) =>
+            0.25 * (a + b + c + d);
 
-        /// <summary>World-space texture coordinate of a cell edge (x or z).</summary>
-        public static double UV(int cell) => cell / (double)TileCells;
+        /// <summary>One cell-edge midpoint's opacity from the two cells that share that edge: their plain mean, so a bare
+        /// strip between two covered patches stays bare down its centerline with no pale horizontal seams.</summary>
+        public static double EdgeOpacity(double a, double b) =>
+            0.5 * (a + b);
+
+        /// <summary>World-space texture coordinate of a cell coordinate (x or z, integer or half-cell).</summary>
+        public static double UV(double cell) => cell / TileCells;
 
         /// <summary>The cover texture, RGBA bytes row by row, tileable: the ash grey with soft lumps (two octaves of
         /// periodic value noise, about a tenth in value either way) and scattered dark and light grains; alpha 0.80 .. 1.0

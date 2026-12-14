@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "item": "RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_TWO",
+  "subject": "RM_FE_Plant_EmberGrass",
+  "judge": "fresh_subagent:9c1a8b81-9653-4a3f-a799-19c130052404",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e",
+  "canon": "none (original RM_ flora)",
+  "sibling_keeps": [
+    {
+      "file": "src/RimMandrake/Pyrelands/Textures/Things/Plant/RM_FE_EmberGrass/RM_FE_EmberGrassA.png",
+      "sha256": "e47e415cbe640ff6c6f5c964fdfd308730d4a5ddd7d7153b0c3d3cb217decc2d"
+    }
+  ],
+  "verdicts": [
+    {
+      "candidate": "ember_cand_B",
+      "target": "src/RimMandrake/Pyrelands/Textures/Things/Plant/RM_FE_EmberGrass/RM_FE_EmberGrassB.png",
+      "sha256": "0e15669a3af0",
+      "source_job": "arteval_RM_FE_Plant_EmberGrass__RM_FE_EmberGrassB_r1_f",
+      "verdict": "KEEP",
+      "passed": ["B1", "B1a", "B2", "B3", "D2", "D3", "D4", "E4"],
+      "notes": "Painterly coarse bunchgrass with no outlines (B1, B1a), replacing heavy-outlined past art. Reads cleanly at 32 px/cell on dark ash with warm tan blades and 5 burnt-orange seed-head spikes (B2, not grey mud). Matches sibling keep RM_FE_EmberGrassA.png in botanical style, palette, anatomy, and size class (172x242 vs A's 202x226 on 256x256, centered 0.52/0.51, clean alpha, no baked scenery/halo/shadow; B3, D2, D3, D4)."
+    },
+    {
+      "candidate": "ember_cand_C",
+      "target": "src/RimMandrake/Pyrelands/Textures/Things/Plant/RM_FE_EmberGrass/RM_FE_EmberGrassC.png",
+      "sha256": "2215c995387d",
+      "source_job": "arteval_RM_FE_Plant_EmberGrass__RM_FE_EmberGrassC_r1_f",
+      "verdict": "KEEP",
+      "passed": ["B1", "B1a", "B2", "B3", "D2", "D3", "D4", "E4"],
+      "notes": "Painterly coarse bunchgrass with no outlines (B1, B1a), replacing flat cartoon-outlined past art. Legible at 32 px/cell on dark ash with distinct tan/dull-orange upright stems and 4 orange seed-head spikes (B2, not grey mud). Matches sibling keep RM_FE_EmberGrassA.png in painterly style, palette, anatomy, and size class (194x249 vs A's 202x226 on 256x256, centered 0.53/0.51, clean alpha, no baked scenery/shadow; B3, D2, D3, D4)."
+    }
+  ]
+}

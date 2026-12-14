@@ -39,8 +39,31 @@ SAVE = "PYRELANDS_0.3.0_WALK"
 BIOME = "RM_Pyrelands"
 DEEP_ASH = "RM_FE_Ash_Deep"
 CHARRED_COLOR = "RM_FE_Charred"
-ADVANCE_TICKS = 600          # a fire lit on a paused map is not drawn before its first ticks (visit 8)
+FRONT_WARM_TICKS = 570       # warms Station 1's fire front before Station 6's spark is lit
+SPARK_WARM_TICKS = 30        # Station 6's single spark renders cleanly (< 60-tick ember interval, 1 cell < 6-cell mark)
+ADVANCE_TICKS = FRONT_WARM_TICKS + SPARK_WARM_TICKS
+LIGHT_ASH_DEPTH = 0.05       # CoverOpacity(0.05) ~= 0.38 (~34% tint) vs 0.75 deep ash (~90% tint)
 MIN_NATURAL_CHARRED_WALLS = 4
+
+# Organic staggered west-edge ignition cells for Station 1 (01_burn_front): avoids a uniform 2x16 stamped grid.
+BURN_FRONT_IGNITIONS = (
+    (20, 20, 0.55),
+    (21, 21, 0.90),
+    (20, 22, 1.15), (22, 22, 0.45),
+    (21, 23, 0.80),
+    (20, 24, 0.60),
+    (21, 25, 1.25), (22, 25, 0.50),
+    (20, 26, 0.95),
+    (21, 27, 0.70), (22, 27, 0.40),
+    (20, 28, 1.10),
+    (21, 29, 0.50),
+    (20, 30, 0.85), (22, 30, 0.55),
+    (21, 31, 1.20),
+    (20, 32, 0.65),
+    (21, 33, 0.95), (22, 33, 0.45),
+    (20, 34, 0.75),
+    (21, 35, 0.50),
+)
 
 PY = "src/RimMandrake/Pyrelands/"
 IG = "src/RimMandrake/Ignition/"
@@ -123,7 +146,7 @@ STATIONS = [
         "title": "one spark",
         "rect": [60, 56, 20, 16],
         "sign_at": [70, 73],
-        "look": "one small fire (as a lightning strike or a fire-hawk's twig starts) at the left edge of standing grass, 600 ticks old",
+        "look": "one small fire (as a lightning strike or a fire-hawk's twig starts) at the left edge of standing grass, 30 ticks old",
         "do": "unpause at speed 3 for a day",
         "decide": "does the spark catch and run as a front you must answer the same day?",
         "inputs": [IG + "Source/Game/Fire.cs", IG + "Source/Kernel/RM_FireEdgeKernel.cs",
@@ -135,7 +158,7 @@ STATIONS = [
         "title": "grass under ash",
         "rect": [100, 59, 21, 9],
         "sign_at": [110, 69],
-        "look": "four patches, left to right: grass with no ash, grass under light ash (0.25), grass under deep ash (0.75), bare ground under deep ash (0.75)",
+        "look": "four patches, left to right: grass with no ash, grass under light ash (0.05), grass under deep ash (0.75), bare ground under deep ash (0.75)",
         "do": "",
         "decide": "can you see the grass under the deep ash, and tell it from the bare patch?",
         "inputs": [PY + "Source/PyrelandsIgnitionBridge.cs", IG + "Source/Game/HeatAshSky.cs",
@@ -153,6 +176,44 @@ CLEAR_RECTS = (
     (56, 52, 28, 24),   # 06_one_spark
     (96, 55, 29, 17),   # 07_grass_under_ash
 )
+
+# Intended planted rectangles preserved when post-advance bare margins/gaps are swept for wild sprouts.
+PLANTED_RECTS = (
+    (20, 20, 20, 16),   # 01_burn_front ember grass
+    (104, 26, 4, 4),    # 03_scorch_fruit pods
+    (133, 25, 5, 5),    # 04_roofed_grass_START roofed patch
+    (140, 25, 5, 5),    # 04_roofed_grass_START open patch
+    (147, 25, 5, 5),    # 04a_roofed_grass_AFTER dead grass
+    (60, 56, 20, 16),   # 06_one_spark ember grass
+    (101, 61, 4, 6),    # 07_grass_under_ash no-ash grass
+    (106, 61, 4, 6),    # 07_grass_under_ash light-ash grass
+    (111, 61, 4, 6),    # 07_grass_under_ash deep-ash grass
+)
+
+
+def _subtract_rects(clear_rects, keep_rects):
+    """Return disjoint rects covering clear_rects minus keep_rects (used to sweep stray wild sprouts after warm-up)."""
+    pieces = list(clear_rects)
+    for kx, kz, kw, kh in keep_rects:
+        kx1, kz1 = kx + kw, kz + kh
+        nxt = []
+        for rx, rz, rw, rh in pieces:
+            rx1, rz1 = rx + rw, rz + rh
+            ix0, iz0 = max(rx, kx), max(rz, kz)
+            ix1, iz1 = min(rx1, kx1), min(rz1, kz1)
+            if ix0 >= ix1 or iz0 >= iz1:
+                nxt.append((rx, rz, rw, rh))
+                continue
+            if rx < ix0:
+                nxt.append((rx, rz, ix0 - rx, rh))
+            if ix1 < rx1:
+                nxt.append((ix1, rz, rx1 - ix1, rh))
+            if rz < iz0:
+                nxt.append((ix0, rz, ix1 - ix0, iz0 - rz))
+            if iz1 < rz1:
+                nxt.append((ix0, iz1, ix1 - ix0, rz1 - iz1))
+        pieces = nxt
+    return pieces
 
 
 class Refused(Exception):
@@ -274,9 +335,13 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
     def plants(ops):
         _call(session, "jawa/set_plants", ops=ops, growth=1.0)
 
-    # Station 1: burn front (20, 20, 20, 16)
+    # Station 1: burn front (20, 20, 20, 16) -> organic staggered west-edge fire line
     plants("RM_FE_Plant_EmberGrass:20,20,20,16")
-    rec["front"] = _call(session, "jawa/map_fire", action="start", rect="20,20,2,16", fireSize=1.2).get("firesStarted")
+    front_started = 0
+    for fx, fz, fsize in BURN_FRONT_IGNITIONS:
+        front_started += int(_call(session, "jawa/map_fire", action="start",
+                                   rect="%d,%d,1,1" % (fx, fz), fireSize=fsize).get("firesStarted") or 0)
+    rec["front"] = front_started
 
     # Station 3: scorch-fruit (100, 22, 12, 12) -> 4x4 pods centred at (104, 26)
     plants("RM_FE_Plant_ScorchFruit:104,26,4,4")
@@ -295,23 +360,31 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
         raise Refused("station 05_charred_ruin paint %s failed: %s" % (CHARRED_COLOR, painted))
     rec["ruin_ash"] = _lay_ash(session, "22,59,12,10", 0.45)
 
-    # Station 6: one spark (60, 56, 20, 16) -> size 0.1 spark at (61, 64)
+    # Station 6: standing grass field (60, 56, 20, 16); the single spark is lit AFTER Station 1's warm-up below.
     plants("RM_FE_Plant_EmberGrass:60,56,20,16")
-    rec["spark"] = _call(session, "jawa/map_fire", action="start", rect="61,64,1,1", fireSize=0.1).get("firesStarted")
 
-    # Station 7: grass under ash (100, 59, 21, 9) -> four 4x6 patches (0, 0.25, 0.75 with grass; 0.75 bare)
+    # Station 7: grass under ash (100, 59, 21, 9) -> four 4x6 patches (0, 0.05, 0.75 with grass; 0.75 bare)
     plants("RM_FE_Plant_EmberGrass:101,61,4,6;RM_FE_Plant_EmberGrass:106,61,4,6;RM_FE_Plant_EmberGrass:111,61,4,6")
     plants("CLEAR:116,61,4,6")
     rec["ash"] = [
-        _lay_ash(session, "106,61,4,6", 0.25),
+        _lay_ash(session, "106,61,4,6", LIGHT_ASH_DEPTH),
         _lay_ash(session, "111,61,4,6", 0.75),
         _lay_ash(session, "116,61,4,6", 0.75),
     ]
 
-    # Advance 600 ticks so both fires are visibly burning when the save opens paused.
-    rec["advance"] = (_call(session, "jawa/safe_advance", ticks=ADVANCE_TICKS) or {}).get("message")
+    # Split warm-up: warm Station 1's front for 570 ticks, then light Station 6's single spark and run 30 ticks so
+    # Station 1 reaches 600 ticks while Station 6 stays one small spark (no 12-cell grid, no airborne ember, no mark).
+    rec["advance_front"] = (_call(session, "jawa/safe_advance", ticks=FRONT_WARM_TICKS) or {}).get("message")
+    _call(session, "rimworld/set_time_speed", speed=0)
+    rec["spark"] = _call(session, "jawa/map_fire", action="start", rect="61,64,1,1", fireSize=0.25).get("firesStarted")
+    rec["advance"] = (_call(session, "jawa/safe_advance", ticks=SPARK_WARM_TICKS) or {}).get("message")
     _call(session, "rimworld/set_time_speed", speed=0)
     _call(session, "rimworld/pause_game", pause=True)
+
+    # Remove any RM_FireStartMark (Ethereal) spawned by warm-up fires and sweep wild sprouts from bare margins/gaps.
+    _call(session, "jawa/destroy_batch", rects="16,16,28,24;56,52,28,24", categories="Ethereal")
+    bare_rects = _subtract_rects(CLEAR_RECTS, PLANTED_RECTS)
+    _call(session, "jawa/set_plants", ops=";".join("CLEAR:" + _rect_str(r) for r in bare_rects))
 
     # Verify fires survived the warm-up in both fire stations.
     for st_name, rect in (("01_burn_front", (20, 20, 20, 16)), ("06_one_spark", (60, 56, 20, 16))):

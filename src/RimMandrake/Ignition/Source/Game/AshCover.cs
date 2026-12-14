@@ -47,8 +47,6 @@ namespace RimMandrake.Ignition
             }
         }
 
-        private static readonly double[] corner = new double[4];
-
         public override void Regenerate()
         {
             ClearSubMeshes(MeshParts.All);
@@ -61,39 +59,60 @@ namespace RimMandrake.Ignition
             for (int z = own.minZ; z <= own.maxZ; z++)
                 for (int x = own.minX; x <= own.maxX; x++)
                 {
-                    bool any = false;
-                    for (int k = 0; k < 4; k++)
-                    {
-                        int cx = x + (k == 2 || k == 3 ? 1 : 0), cz = z + (k == 1 || k == 2 ? 1 : 0);
-                        corner[k] = RM_AshCoverLook.CornerOpacity(Op(comp, depth, cx - 1, cz - 1), Op(comp, depth, cx, cz - 1),
-                                                                 Op(comp, depth, cx - 1, cz), Op(comp, depth, cx, cz));
-                        if (corner[k] > 0) any = true;
-                    }
-                    if (!any) continue;
-                    int v = sm.verts.Count;
-                    sm.verts.Add(new Vector3(x, altitude, z));
-                    sm.verts.Add(new Vector3(x, altitude, z + 1));
-                    sm.verts.Add(new Vector3(x + 1, altitude, z + 1));
-                    sm.verts.Add(new Vector3(x + 1, altitude, z));
-                    sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x), (float)RM_AshCoverLook.UV(z), 0f));
-                    sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x), (float)RM_AshCoverLook.UV(z + 1), 0f));
-                    sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x + 1), (float)RM_AshCoverLook.UV(z + 1), 0f));
-                    sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x + 1), (float)RM_AshCoverLook.UV(z), 0f));
-                    // The center follows this cell even when its neighbours keep the corners covered.
-                    sm.verts.Add(new Vector3(x + 0.5f, altitude, z + 0.5f));
-                    sm.uvs.Add(new Vector3((float)(RM_AshCoverLook.UV(x) + RM_AshCoverLook.UV(x + 1)) * 0.5f,
-                                           (float)(RM_AshCoverLook.UV(z) + RM_AshCoverLook.UV(z + 1)) * 0.5f, 0f));
-                    for (int k = 0; k < 4; k++)
-                        sm.colors.Add(CoverColor(corner[k]));
-                    sm.colors.Add(CoverColor(Op(comp, depth, x, z)));
-                    for (int k = 0; k < 4; k++)
-                    {
-                        sm.tris.Add(v + k);
-                        sm.tris.Add(v + (k + 1) % 4);
-                        sm.tris.Add(v + 4);
-                    }
+                    double c = Op(comp, depth, x, z);
+                    double opW = Op(comp, depth, x - 1, z), opE = Op(comp, depth, x + 1, z);
+                    double opS = Op(comp, depth, x, z - 1), opN = Op(comp, depth, x, z + 1);
+                    double opSW = Op(comp, depth, x - 1, z - 1), opNW = Op(comp, depth, x - 1, z + 1);
+                    double opNE = Op(comp, depth, x + 1, z + 1), opSE = Op(comp, depth, x + 1, z - 1);
+                    if (c <= 0 && opW <= 0 && opE <= 0 && opS <= 0 && opN <= 0
+                        && opSW <= 0 && opNW <= 0 && opNE <= 0 && opSE <= 0)
+                        continue;
+
+                    double vSW = RM_AshCoverLook.CornerOpacity(opSW, opS, opW, c);
+                    double vS = RM_AshCoverLook.EdgeOpacity(opS, c);
+                    double vSE = RM_AshCoverLook.CornerOpacity(opS, opSE, c, opE);
+                    double vW = RM_AshCoverLook.EdgeOpacity(opW, c);
+                    double vE = RM_AshCoverLook.EdgeOpacity(c, opE);
+                    double vNW = RM_AshCoverLook.CornerOpacity(opW, c, opNW, opN);
+                    double vN = RM_AshCoverLook.EdgeOpacity(c, opN);
+                    double vNE = RM_AshCoverLook.CornerOpacity(c, opE, opN, opNE);
+
+                    // Four half-cell bilinear sub-quads: the center follows this cell (so a swept cell uncovers),
+                    // straight patch edges fade uniformly over half a cell with no sawtooth comb, and bare strips
+                    // between patches stay bare along their centerline with no X-blots or horizontal seams.
+                    AddSubQuad(sm, x, z, x + 0.5f, z + 0.5f, altitude, vSW, vW, c, vS);
+                    AddSubQuad(sm, x, z + 0.5f, x + 0.5f, z + 1f, altitude, vW, vNW, vN, c);
+                    AddSubQuad(sm, x + 0.5f, z + 0.5f, x + 1f, z + 1f, altitude, c, vN, vNE, vE);
+                    AddSubQuad(sm, x + 0.5f, z, x + 1f, z + 0.5f, altitude, vS, c, vE, vSE);
                 }
             if (sm.verts.Count > 0) sm.FinalizeMesh(MeshParts.All);
+        }
+
+        private static void AddSubQuad(LayerSubMesh sm, float x0, float z0, float x1, float z1, float altitude,
+            double a00, double a01, double a11, double a10)
+        {
+            if (a00 <= 0 && a01 <= 0 && a11 <= 0 && a10 <= 0) return;
+            int v = sm.verts.Count;
+            sm.verts.Add(new Vector3(x0, altitude, z0));
+            sm.verts.Add(new Vector3(x0, altitude, z1));
+            sm.verts.Add(new Vector3(x1, altitude, z1));
+            sm.verts.Add(new Vector3(x1, altitude, z0));
+            float u0 = (float)RM_AshCoverLook.UV(x0), u1 = (float)RM_AshCoverLook.UV(x1);
+            float w0 = (float)RM_AshCoverLook.UV(z0), w1 = (float)RM_AshCoverLook.UV(z1);
+            sm.uvs.Add(new Vector3(u0, w0, 0f));
+            sm.uvs.Add(new Vector3(u0, w1, 0f));
+            sm.uvs.Add(new Vector3(u1, w1, 0f));
+            sm.uvs.Add(new Vector3(u1, w0, 0f));
+            sm.colors.Add(CoverColor(a00));
+            sm.colors.Add(CoverColor(a01));
+            sm.colors.Add(CoverColor(a11));
+            sm.colors.Add(CoverColor(a10));
+            sm.tris.Add(v);
+            sm.tris.Add(v + 1);
+            sm.tris.Add(v + 2);
+            sm.tris.Add(v);
+            sm.tris.Add(v + 2);
+            sm.tris.Add(v + 3);
         }
 
         private static Color32 CoverColor(double opacity) =>

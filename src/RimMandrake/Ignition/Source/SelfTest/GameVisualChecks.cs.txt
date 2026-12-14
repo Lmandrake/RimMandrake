@@ -226,6 +226,50 @@ namespace RimMandrake.Ignition
             if (!CenterHasAlpha(cover.Mesh, swept, visible: false)
                 || !CenterHasAlpha(cover.Mesh, CellOf(Idx(swept.x + 1, swept.z)), visible: true))
                 throw new Exception("Sweeping inside a deep patch must uncover the cell center and leave its neighbour covered.");
+
+            // Two deep-ash patches separated by a 1-cell bare gap (Pyrelands walk_look arrival 3, station 07_grass_under_ash):
+            // 1. Bare gap centerline at cell boundaries (gapX+0.5, z) must stay bare (no pale horizontal seam or X-blot).
+            // 2. Half a cell outside a straight patch top edge (z = topZ + 0.5), grid-line x and mid-cell x+0.5 must both
+            //    be bare (no comb-like vertical streaks), and along z = topZ the fade must be uniform across x.
+            Array.Clear(ashDepth, 0, ashDepth.Length);
+            for (int z = 5; z <= 8; z++)
+            {
+                for (int x = 3; x <= 5; x++) ashDepth[Idx(x, z)] = deep;
+                for (int x = 7; x <= 9; x++) ashDepth[Idx(x, z)] = deep;
+            }
+            cover.Regenerate();
+            double gapSeam = SampleMeshAlpha(cover.Mesh, 6.5f, 7.0f);
+            if (gapSeam > 1.0)
+                throw new Exception($"Bare 1-cell gap between deep-ash patches drew a horizontal seam at (6.5, 7.0): alpha {gapSeam:F1}, expected 0.");
+            double edgeGrid = SampleMeshAlpha(cover.Mesh, 4.0f, 9.0f);
+            double edgeMid = SampleMeshAlpha(cover.Mesh, 4.5f, 9.0f);
+            if (Math.Abs(edgeGrid - edgeMid) > 2.0)
+                throw new Exception($"Patch top edge is uneven across x: (4.0, 9.0) alpha {edgeGrid:F1} vs (4.5, 9.0) alpha {edgeMid:F1}.");
+            double streakGrid = SampleMeshAlpha(cover.Mesh, 4.0f, 9.5f);
+            double streakMid = SampleMeshAlpha(cover.Mesh, 4.5f, 9.5f);
+            if (streakGrid > 1.0 || streakMid > 1.0)
+                throw new Exception($"Ash spilled past patch edge in vertical streaks at z=9.5: grid alpha {streakGrid:F1}, mid alpha {streakMid:F1}, expected 0.");
+        }
+
+        private static double SampleMeshAlpha(LayerSubMesh mesh, float px, float pz)
+        {
+            double maxA = 0.0;
+            for (int t = 0; t < mesh.tris.Count; t += 3)
+            {
+                int ia = mesh.tris[t], ib = mesh.tris[t + 1], ic = mesh.tris[t + 2];
+                Vector3 a = mesh.verts[ia], b = mesh.verts[ib], c = mesh.verts[ic];
+                double d00 = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z);
+                if (Math.Abs(d00) < 1e-9) continue;
+                double w1 = ((b.x - px) * (c.z - pz) - (c.x - px) * (b.z - pz)) / d00;
+                double w2 = ((c.x - px) * (a.z - pz) - (a.x - px) * (c.z - pz)) / d00;
+                double w3 = 1.0 - w1 - w2;
+                if (w1 >= -1e-4 && w2 >= -1e-4 && w3 >= -1e-4)
+                {
+                    double alpha = w1 * mesh.colors[ia].a + w2 * mesh.colors[ib].a + w3 * mesh.colors[ic].a;
+                    if (alpha > maxA) maxA = alpha;
+                }
+            }
+            return maxA;
         }
         private static bool CenterHasAlpha(LayerSubMesh mesh, IntVec3 cell, bool visible)
         {

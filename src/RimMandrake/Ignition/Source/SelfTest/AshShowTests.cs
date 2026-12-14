@@ -130,11 +130,15 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(minA >= 0.75, $"the cover texture is cover everywhere (least alpha {minA:F2})");
                 TestRunner.AssertTrue(seam <= 3 * inner + n, $"the cover texture tiles: its wrap seam differs by {seam} against {inner} inside");
                 double lone = RM_AshCoverLook.CornerOpacity(1, 0, 0, 0);
-                TestRunner.AssertTrue(lone > 0.5 && lone < 1.0, $"a lone covered cell's corner fades into the bare ground ({lone:F2})");
+                TestRunner.AssertTrue(lone > 0.0 && lone < 0.5, $"a lone covered cell's corner fades into the bare ground ({lone:F2})");
                 TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 1, 0, 0), 1e-12, "the second cell contributes equally");
                 TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 0, 1, 0), 1e-12, "the third cell contributes equally");
                 TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 0, 0, 1), 1e-12, "the fourth cell contributes equally");
                 TestRunner.AssertNear(1.0, RM_AshCoverLook.CornerOpacity(1, 1, 1, 1), 1e-12, "whole cover meets whole cover");
+                TestRunner.AssertNear(RM_AshCoverLook.EdgeOpacity(1, 0), RM_AshCoverLook.CornerOpacity(1, 1, 0, 0), 1e-12,
+                    "a straight patch edge has uniform opacity across corners and midpoints (no sawtooth comb)");
+                TestRunner.AssertNear(0.0, RM_AshCoverLook.EdgeOpacity(0, 0), 1e-12,
+                    "two bare neighbours share a bare edge midpoint (no pale horizontal seam in a bare gap)");
             });
 
             t.RunCase("ash/cover_stays_after_fall_ends", () =>
