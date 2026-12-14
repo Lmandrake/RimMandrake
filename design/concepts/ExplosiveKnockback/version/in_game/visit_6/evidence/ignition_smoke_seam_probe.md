@@ -26,6 +26,22 @@ was also refuted in code (`MarkSmokePaint` dirties the sections at the four corn
 other theories were refuted by readings (no roof on the stage save; plume bins of 8 cells registered by radius; no "Could not
 regenerate layer" in Steve3's log over the visit run).
 
+## Second run: stale meshes or the texture render itself
+Probe at 4e3ebdd8bd on Steve2, 2026-12-14 06:36 PST (run folder on SteveDesktop:
+`D:\RimTest\data\scratch\scene_runs\20261214T063635_scene_smoke_section_seam_probe_Steve2_37708`). Each tick also took the
+texture capture again AFTER the game's own frame had looked at the rect, and a texture capture of the rect moved 8 cells east.
+Picture: `ignition_smoke_seam_probe_second_run.jpg` (columns: texture, frame, texture after the frame, texture of the moved rect).
+- The frame again draws a round cloud; the texture again cuts it on the section lines.
+- The texture taken after the frame is cut on the same lines: the neighbour meshes are not stale; the texture render itself
+  leaves them out.
+- In every texture capture the smoke is drawn in exactly one section: the section that holds the capture rect's lower-left
+  corner, which is the first section of the rect in MapDrawer's draw order (x outer, z inner). Rect x 8..23 draws section (0,2);
+  rect x 16..31 draws only the x = 16 column of section (0,2) and none of section (1,2), though (1,2) fills most of the rect;
+  rect x 26..41 draws section (1,2) and none of (2,2); rect x 34..49 draws section (2,2).
+- So the off-screen texture render (`jawa/artboard_capture` target `texture`, a manual `cam.Render()` into a RenderTexture) draws
+  Ignition's smoke for the first section of the rect only. Its mechanism is the capture tool's to find
+  (item RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS); until then, judge smoke from target `frame` or a screen shot.
+
 ## smokeHead at tick 36 (rows z, top first; columns x from the rect's left edge)
 
 ```
