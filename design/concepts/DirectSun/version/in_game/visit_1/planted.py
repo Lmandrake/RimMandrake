@@ -56,24 +56,26 @@ def main(argv):
             if i >= 2:
                 S.call(s, "jawa/map_drop", mapIndex=i, notifyPlayer=False)
         real_write = S.set_rows
-        if cross:
-            S.set_rows = crossed(real_write, cross[0], cross[1])
-        elif dead_row:
-            S.set_rows = dead(real_write, dead_row)
-        else:
-            S.set_rows(t, **{plant: val})
         try:
-            chains[scene](t)
+            if cross:
+                S.set_rows = crossed(real_write, cross[0], cross[1])
+            elif dead_row:
+                S.set_rows = dead(real_write, dead_row)
+            else:
+                S.set_rows(t, **{plant: val})
+            try:
+                chains[scene](t)
+            finally:
+                S.set_rows = real_write
+                if not cross and not dead_row:
+                    t2 = TestContext(s)
+                    S.bind(t2)
+                    S.set_rows(t2, **{plant: back})
+            for c in t.components:
+                print("%s %s %s" % (c.verdict, scene + "/" + c.name, str(c.detail or "")[:700]), flush=True)
         finally:
-            S.set_rows = real_write
-            if not cross and not dead_row:
-                t2 = TestContext(s)
-                S.bind(t2)
-                S.set_rows(t2, **{plant: back})
-        for c in t.components:
-            print("%s %s %s" % (c.verdict, scene + "/" + c.name, str(c.detail or "")[:700]), flush=True)
-        # a direct run's settings writes are standalone writes: their deviation record is put back
-        S.call(s, "jawa/mod_settings_field", action="revert")
+            # a direct run's settings writes are standalone writes: their deviation record is put back
+            S.call(s, "jawa/mod_settings_field", action="revert")
         print("PLANTED %s" % (("crossed rows %s -> %s" % tuple(cross)) if cross else ("dead switch %s" % dead_row) if dead_row
                               else "%s=%s restored %s" % (plant, val, back)))
 
