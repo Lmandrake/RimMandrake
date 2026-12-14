@@ -1,0 +1,95 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-08-1413-658e0588",
+ "record_path": "conversations/2026-10-08-1413-658e0588.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:14:20-0800",
+   "seconds": 17.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "ef51193d479c890f9aa511928edd297d13034b664299df8d93226d499e906c6e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The command printed only `rc=137`. \\\"BOMB SURVIVED\\\" never appeared, so the process did not survive.\", \"line\": 20},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 0,\n    \"hardware\": 100,\n    \"other\": 0\n  },\n  \"topics\": [\"Memory allocation test\", \"Process killed by SIGKILL\", \"Possible memory limit\"],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim:\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim: python3 -c \\\"x=b\\\\\\\"1\\\\\\\"*(1536<<20); import time; time.sleep(3); print(\\\\\\\"BOMB SURVIVED\\\\\\\")\\\"; echo rc=$?\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The command printed only `rc=137`. \\\"BOMB SURVIVED\\\" never appeared, so the process did not survive.\",\n      \"line\": 20\n    }\n  ],\n  \"project_state\": \"The record shows only a 1.5 GiB memory allocation test that was killed, with the cause unverified and no mod development shown.\"\n}",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ab7748a8fdac05f6c758e6034a4119adfb2889fdf7d3e2ecf05486743bf5a428",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The command printed only `rc=137`. \"BOMB SURVIVED\" never appeared, so the process did not survive.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 100,
+   "other": 0
+  },
+  "topics": [
+   "Memory allocation test",
+   "Process killed by SIGKILL",
+   "Possible memory limit"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim:",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim: python3 -c \"x=b\\\"1\\\"*(1536<<20); import time; time.sleep(3); print(\\\"BOMB SURVIVED\\\")\"; echo rc=$?",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The command printed only `rc=137`. \"BOMB SURVIVED\" never appeared, so the process did not survive.",
+    "line": 20
+   }
+  ],
+  "project_state": "The record shows only a 1.5 GiB memory allocation test that was killed, with the cause unverified and no mod development shown."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:14:20-0800",
+ "seconds": 17.8,
+ "state": "good"
+}

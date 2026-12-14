@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-02-1952-4b4a687b",
+ "record_path": "conversations/2026-10-02-1952-4b4a687b.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:15:10-0800",
+   "seconds": 67.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a0ec9f2f3f46e01f37c8989f25e9e9e4799cedc14ccc11a260d99d156f174ac9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 3, \"quote\": \"Pomp’s rite. The joining water. The uncomfortable truth that we are all connected not so unlike the slime. Separate for now. Everyone briefly joins hands holding some slime. Can reduce permanent hediffs on one person to weak hediffs on several instead.\", \"line\": 316},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I also fixed a bigger driver bug: it ignored the suite's own checks entirely, so a failing check never reached the result, and a mod with no north star could never be GREEN.\", \"line\": 529},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Question cards are failing.\", \"line\": 236},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All twelve bedazzle scoring sittings are closed. The last three went today: the Weeping Stones, the Gelatinous Slime and the Miasma, each with its build tickets filed for FOUNDRY.\", \"line\": 563}\n },\n \"work_kind\": {\"design_and_inspiration\": 60, \"coding_and_implementation\": 0, \"testing_and_debugging\": 15, \"pipeline\": 25, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Weeping Stones biome design sitting\",\n  \"Gelatinous Slime biome design sitting\",\n  \"Miasma biome design sitting\",\n  \"FOUNDRY ticketing and Salvation rites\",\n  \"Northstar Ishko pilot offline setup\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"That rotting bed could also be used to corpse dispose as well... and produce skulls and bones!\", \"line\": 499},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"That rotting bed could also be used to corpse dispose as well... and produce skulls and bones!\", \"line\": 499},\n  {\"who\": \"user\", \"text\": \"Question cards are failing.\", \"line\": 236},\n  {\"who\": \"agent\", \"text\": \"All twelve bedazzle scoring sittings are closed. The last three went today: the Weeping Stones, the Gelatinous Slime and the Miasma, each with its build tickets filed for FOUNDRY.\", \"line\": 563}\n ],\n \"project_state\": \"All twelve biome bedazzle scoring sittings are complete with their final three batches of build tickets and art jobs queued for FOUNDRY, while the Northstar Ishko dark-landmarks pilot has passed its offline mock tests and awaits FOUNDRY's bridge lock for its live run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d1c0d40399465799d40b2e796d6cee34368c1a5afa5d6ec5e92a11cead9c2696",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "Pomp’s rite. The joining water. The uncomfortable truth that we are all connected not so unlike the slime. Separate for now. Everyone briefly joins hands holding some slime. Can reduce permanent hediffs on one person to weak hediffs on several instead.",
+    "line": 316
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I also fixed a bigger driver bug: it ignored the suite's own checks entirely, so a failing check never reached the result, and a mod with no north star could never be GREEN.",
+    "line": 529
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Question cards are failing.",
+    "line": 236
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All twelve bedazzle scoring sittings are closed. The last three went today: the Weeping Stones, the Gelatinous Slime and the Miasma, each with its build tickets filed for FOUNDRY.",
+    "line": 563
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Weeping Stones biome design sitting",
+   "Gelatinous Slime biome design sitting",
+   "Miasma biome design sitting",
+   "FOUNDRY ticketing and Salvation rites",
+   "Northstar Ishko pilot offline setup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "That rotting bed could also be used to corpse dispose as well... and produce skulls and bones!",
+   "line": 499
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "That rotting bed could also be used to corpse dispose as well... and produce skulls and bones!",
+    "line": 499
+   },
+   {
+    "who": "user",
+    "text": "Question cards are failing.",
+    "line": 236
+   },
+   {
+    "who": "agent",
+    "text": "All twelve bedazzle scoring sittings are closed. The last three went today: the Weeping Stones, the Gelatinous Slime and the Miasma, each with its build tickets filed for FOUNDRY.",
+    "line": 563
+   }
+  ],
+  "project_state": "All twelve biome bedazzle scoring sittings are complete with their final three batches of build tickets and art jobs queued for FOUNDRY, while the Northstar Ishko dark-landmarks pilot has passed its offline mock tests and awaits FOUNDRY's bridge lock for its live run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:15:10-0800",
+ "seconds": 67.8,
+ "state": "good"
+}

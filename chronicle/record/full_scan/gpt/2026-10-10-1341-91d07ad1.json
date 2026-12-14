@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-10-1341-91d07ad1",
+ "record_path": "conversations/2026-10-10-1341-91d07ad1.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:14:48-0800",
+   "seconds": 27.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "475c7c6d3035226b521eea5bcfca857a8db39f0b8f5d14d8001f53a28a916ade",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"The environment should be of two terrible forces together. Horrible experiments frozen in progress against the Assailants, hideous mutations and adaptations the other way too.\",\n      \"line\": 1133\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The agent writes a test for each of these that fails on the old script, then fixes the script and re-checks every Weeping Stones row.\",\n      \"line\": 553\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Things should NEVER just \\\"drop off\\\" when you click on them.\",\n      \"line\": 530\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All 27 sheets are migrated, and a check confirmed every one of your 789 past decisions still points at the same picture.\",\n      \"line\": 1473\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 22,\n    \"testing_and_debugging\": 12,\n    \"pipeline\": 46,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimPulse dashboard redesign\",\n    \"Art review sheet redesign\",\n    \"Biome art decision processing\",\n    \"Texture mod removal\",\n    \"Campaign story and lore\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Ask me questions. Regenerate one of the biome art sheet reviews using the new sheet so I can see what you did and comment.\",\n    \"line\": 1177\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Things should NEVER just \\\"drop off\\\" when you click on them.\",\n      \"line\": 530\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 27 sheets are migrated, and a check confirmed every one of your 789 past decisions still points at the same picture.\",\n      \"line\": 1473\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Ok, we are pausing art review for now. We have used up our ability to regen art. So pause this. We will now focus entirely on validation and debugging and growing modes to maturity and completion. handoff now\",\n      \"line\": 1483\n    }\n  ],\n  \"project_state\": \"RimPulse, biome art installs, review sheets and campaign lore advanced substantially, but exhausted art regeneration capacity prompted a handoff to validation and debugging with unresolved test accounting and an undeployed feature.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ae52067e78ba6e0a685b5055dedc90f9b2cfc9cc2fa4bff1a36596174dc731df",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The environment should be of two terrible forces together. Horrible experiments frozen in progress against the Assailants, hideous mutations and adaptations the other way too.",
+    "line": 1133
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The agent writes a test for each of these that fails on the old script, then fixes the script and re-checks every Weeping Stones row.",
+    "line": 553
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Things should NEVER just \"drop off\" when you click on them.",
+    "line": 530
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 27 sheets are migrated, and a check confirmed every one of your 789 past decisions still points at the same picture.",
+    "line": 1473
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 22,
+   "testing_and_debugging": 12,
+   "pipeline": 46,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimPulse dashboard redesign",
+   "Art review sheet redesign",
+   "Biome art decision processing",
+   "Texture mod removal",
+   "Campaign story and lore"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ask me questions. Regenerate one of the biome art sheet reviews using the new sheet so I can see what you did and comment.",
+   "line": 1177
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Things should NEVER just \"drop off\" when you click on them.",
+    "line": 530
+   },
+   {
+    "who": "agent",
+    "text": "All 27 sheets are migrated, and a check confirmed every one of your 789 past decisions still points at the same picture.",
+    "line": 1473
+   },
+   {
+    "who": "user",
+    "text": "Ok, we are pausing art review for now. We have used up our ability to regen art. So pause this. We will now focus entirely on validation and debugging and growing modes to maturity and completion. handoff now",
+    "line": 1483
+   }
+  ],
+  "project_state": "RimPulse, biome art installs, review sheets and campaign lore advanced substantially, but exhausted art regeneration capacity prompted a handoff to validation and debugging with unresolved test accounting and an undeployed feature."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:14:48-0800",
+ "seconds": 27.7,
+ "state": "good"
+}
