@@ -1,0 +1,3 @@
+A testq HARNESS_REPAIR title built from the runner note's first 80 characters often shows only host_guard / 'prepared' boilerplate; the real cause line (here 'BLIND: cannot read the command line of game pid') sits further down. Read the attempt's worker.log on the host (/mnt/d/RimTest/testq.<letter>/attempts/<attempt>/worker.log) before classing, and cross-read the other instances' worker.logs at the same minute: on SteveDesktop three games share one Windows process list, so one instance's stop can blind another's launch. The live testq queue (done/ records, testq.py show) is on Archmagi, not SteveDesktop: read it over ssh.
+item: HARNESS_REPAIR_CAUSE_8B4ECB27
+home: skills/live-debugging-proof-harness/SKILL.md
