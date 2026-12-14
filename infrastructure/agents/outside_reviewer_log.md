@@ -13945,3 +13945,30 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 4853bafdd -> 9b7962e73`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2691 matched`: `design/specs/2026-11-26-one-call-walk-stage/boundary.md`, `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`, `src/RimMandrake/rimflow/handoff_routes.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE one-call-walk-stage-boundary (2 files)   Mon Dec 14 04:38:12 PST 2026
+- files: design/specs/2026-11-26-one-call-walk-stage/boundary.md, src/RimMandrake/Utils/selftest_walk_stage.py
+- result: TEST GAP
+- what: Read `boundary.md` whole beside `walk_stage.py` and `selftest_walk_stage.py`. `boundary_check.py` covers 33 of 33 promises, and `style_door.py` reads GREEN. Found a Reason 2 test gap in `t_a_save_built_before_a_rebuild_script_edit_is_rebuilt`. It tested pure helpers only, so `Run.stage` could drop `rebuild_hash` or `write_rebuild_stamp` unseen. Added an end-to-end `Run.stage` check and fixed a leaked `mkdtemp` in `t_a_label_can_be_put_where_it_does_not_cover_a_neighbour`. Confirmed FAIL on both planted faults and PASS (0 fail) under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Published the test update as `e7133d77b476` and marked both files clean (`RESULT: 5 left of 2691 matched`).
+- landed: main e7133d77b476 (test update); main (2 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-needs-a-judged-look-boundary (1 file)   Mon Dec 14 04:38:12 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `walk_look.py`, `walk_stage.py`, and `selftest_walk_look.py`. Verified `boundary_check.py` (24 of 24), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `the-brief-names-base-game-wall-sun-shadows` and every other promise match `walk_look.BRIEF` and code. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 5 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE handoff-routes (1 file)   Mon Dec 14 04:38:12 PST 2026
+- files: src/RimMandrake/rimflow/handoff_routes.json
+- result: CLEAN
+- what: Read `handoff_routes.json` whole beside `design/specs/2026-12-06-pipeline-integration/boundary.md`, `handoff_record.py`, and `selftest_handoff_record.py`. Verified 26 writers match `writers_since`, 141 unique kinds, 19 routed reasons, and 47 rows. Confirmed `elsewhere-no-ticket` precedes `elsewhere`, `boundary_check.py` covers 29 of 29, and `style_door.py` reads GREEN. Ran `selftest_handoff_record.py` under both seats, plus `selftest_handoff_record_writers.py`, `selftest_handoff_record_bundle.py`, `selftest_detached_end_record.py`, and `selftest_clone_return.py` (ALL PASS). Confirmed `handoff_record.py replay --check` holds (`REPLAY HOLDS`, RC=0). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 5 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
