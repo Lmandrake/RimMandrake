@@ -168,15 +168,17 @@ def t_a_bad_config_is_refused_by_name():
                 "rebuild": {"steps": [{"run": "x.py", "args": []}, {"ticks": 10}], "save_as": "R"}}
         json.dump(good, open(p, "w"))
         check("good_config_loads", raises_stop(W.load_config, "M", p) is None)
-        for name, bad in (("no_save", dict(good, save="")),
-                          ("bad_rect", dict(good, stations=[{"name": "a", "rect": [1, 2, 0, 4]}])),
-                          ("dup_station", dict(good, stations=[{"name": "a", "rect": [1, 2, 3, 4]}] * 2)),
-                          ("bad_step", dict(good, rebuild={"steps": [{"go": 1}], "save_as": "R"})),
-                          ("run_not_a_string", dict(good, rebuild={"steps": [{"run": 7}], "save_as": "R"})),
-                          ("not_an_object", [good])):
+        for name, bad, reason in (
+            ("no_save", dict(good, save=""), "no `save`"),
+            ("bad_rect", dict(good, stations=[{"name": "a", "rect": [1, 2, 0, 4]}]), "rect [x, z, w, h]"),
+            ("dup_station", dict(good, stations=[{"name": "a", "rect": [1, 2, 3, 4]}] * 2), "station names repeat: a"),
+            ("bad_step", dict(good, rebuild={"steps": [{"go": 1}], "save_as": "R"}), "rebuild step 0"),
+            ("run_not_a_string", dict(good, rebuild={"steps": [{"run": 7}], "save_as": "R"}), "rebuild step 0"),
+            ("not_an_object", [good], "not a JSON object"),
+        ):
             json.dump(bad, open(p, "w"))
             e = raises_stop(W.load_config, "M", p)
-            check("config_refuses_" + name, e is not None and e.code == W.EX_FAULT, str(e))
+            check("config_refuses_" + name, e is not None and e.code == W.EX_FAULT and reason in e.why, str(e))
         real = W.load_config("GimmeSomeSlack")
         numbers = [s.get("number", i) for i, s in enumerate(real["stations"], 1)]
         check("gss_config_keeps_numbered_stations_in_order",

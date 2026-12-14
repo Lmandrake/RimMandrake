@@ -485,7 +485,11 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
         parts_of = {}
         for part, _r, _s in jobs:
             parts_of[part["key"]] = part["parts"]
-        verdicts = {k: _merge(v) for k, v in by_station.items() if len(v) == parts_of.get(k)}
+        verdicts = {}
+        for key, parts in by_station.items():
+            merged = _merge(parts)
+            if len(parts) == parts_of[key] or merged["verdict"] == "FAULT":
+                verdicts[key] = merged
         rec["verdicts"] = verdicts
         rec.update(decide(doc, verdicts, have["missing"], unopened))
         if why:                 # a station no judge could read: its faults stay unknown, never a pass

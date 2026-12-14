@@ -371,6 +371,24 @@ def t_ready_only_with_every_verdict_and_no_fault():
               rec["state"] == WL.NOT_READY and rec["faults"] and any("COULD NOT LOOK at shock_floor" in x
                                                                     for x in rec["lines"]), str(rec.get("lines")))
 
+        with tempfile.TemporaryDirectory(prefix="st_walk_look_parts_") as split:
+            split_doc = _folder(split, stations=STATIONS[:1])
+
+            def fault_then_unreadable(n):
+                return one_fault(n) if n == 1 else "not json"
+
+            fj = FakeJudge(fault_then_unreadable)
+            count = sum(len(WL.tiles(t["rect"], WL.CROP_W, WL.CROP_H))
+                        for t in split_doc["stations"][0]["tiles"])
+            with patch.object(WL, "PART_CROPS", count - 1):
+                rec, _ = _judge(split, fj)
+            check("a_fault_survives_an_unreadable_part_of_the_same_station",
+                  rec["state"] == WL.NOT_READY and len(rec["faults"]) == 1
+                  and rec["faults"][0]["station"] == "ground_cords_modern"
+                  and rec["faults"][0]["cells"] == [16, 30, 4, 3]
+                  and any("COULD NOT LOOK at ground_cords_modern (part 2 of 2)" in x for x in rec["lines"]),
+                  str(rec["lines"]))
+
         fj = FakeJudge(lambda n: _clean(doc), read_all=False)
         rec, _ = _judge(d, fj)
         check("a_tile_the_judge_never_opened_is_not_ready",
@@ -471,10 +489,37 @@ def t_the_stager_prints_ready_only_after_the_look():
             except WS.Stop as e:
                 got = e
         check("a_look_that_wrote_no_record_is_not_ready", isinstance(got, WS.Stop) and got.code == WS.EX_BLIND, str(got))
-    src = open(os.path.join(UTILS, "walk_stage.py"), encoding="utf-8").read()
-    body = src.split("def stage_main(a):")[1].split("\ndef ")[0]
-    check("ready_is_printed_after_the_look_and_never_with_stage_only",
-          body.index("R.look()") < body.index('print("READY') and '"STAGED' in body, "")
+    import game_lock
+
+    with tempfile.TemporaryDirectory(prefix="st_walk_stage_only_") as d:
+        env = {WS.AIMED_ENV: "a", WS.HELD_ENV: "1",
+               WS.LIST_ENV: json.dumps({"want": [], "spec": {"tier": "t"}, "rows": []})}
+        cfg = {"save": "S", "stations": [{"name": "s", "rect": [1, 2, 3, 4]}]}
+        out = io.StringIO()
+        with (
+            patch.dict(os.environ, env),
+            patch.object(game_lock, "check_game", return_value="a"),
+            patch.object(game_lock, "run", side_effect=AssertionError("offline test must not take the game lock")),
+            patch.object(WS, "load_config", return_value=cfg),
+            patch.object(WS, "walk_labels", return_value=([], [])),
+            patch.object(WS, "test_now_stale", return_value=None),
+            patch.object(WS, "_win", side_effect=str),
+            patch.object(WS, "guard_off", return_value="offline guard"),
+            patch.object(WS.Run, "deploy"),
+            patch.object(WS.Run, "game_up"),
+            patch.object(WS.Run, "stage", return_value={"save": "S"}) as stage,
+            patch.object(WS.Run, "look", return_value="look READY") as look,
+            contextlib.redirect_stdout(out),
+        ):
+            rc = WS.main(["M", "--game", "ArchBig", "--out", d, "--stage-only"])
+        lines = out.getvalue().splitlines()
+        check("stage_only_stages_without_a_look_and_prints_staged",
+              rc == WS.EX_OK and stage.call_count == 1 and look.call_count == 0
+              and any(line.startswith("STAGED ") for line in lines)
+              and not any(line.startswith("READY ") for line in lines), out.getvalue())
+    with open(os.path.join(UTILS, "walk_stage.py"), encoding="utf-8") as f:
+        body = f.read().split("def stage_main(a):")[1].split("\ndef ")[0]
+    check("ready_is_printed_after_the_look", body.index("R.look()") < body.index('print("READY'))
 
 
 def main():
