@@ -193,8 +193,8 @@ def scar_log(before, after):
     return out
 
 
-def static(s, field):
-    v = s.read("static:" + SHOW, field)
+def static(s, field, of=SHOW):
+    v = s.read("static:" + of, field)
     if v.state != "ok":
         return None
     try:
@@ -221,13 +221,16 @@ def blasts(s, rows):
             s.run(until=1, limit=5)
         slider = None
         if pad == "he_none" and planted != "slider_ignored":
-            slider = str(static(s, SLIDER))
+            if static(s, SLIDER, of=SETTINGS) is None:
+                raise scene.Fault("STAGING_FAULT", detail="%s.%s could not be read before he_none" % (SETTINGS, SLIDER))
+            slider = static(s, SLIDER, of=SETTINGS)      # a float field of the settings class, not of the show
+            slider = None if slider is None else "%g" % slider
             s.act.tune("setting:%s.%s" % (SETTINGS, SLIDER), "0")
         s.act.damage(pad + "_x", (hp.v if hp.state == "ok" else 100) + 60, kind="Crush", name=pad)
         s.shot(rect(pad), name=pad + "_fire")
         t1, kick = static(s, "lastShakeTick"), static(s, "lastShakeKick")
         if slider is not None:
-            s.act.tune("setting:%s.%s" % (SETTINGS, SLIDER), slider if slider != "None" else "1")
+            s.act.tune("setting:%s.%s" % (SETTINGS, SLIDER), slider)
         # the kick tick is a static: it outlives a map, so the first pad's t0 can be a later tick of the last map (visit 1 of
         # 0.2.0: ied_soil first read "not moved"). A shake of this blast writes the tick now, so a change is the reading;
         # leave unread ticks as None so an unreadable static never passes V_NO_SHAKE.
@@ -337,7 +340,7 @@ row(rows["he_mid"]["shook"] is True and km is not None and ka is not None and 0 
     "a like blast 12 cells from the view kicks less than in view: he_mid %s (shook %s) < he_soil %s" % (km, rows["he_mid"]["shook"], ka))
 row(rows["he_far"]["shook"] is False, "V_SHAKE_FAR",
     "a shell 45 cells from the view adds no kick: shook %s (kick %s), want False" % (rows["he_far"]["shook"], rows["he_far"]["kick"]))
-row(rows["he_none"]["shook"] is False and rows["he_none"]["slider"] not in (None, "None"), "V_SHAKE_NONE",
+row(rows["he_none"]["shook"] is False and rows["he_none"]["slider"] is not None, "V_SHAKE_NONE",
     "slider %s at 0 for the blast (was %s): shook %s (kick %s), want False" % (SLIDER, rows["he_none"]["slider"], rows["he_none"]["shook"], rows["he_none"]["kick"]))
 paint = rows["he_tile"].get("paint")
 row(paint is not None and not paint.startswith("unread") and "RM_FE_Charred" not in paint, "V_NO_SOOT_THING",
