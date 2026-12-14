@@ -68,6 +68,13 @@ def main(argv):
     cut = body(layer, "private static List<UvRun.Station> CutStations(")
     if cut is None or "UvRun.Stations(" not in cut:
         fails.append("RIBBONS: CutStations does not call Core/UvRun.Stations")
+    # A split 1.28 cells into a 2.56-cell taped repeat starts at U=0.5.
+    wet = body(layer, "private int WetRibbon(") or ""
+    ribbon = body(layer, "private int Ribbon(Material mat") or ""
+    if ("(tile > 1.0 ? 0.0 : s0 * 4.0) + distanceBefore / tile" not in (cut or "") or
+            "CutStations(pts, s0, tile, distanceBefore)" not in ribbon or
+            "Part(grow, a, b), distanceBefore: cum[a]" not in wet):
+        fails.append("RIBBONS: liquid opacity runs must carry the full ribbon's texture phase across liquid boundaries")
     # FACES
     reg = body(layer, "public override void Regenerate()") or ""
     if "FaceAltitude.Of(" not in reg or "WallFaceLift.RowTopAt(" not in reg:

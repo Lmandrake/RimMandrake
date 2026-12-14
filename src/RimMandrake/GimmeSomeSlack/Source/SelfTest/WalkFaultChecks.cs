@@ -91,6 +91,19 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         p.Decals[i] = decal;
                     }
 
+            if (Environment.GetEnvironmentVariable("GSS_PLANT_THIN_FRAYS") == "1")
+                foreach (LaidPiece p in ps)
+                    for (int i = 0; i < p.Decals.Count; i++)
+                    {
+                        CordDecal decal = p.Decals[i];
+                        if (decal.Kind != DecalKind.FrayLive && decal.Kind != DecalKind.FrayDead) continue;
+                        // Preserve the rendered length and tip alignment while collapsing the width.
+                        double length = decal.ScaleX;
+                        decal.Scale = 0.01;
+                        decal.Squash = length / decal.Scale;
+                        p.Decals[i] = decal;
+                    }
+
             // 1. Cut cord ends: cropped, cord-width scale, exact tip tangent (both live and dead)
             int liveGapFrays = 0, deadGapFrays = 0;
             int frayCount = 0, badScale = 0, uncropped = 0, badAngle = 0, badOffset = 0;
@@ -100,7 +113,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 {
                     if (d.Kind != DecalKind.FrayLive && d.Kind != DecalKind.FrayDead) continue;
                     frayCount++;
-                    if (d.Scale > 0.42) { badScale++; frayNotes.Add($"{d.Kind} scale {d.Scale:0.00} > 0.42"); }
+                    if (!(d.Scale >= 0.36 && d.Scale <= 0.42))
+                    { badScale++; frayNotes.Add($"{d.Kind} scale {d.Scale:0.00} outside 0.36..0.42"); }
                     if (!d.Cropped || d.U0 < 0.50) { uncropped++; frayNotes.Add($"{d.Kind} uncropped u0={d.U0:0.00}"); }
                     // Find nearest strand tip
                     double bestDist = double.MaxValue;
@@ -134,7 +148,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(liveGapFrays > 0 && deadGapFrays > 0,
                   $"station 1 gap has a live fray on the powered side and a dead fray opposite ({liveGapFrays}/{deadGapFrays})");
             Check(frayCount >= 2 && badScale == 0 && uncropped == 0 && badAngle == 0 && badOffset == 0,
-                  $"cut ends (station 1): {frayCount} frays, {badScale} oversized, {uncropped} uncropped, {badAngle} off-tangent, {badOffset} offset ({string.Join("; ", frayNotes.Take(4))})");
+                  $"cut ends (station 1): {frayCount} frays, {badScale} wrong width, {uncropped} uncropped, {badAngle} off-tangent, {badOffset} offset ({string.Join("; ", frayNotes.Take(4))})");
 
             // 2. Switch (station 1): mask is exactly East | West (5), no North stub, no strand crossing through switch body
             int swMask = SwitchStubs.Mask(sw, ps);

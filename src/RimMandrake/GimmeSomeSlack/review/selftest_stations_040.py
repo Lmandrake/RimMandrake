@@ -46,6 +46,7 @@ def check_water_staging():
     class RecordingBridge:
         def __init__(self):
             self.calls = []
+            self.cuts = []
 
         def call(self, tool, **kwargs):
             self.calls.append((tool, kwargs))
@@ -54,6 +55,8 @@ def check_water_staging():
             return {"success": True}
 
         def ap(self, command):
+            if command.startswith("cut:"):
+                self.cuts.append(frozenset(map(int, command[4:].split(","))))
             return {"anchors": [
                 {"x": station.WX + dx, "z": z, "id": i}
                 for i, (dx, z) in enumerate(
@@ -77,6 +80,9 @@ def check_water_staging():
     }, water
     sand = {op for tool, op in ops if tool == "jawa/set_terrain_batch" and op.startswith("Sand:")}
     assert sand == {f"Sand:{station.WX + 4},{station.SEA_Z - 3},20,7"}, sand
+    assert len(bridge.cuts) == 2 and set(bridge.cuts) == {frozenset((1, 2)), frozenset((3, 4))}, (
+        f"Station 8 must cut both the pond and sea spans (got {bridge.cuts})"
+    )
 
 
 def check_station9_smoke_settled():

@@ -209,14 +209,14 @@ namespace RimMandrake.GimmeSomeSlack
         /// <summary>u along the cord at each point: S0 quarter repeats, then one repeat every `tile` cells. The ribbon is cut where u crosses a
         /// whole number (Core/UvRun), so no quad asks the sampler to wrap: 1.7's Map/Transparent clamps `_MainTex`, and a u past 1 drew the
         /// picture's last column along the whole cord (RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN).</summary>
-        private static List<UvRun.Station> CutStations(List<V2> pts, double s0, double tile)
+        private static List<UvRun.Station> CutStations(List<V2> pts, double s0, double tile, double distanceBefore = 0)
         {
             List<double> u = uScratch ?? (uScratch = new List<double>());
             List<UvRun.Station> st = stScratch ?? (stScratch = new List<UvRun.Station>());
             u.Clear();
             // High-aspect spliced textures (Strand_ScrapTaped, aspect 32, tile ~2.56 cells) start in dark rubber at u=0..0.25
             // (0.64 cells) so battery/switch/mat ends join consistently in black insulation rather than random tape slivers.
-            double cur = tile > 1.0 ? 0.0 : s0 * 4.0;
+            double cur = (tile > 1.0 ? 0.0 : s0 * 4.0) + distanceBefore / tile;
             for (int i = 0; i < pts.Count; i++)
             {
                 if (i > 0) cur += V2.Dist(pts[i - 1], pts[i]) / tile;
@@ -325,7 +325,6 @@ namespace RimMandrake.GimmeSomeSlack
                 wet |= q[i] < CordUnderLiquid.Steps;
             }
             if (!wet) return Ribbon(mat, pts, width, y, s0, offset, alpha, uvz, grow);
-            double tile = width * CordMaterials.Aspect(mat);
             double[] cum = Geo.CumLen(pts);
             int verts = 0;
             for (int a = 0; a < n - 1;)
@@ -334,8 +333,8 @@ namespace RimMandrake.GimmeSomeSlack
                 while (b < n - 1 && Math.Min(q[b], q[b + 1]) == sq) b++;
                 Material m = CordUnderLiquid.Faded(mat, sq);
                 if (m != null)
-                    verts += Ribbon(m, pts.GetRange(a, b - a + 1), width, y, s0 + cum[a] / (4.0 * tile), offset,
-                                    Part(alpha, a, b), uvz, Part(grow, a, b));
+                    verts += Ribbon(m, pts.GetRange(a, b - a + 1), width, y, s0, offset,
+                                    Part(alpha, a, b), uvz, Part(grow, a, b), distanceBefore: cum[a]);
                 a = b;
             }
             return verts;
@@ -350,14 +349,14 @@ namespace RimMandrake.GimmeSomeSlack
         }
 
         private int Ribbon(Material mat, List<V2> pts, float width, float y, double s0, Vector2 offset,
-                           byte[] alpha = null, float uvz = 0f, float[] grow = null)
+                           byte[] alpha = null, float uvz = 0f, float[] grow = null, double distanceBefore = 0)
         {
             if (pts.Count < 2) return 0;
             LayerSubMesh sm = GetSubMesh(mat);
             int start = sm.verts.Count;
             float hw = width / 2f;
             double tile = width * CordMaterials.Aspect(mat);   // one texture repeat spans the texture's own width over height, in strand widths
-            List<UvRun.Station> st = CutStations(pts, s0, tile);
+            List<UvRun.Station> st = CutStations(pts, s0, tile, distanceBefore);
             if (start + 2 * st.Count > MaxMeshVerts) { OverflowDrops++; return 0; }   // 16-bit index mesh: drop, never corrupt (counted: GPT review #15)
             List<Vector3> ls = lScratch ?? (lScratch = new List<Vector3>()), rs = rScratch ?? (rScratch = new List<Vector3>());
             List<byte> al = aScratch ?? (aScratch = new List<byte>());
