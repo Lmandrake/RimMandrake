@@ -202,16 +202,63 @@ pit traversal limit, the kcsg footprint check, the paint tools' `cellsOutsideLis
 - Warcasket and ExplosiveGrowth site checks on a null `cell_temperature` — repaired in `c7e4d32d42`.
 - `pit_exposure_live.py`, `validation_v2.py` — read `waterDl`; repaired in `c7e4d32d42`.
 - `first_light.py` — reports "tiles: nothing compared"; repaired in `22a0cc3351`.
-- LuminousPigment `validation.py` — its `_ok` on `add_coat`, `remove_coats`, `designate`, `paint_building` and `force_apply_job` now needs the read-back; the fourth coat was never checked with `_ok`, so no row of that file depends on a read-back that cannot pass. UNRUN.
+- LuminousPigment `validation.py` — its `_ok` on `add_coat`, `remove_coats`, `designate`, `paint_building` and `force_apply_job` now needs the read-back; the fourth coat was never checked with `_ok`, so no row of that file depends on a read-back that cannot pass. Live read-backs: PASS (§Live readings on Steve2).
 - `stage_map` and other callers of `world_tile_map_generate` turn red on a thrown finalize; mental-break callers turn red when no break starts; `pawn_in_liquid_matrix` and `titanoslime_gates` turn red on a laying pawn that does not turn; `clear_area` callers turn red when a thing is not destroyed. Each is a true red: the old green was false.
 - `FindPawn` on a shared name — no caller passes a literal shared name.
 - `battery_set`, `set_roof_batch` — every caller passes a value or a named roof.
 - `jawa/flowworks_spawn_flood` in FTestOnly — its callers (`proof_tar_fire_gate.py`, `suspension_bridge_proof.py`) run on test saves only.
 - `jawa/texture_export` keeps "READ ONLY" in its description, because `scene.py` and `rimbridge_client` classify a tool by that prefix.
 
-## Waits for a game (UNRUN)
+## Live readings on Steve2 (2026-12-14)
 
-Every C# behaviour change is proven by a source-shape test and the build only. The live readings are UNRUN; for
-example, `python3 src/RimMandrake/LuminousPigment/validation.py` for the deepfire read-backs, the GimmeSomeSlack ui
-scene and abort (`jawa/gss_stage`), the `jawa/flowworks_pulse` sheet reading, and `jawa/raid_preview` with the Rand
-state. `Settlement.Label` equal to the given name after `SetGenericWorldObjectName` is assumed, not seen.
+Game, list and build: see `DISPOSITION_remainder.md` §Live readings on Steve2.
+
+- `python.exe src/RimMandrake/bridgetools/prove_companion_safety_fixes.py`: PASS, 8 PASS and 1 INFO, after a fix of
+  this run. The settings row first read FAIL on the companion's correct refusal: it matched the wording "does not
+  derive", which `17f34d0150` changed. The row now reads its verdict through `settings_refusal_verdict` in
+  `824805a87d`, with cases in `selftest_framehist_row.py`.
+- LuminousPigment deepfire read-backs: PASS, read with `Transient/live/deepfire_readbacks.py`, one call each on a fresh
+  steel wall and a spawned colonist.
+  - `deepfire/add_coat`: 0→1 `success:true`; coats 2 and 3 true; the fourth coat reads `success:false` 3→3.
+  - `deepfire/remove_coats`: 1→0 true, and 0→0 true.
+  - `deepfire/paint_building`: reads `Structure_Blue` back, true; an unknown ColorDef is refused.
+  - `deepfire/designate`: true, `designated:true`.
+  - `deepfire/force_apply_job`: true, `curJobDefName RM_ApplyDeepfire`.
+  - `python3 src/RimMandrake/LuminousPigment/validation.py` run bare is its static check only. Its live chain runs
+    under `modcheck` on tier `luminouspigment_ns`, which needs Ninefold; that chain was not run (COULD NOT LOOK: no
+    Ninefold on Steve2's list).
+- The six `prove_deepfire_*` proofs first read COULD NOT LOOK, "no 'Deepfire' category under Actions", on a list that
+  holds every Deepfire action. The cause: `rimworld/list_debug_action_children` answers in pages (40 of 443 children
+  under Actions on 1.7, with `page.nextOffset`), and every caller read page one only. Fixed in `cfe43483b7`:
+  `RimBridge.call` reads every page when the caller gives no offset (`selftest_debug_children_all_pages.py`, red, then
+  green). This one fix serves the six proofs, LuminousPigment and TheForge `validation.py`, `rimbridge_lineup.py`,
+  `stage_map.py` and `inhabited_soak.py`. Re-run after the fix:
+  - floor 22/22, firstcoat 10/10 and proxy_storage 17/17 PASS;
+  - status_thoughts 25/26: `RM_SawCommonerInDeepfire` stays inactive on the titled pawn (a mod behaviour on 1.7);
+  - worn_glow: the styling-station lacquer job is queued, but the pawn wanders for 10 000 ticks, and the parka keeps
+    0 coats (a mod or AI behaviour on 1.7);
+  - god_deltas 7/10 with 9 UNMEASURED: Ninefold is not loaded, and the idol and diminish rows that read FAIL need
+    Ninefold too.
+  None of these remaining rows reads a wrapper or companion fault: each tool answered, and the proofs' own log row
+  found no new Error line.
+- GimmeSomeSlack ui scene (`jawa/gss_playtest_start` recipe `ui`), with `Transient/live/gss.py`:
+  - The changed check, "every bool, float, int and enum settings field changed and restored without a red error",
+    reads ok with detail `{"flips": [], "notRead": ["GimmeSomeSlackSettings.excludedConduits (List`1: not flipped)",
+    "RM_HoseSettings.defaultLook (String: not flipped)"]}`: PASS. The detail was first written as a C# `ToString`
+    of an anonymous object; fixed in `cfe43483b7` to a PD dictionary (`selftest_review_false_success.py`).
+  - The scene's verdict is FAIL from 2 of 24 interface checks, "Choose style opens a menu of looks and a pick restyles
+    the reel" (look Scrapper→Scrapper) and "Unlink wire -> menu of partners -> unlinked" ("targeting began, no target
+    given options 4"). These are GimmeSomeSlack UI behaviours on 1.7 that passed on 1.6 in visit_3 (2026-11-20). They
+    are not the wrapper's: the 84 settings fields read the same before and after each run.
+- GimmeSomeSlack abort: PASS. A ui run aborted by a forced second start reads `aborted`; the second run completed, and
+  the 84 settings fields read unchanged.
+- `jawa/gss_stage`: PASS. The hose end `opne` is refused with `unknown hose end 'opne' (open | nozzle | cap)`, and
+  `end=cap` lays.
+- `jawa/flowworks_pulse` sheet reading: PASS. Three natural game pulses on one site gave `[5000,0,0,0]`,
+  `[2803,2803,0,0]` and `[2101,2101,2101,0]` with stock 1.2101, identical to the tool's. `prove_flowworks_pulse.py`
+  still reads 2 FAIL in P2: its oracle has no sheet pass (`RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS`).
+- `jawa/raid_preview` with the Rand state: PASS. `Rand.iterations` read 2389726 before and after idle frames and the
+  preview (5 factions listed). A `Rand.RangeInclusive` control moved it to 2389727.
+- `Settlement.Label` after `SetGenericWorldObjectName`: PASS. `jawa/world_objects_add` of a Settlement "Bridgereview
+  Holt" on tile 80714 reads `nameApplied true`, and `jawa/world_objects_get` reads that label back. A Camp reads
+  `nameApplied false` with its reason.

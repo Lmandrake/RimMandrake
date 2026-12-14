@@ -116,25 +116,44 @@ The test now has 21 checks.
   pass the token to `InvokeAsync`. A new tool written that way now fails `selftest_main_queue.py`; the pattern is
   `ctx.OnMain(() => ..., cancellationToken)`, and a `finally` restore is `ctx.OnMainEvenIfCancelled(...)`.
 
-## Waits for a game (UNRUN)
+## Live readings on Steve2 (2026-12-14)
 
-Every C# change is proven by an offline harness or a source-shape test and the build only. No game was taken.
+Game: Steve2 (SteveDesktop, instance b), RimWorld 1.7, Steve2's small list plus `mandrake.rm.explosiveknockback` and
+`lwm.deepstorage` for the Explosive Knockback suite. Companion built from `824805a87d`, then `cfe43483b7` and
+`4a647eba91` of this run; census 463 of 463 jawa tools registered after each deploy. Scripts:
+`Transient/live/*.py` of run `RIMMANDRAKE_RUN_THE_BRIDGE_REVIEW_S_LIVE_READINGS_ON_ONE`.
 
-- The cancellation token, live: UNRUN. No prove script reads it. Command, on a held game with a map: start a load or
-  a long event that stops frames, call `python.exe D:\Luke\dev\RimMandrake\src\RimMandrake\Utils\rimbridge_client.py
-  --call jawa/spawn_batch --json "{...}" --yes-i-know-this-is-live` twice while frames are stopped, and read after
-  the frames resume that one spawn landed. The first call must reach the server's own deadline (`_rimBridgeTimeoutMs`,
-  default 60 000 ms, `MEASURED_NO_GAME.md`); how a client sets that deadline was not read by this run.
-- `jawa/thing_lineage` fates: UNRUN. Command: `python.exe D:\Luke\dev\RimMandrake\src\RimMandrake\Utils\rimdrive\selftest.py`
-  covers the fake only; live, have a colonist eat a whole meal and merge two stacks, then call
-  `rimbridge_client.py --call jawa/thing_lineage --json "{\"ids\": \"<meal>,<stack>\"}"` and read `eatenBy:<pawn>` and
-  `absorbedInto:<stack>`.
-- `jawa/flowworks_engine_state` `depthEngineActive`: UNRUN. Command:
-  `rimbridge_client.py --call jawa/flowworks_engine_state` on a FlowWorks map; read a bool, not null.
-- `jawa/world_tile_cache_reset` read-back of the fifth field: UNRUN. Command:
-  `python.exe D:\Luke\dev\RimMandrake\src\RimMandrake\bridgetools\prove_world_cache_audit.py`.
-- `jawa/gravship_launch` and `jawa/gravship_land` descriptions: UNRUN. Command:
-  `python.exe D:\Luke\dev\RimMandrake\src\RimMandrake\bridgetools\prove_gravship.py`.
+- The cancellation token: PASS. A 75 s main-thread block (`jawa/tps_test_block`), then `jawa/spawn_batch`
+  `Gold:x,z,3`, which reached the server's 60 000 ms deadline (`_rimBridgeTimeoutMs` is accepted only by tools that
+  declare it). With no retry, 0 Gold landed at (120,100). With one retry while frames were still stopped, exactly one
+  stack of 3 landed at (100,100), and the retry returned after 12.9 s.
+- A gave-up call leaves nothing changed: PASS.
+  - Speed: `jawa/order_pawn` was cancelled at 60 s, and the game read Paused again (tick 3805).
+  - Timer: a cancelled `jawa/game_comp_timing` run read `armed=false` and `uninstallError` null afterwards.
+  - Suite: `jawa/run_scenes` on the Explosive Knockback suite (ticks 30000, frameBudget 5) was cancelled at 60 s.
+    The player's `maxThrowCells` read 9 again (the suite sets 6), and a second run ran to an overall PASS, so the
+    step owner was released.
+- `jawa/thing_lineage` fates: PASS. `MealSimple40314` reads `eatenBy:Human412` (ingest event `whole:true`), and
+  `Steel40315` reads `absorbedInto:Steel40316` (the merged stack holds 30). Seen, not changed: each `detach` event is
+  journalled twice at the same tick; `fate` is unchanged by it.
+- `jawa/flowworks_engine_state`: PASS, `depthEngineActive: true`, a bool.
+- `jawa/world_tile_cache_reset`: PASS. `prove_world_cache_audit.py` passed all its checks but does not call the reset,
+  so the reset was called directly on tiles 100-104: `tilesReset 5`, `verifiedNull true` with 5 `secondaryBiome`
+  values set before, and the audit's `staleTotal` went from 5 to 0.
+- `jawa/gravship_launch` and `jawa/gravship_land`: PASS. `python.exe src/RimMandrake/bridgetools/prove_gravship.py`
+  read rc 0 in 72 s, "ALL CHECKS PASSED": launch, travel, landing on tile 946, 3 colonists alive, all parts present.
+- Smoke of ordinary use: PASS. The 20 `jawa/*` tools that `src/RimMandrake/Utils/` and the mods' scenes, validation
+  and northstar code name most, by the count of files: static_call, list_things, spawn_pawn, mod_settings_field,
+  list_pawns, destroy_batch, set_terrain_batch, flowworks_excavation_drive, map_info, build_batch,
+  pawn_force_incapacitate, weather_set, get_defs, spawn_batch, set_roof_batch, set_draft, clear_ui, ordered_job,
+  kill_hostiles and running_mods. Each answered one normal call (21 calls, 0 failed, every one under 0.2 s), and
+  `Player.log` past the smoke's byte mark holds 0 exceptions, 0 `OperationCanceledException` and 0
+  `TaskCanceledException`.
+- `Player.log`: one companion fault was found and fixed. `jawa/mod_settings_field` asked GimmeSomeSlack's first Mod
+  handle for `AerialSettings`, and `Verse.Mod.GetSettings` logged a red "attempted to read two different settings
+  classes" (6 lines over two GSS runs). Fixed in `4a647eba91`, with `selftest_settings_handle_skips_other_class.py`
+  red, then green. Live after the redeploy: three `list` reads (Aerial, GSS, Aerial) and a full GSS ui run logged 0
+  ERROR lines and 0 exceptions; a marker line written through `Verse.Log.Warning` proved the log was being written.
 
 ## Instruments that could not look on SteveDesktop (not caused by this run)
 

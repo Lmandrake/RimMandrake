@@ -152,13 +152,61 @@ No mod's rows rest on these checks. Each one belongs to a bridge item. No row is
   and `selftest_preflight_bridge`'s lease test.
 - The PROFILE change of `1ffa1a9979` goes the other way: a flip of 0.0 s could only FAIL before and can PASS now.
 
-## Untested parts
+## Live readings on Steve2 (2026-12-14)
 
-No game was taken, so every live run is UNRUN, each with its command:
-- the 30 proofs on a game, for example `python.exe src/RimMandrake/bridgetools/prove_scene_tick_wiring.py`;
-- `shoot_swale_canal.py` on RM_FloodedCanyon;
-- `prove_companion_safety_fixes.py` after a companion deploy;
-- `check_map_biomes_live.py` at the menu.
+Game, list and build: see `DISPOSITION_remainder.md` §Live readings on Steve2. Each proof ran as
+`python.exe src/RimMandrake/bridgetools/<proof>.py` after a reload of one base save (quicktest colony), through
+`Transient/live/run_proofs.sh`. A census through `prove_new_tools.py --census` read 463 of 463 after each deploy, once
+this run's `824805a87d` made the census follow the named game's companion DLL (`game_paths.COMPANION_DLL`; it had read
+a fixed Steam path, so it read UNMEASURED on Steve2; `selftest_companion_dll_follows_game.py`).
+
+PASS (22 of the 30 proofs ran):
+- `prove_scene_tick_wiring` (7 PASS), `prove_act_batch` (8), `prove_calm_profile`, `prove_run_until` (13),
+  `prove_mod_hooks` (3), `prove_true_tool_outcomes` (4), `prove_thing_tick_timing`, `prove_terrain_overlays_cleared`,
+  `prove_excavation_rect_fields`, `prove_list_pawns_hostile_mad`, `prove_ordered_rescue` (5/5),
+  `prove_drawn_positions`.
+- `prove_run_life_cycle` 3/3, once Explosive Knockback's proof build and `lwm.deepstorage` were on the list (before
+  that, its row 3 read UNMEASURED: the suite was not loaded).
+- `prove_stage_ops` 5/5, after a fix of this run. R3 had read FAIL, because Cherry Picker on Steve2 removes Hussar; R3 now
+  takes the first xenotype `jawa/get_defs` resolves (Sanguophage here) and reads UNMEASURED when none resolves
+  (`824805a87d`, `selftest_prove_stage_ops_xenotype.py`).
+- `prove_three_tools`: 42 PASS, 0 FAIL, 3 UNMEASURED, after fixes of this run. It had read 5 FAIL on a working companion:
+  - Three raid rows: the client refuses raids while raid tests are paused, so the rows now read UNMEASURED (COULD NOT
+    LOOK, raid pause).
+  - The Unity row: 1.7 sends `Debug.LogException` as an Error, so its source reads `unity Error`.
+  - A calm load row read the release reason `campaign-profile`: a real companion fault, fixed in C#. `JawaBenchCalm.Active`
+    and `JawaBenchAwareness.WildTickPre` now check the lease before the profile, so a load right after a calm ends
+    reads its own release reason.
+  The rows are held by `selftest_prove_three_tools_rows.py`, and the C# order by
+  `selftest_calm_release_reason_order.py`.
+- `prove_deepfire_floor` 22/22, `prove_deepfire_firstcoat` 10/10 and `prove_deepfire_proxy_storage` 17/17. The six
+  Deepfire proofs first read UNMEASURED with the log unproven (`jawa/health` was not armed), then COULD NOT LOOK with
+  "no 'Deepfire' category": the debug tree answers in pages, and the proofs read page one. Fixed in `cfe43483b7`
+  (`RimBridge.call` reads every page; `selftest_debug_children_all_pages.py`).
+
+FAIL that is not the bridge:
+- `prove_flowworks_pulse`: 2 FAIL in P2. The oracle has no sheet pass, and the game's natural pulses equal the tool's
+  (`RIMMANDRAKE_TEACH_PULSE_ORACLE_THE_SHEET_PASS`).
+- `prove_deepfire_status_thoughts` 25/26 and `prove_deepfire_worn_glow` (2 styling rows): LuminousPigment behaviours on
+  1.7 (see `DISPOSITION_companion_part.md` §Live readings on Steve2).
+- `prove_deepfire_god_deltas` 7/10 with 9 UNMEASURED: Ninefold is not on Steve2's list.
+
+Other live runs:
+- `python.exe src/RimMandrake/bridgetools/shoot_swale_canal.py`: PASS. It regenerated the map as RM_FloodedCanyon, dug
+  27 cells in each of the dry, half and full segments, and wrote four captures. The capture
+  `D:\ClaudeWork\rimmandrake\instances\b\Screenshots\swale_all__cell_rect.png` shows a dry strip and two filled strips.
+- `python.exe src/RimMandrake/bridgetools/check_map_biomes_live.py`: the instrument PASS, rc 1. It reads 0 of 27 biomes
+  in `world/ASHKARR_WORLDMAP_tiles.csv`: that export names `RUT_` biomes, and Steve2's list ships the `RM_` twins. A
+  direct `jawa/get_defs` confirms it: `RM_FloodedCanyon` found, `RUT_Desert` not found. It ran on a loaded game, not at
+  the menu (read-only either way, as its docstring says).
+
+Not run (COULD NOT LOOK on this list; each needs a mod, save, flyer or display state that Steve2's small list does not
+hold): `prove_middenshell`, `prove_plant_predator`, `prove_trade_price_probe`, `prove_canonical_guard`,
+`prove_render_guard`, `prove_quicktest_world`, `prove_startup_types`, `prove_venomvine_flyer`, `prove_sea_dive_floor`,
+`prove_wreck_reads`, `prove_tap_certificate`, `nulltex_probe`, `prove_colony_holds`. Command for each:
+`python.exe src/RimMandrake/bridgetools/<proof>.py` on a game whose list holds its mod.
+
+## Untested parts
 
 The other parts with no complete test:
 - The six lifecycle stops are tested only by an AST shape check (`selftest_proof_exit.lifecycle_failures_stop`) and
