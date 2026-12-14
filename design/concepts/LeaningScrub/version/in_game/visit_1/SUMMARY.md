@@ -98,3 +98,8 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 - Attempt 7 stopped at once: the hold's settings writes lacked the session driver (NOT_THE_DRIVER). Fixed test first at a00d94f932.
 - Fresh reads of this run's five code fixes are done; each reader landed a test-gap or fix repair (e6e6aa3c76, 31a1494e68, 691d726d9c, e5624d8bff, 9dba5952ef).
 - Attempt 8 running on Steve1.
+
+## Progress 17:28
+
+- Planted-fault harness arms published (ab01ef4284): three heat rooms (cane, wood, wood) in loaded_colony read the premium-cane heat factor; a late observer in fire_accountability reads that identity needs physical contact.
+- Attempt 8 (r47h) stopped SITE in `null_before_save` again: lure fruit, sleeper wakes and animal deaths while those switches were held off. Cause: a load closes the bridge session, and the bridge then puts the driver's settings back, so a scene whose staging reloads lifted the hold. Class HARNESS. Fixed test first: the range writes the hold again after each stage. Rehearsal 48 (with the arms) next.
