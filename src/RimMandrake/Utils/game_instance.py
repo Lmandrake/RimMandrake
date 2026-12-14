@@ -536,7 +536,8 @@ def session_guard(name):
 
 def games(exe=GAME_EXES):
     """-> [{pid, start (epoch s), session (int or None), cmd, instance}]; instance is None when the command line could
-    not be read. Raises Blind when the list did not answer: an empty list here is a measured "no game"."""
+    not be read and this process never read it while the game ran (_SEEN). Raises Blind when the list did not answer: an
+    empty list here is a measured "no game"."""
     try:
         r = _ps(_list_script(exe))
     except (OSError, subprocess.SubprocessError) as e:
@@ -544,7 +545,7 @@ def games(exe=GAME_EXES):
     lines = (r.stdout or "").replace("\r", "").splitlines()
     if r.returncode != 0 or LIST_OK not in lines:
         raise Blind("the process list did not answer (exit %s): %s" % (r.returncode, (r.stderr or r.stdout or "")))
-    rows = []
+    rows, keys = [], set()
     for line in lines:
         m4 = re.match(r"(\d+)\|(\d*)\|s(\d+)\|(.*)$", line)
         if m4:
@@ -555,9 +556,25 @@ def games(exe=GAME_EXES):
                 continue
             pid_s, start_s, sess_s, cmd_s = m.group(1), m.group(2), None, m.group(3)
         cmd = cmd_s.strip()
+        key = (int(pid_s), start_s) if start_s else None
+        inst = owner(cmd) if cmd else _SEEN.get(key)
+        if key:
+            keys.add(key)
+            if cmd:
+                _SEEN[key] = inst
         rows.append({"pid": int(pid_s), "start": int(start_s) / 1000.0 if start_s else None, "session": sess_s,
-                     "cmd": cmd, "instance": owner(cmd) if cmd else None})
+                     "cmd": cmd, "instance": inst})
+    for gone in set(_SEEN) - keys:      # a process that left the list is forgotten: the memory holds live games only
+        del _SEEN[gone]
     return rows
+
+
+# (pid, creation ms) -> the instance its command line named, for this process's life. A closing RimWorld reads an empty
+# command line before it leaves the list; a game this process already attributed keeps its owner then, so another
+# instance's stop does not blind this one's launch wait (HARNESS_REPAIR_CAUSE_8B4ECB27, Steve3's graceful stop during
+# Steve2's load, 2026-12-14 15:31:49Z). A process never read with its command line still reads None (Blind). Only games in the
+# newest list are kept.
+_SEEN = {}
 
 
 def procs(name=None):

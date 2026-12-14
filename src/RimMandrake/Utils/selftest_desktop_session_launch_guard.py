@@ -122,9 +122,10 @@ def t_blind_diagnostic_names_session_zero_pid(w):
         check(len(leg_rows) == 1 and leg_rows[0]["pid"] == pid and leg_rows[0]["session"] is None
               and leg_rows[0]["cmd"] == leg_cmd and leg_rows[0]["instance"] == "b",
               "stays-green: legacy readable pid|start|cmd keeps cmd with session=None (rows=%r)" % (leg_rows,))
-        # 4-field non-zero-session unreadable row parses session=1 and raises Blind without naming session 0
+        # 4-field non-zero-session unreadable row parses session=1 and raises Blind without naming session 0; its own
+        # creation time makes it a process never read with its command line (the one above keeps its owner: _SEEN)
         G._ps = lambda _script, timeout=60: SimpleNamespace(
-            returncode=0, stdout="%d|1700000000000|s1|\n%s\n" % (pid, G.LIST_OK), stderr="")
+            returncode=0, stdout="%d|1700000001000|s1|\n%s\n" % (pid, G.LIST_OK), stderr="")
         s1_rows = G.games()
         s1_err = None
         try:
