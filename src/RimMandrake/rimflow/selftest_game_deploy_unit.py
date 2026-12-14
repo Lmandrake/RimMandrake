@@ -511,6 +511,9 @@ def t_a_deployed_game_is_kept_for_the_mod_it_served(w):
               and not os.path.exists(path),
               "...a driver of another mod that waited on the lock takes nothing in the gap (%s)" % got["line"])
         os.environ["RM_CONTROL_MOD"] = waiting         # a launched driver is known by the run's environment
+        why = DL.refusal(path, driver)
+        check("kept for %s's visit" % served in (why or ""),
+              "...the bridge idle refusal agrees that the game is kept for the served mod (%s)" % why)
         got = GL.claim("a", "%s visit" % waiting, seat="BENCH", identity=driver, path=path)
         os.environ.pop("RM_CONTROL_MOD")
         check(not got["ok"] and "kept for %s" % served in got["line"], "...as a real driver is known: by RM_CONTROL_MOD (%s)" % got["line"])

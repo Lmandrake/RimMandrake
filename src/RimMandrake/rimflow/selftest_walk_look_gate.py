@@ -553,6 +553,43 @@ def t_a_walk_look_never_takes_the_game_of_a_live_driver():
           look.get("walk_look_pick", (None,))[0] == "b", look)
 
 
+    # Drive the same case through the tick so it must pass its placed facts to the real picker.
+    import control as C
+    import selftest_maturation as SM
+    import selftest_maturation_dispatch as SD
+
+    root = fixture("tick_live_driver", stage="his_walk")
+    state_dir = os.path.join(root, "dispatch")
+    env = {"RM_MATURATION_DISPATCH_DIR": state_dir, "RM_CONTROL_DB": os.path.join(root, "control.db")}
+    other = "ExplosiveKnockback"
+    st, _ = world(True)
+    os.makedirs(state_dir)
+    MD._write(os.path.join(state_dir, "state.json"), st)
+    raw = {MOD: {"live_units": []}, other: {"live_units": [drv], "ingame_live": [drv], "ingame_games": {drv: "b"}}}
+    row = {"mod": MOD, "stage": "his_walk", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "k"}
+    started = []
+
+    def start(mod, game, seat):
+        started.append((mod, game))
+        return 0, "STARTED rm-walk-look-test", "rm-walk-look-test"
+
+    fx = {"autonomy": False, "facts": lambda: raw, "locks": lambda g: {"state": "FREE"},
+          "game_locks": list, "reservations": lambda games: {}, "account": lambda: (True, "KEEP"),
+          "known": set, "record": lambda u: None, "releases": lambda: ([], 0), "clone": lambda: (0, 0),
+          "convergence": SD.no_convergence, "pick_game": _first_free, "walk_look_unit": start}
+    was = SM.isolate(root)
+    try:
+        with (patch.dict(os.environ, env), patch.object(MD.DH, "read_record", return_value=None),
+              patch.object(MD, "decide", return_value=([row], [MOD]))):
+            C.init(env["RM_CONTROL_DB"], seed_settings=True)
+            cfg = dict(SD.load_cfg(), advancing=[MOD], game_instances=["b", "a"], host_games=[], enabled=True)
+            MD.tick(root, cfg, True, fx=fx, now=100)
+    finally:
+        SM.restore(was)
+    check("a-walk-look-never-takes-the-game-of-a-live-driver: the tick starts the look on a while the unlocked driver sits on b",
+          started == [(MOD, "a")], (started, row))
+
+
 def t_a_visit_never_takes_the_game_of_a_starting_walk_look():
     # the mirror: the in-game launch counted live drivers and deploy units only, so a walk-look unit that had started
     # and not locked yet left its game open to a visit's launch

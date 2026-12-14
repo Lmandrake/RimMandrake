@@ -129,11 +129,11 @@ def t_decided_checks_never_shared_from_the_visit_rows():
     check(f.get("visit_decided") == ["sc_fail", "sc_pass"] and f.get("lane_scripts") == ["sc_lane"],
           "decided-checks-never-shared: a PASS and a FAIL row of this visit are decided, a spoiled or earlier-visit row "
           "is not, a testq check is the lane's (%s, %s)" % (f.get("visit_decided"), f.get("lane_scripts")))
-    run = ["sc_pass", "sc_fail", "sc_lane", "sc_old", "sc_spoiled", "sc_box", "sc_x", "sc_y"]
+    run = ["sc_pass", "sc_fail", "sc_old", "sc_spoiled", "sc_box", "sc_x", "sc_y", "sc_lane"]
     _, row, _ = decide(f=facts(to_run=run, visit_decided=f.get("visit_decided"), lane_scripts=f.get("lane_scripts"),
                                full_list=[]))
     sh = (row.get("share") or {}).get("checks") or []
-    check(sh and not set(sh) & {"sc_pass", "sc_fail", "sc_lane"},
+    check(sh == ["sc_x", "sc_y"],
           "decided-checks-never-shared: the share from those facts holds no decided or lane check (%s)" % sh)
 
 
