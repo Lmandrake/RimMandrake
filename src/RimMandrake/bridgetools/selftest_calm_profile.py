@@ -48,7 +48,7 @@ def read(path):
         return f.read()
 
 
-def units(core_text):
+def units(core_text, *, planted=False):
     """Build the harness with this profile core, run it -> {unit: "ok" | "FAIL why"}."""
     import winbuild
     d = tempfile.mkdtemp(prefix="CalmProfileCore_", dir=winbuild.BUILD_ROOT)
@@ -81,6 +81,8 @@ def units(core_text):
             out[name] = rest
     if "U-count %d" % N_UNITS not in pr.stdout or len(out) != N_UNITS:
         raise Unmeasured("the harness printed %d units, want %d: %s %s" % (len(out), N_UNITS, pr.stdout[-300:], pr.stderr[-400:]))
+    if pr.returncode and not (planted and any(v.startswith("FAIL ") for v in out.values())):
+        raise Unmeasured("the harness exited with rc %d: %s" % (pr.returncode, pr.stderr[-400:]))
     return out
 
 
@@ -327,7 +329,7 @@ def plants():
     src = read(os.path.join(CS, CORE))
     for name, must, subs in PLANTS:
         text, ok = plant(src, subs, CORE)
-        red = sorted(u for u, v in units(text).items() if v != "ok")
+        red = sorted(u for u, v in units(text, planted=True).items() if v != "ok")
         hit = ok and must in red
         good = good and hit
         print("%s plant %r turns red: %s" % ("ok  " if hit else "FAIL", name, red), flush=True)

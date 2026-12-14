@@ -41,7 +41,7 @@ def read(path):
         return f.read()
 
 
-def units(core_text):
+def units(core_text, *, planted=False):
     """Build the harness with this cast core, run it -> {unit: "ok" | "FAIL why"}."""
     import winbuild
     d = tempfile.mkdtemp(prefix="CastCore_", dir=winbuild.BUILD_ROOT)
@@ -74,6 +74,8 @@ def units(core_text):
             out[name] = rest
     if "U-count %d" % N_UNITS not in pr.stdout or len(out) != N_UNITS:
         raise Unmeasured("the harness printed %d units, want %d: %s %s" % (len(out), N_UNITS, pr.stdout[-300:], pr.stderr[-400:]))
+    if pr.returncode and not (planted and any(v.startswith("FAIL ") for v in out.values())):
+        raise Unmeasured("the harness exited with rc %d: %s" % (pr.returncode, pr.stderr[-400:]))
     return out
 
 
@@ -193,7 +195,7 @@ def plants():
                 print("FAIL plant %r: its text is in %s %d times, want 1: %r" % (name, CORE, text.count(old), old[:70]))
                 good = False
             text = text.replace(old, new)
-        red = sorted(u for u, v in units(text).items() if v != "ok")
+        red = sorted(u for u, v in units(text, planted=True).items() if v != "ok")
         hit = must in red
         good = good and hit
         print("%s plant %r turns red: %s" % ("ok  " if hit else "FAIL", name, red), flush=True)
