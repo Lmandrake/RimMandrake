@@ -7,6 +7,7 @@ Item RIMMANDRAKE_SKIP_NIGHTLY_ON_MOD_IN_BUILD_TWO_FOUND_NOTHING. Page: design/sp
 live-build/boundary.md (each promise has a t_<name> below). The instance, 2026-11-27 3:29 to 3:59 AM PST: the nightly
 ran Pyrelands' tests while its 0.2.0 build run was live; three fixers started, two found their red already fixed by
 the build's commit, and the third wrote in the mod while the build held ArchBig."""
+import json
 import os
 import subprocess
 import sys
@@ -381,31 +382,58 @@ def bundle_store(state, members):
     return {rec["id"]: rec}
 
 
+def bundle_tick(reds, read_bundles):
+    """Run a tick through the real gatherer with an offline bundle reader and fake acts."""
+    from unittest import mock
+    import ops_watch as OW
+    import work_bundle as WB
+
+    fx, calls, facts = world(reds)
+    del fx["facts"]
+    ops = os.path.join(TMP, "bundle_ops")
+    os.makedirs(ops, exist_ok=True)
+    alarms = {"NIGHTLY_RED:testing.red_%06d" % k: alarm(item, tests)
+              for k, (item, tests) in enumerate(sorted(reds.items()))}
+    with open(os.path.join(ops, "alarms.json"), "w", encoding="utf-8") as f:
+        json.dump(alarms, f)
+
+    with mock.patch.object(OW, "ops_dir", return_value=ops), mock.patch.object(WB, "all_bundles", read_bundles):
+        with mock.patch.multiple(RD, ledger_items=lambda ids: facts["items"], night_details=lambda: {},
+                                 detached_runs=lambda ids: {}, concept_mods=lambda: MODS, mod_runs=lambda mods: {},
+                                 game_pause_fact=lambda: {"on": False}, read_role_registry=lambda: {"roles": {}}):
+            return RD.tick(CFG, apply=True, fx=fx, now=NOW), calls
+
+
 def t_a_red_that_a_live_work_bundle_holds_starts_no_fixer():
     out = {}
-    for state in ("launching", "live", "restarting", "done"):
+    for state in ("launching", "live", "restarting"):
         reset()
-        fx, calls, facts = world({OPS_A: [PIPE], OPS_B: [PIPE.replace("alpha", "scenarios_map")]})
-        facts["bundles"] = RD.bundle_holds([OPS_A, OPS_B], bundle_store(state, ["SOME_LEAD", OPS_A]))
-        rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
-        out[state] = (rd["items"][OPS_A]["decision"], rd["items"][OPS_B]["decision"], sorted(calls["launch"]),
-                      [t for t in calls["rerun"]], rd["items"][OPS_A].get("why", ""))
-    held = all(out[s][0] == "bundle" and OPS_A not in out[s][2] and [PIPE] not in out[s][3]
-               and "WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-" in out[s][4]
-               and "rm-detached-bench-the-bundle-lead-1797258465" in out[s][4]
-               for s in ("launching", "live", "restarting"))
-    check("a-red-that-a-live-work-bundle-holds-starts-no-fixer",
-          held and out["live"][1] != "bundle" and out["done"][0] != "bundle", out)
+        rd, calls = bundle_tick({OPS_A: [PIPE], OPS_B: [PIPE.replace("alpha", "scenarios_map")]},
+                                lambda: bundle_store(state, ["SOME_LEAD", OPS_A]))
+        row = rd["items"][OPS_A]
+        out[state] = (row["decision"], rd["items"][OPS_B]["decision"], calls["launch"], calls["rerun"], row.get("why", ""))
+    held = all(decision == "bundle" and other == "launched" and launches == [OPS_B]
+               and reruns == [[PIPE.replace("alpha", "scenarios_map")]]
+               and "WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-" in why
+               and "rm-detached-bench-the-bundle-lead-1797258465" in why
+               for decision, other, launches, reruns, why in out.values())
+
+    reset()
+    rd, calls = bundle_tick({OPS_A: [PIPE]}, lambda: bundle_store("done", ["SOME_LEAD", OPS_A]))
+    ended = rd["items"][OPS_A]["decision"] == "launched" and calls["launch"] == [OPS_A] and calls["rerun"] == [[PIPE]]
+    check("a-red-that-a-live-work-bundle-holds-starts-no-fixer", held and ended, (out, rd["items"], calls))
 
 
 def t_an_unreadable_bundle_store_launches_nothing():
     reset()
-    fx, calls, facts = world({OPS_B: [PIPE]})
-    facts.update(bundles=None, bundles_why="JSONDecodeError: WB-x.json is not JSON")
-    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+
+    def unreadable():
+        raise json.JSONDecodeError("WB-x.json is not JSON", "", 0)
+
+    rd, calls = bundle_tick({OPS_B: [PIPE]}, unreadable)
     r = rd["items"][OPS_B]
     check("an-unreadable-bundle-store-launches-nothing",
-          not calls["launch"] and not calls["rerun"] and r["decision"] == "blind" and "is not JSON" in r["why"], r)
+          not calls["launch"] and not calls["rerun"] and r["decision"] == "blind" and "WB-x.json is not JSON" in r["why"], r)
 
 
 def t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer():
