@@ -9,7 +9,8 @@
     "src/RimMandrake/rimflow/gemini_lane.py",
     "src/RimMandrake/rimflow/gemini_worker.py",
     "src/RimMandrake/rimflow/cli.py",
-    "src/RimMandrake/Utils/guiding_prose.py"
+    "src/RimMandrake/Utils/guiding_prose.py",
+    "src/RimMandrake/rimflow/selftest_accept_job_result.py"
   ],
   "_why": "Acceptance test for RIMMANDRAKE_PUT_COMPONENT_RECORDS_THROUGH_BINDING_LANGUAGE_CHECK"
 }

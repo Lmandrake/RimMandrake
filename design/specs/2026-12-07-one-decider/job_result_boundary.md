@@ -30,7 +30,7 @@ None. `check` is run by the job that writes the result, before the job ends and 
 
 ## LIMITS
 
-The git calls of the `LANDED` reading (fetch, rev-parse, merge-base, log) each stop after 300 seconds. Danger
+The git calls of the `LANDED` reading (fetch, rev-parse, merge-base, log) each stop at `time_budget.CALL_S`. Danger
 guarded: a hung fetch holds a run's end forever. A stopped call reads `NOT READ`, never pass. No other wall-time cap,
 spend limit or size limit is added here.
 

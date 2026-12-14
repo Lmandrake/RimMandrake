@@ -955,9 +955,10 @@ def check_record(kind, rec, table=None):
 
 # ---- LANDED against origin/main (landed_sha_* promises of job_result_boundary.md) -----------------------------------
 
-# budget: danger=a hung fetch or git read holds a run's end forever; ends: the one git call, which then reads NOT READ,
-# never pass (a fetch of origin here takes seconds; 300 s is far above any measured fetch)
-GIT_TIMEOUT_S = 300
+# A hung fetch or git read would hold a run's end forever; the call class of time_budget.py bounds each git call, and a
+# stopped call reads NOT READ, never pass.
+sys.path.insert(0, UTILS)
+from time_budget import CALL_S as GIT_TIMEOUT_S  # noqa: E402
 EJECT_TRAILER = "Tip-check-ejects"              # src/RimMandrake/Utils/tip_eject.py TRAILER
 RESTORE_MARKER = "Publish-restores-ejection"    # src/RimMandrake/Utils/publish_ejected_repair.py MARKER
 ORIGIN_MAIN = "refs/remotes/origin/main"

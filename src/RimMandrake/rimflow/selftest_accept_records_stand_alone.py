@@ -60,6 +60,13 @@ def check(cond, msg):
 
 
 def run_cli(tool, *args):
+    if tool == TOOL and args and args[0] == "check":    # job_result.py check reads LANDED against a fixture origin/main
+        from selftest_accept_job_result import _origin_fixture
+        clone, sha = _origin_fixture()
+        path = Path(args[1])
+        path.write_text(path.read_text(encoding="utf-8").replace("LANDED: 1234567abcdef", f"LANDED: {sha}"),
+                        encoding="utf-8")
+        args = (*args, "--repo", clone)
     return subprocess.run(
         [sys.executable, tool, *args],
         capture_output=True,

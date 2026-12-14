@@ -352,6 +352,14 @@
   "src/RimMandrake/rimflow/gemini_worker.py::slot_worker::try_no < SLOT_SYNC_TRIES": {
    "n": 1,
    "why": "tries of one machine call (the slot's git sync); a take that ends on them ran no session and spends no stalled-session count (replay_claims, SYNC_END_PREFIX)"
+  },
+  "src/RimMandrake/rimflow/job_result.py::_fetch::attempt < 2": {
+   "n": 1,
+   "why": "the last-try test of the git fetch ref-lock race loop of job_result.py check; a failed fetch reads NOT READ LANDED and charges no work trial"
+  },
+  "src/RimMandrake/rimflow/job_result.py::_fetch::for attempt in range(3)": {
+   "n": 1,
+   "why": "git fetch ref-update races with a peer's fetch or push in the same clone; retries a transient ref-lock error and charges no work trial"
   }
  }
 }
