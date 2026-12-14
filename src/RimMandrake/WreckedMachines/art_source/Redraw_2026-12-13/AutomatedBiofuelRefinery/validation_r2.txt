@@ -1,0 +1,22 @@
+AutomatedBiofuelRefinery_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,769
+  subject   534x440 at (54,7)  aspect 1.214
+  centroid  (323,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    c06226ba38a2be2c
+
+Refurbished_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.9%   solid px 202,869
+  subject   534x421 at (56,21)  aspect 1.268
+  centroid  (325,247)
+  alpha mix clear 37.48% | fringe 0.61% | mid 0.66% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    0d73915c57672015
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.61% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

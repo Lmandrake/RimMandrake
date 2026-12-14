@@ -1,0 +1,190 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "subject": "VFEFactory_AutomatedBiofuelRefinery",
+  "short_name": "AutomatedBiofuelRefinery",
+  "mode": "focused_repair_read",
+  "canon_applies": false,
+  "maker_verdict_read": false,
+  "prior_read": "judge_r1.json",
+  "sealed_keeps_file": "kept_first_read.json",
+  "sealed_keeps_verified_byte_identical": true,
+  "summary": {
+    "scope": [
+      "Refurbished_east"
+    ],
+    "total": 1,
+    "keep": 1,
+    "redo": 0,
+    "unsure": 0,
+    "redo_slots": [],
+    "sealed_prior_keeps": 15
+  },
+  "verdicts": [
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "picture": "Refurbished_east.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_east.png",
+      "sha256": "41f2dedcf4ccf80c4c84062ccccb20a7ae763c7f0203e16a16ead9bd666b8489",
+      "master_sha256": "c9429ee8224bfc0528f6729def11a4a636ff92e6c3f47b2f5bf6d677c2a745ff",
+      "pixel_sha256_prefix": "0d73915c57672015",
+      "replaces_r1_sha256": "25916aee39cebd36a70ddea0ecd1821c3b5d63d6e7917cbfd8e7a6cced7336fc",
+      "verdict": "KEEP",
+      "notes": "All round-1 REDO defects on Refurbished_east are cleanly resolved without regressions. Repaired topology: the top-center upright tank is now the sole riveted copper boiler tank carrying the single 8-bolt circular copper hatch, matching Pristine_east.png, donor AutomatedBiofuelRefinery_east.png, and Refurbished_{south,north,west}.png; the bottom-center upright tank is plain unhatched patinated weathered steel retaining its clean smooth copper L-pipe with bolted copper flanges into the bottom-left horizontal steel condenser drum (no duplicate hatch, no clipped brass elbow stub). Physical plumbing: the top original copper pipe is fully replaced by a continuous end-to-end wrong-technology route—bolted brass flange on top-right of the copper tank lid -> arched brass pipe -> spoked-handwheel brass-and-porcelain regulator valve -> flanged brass union -> bolted brass finned heat exchanger (8 vertical copper fins) -> brass elbow -> bolted brass flange squarely seated on the top-left horizontal steel condenser drum; zero dead ends, zero redundant original top pipe, and the sloped roof of the green left output conveyor housing is completely clean and unobstructed. Same-machine genuine east view: independently drawn at ~35 deg orthographic building camera (not a 2D rotation or mirror of Refurbished_west.png), with 3 intact matte-orange intake belts on right, 1 intact matte-green output belt on left, central weathered-steel vat with dark green swirled slurry, and twin left horizontal steel condensers. Competent permanent wrong-technology restoration clearly distinct from Original (Pristine_east.png) and Kludged (Kludged_east.png) following Smelter_Refurbished_south_cold.png, completely cold and unlit (no emissive lights or glow), painterly with no drawn black outline (B1/B1a). Scale, footprint, alpha, and play-zoom clarity: 640x512 canvas (5x4 drawSize x 128 px/cell) from 1402x1122 master; subject bbox 534x421 at (56,21), centroid (325,247), matching donor width 534 px and sitting squarely inside the 4x3 yellow collision box on Refurbished_east_scale_full.png and review_east_32.png; clean alpha passing validation_r2.txt (corners [0,0,0,0]; 0.61% faint pixels alpha 1-31 are anti-aliasing edges with 1,659/1,993 within 2 px of solid and max alpha=2 beyond 2 px, showing zero halo, backdrop, or ground shadow on tan ground); crisp bold shapes and immediate tier separation at 32 px/cell and 18 px/cell."
+    }
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "41f2dedcf4ccf80c4c84062ccccb20a7ae763c7f0203e16a16ead9bd666b8489",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "Smelter_Refurbished_south_cold.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_south.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png",
+          "Pristine_east.png",
+          "Smelter_Refurbished_south_cold.png",
+          "Smelter_Pristine_south_cold.png",
+          "Smelter_Kludged_south_cold.png",
+          "Smelter_Wrecked_south.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_south.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png",
+          "Pristine_east.png",
+          "AutomatedBiofuelRefinery_east.png",
+          "review_east_32.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "Pristine_east.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "Refurbished_west.png",
+          "Refurbished_south.png",
+          "Refurbished_north.png",
+          "Pristine_east.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "validation_r2.txt",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png",
+          "validation_r2.txt",
+          "AutomatedBiofuelRefinery_east.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png",
+          "validation_r2.txt"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Refurbished_east.png",
+          "AutomatedBiofuelRefinery_east.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png",
+          "Pristine_east.png",
+          "Refurbished_south.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png",
+          "Smelter_Refurbished_south_cold.png",
+          "Smelter_Pristine_south_cold.png",
+          "Smelter_Kludged_south_cold.png",
+          "Smelter_Wrecked_south.png"
+        ]
+      }
+    ],
+    "refusals": []
+  },
+  "proposals": [],
+  "unread_inputs": [
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/{PLAN.md,*.prompt.txt (except judge_focus.prompt.txt and judge.prompt.txt),raw_outputs.json,judge.json,judge_transport.json,judge.log,judge_retry.log,judge_focus.log,validation.txt} (maker prompts/plans/logs/transport files; intentionally left unread to preserve an independent read)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_east_scale.png (compact scale panel; full-resolution Refurbished_east_scale_full.png and review_east_32.png were inspected in full instead)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_east_r1_master.png (prior round-1 master; Refurbished_east_r1.png was inspected for repair verification)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/{Pristine_{south,north,west},Wrecked_{south,east,north,west},Kludged_{south,east,north,west}}*.png and review_{south,north,west}_32.png (15 earlier KEEP slots verified byte-identical against kept_first_read.json and out of focused repair scope; Wrecked_east and Kludged_east were viewed within review_east_32.png)",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/ (existing installed textures; out of focused repair scope)",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/{Wrecked,Kludged,Repaired,Pristine}/AutomatedSmelter_{east,north,west}.png (only the four south Smelter prototype paths named in judge.prompt.txt were supplied and inspected)"
+  ]
+}

@@ -1,0 +1,383 @@
+Wrecked_south
+AutomatedBiofuelRefinery_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.6%   solid px 201,912
+  subject   380x546 at (66,40)  aspect 0.696
+  centroid  (255,316)
+  alpha mix clear 38.35% | fringe 0.04% | mid 0.39% | solid 61.22%
+  corners   [0, 0, 0, 0]
+  sha256    f542b2dc83763b88
+
+Wrecked_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.2%   solid px 200,492
+  subject   380x544 at (65,42)  aspect 0.699
+  centroid  (255,316)
+  alpha mix clear 38.32% | fringe 0.49% | mid 0.52% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    240e9560ea0e710c
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_south
+AutomatedBiofuelRefinery_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.6%   solid px 201,912
+  subject   380x546 at (66,40)  aspect 0.696
+  centroid  (255,316)
+  alpha mix clear 38.35% | fringe 0.04% | mid 0.39% | solid 61.22%
+  corners   [0, 0, 0, 0]
+  sha256    f542b2dc83763b88
+
+Kludged_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.0%   solid px 199,772
+  subject   380x544 at (65,43)  aspect 0.699
+  centroid  (255,318)
+  alpha mix clear 38.44% | fringe 0.60% | mid 0.51% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    989c07fd772e75e2
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.60% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_south
+AutomatedBiofuelRefinery_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.6%   solid px 201,912
+  subject   380x546 at (66,40)  aspect 0.696
+  centroid  (255,316)
+  alpha mix clear 38.35% | fringe 0.04% | mid 0.39% | solid 61.22%
+  corners   [0, 0, 0, 0]
+  sha256    f542b2dc83763b88
+
+Refurbished_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.2%   solid px 200,593
+  subject   380x544 at (66,42)  aspect 0.699
+  centroid  (255,316)
+  alpha mix clear 38.08% | fringe 0.71% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e8ec6c97988a726f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.71% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_south
+AutomatedBiofuelRefinery_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.6%   solid px 201,912
+  subject   380x546 at (66,40)  aspect 0.696
+  centroid  (255,316)
+  alpha mix clear 38.35% | fringe 0.04% | mid 0.39% | solid 61.22%
+  corners   [0, 0, 0, 0]
+  sha256    f542b2dc83763b88
+
+Pristine_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  61.3%   solid px 200,728
+  subject   377x546 at (68,40)  aspect 0.690
+  centroid  (256,315)
+  alpha mix clear 38.39% | fringe 0.36% | mid 0.57% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    cd62cbf0e0edc2dd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.36% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_east
+AutomatedBiofuelRefinery_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,769
+  subject   534x440 at (54,7)  aspect 1.214
+  centroid  (323,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    c06226ba38a2be2c
+
+Wrecked_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  63.2%   solid px 207,017
+  subject   534x432 at (57,11)  aspect 1.236
+  centroid  (325,244)
+  alpha mix clear 36.22% | fringe 0.60% | mid 0.64% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a04c233f49e9a15f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.60% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_east
+AutomatedBiofuelRefinery_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,769
+  subject   534x440 at (54,7)  aspect 1.214
+  centroid  (323,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    c06226ba38a2be2c
+
+Kludged_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  63.2%   solid px 206,945
+  subject   534x434 at (54,7)  aspect 1.230
+  centroid  (325,242)
+  alpha mix clear 35.79% | fringe 1.05% | mid 0.60% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ca66570c78a81e28
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.05% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_east
+AutomatedBiofuelRefinery_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,769
+  subject   534x440 at (54,7)  aspect 1.214
+  centroid  (323,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    c06226ba38a2be2c
+
+Refurbished_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.4%   solid px 204,573
+  subject   534x421 at (55,23)  aspect 1.268
+  centroid  (324,247)
+  alpha mix clear 36.96% | fringe 0.61% | mid 0.63% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    478641860d5e0fcb
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.61% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_east
+AutomatedBiofuelRefinery_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,769
+  subject   534x440 at (54,7)  aspect 1.214
+  centroid  (323,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    c06226ba38a2be2c
+
+Pristine_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  63.8%   solid px 209,163
+  subject   534x432 at (54,11)  aspect 1.236
+  centroid  (323,243)
+  alpha mix clear 35.37% | fringe 0.79% | mid 0.64% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    f83455dd2b814d9f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.79% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_north
+AutomatedBiofuelRefinery_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,841
+  subject   380x537 at (66,49)  aspect 0.708
+  centroid  (255,314)
+  alpha mix clear 39.29% | fringe 0.03% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    9176b7ad3e5611d3
+
+Wrecked_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 197,059
+  subject   380x537 at (65,49)  aspect 0.708
+  centroid  (255,315)
+  alpha mix clear 39.14% | fringe 0.72% | mid 0.55% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    5691e04f5361d85e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.72% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_north
+AutomatedBiofuelRefinery_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,841
+  subject   380x537 at (66,49)  aspect 0.708
+  centroid  (255,314)
+  alpha mix clear 39.29% | fringe 0.03% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    9176b7ad3e5611d3
+
+Kludged_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,903
+  subject   380x537 at (65,49)  aspect 0.708
+  centroid  (255,315)
+  alpha mix clear 39.38% | fringe 0.53% | mid 0.52% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e01ca84adc8d3374
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.53% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_north
+AutomatedBiofuelRefinery_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,841
+  subject   380x537 at (66,49)  aspect 0.708
+  centroid  (255,314)
+  alpha mix clear 39.29% | fringe 0.03% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    9176b7ad3e5611d3
+
+Refurbished_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.2%   solid px 197,187
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,314)
+  alpha mix clear 39.63% | fringe 0.19% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    53d7046bff3c05fd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.19% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_north
+AutomatedBiofuelRefinery_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,841
+  subject   380x537 at (66,49)  aspect 0.708
+  centroid  (255,314)
+  alpha mix clear 39.29% | fringe 0.03% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    9176b7ad3e5611d3
+
+Pristine_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,863
+  subject   378x537 at (67,49)  aspect 0.704
+  centroid  (256,314)
+  alpha mix clear 39.49% | fringe 0.44% | mid 0.58% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e9d58a2576787299
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.44% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_west
+AutomatedBiofuelRefinery_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,768
+  subject   534x440 at (52,7)  aspect 1.214
+  centroid  (316,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    0aa60f3c590ccb48
+
+Wrecked_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  63.0%   solid px 206,417
+  subject   530x440 at (56,7)  aspect 1.205
+  centroid  (315,246)
+  alpha mix clear 36.37% | fringe 0.64% | mid 0.61% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    678c4230fe75b1cd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.64% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_west
+AutomatedBiofuelRefinery_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,768
+  subject   534x440 at (52,7)  aspect 1.214
+  centroid  (316,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    0aa60f3c590ccb48
+
+Kludged_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.2%   solid px 200,520
+  subject   534x429 at (52,18)  aspect 1.245
+  centroid  (310,251)
+  alpha mix clear 38.13% | fringe 0.67% | mid 0.58% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    1a546100d924db4f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_west
+AutomatedBiofuelRefinery_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,768
+  subject   534x440 at (52,7)  aspect 1.214
+  centroid  (316,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    0aa60f3c590ccb48
+
+Refurbished_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  59.7%   solid px 195,604
+  subject   511x440 at (63,7)  aspect 1.161
+  centroid  (314,249)
+  alpha mix clear 39.18% | fringe 1.12% | mid 0.63% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    be77cbea0c8fa3de
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.12% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_west
+AutomatedBiofuelRefinery_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  65.8%   solid px 215,768
+  subject   534x440 at (52,7)  aspect 1.214
+  centroid  (316,240)
+  alpha mix clear 34.14% | fringe 0.01% | mid 0.59% | solid 65.25%
+  corners   [0, 0, 0, 0]
+  sha256    0aa60f3c590ccb48
+
+Pristine_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  64.0%   solid px 209,559
+  subject   531x440 at (55,7)  aspect 1.207
+  centroid  (315,243)
+  alpha mix clear 35.34% | fringe 0.71% | mid 0.64% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    12219a8b42c59c6e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.71% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

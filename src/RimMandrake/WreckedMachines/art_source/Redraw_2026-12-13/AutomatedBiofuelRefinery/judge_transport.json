@@ -1,0 +1,5 @@
+{
+  "first_attempt": "terminated by SIGTERM before log or verdict; no judgment read",
+  "retake": "single configured fault retake after reading judge.fault_retakes",
+  "at": "2026-12-13T23:50:26.470448+00:00"
+}

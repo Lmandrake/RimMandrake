@@ -1,0 +1,7 @@
+# Biofuel refinery redraw
+
+Measured donor VFEFactory_AutomatedBiofuelRefinery: footprint (3,4), drawSize (4,5), Graphic_Multi; north/south canvas 512x640, east/west 640x512. Actual donor texture prefix: /mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415/Textures/Things/Building/Factories/AutomatedBiofuelRefinery/AutomatedBiofuelRefinery. No regenerated art found. Baseline validator rejects the missing fitted Pristine_south before production.
+
+Part map: two large pale cylindrical vessels, copper pipe assemblies, two smaller rear drums with round end caps, central open vat, deck and conveyor mouths. Preserve every facing's actual layout and belt/arrow locations. The tanks, pipe assemblies and rear drums remain identifiable through all grades.
+
+Wrecked: a large vessel split open, one copper pipe interrupted, a small drum cover missing, central vat dry and crusted. Kludged: conspicuous crude scrap-tank banding and pale rag bindings, mismatched hose and salvaged filter, unresolved gaps and deformation inside the footprint. Refurbished: a sound permanent riveted copper vessel jacket, tidy wrong-metal pipe and analog industrial filter with ceramic regulator, sealed covers and no temporary ties. Original: newly painted clean factory vessels and matching engineered connections. All permanent art cold. Real side drawings; no image rotations. Existing gameplay bars and deciding checks stay unchanged.

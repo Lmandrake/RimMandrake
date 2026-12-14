@@ -1,0 +1,546 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "subject": "VFEFactory_AutomatedBiofuelRefinery",
+  "short_name": "AutomatedBiofuelRefinery",
+  "canon_applies": false,
+  "maker_verdict_read": false,
+  "summary": {
+    "total": 16,
+    "keep": 15,
+    "redo": 1,
+    "unsure": 0,
+    "redo_slots": [
+      "Refurbished_east"
+    ]
+  },
+  "verdicts": [
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "picture": "Pristine_south.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_south.png",
+      "sha256": "b83a85155f92af8067f5c085feb50ca8eea9b8c522ed1d4a3372645210fff65e",
+      "master_sha256": "e297b674095f9484b3bfc08d6f26121f1dcba4092353d65943a51287feb4ed01",
+      "verdict": "KEEP",
+      "notes": "Freshly drawn, improved painterly Original matching the Smelter Pristine prototype: brushed stainless-steel upright tanks (left tank with 8-bolt circular hatch, right plain), central open vat with dark green slurry, twin 6-bolt rear horizontal condensers, straight copper pipes, 3 orange-bordered bottom intake belts and 1 green-bordered top belt. Cold and unlit (matte metallic arrows, no glow), no black cartoon outline (B1/B1a), orthographic ~35 deg camera (C3), clean alpha with zero visible halo/backdrop (D4; faint outer pixels max alpha=1), 512x640 canvas matching donor bbox 377x546 vs 380x546 (D1-D3), strong play-zoom contrast at 32 px/cell and 18 px/cell (B2)."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "picture": "Pristine_east.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_east.png",
+      "sha256": "74f27d0fc153c3e5b7e4c249239ad9fe805e3156b2b986c80184903407864232",
+      "master_sha256": "f2b984f175232a9534c35d61db8e09b8535fb528b55fb75f1ae507413f07c9bb",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; C3/C3a) matching donor AutomatedBiofuelRefinery_east.png and cohesive with Pristine_south: 3 orange-bordered intake belts on right, top upright steel tank with circular hatch, bottom plain upright tank, central green slurry vat, twin horizontal condensers on left with L-shaped copper pipes, green-bordered output belt on left. Cold and unlit, no black outline, clean alpha, 640x512 canvas matching donor bbox 534x432 vs 534x440, clear belts and crisp legibility at 32 px/cell."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "picture": "Pristine_north.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_north.png",
+      "sha256": "6a990c3e3a47d46f5ca09e632f58a7a99a153e700cbd02943492ec04b65b2d9c",
+      "master_sha256": "aa3e432a32f05760c0065832ae6ad0ff73da924c9a0a0769e5aa3fe20b15bc51",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (proper ~35 deg overhead perspective, not rotated; C3/C3a) matching donor AutomatedBiofuelRefinery_north.png and cohesive with Pristine_south: 3 orange intake belts at top, right upright tank with circular hatch, left plain tank, central slurry vat, twin front 6-bolt condensers with straight copper pipes, bottom green belt. Cold and unlit, no outline, clean alpha, 512x640 canvas matching donor bbox 378x537 vs 380x537, crisp play-zoom readability."
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "picture": "Pristine_west.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_west.png",
+      "sha256": "7d648845905bf8d56352e04eb91d203e549692ae9e6963de4aaea46f88ae133c",
+      "master_sha256": "80122a05c45813f42eaf55d4a5e217e5dd9c22562446dbb1d08449a470f71d0a",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (overhead lighting and bracket details distinct from mirror/rotation; C3/C3a) matching donor AutomatedBiofuelRefinery_west.png: 3 orange belts on left, top upright steel tank with circular hatch, bottom plain tank, central slurry vat, twin right condensers with L-shaped copper pipes, right green belt. Cold and unlit, no outline, clean alpha, 640x512 canvas matching donor bbox 531x440 vs 534x440, legible at 32 px/cell."
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "picture": "Wrecked_south.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_south.png",
+      "sha256": "1116f404fe437ce25bb99e33401fa1e135e553ae221c154692437ebea1d03bdf",
+      "master_sha256": "9e85dfd52b528b19a82e3b55ec44a20886989303b27dd2237bfcdb47baae46f9",
+      "verdict": "KEEP",
+      "notes": "Broken, dead Wrecked machine following Smelter_Wrecked_south: material visibly torn away with gaping dark breach and exposed internal ribs in the left hatched tank, snapped copper pipe stubs, ripped-open top-left condenser revealing dark gears, dried cracked mud in the central vat, deeply dented rusted right tank, and shattered/holed belt slats. Completely cold and unlit, stays inside donor silhouette (380x544 vs 380x546), clean alpha, reads sharply as broken at 32 px/cell without turning to brown/grey mud."
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "picture": "Wrecked_east.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_east.png",
+      "sha256": "f8e49cd768b75d9e294ac8676cfb132fc1d35769005efc74f29e08324aeb227a",
+      "master_sha256": "ee0379876a3308c29500f598fd3ee9306b26cd39cabaee6f7881f99113cee601",
+      "verdict": "KEEP",
+      "notes": "Independently drawn broken east facing matching Smelter_Wrecked_south and donor east silhouette (534x432 vs 534x440): material torn away from top hatched tank exposing dark interior ribs, snapped hollow copper pipe ends, ripped-open top-left condenser showing dark gears, cracked dry central vat, dented corroded lower tank and pipe, broken belt slats. Cold and unlit, proper ~35 deg camera, clean alpha, strong play-zoom contrast at 32 px/cell."
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "picture": "Wrecked_north.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_north.png",
+      "sha256": "f20a295cc6887de9202dcccedf6651542208ec6c62868cb6bce58943b30319c9",
+      "master_sha256": "fd528aa947c7e357c032fbadf65e464b60511299c09dae46c3874f05be0e6d86",
+      "verdict": "KEEP",
+      "notes": "Independently drawn broken north facing matching donor north silhouette (380x537 vs 380x537) and Smelter_Wrecked_south: gaping breach in right hatched tank with dark interior ribs, snapped copper pipe, broken bottom-right condenser exposing dark gears, dried cracked central vat, dented corroded left tank, broken slats across all 4 belts. Cold and unlit, proper camera, clean alpha, reads cleanly as a dead wreck at 32 px/cell."
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "picture": "Wrecked_west.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_west.png",
+      "sha256": "2c833898a5f6c3d80f8d0a026496131637692a0c56790f262c093c60c8fe2896",
+      "master_sha256": "af27fc82777cdafc8e7f7f49988ce17736400ef063ed72d93703f6744bea4ed8",
+      "verdict": "KEEP",
+      "notes": "Independently drawn broken west facing matching donor west silhouette (530x440 vs 534x440) and Smelter_Wrecked_south: large jagged opening in top hatched tank showing dark interior ribs, severed top copper pipe, broken top-right condenser exposing dark gears, dry cracked central vat, corroded dented foreground tank, holed belt slats. Cold and unlit, proper ~35 deg camera, clean alpha, unmistakable wreck at 32 px/cell."
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "picture": "Kludged_south.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_south.png",
+      "sha256": "6c3876eb97609e004ee677e0e80a41c4a7438c3d30d700c45936a674d4d5980b",
+      "master_sha256": "0b66b638721f52bc372cc08ad4c1355ddfd400a90f0ae20ffcd16e2945d20e48",
+      "verdict": "KEEP",
+      "notes": "Obviously wrong, barely-working Kludged repair matching Smelter_Kludged_south_cold and owner requirements: crumpled pale-green scrap plate lashed unevenly across the breached left tank with rusty iron straps and knotted ropes (gaps still visible), salvaged damaged green radiator rope-tied onto top-left condenser, split corrugated black hose wrapped with rope bridging to the tank, central vat partly refilled with dark green slurry above cracked mud, dented rusted right tank and damaged-yet-unobstructed belts. Cold and unlit, clean alpha, donor-matched silhouette (380x544 vs 380x546), broad scrap shapes legible at 32 px/cell."
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "picture": "Kludged_east.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_east.png",
+      "sha256": "3b4b894edc8269affc2099da4cdee9b1c572e0501c83dcabb60d131f51656c9d",
+      "master_sha256": "05fa80919951f5b23703738b388c1090d3014cd27e79a462e09d901c23cea2a7",
+      "verdict": "KEEP",
+      "notes": "Independently drawn Kludged east facing cohesive with Kludged_south and Smelter_Kludged_south_cold: crumpled pale-green scrap patch strapped with rusty bands and ropes across the top hatched tank (cracks/splits remaining), salvaged damaged green radiator rope-tied to top-left condenser, holed corrugated black hose arching to the top tank, central vat partially refilled with green slurry, dented rusted lower tank with holed copper pipe, clear unobstructed belts with remaining slat holes. Cold and unlit, clean alpha, donor-matched silhouette (534x434 vs 534x440), clear at 32 px/cell."
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "picture": "Kludged_north.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_north.png",
+      "sha256": "2149d30ad4520834a9db1c12deba065e90790c1ca26a7263b26a458656509ec0",
+      "master_sha256": "798324a830f0bb729ad41a3a88ab66228881d48bd9ab4648ccaf35d6a78cd76c",
+      "verdict": "KEEP",
+      "notes": "Independently drawn Kludged north facing cohesive with Kludged_south/east: crumpled pale-green scrap sheet lashed with rusty straps and rope knots over the right hatched tank (holes/splits still visible), rope-tied damaged green radiator over bottom-right condenser, split corrugated black hose with rope wrap bridging between them, central vat refilled with green slurry, cracked/dented left tank, clear belts with remaining damage. Cold and unlit, clean alpha, donor-matched silhouette (380x537 vs 380x537), legible at 32 px/cell."
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "picture": "Kludged_west.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_west.png",
+      "sha256": "88f4ca853ba1968648aa1ecb2197c0a982701484ee03d3ecc4ff08a6c4217bba",
+      "master_sha256": "989d05c63e3aad02787fa44a30b249fadaae1c854b34fc3854b6b501b7463f5b",
+      "verdict": "KEEP",
+      "notes": "Independently drawn Kludged west facing cohesive with Kludged_south/east/north: crumpled pale-green scrap sheet strapped and rope-tied over the top hatched tank (unresolved cracks/gaps visible), rope-tied damaged green radiator over top-right condenser, split corrugated black hose wrapped with rope bridging between them, partially refilled green slurry vat, dented cracked lower tank, unobstructed belts with slat damage. Cold and unlit, clean alpha, donor-matched silhouette (534x429 vs 534x440), legible at 32 px/cell."
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "picture": "Refurbished_south.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_south.png",
+      "sha256": "ad24330a72b8d89c12406ca0150f9e9f4b6887036565adf2f1849021c8d0f09c",
+      "master_sha256": "435f157dbfcb728f408e3a2ce0cfb7c6b6dd8d96b5ab2617062a146087cb9faf",
+      "verdict": "KEEP",
+      "notes": "Beautiful, competent wrong-technology Refurbished machine clearly distinct from Pristine and matching the Smelter_Refurbished_south_cold standard: left hatched upright tank replaced by a riveted copper boiler tank with bolted copper hatch, cleanly plumbed through a porcelain-and-brass handwheel regulator valve and curved brass pipe into a framed brass finned heat exchanger mounted on the top-left horizontal condenser; remaining right tank and chassis are patinated weathered steel with clean intact belts. Cold and unlit, clean alpha, donor-matched silhouette (380x544 vs 380x546), unmistakable copper-vs-steel separation from Pristine at 32 px/cell."
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "picture": "Refurbished_east.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_east.png",
+      "sha256": "25916aee39cebd36a70ddea0ecd1821c3b5d63d6e7917cbfd8e7a6cced7336fc",
+      "master_sha256": "9bdbcc5990eb61adf10bbf5bb1faa93c1bc0992262efaed58eae0e7be9dd1998",
+      "verdict": "REDO",
+      "violated": "E4",
+      "violated_clauses": [
+        "E4",
+        "C2"
+      ],
+      "quote": "Draw each Refurbished machine new: a competent repair made with the wrong technology, and beautiful. (RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md); Facings agree on size, proportions and palette. (art_judge_brief.md C2)",
+      "seen": "On Refurbished_east.png (and Refurbished_east_master.png / review_east_32.png): (1) the riveted copper replacement tank is placed on the bottom-center upright tank instead of the top-center hatched tank, and adds a second bolted circular hatch so BOTH upright tanks now have hatches (grey steel hatch on top, copper hatch on bottom), breaking same-machine cohesion with Refurbished_south, Refurbished_north, Refurbished_west, and the donor/Pristine/Wrecked/Kludged east facings (which all have one hatch on the top-center tank); (2) both original Pristine smooth copper pipes remain intact on both condensers while the brass finned heat exchanger sits grafted onto the top-left condenser beside the intact top copper pipe and feeds a porcelain/brass handwheel valve dead-ended onto the sloped roof of the green output conveyor housing with no connection to the copper tank; (3) a redundant clipped brass pipe elbow juts out behind the bottom original copper pipe on the copper tank and terminates nowhere.",
+      "redo_brief": "Redraw Refurbished_east.png so the TOP-center hatched upright tank (matching Refurbished_south/north/west and donor east) is the sole riveted copper boiler tank with the single bolted hatch, the BOTTOM-center upright tank remains plain weathered steel with its intact copper pipe to the bottom-left condenser, and the top original copper pipe is replaced by a clean end-to-end brass pipe + porcelain/brass handwheel valve + brass finned heat exchanger connecting the top copper tank to the top-left horizontal condenser (removing the dead-ended valve on the green belt housing and the duplicate hatch/pipe)."
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "picture": "Refurbished_north.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_north.png",
+      "sha256": "557ef0b016babc7e5093e938501503667d90ed12341b2a5ab9081b72da754ab3",
+      "master_sha256": "76cf2d7037a44c2d2e2a1b3296d394bae9fbd6f70e827ad97755b7604cf7bac0",
+      "verdict": "KEEP",
+      "notes": "Independently drawn Refurbished north facing cohesive with Refurbished_south and Smelter_Refurbished_south_cold: right hatched upright tank (180 deg rotation of south) is the riveted copper boiler tank with bolted copper hatch, cleanly plumbed end-to-end via brass pipe through the framed brass finned heat exchanger into the porcelain/brass handwheel valve mounted on the bottom-right condenser; left upright tank remains plain weathered steel with intact copper pipe to bottom-left condenser; clean intact belts, cold and unlit, clean alpha, donor-matched silhouette (379x537 vs 380x537), clearly distinct from Pristine at 32 px/cell."
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "picture": "Refurbished_west.png",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_west.png",
+      "sha256": "97222d375620b0217a2f5bd31f9e99ce4eef786a566d3178241bf447befa24d3",
+      "master_sha256": "064268fb76829f3183438495c1a248d0a2cfc076b60e3c0b99c9440b63a15106",
+      "verdict": "KEEP",
+      "notes": "Independently drawn Refurbished west facing cohesive with Refurbished_south/north: top hatched upright tank is the riveted copper boiler tank with bolted copper hatch, cleanly plumbed via brass pipe into the porcelain/brass handwheel valve atop the copper tank and horizontally into the brass finned heat exchanger bracket-mounted onto the top-right condenser; bottom upright tank remains plain weathered steel with intact copper pipe to bottom-right condenser; clean intact belts, cold and unlit, clean alpha. Width is 511 px vs donor 534 px (-4.3% due to valve top registration at y=7), filling the full 4x3 yellow footprint cleanly on review_west_32.png and passing validation.txt."
+    }
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "25916aee39cebd36a70ddea0ecd1821c3b5d63d6e7917cbfd8e7a6cced7336fc",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "review_south_32.png",
+          "review_east_32.png",
+          "review_north_32.png",
+          "review_west_32.png",
+          "Pristine_south_scale_full.png",
+          "Pristine_east_scale_full.png",
+          "Pristine_north_scale_full.png",
+          "Pristine_west_scale_full.png",
+          "Wrecked_south_scale_full.png",
+          "Wrecked_east_scale_full.png",
+          "Wrecked_north_scale_full.png",
+          "Wrecked_west_scale_full.png",
+          "Kludged_south_scale_full.png",
+          "Kludged_east_scale_full.png",
+          "Kludged_north_scale_full.png",
+          "Kludged_west_scale_full.png",
+          "Refurbished_south_scale_full.png",
+          "Refurbished_east_scale_full.png",
+          "Refurbished_north_scale_full.png",
+          "Refurbished_west_scale_full.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "scale_facts.json",
+          "Pristine_south_scale_full.png",
+          "Pristine_east_scale_full.png",
+          "Pristine_north_scale_full.png",
+          "Pristine_west_scale_full.png",
+          "Wrecked_south_scale_full.png",
+          "Wrecked_east_scale_full.png",
+          "Wrecked_north_scale_full.png",
+          "Wrecked_west_scale_full.png",
+          "Kludged_south_scale_full.png",
+          "Kludged_east_scale_full.png",
+          "Kludged_north_scale_full.png",
+          "Kludged_west_scale_full.png",
+          "Refurbished_south_scale_full.png",
+          "Refurbished_east_scale_full.png",
+          "Refurbished_north_scale_full.png",
+          "Refurbished_west_scale_full.png",
+          "review_south_32.png",
+          "review_east_32.png",
+          "review_north_32.png",
+          "review_west_32.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "validation.txt",
+          "scale_facts.json",
+          "Pristine_south_master.png",
+          "Pristine_east_master.png",
+          "Pristine_north_master.png",
+          "Pristine_west_master.png",
+          "Wrecked_south_master.png",
+          "Wrecked_east_master.png",
+          "Wrecked_north_master.png",
+          "Wrecked_west_master.png",
+          "Kludged_south_master.png",
+          "Kludged_east_master.png",
+          "Kludged_north_master.png",
+          "Kludged_west_master.png",
+          "Refurbished_south_master.png",
+          "Refurbished_east_master.png",
+          "Refurbished_north_master.png",
+          "Refurbished_west_master.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "validation.txt",
+          "Pristine_south_scale_full.png",
+          "Pristine_east_scale_full.png",
+          "Pristine_north_scale_full.png",
+          "Pristine_west_scale_full.png",
+          "Wrecked_south_scale_full.png",
+          "Wrecked_east_scale_full.png",
+          "Wrecked_north_scale_full.png",
+          "Wrecked_west_scale_full.png",
+          "Kludged_south_scale_full.png",
+          "Kludged_east_scale_full.png",
+          "Kludged_north_scale_full.png",
+          "Kludged_west_scale_full.png",
+          "Refurbished_south_scale_full.png",
+          "Refurbished_east_scale_full.png",
+          "Refurbished_north_scale_full.png",
+          "Refurbished_west_scale_full.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "validation.txt",
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_east.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Pristine_south.png",
+          "Pristine_east.png",
+          "Pristine_north.png",
+          "Pristine_west.png",
+          "Wrecked_south.png",
+          "Wrecked_east.png",
+          "Wrecked_north.png",
+          "Wrecked_west.png",
+          "Kludged_south.png",
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png",
+          "Refurbished_south.png",
+          "Refurbished_north.png",
+          "Refurbished_west.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "E4",
+        "criterion_hash": "",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "Refurbished_east_scale_full.png",
+          "review_east_32.png"
+        ],
+        "observed": "On Refurbished_east.png and Refurbished_east_master.png, the wrong-technology plumbing is mechanically broken and non-functional: both original Pristine copper pipes remain intact on the two condensers while the brass finned heat exchanger sits grafted onto the top-left condenser beside the intact top copper pipe, feeding a porcelain-and-brass handwheel valve bolted dead-end onto the sloped roof of the green output conveyor housing with no connection to the riveted copper replacement tank; meanwhile a clipped stub brass elbow emerges behind the intact bottom copper pipe on the bottom copper tank and terminates nowhere.",
+        "would_pass": "Refurbished_east.png shows a clean, mechanically continuous wrong-technology brass-and-ceramic pipe assembly (brass pipe, porcelain/brass handwheel valve, and brass finned heat exchanger) replacing the top original copper pipe and connecting directly from the riveted copper replacement tank to the top-left horizontal condenser, with no dead-ended valve on the green belt housing and no redundant original pipe or clipped brass stub.",
+        "smallest_fix": {
+          "what": "Regenerate Refurbished_east_master.png and refit Refurbished_east.png from Pristine_east_master.png using Refurbished_west_master.png / Refurbished_south_master.png as wrong-tech material reference so the top-center hatched tank is replaced by the riveted copper boiler tank and its top copper pipe is replaced by the continuous brass pipe, ceramic/brass handwheel valve, and brass finned heat exchanger routed directly to the top-left horizontal condenser, leaving the bottom-center tank plain weathered steel with its intact copper pipe.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The owner's requirement that Refurbished machines depict a competent permanent repair with wrong technology is clear, verifiable by eye, and already achieved cleanly on Refurbished_south.png, Refurbished_north.png, and Refurbished_west.png.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "",
+        "evidence": [
+          "Refurbished_east.png",
+          "Refurbished_east_master.png",
+          "review_east_32.png"
+        ],
+        "observed": "Refurbished_east.png breaks cross-facing machine layout and palette agreement with Refurbished_south.png, Refurbished_north.png, and Refurbished_west.png (as well as donor/Pristine/Wrecked/Kludged east): it replaces the bottom-center unhatched upright tank with the riveted copper tank and adds a second circular bolted hatch onto it, resulting in two hatched upright tanks (grey steel hatch on top, copper hatch on bottom) instead of one, while stranding the brass heat exchanger and ceramic valve on the opposite (top-left) condenser side.",
+        "would_pass": "Refurbished_east.png agrees with Refurbished_south.png, Refurbished_north.png, Refurbished_west.png, and donor AutomatedBiofuelRefinery_east.png: only the top-center upright tank carries the single bolted circular hatch and is rebuilt as the riveted copper boiler tank paired with the top-left condenser's brass heat exchanger and valve, while the bottom-center upright tank remains plain unhatched weathered steel with its copper pipe to the bottom-left condenser.",
+        "smallest_fix": {
+          "what": "Regenerate Refurbished_east_master.png and refit Refurbished_east.png with the riveted copper boiler tank and single circular bolted hatch on the top-center upright tank, plain unhatched weathered steel on the bottom-center upright tank, and the brass heat exchanger/valve assembly connecting the top copper tank to the top-left condenser.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Consistent major component placement and material palette across a building's four facings is required for same-machine cohesion when rotating the building in game, is distinct from the dropped cross-facing Wrecked wound correspondence, and is already demonstrated by Refurbished_south.png, Refurbished_north.png, and Refurbished_west.png.",
+        "new_since": "first"
+      }
+    ]
+  },
+  "proposals": [],
+  "unread_inputs": [
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/*_scale.png (compact scale panels; all 16 full-resolution *_scale_full.png close-scale human panels and all 4 review_*_32.png play-scale strips were inspected in full instead)",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/{PLAN.md,*.prompt.txt,raw_outputs.json,judge_transport.json,judge.log,judge_retry.log} (maker/generation/transport files; intentionally left unread to preserve an independent blind read)",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/{Wrecked,Kludged,Repaired,Pristine}/AutomatedSmelter_{east,north,west}.png (only the four south Smelter prototype paths specified in judge.prompt.txt were supplied and inspected)"
+  ]
+}

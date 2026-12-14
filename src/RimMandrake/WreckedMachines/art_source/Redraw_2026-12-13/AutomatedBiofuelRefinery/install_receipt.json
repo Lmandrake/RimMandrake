@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/accepted.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedBiofuelRefineryRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_south.png",
+      "sha": "b83a85155f92af8067f5c085feb50ca8eea9b8c522ed1d4a3372645210fff65e",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_east.png",
+      "sha": "74f27d0fc153c3e5b7e4c249239ad9fe805e3156b2b986c80184903407864232",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_north.png",
+      "sha": "6a990c3e3a47d46f5ca09e632f58a7a99a153e700cbd02943492ec04b65b2d9c",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_west.png",
+      "sha": "7d648845905bf8d56352e04eb91d203e549692ae9e6963de4aaea46f88ae133c",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Pristine/AutomatedBiofuelRefinery_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_south.png",
+      "sha": "1116f404fe437ce25bb99e33401fa1e135e553ae221c154692437ebea1d03bdf",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_east.png",
+      "sha": "f8e49cd768b75d9e294ac8676cfb132fc1d35769005efc74f29e08324aeb227a",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_north.png",
+      "sha": "f20a295cc6887de9202dcccedf6651542208ec6c62868cb6bce58943b30319c9",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_west.png",
+      "sha": "2c833898a5f6c3d80f8d0a026496131637692a0c56790f262c093c60c8fe2896",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Wrecked/AutomatedBiofuelRefinery_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_south.png",
+      "sha": "6c3876eb97609e004ee677e0e80a41c4a7438c3d30d700c45936a674d4d5980b",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_east.png",
+      "sha": "3b4b894edc8269affc2099da4cdee9b1c572e0501c83dcabb60d131f51656c9d",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_north.png",
+      "sha": "2149d30ad4520834a9db1c12deba065e90790c1ca26a7263b26a458656509ec0",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_west.png",
+      "sha": "88f4ca853ba1968648aa1ecb2197c0a982701484ee03d3ecc4ff08a6c4217bba",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Kludged/AutomatedBiofuelRefinery_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_south.png",
+      "sha": "ad24330a72b8d89c12406ca0150f9e9f4b6887036565adf2f1849021c8d0f09c",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_east.png",
+      "sha": "41f2dedcf4ccf80c4c84062ccccb20a7ae763c7f0203e16a16ead9bd666b8489",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_north.png",
+      "sha": "557ef0b016babc7e5093e938501503667d90ed12341b2a5ab9081b72da754ab3",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_west.png",
+      "sha": "97222d375620b0217a2f5bd31f9e99ce4eef786a566d3178241bf447befa24d3",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedBiofuelRefinery/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedBiofuelRefinery/Refurbished/AutomatedBiofuelRefinery_west.png"
+    }
+  ]
+}
