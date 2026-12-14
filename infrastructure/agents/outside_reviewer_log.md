@@ -13793,3 +13793,11 @@ Outcome: CLEAN
 - what: Read all six files whole beside their modules and selftests. Verified `boundary_check.py` (35/35, 4/4, 28/28, 19/19) and `style_door.py` (GREEN). Ran `selftest_control_settings.py` (45 passed), `selftest_game_names.py` (PASS), `selftest_fresh_read_beside.py` (60 ok), `selftest_fresh_reader_claude_route.py` (30 ok), `selftest_fresh_reader_gemini_route.py` (44 ok), `selftest_walk_look_gate.py` (PASS), `selftest_failure_counter_lint.py` (OK), and `selftest_steering_numbers.py` (55 ok) under both seats. Verified `failure_counter_lint.py` (92 counters, OK) and all 50 `steering_numbers.seed.json` values against `control_settings.DECLARATIONS`. Noted `game_names.py:110` omitting `Steve3` in error text on `2026-11-22-game-names/polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all six clean (`RESULT: 2 left of 2691 matched`).
 - landed: main (6 clean records, polish line, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE promise-heading-placement-repairs (2 files)   Mon Dec 14 01:22:56 PST 2026
+- files: design/specs/2026-11-24-ingame-visit-owed/boundary.md, design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read both boundary pages whole beside `ops_watch.py`, `walk_look.py`, and their selftests. Both pages split later promises under `##` headings, hiding them from `boundary_check.py`. Repaired both headings to `###` as form-only placement fixes (`3a38fb0107`). Verified `boundary_check.py` now covers 17/17 and 18/18 promises (up from 14/14 and 12/12) and `style_door.py` (GREEN). Ran `selftest_ingame_visit_owed.py` (PASS) and `selftest_walk_look.py` (PASS) under both seats. Found no false claim, broken promise, test gap, or waste. Marked both clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
