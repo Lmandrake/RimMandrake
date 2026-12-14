@@ -11,7 +11,7 @@
    {
     "run": "design/concepts/Pyrelands/version/in_game/visit_2/scripts/walk_save.py",
     "args": [
-     "PYRELANDS_WALK_REBUILT_STAGED"
+     "PYRELANDS_WALK_REBUILT_STAGED_{stamp}"
     ],
     "loads": []
    }

@@ -1251,6 +1251,16 @@ def t_captures_hide_labels_and_restore_them():
         check("captures_restore_labels_after_shooting",
               visible[0] is True,
               "visible after _stage = %s" % visible[0])
+def t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp():
+    # a rebuild step's own save gets the rebuild's stamp: a fixed name met the save of an earlier rebuild and the
+    # keeper refused it (Pyrelands --rebuild, ArchBig, 2026-12-13 22:42 PST: "PYRELANDS_WALK_REBUILT_STAGED.rws already exists")
+    sj = W.stage_job({"save": "WALK", "stations": [], "rebuild": {"steps": [
+        {"run": "x.py", "args": ["{out}", "X_{stamp}"], "loads": []}, {"load": "X_{stamp}"}], "save_as": "R"}},
+        "rebuild", None, "M")
+    stamp = sj["save_as"][len("R_"):]
+    check("a_rebuild_step_names_its_save_with_the_rebuilds_stamp",
+          sj["rebuild"]["steps"][0]["args"] == ["{out}", "X_" + stamp] and sj["rebuild"]["steps"][1]["load"] == "X_" + stamp,
+          json.dumps(sj["rebuild"]))
 
 
 def main():
@@ -1273,7 +1283,7 @@ def main():
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
               t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
-              t_captures_hide_labels_and_restore_them):
+              t_captures_hide_labels_and_restore_them, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

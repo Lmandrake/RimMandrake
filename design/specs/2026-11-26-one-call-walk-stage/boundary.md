@@ -116,6 +116,9 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   READ row, not a fault. Why: the Pyrelands walk look of 2026-12-13 21:27 PST rebuilt for minutes and then ended NOT
   READY on the one exception its 2026-11-29 site save logged at load (a class Ignition 0.2.0 removed). The fix is a save
   made on the current build, never a filter on the exception and never code that converts old saves.
+- **a-rebuild-step-names-its-save-with-the-rebuilds-stamp.** `{stamp}` in a run step's args or a `{load}` name is the
+  rebuild's stamp (the suffix of its save_as), so a step's own save never meets the save of an earlier rebuild, which the
+  keeper refuses (Pyrelands `--rebuild`, ArchBig, 2026-12-13 22:42 PST: "PYRELANDS_WALK_REBUILT_STAGED.rws already exists").
 - **a-not-ready-line-stays-one-line.** When a staging stop or game-name error carries a multi-line reason (such as a
   RimWorld `SaveableFromNode` stack trace from `jawa/first_exception`), `walk_stage.py` collapses whitespace in its
   printed `NOT READY` verdict so the final stdout line still starts with `NOT READY <Mod> on <game>: <step>:` and names

@@ -403,16 +403,34 @@ def on_game(rebuild, game):
     return dict(rebuild, steps=steps)
 
 
+def stamped(rebuild, stamp):
+    """-> the rebuild with `{stamp}` in each run step's args and each {load} name replaced by this rebuild's stamp (the
+    suffix of its save_as): a step's own save under a fixed name meets the save of an earlier rebuild, and the keeper
+    refuses a name in use (Pyrelands --rebuild, ArchBig, 2026-12-13 22:42 PST)."""
+    if not isinstance(rebuild, dict):
+        return rebuild
+    steps = []
+    for st in rebuild.get("steps") or []:
+        st = dict(st)
+        if isinstance(st.get("args"), list):
+            st["args"] = [a.replace("{stamp}", stamp) if isinstance(a, str) else a for a in st["args"]]
+        if isinstance(st.get("load"), str):
+            st["load"] = st["load"].replace("{stamp}", stamp)
+        steps.append(st)
+    return dict(rebuild, steps=steps)
+
+
 def stage_job(cfg, action, name, mod, game=None, despite=None):
     """-> the stage phase's job for save_decision's (action, name); its rebuild steps run on `game` (on_game).
     despite: the --despite-hold WHY; each rebuild child gets it in DESPITE_ENV, so a scene it runs passes the same
     pipe hold (scene.Session reads it; the Ignition 0.2.0 walk's rebuild was refused OWNER_HOLD on 2026-12-11)."""
     import walk_order
     post = walk_order.signpost(mod, cfg)
+    stamp = _now()
     return {"do": "stage", "action": action, "save": name, "resave": resave_name(cfg["save"]),
             "signposts": cfg.get("signposts") or ([post] if post else []),
-            "rebuild": on_game(cfg.get("rebuild"), game), "stations": cfg["stations"], "mod": mod,
-            "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now()),
+            "rebuild": stamped(on_game(cfg.get("rebuild"), game), stamp), "stations": cfg["stations"], "mod": mod,
+            "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], stamp),
             "despite": despite.strip() if isinstance(despite, str) and despite.strip() else None}
 
 
