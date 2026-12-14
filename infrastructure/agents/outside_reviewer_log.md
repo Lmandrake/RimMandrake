@@ -14209,3 +14209,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `walk_look.py`, `selftest_walk_look.py`, and `judge_beside.py`. Verified `boundary_check.py` (27 of 27), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `a-route-withheld-for-room-is-asked-again` matches `ROUTE_WAIT_S`, `ROUTE_ASK_S`, `ROOM_CAUSE`, and `_route_with_room`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2693 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-brief-card-needs-the-look-boundary (1 file)   Mon Dec 14 08:15:04 PST 2026
+- files: design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `selftest_walk_look_gate.py` and `maturation_autonomy.py`. Verified `boundary_check.py` (24 of 24), `style_door.py` (GREEN), and `code_review_status.py check maturation_autonomy.py` (CLEAN). Ran `selftest_walk_look_gate.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `walk_look_route`, `_faults_run_unlanded`, and `_gate` match `a-fix-run-that-landed-no-fix-is-run-again-not-looked-at`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2693 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
