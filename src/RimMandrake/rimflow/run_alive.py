@@ -659,7 +659,7 @@ def match_win(proc, wins):
     hits = [w for w in wins if str(w.get("name") or "").lower() == image
             and isinstance(w.get("created"), (int, float)) and w["created"] >= proc["start"] - CLOCK_SLACK_S
             and all(a in str(w.get("cmd") or "") for a in args)]
-    return min(hits, key=lambda w: w["created"] - proc["start"]) if hits else None
+    return min(hits, key=lambda w: abs(w["created"] - proc["start"])) if hits else None
 
 
 def lane_decide(f, prev, now):

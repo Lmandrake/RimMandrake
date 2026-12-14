@@ -34,6 +34,7 @@ from pathlib import Path
 import re
 import shlex
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -619,12 +620,16 @@ def start_canary(harness, clone, *, host=None, state_dir=None, route_down_path=N
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
+                start_new_session=True,
             ) as proc:
                 try:
                     raw_out, raw_err = proc.communicate("{}", timeout=timeout_s)
                 except subprocess.TimeoutExpired:
-                    proc.kill()
-                    proc.communicate()
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    # Let Popen close the pipes. A descendant outside the group may still hold them.
                     return _fail("timeout", "Stop hook %r exceeded %.1f s timeout" % (cmd, float(timeout_s)))
                 rc = proc.returncode
         except OSError as exc:

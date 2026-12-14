@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -226,7 +227,40 @@ def t_hold_allows_end_after_three_blocks_with_refusals_on_end_record():
                       any(iid in ln and "REFUSED FILING NOT RESOLVED" in ln for ln in lines), lines)
 
 
+def _timeout_with_child_holding_pipes():
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        cfg = SH.hook_config_path(base, "agy")
+        cfg.parent.mkdir()
+        # The child keeps the captured pipes open if cleanup only kills its shell.
+        cfg.write_text(json.dumps({"stop_hold": {"Stop": [
+            {"type": "command", "command": "sleep 5 & wait"}
+        ]}}), encoding="utf-8")
+        route = base / "routes.json"
+        elapsed = None
+        mark_route_down = SH.mark_route_down
+
+        def mark(*args, **kwargs):
+            nonlocal elapsed
+            elapsed = time.monotonic() - start
+            return mark_route_down(*args, **kwargs)
+
+        with patch.dict(os.environ, {"RM_REFUSAL_DIR": str(base / "alarms")}), \
+                patch.object(SH, "mark_route_down", side_effect=mark):
+            start = time.monotonic()
+            res = SH.start_canary("agy", base, host="PipeTestHost", route_down_path=route,
+                                  timeout_s=0.4)  # budget: fixture
+            check("canary reports the timeout promptly when a child holds the pipes",
+                  res.get("cause") == "timeout" and elapsed is not None and elapsed < 3, (res, elapsed))
+            row = SH.read_routes_down(route).get("PipeTestHost:agy", {})
+            check("canary child timeout marks the route down",
+                  row.get("status") == "down" and row.get("cause") == "timeout", row)
+            alarm = RC._read(RC.alarms_path()).get("stop_hold_canary:PipeTestHost:agy", {})
+            check("canary child timeout opens the alarm", alarm.get("open") is True, alarm)
+
+
 def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
+    _timeout_with_child_holding_pipes()
     import control
     import detached_helper as DH
     import gemini_lane as GL
