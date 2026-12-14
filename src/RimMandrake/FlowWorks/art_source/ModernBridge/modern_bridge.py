@@ -4,7 +4,8 @@
 Owner 2026-10-24: "Bridges make no sense to color like any of this water stuff. They should look like modern bridges, period."
 So the Modern suspension bridge and drawbridge carry neither the old pipe red nor the new waterworks blue: concrete decks
 (already grey), galvanised grating and cables (already silver), and the red trim, anchors, gate frames and winch frames
-repainted the flat blue-grey of highway bridge steel, with light weathering.
+repainted the flat blue-grey of highway bridge steel, with light weathering; a piece drawn in the waterworks blue keeps its
+hue and value with its saturation clamped to that blue-grey (clamp_blue).
 
 A recolour, as art_source/ModernStyle/waterworks_blue.py: only colour moves, alpha is copied byte for byte, so every piece
 keeps the geometry the deck atlases, drawbridge leaf math and anchor seats were fitted to. Per pixel a red weight (waterworks_blue's, with a
@@ -57,6 +58,10 @@ RED_DEG, BLUE_LO, BLUE_HI = 20, 185, 225
 RED_SAT, BLUE_SAT, VAL_MIN = 0.45, 0.20, 0.25   # red: firetruck s > 0.6, brown wood/rust below; blue: the faded
                                                 # waterworks blue on the installed pipes reads s 0.25..0.40
 MAX_SHARE = 0.01      # at most 1% of opaque pixels in a pipe colour
+# a redraw drawn in the waterworks blue (76a20926d1's Modern winch east, s 0.17..0.27, and Modern peg; the south and north
+# winch facings sit at s ~0.15): repaint() clamps the saturation of pipe-blue-hued pixels to BLUE_CAP, keeping hue and
+# value. A clamp is idempotent and leaves every pixel at or under it (the repainted steel's STEEL_S, the greys) untouched.
+BLUE_CAP = 0.17
 
 
 def pieces(tex=TEX):
@@ -87,6 +92,20 @@ def red_weight(rgb):
     return (1.0 - WB._ramp(dist, RED_CORE, RED_EDGE)) * WB._ramp(s, RSAT_LO, RSAT_HI)
 
 
+def clamp_blue(rgb):
+    """Pixels in the check's pipe-blue hue band with saturation over BLUE_CAP come back at BLUE_CAP, same hue and value."""
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
+    h = WB._hue(rgb, mx, mn)
+    deg = h * 360
+    hit = (s > BLUE_CAP) & (deg >= BLUE_LO) & (deg <= BLUE_HI)
+    if not hit.any():
+        return rgb
+    out = rgb.copy()
+    out[hit] = WB._hsv_to_rgb(h[hit], np.full(int(hit.sum()), BLUE_CAP), mx[hit])
+    return out
+
+
 def repaint(im, name):
     """Return (RGBA image, info). `name` seeds the grime (use the relative path) so output is reproducible."""
     src = np.asarray(im.convert("RGBA"))
@@ -103,6 +122,7 @@ def repaint(im, name):
         steel = steel * (1 - r) + rust * r
         steel *= (1.0 - SCORCH * np.clip((WB._field(w.shape, rng, 5 * scale) - 0.5) * 2.5, 0, 1))[..., None]
     out = rgb * (1 - w[..., None]) + steel * w[..., None]
+    out = clamp_blue(out)
     res = np.dstack([np.clip(np.round(out * 255), 0, 255).astype(np.uint8), src[..., 3]])
     op = src[..., 3] > 128
     return Image.fromarray(res, "RGBA"), {"repainted_px": int(((w > 0.5) & op).sum()), "opaque_px": int(op.sum())}

@@ -79,7 +79,7 @@
         128,
         368
       ],
-      "sha256": "16cac291c22d721bb4803df3c02d0a0c13ce97e1e16ead9e7abd229def691a72"
+      "sha256": "82d6ccfa430707d8b1ac9d2a9e7b42dec32aee621eb888a17780be129d057edb"
     },
     "Futuristic": {
       "file": "RM_DrawbridgePeg_Futuristic.png",
@@ -629,7 +629,7 @@
         76
       ],
       "end_on": true,
-      "sha256": "cdc9bda7dd00b45827bddfd0dba88cbbaba26d5a834574af74159c27b911f074",
+      "sha256": "c7f927467c02bd8b397aee78ff7214c3d406f578d44f617cde33da683c455e09",
       "measurement": "By-eye drum circle/barrel model, checked against alpha edges in across-axis views. Use explicit upper_surface_px where a support covers top centre; centre/radius are aids for tangent fitting, not a substitute for the visible attachment."
     },
     "Steel_Modern/north": {

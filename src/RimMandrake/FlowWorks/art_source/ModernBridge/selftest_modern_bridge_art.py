@@ -4,7 +4,7 @@
 Pins:
   - the check can see: plumbing_colour() fails a red-trim fixture and a waterworks-blue fixture, passes a grey one; the installed
     Modern pipe icon (the real blue) fails too;
-  - repaint() takes the red fixture and every installed Modern bridge piece to a pass, never touches alpha, and is
+  - repaint() takes the red and the blue fixture and every installed Modern bridge piece to a pass, never touches alpha, and is
     idempotent (a second pass moves under 1% of opaque pixels), so geometry fitted to the art cannot move;
   - wood, concrete and silver are left alone (a grey and a wood fixture come back unchanged);
   - the installed set (installed 2026-11-05 on the owner's item words) is REPORTED by default and HARD-CHECKED with
@@ -102,9 +102,10 @@ def main():
     pipe = MB.TEX / "RimMandrake/FlowWorks/Pipe/Modern/UniversalPipe_MenuIcon.png"   # the real waterworks blue
     if pipe.is_file() and MB.is_bridge_coloured(Image.open(pipe)):
         fails.append(f"check blind: the installed Modern pipe icon passes {MB.plumbing_colour(Image.open(pipe))}")
-    out, _ = MB.repaint(red, "red")
-    if not MB.is_bridge_coloured(out):
-        fails.append(f"repaint leaves the red fixture pipe-coloured {MB.plumbing_colour(out)}")
+    for name, im in (("red", red), ("blue", blue)):   # a redraw in the waterworks blue (76a20926d1's winch) is repainted too
+        out, _ = MB.repaint(im, name)
+        if not MB.is_bridge_coloured(out):
+            fails.append(f"repaint leaves the {name} fixture pipe-coloured {MB.plumbing_colour(out)}")
     for name, im in (("grey", grey), ("wood", wood)):
         out, _ = MB.repaint(im, name)
         d = np.abs(np.asarray(out, int) - np.asarray(im, int)).max()
