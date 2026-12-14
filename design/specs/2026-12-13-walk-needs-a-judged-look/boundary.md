@@ -194,6 +194,17 @@ and the READY decision with a fake judge process and real small capture pictures
   path remain judged. Evidence: the same ticket's verified-error note and the corresponding staging, drawing and
   pinned selftest sources. Each instruction exempts one feature, never a whole mod or station. Offline tests
   decide delivery of the instructions through `plan` and `prompt`; they do not measure model accuracy on pictures.
+- **the-brief-names-a-grey-shirt-hem-slit-on-every-body.** The delivered prompt names the small grey jagged slit at
+  the shirt hem of a Female or Thin body as ordinary RimWorld art, beside the Male body's orange V. Evidence: FlowWorks
+  arrival 4 run five, recorded on `RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_FIVE`: station 8 faulted
+  the slit as a grey tuft.
+- **flowworks-run-five-judge-errors-reach-their-stations.** The delivered FlowWorks LOOK lines carry the run-five
+  calibrations: station 1 tells the judge that water of one depth is one colour and to compare it away from warm
+  soil (the judge read identical water, measured mean RGB [24.1, 39.2, 66.5] against [23.3, 38.6, 66.1], as two
+  shades); stations 93 and 94 name the base game's battery, and station 93 the copper end caps on unused pump ports;
+  station 95 names each grade's distinct silhouette and reads its ports as logical hookups; station 96
+  names true front and back views of an asymmetric machine. Evidence: the same ticket's verified-error note. Offline
+  tests decide delivery only, as above.
 
 ### One look is three judging passes, read as one list of defects
 

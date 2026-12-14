@@ -1522,6 +1522,31 @@ def t_flowworks_station_lines_identify_intentional_draws():
           "station exceptions must leave placeholders, broken joins, layering faults and the pipe path judged")
 
 
+def t_the_brief_names_a_grey_shirt_hem_slit_on_every_body():
+    """The judge of FlowWorks run five called a Female/Thin shirt hem's grey slit a stray tuft (St 8)."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_a_grey_shirt_hem_slit_on_every_body",
+          re.search(r"female[^.]*thin[^.]*shirt hem[^.]*grey[^.]*slit[^.]*ordinary rimworld art", brief) is not None,
+          "delivered prompt must identify the grey slit at a Female or Thin shirt hem (FlowWorks run five, St 8)")
+
+
+def t_flowworks_run_five_judge_errors_reach_their_stations():
+    """The run-five judge errors are named in the delivered prompt of the station where each was made."""
+    with open(os.path.join(WL.REPO, "design/concepts/FlowWorks/version/walk_stage.json"), encoding="utf-8") as f:
+        stations = json.load(f)["stations"]
+    plan = WL.plan([dict(s, n=s["number"]) for s in stations], 250, 250)
+    looks = {s["n"]: WL.prompt(dict(s, part=1, parts=1, crops=[], overview_room=None), "/judge_room")
+             .split("\nLOOK: ", 1)[1].split("\nTEST NOW: ", 1)[0].lower() for s in plan["stations"]}
+    check("flowworks_run_five_judge_errors_reach_their_stations",
+          re.search(r"same depth[^.]*one colour", looks[1]) is not None and "contrast" in looks[1]
+          and "battery" in looks[93] and "copper end caps" in looks[93] and "battery" in looks[94]
+          and "distinct silhouette" in looks[95] and "logical pipe" in looks[95]
+          and "front, back" in looks[96] and "asymmetric" in looks[96],
+          "stations 1, 93, 94, 95 and 96 must carry the run-five calibrations (water contrast, battery, "
+          "pump caps, grade silhouettes, true front and back views)")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1539,7 +1564,8 @@ def main():
              t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun,
              t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks,
              t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows,
-             t_the_brief_names_base_game_pebbles_and_shirt_hems, t_flowworks_station_lines_identify_intentional_draws)
+             t_the_brief_names_base_game_pebbles_and_shirt_hems, t_flowworks_station_lines_identify_intentional_draws,
+             t_the_brief_names_a_grey_shirt_hem_slit_on_every_body, t_flowworks_run_five_judge_errors_reach_their_stations)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:

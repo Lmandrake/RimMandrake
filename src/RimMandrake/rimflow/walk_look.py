@@ -242,8 +242,9 @@ walk's in-save signs) are the walk's own signs and are never a fault. The base g
 the soft dark shadow under a standing pawn, a pawn's name label under its feet, the labels of pawns that share a cell
 or stand side by side touching or running together, and no name label on a pawn in the air (the base game draws none
 while a pawn flies). Under a low sun (morning or evening) a pawn's shadow stretches long and slanting across the
-ground away from the sun, a grey wedge on a pale floor. The vanilla Male body's shirt hem can show a tiny orange V
-below the shirt: that is ordinary RimWorld art, never a stray painted mark. A colonist is drawn as a head over a body with no legs or feet:
+ground away from the sun, a grey wedge on a pale floor. On a Male body the vanilla shirt hem can show a tiny orange V
+below the shirt, and on a Female or Thin body the vanilla shirt hem can show a small grey jagged slit at the bottom
+centre: both are ordinary RimWorld art, never a stray painted mark or tuft. A colonist is drawn as a head over a body with no legs or feet:
 a railing or edge that crosses the bottom of the body covers what the game draws of the legs. The base game draws
 height toward the top of the picture: a tall post, tower, mast, frame or lifted gate stands upright, so it is drawn
 rising past the north edge of what it stands on, and a line tied to its top meets it there; judge such a part by
