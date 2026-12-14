@@ -19,6 +19,8 @@ PLANTS that must go red:
   --plant unlike_pad         the show-off blast is set off 3 cells from the colonist, not 2: T_LIKE_PAD FAILS, and
                              T_SAME_THROW FAILS (or T_THROWN off, if 3 cells is past the 2.9-cell radius), which
                              shows that the throw rows can tell two throws apart.
+  --plant off_lane           the colonist walks off the staged lane before the throws: T_LIKE_PAD FAILS (on the lane
+                             False), which shows that the row sees a throw run off the lane.
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_settings_sweep_show_switches.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_settings_sweep_show_switches.py --plant switches_ignored
@@ -39,7 +41,11 @@ Rows (each prints PASS or FAIL with what it read, the count of cases and the lim
   S_SHAKE <pad>   RM_KnockbackShow.lastShakeTick moved by the blast iff showScreenShake is on
   S_ALL_OFF       all_off: no scar of ours, at least one Filth_BlastMark, no kick of ours
   T_THROWN <on|off> exactly one journal launch line for the colonist after its blast
-  T_LIKE_PAD      both throws start 2 cells east of their shell (the lane is staged Soil; no terrain path is reviewed)
+  T_LIKE_PAD      both throws start 2 cells east of their shell, with the colonist on the staged Soil lane (no terrain path
+                  is reviewed). The colonist is drafted after staging so it waits on the lane through the pad sweep (in-game
+                  visit 6 of 0.3.0: undrafted, it wandered and both throws ran off the lane, out of the throw pictures); the
+                  plant off_lane walks it off the lane before the throws, and T_LIKE_PAD must FAIL
+  throw_<on|off>_blast / _landed  framed on the colonist and its shell (10 x 9 cells), not on the whole lane
   T_SAME_MASS     the journal's launch mass is the same for both throws (else the throws cannot be compared)
   T_SAME_THROW    launch offset (to - from), cells travelled and landing offset (land at - from) equal, show on and off
   SHOTS           <pad>_blast right after each blast, <pad>_settled after 300 ticks: fire, flash and ripple are flecks,
@@ -120,6 +126,17 @@ show = scene.contract(
 def rect(centre, h=HALF):
     x, z = centre
     return (STATION[0] + x - h, STATION[1] + z - h, 2 * h + 1, 2 * h + 1)
+
+
+def on_lane(p):
+    """-> True when map cell p lies on the staged lane."""
+    x, z, w, h = lane_rect()
+    return p is not None and x <= p[0] < x + w and z <= p[1] < z + h
+
+
+def throw_rect(pawn_at, gap):
+    """10 x 9 cells round the shell and the colonist east of it: the whole throw of a cell or two stays in frame."""
+    return (pawn_at[0] - gap - 3, pawn_at[1] - 4, 10, 9)
 
 
 def lane_rect():
@@ -274,6 +291,11 @@ def sweep(s, rows, throws, before):
 
         # the throws: show on (every switch on), then show off (the four off), the same colonist on a like pad
         pid = s.read("thrown", "thingIDNumber")
+        if planted == "off_lane":
+            # a known-bad state for T_LIKE_PAD's lane half: the colonist walks 3 cells north of the lane before the throws
+            x, z, w, h = lane_rect()
+            s.act.job("thrown", "Goto", cell=(x + 10, z + h + 3))
+            s.run(until=240, limit=360)
         setting(s, "blastPowerFromDamage", "False")
         for name, value in (("on", "True"), ("off", "False")):
             for f in SWITCHES:
@@ -289,9 +311,9 @@ def sweep(s, rows, throws, before):
             shell_at = (pawn_at[0] - gap, pawn_at[1])
             tick = s.read("thrown", "positionInt").tick or 0
             s.act.explode(shell_at, radius=2.9, kind="Bomb", amount=1)
-            s.shot(lane_rect(), name="throw_%s_blast" % name)
+            s.shot(throw_rect(pawn_at, gap), name="throw_%s_blast" % name)
             s.run(until=THROW_SETTLE, limit=THROW_SETTLE + 120)
-            s.shot(lane_rect(), name="throw_%s_landed" % name)
+            s.shot(throw_rect(pawn_at, gap), name="throw_%s_landed" % name)
             t = throw(s, tick, pid.v if pid.state == "ok" else "?")
             t.update(pawn_at=pawn_at, shell_at=shell_at)
             throws[name] = t
@@ -310,6 +332,7 @@ with scene.open(GAME, contract=show, needs={"mods": ["ExplosiveKnockback"], "map
     things = {p + "_x": dict(thing=SHELL, at=centre) for p, (centre, _off) in PADS.items()}
     s.stage(station=STATION, terrain=terrain, things=things,
             cast={"thrown": dict(kind="Colonist", at=COLONIST)})
+    s.act.draft("thrown")        # waits on the lane through the pad sweep; a drafted colonist is thrown like any other
     before = {f: read_field(s, f) for f in SWITCHES + ("blastPowerFromDamage",)}   # put back on every exit path
     rows = {}
     throws = {}
@@ -352,9 +375,9 @@ ok_like, like_txt = True, []
 for name, t in (("on", on), ("off", off)):
     p, sh = t.get("pawn_at"), t.get("shell_at")
     d = None if p is None or sh is None else (p[0] - sh[0], p[1] - sh[1])
-    ok_like &= d == (GAP, 0)
-    like_txt.append("%s: colonist %s, shell %s, offset %s" % (name, p, sh, d))
-row(ok_like, "T_LIKE_PAD", "; ".join(like_txt) + " (want (%d, 0) for both, 2 cases)" % GAP)
+    ok_like &= d == (GAP, 0) and on_lane(p) and on_lane(sh)
+    like_txt.append("%s: colonist %s, shell %s, offset %s, on the lane %s" % (name, p, sh, d, on_lane(p) and on_lane(sh)))
+row(ok_like, "T_LIKE_PAD", "; ".join(like_txt) + " (want (%d, 0) and on the lane %s for both, 2 cases)" % (GAP, lane_rect()))
 if "launch" in on and "launch" in off:
     lo, lf = on["launch"], off["launch"]
     row(lo.get("mass") == lf.get("mass"), "T_SAME_MASS", "launch mass on %s, off %s (limit: equal)" % (lo.get("mass"), lf.get("mass")))
