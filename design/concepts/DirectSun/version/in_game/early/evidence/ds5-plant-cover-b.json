@@ -1,0 +1,416 @@
+{
+  "state": "COMPLETE",
+  "fingerprint": "121dd2e5154aae03e941a07d0bcd360454809235c5fbce3e20ff820f97ee582e",
+  "scenes": {
+    "ds_sun_cover_and_casters": {
+      "readings": {
+        "colonists_keep_to_shade": {
+          "value": "PASS",
+          "evidence": {
+            "sc_colonist_shade_path": {
+              "value": "PASS",
+              "components": {
+                "start_routes": "PASS",
+                "undrafted_takes_the_shade": "PASS",
+                "drafted_goes_straight": "PASS",
+                "foil_pathing_row_off": "PASS"
+              }
+            }
+          }
+        },
+        "cover_takes_sun": {
+          "value": "PASS",
+          "evidence": {
+            "sc_cover_at_two_heights": {
+              "value": "PASS",
+              "components": {
+                "start_small_list_and_fixed_sun": "PASS",
+                "cover_high_sun": "PASS",
+                "foil_parasol_row_off": "PASS",
+                "cover_low_sun": "PASS"
+              }
+            }
+          }
+        },
+        "inv_cover": {
+          "value": "PASS",
+          "evidence": {
+            "sc_cover_at_two_heights": {
+              "value": "PASS",
+              "components": {
+                "start_small_list_and_fixed_sun": "PASS",
+                "cover_high_sun": "PASS",
+                "foil_parasol_row_off": "PASS",
+                "cover_low_sun": "PASS"
+              }
+            }
+          }
+        },
+        "inv_direct_sun_heat": {
+          "value": "PASS",
+          "evidence": {
+            "sc_sun_by_height": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "sun_offset_hot_high": "PASS",
+                "sun_offset_low": "PASS",
+                "sun_offset_cold": "PASS",
+                "high_exceeds_low": "PASS",
+                "foil_sun_heat_off": "PASS"
+              }
+            }
+          }
+        },
+        "inv_moving_shade": {
+          "value": "PASS",
+          "evidence": {
+            "sc_creature_lee_moves": {
+              "value": "PASS",
+              "components": {
+                "start_harrok_on_strip": "PASS",
+                "lee_moves_with_creature": "PASS",
+                "foil_moving_shade_off": "PASS"
+              }
+            }
+          }
+        },
+        "inv_sand_glare": {
+          "value": "FAIL",
+          "evidence": {
+            "sc_sand_glare": {
+              "value": "FAIL",
+              "components": {
+                "start_small_list": "PASS",
+                "glare_desert": "FAIL: ExpectationFailed: desert: glare hediffs wrong (sand 0.000, pave 0.000, goggles 0.000)",
+                "glare_forest": "UNMEASURED: upstream failed -- this chain's state is meaningless",
+                "foil_sand_glare_off": "UNMEASURED: upstream failed -- this chain's state is meaningless"
+              },
+              "spoiled_by": "glare_desert"
+            },
+            "planted": {
+              "sc_sand_glare": [
+                "sandGlareEnabled"
+              ]
+            }
+          }
+        },
+        "inv_standing_lee_casters": {
+          "value": "PASS",
+          "evidence": {
+            "sc_lee_of_solids": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "lees_high": "PASS",
+                "lees_low": "PASS",
+                "low_sun_lees_longer": "PASS",
+                "foil_sun_shield_off": "PASS"
+              }
+            }
+          }
+        },
+        "inv_sun_pathing": {
+          "value": "PASS",
+          "evidence": {
+            "sc_colonist_shade_path": {
+              "value": "PASS",
+              "components": {
+                "start_routes": "PASS",
+                "undrafted_takes_the_shade": "PASS",
+                "drafted_goes_straight": "PASS",
+                "foil_pathing_row_off": "PASS"
+              }
+            }
+          }
+        },
+        "inv_wall_lee": {
+          "value": "PASS",
+          "evidence": {
+            "sc_lee_of_solids": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "lees_high": "PASS",
+                "lees_low": "PASS",
+                "low_sun_lees_longer": "PASS",
+                "foil_sun_shield_off": "PASS"
+              }
+            }
+          }
+        },
+        "sand_glare": {
+          "value": "FAIL",
+          "evidence": {
+            "sc_sand_glare": {
+              "value": "FAIL",
+              "components": {
+                "start_small_list": "PASS",
+                "glare_desert": "FAIL: ExpectationFailed: desert: glare hediffs wrong (sand 0.000, pave 0.000, goggles 0.000)",
+                "glare_forest": "UNMEASURED: upstream failed -- this chain's state is meaningless",
+                "foil_sand_glare_off": "UNMEASURED: upstream failed -- this chain's state is meaningless"
+              },
+              "spoiled_by": "glare_desert"
+            },
+            "planted": {
+              "sc_sand_glare": [
+                "sandGlareEnabled"
+              ]
+            }
+          }
+        },
+        "solid_things_cast_lee": {
+          "value": "PASS",
+          "evidence": {
+            "sc_creature_lee_moves": {
+              "value": "PASS",
+              "components": {
+                "start_harrok_on_strip": "PASS",
+                "lee_moves_with_creature": "PASS",
+                "foil_moving_shade_off": "PASS"
+              }
+            },
+            "sc_lee_of_solids": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "lees_high": "PASS",
+                "lees_low": "PASS",
+                "low_sun_lees_longer": "PASS",
+                "foil_sun_shield_off": "PASS"
+              }
+            }
+          }
+        },
+        "sun_felt_by_height": {
+          "value": "PASS",
+          "evidence": {
+            "sc_sun_by_height": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "sun_offset_hot_high": "PASS",
+                "sun_offset_low": "PASS",
+                "sun_offset_cold": "PASS",
+                "high_exceeds_low": "PASS",
+                "foil_sun_heat_off": "PASS"
+              }
+            }
+          }
+        }
+      },
+      "null": {
+        "state": "PASS",
+        "interferers": [],
+        "before": {
+          "fires": [],
+          "things": [
+            "Wall37613",
+            "Wall37614",
+            "Wall37615",
+            "Wall37616",
+            "Wall37617",
+            "Wall37618",
+            "Wall37619",
+            "Wall37620",
+            "Wall37621",
+            "Wall37622",
+            "Wall37623",
+            "Wall37624",
+            "Wall37625",
+            "Wall37626",
+            "Wall37627",
+            "Wall37628",
+            "Wall37629",
+            "Wall37630",
+            "Wall37631",
+            "Wall37632",
+            "Wall37633",
+            "Wall37634",
+            "Wall37635",
+            "Wall37636",
+            "Wall37637",
+            "Wall37638",
+            "Wall37639",
+            "Wall37640",
+            "Wall37641",
+            "Wall37642",
+            "Wall37643",
+            "Wall37644",
+            "Wall37645",
+            "Wall37646",
+            "Wall37647",
+            "Wall37648",
+            "Wall37649",
+            "Wall37650",
+            "Wall37651",
+            "Wall37652",
+            "Wall37653",
+            "Wall37654",
+            "Wall37655",
+            "Wall37656",
+            "Wall37657",
+            "Wall37658",
+            "Wall37659",
+            "Wall37660",
+            "Wall37661",
+            "Wall37662",
+            "Wall37663",
+            "Wall37664",
+            "Wall37665",
+            "Wall37666",
+            "Wall37667",
+            "Wall37668",
+            "Wall37669",
+            "Wall37670",
+            "Wall37671",
+            "Wall37672",
+            "Wall37673",
+            "Wall37674",
+            "Wall37675",
+            "Wall37676",
+            "Wall37677",
+            "Wall37678",
+            "Wall37679",
+            "Wall37680",
+            "Wall37681",
+            "Wall37682",
+            "Wall37683",
+            "Wall37684",
+            "Wall37685",
+            "Wall37686",
+            "Wall37687",
+            "Wall37688",
+            "Wall37689",
+            "Wall37690",
+            "Wall37691",
+            "Wall37692"
+          ],
+          "hostiles": [],
+          "downed": [],
+          "errors": [],
+          "weather": "Clear"
+        },
+        "after": {
+          "fires": [],
+          "things": [
+            "Wall37613",
+            "Wall37614",
+            "Wall37615",
+            "Wall37616",
+            "Wall37617",
+            "Wall37618",
+            "Wall37619",
+            "Wall37620",
+            "Wall37621",
+            "Wall37622",
+            "Wall37623",
+            "Wall37624",
+            "Wall37625",
+            "Wall37626",
+            "Wall37627",
+            "Wall37628",
+            "Wall37629",
+            "Wall37630",
+            "Wall37631",
+            "Wall37632",
+            "Wall37633",
+            "Wall37634",
+            "Wall37635",
+            "Wall37636",
+            "Wall37637",
+            "Wall37638",
+            "Wall37639",
+            "Wall37640",
+            "Wall37641",
+            "Wall37642",
+            "Wall37643",
+            "Wall37644",
+            "Wall37645",
+            "Wall37646",
+            "Wall37647",
+            "Wall37648",
+            "Wall37649",
+            "Wall37650",
+            "Wall37651",
+            "Wall37652",
+            "Wall37653",
+            "Wall37654",
+            "Wall37655",
+            "Wall37656",
+            "Wall37657",
+            "Wall37658",
+            "Wall37659",
+            "Wall37660",
+            "Wall37661",
+            "Wall37662",
+            "Wall37663",
+            "Wall37664",
+            "Wall37665",
+            "Wall37666",
+            "Wall37667",
+            "Wall37668",
+            "Wall37669",
+            "Wall37670",
+            "Wall37671",
+            "Wall37672",
+            "Wall37673",
+            "Wall37674",
+            "Wall37675",
+            "Wall37676",
+            "Wall37677",
+            "Wall37678",
+            "Wall37679",
+            "Wall37680",
+            "Wall37681",
+            "Wall37682",
+            "Wall37683",
+            "Wall37684",
+            "Wall37685",
+            "Wall37686",
+            "Wall37687",
+            "Wall37688",
+            "Wall37689",
+            "Wall37690",
+            "Wall37691",
+            "Wall37692"
+          ],
+          "hostiles": [],
+          "downed": [],
+          "errors": [],
+          "weather": "Clear"
+        },
+        "ticks": 250
+      },
+      "wall_seconds": 2648.579195828992
+    }
+  },
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py visit DirectSun --game ArchSmall --scene ds_sun_cover_and_casters",
+  "loaded_mods": {
+    "hash": "9e2b9f1667ec479dc00a14bda152258bcbd9c15b55b6c312d6f3aa1c141eeb61",
+    "packages": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.gimmesomeslack",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.hugethings",
+      "mandrake.rm.ignition",
+      "mandrake.rm.luminouspigment",
+      "mandrake.rm.biomes",
+      "mandrake.rm.solarmirrors",
+      "mandrake.rm.weathersuite",
+      "mandrake.rut.weathersuite"
+    ],
+    "loaded_session_hash": "dab50fa21c54d1af"
+  }
+}

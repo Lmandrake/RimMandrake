@@ -1,0 +1,394 @@
+{
+  "state": "COMPLETE",
+  "fingerprint": "121dd2e5154aae03e941a07d0bcd360454809235c5fbce3e20ff820f97ee582e",
+  "scenes": {
+    "ds_mountain_camp_and_light": {
+      "readings": {
+        "inv_drawn_crown_shadow": {
+          "value": "PASS",
+          "evidence": {
+            "sc_mountain_band_drawn": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "drawn_band_mid": "PASS",
+                "drawn_band_pinned": "PASS",
+                "drawn_band_low": "PASS",
+                "drawn_band_longer_at_lower_sun": "PASS",
+                "foil_drawn_shadows_off": "PASS"
+              }
+            }
+          }
+        },
+        "inv_mountain_shade": {
+          "value": "PASS",
+          "evidence": {
+            "sc_mountain_bulk_and_height": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "mountain_bands_mid": "PASS",
+                "mountain_bands_low": "PASS",
+                "lower_sun_longer_bands": "PASS",
+                "foil_mountain_row_off": "PASS"
+              }
+            }
+          }
+        },
+        "inv_shade_readable": {
+          "value": "PASS",
+          "evidence": {
+            "sc_readouts_name_cause": {
+              "value": "PASS",
+              "components": {
+                "start_all_causes": "PASS",
+                "readouts_and_inspect_lines": "PASS",
+                "foil_light_off_clears_crop_line": "PASS"
+              }
+            }
+          }
+        },
+        "inv_shade_takes_light": {
+          "value": "PASS",
+          "evidence": {
+            "sc_crops_in_shade": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "crops_low": "PASS",
+                "crops_high": "PASS",
+                "foil_shade_takes_light_off": "PASS"
+              }
+            },
+            "sc_panels_in_shade": {
+              "value": "PASS",
+              "components": {
+                "start_three_panels": "PASS",
+                "panel_outputs_ordered": "PASS",
+                "foil_shade_takes_light_off": "PASS"
+              }
+            }
+          }
+        },
+        "mountain_band_drawn": {
+          "value": "PASS",
+          "evidence": {
+            "sc_band_takes_heat_and_light": {
+              "value": "PASS",
+              "components": {
+                "start_straddling_camp": "PASS",
+                "drawn_heat_and_light_agree": "PASS",
+                "foil_mountain_shade_off": "PASS"
+              }
+            },
+            "sc_mountain_band_drawn": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "drawn_band_mid": "PASS",
+                "drawn_band_pinned": "PASS",
+                "drawn_band_low": "PASS",
+                "drawn_band_longer_at_lower_sun": "PASS",
+                "foil_drawn_shadows_off": "PASS"
+              }
+            }
+          }
+        },
+        "mountain_long_shadow": {
+          "value": "PASS",
+          "evidence": {
+            "sc_band_takes_heat_and_light": {
+              "value": "PASS",
+              "components": {
+                "start_straddling_camp": "PASS",
+                "drawn_heat_and_light_agree": "PASS",
+                "foil_mountain_shade_off": "PASS"
+              }
+            },
+            "sc_mountain_bulk_and_height": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "mountain_bands_mid": "PASS",
+                "mountain_bands_low": "PASS",
+                "lower_sun_longer_bands": "PASS",
+                "foil_mountain_row_off": "PASS"
+              }
+            }
+          }
+        },
+        "shade_readable": {
+          "value": "PASS",
+          "evidence": {
+            "sc_readouts_name_cause": {
+              "value": "PASS",
+              "components": {
+                "start_all_causes": "PASS",
+                "readouts_and_inspect_lines": "PASS",
+                "foil_light_off_clears_crop_line": "PASS"
+              }
+            }
+          }
+        },
+        "shade_takes_light": {
+          "value": "PASS",
+          "evidence": {
+            "sc_band_takes_heat_and_light": {
+              "value": "PASS",
+              "components": {
+                "start_straddling_camp": "PASS",
+                "drawn_heat_and_light_agree": "PASS",
+                "foil_mountain_shade_off": "PASS"
+              }
+            },
+            "sc_crops_in_shade": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "crops_low": "PASS",
+                "crops_high": "PASS",
+                "foil_shade_takes_light_off": "PASS"
+              }
+            },
+            "sc_panels_in_shade": {
+              "value": "PASS",
+              "components": {
+                "start_three_panels": "PASS",
+                "panel_outputs_ordered": "PASS",
+                "foil_shade_takes_light_off": "PASS"
+              }
+            }
+          }
+        },
+        "whole_camp_under_the_mountain": {
+          "value": "PASS",
+          "evidence": {
+            "sc_whole_mountain_camp": {
+              "value": "PASS",
+              "components": {
+                "start_small_list": "PASS",
+                "camp_low_and_reload": "PASS",
+                "camp_mid_hot": "PASS",
+                "camp_upper_hot": "PASS",
+                "camp_cold_tile": "PASS",
+                "foil_second_build_order": "PASS"
+              }
+            }
+          }
+        }
+      },
+      "null": {
+        "state": "PASS",
+        "interferers": [],
+        "before": {
+          "fires": [],
+          "things": [
+            "Wall37613",
+            "Wall37614",
+            "Wall37615",
+            "Wall37616",
+            "Wall37617",
+            "Wall37618",
+            "Wall37619",
+            "Wall37620",
+            "Wall37621",
+            "Wall37622",
+            "Wall37623",
+            "Wall37624",
+            "Wall37625",
+            "Wall37626",
+            "Wall37627",
+            "Wall37628",
+            "Wall37629",
+            "Wall37630",
+            "Wall37631",
+            "Wall37632",
+            "Wall37633",
+            "Wall37634",
+            "Wall37635",
+            "Wall37636",
+            "Wall37637",
+            "Wall37638",
+            "Wall37639",
+            "Wall37640",
+            "Wall37641",
+            "Wall37642",
+            "Wall37643",
+            "Wall37644",
+            "Wall37645",
+            "Wall37646",
+            "Wall37647",
+            "Wall37648",
+            "Wall37649",
+            "Wall37650",
+            "Wall37651",
+            "Wall37652",
+            "Wall37653",
+            "Wall37654",
+            "Wall37655",
+            "Wall37656",
+            "Wall37657",
+            "Wall37658",
+            "Wall37659",
+            "Wall37660",
+            "Wall37661",
+            "Wall37662",
+            "Wall37663",
+            "Wall37664",
+            "Wall37665",
+            "Wall37666",
+            "Wall37667",
+            "Wall37668",
+            "Wall37669",
+            "Wall37670",
+            "Wall37671",
+            "Wall37672",
+            "Wall37673",
+            "Wall37674",
+            "Wall37675",
+            "Wall37676",
+            "Wall37677",
+            "Wall37678",
+            "Wall37679",
+            "Wall37680",
+            "Wall37681",
+            "Wall37682",
+            "Wall37683",
+            "Wall37684",
+            "Wall37685",
+            "Wall37686",
+            "Wall37687",
+            "Wall37688",
+            "Wall37689",
+            "Wall37690",
+            "Wall37691",
+            "Wall37692"
+          ],
+          "hostiles": [],
+          "downed": [],
+          "errors": [],
+          "weather": "Clear"
+        },
+        "after": {
+          "fires": [],
+          "things": [
+            "Wall37613",
+            "Wall37614",
+            "Wall37615",
+            "Wall37616",
+            "Wall37617",
+            "Wall37618",
+            "Wall37619",
+            "Wall37620",
+            "Wall37621",
+            "Wall37622",
+            "Wall37623",
+            "Wall37624",
+            "Wall37625",
+            "Wall37626",
+            "Wall37627",
+            "Wall37628",
+            "Wall37629",
+            "Wall37630",
+            "Wall37631",
+            "Wall37632",
+            "Wall37633",
+            "Wall37634",
+            "Wall37635",
+            "Wall37636",
+            "Wall37637",
+            "Wall37638",
+            "Wall37639",
+            "Wall37640",
+            "Wall37641",
+            "Wall37642",
+            "Wall37643",
+            "Wall37644",
+            "Wall37645",
+            "Wall37646",
+            "Wall37647",
+            "Wall37648",
+            "Wall37649",
+            "Wall37650",
+            "Wall37651",
+            "Wall37652",
+            "Wall37653",
+            "Wall37654",
+            "Wall37655",
+            "Wall37656",
+            "Wall37657",
+            "Wall37658",
+            "Wall37659",
+            "Wall37660",
+            "Wall37661",
+            "Wall37662",
+            "Wall37663",
+            "Wall37664",
+            "Wall37665",
+            "Wall37666",
+            "Wall37667",
+            "Wall37668",
+            "Wall37669",
+            "Wall37670",
+            "Wall37671",
+            "Wall37672",
+            "Wall37673",
+            "Wall37674",
+            "Wall37675",
+            "Wall37676",
+            "Wall37677",
+            "Wall37678",
+            "Wall37679",
+            "Wall37680",
+            "Wall37681",
+            "Wall37682",
+            "Wall37683",
+            "Wall37684",
+            "Wall37685",
+            "Wall37686",
+            "Wall37687",
+            "Wall37688",
+            "Wall37689",
+            "Wall37690",
+            "Wall37691",
+            "Wall37692"
+          ],
+          "hostiles": [],
+          "downed": [],
+          "errors": [],
+          "weather": "Clear"
+        },
+        "ticks": 250
+      },
+      "wall_seconds": 3370.876274359005
+    }
+  },
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py visit DirectSun --game ArchSmall --scene ds_mountain_camp_and_light",
+  "loaded_mods": {
+    "hash": "9e2b9f1667ec479dc00a14bda152258bcbd9c15b55b6c312d6f3aa1c141eeb61",
+    "packages": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.gimmesomeslack",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.hugethings",
+      "mandrake.rm.ignition",
+      "mandrake.rm.luminouspigment",
+      "mandrake.rm.biomes",
+      "mandrake.rm.solarmirrors",
+      "mandrake.rm.weathersuite",
+      "mandrake.rut.weathersuite"
+    ],
+    "loaded_session_hash": "dab50fa21c54d1af"
+  }
+}

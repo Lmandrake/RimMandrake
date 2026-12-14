@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "mod": "DirectSun",
-  "fingerprint": "d0c82c753f807eacc4bedb905815450efdb650fc1e9c2c526d021454a7910366",
+  "fingerprint": "121dd2e5154aae03e941a07d0bcd360454809235c5fbce3e20ff820f97ee582e",
   "state": "COMPLETE",
-  "at": 1797160919.576115,
-  "written": 1797170091.713641,
+  "at": 1797188465.1586328,
+  "written": 1797192732.7550318,
   "game": "ArchSmall",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse DirectSun --game ArchSmall --speed Superfast",
   "rehearsal_speed": "Superfast",
@@ -14,8 +14,8 @@
   "saved": {
     "save": "RM_Range_DirectSun",
     "confirmed": true,
-    "sha256": "3927ba3e28b0314cdf2b96358329fd18e794efe6c52f6735224a0c6f1e363ae7",
-    "defs": "126c41862791cc8f02a2b40257ec0569e949d8d197b2c45e5bb2262ff3eb11f5",
+    "sha256": "1d4621b63d62bee559ec5e19b4c9968ea2585534ba73ff1bd3a27b60cacba5a0",
+    "defs": "0a72e314c654f20f8e2664adda944bd06c3f8682fb339596ab9b207f37744a2e",
     "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws"
   },
   "null": {
@@ -32,7 +32,7 @@
   },
   "scenes": {
     "ds_mountain_camp_and_light": {
-      "wall_seconds": 1093.779622232949,
+      "wall_seconds": 1063.7846576760057,
       "null_after_load": {
         "state": "PASS"
       },
@@ -46,8 +46,8 @@
           "evidence": "{'sc_mountain_bulk_and_height': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'mountain_bands_mid': 'PASS', 'mountain_bands_low': 'PASS', 'lower_sun_longer_bands': 'PASS', 'foil_mountai"
         },
         "inv_shade_readable": {
-          "value": "PASS",
-          "evidence": "{'sc_readouts_name_cause': {'value': 'PASS', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': 'PASS', 'foil_light_off_clears_crop_line': 'PASS'}}}"
+          "value": "FAIL",
+          "evidence": "{'sc_readouts_name_cause': {'value': 'FAIL', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': \"FAIL: ExpectationFailed: readout mismatches: moving->''\", 'foil_light_off_clears_"
         },
         "inv_shade_takes_light": {
           "value": "PASS",
@@ -62,8 +62,8 @@
           "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_mountain_bulk_and_heig"
         },
         "shade_readable": {
-          "value": "PASS",
-          "evidence": "{'sc_readouts_name_cause': {'value': 'PASS', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': 'PASS', 'foil_light_off_clears_crop_line': 'PASS'}}}"
+          "value": "FAIL",
+          "evidence": "{'sc_readouts_name_cause': {'value': 'FAIL', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': \"FAIL: ExpectationFailed: readout mismatches: moving->''\", 'foil_light_off_clears_"
         },
         "shade_takes_light": {
           "value": "PASS",
@@ -76,7 +76,7 @@
       }
     },
     "ds_sun_cover_and_casters": {
-      "wall_seconds": 1041.9990935940295,
+      "wall_seconds": 1181.1443087200169,
       "null_after_load": {
         "state": "PASS"
       },
@@ -132,7 +132,7 @@
       }
     },
     "ds_forest_crowns_and_herds": {
-      "wall_seconds": 3506.0124283010373,
+      "wall_seconds": 912.4855996420374,
       "null_after_load": {
         "state": "PASS"
       },
@@ -156,7 +156,7 @@
       }
     },
     "ds_fixed_sun_and_biomes": {
-      "wall_seconds": 1747.3919116169563,
+      "wall_seconds": 187.9233873860212,
       "null_after_load": {
         "state": "PASS"
       },
@@ -184,7 +184,7 @@
       }
     },
     "ds_settings_switches": {
-      "wall_seconds": 1617.4376914399909,
+      "wall_seconds": 848.1905956869596,
       "null_after_load": {
         "state": "PASS"
       },

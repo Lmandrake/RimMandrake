@@ -1,0 +1,11 @@
+waitalive: job ds5-plant-dash, pid 652696, output /mnt/d/ClaudeWork/rimmandrake/waitalive/rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797185153/ds5-plant-dash/out
+| NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 13.656 at long -55.0638); the map may be dark
+| NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 21.192001 at long -13.7623); the map may be dark
+| NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 0.876 at long -13.7623); the map may be dark
+| PASS scene_animals_dash/start_small_list 
+| PASS scene_animals_dash/hot_sun_herd_dashes 
+| PASS scene_animals_dash/forest_herd_dashes 
+| FAIL scene_animals_dash/foil_shadehop_off ExpectationFailed: with shadeHopEnabled off 5 animals still dashed
+| UNMEASURED scene_animals_dash/gentle_sun_no_dash upstream failed -- this chain's state is meaningless
+| PLANTED dead switch shadeHopEnabled
+waitalive: FINISHED rc=0 | job ds5-plant-dash, output /mnt/d/ClaudeWork/rimmandrake/waitalive/rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797185153/ds5-plant-dash/out
