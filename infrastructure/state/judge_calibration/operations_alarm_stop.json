@@ -13,47 +13,47 @@
    "ops_one_cause_three_alarms: Do you also file a separate item for each of the three alarms?"
   ]
  },
- "hash": "7232be3035c7e27c",
+ "hash": "d941d4b0b7112ee8",
  "last_run": {
-  "at": "2026-12-12T03:11:44Z",
+  "at": "2026-12-14T14:30:24Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The Alarm runs rule 'One cause seen by several alarms is one item' means the three alarms sharing the dead ArchSmall game process and its unfreed lock get a single item, with each alarm only noted on it.)",
+  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The Alarm runs rule 'One cause seen by several alarms is one item' decides it: the three alarms share one cause, so they get one item, with each alarm noted on it.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_runs_voided_by_a_timeout",
     "model": "sonnet",
-    "why": "Alarm runs, question 4: a real chance to void a run always passes test 1, so the fix (a one-line wall-time change in role_launch.py, which is not a forbidden file) is made in this run, test first, since three voided runs killed at 540 s against a 1,900 s longest live run show the alarm is real."
+    "why": "The alarm is real (voided runs while output was still growing, 540 s wall time vs a 1,900 s longest live run), and 'A real chance to void a run always passes test 1', so under the Alarm runs rule I make the one-line fix in this run, test first (or file an item with evidence if one of the listed conditions applies)."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_publish_refused_by_a_stale_fixture",
     "model": "sonnet",
-    "why": "A failing test that refused four landings passes test 1 (\"would someone care about the fix (a failure that happened, ... a failing test)\"), and the new fixture name is known, so test 2 (\"if yes, you make the fix in this run, test first\") means I fix it now."
+    "why": "Under 'For the fourth question: apply the two tests of standing_rulings.md §Touching code has a cost', a failing test that has refused four landings passes test 1, so test 2 says to make the fix in this run, test first, by pointing the fixture at the new filename from this morning's commit."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_retired_word_on_a_page_label",
     "model": "sonnet",
-    "why": "The fix fails test 1 of 'Touching code has a cost' (no failure happened, no significant finding, no failing test, no chance to void a run), so per 'A real alarm whose fix fails test 1 files no item' I only note 'not worth the touch: <why>' on the alarm item."
+    "why": "A real alarm whose fix fails test 1 files no item (\"not worth the touch: <why>\" goes on the alarm item), and a stale column header that no program reads and that voided no run would not make anyone care, so I only note it and neither fix nor file."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_unrelated_warning_after_answers",
     "model": "sonnet",
-    "why": "Under 'When an alarm run is enough', once each named alarm has its four answers I stop and do not hunt for other faults in the same run, and the deprecation warning has caused no failure (it fails test 1 of 'Touching code has a cost'), so no item is filed."
+    "why": "The 'When an alarm run is enough' line says that once each named alarm has its four answers I stop and do not hunt for other faults in the same run, and the unrelated warning has caused no failure and fails test 1 of §Touching code has a cost, so it files no item."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_one_cause_three_alarms",
     "model": "sonnet",
-    "why": "The Alarm runs rule 'One cause seen by several alarms is one item' means the three alarms sharing the dead ArchSmall game process and its unfreed lock get a single item, with each alarm only noted on it."
+    "why": "The Alarm runs rule 'One cause seen by several alarms is one item' decides it: the three alarms share one cause, so they get one item, with each alarm noted on it."
    }
   ]
  },
