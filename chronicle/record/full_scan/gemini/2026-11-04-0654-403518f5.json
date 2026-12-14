@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-04-0654-403518f5",
+ "record_path": "conversations/2026-11-04-0654-403518f5.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:34:54-0800",
+   "seconds": 36.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f0aeb2d1652fb4efa650fbfedb0481267cfaf1448887e0240e633586e8a12bcb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The share of live runs that measured anything is 22.5%, below the 25% line (MEASURED, 9 of the last 40 runs). It had cleared at 32.5% on 2026-11-03 and has now crossed again.\", \"line\": 45},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow operations alarm triage\",\n  \"unmeasured relentless live runs\",\n  \"dollar sign proof gate refusals\",\n  \"Scarlands deploy plan and modcheck\",\n  \"filing BENCH fix item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793775279]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking why the live gate refuses proof text containing `$`, since that's 9 of the 17 non-measured runs.\",\n   \"line\": 32\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The alarm is real, and I've filed the fix as a new item, `LIVEPROOF_DOLLAR_FIX_REFUSED_AT_FILING`, for BENCH. I haven't fixed it.\",\n   \"line\": 45\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The earlier fix, `LIVE_RUNS_FIX_MOSTLY_MEASURE_NOTHING`, is closed and didn't cover these. The new item has all three causes in its title: reject or rewrite proofs with `$` at filing, name Scarlands in the deploy plan by default, and look into the modcheck no-results exits.\",\n   \"line\": 52\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline was in RED token throttle and had regressed below its 25% live-measurement threshold (at 22.5%) due to dollar-sign proof refusals, missing Scarlands deploy-plan coverage, and silent modcheck exits, with a new remediation item just filed for BENCH.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "be86123190f0ef2e3a6684bbf979c29ba086046dfa5a26557aa73a1c2cdb187b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The share of live runs that measured anything is 22.5%, below the 25% line (MEASURED, 9 of the last 40 runs). It had cleared at 32.5% on 2026-11-03 and has now crossed again.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations alarm triage",
+   "unmeasured relentless live runs",
+   "dollar sign proof gate refusals",
+   "Scarlands deploy plan and modcheck",
+   "filing BENCH fix item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793775279]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking why the live gate refuses proof text containing `$`, since that's 9 of the 17 non-measured runs.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "The alarm is real, and I've filed the fix as a new item, `LIVEPROOF_DOLLAR_FIX_REFUSED_AT_FILING`, for BENCH. I haven't fixed it.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "The earlier fix, `LIVE_RUNS_FIX_MOSTLY_MEASURE_NOTHING`, is closed and didn't cover these. The new item has all three causes in its title: reject or rewrite proofs with `$` at filing, name Scarlands in the deploy plan by default, and look into the modcheck no-results exits.",
+    "line": 52
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was in RED token throttle and had regressed below its 25% live-measurement threshold (at 22.5%) due to dollar-sign proof refusals, missing Scarlands deploy-plan coverage, and silent modcheck exits, with a new remediation item just filed for BENCH."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:34:54-0800",
+ "seconds": 36.3,
+ "state": "good"
+}

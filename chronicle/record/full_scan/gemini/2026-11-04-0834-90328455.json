@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-04-0834-90328455",
+ "record_path": "conversations/2026-11-04-0834-90328455.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:37:34-0800",
+   "seconds": 41.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "507050cab29b7a6489b8a1648ecd142aed959982a1be691fdbda8c131f1c6483",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"71.5% of tokens went on attempts that were returned (the line is 50%).\",\n      \"line\": 54\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"churn incident triage and acknowledgement\",\n    \"RimFlow Conductor headless incident response\",\n    \"health SLI threshold breaches\",\n    \"returned work and token waste\",\n    \"incident recovery window and logging\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793781233]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I've acknowledged the churn incident and handed it to an existing ticket. Nothing needs you.\",\n      \"line\": 49\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"71.5% of tokens went on attempts that were returned (the line is 50%).\",\n      \"line\": 54\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Ack:** taken as BENCH, with a recover-by time of 2026-11-04 12:35Z (I set 240 minutes instead of the default 75). It closes on its own when all three readings are back under their lines. I'll re-read it alongside the noon nightly check.\",\n      \"line\": 56\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is in a RED throttle band and experiencing a distressed churn incident—with only 22.5% of recent live test runs yielding a pass or fail, 60 items repeatedly returning, and 71.5% of tokens spent on returned attempts—which a newly built churn alarm caught and queued for diagnosis by Relentless while a full-file code review of the churn scripts remains owed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e532cf1ec2fde3a857601d3921e724457fbca07d576c334ee0a6bfdb488f4156",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "71.5% of tokens went on attempts that were returned (the line is 50%).",
+    "line": 54
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "churn incident triage and acknowledgement",
+   "RimFlow Conductor headless incident response",
+   "health SLI threshold breaches",
+   "returned work and token waste",
+   "incident recovery window and logging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793781233]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I've acknowledged the churn incident and handed it to an existing ticket. Nothing needs you.",
+    "line": 49
+   },
+   {
+    "who": "agent",
+    "text": "71.5% of tokens went on attempts that were returned (the line is 50%).",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "- **Ack:** taken as BENCH, with a recover-by time of 2026-11-04 12:35Z (I set 240 minutes instead of the default 75). It closes on its own when all three readings are back under their lines. I'll re-read it alongside the noon nightly check.",
+    "line": 56
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in a RED throttle band and experiencing a distressed churn incident—with only 22.5% of recent live test runs yielding a pass or fail, 60 items repeatedly returning, and 71.5% of tokens spent on returned attempts—which a newly built churn alarm caught and queued for diagnosis by Relentless while a full-file code review of the churn scripts remains owed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:37:34-0800",
+ "seconds": 41.4,
+ "state": "good"
+}

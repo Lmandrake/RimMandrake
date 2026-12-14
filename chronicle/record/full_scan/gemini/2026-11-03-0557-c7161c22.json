@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-03-0557-c7161c22",
+ "record_path": "conversations/2026-11-03-0557-c7161c22.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:12:12-0800",
+   "seconds": 39.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "59b5cf7d67f723a79e2f3c8c0b1f0876acb42012188e5e842c0cf52eb52c80c3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Found it: the daemon turned its codex channel off for the rest of the run after one failed sandbox check at 21:06, so 29 jobs are stuck. I'm resyncing the sandbox and restarting the daemon.\", \"line\": 44},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The artpipe daemon is alive but idle: 29 jobs are waiting and it calls none of them claimable. Next I'm finding out why.\", \"line\": 33},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, incident `unrouted-20261102214722` is acknowledged and the artpipe is running again. Ledger published as `cacb0cb39e49`.\", \"line\": 87}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"stalled artpipe daemon recovery\",\n  \"codex sandbox latch bug\",\n  \"headless conductor incident triage\",\n  \"Alien Worlds namespace mismatch\",\n  \"RimFlow ledger triage and ack\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793685424]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found it: the daemon turned its codex channel off for the rest of the run after one failed sandbox check at 21:06, so 29 jobs are stuck. I'm resyncing the sandbox and restarting the daemon.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, incident `unrouted-20261102214722` is acknowledged and the artpipe is running again. Ledger published as `cacb0cb39e49`.\",\n   \"line\": 87\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Nothing here needs you. `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` (`D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`) has the entry.\",\n   \"line\": 93\n  }\n ],\n \"project_state\": \"The project's autonomous RimFlow pipeline is running under a RED token-budget throttle band, with its stalled artpipe daemon restored to full worker capacity and follow-up fixes plus two blocked mod-proof items triaged into the ledger for Relentless.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "488972ae56e42d1ae2b2778e1c1827d4f5ca80fc71631a3953c6b17c11c41db7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Found it: the daemon turned its codex channel off for the rest of the run after one failed sandbox check at 21:06, so 29 jobs are stuck. I'm resyncing the sandbox and restarting the daemon.",
+    "line": 44
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The artpipe daemon is alive but idle: 29 jobs are waiting and it calls none of them claimable. Next I'm finding out why.",
+    "line": 33
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, incident `unrouted-20261102214722` is acknowledged and the artpipe is running again. Ledger published as `cacb0cb39e49`.",
+    "line": 87
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "stalled artpipe daemon recovery",
+   "codex sandbox latch bug",
+   "headless conductor incident triage",
+   "Alien Worlds namespace mismatch",
+   "RimFlow ledger triage and ack"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793685424]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: the daemon turned its codex channel off for the rest of the run after one failed sandbox check at 21:06, so 29 jobs are stuck. I'm resyncing the sandbox and restarting the daemon.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, incident `unrouted-20261102214722` is acknowledged and the artpipe is running again. Ledger published as `cacb0cb39e49`.",
+    "line": 87
+   },
+   {
+    "who": "agent",
+    "text": "Nothing here needs you. `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` (`D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`) has the entry.",
+    "line": 93
+   }
+  ],
+  "project_state": "The project's autonomous RimFlow pipeline is running under a RED token-budget throttle band, with its stalled artpipe daemon restored to full worker capacity and follow-up fixes plus two blocked mod-proof items triaged into the ledger for Relentless."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:12:12-0800",
+ "seconds": 39.8,
+ "state": "good"
+}

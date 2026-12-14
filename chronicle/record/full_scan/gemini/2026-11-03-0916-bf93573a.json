@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-03-0916-bf93573a",
+ "record_path": "conversations/2026-11-03-0916-bf93573a.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:16:54-0800",
+   "seconds": 114.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9b8edb0fa7bc023ef247f064f9dbc20fd49c249b528c4b37cceca05ae997b906",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 2, \"quote\": \"I would also like to ensure that we have intelligent modulaization between operations and relentless. I don’t want relentless to own assessing system health. I want it to ask “the system” for its health assessment, and that belongs to the operations component. Make sense?\", \"line\": 589},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Done in the background:** `/tmp` cleanup is now automatic, and a real cleanup run proved it: it removed 2,193 leftover entries (2 GB), and `/tmp` is at 19%. GPT reviewed it hard over four rounds; that turned up 17 problems, 14 of which are fixed or partly fixed.\", \"line\": 1710},\n  \"despair_and_frustration\":   {\"level\": 2, \"quote\": \"So this is correct? Anything else we could set in here to reduce boot speed? It’s like 10 minutes every time we try a test. It’s killing our productivity.\", \"line\": 730},\n  \"triumph_and_overcoming\":    {\"level\": 2, \"quote\": \"We are in!!!!\", \"line\": 1018}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 8,\n  \"coding_and_implementation\": 4,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 43,\n  \"hardware\": 30,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop boot, BIOS, and network repair\",\n  \"Relentless clone pool and tmp cleanup\",\n  \"Nightly test fixes and slot waste\",\n  \"Pipeline health rules and status pages\",\n  \"Live game and art review session\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Ugh. The phone typos are killing me. It makes me sound poorly educated. Please don’t learn my speech patterns from my phone typos. That would be horrible.\",\n  \"line\": 987\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"So this is correct? Anything else we could set in here to reduce boot speed? It’s like 10 minutes every time we try a test. It’s killing our productivity.\", \"line\": 730},\n  {\"who\": \"agent\", \"text\": \"**Done in the background:** `/tmp` cleanup is now automatic, and a real cleanup run proved it: it removed 2,193 leftover entries (2 GB), and `/tmp` is at 19%. GPT reviewed it hard over four rounds; that turned up 17 problems, 14 of which are fixed or partly fixed.\", \"line\": 1710},\n  {\"who\": \"user\", \"text\": \"This is a very cool interface to have you ask the Producer for responsive testing like this. I appreciate this interaction.\", \"line\": 2192}\n ],\n \"project_state\": \"The project's autonomous build pipeline is running at scale with dozens of RimWorld mod features in progress and under review, recovering from a cluster of infrastructure leaks, nightly test failures, and a workstation drive replacement while tightening operational self-healing and live review workflows.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7a19cd50dc4b2721380cbe1839e1140a24bbefce8d4327042b331a06d5b3f634",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I would also like to ensure that we have intelligent modulaization between operations and relentless. I don’t want relentless to own assessing system health. I want it to ask “the system” for its health assessment, and that belongs to the operations component. Make sense?",
+    "line": 589
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Done in the background:** `/tmp` cleanup is now automatic, and a real cleanup run proved it: it removed 2,193 leftover entries (2 GB), and `/tmp` is at 19%. GPT reviewed it hard over four rounds; that turned up 17 problems, 14 of which are fixed or partly fixed.",
+    "line": 1710
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "So this is correct? Anything else we could set in here to reduce boot speed? It’s like 10 minutes every time we try a test. It’s killing our productivity.",
+    "line": 730
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "We are in!!!!",
+    "line": 1018
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 8,
+   "coding_and_implementation": 4,
+   "testing_and_debugging": 15,
+   "pipeline": 43,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop boot, BIOS, and network repair",
+   "Relentless clone pool and tmp cleanup",
+   "Nightly test fixes and slot waste",
+   "Pipeline health rules and status pages",
+   "Live game and art review session"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Ugh. The phone typos are killing me. It makes me sound poorly educated. Please don’t learn my speech patterns from my phone typos. That would be horrible.",
+   "line": 987
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So this is correct? Anything else we could set in here to reduce boot speed? It’s like 10 minutes every time we try a test. It’s killing our productivity.",
+    "line": 730
+   },
+   {
+    "who": "agent",
+    "text": "**Done in the background:** `/tmp` cleanup is now automatic, and a real cleanup run proved it: it removed 2,193 leftover entries (2 GB), and `/tmp` is at 19%. GPT reviewed it hard over four rounds; that turned up 17 problems, 14 of which are fixed or partly fixed.",
+    "line": 1710
+   },
+   {
+    "who": "user",
+    "text": "This is a very cool interface to have you ask the Producer for responsive testing like this. I appreciate this interaction.",
+    "line": 2192
+   }
+  ],
+  "project_state": "The project's autonomous build pipeline is running at scale with dozens of RimWorld mod features in progress and under review, recovering from a cluster of infrastructure leaks, nightly test failures, and a workstation drive replacement while tightening operational self-healing and live review workflows."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:16:54-0800",
+ "seconds": 114.8,
+ "state": "good"
+}

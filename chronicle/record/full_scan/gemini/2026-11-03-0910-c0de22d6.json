@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-03-0910-c0de22d6",
+ "record_path": "conversations/2026-11-03-0910-c0de22d6.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T21:15:35-0800",
+   "seconds": 55.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fc169d54769fcb02f011e4d4e96d7d8e01856fe52940a6ef082ad29ff0b0387d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"That copy had hung: 0.28 s of CPU in 3 h 47 min and only 32 MB copied. robocopy's default is to retry a file it can't read up to a million times, 30 s apart. I stopped it at about 09:11Z.\", \"line\": 47},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The Conductor window had been over its 200k context limit for 3.6 h and could not restart.\", \"line\": 47},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I stopped it at about 09:11Z. Nothing on the stick was touched and the 32 MB copied so far is still there. The window should now be able to restart at its next safe stopping point.\", \"line\": 47}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow seat incident triage\",\n  \"Hung USB backup robocopy process\",\n  \"Conductor context limit restart blocker\",\n  \"Incident acknowledgement and log note\",\n  \"Robocopy retry trap lesson\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793696997]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Re-reading seats incident: it turned sane at 09:09:57Z; checking the close window.\", \"line\": 29},\n  {\"who\": \"agent\", \"text\": \"That copy had hung: 0.28 s of CPU in 3 h 47 min and only 32 MB copied. robocopy's default is to retry a file it can't read up to a million times, 30 s apart. I stopped it at about 09:11Z.\", \"line\": 47},\n  {\"who\": \"agent\", \"text\": \"The incident is acked with a recover-by time of 16:41Z. That covers the 7 h of quiet the incident needs before it closes. I filed the robocopy retry trap as a lesson and pushed it as `74e95c1b663f`.\", \"line\": 49}\n ],\n \"project_state\": \"The automated RimFlow pipeline is in the RED throttle band with FOUNDRY retired, and a headless Operations run just unblocked the Conductor window from restarting by stopping a hung USB backup robocopy process and acknowledging the seats incident.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5fb9c09199df577200d3aa8c7bc30655a599f0bc36a98777262376fe2bb30763",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "That copy had hung: 0.28 s of CPU in 3 h 47 min and only 32 MB copied. robocopy's default is to retry a file it can't read up to a million times, 30 s apart. I stopped it at about 09:11Z.",
+    "line": 47
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The Conductor window had been over its 200k context limit for 3.6 h and could not restart.",
+    "line": 47
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I stopped it at about 09:11Z. Nothing on the stick was touched and the 32 MB copied so far is still there. The window should now be able to restart at its next safe stopping point.",
+    "line": 47
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow seat incident triage",
+   "Hung USB backup robocopy process",
+   "Conductor context limit restart blocker",
+   "Incident acknowledgement and log note",
+   "Robocopy retry trap lesson"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793696997]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Re-reading seats incident: it turned sane at 09:09:57Z; checking the close window.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "That copy had hung: 0.28 s of CPU in 3 h 47 min and only 32 MB copied. robocopy's default is to retry a file it can't read up to a million times, 30 s apart. I stopped it at about 09:11Z.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "The incident is acked with a recover-by time of 16:41Z. That covers the 7 h of quiet the incident needs before it closes. I filed the robocopy retry trap as a lesson and pushed it as `74e95c1b663f`.",
+    "line": 49
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in the RED throttle band with FOUNDRY retired, and a headless Operations run just unblocked the Conductor window from restarting by stopping a hung USB backup robocopy process and acknowledging the seats incident."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T21:15:35-0800",
+ "seconds": 55.9,
+ "state": "good"
+}
