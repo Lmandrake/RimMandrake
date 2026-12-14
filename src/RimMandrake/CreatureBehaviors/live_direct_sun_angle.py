@@ -70,6 +70,7 @@ RESULT = os.path.join(ROOT, "design", "specs", "2026-11-26-direct-sun", "live_an
 ROWS = ("L1a", "L1b", "L1c")
 
 HALF = 10              # the staged square is (2 HALF + 1) cells wide
+CROWN_REACH = 8        # cells around a square whose plants are cleared with it: past the reach of a crown
 # A whole rebuild of the shade grid: it begins at each tick that is a multiple of 2000 (RM_MapComponent_ShadeGrid.
 # RecomputeIntervalTicks), runs one slice a tick for 64 ticks (RM_ShadeSweepKernel.DefaultSlices) and swaps the live arrays
 # on the last slice. A wait of 2001 read the grid before the swap when the build came 1 to 61 ticks after a multiple
@@ -195,7 +196,10 @@ def find_site(s, size):
     for cx in range(40, size[0] - 40, 25):
         for cz in range(40, size[1] - 40, 25):
             rect = "%d,%d,%d,%d" % (cx - HALF, cz - HALF, 2 * HALF + 1, 2 * HALF + 1)
-            call(s, "jawa/set_plants", ops="CLEAR:" + rect)
+            # the plants within a crown's reach of the square go too: a forest's trees just outside it shade its edge
+            # (DirectSun rehearsal 9, ArchBig 2026-12-14: no open square on the forest map of the sand glare scene)
+            call(s, "jawa/set_plants", ops="CLEAR:%d,%d,%d,%d" % (
+                cx - HALF - CROWN_REACH, cz - HALF - CROWN_REACH, 2 * HALF + 1 + 2 * CROWN_REACH, 2 * HALF + 1 + 2 * CROWN_REACH))
             # one ground under every probe in every biome: the sand glare floor is a property of the ground (a
             # mechanic works by its physical conditions), so a sandy site would differ for a reason that is not the biome
             call(s, "jawa/set_terrain_batch", ops="Soil:" + rect)

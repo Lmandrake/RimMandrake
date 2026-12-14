@@ -205,6 +205,10 @@ def need(cond, why):
         unmeasured(why)
 
 
+class TentLost(Exception):
+    """A camp's shade tent was built and is gone at the read: the site's, so the camp is staged again on another tile."""
+
+
 def fail(why):
     raise _EF[0](why)
 
@@ -324,7 +328,7 @@ def tile_in_band(s, band, avoid=(), max_air=None, min_air=None, hottest=False):
     ex = call(s, "jawa/world_tile_export")
     path = _win(str(ex.get("path") or ""))
     need(path, "jawa/world_tile_export wrote no file this script can read: %s" % json.dumps(ex)[:200])
-    mid, best, best_day, best_hot = (band[0] + band[1]) / 2.0, None, None, None
+    mid, best, best_day, best_hot, warmest = (band[0] + band[1]) / 2.0, None, None, None, None
     # Daylight: the fixed sun stands still, but vanilla's sky glow follows each tile's local clock, so a tile at local
     # night is dark (skyGlow 0, crops resting, panels dim; DirectSun visit 1, Steve2 2026-12-11). Prefer a tile whose
     # local hour is now 9-13: hour = the current map's hour + (time zone - its time zone), time zone = round(long / 15).
@@ -347,10 +351,15 @@ def tile_in_band(s, band, avoid=(), max_air=None, min_air=None, hottest=False):
                 continue
             if max_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) <= max_air):
                 continue
-            if min_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) >= min_air):
-                continue
             c = math.sin(lat) * math.sin(slat) + math.cos(lat) * math.cos(slat) * math.cos(lon - slon)
             e = 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, c))))
+            if min_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) >= min_air):
+                # Each game's world is its own: ArchBig's and Steve1's have no 8 C tile under a low sun (warmest 1.8 C
+                # and 0.2 C, DirectSun rehearsal 9). Keep the band's warmest tile for the scene that finds none.
+                air = num(row.get("temperature"))
+                if air is not None and band[0] + 1 <= e <= band[1] - 1 and (warmest is None or air > warmest[0]):
+                    warmest = (air, tid, e)
+                continue
             if band[0] + 1 <= e <= band[1] - 1 and (best is None or abs(e - mid) < best[0]):
                 best = (abs(e - mid), tid, e)
             air = num(row.get("temperature"))
@@ -362,6 +371,10 @@ def tile_in_band(s, band, avoid=(), max_air=None, min_air=None, hottest=False):
                 hour = (h0 + round(math.degrees(lon) / 15.0) - round(lon0 / 15.0)) % 24
                 if 9.0 <= hour <= 13.0 and (best_day is None or abs(e - mid) < best_day[0]):
                     best_day = (abs(e - mid), tid, e)
+    if best is None and warmest is not None and not hottest:
+        print("NOTE tile_in_band %s: no tile reaches a yearly air of %s C; the band's warmest is tile %d at %.1f C" % (
+            band, min_air, warmest[1], warmest[0]), flush=True)
+        return warmest[1], warmest[2]
     need(best, "no land tile with the sun between %s degrees%s" % (band, "" if min_air is None and max_air is None else
                                                                     " and a yearly air of %s to %s C" % (min_air, max_air)))
     if hottest:
@@ -484,6 +497,28 @@ LIT_SKY = 0.6                                  # above rice's need of light (min
 GROW_AIR = 8.0
 
 
+GROW_TEMP = 6.0                                # a crop grows at temperature / 6 of its rate below 6 C
+
+
+def outdoor_temp(s, settle=False):
+    """The map's outdoor air now (settle: a few ticks on, after a clock jump), or None when unreadable."""
+    if settle:
+        looked(A.advance, s, 60)
+    return num(call(s, "jawa/cell_temperature", cell="0,0").get("outdoorTemp"))
+
+
+LEAF_TEMP = 10.0                               # a tree keeps its leaves above this air (vanilla leaflessTemperatureThresh is 8 C)
+
+
+def season_grows(sky, temp, need=GROW_TEMP):
+    return (sky is None or sky >= LIT_SKY) and (temp is None or temp >= need)
+
+
+def season_score(sky, temp, need=GROW_TEMP):
+    """How far a quarter is from letting a crop grow: 1.0 when its noon sky is lit and its air at least `need`."""
+    return min((sky or 0.0) / LIT_SKY, 1.0) * min(max(temp if temp is not None else need, 0.0) / need, 1.0)
+
+
 def _jump(s, ahead, why):
     t0 = num(call(s, "jawa/time_clock").get("ticksGame"))
     need(t0 is not None, "the game's tick count is unreadable")
@@ -491,7 +526,7 @@ def _jump(s, ahead, why):
     need(r.get("success"), "the clock could not be moved: %s" % json.dumps(r)[:200])
 
 
-def at_local_day(s):
+def at_local_day(s, need_temp=GROW_TEMP):
     """Moves the clock forward to the current map's local hour 12 when the map stands outside DAY, then, when the noon
     sky is too dark for a crop, to the tile's lit season, and reads the hour back. The fixed sun does not move with the
     clock, but vanilla's sky glow follows each tile's local clock, so a map at local night is dark: rice rests and
@@ -501,7 +536,8 @@ def at_local_day(s):
     g = call(s, "jawa/glow_at", cells="0,0")
     h = num(g.get("hour"))
     need(h is not None, "the map's local hour is unreadable: %s" % json.dumps(g)[:160])
-    if not DAY[0] <= h <= DAY[1]:
+    jumped = not DAY[0] <= h <= DAY[1]
+    if jumped:
         ahead = int(round(((12.0 - h) % 24.0) * 2500))
         if h > DAY[1]:
             # past the day's window the next noon is tomorrow's, and a scene that reads at noon 31 times (the settings
@@ -518,19 +554,20 @@ def at_local_day(s):
     # the day of the year: in its dark season the noon sky is dark and the open crop rests ('needs light level 51%', sky
     # glow 0.0 at hour 12.0: DirectSun rehearsal on ArchSmall 2026-12-12). The other three quarters of the year are
     # read at the same hour, and the clock stays in the brightest; the year-keeping jump above then holds that season.
-    sky = num(g.get("skyGlow"))
-    if sky is not None and sky < LIT_SKY:
-        seen = [sky]
+    sky, temp = num(g.get("skyGlow")), outdoor_temp(s, settle=jumped)
+    if not season_grows(sky, temp, need_temp):
+        seen = [(sky, temp)]
         for _ in range(3):
-            _jump(s, QUARTER_TICKS, "DirectSun scene: the test map's noon sky is dark in this season (sky glow %.2f); "
-                                    "the light scenes read crops in the tile's lit season" % sky)
-            seen.append(num(call(s, "jawa/glow_at", cells="0,0").get("skyGlow")) or 0.0)
-        best = max(range(4), key=lambda k: seen[k])
+            _jump(s, QUARTER_TICKS, "DirectSun scene: the test map's noon sky is dark or its air too cold for a crop in this "
+                                    "season (sky glow %s, air %s C); the light scenes read crops in the tile's growing season"
+                  % (sky, temp))
+            seen.append((num(call(s, "jawa/glow_at", cells="0,0").get("skyGlow")) or 0.0, outdoor_temp(s, settle=True)))
+        best = max(range(4), key=lambda k: season_score(*seen[k], need=need_temp))
         if best != 3:
-            _jump(s, (best + 1) * QUARTER_TICKS, "DirectSun scene: back to the brightest quarter of the year (sky glow %s "
-                                                 "by quarter)" % seen)
+            _jump(s, (best + 1) * QUARTER_TICKS, "DirectSun scene: back to the best quarter of the year (sky glow and air "
+                                                 "by quarter %s)" % seen)
         h = num(call(s, "jawa/glow_at", cells="0,0").get("hour"))
-        need(h is not None and DAY[0] <= h <= DAY[1], "the map left its local day while its lit season was sought: hour %s" % h)
+        need(h is not None and DAY[0] <= h <= DAY[1], "the map left its local day while its growing season was sought: hour %s" % h)
     return h
 
 
@@ -746,17 +783,21 @@ if Suite is not None:
                   "shadeTentEnabled", "sunShieldEnabled", "movingShadeEnabled"]
     OFF_AS_SHIPPED = ["decoyShadeEnabled", "smokeHazeEffectsEnabled"]
 
-    def growth_rate(s, thing_id):
+    def growth_line(s, thing_id):
+        """-> the crop's inspect line that starts 'Growth rate' (the reasons it rests, whole), or None."""
         r = call(s, "jawa/inspect_string", thingIds=thing_id, limit=1)
         for th in r.get("things") or []:
             for line in th.get("inspect") or []:
-                low = str(line).lower()
-                # vanilla: "Growth rate: 0% (resting, needs light level 51%, ...)"; the old split-and-strip read the
-                # last field and returned None on every resting line (DirectSun visit 1, Steve2 2026-12-11)
-                m = re.search(r"growth rate:\s*([0-9.]+)\s*%", low)
-                if m:
-                    return float(m.group(1))
+                if re.search(r"growth rate:\s*([0-9.]+)\s*%", str(line).lower()):
+                    return str(line)
         return None
+
+    def growth_rate(s, thing_id):
+        # vanilla: "Growth rate: 0% (resting, needs light level 51%, ...)"; the old split-and-strip read the
+        # last field and returned None on every resting line (DirectSun visit 1, Steve2 2026-12-11)
+        line = growth_line(s, thing_id)
+        m = re.search(r"growth rate:\s*([0-9.]+)\s*%", str(line).lower()) if line else None
+        return float(m.group(1)) if m else None
 
     def band_probe(s, sdir, size):
         """-> (a cell two cells down-sun of a natural-roof edge that has natural roof three cells deep up-sun of it, and
@@ -870,7 +911,11 @@ if Suite is not None:
             else r(camp["sand"]).get("exposure") > r(camp["lee"]).get("exposure") + 0.01,
         }
         return out, {"offsetC": o, "growth": [gl, go], "cells": {str(k): v for k, v in rows.items()},
-                     "heatstrokeStripped": stroke}
+                     "heatstrokeStripped": stroke,
+                     # why a crop rests, whole: night ('needs light level'), cold ('temperature'), or the row
+                     "openCrop": ((growth_line(s, camp["crops"]["open"]) or "no growth line") + "; outdoor %s C at %s on map tile %s" % (
+                         call(s, "jawa/cell_temperature", cell="%d,%d" % tuple(camp["cell"])).get("outdoorTemp"), camp["cell"],
+                         call(s, "jawa/map_info").get("tile"))) if go is not None and go <= 0.0 else None}
 
     @suite.chain("scene_settings_each_off", tick_cap=200000)
     def scene_settings_each_off(t):
@@ -942,8 +987,8 @@ if Suite is not None:
                 post, ev = parts(s, camp)
                 set_rows(t, **{name: on_now})
                 lost = [k for k in post if pre[k] is not None and post[k] is None]
-                need(not lost, "%s: part(s) %s could not be read (the site, not the row): offset %s, crop rates %s" % (
-                    name, lost, ev.get("offsetC"), ev.get("growth")))
+                need(not lost, "%s: part(s) %s could not be read (the site, not the row): offset %s, crop rates %s, the open "
+                               "crop reads %r" % (name, lost, ev.get("offsetC"), ev.get("growth"), ev.get("openCrop")))
                 if post != pre:
                     at = where(s, camp["pid"])
                     moved.append("%s: %s -> %s; read: offset %s, crop rates %s, colonist at %s on %s, weather %s" % (
@@ -1210,11 +1255,32 @@ if Suite is not None:
             looked(A.hold_sky_clear, s, "forest herd")
             assert_fixed_sun(s, E_HIGH)
             mi = call(s, "jawa/map_info")
-            # Muffalo, not Deer: Cherry Picker cuts the Deer race (2026-12-13); the cold-adapted grazer is the hot one here
-            got = watch_herd(s, "Muffalo", (int((mi.get("sizeX") or MAP_SIZE) / 2), int((mi.get("sizeZ") or MAP_SIZE) / 2)))
+            centre = (int((mi.get("sizeX") or MAP_SIZE) / 2), int((mi.get("sizeZ") or MAP_SIZE) / 2))
+            # the herd starts in open sun, with the forest's crowns round it to dash to: an animal that spawns in a
+            # crown's shade has no sun to leave (DirectSun rehearsal 10, ArchBig 2026-12-14)
+            # a dash reaches as far as the animal can cross open sun and meet its heat budget: 3 cells at least, more on a
+            # hotter map (RM_SunHeatExtension.minDashCells), so the clearing is 3 x 3, its crowns within reach: the
+            # 13 x 13 one left the Alpaca herd waiting where it stood (DirectSun diagnostic rehearsal, ArchBig 2026-12-14)
+            for off in ((0, 0), (10, 0), (-10, 0), (0, 10), (0, -10)):
+                spot = (centre[0] + off[0], centre[1] + off[1])
+                call(s, "jawa/set_plants", ops="CLEAR:%d,%d,3,3" % (spot[0] - 1, spot[1] - 1))
+                looked(A.advance, s, RECOMPUTE)
+                if open_cells(s, [spot]):
+                    centre = spot
+                    break
+            else:
+                unmeasured("forest: no cleared spot of the map reads open sun (crowns shade every one)")
+            # the kind this forest's open sun heats (hot_herd_kind): a Muffalo is not hot on every high tile (DirectSun
+            # rehearsal 9, ArchBig 2026-12-14: 'no dash in the forest under a high sun'); Deer is out (Cherry Picker
+            # cuts its race, 2026-12-13)
+            kind = hot_herd_kind(s, centre)
+            need(kind is not None, "forest: no kind of %s finds the open sun hot on this map (COULD NOT LOOK: a cool map)" % (
+                list(HOT_HERDS),))
+            got = watch_herd(s, kind, centre)
             t._record("forest herd: %s" % got, got)
             need(got["samples"] > 0, "no census sample of the forest herd")
-            need(got["dashed"], "no dash in the forest under a high sun in %d ticks (COULD NOT LOOK)" % WATCH_TICKS)
+            need(got["dashed"], "no dash in the forest under a high sun in %d ticks (COULD NOT LOOK: the %s herd, seen %s)" % (
+                WATCH_TICKS, kind, json.dumps(got.get("seen"))[:600]))
         with t.component("foil_shadehop_off"):
             need(hot, "the hot fixture was not staged")
             set_rows(t, shadeHopEnabled=False)
@@ -1742,11 +1808,14 @@ if Suite is not None:
                     "mast": (cx + 2 * side[0], cz + 2 * side[1]),
                     "awning": (cx + 6 * side[0], cz + 6 * side[1]),
                 }
-                ops = "Wall:%d,%d;Sandstone:%d,%d;RM_LongShadeMast:%d,%d;RM_LureAwning:%d,%d" % (
-                    pos["wall"] + pos["rock"] + pos["mast"] + pos["awning"])
+                ops = "Wall:%d,%d;Sandstone:%d,%d;RM_LongShadeMast:%d,%d" % (pos["wall"] + pos["rock"] + pos["mast"])
                 b = call(s, "jawa/build_batch", ops=ops, stuff="Steel", faction="player")
                 need(b.get("success"), "%s: casters build failed" % tag)
+                # the awning is made of fabric or leather, as the tent is: a steel one read unshaded on one tile
+                ba = call(s, "jawa/build_batch", ops="RM_LureAwning:%d,%d" % pos["awning"], stuff="Cloth", faction="player")
+                need(ba.get("success"), "%s: the awning build failed" % tag)
                 looked(A.advance, s, RECOMPUTE)
+                build_reply = json.dumps(b)[:300] + " | awning " + json.dumps(ba)[:300]
                 got = {}
                 for k, c in pos.items():
                     rlen, pts, _ = lee_run(s, c, sdir, limit=25)
@@ -1761,7 +1830,14 @@ if Suite is not None:
                         fail("%s: up-sun cell of %s reads shade" % (tag, k))
                 t._record("%s E %.1f lees %s" % (tag, e, got), got)
                 if got["wall"] <= 0 or got["mast"] <= got["wall"] or got["rock"] != got["wall"] or got["awning"] <= 0:
-                    fail("%s: lees unexpected (want mast > wall == rock > 0, awning > 0): %s" % (tag, got))
+                    # what the casters' own cells read: a caster that was not built reads no shade at its centre
+                    ac = pos["awning"]
+                    around = [(ac[0] + i, ac[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+                    _, arows = sun(s, around)
+                    seen = {"%d,%d" % c: [(arows.get(c) or {}).get("shade"), (arows.get(c) or {}).get("cause")] for c in around}
+                    fail("%s: lees unexpected (want mast > wall == rock > 0, awning > 0): %s; E %.1f, shadow dir (%.2f, %.2f), "
+                         "tile %s, awning at %s, its 3 x 3 cells (shade, cause): %s; the build reply: %s" % (
+                             tag, got, e, sdir[0], sdir[1], mi.get("tile"), ac, json.dumps(seen), build_reply))
                 # Colonist in wall lee vs one step past
                 wpts = ray_cells(pos["wall"], sdir, got["wall"] + 2)
                 p_in, p_out = adult(s, wpts[0]), adult(s, wpts[got["wall"]])
@@ -2488,24 +2564,52 @@ if Suite is not None:
             c_tent, c_tree, c_wall = camp_shade_sites(s, st, c_band, c_open, "%s camp" % tag)
             need_clear_of_rock(st, [c_tent, c_tree, c_wall])
             sown = {}
-            step_a = lambda: (sown.update(call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (
-                                  c_band + c_open), growth=0.3, clearFirst=False)),
-                              call(s, "jawa/build_batch", ops="Wall:%d,%d;RM_ShadeTent:%d,%d" % (c_wall + c_tent), stuff="Steel", faction="player"))
-            step_b = lambda: (call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False),
-                              call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
-                                  (m_pts[2][0], m_pts[2][1] + 5) + (c_open[0], c_open[1] + 5)), stuff="Steel", faction="player"))
+            tent_build = []
+
+            def step_a():
+                sown.update(call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_band + c_open),
+                                 growth=0.3, clearFirst=False))
+                # a wall of steel, a tent of cloth: RM_ShadeTent is made of fabric or leather
+                tent_build.append(json.dumps(call(s, "jawa/build_batch", ops="Wall:%d,%d" % c_wall, stuff="Steel",
+                                                  faction="player"))[:200])
+                tent_build.append(json.dumps(call(s, "jawa/build_batch", ops="RM_ShadeTent:%d,%d" % c_tent, stuff="Cloth",
+                                                  faction="player"))[:400])
+
+            def step_b():
+                call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False)
+                tent_build.append("panels " + json.dumps(call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
+                    (m_pts[2][0], m_pts[2][1] + 5) + (c_open[0], c_open[1] + 5)), stuff="Steel", faction="player"))[:900])
+
             (step_b() if second_order else step_a())
             (step_a() if second_order else step_b())
-            looked(A.advance, s, RECOMPUTE)
+            # the wait for the grid, in thirds, watching the tent and any fire: a tent that stood after its build and was
+            # rubble at the read (DirectSun diagnostic rehearsals, ArchBig 2026-12-14: upper_hot)
+            tent_trace = []
+            for k in range(3):
+                looked(A.advance, s, RECOMPUTE // 3)
+                tent_trace.append((
+                    [th.get("hitPoints") for th in (call(s, "jawa/list_things", defName="RM_ShadeTent", limit=5).get("things") or [])],
+                    [(th.get("x"), th.get("z")) for th in (call(s, "jawa/list_things", defName="Fire", limit=20).get("things") or [])][:6],
+                    num(call(s, "jawa/cell_temperature", cell="%d,%d" % tuple(c_tent)).get("outdoorTemp")),
+                    [c.get("def") for c in call(s, "jawa/weather_get").get("conditions") or []]))
+            looked(A.advance, s, RECOMPUTE - 3 * (RECOMPUTE // 3))
             # Check colonist offsets, rice, panels, drawn band, and herd
+            tent_before = [(th.get("x"), th.get("z"), th.get("hitPoints")) for th in (
+                call(s, "jawa/list_things", defName="RM_ShadeTent", limit=10).get("things") or [])]
             p_open, p_band, p_tent = adult(s, c_open), adult(s, c_band), adult(s, c_tent)
             # the site, before the mod is judged: the tent stands on its cell and each colonist on its own. The build's
             # reply and the spawn's cell were not read, so a tent that was never built or a colonist spawned off its cell
             # read as the mod's failure ('cold: shade cover failed (open 31.5 band 0.0 tent 31.5)', once in six runs of
             # the camp, DirectSun rehearsal on ArchSmall 2026-12-13)
             tents = [(th.get("x"), th.get("z")) for th in (call(s, "jawa/list_things", defName="RM_ShadeTent", limit=10).get("things") or [])]
-            need(c_tent in tents, "%s: no RM_ShadeTent stands on %s after the build (RM_ShadeTent things at %s): the site, "
-                 "not the mod" % (tag, c_tent, tents))
+            if c_tent not in tents:
+                near = call(s, "jawa/list_things", rect="%d,%d,7,7" % (c_tent[0] - 3, c_tent[1] - 3), limit=40)
+                here = [(th.get("def"), th.get("x"), th.get("z"), th.get("hitPoints")) for th in near.get("things") or []]
+                tent_all = [(th.get("x"), th.get("z")) for th in (call(s, "jawa/list_things", defName="RM_ShadeTent", limit=50).get("things") or [])]
+                raise TentLost("%s: no RM_ShadeTent stands on %s after the build (RM_ShadeTent things at %s, anywhere %s, before the colonists spawned %s; the tent's hit points, fires and "
+                           "air and game conditions by third of the wait %s; map tile %s, biome %s; things within 3 cells %s; wall at %s, tree at %s, the builds' replies %s): the site, not the mod" % (
+                               tag, c_tent, tents, tent_all, tent_before, tent_trace, call(s, "jawa/map_info").get("tile"),
+                               call(s, "jawa/map_info").get("mapBiome"), here, c_wall, c_tree, tent_build))
             stand = {"open": (where(s, p_open), c_open), "band": (where(s, p_band), c_band), "tent": (where(s, p_tent), c_tent)}
             need(all(at == want for at, want in stand.values()), "%s: a colonist does not stand on its cell (stands, cell): %s"
                  % (tag, json.dumps(stand)))
@@ -2561,19 +2665,37 @@ if Suite is not None:
                 fail("%s: mod errors logged: %s" % (tag, errs[:2]))
             return pre_map
 
+        def run_camp_again(tag, band, biome, tries=3, **kw):
+            """run_camp, staged again on the band's next tile when its tent is gone at the read (TentLost): the hottest
+            tile of the upper band lost its tent in three of five rehearsals, cause not found (DirectSun on ArchBig
+            2026-12-14). Every try lost: UNMEASURED."""
+            lost = []
+            for _ in range(tries):
+                try:
+                    return run_camp(tag, band, biome, avoid=tuple(camp_tiles), **kw)
+                except TentLost as e:
+                    lost.append(str(e)[:700])
+            unmeasured("%d tiles lost the tent: %s" % (tries, " || ".join(lost)))
+
+        def run_camp_once(*a, **kw):
+            try:
+                return run_camp(*a, **kw)
+            except TentLost as e:
+                unmeasured(str(e))
+
         first_low = {}
         with t.component("camp_low_and_reload"):
-            first_low["map"] = run_camp("low", E_LOW, "Desert", second_order=False)
+            first_low["map"] = run_camp_once("low", E_LOW, "Desert", second_order=False)
         with t.component("camp_mid_hot"):
-            run_camp("mid_hot", E_MID, "Desert", second_order=False, herd="hot")
+            run_camp_again("mid_hot", E_MID, "Desert", second_order=False, herd="hot")
         with t.component("camp_upper_hot"):
             # a second tile, not the mid one's: under a high sun the massif's band is too short for the camp
-            run_camp("upper_hot", E_UPPER, "Desert", second_order=False, herd="hot", avoid=camp_tiles)
+            run_camp_again("upper_hot", E_UPPER, "Desert", second_order=False, herd="hot")
         with t.component("camp_cold_tile"):
-            run_camp("cold", E_MID, "IceSheet", second_order=False, herd="cold")
+            run_camp_once("cold", E_MID, "IceSheet", second_order=False, herd="cold")
         with t.component("foil_second_build_order"):
             need("map" in first_low, "first run missing")
-            second = run_camp("low_order2", E_LOW, "Desert", second_order=True)
+            second = run_camp_once("low_order2", E_LOW, "Desert", second_order=True)
             if len(second) != len(first_low["map"]):
                 fail("second build order shade map size changed")
 
@@ -2679,12 +2801,18 @@ if Suite is not None:
             mi = map_at(s, E_MID, "TemperateForest")
             looked(A.hold_sky_clear, s, "crowns")
             assert_fixed_sun(s)
+            # a deciduous crown casts a fraction of its shade while leafless (RM_SunHeatMath.CrownOpacity): read in the
+            # quarter whose air leaves the tree its leaves (DirectSun rehearsal 11, ArchBig 2026-12-14: canopy 0.3)
+            at_local_day(s, need_temp=LEAF_TEMP)
             size = min(int(mi.get("sizeX") or MAP_SIZE), int(mi.get("sizeZ") or MAP_SIZE))
         with t.component("crown_disc_moves_down_sun_and_goes_when_felled"):
             cells = ";".join("%d,%d" % (x, z) for x in range(35, size - 30, 25) for z in range(35, size - 30, 25))
             said = []
             out = C.crowns(s, cells, keep_tree=CROWNS_KEEP_TREE, say=lambda *a, **k: said.append(" ".join(map(str, a))))
             t._record("crowns: %s" % said[-3:], said)
+            if out.get("verdict") == "FAIL":      # what the tree and the sun read, beside the failed cells
+                out = dict(out, fails=list(out.get("fails") or [])[:4] + [
+                    "read: " + " | ".join(l for l in said if not l.startswith("clear"))[:700]])
             _row(t, out, "a grown pine's crown disc")
 else:
     suite = None

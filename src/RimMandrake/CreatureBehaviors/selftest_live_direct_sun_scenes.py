@@ -51,7 +51,7 @@ class Fake:
         s.rocks = set(); s.masts = set(); s.awnings = set(); s.trees = set(); s.lamps = set()
         s.sand = set(); s.paved = set(); s.worn = set(); s.goggles = set(); s.drafted = set()
         s.things = {}; s.panels = {}; s.harroks = set(); s.saves = {}; s.ticks = 0
-        s.colonists = set(); s.idle = {}; s.big_trees = set(); s.kinds = {}; s.lamp_on = set()
+        s.colonists = set(); s.idle = {}; s.big_trees = set(); s.kinds = {}; s.lamp_on = set(); s.tent_stuffs = []
         # the clock: test maps were generated at local night in visit 1 (hour 2.6); vanilla's sky glow follows it
         s.clock = 500000; s.hour = 2.6
     def day(s): return 6.0 <= s.hour <= 18.0
@@ -227,10 +227,10 @@ class Fake:
             return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
         if tool == 'jawa/build_batch':
             for d, (x, z, w, h) in rects(kw['ops']):
-                if d == 'RM_ShadeTent': s.tents.add((x, z))
+                if d == 'RM_ShadeTent': s.tents.add((x, z)); s.tent_stuffs.append(kw.get('stuff'))
                 elif d == 'Sandstone': s.rocks.add((x, z))
                 elif d == 'RM_LongShadeMast': s.masts.add((x, z))
-                elif d == 'RM_LureAwning': s.awnings.add((x, z))
+                elif d == 'RM_LureAwning': s.awnings.add((x, z)); s.tent_stuffs.append(kw.get('stuff'))
                 elif d == 'SunLamp': s.lamps.add((x, z))
                 elif d == 'SolarGenerator': s.n += 1; s.panels['G%d' % s.n] = (x, z)
                 else: s.walls.add((x, z))
@@ -751,6 +751,33 @@ def the_dash_herd_is_a_kind_the_sun_heats():
     bad = [(c.name, c.verdict, c.detail) for c in t.components if c.verdict != "PASS"]
     assert not bad and len(t.components) >= 5, "dash on a mild high tile: %s" % str(bad or [c.name for c in t.components])
 
+    class ColdAdaptedMuffalo(MildHighTile):
+        def open_hot(s, pid):                # DirectSun rehearsal 9, ArchBig 2026-12-14: the forest herd was a Muffalo, a
+            return Fake.open_hot(s, pid) and s.kinds.get(pid) != 'Muffalo'    # kind the high sun of that forest tile did not heat
+    t = TestContext(ColdAdaptedMuffalo())
+    with SE._VirtualClock():
+        chain(t)
+    got = {c.name: c.verdict for c in t.components}
+    assert got.get("forest_herd_dashes") == "PASS", "a forest whose sun does not heat a Muffalo read %s: %s" % (
+        got.get("forest_herd_dashes"), [(c.name, str(c.detail)[:160]) for c in t.components if c.name == "forest_herd_dashes"])
+
+    class ForestCentreUnderCanopy(MildHighTile):
+        """A forest map whose centre stands in the trees: an animal in crown shade has no sun to leave (DirectSun
+        rehearsal 10, ArchBig 2026-12-14: 'no dash in the forest under a high sun')."""
+        def call(s, tool, **kw):
+            r = MildHighTile.call(s, tool, **kw)
+            if tool == 'jawa/world_tile_map_generate' and s.biome == 'TemperateForest':
+                s.trees |= {(x, z) for x in range(50, 71) for z in range(50, 71)}
+            if tool == 'jawa/pawn_census' and s.biome == 'TemperateForest':
+                for p in r.get('pawns') or []:
+                    if (s.cell((p['x'], p['z'])).get('shade') or 0) > 0: p['job'] = 'Wander'
+            return r
+    t = TestContext(ForestCentreUnderCanopy())
+    with SE._VirtualClock():
+        chain(t)
+    got = {c.name: c.verdict for c in t.components}
+    assert got.get("forest_herd_dashes") == "PASS", "a forest herd that starts in the crowns read %s: %s" % (got.get("forest_herd_dashes"), [str(c.detail)[:300] for c in t.components if c.name == "forest_herd_dashes"])
+
     class NoKindIsHot(MildHighTile):
         def open_hot(s, pid):
             return False
@@ -798,6 +825,111 @@ def a_hot_camp_takes_the_bands_hottest_tile():
     with SE._VirtualClock():
         got = M.tile_in_band(f, M.E_MID, hottest=True)[0], M.tile_in_band(f, M.E_UPPER, avoid=(40,), hottest=True)[0]
     assert got == (40, 142), "the hottest tiles of the mid and upper bands are 40 and 142, not %s" % (got,)
+
+
+def a_world_with_no_warm_tile_under_a_low_sun_gives_its_warmest():
+    """'no land tile with the sun between (8.0, 20.0) degrees and a yearly air of 8.0 to None C' (DirectSun rehearsal 9,
+    ArchBig 2026-12-14): each game's world is its own, and on ArchBig's and Steve1's the warmest land tile under a low sun
+    reads 1.8 C and 0.2 C (tile export, 0 of 4376 tiles at 8 C or more), so the crop and camp scenes read UNMEASURED
+    before any reading. A tile that grows crops is preferred; with none, the band's warmest land tile is taken, and the
+    scene's own crop reading says whether a crop grows on it."""
+    cold_csv = os.path.join(tempfile.mkdtemp(prefix="ds_cold_tiles_"), "tiles.csv")
+    temp = {i: -10.0 for i in range(180)}
+    temp[15] = 1.8                                  # E 15: inside the low band, the warmest of a cold world
+    with open(cold_csv, "w") as f:
+        f.write("tile,lat,long,biome,temperature\n")
+        for i in range(180):
+            f.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, temp[i]))
+    class ColdWorld(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/world_tile_export': return {'success': True, 'path': cold_csv}
+            return Fake.call(s, tool, **kw)
+    f = ColdWorld()
+    with SE._VirtualClock():
+        got = M.tile_in_band(f, M.E_LOW, min_air=M.GROW_AIR)[0]
+    assert got == 15, "no tile reaches 8 C under the low sun: the band's warmest (15) is taken, not %s" % (got,)
+    temp[13] = 9.0                                  # E 13: a tile that grows crops stands in the band too
+    with open(cold_csv, "w") as g:
+        g.write("tile,lat,long,biome,temperature\n")
+        for i in range(180):
+            g.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, temp[i]))
+    with SE._VirtualClock():
+        got = M.tile_in_band(ColdWorld(), M.E_LOW, min_air=M.GROW_AIR)[0]
+    assert got == 13, "a tile at 9 C under the low sun is taken before the 1.8 C one, not %s" % (got,)
+
+
+def a_forest_square_is_found_with_the_trees_around_it_cleared():
+    """'no open, unshaded square found on the map' (DirectSun rehearsal 9, ArchBig 2026-12-14, the forest map of the sand
+    glare scene): find_site cleared the plants of the probed square only, and a forest's trees just outside it shade its
+    edge. The trees within a crown's reach of the square go with it."""
+    import live_direct_sun_angle as A
+    f = Fake()
+    f.biome = 'TemperateForest'
+    for cx in (40, 65):
+        for cz in (40, 65):
+            for z in range(cz - A.HALF, cz + A.HALF + 1):
+                f.trees.add((cx - A.HALF - 1, z))      # a belt of trees one cell outside the square: its trunk's down-sun cell lies in it
+    with SE._VirtualClock():
+        got = A.find_site(f, (120, 120))
+    assert got in {(40, 40), (40, 65), (65, 40), (65, 65)}, "a forest square read %s" % (got,)
+
+
+def a_camp_tent_is_made_of_cloth_not_steel():
+    """The camp's shade tent was built with the wall's stuff, Steel, though a tent is made of fabric or leather
+    (RM_ShadeTent stuffCategories): a steel tent is no tent of the game's, and on the hottest tile of ArchBig's high band
+    it stood after its build and was rubble within 1,400 ticks (DirectSun diagnostic rehearsals 2026-12-14, upper_hot)."""
+    f = Fake()
+    t = TestContext(f)
+    with SE._VirtualClock():
+        dict(M.suite.chains)["scene_whole_mountain_camp"](t)
+    assert f.tent_stuffs and all(x in ("Cloth", "Hyperweave", "Leather_Plain") for x in f.tent_stuffs), \
+        "the camp's tents were built of %s" % (sorted(set(map(str, f.tent_stuffs))),)
+
+
+def the_lee_scenes_awning_is_made_of_cloth_not_steel():
+    """The lee scene built its 3 x 3 awning with the walls' stuff, Steel, and read it unshaded on one tile of ArchBig
+    (tile 99572, E 35.0: all nine cells 'shade 0.0' after 'placed 4', DirectSun rehearsals 2026-12-14, 3 of 4 full
+    runs). RM_LureAwning is made of fabric or leather like the tent."""
+    f = Fake()
+    t = TestContext(f)
+    with SE._VirtualClock():
+        dict(M.suite.chains)["scene_lee_of_solids"](t)
+    assert f.tent_stuffs and all(x in ("Cloth", "Hyperweave", "Leather_Plain") for x in f.tent_stuffs), \
+        "the lee scene's awnings were built of %s" % (sorted(set(map(str, f.tent_stuffs))),)
+
+
+def a_camp_whose_tent_is_lost_is_staged_again_on_another_tile():
+    """The hottest tile of the upper band lost its shade tent within 1,400 ticks of the build, in three of five rehearsals
+    (tile 65193, HP 80, 45, then rubble; 'no RM_ShadeTent stands on (44, 56)', DirectSun rehearsals on ArchBig
+    2026-12-14; the cause was not found: the same tent stood 3,200 ticks at 40 C on another map). A camp whose tent is
+    gone is staged again on the band's next tile; when every try loses it, it reads UNMEASURED, the site's."""
+    class LosesTentOnItsThirdTile(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/build_batch' and 'RM_ShadeTent' in str(kw.get('ops')):
+                if s.tile not in s.tent_tiles: s.tent_tiles.append(s.tile)
+            if tool == 'jawa/list_things' and kw.get('defName') == 'RM_ShadeTent' and s.tile in s.tent_tiles[2:3]:
+                return {'success': True, 'things': []}
+            return Fake.call(s, tool, **kw)
+    LosesTentOnItsThirdTile.tent_tiles = []
+    f = LosesTentOnItsThirdTile(); f.tent_tiles = []
+    t = TestContext(f)
+    with SE._VirtualClock():
+        dict(M.suite.chains)["scene_whole_mountain_camp"](t)
+    got = {c.name: c.verdict for c in t.components}
+    assert got.get("camp_upper_hot") == "PASS", "a camp that lost its tent on the first tile read %s: %s" % (
+        got.get("camp_upper_hot"), [str(c.detail)[:200] for c in t.components if c.name == "camp_upper_hot"])
+
+    class LosesEveryTent(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/list_things' and kw.get('defName') == 'RM_ShadeTent' and s.tile is not None and s.biome == 'Desert' \
+                    and s.elev() > 30:
+                return {'success': True, 'things': []}
+            return Fake.call(s, tool, **kw)
+    t = TestContext(LosesEveryTent())
+    with SE._VirtualClock():
+        dict(M.suite.chains)["scene_whole_mountain_camp"](t)
+    got = {c.name: c.verdict for c in t.components}
+    assert got.get("camp_upper_hot") == "UNMEASURED", "a camp that lost every tent read %s" % (got.get("camp_upper_hot"),)
 
 
 def a_camp_with_no_tent_or_a_strayed_colonist_is_a_site_fault():
@@ -1037,6 +1169,10 @@ def a_wait_for_the_shade_grid_covers_a_whole_rebuild():
     whole = int(interval.group(1)) + int(slices.group(1))
     assert M.RECOMPUTE >= whole, "the scenes wait %d ticks for a rebuild that takes up to %d" % (M.RECOMPUTE, whole)
     assert M.RECOMPUTE <= whole + 60, "the wait %d is far past a whole rebuild (%d): a second rebuild would start in it" % (M.RECOMPUTE, whole)
+    import live_tree_crowns as C
+    # a tree planted within 63 ticks after a rebuild's start is shown by the next one, which swaps 2064 ticks on
+    assert C.RECOMPUTE_WAIT >= whole, "the crown scene waits %d ticks after planting for a rebuild that takes up to %d" % (
+        C.RECOMPUTE_WAIT, whole)
 
 
 def a_dark_season_tile_is_read_in_its_lit_season():
@@ -1064,6 +1200,53 @@ def a_dark_season_tile_is_read_in_its_lit_season():
             dict(M.suite.chains)[name](t)
         bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
         assert not bad, "%s: %s" % (name, bad[:2])
+
+
+def a_cold_season_tile_is_read_in_its_warm_season():
+    """A tile's yearly air is its mean: tile 82109 reads 8.1 C in the world tile export and -0.13 C on its map in its cold
+    quarter ('Growth rate: 0% (out of temperature growth range)', DirectSun rehearsal 10, ArchBig 2026-12-14), so the
+    open crop rested and the settings scene's light part could not be read. at_local_day moves to the quarter in which a
+    crop grows, as it moves to the lit one."""
+    import re as _re
+    class ColdSeason(Fake):
+        def warm(s): return 15 <= (s.clock // 60000) % 60 < 45
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/cell_temperature':
+                r = dict(r, outdoorTemp=20.0 if s.warm() else -0.13)
+            if tool == 'jawa/inspect_string' and not s.warm():
+                for th in r.get('things') or []:
+                    th['inspect'] = [_re.sub(r'Growth rate: \d+%', 'Growth rate: 0% (out of temperature growth range)', ln)
+                                     for ln in th.get('inspect') or []]
+            return r
+    for name in ("scene_crops_in_shade", "scene_whole_mountain_camp"):
+        t = TestContext(ColdSeason())
+        with SE._VirtualClock():
+            dict(M.suite.chains)[name](t)
+        bad = [(c.name, c.verdict, str(c.detail)[:160]) for c in t.components if c.verdict != "PASS"]
+        assert not bad, "%s in a cold season: %s" % (name, bad[:2])
+
+
+def a_crown_is_read_in_the_season_it_has_leaves():
+    """A deciduous crown casts a fraction of its shade while the tree is leafless (RM_SunHeatMath.CrownOpacity,
+    Plant.LeaflessNow: the air below the species' threshold): 'canopy 0.3' on both disc cells of a grown pine, planted
+    in a cold quarter (DirectSun rehearsal 11, ArchBig 2026-12-14). The crown scene reads in the quarter whose air
+    leaves a tree its leaves."""
+    class LeaflessWinter(Fake):
+        def warm(s): return 15 <= (s.clock // 60000) % 60 < 45
+        def call(s, tool, **kw):
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/cell_temperature':
+                r = dict(r, outdoorTemp=20.0 if s.warm() else 2.0)       # cold enough to drop the leaves, warm enough to grow
+            if tool == 'jawa/shadegrid_read' and not s.warm():
+                for row in r.get('cells') or []:
+                    if row.get('canopy'): row['canopy'] = 0.3
+            return r
+    t = TestContext(LeaflessWinter())
+    with SE._VirtualClock():
+        dict(M.suite.chains)["scene_crown_disc_and_felling"](t)
+    bad = [(c.name, c.verdict, str(c.detail)[:200]) for c in t.components if c.verdict != "PASS"]
+    assert not bad and t.components, "crown disc in a leafless season: %s" % (bad[:2],)
 
 
 def crop_scenes_take_a_tile_where_crops_grow():
@@ -1469,6 +1652,11 @@ def main():
                   camp_shade_stands_within_the_herds_reach,
                   the_dash_herd_is_a_kind_the_sun_heats,
                   a_hot_camp_takes_the_bands_hottest_tile,
+                  a_world_with_no_warm_tile_under_a_low_sun_gives_its_warmest,
+                  a_forest_square_is_found_with_the_trees_around_it_cleared,
+                  a_camp_tent_is_made_of_cloth_not_steel,
+                  the_lee_scenes_awning_is_made_of_cloth_not_steel,
+                  a_camp_whose_tent_is_lost_is_staged_again_on_another_tile,
                   a_camp_with_no_tent_or_a_strayed_colonist_is_a_site_fault,
                   glow_is_compared_where_no_lamp_shines,
                   reading_at_noon_keeps_the_season, a_part_that_cannot_be_read_is_not_a_part_gone,
@@ -1481,6 +1669,8 @@ def main():
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,
                   camp_open_colonist_stands_in_open_sun, camp_open_cell_stays_on_the_arena_soil,
+                  a_cold_season_tile_is_read_in_its_warm_season,
+                  a_crown_is_read_in_the_season_it_has_leaves,
                   crops_are_read_at_local_noon):
         try:
             check()

@@ -41,7 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path[:0] = [os.path.join(ROOT, "src", "RimMandrake", "Utils")]
 
 HALF = 20          # the cleared square is (2 HALF + 1) cells wide
-RECOMPUTE_WAIT = 2001  # planting asks for no recompute; the grid rebuilds every 2000 ticks
+RECOMPUTE_WAIT = 2000 + 64 + 6  # planting asks for no recompute; the grid rebuilds every 2000 ticks and swaps 64 slices on
 # A felled shade tree asks for a recompute that starts once 30 ticks have passed since the last one
 # (RM_MapComponent_ShadeGrid.PlantRecomputeMinTicks) and then spreads over 64 one-tick slices
 # (RM_ShadeSweepKernel.DefaultSlices), so the shade is gone within 30 + 64 = 94 ticks: under 2 s at speed 1, which is
@@ -127,6 +127,10 @@ def crowns(s, cells, tree="Plant_TreeSnagroot", drawn=3.0, rf=0.8, hf=0.5, keep_
     if mirror and (cells.get(mirror) or {}).get("canopy"):
         fails.append("up-sun cell %s is shaded by the crown: %s" % (mirror, cells.get(mirror)))
     say("before felling: %d of %d disc cells wrong" % (len(fails), len(inside[:150])), flush=True)
+    if fails:    # where the crown's shade does lie: the cells round the tree that read canopy (a disc read in the wrong place)
+        _, near = read(s, [(x, z) for x in range(cx - 6, cx + 7) for z in range(cz - 6, cz + 7)])
+        say("tree at (%d,%d); canopy cells: %s" % (cx, cz, sorted(c for c, row in near.items() if (row or {}).get("canopy"))[:24]),
+            flush=True)
     if keep_tree:
         say("PLANTED: the tree is not felled (--keep-tree)", flush=True)
     else:
