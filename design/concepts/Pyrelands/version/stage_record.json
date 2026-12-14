@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.3.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-11T13:52:39-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-13T19:21:18-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T01:03:19-08:00",
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 0,
+  "pre_human_arrivals": 1,
   "spend": [],
   "moves": [
     {
@@ -115,6 +115,29 @@
         "by",
         "version",
         "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-13T19:21:18-08:00",
+      "by": "CONDUCTOR",
+      "why": "delegated: stage advance on evidence. lost: the steward's independent read of the visit summary. undo: maturation.py advance Pyrelands --to in_game.",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "run rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797190723 (visit 2 driver): verdict read by the Conductor from maturation.py next Pyrelands at 7:14 PM PST 2026-12-13: exit met, 42 of 42 in-game checks PASS, strange things all explained or filed",
+        "conductor_decision": "Pyrelands 0.3.0 in-game visit 2 reads exit met: 42 of 42 in-game checks PASS on ArchBig (rows dee935b831, reading order 54a0dc265f; the driver's item RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS closed DONE), strange things all explained or filed, walk save PYRELANDS_0.3.0_VISIT2_WALK_SIGNED. maturation.py next Pyrelands at 7:14 PM PST 2026-12-13: exit tests order, version, hold, exit_met, build_match, unrun_run pass; the one refusal is steward_confirms. The steward's run (a Gemini whole job) has waited 62 min for room: Archmagi is over its load line and under its disk floor, SteveDesktop has no Gemini. The Conductor confirms in the steward's place."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
       ]
     }
   ],

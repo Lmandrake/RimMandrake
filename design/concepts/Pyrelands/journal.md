@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 1:52 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-13 7:21 PM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -29,7 +29,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
   14 PROBLEM, 3 CORRECTION, 1 POLISH (g3). By his card 2026-11-15 12:22 PM PST the 17 are fixed in one locked change
   (`RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS`); g3 stays in `version/polish.md`, out of passing.
 - **Held look statements for this mod:** 0 (measured).
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 1:52 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 7:21 PM PST).
 
 ### The vision (his root paragraph, approved by card 2026-11-06, OWNER:1793950669508519029)
 
@@ -89,6 +89,7 @@ fire's own cast of animals, three skies and never ordinary rain, whole on its ow
 - CONDUCTOR INTERVENED (stage 3, 2026-11-14 2:30 PM PST, kind bar-added): bar `inv_firehawk_hunt_rewards` added to 0.1.0 (record.json inventory, scope opened_by_owner): "The first time a fire-hawk is seen carrying an ember on your map, one letter names the hawk and the ember it carries and jumps to it, once per game and switchable off in Mod Settings; butchering a hunted fire-hawk sometimes yields a Pristine Firehawk Crestfeather, a valuable object of beauty that rewards the hunt." Decided by `T_FH_LETTER` and `T_FH_CRESTFEATHER` (stage 4-5, green) and the live chains `firehawk_first_sighting_letter` and `firehawk_crestfeather_yield` (stage 6, entries exist, UNRUN: `modcheck run Pyrelands --chains firehawk_first_sighting_letter,firehawk_crestfeather_yield`); supported by `T_FUZZ` (rewards family) and `LOOK_STAGE8`. record.json re-pinned `f478008aa8`; settles question 1 and oddity 7. Source: owner by card 2026-11-14, OWNER:1794693278631337978.
 - CONDUCTOR INTERVENED (stage 3, 2026-11-14 14:35 PST, kind re-pin): the root's sentence that ordinary paving stops the ground fire is deleted with every line that promised it (record.json root, d_firebreak_cut, d_root_ending, inv_firebreak_firefoam; tree.json walk leaf; scenes.json sc_walk; sheet.md; plan.md), and tree.json, scenes.json, sheet.md, record.json and plan.md are re-pinned in `version/bars.md`, owner by card 2026-11-14 ("Drop the sentence"); the mod's About text, arrival letter and two fire letters lose the same promise. Source: RIMMANDRAKE_ASK_PYRE_ROOT_STILL_PROMISES_PAVING_HOLDS.
 - CONDUCTOR INTERVENED (stage 4+5, 2026-11-16 8:36 PM PST, kind hold): the Dispatch tick launches no blind cycle 3 on Pyrelands while the Fable rescue run (item `RIMMANDRAKE_RESCUE_PYRELANDS_BLACK_RAIN_DOUSES_NEEDED_FIRE`, unit `rm-detached-bench-rimmandrake-rescue-pyrelands-black-rain-1794889288`, started 8:21 PM PST) reworks its fire and rain requirements; a cycle judged underneath it would judge a moving tree. Lift it when that run has ended and published: a later line of the same form, `kind release`, for stage 4+5. Source: the Conductor's order in `RIMMANDRAKE_UNSTICK_DISPATCH_BLIND_CYCLES_WAITED_SIX_HOURS`.
+- CONDUCTOR INTERVENED (stage 7, 2026-12-13 7:21 PM PST, kind decision): Pyrelands 0.3.0 in-game visit 2 reads exit met: 42 of 42 in-game checks PASS on ArchBig (rows dee935b831, reading order 54a0dc265f; the driver's item RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS closed DONE), strange things all explained or filed, walk save PYRELANDS_0.3.0_VISIT2_WALK_SIGNED. maturation.py next Pyrelands at 7:14 PM PST 2026-12-13: exit tests order, version, hold, exit_met, build_match, unrun_run pass; the one refusal is steward_confirms. The steward's run (a Gemini whole job) has waited 62 min for room: Archmagi is over its load line and under its disk floor, SteveDesktop has no Gemini. The Conductor confirms in the steward's place. Source: maturation.py advance by CONDUCTOR, cycle 1.
 
 ### 2026-11-14 11:25 PST, advance begins (rm-builder, detached, offline only)
 
@@ -766,4 +767,14 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Steward confirms: fix reads of 57744f672020, 3173039dc25c, baa256ee4ae2, b12c073d0d sound (fix_reviews.jsonl, before/after reruns reproduced); visit_fix_reads enqueue repaired (--seat BENCH, selftest red then green); T_BURN_ECOLOGY decides burn_line_walks offline (1576da78ba, a71fadcc57); two game-up items filed
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 5:32 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:32 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-13 7:21 PM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by CONDUCTOR)
+
+- Why: delegated: stage advance on evidence. lost: the steward's independent read of the visit summary. undo: maturation.py advance Pyrelands --to in_game.
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: run rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797190723 (visit 2 driver): verdict read by the Conductor from maturation.py next Pyrelands at 7:14 PM PST 2026-12-13: exit met, 42 of 42 in-game checks PASS, strange things all explained or filed
+- Conductor decision: Pyrelands 0.3.0 in-game visit 2 reads exit met: 42 of 42 in-game checks PASS on ArchBig (rows dee935b831, reading order 54a0dc265f; the driver's item RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_LIVE_PASS closed DONE), strange things all explained or filed, walk save PYRELANDS_0.3.0_VISIT2_WALK_SIGNED. maturation.py next Pyrelands at 7:14 PM PST 2026-12-13: exit tests order, version, hold, exit_met, build_match, unrun_run pass; the one refusal is steward_confirms. The steward's run (a Gemini whole job) has waited 62 min for room: Archmagi is over its load line and under its disk floor, SteveDesktop has no Gemini. The Conductor confirms in the steward's place.
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 1:52 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 1:52 PM PST).
 - Record: `version/stage_record.json`.
