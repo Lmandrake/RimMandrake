@@ -48,7 +48,7 @@ BENCH is your seat's alias; pass `--seat CONDUCTOR`.
 
 ## Cards
 Read a card when its work starts, from `src/RimMandrake/rimflow/roles/conductor_cards/`:
-- `troubleshooter.md`: ON. Read it first.
+- `troubleshooter.md`: off. Read it when the user switches the role on.
 - `walk.md`: a walk, showing or early look.
 - `art_review.md`: the user judges pictures.
 - `design_talk.md`: a design talk.
