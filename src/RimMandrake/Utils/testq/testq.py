@@ -132,20 +132,37 @@ EX_BUSY = 75
 ARCHMAGI = "archmagi"
 STEVE = "stevedesktop"
 # Steve2, SteveDesktop's second game (RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_HE_SAYS_IT_HOLDS_TWO; page
-# design/specs/2026-11-23-steve-two-games-lane/boundary.md). Its own install, runner clone and worker home; the same
-# machine, so the machine's pause (paused.json) and fault windows are its too. Driven only while QHOME/steve2.on exists
-# and QHOME/steve2.stop does not.
+# design/specs/2026-11-23-steve-two-games-lane/boundary.md), and Steve3, its third
+# (RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE). Each has its own install, runner clone and worker home; the same
+# machine, so the machine's pause (paused.json) and fault windows are its too. Driven only while QHOME/<name>.on exists
+# and QHOME/<name>.stop does not (steve2.on, steve3.on).
 STEVE2 = "stevedesktop.b"
-STEVE_HOSTS = (STEVE, STEVE2)
+STEVE3 = "stevedesktop.c"
 REMOTE_RUNNER_B = os.environ.get("TESTQ_REMOTE_RUNNER_B", "~/rm/runner_b")
 STEVE1_HOME = "/mnt/d/RimTest/testq"          # Steve1's worker home on SteveDesktop: its companion inbox is the stager's
 STEVE2_HOME = os.environ.get("TESTQ_STEVE2_HOME", "/mnt/d/RimTest/testq.b")
-STEVE2_SAVES = "/mnt/d/ClaudeWork/rimmandrake/instances/b/Saves"     # Steve2's data folder (game_instance.py env b)
-# fails closed: a game_instance.py that cannot name game b runs no worker at all (`&&`), never Steve1's by default
-STEVE2_PREFIX = os.environ.get("TESTQ_STEVE2_PREFIX") or (
-    '_e=$(python3 src/RimMandrake/Utils/game_instance.py env b) && eval "$_e" && '
-    'export TESTQ_HOME=%s TESTQ_WORKER_HOST=%s TESTQ_COMPANION_INBOX=%s/companion && ' % (STEVE2_HOME, STEVE2,
-                                                                                         STEVE1_HOME))
+INSTANCES_WSL = "/mnt/d/ClaudeWork/rimmandrake/instances"     # SteveDesktop's game_instance root (RM_INSTANCES_ROOT)
+STEVE2_SAVES = INSTANCES_WSL + "/b/Saves"     # Steve2's data folder (game_instance.py env b)
+
+
+def _prefix(letter, home, host):
+    """The env a worker of a named game runs under. Fails closed: a game_instance.py that cannot name the game runs no
+    worker at all (`&&`), never Steve1's by default."""
+    return ('_e=$(python3 src/RimMandrake/Utils/game_instance.py env %s) && eval "$_e" && '
+            'export TESTQ_HOME=%s TESTQ_WORKER_HOST=%s TESTQ_COMPANION_INBOX=%s/companion && ' % (letter, home, host,
+                                                                                                 STEVE1_HOME))
+
+
+STEVE2_PREFIX = os.environ.get("TESTQ_STEVE2_PREFIX") or _prefix("b", STEVE2_HOME, STEVE2)
+# SteveDesktop's games after Steve1: host key -> its name, letter, runner clone, worker home and env prefix. The one table:
+# every per-game loop of the lane (the tick, the reading, the idle stop, the companion copy) reads it.
+EXTRA_GAMES = {
+    STEVE2: {"name": "Steve2", "letter": "b", "runner": REMOTE_RUNNER_B, "home": STEVE2_HOME, "prefix": STEVE2_PREFIX},
+    STEVE3: {"name": "Steve3", "letter": "c", "runner": os.environ.get("TESTQ_REMOTE_RUNNER_C", "~/rm/runner_c"),
+             "home": os.environ.get("TESTQ_STEVE3_HOME", "/mnt/d/RimTest/testq.c")},
+}
+EXTRA_GAMES[STEVE3]["prefix"] = os.environ.get("TESTQ_STEVE3_PREFIX") or _prefix("c", EXTRA_GAMES[STEVE3]["home"], STEVE3)
+STEVE_HOSTS = (STEVE,) + tuple(EXTRA_GAMES)
 
 
 def on_steve(host):
@@ -154,15 +171,40 @@ def on_steve(host):
 
 
 def steve2_on():
-    """Steve2 is driven while QHOME/steve2.on exists and steve2.stop does not. On RimWorld 1.7 the two Steve games share
+    """Steve2 is driven while QHOME/steve2.on exists and steve2.stop does not. On RimWorld 1.7 the Steve games share
     the Windows user's Logs folder; log_route.py gives each its own Player.log
     (design/specs/2026-12-04-one-log-per-game/boundary.md)."""
-    return os.path.exists(q("steve2.on")) and not os.path.exists(q("steve2.stop"))
+    return game_on(STEVE2)
+
+
+def game_on(host):
+    """Steve1 is always driven; another Steve game while QHOME/<name>.on exists and <name>.stop does not. Steve2 goes
+    through steve2_on() (selftests replace that function)."""
+    if host == STEVE2:
+        return _switch_on(STEVE2)
+    return host == STEVE or (host in EXTRA_GAMES and _switch_on(host))
+
+
+def _switch_on(host):
+    n = EXTRA_GAMES[host]["name"].lower()
+    return os.path.exists(q(n + ".on")) and not os.path.exists(q(n + ".stop"))
+
+
+def extra_on():
+    """SteveDesktop's games after Steve1 that are switched on (Steve2 by steve2_on(), which selftests replace)."""
+    return [h for h in EXTRA_GAMES if (steve2_on() if h == STEVE2 else game_on(h))]
+
+
+def game_runner(host):
+    """-> (runner clone, env prefix) of HOST's game on SteveDesktop: Steve1's runner and no prefix, else its table row."""
+    g = EXTRA_GAMES.get(host)
+    return (g["runner"], g["prefix"]) if g else (REMOTE_RUNNER, "")
 
 
 def steve_lanes():
-    """The Steve games that may take a job now: Steve1, and Steve2 while it is switched on and not paused by itself."""
-    return [h for h in [STEVE] + ([STEVE2] if steve2_on() and not paused(STEVE2) else []) if not LS.stopped(sys.modules[__name__], h)]
+    """The Steve games that may take a job now: Steve1, and each other game while it is switched on and not paused by
+    itself."""
+    return [h for h in [STEVE] + [h for h in extra_on() if not paused(h)] if not LS.stopped(sys.modules[__name__], h)]
 
 
 class SshDown(Exception):
@@ -389,7 +431,7 @@ def job_of(rec):
 
 def remote_cmd(args, host=STEVE):
     """The shell line that runs `worker.py ARGS` for HOST's game on SteveDesktop (Steve2: its own clone, home and game)."""
-    runner, pre = (REMOTE_RUNNER_B, STEVE2_PREFIX) if host == STEVE2 else (REMOTE_RUNNER, "")
+    runner, pre = game_runner(host)
     return "cd %s && %spython3 infrastructure/stevedesktop/worker.py %s" % (
         runner, pre, " ".join(shlex.quote(a) for a in args))
 
@@ -439,8 +481,8 @@ def host_of(rec):
 def worker_for(host):
     if host == ARCHMAGI:
         return archmagi_worker
-    if host == STEVE2:
-        return lambda args, stdin=None, timeout=180: remote(args, stdin=stdin, timeout=timeout, host=STEVE2)
+    if host in EXTRA_GAMES:
+        return lambda args, stdin=None, timeout=180: remote(args, stdin=stdin, timeout=timeout, host=host)
     return remote
 
 
@@ -861,14 +903,14 @@ def cmd_tick(_a):
                 for rec in steve_running():
                     reconcile(rec)
                 drain_outbox(remote(["outbox"])[1].get("outbox") or [])
-                if steve2_on():
-                    drain_outbox(remote(["outbox"], host=STEVE2)[1].get("outbox") or [], host=STEVE2)
+                for h in extra_on():
+                    drain_outbox(remote(["outbox"], host=h)[1].get("outbox") or [], host=h)
                 # after reconcile (a visit job that just finished is done, not "running": 07:28Z 2026-11-23 the feed
                 # read it busy and the fill loop queued filler), before admission (this tick admits what it queues)
                 visit_feed_step()
                 admit(remote(["status"])[1])
-                if steve2_on():
-                    admit(remote(["status"], host=STEVE2)[1], host=STEVE2)
+                for h in extra_on():
+                    admit(remote(["status"], host=h)[1], host=h)
                 games_reading()
                 import idle_stop    # a game no job used for 30 min is stopped, for the memory (owner, 2026-11-25)
                 idle_stop.step(sys.modules[__name__])
@@ -883,12 +925,12 @@ def cmd_tick(_a):
     return 0
 
 
-GAME_NAMES = {STEVE: "Steve1", STEVE2: "Steve2"}
+GAME_NAMES = dict([(STEVE, "Steve1")] + [(h, g["name"]) for h, g in EXTRA_GAMES.items()])
 
 
 def games_reading():
     """The ops reading of SteveDesktop's two games (design/specs/2026-11-23-steve-two-games-lane/boundary.md): every tick
-    that reached the machine rewrites steve_games.json; only a tick in which both games run a job rewrites
+    that reached the machine rewrites steve_games.json; only a tick in which every switched-on game (two or more) runs a job rewrites
     steve_both_busy.json, so that file's age is the time since both were last busy together. Every tick that reached the
     machine with no free Steve game beside a ready pending job rewrites steve_no_free_game_beside_work.json, so that
     file's age is the time a game that may take a job has sat idle while one waits (or the tick has not reached the
@@ -901,7 +943,7 @@ def games_reading():
             if run:
                 games[GAME_NAMES[host]] = {"state": "busy", "job": run[0]["job"]["id"], "mod": run[0]["job"].get("mod"),
                                            "sent": run[0].get("sent")}
-            elif host == STEVE2 and not steve2_on():
+            elif host != STEVE and host not in extra_on():
                 games[GAME_NAMES[host]] = {"state": "off"}
             elif paused() or paused(host):
                 games[GAME_NAMES[host]] = {"state": "paused"}
@@ -909,14 +951,17 @@ def games_reading():
                 games[GAME_NAMES[host]] = {"state": "held", "why": wh["reason"], "since": wh.get("since")}
             else:
                 games[GAME_NAMES[host]] = {"state": "idle"}
-        both = all(g["state"] == "busy" for g in games.values())
+        # every switched-on Steve game runs a job, and at least two do (Steve1 alone beside games switched off is not)
+        on = [g for g in games.values() if g["state"] != "off"]
+        both = len(on) >= 2 and all(g["state"] == "busy" for g in on)
         now = time.time()
         waiting = [j["id"] for j in map(job_of, records("pending")) if ready(j, now)]
         free = [GAME_NAMES[h] for h in steve_lanes() if games[GAME_NAMES[h]]["state"] == "idle"] if waiting else []
         S.dump({"at": S.utcnow(), "both_busy": both, "games": games, "waiting": len(waiting), "free_beside_work": free},
                q("steve_games.json"))
         if both:
-            S.dump({"at": S.utcnow(), "jobs": {n: g["job"] for n, g in games.items()}}, q("steve_both_busy.json"))
+            S.dump({"at": S.utcnow(), "jobs": {n: g["job"] for n, g in games.items() if g["state"] == "busy"}},
+                   q("steve_both_busy.json"))
         if not free:
             S.dump({"at": S.utcnow(), "waiting": len(waiting), "games": {n: g["state"] for n, g in games.items()}},
                    q("steve_no_free_game_beside_work.json"))
@@ -955,10 +1000,13 @@ def def_settings_digest():
 
 
 def site_stage_argv():
-    """The copy the tick runs: Steve1's Saves and Config (ArchBig's def-shaping mod settings), and Steve2's too while
-    Steve2 is switched on."""
+    """The copy the tick runs: Steve1's Saves and Config (ArchBig's def-shaping mod settings), and each other Steve
+    game's Saves while that game is switched on."""
+    also = []
+    for h in extra_on():
+        also += ["--also-saves", "%s/%s/Saves" % (INSTANCES_WSL, EXTRA_GAMES[h]["letter"])]
     return [sys.executable, os.path.join(REPO, "infrastructure", "stevedesktop", "sync_test_mods.py"), "--sites",
-            "--apply"] + (["--also-saves", STEVE2_SAVES] if steve2_on() else [])
+            "--apply"] + also
 
 
 def _refresh_host_facts():
@@ -1005,7 +1053,8 @@ def site_stage_step(now=None, run=None, refresh=None):
     reg = os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck", "test_site_saves.json")
     try:
         with open(reg, "rb") as f:
-            want = hashlib.sha256(f.read()).hexdigest() + ("+steve2" if steve2_on() else "")    # switching on copies
+            want = hashlib.sha256(f.read()).hexdigest() + "".join(
+                "+" + EXTRA_GAMES[h]["name"].lower() for h in extra_on())    # switching a game on copies
     except OSError as e:
         return {"state": "unmeasured", "why": "%s unreadable: %s" % (reg, e)}
     want += "+def:%s" % def_settings_digest()     # a new Cherry Picker removal list on ArchBig copies again
@@ -2769,7 +2818,9 @@ def cmd_list(a):
         print("PAUSED since %s by %s %s/%s: %s  (testq.py resume --reason R)" % (pz.get("since"), pz.get("job"),
                                                                               pz.get("outcome"), pz.get("cause"),
                                                                               pz.get("reason")))
-    waits = dict(read_json(q(ADMISSION_WAITS)) or {}, **(read_json(lane_file(STEVE2, ADMISSION_WAITS)) or {}))
+    waits = dict(read_json(q(ADMISSION_WAITS)) or {})
+    for h in EXTRA_GAMES:
+        waits.update(read_json(lane_file(h, ADMISSION_WAITS)) or {})
     for st in ([a.state] if a.state else STATES):
         for rec in records(st):
             job, res = job_of(rec), rec.get("result") or {}
@@ -3067,7 +3118,7 @@ def main(argv=None):
                    help="also stop the job when the tick sent it after you saw it pending")
     s = sub.add_parser("resume")
     s.add_argument("--reason", required=True)
-    s.add_argument("--lane", choices=(STEVE, STEVE2, ARCHMAGI), default=STEVE)
+    s.add_argument("--lane", choices=STEVE_HOSTS + (ARCHMAGI,), default=STEVE)
     s = sub.add_parser("sweep")
     s.add_argument("mod")
     s.add_argument("--by", default="BENCH", help="the requesting seat (default BENCH; FOUNDRY owns FlowWorks since the v3 cutover)")

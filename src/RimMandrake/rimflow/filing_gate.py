@@ -100,7 +100,7 @@ _ACT = re.compile(r"\b(fl(y|ies|ying|ight|yer|yers)|art (that )?he kept|kept art
                   r"buy|publish|publication|public|factions?|loos(e|er|en|ening)|relax(es|ing)?|weaken|lower(ing)? (a|the) bar)\b",
                   re.I)
 # "game work" is a mod's work under the owner's game work pause (list_dispatch.json), not a machine to wait for
-_GAMES = r"(?:game(?!\s+work\b)|games|archbig|archsmall|steve1|steve2)"
+_GAMES = r"(?:game(?!\s+work\b)|games|archbig|archsmall|steve1|steve2|steve3)"
 _HELD_GAME = re.compile(r"\bno (free|idle) %s\b|\b%s\b[^.;]{0,60}?\b(held|busy|taken|in use)\b"
                         r"|\b(held|busy|taken)\b[^.;]{0,20}?\b%s\b" % (_GAMES, _GAMES, _GAMES), re.I)
 _WORKAROUND = re.compile(r"\bwork(ed|ing)?[ -]?around\b|\bworkaround\b", re.I)

@@ -72,7 +72,7 @@ class Simulation:
             ARCH: Machine("system", 14, slots=self.cfg["max_live"], gemini=False, codex=True),
             STEVE: Machine("system", 18, slots=self.cfg["hosts"][STEVE]["max_live"]),
         }
-        self.games = {"ArchBig": ARCH, "ArchSmall": ARCH, "Steve1": STEVE, "Steve2": STEVE}
+        self.games = {"ArchBig": ARCH, "ArchSmall": ARCH, "Steve1": STEVE, "Steve2": STEVE, "Steve3": STEVE}
         self.pools = {
             name: Pool(75, 100, epoch + (3600 if name == "codex" else 2 * DAY), epoch + HOURS5)
             for name in ("system", "lukas", "steven", "codex")

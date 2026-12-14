@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """game_names.py - the one map from a game's internal key to the name people and agents read and type.
 
-The owner named the four games (card, 2026-11-22): ArchBig, ArchSmall, Steve1, Steve2. The internal keys do not change:
+The owner named the four games (card, 2026-11-22): ArchBig, ArchSmall, Steve1, Steve2; Steve3 followed the same pattern
+(RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE, 2026-12-13). The internal keys do not change:
 a game is a letter on its machine (`a` Steam's install, `b` its own install), a bridge key is `machine[.letter]`, a
 control-store scope is `game:<letter>`. Every reader shows `show(...)`; every input goes through `letter(...)` or
 `key(...)`, which take the new names in any letter case and the old keys as aliases, and refuse an unknown name by
@@ -23,6 +24,7 @@ GAMES = (
     ("ArchSmall", "archmagi.b", "archmagi", "b"),        # its own install on Archmagi (instances/b/game): tier lists
     ("Steve1", "stevedesktop", "stevedesktop", "a"),     # SteveDesktop's first game (its test lane)
     ("Steve2", "stevedesktop.b", "stevedesktop", "b"),   # SteveDesktop's second game
+    ("Steve3", "stevedesktop.c", "stevedesktop", "c"),   # SteveDesktop's third game (instances/c/game)
 )
 MACHINES = ("archmagi", "stevedesktop")
 DEFAULT_MACHINE = "archmagi"            # absent means Archmagi, as model.DEFAULT_BRIDGE_HOST
@@ -30,6 +32,11 @@ DEFAULT_MACHINE = "archmagi"            # absent means Archmagi, as model.DEFAUL
 
 class GameNameError(ValueError):
     """A name that is no game. str() names what was typed and the names that are known."""
+
+
+def keys_on(mach):
+    """-> the bridge keys of machine `mach`'s games, in order ('stevedesktop', 'stevedesktop.b', 'stevedesktop.c')."""
+    return tuple(k for _n, k, m, _l in GAMES if m == mach)
 
 
 def known():
@@ -164,7 +171,7 @@ def show_scope(scope):
 
 # "game a", "Game b's", "game:a" in a message our own code formatted -> the game's name. Not "game a run" / "game a live
 # run" (English: "the first game a run may take"), which name no game.
-_LETTER_TEXT = re.compile(r"\b([Gg])ame(:| )([ab])\b(?! (?:live )?run\b)")
+_LETTER_TEXT = re.compile(r"\b([Gg])ame(:| )([abc])\b(?! (?:live )?run\b)")
 
 
 def name_text(text, mach=None):

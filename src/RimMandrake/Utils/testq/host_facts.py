@@ -37,6 +37,7 @@ import glob, json, os, shutil, subprocess, xml.etree.ElementTree as ET
 out = {"games": {}, "unread": []}
 steam = os.environ["RM_STEAMAPPS"] + "/common/RimWorld"
 b = os.environ["RM_INSTANCES_ROOT"] + "/b"
+c = os.environ["RM_INSTANCES_ROOT"] + "/c"
 def ids(dirs):
     got = set()
     for d in dirs:
@@ -49,7 +50,7 @@ def ids(dirs):
     return sorted(got)
 for name, root, data, extra in (
         ("Steve1", steam, os.environ["RM_GAME_USERDATA"], [os.environ["RM_STEAMAPPS"] + "/workshop/content/294100"]),
-        ("Steve2", b + "/game", b, [])):
+        ("Steve2", b + "/game", b, [])) + ((("Steve3", c + "/game", c, []),) if os.path.isdir(c) else ()):
     try:
         os.listdir(root + "/Mods")
         out["games"][name] = {"mods": ids([root + "/Mods", root + "/Data"] + extra),

@@ -18,10 +18,10 @@ See the runs: `ssh stevedesktop-wsl 'cd ~/rm/bench; python3 src/RimMandrake/rimf
 The hourly clock `rm-clone-return` (`clone_return/`, installed by its `install.sh`) gives back the pool clone of a run
 whose return step or finish step never ran, as Archmagi's copy does there.
 
-**Its games:** SteveDesktop runs two games, **Steve1** (lock key `stevedesktop`) and **Steve2** (lock key
-`stevedesktop.b`). Name them so in every line you write; the machine is still SteveDesktop. Every tool takes the names
-in any letter case (`--host Steve2`), and the old keys still work. On SteveDesktop itself, the letter `a` is Steve1 and
-`b` is Steve2. The map: `src/RimMandrake/rimflow/game_names.py`.
+**Its games:** SteveDesktop runs three games, **Steve1** (lock key `stevedesktop`), **Steve2** (lock key
+`stevedesktop.b`) and **Steve3** (lock key `stevedesktop.c`, since 2026-12-13). Name them so in every line you write;
+the machine is still SteveDesktop. Every tool takes the names in any letter case (`--host Steve2`), and the old keys
+still work. On SteveDesktop itself, the letter `a` is Steve1, `b` is Steve2 and `c` is Steve3. The map: `src/RimMandrake/rimflow/game_names.py`.
 
 **Files here:**
 
@@ -402,6 +402,13 @@ only while both games run a job) and `steve_no_free_game_beside_work.json` (writ
 beside a waiting job: its age is the item's live promise; a dry queue, `fill.stop` or a pause does not age it). Page:
 `design/specs/2026-11-23-steve-two-games-lane/boundary.md`. `sync_test_mods.py` (Workshop mods) writes Steve1's folders
 only: run `game_instance.py install b --refresh` in `~/rm/runner_b` after a third-party mod update.
+
+**Steve3 takes lane jobs the same way (since 2026-12-13).** Its switch is `testq\steve3.on` (and `steve3.stop`), its
+install `D:\ClaudeWork\rimmandrake\instances\c\game` (`game_instance.py prepare c`), its runner clone `~/rm/runner_c`,
+its worker home `/mnt/d/RimTest/testq.c`, its bridge port 5176, its log `instances\c\Logs`. Every game after Steve1 is
+one row of `testq.EXTRA_GAMES`; a fourth would be one more row, one more `game_names.GAMES` line and the same three
+setup steps (prepare, clone, `.on`). After a third-party mod update run `game_instance.py install c --refresh` in
+`~/rm/runner_c` too.
 
 Switch lists with `modlist_swap.py --minimal|--restore --apply` on the runner (game down).
 The runner is not a seat, so record the printed `rimflow verify` line from a seat clone.

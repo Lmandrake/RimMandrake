@@ -28,8 +28,9 @@ def stamp(t):
 
 
 def down_cmd(T, host):
-    """The shell line that stops HOST's game on SteveDesktop (Steve2: its own clone and instance, as remote_cmd)."""
-    runner, pre = (T.REMOTE_RUNNER_B, T.STEVE2_PREFIX) if host == T.STEVE2 else (T.REMOTE_RUNNER, "")
+    """The shell line that stops HOST's game on SteveDesktop (Steve2, Steve3: its own clone and instance, as
+    remote_cmd)."""
+    runner, pre = T.game_runner(host)
     return "cd %s && %sinfrastructure/stevedesktop/rw_game.sh down" % (runner, pre)
 
 

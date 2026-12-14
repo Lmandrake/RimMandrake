@@ -64,7 +64,7 @@ def host_key(name):
     for prefix in ("stevedesktop", "archmagi"):
         if k.startswith(prefix):     # stevedesktop.b, Steve2's lock key, is the same machine
             return prefix
-    if k in ("steve1", "steve2", "steve"):
+    if k in ("steve1", "steve2", "steve3", "steve"):
         return "stevedesktop"
     if k in ("archbig", "archsmall"):
         return "archmagi"
@@ -74,7 +74,7 @@ def host_key(name):
 def known(name):
     """-> True when NAME is a machine (or one of its games) that this file can switch."""
     k = str(name or "").strip().lower()
-    return k.startswith(("stevedesktop", "archmagi")) or k in ("steve1", "steve2", "steve", "archbig", "archsmall")
+    return k.startswith(("stevedesktop", "archmagi")) or k in ("steve1", "steve2", "steve3", "steve", "archbig", "archsmall")
 
 
 def _explicit_path(path=None):

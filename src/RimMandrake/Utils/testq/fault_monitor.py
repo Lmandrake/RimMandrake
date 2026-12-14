@@ -427,12 +427,14 @@ def reboot(why):
 
 
 def worker_busy():
-    """True / False; None when a worker cannot be asked. Both of SteveDesktop's workers while Steve2 is switched on: a
-    drain-and-reboot takes both games."""
+    """True / False; None when a worker cannot be asked. Every SteveDesktop worker whose game is switched on: a
+    drain-and-reboot takes every game."""
     try:
         busy = bool(T.remote(["status"])[1].get("busy"))
-        if not busy and T.steve2_on():
-            busy = bool(T.remote(["status"], host=T.STEVE2)[1].get("busy"))
+        for h in T.extra_on():
+            if busy:
+                break
+            busy = bool(T.remote(["status"], host=h)[1].get("busy"))
         return busy
     except (T.SshDown, AttributeError, TypeError, ValueError):
         return None

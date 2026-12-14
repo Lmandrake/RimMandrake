@@ -157,7 +157,8 @@ class World:
         self.rng = random.Random(reg.get("seed", 0))
         self.t = T0
         self.games = {T.STEVE: Game(self, T.STEVE, reg.get("steve1")),
-                      T.STEVE2: Game(self, T.STEVE2, reg.get("steve2"))}
+                      T.STEVE2: Game(self, T.STEVE2, reg.get("steve2")),
+                      T.STEVE3: Game(self, T.STEVE3, reg.get("steve3"))}     # never switched on in the sim
         self.ids = 0
         self.unit_end = {}      # unit -> the time it went inactive (None while active)
         self.snap_path = None
@@ -395,7 +396,7 @@ class Checks:
             free = (pend and not now_running.get(host) and not g.win("busy") and not g.running()
                     and not T.paused() and not T.paused(host) and not LS.stopped(T, host)
                     and not snap_is_stale
-                    and (host == T.STEVE or T.steve2_on()))
+                    and (host == T.STEVE or host in T.extra_on()))
             self.free_wait[host] = self.free_wait[host] + 1 if free else 0
             self.worst("pending_free_passes", self.free_wait[host])
             if self.free_wait[host] > STUCK_PASSES:

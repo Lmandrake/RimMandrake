@@ -79,7 +79,7 @@ def is_stevedesktop():
     if raw is None:
         raw = socket.gethostname()
     host = raw.strip().lower()
-    return host.startswith("stevedesktop") or host in ("steve", "steve1", "steve2")
+    return host.startswith("stevedesktop") or host in ("steve", "steve1", "steve2", "steve3")
 
 
 def snapshot_path():

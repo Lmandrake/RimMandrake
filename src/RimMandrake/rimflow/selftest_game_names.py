@@ -195,7 +195,7 @@ def t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_l
 
 # --- (c) unknown names ----------------------------------------------------------------------------------------------
 def t_an_unknown_name_is_refused_by_name_never_a_default_game():
-    for bad in ("ArchMedium", "game:Steve3", "archmagi2"):
+    for bad in ("ArchMedium", "game:Steve9", "archmagi2"):
         for what, fn in (("game_lock", GL.check_game), ("game_instance", GI.check_name),
                          ("pipe", lambda x: C.scope_of("game:" + x.split(":")[-1]))):
             e = raises(fn, bad)

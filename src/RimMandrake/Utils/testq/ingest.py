@@ -688,7 +688,7 @@ def ingest_group(job, res, item, gres, att, names=None):
         rc, out = rimflow("finding", "--from", run, "--name", name, "--type", "UNTRIAGED", "--severity", "medium",
                           "--why", "%s/%s FAIL on %s%s: %s" % (row.get("chain"), row["row"],
                                                              {"stevedesktop": "SteveDesktop", "stevedesktop.b":
-                                                              "Steve2"}.get(host, host), in_window(gres),
+                                                              "Steve2", "stevedesktop.c": "Steve3"}.get(host, host), in_window(gres),
                                                              (row.get("detail") or "")[:160]))
         if rc != 0:     # retried: the run is reused, findings already filed are found in the shard
             return {"error": "finding %s not recorded: %s" % (name, out[-120:])}

@@ -28,7 +28,7 @@ for _k in ("RM_GAME_INSTANCE", "TELEMETRY_STORE_SSH"):
     os.environ.pop(_k, None)
 FAILS: list[str] = []
 N = 0
-NAMES = ("ArchBig", "ArchSmall", "Steve1", "Steve2")
+NAMES = ("ArchBig", "ArchSmall", "Steve1", "Steve2")    # the fixture's games (four_games)
 
 
 def check(name, cond, detail=""):
@@ -229,10 +229,10 @@ def t_an_unknown_game_is_refused_by_name(W):
     four_games(W)
     for argv in (["query", "rm_game_tps"], ["events"], ["bridge"], ["at", "12:00"], ["flight"], ["exc"],
                  ["around", "deploy:1"], ["tier", "test"], ["series"]):
-        rc, o = W.cli(*argv, "--game", "Steve3")
-        check(f"{argv[0]} --game Steve3 refused by name", rc == 2 and "Steve3" in o and all(n in o for n in NAMES), (rc, o))
-    rc, o = W.cli("games", "Steve3")
-    check("games Steve3 refused by name", rc == 2 and "Steve3" in o and all(n in o for n in NAMES), (rc, o))
+        rc, o = W.cli(*argv, "--game", "Steve9")
+        check(f"{argv[0]} --game Steve9 refused by name", rc == 2 and "Steve9" in o and all(n in o for n in NAMES), (rc, o))
+    rc, o = W.cli("games", "Steve9")
+    check("games Steve9 refused by name", rc == 2 and "Steve9" in o and all(n in o for n in NAMES), (rc, o))
 
 
 def t_an_unreachable_machine_reads_could_not_look_with_its_cause(W):
@@ -574,8 +574,8 @@ def t_the_tps_report_takes_a_game_name_too(W):
     for n, k in zip(NAMES, W.dirs):
         rc, o = run("--game", n.lower())
         check(f"tps_record --game {n} reads its folder", rc == 0 and f"[{os.path.join(W.dirs[k], 'tps')}]" in o, (rc, o))
-    rc, o = run("--game", "Steve3")
-    check("an unknown game is refused by name", rc == 2 and "Steve3" in o and "ArchSmall" in o, (rc, o))
+    rc, o = run("--game", "Steve9")
+    check("an unknown game is refused by name", rc == 2 and "Steve9" in o and "ArchSmall" in o, (rc, o))
     W.pulled(error="ssh exit 255", last_ok=W.now - 900)
     rc, o = run("--game", "Steve1")
     check("an unreachable machine is could not look", rc == 3 and "COULD NOT LOOK" in o and "255" in o, (rc, o))
@@ -653,15 +653,16 @@ def t_no_machine_path_or_game_is_hard_wired(W):
     check("no game, machine or path of another machine is written in the code", not bad, bad)
     keep = game_names.GAMES
     try:
-        game_names.GAMES = keep + (("Steve3", "stevedesktop.c", "stevedesktop", "c"),)
-        check("a fifth game gets a source", any(s.game == "Steve3" for s in ingest.make_sources()))
-        rc, o = W.cli("games", "Steve3")
-        check("a fifth game gets a reading", rc in (3, 4) and "Steve3" in o, (rc, o))
+        game_names.GAMES = keep + (("Steve4", "stevedesktop.d", "stevedesktop", "d"),)
+        check("a sixth game gets a source", any(s.game == "Steve4" for s in ingest.make_sources()))
+        rc, o = W.cli("games", "Steve4")
+        check("a sixth game gets a reading", rc in (3, 4) and "Steve4" in o, (rc, o))
         rc, o = W.cli("games", "Steve9")
-        check("and a place in the refusal", rc == 2 and "Steve3" in o, (rc, o))
+        check("and a place in the refusal", rc == 2 and "Steve4" in o, (rc, o))
     finally:
         game_names.GAMES = keep
-    check("each game has exactly one record source", sorted(s.game for s in ingest.make_sources() if s.game) == sorted(NAMES))
+    check("each game has exactly one record source", sorted(s.game for s in ingest.make_sources() if s.game)
+          == sorted(n for n, _k, _m, _l in game_names.GAMES))
     check("a third game's port reads as its key, never as another game's name",
           games.game_of_endpoint("archmagi", "127.0.0.1:5176") == "archmagi.c"
           and games.game_of_endpoint("archmagi", "junk") is None and games.game_of_endpoint("archmagi", None) is None)

@@ -31,10 +31,10 @@ def _rf(name):
 
 
 def game_of(rec):
-    """-> Steve1 | Steve2 | the host as written. A record that names no host ran on Steve1 (the lane before Steve2)."""
+    """-> Steve1 | Steve2 | Steve3 | the host as written. A record that names no host ran on Steve1 (the lane before Steve2)."""
     res = rec.get("result") or {}
     key = str(res.get("host") or rec.get("host") or "stevedesktop").lower()
-    return {"stevedesktop": "Steve1", "stevedesktop.a": "Steve1", "stevedesktop.b": "Steve2"}.get(key, key)
+    return {"stevedesktop": "Steve1", "stevedesktop.a": "Steve1", "stevedesktop.b": "Steve2", "stevedesktop.c": "Steve3"}.get(key, key)
 
 
 def _reading(hits):

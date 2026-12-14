@@ -16,7 +16,8 @@ export RM_STEAMAPPS=/mnt/d/SteamLibrary/steamapps
 export RM_GAME_USERDATA="/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios"
 export RM_GAME_LOGDIR="$RM_GAME_USERDATA"
 export RM_DATA_ROOT=/mnt/d/RimTest/data
-export RM_INSTANCES_ROOT=/mnt/d/ClaudeWork/rimmandrake/instances   # game_instance.py: where game b's data folder lives
+export RM_INSTANCES_ROOT=/mnt/d/ClaudeWork/rimmandrake/instances   # game_instance.py: where games b's and c's data folders live
+export RM_GAME_INSTANCES=a,b,c      # Steve1, Steve2, Steve3 (game_instance.instances: game_lock, game_version, log_route read them)
 
 for _v in RM_STEAMAPPS/p RM_GAME_USERDATA/p RM_GAME_LOGDIR/p RM_DATA_ROOT/p RM_INSTANCES_ROOT/p; do
     case ":${WSLENV:-}:" in *":$_v:"*) ;; *) WSLENV=${WSLENV:+$WSLENV:}$_v ;; esac

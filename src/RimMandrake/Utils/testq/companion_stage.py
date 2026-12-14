@@ -81,7 +81,12 @@ STEVE2_GAME = os.environ.get("STEVE2_GAME_WSL") or os.path.join(os.path.dirname(
 
 def remote_paths(host=None):
     """The copies a job on HOST's game can deploy from: the inbox the stager fills, and that game's own copy."""
-    game = STEVE2_GAME if host == T.STEVE2 else M.GAME
+    if host == T.STEVE2:
+        game = STEVE2_GAME
+    elif host in T.EXTRA_GAMES:
+        game = "%s/%s/game" % (T.INSTANCES_WSL, T.EXTRA_GAMES[host]["letter"])
+    else:
+        game = M.GAME
     return {"inbox": M.INBOX + "/" + CI.DLL_NAME, "game": game + "/BridgeTools/JawaBench/" + CI.DLL_NAME}
 
 

@@ -332,10 +332,17 @@ def main():
         os.remove(os.path.join(home, "mock_stale_once"))
         gout2 = os.path.join(tmp, "gate_out2")
         rc, o = w(["start"], job(), MOCK_MODE="stale-once", TESTQ_CMD_DOWN=(gate % gout2) + "; exit $?")
-        res = wait_result(o.get("attempt", "x"))
-        check(res.get("outcome") != "DONE" and "NOT TAKEABLE" in open(gout2).read()
-              and "BENCH holds the bridge" in open(gout2).read(),
-              "a bridge held by another seat still refuses the restart: %s | %s" % (res.get("outcome"), open(gout2).read()[-200:]))
+        # Since the worker's front gate reads the game's guard (start answers 75, busy with the holder, before any
+        # load), a held bridge refuses the job before a restart can be asked; either refusal keeps the game whole.
+        front = rc == 75 and o.get("deferred") and "BENCH" in str(o.get("busy_with"))
+        res = {} if front else wait_result(o.get("attempt", "x"))
+        gtext = open(gout2).read() if os.path.exists(gout2) else ""
+        check(front or (res.get("outcome") != "DONE" and "NOT TAKEABLE" in gtext and "BENCH holds the bridge" in gtext),
+              "a bridge held by another seat still refuses the restart (front gate %s): %s | %s" % (
+                  bool(front), res.get("outcome") or o, gtext[-200:]))
+        # the foil's take ends here: the worker's front gate refuses every later job while it stands
+        subprocess.run([sys.executable, os.path.join(RUNNER, "src", "RimMandrake", "rimflow", "cli.py"), "bridge", "release"],
+                       env=dict(env, RIMFLOW_SEAT="BENCH"), capture_output=True, text=True)
         rc, o = w(["start"], job(), MOCK_MODE="stale-nokeep", TESTQ_CMD_DOWN="echo down >> %s" % (sdowns + "_3"))
         res = wait_result(o.get("attempt", "x"))
         check(res.get("outcome") == "INVALID" and res.get("harness_cause") == "stale_load"

@@ -264,7 +264,7 @@ def steve_jobs(env):
                 if folder == "pending":     # a waiting job's lane names the machine: either of its games may take it
                     game = {"stevedesktop": "either game", "any": "any machine"}.get(job.get("lane"), "lane %s" % (job.get("lane") or "UNMEASURED"))
                 else:
-                    game = game_names.show_key(host) if host in ("stevedesktop", "stevedesktop.b", "archmagi", "archmagi.b") else host
+                    game = game_names.show_key(host) if host in ("stevedesktop", "stevedesktop.b", "stevedesktop.c", "archmagi", "archmagi.b") else host
                 rows.append({"desc": desc, "id": job["id"], "attempt": rec.get("attempt"), "where": game, "since": iso_epoch(stamp),
                              "host": host if folder == "running" else None, "lane": job.get("lane")})
         except Exception as e:      # noqa: BLE001 - missing/broken files are a cause, never an empty queue

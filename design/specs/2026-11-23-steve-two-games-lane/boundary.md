@@ -1,13 +1,21 @@
-# BOUNDARY: the SteveDesktop lane drives Steve1 and Steve2 at once, Design Version 0.1.0
+# BOUNDARY: the SteveDesktop lane drives Steve1, Steve2 and Steve3 at once, Design Version 0.2.0
 
-Code: `src/RimMandrake/Utils/testq/testq.py` (`STEVE2`, `on_steve`, `steve2_on`, `steve_lanes`, `games_reading`, `remote` with `host`, `worker_for`, `admit` with `host`, `lane_running`, the tick's Steve2 step, `fill_plan`'s busy rule), `infrastructure/stevedesktop/worker.py` (`STEVE_LANE`, `staged_companion`, `Attempt.load`'s fresh PID checks, `Attempt.mods_dir`, `Attempt.companion_dir`, the kept environment of `spawn`, `proof_verdict`, `real_list_cmd` and its two calls in `compose_then_load` and the tier swap), `src/RimMandrake/Utils/testq/visit_feed.py` (the in-flight rule of `step`), `src/RimMandrake/Utils/testq/fault_monitor.py` (`gate`, `worker_busy`, the not-quarantined count), `src/RimMandrake/Utils/testq/ingest.py` (`env_window`, `ingest_group`'s config), `infrastructure/stevedesktop/sync_test_mods.py` (`site_saves`' extra targets, `--also-saves`, `def_settings`, `--def-settings`), `testq.py`'s `site_stage_argv` and `def_settings_digest`.
+Code: `src/RimMandrake/Utils/testq/testq.py` (`STEVE2`, `STEVE3`, `EXTRA_GAMES`, `game_on`, `extra_on`, `game_runner`, `on_steve`, `steve2_on`, `steve_lanes`, `games_reading`, `remote` with `host`, `worker_for`, `admit` with `host`, `lane_running`, the tick's Steve2 step, `fill_plan`'s busy rule), `infrastructure/stevedesktop/worker.py` (`STEVE_LANE`, `staged_companion`, `Attempt.load`'s fresh PID checks, `Attempt.mods_dir`, `Attempt.companion_dir`, the kept environment of `spawn`, `proof_verdict`, `real_list_cmd` and its two calls in `compose_then_load` and the tier swap), `src/RimMandrake/Utils/testq/visit_feed.py` (the in-flight rule of `step`), `src/RimMandrake/Utils/testq/fault_monitor.py` (`gate`, `worker_busy`, the not-quarantined count), `src/RimMandrake/Utils/testq/ingest.py` (`env_window`, `ingest_group`'s config), `infrastructure/stevedesktop/sync_test_mods.py` (`site_saves`' extra targets, `--also-saves`, `def_settings`, `--def-settings`), `testq.py`'s `site_stage_argv` and `def_settings_digest`.
 Item: `RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_HE_SAYS_IT_HOLDS_TWO`, written 2026-11-23. The owner's words that night:
 *"Fill up Steve Desktop please... it can support two live games at a time."* Each promise has a test of its name in
 `src/RimMandrake/Utils/testq/selftest_testq_steve2.py`. This page covers only these parts of the files named; the rest
 of each file has its own page or none.
 
 Game names: Steve1 is lock key `stevedesktop` (testq host `stevedesktop`), Steve2 is lock key `stevedesktop.b` (testq
-host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
+host `stevedesktop.b`), Steve3 is lock key `stevedesktop.c` (testq host `stevedesktop.c`); the map is
+`src/RimMandrake/rimflow/game_names.py`.
+
+Version 0.2.0 (item `RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE`, 2026-12-13; the owner that day: "if we can have
+three games on this machine now, that's perfectly acceptable. Even 4 would be, so long as we're efficiently using the
+time") adds Steve3. Every game after Steve1 is a row of `testq.EXTRA_GAMES` (its name, letter, runner clone, worker
+home and env prefix); each Steve2 promise below holds for Steve3 with its own names (`steve3.on`, `steve3.stop`,
+`~/rm/runner_c`, `/mnt/d/RimTest/testq.c`, `game_instance.py env c`, `stevedesktop.c_paused.json`). The Steve3
+promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_testq_steve3.py`.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -19,6 +27,11 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
 - **a-job-of-lane-stevedesktop-or-any.** A pending job whose lane is `stevedesktop` or `any`. Lane `stevedesktop`
   names the machine: either game may take it.
 
+- **steve3-on-the-machine.** On SteveDesktop, Steve3 has its own install (`game_instance.py prepare c`, which copies
+  game a's install into `D:\ClaudeWork\rimmandrake\instances\c\game`), its own runner clone (`TESTQ_REMOTE_RUNNER_C`,
+  default `~/rm/runner_c`, borrowing `~/rm/store.git`) and its own worker home (`TESTQ_STEVE3_HOME`, default
+  `/mnt/d/RimTest/testq.c`). Its bridge port is 5176 (`game_instance.port`).
+
 ## DOES NOT SURVIVE (not promised)
 
 - **a-full-list-on-both-games.** Every SteveDesktop list is a tier of at most the 100 mods on that machine; two such
@@ -29,7 +42,23 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
 - **a-stale-steve2-runner-clone-code.** Steve2's worker pulls `runner_b` before each attempt, as Steve1's does; a
   runner_b that cannot pull refuses the job (REFUSED/SYNC), which pauses Steve2 only.
 
+- **a-full-list-on-three-games.** Three tier lists measured on SteveDesktop 2026-12-13 (see the item's result); a
+  full list on any Steve game is not measured.
+
 ## PROMISES (each one is owed a test of the same name)
+
+- **steve3-is-a-named-game.** `game_names` maps Steve3 to `stevedesktop.c`, `game_lock.REMOTE_GAMES` names it, and the
+  lane's `STEVE_HOSTS` and `GAME_NAMES` hold it, so every reader that loops over the games reads it.
+- **steve3-off-by-default.** With `steve2.on` and no `steve3.on`, a tick admits one job each to Steve1 and Steve2 and
+  none to Steve3, and Steve3's worker runs no attempt.
+- **three-jobs-run-at-once-one-per-game.** With `steve2.on` and `steve3.on` and three ready jobs, one tick admits one
+  job per game; three attempts are alive at once; `steve_games.json` names Steve3 beside the others; each result lands
+  in `done/` with its own host.
+- **steve3-stop-file-wins.** `steve3.stop` beside `steve3.on` stops admissions to Steve3.
+- **steve3-command-carries-its-game.** The remote command and the idle stop for Steve3 run in `runner_c`, evaluate
+  `game_instance.py env c` and fail closed (`&&`), and export Steve3's own TESTQ_HOME, the host `stevedesktop.c` and
+  Steve1's companion inbox.
+- **site-saves-reach-steve3.** The tick's site copy names Steve3's Saves (`instances/c/Saves`) while `steve3.on`.
 
 - **steve2-off-by-default.** With no `steve2.on`, a tick sends no command to Steve2's worker, and two waiting jobs
   run one after the other on Steve1.
@@ -87,8 +116,9 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
   removed none of the campaign's defs; ArchSmall's save of the same gap loaded on ArchBig with 132 errors:
   RIMMANDRAKE_CHECK_STEVEDESKTOP_CHERRY_PICKER_SETTINGS_ARCHSMALL_HAD_NONE.)
 - **a-tick-with-both-games-busy-writes-the-reading.** Each tick that reached SteveDesktop writes `QHOME/steve_games.json`
-  (each game: off, paused, idle or the job it runs; `both_busy`). Only a tick in which both games run a job writes
-  `QHOME/steve_both_busy.json` (the two jobs), so its age is the time since both games were last busy together.
+  (each game: off, paused, idle or the job it runs; `both_busy`). Only a tick in which every switched-on game runs a
+  job, and at least two do, writes `QHOME/steve_both_busy.json` (the busy games' jobs), so its age is the time since
+  the switched-on games were last busy together.
 - **the-promise-reading-goes-stale-only-for-a-free-game-beside-work.** Each tick that reached SteveDesktop with no
   free Steve game beside a ready pending job writes `QHOME/steve_no_free_game_beside_work.json`. A free game is one
   that `steve_lanes` lists and that is idle (not running a job, not under the machine's pause or its own, and not held

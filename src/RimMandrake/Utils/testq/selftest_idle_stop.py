@@ -72,7 +72,8 @@ def t_an_idle_game_is_stopped_after_the_idle_time():
           "an-idle-game-is-stopped-after-the-idle-time: one down per game, Steve2 through its own clone and instance %s"
           % sent)
     I.step(T, now=T0 + I.IDLE_STOP_S + 120, run=run)
-    check(len(sent) == 2, "an-idle-game-is-stopped-after-the-idle-time: once, then a new idle clock %s" % len(sent))
+    check(len(sent) == len(T.STEVE_HOSTS),
+          "an-idle-game-is-stopped-after-the-idle-time: once per game, then a new idle clock %s" % len(sent))
 
 
 def t_a_refused_stop_waits_and_is_named():
@@ -84,9 +85,10 @@ def t_a_refused_stop_waits_and_is_named():
     n = len(sent)
     I.step(T, now=t2 + 60, run=run)
     I.step(T, now=t2 + I.RETRY_S - 60, run=run)
-    check(n == 2 and len(sent) == 2, "a-refused-stop-waits-and-is-named: no second ask before RETRY_S %s %s" % (n, len(sent)))
+    g = len(T.STEVE_HOSTS)          # one ask per Steve game
+    check(n == g and len(sent) == g, "a-refused-stop-waits-and-is-named: no second ask before RETRY_S %s %s" % (n, len(sent)))
     I.step(T, now=t2 + I.RETRY_S + 1, run=run)
-    check(len(sent) == 4, "a-refused-stop-waits-and-is-named: asked again after RETRY_S %s" % len(sent))
+    check(len(sent) == 2 * g, "a-refused-stop-waits-and-is-named: asked again after RETRY_S %s" % len(sent))
     log = open(T.q("tick.log")).read() if os.path.exists(T.q("tick.log")) else ""
     check("BENCH holds the bridge" in log, "a-refused-stop-waits-and-is-named: the refusal's words are in the tick log")
     os.environ.pop("IDLE_MOCK", None)
@@ -98,7 +100,7 @@ def t_the_next_job_starts_the_game():
     check('"%s init && %s up --wait" % (GAME, GAME)' in worker,
           "the-next-job-starts-the-game: the worker's load is `rw_game.sh init && up --wait`")
     src = open(os.path.join(HERE, "testq.py")).read()
-    tick = src[src.index("def cmd_tick("):src.index("GAME_NAMES = {")]
+    tick = src[src.index("def cmd_tick("):src.index("GAME_NAMES = ")]
     check("admit(" in tick and "idle_stop" in tick and tick.index("idle_stop") > tick.rindex("admit("),
           "the-next-job-starts-the-game: the tick runs the idle stop after this tick's admission")
 

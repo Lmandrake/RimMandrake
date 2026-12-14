@@ -1304,8 +1304,8 @@ def c_steve_takeable(now, rules, ctx):
     sj = read_json(qhome() / "steward.json")
     sj = sj if isinstance(sj, dict) else {}
     steward = "%s%s" % (sj.get("state") or "unread", " (%s)" % sj["reason"] if sj.get("reason") else "")
-    # either of the lane's games (testq.STEVE, testq.STEVE2): a visit job running on Steve2 is the lane's work too
-    lane_hosts = ("stevedesktop", "stevedesktop.b")
+    # any of the lane's games (testq.STEVE_HOSTS): a visit job running on Steve2 or Steve3 is the lane's work too
+    lane_hosts = ("stevedesktop", "stevedesktop.b", "stevedesktop.c")
     work = [(state, j) for state, host, j in jobs if host in lane_hosts and (state == "running" or ready(j))
             and (j.get("requested_by") != FILLER_BY or on_waiting(j, waiting))]
     if work:
@@ -1348,7 +1348,7 @@ def c_steve_takeable(now, rules, ctx):
 # seat probe, so a slow Steve python cannot push that probe past its beat and read the seats as gone.
 STEVE_HOLD_KEY = "steve.game_hold_max_h"
 STEVE_HOLD_UNIT = "h the longest current holder has held one Steve game"
-STEVE_HOLD_GAMES = ("stevedesktop", "stevedesktop.b")
+STEVE_HOLD_GAMES = ("stevedesktop", "stevedesktop.b", "stevedesktop.c")
 STEVE_HOLD_MAX_S = 20.0      # hang guard of the one ssh: a hung host must not hold the pass
 STEVE_HOLD_MIN_S = 4.0       # less than this cannot cover ssh + two python starts on Steve: no reading, not "unreachable"
 STEVE_HOLD_RESERVE_S = 2.0   # inside a beat: room left after the ssh for the family to write its readings
