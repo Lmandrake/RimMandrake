@@ -116,6 +116,11 @@ class RangeBridge(object):
         pins = s._look("jawa/range_environment", action="arm", driver=s.id, time=want["time"], temperature=want["temperature"])
         if pins.get("timePinned") is not want["time"] or pins.get("temperaturePinned") is not want["temperature"]:
             raise self.fail("range pins did not re-arm after the chain's reload")
+        # the driver reads the pins on the maps they were armed on; a save of play loaded here has maps of its own ids
+        # (WreckedMachines' from_saves_of_play, ArchSmall 2026-12-13: 'pins expired during the scene' at the next renewal)
+        rearmed = getattr(s, "range_pins_rearmed", None)
+        if callable(rearmed):
+            rearmed(pins)
         pawns = s._look("jawa/list_pawns", limit=10000).get("pawns")
         if not isinstance(pawns, list):
             raise self.fail("cast census unread after the chain's reload")

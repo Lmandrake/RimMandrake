@@ -1,23 +1,36 @@
 {
   "schema": 1,
   "mod": "WreckedMachines",
-  "fingerprint": "9f3999727feac107e97fbf20bac6b8d284ea5a2a1a9bb00a4a3be94a1bd81214",
+  "fingerprint": "8289dc9f807cfd91bb6d377fef534374007636c8b5a551948e7d65e61e6e0d6d",
   "state": "INCOMPLETE",
-  "at": 1797108916.622873,
-  "written": 1797113983.8687997,
-  "game": "ArchBig",
-  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines --game ArchBig --speed Ultrafast",
+  "at": 1797216798.1353369,
+  "written": 1797225895.6549184,
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines --game ArchSmall --speed Ultrafast",
   "rehearsal_speed": "Ultrafast",
-  "why": "from_saves_of_play: missing readings []; unread ['study_opens_research', 'whole_journey']",
+  "why": "smelter_comes_home: missing readings []; unread ['inv_ancient_component_source', 'inv_emanator_line', 'last_repair_needs_component', 'only_by_repair']; from_saves_of_play: RangeFault: SITE: range environment pins expired during the scene; missing readings ['study_opens_research', 'whole_journey']; unread []",
+  "fault_list": [
+    {
+      "id": 1,
+      "phase": "read",
+      "scene": "from_saves_of_play",
+      "why": "SITE: range environment pins expired during the scene",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": true,
+      "after": []
+    }
+  ],
+  "stopped": null,
   "loaded_mods": {
     "hash": "61c83e5bac66cd5570dbb216bc86a358032fda56e4b906f187fc5043c6450c82"
   },
   "saved": {
     "save": "RM_Range_WreckedMachines",
     "confirmed": true,
-    "sha256": "4235ff9037f9384245509ff982b7dcbf7ed4be2f6312b87454dc0c083caa4910",
-    "defs": "c31b2ed3cf9a29a4ad0b9058c6457886063dcbc95173c65ea5b7f8b9fd376aa2",
-    "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_WreckedMachines.rws"
+    "sha256": "7b55d8a1986937710899c617b0894290fd990244e937fcf3526fbd2dcd34b0cf",
+    "defs": "d8f3021fdae63c81655ae57ca2682403c840c8fd57915cef022e6e3e3e714f78",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_WreckedMachines.rws"
   },
   "null": {
     "state": "PASS"
@@ -33,7 +46,7 @@
   },
   "scenes": {
     "smelter_comes_home": {
-      "wall_seconds": 2917.73450335901,
+      "wall_seconds": 2269.4514528720174,
       "null_after_load": {
         "state": "PASS"
       },
@@ -43,11 +56,11 @@
           "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "inv_ancient_component_source": {
-          "value": "PASS",
-          "evidence": "{'sc_no_handouts': {'value': 'PASS', 'components': {'start_no_handouts': 'PASS', 'generators_give_no_ancient_machine': 'PASS', 'no_recipe_makes_a_component': 'PASS', 'machines_taken_apart_leave_no_com"
+          "value": "UNMEASURED",
+          "evidence": "{'sc_no_handouts': {'value': 'UNMEASURED', 'components': {'start_no_handouts': 'PASS', 'generators_give_no_ancient_machine': 'PASS', 'no_recipe_makes_a_component': 'PASS', 'machines_taken_apart_leave_"
         },
         "inv_emanator_line": {
-          "value": "PASS",
+          "value": "UNMEASURED",
           "evidence": "{'sc_carry_wreck_home': {'value': 'PASS', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'PASS', 'every_wreck_has_a_carried_form': 'PASS', 'control_wall_uninstall"
         },
         "inv_grade_changed_signal": {
@@ -67,15 +80,15 @@
           "evidence": "{'sc_second_study': {'value': 'PASS', 'components': {'start_second_study': 'PASS', 'control_no_study_keeps_second_locked': 'PASS', 'study_survives_reload': 'PASS', 'second_project_opens_after_study': "
         },
         "last_repair_needs_component": {
-          "value": "PASS",
+          "value": "UNMEASURED",
           "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "only_by_repair": {
-          "value": "PASS",
+          "value": "UNMEASURED",
           "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "repair_on_the_machine": {
-          "value": "FAIL",
+          "value": "PASS",
           "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "study_opens_research": {
@@ -89,7 +102,7 @@
       }
     },
     "wrecks_in_the_world": {
-      "wall_seconds": 1401.8697915070225,
+      "wall_seconds": 5770.597760153003,
       "null_after_load": {
         "state": "PASS"
       },
@@ -104,7 +117,7 @@
         },
         "inv_wreck_found_in_world": {
           "value": "FAIL",
-          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: no Wrecked autoloom stands at the home cell 48"
+          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: the caravan did not arrive home with the wreck"
         },
         "last_repair_needs_component": {
           "value": "PASS",
@@ -112,7 +125,7 @@
         },
         "wreck_comes_home": {
           "value": "FAIL",
-          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: no Wrecked autoloom stands at the home cell 48"
+          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: the caravan did not arrive home with the wreck"
         },
         "wreck_is_found": {
           "value": "PASS",
@@ -121,7 +134,7 @@
       }
     },
     "ancient_factory_floor": {
-      "wall_seconds": 467.13831410201965,
+      "wall_seconds": 464.89254504599376,
       "null_after_load": {
         "state": "PASS"
       },
@@ -131,7 +144,7 @@
           "evidence": "{'sc_every_machine_onboarded': {'value': 'PASS', 'components': {'start_every_machine_onboarded': 'PASS', 'every_machine_reads_as_its_row': 'PASS', 'control_electric_smelter_and_planted_row': 'PASS'}},"
         },
         "inv_emanator_line": {
-          "value": "FAIL",
+          "value": "PASS",
           "evidence": "{'sc_cell_and_emanator': {'value': 'PASS', 'components': {'start_cell_and_emanator': 'PASS', 'cells_light_in_order': 'PASS', 'emanators_calm_in_order': 'PASS', 'control_empty_room_and_net': 'PASS'}}, "
         },
         "inv_grade_ladder": {
@@ -143,7 +156,7 @@
           "evidence": "{'sc_cannery_tier': {'value': 'PASS', 'components': {'start_cannery_tier': 'PASS', 'cannery_not_in_menu_before_or_after_research': 'PASS', 'cannery_levels_do_their_work': 'PASS', 'control_cannery_line"
         },
         "inv_more_factory_machines": {
-          "value": "PASS",
+          "value": "FAIL",
           "evidence": "{'sc_cannery_tier': {'value': 'PASS', 'components': {'start_cannery_tier': 'PASS', 'cannery_not_in_menu_before_or_after_research': 'PASS', 'cannery_levels_do_their_work': 'PASS', 'control_cannery_line"
         },
         "inv_power_cell_line": {
@@ -151,7 +164,7 @@
           "evidence": "{'sc_cell_and_emanator': {'value': 'PASS', 'components': {'start_cell_and_emanator': 'PASS', 'cells_light_in_order': 'PASS', 'emanators_calm_in_order': 'PASS', 'control_empty_room_and_net': 'PASS'}}, "
         },
         "inv_smelter_line": {
-          "value": "PASS",
+          "value": "FAIL",
           "evidence": "{'sc_levels_do_their_work': {'value': 'PASS', 'components': {'start_levels_do_their_work': 'PASS', 'wrecked_offers_nothing_draws_nothing': 'PASS', 'kludged_part_refurbished_whole': 'PASS', 'slower_by_"
         },
         "levels_of_function": {
@@ -160,7 +173,7 @@
         },
         "levels_told_apart": {
           "value": "FAIL",
-          "evidence": "{'sc_marks_agree': {'value': 'FAIL', 'components': {'start_marks_agree': \"FAIL: ExpectationFailed: start: the Kludged smelter is not broken down: inspect {'success': True, 'message': '1 thing(s) inspe"
+          "evidence": "{'sc_marks_agree': {'value': 'PASS', 'components': {'start_marks_agree': 'PASS', 'marks_match_power_state': 'PASS', 'control_cut_net_shows_no_power': 'PASS'}}, 'sc_three_looks_rows': {'value': 'FAIL',"
         },
         "only_by_repair": {
           "value": "PASS",
@@ -177,7 +190,7 @@
       }
     },
     "switches_off": {
-      "wall_seconds": 178.97038918401813,
+      "wall_seconds": 179.83022023999365,
       "null_after_load": {
         "state": "PASS"
       },
@@ -192,7 +205,7 @@
         },
         "inv_mod_settings": {
           "value": "FAIL",
-          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu ['biofuelrefinery', 'cannery', 'f"
+          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu []; wrecks in the ruin 0; base ma"
         },
         "inv_power_cell_line": {
           "value": "PASS",
@@ -204,25 +217,16 @@
         },
         "switch_gives_machine_back": {
           "value": "FAIL",
-          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu ['biofuelrefinery', 'cannery', 'f"
+          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu []; wrecks in the ruin 0; base ma"
         }
       }
     },
     "from_saves_of_play": {
-      "wall_seconds": 0.9396394840441644,
+      "wall_seconds": 301.1166520770057,
       "null_after_load": {
         "state": "PASS"
       },
-      "readings": {
-        "study_opens_research": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_whole_second_order': {'value': 'UNMEASURED', 'components': {'start_whole_second_order': \"UNMEASURED: ExpectationFailed: UNMEASURED: replay or reload diverged: rimworld/load_game_ready: Fault: LOA"
-        },
-        "whole_journey": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_whole_journey': {'value': 'UNMEASURED', 'components': {'start_whole_journey': \"UNMEASURED: ExpectationFailed: UNMEASURED: replay or reload diverged: rimworld/load_game_ready: Fault: LOAD_FAILED: "
-        }
-      }
+      "readings": {}
     }
   }
 }

@@ -439,6 +439,8 @@ class _SingleMapDriver:
         self.log_seen = []
         self.expected_pins = None
         self.pinned_maps = None
+        if session is not None:     # scene_modcheck.RangeBridge.reload hands a re-arm back here
+            session.range_pins_rearmed = self._pins_rearmed
         self.active_scene = None
         self._renew_before = 0.0
         self.control_renewals = 0
@@ -573,15 +575,29 @@ class _SingleMapDriver:
         try:M.verify_calm(calm,bool(held),'weather' not in disturbances)
         except ValueError as ex:raise R.RangeFault(str(ex)) from ex
 
-    def _arm_pins(self, out, expected):
-        """Record the pins an arm read back: expected (time, temperature) and the range maps they were armed on."""
+    @staticmethod
+    def _armed_maps(out):
         ids = out.get('mapIds')
         if not (isinstance(ids, list) and ids and all(isinstance(i, int) for i in ids)):
             raise R.RangeFault('SITE: range environment armed map ids unread: %s' % str(ids)[:200])  # cut-ok: error message of a raised fault
-        self.expected_pins, self.pinned_maps = expected, sorted(ids)
+        return sorted(ids)
+
+    def _arm_pins(self, out, expected):
+        """Record the pins an arm read back: expected (time, temperature) and the range maps they were armed on."""
+        self.expected_pins, self.pinned_maps = expected, self._armed_maps(out)
         self._pin_renewal_deadline(out)
         if self._pins(out) != expected:
             raise R.RangeFault('range environment pins did not read back')
+
+    def _pins_rearmed(self, out):
+        """A scene's own load re-armed the pins (scene_modcheck.RangeBridge.reload): from now on they are read on the maps that
+        arm named, which for a save of play are not the range's. The renewal deadline stays as it was: a renewal that fell due
+        during the reload still runs at the next call."""
+        if self.expected_pins is None:
+            return
+        self.pinned_maps = self._armed_maps(out)
+        if self._pins(out) != self.expected_pins:
+            raise R.RangeFault("SITE: range environment pins did not read back after the scene's reload")
 
     def _pins(self, status):
         """-> (time pinned, temperature pinned on every range map armed). jawa/range_environment's temperaturePinned is of

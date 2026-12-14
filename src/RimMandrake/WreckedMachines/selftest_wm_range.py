@@ -500,6 +500,30 @@ def test_world_map_runs_start_off_the_range_and_drop_only_their_maps():
     assert sorted(game.dropped) == sorted(tile for tiles in generated for tile in tiles), (game.dropped, generated)
 
 
+def test_the_planted_row_is_the_first_of_its_line_on_the_shared_map():
+    """PlantLighterWrecked plants the first spawned Kludged machine of the control row's line on the map. On the range every
+    bay of ancient_factory_floor shares one map, and the plant took another run's Kludged alloy forge (57906, not the
+    control row's 58370: ArchSmall rehearsal 2026-12-13 21:24 PST). sc_three_looks_rows is staged before every other run
+    of its scene; the layout of the sub-bays and the order of the reads do not move."""
+    name = "ancient_factory_floor"
+    order, original = [], RS.M.stage_chain
+
+    def recording(V, session, chain, *args, **kw):
+        order.append(chain)
+        return original(V, session, chain, *args, **kw)
+
+    RS.M.stage_chain = recording
+    try:
+        staged = RS.stage(TwentyLines(), _bay(name))
+    finally:
+        RS.M.stage_chain = original
+    assert order and order[0] == "scene_three_looks_rows", order
+    cells, _ = RS.layout(name)
+    bay = _bay(name)
+    assert [run for run, _ in cells] == list(RS.SCENES[name]), "the layout keeps the scene's order"
+    assert {run: staged["runs"][run]["rect"] for run, _ in cells} == {run: RS._sub_rect(bay, c) for run, c in cells}
+
+
 def main():
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     bad = 0

@@ -1531,6 +1531,83 @@ class RangeTests(unittest.TestCase):
         with self.assertRaisesRegex(R.RangeFault, 'quiet profile expired during the scene'):
             drive(lost)
 
+    def test_a_scene_that_loads_a_foreign_save_reads_the_pins_on_its_maps(self):
+        """WreckedMachines' from_saves_of_play (ArchSmall rehearsal, 2026-12-13 21:24 PST): sc_whole_journey loads a save of
+        play (wm_whole_journey_start), whose maps carry other ids than the range's. The adapter's reload re-arms the pins on
+        that save's map, and the driver, which read the pins on the range's armed map ids, read 'SITE: range environment pins
+        expired during the scene' at its next renewal. A re-arm after a load hands the driver the maps it armed."""
+        from datetime import datetime, timezone
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from contextlib import redirect_stderr
+        from io import StringIO
+        import range_live, scene_modcheck
+
+        now = [0.0]
+
+        class Session:
+            id = 'driver'
+            _aliases = {}
+            _insession = True
+            contract = None
+
+            def __init__(self):
+                self.current, self.pinned, self.expiry, self.renewed = 1, [1], 600.0, 0
+
+            def _call(self, tool, **args):
+                if tool == 'jawa/range_environment':
+                    if args['action'] == 'arm':
+                        self.pinned = [self.current]
+                    if args['action'] in ('arm', 'renew'):
+                        self.expiry = now[0] + 600
+                        self.renewed += args['action'] == 'renew'
+                    return dict(success=True, timePinned=bool(self.pinned), temperaturePinned=self.current in self.pinned,
+                                mapIds=list(self.pinned), temperaturePinnedMapIds=list(self.pinned), absoluteTick=100,
+                                outdoorTemperature=21, expiresUtc=datetime.fromtimestamp(self.expiry, timezone.utc).isoformat())
+                if tool == 'jawa/calm_profile':
+                    return dict(success=True, armed=True)
+                if tool == 'jawa/list_pawns':
+                    return dict(pawns=[dict(id='Human1')])
+                return dict(success=True)
+
+            def _look(self, tool, **args):
+                return self._call(tool, **args)
+
+            def _end_hand(self, how, driver):
+                self._insession = False
+
+            def _receipt(self, name):
+                return {}
+
+            def _load(self, p, save, rec):
+                self.current, self.pinned = 7, []   # another game: its map has its own id, and no pin stands
+
+            def _settle(self, p, save):
+                pass
+
+            def _arm(self, p, contract, rec):
+                self._insession = True
+
+            def run(self, **args):
+                return 'hit'
+
+        def journey(s, _):
+            bridge = scene_modcheck.RangeBridge(s, 'live')
+            bridge.call('rimworld/load_game_ready', saveName='wm_whole_journey_start')
+            now[0] = 310.0
+            bridge.call('jawa/build_batch', ops='')
+            return 'read'
+
+        session = Session()
+        driver = range_live.LibraryDriver(session, {})
+        driver.module = lambda _: SimpleNamespace(read=journey)
+        with patch.object(range_live.time, 'monotonic', side_effect=lambda: now[0]), \
+             patch.object(range_live.time, 'time', side_effect=lambda: now[0]), redirect_stderr(StringIO()):
+            driver._arm_pins(session._look('jawa/range_environment', action='arm'), (True, True))
+            self.assertEqual((driver.pinned_maps, driver._renew_before), ([1], 300))
+            self.assertEqual(driver.read({}, dict(aliases={}, data={})), 'read')
+        self.assertEqual((driver.pinned_maps, session.renewed), ([7], 1))
+
     def test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit(self):
         import json
         from unittest.mock import patch

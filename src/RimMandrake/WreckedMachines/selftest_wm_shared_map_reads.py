@@ -17,6 +17,10 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
   both_at_stage        each repair is cancelled once, at its own stage, in the order the stages came
   never_names_level    a stage never seen raises UNMEASURED naming the wreck, its last line and its level
+  cell_from_crate      with no cell among the sampled generators, the security crate is read up to CELL_PASSES passes and a
+                       pass that gives the cell adds it; a crate that never gives it adds nothing
+  sample_in_batches    _sample asks a generator's runs in calls of GENERATOR_BATCH (200 runs of Orbital_Empire in one call
+                       passed the bridge's 60 s window, ArchSmall 2026-12-13) and sums each def's rows over the calls
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_shared_map_reads.py
 """
 import inspect
@@ -137,6 +141,38 @@ def checks(mod):
         msg = str(exc)
     out.append(("never_names_level", msg.startswith("UNMEASURED") and "w9" in msg and "'working'" in msg
                 and "level Wrecked" in msg and "delivering" in msg, "raised %r" % msg[:300]))
+
+    class Sampler(Fake):
+        def bridge_call(self, tool, **args):
+            self.calls.append((tool, args))
+            return {"success": True, "rows": [{"def": "Steel", "runsWith": args["runs"], "things": 1, "count": 10}]}
+
+    t = Sampler()
+    rows = mod._sample(t, "trader", "Orbital_Empire", runs=60)
+    sizes = [a["runs"] for tool, a in t.calls]
+    class Crate(Fake):
+        def __init__(self, hit_on):
+            Fake.__init__(self)
+            self.hit_on, self.passes = hit_on, 0
+
+        def bridge_call(self, tool, **args):
+            self.calls.append((tool, args))
+            if args.get("runs") and len([c for c in self.calls if c[0] == tool]) % (mod.GENERATOR_RUNS // mod.GENERATOR_BATCH) == 1:
+                self.passes += 1
+            rows = [{"def": "Steel", "runsWith": 1}]
+            if self.passes == self.hit_on and args.get("def") == mod.CELL_SET:
+                rows.append({"def": mod.ORIGINAL["powercell"], "runsWith": 1})
+            return {"success": True, "rows": rows}
+
+    hit, never = Crate(hit_on=3), Crate(hit_on=0)
+    got_hit = mod._cell_from_crate(hit, {"PsychicEmanator": ["x"]})
+    got_never = mod._cell_from_crate(never, {})
+    out.append(("cell_from_crate", mod.ORIGINAL["powercell"] in got_hit and hit.passes == 3
+                and mod.ORIGINAL["powercell"] not in got_never and never.passes == mod.CELL_PASSES,
+                "hit after %d passes: %s; never: %d passes, %s" % (hit.passes, sorted(got_hit), never.passes, sorted(got_never))))
+
+    out.append(("sample_in_batches", sizes == [25, 25, 10] and rows.get("Steel", {}).get("runsWith") == 60
+                and rows["Steel"]["count"] == 30, "calls %s, rows %s" % (sizes, rows)))
     return out
 
 
@@ -152,6 +188,9 @@ PLANTS = [
     ("only the first awaited repair is watched", "        for want, wid in list(left):", "        for want, wid in list(left)[:1]:"),
     ("a cancelled repair stays awaited", "                left.remove((want, wid))\n", ""),
     ("the never-seen message drops the level", "last %s, level %s", "last %s%.0s"),
+    ("the crate is read once", "    for _ in range(CELL_PASSES):\n        if ORIGINAL[\"powercell\"] in out:", "    for _ in range(1):\n        if ORIGINAL[\"powercell\"] in out:"),
+    ("one call asks every run", "        n = min(GENERATOR_BATCH, left)", "        n = left"),
+    ("the calls' rows are not summed", "                have[k] += int(row.get(k) or 0)", "                have[k] = int(row.get(k) or 0)"),
 ]
 
 

@@ -39,3 +39,26 @@ Causes and fixes (instrument faults of the range port, none MOD):
   validation._cancel_at_stages watches all at once and names each never-seen wreck's level.
   selftest_wm_shared_map_reads.py (5 cases, 5 plants red).
 Next: fresh read, then rehearse again (range fingerprint stale after range_live.py).
+
+12:52-13:43 PST: a full rehearsal on ArchBig reached from_saves_of_play and was ended by the user's hold (pipe off
+game:ArchBig, the user's walk of WreckedMachines, which then passed). range_live writes no reading before the end.
+18:26 PST: the gate refused again: the offline stage check (c7e479e279, landed 17:36) read RED (cast_random in _colonist;
+thing_set_sample kind='list' read as a PawnKindDef: a false positive of the check) and mod-built NOT BUILT (build_state.md
+older than the art redraws fb12f0730d). Fixed eabf5e0fb2 (fresh read ended, reader repair ecaaa5ed95) and 3eaa2c4032
+(About.xml 'ships new art' read as a ship). Certificate restamped 07a758a328.
+
+Rehearsal 19:28-21:24 PST on ArchSmall (scratch/wm_port3/rehearse_full_arch.log, monitor_full_arch.log): INCOMPLETE.
+wrecks_in_the_world now reads to its end (the pin fix held). smelter_comes_home 8/12 PASS (repair_on_the_machine PASS);
+ancient_factory_floor 9/12; wrecks_in_the_world 4/6; switches_off 4/6; from_saves_of_play SITE. Causes and fixes:
+- from_saves_of_play: a save of play loaded by the scene re-arms the pins on its own maps (other ids than the range's);
+  since 257b49f9c0 the driver read the pins on the range's ids: 'pins expired'. scene_modcheck.RangeBridge.reload hands
+  the re-arm to the driver (range_pins_rearmed -> LibraryDriver._pins_rearmed). Test red first.
+- sc_three_looks_rows control: PlantLighterWrecked plants the first spawned Kludged of the line on the map; another run's
+  alloy forge came first. range_scenes.STAGE_FIRST stages it before the scene's other runs (layout and reads unchanged).
+- sc_no_handouts control: thing_set_sample of Orbital_Empire (200 runs) passed the bridge's 60 s window.
+  validation._sample asks GENERATOR_BATCH = 25 runs a call and sums the rows.
+- sc_all_switches_off: the cell is a rare output and not in the first 40 sets: validation._cell_from_crate reads
+  CELL_SET up to CELL_PASSES passes, as sc_switch_machine_off does.
+- sc_caravan_wreck_home: the crew did not reach home in 40 steps of 15000 ticks; cause not read (no caravan tool). The
+  fail now names each step's crew job and loaded tiles. Read it at the next rehearsal.
+Next: fresh read, restamp, full rehearsal.

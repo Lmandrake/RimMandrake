@@ -59,6 +59,10 @@ OFF_RANGE = ("sc_ruin_holds_wrecks", "sc_rare_wreck_ordinary_map")
 # A start that the row names and the chain does not make: "the row starts from a load with every line off".
 LINES_OFF = ("sc_all_switches_off",)
 OTHER_LIST = {"sc_study_without_research_reinvented": "wreckedmachines_no_research_reinvented"}
+# Staged before every other run of its scene: PlantLighterWrecked (the mod's proof type) plants the FIRST spawned Kludged machine
+# of the control row's line on the map, and on the range every bay of a scene shares one map; staged fifth, the plant took
+# another run's Kludged alloy forge (ArchSmall rehearsal 2026-12-13). The layout and the order of the reads do not move.
+STAGE_FIRST = ("sc_three_looks_rows",)
 
 
 def side(run):
@@ -127,7 +131,7 @@ def stage(session, bay):
     name = bay["name"]
     cells, _ = layout(name)
     runs = {}
-    for run, cell in cells:
+    for run, cell in sorted(cells, key=lambda rc: rc[0] not in STAGE_FIRST):   # stable: the rest keep the scene's order
         anchor = _anchor(bay, cell)
         if run in LIVE_START or run in OTHER_LIST:
             runs[run] = dict(chain=chain_of(run), anchor=list(anchor), marked=False, record=[], stage_components=[],

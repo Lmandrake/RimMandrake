@@ -953,11 +953,40 @@ def _generators(t):
     return r.get("thingSetMakers") or [], r.get("traders") or []
 
 
+# Runs per jawa/thing_set_sample call. Every run holds the game's main thread, and the bridge cuts a call at 60 s (the tool
+# declares no longer window): 200 runs of the trader Orbital_Empire did not finish within 60000 ms (ArchSmall 2026-12-12 and
+# again 2026-12-13, sc_no_handouts read UNMEASURED). The runs are asked in calls of this many and their rows summed.
+GENERATOR_BATCH = 25
+
+
 def _sample(t, kind, name, runs=GENERATOR_RUNS):
-    r = t.bridge_call("jawa/thing_set_sample", kind=kind, runs=runs, **{"def": name}) or {}
-    if t._guard() and not r.get("success"):
-        raise ExpectationFailed("UNMEASURED: thing_set_sample %s %s: %s" % (kind, name, str(r)[:160]))
-    return {row["def"]: row for row in r.get("rows") or []}
+    """{def: row} of `runs` runs of one generator, asked GENERATOR_BATCH runs a call; a row's runsWith, things and count are
+    summed over the calls."""
+    out = {}
+    left = runs
+    while left > 0:
+        n = min(GENERATOR_BATCH, left)
+        left -= n
+        r = t.bridge_call("jawa/thing_set_sample", kind=kind, runs=n, **{"def": name}) or {}
+        if t._guard() and not r.get("success"):
+            raise ExpectationFailed("UNMEASURED: thing_set_sample %s %s: %s" % (kind, name, str(r)[:160]))
+        for row in r.get("rows") or []:
+            have = out.setdefault(row["def"], {"def": row["def"], "runsWith": 0, "things": 0, "count": 0})
+            for k in ("runsWith", "things", "count"):
+                have[k] += int(row.get(k) or 0)
+    return out
+
+
+def _cell_from_crate(t, out):
+    """Add the base game's power cell to `out` ({def: [generators]}) when CELL_SET gives it in one of CELL_PASSES passes
+    (X = 1 of Y = CELL_PASSES, as sc_switch_machine_off reads it). The cell is a rare output of a few generators, none of
+    them sure to be in the first 40 sets of the game's list: sc_all_switches_off read only the emanator given (ArchSmall
+    rehearsal 2026-12-13). -> out"""
+    for _ in range(CELL_PASSES):
+        if ORIGINAL["powercell"] in out:
+            break
+        out.update({d: [CELL_SET] for d in _sample(t, "thingSetMaker", CELL_SET, GENERATOR_RUNS) if d == ORIGINAL["powercell"]})
+    return out
 
 
 def _all_outputs(t, sets, traders):
@@ -2558,6 +2587,7 @@ def scene_all_switches_off(t):
             wrecks = [r for r in _mod_things(t, st["ms"]) if r["def"] != COMPONENT]
             sets, traders = _generators(t)
             out = _all_outputs(t, sets[:40], traders[:10])
+            _cell_from_crate(t, out)
             gave = [d for d in (ORIGINAL["powercell"], ORIGINAL["emanator"]) if d in out]
             errs = _log_errors_naming_mod(t)
             if missing or wrecks or len(gave) < 2 or errs:
@@ -3952,10 +3982,13 @@ def scene_caravan_wreck_home(t):
             f = t.bridge_call("jawa/caravan_form_load", pawns=",".join(st["crew"] + [st["pack"]]), things=mini["id"], destTile=st["home_tile"]) or {}
             if not f.get("success") or f.get("over"):
                 raise ExpectationFailed("the caravan did not start forming with the wreck: %s" % str(f)[:200])
-            arrived, placed = False, {}
+            arrived, placed, steps = False, {}, []
             for _ in range(40):
                 t.bridge_call("jawa/safe_advance", ticks=15000)
                 loaded = _loaded_maps(t.bridge_call("jawa/set_current_map", mapId=-1))
+                # what the step saw, for the fail below: the crew's job and the loaded maps' tiles (the bridge reads no
+                # caravan; ArchSmall rehearsal 2026-12-13 failed after 40 steps with nothing named)
+                steps.append((_job(t, st["crew"][0])[:30], sorted(m_.get("tile") for m_ in loaded if m_.get("tile") is not None)))
                 if not any(m_.get("tile") == st["home_tile"] for m_ in loaded):
                     continue
                 _go_to_tile(t, st["home_tile"])
@@ -3975,7 +4008,9 @@ def scene_caravan_wreck_home(t):
                                             % (at, str(placed)[:200]))
                 break
             if not arrived:
-                raise ExpectationFailed("the caravan did not arrive home with the wreck: %s" % str(placed)[:160])
+                raise ExpectationFailed("the caravan did not arrive home (tile %s) with the wreck in %d steps of 15000 ticks: the "
+                                        "crew's job and the loaded maps' tiles, first steps %s, last steps %s"
+                                        % (st["home_tile"], len(steps), steps[:3], steps[-3:]))
             stood, seen = [], []
             for _ in range(INSTALL_WAIT_STEPS):            # the crew unloads the pack animal and installs
                 t.bridge_call("jawa/safe_advance", ticks=2500)
